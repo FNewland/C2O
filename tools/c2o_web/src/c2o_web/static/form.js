@@ -10,6 +10,19 @@
   const QTY = /^\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)\s+([^\d\s].*?)\s*$/;
   const NUM = /^\s*[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?\s*$/;
   let uid = 0;
+  /* units offered in a list when a quantity's unit is one of these (the tools parse all of them) */
+  const FAMILIES = [
+    ["m", "km", "mm", "cm", "um"], ["kg", "g"], ["W", "mW", "kW"], ["s", "ms", "min", "h", "d", "yr"],
+    ["deg", "rad", "arcsec", "arcmin"], ["K", "degC"], ["Hz", "kHz", "MHz", "GHz"], ["bit/s", "kbit/s", "Mbit/s"],
+    ["V", "mV"], ["A", "mA"], ["Wh", "J", "kJ"], ["m2", "cm2", "mm2"], ["dB"], ["dBW", "dBm"], ["N", "mN"], ["N m", "mN m"],
+    ["deg/s", "rad/s"], ["W/K"], ["J/K"], ["m/s", "km/s"]];
+  function family(u) { u = (u || "").trim(); for (const f of FAMILIES) if (f.indexOf(u) >= 0) return f; return null; }
+  /* metadata of a key path from the tool (registry describe: FIELDS and catalogue help) */
+  function metaOf(meta, path) {
+    if (!meta) return null;
+    const k = path.filter((p) => typeof p !== "number").join(".");
+    return meta[k] || meta[String(path[path.length - 1])] || null;
+  }
 
   function h(tag, attrs, text) {
     const n = document.createElement(tag);
@@ -34,6 +47,8 @@
 
   function build(container, doc, opts) {
     const T = opts.T;
+    const outside = (x, md) => (isFinite(md.min) && x < md.min) || (isFinite(md.max) && x > md.max);
+    const rangeText = (md) => T("form.range", { lo: isFinite(md.min) ? md.min : "−∞", hi: isFinite(md.max) ? md.max : "∞", u: md.unit || "" });
     const form = { doc: doc };
     const pfx = "cf" + (++uid) + "-";
     let n = 0;
@@ -74,16 +89,24 @@
           "data-path": pkey(path), "aria-describedby": fid + "-e" });
         const uid2 = id();
         const ulab = h("label", { for: uid2, class: "visually-hidden" }, T("form.unit_of", { key: label }));
-        const unit = h("input", { id: uid2, class: "unit mono", value: m[2], "aria-describedby": fid + "-uh" });
+        const fam = family(m[2]);
+        let unit;
+        if (fam) {
+          unit = h("select", { id: uid2, class: "unit mono", "aria-describedby": fid + "-uh" });
+          fam.forEach((u) => { const o = h("option", { value: u }, u); if (u === m[2].trim()) o.selected = true; unit.appendChild(o); });
+        } else unit = h("input", { id: uid2, class: "unit mono", value: m[2], "aria-describedby": fid + "-uh" });
         const err = h("span", { id: fid + "-e", class: "hint", "aria-live": "polite" });
+        const md = metaOf(opts.meta, path);
         const upd = () => {
           const ok = NUM.test(num.value);
-          num.setAttribute("aria-invalid", ok ? "false" : "true");
-          err.textContent = ok ? "" : T("form.not_number");
+          const out = ok && md && unit.value.trim() === (md.unit || unit.value.trim()) && outside(Number(num.value), md);
+          num.setAttribute("aria-invalid", ok && !out ? "false" : "true");
+          err.textContent = !ok ? T("form.not_number") : out ? rangeText(md) : "";
           if (ok) set(path, num.value.trim() + " " + unit.value.trim());
         };
         num.addEventListener("input", upd);
         unit.addEventListener("input", upd);
+        unit.addEventListener("change", upd);
         q.appendChild(num); q.appendChild(ulab); q.appendChild(unit);
         q.appendChild(h("span", { id: fid + "-uh", class: "hint" }, T("form.unit")));
         wrap.appendChild(q); wrap.appendChild(err);
@@ -96,11 +119,13 @@
             "aria-describedby": fid + "-e" });
         inp.value = v === null ? "" : String(v);
         const err = h("span", { id: fid + "-e", class: "hint", "aria-live": "polite" });
+        const md = metaOf(opts.meta, path);
         inp.addEventListener("input", () => {
           if (typeof v === "number") {
             const ok = NUM.test(inp.value);
-            inp.setAttribute("aria-invalid", ok ? "false" : "true");
-            err.textContent = ok ? "" : T("form.not_number");
+            const out = ok && md && outside(Number(inp.value), md);
+            inp.setAttribute("aria-invalid", ok && !out ? "false" : "true");
+            err.textContent = !ok ? T("form.not_number") : out ? rangeText(md) : "";
             if (ok) set(path, Number(inp.value));
           } else if (v === null) {
             set(path, inp.value === "" ? null : inp.value);
@@ -110,6 +135,16 @@
         });
         wrap.appendChild(inp);
         wrap.appendChild(err);
+      }
+      const mdh = metaOf(opts.meta, path);
+      if (mdh) {                                   // help and allowed range from the tool
+        const txt = [mdh.help, (isFinite(mdh.min) || isFinite(mdh.max)) ? rangeText(mdh) : ""].filter(Boolean).join(" ");
+        if (txt) {
+          const hid = fid + "-help";
+          const ctl = wrap.querySelector("input,select,textarea");
+          wrap.appendChild(h("p", { id: hid, class: "hint help" }, txt));
+          if (ctl) ctl.setAttribute("aria-describedby", ((ctl.getAttribute("aria-describedby") || "") + " " + hid).trim());
+        }
       }
       if (extra) wrap.appendChild(extra);
       parent.appendChild(wrap);

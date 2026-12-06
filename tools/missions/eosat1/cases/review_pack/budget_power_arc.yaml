@@ -1,0 +1,22 @@
+schema: c2o.se_trace.budget/1
+title: EOSAT-1 power at end of life, worst day of the year, nominal and arc-campaign
+  loads
+budget: power
+kind: capability
+unit: W
+policy:
+- gsfc_std_1000_rev_i
+- esa_sre_pa_2011_097
+capability:
+  value: 45.67 W
+  source: 'c2o-powerbal balance: lowest orbit-average generation of the year, end
+    of life'
+snapshots:
+- review: CDR
+  phase: C
+- review: AR
+  phase: D
+items:
+- name: orbit-average load, arc campaign (one 20 min arc per orbit)
+  value: 39.2 W
+  category: C

@@ -1,0 +1,69 @@
+# subsystems/eps.yaml — simulator configuration exported by SpaceCDF from study EOSAT-1
+# Each value carries its source: `design: ...` (the SpaceCDF design model) or
+# `C2O default: ...` (a documented default; the EOSAT-1 reference value unless stated).
+# A key without its own note takes the note of the block above it.
+#
+model: eps_basic  # C2O default: EOSAT-1 reference value (no design source)
+technology: triple_junction_gaas  # design: solar array KB cell type
+battery:
+  type: li_ion  # C2O default: EOSAT-1 reference value (no design source)
+  capacity_wh: 100.0  # design: battery Battery (KB capacity_wh)
+  voltage_nom: 28.8  # design: battery Battery (KB voltage_v.nominal)
+  soc_100_v: 33.6  # design: battery Battery (KB voltage_v.max)
+  soc_0_v: 24.0  # design: battery Battery (KB voltage_v.min)
+  internal_r_ohm: 0.05  # C2O default: battery model parameter not in the KB (EOSAT-1 BPX value)
+  charge_efficiency: 0.94  # C2O default: battery model parameter not in the KB (EOSAT-1 BPX value)
+  discharge_efficiency: 1.0  # C2O default: battery model parameter not in the KB (EOSAT-1 BPX value)
+  cv_taper_start_soc_pct: 90.0  # C2O default: battery model parameter not in the KB (EOSAT-1 BPX value)
+cell_efficiency: 0.295  # design: solar array KB cell efficiency
+array_losses:
+  inherent_degradation: 0.85  # C2O default: array loss stack not in the design (EOSAT-1 TJ GaAs values)
+  temp_coeff_per_c: -0.002  # C2O default: array loss stack not in the design (EOSAT-1 TJ GaAs values)
+  temp_ref_c: 28.0  # C2O default: array loss stack not in the design (EOSAT-1 TJ GaAs values)
+  array_temp_sunlit_c: 65.0  # C2O default: array loss stack not in the design (EOSAT-1 TJ GaAs values)
+  harness_efficiency: 0.95  # C2O default: array loss stack not in the design (EOSAT-1 TJ GaAs values)
+  annual_degradation: 0.0275  # C2O default: array loss stack not in the design (EOSAT-1 TJ GaAs values)
+  design_life_years: 3.0  # design: MissionRequirements.design_lifetime_years
+obc_power_w: 6.0  # design: OBC + EPS boards (element power, always-on platform line)
+solar_panels:
+  px_area_m2: 0.06  # design: solar array elements (performance.face_areas_m2 / area spread over the four long faces)
+  mx_area_m2: 0.06  # design: solar array elements (performance.face_areas_m2 / area spread over the four long faces)
+  py_area_m2: 0.03  # design: solar array elements (performance.face_areas_m2 / area spread over the four long faces)
+  my_area_m2: 0.03  # design: solar array elements (performance.face_areas_m2 / area spread over the four long faces)
+  pz_area_m2: 0.018  # design: solar array elements (performance.face_areas_m2 / area spread over the four long faces)
+  mz_area_m2: 0.0  # design: solar array elements (performance.face_areas_m2 / area spread over the four long faces)
+  wing_py_area_m2: 0.12  # design: deployable solar array elements (area split over the ±Y wings)
+  wing_my_area_m2: 0.12  # design: deployable solar array elements (area split over the ±Y wings)
+  wing_deploy_time_s: 30.0  # C2O default: hinge release time not in the design (EOSAT-1 30 s)
+  sada_present: true  # design: Solar array drive
+  sada_axis: y  # C2O default: EOSAT-1 reference value (no design source)
+  sada_tracking: true  # C2O default: EOSAT-1 reference value (no design source)
+  sada_max_rate_deg_s: 1.0  # C2O default: SADA rate not in the design (EOSAT-1 1 °/s)
+payload_power_w: 5.5  # design: Imager: power in the imaging mode
+payload_standby_power_w: 2.4  # design: Imager: power in the nominal mode
+fpa_cooler_power_w: 15.0  # C2O default: no FPA cooler element (EOSAT-1 15 W Stirling)
+transponder_power_w: 5.0  # design: S-band transceiver (nominal mode / element power)
+transponder_hi_power_w: 11.0  # design: S-band transceiver (downlink mode / peak power)
+transponder_rx_power_w: 1.5  # C2O default: receiver power not in the KB (EOSAT-1 1.5 W)
+power_lines:
+  obc: true  # C2O default: no design line feeds this simulator line (EOSAT-1 state)
+  ttc_rx: true  # C2O default: no design line feeds this simulator line (EOSAT-1 state)
+  ttc_tx: false  # C2O default: no design line feeds this simulator line (EOSAT-1 state)
+  payload: false  # C2O default: no design line feeds this simulator line (EOSAT-1 state)
+  fpa_cooler: false  # C2O default: no design line feeds this simulator line (EOSAT-1 state)
+  htr_bat: false  # C2O default: no design line feeds this simulator line (EOSAT-1 state)
+  htr_obc: false  # C2O default: no design line feeds this simulator line (EOSAT-1 state)
+  aocs_wheels: false  # C2O default: no design line feeds this simulator line (EOSAT-1 state)
+  prop: false  # C2O default: no design line feeds this simulator line (EOSAT-1 state)
+param_ids:
+  bat_voltage: 0x0100  # C2O default: EOSAT-1 reference value (no design source)
+  bat_soc: 0x0101  # C2O default: EOSAT-1 reference value (no design source)
+  bat_temp: 0x0102  # C2O default: EOSAT-1 reference value (no design source)
+  sa_a_current: 0x0103  # C2O default: EOSAT-1 reference value (no design source)
+  sa_b_current: 0x0104  # C2O default: EOSAT-1 reference value (no design source)
+  bus_voltage: 0x0105  # C2O default: EOSAT-1 reference value (no design source)
+  power_cons: 0x0106  # C2O default: EOSAT-1 reference value (no design source)
+  power_gen: 0x0107  # C2O default: EOSAT-1 reference value (no design source)
+  eclipse_flag: 0x0108  # C2O default: EOSAT-1 reference value (no design source)
+  bat_current: 0x0109  # C2O default: EOSAT-1 reference value (no design source)
+  bat_capacity_wh: 0x010A  # C2O default: EOSAT-1 reference value (no design source)

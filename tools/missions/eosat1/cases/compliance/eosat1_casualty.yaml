@@ -1,0 +1,27 @@
+schema: c2o.compliance.casualty/1
+title: EOSAT-1 re-entry casualty, survivors of the heating x0.6 sensitivity case (books/L2 Chapter 8)
+note: 'At nominal heating no EOSAT-1 part survives L2''s demise screen (casualty expectation 0). With the heat input
+  x0.6 the four steel flywheels survive (X-5: 0.10 kg each, radius from aocs.yaml rotor_inertia_kgm2 5.2e-5 = m
+  r^2 / 2, so r = 32.249 mm). This case carries those survivors as the conservative evidence row. The survivor list
+  is an engineering estimate until DAS or DRAMA/SARA is run.'
+inclination:
+  eosat1: orbit.yaml:inclination_deg
+population:
+  model: world_mean
+fragments:
+- name: reaction-wheel flywheel X-5
+  n: 4
+  mass: 0.10 kg
+  shape: disc
+  radius: 32.249 mm
+  material_density: 7900 kg/m^3
+spacecdf_components:
+- name: reaction wheel (steel flywheel)
+  mass_kg: 0.1
+  quantity: 4
+- name: magnetorquer
+  mass_kg: 0.03
+  quantity: 3
+- name: iodine thruster unit (aluminium body, ceramic reservoir matrix)
+  mass_kg: 0.82
+  quantity: 1

@@ -35,7 +35,7 @@ The book uses the ECSS meanings throughout and writes the NASA reviews out in fu
 | FRR | E, before launch | Flight and ground segments ready for launch | Flight readiness review (G-13) | Changes since ORR with board decisions; open items closed | 2026-07-27 |
 | LRR | E, just before launch | Readiness of launcher, space and ground segments declared; launch authorised | Part of FRR and the launch provider's process | Final status poll | 2026-08-18 |
 | CRR | E, after commissioning | Routine operations may start | Post-launch assessment review (G-14) | In-orbit VCD lines closed; commissioning report; baselines | 2026-09-17 |
-| ELR | E, end of mission | Useful mission complete; disposal ready | Decommissioning review (G-17) | ΔV remaining against reserve; lifetime from flight data; disposal and passivation plan | 2028-08-21 (D2 proposes a split, Appendix G) |
+| ELR | E, end of mission | Useful mission complete; disposal ready | Decommissioning review (G-17) | Thruster starts, firing hours and ΔV remaining against their reserves; lifetime from flight data; disposal and passivation plan | 2028-08-21 (D2 proposes a split, Appendix G) |
 | MCR | end of F | Disposal activities complete | Disposal readiness review (G-18) comes before disposal; no NASA review after it | Disposal report; loss-of-signal confirmation; archive and long-tail owner | 2028-10-16 |
 
 *[Source: ECSS-M-ST-10 §4.4.3; NPR-7123 Appendix G; Chapter 9 Table 9.2; dates EOSAT1_EXTENSIONS.md X-07]*
@@ -55,7 +55,7 @@ Across both systems, five questions recur at every review from SRR to MCR, and a
 
 1. **Is the baseline under review identified?** A configuration tag, its contents and its differences from the previous review's baseline (Chapter 6).
 2. **Do the requirements still hold?** Requirement status, TBD/TBC count, volatility since the last review, open deviations (Chapter 2).
-3. **Do the budgets close with the margins this phase requires?** Mass, power, ΔV, data and link against the policy, with history (Chapter 7).
+3. **Do the budgets close with the margins this phase requires?** Mass, power, ΔV, thruster life, data and link against the policy, with history (Chapter 7).
 4. **What has been verified, and what remains?** The VCD with planned and achieved closure (Chapter 13).
 5. **What could still go wrong, and who owns it?** The risk register, open findings, nonconformances and waivers (Chapter 10).
 

@@ -50,7 +50,7 @@ TRANSPORTER = {  # launch tag: (payloads, payload mass kg) from GCAT
     "Transporter-4 (2022-033)": (38, 1629.0), "Transporter-5 (2022-057)": (51, 1698.0),
     "Transporter-6 (2023-001)": (104, 2762.0), "Transporter-7 (2023-054)": (48, 2167.0),
     "Transporter-8 (2023-084)": (72, 3269.0)}
-M_WET = 12.40                    # kg (prop.yaml)
+M_WET = 12.378                   # kg (prop.yaml: 12.0 dry + 0.378 iodine; former 12.40)
 M_DRY = 12.0
 DISPENSER = (0.0, 5.0, 10.0)     # kg [ASSUMPTION] 6U dispenser share (nominal 5 kg)
 ABL_PAYLOAD, AL_PAYLOAD = 0.80, 0.40        # Barker2024: non-SMC payloads, payload Al

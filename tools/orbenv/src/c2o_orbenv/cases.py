@@ -360,6 +360,10 @@ def run_lifetime(path, eosat1_root=None) -> CaseResult:
                 r = lt.decay_circular(h0, B, fn, rho_fn, r_ref, **kw)
                 key = f"{name}|h{h0/1e3:g}|B{B:g}"
                 d = {"lifetime_yr": r.years, "reentered": r.reentered}
+                # altitude against time for the web view's decay curve (additive; at most ~150 points)
+                stp = max(1, len(r.history) // 150)
+                d["history"] = [[round(t_, 5), round(h_ / 1e3, 3)] for t_, h_ in
+                                (r.history[::stp] + ([r.history[-1]] if (len(r.history) - 1) % stp else []))]
                 chk = "RK4, F10.7 per step"
                 const = getattr(fn, "describe", "").startswith("constant")
                 if const and case.get("quadrature", True):

@@ -29,6 +29,7 @@ approved output::
         stage: environment              # optional, a c2o_web chain stage key
         phase: B                        # optional, ECSS phase 0 A B C D E F
         title: {en: ..., fr: ...}       # optional
+        notes: {en: ..., fr: ...}       # optional: how the step was run, platform notes
         cases: [cases/orbenv/eosat1_density.yaml]
         seeded_from:                    # optional; step = an earlier step id
           - {step: spacecdf-concept, output: orbit.altitude, value: 513, unit: km,
@@ -43,7 +44,12 @@ approved output::
 ``seeded_from`` entries with ``step`` refer to an earlier step; an entry may
 instead name an outside ``source`` (``spacecdf``, ``eosat1``, ``standard``).
 The approval record follows WORKFLOW_AND_NAVIGATION.md section 3.4; its
-``content_sha`` is :func:`content_sha` of the step's case files.
+``content_sha`` is :func:`content_sha` of the step's case files. Its optional
+``actions`` (open findings carried with the decision) are checked: each has an
+``id`` unique in the package, an ``owner`` seat, a ``due`` review gate
+(:data:`GATES`) and a ``text`` (a string or ``{en, fr}``); ``assigned``
+(the owner did not sign and was assigned by the deciders) and ``merges``
+(ids folded into this one) are optional.
 
 :func:`load` reads and checks a package and raises :class:`MissionError` with
 every problem found; :func:`check` returns the problems without raising;
@@ -72,6 +78,8 @@ RUN_RE = re.compile(r"^[0-9]{10}-[0-9a-f]{12}$")
 SHA_RE = re.compile(r"^[0-9a-f]{64}$")
 PHASES = ("0", "A", "B", "C", "D", "E", "F")
 DECISIONS = ("approved", "approved_with_changes", "rejected")
+GATES = ("MDR", "PRR", "SRR", "PDR", "CDR", "QR", "AR", "ORR", "FRR", "LRR", "CRR", "ELR", "MCR")
+ACTION_KEYS = {"id", "owner", "due", "text", "assigned", "merges"}
 SOURCE_KINDS = ("spacecdf", "eosat1", "standard", "author")
 MAX_FILE_BYTES = 16 * 1024 * 1024
 MAX_FILES = 5000
@@ -107,6 +115,7 @@ class Step:
     approval: dict | None = None
     approval_file: str | None = None
     runs: list[Run] = field(default_factory=list)
+    notes: dict = field(default_factory=dict)
 
     @property
     def upstream(self) -> list[str]:
@@ -268,6 +277,27 @@ def _check_approval(rec: Any, where: str, step_cases: list[str], run_ids: set[st
     for i, ev in enumerate(rec.get("evidence") or []):
         if isinstance(ev, dict) and ev.get("run") and ev["run"] not in run_ids:
             problems.append(_p("approval.evidence", f"{where}.evidence[{i}]", f"run {ev['run']} is not in this step"))
+    acts = rec.get("actions")
+    if acts is not None:
+        if not isinstance(acts, list):
+            problems.append(_p("approval.actions", f"{where}.actions", "a list"))
+            acts = []
+        for i, a in enumerate(acts):
+            aw = f"{where}.actions[{i}]"
+            if not isinstance(a, dict):
+                problems.append(_p("approval.actions", aw, "a mapping"))
+                continue
+            bad = sorted(set(a) - ACTION_KEYS)
+            if bad:
+                problems.append(_p("approval.actions", aw, f"unknown keys {bad}"))
+            for k in ("id", "owner"):
+                if not isinstance(a.get(k), str) or not a[k].strip():
+                    problems.append(_p("approval.actions", f"{aw}.{k}"))
+            if a.get("due") not in GATES:
+                problems.append(_p("approval.actions", f"{aw}.due", f"a review gate, one of {' '.join(GATES)}"))
+            t = a.get("text")
+            if not ((isinstance(t, str) and t.strip()) or _bilingual(t)):
+                problems.append(_p("approval.actions", f"{aw}.text", "a string or a mapping with en and fr"))
     cs = rec.get("content_sha")
     if isinstance(cs, str) and all(c in manifest for c in step_cases):
         want = content_sha(manifest, step_cases)
@@ -397,6 +427,10 @@ def check(root: Path, verify_hashes: bool = True) -> tuple[Mission | None, list[
         title = st.get("title") or {}
         if title and not _bilingual(title):
             problems.append(_p("thread.title", f"{w}.title", "a mapping with non-empty en and fr"))
+        notes = st.get("notes") or {}
+        if notes and not _bilingual(notes):
+            problems.append(_p("thread.notes", f"{w}.notes", "a mapping with non-empty en and fr"))
+            notes = {}
         cases = st.get("cases")
         if not isinstance(cases, list) or not cases:
             problems.append(_p("thread.cases", f"{w}.cases", "a non-empty list of package paths"))
@@ -467,7 +501,7 @@ def check(root: Path, verify_hashes: bool = True) -> tuple[Mission | None, list[
                 rec = _check_approval(appr, f"{w}.approval", good_cases, {r.id for r in runs},
                                       clean_manifest, problems)
         steps.append(Step(sid, tool, good_cases, stage, phase, title if isinstance(title, dict) else {},
-                          [s for s in seeds if isinstance(s, dict)], rec, appr_file, runs))
+                          [s for s in seeds if isinstance(s, dict)], rec, appr_file, runs, notes))
         seen.add(sid)
     names: dict[tuple[str, str], str] = {}
     for st in steps:           # a case is copied into a workspace under its own file name
@@ -476,6 +510,14 @@ def check(root: Path, verify_hashes: bool = True) -> tuple[Mission | None, list[
             if key in names and names[key] != c:
                 problems.append(_p("thread.case_name", f"thread.{st.id}.cases", f"{key[1]} twice for {st.tool}"))
             names[key] = c
+    action_ids: dict[str, str] = {}
+    for st in steps:           # action ids are unique across the package (merged ids are listed, not reused)
+        for a in (st.approval or {}).get("actions") or []:
+            if isinstance(a, dict) and isinstance(a.get("id"), str):
+                if a["id"] in action_ids:
+                    problems.append(_p("approval.actions", f"thread.{st.id}.approval.actions",
+                                       f"{a['id']} also in {action_ids[a['id']]}"))
+                action_ids[a["id"]] = st.id
     if problems:
         return None, problems
     m = Mission(id=mid, root=root, version=doc["version"], title=doc["title"],

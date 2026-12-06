@@ -1,0 +1,13 @@
+schema: c2o.optpay.datavol/1
+title: EOSAT-1 data rate and volume against the store and the S-band downlink (P1 H2, Ch. 11)
+instrument: eosat1_instrument.yaml
+frames_per_day: 2
+checks:
+  downlink_closes: true
+context:
+  phase: B
+seeded_from:
+- tool: eosat1
+  output: 'planning/standard_plans.yaml nominal_ops_day: two daylight imaging acquisitions per 24 h'
+  value: 2
+  into: frames_per_day

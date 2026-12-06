@@ -9,7 +9,7 @@ Status of every item: **proposed 2026-12-01**, for the editor to reconcile with 
 
 | ID | Extension | Kind |
 |---|---|---|
-| X-01 | Unallocated dry mass line, 0.77 kg | config finding + proposal |
+| X-01 | Unallocated dry mass line, 1.10 kg (0.77 kg before the iodine thruster) | config finding + proposal |
 | X-02 | Launch mass allocation history | proposal, owner V2 |
 | X-03 | Equipment maturity categories by phase | proposal |
 | X-04 | Requirement baseline (seed set, ~200 requirements) | proposal |
@@ -23,31 +23,34 @@ Status of every item: **proposed 2026-12-01**, for the editor to reconcile with 
 
 ---
 
-## X-01 Unallocated dry mass line — 0.77 kg
+## X-01 Unallocated dry mass line — 1.10 kg
 
 **Finding.** `subsystems/tcs.yaml` splits the 12.0 kg dry mass (`prop.yaml sc_dry_mass_kg`, equal to
 `aocs.yaml mass_properties.mass_kg`) into thermal nodes and says the structure node (3.2 kg) is "the 12 kg budget
-minus every unit below". The nodes sum to 11.23 kg (battery and propulsion dry mass recovered from their stated
-capacitances, 0.60 kg and 1.150 kg). 0.77 kg, 6.4 % of dry mass, is not assigned to any node.
+minus every unit below". The nodes sum to 10.90 kg (battery dry mass recovered from its stated capacitance, 0.60 kg;
+propulsion unit 0.822 kg, the NPT30-I2-1U brochure wet mass of 1.2 kg less 0.378 kg of iodine, checked against the
+tcs.yaml `prop` and `thruster` capacitances, 0.832 kg). 1.10 kg, 9.1 % of dry mass, is not assigned to any node:
+the 0.77 kg gap the nodes had with the former 1.150 kg LMP-103S module (until 2026-12-04), plus the 0.33 kg the
+iodine unit saves, which prop.yaml holds as unallocated margin (series baseline).
 **Proposal.** D2's mass budget carries a line "unallocated: UHF beacon and antenna, GPS receiver, magnetometer,
-thruster and catalyst bed, fasteners, balance mass" of 0.77 kg, maturity category D, so the budget sums to the
+fasteners, balance mass, propulsion saving" of 1.10 kg, maturity category D, so the budget sums to the
 configured 12.0 kg. **Reasoning.** A mass budget whose items do not sum to its total is the kind of discrepancy
 a configuration audit catches; it becomes the Chapter 6 status-accounting example. **Consistency.** No config
 value changes; thermal capacitances are untouched. The editor may prefer to move the mass into the structure node
-(raising it to 3.97 kg) — **open question Q2**.
+(raising it to 4.30 kg; 3.97 kg before the iodine thruster) — **open question Q2**.
 
 ## X-02 Launch mass allocation — CDS 12.00 kg, then a mission-specific allocation
 
-**Finding.** EOSAT-1's wet mass is 12.40 kg (12.0 dry + 0.400 propellant). The CubeSat Design Specification
+**Finding.** EOSAT-1's wet mass is 12.378 kg (12.0 dry + 0.378 iodine; 12.40 kg with the former 0.400 kg monopropellant load). The CubeSat Design Specification
 Rev 14.1, Table 1, gives 12.00 kg as the "typical maximum" for 6U and allows larger masses to be evaluated
 mission by mission (§2.2.10.1). **Proposal.** The SRR baseline carries the CDS value (12.00 kg) as
 requirement SR-MASS-001. Mass growth in Phase B (the propulsion module and the custom imager) breaks it; at PDR
 the project raises a request for deviation and the launch-service agreement sets a mission-specific allocation.
 The value of that allocation must come from a public dispenser user guide and belongs to V2 (*Launch Interfaces
-and Procurement*). For the worked examples D2 needs an allocation of at least **14.95 kg** for zero margin at PDR
+and Procurement*). For the worked examples D2 needs an allocation of at least **14.96 kg** for zero margin at PDR
 under D1 Table 8.4 (NUMBERS.md 1.10). **Reasoning.** The case teaches allocation, waiver and the coupling between
 a launcher ICD and the system budget with numbers that come from the configuration. **Consistency.** No config
-change; 12.40 kg remains the flown mass. **Open question Q1**: which dispenser and value.
+change; 12.378 kg is the flown mass. **Open question Q1**: which dispenser and value.
 
 ## X-03 Equipment maturity categories by phase
 
@@ -63,10 +66,10 @@ ESA SRE-PA/2011.097 categories (A/B 5 %, C 10 %, D 20 %) assigned per unit, D2 p
 | ttc | 0.30 | A | A | catalogue S-band transceiver (reference part named in eps.yaml) |
 | payload | 1.10 | D | C | custom wide-field pushbroom (payload.yaml), TriScape100 mass analogue only |
 | aocs | 0.90 | C | B | catalogue units integrated as a new suite |
-| prop (dry) | 1.15 | C | B | 1U green-monopropellant module (prop.yaml), modified mounting |
-| unallocated (X-01) | 0.77 | D | D | not yet itemised |
+| prop (dry) | 0.82 | C | B | NPT30-I2-class iodine thruster (prop.yaml since 2026-12-04; 1.15 kg 1U green-monopropellant module before), modified mounting and thermal path |
+| unallocated (X-01) | 1.10 | D | D | not yet itemised |
 
-Result: equipment allowance 10.1 % over CBE at Phase A/B. **Consistency.** CBE values are the config values;
+Result: equipment allowance 10.4 % over CBE at Phase A/B (10.1 % with the former module). **Consistency.** CBE values are the config values;
 only the categories are new.
 
 ## X-04 Requirement baseline (seed set)
@@ -106,7 +109,7 @@ repository; a test in `tools/reqtrace` will fail if a config value drifts from i
 | Unit | SRR | PDR | CDR | Basis |
 |---|---|---|---|---|
 | Imager (custom pushbroom, cooled FPA) | 4 | 5 | 6 | new optics and detector integration; engineering-model test planned before CDR |
-| Propulsion module (green monoprop, 1U) | 6 | 6 | 7 | catalogue class with flight history; mounting and thermal changes |
+| Propulsion module (green monoprop, 1U; iodine ion thruster after ECR-006) | 6 | 6 | 7 | catalogue class with flight history; mounting and thermal changes (Chapter 12 challenges this row for both units, D2-DR-14) |
 | AOCS suite | 7 | 8 | 8 | catalogue units, new combination |
 | EPS (wings, SADA, battery) | 8 | 8 | 9 | catalogue with flight history |
 | OBC, S-band, UHF beacon | 8 | 9 | 9 | catalogue with flight history |
@@ -159,7 +162,8 @@ requests: (a) the declared orbit moved from 450 km to the TLE-true 513 km (missi
 "no deorbit capability" ruling reversed on 2026-10-30, adding the 34.3 m/s disposal burn (prop.yaml); (c) the
 OBC line rebalanced from 15 W to 6 W (eps.yaml); (d) the FPA cooler restored from 10 W to 15 W after eps.yaml
 drifted from payload.yaml and tcs.yaml (eps.yaml); (e) the imager re-ruled to an 8192-pixel pushbroom with
-33.4 m GSD (payload.yaml). D2 dates them inside the X-07 schedule as Phase B–E changes. **Consistency.** The
+33.4 m GSD (payload.yaml); (f) on 2026-12-04 the LMP-103S monopropellant module replaced by an NPT30-I2-class
+iodine gridded-ion thruster (prop.yaml, tcs.yaml; docs/compliance/EOSAT1_IODINE_BASELINE.md). D2 dates them inside the X-07 schedule as Phase B–E changes. **Consistency.** The
 end state of every change is the current configuration.
 
 ## X-11 EVM status data (teaching)
@@ -183,7 +187,7 @@ Status: proposed 2026-12-01, for the editor to reconcile. No configuration value
 ### E2-1 Phase of each X-10 change (for the volatility metric)
 
 Chapter 2 counts requirement change events per phase. It uses the dating of Chapter 6 (EXTENSIONS_ch06.md, ECR-001 to
-ECR-005) and assigns each change to the ECSS phase in which its CCB decision falls under X-07:
+ECR-006) and assigns each change to the ECSS phase in which its CCB decision falls under X-07:
 
 | X-10 | Change | Ch 6 ID, CCB date | Phase | Requirements touched (seed set) |
 |---|---|---|---|---|
@@ -192,9 +196,10 @@ ECR-005) and assigns each change to the ECSS phase in which its CCB decision fal
 | (c) | OBC power line 15 → 6 W | ECR-003, 2024-09-09 | C | SSR-OBC-001 modified |
 | (d) | FPA cooler line restored 10 → 15 W | DCR-004, 2025-02-24 | C | SSR-PL-003 modified |
 | (b) | Disposal burn added, 34.3 m/s | ECR-005, 2025-04-28 | D | MR-004, SR-DV-001, SR-EOL-001 modified; OR-004 added |
+| (f) | Iodine thruster replaces the monopropellant module | ECR-006, 2025-06-23 | D | SR-DV-001 modified (64.1 → 65.76 m/s); SSR-PROP-001/002 left unchanged (D2-DR-20) |
 
-Consistency: same order and phases as Chapter 6; the as-flown ruling date of (b) (2026-10-30, after T0) is stated in Ch 1
-and Ch 2 as the real configuration history.
+Consistency: same order and phases as Chapter 6; the as-flown ruling dates of (b) (2026-10-30) and (f) (2026-12-04), both after T0, are stated in Ch 1, 2 and 6
+as the real configuration history.
 
 ### E2-2 Seed requirement set (extends X-04)
 
@@ -240,12 +245,13 @@ D2 re-dates it inside Phase C/D for the CM narrative and says so in the text.
 | ECR-003 | OBC line 15 → 6 W | 2024-07-15 (PDR RID) | 2024-09-09 | eps.yaml |
 | DCR-004 | FPA cooler line in eps.yaml restored 10 → 15 W (documentation correction via NCR) | 2025-02-17 | 2025-02-24 | eps.yaml |
 | ECR-005 | Disposal burn added (34.3 m/s) | 2025-03-17 (CDR RID) | 2025-04-28 | prop.yaml (as-flown ruling 2026-10-30) |
+| ECR-006 | LMP-103S module replaced by an NPT30-I2-class iodine thruster | 2025-05-19 (export-control review) | 2025-06-23 | prop.yaml, tcs.yaml (as-flown ruling 2026-12-04) |
 
 Reconstructed SRR state (S0): 450 km, drag make-up 42.6 m/s/2 yr (prop.yaml "was" value), no disposal,
 OBC 15 W, cooler billed 10 W, imager 5000 px × 20 µrad (9.0 m GSD, 45 km swath at 450 km), image 800 MB.
 Assumption: the non-drag ΔV lines (6.1 m/s) are the same at 450 km.
 
-Review assignment used in Chapters 7–8: SRR = S0, PDR = S2, CDR = S4, QR = AR = S5.
+Review assignment used in Chapters 7–8: SRR = S0, PDR = S2, CDR = S4, QR = AR = S6 (S5 before ECR-006 was added).
 Baseline tags proposed: `eosat1-SRR`, `eosat1-PDR`, `eosat1-CDR`, `eosat1-AR`, `eosat1-ORR`.
 
 <!-- merged from analysis/EXTENSIONS_ch08.md -->
@@ -341,7 +347,7 @@ Planned closure stage (CDR, QR, AR, ORR, in orbit at CRR) per VCD line as listed
 
 | Item | Value | Basis | Status |
 |---|---|---|---|
-| Decommissioning (last emission) date | ELR + 28 days = 2028-09-18 | six disposal burns (NOM-014) and passivation (EOL-001/002) within four weeks | [ASSUMPTION] |
+| Decommissioning (last emission) date | ELR + 35 days = 2028-09-25 (ELR + 28 days = 2028-09-18 with the former module) | about 459 iodine arcs over 30.1 days (NOM-014) and passivation (EOL-001/002) within five weeks | [ASSUMPTION] |
 | Timing of active-phase ΔV use | calibration month 1, SMA/LTAN biasing month 2, drag make-up and eccentricity control linear over 24 months, six CAM events evenly spread | used only for Figure 14.2 and the month-12 value; end values do not depend on it | [ASSUMPTION] |
 | End-of-life review split (finding option) | ELR by early March 2028 (decide and notify ISED) + disposal readiness review August 2028 | NASA DR/DRR pattern (NPR 7123.1D); D2 recommendation, pending the editor | proposal |
 | Reserve trigger (finding option) | stop drag make-up when dv_remaining − remaining planned use < 38 m/s | prop.yaml reserve policy made quantitative | proposal |

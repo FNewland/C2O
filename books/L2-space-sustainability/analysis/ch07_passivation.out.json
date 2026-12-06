@@ -1,5 +1,21 @@
 {
+  "iodine": {
+    "load_g": 378.0,
+    "residual_design_g": 19.0,
+    "left_after_disposal_g_rocket_basis": 296.8,
+    "left_after_disposal_g_sim_basis": 178.4,
+    "arcs_to_deplete_to_residual_sim_basis": 748.0,
+    "vapour_kpa_25C": 0.041,
+    "vapour_kpa_50C": 0.28,
+    "vapour_kpa_110C_limit": 10.0,
+    "vapour_kpa_113p7C_melting": 12.1,
+    "pressure_vessel_threshold_kpa": 690.0,
+    "ratio_threshold_to_50C": 2459.0,
+    "pressurant_J": 0.0,
+    "note": "stores no pressure and no chemical energy; passivation = heater, power unit and line off, inhibit latched"
+  },
   "pressurant": {
+    "basis": "former blowdown tank (held constants)",
     "BOL": {
       "p_bar": 22.0,
       "V_cm3": 237.4,
@@ -20,6 +36,7 @@
     "EOL_TNT_equiv_g_N2_bound": 0.31
   },
   "propellant": {
+    "basis": "former LMP-103S module (held constants)",
     "jet_energy_MJ_per_kg_isp196": 1.847,
     "jet_energy_MJ_per_kg_isp220": 2.327,
     "residue_5g_lower_bound_kJ": 9.24,
@@ -1279,8 +1296,8 @@
   "text_checks": {
     "hours_70_to_40pct_at_12p5W_continuous": 2.4,
     "hours_70_to_40pct_at_12p5W_eclipse_only": 6.65,
-    "ratio_battery70_to_prop44g": 3.1,
-    "ratio_battery70_to_pressurant_N2": 193.0,
+    "ratio_battery70_to_former_prop44g": 3.1,
+    "ratio_battery70_to_former_pressurant_N2": 193.0,
     "ratio_battery70_to_wheels_5500": 7304.0,
     "P7_6_prop_0p21kg_lower_bound_MJ": 0.388,
     "P7_8_coast_from_5500rpm_s": 7050.0,

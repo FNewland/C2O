@@ -48,7 +48,7 @@ The scripts are checked against benchmarks that a reader can obtain independentl
 | Lifetime closed form | Single-scale-height formula must exceed the integrated value at 513 km | 5.29 > 4.95 years: passes |
 | Disposal Δv | Linearised and angular-momentum routes | 33.94 (1.1 % low) and 34.32 m/s: passes |
 | Second lifetime model | SpaceCDF NRLMSIS 2.1 model, independent density table | Natural decay 6.95–15.03 years by cycle-26 case; reported, not forced to agree |
-| Casualty screening | Product of debris casualty area and population density | 2.3136 m² × 14 km⁻² = 3.239 × 10⁻⁵: agrees; same as Chapter 10 |
+| Casualty screening | Product of debris casualty area and population density | 1.9189 m² × 14 km⁻² = 2.686 × 10⁻⁵: agrees; same as Chapter 10 |
 | Calendar arithmetic | Interval checks: T-0 − API preferred date = 730 days; notice to end of operational life ≥ six months; 60-day final report | 730, 182 and 60 days: pass |
 | End-of-life obligations | Reproduce the rows of O1 Table 19.2 from the Chapter 13 rules | Eight of the nine O1 rows appear in Tables 13.2–13.4 (passivation is carried by the cards, Table 12.7); five obligations added (Table 13.4) |
 | Register totals | Count by status equals the number of entries | 44 = 44: passes |

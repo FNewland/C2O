@@ -21,7 +21,9 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ch09_common import MU, RE, OMEGA_E, YEAR_S, SUN_RATE, r_prop, dump
+from ch09_common import MU, RE, OMEGA_E, YEAR_S, SUN_RATE, ARC_S, iodine, r_prop, dump
+
+DV_ARC = iodine()["accel"] * ARC_S     # one 20-min iodine arc (0.0776 m/s)
 
 r = r_prop(); v = math.sqrt(MU / r)
 rho, B = 6.45e-13, 77.9
@@ -34,7 +36,9 @@ for band in (1000.0, 500.0):        # half-width
     n_burns = 2 * YEAR_S / t_cycle
     out[f"alt_pm{int(band)}m"] = {"cycle_days": t_cycle / 86400, "dv_per_correction_m_s": dv,
                                    "corrections_2yr": n_burns, "dv_2yr_m_s": n_burns * dv,
-                                   "burn_time_bol_s": 12.4 * dv / 2 / 0.33}
+                                   "burn_time_bol_s_former": 12.4 * dv / 2 / 0.33,
+                                   "arcs_per_correction": dv / DV_ARC,
+                                   "arcs_2yr": n_burns * dv / DV_ARC}
 # 1.5 x density
 adot15 = 1.5 * adot
 out["alt_pm1000m_k1p5"] = {"cycle_days": 2000 / abs(adot15) / 86400}

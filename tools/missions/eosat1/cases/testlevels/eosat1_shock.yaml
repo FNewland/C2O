@@ -1,0 +1,18 @@
+schema: c2o.testlevels.shock/1
+title: EOSAT-1 shock levels (books/S1 WE 2.4, V1 Ch. 9 section K)
+environment: spx_rpug_v11_environment.yaml
+standard: nasa-std-7003
+models:
+- protoflight
+random_equivalent:
+  random_case: eosat1_random_protoflight.yaml
+  model: protoflight
+  fns_hz:
+  - 100
+  - 500
+  - 1000
+  - 2000
+  q: 10
+  sigma: 3
+context:
+  phase: D

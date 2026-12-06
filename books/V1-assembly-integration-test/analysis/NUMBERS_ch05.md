@@ -35,10 +35,17 @@ Assumptions are marked in the Inputs column. The molecular-deposit values are a 
 | C5.19 | Battery SoC above which the unregulated bus exceeds 30 V | 62.5 | % | eps.yaml linear OCV 24.0-33.6 V | V(62.5 %) = 24.0 + 0.096 x 62.5 = 30.0 V | calculated |
 | C5.20 | Bus voltage at the 90 % separation SoC | 32.64 | V | simulation.yaml eps.initial.soc_pct | below the 33.4 V cap | calculated |
 | C5.21 | Bus voltage range (empty battery to cap) | 24.0 – 33.4 | V | eps.yaml, BUS_CAP_V | read | read |
+| C5.22 | Iodine thruster operating maximum minus 70 / 60 °C bake | -20 / -10 | K | satsearch NPT30-I2-1U listing: -40 to +50 °C operating; no storage limit listed | subtraction | calculated |
+| C5.23 | Nominal iodine flow at N1 | 0.070 | mg/s | prop.yaml thrust_n / (isp_s g0) | paper: typical 0.07 mg/s | calculated |
+| C5.24.70 | Iodine at 70.0 °C: vapour pressure / release rate / release over 3.0 h (LSP 70 °C bake) | 1.063 kPa / 77.2 mg/h / 232 mg |  | prop.yaml vapour fit; open-orifice law [ASSUMPTION, upper bound] | fit gives 1.95 kPa at 80 °C (note §7) | calculated |
+| C5.24.60 | Iodine at 60.0 °C: vapour pressure / release rate / release over 6.0 h (LSP 60 °C bake (option a)) | 0.557 kPa / 40.5 mg/h / 243 mg |  | prop.yaml vapour fit; open-orifice law [ASSUMPTION, upper bound] | fit gives 1.95 kPa at 80 °C (note §7) | calculated |
+| C5.24.45 | Iodine at 45.0 °C: vapour pressure / release rate / release over 18.4 h (45 °C bake, Arrhenius-equivalent duration) | 0.196 kPa / 14.2 mg/h / 262 mg |  | prop.yaml vapour fit; open-orifice law [ASSUMPTION, upper bound] | fit gives 1.95 kPa at 80 °C (note §7) | calculated |
+| C5.24.tvac | Iodine at 42.0 °C: vapour pressure / release rate / release over 1.0 h (TVAC two-zone hot plateau, reservoir node (Ch. 10)) | 0.157 kPa / 11.4 mg/h / 11 mg |  | prop.yaml vapour fit; open-orifice law [ASSUMPTION, upper bound] | fit gives 1.95 kPa at 80 °C (note §7) | calculated |
+| C5.25 | Check: fit at 80 °C | 1.95 | kPa | prop.yaml vapour_a, vapour_b_k | note §7 1.95 kPa | calculated |
 | P5.1 | Material screening against TML ≤ 1.0 %, CVCM ≤ 0.1 % | A:accept, B:reject, C:reject, D:accept, E:accept |  | problem data | – | calculated |
 | P5.2 | Particles ≥ 5 µm settling on a 30 mm aperture in 40 days at 2000 /m²/day | 57 | particles | problem data | rate x area x time | calculated |
 | P5.2b | Same with the aperture cover on except for 8 h of access | 0.5 | particles | problem data | scales with exposed time | calculated |
-| P5.3 | Bake at 45 °C equivalent to 70 °C/3 h (tank limited to 50 °C) | 18.4 | h | C5.2 | x2 per 10 K: 3 x 2^2.5 = 17.0 h | calculated |
+| P5.3 | Bake at 45 °C equivalent to 70 °C/3 h (unit limited to 50 °C) | 18.4 | h | C5.2 | x2 per 10 K: 3 x 2^2.5 = 17.0 h | calculated |
 | P5.4 | FPA set point to decontamination target span | 65 | K | C5.15, C5.16 | – | calculated |
 | P5.7 | After-bake deposit and loss with F = 0.05 | 20 µg/cm² / 3.92 % |  | C5.9 with F 0.05 | scales with F | calculated |
 | P5.8 | HBM energy at 8 kV relative to 2 kV | 16 | – | E ∝ V² | (8/2)² = 16 | calculated |

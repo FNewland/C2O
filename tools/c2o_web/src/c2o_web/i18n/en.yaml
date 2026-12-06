@@ -94,6 +94,7 @@ runs.case: Case
 runs.outcome: Outcome
 runs.actions: Actions
 runs.example: example
+runs.worked: worked example, approved run
 runs.queue: "Server: {running} of {slots} runs in progress, {waiting} waiting."
 
 run.queued: Waiting
@@ -222,8 +223,8 @@ wx.spacecraft: Spacecraft
 wx.built: Built
 wx.mission_help: "Every step below is read only. Each step's case was seeded from the steps before it and approved before the next step used it."
 wx.my_workspace: My workspace
-wx.ws_help_all: "Load copies of every step's cases into your workspace to start from the example, or clear your cases of every tool in the thread to start your own. The example itself never changes."
-wx.ws_help_tool: "Load a copy of the example's case into your workspace to work from it, or clear your cases of this tool to start your own. The example itself never changes."
+wx.ws_help_all: "Load copies of every step's cases into your workspace to start from the example, or clear your cases of every tool in the thread to start your own. Each loaded case shows the example's approved result until you edit it. The example itself never changes."
+wx.ws_help_tool: "Load a copy of the example's case into your workspace to work from it, or clear your cases of this tool to start your own. A loaded case shows the example's approved result until you edit it. The example itself never changes."
 wx.load_tool: Load the example into my workspace
 wx.load_all: Load the whole example into my workspace
 wx.clear_tool: Clear my cases for this tool
@@ -242,7 +243,7 @@ wx.confirm_no: Cancel
 wx.replace_yes: Replace my cases
 wx.replace_no: Keep mine
 wx.noscript: "Loading and clearing need JavaScript. You can download the example's cases below and open them in the tool."
-wx.loaded: "{n} case files copied into your workspace."
+wx.loaded: "{n} case files copied into your workspace. Each shows the example's approved result until you edit it."
 wx.loaded_none: Your workspace already holds these cases unchanged.
 wx.cleared: "Deleted {cases} cases and {runs} runs from your workspace."
 wx.kept: Nothing was changed. Your own cases stay as they are.
@@ -291,6 +292,14 @@ wx.ap.changes: Changes from the proposal
 wx.ap.evidence: Evidence
 wx.ap.content: Approved content
 wx.ap.content_ok: matches the case files
+wx.notes: Notes
+wx.ap.actions: Actions
+wx.ap.due_short: "due {g}"
+wx.ap.owner_due: "owner {owner}, due at {g}"
+wx.ap.assigned: assigned by the deciding seats
+wx.ap.merges: "merges {ids}"
+wx.tool.spacecdf: SpaceCDF concept study
+wx.tool.simconfig: Simulator configuration
 wx.ap.file: Record file
 wx.cases: Case files
 wx.case_text: "Case file {name}"
@@ -342,6 +351,7 @@ wx.cmp.no_example_run: The example has no stored run for this case.
 wx.cmp.no_mine_run: "Run {name} to compare outputs."
 wx.cmp.go_run: Go to the tool's page to run it.
 wx.cmp.runs: "My run {mine}; example run {example}."
+wx.cmp.runs_linked: "Your case is unchanged since you loaded it, so it shows the example's approved run {example}. Edit and run it to compare your own result."
 wx.st.same: Same
 wx.st.close: Same within tolerance
 wx.st.differs: Differs
@@ -352,3 +362,5 @@ wx.err.no_mission: No such worked example.
 wx.err.no_step: This tool has no step in the worked example.
 wx.err.exists: "You already have cases with these names and different content: {names}."
 wx.err.confirm: The deletion was not confirmed.
+form.range: "Allowed range {lo} to {hi} {u}."
+res.worked_note: The worked example's approved result for this case, shown read-only until you edit the case. Run the case to get your own result.

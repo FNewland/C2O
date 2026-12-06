@@ -1,0 +1,1 @@
+{"state": "done", "tool": "struct", "source": "case", "case": "eosat1_random_imager.yaml", "lang": "en", "context": {"phase": "B"}, "exit_code": 0, "passed": true, "error": null, "denied": false}

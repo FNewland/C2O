@@ -137,6 +137,43 @@ L.add("C5.20", "Bus voltage at the 90 % separation SoC", bus_init, "V", "simulat
       "below the 33.4 V cap", fmt="{:.2f}")
 L.add("C5.21", "Bus voltage range (empty battery to cap)", f"{v0:.1f} – {bus_cap:.1f}", "V", "eps.yaml, BUS_CAP_V", "read", "read")
 
+# ---------------------------------------------------------------- iodine thruster in bake-out and TVAC
+# Iodine baseline (docs/compliance/EOSAT1_IODINE_BASELINE.md). Vapour-pressure fit and nominal flow from
+# prop.yaml; release rate by the simulator's open-orifice law (flow scaled by P_vap / P_nominal), an UPPER
+# BOUND [ASSUMPTION: feed path open to vacuum, unit unheated]: the published unit lets iodine re-solidify
+# in the feed path when unheated, so the flight figure should be lower (note §11.2).
+import json as _json
+from pathlib import Path as _Path
+prop = load("subsystems/prop.yaml")
+NPT_OP_MAX = 50.0   # unit operating maximum, satsearch listing of the NPT30-I2-1U (-40 to 50 C), read 2026-12-04
+
+
+def p_iodine_kpa(Tc):
+    return math.exp(prop["vapour_a"] - prop["vapour_b_k"] / (Tc + 273.15))
+
+
+mdot_mg_s = prop["thrust_n"] / (prop["isp_s"] * 9.80665) * 1e6
+
+
+def release_mg_h(Tc):
+    return mdot_mg_s * p_iodine_kpa(Tc) / prop["vapour_nominal_kpa"] * 3600.0
+
+
+L.add("C5.22", "Iodine thruster operating maximum minus 70 / 60 °C bake", f"{NPT_OP_MAX-LSP_T1:+.0f} / {NPT_OP_MAX-LSP_T2:+.0f}", "K",
+      "satsearch NPT30-I2-1U listing: -40 to +50 °C operating; no storage limit listed", "subtraction", "calculated")
+L.add("C5.23", "Nominal iodine flow at N1", mdot_mg_s, "mg/s", "prop.yaml thrust_n / (isp_s g0)", "paper: typical 0.07 mg/s", fmt="{:.3f}")
+t45_i = t_equiv(45.0)
+tv = _json.loads((_Path(__file__).resolve().parent / "ch10_tvac.json").read_text(encoding="utf-8"))
+T_hot_res = float(tv["C.T_thruster"]["value"].split("/")[1])
+for key, (Tc, hours, what) in {"70": (LSP_T1, LSP_t1, "LSP 70 °C bake"), "60": (LSP_T2, LSP_t2, "LSP 60 °C bake (option a)"),
+                                "45": (45.0, t45_i, "45 °C bake, Arrhenius-equivalent duration"),
+                                "tvac": (T_hot_res, 1.0, "TVAC two-zone hot plateau, reservoir node (Ch. 10)")}.items():
+    pk, r = p_iodine_kpa(Tc), release_mg_h(Tc)
+    L.add(f"C5.24.{key}", f"Iodine at {Tc:.1f} °C: vapour pressure / release rate / release over {hours:.1f} h ({what})",
+          f"{pk:.3f} kPa / {r:.1f} mg/h / {r*hours:.0f} mg", "", "prop.yaml vapour fit; open-orifice law [ASSUMPTION, upper bound]",
+          "fit gives 1.95 kPa at 80 °C (note §7)", "calculated")
+L.add("C5.25", "Check: fit at 80 °C", p_iodine_kpa(80.0), "kPa", "prop.yaml vapour_a, vapour_b_k", "note §7 1.95 kPa", fmt="{:.2f}")
+
 # ---------------------------------------------------------------- problem answers
 mats = [("A", 0.45, 0.02), ("B", 1.20, 0.05), ("C", 0.80, 0.11), ("D", 0.95, 0.09), ("E", 0.30, 0.01)]
 acc = [f"{n}:{'accept' if t <= 1.0 and c <= 0.1 else 'reject'}" for n, t, c in mats]
@@ -148,7 +185,7 @@ L.add("P5.2", "Particles ≥ 5 µm settling on a 30 mm aperture in 40 days at 20
 L.add("P5.2b", "Same with the aperture cover on except for 8 h of access", rate * area_cm2 * 1e-4 * 8 / 24, "particles",
       "problem data", "scales with exposed time", fmt="{:.1f}")
 t45 = t_equiv(45.0)
-L.add("P5.3", "Bake at 45 °C equivalent to 70 °C/3 h (tank limited to 50 °C)", t45, "h", "C5.2", "x2 per 10 K: 3 x 2^2.5 = 17.0 h", fmt="{:.1f}")
+L.add("P5.3", "Bake at 45 °C equivalent to 70 °C/3 h (unit limited to 50 °C)", t45, "h", "C5.2", "x2 per 10 K: 3 x 2^2.5 = 17.0 h", fmt="{:.1f}")
 L.add("P5.4", "FPA set point to decontamination target span", decon_target - fpa_set, "K", "C5.15, C5.16", "–", fmt="{:.0f}")
 mF, aF, dF, lF = deposit(f=0.05, left=bake_frac)
 L.add("P5.7", "After-bake deposit and loss with F = 0.05", f"{aF:.0f} µg/cm² / {lF*100:.2f} %", "", "C5.9 with F 0.05", "scales with F", "calculated")

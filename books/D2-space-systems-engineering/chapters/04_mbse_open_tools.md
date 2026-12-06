@@ -130,8 +130,8 @@ package EOSAT1 {
             port supply : ~PowerOut;
         }
         part aocs        : Unit { :>> mass = 0.90 [kg]; :>> power = 9.38 [W]; }
-        part prop        : Unit { :>> mass = 1.15 [kg]; :>> power = 0.0 [W]; }
-        part unallocated : Unit { :>> mass = 0.77 [kg]; :>> power = 0.0 [W]; }
+        part prop        : Unit { :>> mass = 0.82 [kg]; :>> power = 0.0 [W]; }
+        part unallocated : Unit { :>> mass = 1.10 [kg]; :>> power = 0.0 [W]; }
 
         interface imagerSupply : RegulatedSupply
             connect pcdu.rail5V to payload.supply;
@@ -139,7 +139,7 @@ package EOSAT1 {
         :>> dryMass = structure.mass + panels.mass + wings.mass + battery.mass
                     + pcdu.mass + obc.mass + ttc.mass + payload.mass + aocs.mass + prop.mass
                     + unallocated.mass;
-        :>> propellant = 0.400 [kg];
+        :>> propellant = 0.378 [kg];
         :>> wetMass = dryMass + propellant;
         :>> load = structure.power + panels.power + wings.power + battery.power
                  + pcdu.power + obc.power + ttc.power + payload.power + aocs.power + prop.power
@@ -154,9 +154,9 @@ package EOSAT1 {
 }
 ```
 
-*[Source: masses from subsystems/tcs.yaml network nodes (battery and propulsion dry mass from their capacitances, as NUMBERS.md 1.2); powers from sim/tools/power_budget.py, nominal_imaging profile at worst beta; generation 45.1 W and propellant 0.400 kg from O1 numbers.json and prop.yaml; allocation 12.00 kg from CDS Rev 14.1 Table 1]*
+*[Source: masses from subsystems/tcs.yaml network nodes (battery dry mass from its capacitance, as NUMBERS.md 1.2; propulsion unit dry mass as the brochure's 1.2 kg wet mass less the iodine, checked against the tcs.yaml capacitances); powers from sim/tools/power_budget.py, nominal_imaging profile at worst beta; generation 45.1 W and iodine 0.378 kg from O1 numbers.json and prop.yaml; allocation 12.00 kg from CDS Rev 14.1 Table 1]*
 
-Some choices in the listing need explaining. The `unallocated` part carries the 0.77 kg by which the thermal nodes fall short of the configured 12.0 kg dry mass (extension X-01); putting it in the model as a part with a name keeps the gap visible in every roll-up instead of hiding it in a fudge factor. The `pcdu` part, the power conditioning and distribution unit, carries zero mass and zero power: EOSAT-1's thermal model has no node for it, so its mass is somewhere inside the unallocated line, but the five-volt rail that supplies the imager has to start somewhere, and a part with a port is the only way to say where. The model thereby makes a second gap visible: a unit that exists electrically has no mass of its own in the budget. Finally, the roll-ups are written as explicit sums over named parts. The SysML v2 standard library offers aggregate functions, but an explicit sum lets a reader, and a script, check that no part has been left out.
+Some choices in the listing need explaining. The `unallocated` part carries the 1.10 kg by which the thermal nodes fall short of the configured 12.0 kg dry mass (extension X-01; 0.77 kg before the 0.82 kg iodine thruster replaced the 1.15 kg monopropellant module and `prop.yaml` kept the dry allocation); putting it in the model as a part with a name keeps the gap visible in every roll-up instead of hiding it in a fudge factor. The `pcdu` part, the power conditioning and distribution unit, carries zero mass and zero power: EOSAT-1's thermal model has no node for it, so its mass is somewhere inside the unallocated line, but the five-volt rail that supplies the imager has to start somewhere, and a part with a port is the only way to say where. The model thereby makes a second gap visible: a unit that exists electrically has no mass of its own in the budget. Finally, the roll-ups are written as explicit sums over named parts. The SysML v2 standard library offers aggregate functions, but an explicit sum lets a reader, and a script, check that no part has been left out.
 
 > **Worked example 4A. Checking the EOSAT-1 SysML v2 model**
 >
@@ -164,9 +164,9 @@ Some choices in the listing need explaining. The `unallocated` part carries the 
 >
 > *Method.* `analysis/ch04_sysml_rollup.py` extracts every `part ... : Unit` with its mass and power, checks that the `dryMass` and `load` expressions name every part exactly once, evaluates the roll-ups and the two requirement constraints, and compares each part mass with the configuration and each part power with the tool's output.
 >
-> *Result.* Eleven parts are parsed, and both roll-up expressions name all eleven. The dry mass is 12.00 kg, the wet mass 12.40 kg, the orbit-average load 26.49 W. SR-MASS-001 evaluates FALSE: 12.40 kg exceeds the 12.00 kg allocation by 0.40 kg. SR-PWR-001 evaluates TRUE: 45.1 W against 1.10 × 26.49 = 29.14 W, a ratio of 1.70.
+> *Result.* Eleven parts are parsed, and both roll-up expressions name all eleven. The dry mass is 12.00 kg, the wet mass 12.38 kg, the orbit-average load 26.49 W. SR-MASS-001 evaluates FALSE: 12.38 kg exceeds the 12.00 kg allocation by 0.38 kg. SR-PWR-001 evaluates TRUE: 45.1 W against 1.10 × 26.49 = 29.14 W, a ratio of 1.70.
 >
-> *Sanity checks.* Every part mass agrees with the configuration (largest difference 0.000 kg); the ten nodes sum to 11.23 kg and with the 0.77 kg unallocated line to the configured 12.0 kg. Every part power agrees with the tool's line to within 0.003 W, and the tool's load is 26.47 W. In the limiting case with the unallocated part removed, the dry mass would be the thermal node sum of 11.23 kg (NUMBERS.md 1.2). The ratio of 1.70 matches the tool's margin ratio.
+> *Sanity checks.* Every part mass agrees with the configuration to the 0.01 kg the listing prints (largest difference 0.002 kg, the propulsion unit's 0.822 kg); the ten nodes sum to 10.90 kg and with the 1.10 kg unallocated line to the configured 12.0 kg. Every part power agrees with the tool's line to within 0.003 W, and the tool's load is 26.47 W. In the limiting case with the unallocated part removed, the dry mass would be the thermal node sum of 10.90 kg (NUMBERS.md 1.2). The ratio of 1.70 matches the tool's margin ratio.
 >
 > *Reading.* The model reproduces, from its own listing, the two headline facts of EOSAT-1's budgets: the power budget closes with a large margin, and the launch mass does not fit the CubeSat Design Specification's 12.00 kg. The PDR reviewer's question has a one-line answer: change the imager's mass to 1.30 kg, and the wet mass becomes 12.60 kg, a 0.60 kg excess against the same allocation, while the power constraint is unaffected.
 
@@ -312,7 +312,7 @@ EOSAT-1's own numbers put that figure in context. Chapter 2 measured 12 requirem
 
 - A system model holds elements and relationships, each defined once; documents become derived views. EOSAT-1's configuration and requirement set are already models of the as-built spacecraft and the requirements; a system model adds the architecture and the expressions that compute budgets.
 - NASA-HDBK-1009A adds model planning (a modelling plan as a subset of the SEMP) and model set-up (conventions, standards, package structure, metamodel) to the NASA engine, and organises the model in four pillars: requirements, behaviour, structure, parametrics.
-- OMG adopted SysML v2.0, KerML 1.0 and the Systems Modeling API 1.0 in July 2025. EOSAT-1's textual model, with eleven parts, one interface, two roll-ups and two requirements, reproduces the configured dry mass of 12.00 kg and the nominal-imaging load of 26.49 W, evaluates SR-MASS-001 FALSE (12.40 kg against 12.00 kg) and SR-PWR-001 TRUE (ratio 1.70), and makes two gaps visible: the unallocated 0.77 kg and a power unit with no mass node.
+- OMG adopted SysML v2.0, KerML 1.0 and the Systems Modeling API 1.0 in July 2025. EOSAT-1's textual model, with eleven parts, one interface, two roll-ups and two requirements, reproduces the configured dry mass of 12.00 kg and the nominal-imaging load of 26.49 W, evaluates SR-MASS-001 FALSE (12.38 kg against 12.00 kg) and SR-PWR-001 TRUE (ratio 1.70), and makes two gaps visible: the unallocated 1.10 kg and a power unit with no mass node.
 - Arcadia works through operational analysis, system need analysis, logical and physical architecture and the EPBS; Capella implements it, and SpaceCDF exports to it. The functional chain "deliver a scene" closes in one pass only at the HIGH rate and exposes the image-size finding D2-DR-01.
 - Of the twelve fields of a requirement record, SpaceCDF's ReqIF export keeps all twelve (two as typed data), Capella five, SysML v2 two and ECSS-E-TM-10-25 three; string typing changes 127 field values in a plain round trip and none with JSON encoding.
 - MBSE pays for itself on change propagation when the number of changes exceeds set-up effort divided by the per-change saving; for EOSAT-1 that favours a model for a full baseline and a small textual model kept at review-level fidelity.
@@ -323,7 +323,7 @@ EOSAT-1's own numbers put that figure in context. Chapter 2 measured 12 requirem
 
 **4.1** Load the EOSAT-1 listing into the SysML v2 pilot implementation's Jupyter kernel and correct any parse errors your release reports. Then extend it with power modes: give `Unit` an attribute for power in each of three modes (quiescent, nominal, nominal imaging) and write the load roll-up for each. Using O1's number log, check that your nominal-imaging total is 26.5 W.
 
-**4.2** Write a SysML v2 requirement definition for SR-DV-001 (ΔV capability ≥ 64.1 m/s) whose subject is a propulsion part with attributes for dry mass, propellant mass and specific impulse, and whose constraint is the rocket equation. Which library function do you need for the logarithm?
+**4.2** Write a SysML v2 requirement definition for SR-DV-001 (ΔV capability ≥ 65.76 m/s) whose subject is a propulsion part with attributes for dry mass, propellant mass and specific impulse, and whose constraint is the rocket equation. Which library function do you need for the logarithm?
 
 **4.3** Model the EPS–payload interface with ports carrying voltage and maximum power. What current does the imager draw from the 5.0 V rail when imaging at 5.5 W, and in standby at 2.4 W? Write a constraint that the rail's maximum power is at least the imager's imaging power.
 
@@ -341,7 +341,7 @@ EOSAT-1's own numbers put that figure in context. Chapter 2 measured 12 requirem
 
 **4.1** Open answer; the nominal-imaging total of 26.5 W is the sum of the six power lines of Table 2.2 (9.38 + 6.00 + 3.60 + 3.41 + 2.60 + 1.50 = 26.49 W), with quiescent and nominal totals of 19.8 W and 22.9 W from O1's number log.
 
-**4.2** The constraint is `isp * g0 * ln((mDry + mProp) / mDry) >= 64.1 [m/s]`; the natural logarithm comes from the standard library's numerical functions (in the pilot implementation, the `RealFunctions` or `NumericalFunctions` packages; check your release).
+**4.2** The constraint is `isp * g0 * ln((mDry + mProp) / mDry) >= 65.76 [m/s]`; the natural logarithm comes from the standard library's numerical functions (in the pilot implementation, the `RealFunctions` or `NumericalFunctions` packages; check your release).
 
 **4.3** 1.10 A imaging, 0.48 A standby; constraint `rail5V.maxPower >= payload.imagingPower`.
 

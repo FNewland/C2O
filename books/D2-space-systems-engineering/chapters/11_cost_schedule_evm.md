@@ -103,7 +103,7 @@ The CPM solver used in this chapter (`analysis/ch11_cpm.py`) is checked against 
 
 **Figure 11.2** — The EOSAT-1 network as a Gantt chart: critical activities in orange, others in blue with their total float hatched, review milestones dotted, and the schedule margin between the acceptance review and the required delivery date shaded.
 
-Two critical paths run in parallel to CDR: the bus path (A, B, F) and the imager path (A, C, D, G). After CDR the imager path (J) is critical and the bus PFM (I) has 4 weeks of float. The propulsion module, the classic long-lead item, has 17 weeks of float in this plan only because it is ordered at PDR; ordered at CDR it would finish at week 114 and push PFM integration back by 18 weeks. The point of finding long-lead items in Phase B (ECSS-M-ST-10C §4.4.3.4.1 lists "initiate any long-lead item procurement" among the Phase B tasks) is visible directly in the float column.
+Two critical paths run in parallel to CDR: the bus path (A, B, F) and the imager path (A, C, D, G). After CDR the imager path (J) is critical and the bus PFM (I) has 4 weeks of float. The propulsion unit, the classic long-lead item, has 17 weeks of float in this plan only because it is ordered at PDR; ordered at CDR it would finish at week 114 and push PFM integration back by 18 weeks. The point of finding long-lead items in Phase B (ECSS-M-ST-10C §4.4.3.4.1 lists "initiate any long-lead item procurement" among the Phase B tasks) is visible directly in the float column.
 
 The network also shows what the imager's maturity costs. The imager EM test (D) finishes at week 44, 17 weeks after PDR. If the project had held PDR until the EM test was done, every later milestone would move by 17 weeks; Chapter 12 shows that this is the schedule price of meeting a TRL 6 threshold at PDR, and compares it with the alternative of a delta-PDR for the imager alone.
 
@@ -125,7 +125,7 @@ Is eight weeks enough? Two of the handbook's sizing methods can be applied with 
 
 D1 Chapter 16 introduced the three estimating methods: parametric (cost estimating relationships, CERs, fitted to historical data and driven by a parameter such as mass), analogy (scaling from a similar past project) and engineering build-up (summing the estimated cost of each work package). Their use changes through the lifecycle. Parametric methods dominate before the design exists, analogy fills in where a close precedent exists, and by PDR a project should be estimating bottom-up through its WBS, with parametric estimates kept as a cross-check.
 
-**Why mass-based CERs fail at CubeSat mass.** D1 §16.1.3 gave an illustrative set of mass-based CERs of the form $C = a\,M^b$ (kCAD, with $M$ in kg), stated not to be fitted to any database, and showed that at 3U masses they overestimate CubeSat costs by factors of 6 to 37. Applied to EOSAT-1's subsystem masses (Table 11.3), the same CERs give 6 672 kCAD for the seven hardware lines against 924 kCAD bottom-up, a ratio of 7.2.
+**Why mass-based CERs fail at CubeSat mass.** D1 §16.1.3 gave an illustrative set of mass-based CERs of the form $C = a\,M^b$ (kCAD, with $M$ in kg), stated not to be fitted to any database, and showed that at 3U masses they overestimate CubeSat costs by factors of 6 to 37. Applied to EOSAT-1's subsystem masses (Table 11.3), the same CERs give 6 573 kCAD for the seven hardware lines against 924 kCAD bottom-up, a ratio of 7.2.
 
 **Table 11.3** — D1's illustrative mass CERs at EOSAT-1 subsystem masses (tcs.yaml nodes) against the X-06 bottom-up lines.
 
@@ -136,13 +136,13 @@ D1 Chapter 16 introduced the three estimating methods: parametric (cost estimati
 | TT&C | 0.30 | 486 | 71 | 6.9 |
 | OBDH | 0.35 | 546 | 38 | 14.4 |
 | AOCS | 0.90 | 823 | 185 | 4.4 |
-| Propulsion (dry) | 1.15 | 444 | 200 | 2.2 |
+| Propulsion (dry) | 0.82 | 345 | 200 | 1.7 |
 | Payload | 1.10 | 2 672 | 300 | 8.9 |
-| **Total** | | **6 672** | **924** | **7.2** |
+| **Total** | | **6 573** | **924** | **7.1** |
 
-*[Source: analysis/ch11_cpm.py; D1 §16.1.3; d2_extensions.yaml d1_cer, bottom_up]*
+*[Source: analysis/ch11_cpm.py; D1 §16.1.3; d2_extensions.yaml d1_cer, bottom_up. The 200 kCAD propulsion line was estimated for the former monopropellant module and is carried unchanged for the iodine unit [ASSUMPTION]]*
 
-The ratios are not random, and their pattern explains the failure. They are largest for the lines where CubeSat hardware is bought as catalogue product at prices set by a market rather than by engineering hours (structure 25.4, OBDH 14.4, EPS 10.8), and smallest for the lines that are custom developments (propulsion 2.2, AOCS integration 4.4). A CER fitted to larger spacecraft encodes the cost of bespoke engineering per kilogram; at CubeSat mass most of the hardware is not bespoke, and a power law with exponent below one, extrapolated far below the data it came from, keeps a large fixed cost that the catalogue market has removed. Before a CER is used, the project must lie inside the range of the data the CER was fitted to, and its procurement model must match. Neither holds for a 6U CubeSat and a mass-based CER from larger missions, and the 7.2 ratio is the result.
+The ratios are not random, and their pattern explains the failure. They are largest for the lines where CubeSat hardware is bought as catalogue product at prices set by a market rather than by engineering hours (structure 25.4, OBDH 14.4, EPS 10.8), and smallest for the lines that are custom developments (propulsion 1.7, AOCS integration 4.4). A CER fitted to larger spacecraft encodes the cost of bespoke engineering per kilogram; at CubeSat mass most of the hardware is not bespoke, and a power law with exponent below one, extrapolated far below the data it came from, keeps a large fixed cost that the catalogue market has removed. Before a CER is used, the project must lie inside the range of the data the CER was fitted to, and its procurement model must match. Neither holds for a 6U CubeSat and a mass-based CER from larger missions, and the 7.2 ratio is the result.
 
 ### 11.3.2 Cost risk, S-curves and the joint confidence level
 
@@ -247,7 +247,7 @@ EOSAT-1 is far below NASA's EVM threshold, and a 2 MCAD project with a dozen peo
 
 ### 11.5.2 Worked example 11B: parametric against bottom-up
 
-**Inputs, method and result** are in Table 11.3: D1's illustrative CERs give 6 672 kCAD for the seven hardware lines, 7.2 times the bottom-up 924 kCAD.
+**Inputs, method and result** are in Table 11.3: D1's illustrative CERs give 6 573 kCAD for the seven hardware lines, 7.1 times the bottom-up 924 kCAD.
 
 **Sanity check.** D1 §16.1.5 found ratios of 6 to 37 at 3U masses with the same CERs; a 6U at roughly three times the mass and with two custom lines (propulsion, payload) sits, as expected, at the lower end of that range, and its line ratios fall as the share of custom work in the line rises.
 

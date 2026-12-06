@@ -388,8 +388,8 @@ PER_FIGURE = {
         "GO for arm": "GO pour armer",
         "arm → execute at the console": "armer → exécuter à la console",
         "PROP_ARM + arm code": "PROP_ARM + code d'armement",
-        "interlocks: catalyst bed ≥ 180 °C, tank pressure band, propellant,\nAOCS mode and attitude error, SoC, mission phase, eclipse, valves":
-            "verrouillages : lit catalytique ≥ 180 °C, plage de pression, ergol,\nmode SCAO et erreur d'attitude, SoC, phase de mission, éclipse, vannes",
+        "interlocks: reservoir 80–110 °C, iodine, neutraliser,\nAOCS mode and attitude error, SoC, mission phase, eclipse":
+            "verrouillages : réservoir 80–110 °C, iode, neutraliseur,\nmode SCAO et erreur d'attitude, SoC, phase de mission, éclipse",
         "accepted, or rejected with its own failure code": "accepté, ou rejeté avec son propre code d'échec",
         "4  Execute": "4  Exécution",
         "GO for execute": "GO pour exécuter",
@@ -665,9 +665,9 @@ PER_FIGURE = {
     },
     "fig_b2_19_2_disposal": {
         "apogee ≈ 513 km": "apogée ≈ 513 km",
-        "After burn": "Après la poussée",
+        "Day of the arc campaign": "Jour de la campagne d'arcs",
         "Perigee altitude (km)": "Altitude du périgée (km)",
-        "Perigee after each burn": "Périgée après chaque poussée",
+        "Perigee during the arcs": "Périgée pendant les arcs",
         "Natural decay\nfrom 513 km": "Décroissance\nnaturelle (513 km)",
         "Disposal orbit\n513 × 390 km": "Orbite de retrait\n513 × 390 km",
         "Residual lifetime (years)": "Durée de vie résiduelle (ans)",
@@ -678,7 +678,8 @@ PER_FIGURE = {
             "Moustache : F10.7 maintenu à 70 pendant toute la décroissance donne 7,2 ans (borne haute).",
     },
     "fig_b2_19_3_eol_chain": {
-        "Disposal burns:\nwatchdog, preheat,\nsix burns, orbit\nconfirmed,\ndepletion,\npropulsion safed": "Retrait : surveil-\nlance, préchauffage,\nsix poussées,\norbite confirmée,\nvidange, propulsion\nsécurisée",
+        "Disposal arcs:\nwatchdog, warm-up,\n~460 arcs, orbit\nconfirmed, iodine\nrecorded,\npropulsion safed": "Retrait : surveil-\nlance, chauffe,\n~460 arcs,\norbite confirmée,\niode consigné,\npropulsion sécurisée",
+        "about 30 days": "environ 30 jours",
         "lead PROP": "pilote PROP",
         "Passivation:\nautonomy off, loads\noff, wheels stopped,\ncharge path open": "Passivation :\nautonomie, charges\ncoupées ; roues\narrêtées ; chemin\nde charge ouvert",
         "lead SYS": "pilote SYS",

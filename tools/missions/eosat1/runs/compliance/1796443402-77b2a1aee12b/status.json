@@ -1,0 +1,1 @@
+{"state": "done", "tool": "compliance", "source": "case", "case": "eosat1_report.yaml", "lang": "en", "context": {"phase": "F"}, "exit_code": 1, "passed": false, "error": null, "denied": false}

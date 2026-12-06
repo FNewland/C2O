@@ -65,7 +65,7 @@ for i, (t, fc, ec) in enumerate(top):
         arrow(ax, x + 1.6, 2.85, x + 1.75, 2.85)
     x += 1.75
 ax.text(0.1, 4.25, "Energy stores (orange), autonomy (blue), emissions (purple): autonomy goes before the loads it could switch back on", fontsize=7.8)
-res = [(0.1, 1.85, "Residue: < 5 g propellant"), (1.85, 1.35, "Residue: 9.33 bar pressurant, no vent path"),
+res = [(0.1, 1.85, "Residue: >= 19 g solid iodine, heater off"), (1.85, 1.35, "No pressurant; reservoir cold, orifice closes"),
        (7.1, 1.85, "Residue: wheels coast ~42 min if unpowered"), (8.85, 1.35, "Residue: battery connected, discharges in eclipse")]
 for xx, yy, t in res:
     ax.text(xx, yy, t, fontsize=6.8, color=C["grey"], va="top")

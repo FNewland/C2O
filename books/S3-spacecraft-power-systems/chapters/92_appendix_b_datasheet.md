@@ -43,7 +43,7 @@ Values marked as assumptions in their source are engineering values awaiting a m
 | Bus | Type; window | battery-clamped, series buck MPPT (proposed); 24.0–33.6 V, capped at 33.4 V in the simulator | ch08 proposal; eps_basic `BUS_CAP_V` |
 | Protection | Voltage ladder | UV 28.4 V, EPS safe 27.7 V, AOCS safe 26.1 V, cascade 25.9 V, OV 34.0 V | simulation.yaml `eps.bus_protection` |
 | Protection | Load-shed order and levels | payload 28.4 V, fpa_cooler 27.8 V, ttc_tx 27.2 V, aocs_wheels 26.5 V, prop 26.1 V; restore +0.5 V | simulation.yaml `eps.load_shed` |
-| Protection | Over-current trips | obc 2.0 A, ttc_rx 0.3 A, ttc_tx 1.0 A, payload 2.5 A, fpa_cooler 1.0 A, htr_bat 0.5 A, htr_obc 0.3 A, aocs_wheels 0.8 A, prop 0.8 A; 50 ms | simulation.yaml `eps.overcurrent` (see finding S3-DR-12) |
+| Protection | Over-current trips | obc 2.0 A, ttc_rx 0.3 A, ttc_tx 1.0 A, payload 2.5 A, fpa_cooler 1.0 A, htr_bat 0.5 A, htr_obc 0.3 A, aocs_wheels 0.8 A, prop 4.0 A (82 W iodine line; former 0.8 A); 50 ms | simulation.yaml `eps.overcurrent` (see finding S3-DR-12) |
 | Distribution | Lines | obc, ttc_rx (unswitched); ttc_tx, payload, fpa_cooler, htr_bat, htr_obc, aocs_wheels, prop (switched, off at power-up) | eps.yaml `power_lines` |
 | Loads | Unit powers | OBC + PDU 6 W; receivers 1.5 W; TX 5 / 11 W; payload 2.4 / 5.5 W; FPA cooler 15 W | eps.yaml |
 | Loads | AOCS by mode | COARSE_SUN 4, NOMINAL 9, FINE_POINT 15 W | aocs.yaml `control.modes` |

@@ -35,6 +35,9 @@ from typing import Any
 
 import yaml
 
+from . import _core as _c2o_core_path  # noqa: F401,E402  (puts c2o_core on the path)
+from c2o_core.casefile import without_meta  # provenance keys context, seeded_from  # noqa: E402
+
 from . import _cfg
 from ._core import margins as cm
 from ._core import units
@@ -179,7 +182,7 @@ class Budget:
 
 def load_budget(path: str | Path, cfg=None) -> Budget:
     path = Path(path)
-    doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+    doc = without_meta(yaml.safe_load(path.read_text(encoding="utf-8")))
     if not isinstance(doc, dict) or doc.get("schema") != BUDGET_SCHEMA:
         raise BudgetError(f"{path}: schema must be {BUDGET_SCHEMA}")
     unknown = set(doc) - BUDGET_KEYS

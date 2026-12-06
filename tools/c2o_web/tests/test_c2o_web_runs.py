@@ -146,3 +146,44 @@ async def test_mission_context_hooks(cfg, make_client):
     for url in ("/", "/webfake", "/admin"):
         html = await (await c.get(url, headers=who(A))).text()
         assert html.count('data-slot="mission-context"') == 1, url
+
+
+async def test_tool_page_carries_the_form_metadata_the_tool_declares(cfg, make_client):
+    import json as _json
+    import re as _re
+    c = await make_client(cfg)
+    html = await (await c.get("/webfake", headers=who(A))).text()
+    m = _re.search(r'<script type="application/json" id="case-fields">(.*?)</script>', html, _re.S)
+    assert m, "no field metadata block"
+    meta = _json.loads(m.group(1))
+    assert meta["x"] == {"unit": "", "min": 0, "max": 10} and meta["limit"] == {"min": 0}
+
+
+def test_patch_runners_reaches_a_cli_dispatch_table():
+    """A CLI that calls its runner through a table (compliance's CASE_COMMANDS) is captured too,
+    and everything is restored afterwards."""
+    import types
+    from c2o_web.worker import patch_runners
+    cases = types.ModuleType("c2o_x.cases")
+
+    def run_case(path):
+        return ("result", path)
+    run_case.__module__ = "c2o_x.cases"
+    cases.run_case = run_case
+    cli = types.ModuleType("c2o_x.cli")
+    cli.run_case = run_case
+    cli.COMMANDS = {"run": run_case, "other": len}
+    got = []
+
+    def wrap(fn):
+        def inner(*a, **kw):
+            r = fn(*a, **kw)
+            got.append(r)
+            return r
+        return inner
+    patched = patch_runners(cli, cases, wrap)
+    assert cli.COMMANDS["run"]("c.yaml") == ("result", "c.yaml") and got == [("result", "c.yaml")]
+    assert cli.COMMANDS["other"] is len
+    for mod, name, fn in patched:
+        setattr(mod, name, fn)
+    assert cli.COMMANDS["run"] is run_case and cli.run_case is run_case and cases.run_case is run_case

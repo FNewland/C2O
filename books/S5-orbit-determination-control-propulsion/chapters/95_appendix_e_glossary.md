@@ -2,7 +2,7 @@
 
 English terms as used in this volume, with the chapter where each is defined or first used. The French glossary follows the author's review, as for the other volumes of the series.
 
-**Abort (burn abort).** On-board termination of a burn when a protection threshold is crossed (attitude error, low pressure, catalyst-bed over-temperature, burn time). Ch 13, 16.
+**Abort (burn or arc abort).** On-board termination of a burn or firing arc when a protection threshold is crossed (attitude error, reservoir temperature, beam fault or watchdog for EOSAT-1's iodine thruster; low pressure or catalyst-bed over-temperature for the former monopropellant). Ch 9, 13, 16.
 
 **Adiabatic blowdown.** Expansion of the pressurant with no heat exchange, so the gas cools and its pressure falls faster than in an isothermal blowdown; the lower bound on tank pressure. Ch 13.
 
@@ -10,7 +10,11 @@ English terms as used in this volume, with the chapter where each is defined or 
 
 **Apsidal drift.** Rotation of the line of apsides (argument of perigee) under J₂. Ch 3, 9.
 
-**Arming.** The two-step sequence that enables a burn: load the burn, then arm with a code within a time window, subject to interlocks. Ch 13.
+**Arc (firing arc).** A firing of a low-thrust thruster that spans a significant angle of orbit; EOSAT-1's arcs last 20 minutes and span 76°. Ch 9.
+
+**Arc efficiency.** The fraction of an impulse's effect on an orbital element that the same Δv achieves when spread over an arc: 1 for semi-major axis with velocity-tracking thrust, $\sin\phi/\phi$ for eccentricity, $(1 + \sin\phi/\phi)/2$ for an apsis. Ch 9, App. B.
+
+**Arming.** The two-step sequence that enables a burn or arc: load it, then arm with a code within a time window, subject to interlocks. Ch 9, 13.
 
 **Ballistic coefficient (B).** $m/(C_D A)$; a spacecraft's resistance to drag deceleration. Ch 3, 5.
 
@@ -18,7 +22,7 @@ English terms as used in this volume, with the chapter where each is defined or 
 
 **β angle.** Angle between the Sun direction and the orbit plane; sets eclipse duration. Ch 4.
 
-**Blowdown.** Feed system in which the pressurant shares the propellant tank and pressure falls as propellant is used. Ch 13.
+**Blowdown.** Feed system in which the pressurant shares the propellant tank and pressure falls as propellant is used; EOSAT-1's former module. Ch 13.
 
 **Blowdown ratio.** Ratio of tank volume to initial ullage, equal to the ratio of initial to final pressure in an isothermal blowdown. Ch 13.
 
@@ -27,6 +31,8 @@ English terms as used in this volume, with the chapter where each is defined or 
 **Burst factor, burst pressure.** Factor applied to MDP to obtain the design burst pressure (1.5 for a pressure vessel, unmanned). Ch 16.
 
 **Catalyst bed.** The heated bed in a monopropellant thruster on which the propellant decomposes. Ch 13.
+
+**Controlled goods.** In Canada, goods listed in the schedule to the *Defence Production Act*, whose examination, possession or transfer needs registration with the Controlled Goods Program; a liquid monopropellant module with propellant management, ADN and hydrazine are among them. Ch 13.
 
 **Characteristic velocity (c\*).** Chamber pressure times throat area divided by mass flow; a measure of combustion or decomposition performance. Ch 12.
 
@@ -80,13 +86,15 @@ English terms as used in this volume, with the chapter where each is defined or 
 
 **Hard-body radius (HBR).** Radius of the sphere enclosing both objects in a conjunction, used in the Pc integral. Ch 11.
 
-**Impulse bit.** The smallest impulse a thruster can deliver reliably. Ch 12.
+**Impulse bit.** The smallest impulse a pulsed thruster can deliver reliably. Ch 12.
+
+**Iodine reservoir.** The heated volume in which solid iodine sublimes to feed an iodine electric thruster; its temperature sets the vapour pressure and so the flow. Ch 14.
 
 **Inhibit.** An independent barrier to propulsion activation; inhibits are counted only when in series. Ch 13, 16.
 
-**Interlock.** A condition that must hold before arming is accepted. Ch 13.
+**Interlock.** A condition that must hold before arming is accepted. Ch 9, 13.
 
-**Isothermal blowdown.** Expansion of the pressurant at constant temperature ($PV$ constant); the configured model. Ch 13.
+**Isothermal blowdown.** Expansion of the pressurant at constant temperature ($PV$ constant); the model of EOSAT-1's former module. Ch 13.
 
 **Latch valve.** A valve that holds its last position without power, used for isolation. Ch 13.
 
@@ -102,7 +110,9 @@ English terms as used in this volume, with the chapter where each is defined or 
 
 **NEES, NIS.** Normalised estimation error squared and normalised innovation squared; filter consistency statistics. Ch 7.
 
-**Neutraliser.** Electron source that balances the ion beam of an electric thruster. Ch 14.
+**Mass utilisation.** The fraction of an electric thruster's propellant flow that leaves as accelerated ions. Ch 14.
+
+**Neutraliser.** Electron source that balances the ion beam of an electric thruster; EOSAT-1's has two filaments. Ch 14.
 
 **NRLMSIS 2.1.** Empirical model of thermospheric density and composition driven by F10.7 and Ap. Ch 5.
 
@@ -127,6 +137,8 @@ English terms as used in this volume, with the chapter where each is defined or 
 **Propellant management device (PMD).** Device that keeps gas-free liquid at the tank outlet. Ch 13.
 
 **Protoflight model (PFM).** A flight model tested at qualification levels for acceptance durations. Ch 16.
+
+**Start cycle (on–off cycle).** One warm-up, ignition, firing and shut-down of an electric thruster; the life measure that EOSAT-1's mission stresses most. Ch 10, 16.
 
 **Repeat ground track.** An orbit whose ground track repeats after a whole number of revolutions and days. Ch 4.
 

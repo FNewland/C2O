@@ -11,14 +11,23 @@ def rec(name,mine,book,tol):
 def dv_num(m0,mf,isp):
     # integrate dv = -isp*g0 dm/m with trapezoid on fine grid
     m=np.linspace(m0,mf,200001); return np.trapezoid(isp*g0/m, m[::-1]) if hasattr(np,'trapezoid') else np.trapz(isp*g0/m[::-1],m[::-1])
-rec("DV capability 208 s (m/s)", dv_num(12.40,12.00,208), 66.9, 0.05)
-rec("DV capability BOL 220 s", dv_num(12.40,12.00,220), 70.7, 0.05)
-rec("DV with 0.380 kg (2C)", dv_num(12.38,12.00,208), 63.6, 0.05)
-# 2 propellant for 64.1 m/s by bisection
+# iodine thruster (ECR-006, 2026-12-04 pass): 0.378 kg at 1165 s
+rec("DV capability iodine 1165 s (m/s)", dv_num(12.378,12.00,1165), 354.3, 0.05)
+rec("DV with 0.068 kg (2C)", dv_num(12.068,12.00,1165), 64.6, 0.05)
+# former module, kept where the book shows it (Chapters 1, 3, 6)
+rec("DV capability former 208 s (m/s)", dv_num(12.40,12.00,208), 66.9, 0.05)
+rec("DV capability former BOL 220 s", dv_num(12.40,12.00,220), 70.7, 0.05)
+# 2 propellant for 65.76 m/s by bisection (iodine)
 lo,hi=0.,1.
 for _ in range(60):
-    mp=(lo+hi)/2; (lo,hi)=(mp,hi) if dv_num(12+mp,12,208)<64.1 else (lo,mp)
-rec("propellant for 64.1 m/s (kg)", mp, 0.383, 0.0006)
+    mp=(lo+hi)/2; (lo,hi)=(mp,hi) if dv_num(12+mp,12,1165)<65.76 else (lo,mp)
+rec("iodine for 65.76 m/s (kg)", mp, 0.0693, 0.0001)
+# 2b starts and firing time by simulation of the arcs (one 1200 s arc at 0.8 mN per start)
+m=12.378; dv=0.0; n=0
+while dv < 65.75:
+    a=0.8e-3/m; dv+=a*1200; m-=0.8e-3*1200/(1165*g0); n+=1
+rec("starts for 65.75 m/s (variable mass)", n, 848, 3)
+rec("firing hours (constant mass)", 12.378*65.75/0.8e-3/3600, 283, 0.5)
 # 3 disposal dv by energy route: dv = v_circ - v_apo of ellipse from specific energy
 r1=Re+513; rp=Re+390; a=(r1+rp)/2
 eps=-mu/(2*a); va=math.sqrt(2*(eps+mu/r1))
@@ -31,8 +40,13 @@ for i in range(6):
     rpp=h2**2*ra/(2*mu*ra-h2**2); seq.append(rpp-Re)
 for b,v in zip([492.3,471.7,451.2,430.7,410.3,390.0],seq): rec("perigee after burn (km)",v,b,0.15)
 # 5 ESA-rule DV and EOSAT rule
-rec("ESA rule required (m/s)", 38.9*1.05+16.6*2.0, 74.0, 0.05)
-rec("EOSAT rule required (m/s)", (38.9+16.6)*1.05*1.10, 64.1, 0.05)
+rec("ESA rule required (m/s)", 40.20*1.05+16.73*2.0, 75.67, 0.005)
+rec("EOSAT rule required (m/s)", (40.20+16.73)*1.05*1.10, 65.75, 0.005)
+rec("former ESA rule (m/s)", 38.9*1.05+16.6*2.0, 74.0, 0.05)
+rec("former EOSAT rule (m/s)", (38.9+16.6)*1.05*1.10, 64.1, 0.05)
+# 5b start reserve break point at the ELR (Chapter 14): (848 - 500 - other) / drag starts
+dva=0.8e-3*1200/12.378
+rec("start-reserve drag factor", (65.75/dva-500-(1.62+3.00+1.00)/dva-6)/(15.11/dva), 1.38, 0.005)
 # 6 ballistic coefficient and drag dv over 2 years
 B=12.0/(2.2*0.07); rec("ballistic coeff (kg/m2)",B,77.9,0.05)
 v=math.sqrt(mu/r1)*1000; aD=6.45e-13*v**2/(2*B)
@@ -57,12 +71,12 @@ rec("EAC composite",AC+(BAC-EV)/(cpi*spi),1576,1); rec("TCPI",(BAC-EV)/(BAC-AC),
 rec("RSS remainder (deg)",math.sqrt(0.10**2-0.06**2),0.080,0.0005); rec("two-way split",math.sqrt(0.08**2/2),0.0566,0.0001)
 # 12 dates
 d=dt.date
-rec("ELR-notice gap (d)",(d(2028,8,21)-d(2028,3,18)).days,156,0); rec("CRR->ELR (d)",(d(2028,8,21)-d(2026,9,17)).days,704,0)
+rec("ELR-notice gap (d)",(d(2028,8,21)-d(2028,3,25)).days,149,0); rec("CRR->ELR (d)",(d(2028,8,21)-d(2026,9,17)).days,704,0)
 rec("KO->T0 (d)",(d(2026,8,20)-d(2024,1,8)).days,955,0)
 # 13 sustainable duty
 rec("design duty (%)",100*(45.07/1.10-22.86)/(46.10-22.86),77.9,0.1)
 # 14 mass Phase D
-rec("Phase D wet (kg)",12.00+0.40*1.02,12.41,0.005); rec("margin vs 12.00 at AR (%)",(12-12.408)/12*100,-3.4,0.05)
+rec("Phase D wet (kg)",12.00+0.378*1.02,12.39,0.005); rec("margin vs 12.00 at AR (%)",(12-12.386)/12*100,-3.2,0.05)
 # 15 Natural lifetime numerical decay check against exponential atmosphere scale: lifetime ∝ B (limiting case)
 rec("B with sail ratio 14.2->4.2",77.9*4.2/14.2,23.04,0.02)
 A=12.30/(2.2*23.04); rec("required total area (m2)",A,0.243,0.001)

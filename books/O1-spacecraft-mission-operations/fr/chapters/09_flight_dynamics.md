@@ -141,36 +141,36 @@ La norme CCSDS 504.0-B-2, *Attitude Data Messages* (Issue 2, janvier 2024), déf
 
 ### 9.5.1 La propulsion d'EOSAT-1
 
-EOSAT-1 porte un petit module à monergol vert : 0,4 kg d'un ergol à base d'ADN, un propulseur unique de 0,33 N en début de vie, et une impulsion spécifique qui passe de 220 s à 196 s à mesure que la pression du réservoir baisse de 22 bar à environ 9 bar. Pour un satellite de 12,0 kg à sec, l'équation de Tsiolkovski donne
+EOSAT-1 porte un propulseur ionique à grilles à iode de la classe NPT30-I2 : 0,378 kg d'iode stocké à l'état solide, une poussée de 0,80 mN à 60 W et une impulsion spécifique de conception de 1165 s. Pour un satellite de 12,0 kg à sec, l'équation de Tsiolkovski donne
 
 $$\Delta v = I_{\text{sp}}\, g_0 \ln\frac{m_\text{dry} + m_\text{prop}}{m_\text{dry}}$$
 
-soit 70,7 m/s avec l'impulsion spécifique de début de vie, 63,0 m/s avec la valeur de fin de vie et environ 67 m/s avec leur moyenne. Le chapitre 2 décrit le module du point de vue de l'opérateur.
+soit environ 354 m/s sur la pleine charge, contre les 65,8 m/s dont la mission a besoin. Les limites sont ailleurs : la durée de poussée (environ 283 h sur 1500 h nominales), le nombre d'allumages (environ 848) et la puissance de jour, car chaque arc tire 60 W. Le chapitre 2 décrit le propulseur du point de vue de l'opérateur.
 
 L'ergol est consommé par trois types de manœuvres :
 
 - **Le maintien de l'orbite** : de petites poussées progrades pour compenser l'altitude perdue par traînée ;
 - **L'évitement de collision** : de petites poussées pour modifier l'heure d'arrivée à un rapprochement prédit (§9.6) ;
-- **Le retrait de service** : la poussée de fin de vie qui abaisse l'orbite pour qu'elle décroisse dans les délais (chapitre 19).
+- **Le retrait de service** : les arcs de fin de vie qui abaissent l'orbite pour qu'elle décroisse dans les délais (chapitre 19).
 
-La poussée de retrait de service est obligatoire, et son ergol est réservé dès le premier jour. La fiche de préparation des manœuvres d'EOSAT-1 (NOM-004) traite l'incrément de vitesse restant comme un bilan de sécurité plutôt que comme une jauge de carburant : chaque poussée de routine consomme une marge dont l'évitement de collision et le retrait de service pourraient avoir besoin plus tard, et la fiche fixe un plancher en dessous duquel les poussées de routine sont refusées. Seule une menace de conjonction crédible peut être autorisée à entamer la réserve, et seulement sur décision du directeur de vol.
+Le retrait de service est obligatoire, et son incrément de vitesse, ses heures de poussée et ses allumages sont réservés dès le premier jour. La fiche de préparation des manœuvres d'EOSAT-1 (NOM-004) traite l'incrément de vitesse restant comme un bilan de sécurité plutôt que comme une jauge de carburant : chaque poussée de routine consomme une marge dont l'évitement de collision et le retrait de service pourraient avoir besoin plus tard, et la fiche fixe un plancher en dessous duquel les poussées de routine sont refusées. Seule une menace de conjonction crédible peut être autorisée à entamer la réserve, et seulement sur décision du directeur de vol.
 
 ### 9.5.2 Du besoin à la poussée
 
 Une manœuvre est une chaîne de fiches dont chaque maillon a un responsable clairement désigné.
 
-1. **Conception (Dynamique du vol).** Calculer l'incrément de vitesse, la direction et la date de la poussée, la durée de poussée prédite, ainsi que l'orbite et les heures de passage prédites après la poussée. Pour compenser la traînée, le demi-grand axe perdu depuis la dernière poussée est rétabli à raison d'environ 1,8 km par m/s. À 0,33 N, 1 m/s demande environ 38 s de poussée sur EOSAT-1. Une poussée opposée au sens du déplacement exige un lacet de 180°, car le propulseur pointe selon un seul axe du satellite.
-2. **Bilan de santé (Propulsion).** Pression du réservoir, masse d'ergol, vannes à verrouillage, état des inhibitions et incrément de vitesse restant. Tout défaut arrête la chaîne et appelle la fiche d'anomalie de propulsion (CTG-028).
+1. **Conception (Dynamique du vol).** Calculer l'incrément de vitesse, la direction et la date de la poussée, la durée de poussée prédite, ainsi que l'orbite et les heures de passage prédites après la poussée. Pour compenser la traînée, le demi-grand axe perdu depuis la dernière poussée est rétabli à raison d'environ 1,8 km par m/s. À 0,80 mN, 1 m/s demande environ 4,3 h de poussée sur EOSAT-1 ; une manœuvre est donc une suite d'arcs de 20 minutes de 0,078 m/s, un par orbite. Une poussée opposée au sens du déplacement exige un lacet de 180°, car le propulseur pointe selon un seul axe du satellite.
+2. **Bilan de santé (Propulsion).** Température du réservoir, masse d'iode, états des neutraliseurs, état des inhibitions et incrément de vitesse restant. Tout défaut arrête la chaîne et appelle la fiche d'anomalie de propulsion (CTG-028).
 3. **Autorisation (directeur de vol).** Le vecteur de manœuvre et le passage d'exécution sont approuvés ; les activités incompatibles sont retirées du plan ; la puissance est vérifiée.
 4. **Envoi.** Les paramètres de la poussée et les commandes d'armement et d'exécution sont chargés sous forme de télécommandes datées, ou exécutés en direct pendant un passage. La séquence d'armement d'EOSAT-1 a une fenêtre de 300 s : la commande d'armement doit suivre la préparation de la poussée dans ce délai.
-5. **Exécution (NOM-013).** Le lit catalytique est préchauffé pendant environ 20 minutes jusqu'à au moins 180 °C ; le contrôle d'attitude est placé dans un mode compatible avec la poussée ; la poussée s'exécute ; le satellite se désarme et ferme ses vannes.
+5. **Exécution (NOM-013).** Le réservoir d'iode est chauffé pendant environ 12 minutes jusqu'à au moins 80 °C, puis confié à son thermostat ; le contrôle d'attitude est placé dans un mode compatible avec la poussée ; l'arc s'allume (60 s) et pousse ; le satellite se désarme et le réchauffeur du réservoir est coupé, car un réservoir chaud perd de la vapeur d'iode.
 6. **Détermination d'orbite après la poussée.** Nouvelles données de poursuite ou GPS, nouvelle solution d'orbite, nouvelles prédictions de passages et d'éclipses, et comparaison de l'incrément de vitesse obtenu avec le plan. Cette étape est obligatoire même si la poussée a été abandonnée, car une poussée partielle a tout de même modifié l'orbite.
 
 ### 9.5.3 Verrouillages et abandons
 
-Un satellite capable de modifier sa propre orbite se protège contre une modification erronée. La propulsion d'EOSAT-1 ne s'arme que si toutes les conditions suivantes sont réunies : lit catalytique à 180 °C ou plus ; pression du réservoir entre 6 et 24 bar ; au moins 5 g d'ergol ; contrôle d'attitude en mode nominal, pointage fin ou inertiel avec une erreur d'attitude d'au plus 2° ; état de charge de la batterie d'au moins 45 % ; phase de mission nominale ou ultérieure ; et satellite au soleil. Pendant la poussée, elle est abandonnée si l'erreur d'attitude dépasse 2°, si la pression du réservoir tombe sous 4 bar, si le lit catalytique dépasse 350 °C ou si la poussée dépasse 300 s.
+Un satellite capable de modifier sa propre orbite se protège contre une modification erronée. La propulsion d'EOSAT-1 ne s'arme que si toutes les conditions suivantes sont réunies : réservoir d'iode entre 80 et 110 °C ; au moins 19 g d'iode ; un neutraliseur sain sélectionné ; contrôle d'attitude en mode nominal, pointage fin ou inertiel avec une erreur d'attitude d'au plus 2° ; état de charge de la batterie d'au moins 45 % ; phase de mission nominale ou ultérieure ; et satellite au soleil. Pendant l'arc, elle est abandonnée si l'erreur d'attitude dépasse 2°, si le réservoir tombe sous 75 °C ou dépasse 110 °C, si le satellite entre en éclipse, si le neutraliseur sélectionné tombe en panne ou si l'arc dépasse 1800 s.
 
-Pour le planificateur, ces verrouillages deviennent des contraintes : la poussée elle-même doit avoir lieu de jour, tout comme le début de l'activité, car 20 minutes de préchauffage peuvent faire passer le satellite du soleil à l'éclipse. La configuration de planification d'EOSAT-1 consigne précisément cette défaillance : une manœuvre dont l'activité commençait de jour mais dont la poussée tombait en éclipse a été refusée à l'armement.
+Pour le planificateur, ces verrouillages deviennent des contraintes : l'arc entier doit avoir lieu de jour, tout comme le début de l'activité, car environ 12 minutes de chauffe, une minute d'allumage et un arc de 20 minutes occupent 33 minutes d'une période éclairée d'environ 61 minutes. La configuration de planification d'EOSAT-1 consigne précisément cette défaillance : une manœuvre dont l'activité commençait de jour mais dont la poussée tombait en éclipse a été refusée à l'armement.
 
 ---
 
@@ -250,9 +250,9 @@ Le seuil lui-même est une décision de niveau mission, fixée avant le lancemen
 Pour un petit satellite doté d'un propulseur faible, l'évitement le plus efficace est en général une petite modification le long de la trace effectuée plusieurs orbites à l'avance. Un petit incrément de vitesse prograde ou rétrograde modifie la période orbitale, et le déplacement le long de la trace qu'il produit croît à peu près linéairement avec le temps, à environ trois fois l'incrément de vitesse multiplié par le temps écoulé. Pour EOSAT-1 :
 
 - une séparation de 500 m le long de la trace au TCA exige environ 29 mm/s une orbite à l'avance, 15 mm/s deux orbites à l'avance et 10 mm/s trois orbites à l'avance ;
-- une poussée de 0,05 m/s, soit environ 1,9 s de poussée, donne environ 0,85 km une orbite à l'avance et 2,5 km trois orbites à l'avance.
+- un arc de 0,05 m/s, soit environ 13 minutes de poussée, donne environ 0,85 km une orbite à l'avance et 2,5 km trois orbites à l'avance.
 
-Ces incréments de vitesse sont infimes au regard du bilan d'ergol. La contrainte déterminante est le temps. Avant la poussée, EOSAT-1 a besoin d'un préchauffage du lit catalytique d'environ 20 minutes, d'une poussée au soleil, d'une attitude compatible avec la poussée et, en pratique, d'un passage pour envoyer et vérifier ; la fiche de préparation des manœuvres indique donc qu'un préavis de moins d'une orbite rend une manœuvre d'évitement inefficace, et que l'équipe doit alors chercher une meilleure solution avec le service de criblage plutôt que tenter une poussée tardive. La décision doit être prise assez tôt pour être utile, ce qui signifie que les alertes de conjonction sont lues tous les jours, week-ends compris.
+Ces incréments de vitesse sont infimes au regard du bilan d'iode. La contrainte déterminante est le temps. Avant l'arc, EOSAT-1 a besoin d'environ 12 minutes de chauffe du réservoir, puis d'environ 26 minutes de poussée pour 0,1 m/s, le tout au soleil, d'une attitude compatible avec la poussée et, en pratique, d'un passage pour envoyer et vérifier ; la fiche de préparation des manœuvres indique donc qu'un préavis de moins d'une orbite rend une manœuvre d'évitement inefficace, et que l'équipe doit alors chercher une meilleure solution avec le service de criblage plutôt que tenter un arc tardif. La décision doit être prise assez tôt pour être utile, ce qui signifie que les alertes de conjonction sont lues tous les jours, week-ends compris.
 
 ### 9.6.6 Satellites non manœuvrants
 
@@ -270,9 +270,9 @@ Beaucoup de CubeSats ne peuvent pas manœuvrer. Leurs opérateurs ont tout de m�
 | Péremption | Les erreurs croissent le long de la trace ; les procédures fixent l'âge maximal des prédictions (4 h pour le début de passage, 6 h dans CTG-019) ; +1 m/s décale les passages de 34 s au bout de 24 h |
 | Éclipses | Un seul modèle d'ombre partout ; 15 éclipses par jour d'environ 34 min ; fraction de 0,351 à 0,372 sur l'année |
 | Attitude | Plan, fenêtres d'aveuglement des senseurs, prédictions de moment cinétique, restitution ; ADM 504.0-B-2 |
-| Manœuvres | Environ 67 m/s au total ; réserve de retrait de service protégée ; conception → santé → autorisation → envoi → exécution → OD après la poussée ; les verrouillages deviennent des contraintes de planification |
+| Manœuvres | Environ 354 m/s sur la pleine charge d'iode contre 65,8 m/s nécessaires ; heures de poussée, allumages et puissance de jour sont limitants ; réserve de retrait de service protégée ; conception → santé → autorisation → envoi → exécution → OD après la poussée ; les verrouillages deviennent des contraintes de planification |
 | Conjonctions | Le service de criblage notifie ; l'opérateur évalue et décide ; la NASA et l'ESA utilisent 1 × 10⁻⁴ comme seuil d'atténuation ; décider au point d'engagement ; faire cribler la manœuvre ; se coordonner |
-| CAM d'EOSAT-1 | 10 à 30 mm/s suffisent pour 500 m d'une à trois orbites à l'avance ; le temps limite davantage que l'ergol ; moins d'une orbite, c'est trop tard |
+| CAM d'EOSAT-1 | 10 à 30 mm/s suffisent pour 500 m d'une à trois orbites à l'avance ; le temps limite davantage que l'iode, et 0,05 m/s représente un arc de 13 minutes ; moins d'une orbite, c'est trop tard |
 
 ---
 
@@ -286,7 +286,7 @@ Beaucoup de CubeSats ne peuvent pas manœuvrer. Leurs opérateurs ont tout de m�
 
 4. **Produit d'éclipses.** La console Puissance et thermique demande « les éclipses de demain ». Énumérez les champs que vous livreriez, indiquez le modèle d'ombre et ses hypothèses, et expliquez pourquoi ne livrer que les heures d'ombre pourrait induire en erreur la planification des réchauffeurs de la batterie.
 
-5. **Bilan de vitesse.** À l'aide de l'équation de Tsiolkovski et des valeurs du §9.5.1, calculez l'incrément de vitesse d'EOSAT-1 pour une charge d'ergol de 0,35 kg au lieu de 0,4 kg. Si le retrait de service exige un incrément de vitesse fixe, quel autre usage de l'ergol est comprimé, et comment le plan d'exploitation doit-il réagir ?
+5. **Bilan de vitesse.** À l'aide de l'équation de Tsiolkovski et des valeurs du §9.5.1, calculez l'incrément de vitesse d'EOSAT-1 pour une charge d'iode de 0,30 kg au lieu de 0,378 kg. L'incrément de vitesse limite-t-il encore la mission ? Quelles ressources la limitent, et comment le plan d'exploitation doit-il les suivre ?
 
 6. **Chaîne de manœuvre.** Écrivez la suite des fiches, des responsables et des points d'attente pour une poussée de compensation de traînée de 0,5 m/s sur EOSAT-1, en partant de la tendance de dynamique du vol qui montre que le demi-grand axe a diminué de 0,9 km. Incluez les étapes postérieures à la poussée et les produits qui doivent être réémis.
 

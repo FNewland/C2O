@@ -18,7 +18,7 @@ from pathlib import Path
 from scipy.optimize import brentq
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ch09_common import G0, prop_cfg, dump
+from ch09_common import G0, former_prop, dump
 
 RU = 8.314462618   # J/(mol K)
 
@@ -70,8 +70,8 @@ for g in (1.20, 1.25):
         case[f"Tc_over_M_isp{int(isp)}"] = TcM
         case[f"Tc_if_M21p5_isp{int(isp)}_K"] = TcM * 0.0215
     out["cases"][str(g)] = case
-# throat sizing for EOSAT-1 at BOL, assumed chamber pressure
-prop = prop_cfg()
+# throat sizing for the former EOSAT-1 monopropellant thruster at BOL, assumed chamber pressure
+prop = former_prop()
 F = prop["thrust_bol_n"]
 pc = 15e5      # Pa [ASSUMPTION: chamber pressure about 70 % of the 22 bar inlet]
 g = 1.22

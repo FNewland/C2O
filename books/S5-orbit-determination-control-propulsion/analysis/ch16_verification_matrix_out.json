@@ -2,63 +2,63 @@
  "rows": [
   [
    "PR-01",
-   "Deliver at least 64.1 m/s with 0.4 kg of propellant",
-   "capability",
+   "Deliver 65.76 m/s as 20-min arcs with 0.378 kg of iodine, above the 19 g residual",
+   "propellant_mass_kg/residual_propellant_kg",
    "A, T",
    "M",
-   "rocket equation through the blowdown (Ch 12-13); Isp(P) from hot-fire at 3+ inlet pressures"
+   "rocket equation with start-up and cool-down losses (Ch 10); Isp and loss per firing from vacuum firing tests"
   ],
   [
    "PR-02",
-   "Thrust 0.33 N at 22.0 bar, F proportional to P",
-   "thrust_bol_n",
+   "Thrust 0.80 mN at <= 60 W (N1); 0.35 mN at <= 50 W (LOW)",
+   "thrust_n/firing_power_w",
    "T",
    "C",
-   "hot-fire thrust-stand test at 22, 15 and 9.3 bar"
+   "thrust balance in a high-vacuum facility, both modes, start and end of life test"
   ],
   [
    "PR-03",
-   "Isp 220.0 s BOL, 196.0 s EOL",
-   "isp_bol_s/isp_eol_s",
+   "Specific impulse >= 1165 s at N1",
+   "isp_s",
    "T",
    "C",
-   "hot-fire, propellant flow measured"
+   "iodine mass loss over a long firing (weighing) against the integrated thrust"
   ],
   [
    "PR-04",
-   "Tank 560.0 cm3 holds the load with ullage at 22.0 bar",
-   "tank_volume_cm3",
-   "I, A",
-   "C",
-   "volume by weighing water fill; ullage by analysis"
+   "Reservoir reaches 80 C with 20 W in <= 15 min from the cold case",
+   "reservoir_min_c/reservoir_heater_w",
+   "T, A",
+   "M",
+   "thermal-vacuum warm-up test; lumped-node and network correlation (Ch 14)"
   ],
   [
    "PR-05",
-   "Tank proof and burst per ECSS-E-ST-32-02C Table 4-1 (PV 1.25/1.5 x MDP)",
-   "X6",
-   "T, A",
-   "C",
-   "proof test on every flight tank; burst on a qualification tank or by analysis with LBB"
+   "Not a pressure vessel: iodine vapour <= 12.1 kPa up to the 110 C limit (0.69 MPa threshold)",
+   "vapour_a/vapour_b_k/reservoir_max_c",
+   "A, R",
+   "M",
+   "vapour-pressure analysis (Ch 14); design review of the reservoir and the 113.7 C melting margin"
   ],
   [
    "PR-06",
-   "External leak below the allowable rate over the design life",
-   "X6/ch16",
-   "T",
+   "Iodine lost outside firing within the propellant budget; heater-off cool-down closes the flow path",
+   "vapour_nominal_kpa",
+   "T, A",
    "M",
-   "helium leak test at MEOP, module level, before and after environmental tests"
+   "mass loss over repeated warm-up and cool-down cycles in vacuum (Ch 10 uses 213 mg per arc as the bound)"
   ],
   [
    "PR-07",
-   "Catalyst bed reaches 180.0 C with 12.0 W in <= 20 min",
-   "catbed_min_c",
-   "T, A",
-   "M",
-   "thermal-vacuum preheat test, RC model correlation (Ch 13)"
+   "Cycle life: 1270 on-off cycles (1.5 x 848, rounded) and 424 h of firing",
+   "derived (Ch 10)",
+   "T",
+   "C",
+   "life test on a qualification unit, or supplier life-test data covering both (S5-DR-16)"
   ],
   [
    "PR-08",
-   "Arm refused unless all interlocks hold (9 interlocks)",
+   "Arm refused unless all interlocks hold (8 configured interlocks and the neutraliser check)",
    "interlocks",
    "T",
    "S",
@@ -66,15 +66,15 @@
   ],
   [
    "PR-09",
-   "Burn aborts at attitude error > 2.0 deg, P < 4.0 bar, catbed > 350.0 C, t > 300.0 s",
+   "Arc aborts at attitude error > 2.0 deg, reservoir < 75 C or > 110 C, t > 1800 s; beam faults",
    "abort",
    "T",
    "S",
-   "fault-injection tests in the software validation facility and on the EM"
+   "fault-injection tests in the software validation facility and on the EM (grid short, neutraliser, ignition)"
   ],
   [
    "PR-10",
-   "Two-step arming: PROP_SET_BURN within 300.0 s of PROP_ARM with code",
+   "Two-step arming: PROP_SET_BURN within 300 s of PROP_ARM with code",
    "arm_code/arm_window_s",
    "T",
    "S",
@@ -90,50 +90,74 @@
   ],
   [
    "PR-12",
-   "Thrust-vector offset <= 5.0 mm from the centre of mass",
-   "thrust_offset_mm",
+   "Thrust-vector offset <= 5 mm from the centre of mass; thrust-vector misalignment <= 1 deg (3 sigma, X4)",
+   "thrust_offset_mm/thrust_axis",
    "I, A",
    "S",
-   "mass-properties measurement and alignment inspection; momentum analysis (Ch 13)"
+   "mass-properties measurement and alignment inspection; beam-axis data from the supplier"
   ],
   [
    "PR-13",
-   "Valve power <= 2.0 W while armed or firing",
-   "valve_power_w",
+   "prop line <= 82 W with heater and firing together; trip at 4.0 A; ignition 35 W",
+   "firing_power_w/reservoir_heater_w",
    "T",
    "M",
-   "electrical functional test"
+   "electrical functional test with the flight harness (three paralleled 24 AWG pairs)"
   ],
   [
    "PR-14",
-   "Propellant compatible with wetted materials for the storage life",
+   "Iodine compatible with wetted and exposed materials; no cold optical surface in view of the exit plane",
    "propellant",
    "R, A, T",
-   "C",
-   "material list review; supplier compatibility data; storage test on samples"
+   "S",
+   "material list review; supplier compatibility data; plume view-factor analysis (Ch 14)"
   ],
   [
    "PR-15",
-   "Module survives qualification vibration and shock with propellant or simulant",
+   "Unit survives qualification vibration and shock with iodine loaded",
    "-",
    "T",
    "M",
-   "random vibration and shock on the module loaded with simulant (V1)"
+   "random vibration and shock on the loaded unit (V1)"
   ],
   [
    "PR-16",
-   "Passivation possible at end of life [IADC-2025 5.2.1]",
+   "Passivation at end of life: reservoir heater off, power unit off, inhibit latched [IADC-2025 5.2.1]",
    "-",
    "R, A",
    "S",
-   "design review of venting path; depletion analysis (Ch 15)"
+   "design review; end-of-life telemetry of reservoir temperature and line state (Ch 15)"
+  ],
+  [
+   "PR-17",
+   "Two neutraliser filaments, each able to neutralise the beam; switchover by command",
+   "neut_select",
+   "T",
+   "C",
+   "emission current test of each filament; switchover test"
+  ],
+  [
+   "PR-18",
+   "Module temperature <= +50 C through a 20-min arc in the hot case",
+   "tcs.yaml network",
+   "A, T",
+   "S",
+   "thermal analysis and thermal-balance test with the thruster firing or simulated (S5-DR-18)"
+  ],
+  [
+   "PR-19",
+   "RF discharge and grid high voltage compatible with the S-band and UHF receivers",
+   "-",
+   "T",
+   "S",
+   "conducted and radiated emission test with the unit firing (S8)"
   ]
  ],
  "method_count": {
-  "A": 7,
-  "T": 13,
-  "I": 3,
-  "R": 3
+  "A": 8,
+  "T": 16,
+  "R": 4,
+  "I": 2
  },
- "n": 16
+ "n": 19
 }

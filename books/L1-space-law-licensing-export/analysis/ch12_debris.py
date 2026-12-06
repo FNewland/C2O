@@ -191,12 +191,32 @@ def perigee_for(years, scale, lo=200.0, hi=H_KM - 1.0):
     return 0.5 * (lo + hi)
 
 
+# Iodine baseline (prop.yaml since 2026-12-04; S5 Ch 9-10): 20-min arcs of 0.0776 m/s,
+# apsis efficiency 0.964 for the disposal, Isp 1165 s, 213 mg of iodine per arc from all causes
+# in the simulator (design note 11.1). Former module (LMP-103S, 0.400 kg, 0.145 kg used in the
+# active phase, Isp 205/196 s at the disposal) kept for the former-baseline comparison.
 m_wet = float(prop["sc_dry_mass_kg"]) + float(prop["propellant_mass_kg"])
-m_before_disposal = m_wet - 0.145            # prop.yaml: active phase uses 0.145 kg
+ISP_IO, F_IO = float(prop["isp_s"]), float(prop["thrust_n"])
+DV_ARC = F_IO / m_wet * 1200.0
+PHI = math.pi * 1200.0 / (86400.0 / 15.24)
+ETA_APSIS = (1 + math.sin(PHI) / PHI) / 2
+MG_PER_ARC = 213.0
+m_before_disposal_io = m_wet - m_wet * (1 - math.exp(-24.64 / (ISP_IO * G0)))   # S5 Ch 10 active phase 24.64 m/s
+M_WET_FORMER = 12.40
+m_before_disposal = M_WET_FORMER - 0.145     # former prop.yaml: active phase used 0.145 kg
 
 
 def prop_mass(dv, isp, m0=m_before_disposal):
     return m0 * (1 - math.exp(-dv / (isp * G0)))
+
+
+def iodine_for(dv_imp):
+    dv_arcs = dv_imp / ETA_APSIS
+    arcs = dv_arcs / DV_ARC
+    return {"dv_arcs_mps": round(dv_arcs, 2), "arcs": round(arcs, 1),
+            "iodine_g_rocket": round(1e3 * prop_mass(dv_arcs, ISP_IO, m_before_disposal_io), 1),
+            "iodine_g_sim": round(arcs * MG_PER_ARC / 1e3, 1),
+            "days": round(arcs / 15.24, 1)}
 
 
 d3 = {}
@@ -204,12 +224,19 @@ for target in (5.0, 4.0):
     hp = perigee_for(target, SOLMIN)
     dv = dv_perigee(H_KM, hp)
     d3[f"target_{target:.1f}yr_solmin"] = {"perigee_km": round(hp, 1), "dv_mps": round(dv, 2),
-                                           "prop_kg_isp196": round(prop_mass(dv, 196.0), 3),
-                                           "prop_kg_isp205": round(prop_mass(dv, 205.0), 3)}
+                                           "iodine": iodine_for(dv),
+                                           "former_prop_kg_isp196": round(prop_mass(dv, 196.0), 3),
+                                           "former_prop_kg_isp205": round(prop_mass(dv, 205.0), 3)}
 d3["sensitivity_km_per_mps"] = round((H_KM - HP_DISP) / d1["dv_disposal_mps"], 2)
-d3["prop_390_kg_isp196"] = round(prop_mass(d1["dv_disposal_mps"], 196.0), 3)
-d3["prop_390_kg_isp205"] = round(prop_mass(d1["dv_disposal_mps"], 205.0), 3)
-d3["reserve_1p1_dv_mps"] = round(1.1 * d1["dv_disposal_mps"], 2)
+d3["iodine_390"] = iodine_for(d1["dv_disposal_mps"])
+d3["eta_apsis"] = round(ETA_APSIS, 4)
+d3["dv_per_arc_mps"] = round(DV_ARC, 4)
+d3["former_prop_390_kg_isp196"] = round(prop_mass(d1["dv_disposal_mps"], 196.0), 3)
+d3["former_prop_390_kg_isp205"] = round(prop_mass(d1["dv_disposal_mps"], 205.0), 3)
+d3["reserve_1p1_dv_mps"] = round(1.1 * d1["dv_disposal_mps"] / ETA_APSIS, 2)       # prop.yaml rounds to 40
+d3["former_reserve_1p1_dv_mps"] = round(1.1 * d1["dv_disposal_mps"], 2)
+d3["capability_iodine_mps"] = round(ISP_IO * G0 * math.log(m_wet / float(prop["sc_dry_mass_kg"])), 1)
+d3["disposal_fraction_of_capability"] = round(d1["dv_disposal_mps"] / ETA_APSIS / d3["capability_iodine_mps"], 3)
 # perigee reached if the campaign stops at 30 m/s (O1 problem 19.5): invert dv_perigee
 lo, hi = 300.0, H_KM
 for _ in range(60):
@@ -220,6 +247,7 @@ for _ in range(60):
         hi = mid
 hp30 = 0.5 * (lo + hi)
 d3["perigee_after_30mps_km"] = round(hp30, 1)
+d3["arcs_for_30mps"] = round(30.0 / ETA_APSIS / DV_ARC, 0)
 d3["residual_solmin_after_30mps_yr"] = round(lifetime(H_KM, hp30, SOLMIN), 2)
 # six-burn perigee ladder (equal dV per burn), cf. NOM-014 Step 1
 ladder = []
@@ -307,8 +335,12 @@ units = {
     "OBC and command chain": ("series", 0.97, 1),
     "EPS at end of life (power for preheat and burns)": ("series", 0.97, 1),
     "AOCS (retrograde yaw hold, attitude < 2 deg)": ("series", 0.95, 1),
-    "Propulsion feed (two latch-valve branches)": ("parallel", 0.97, 2),
-    "Thruster, flow-control valve and catalyst bed": ("series", 0.96, 1),
+    # iodine baseline: the former feed (two latch-valve branches) and thruster/FCV/catalyst-bed
+    # blocks are replaced by the two neutraliser filaments and the thruster with its power unit.
+    # [ASSUMPTION: the former unit values are kept until a basis for the iodine unit exists; the
+    # 30-day campaign also lengthens the time the AOCS and EPS blocks must survive (S5 Ch 15).]
+    "Neutralisers (two filaments, either works)": ("parallel", 0.97, 2),
+    "Thruster, power unit and grids": ("series", 0.96, 1),
 }
 rel = 1.0
 rows = []
@@ -339,7 +371,8 @@ components = [
     {"name": "battery pack (18650 cells)", "mass_kg": 0.50, "quantity": 1},  # eps.yaml ~500 g
     {"name": "imager lens and filter assembly", "mass_kg": 0.25, "quantity": 1},  # inside payload 1.1 kg
     {"name": "star tracker optic", "mass_kg": 0.05, "quantity": 2},
-    {"name": "titanium thruster and valve body", "mass_kg": 0.10, "quantity": 1},
+    # the former "titanium thruster and valve body" (0.10 kg) is removed: the iodine unit has no
+    # titanium or pressurised part (design note 11.7); L2 owns the real list (E-6)
     {"name": "fasteners", "mass_kg": 0.15, "quantity": 1},
 ]
 cas = sdeb.reentry_casualty(components, float(orbit["inclination_deg"]))

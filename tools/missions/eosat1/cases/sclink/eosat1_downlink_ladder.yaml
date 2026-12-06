@@ -1,0 +1,31 @@
+schema: c2o.sclink.budget/1
+title: EOSAT-1 S-band downlink rate ladder (books/S8 NUMBERS N2, Ch. 3 WE 3.3)
+note: 'Every parameter from sim/configs/eosat1 (ttc.yaml, ground_stations.yaml, orbit.yaml: 513 km, spherical Earth
+  6371 km), NOMINAL PA level 2.0 W. Margins at 5, 10, 30 and 90 deg for the five stations and three rungs; minimum
+  over elevation from the 5 deg mask; occupied bandwidth per rung; the margin policy of S8 extension E13 (>= 3 dB).
+
+  '
+from_eosat1: downlink
+elevations:
+- 5 deg
+- 10 deg
+- 30 deg
+- 90 deg
+design_table:
+  station: Troll
+  tier: HIGH
+  elevation: 5 deg
+minimum:
+  from: 5 deg
+  step: 0.05 deg
+checks:
+  min_margin_db: 3.0
+context:
+  phase: B
+seeded_from:
+- tool: spacecdf
+  case: eosat1_study.yaml
+  output: link_margin_min_db
+  value: 3.0
+  unit: dB
+  into: checks.min_margin_db

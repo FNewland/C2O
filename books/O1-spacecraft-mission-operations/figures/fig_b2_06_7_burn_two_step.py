@@ -1,8 +1,8 @@
 """Figure 6.7 — Two-step commanding of an EOSAT-1 burn (Chapter 6 §6.8.4).
 Commands, criticality, 300 s window and interlocks from commands/tc_catalog.yaml
 (PROP_SET_BURN, PROP_ARM: critical; arming within 300 s of the load, with the arm
-code; interlocks catbed >= 180 C, tank pressure band, propellant, AOCS mode and
-attitude error, SoC, phase, eclipse, valves; each failure its own code). The arm
+code; interlocks reservoir 80-110 C, iodine, neutraliser, AOCS mode and
+attitude error, SoC, phase, eclipse (iodine thruster, 2026-12-04); each failure its own code). The arm
 code value is deliberately not printed. Sequence not to time scale."""
 from b2_common import *
 
@@ -56,8 +56,8 @@ phase("3  Arm (within 300 s of the load)")
 msg(1, 0, "GO for arm")
 act(0, "arm → execute at the console", w=1.70)
 msg(0, 3, "PROP_ARM + arm code")
-act(3, "interlocks: catalyst bed ≥ 180 °C, tank pressure band, propellant,\n"
-       "AOCS mode and attitude error, SoC, mission phase, eclipse, valves")
+act(3, "interlocks: reservoir 80–110 °C, iodine, neutraliser,\n"
+       "AOCS mode and attitude error, SoC, mission phase, eclipse")
 msg(3, 2, "accepted, or rejected with its own failure code", col=BLUE)
 phase("4  Execute")
 msg(1, 0, "GO for execute")

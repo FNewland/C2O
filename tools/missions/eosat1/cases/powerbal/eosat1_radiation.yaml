@@ -1,0 +1,42 @@
+schema: c2o.powerbal.radiation/1
+title: EOSAT-1 wing radiation degradation over 3 years with the radenv fluence
+source: eosat1
+front:
+  thickness: 100 um
+  density: 2554 kg/m3
+rear:
+  thickness: 1.6 mm
+  density: 1850 kg/m3
+solar: e_max
+params:
+- pmax
+- voc
+- isc
+cells:
+- ASEC
+- Spectrolab
+fluence:
+  pmax: 5254000000000.0
+  voc: 5254000000000.0
+  isc: 5254000000000.0
+context:
+  phase: B
+seeded_from:
+- tool: radenv
+  case: eosat1_ddd_cell.yaml
+  output: '["3yr_0.95"].cell.phi_1MeV_eq_cm2'
+  value: 5254000000000.0
+  unit: 1/cm2
+  into: fluence.pmax
+- tool: radenv
+  case: eosat1_ddd_cell.yaml
+  output: '["3yr_0.95"].cell.phi_1MeV_eq_cm2'
+  value: 5254000000000.0
+  unit: 1/cm2
+  into: fluence.voc
+- tool: radenv
+  case: eosat1_ddd_cell.yaml
+  output: '["3yr_0.95"].cell.phi_1MeV_eq_cm2'
+  value: 5254000000000.0
+  unit: 1/cm2
+  into: fluence.isc

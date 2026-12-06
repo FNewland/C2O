@@ -363,3 +363,39 @@ async def test_readiness_and_zip_routes(client, study_obj, study):
     em = await client.get("/api/cdr/export-map")
     keys = {m["key"] for m in em.json()["map"]}
     assert any("hk_apids" in k for k in keys) and any("control.modes" in k for k in keys)
+
+
+# ───────────────────────────────────────────────────────────── propulsion keys (iodine prop.yaml schema)
+
+def test_prop_export_uses_the_current_prop_schema():
+    """A design with a thruster writes thrust_n / isp_s / firing_power_w, which the simulator's
+    PropConfig accepts; the retired thrust_bol_n / isp_bol_s keys are not written (2026-12)."""
+    sys.path.insert(0, str(SIM / "packages" / "smo-common" / "src"))
+    from smo_common.config.schemas import PropConfig
+    from spacecdf_server.services.sim_export.builder import SimConfigExport, _prop
+
+    unit = {"id": "u1", "name": "Iodine thruster"}
+
+    class _D:
+        f = {"mass_properties": {"total_mass_kg": 11.8}, "flat": {"propulsion.propellant_mass_kg": 0.25}}
+
+        def units(self, *classes):
+            return [unit] if "propulsion" in classes else []
+
+        def kbp(self, e):
+            return {"thrust_n": 0.0009, "isp_s": 1500.0}
+
+        def power(self, e, peak=False):
+            return 55.0
+
+        def name(self, e):
+            return e["name"]
+
+    ex = SimConfigExport(template_dir=EOSAT1)
+    _prop(ex, _D())
+    data = ex.files["subsystems/prop.yaml"]
+    assert "thrust_bol_n" not in data and "isp_bol_s" not in data
+    assert data["thrust_n"] == pytest.approx(0.0009) and data["isp_s"] == pytest.approx(1500.0)
+    assert data["firing_power_w"] == pytest.approx(55.0)
+    assert data["propellant_mass_kg"] == pytest.approx(0.25) and data["sc_dry_mass_kg"] == pytest.approx(11.8)
+    PropConfig(**data)  # extra="forbid": raises on any undeclared key

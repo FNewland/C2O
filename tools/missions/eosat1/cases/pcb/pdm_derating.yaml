@@ -1,0 +1,80 @@
+schema: c2o.pcb.derating/1
+title: EOSAT-1 PDM-A part stress analysis (books/D4 Ch. 9 DCL, Ch. 10 rules)
+note: 'Worst operating point (D4 10.3.2): bus 34.0 V (the over-voltage flag, the highest voltage any EOSAT-1 configuration
+  defines); unit temperature +60 degC (OBC/PDM alarm band, D4 assumption A9-1), taken as both case and ambient temperature
+  for the passives. Ratings are the D4 Ch. 9 DCL values (manufacturers'' product pages read 2026-12-01). Currents
+  are the pdm_powertree.yaml design currents. EOSAT-1 derates to EEE-INST-002 (D4 10.2.3) and checks ECSS-Q-ST-30-11C
+  Rev.2 beside it.
+
+  '
+standards:
+- eee-inst-002
+- ecss
+policy:
+- eee-inst-002
+rating_series:
+- 6.3
+- 10
+- 16
+- 25
+- 35
+- 50
+- 63
+- 100
+- 200
+- 250
+- 500
+parts:
+- ref: C1-C20
+  part: MLCC 1 uF 63 V X7R 1210 (MIL-PRF-55681 style)
+  family: capacitor_ceramic
+  temperature:
+    eosat1: subsystems/tcs.yaml:event_thresholds.temperature_alarm.obc[1]
+    unit: degC
+  ratings:
+    voltage: 63 V
+  applied:
+    voltage:
+      eosat1: simulation.yaml:eps.bus_protection.ov_v
+- ref: U1
+  part: LM5069 hot-swap controller
+  family: ic_linear
+  ratings:
+    supply: 80 V
+  applied:
+    supply:
+      eosat1: simulation.yaml:eps.bus_protection.ov_v
+- ref: Q1
+  part: CSD19534Q5A N-MOSFET 100 V
+  family: transistor_mosfet
+  ratings:
+    vds: 100 V
+  applied:
+    vds:
+      eosat1: simulation.yaml:eps.bus_protection.ov_v
+- ref: U2-U8
+  part: TPS2663 eFuse
+  family: ic_linear
+  ratings:
+    supply: 60 V
+  applied:
+    supply:
+      eosat1: simulation.yaml:eps.bus_protection.ov_v
+- ref: U9-U17
+  part: INA901-SP current-shunt monitor (QML-V)
+  family: ic_linear
+  ratings:
+    input_cm: 65 V
+  applied:
+    input_cm:
+      eosat1: simulation.yaml:eps.bus_protection.ov_v
+- ref: RS5
+  part: metal-strip shunt 20 mohm 1 W, fpa_cooler line (largest line current)
+  family: resistor_chip
+  temperature: 60 degC
+  ratings:
+    power: 1 W
+  applied:
+    power: 5.87 mW
+context:
+  phase: C

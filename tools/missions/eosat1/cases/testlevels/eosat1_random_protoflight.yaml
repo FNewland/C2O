@@ -1,0 +1,39 @@
+schema: c2o.testlevels.random/1
+title: EOSAT-1 protoflight random vibration (books/V1 NUMBERS H1.5, V1-X03; S1 E-03)
+environment: spx_rpug_v11_environment.yaml
+standard: gevs
+models:
+- protoflight
+workmanship_floor: true
+article:
+  moving_mass_kg: 25.0
+  stroke_pp: 25.4 mm
+responses:
+- fn_hz: 122.5
+  q: 10
+- fn_hz: 100
+  q: 25
+- fn_hz: 200
+  q: 10
+- fn_hz: 300
+  q: 10
+- fn_hz: 300
+  q: 25
+runup_db:
+- -12
+- -6
+- -3
+- 0
+tolerance: true
+checks:
+  mpe_published_tol_pct: 1.0
+  shaker_rating_grms: 14.1
+context:
+  phase: D
+seeded_from:
+- tool: struct
+  case: eosat1_modal_x.yaml
+  output: modes[0].f_hz
+  value: 122.5
+  unit: Hz
+  into: responses[0].fn_hz

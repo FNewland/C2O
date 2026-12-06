@@ -27,7 +27,7 @@ The legal reading (L1, SpaceCDF `regulatory.py`, the parts library) belongs to a
 | Thermal hold band | catbed 190–230 °C | reservoir 85–95 °C (iodine melts at 113.7 °C) | ASSUMED |
 | Tank pressure | 22.0 → 9.33 bar | none (iodine vapour 2–6 kPa at 80–100 °C, inside the matrix) | PAPER |
 | Δv required | 64.1 m/s | 65.8 m/s (low-thrust arc losses added) | CALC |
-| Δv capability | 66.9 m/s (mean Isp), 65.8 m/s (blowdown) | 354 m/s full load, 328 m/s after residual and start-up losses | CALC |
+| Δv capability | 66.9 m/s (mean Isp), 65.8 m/s (blowdown) | 354.3 m/s full load, 326.9 m/s after residual and start-up losses (corrected 2026-12-04 from 328) | CALC |
 | Δv margin | +2.8 m/s (+4.4 %), +1.7 m/s (+2.6 %) | +262 m/s on propellant; the new limits are power, firing time and cycle count (§5, §7) | CALC |
 | Total impulse used / rated | 816 N s / same (budget used the whole load) | 814 N s / 5500 N s (14.8 %) | CALC, DS |
 | Total firing time | 4055 s (1.13 h) | 283 h | CALC |
@@ -54,8 +54,10 @@ ThrustMe NPT30-I2-1U product brochure (© 2021, `thrustme.fr`, read 4 December 2
 | Wet mass | 1.2 kg | 1.7 kg |
 | Dimensions | 96 × 96 × 113 mm | 93 × 93 × 155 mm |
 | Input voltage / bus | 12–28 V / I2C, CAN | same |
-| Thrust-vector accuracy | < 1° | < 1° |
-| Operating temperature, radiation | −40 to +50 °C, > 20 krad | same |
+| Thrust-vector accuracy | < 1° | not published in the brochure, the satsearch listing or the paper; 1° (3σ) is used as an assumption (S5 extension X4) [ASSUMED] |
+| Operating temperature, radiation | −40 to +50 °C, > 20 krad (satsearch listing; the brochure states neither) | not in either source |
+
+The operating temperature and radiation row comes from the satsearch listing alone (V1 `SOURCES.md` entry SATSEARCH-NPT30, fetched 2026-12-04; the listing covers the 1U unit). An earlier version of this note attributed it to the brochure, which gives no temperature range and no radiation figure (S5 `SOURCES.md` entry THRUSTME-NPT30, checked the same day). The listing gives no non-operating or storage range.
 
 D. Rafalskyi et al., "In-orbit demonstration of an iodine electric propulsion system", *Nature* 599, 411–415 (2021), open access (PMC8599014). The values used here: nominal 55 W and 0.8 mN; thrust-locked mode N1 at 0.8 mN with a 60 W upper limit; low-thrust mode at 0.35 mN with a 50 W limit; typical mass flow 0.07 mg/s; 5500 N s corresponding to about 1500 h of firing; tank at 80–100 °C with an iodine saturation pressure of 2–6 kPa; cold-start heating about 10 min, self-test plus warm-up plus ignition 10–20 min; about 12 mg of iodine lost before thrust on each firing; net accelerating voltage 900–1300 V; beam divergence 10–15°; mass utilisation about 60 %; ion exhaust speed about 40 km/s; two thermionic filament neutralisers rated 3600 h; ground qualification 120 h with 109 on–off cycles; in orbit (Beihangkongshi-1, 12U, launched 6 November 2020) firings of 80–90 min, each raising the orbit by 200–400 m.
 
@@ -111,7 +113,7 @@ and for the eccentricity vector η_e = sin φ / φ. With φ = 38.1°: η_e = 0.9
 
 The argument of perigee of the disposal orbit drifts at ω̇ = −3.49°/day [CALC, J2, i = 97.39°]. Over the 30-day disposal campaign that is 105°. Two ways to fly it:
 
-- **Tracked (baseline):** centre each arc on the current apogee, moving the burn centre by 3.5°/day. The sunlit arc is 61 min (229°) [CALC, eclipse fraction 0.356], the firing arc 76°, which leaves 153° for the burn centre to move. Δv = 34.32 / 0.964 = **35.60 m/s** [CALC].
+- **Tracked (baseline):** centre each arc on the current apogee, moving the burn centre by 3.5°/day. The sunlit arc is 61 min (232°; corrected 2026-12-04 from 229°, S5 Chapter 10) [CALC, eclipse fraction 0.356], the firing arc 76°, which leaves 153° for the burn centre to move. Δv = 34.32 / 0.964 = **35.60 m/s** [CALC].
 - **Fixed centre:** burn at a fixed argument of latitude; the earlier Δe rotates away, η = (1 + sinc φ · sinc(ω̇T/2))/2 = 0.902, Δv = 38.06 m/s [CALC].
 
 ---
@@ -137,7 +139,7 @@ Lines and margin rules as before (5 % on the subtotal, 10 % on the running sum).
 
 **Residual lifetime** after disposal is unchanged: the arcs reach the same 513 × 390 km orbit, 4.17 years at solar minimum and 1.46 years at mean activity [CALC with the S5 `ch05_lifetime` model; S5 quotes 4.18 / 1.46].
 
-**Disposal reserve policy.** The old rule kept `prop.dv_remaining` (0x0B0C) ≥ 38 m/s from mid-mission. Propellant no longer limits; the scarce items are firing hours and cycles. New rule [ASSUMED]: from mid-mission keep 40 m/s of Δv (35.6 × 1.1 = 39.2, rounded up), 170 h of rated firing life and 500 firing cycles in reserve for disposal.
+**Disposal reserve policy.** The old rule kept `prop.dv_remaining` (0x0B0C) ≥ 38 m/s from mid-mission. Propellant no longer limits; the scarce items are firing hours and cycles. New rule [ASSUMED]: from mid-mission keep 40 m/s of Δv (35.6 × 1.1 = 39.2, rounded up), 170 h of rated firing life and 500 firing cycles in reserve for disposal. The 500 cycles are below 1.1 × 459 = 505 disposal arcs; S5 records this as finding S5-DR-15 (raise the reserve to 505 starts, or accept a 9 % margin).
 
 **Lower disposal perigee (option for the author).** S5 and `prop.yaml` record that a 360 km perigee meets the five-year rule even under the sustained F10.7 = 70 bound but "does not close" with the monopropellant. With iodine it closes: 42.81 m/s impulsive, 44.41 m/s tracked, 2.90 years residual at solar minimum [CALC]. It adds 8.8 m/s, about 113 arcs and about 7.5 days of campaign. This note keeps 390 km so that the disposal orbit, its lifetimes and the L2/L1 compliance text stay as they are.
 
@@ -153,7 +155,7 @@ Lines and margin rules as before (5 % on the subtotal, 10 % on the running sum).
 | Required load | (71.0 + 10.2) / 0.95 = 85.5 g | CALC |
 | Loaded | 378 g (4.4 × required) | CALC |
 | Capability, full load | 11 429 × ln(12.378 / 12.0) = 354 m/s | CALC |
-| Capability after residual and start-up losses | 328 m/s | CALC |
+| Capability after residual and start-up losses | 326.9 m/s (corrected from 328) | CALC |
 | Total impulse used | 12.378 × 65.76 = 814 N s, 14.8 % of 5500 N s | CALC |
 | Total firing time | 814 / 0.80 × 10⁻³ = 1.02 × 10⁶ s = 283 h, 18.8 % of the 1500 h rating | CALC |
 | Neutraliser use | 283 h of 3600 h per filament (7.9 %) | CALC |
@@ -171,7 +173,7 @@ Per manoeuvre (one 20 min arc per orbit unless stated):
 | Eccentricity control | 1.62 | 20 | 6.9 | 21 | 1.4 |
 | Disposal | 35.60 | 441 | 153.0 | 459 | 30.1 |
 
-**What does not close on heritage.** 848 cycles is 7.8 times the 109 cycles of the published ground qualification, and 283 h is 2.4 times its 120 h. The rated life (1500 h) and the in-orbit demonstration (80–90 min firings) are both consistent with the need, but no published test covers 850 on–off cycles. Smallest fix: make a cycle-life test to 1.5 × 848 ≈ 1270 cycles a requirement of the propulsion verification plan (S5 chapter 16) and ask the supplier for current life-test data; if it fails, lengthen arcs to the 21.5 min power limit (790 cycles) and shed the payload standby load during campaigns (about 24 min, 700 cycles).
+**What does not close on heritage.** 848 cycles is 7.8 times the 109 cycles of the published ground qualification, and 283 h is 2.4 times its 120 h. The rated life (1500 h) and the in-orbit demonstration (80–90 min firings) are both consistent with the need, but no published test covers 850 on–off cycles. Smallest fix: make a cycle-life test to 1.5 × 848 = 1272 cycles a requirement of the propulsion verification plan (S5 chapter 16) and ask the supplier for current life-test data; if it fails, lengthen arcs to the 21.5 min power limit (790 cycles) and shed the payload standby load during campaigns (about 24 min, 700 cycles).
 
 ---
 
@@ -202,7 +204,7 @@ Simulator measurement after the change: see §11.
 
 Lumped estimate [ASSUMED node values, CALC result]: reservoir node (iodine 0.378 kg × 145 J/(kg K) plus matrix, tank and heater block) C = 200 J/K, linked to the module at G = 0.057 W/K. With 20 W from 15 °C, the reservoir reaches 80 °C in 719 s (12.0 min), inside the paper's 10–20 min. Holding 90 °C costs G × 70 K ≈ 4.0 W. During firing the discharge back-heats the reservoir; the paper reports less than 1 W of extra heater power in steady state, so the simulator adds 3.5 W to the reservoir node while firing.
 
-Iodine vapour pressure from a Clausius–Clapeyron fit through 0.0413 kPa at 25 °C and 12.07 kPa at the 113.7 °C triple point [CALC]: 0.03 kPa at 20 °C, 0.28 kPa at 50 °C, 1.95 kPa at 80 °C, 3.47 kPa at 90 °C, 5.99 kPa at 100 °C, matching the paper's 2–6 kPa. The arm interlock uses 80 °C (≈ 2 kPa, enough flow for N1) and the over-temperature limit 110 °C, below the melting point.
+Iodine vapour pressure from a Clausius–Clapeyron fit through 0.0413 kPa at 25 °C and 12.07 kPa at the 113.7 °C triple point [CALC]: 0.03 kPa at 20 °C, 0.28 kPa at 50 °C, 1.95 kPa at 80 °C, 3.47 kPa at 90 °C, 5.99 kPa at 100 °C, matching the paper's 2–6 kPa; 10.0 kPa at the 110 °C limit and 12.1 kPa at the melting point. The arm interlock uses 80 °C (≈ 2 kPa, enough flow for N1) and the over-temperature limit 110 °C, below the melting point.
 
 Module heat while firing: 60 W less about 16 W of beam power (0.8 mN × 40 km/s / 2) less 3.5 W into the reservoir leaves about 40 W in the module [CALC]. The old thermal network links the module node to the structure at 0.4 W/K and to the −X panel at 0.3 W/K. At 0.7 W/K a 20 min arc raises the module by roughly 45 K, which can take it past the unit's +50 °C operating limit. Smallest fix: a doubler from the thruster flange to the −X panel, raising that link to 0.6 W/K (1.0 W/K in total), and a module red limit of 50 °C with an abort. The simulator network carries this (§9.1); §11 gives the result.
 
@@ -216,11 +218,11 @@ Module heat while firing: 60 W less about 16 W of beam power (0.8 mN × 40 km/s 
 - Iodine is corrosive and condenses on cold surfaces. Silver interconnects of solar cells, bare aluminium and some coatings are at risk. Requirement for the books: no cold optical surface in view of the exit plane; the −Z imager aperture is 90° away and shadowed by the body.
 - About 12 mg leaves as neutral vapour on each start [PAPER], and any hot reservoir without a discharge leaks vapour at a rate set by its temperature. Operations therefore switch the reservoir heater off at the end of each arc.
 - Grid erosion sets the 1500 h rating; EOSAT-1 uses 19 % of it. Flakes can short the grids; the simulator models a grid short (§9.1) cleared by a restart attempt.
-- EMC: an RF discharge at a few MHz and 900–1300 V on the grids. S8 should check the S-band and UHF receivers against the unit's emission data before the books claim compatibility.
+- EMC: an RF discharge at a few MHz and 800–1300 V on the grids (the paper's range; corrected 2026-12-04 from 900–1300 V). S8 should check the S-band and UHF receivers against the unit's emission data before the books claim compatibility.
 
 ### 8.2 Attitude
 
-Thrust 0.80 mN with the old 5 mm offset gives 4.0 µN m [CALC] (old: 1.65 mN m). Over a 20 min arc that stores 4.8 mN m s, 16 % of one 30 mN m s wheel [CFG]; the magnetorquers dump it between arcs. Thrust-vector accuracy < 1° [DS]. The thrust axis stays +X, so retrograde arcs keep the 180° yaw; the solar array drive still turns about the orbit normal, so generation is unchanged in that attitude.
+Thrust 0.80 mN with the old 5 mm offset gives 4.0 µN m [CALC] (old: 1.65 mN m). Over a 20 min arc that stores 4.8 mN m s, 16 % of one 30 mN m s wheel [CFG]; the magnetorquers dump it between arcs. Thrust-vector accuracy: not published [ASSUMED 1° (3σ), S5 X4; the earlier "< 1° [DS]" was not found in the datasheet]. The thrust axis stays +X, so retrograde arcs keep the 180° yaw; the solar array drive still turns about the orbit normal, so generation is unchanged in that attitude.
 
 ### 8.3 Operational concept
 
@@ -332,7 +334,7 @@ Tags as before; [SIM] is a value measured in the simulator after the change (com
 | Iodine lost while the reservoir cools after an arc | not estimated | 114.6 mg per arc | SIM |
 | Iodine per 20 min arc, all causes | 84 mg firing + 12 mg start (§5) | 213 mg | SIM |
 | Unusable residual | 5 % of load, 19 g (§5) | 19 g, `residual_propellant_kg`; arm interlock `prop_min_g` 19 | CFG |
-| Capability above the residual, fresh load | 328 m/s (§5) | 336.6 m/s at constant Isp (telemetry 0x0B0C at load) | SIM |
+| Capability above the residual, fresh load | 336.3 m/s above the residual; 326.9 m/s after start-up losses (§5) | 336.6 m/s at constant Isp (telemetry 0x0B0C at load) | SIM |
 | Orbit-average generation and load, arc profile | 45.1 W, 40.0 W, ratio 1.13 (§6) | 45.1 W, 39.2 W, ratio 1.15, minimum SoC 84.3 % | SIM (`sim/tools/power_budget.py`) |
 | `prop` EPS line rating and trip | up to 80 W (§6) | 82 W, 4.0 A | CFG |
 | Arc geometry | 20 min = 0.0776 m/s, 76.2° (§3) | unchanged; the simulator applies the impulse in segments of at most 300 s along the velocity vector | SIM |
@@ -343,7 +345,7 @@ Tags as before; [SIM] is a value measured in the simulator after the change (com
 - **Iodine.** The hot-reservoir loss is the largest correction to phase 1. At 213 mg per arc, 848 arcs use 181 g; with the 19 g residual the mission needs 200 g of the 378 g loaded, a factor of 1.9 where §5 gave 4.4. Closes. The cool-down loss is a property of the simulator's model (loss proportional to vapour pressure through an open orifice whenever the reservoir is hot) [ASSUMED]; the published unit lets iodine re-solidify in the feed path when the heater is off [PAPER], so the flight figure should be lower. Two consequences are kept in the procedures: NOM-013 and the planner switch the reservoir heater off at the end of every arc, and S19 rule 8003 does the same on board.
 - **Power.** Ratio 1.15 against the 1.10 the tool requires. Closes for one 20 min arc per orbit in sunlight on the manoeuvre load profile of `sim/tools/power_budget.py`.
 - **Total impulse and firing time.** 814 N s (14.8 % of 5500 N s) and 283 h (18.8 % of 1500 h). Close.
-- **Cycles.** 848 firings against 109 qualified. Open, with the 1270-cycle life test of §5 as the fix.
+- **Cycles.** 848 firings against 109 qualified. Open, with the 1272-cycle life test of §5 as the fix.
 
 ### 11.3 Open items for the design
 
@@ -353,6 +355,17 @@ Tags as before; [SIM] is a value measured in the simulator after the change (com
 4. PDM and harness: one 24 AWG pair cannot carry the 82 W line (3.14 A, 265 mV drop against 240 mV, above the 200 °C derated rating); the PFM harness case runs three paralleled pairs and passes [TEST, `tools/harness`]. With every line on, the PDM input is 5.95 A, 1.19 of the J1 rating against the 0.75 derating limit [TEST, `tools/pcb`]; a flight rule that excludes imaging and the high-rate transmitter during arcs or a larger input connector closes it (D4 chapters 9, 10, 13).
 5. Collision avoidance: a 0.1 m/s manoeuvre is a 26 min arc, so the commit point moves about one orbit earlier than for the 4 s burn (S5 §11.6, L1 §12 D8 text).
 6. S4-DR-05 (thrust-offset torque against wheel authority) no longer applies: 4.0 µN m and 4.8 mN m s per arc.
+7. **V1-DR-19**, bake-out and TVAC. The launch provider's 70 °C bake and its 60 °C alternative are 20 K and 10 K above the unit's +50 °C operating maximum, and the listing gives no storage limit. With the feed path open to vacuum, the simulator's open-orifice law gives up to 0.24 g of iodine over the 60 °C bake and 11 mg/h at the hot TVAC plateau; both are upper bounds, since the published unit re-solidifies iodine in its feed path when unheated. Recommendation (V1): bake the bus without the thruster, and fit the unit after the system bake, until the supplier states a non-operating range and iodine retention when unheated.
+8. **S2-DR-16**, as re-scoped on 4 December 2026. The total heater power limits on 0x0411 predate the 20 W reservoir heater. A routine warm-up with the battery heater on draws 28 W, above the onboard S12 limit of 24.5 W and red on the ground (yellow 12.5 W, red 14 W); the installed total is 32 W. S2 proposes S12 high 33 W, ground yellow 30 W and red 32.5 W, or inhibiting the battery and reservoir heaters together.
+9. **D2-DR-20**. ECR-006 changed SR-DV-001 to 65.76 m/s and left its two children unchanged: SSR-PROP-001 (load ≥ 0.400 kg) fails against 0.378 kg although that load gives 354.3 m/s, and SSR-PROP-002 (Isp ≥ 196 s at end-of-life tank pressure) names a tank the iodine unit lacks. Neither constrains starts (848) or firing hours (283 h). The texts need the author's rewrite; D2 offers a re-derived load and specific impulse with start and firing-hour children verified by the 1272-cycle life test.
+
+**For the simulator owner.** These are in `sim/configs/eosat1/` or follow from it, and were left because the books do not own them:
+
+- `telemetry/parameters.yaml` still describes `eps.pl_prop` (0x014A) as "catbed heater + valve drivers" and `tcs.htr_duty_thruster` (0x0410) as the duty of a "12 W catbed heater".
+- `procedures/procedure_index.yaml` still gives NOM-014 the role "six retrograde burns"; the disposal is about 460 arcs (§4, §8.3).
+- `procedures/nominal/eol_passivation.md` (and its French copy) still enters from the NOM-014 end state "propellant depleted"; disposal no longer depletes the propellant, since the mission needs 200 g of the 378 g loaded (§11.2).
+- O1's regenerated number log gives the nominal worst-β load as 22.8 W against the 22.9 W in O1's text (Chapters 1, 2, 8, 16 and 17). The cause was not traced and may not be propulsion.
+- `prop.yaml` comments still carry 328 m/s and "900-1300 V" (§12).
 
 ### 11.4 Tools
 
@@ -411,7 +424,7 @@ Chapter 8 already quotes this note (0.80 mN, 1165 s, 60 W; unit maxima 1.1 mN, 2
 | 1, lines 126 and 364 | general propulsion rule (D15, D16) | no change needed; no EOSAT-1 number |
 | 5, line 285 (Table, item 5.1.6) | "collision-avoidance capability (thruster, 0.33 N)" | iodine ion thruster, 0.80 mN; a 0.1 m/s avoidance manoeuvre is a 26 min arc |
 | 5, line 345 (answer 5.6) | disposal "costs 34.32 m/s" | 34.32 m/s impulsive, 35.60 m/s flown as arcs (38.06 m/s with the fixed-attitude allowance) |
-| 9, line 262 (payload description) | "wet mass 12.40 kg ... hazardous materials (LMP-103S/ADN propellant, Li-ion battery), pressure vessel (22.0 bar tank)" | wet mass 12.378 kg; hazardous materials: 0.378 kg solid iodine, Li-ion battery; no pressure vessel (reservoir below 6 kPa when heated) |
+| 9, line 262 (payload description) | "wet mass 12.40 kg ... hazardous materials (LMP-103S/ADN propellant, Li-ion battery), pressure vessel (22.0 bar tank)" | wet mass 12.378 kg; hazardous materials: 0.378 kg solid iodine, Li-ion battery; no pressure vessel (reservoir vapour 6.0 kPa at 100 °C, 10.0 kPa at the 110 °C limit) |
 | 9, line 284 | "12.40 kg (`prop.yaml`: 12.0 kg dry plus 0.400 kg propellant)" | 12.378 kg (12.0 kg dry plus 0.378 kg iodine) |
 | 9, line 285 | "single-thruster propulsion with 66.9 m/s capability" | single thruster with two neutralisers, 336.6 m/s usable |
 | 9, lines 321 and 344 | "12.40 kg ... 6.9 % of the limit (ratio 0.0689)" | 12.378 kg, 6.9 % (ratio 0.0688) |
@@ -434,3 +447,7 @@ Chapter 8 already quotes this note (0.80 mN, 1165 s, 60 W; unit maxima 1.1 mN, 2
 | 13, line 208 | "passivation state of the battery, wheels and pressurant" | battery, wheels and iodine reservoir (heater off, power unit off) |
 
 The whole-repository index of book and course lines is `EOSAT1_IODINE_PASSAGES.md`; §10 lists the passages by book.
+
+## 12. Corrections of 4 December 2026
+
+Checks made while revising the books (S5, L1, L2) disagreed with this note in seven places, corrected above: capability after start-up losses 326.9 m/s (ve·ln((m0 − 848 × 12 mg)/(m_dry + residual))), not 328; sunlit arc 232°, not 229°; reservoir vapour pressure 10.0 kPa at the 110 °C limit (6 kPa is the 100 °C value); grid voltage 800–1300 V per the paper, not 900–1300 V; life test 1.5 × 848 = 1272 cycles; thrust-vector accuracy not published, so 1° (3σ) is an assumption; the 500-start reserve is below the 505 that 1.1 × 459 arcs needs (S5-DR-15). `prop.yaml` comments still carry 328 m/s and "900-1300 V"; they are simulator configuration and were left for its owner.

@@ -106,7 +106,8 @@ The rules the checks enforce:
 4. `seeded_from` entries name an **earlier** step (`step:`) or a `source:` of `spacecdf`,
    `eosat1`, `standard` or `author`. `output`, `value`, `unit` and `into` are shown as given.
    The case files themselves may also carry `seeded_from` and `context` (TOOLS_WEB §11); the
-   comparison leaves those keys out.
+   comparison leaves those keys out, and every tool's case loader ignores them, so a downloaded case
+   runs on the command line as it is.
 5. Every step has an approval following WORKFLOW §3.4: `schema: c2o.context.approval/1`, `id`,
    `decision` (`approved`, `approved_with_changes` with `changes`, or `rejected`), `decided_by`
    (a list with `person` or `role`, and `at`), `rationale`, and `content_sha` equal to
@@ -114,6 +115,9 @@ The rules the checks enforce:
    `<path>\0<sha256>\n` of the step's case files sorted by path. `evidence` entries with `run`
    name one of the step's runs. `ci`, `baseline`, `version`, `phase`, `element` are shown when
    present. Prefer `role`/`seat` to personal e-mail addresses: every account can read the package.
+   Optional `actions` follow WORKFLOW §3.4 (id unique in the package, `owner`, `due` review gate,
+   `text` as a string or `{en, fr}`, optional `assigned`, `merges`). A step may carry `notes`
+   (`{en, fr}`): how it was run and platform notes; the pages show both.
 6. Each run has an id in the c2o_web form (`<unix time>-<12 hex>`), names one of the step's cases,
    and its `dir` has files under `out/`. `show` (optional) limits the files listed. The page reads
    the run as c2o_web reads its own runs: checks from `web_result.json`, else from the Markdown
@@ -143,11 +147,59 @@ writing them, then call `write_manifest`.
 
 ## 4. Open questions
 
-1. Should "Load the example" also copy the example's approved runs, so a student sees outputs
-   before running? Today it copies cases only; the student runs them.
+1. ~~Should "Load the example" also copy the example's approved runs?~~ Decided (Franz Newland):
+   a loaded case shows the example's approved result until it is edited. Nothing is copied: the
+   load writes `links/<tool>.json` in the student's workspace (case name, mission, run id, SHA-256
+   of the text written); while the case text is unchanged the tool page lists the package run as
+   "worked example, approved run" and serves it read-only from the package (hash checked), and the
+   comparison uses it as "mine". An edit, a replace or a delete ends the link; "Delete" on that run
+   forgets the link; clearing a tool removes it. See §5.
 2. Units are compared as written (`"513 km"` against `"513000 m"` shows **Units differ**). Convert
    with `c2o_core.units` where both units parse?
 3. The thread job's EOSAT-1 approvals: who is named in `decided_by` (the author's role only, as
    proposed here, or a person)?
 4. Clearing deletes every case of the tool, including cases the student wrote before loading.
    Keep that, or clear only files that came from the example (they would need a marker)?
+
+## 5. Package version 2 (rebuild of 2026-12-04)
+
+Rebuilt with the current tools and c2o_web so every stored run carries the current graphic view
+(`viz` in `web_result.json`): 78 of 80 runs; the other two are the SpaceCDF study and the simulator
+configuration check, which are recorded by the thread job, not tool runs. The engineering numbers
+are those of version 1 (NUMBERS rows and checks compared run by run); the differences are new data
+(se_trace parent links, compliance results now captured), named checks (orbenv, optpay), wall-clock
+timings (fsw_sil latencies) and solver noise below the printed digits (fe_bridge rigid-body residuals).
+
+Builder changes: fsw_sil runs in the sandbox with its declared exceptions; the dependability rate
+table and the launch_if test-level environment are declared inputs, no longer copied as sibling
+cases; fe_bridge still runs outside the sandbox (Gmsh and CalculiX) with the struct case copied
+beside it, and says so in the step's `notes` and approval; the review pack keeps the thread's own
+budgets, VCD and evidence as siblings (the declared inputs are the repository examples, not the
+thread's values). A rebuild keeps the decision times of unchanged approvals and raises `version`.
+
+The example page now draws each stored run's view (verdict tiles and pictures) before its tables.
+
+Screenshots of the real package (light theme, desktop unless marked) are in
+`worked_example/eosat1/`: `missions_en.png`; `mission_thread_en.png`, `_fr`, `_en_375`;
+`example_<tool>_en.png` for all 25 tools (the approved results of the first run);
+`compare_<tool>_en.png` for all 25 tools after loading the whole example (unchanged cases, so the
+linked example run is "mine"); `compare_{powerbal,thermnet,sclink}_changed_en.png` after changing one
+input and running (powerbal load 22.9 to 26.0 W, thermnet imager 5.5 to 7.0 W, sclink minimum-margin
+search from 10 deg) and `compare_thermnet_changed_en_375.png`; `tool_page_loaded_powerbal_en.png`
+(the run list of a loaded workspace).
+
+## 6. Package version 3 (rebuild of 2026-12-05)
+
+Rebuilt after the independent check (`worked_example/INDEPENDENT_CHECK.md`); what changed, finding
+by finding, is in `worked_example/CORRECTIONS_V3.md`. In short: the mfg, se_trace, launch_if and
+review-pack files carry the iodine baseline; five passes that misled now test what they claim and
+fail where the design does not meet the requirement (disposal, scrub period, ground sample
+distance, LSP timer and RF inhibits, thruster length, wall thickness); one mission-duration
+baseline (the 3-year design life, with the 2-year routine phase for drag make-up only); every file a
+case names is in the package except two CSV data files the tools supply; approvals carry a second
+signature on baseline entries, times after their runs, and 37 actions with owners and due gates;
+stored files hold no builder paths. A rebuild keeps the decision time of an unchanged approval only
+when it is later than every run the approval cites.
+
+Screenshots in `worked_example/eosat1/` were retaken on version 3.
+

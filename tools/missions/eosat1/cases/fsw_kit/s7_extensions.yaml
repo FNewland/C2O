@@ -1,0 +1,30 @@
+schema: c2o.eosat1_extensions/1
+# Flight-software values EOSAT-1 does not define, as proposed in
+# books/S7-flight-software/EOSAT1_EXTENSIONS.md. The loader labels them [EXTENSION].
+volume: S7
+extensions:
+  - key: s7.e3.rg_a_wcet
+    value: 70
+    unit: ms
+    reason: "E-3 RG-A (AOCS, 2 Hz) WCET budget [ASSUMPTION]"
+    source: "books/S7 EOSAT1_EXTENSIONS.md E-3"
+  - key: s7.e3.rg_1_wcet
+    value: 120
+    unit: ms
+    reason: "E-3 RG-1 (1 Hz: TC ingest, HK, S12, S19, watchdog kick) WCET budget [ASSUMPTION]"
+    source: "books/S7 EOSAT1_EXTENSIONS.md E-3"
+  - key: s7.e3.rg_s_period
+    value: 10
+    unit: s
+    reason: "E-3 RG-S (slow: TCS, S15 maintenance, S11 housekeeping) period"
+    source: "books/S7 EOSAT1_EXTENSIONS.md E-3"
+  - key: s7.e3.rg_s_wcet
+    value: 300
+    unit: ms
+    reason: "E-3 RG-S WCET budget [ASSUMPTION]"
+    source: "books/S7 EOSAT1_EXTENSIONS.md E-3"
+  - key: s7.we3_2.rg_1_bcet
+    value: 60
+    unit: ms
+    reason: "WE3.2 RG-1 best-case execution time, 50 % of WCET [ASSUMPTION]"
+    source: "books/S7 chapters/03_real_time.md WE3.2; analysis/ch03_rta.py BCET_1"

@@ -38,6 +38,7 @@ The analyses of this volume were run on EOSAT-1 as configured in `sim/configs/eo
 | S3-DR-24 | ch02 observation; ch15 | No Sun-distance factor in the simulator: 6.9 % seasonal swing missing; worst β near aphelion | Model | Low | 2, 13, 15 |
 | S3-DR-25 | ch14, ch15 | COM-001 expects about 74 W Sun-pointed at EOL; configuration gives 80.2 W | Document | Low | 14, 15 |
 | S3-DR-26 | ch15 | COM-001's 50 % end-of-eclipse SoC criterion is 4.2 points above the UV flag; derived planning floor 62 % | Document and operations | Medium | 15 |
+| S3-DR-27 | ch10 (iodine baseline, 2026-12-04) | The 82 W iodine propulsion line: trip at 1.17 × its 3.417 A worst-case current (rule 1.5); a single AWG 24 pair drops 266.4 mV against the 240 mV allocation (three paralleled pairs: 88.8 mV); worst-case sum of line currents 6.17 A at 24 V exceeds the 6 A battery pin rating | Design | Medium | 10 |
 
 *[Source: Chapters 1–15; analysis/CHANGES_ch01–ch15.md; EOSAT1_EXTENSIONS.md and analysis/EXTENSIONS_chNN.md]*
 
@@ -94,6 +95,8 @@ The analyses of this volume were run on EOSAT-1 as configured in `sim/configs/eo
 **S3-DR-25 COM-001 end-of-life power.** COM-001 step 3 states that about 74 W is expected with the spacecraft Sun-pointed at end of life; with both wings tracking and +X on the Sun, the configuration gives 80.2 W (0.300 m² × 267.2 W/m²), and the whole-spacecraft peak at end of life is 80.8 W (Chapters 14, 15). *Recommendation:* correct the card to about 80 W, so that a real 7.7 % shortfall in year three is not accepted as normal.
 
 **S3-DR-26 End-of-eclipse state-of-charge floor.** COM-001 step 6 requires an end-of-eclipse state of charge above 50 %, which is 4.2 points above the open-circuit under-voltage flag and inside the 6-point uncertainty of the OCV curve. A planning floor derived from the protection ladder, the battery's resistance, the OCV uncertainty and one further eclipse at survival load is 62 % (63.4 % with 20 % fade) (Chapter 15). *Recommendation:* the mission planner uses 62 %; COM-001 cites the same derivation; the floor is recomputed when the flight cells' OCV curve is measured.
+
+**S3-DR-27 The iodine thruster's power line.** Since 4 December 2026 the `prop` line carries 82 W (60 W firing, 20 W reservoir heater, 2 W power-unit standby; `simulation.yaml` `eps.line_power_w.prop`), 3.417 A at 24 V. Its 4.0 A trip is 1.17 times that current, below the 1.5 rule of S3-DR-12, and the inrush and ignition transients are not yet known (S5). Over the 0.40 m line a single AWG 24 pair drops 266.4 mV round trip against the 240 mV allocation; three paralleled AWG 24 pairs drop 88.8 mV, the arrangement the design note proposes, and D4 owns the connector side (PDM J1). The sum of all worst-case line currents rises from 3.33 A to 6.17 A at 24 V, above the 6 A battery pin rating, so either the operations rules forbid firing with the cooler, high-power transmitter and wheels all at their maxima, or the pin rating is revisited. Options: (a) adopt the three-pair harness and a 5.15 A trip; (b) add a flight rule tying arcs to the cooler and transmitter states; (c) confirm the thruster's current profile with the supplier. Owner: S3 with S5 and D4.
 
 ## E.3 Notes that are not findings
 

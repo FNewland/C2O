@@ -139,7 +139,7 @@ def main():
     assert float(mission["orbit"]["altitude_km"]) == orbit["altitude_km"]
     m_dry = float(prop["sc_dry_mass_kg"])
     m_prop = float(prop["propellant_mass_kg"])
-    isp_bol, isp_eol = float(prop["isp_bol_s"]), float(prop["isp_eol_s"])
+    isp = float(prop["isp_s"])
     cd = float(aocs["disturbances"]["cd"])
     # Drag area: manual/07_orbit_ops.md gives ~0.07 m2 with C_D 2.2 for B = 77.9 kg/m2
     # (dry mass). aocs.yaml disturbances.drag_area_m2 = 0.06 is a 450-km-era value; see
@@ -154,7 +154,8 @@ def main():
         "inclination_deg (orbit.yaml)": orbit["inclination_deg"],
         "dry_mass_kg (prop.yaml sc_dry_mass_kg)": m_dry,
         "propellant_kg (prop.yaml propellant_mass_kg)": m_prop,
-        "isp_bol_s / isp_eol_s (prop.yaml)": [isp_bol, isp_eol],
+        "isp_s (prop.yaml)": isp,
+        "thrust_n (prop.yaml)": float(prop["thrust_n"]),
         "C_D (aocs.yaml disturbances.cd)": cd,
         "B_kg_m2 (prop.yaml comment)": B,
         "drag_area_m2 (manual 07_orbit_ops.md)": A_drag_manual,
@@ -206,25 +207,36 @@ def main():
         "margin_vs_5yr_at_solmin_pct": round(100 * (5.0 - Lr_min) / 5.0, 1),
     }
 
-    # H4 delta-V budget share and propellant
-    m_wet = m_dry + m_prop
-    dv_cap_mean = 0.5 * (isp_bol + isp_eol) * G0 * math.log(m_wet / m_dry)
-    dv_cap_eol = isp_eol * G0 * math.log(m_wet / m_dry)
-    # propellant for disposal at EOL-ish Isp (196-205 s): from a mass just after the active
-    # phase. prop.yaml: active phase uses 0.145 kg; disposal then flown from m = 12.255 kg.
-    m_before = m_wet - 0.145
-    mp_disp_196 = m_before * (1 - math.exp(-dv / (isp_eol * G0)))
-    mp_disp_205 = m_before * (1 - math.exp(-dv / (205.0 * G0)))
+    # H4 delta-V budget share and propellant (iodine baseline since 2026-12-04).
+    # The disposal is flown as 20-min arcs centred on apogee: dv_arcs = dv / eta_apsis.
+    # Former monopropellant values are kept under "former" (held constants, _prop_baselines).
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from _prop_baselines import live, disposal_as_arcs, former_disposal_propellant, \
+        FORMER_MONOPROP as FM, RESERVE_POLICY_DV, REQUIRED_2YR_DV
+    L = live(prop)
+    m_wet = L["m_wet"]
+    arcs = disposal_as_arcs(prop, dv)
+    f_wet = FM["sc_dry_mass_kg"] + FM["propellant_mass_kg"]
+    f_cap = 0.5 * (FM["isp_bol_s"] + FM["isp_eol_s"]) * G0 * math.log(f_wet / FM["sc_dry_mass_kg"])
     res["H4"] = {
-        "dv_capability_mean_isp_m_s": round(dv_cap_mean, 1),
-        "dv_capability_eol_isp_m_s": round(dv_cap_eol, 1),
-        "disposal_share_of_capability_pct": round(100 * dv / dv_cap_mean, 1),
-        "disposal_share_of_required_64p1_pct": round(100 * dv / 64.1, 1),
-        "disposal_propellant_kg_isp196": round(mp_disp_196, 3),
-        "disposal_propellant_kg_isp205": round(mp_disp_205, 3),
-        "reserve_policy_m_s": 38.0,
-        "check_reserve_equals_1p1_dv": round(1.1 * dv, 1),
-        "config_values": "66.9 m/s capability; 0.211 kg disposal propellant; 38 m/s reserve",
+        "wet_mass_kg": round(m_wet, 3),
+        "dv_capability_m_s": round(L["capability"], 1),
+        "dv_per_arc_m_s": round(L["dv_arc"], 4),
+        "eta_apsis": round(L["eta_apsis"], 3),
+        "disposal_as_arcs": arcs,
+        "disposal_share_of_capability_pct": round(100 * arcs["dv_arcs_m_s"] / L["capability"], 1),
+        "disposal_share_of_required_pct": round(100 * arcs["dv_arcs_m_s"] / REQUIRED_2YR_DV, 1),
+        "reserve_policy_m_s": RESERVE_POLICY_DV,
+        "check_reserve_1p1_dv_arcs": round(1.1 * arcs["dv_arcs_m_s"], 2),
+        "config_values": "354 m/s capability; 35.60 m/s disposal as ~460 arcs; 40 m/s reserve",
+        "former": {
+            "dv_capability_mean_isp_m_s": round(f_cap, 1),
+            "disposal_share_of_capability_pct": round(100 * dv / f_cap, 1),
+            "disposal_propellant_kg_isp196": round(former_disposal_propellant(dv, 196.0), 3),
+            "disposal_propellant_kg_isp205": round(former_disposal_propellant(dv, 205.0), 3),
+            "reserve_policy_m_s": 38.0,
+        },
     }
 
     # H5 drag make-up per year (design case)

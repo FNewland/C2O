@@ -32,6 +32,23 @@
 - Fixed house-style hits; corrected Chapter 11's downlink shares and Chapter 1's pointer to P2-DR-06; stated the altitude convention in WE2.4.
 - Full log in REVIEW.md.
 
+## 2026-12-04 — Iodine propulsion baseline (revision pass)
+
+EOSAT-1's propulsion moved to an NPT30-I2-class iodine gridded-ion thruster (`docs/compliance/EOSAT1_IODINE_BASELINE.md`).
+P2's two indexed passages (Chapter 1 face table, Chapter 9 velocity direction) name only the thruster's position on
+the −X face and its +X thrust axis, which did not change; they stay. The mass passages did change.
+
+- **Scripts.** `ch01_resource_envelope.py` reads the wet mass from `prop.yaml` (12.378 kg) and records the 1.10 kg
+  outside the thermal model with the 0.33 kg iodine saving; `ch13_sar_feasibility.py` mass ratio 85 / 12.378 = 6.87;
+  `fig_P2_13_1_needs_vs_bus.py` label. All three rerun 2026-12-04 (`ch01_resource_envelope.json` written with `--json`).
+- **Numbers that moved.** Wet 12.40 → 12.378 kg; EOSAT-1/AIS wet 12.7 → 12.678 kg, 0.678 kg over the CDS figure;
+  mass outside the thermal model 0.77 → 1.10 kg; ICEYE mass ratio 6.85 → 6.87.
+- **Chapters.** Front matter; Ch 1 (§1.5 mass paragraph, Table 1.4, P2-DR-01); Ch 13 (Table 13.4 mass row); Appendix F.
+- **Findings.** P2-DR-01 gains option (d): book the AIS mass against the 0.33 kg the iodine unit saved, which keeps
+  the wet mass at 12.378 kg but spends margin that `prop.yaml` holds for the series; the recommendation stays (a)
+  unless the author releases that margin.
+- Draft PDF rebuilt 2026-12-04.
+
 ## Chapter drafting logs (merged at review, 2026-12-03)
 
 Drafting logs of the chapter passes, appended by chapter. Provisional finding numbers in these logs map to the final identifiers as P2-DR-51 → P2-DR-06, P2-DR-61 → P2-DR-07, P2-DR-62 → P2-DR-08; worked-example labels in them are the drafting labels, before the review renumbering listed in REVIEW.md.

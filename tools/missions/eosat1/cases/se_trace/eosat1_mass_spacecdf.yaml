@@ -1,0 +1,182 @@
+schema: c2o.se_trace.budget/1
+title: EOSAT-1 Phase A mass budget from the SpaceCDF roll-up
+budget: mass
+kind: allocation
+unit: kg
+policy: d1_table_8_4
+allocation:
+  value: 12 kg
+  source: SpaceCDF mass limit (cds:6U)
+propellant:
+  value:
+    eosat1: subsystems/prop.yaml:propellant_mass_kg
+  source: prop.yaml propellant_mass_kg (0.378 kg iodine)
+snapshots:
+- review: SRR
+  phase: A
+items:
+- name: Iodine ion thruster
+  cbe: 1.2 kg
+  category:
+    A: A
+  source: SpaceCDF roll-up unit (category from trl)
+- name: Imager
+  cbe: 1.1 kg
+  category:
+    A: C
+  source: SpaceCDF roll-up unit (category from trl)
+- name: Structure 6U
+  cbe: 0.7 kg
+  category:
+    A: A
+  source: SpaceCDF roll-up unit (category from trl)
+- name: Battery
+  cbe: 0.564 kg
+  category:
+    A: A
+  source: SpaceCDF roll-up unit (category from trl)
+- name: Reaction wheel x4
+  cbe: 0.46 kg
+  category:
+    A: B
+  source: SpaceCDF roll-up unit (category from trl)
+- name: S-band transceiver
+  cbe: 0.246 kg
+  category:
+    A: B
+  source: SpaceCDF roll-up unit (category from trl)
+- name: EPS PCDU
+  cbe: 0.181 kg
+  category:
+    A: A
+  source: SpaceCDF roll-up unit (category from trl)
+- name: Star tracker x2
+  cbe: 0.068 kg
+  category:
+    A: A
+  source: SpaceCDF roll-up unit (category from trl)
+- name: S-band patch
+  cbe: 0.045 kg
+  category:
+    A: A
+  source: SpaceCDF roll-up unit (category from trl)
+- name: Magnetorquer
+  cbe: 0.03 kg
+  category:
+    A: A
+  source: SpaceCDF roll-up unit (category from trl)
+- name: OBC
+  cbe: 0.024 kg
+  category:
+    A: A
+  source: SpaceCDF roll-up unit (category from trl)
+- name: GNSS receiver
+  cbe: 0.02 kg
+  category:
+    A: A
+  source: SpaceCDF roll-up unit (category from trl)
+- name: Battery heater
+  cbe: 0.01 kg
+  category:
+    A: B
+  source: SpaceCDF roll-up unit (category from trl)
+- name: harness (SpaceCDF estimate)
+  cbe: 0.247 kg
+  category:
+    A: D
+  source: SpaceCDF roll-up harness_kg
+context:
+  phase: A
+  element: 1000 Space segment
+  baseline: MB-1
+seeded_from:
+- tool: spacecdf
+  case: eosat1_study.yaml
+  output: rollup.mass.units[Iodine ion thruster].cbe
+  value: 1.2
+  unit: kg
+  into: items[name=Iodine ion thruster].cbe
+- tool: spacecdf
+  case: eosat1_study.yaml
+  output: rollup.mass.units[Imager].cbe
+  value: 1.1
+  unit: kg
+  into: items[name=Imager].cbe
+- tool: spacecdf
+  case: eosat1_study.yaml
+  output: rollup.mass.units[Structure 6U].cbe
+  value: 0.7
+  unit: kg
+  into: items[name=Structure 6U].cbe
+- tool: spacecdf
+  case: eosat1_study.yaml
+  output: rollup.mass.units[Battery].cbe
+  value: 0.564
+  unit: kg
+  into: items[name=Battery].cbe
+- tool: spacecdf
+  case: eosat1_study.yaml
+  output: rollup.mass.units[Reaction wheel].cbe
+  value: 0.46
+  unit: kg
+  into: items[name=Reaction wheel x4].cbe
+- tool: spacecdf
+  case: eosat1_study.yaml
+  output: rollup.mass.units[S-band transceiver].cbe
+  value: 0.246
+  unit: kg
+  into: items[name=S-band transceiver].cbe
+- tool: spacecdf
+  case: eosat1_study.yaml
+  output: rollup.mass.units[EPS PCDU].cbe
+  value: 0.181
+  unit: kg
+  into: items[name=EPS PCDU].cbe
+- tool: spacecdf
+  case: eosat1_study.yaml
+  output: rollup.mass.units[Star tracker].cbe
+  value: 0.068
+  unit: kg
+  into: items[name=Star tracker x2].cbe
+- tool: spacecdf
+  case: eosat1_study.yaml
+  output: rollup.mass.units[S-band patch].cbe
+  value: 0.045
+  unit: kg
+  into: items[name=S-band patch].cbe
+- tool: spacecdf
+  case: eosat1_study.yaml
+  output: rollup.mass.units[Magnetorquer].cbe
+  value: 0.03
+  unit: kg
+  into: items[name=Magnetorquer].cbe
+- tool: spacecdf
+  case: eosat1_study.yaml
+  output: rollup.mass.units[OBC].cbe
+  value: 0.024
+  unit: kg
+  into: items[name=OBC].cbe
+- tool: spacecdf
+  case: eosat1_study.yaml
+  output: rollup.mass.units[GNSS receiver].cbe
+  value: 0.02
+  unit: kg
+  into: items[name=GNSS receiver].cbe
+- tool: spacecdf
+  case: eosat1_study.yaml
+  output: rollup.mass.units[Battery heater].cbe
+  value: 0.01
+  unit: kg
+  into: items[name=Battery heater].cbe
+- tool: spacecdf
+  case: eosat1_study.yaml
+  output: rollup.mass.harness_kg
+  value: 0.247
+  unit: kg
+  into: items[name=harness (SpaceCDF estimate)].cbe
+- tool: spacecdf
+  case: eosat1_study.yaml
+  output: rollup.mass.limit_kg
+  value: 12.0
+  unit: kg
+  into: allocation.value

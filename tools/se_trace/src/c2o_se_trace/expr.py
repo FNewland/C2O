@@ -3,9 +3,9 @@
 A trace may derive the value it checks from several configuration keys, for example the
 delta-V capability of SR-DV-001::
 
-    derive: "mean(isp_bol, isp_eol) * g0 * log((dry + mp) / dry)"
+    derive: "isp * g0 * log((dry + mp) / dry)"
     refs: {dry: subsystems/prop.yaml:sc_dry_mass_kg, mp: subsystems/prop.yaml:propellant_mass_kg,
-           isp_bol: ext:d2.former_prop.isp_bol_s, isp_eol: ext:d2.former_prop.isp_eol_s}
+           isp: subsystems/prop.yaml:isp_s}
 
 Only numbers, strings, names bound by ``refs``/``raw_refs`` or the constants below, the
 operators + - * / ** and unary minus, comparisons are refused, and calls to the functions in

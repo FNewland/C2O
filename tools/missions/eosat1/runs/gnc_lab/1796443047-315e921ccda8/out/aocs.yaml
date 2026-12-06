@@ -1,0 +1,175 @@
+# aocs.yaml overlay written by c2o_gnc_lab 0.1.0 (2026-12-05).
+# Merge it into sim/configs/eosat1/subsystems/aocs.yaml (or use the merged copy
+# next to it). Keys follow the simulator schema (smo_common.config.schemas).
+# Merged with the shipped file; comments of the shipped file are not kept.
+model: aocs_basic
+modes:
+- nominal
+- detumble
+- safe
+- wheel_desat
+- slew
+mass_properties:
+  mass_kg: 12.0
+  inertia_kgm2:
+  - - 0.18
+    - 0.002
+    - -0.003
+  - - 0.002
+    - 0.15
+    - 0.001
+  - - -0.003
+    - 0.001
+    - 0.06
+reaction_wheels:
+  count: 4
+  geometry: pyramid
+  max_speed_rpm: 5500
+  nominal_speed_rpm: 1200
+  desaturation_speed_rpm: 200
+  rotor_inertia_kgm2: 5.2e-05
+  max_torque_nm: 0.002
+  motor_tau_s: 0.05
+  coulomb_friction_nm: 2.0e-06
+  viscous_friction_nm_per_rads: 1.0e-08
+magnetorquers:
+  count: 3
+  max_dipole_am2: 1.6
+  bdot_gain_am2_per_tps: 500000.0
+  coarse_sun_mag:
+    kp_nm: 6.0e-05
+    bdot_gain_am2_per_tps: 1.0e6
+    kd_nms: 0.005
+  desaturation:
+    gain_per_s: 0.002
+    deadband_nms: 0.0005
+    timeout_s: 3600.0
+    saturate_rods: false
+disturbances:
+  residual_dipole_am2:
+  - 0.008
+  - -0.005
+  - 0.006
+  drag_area_m2: 0.06
+  cp_cg_offset_m: 0.03
+  srp_area_m2: 0.34
+  cd: 2.2
+  cr: 1.5
+  rho_kgm3: 2.0e-12
+integration:
+  h_s: 0.5
+  max_substeps: 120
+  secular_above_speed: 60.0
+sensors:
+  star_tracker:
+    nea_cross_arcsec: 6.0
+    nea_roll_arcsec: 40.0
+    lf_bias_arcsec: 3.0
+    misalign_arcsec: 15.0
+  gyro:
+    arw_dps_rtsec: 0.001
+    bias_tau_s: 1800.0
+    bias_ss_dps: 2.8e-05
+    noise_dps: 0.0005
+    max_rate_dps: 400.0
+    tempco_dps_per_k: 2.0e-06
+    dead_axis_arw_dps_rtsec: 0.1
+    calibration:
+      duration_s: 300.0
+      min_duration_s: 30.0
+      max_duration_s: 1800.0
+      max_rate_dps: 0.1
+      settle_s: 30.0
+control:
+  modes:
+    'OFF':
+      min_dwell_s: 0.0
+      power_w: 1.0
+    SAFE_BOOT:
+      min_dwell_s: 5.0
+      power_w: 2.5
+    DETUMBLE:
+      min_dwell_s: 10.0
+      power_w: 4.0
+    COARSE_SUN:
+      min_dwell_s: 20.0
+      power_w: 4.0
+      pointing_sigma_deg: 1.5
+    NOMINAL:
+      omega_n_rad_s: 0.04
+      zeta: 0.7
+      min_dwell_s: 10.0
+      power_w: 9.0
+      pointing_sigma_deg: 0.02
+    FINE_POINT:
+      omega_n_rad_s: 0.08
+      zeta: 0.75
+      min_dwell_s: 10.0
+      power_w: 15.0
+      pointing_sigma_deg: 0.007
+    SLEW:
+      omega_n_rad_s: 0.06
+      zeta: 0.9
+      min_dwell_s: 0.0
+      power_w: 12.0
+      pointing_sigma_deg: 0.1
+    DESAT:
+      omega_n_rad_s: 0.02
+      zeta: 0.7
+      min_dwell_s: 10.0
+      power_w: 6.0
+      pointing_sigma_deg: 0.05
+    ECLIPSE:
+      omega_n_rad_s: 0.04
+      zeta: 0.7
+      min_dwell_s: 5.0
+      power_w: 7.0
+      pointing_sigma_deg: 0.05
+    INERTIAL:
+      omega_n_rad_s: 0.04
+      zeta: 0.7
+      min_dwell_s: 10.0
+      power_w: 9.0
+      pointing_sigma_deg: 0.02
+  transitions:
+    safe_boot_init_s: 30.0
+    detumble_exit_rate_dps: 0.5
+    detumble_exit_hold_s: 30.0
+    coarse_sun_error_deg: 15.0
+    coarse_sun_hold_s: 60.0
+    eclipse_entry_debounce_s: 5.0
+    desat_exit_hold_s: 10.0
+num_wheels: 4
+attitude_error_deadband_deg: 0.005
+param_ids:
+  att_q1: 512
+  att_q2: 513
+  att_q3: 514
+  att_q4: 515
+  rate_roll: 516
+  rate_pitch: 517
+  rate_yaw: 518
+  rw1_speed: 519
+  rw2_speed: 520
+  rw3_speed: 521
+  rw4_speed: 522
+  mag_x: 523
+  mag_y: 524
+  mag_z: 525
+  aocs_mode: 527
+  gps_lat: 528
+  gps_lon: 529
+  gps_alt: 530
+  gps_ecef_x: 561
+  gps_ecef_y: 562
+  gps_ecef_z: 563
+  gps_vel_x: 564
+  gps_vel_y: 565
+  gps_vel_z: 566
+  solar_beta: 534
+  att_error: 535
+  rw1_temp: 536
+  rw2_temp: 537
+  rw3_temp: 538
+  rw4_temp: 539
+  slew_state: 658

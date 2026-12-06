@@ -1,8 +1,9 @@
   input  altitude_km (orbit.yaml altitude_km): 513.0
   input  inclination_deg (orbit.yaml): 97.39
   input  dry_mass_kg (prop.yaml sc_dry_mass_kg): 12.0
-  input  propellant_kg (prop.yaml propellant_mass_kg): 0.4
-  input  isp_bol_s / isp_eol_s (prop.yaml): [220.0, 196.0]
+  input  propellant_kg (prop.yaml propellant_mass_kg): 0.378
+  input  isp_s (prop.yaml): 1165.0
+  input  thrust_n (prop.yaml): 0.0008
   input  C_D (aocs.yaml disturbances.cd): 2.2
   input  B_kg_m2 (prop.yaml comment): 77.9
   input  drag_area_m2 (manual 07_orbit_ops.md): 0.07
@@ -32,15 +33,17 @@ H3
     config_values_yr: [1.5, 4.2]
     margin_vs_5yr_at_solmin_pct: 16.6
 H4
-    dv_capability_mean_isp_m_s: 66.9
-    dv_capability_eol_isp_m_s: 63.0
-    disposal_share_of_capability_pct: 51.3
-    disposal_share_of_required_64p1_pct: 53.5
-    disposal_propellant_kg_isp196: 0.217
-    disposal_propellant_kg_isp205: 0.207
-    reserve_policy_m_s: 38.0
-    check_reserve_equals_1p1_dv: 37.8
-    config_values: 66.9 m/s capability; 0.211 kg disposal propellant; 38 m/s reserve
+    wet_mass_kg: 12.378
+    dv_capability_m_s: 354.3
+    dv_per_arc_m_s: 0.0776
+    eta_apsis: 0.964
+    disposal_as_arcs: {'dv_arcs_m_s': 35.6, 'arcs': 459.1, 'days': 30.1, 'firing_h': 153.0, 'iodine_g_rocket': 38.4, 'iodine_g_sim': 97.8}
+    disposal_share_of_capability_pct: 10.0
+    disposal_share_of_required_pct: 54.1
+    reserve_policy_m_s: 40.0
+    check_reserve_1p1_dv_arcs: 39.16
+    config_values: 354 m/s capability; 35.60 m/s disposal as ~460 arcs; 40 m/s reserve
+    former: {'dv_capability_mean_isp_m_s': 66.9, 'disposal_share_of_capability_pct': 51.3, 'disposal_propellant_kg_isp196': 0.217, 'disposal_propellant_kg_isp205': 0.207, 'reserve_policy_m_s': 38.0}
 H5
     rho_design_kg_m3: 6.456e-13
     v_m_s: 7605.0

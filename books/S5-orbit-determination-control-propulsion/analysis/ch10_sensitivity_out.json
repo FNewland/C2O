@@ -34,47 +34,170 @@
       "solar_min": 4.6480441352695925
     }
   },
-  "breakeven_mean": {
-    "drag_per_yr_max": 8.74398398729387,
-    "k_max": 1.1570875842467168,
-    "B_min": 67.32420350937755
-  },
-  "breakeven_blowdown": {
-    "drag_per_yr_max": 8.268702624365382,
-    "k_max": 1.0941938089530352,
-    "B_min": 71.19396889527056
-  },
-  "breakeven_floor": {
-    "drag_per_yr_max": 7.921971248986999,
-    "k_max": 1.0483109973991591,
-    "B_min": 74.31000933241044
+  "breakeven_iodine": {
+    "capability_after_losses": {
+      "total_max_m_s": 326.85802902141705,
+      "drag_per_yr_max": 120.5869095783688,
+      "k_max": 15.957213107728293,
+      "B_min": 4.88180482858075
+    },
+    "iodine_at_sim_213mg_per_arc": {
+      "total_max_m_s": 130.71806180433705,
+      "drag_per_yr_max": 35.67783286101819,
+      "k_max": 4.72123204894957,
+      "B_min": 16.499930355537604
+    },
+    "rated_firing_hours_1500h": {
+      "total_max_m_s": 349.006301502666,
+      "drag_per_yr_max": 130.17490632349825,
+      "k_max": 17.225988531803683,
+      "B_min": 4.522236843254378
+    },
+    "rated_impulse_5500Ns": {
+      "total_max_m_s": 444.3367264501535,
+      "drag_per_yr_max": 171.4434885518478,
+      "k_max": 22.687042004142704,
+      "B_min": 3.4336781315860967
+    }
   },
   "k1p5": {
     "drag_per_yr": 11.335335509178003,
-    "total": 72.87015174086591,
-    "margin_mean": -5.986022015552351,
-    "margin_bd": -7.083921963917163
+    "total": 74.4868929215862,
+    "total_m_s": 74.4868929215862,
+    "arcs": 960.4153756077022,
+    "iodine_rocket_kg": 0.1109643714890314,
+    "iodine_sim_kg": 0.22356847500444055,
+    "load_over_sim": 1.6907571606081409,
+    "impulse_Ns": 921.9987605833941,
+    "impulse_frac": 0.16763613828788984,
+    "fire_h": 320.1384585359007,
+    "fire_frac": 0.21342563902393383,
+    "cycles_over_qual": 8.811150234933049,
+    "life_test_cycles_1p5": 1440.6230634115534,
+    "former_total": 72.87015174086591,
+    "former_margin_mean": -5.986022015552351,
+    "former_margin_bd": -7.083921963917163
   },
   "options_total": {
-    "A_configured": 64.14194339879883,
-    "B_tracking_maintain_with_disposal": 110.55627668204173,
-    "C_tracking_maintain_no_disposal": 70.91624996737701,
-    "D_body_only_feathered_with_disposal": 66.64196704239023,
-    "E_tracking_maintain_1yr_no_disposal": 38.9808749836885
+    "A_configured": 65.75868457951914,
+    "B_tracking_maintain_with_disposal": 112.17301786276204,
+    "C_tracking_maintain_no_disposal": 71.05083961709431,
+    "D_body_only_feathered_with_disposal": 68.25870822311053,
+    "E_tracking_maintain_1yr_no_disposal": 39.11546463340581
   },
-  "options_margin_mean": {
-    "A_configured": 2.7421863265147266,
-    "B_tracking_maintain_with_disposal": -43.67214695672817,
-    "C_tracking_maintain_no_disposal": -4.032120242063456,
-    "D_body_only_feathered_with_disposal": 0.24216268292332188,
-    "E_tracking_maintain_1yr_no_disposal": 27.903254741625055
+  "options_iodine": {
+    "A_configured": {
+      "total_m_s": 65.75868457951914,
+      "arcs": 847.876039297175,
+      "iodine_rocket_kg": 0.10021529482363205,
+      "iodine_sim_kg": 0.19959759637029825,
+      "load_over_sim": 1.8938103808561169,
+      "impulse_Ns": 813.9609977252879,
+      "impulse_frac": 0.1479929086773251,
+      "fire_h": 282.62534643239167,
+      "fire_frac": 0.18841689762159444,
+      "cycles_over_qual": 7.77867925960711,
+      "life_test_cycles_1p5": 1271.8140589457626
+    },
+    "B_tracking_maintain_with_disposal": {
+      "total_m_s": 112.17301786276204,
+      "arcs": 1446.330849067988,
+      "iodine_rocket_kg": 0.1572937474082241,
+      "iodine_sim_kg": 0.3270684708514815,
+      "load_over_sim": 1.1557213051319948,
+      "impulse_Ns": 1388.4776151052686,
+      "impulse_frac": 0.2524504754736852,
+      "fire_h": 482.1102830226627,
+      "fire_frac": 0.3214068553484418,
+      "cycles_over_qual": 13.26909035842191,
+      "life_test_cycles_1p5": 2169.496273601982
+    },
+    "C_tracking_maintain_no_disposal": {
+      "total_m_s": 71.05083961709431,
+      "arcs": 916.1117633129098,
+      "iodine_rocket_kg": 0.10673361535478855,
+      "iodine_sim_kg": 0.2141318055856498,
+      "load_over_sim": 1.765267887066899,
+      "impulse_Ns": 879.4672927803934,
+      "impulse_frac": 0.15990314414188972,
+      "fire_h": 305.3705877709699,
+      "fire_frac": 0.20358039184731327,
+      "cycles_over_qual": 8.404695076265227,
+      "life_test_cycles_1p5": 1374.1676449693648
+    },
+    "D_body_only_feathered_with_disposal": {
+      "total_m_s": 68.25870822311053,
+      "arcs": 880.1107191517315,
+      "iodine_rocket_kg": 0.1032948902813249,
+      "iodine_sim_kg": 0.2064635831793188,
+      "load_over_sim": 1.8308313465222463,
+      "impulse_Ns": 844.9062903856621,
+      "impulse_frac": 0.15361932552466584,
+      "fire_h": 293.37023971724375,
+      "fire_frac": 0.19558015981149585,
+      "cycles_over_qual": 8.074410267447078,
+      "life_test_cycles_1p5": 1320.1660787275973
+    },
+    "E_tracking_maintain_1yr_no_disposal": {
+      "total_m_s": 39.11546463340581,
+      "arcs": 504.34502211697617,
+      "iodine_rocket_kg": 0.06735883777411189,
+      "iodine_sim_kg": 0.1264254897109159,
+      "load_over_sim": 2.9899033878716508,
+      "impulse_Ns": 484.17122123229706,
+      "impulse_frac": 0.08803113113314492,
+      "fire_h": 168.11500737232535,
+      "fire_frac": 0.11207667158155023,
+      "cycles_over_qual": 4.627018551531892,
+      "life_test_cycles_1p5": 756.5175331754642
+    }
   },
-  "options_margin_bd": {
-    "A_configured": 1.6442863781499142,
-    "B_tracking_maintain_with_disposal": -44.77004690509298,
-    "C_tracking_maintain_no_disposal": -5.130020190428269,
-    "D_body_only_feathered_with_disposal": -0.8557372654414905,
-    "E_tracking_maintain_1yr_no_disposal": 26.805354793260243
+  "options_margin_iodine": {
+    "A_configured": 261.0993444418979,
+    "B_tracking_maintain_with_disposal": 214.68501115865502,
+    "C_tracking_maintain_no_disposal": 255.80718940432274,
+    "D_body_only_feathered_with_disposal": 258.5993207983065,
+    "E_tracking_maintain_1yr_no_disposal": 287.74256438801126
+  },
+  "former": {
+    "breakeven": {
+      "mean": {
+        "drag_per_yr_max": 8.74398398729387,
+        "k_max": 1.1570875842467168,
+        "B_min": 67.32420350937755
+      },
+      "blowdown": {
+        "drag_per_yr_max": 8.268702624365382,
+        "k_max": 1.0941938089530352,
+        "B_min": 71.19396889527056
+      },
+      "floor": {
+        "drag_per_yr_max": 7.921971248986999,
+        "k_max": 1.0483109973991591,
+        "B_min": 74.31000933241044
+      }
+    },
+    "options_total": {
+      "A_configured": 64.14194339879883,
+      "B_tracking_maintain_with_disposal": 110.55627668204173,
+      "C_tracking_maintain_no_disposal": 70.91624996737701,
+      "D_body_only_feathered_with_disposal": 66.64196704239023,
+      "E_tracking_maintain_1yr_no_disposal": 38.9808749836885
+    },
+    "options_margin_mean": {
+      "A_configured": 2.7421863265147266,
+      "B_tracking_maintain_with_disposal": -43.67214695672817,
+      "C_tracking_maintain_no_disposal": -4.032120242063456,
+      "D_body_only_feathered_with_disposal": 0.24216268292332188,
+      "E_tracking_maintain_1yr_no_disposal": 27.903254741625055
+    },
+    "options_margin_bd": {
+      "A_configured": 1.6442863781499142,
+      "B_tracking_maintain_with_disposal": -44.77004690509298,
+      "C_tracking_maintain_no_disposal": -5.130020190428269,
+      "D_body_only_feathered_with_disposal": -0.8557372654414905,
+      "E_tracking_maintain_1yr_no_disposal": 26.805354793260243
+    }
   },
   "power_ratio_feathered_vs_tracking": 0.5068628760888387,
   "power_feathered_W_indicative": 22.859515711606626,

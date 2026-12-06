@@ -14,7 +14,7 @@ OUT = VOL / "figures" / "out"
 def J(name):
     return json.loads((VOL / "analysis" / f"{name}_out.json").read_text())
 import ch09_common as C
-p = C.prop_cfg()
+p = C.former_prop()      # former monopropellant module (worked design of Chapter 13)
 v_t = p["tank_volume_cm3"]; rho = p["propellant_density_kg_m3"]; m0 = p["propellant_mass_kg"]; p0 = p["tank_pressure_bol_bar"]
 vu0 = v_t - m0 / rho * 1e6
 used = np.linspace(0, m0, 200)

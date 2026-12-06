@@ -16,17 +16,6 @@
     "L_mtq_mm": 75.8
   },
   "screen": {
-    "Propellant tank (Al, X-3)": {
-      "beta_kg_m2": 21.91,
-      "Q_demise_kJ": 166.1,
-      "Q_absorbed_peak_kJ": 166.1,
-      "demise_ratio": 1.0,
-      "demised": true,
-      "demise_alt_km": 74.2,
-      "melt_reached": true,
-      "n": 1,
-      "mass_each_kg": 0.18
-    },
     "Reaction-wheel flywheel (steel, X-5)": {
       "beta_kg_m2": 54.65,
       "Q_demise_kJ": 97.0,
@@ -85,7 +74,6 @@
   },
   "heat_factor_sensitivity_demise_ratio": {
     "x0.6": {
-      "Propellant tank (Al, X-3)": 1.0,
       "Reaction-wheel flywheel (steel, X-5)": 0.9,
       "Optical element (glass, X-4: 3 x 0.10 kg)": 1.0,
       "Magnetorquer core (3, assumed 0.03 kg)": 1.0,
@@ -93,7 +81,6 @@
       "Structure rail (Al, 0.20 kg)": 1.0
     },
     "x1.0": {
-      "Propellant tank (Al, X-3)": 1.0,
       "Reaction-wheel flywheel (steel, X-5)": 1.0,
       "Optical element (glass, X-4: 3 x 0.10 kg)": 1.0,
       "Magnetorquer core (3, assumed 0.03 kg)": 1.0,
@@ -101,7 +88,6 @@
       "Structure rail (Al, 0.20 kg)": 1.0
     },
     "x1.4": {
-      "Propellant tank (Al, X-3)": 1.0,
       "Reaction-wheel flywheel (steel, X-5)": 1.0,
       "Optical element (glass, X-4: 3 x 0.10 kg)": 1.0,
       "Magnetorquer core (3, assumed 0.03 kg)": 1.0,
@@ -139,6 +125,7 @@
     "limit": 0.0001
   },
   "WE8_3": {
+    "basis": "former 560 cm3 tank (worked example; not in the iodine baseline)",
     "m_ti_kg": 0.146,
     "Ti": {
       "beta_kg_m2": 17.72,
@@ -160,9 +147,7 @@
       "demise_ratio": 1.0,
       "demised": true,
       "demise_alt_km": 74.2,
-      "melt_reached": true,
-      "n": 1,
-      "mass_each_kg": 0.18
+      "melt_reached": true
     },
     "Ti_2mm": {
       "beta_kg_m2": 35.44,

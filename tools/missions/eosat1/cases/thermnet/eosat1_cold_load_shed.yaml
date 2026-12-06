@@ -1,0 +1,93 @@
+schema: c2o.thermnet.orbit/1
+title: EOSAT-1 cold-season load shed, tumbling, battery and OBC heaters, iodine configuration
+note: 'Cold environment 1322 / 0.25 / 218, beta -30.44 deg, AOCS off (orientation-averaged loads), OBC line and
+  receiver only, battery and OBC thermostats. books/S2 ch07_mli.json WE7_3 "configured": battery duty 53.6 % (the
+  simulator measured 49.0 %). Heater sizing: battery authority 26.7 K and OBC 6.1 K (NUMBERS H5). The thermostat
+  settles into a two-orbit cycle: the state never repeats from one orbit to the next within 1e-3 K and the single-orbit
+  duty alternates between 51.9 % and 53.6 %. The book''s 53.6 % is the 80th (last) orbit of such a run; this case
+  reproduces it with the same stopping rule and also reports the duty averaged over the last 20 orbits.
+
+  '
+network: eosat1
+orbit:
+  from: eosat1
+  beta: -30.44 deg
+  n_phase: 720
+environment: cold
+attitude: tumble
+array: eosat1
+loads:
+  obc: 3 W
+  structure: 3 W
+  ttc: 1.5 W
+heaters:
+- battery
+- obc
+solver:
+  method: implicit
+  tol_K: 0.001
+  max_orbits: 80
+  require_convergence: false
+  average_orbits: 20
+report_nodes:
+- battery
+- structure
+- obc
+- payload
+- prop
+- thruster
+- panel_mz
+heater_sizing:
+- node: battery
+  heater: battery
+  target: 5 degC
+  duty_limit: 0.7
+- node: obc
+  heater: obc
+  target: -10 degC
+  duty_limit: 0.7
+limits:
+  payload:
+  - -20 degC
+  - 40 degC
+  battery: &id001
+  - 0 degC
+  - 45 degC
+  obc: &id002
+  - -25 degC
+  - 85 degC
+  prop: &id003
+  - -40 degC
+  - 50 degC
+uncertainty: 10 K
+context:
+  phase: B
+seeded_from:
+- tool: standard
+  output: GS-BPX charge range (V1 Table 3.5)
+  value: *id001
+  into: limits.battery
+- tool: standard
+  output: iOBC-class operating range (V1 H3.2)
+  value: *id002
+  into: limits.obc
+- tool: spacecdf
+  case: eosat1_study.yaml
+  output: payload_temp_min_c
+  value: -20.0
+  unit: degC
+  into: limits.payload[0]
+- tool: spacecdf
+  case: eosat1_study.yaml
+  output: payload_temp_max_c
+  value: 40.0
+  unit: degC
+  into: limits.payload[1]
+- tool: standard
+  output: 'NPT30-I2 brochure: operating temperature -40 to +50 degC'
+  value: *id003
+  into: limits.prop
+- tool: standard
+  output: 'S2 Ch. 11 / ECSS-E-ST-31C: Phase B uncorrelated model'
+  value: 10 K
+  into: uncertainty

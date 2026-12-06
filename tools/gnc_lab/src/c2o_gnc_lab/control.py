@@ -82,6 +82,20 @@ def loop_axis(axis: str, inertia: float, omega_n: float, zeta: float, delay_s: f
                     None if rate_cap is None else rate_cap * zeta / omega_n)
 
 
+def open_loop_response(kp: float, kd: float, inertia: float, delay_s: float = 0.0, w_lo: float | None = None,
+                       w_hi: float | None = None, n: int = 121) -> dict:
+    """Bode data of L(jw) = (Kd jw + Kp) e^(-jw Td) / (I (jw)^2): gain (dB) and phase (deg),
+    the phase unwrapped (it starts at -180 deg and the delay lowers it further)."""
+    wc = crossover(kp, kd, inertia)
+    w_lo = w_lo or wc / 100.0
+    w_hi = w_hi or wc * 100.0
+    w = np.logspace(math.log10(w_lo), math.log10(w_hi), n)
+    mag = np.hypot(kp, kd * w) / (inertia * w * w)
+    ph = np.degrees(np.arctan2(kd * w, kp) - math.pi - w * delay_s)
+    return {"w_rad_s": w.tolist(), "gain_db": (20.0 * np.log10(mag)).tolist(), "phase_deg": ph.tolist(),
+            "crossover_rad_s": wc, "delay_s": delay_s}
+
+
 def loop_design(inertia, omega_n: float, zeta: float, delay_s: float = 0.0,
                 disturbance=None, orbit_rate: float | None = None,
                 rate_cap: float | None = None) -> list[LoopAxis]:

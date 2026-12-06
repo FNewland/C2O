@@ -9,7 +9,7 @@ Scripts: `analysis/ch15_extend_or_dispose.py` (≈2 min; output `ch15_extend_or_
 | Input | Value | Label | Source |
 |---|---|---|---|
 | Δv remaining at end of year 2 | 41 m/s | [A] scenario | PLAN WE 15.2 |
-| Reserve | 38 m/s | [C] | prop.yaml, NOM-014 |
+| Reserve | 38 m/s (former module, WE 15.2); iodine policy 40 m/s, 170 h, 500 starts | [C] | prop.yaml, NOM-014 |
 | Drag make-up, design / mean / ×0.35 | 7.56 / 6.66 / 2.33 m/s per yr | [D] | H5 and prop.yaml scalings |
 | Unit reliabilities (constant failure rates, calibrated at 2 yr) | 0.960 0.980 0.990 0.995 0.995 0.998 | [A] X-6 | Chapter 6 |
 | Budget structure | 15.1 m/s drag per 2 yr; 6.1 other; 34.3 disposal; ×1.05 ×1.10 | [C] | prop.yaml |
@@ -27,7 +27,7 @@ Scripts: `analysis/ch15_extend_or_dispose.py` (≈2 min; output `ch15_extend_or_
 | Option E3: altitude after 0.5 yr; Δv to 390; residual ×0.35; Δv left | 505.8 km; 32.33 m/s; 3.97 yr; 8.67 m/s | option_E3_half_year | — |
 | P(disposal) at 2 / 2.5 / 3 yr; time at 0.90 | 0.920 / 0.901 / 0.883; 2.54 yr | p_disposal | P(2)^(t/2): 0.920^1.25, 0.920^1.5; matches Chapter 6 |
 | Expected ATP ×0.35: D / E1 / E2 | 0.488 / 0.594 / 0.532 m²·yr | expected_atp_m2yr | A(t_act + P·L_res + (1 − P)·L_nat) by hand |
-| Three-year budget; shortfall; years that close | 72.8 m/s; 5.9 m/s; 2.32 yr | design_life_check | 2-yr case reproduces prop.yaml's 64.1 m/s; Chapter 4 gives 72.8 / −5.9 |
+| Three-year budget; margin; third-year arcs; starts | 74.5 m/s; 279.8 m/s; 112.5; 961 | design_life_check | 2-yr case reproduces prop.yaml's 65.76 m/s; former 72.8 m/s, −5.9 m/s, 2.32 yr |
 | Sail backup: P(disposal) at p_s 0.80 / 0.875 / 0.90 | 0.984 / 0.990 / 0.992 | ch15_successor sail_backup | 1 − 0.0797(1 − p_s) |
 | Depletion credited: perigee; residual; ATP (A 0.07) | 368 km; 1.12 / 3.19 yr; 0.218 / 0.363 m²·yr | depletion_credited | Chapter 7 (perigee check 367.7 km) |
 | Expected ATP ×0.35, P 0.99 with depletion | 0.371 m²·yr (from 0.488) | expected_atp | by hand |

@@ -40,7 +40,7 @@ original research plan; where it and the chapters differ, the chapters win and t
 Total 125 177 words (plan: about 105 000), 16 chapters in four parts (1–4, 5–8, 9–13, 14–16) and seven appendices.
 
 **Deviations from the plan.**
-- Appendix G (register of design-review findings, D2-DR-01 to D2-DR-19) added to the six planned appendices.
+- Appendix G (register of design-review findings, D2-DR-01 to D2-DR-20) added to the six planned appendices.
 - The three planned tools `reqtrace`, `margintrack` and `reviewpack` (TOOLS.md) appear in the chapters and appendices
   as two planned tools, `se_trace` (requirements, traceability, margins and VCD) and `review_pack` (review packs and
   EVM), following the series tool map; neither is built, and the chapters compute with the `analysis/` scripts.
@@ -690,7 +690,7 @@ Sources: MCO-MIB, MCO-SRB, MPIAT, GENESIS-MIB, CAIB, HITOMI, MARCO-2019, STECKLE
 - **D — `reviewpack` and EVM: user guide and validation cases**.
 - **E — Review criteria cross-reference**: ECSS reviews vs NASA reviews, objectives and evidence.
 - **F — Glossary (EN/FR) and acronyms**.
-- **G — Register of design-review findings** (added while drafting; D2-DR-01 to D2-DR-19).
+- **G — Register of design-review findings** (added while drafting; D2-DR-01 to D2-DR-20).
 
 ## Analysis scripts needed (all in `analysis/`)
 

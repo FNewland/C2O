@@ -51,9 +51,12 @@ for x, stack in ((0, e1), (1, e2)):
             ax.text(x, b + v / 2, f"{v:.1f}", ha="center", va="center", fontsize=7, color="white")
         b += v
     ax.text(x - .3, b, f"{b:.1f} m/s", ha="right", va="center", fontsize=8)
-ax.axhline(d["cap"], color=C["ink"], lw=1.4); ax.text(2.55, d["cap"] + 1.0, f"capability {d['cap']:.1f} m/s (mean Isp)", ha="right", fontsize=7)
-ax.axhline(d["cap_blow"], color=C["ink"], ls=":", lw=1); ax.text(2.55, d["cap_blow"] - 3.2, f"blowdown-integrated {d['cap_blow']} m/s", ha="right", fontsize=6.5)
+f = d["former"]
+ax.axhline(f["cap"], color=C["grey"], ls=":", lw=1)
+ax.text(2.55, f["cap"] + 1.0, f"former monopropellant module {f['cap']:.1f} m/s", ha="right", fontsize=6.5, color=C["grey"])
+ax.annotate(f"iodine thruster capability {d['cap']:.1f} m/s (off scale)", (1.9, 90), (1.9, 80), ha="center", fontsize=7,
+            arrowprops=dict(arrowstyle="->", color=C["ink"], lw=1))
 ax.set_xticks([0, 1]); ax.set_xticklabels(["EOSAT-1 rule\n(prop.yaml)", "ESA SRE-PA/2011.097"])
-ax.set_ylabel("Delta-V (m/s)"); ax.set_xlim(-.8, 2.6); ax.set_ylim(0, 82)
+ax.set_ylabel("Delta-V (m/s)"); ax.set_xlim(-.8, 2.6); ax.set_ylim(0, 90)
 ax.legend(fontsize=7, loc="lower right")
 save(fig, "fig_d2_07_3_dv")

@@ -6,10 +6,10 @@
    0.226,
    0.366
   ],
-  "wet_mass_kg": 12.4,
+  "wet_mass_kg": 12.38,
   "altitude_km": 513.0,
   "worst_pfd_excess_nominal_dB": 24.8,
-  "casualty_expectation": 3.239e-05
+  "casualty_expectation": 2.686e-05
  },
  "lifetimes_yr": {
   "active_2yr_propyaml": {
@@ -64,7 +64,7 @@
   },
   {
    "criterion": "(c)(8) casualty probability = 0",
-   "eosat1": 3.239e-05,
+   "eosat1": 2.686e-05,
    "op": "==",
    "limit": 0.0,
    "pass": false
@@ -78,13 +78,13 @@
   },
   {
    "criterion": "(c)(12) mass incl. propellant <= 180 kg",
-   "eosat1": 12.4,
+   "eosat1": 12.38,
    "op": "<=",
    "limit": 180.0,
    "pass": true
   }
  ],
- "mass_ratio_to_180kg": 0.0689,
+ "mass_ratio_to_180kg": 0.0688,
  "extra": {
   "active_max_mean_activity_yr": 4.54,
   "uk_novel_before_uk_standard_days": 184,
@@ -98,9 +98,9 @@
   "active_max_with_4yr_residual_yr": 2.0,
   "margin_5yr_rule_solmin_yr": 0.83,
   "mass_pct_of_180": 6.9,
-  "surviving_mass_kg_ch12": 0.325,
-  "counted_pieces": 6,
-  "human_area_floor_m2": 2.16,
+  "surviving_mass_kg_ch12": 0.225,
+  "counted_pieces": 5,
+  "human_area_floor_m2": 1.8,
   "overshoot_2yr_active_yr": 0.17,
   "overshoot_3yr_design_yr": 1.17
  },

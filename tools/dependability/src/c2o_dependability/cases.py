@@ -303,6 +303,19 @@ def run_rbd(path: str | Path, eosat1_root=None, lang=None, seed: int | None = No
             [i18n.t("dep.ft.mcub", lang), f"{a['mcub']:.6e}"],
             [i18n.t("dep.ft.dynamic", lang), f"{1 - RB.R(root, T):.6e}"]]))
         res.methods += ["fta_cut_sets", "fta_exact"]
+    # for the web view (additive): R(t) of the system and of each top-level block, and the requirement
+    import numpy as np
+    t_end = 1.5 * max(times)
+    ts_web = np.linspace(0.0, t_end, 41)
+    blocks_t = [RB.block_values(root, float(x)) for x in ts_web]
+    res.data["r_of_t"] = {"t_h": [_h(float(x)) for x in ts_web], "R": [float(v) for v in RB.r_curve(root, ts_web)],
+                          "R_single_string": [float(v) for v in RB.r_curve(root, ts_web, True)] if ss else None,
+                          "blocks": {nm: [float(bt[i][1]) for bt in blocks_t]
+                                     for i, (nm, _) in enumerate(blocks_t[0][:24])}}
+    if req and req.get("R_min") is not None:
+        res.data["requirement"] = {"R_min": float(req["R_min"]),
+                                   "at_h": _h(_q(req["at"], raw["requirement"]["at"], "time", "requirement.at")
+                                              if "at" in req else T)}
     if case.get("curve"):
         cv = case["curve"]
         t_end = _q(cv["to"], raw["curve"]["to"], "time", "curve.to")
@@ -379,6 +392,9 @@ def run_fta(path: str | Path, eosat1_root=None, lang=None) -> CaseResult:
     res = CaseResult("fta", case.get("title", i18n.t("dep.title.fta", lang)), {"numbers": {}})
     res.methods += ["fta_cut_sets", "fta_exact"]
     nums = res.data["numbers"]
+    # the tree itself, for the web view's fault-tree drawing (additive)
+    res.data["tree"] = {"top": tree.top, "gates": {g: {"type": gt.type, "inputs": list(gt.inputs), "k": gt.k}
+                                                   for g, gt in tree.gates.items()}}
     res.data.update({"mission_time_h": _h(T) if T else None, "q": tree.q,
                      **{k: a[k] for k in ("cut_sets", "order", "exact", "rare_event", "mcub", "repeated_events")}})
     nums.update({"Q_exact": a["exact"], "Q_rare": a["rare_event"], "Q_mcub": a["mcub"],

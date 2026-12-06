@@ -1,0 +1,1 @@
+{"state": "done", "tool": "sclink", "source": "case", "case": "eosat1_downlink_ladder.yaml", "lang": "en", "context": {"phase": "B"}, "seeded_from": [{"tool": "spacecdf", "case": "eosat1_study.yaml", "output": "link_margin_min_db", "value": 3.0}], "exit_code": 0, "passed": true, "error": null, "denied": false}

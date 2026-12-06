@@ -194,7 +194,7 @@ $$\mathbf f_{SRP} = -\nu\, P\left(\frac{1\ \mathrm{AU}}{d}\right)^2\frac{C_R A}{
 
 where $\hat{\mathbf s}$ points from the spacecraft to the Sun, $d$ is the Sun distance and $\nu$ is the shadow function, 1 in sunlight and 0 in umbra. A flat-plate (or "box-wing") model sums the forces on each face and solar array, with separate absorption, specular and diffuse reflection coefficients, and is needed when the spacecraft's attitude makes the effective area vary around the orbit.
 
-EOSAT-1's attitude model uses a cannonball with $A$ = 0.34 m² and $C_R$ = 1.5 (`aocs.yaml`), which gives an acceleration of 1.87 × 10⁻⁷ m/s² at 1 AU on the 12.40 kg spacecraft, almost identical to the drag acceleration at the design density.
+EOSAT-1's attitude model uses a cannonball with $A$ = 0.34 m² and $C_R$ = 1.5 (`aocs.yaml`), which gives an acceleration of 1.87 × 10⁻⁷ m/s² at 1 AU on the 12.378 kg spacecraft (12.40 kg with the propulsion module EOSAT-1 carried before December 2026; the difference is 0.2 %), almost identical to the drag acceleration at the design density.
 
 The shadow function needs a shadow model. The cylindrical model, used in this book's propagator and in the eclipse hand checks of the C2O core library, treats the Earth's shadow as a cylinder of radius $R_E$; the conical model distinguishes umbra and penumbra using the angular sizes of the Earth and Sun. For EOSAT-1 the two differ by about ten seconds in eclipse duration (Chapter 4). A propagator that switches SRP on and off abruptly at shadow boundaries gives an integrator trouble; production tools either locate the boundaries as events or use a smooth penumbra function [GMAT-MATH].
 
@@ -247,7 +247,7 @@ Figure 3.2 shows both long-term effects over EOSAT-1's first month. With $J_2$ a
 | Sun (tidal) | 4.73 × 10⁻⁷ | 3.83 × 10⁻⁷ | $2\mu r/d^3$ = 5.26 × 10⁻⁷ |
 | Drag, design case, $B$ = 77.9 kg/m² | | | 2.40 × 10⁻⁷ |
 | Drag, design case, $B$ = 21 kg/m² | | | 8.88 × 10⁻⁷ |
-| SRP, sunlit | 1.82 × 10⁻⁷ | 1.46 × 10⁻⁷ | 1.87 × 10⁻⁷ at 1 AU |
+| SRP, sunlit | 1.83 × 10⁻⁷ | 1.46 × 10⁻⁷ | 1.87 × 10⁻⁷ at 1 AU |
 
 *[Source: analysis/ch03_magnitude_ladder.py.]*
 

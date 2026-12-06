@@ -23,6 +23,9 @@ from typing import Any
 
 import yaml
 
+from . import _core as _c2o_core_path  # noqa: F401,E402  (puts c2o_core on the path)
+from c2o_core.casefile import without_meta  # provenance keys context, seeded_from  # noqa: E402
+
 from . import TOOL, __version__
 from . import current as CUR
 from . import derating as DR
@@ -83,7 +86,7 @@ class CaseResult:
 
 # ------------------------------------------------------------------ loading
 def _read(path: Path) -> dict:
-    doc = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    doc = without_meta(yaml.safe_load(Path(path).read_text(encoding="utf-8")))
     if not isinstance(doc, dict):
         raise CaseError(_t("err.mapping", path=path))
     return doc
@@ -326,6 +329,11 @@ def run_powertree(path, eosat1_root=None, lang=None) -> CaseResult:
         _row(res, _t("row.p_in", corner=name), r.p_in, "W", inputs,
              _t("chk.p_in", pl=f"{sum(r.load_p.values()):.4f}", pd=f"{sum(r.loss.values()):.4f}"), kind=_kind(st))
     res.data["corners"] = corners
+    # the tree's connections, for the web view's power-tree drawing (additive)
+    res.data["topology"] = {"source": tree.source,
+                            "elements": [{k: (str(e[k]) if e.get(k) is not None else None)
+                                          for k in ("name", "type", "from", "to")}
+                                         for e in doc.get("elements") or [] if isinstance(e, dict)]}
     res.tables.append(("corners", [_t("hdr.corner"), _t("hdr.v_source"), _t("hdr.i_in"), _t("hdr.p_in"),
                                    _t("hdr.p_loss"), _t("hdr.efficiency")], ctab))
     net_i, loads = tree.design_currents()

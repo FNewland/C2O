@@ -1,6 +1,6 @@
 # Appendix F — Register of Design-Review Findings
 
-Every chapter of this book analyses the EOSAT-1 baseline as it stands, and where the analysis exposes a problem the chapter presents it as a design-review finding: what was found, the analysis behind it, the options and a recommendation. This register collects the eighteen findings of the volume under their final identifiers, V1-DR-01 to V1-DR-18, in the order in which the book first raises them. Where two chapters develop the same finding it carries one identifier, and the register says which chapters develop it. Owners are named by volume; a finding that another volume owns stays open in V1 until that volume's answer is reflected in the EOSAT-1 configuration or the series baseline.
+Every chapter of this book analyses the EOSAT-1 baseline as it stands, and where the analysis exposes a problem the chapter presents it as a design-review finding: what was found, the analysis behind it, the options and a recommendation. This register collects the nineteen findings of the volume under their final identifiers, V1-DR-01 to V1-DR-19, in the order in which the book first raises them. Where two chapters develop the same finding it carries one identifier, and the register says which chapters develop it. Owners are named by volume; a finding that another volume owns stays open in V1 until that volume's answer is reflected in the EOSAT-1 configuration or the series baseline.
 
 The register follows the series rule for identifiers (`<VOL>-DR-nn`, EOSAT-1 series baseline). Findings that the series baseline already lists as shared across volumes are marked *series*; V1 teaches them and verifies the answer, and does not settle them alone.
 
@@ -10,7 +10,7 @@ The register follows the series rule for identifiers (`<VOL>-DR-nn`, EOSAT-1 ser
 
 | ID | Finding | Chapters | Owner | Affects (Appendix B) |
 |---|---|---|---|---|
-| V1-DR-01 | Unallocated dry mass: 11.23 kg identified against 12.0 kg; 0.77 kg (6.4 % of dry, 6.2 % of wet mass) to be located by measurement and reconciled; wet 12.40 kg above the CDS 6U typical 12.00 kg (*series*) | 1, 12 | S1 with V1 mass properties; V2 for the dispenser waiver | R01, R03 |
+| V1-DR-01 | Unallocated dry mass: 10.90 kg identified against 12.0 kg; 1.10 kg (9.2 % of dry, 8.9 % of wet mass) to be located by measurement and reconciled; wet 12.378 kg above the CDS 6U typical 12.00 kg (*series*) | 1, 12 | S1 with V1 mass properties; V2 for the dispenser waiver | R01, R03 |
 | V1-DR-02 | First RF transmission (UHF beacon) at about 31 min, 14 min before the CDS 45 min rule (*series*, V1-X16) | 2, 6, 12, 15 | V2 with V1 verification | R18 |
 | V1-DR-03 | LSP 70 °C bake-out 25 K above the battery red-high limit and 10 K above the BPX discharge maximum | 2, 5 | V1 (Ch. 5), launch provider acceptance | R25 |
 | V1-DR-04 | Thermal-vacuum temperatures omit the uncertainty allowance on uncorrelated predictions; GEVS route ±15 °C capped at the allowable range; OBC cold target −25 °C, 2.6 K short of GEVS | 3, 10 | V1 with S2 | R23 |
@@ -20,7 +20,7 @@ The register follows the series rule for identifiers (`<VOL>-DR-nn`, EOSAT-1 ser
 | V1-DR-08 | COM-001 step 6 reads `eps.eclipse_flag` (0x0108) as "total load power" instead of `eps.power_cons` (0x0106); the static procedure audit cannot detect it | 7 | O1 and the simulator procedure set | R29 |
 | V1-DR-09 | Half of COM-001's verifications (7 of 14) cannot be converted into telemetry checks; operations cards need a constrained verification form to serve as AIT procedures | 7 | Simulator owner, O1 | R29 |
 | V1-DR-10 | AOCS suite line yellow-high (0.7 A) leaves 12 % above the FINE_POINT average at 24.0 V and 29 % at 27.7 V; transients not covered | 8 | S4, S3 | – |
-| V1-DR-11 | Planned campaign accumulates 337 powered hours against the GEVS 1000 h baseline, 350 h failure-free and 200 h in vacuum; no tailoring recorded | 8 | D4, project product assurance | – |
+| V1-DR-11 | Planned campaign accumulates 336 powered hours against the GEVS 1000 h baseline, 350 h failure-free and 200 h in vacuum; no tailoring recorded | 8 | D4, project product assurance | – |
 | V1-DR-12 | Sine test returns to the baseline: S1's stowed first-mode goal of 100 Hz is below the 150 Hz GEVS threshold, and the dispenser is rail-style | 9 | V1 with S1 | R22 |
 | V1-DR-13 | A single-zone chamber cannot test the bus to its targets because the imager governs both plateaus (OBC 14.8 K and 14.9 K short); a second zone at the −Z face is required; TT&C, AOCS and tank limits missing | 10 | V1 with S2, S5, S8 | R23 |
 | V1-DR-14 | Four system thermal-vacuum cycles meet a third of the GEVS 12-cycle goal when supplier cycles are undocumented | 10, 14 | V1, D4 | R23 |
@@ -28,6 +28,7 @@ The register follows the series rule for identifiers (`<VOL>-DR-nn`, EOSAT-1 ser
 | V1-DR-16 | Four uplink baselines (manual, S8, planning file, simulator constant) spread over 35.5 dB; no receiver noise temperature in `ttc.yaml` | 11, 13 | S8, simulator owner | R09 |
 | V1-DR-17 | The AIT red-low for the OBC (−25 °C, V1-X15, Ch. 7) equals the Ch. 10 cold plateau target: zero margin against the chamber's control tolerance | 7, 10, 14 | V1 | R23 |
 | V1-DR-18 | The UHF beacon, powered from the non-switchable receiver line, has two physical RF inhibits (deployment switch, RBF pin) where CDS and LSP-317 ask for three | 15 | S3, S8; V2 for the launch-provider position | R27 |
+| V1-DR-19 | The iodine thruster in bake-out and TVAC: the 70 °C and 60 °C bakes are 20 K and 10 K above the unit's listed +50 °C operating maximum, and a heated reservoir with an open feed path can release up to 0.24 g of iodine over the 60 °C bake (upper bound) | 5, 10 | S5 with the supplier; V1 for the bake and TVAC procedures | R30 |
 
 *[Source: Chapters 1–15 of this book; analysis/NUMBERS_ch*.md]*
 
@@ -35,7 +36,7 @@ The register follows the series rule for identifiers (`<VOL>-DR-nn`, EOSAT-1 ser
 
 ### V1-DR-01 Unallocated dry mass (*series*)
 
-*Found.* The thermal-network node masses and named units sum to 11.23 kg against the 12.0 kg dry mass; 0.77 kg is unallocated (harness, fasteners, brackets, second units of redundant pairs, the UHF beacon). At an unknown position it is worth up to 2.8 mm of centre-of-gravity uncertainty along CDS X. The wet mass of 12.40 kg is 0.40 kg above the CDS 6U typical figure, inside the 6UXL slot limit. *Options.* Allocate the 0.77 kg item by item from datasheets; carry it as an explicit line; re-baseline after weighing. *Recommendation.* Weigh every unit and harness segment as it is integrated, build the as-built mass list, and reconcile it with the measured mass properties and S1's model before the centre of gravity and inertia are used for separation analysis or control gains. *Developed in* Chapter 1 (identification) and Chapter 12 (measurement).
+*Found.* The thermal-network node masses and named units sum to 10.90 kg against the 12.0 kg dry mass; 1.10 kg is unallocated (harness, fasteners, brackets, second units of redundant pairs, the UHF beacon, and the 0.33 kg that the iodine thruster saves against the former 1.15 kg monopropellant module, which `prop.yaml` holds as margin). At an unknown position it is worth up to 4.0 mm of centre-of-gravity uncertainty along CDS X. The wet mass of 12.378 kg is 0.378 kg above the CDS 6U typical figure, inside the 6UXL slot limit. *Options.* Allocate the 1.10 kg item by item from datasheets; carry it as an explicit line; re-baseline after weighing. *Recommendation.* Weigh every unit and harness segment as it is integrated, build the as-built mass list, and reconcile it with the measured mass properties and S1's model before the centre of gravity and inertia are used for separation analysis or control gains. *Developed in* Chapter 1 (identification) and Chapter 12 (measurement).
 
 ### V1-DR-02 First transmission before the 45-minute rule (*series*)
 
@@ -87,7 +88,7 @@ The register follows the series rule for identifiers (`<VOL>-DR-nn`, EOSAT-1 ser
 
 ### V1-DR-14 Thermal-cycle count
 
-*Found.* Four system cycles reach a third of the GEVS 12-cycle workmanship goal when the units' supplier cycles are not documented. *Options.* Four cycles plus supplier evidence; twelve system cycles (13.4 days of chamber time); four cycles plus a high-temperature burn-in. *Recommendation.* Supplier evidence where it can be obtained, burn-in where it cannot. Chapter 14 shows the cost of a rework under each option. *Developed in* Chapter 10; retest cost in Chapter 14.
+*Found.* Four system cycles reach a third of the GEVS 12-cycle workmanship goal when the units' supplier cycles are not documented. *Options.* Four cycles plus supplier evidence; twelve system cycles (13.2 days of chamber time); four cycles plus a high-temperature burn-in. *Recommendation.* Supplier evidence where it can be obtained, burn-in where it cannot. Chapter 14 shows the cost of a rework under each option. *Developed in* Chapter 10; retest cost in Chapter 14.
 
 ### V1-DR-15 FPA cooler at the hot plateau
 
@@ -104,6 +105,10 @@ The register follows the series rule for identifiers (`<VOL>-DR-nn`, EOSAT-1 ser
 ### V1-DR-18 RF inhibits for the UHF beacon
 
 *Found.* The CDS and LSP-317 require three independent RF inhibits, and a timer does not count. The S-band transmitter is on a switchable line; the beacon is deliberately on the non-switchable receiver line, so between the battery and the beacon there are only the deployment switch(es) and the RBF pin. *Options.* Three deployment switches in series, each an independent inhibit; a hardware switch in the beacon supply held by a hardware timer of at least 45 minutes; a launch-provider waiver. *Recommendation.* Three switches in series, with the hardware-timed switch if V2 resolves V1-DR-02 in hardware. *Developed in* Chapter 15.
+
+### V1-DR-19 Iodine thruster in bake-out and TVAC
+
+*Found.* The satsearch listing of the NPT30-I2-1U gives an operating range of −40 to +50 °C and no storage limit; the LSP bake of 70 °C for 3 h and its 60 °C, 6 h alternative are 20 K and 10 K above the operating maximum. Iodine sublimes: 0.56 kPa at 60 °C and 0.16 kPa at the +42.0 °C the reservoir reaches at the two-zone hot plateau (`prop.yaml` vapour fit). With the feed path open to vacuum, the simulator's open-orifice law gives up to 0.24 g over the 60 °C bake and 11 mg/h at the hot plateau; the published unit re-solidifies iodine in its feed path when unheated, so these are upper bounds (C5.22–C5.24). Iodine deposits on the coldest surface in view and corrodes silver interconnects. *Options.* (a) Supplier statement of the non-operating range and of iodine retention when unheated, then bake and test with an exit-plane cover; (b) bake the bus without the thruster, have the supplier bake the unit within its own limit, and fit it through the −X face after the system bake; (c) bake the whole spacecraft at 45 °C for the Arrhenius-equivalent 18.4 h, which by the same upper-bound law releases 0.26 g. *Recommendation.* (b) until the supplier data of (a) arrive; in TVAC the reservoir heater stays off and inhibited, and a witness plate in view of the exit plane is analysed for iodine after the run. *Developed in* Chapter 5 (bake-out), carried in Chapters 6 and 10.
 
 ## F.3 Identifiers
 

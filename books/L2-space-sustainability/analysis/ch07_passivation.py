@@ -24,14 +24,41 @@ TNT = 4.184e6  # J/kg, conventional TNT equivalent
 def main():
     prop, eps, aocs, tcs = (load("subsystems/prop.yaml"), load("subsystems/eps.yaml"),
                             load("subsystems/aocs.yaml"), load("subsystems/tcs.yaml"))
-    V_tank = prop["tank_volume_cm3"] * 1e-6
-    p_bol, p_eol = prop["tank_pressure_bol_bar"] * 1e5, prop["tank_pressure_eol_bar"] * 1e5
-    rho_p = prop["propellant_density_kg_m3"]
-    m_load = prop["propellant_mass_kg"]
+    # Iodine baseline (live prop.yaml): no pressurant and no chemical energy in the propellant.
+    # The pressurant and residue blocks below teach with the FORMER blowdown module, whose
+    # values are held constants (_prop_baselines.FORMER_MONOPROP); no retired key is read.
+    from _prop_baselines import FORMER_MONOPROP as FM, SIM_MG_PER_ARC
+    V_tank = FM["tank_volume_cm3"] * 1e-6
+    p_bol, p_eol = FM["tank_pressure_bol_bar"] * 1e5, FM["tank_pressure_eol_bar"] * 1e5
+    rho_p = FM["propellant_density_kg_m3"]
+    m_load = FM["propellant_mass_kg"]
     V_ull_bol = V_tank - m_load / rho_p
-    isp_bol, isp_eol = prop["isp_bol_s"], prop["isp_eol_s"]
-    m_min = prop["interlocks"]["prop_min_g"] / 1e3
+    isp_bol, isp_eol = FM["isp_bol_s"], FM["isp_eol_s"]
+    m_min = FM["prop_min_g"] / 1e3
     res = {}
+
+    # ------------- iodine store (live baseline)
+    def p_vap_kpa(t_c):
+        return math.exp(float(prop["vapour_a"]) - float(prop["vapour_b_k"]) / (t_c + 273.15))
+    i_load_g = 1e3 * float(prop["propellant_mass_kg"])
+    i_res_g = float(prop["interlocks"]["prop_min_g"])
+    # S5 Chapter 10 mission totals (NUMBERS I-rows): iodine used by the rocket equation
+    # 71.0 g + 10.2 g of start-up losses; simulator basis 199.6 g. [C, S5]
+    used_rocket_g, used_sim_g = 71.0 + 10.2, 199.6
+    res["iodine"] = {
+        "load_g": i_load_g, "residual_design_g": i_res_g,
+        "left_after_disposal_g_rocket_basis": round(i_load_g - used_rocket_g, 1),
+        "left_after_disposal_g_sim_basis": round(i_load_g - used_sim_g, 1),
+        "arcs_to_deplete_to_residual_sim_basis": round((i_load_g - used_sim_g - i_res_g) / (SIM_MG_PER_ARC / 1e3), 0),
+        "vapour_kpa_25C": round(p_vap_kpa(25.0), 3),
+        "vapour_kpa_50C": round(p_vap_kpa(50.0), 2),
+        "vapour_kpa_110C_limit": round(p_vap_kpa(110.0), 1),
+        "vapour_kpa_113p7C_melting": round(p_vap_kpa(113.7), 1),
+        "pressure_vessel_threshold_kpa": 690.0,
+        "ratio_threshold_to_50C": round(690.0 / p_vap_kpa(50.0), 0),
+        "pressurant_J": 0.0,
+        "note": "stores no pressure and no chemical energy; passivation = heater, power unit and line off, inhibit latched",
+    }
 
     # ------------- pressurant
     def gas(p, V):
@@ -40,15 +67,15 @@ def main():
                 "E_isothermal_to_1bar_J": round(pV * math.log(p / 1e5), 0),
                 "E_isentropic_vacuum_N2_J": round(pV / 0.4, 0),
                 "E_isentropic_vacuum_He_J": round(pV / (5 / 3 - 1), 0)}
-    res["pressurant"] = {"BOL": gas(p_bol, V_ull_bol), "EOL": gas(p_eol, V_tank),
+    res["pressurant"] = {"basis": "former blowdown tank (held constants)", "BOL": gas(p_bol, V_ull_bol), "EOL": gas(p_eol, V_tank),
                          "check_isothermal_blowdown_p_eol_bar": round(p_bol * V_ull_bol / V_tank / 1e5, 2),
                          "EOL_TNT_equiv_g_N2_bound": round(1e3 * p_eol * V_tank / 0.4 / TNT, 2)}
 
     # ------------- propellant residue and depletion burn
     def ejet(isp):
         return 0.5 * (isp * G0) ** 2
-    m_after_disposal = 0.044                     # prop.yaml propellant check
-    m_dry = prop["sc_dry_mass_kg"]
+    m_after_disposal = 0.044                     # former prop.yaml propellant check
+    m_dry = FM["sc_dry_mass_kg"]
     dv_depl = isp_eol * G0 * math.log((m_dry + m_after_disposal) / (m_dry + m_min))
     # burned retrograde at the apogee of the 513 x 390 km disposal orbit
     ra, rp = RE + 513e3, RE + 390e3
@@ -57,6 +84,7 @@ def main():
     a2 = 1 / (2 / ra - va * va / MU)
     hp2 = (2 * a2 - ra - RE) / 1e3
     res["propellant"] = {
+        "basis": "former LMP-103S module (held constants)",
         "jet_energy_MJ_per_kg_isp196": round(ejet(isp_eol) / 1e6, 3),
         "jet_energy_MJ_per_kg_isp220": round(ejet(isp_bol) / 1e6, 3),
         "residue_5g_lower_bound_kJ": round(m_min * ejet(isp_eol) / 1e3, 2),
@@ -141,8 +169,8 @@ def main():
     res["text_checks"] = {
         "hours_70_to_40pct_at_12p5W_continuous": round(30.0 / P12, 2),
         "hours_70_to_40pct_at_12p5W_eclipse_only": round(30.0 / P12 / f_mid, 2),
-        "ratio_battery70_to_prop44g": round(0.7 * C * 3.6 / (m_after_disposal * ejet(isp_eol) / 1e3), 2),
-        "ratio_battery70_to_pressurant_N2": round(0.7 * C * 3600 / (p_eol * V_tank / 0.4), 0),
+        "ratio_battery70_to_former_prop44g": round(0.7 * C * 3.6 / (m_after_disposal * ejet(isp_eol) / 1e3), 2),
+        "ratio_battery70_to_former_pressurant_N2": round(0.7 * C * 3600 / (p_eol * V_tank / 0.4), 0),
         "ratio_battery70_to_wheels_5500": round(0.7 * C * 3600 / (n * 0.5 * I * w_max ** 2), 0),
         "P7_6_prop_0p21kg_lower_bound_MJ": round(0.21 * ejet(isp_eol) / 1e6, 3),
         "P7_8_coast_from_5500rpm_s": round(I / b * math.log(1 + b * w_max / c), 0),

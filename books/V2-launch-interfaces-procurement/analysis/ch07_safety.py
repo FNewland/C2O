@@ -83,6 +83,14 @@ hazards = {
     # latch branches A||B count once (LV), thruster FCV.
     "Inadvertent propellant release (X4 counting)": (
         [{"PROP-LINE", "LV-A", "FCV"}, {"PROP-LINE", "LV-B", "FCV"}], "catastrophic"),
+    # Iodine thruster since 2026-12-04 (prop.yaml, tcs.yaml, simulation.yaml): the prop line is
+    # held off by the switches and is default OFF (counted once, X4: PROP-LINE); the reservoir
+    # heater is MANUAL by default and must be commanded on (HTR); a firing also needs the
+    # two-step arm within 300 s (ARM). No pressure vessel, no valves.
+    "Inadvertent iodine heating, vapour release (X4 counting)": (
+        [{"PROP-LINE", "HTR"}], "critical"),
+    "Inadvertent thruster firing (X4 counting)": (
+        [{"PROP-LINE", "HTR", "ARM"}], "critical"),
 }
 need = {"catastrophic": 2, "critical": 1, "marginal": 0}
 for h, (paths, sev) in hazards.items():
@@ -138,14 +146,14 @@ rec("P7.7.inhibits", min_cut_size(paths), "-", "timer not counted")
 rec("P7.7.FT", min_cut_size(paths) - 1, "faults")
 
 # matrix data for Fig 7.2: (hazard short name, severity index, achieved FT)
-matrix = [
+matrix = [   # EOSAT-1 with the iodine thruster (the former module's rows are in the chapter text)
     ("Battery thermal runaway", "catastrophic", "design (cell screening, protection)"),
-    ("Pressure vessel burst", "catastrophic", "design (burst 2.0 x MEOP)"),
-    ("Propellant release", "catastrophic", 2),
+    ("Iodine heating / vapour release", "critical", 1),
+    ("Inadvertent thruster firing", "critical", 2),
     ("Inadvertent RF", "catastrophic", 2),
     ("Premature deployment", "critical", 2),
     ("Debris / detached parts", "critical", "design (2.1.1 retention)"),
-    ("Toxic propellant exposure (ground)", "critical", "procedure (fuelling)"),
+    ("Iodine exposure (ground handling)", "critical", "procedure (handling)"),
 ]
 rec("D.matrix", matrix, "-")
 

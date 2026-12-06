@@ -48,19 +48,23 @@ prop, aocs, tcs, eps, geo, pay, sim = (load("subsystems/prop.yaml"), load("subsy
                                        load("simulation.yaml"))
 
 
+PROP_DRY_KG = 0.82         # iodine thruster dry, tcs.yaml mass comment (iodine baseline 2026-12-04)
+FORMER_PROP_DRY_KG = 1.15  # former LMP-103S module, tcs.yaml at commit 300f32c (comparison only)
+
+
 def mass():
     print("\n== W Mass ==")
     dry, mp = prop["sc_dry_mass_kg"], prop["propellant_mass_kg"]
     wet = dry + mp
-    rec("W.wet_kg", wet, "kg", "prop.yaml 12.0 + 0.400", "H6.1", fmt="{:.2f}")
-    rec("W.over_cds_kg", wet - 12.0, "kg", "CDS-14.1 Table 1 6U 12.00 kg", f"{100*(wet-12)/12:.1f} %", fmt="{:.2f}")
+    rec("W.wet_kg", wet, "kg", "prop.yaml 12.0 + 0.378 iodine", "H6.1", fmt="{:.3f}")
+    rec("W.over_cds_kg", wet - 12.0, "kg", "CDS-14.1 Table 1 6U 12.00 kg", f"{100*(wet-12)/12:.1f} %", fmt="{:.3f}")
     rec("W.over_cds_pct", 100 * (wet - 12.0) / 12.0, "%", "", "", fmt="{:.1f}")
     nodes = sum(n["mass_kg"] for n in tcs["network"]["nodes"] if "mass_kg" in n)
     rec("W.node_masses_kg", nodes, "kg", "tcs.yaml nodes with mass_kg", "", fmt="{:.2f}")
-    roll = nodes + 0.5 + 0.1 + 1.15
-    rec("W.rollup_dry_kg", roll, "kg", "+ battery 0.5 + bracket 0.1 + prop module dry 1.15 (tcs.yaml comments)", "EOSAT1_SERIES_BASELINE 11.23 kg", fmt="{:.2f}")
-    rec("W.unallocated_kg", dry - roll, "kg", "12.0 - roll-up", "series baseline 0.77 kg", fmt="{:.2f}")
-    rec("W.catbed_est_kg", 50.0 / 900.0, "kg", "50 J/K / 900 J/(kg K)", "explains H6.3 11.29 vs 11.23", label="estimated", fmt="{:.2f}")
+    roll = nodes + 0.5 + 0.1 + PROP_DRY_KG
+    rec("W.rollup_dry_kg", roll, "kg", "+ battery 0.5 + bracket 0.1 + iodine thruster dry 0.82 (tcs.yaml comments)", "former module 1.15 kg gave 11.23 kg", fmt="{:.2f}")
+    rec("W.unallocated_kg", dry - roll, "kg", "12.0 - roll-up", "0.77 kg + 0.33 kg saved against the former module (prop.yaml)", fmt="{:.2f}")
+    rec("W.former_rollup_dry_kg", nodes + 0.5 + 0.1 + FORMER_PROP_DRY_KG, "kg", "same with the former 1.15 kg monopropellant module (tcs.yaml at 300f32c)", "comparison only", fmt="{:.2f}")
     rec("W.imager_delta_kg", 1.26 - 1.10, "kg", "TriScape100 product page 1.26 vs configured 1.10 (S1 E-14)", f"{100*0.16/(dry-roll):.0f} % of the unallocated mass", fmt="{:.2f}")
     rec("W.gevs_tol_g", 0.002 * wet * 1e3, "g", "GEVS 1.13 weight +/-0.2 %", "V1-X12 asks +/-5 g", fmt="{:.1f}")
     return wet, dry, roll
@@ -68,21 +72,22 @@ def mass():
 
 def cg(wet, dry):
     print("\n== G Centre of gravity (S1 E-10 layout) ==")
-    items = [("structure", 3.20, (0, 0, 0)), ("unallocated", 0.77, (0, 0, 0)),
+    unalloc = dry - (sum(n["mass_kg"] for n in tcs["network"]["nodes"] if "mass_kg" in n) + 0.6 + PROP_DRY_KG)
+    items = [("structure", 3.20, (0, 0, 0)), ("unallocated", unalloc, (0, 0, 0)),
              ("panel_px", 0.42, (0.05, 0, 0)), ("panel_mx", 0.42, (-0.05, 0, 0)),
              ("panel_py", 0.19, (0, 0.113, 0)), ("panel_my", 0.19, (0, -0.113, 0)),
              ("panel_pz", 0.12, (0, 0, 0.183)), ("panel_mz", 0.15, (0, 0, -0.183)),
              ("wing_py", 1.07, (0, 0.123, 0)), ("wing_my", 1.07, (0, -0.123, 0)),
-             ("imager", 1.10, (0, 0, -0.095)), ("prop_dry", 1.15, (0, 0, 0.052)),
+             ("imager", 1.10, (0, 0, -0.095)), ("prop_dry", PROP_DRY_KG, (0, 0, 0.052)),
              ("battery", 0.60, (0, -0.075, -0.090)), ("obc", 0.35, (0, 0.075, -0.090)),
              ("ttc", 0.30, (0, 0.075, 0.100)), ("aocs", 0.90, (0, -0.075, 0.100))]
     m = np.array([i[1] for i in items]); r = np.array([i[2] for i in items], dtype=float)
-    rec("G.layout_dry_kg", float(m.sum()), "kg", "S1 E-10 items incl. 0.77 kg unallocated at centre", "= 12.00 kg", fmt="{:.2f}")
+    rec("G.layout_dry_kg", float(m.sum()), "kg", f"S1 E-10 items incl. {unalloc:.2f} kg unallocated at centre", "= 12.00 kg", fmt="{:.2f}")
     cg_dry = (m[:, None] * r).sum(0) / m.sum()
     mw = np.append(m, prop["propellant_mass_kg"]); rw = np.vstack([r, [0, 0, 0.052]])
     cg_wet = (mw[:, None] * rw).sum(0) / mw.sum()
-    rec("G.cg_wet_mm", f"({1e3*cg_wet[0]:.1f}, {1e3*cg_wet[1]:.1f}, {1e3*cg_wet[2]:.1f})", "mm", "body axes, origin geometric centre", "S1 E-10 (0.0, -5.1, +0.4)")
-    rec("G.cg_dry_mm", f"({1e3*cg_dry[0]:.1f}, {1e3*cg_dry[1]:.1f}, {1e3*cg_dry[2]:.1f})", "mm", "body axes", "S1 E-10 (0.0, -5.3, -1.3)")
+    rec("G.cg_wet_mm", f"({1e3*cg_wet[0]:.1f}, {1e3*cg_wet[1]:.1f}, {1e3*cg_wet[2]:.1f})", "mm", "body axes, origin geometric centre", "S1 ch12_mass_properties (0, -5.15, -1.07)")
+    rec("G.cg_dry_mm", f"({1e3*cg_dry[0]:.1f}, {1e3*cg_dry[1]:.1f}, {1e3*cg_dry[2]:.1f})", "mm", "body axes", "S1 ch12_mass_properties (0, -5.31, -2.74)")
     # CDS axes: body Y -> CDS X (+/-45 mm), body X -> CDS Y (+/-20 mm), body Z -> CDS Z (+/-70 mm)
     box = {"CDS X (body Y)": (cg_wet[1], 0.045), "CDS Y (body X)": (cg_wet[0], 0.020), "CDS Z (body Z)": (cg_wet[2], 0.070)}
     for k, (v, lim) in box.items():
@@ -90,7 +95,7 @@ def cg(wet, dry):
         rec(f"G.margin_cds_{key}_mm", 1e3 * (lim - abs(v)), "mm", f"{k}: limit +/-{lim*1e3:.0f} mm", f"used {100*abs(v)/lim:.0f} % of the half-width", fmt="{:.1f}")
     # propellant moved to the thruster end (problem 1): from module centroid (0,0,0.052) to (-0.04,0,0.052)
     shift = prop["propellant_mass_kg"] * (-0.04) / wet
-    rec("G.prop_shift_x_mm", 1e3 * shift, "mm", "0.400 kg moved 40 mm towards -X", "CDS Y limit +/-20 mm", fmt="{:.2f}")
+    rec("G.prop_shift_x_mm", 1e3 * shift, "mm", f"{prop['propellant_mass_kg']:.3f} kg iodine moved 40 mm towards -X", "CDS Y limit +/-20 mm", fmt="{:.2f}")
     # CG from 3 load cells at radius 0.25 m, 120 deg, each +/-0.02 % of 50 N FS [ASSUMPTION]
     W = wet * G0
     Rr = 0.25; dF = 0.0002 * 50.0
@@ -127,7 +132,7 @@ def inertia():
     rec("I.err_total_pct", 100 * rel, "%", "RSS timing + 0.5 % stiffness calibration", "GEVS 1.13 +/-1.5 %; V1-X12 +/-5 %", fmt="{:.2f}")
     # sensitivity: a 1 mm error in the axis offset d adds m d^2 (parallel axis) -> relative error
     for d in (0.001, 0.005):
-        rec(f"I.axis_offset_{int(d*1e3)}mm_pct", 100 * 12.4 * d ** 2 / Is, "%", f"m d^2 / I_zz for d = {d*1e3:.0f} mm", "rotation axis must pass through the CG", fmt="{:.3f}")
+        rec(f"I.axis_offset_{int(d*1e3)}mm_pct", 100 * (prop["sc_dry_mass_kg"] + prop["propellant_mass_kg"]) * d ** 2 / Is, "%", f"m d^2 / I_zz for d = {d*1e3:.0f} mm", "rotation axis must pass through the CG", fmt="{:.3f}")
     # deployed tensor from stowed + wing relocation (thin plates)
     mw = 1.07; Ly, Lz, Lx = 0.418, 0.342, 0.0
     yc = 0.113 + Ly / 2
@@ -200,10 +205,12 @@ def text_values():
     rec("P.p2_friction_mu002_mNm", 1e3 * 0.02 * mp * G0 * rcg, "mN m", "mu 0.02", "", fmt="{:.1f}")
     rec("P.p2_friction_mu002_pct", 100 * 0.02 * mp * G0 * rcg / 60e-3, "%", "of 60 mN m", "", fmt="{:.0f}")
     rec("P.tvar_cold_mNm", 12 * 1.8, "mN m", "12 x 1.8", "", fmt="{:.1f}")
-    wet = 12.4
-    rec("P.unalloc_pct_wet", 100 * 0.77 / wet, "%", "0.77 / 12.40", "", fmt="{:.1f}")
-    rec("P.unalloc_cg_shift_mm", 1e3 * 0.77 * 0.045 / wet, "mm", "0.77 kg at 45 mm", "", fmt="{:.1f}")
-    rec("P.p1_pct_halfwidth", 100 * 1.29 / 20, "%", "1.29 / 20 mm", "", fmt="{:.1f}")
+    wet = prop["sc_dry_mass_kg"] + prop["propellant_mass_kg"]
+    ua = R["W.unallocated_kg"]["value"]
+    rec("P.unalloc_pct_wet", 100 * ua / wet, "%", f"{ua:.2f} / {wet:.3f}", "", fmt="{:.1f}")
+    rec("P.unalloc_cg_shift_mm", 1e3 * ua * 0.045 / wet, "mm", f"{ua:.2f} kg at 45 mm", "", fmt="{:.1f}")
+    sh = abs(R["G.prop_shift_x_mm"]["value"])
+    rec("P.p1_pct_halfwidth", 100 * sh / 20, "%", f"{sh:.2f} / 20 mm", "", fmt="{:.1f}")
     terms = [5 * math.sqrt(2), 10.0, 10.0]
     rec("P.budget_no_shift_arcsec", math.sqrt(sum(t * t for t in terms)), "arcsec", "RSS without the 15 arcsec shift", "", fmt="{:.1f}")
     rec("P.threshold_arcsec", 21.8 / 3, "arcsec", "a third of the budget", "", fmt="{:.1f}")
@@ -214,11 +221,12 @@ def text_values():
     e = math.sqrt((k / (4 * math.pi ** 2) * 2 * T * dT) ** 2 + (k / (4 * math.pi ** 2) * 2 * Tf * dT) ** 2) / Is
     rec("P.p6_timing_10ms_pct", 100 * e, "%", "10 ms over 20 periods", "", fmt="{:.2f}")
     # Problem 7: imager 1.26 kg
-    rem = 0.77 - 0.16
-    rec("P.p7_unalloc_left_kg", rem, "kg", "0.77 - 0.16", "", fmt="{:.2f}")
+    rem = ua - 0.16
+    rec("P.p7_unalloc_left_kg", rem, "kg", f"{ua:.2f} - 0.16", "", fmt="{:.2f}")
     rec("P.p7_dry_kg", 12.0 + 0.16, "kg", "12.0 + 0.16", "", fmt="{:.2f}")
-    rec("P.p7_wet_kg", 12.0 + 0.16 + 0.4, "kg", "+ 0.400 propellant", "", fmt="{:.2f}")
-    rec("P.p7_over_cds_pct", 100 * (12.56 - 12.0) / 12.0, "%", "", "", fmt="{:.1f}")
+    mp7 = prop["propellant_mass_kg"]
+    rec("P.p7_wet_kg", 12.0 + 0.16 + mp7, "kg", f"+ {mp7:.3f} iodine", "", fmt="{:.3f}")
+    rec("P.p7_over_cds_pct", 100 * (12.16 + mp7 - 12.0) / 12.0, "%", "", "", fmt="{:.1f}")
 
 
 def main():

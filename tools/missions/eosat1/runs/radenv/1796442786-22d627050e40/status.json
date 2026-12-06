@@ -1,0 +1,1 @@
+{"state": "done", "tool": "radenv", "source": "case", "case": "eosat1_see_sdram.yaml", "lang": "en", "context": {"phase": "B"}, "exit_code": 0, "passed": true, "error": null, "denied": false}

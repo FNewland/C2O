@@ -17,7 +17,7 @@ d = J("ch15_disposal_scan")
 hp = np.array(d["hp_km"])
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 3.6))
 a1.plot(hp, d["dv"], color=COLORS["ink"]); a1.axhline(34.32, color=COLORS["grey"], ls=":", lw=0.8)
-a1.plot(390, 34.32, "o", color=COLORS["accent_2"]); a1.text(395, 36, "EOSAT-1: 390 km, 34.3 m/s", fontsize=8, color=COLORS["accent_2"])
+a1.plot(390, 34.32, "o", color=COLORS["accent_2"]); a1.text(395, 36, "EOSAT-1: 390 km, 34.3 m/s (35.6 m/s as arcs)", fontsize=8, color=COLORS["accent_2"])
 a1.set_xlabel("target perigee (km)"); a1.set_ylabel("disposal Δv (m/s)")
 lab = {"exp_mean": "exponential, mean", "exp_min": "exponential, 0.35 x mean", "msis_cycle_nominal": "NRLMSIS, cycle 25 + nominal 26",
        "msis_cycle_weak": "NRLMSIS, cycle 25 + weak 26", "msis_F70": "NRLMSIS, F10.7 = 70 sustained"}

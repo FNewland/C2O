@@ -40,23 +40,23 @@ Assumptions are marked in the Inputs column. Power values are configuration valu
 | C8.15.1 | Bench integration and safe-to-mate power-ons | 90.0 | h | [ASSUMPTION: campaign schedule] | – | calculated |
 | C8.15.2 | CPTs (4 off) | 27.5 | h | [ASSUMPTION: campaign schedule] | – | calculated |
 | C8.15.3 | LPTs around vibration (6 off, 2 h) | 12.0 | h | [ASSUMPTION: campaign schedule] | – | calculated |
-| C8.15.4 | TVAC powered (90 % of 144 h) | 129.7 | h | [ASSUMPTION: campaign schedule] | – | calculated |
+| C8.15.4 | TVAC powered (90 % of 143 h) | 128.4 | h | [ASSUMPTION: campaign schedule] | – | calculated |
 | C8.15.5 | EMC and RF self-compatibility | 16.0 | h | [ASSUMPTION: campaign schedule] | – | calculated |
 | C8.15.6 | Deployment, mass properties, alignment | 8.0 | h | [ASSUMPTION: campaign schedule] | – | calculated |
 | C8.15.7 | System validation and end-to-end tests | 48.0 | h | [ASSUMPTION: campaign schedule] | – | calculated |
 | C8.15.8 | Launch-site checks | 6.0 | h | [ASSUMPTION: campaign schedule] | – | calculated |
-| C8.16 | Powered hours accumulated in the campaign | 337 | h | sum C8.15 | GEVS 2.3.4 baseline 1000 h | calculated |
+| C8.16 | Powered hours accumulated in the campaign | 336 | h | sum C8.15 | GEVS 2.3.4 baseline 1000 h | calculated |
 | C8.17 | Fraction of GEVS 1000 h baseline / 350 h failure-free window | 0.34 / 0.96 | – | C8.16 | – | calculated |
-| C8.18 | Hours in vacuum relative to GEVS 200 h in-vacuum share | 0.65 | – | C8.15.4 | – | calculated |
-| C8.19 | Total with a 500 h elevated-temperature burn-in (GEVS App. B 2.3.4 option) | 837 | h | C8.16 + 500 | – | calculated |
+| C8.18 | Hours in vacuum relative to GEVS 200 h in-vacuum share | 0.64 | – | C8.15.4 | – | calculated |
+| C8.19 | Total with a 500 h elevated-temperature burn-in (GEVS App. B 2.3.4 option) | 836 | h | C8.16 + 500 | – | calculated |
 | C8.7b | Resistance of 0.5 m of AWG 24 | 42 | mΩ | C8.7 | – | calculated |
 | C8.14b | CPT duration increase if each verification takes 1 min | 2.3 | h | C8.13 | – | calculated |
-| C8.18b | Extra vacuum hours to reach the GEVS 200 h share | 70.3 | h | C8.15.4 | = 2.9 days | calculated |
+| C8.18b | Extra vacuum hours to reach the GEVS 200 h share | 71.6 | h | C8.15.4 | = 3.0 days | calculated |
 | P8.2 | Bus current after steps 0–3 at 28.8 V | 0.260 / 0.434 / 0.469 / 0.573 | A | C8.1 | – | calculated |
 | P8.2b | Step-3 pass band at ±10 % | 0.516 – 0.630 | A | C8.1.3 | – | calculated |
 | P8.2c | Extra load implied by a 0.70 A reading at step 3 | 3.7 | W | 0.70 A × 28.8 V − 16.5 W | – | calculated |
 | P8.1 | TX LOW / RX line currents at 28.8 V | 0.174 / 0.052 | A | eps.yaml | – | calculated |
-| P8.5b | Hours after a repair at 250 h within the campaign plan / extra needed for 100 h failure-free | 87 / 13 | h | C8.16 | – | calculated |
+| P8.5b | Hours after a repair at 250 h within the campaign plan / extra needed for 100 h failure-free | 86 / 14 | h | C8.16 | – | calculated |
 | P8.7 | FPA cooler current at 27.7 V / margin to 0.8 A yellow | 0.542 A / +48% |  | limits 0x011C | – | calculated |
-| P8.5 | Campaign hours without burn-in vs 1000 h | 337 h (34%) |  | C8.16 | – | calculated |
+| P8.5 | Campaign hours without burn-in vs 1000 h | 336 h (34%) |  | C8.16 | – | calculated |
 | P8.6 | LPT with 20 TCs and 30 verifications, 30 min setup | 1.08 | h | unit times of C8.14 | < 2 h | calculated |

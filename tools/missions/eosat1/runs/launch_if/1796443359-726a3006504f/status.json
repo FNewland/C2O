@@ -1,0 +1,1 @@
+{"state": "done", "tool": "launch_if", "source": "case", "case": "eosat1_fit_cds_6u.yaml", "lang": "en", "context": {"phase": "D"}, "seeded_from": [{"tool": "mfg", "case": "eosat1_asbuilt_pfm.yaml", "output": "measured_mass_kg", "value": 12.03}], "exit_code": 1, "passed": false, "error": null, "denied": false}

@@ -281,9 +281,9 @@ def times(out, ch):
     g_rad = 4 * SIG * eps_a * T0 ** 3
     tau_r = Ctot / g_rad
     tau_b = Ctot / (g_rad + G_BP)
-    rec("T.C_total_JK", Ctot, "J/K", "sum of node capacitances", "H4.1 10 940", fmt="{:.0f}")
+    rec("T.C_total_JK", Ctot, "J/K", "sum of node capacitances", "H4.1 9 859", fmt="{:.0f}")
     rec("T.G_rad_WK", g_rad, "W/K", "4 sigma epsA T^3, 293 K", "", fmt="{:.2f}")
-    rec("T.tau_rad_h", tau_r / 3600, "h", "C/G_rad", "H4.4 2.15 h", fmt="{:.2f}")
+    rec("T.tau_rad_h", tau_r / 3600, "h", "C/G_rad", "H4.4 1.94 h", fmt="{:.2f}")
     rec("T.tau_bp_h", tau_b / 3600, "h", f"C/(G_rad + {G_BP} W/K)", "baseplate shortens tau", fmt="{:.2f}")
     for name, tau in (("rad", tau_r), ("bp", tau_b)):
         th = tau / 3600
@@ -367,7 +367,7 @@ def text_values(ch):
     rec("P.bat_hot_to_charge_2zone_K", 45.0 - ch["Th"][IDX["battery"]], "K", "45 C minus battery at two-zone hot plateau", "", fmt="{:.1f}")
     rec("P.imager_cold_below_opmin_K", -10.0 - (-25.0), "K", "-10 minus -25", "imager not switched on at the cold plateau", fmt="{:.0f}")
     rec("P.bake_over_imager_survival_K", 70.0 - 65.0, "K", "LSP 70 C minus TriScape100 +65 C survival", "", fmt="{:.0f}")
-    rec("P.prop_propellant_C_JK", 0.4 * 2000.0, "J/K", "0.400 kg x 2000 J/(kg K) (tcs.yaml comment)", "of the module's 1830 J/K", fmt="{:.0f}")
+    rec("P.prop_propellant_C_JK", 0.378 * 145.0, "J/K", "0.378 kg iodine x 145 J/(kg K) (tcs.yaml comment)", "of the reservoir node's 200 J/K", fmt="{:.0f}")
     # Problem 1: imager hypothetical predicted +5..+30 -> GEVS +/-15
     rec("P.p1_imager_targets", f"{5-15:+.0f} .. {30+15:+.0f}", "C", "hypothetical +5..+30 +/- 15", "within -10..+50 operating", label="calculated (hypothetical input)")
     # Problem 2: ramp at 1 and 3 C/min

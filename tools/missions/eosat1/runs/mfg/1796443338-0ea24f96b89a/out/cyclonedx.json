@@ -1,0 +1,1600 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:5aba7377-465b-58bb-bdc3-b62316e81669",
+  "version": 1,
+  "metadata": {
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "c2o-mfg",
+          "version": "0.1.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "device",
+      "bom-ref": "EO1-1000#0",
+      "name": "EOSAT-1 space segment",
+      "version": "-",
+      "description": "EO1-1000",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "assembly"
+        },
+        {
+          "name": "cdx:device:serialNumber",
+          "value": "EO1-1000-PFM-001"
+        },
+        {
+          "name": "c2o:mfg:ci",
+          "value": "1000-PFM"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "12"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "c2o:mfg:configuration_tag",
+        "value": "eosat1-AR"
+      },
+      {
+        "name": "c2o:mfg:model",
+        "value": "PFM"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "device",
+      "bom-ref": "EO1-1100#1",
+      "name": "Structure and mechanisms",
+      "version": "-",
+      "description": "EO1-1100",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "assembly"
+        },
+        {
+          "name": "c2o:mfg:ci",
+          "value": "1100-PFM"
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1110-001#2",
+      "name": "6U primary structure (frame, rails, decks, brackets)",
+      "version": "A",
+      "description": "EO1-1110-001",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "buy"
+        },
+        {
+          "name": "cdx:device:serialNumber",
+          "value": "EO1-1110-001-PFM-001"
+        },
+        {
+          "name": "c2o:mfg:ci",
+          "value": "1110-PFM"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "2.99052"
+        }
+      ],
+      "supplier": {
+        "name": "[ASSUMPTION] commercial 6U structure"
+      }
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1120#3",
+      "name": "Body panel set",
+      "version": "-",
+      "description": "EO1-1120",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "assembly"
+        },
+        {
+          "name": "c2o:mfg:ci",
+          "value": "1120-PFM"
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1120-PX#4",
+      "name": "Body panel +X (wall, PCB, cells)",
+      "version": "A",
+      "description": "EO1-1120-PX",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "make"
+        },
+        {
+          "name": "cdx:device:serialNumber",
+          "value": "EO1-1120-PX-PFM-001"
+        },
+        {
+          "name": "cdx:device:lotNumber",
+          "value": "CELL-LOT-2025-07"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "0.42"
+        }
+      ],
+      "supplier": {
+        "name": "project build on commercial cells"
+      }
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1120-MX#5",
+      "name": "Body panel -X (wall, PCB, cells)",
+      "version": "A",
+      "description": "EO1-1120-MX",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "make"
+        },
+        {
+          "name": "cdx:device:serialNumber",
+          "value": "EO1-1120-MX-PFM-001"
+        },
+        {
+          "name": "cdx:device:lotNumber",
+          "value": "CELL-LOT-2025-07"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "0.42"
+        }
+      ],
+      "supplier": {
+        "name": "project build on commercial cells"
+      }
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1120-PY#6",
+      "name": "Body panel +Y (wall, PCB, cells)",
+      "version": "A",
+      "description": "EO1-1120-PY",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "make"
+        },
+        {
+          "name": "cdx:device:serialNumber",
+          "value": "EO1-1120-PY-PFM-001"
+        },
+        {
+          "name": "cdx:device:lotNumber",
+          "value": "CELL-LOT-2025-07"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "0.19"
+        }
+      ],
+      "supplier": {
+        "name": "project build on commercial cells"
+      }
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1120-MY#7",
+      "name": "Body panel -Y (wall, PCB, cells)",
+      "version": "A",
+      "description": "EO1-1120-MY",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "make"
+        },
+        {
+          "name": "cdx:device:serialNumber",
+          "value": "EO1-1120-MY-PFM-001"
+        },
+        {
+          "name": "cdx:device:lotNumber",
+          "value": "CELL-LOT-2025-07"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "0.19"
+        }
+      ],
+      "supplier": {
+        "name": "project build on commercial cells"
+      }
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1120-PZ#8",
+      "name": "Body panel +Z (wall, PCB, cells)",
+      "version": "A",
+      "description": "EO1-1120-PZ",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "make"
+        },
+        {
+          "name": "cdx:device:serialNumber",
+          "value": "EO1-1120-PZ-PFM-001"
+        },
+        {
+          "name": "cdx:device:lotNumber",
+          "value": "CELL-LOT-2025-07"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "0.12"
+        }
+      ],
+      "supplier": {
+        "name": "project build on commercial cells"
+      }
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1120-MZ#9",
+      "name": "Body panel -Z (radiator and imager aperture)",
+      "version": "A",
+      "description": "EO1-1120-MZ",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "make"
+        },
+        {
+          "name": "cdx:device:serialNumber",
+          "value": "EO1-1120-MZ-PFM-001"
+        },
+        {
+          "name": "cdx:device:lotNumber",
+          "value": "CELL-LOT-2025-07"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "0.15"
+        }
+      ],
+      "supplier": {
+        "name": "project build"
+      }
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1140#10",
+      "name": "Separation-switch and RBF board (SW-A, SW-B, SW-C of V2 X2)",
+      "version": "A",
+      "description": "EO1-1140",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "assembly"
+        },
+        {
+          "name": "cdx:device:serialNumber",
+          "value": "EO1-1140-PFM-001"
+        },
+        {
+          "name": "c2o:mfg:ci",
+          "value": "1140-PFM"
+        },
+        {
+          "name": "c2o:mfg:traveller",
+          "value": "TRV-1140-PFM-001"
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1140-PCB#11",
+      "name": "Separation-switch board, bare PCB (FR-4, 4 layers)",
+      "version": "A",
+      "description": "EO1-1140-PCB",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "make"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "0.009"
+        }
+      ],
+      "supplier": {
+        "name": "[ASSUMPTION] PCB fabricator"
+      }
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1140-EO1-RBF-HDR4#12",
+      "name": "RBF_header PinHeader_1x04_P2.54mm_Vertical",
+      "version": "-",
+      "description": "EO1-1140-EO1-RBF-HDR4",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "buy"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "0.002"
+        }
+      ],
+      "supplier": {
+        "name": "[ASSUMPTION] generic"
+      }
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1140-EO1-MDR9-PCB#13",
+      "name": "MicroD_9_receptacle MicroD_9_PCB",
+      "version": "-",
+      "description": "EO1-1140-EO1-MDR9-PCB",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "buy"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "0.005"
+        }
+      ],
+      "supplier": {
+        "name": "[ASSUMPTION] generic"
+      }
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1140-RCP0603W10K0GEA#14",
+      "name": "10k R_0603_1608Metric",
+      "version": "-",
+      "description": "EO1-1140-RCP0603W10K0GEA",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "3"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "buy"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "1e-05"
+        }
+      ],
+      "supplier": {
+        "name": "[ASSUMPTION] generic thin-film"
+      }
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1140-EO1-SW-SNAP-SPDT#15",
+      "name": "SnapAction_SPDT SW_SnapAction_Subminiature",
+      "version": "-",
+      "description": "EO1-1140-EO1-SW-SNAP-SPDT",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "3"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "buy"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "0.0012"
+        }
+      ],
+      "supplier": {
+        "name": "[ASSUMPTION] generic subminiature"
+      }
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1200#16",
+      "name": "Electrical power subsystem",
+      "version": "-",
+      "description": "EO1-1200",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "assembly"
+        },
+        {
+          "name": "c2o:mfg:ci",
+          "value": "1200-PFM"
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1210-001#17",
+      "name": "Deployable solar wing, 6U double-deployable, with HDRM and SADA interface",
+      "version": "A",
+      "description": "EO1-1210-001",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "2"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "buy"
+        },
+        {
+          "name": "cdx:device:serialNumber",
+          "value": "EO1-1210-001-PFM-001,EO1-1210-001-PFM-002"
+        },
+        {
+          "name": "c2o:mfg:ci",
+          "value": "1210-PFM"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "1.07"
+        }
+      ],
+      "supplier": {
+        "name": "EnduroSat"
+      }
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1230-001#18",
+      "name": "Battery pack 100 Wh 8S1P (BPX class) with Al bracket",
+      "version": "A",
+      "description": "EO1-1230-001",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "buy"
+        },
+        {
+          "name": "cdx:device:serialNumber",
+          "value": "EO1-1230-001-PFM-001"
+        },
+        {
+          "name": "c2o:mfg:ci",
+          "value": "1230-PFM"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "0.6"
+        }
+      ],
+      "supplier": {
+        "name": "GomSpace"
+      }
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1300#19",
+      "name": "Data handling subsystem",
+      "version": "-",
+      "description": "EO1-1300",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "assembly"
+        },
+        {
+          "name": "c2o:mfg:ci",
+          "value": "1300-PFM"
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1310-001#20",
+      "name": "Avionics stack (OBC pair, PCDU boards, stack hardware)",
+      "version": "B",
+      "description": "EO1-1310-001",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "buy"
+        },
+        {
+          "name": "cdx:device:serialNumber",
+          "value": "EO1-1310-001-PFM-001"
+        },
+        {
+          "name": "c2o:mfg:ci",
+          "value": "1310-PFM"
+        },
+        {
+          "name": "c2o:mfg:ncr",
+          "value": "NCR-PFM-004"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "0.35"
+        }
+      ],
+      "supplier": {
+        "name": "[ASSUMPTION] commercial OBC boards"
+      }
+    },
+    {
+      "type": "firmware",
+      "bom-ref": "EO1-1330-001#21",
+      "name": "Flight software (CSCI)",
+      "version": "1.0.0",
+      "description": "EO1-1330-001",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "software"
+        },
+        {
+          "name": "cdx:device:serialNumber",
+          "value": "FSW-1.0.0-build-0412"
+        },
+        {
+          "name": "c2o:mfg:ci",
+          "value": "1330-PFM"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "0"
+        },
+        {
+          "name": "c2o:mfg:software",
+          "value": "EOSAT-1 FSW 1.0.0 crc32:0x5A3C91E7"
+        }
+      ],
+      "supplier": {
+        "name": "project"
+      }
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1400#22",
+      "name": "AOCS suite",
+      "version": "-",
+      "description": "EO1-1400",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "assembly"
+        },
+        {
+          "name": "c2o:mfg:ci",
+          "value": "1400-PFM"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "0.9"
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1410-001#23",
+      "name": "Reaction wheel, RW-0.03 class",
+      "version": "A",
+      "description": "EO1-1410-001",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "4"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "buy"
+        },
+        {
+          "name": "cdx:device:serialNumber",
+          "value": "EO1-1410-001-PFM-001,EO1-1410-001-PFM-002,EO1-1410-001-PFM-003,EO1-1410-001-PFM-004"
+        },
+        {
+          "name": "c2o:mfg:ci",
+          "value": "1410-PFM"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "0.185"
+        }
+      ],
+      "supplier": {
+        "name": "Rocket Lab (Sinclair Interplanetary) RW-0.03 class"
+      }
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1420-001#24",
+      "name": "Star tracker, NST class",
+      "version": "A",
+      "description": "EO1-1420-001",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "2"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "buy"
+        },
+        {
+          "name": "cdx:device:serialNumber",
+          "value": "EO1-1420-001-PFM-001,EO1-1420-001-PFM-002"
+        },
+        {
+          "name": "c2o:mfg:ci",
+          "value": "1420-PFM"
+        }
+      ],
+      "supplier": {
+        "name": "Blue Canyon NST class"
+      }
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1430-001#25",
+      "name": "Gyro / IMU",
+      "version": "A",
+      "description": "EO1-1430-001",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "buy"
+        },
+        {
+          "name": "cdx:device:serialNumber",
+          "value": "EO1-1430-001-PFM-001"
+        },
+        {
+          "name": "c2o:mfg:ci",
+          "value": "1430-PFM"
+        }
+      ],
+      "supplier": {
+        "name": "[ASSUMPTION] commercial MEMS IMU"
+      }
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1450-001#26",
+      "name": "Magnetorquer rod, NCTR-M016 class",
+      "version": "A",
+      "description": "EO1-1450-001",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "3"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "buy"
+        },
+        {
+          "name": "cdx:device:serialNumber",
+          "value": "EO1-1450-001-PFM-001,EO1-1450-001-PFM-002,EO1-1450-001-PFM-003"
+        },
+        {
+          "name": "c2o:mfg:ci",
+          "value": "1450-PFM"
+        }
+      ],
+      "supplier": {
+        "name": "NewSpace Systems NCTR-M016 class"
+      }
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1470-001#27",
+      "name": "Coarse Sun sensor",
+      "version": "A",
+      "description": "EO1-1470-001",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "6"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "buy"
+        },
+        {
+          "name": "cdx:device:serialNumber",
+          "value": "EO1-1470-001-PFM-001,EO1-1470-001-PFM-002,EO1-1470-001-PFM-003,EO1-1470-001-PFM-004,EO1-1470-001-PFM-005,EO1-1470-001-PFM-006"
+        },
+        {
+          "name": "c2o:mfg:ci",
+          "value": "1470-PFM"
+        }
+      ],
+      "supplier": {
+        "name": "[ASSUMPTION] commercial CSS"
+      }
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1500#28",
+      "name": "TT&C subsystem",
+      "version": "-",
+      "description": "EO1-1500",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "assembly"
+        },
+        {
+          "name": "c2o:mfg:ci",
+          "value": "1500-PFM"
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1510-001#29",
+      "name": "S-band transceiver pair with two patch antennas",
+      "version": "A",
+      "description": "EO1-1510-001",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "buy"
+        },
+        {
+          "name": "cdx:device:serialNumber",
+          "value": "EO1-1510-001-PFM-001"
+        },
+        {
+          "name": "c2o:mfg:ci",
+          "value": "1510-PFM"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "0.3"
+        }
+      ],
+      "supplier": {
+        "name": "EnduroSat"
+      }
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1530-001#30",
+      "name": "UHF beacon with tape-spring dipole",
+      "version": "A",
+      "description": "EO1-1530-001",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "buy"
+        },
+        {
+          "name": "cdx:device:serialNumber",
+          "value": "EO1-1530-001-PFM-001"
+        },
+        {
+          "name": "c2o:mfg:ci",
+          "value": "1530-PFM"
+        }
+      ],
+      "supplier": {
+        "name": "[ASSUMPTION] commercial amateur-band beacon"
+      }
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1600#31",
+      "name": "Thermal control hardware",
+      "version": "-",
+      "description": "EO1-1600",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "assembly"
+        },
+        {
+          "name": "c2o:mfg:ci",
+          "value": "1600-PFM"
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1610-001#32",
+      "name": "Polyimide film heater (battery, OBC, thruster)",
+      "version": "A",
+      "description": "EO1-1610-001",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "3"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "buy"
+        }
+      ],
+      "supplier": {
+        "name": "[ASSUMPTION] commercial"
+      }
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1620-001#33",
+      "name": "White radiator coating (Z-93 class), kit",
+      "version": "A",
+      "description": "EO1-1620-001",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "material"
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1190#34",
+      "name": "Main harness",
+      "version": "A",
+      "description": "EO1-1190",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "assembly"
+        },
+        {
+          "name": "cdx:device:serialNumber",
+          "value": "EO1-1190-PFM-001"
+        },
+        {
+          "name": "c2o:mfg:ci",
+          "value": "1190-PFM"
+        },
+        {
+          "name": "c2o:mfg:ncr",
+          "value": "NCR-PFM-007"
+        },
+        {
+          "name": "c2o:mfg:traveller",
+          "value": "TRV-1190-PFM-001"
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1190-W24#35",
+      "name": "Wire 24 AWG, ETFE, silver-plated copper",
+      "version": "-",
+      "description": "EO1-1190-W24",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "10.3598"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "material"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "0.0037"
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1190-CX#36",
+      "name": "RF coaxial cable, RG-178 class",
+      "version": "-",
+      "description": "EO1-1190-CX",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1.1264"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "material"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "0.012"
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1190-W26#37",
+      "name": "Wire 26 AWG, ETFE, silver-plated copper",
+      "version": "-",
+      "description": "EO1-1190-W26",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "12.7094"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "material"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "0.0024"
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1190-MDM9#38",
+      "name": "Micro-D 9-way plug with backshell",
+      "version": "-",
+      "description": "EO1-1190-MDM9",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "9"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "buy"
+        },
+        {
+          "name": "cdx:device:lotNumber",
+          "value": "MDM9-2025-31"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "0.0045"
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1190-MDM21#39",
+      "name": "Micro-D 21-way plug with backshell",
+      "version": "-",
+      "description": "EO1-1190-MDM21",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "2"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "buy"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "0.0075"
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1190-SMA#40",
+      "name": "SMA RF plug",
+      "version": "-",
+      "description": "EO1-1190-SMA",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "4"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "buy"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "0.002"
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1190-MMCX#41",
+      "name": "MMCX RF plug",
+      "version": "-",
+      "description": "EO1-1190-MMCX",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "2"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "buy"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "0.001"
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1190-MDM37#42",
+      "name": "Micro-D 37-way plug with backshell",
+      "version": "-",
+      "description": "EO1-1190-MDM37",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "buy"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "0.011"
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1190-MDM15#43",
+      "name": "Micro-D 15-way plug with backshell",
+      "version": "-",
+      "description": "EO1-1190-MDM15",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "4"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "buy"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "0.006"
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1190-CT24#44",
+      "name": "Crimp contact, size 22-28 AWG",
+      "version": "-",
+      "description": "EO1-1190-CT24",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "140"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "buy"
+        },
+        {
+          "name": "cdx:device:lotNumber",
+          "value": "CT24-2025-11"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "5e-05"
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1800#45",
+      "name": "Payload",
+      "version": "-",
+      "description": "EO1-1800",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "assembly"
+        },
+        {
+          "name": "c2o:mfg:ci",
+          "value": "1800-PFM"
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1810-001#46",
+      "name": "Imager, 8192-px pushbroom (TriScape100 envelope, custom optics), with FPA cooler",
+      "version": "A",
+      "description": "EO1-1810-001",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "modify"
+        },
+        {
+          "name": "cdx:device:serialNumber",
+          "value": "EO1-1810-001-PFM-001"
+        },
+        {
+          "name": "c2o:mfg:ci",
+          "value": "1810-PFM"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "1.1"
+        }
+      ],
+      "supplier": {
+        "name": "Simera Sense (envelope); custom optics and focal plane"
+      }
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1700#47",
+      "name": "Propulsion subsystem",
+      "version": "-",
+      "description": "EO1-1700",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "assembly"
+        },
+        {
+          "name": "c2o:mfg:ci",
+          "value": "1700-PFM"
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1710-001#48",
+      "name": "Iodine gridded-ion thruster unit (NPT30-I2 class), dry, with PPU and two neutralisers",
+      "version": "A",
+      "description": "EO1-1710-001",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "buy"
+        },
+        {
+          "name": "cdx:device:serialNumber",
+          "value": "EO1-1710-001-PFM-001"
+        },
+        {
+          "name": "c2o:mfg:ci",
+          "value": "1710-PFM"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "0.82"
+        }
+      ],
+      "supplier": {
+        "name": "[ASSUMPTION] NPT30-I2-1U class unit"
+      }
+    },
+    {
+      "type": "device",
+      "bom-ref": "EO1-1990#49",
+      "name": "Unallocated dry mass (UHF beacon and antenna, GPS, magnetometer, thruster bed, fasteners, balance mass)",
+      "version": "-",
+      "description": "EO1-1990",
+      "properties": [
+        {
+          "name": "cdx:device:quantity",
+          "value": "1"
+        },
+        {
+          "name": "c2o:mfg:kind",
+          "value": "allowance"
+        },
+        {
+          "name": "c2o:mfg:unit_mass_kg",
+          "value": "1.1"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "EO1-1000#0",
+      "dependsOn": [
+        "EO1-1100#1",
+        "EO1-1200#16",
+        "EO1-1300#19",
+        "EO1-1400#22",
+        "EO1-1500#28",
+        "EO1-1600#31",
+        "EO1-1190#34",
+        "EO1-1800#45",
+        "EO1-1700#47",
+        "EO1-1990#49"
+      ]
+    },
+    {
+      "ref": "EO1-1100#1",
+      "dependsOn": [
+        "EO1-1110-001#2",
+        "EO1-1120#3",
+        "EO1-1140#10"
+      ]
+    },
+    {
+      "ref": "EO1-1110-001#2",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1120#3",
+      "dependsOn": [
+        "EO1-1120-PX#4",
+        "EO1-1120-MX#5",
+        "EO1-1120-PY#6",
+        "EO1-1120-MY#7",
+        "EO1-1120-PZ#8",
+        "EO1-1120-MZ#9"
+      ]
+    },
+    {
+      "ref": "EO1-1120-PX#4",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1120-MX#5",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1120-PY#6",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1120-MY#7",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1120-PZ#8",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1120-MZ#9",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1140#10",
+      "dependsOn": [
+        "EO1-1140-PCB#11",
+        "EO1-1140-EO1-RBF-HDR4#12",
+        "EO1-1140-EO1-MDR9-PCB#13",
+        "EO1-1140-RCP0603W10K0GEA#14",
+        "EO1-1140-EO1-SW-SNAP-SPDT#15"
+      ]
+    },
+    {
+      "ref": "EO1-1140-PCB#11",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1140-EO1-RBF-HDR4#12",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1140-EO1-MDR9-PCB#13",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1140-RCP0603W10K0GEA#14",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1140-EO1-SW-SNAP-SPDT#15",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1200#16",
+      "dependsOn": [
+        "EO1-1210-001#17",
+        "EO1-1230-001#18"
+      ]
+    },
+    {
+      "ref": "EO1-1210-001#17",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1230-001#18",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1300#19",
+      "dependsOn": [
+        "EO1-1310-001#20",
+        "EO1-1330-001#21"
+      ]
+    },
+    {
+      "ref": "EO1-1310-001#20",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1330-001#21",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1400#22",
+      "dependsOn": [
+        "EO1-1410-001#23",
+        "EO1-1420-001#24",
+        "EO1-1430-001#25",
+        "EO1-1450-001#26",
+        "EO1-1470-001#27"
+      ]
+    },
+    {
+      "ref": "EO1-1410-001#23",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1420-001#24",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1430-001#25",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1450-001#26",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1470-001#27",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1500#28",
+      "dependsOn": [
+        "EO1-1510-001#29",
+        "EO1-1530-001#30"
+      ]
+    },
+    {
+      "ref": "EO1-1510-001#29",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1530-001#30",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1600#31",
+      "dependsOn": [
+        "EO1-1610-001#32",
+        "EO1-1620-001#33"
+      ]
+    },
+    {
+      "ref": "EO1-1610-001#32",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1620-001#33",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1190#34",
+      "dependsOn": [
+        "EO1-1190-W24#35",
+        "EO1-1190-CX#36",
+        "EO1-1190-W26#37",
+        "EO1-1190-MDM9#38",
+        "EO1-1190-MDM21#39",
+        "EO1-1190-SMA#40",
+        "EO1-1190-MMCX#41",
+        "EO1-1190-MDM37#42",
+        "EO1-1190-MDM15#43",
+        "EO1-1190-CT24#44"
+      ]
+    },
+    {
+      "ref": "EO1-1190-W24#35",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1190-CX#36",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1190-W26#37",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1190-MDM9#38",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1190-MDM21#39",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1190-SMA#40",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1190-MMCX#41",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1190-MDM37#42",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1190-MDM15#43",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1190-CT24#44",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1800#45",
+      "dependsOn": [
+        "EO1-1810-001#46"
+      ]
+    },
+    {
+      "ref": "EO1-1810-001#46",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1700#47",
+      "dependsOn": [
+        "EO1-1710-001#48"
+      ]
+    },
+    {
+      "ref": "EO1-1710-001#48",
+      "dependsOn": []
+    },
+    {
+      "ref": "EO1-1990#49",
+      "dependsOn": []
+    }
+  ]
+}

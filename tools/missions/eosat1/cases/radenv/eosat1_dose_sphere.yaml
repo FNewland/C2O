@@ -1,0 +1,29 @@
+schema: c2o.radenv.dose/1
+title: EOSAT-1 solid-sphere dose-depth (books/D3 Ch. 6, NUMBERS 6-14 to 6-22)
+environment:
+  t0_year: 2026.64
+  proton_model: AP8MIN
+  electron_model: AE8MAX
+cases:
+- years:
+    eosat1: subsystems/eps.yaml:array_losses.design_life_years
+  confidence: 0.95
+- years: 2 yr
+  confidence: 0.95
+- years: 3 yr
+  confidence: 0.9
+method: csda
+report_depth: 2.5 mm Al
+tid:
+  rdm_required: 2
+context:
+  phase: B
+seeded_from:
+- tool: standard
+  output: 'EOSAT1_SERIES_BASELINE: 2.5 mm Al-equivalent shielding (D3 X-1)'
+  value: 2.5 mm Al
+  into: report_depth
+- tool: standard
+  output: ECSS-E-ST-10-12C 5.2 radiation design margin
+  value: 2
+  into: tid.rdm_required

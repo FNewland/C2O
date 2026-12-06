@@ -4,11 +4,12 @@ Run: python3 -I ch12_problems.py"""
 import json, math, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ch09_common import G0, prop_cfg, blowdown_state, dump
+from ch09_common import G0, former_prop, iodine, blowdown_state, dump
 H = Path(__file__).resolve().parent
 re_ = json.loads((H / "ch12_rocket_eq_out.json").read_text())
 nz = json.loads((H / "ch12_nozzle_out.json").read_text())
-prop = prop_cfg()
+prop = former_prop()     # former monopropellant module (chemical teaching examples)
+io = iodine()
 a = {}
 a["P1_mass_ratio_100"] = math.exp(100 / (208 * G0))
 a["P2_isp_s"] = 0.33 / (0.15295743194668926e-3 * G0)
@@ -43,5 +44,11 @@ a["text_dv_2500s_at_fraction"] = 2500 * G0 * math.log(12.4 / 12.0)
 a["text_isp_shortfall_pct"] = 100 * (1 - a["text_isp_massavg_s"] / 208.0)
 a["text_volume_ratio_lmp_r134a"] = re_["rho_isp"]["LMP-103S"]["volume_for_816Ns_L"] / re_["rho_isp"]["R134a (cold gas)"]["volume_for_816Ns_L"]
 a["text_mdot_ratio_eol_bol"] = re_["mdot_eol_g_s"] / re_["mdot_bol_g_s"]
+a["P9_iodine_ve_m_s"] = io["ve"]
+a["P9_iodine_mdot_mg_s"] = io["mdot"] * 1e6
+a["P9_jet_power_W"] = re_["iodine"]["jet_power_W"]
+a["P9_jet_eff"] = re_["iodine"]["jet_eff_at_60W"]
+a["text_iodine_dv_40s"] = 40 * G0 * math.log(io["m0"] / io["m_dry"])
+a["text_iodine_dv_2500s"] = 2500 * G0 * math.log(io["m0"] / io["m_dry"])
 dump("ch12_problems", a)
 print(json.dumps(a, indent=1))

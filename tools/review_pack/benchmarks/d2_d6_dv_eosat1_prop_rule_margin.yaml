@@ -6,7 +6,7 @@ inputs:
   budget: dv
   policy: eosat1_prop_rule
   field: margin
-expected: 2.8
+expected: 288.57
 tolerance:
   abs: 0.05
 citation: consistency with books/D2-space-systems-engineering analysis/ch09_reviews.py (9A) and NUMBERS H1-H3

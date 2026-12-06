@@ -53,8 +53,16 @@ def main():
     E_wheels_nom = n_w * 0.5 * I_w * w_nom ** 2
     E_wheels_max = n_w * 0.5 * I_w * w_max ** 2
     E_bat = float(eps["battery"]["capacity_wh"]) * 3600.0
-    p_eol = float(prop["tank_pressure_eol_bar"]) * 1e5
-    V_tank = float(prop["tank_volume_cm3"]) * 1e-6
+    # Iodine baseline: no pressurant. The reservoir holds iodine vapour at its saturation
+    # pressure, ln(P/kPa) = A - B/T (prop.yaml vapour fit). Former blowdown tank values are
+    # held constants (_prop_baselines.FORMER_MONOPROP) for the comparison row.
+    import sys
+    sys.path.insert(0, str(HERE))
+    from _prop_baselines import FORMER_MONOPROP as FM
+    def p_vap_kpa(t_c):
+        return math.exp(float(prop["vapour_a"]) - float(prop["vapour_b_k"]) / (t_c + 273.15))
+    p_eol = FM["tank_pressure_eol_bar"] * 1e5
+    V_tank = FM["tank_volume_cm3"] * 1e-6
     p0 = 1e5
     E_gas_iso_to_1bar = p_eol * V_tank * math.log(p_eol / p0)   # isothermal expansion to 1 bar
     E_gas_pV = p_eol * V_tank                                     # pV scale
@@ -64,7 +72,7 @@ def main():
                   "period_min_kepler": round(T / 60, 2), "period_min_tle": round(T_tle / 60, 2),
                   "v_circ_m_s": round(v, 0), "ltan_note": "LTAN ~10:00 (orbit.yaml header)",
                   "tle_epoch": orbit["t0_epoch"]},
-        "mass": {"dry_kg": m_dry, "propellant_kg": m_p, "wet_kg": round(m_dry + m_p, 2),
+        "mass": {"dry_kg": m_dry, "propellant_kg": m_p, "wet_kg": round(m_dry + m_p, 3),
                  "prop_fraction_pct": round(100 * m_p / (m_dry + m_p), 2)},
         "geometry": {"bus_m": bus, "largest_dimension_m": max(bus),
                      "deployed_span_m": round(span, 3), "wing_panel_m": wing["panel_size_m"]},
@@ -73,13 +81,20 @@ def main():
                  "B_check": round(m_dry / (aocs["disturbances"]["cd"] * 0.07), 1),
                  "B_wet": round((m_dry + m_p) / (aocs["disturbances"]["cd"] * 0.07), 1),
                  "ram_face_bus_m2": round(bus[1] * bus[2], 4)},
-        "propulsion": {"propellant": prop["propellant"], "isp_bol_s": prop["isp_bol_s"],
-                       "isp_eol_s": prop["isp_eol_s"], "tank_cm3": prop["tank_volume_cm3"],
-                       "p_bol_bar": prop["tank_pressure_bol_bar"], "p_eol_bar": prop["tank_pressure_eol_bar"]},
+        "propulsion": {"propellant": prop["propellant"], "isp_s": prop["isp_s"],
+                       "thrust_n": prop["thrust_n"], "firing_power_w": prop["firing_power_w"],
+                       "residual_kg": prop["residual_propellant_kg"],
+                       "iodine_vapour_kpa_25C": round(p_vap_kpa(25.0), 3),
+                       "iodine_vapour_kpa_110C": round(p_vap_kpa(110.0), 1),
+                       "former": {"propellant": FM["propellant"], "isp_bol_s": FM["isp_bol_s"],
+                                  "isp_eol_s": FM["isp_eol_s"], "tank_cm3": FM["tank_volume_cm3"],
+                                  "p_bol_bar": FM["tank_pressure_bol_bar"],
+                                  "p_eol_bar": FM["tank_pressure_eol_bar"]}},
         "lifetimes_and_disposal": {k: res[k] for k in ("H1", "H2", "H3", "H4") if k in res},
         "stored_energy_eol": {"battery_J": E_bat, "battery_Wh": eps["battery"]["capacity_wh"],
-                              "pressurant_isothermal_to_1bar_J": round(E_gas_iso_to_1bar, 0),
-                              "pressurant_pV_J": round(E_gas_pV, 0),
+                              "pressurant_J": 0,
+                              "former_pressurant_isothermal_to_1bar_J": round(E_gas_iso_to_1bar, 0),
+                              "former_pressurant_pV_J": round(E_gas_pV, 0),
                               "wheels_nominal_bias_J": round(E_wheels_nom, 3),
                               "wheels_max_speed_J": round(E_wheels_max, 2)},
         "emissions": {"sband_dl_mhz": ttc["dl_freq_mhz"], "sband_ul_mhz": ttc["ul_freq_mhz"],
@@ -87,7 +102,7 @@ def main():
                       "uhf_beacon_rf_w": ttc["beacon"]["rf_power_w"]},
         "checks": {"wheel_energy_hand_J": round(4 * 0.5 * 5.2e-5 * (1200 * 2 * math.pi / 60) ** 2, 3),
                    "period_diff_min": round((T - T_tle) / 60, 2),
-                   "battery_over_pressurant": round(E_bat / E_gas_iso_to_1bar, 0)},
+                   "battery_over_former_pressurant": round(E_bat / E_gas_iso_to_1bar, 0)},
     }
     # Problem 1.2: externality of one added object in the 500-525 km band (ch02 values)
     c2 = json.loads((HERE / "ch02_population.out.json").read_text())

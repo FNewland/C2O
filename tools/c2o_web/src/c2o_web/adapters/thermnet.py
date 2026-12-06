@@ -38,6 +38,9 @@ def adapt(r):
     env = get(d, "environment", "name", default="")
     t_nodes = table(r, "nodes")
     lim = _limits(t_nodes)
+    if d.get("limits_c"):                  # the numbers the tool gives (no table text parsing)
+        lim = {n: (num(v.get("low")), num(v.get("high")), num(v.get("cold_margin_k")), num(v.get("hot_margin_k")))
+               for n, v in d["limits_c"].items()}
     unc = None
     for c in r.get("checks") or []:
         m = re.search(r"with ([\d.]+) K uncertainty", c.get("name", ""))
@@ -113,7 +116,9 @@ def adapt(r):
                 nd["lim_lo"], nd["lim_hi"] = lim[n][0], lim[n][1]
                 nd["status"] = "pass" if min(lim[n][2], lim[n][3]) >= 0 else "fail"
             nodes.append(nd)
-        panels.append(panel("network", "th-layout", K("viz.th.layout_title", case=raw(env)),
+        lk = d.get("links") or {}
+        links = [[a, b, g, "cond"] for a, b, g in lk.get("conductive") or []] + [[a, b, g, "rad"] for a, b, g in lk.get("radiative") or []]
+        panels.append(panel("network", "th-layout", K("viz.th.layout_title", case=raw(env)), links=links,
                             say="viz.th.layout_say" if per else "viz.th.layout_say_steady",
                             unit="°C", nodes=nodes, mid=15, step=10,
                             value_label="viz.mean" if per else "viz.th.steady"))

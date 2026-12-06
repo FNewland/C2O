@@ -1,6 +1,6 @@
 {
   "I1": {
-    "C_J_K": 50,
+    "C_J_K": 50.0,
     "G_W_K": 0.0417,
     "P_W": 12.0,
     "Tmod_-10": {
@@ -132,6 +132,22 @@
       "t_5p72_s": 199382.85714285713,
       "P_W": 45.0,
       "src": "ENPULSION-NANO"
+    },
+    "ThrustMe NPT30-I2-1U (iodine ion), at the EOSAT-1 design Isp": {
+      "dv_m_s": 452.3879768958932,
+      "meets": true,
+      "I_req_Ns": 793.107612818744,
+      "units_needed": 0.14420138414886255,
+      "t_5p72_s": 87229.99999999999,
+      "P_W": 60.0,
+      "src": "THRUSTME-NPT30"
     }
+  },
+  "I6": {
+    "torque_uNm": 4.000000000000001,
+    "H_arc_mNms": 4.800000000000001,
+    "arc_over_hxy": 0.13063945294843618,
+    "H_disposal_Nms": 2.203284,
+    "note": "per-arc momentum is dumped by the magnetorquers between arcs"
   }
 }

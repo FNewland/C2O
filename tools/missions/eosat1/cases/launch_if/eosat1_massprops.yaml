@@ -1,0 +1,50 @@
+schema: c2o.launch_if.massprops/1
+title: EOSAT-1 mass properties at the dispenser interface with the iodine load and the weighed dry mass
+extensions:
+- v2_extensions.yaml
+mass:
+- 12.03 kg
+- eosat1: prop.propellant_mass_kg
+cg:
+- eosat1: v2.s1e10.cg_wet_x
+- eosat1: v2.s1e10.cg_wet_y
+- eosat1: v2.s1e10.cg_wet_z
+moves:
+- name: battery moved 30 mm in -Y (Problem 4.2)
+  mass: 0.60 kg
+  displacement: 30 mm
+  axis: -y
+inertia:
+  eosat1: aocs.mass_properties.inertia_kgm2
+envelope:
+  eosat1: geometry.bus.size_m
+box_inertia_mass:
+  eosat1: aocs.mass_properties.mass_kg
+cg_box:
+  dispenser: exopod-nova
+  slot: 6UXL
+  axis_map:
+    x: y
+    y: x
+    z: z
+ejection:
+  velocity:
+    eosat1: v2.a5.ejection_velocity
+  rate_limit: 10 deg/s
+  wheel_axis_capacity: 0.037 N m s
+  offsets:
+  - name: 5 mm offset in Y (Problem 4.3)
+    offset: 5 mm
+    axis: y
+  - name: 5 mm offset in X (Problem 4.3)
+    offset: 5 mm
+    axis: x
+context:
+  phase: D
+seeded_from:
+- tool: mfg
+  case: eosat1_asbuilt_pfm.yaml
+  output: measured_mass_kg
+  value: 12.03
+  unit: kg
+  into: mass

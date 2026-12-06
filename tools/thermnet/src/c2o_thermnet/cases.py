@@ -336,6 +336,10 @@ def run_orbit(path: str | Path, eosat1_root=None) -> CaseResult:
     S = res.scalars
     inputs = {"case": raw, "network": net.summary()}
     res.data["network"] = net.summary()
+    # the links themselves, for the web view's network drawing (additive)
+    res.data["links"] = {"nodes": list(net.names),
+                         "conductive": [[lk.a, lk.b, float(lk.value)] for lk in net.conductors],
+                         "radiative": [[lk.a, lk.b, float(lk.value)] for lk in net.radiative]}
     res.data["environment"] = {"name": env.name, "S_w_m2": env.S, "albedo": env.albedo, "olr_w_m2": env.olr,
                                "source": env.source}
     res.data["orbit"] = {"altitude_km": orbit.altitude / 1e3, "earth_radius_km": orbit.r_earth / 1e3,
@@ -450,6 +454,9 @@ def run_orbit(path: str | Path, eosat1_root=None) -> CaseResult:
         _row(res.rows, Msg("row.hot_margin", n=nm, u=f"{U:g}"), mh, "K", inputs, "limit_high - (T_max + U)")
     if lim_rows:
         head += [Msg("h.limits"), Msg("h.cold_margin"), Msg("h.hot_margin")]
+        # node limits and margins as numbers, for the web view (additive)
+        res.data["limits_c"] = {nm: {"low": lo, "high": hi, "cold_margin_k": mc, "hot_margin_k": mh,
+                                     "uncertainty_k": U} for nm, (lo, hi, mc, mh) in lim_rows.items()}
     table = []
     for nm in report:
         r = [nm, f"{S[f'{nm}.q_abs_w']:.2f}"]

@@ -1,0 +1,26 @@
+schema: c2o.powerbal.battery/1
+title: 'EOSAT-1 battery through one firing orbit: arc in sunlight, then the longest eclipse'
+source: eosat1
+battery:
+  soc_start: 0.9
+profile:
+  dt: 1 s
+  segments:
+  - name: arc in sunlight (battery share)
+    duration: 20 min
+    power: -17.8 W
+  - name: recharge before eclipse
+    duration: 20 min
+    power: 20 W
+  - name: longest eclipse
+    duration: 34.9423 min
+    power: -22.8 W
+checks:
+  min_voltage: 28.4 V
+context:
+  phase: B
+seeded_from:
+- tool: eosat1
+  output: 'EOSAT1_IODINE_BASELINE 6: battery supplies 87.8 W load less 70 W daylight generation'
+  value: -17.8 W
+  into: profile.segments[0].power

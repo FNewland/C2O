@@ -138,7 +138,7 @@ The standard opens with seven general requirements. Table 1.3 states each in thi
 | **Safety and fault tolerance** | No command sent at the wrong time can lose the mission; recovery is possible after any single failure; fault protection overcomes or clearly reports every foreseen failure | Two-step arming for propulsion; mission-phase interlocks; on-board monitoring with autonomous responses; safe mode | One mistyped command ends the mission |
 | **Flexibility** | Prime and redundant units behave alike; the ground can choose which unit is prime; autonomy thresholds can be changed by command | On-board monitoring limits and event-action rules can be added, changed, enabled and disabled from the ground | A threshold set too tight before launch causes a safe mode every orbit, and only a software patch can change it |
 | **Testability** | Functions can be tested on the ground and checked in flight, including redundant units | Connection test, diagnostic reads of any catalogued parameter, redundant-unit switch-overs by command | A redundant unit is first used on the day it is needed |
-| **Deactivation** | The spacecraft can be made permanently safe and silent at the end of the mission | Disposal card ending with propellant depleted, propulsion inhibited, the battery charge path disabled and every transmitter off | The spacecraft keeps transmitting, or keeps stored energy that can fragment it |
+| **Deactivation** | The spacecraft can be made permanently safe and silent at the end of the mission | Disposal card ending with the propulsion safed and inhibited, the battery charge path disabled and every transmitter off | The spacecraft keeps transmitting, or keeps stored energy that can fragment it |
 
 *[Source: ECSS-E-ST-70-11C Rev.1, clauses 4.2–4.8; EOSAT-1 provisions from sim/configs/eosat1/telemetry/hk_structures.yaml, commands/tc_catalog.yaml, subsystems/ttc.yaml, subsystems/prop.yaml, monitoring/, manual/00_mission_overview.md §4.3]*
 
@@ -227,7 +227,7 @@ Table 1.5 compares the two spacecraft. Numbers for EOSat-3U are those of *Concur
 | Period and eclipse | 94.6 min; eclipse about 36 min | 94.5 min; eclipse 33–35 min on every orbit |
 | Battery and bus | 22 Wh, two cells in series (6.0–8.4 V) | 100 Wh, eight cells in series (24.0–33.6 V, 28.8 V nominal) |
 | Power by mode | Safe 4.0 W, nominal 5.0 W, imaging 13.5 W, downlink 10.0 W | Orbit-average load 19.8 W quiescent, 22.9 W nominal, 26.5 W nominal with imaging (end of life, worst season) |
-| Propulsion | None; natural decay in about five years | Green monopropellant module, 0.33 N; about 71 m/s ideal velocity change at beginning of life |
+| Propulsion | None; natural decay in about five years | Iodine gridded-ion thruster, 0.80 mN; about 354 m/s ideal velocity change on the full iodine load |
 | Radio | S-band downlink 1–4 Mbit/s; ultra-high-frequency (UHF) telecommand receiver | S-band: telemetry 1, 16 or 128 kbit/s, telecommand 4 kbit/s; separate UHF beacon transmitter |
 | Ground stations | One university station | Five polar stations; about 51 passes a day |
 | Redundancy | Four reaction wheels (a three-wheel mass-saving option was rejected in the walk-through) | Cold-redundant computer, transponder and power distribution; four wheels for three axes |
@@ -255,7 +255,7 @@ Most of the method carries over to EOSAT-1, and very few of the numbers do.
 | No-uplink timer shorter than a weekend | Does the command-loss response fit the staffing plan? | The command-loss timer is 24 hours; a weekend without commanding switches transponders, and the plan must allow for it |
 | Failure reports must name the interlock | Can the operator tell why a command was refused? | Every failure report carries a failure code and a text reason, and raises an event (Chapter 3) |
 | Single station is a single point of failure | What happens when the station is down? | Five stations in both polar regions; the longest gap between contacts is about 79 min |
-| Battery disconnection and transmitter inhibit not shown at end of life | Can the spacecraft be made silent and safe? | The disposal card (NOM-014) ends with propellant depleted, propulsion inhibited, the battery charge path disabled and every transmitter off, with loss of signal confirmed on two passes |
+| Battery disconnection and transmitter inhibit not shown at end of life | Can the spacecraft be made silent and safe? | The disposal card (NOM-014) ends with the propulsion safed and inhibited, the battery charge path disabled and every transmitter off, with loss of signal confirmed on two passes |
 
 *[Source: *Concurrent Spacecraft Design*, Chapter 19, Table 19.14 (findings RF-01, RF-04, RF-12, RF-18, RF-19, RF-20); EOSAT-1: number log (AOCS mode powers, solar cell area, gaps between contacts), manual/01_eps.md §2.1, manual/05_ttc.md §2.1, sim/docs/PUS_SERVICE_REFERENCE.md (failure notice), procedures/procedure_index.yaml (NOM-014)]*
 

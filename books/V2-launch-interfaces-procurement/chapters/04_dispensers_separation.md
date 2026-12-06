@@ -93,7 +93,7 @@ Figure 4.1 draws the box with EOSAT-1's wet and dry centres of gravity.
 
 The dispenser's spring converts its stored energy into the spacecraft's kinetic energy, less friction and the energy left in the moving parts of the dispenser. The ejection velocity therefore falls with the spacecraft's mass. EXOpod Nova's manual plots ejection velocity against mass over a band of about 1.2 to 2.4 m/s, with the value for a particular spacecraft given in its mission ICD [EXONOVA Fig. 15, 2.4]. This volume assumes 1.5 m/s for EOSAT-1 [ASSUMPTION A5]. Then the spacecraft leaves with momentum and kinetic energy
 
-$$p=mv=12.40\times1.5=18.6\ \mathrm{kg\,m/s}$$
+$$p=mv=12.378\times1.5=18.57\ \mathrm{kg\,m/s}$$
 
 $$E_k=\tfrac{1}{2}mv^2=13.95\ \mathrm{J}$$
 
@@ -173,7 +173,7 @@ The fit check is often combined with a vibration test of the spacecraft inside a
 
 | Input | Value | Source |
 |---|---|---|
-| Wet mass | 12.40 kg (12.0 kg dry + 0.400 kg propellant) | `prop.yaml` |
+| Wet mass | 12.378 kg (12.0 kg dry + 0.378 kg of iodine) | `prop.yaml` |
 | Envelope X × Y × Z | 100 × 226 × 366 mm | `geometry.yaml` `bus.size_m` |
 | CG, wet and dry | (0.0, −5.1, +0.4) mm and (0.0, −5.3, −1.3) mm | S1 extension E-10 |
 | Stowed wings | 10 mm stack on each ±Y face, centroid at y = ±123 mm | S1 extension E-10 |
@@ -231,7 +231,9 @@ Figure 4.3 plots the same detumble times against the initial rate.
 
 From the design-case 10° per second EOSAT-1 detumbles in 3 248 s (54 min) on average and in 3 751 s (63 min) in the worst direction, within the first orbit. Because detumble starts only after the operators power the AOCS during the first contacts (LEOP-007), the detumble time adds to the LEOP timeline after the 30-minute silent period, and the energy for it comes from a battery that is roughly power-neutral while the stowed spacecraft tumbles (NUMBERS H3e; Chapter 8).
 
-**Design-review finding V2-DR-04: EOSAT-1 depends on a dispenser-specific mass and length allowance.** EOSAT-1 exceeds the CDS 6U mass by 0.40 kg (3.3 %) and is 25.5 mm too long for a 340.5 mm 6U rail, so it can fly only in a dispenser that publishes a 6UXL-class slot with at least 12.40 kg plus margin. The series baseline teaches the mass exceedance as a real allocation case. Options: (a) the reference choice, an EXOpod Nova 6UXL slot (16.0 kg, 365.9 mm), with the allowance written into the ICD and a waiver against the CDS mass recorded if the integrator flows the CDS down (Chapter 11); (b) reduce the mass by 0.40 kg plus a margin to fit a CDS-compliant 6U, which still leaves the length problem; (c) redesign to 340.5 mm, which removes 25.5 mm of length from the propulsion and imager bays. Option (a) costs nothing in design but narrows the choice of dispenser and, with it, of flights; the trade of Chapter 1 assumed it.
+**Design-review finding V2-DR-04: EOSAT-1 depends on a dispenser-specific mass and length allowance.** EOSAT-1 exceeds the CDS 6U mass by 0.378 kg (3.2 %) and is 25.5 mm too long for a 340.5 mm 6U rail, so it can fly only in a dispenser that publishes a 6UXL-class slot with at least 12.378 kg plus margin. The series baseline teaches the mass exceedance as a real allocation case. Options: (a) the reference choice, an EXOpod Nova 6UXL slot (16.0 kg, 365.9 mm), with the allowance written into the ICD and a waiver against the CDS mass recorded if the integrator flows the CDS down (Chapter 11); (b) reduce the mass by 0.40 kg plus a margin to fit a CDS-compliant 6U, which still leaves the length problem; (c) redesign to 340.5 mm, which removes 25.5 mm of length from the propulsion and imager bays. Option (a) costs nothing in design but narrows the choice of dispenser and, with it, of flights; the trade of Chapter 1 assumed it.
+
+**Design-review finding V2-DR-20: the iodine thruster's length (4 December 2026).** The NPT30-I2-class unit that replaced the monopropellant module is 96 × 96 × 113 mm (ThrustMe brochure), and `geometry.yaml` mounts it on the −X face firing along +X, where the bus is 100 mm deep. Unless it is turned to lie along body Y or Z, it protrudes about 13 mm beyond the −X face before brackets and connectors (S1 finding S1-DR-11). The EXOpod Nova user manual's protrusion allowance for that face has to be checked against the unit, and the ICD's envelope row updated, before the interface is frozen. Owner: V2 with S1.
 
 **Sanity check.** The mass margins reproduce the volume's baseline (NUMBERS H1b, H1c, H1d) and S1 extension E-01. The CG check reproduces S1 NUMBERS H1b.3. The configured inertia agrees with the uniform-box formula. The detumble model's mean of 3 936 s from 14° per second, with a worst direction of 4 299 s, is 9 % and 0.5 % below the simulator's 4 322 s; the simulator includes magnetometer noise and a fuller field model, which slow convergence, so the independent model is expected to be slightly faster. And the detumble times grow with initial rate in the two regimes the analysis predicts: steeply below the 4.7° per second saturation boundary, nearly linearly above it.
 
@@ -253,7 +255,7 @@ The fit of a spacecraft to a dispenser is a set of table checks with margins: ma
 **4.2** EOSAT-1's 0.60 kg battery is moved 30 mm in −Y. By how much does the CG move, and what fraction of the Y allowance is then used?
 *Answer: 1.45 mm; the CG moves from −5.1 to −6.55 mm, 14.6 % of the ±45 mm allowance.*
 
-**4.3** A spacecraft of 12.40 kg is ejected at 1.5 m/s with its CG 5 mm off the line of the pushing force. Compute the unguided tip-off bound about EOSAT-1's X and Y axes, and the fraction of the impulse that may act unguided if tip-off must stay below 10°/s.
+**4.3** A spacecraft of 12.378 kg is ejected at 1.5 m/s with its CG 5 mm off the line of the pushing force. Compute the unguided tip-off bound about EOSAT-1's X and Y axes, and the fraction of the impulse that may act unguided if tip-off must stay below 10°/s.
 *Answer: 29.6°/s about X (I = 0.180 kg m²) and 35.5°/s about Y (I = 0.150 kg m²); about 34 % and 28 %.*
 
 **4.4** Choose locations for EOSAT-1's RBF pin, charging connector and test port, given EXOpod Nova's large windows on three sides and small windows on the end face, the stowed wings on ±Y, the imager aperture on −Z and the star trackers on +Z. Justify each.

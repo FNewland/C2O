@@ -133,7 +133,7 @@ where the last sum covers internal radiative couplings. Table 2.1 lists EOSAT-1'
 | Payload (imager) | 990 | 651 | 10.9 | 896 s |
 | Wings | 963 | 740 | 12.3 | 896 s |
 | AOCS | 810 | 810 | 13.5 | 896 s |
-| Thruster (catalyst bed) | 50 | 1199 | 20.0 | 896 s |
+| Thruster (iodine reservoir) | 200 | 3509 | 58.5 | 896 s |
 | Battery | 540 | 1800 | 30.0 | 30 min |
 | Propulsion module | 1830 | 2467 | 41.1 | 30 min |
 | Whole body, one node | 9013 | 7086 | 118.1 | 90 min |

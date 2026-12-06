@@ -295,7 +295,7 @@ R["surface_err_gain_loss_dB"] = -10 * math.log10(math.exp(-R["surface_err_phase_
 R["pri_us"] = 1e6 / PRF
 R["drop_at_start_V"] = R["ocv_start_V"] - R["V_bus_start_V"]
 R["s1_area_over_min"] = c12["S1_A_ant_m2"] / c12["S1_A_min_m2"]
-R["mass_ratio_iceye_eosat"] = 85.0 / 12.40
+R["mass_ratio_iceye_eosat"] = 85.0 / 12.378   # EOSAT-1 wet, iodine baseline (was 12.40)
 R["P8_P_dc_avg_W"] = P_RF_AVG / 0.45 + P_OVH
 R["P8_P_dc_peak_W"] = P_RF_PEAK / 0.45
 # P13.8 PA efficiency 0.45

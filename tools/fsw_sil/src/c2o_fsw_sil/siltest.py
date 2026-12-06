@@ -27,6 +27,9 @@ from typing import Any
 
 import yaml
 
+from . import _core as _c2o_core_path  # noqa: F401,E402  (puts c2o_core on the path)
+from c2o_core.casefile import without_meta  # provenance keys context, seeded_from  # noqa: E402
+
 from . import harness as H
 from . import packets as P
 from ._core import ait_kit
@@ -154,7 +157,7 @@ class SilCase:
 
 def load_case(path: str | Path, db: Database) -> SilCase:
     path = Path(path)
-    d = yaml.safe_load(path.read_text(encoding="utf-8"))
+    d = without_meta(yaml.safe_load(path.read_text(encoding="utf-8")))
     if not isinstance(d, dict) or d.get("schema") != SCHEMA:
         raise ValueError(f"{path}: schema must be {SCHEMA}")
     unknown = set(d) - KEYS

@@ -14,43 +14,49 @@
         "data": "01"
       },
       {
-        "t_s": 1202.0,
-        "func": 110,
-        "name": "PROP_SET_BURN",
-        "data": "3F59999A000100000000"
+        "t_s": 842.0,
+        "func": 45,
+        "name": "HEATER_AUTO_MODE",
+        "data": "02"
       },
       {
-        "t_s": 1212.0,
+        "t_s": 962.0,
+        "func": 110,
+        "name": "PROP_SET_BURN",
+        "data": "3D9FBE77000100000000"
+      },
+      {
+        "t_s": 972.0,
         "func": 108,
         "name": "PROP_ARM",
         "data": "A5C3"
       },
       {
-        "t_s": 1222.0,
+        "t_s": 982.0,
         "func": 111,
         "name": "PROP_EXECUTE",
         "data": ""
       },
       {
-        "t_s": 1342.0,
+        "t_s": 2302.0,
         "func": 109,
         "name": "PROP_DISARM",
         "data": ""
       },
       {
-        "t_s": 1347.0,
+        "t_s": 2307.0,
         "func": 42,
         "name": "HEATER_THRUSTER",
         "data": "00"
       },
       {
-        "t_s": 1349.0,
+        "t_s": 2309.0,
         "func": 20,
         "name": "EPS_POWER_OFF",
         "data": "08"
       }
     ],
-    "obcp4_total_s": 1349.0,
+    "obcp4_total_s": 2309.0,
     "obcp2": [
       {
         "t_s": 0.0,
@@ -85,11 +91,14 @@
     ],
     "obcp2_total_s": 4.0,
     "set_to_arm_s": 10.0,
-    "execute_to_disarm_s": 120.0,
+    "execute_to_disarm_s": 1320.0,
     "arm_window_s": 300,
-    "burn_duration_comment_s": 32,
-    "disarm_margin_s": 88.0,
-    "burn_dv_m_s": 0.85
+    "firing_s": 1206.9,
+    "ignition_s": 60.0,
+    "burn_duration_s": 1266.9,
+    "disarm_margin_s": 53.1,
+    "warmup_to_set_s": 960.0,
+    "burn_dv_m_s": 0.078
   },
   "we81": {
     "soc_trace": [
@@ -262,7 +271,7 @@
         "event",
         0,
         1792,
-        "OBCP 4 'orbit_manoeuvre' started (8 steps, param=0)"
+        "OBCP 4 'orbit_manoeuvre' started (9 steps, param=0)"
       ],
       [
         "s1",
@@ -278,49 +287,55 @@
       ],
       [
         "s1",
-        1202,
+        842,
         "TM[1,7]",
         ""
       ],
       [
         "s1",
-        1212,
+        962,
+        "TM[1,7]",
+        ""
+      ],
+      [
+        "s1",
+        972,
         "TM[1,8]",
         "0x0B04 AOCS not in a burn-capable mode (NOMINAL/FINE/INERTIAL) (inhibit mask 0x008)"
       ],
       [
         "event",
-        1212,
+        972,
         2050,
         "PROP_ARM_REJECTED: AOCS not in a burn-capable mode (NOMINAL/FINE/INERTIAL) (mask=0x008)"
       ],
       [
         "s1",
-        1222,
+        982,
         "TM[1,8]",
         "0x0B11 PROP_EXECUTE refused: not ARMED (PROP_SET_BURN + PROP_ARM first)"
       ],
       [
         "s1",
-        1342,
+        2302,
         "TM[1,7]",
         ""
       ],
       [
         "s1",
-        1347,
+        2307,
         "TM[1,7]",
         ""
       ],
       [
         "s1",
-        1349,
+        2309,
         "TM[1,7]",
         ""
       ],
       [
         "event",
-        1349,
+        2309,
         1793,
         "OBCP 4 'orbit_manoeuvre' completed"
       ]
@@ -377,28 +392,21 @@
       },
       {
         "ea_id": 8002,
-        "param": "0x0B01",
+        "param": "0x0B04",
         "limit": "any",
         "monitors": [
           [
             33,
-            "PROP Tank Pressure Band",
-            6.0,
-            24.0,
+            "PROP Reservoir Temperature Band",
+            -20.0,
+            105.0,
             "WARNING"
           ],
           [
             34,
-            "PROP Tank Pressure Out-of-Band",
-            4.0,
-            26.0,
-            "ALARM"
-          ],
-          [
-            35,
-            "PROP Tank Pressure Rate",
-            -0.2,
-            0.2,
+            "PROP Reservoir Overtemp",
+            -30.0,
+            110.0,
             "ALARM"
           ]
         ],
@@ -428,6 +436,7 @@
       20,
       26,
       32,
+      42,
       50,
       51,
       54,
@@ -437,7 +446,7 @@
       99,
       109,
       112,
-      114
+      116
     ],
     "reboot_reachable": false
   },
@@ -492,6 +501,6 @@
     }
   },
   "prob85_total_s": 452,
-  "n_rep1_defs": 39,
-  "n_delta_defs": 1
+  "n_rep1_defs": 36,
+  "n_delta_defs": 0
 }

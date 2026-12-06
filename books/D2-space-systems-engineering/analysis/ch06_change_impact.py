@@ -21,6 +21,10 @@ import re
 import yaml
 
 HERE = pathlib.Path(__file__).resolve().parent
+import sys as _sys  # noqa: E402
+_sys.path.insert(0, str(HERE))
+from _former_prop import (FORMER_PROP, FORMER_ISP_MEAN_S, FORMER_DV_LINES,  # noqa: E402
+                          FORMER_MODULE_DRY_KG)
 ROOT = HERE.parents[2]
 CFG = ROOT / "sim" / "configs" / "eosat1"
 O1N = ROOT / "books" / "O1-spacecraft-mission-operations" / "numbers.json"
@@ -48,9 +52,13 @@ def hdr(t):
 
 
 # ---------------------------------------------------------------- shared models
-dry, mp = prop["sc_dry_mass_kg"], prop["propellant_mass_kg"]
-isp = ext["isp_mean_s"]
-cap = isp * G0 * math.log((dry + mp) / dry)
+# States S0-S5 were decided while EOSAT-1 carried the LMP-103S module: they run on its values
+# (_former_prop.py). S6 is ECR-006, the iodine thruster of prop.yaml (live).
+dry, mp_former = prop["sc_dry_mass_kg"], FORMER_PROP["propellant_mass_kg"]
+isp = FORMER_ISP_MEAN_S
+cap = isp * G0 * math.log((dry + mp_former) / dry)
+mp = prop["propellant_mass_kg"]
+cap_i = prop["isp_s"] * G0 * math.log((dry + mp) / dry)
 pol = ext["eosat_policy"]
 
 
@@ -83,7 +91,7 @@ cooler_duty = cooler_on_s / period_s
 
 # ---------------------------------------------------------------- the five changes
 hdr("Replay of the five configuration rulings as ECRs")
-dv = ext["dv_lines"]
+dv = FORMER_DV_LINES
 det_other = dv["calculated"]["sma_ltan_biasing"] + dv["calculated"]["cam_6_events"] + \
     dv["calculated"]["commissioning_cal"] + dv["orbit_maintenance"]["eccentricity_control"]
 drag_513 = dv["orbit_maintenance"]["drag_makeup_2yr"]
@@ -118,9 +126,13 @@ img_new_s = pay["image_size_mb"] * 1048576 * 8 / 128000
 states = []
 
 
-def state(name, date, h, disposal, obc, cooler, imager):
+def state(name, date, h, disposal, obc, cooler, imager, iodine=False):
     drag = drag_450 if h == 450 else drag_513
     det = drag + det_other + (disp if disposal else 0.0)
+    c = cap
+    if iodine:                               # ECR-006: low-thrust lines of prop.yaml, Isp 1165 s
+        det = sum(ext["dv_lines"]["calculated"].values()) + sum(ext["dv_lines"]["orbit_maintenance"].values())
+        c = cap_i
     req = required(det)
     load_w = load_now + (obc - OBC_NEW) + (cooler - COOL_NEW) * cooler_duty
     pm = 100 * (gen - load_w) / gen
@@ -130,11 +142,11 @@ def state(name, date, h, disposal, obc, cooler, imager):
         gsd, sw = (gsd_450, sw_450) if h == 450 else (gsd_513, sw_513)
         tdump = img_new_s
     life = (1.7, 4.8) if h == 450 else ((1.5, 4.2) if disposal else (5.0, 14.2))
-    s = dict(name=name, date=date, h=h, det=det, req=req, dv_margin=cap - req,
-             dv_margin_pct=100 * (cap - req) / req, load=load_w, p_margin=pm, gsd=gsd, swath=sw,
+    s = dict(name=name, date=date, h=h, det=det, req=req, cap=c, dv_margin=c - req,
+             dv_margin_pct=100 * (c - req) / req, load=load_w, p_margin=pm, gsd=gsd, swath=sw,
              tdump=tdump, life_mean=life[0], life_min=life[1], eol_ok=life[1] < 5.0)
     states.append(s)
-    print(f"  {name:34s} {date}  h {h} km  dV req {req:5.1f} margin {cap-req:+5.1f} m/s"
+    print(f"  {name:34s} {date}  h {h} km  dV req {req:5.2f} margin {c-req:+6.1f} m/s"
           f" ({s['dv_margin_pct']:+5.1f} %) | load {load_w:5.2f} W margin {pm:4.1f} %"
           f" | GSD {gsd:4.1f} m swath {sw:5.1f} km | dump {tdump:8.1f} s | life {life[0]}/{life[1]} yr")
     return s
@@ -147,12 +159,17 @@ state("S2 after ECR-002 orbit 450->513", "2024-06-24", 513, False, OBC_OLD, COOL
 state("S3 after ECR-003 OBC 15->6 W", "2024-09-09", 513, False, OBC_NEW, COOL_OLD, "new")
 state("S4 after DCR-004 cooler 10->15 W", "2025-02-24", 513, False, OBC_NEW, COOL_NEW, "new")
 state("S5 after ECR-005 disposal burn", "2025-04-28", 513, True, OBC_NEW, COOL_NEW, "new")
-# checks: final state reproduces H2/H3
+state("S6 after ECR-006 iodine thruster", "2025-06-23", 513, True, OBC_NEW, COOL_NEW, "new", iodine=True)
+# checks: S5 reproduces the former module's H3 (64.1 / +2.8 m/s); S6 the live H3 and H2
+s5f = states[5]
+assert abs(s5f["req"] - 64.1) < 0.05 and abs(s5f["dv_margin"] - 2.8) < 0.05
 fin = states[-1]
-assert abs(fin["req"] - 64.1) < 0.05 and abs(fin["dv_margin"] - 2.8) < 0.05
+base = json.load(open(HERE / "baseline_results.json", encoding="utf-8"))
+assert abs(fin["req"] - base["H3"]["req_eosat"]) < 1e-9 and abs(fin["cap"] - base["H3"]["capability"]) < 1e-9
 assert abs(fin["load"] - load_now) < 1e-9
 assert abs(fin["p_margin"] - 41.2) < 0.05
-print(f"  check: S5 reproduces NUMBERS H3 (64.1 m/s req, +2.8 m/s) and H2 (41.2 %)")
+print(f"  check: S5 reproduces the former H3 (64.1 m/s req, +2.8 m/s); S6 the live H3"
+      f" ({fin['req']:.2f} m/s req, {fin['dv_margin']:+.1f} m/s) and H2 (41.2 %)")
 # check of the ECR-003 line: the 9 W reduction is the always-on line, so the margin change is 9/gen
 print(f"  check: ECR-003 margin change {states[3]['p_margin']-states[2]['p_margin']:.1f} points"
       f" = 9 W / {gen} W x 100 = {900/gen:.1f}")
@@ -170,12 +187,29 @@ print(f"  ECR-002 alone: dV margin {states[1]['dv_margin']:+.1f} -> {s2['dv_marg
       f" natural life at solar min 4.8 -> 14.2 yr (SR-EOL-001 < 5 yr now violated)")
 print(f"  ECR-005: +{disp} m/s deterministic -> required +{s5['req']-s2['req']:.1f} m/s;"
       f" margin {s2['dv_margin']:+.1f} -> {s5['dv_margin']:+.1f} m/s")
-# propellant split (prop.yaml): active phase 0.145 kg, disposal 0.211 kg, residual 0.044 kg
+# propellant split of the former module (prop.yaml blowdown model): active 0.145, disposal 0.211, left 0.044 kg
 pr = dict(active=0.145, disposal=0.211, left=0.044)
-print(f"  propellant (prop.yaml blowdown model): active {pr['active']} + disposal {pr['disposal']}"
-      f" + left {pr['left']} = {sum(pr.values()):.3f} kg (load {mp})")
-assert abs(sum(pr.values()) - mp) < 1e-9
+print(f"  former propellant (blowdown model): active {pr['active']} + disposal {pr['disposal']}"
+      f" + left {pr['left']} = {sum(pr.values()):.3f} kg (load {mp_former})")
+assert abs(sum(pr.values()) - mp_former) < 1e-9
 out["prop_split"] = pr
+# ECR-006: iodine per 20-min arc, all causes, 213 mg (simulator, design note 11.1); starts per line
+s6 = states[6]
+F = prop["thrust_n"]
+dv_arc = F / (dry + mp) * ext["iodine"]["arc_s"]
+L = ext["dv_lines"]
+act = sum(L["calculated"].values()) + sum(L["orbit_maintenance"].values()) - L["calculated"]["disposal_513_to_390"]
+arcs_act = act / dv_arc
+arcs_disp = L["calculated"]["disposal_513_to_390"] / dv_arc
+g_arc = 0.213
+pri = dict(active=arcs_act * g_arc / 1000, disposal=arcs_disp * g_arc / 1000,
+           residual=prop["residual_propellant_kg"])
+pri["left"] = mp - sum(pri.values())
+print(f"  ECR-006: dV required {s5f['req']:.2f} -> {s6['req']:.2f} m/s (arc losses), capability {cap:.1f} -> {cap_i:.1f} m/s,"
+      f" margin {s5f['dv_margin']:+.1f} -> {s6['dv_margin']:+.1f} m/s")
+print(f"  iodine at 213 mg per arc: active {arcs_act:.0f} arcs {1000*pri['active']:.1f} g + disposal {arcs_disp:.0f} arcs"
+      f" {1000*pri['disposal']:.1f} g + residual {1000*pri['residual']:.0f} g -> left {1000*pri['left']:.1f} g of {1000*mp:.0f} g")
+out["prop_split_iodine"] = dict(pri, arcs_active=arcs_act, arcs_disposal=arcs_disp, g_per_arc=g_arc)
 
 # ---------------------------------------------------------------- 6B status accounting
 hdr("6B  Status-accounting audit of the mass baseline")
@@ -185,15 +219,20 @@ m["panels"] = sum(nodes[k]["mass_kg"] for k in ("panel_px", "panel_mx", "panel_p
                                                  "panel_pz", "panel_mz"))
 m["wings"] = nodes["wing_py"]["mass_kg"] + nodes["wing_my"]["mass_kg"]
 m["battery"] = (nodes["battery"]["capacitance_j_per_k"] - 0.1 * 896) / 900 + 0.1  # 0.5 kg cells + 0.1 kg Al
-m["prop"] = (nodes["prop"]["capacitance_j_per_k"] - mp * 2000) / 896
+m["prop"] = ext["prop_unit_wet_mass_kg"] - mp        # iodine unit: 1.2 kg wet less 0.378 kg iodine
+m_prop_tcs = (nodes["prop"]["capacitance_j_per_k"] + nodes["thruster"]["capacitance_j_per_k"] - mp * 145) / 896
 tot = sum(m.values())
 gap = dry - tot
+gap_former = gap + m["prop"] - FORMER_MODULE_DRY_KG
+print(f"  propulsion unit {m['prop']:.3f} kg (tcs.yaml capacitances give {m_prop_tcs:.3f} kg);"
+      f" former module {FORMER_MODULE_DRY_KG:.3f} kg -> former gap {gap_former:.3f} kg")
 for k, val in m.items():
     print(f"  {k:10s} {val:6.3f} kg")
 print(f"  sum {tot:.3f} kg vs dry {dry} kg -> unallocated {gap:.3f} kg ({100*gap/dry:.1f} %)")
 # independent check: the tcs.yaml structure comment claims structure is the remainder
 print(f"  check: a structure node equal to the remainder would be {nodes['structure']['mass_kg']+gap:.2f} kg")
-out["6B"] = dict(nodes=m, sum=tot, gap=gap, gap_pct=100 * gap / dry,
+out["6B"] = dict(nodes=m, sum=tot, gap=gap, gap_pct=100 * gap / dry, gap_former=gap_former,
+                 prop_tcs=m_prop_tcs, saving=FORMER_MODULE_DRY_KG - m["prop"],
                  structure_if_remainder=nodes["structure"]["mass_kg"] + gap)
 
 # ---------------------------------------------------------------- 6C RFD
@@ -223,15 +262,15 @@ out["6D"] = dict(nfiles=len(files), digest=digest, nyaml=len(all_yaml), rulings=
 hdr("Problem answers")
 pa = {}
 # P2: imager +0.2 kg at CDR: payload category C (10 %) at CDR, system 5 %
-cdr_wet = 14.063320312500002            # 00_baseline_check.py H1 Phase C
+cdr_wet = base["H1"]["phases"][2]["wet"]            # 00_baseline_check.py H1 Phase C
 d_wet = 0.2 * 1.10 * 1.05
 pa["P2"] = dict(d_wet=d_wet, wet=cdr_wet + d_wet, margin_pct=100 * (12.0 - cdr_wet - d_wet) / 12.0)
 print(f"  P2 +0.2 kg imager at CDR: wet +{d_wet:.3f} kg -> {cdr_wet+d_wet:.3f} kg; margin vs 12.00 "
-      f"{pa['P2']['margin_pct']:+.1f} % (was -17.2 %)")
+      f"{pa['P2']['margin_pct']:+.1f} % (was {100*(12.0-cdr_wet)/12.0:+.1f} %)")
 meas = dict(structure=3.31, panels=1.52, wings=2.12, obc=0.36, battery=0.59, ttc=0.31, payload=1.14,
-            aocs=0.93, prop=1.16, itemised_former_unallocated=0.52)
+            aocs=0.93, prop=0.84, itemised_former_unallocated=0.52)
 tot_meas = sum(meas.values())
-weighed = 12.06
+weighed = 11.74
 pa["P7"] = dict(sum=tot_meas, weighed=weighed, residual=weighed - tot_meas)
 print(f"  P7 measured items sum {tot_meas:.2f} kg vs weighed dry {weighed} kg -> unexplained {weighed-tot_meas:.2f} kg")
 out["problems"] = pa

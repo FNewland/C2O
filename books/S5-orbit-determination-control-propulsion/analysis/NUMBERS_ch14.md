@@ -26,3 +26,7 @@ Constants: q, u, ε₀ CODATA 2018; g₀ exact. Labels as NUMBERS_ch13.
 Assumptions: `[ASSUMPTION: 45 W NANO R3 input]`, `[ASSUMPTION: propulsion uses only the 16.3 W orbit-average surplus; charge efficiency ignored]`,
 `[ASSUMPTION: α 0.05 kg/W, η 0.5]`, `[ASSUMPTION: γ values in Table 14.1]`, `[ASSUMPTION: iodine 4.93 g/cm³, xenon storage 1.6 g/cm³,
 indium melting point ≈ 157 °C — handbook values]`. Problem answers: `ch14_problems_out.json`.
+
+## Iodine baseline revision (2026-12-04)
+
+The values above are those of the former LMP-103S module unless they are orbit-only. The scripts of this chapter were retargeted on 2026-12-04: the former values are now read from `analysis/ch09_common.py` (FORMER_MONOPROP) and reproduce the table above; the iodine-baseline values the chapter quotes are listed in `NUMBERS.md`, section "Iodine baseline numbers (4 December 2026)", rows I1 to I42.

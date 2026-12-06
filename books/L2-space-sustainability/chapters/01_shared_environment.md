@@ -157,7 +157,7 @@ EOSAT-1 is the example spacecraft of the whole series: a 6U Earth-observation Cu
 
 The orbit is sun-synchronous at a mean geodetic altitude of 513 km and an inclination of 97.39°, with a local time of the ascending node near 10:00 (`orbit.yaml`). The orbit is defined by a two-line element set with epoch 20 August 2026, and the mean altitude of 513 km is what the simulator's propagator gives over an orbit (503 to 530 km). The series baseline notes that a TLE's mean motion corresponds to a different altitude if converted naively, and D3 owns that explanation; L2 uses 513 km throughout, as the configuration does.
 
-The spacecraft has a dry mass of 12.0 kg and carries 0.400 kg of LMP-103S green monopropellant in a 560 cm³ blowdown tank, for 12.40 kg wet (`prop.yaml`). The single thruster gives 0.33 N at the beginning of life, falling to 0.14 N as the tank pressure drops from 22.0 to 9.33 bar; the specific impulse falls from 220 to 196 s. The propulsion module was originally meant only for collision avoidance and some drag make-up, and in October 2026 the owner extended its role to the end-of-life disposal burn of card NOM-014. That ruling is the reason EOSAT-1 can meet a five-year disposal limit, as this book will show in detail.
+The spacecraft has a dry mass of 12.0 kg and carries 0.378 kg of iodine, stored as a solid in an NPT30-I2-class gridded-ion thruster, for 12.378 kg wet (`prop.yaml`). The single thruster gives 0.80 mN at 60 W with a specific impulse of 1165 s, and fires in 20-minute arcs, one per orbit. It replaced a 0.33 N LMP-103S monopropellant module on 4 December 2026, because that module would have been a Canadian controlled good. The propulsion was originally meant only for collision avoidance and some drag make-up, and in October 2026 the owner extended its role to the end-of-life disposal of card NOM-014. That ruling is the reason EOSAT-1 can meet a five-year disposal limit, as this book will show in detail.
 
 The bus measures 0.100 × 0.226 × 0.366 m (`geometry.yaml`). Two deployable wings, each of two panels of 0.209 × 0.342 m, unfold from the ±Y faces and are turned about the Y axis by a solar array drive. With the wings deployed the spacecraft spans 1.062 m. The power system stores 100 Wh in a lithium-ion battery (`eps.yaml`); four reaction wheels with a rotor inertia of 5.2 × 10⁻⁵ kg·m² each run at a bias speed of 1 200 rpm (`aocs.yaml`). The spacecraft transmits in S-band (2 200 MHz downlink, 2 025 MHz uplink) and carries a separate 1 W UHF beacon at 437.5 MHz (`ttc.yaml`).
 
@@ -182,23 +182,23 @@ The ballistic coefficient used for every lifetime in this book is $B = m/(C_D A)
 | Orbit | Sun-synchronous, 513 km mean geodetic altitude, i = 97.39°, LTAN about 10:00 | orbit.yaml: `altitude_km`, `inclination_deg`, header |
 | Orbital period | 94.88 min (Kepler, 513 km above the equatorial radius); 94.49 min from the TLE mean motion | derived; orbit.yaml: `tle_line2` |
 | Circular speed | 7 605 m/s | derived |
-| Mass | 12.0 kg dry, 0.400 kg propellant, 12.40 kg wet (propellant 3.23 % of wet mass) | prop.yaml: `sc_dry_mass_kg`, `propellant_mass_kg` |
+| Mass | 12.0 kg dry, 0.378 kg iodine, 12.378 kg wet (propellant 3.05 % of wet mass) | prop.yaml: `sc_dry_mass_kg`, `propellant_mass_kg` |
 | Envelope | Bus 0.100 × 0.226 × 0.366 m; deployed span 1.062 m | geometry.yaml: `bus.size_m`, `wings` |
 | Largest dimension (trackability) | 0.366 m | geometry.yaml |
 | Ballistic coefficient | 77.9 kg/m² (C_D 2.2, A 0.07 m²) | prop.yaml header; aocs.yaml: `disturbances.cd` |
 | Natural lifetime from 513 km | 4.95 yr (mean activity); 14.15 yr (solar minimum) | NUMBERS.md H1 |
-| Disposal | Perigee lowered to 390 km with 34.32 m/s in six burns (card NOM-014) | prop.yaml header; NUMBERS.md H2 |
+| Disposal | Perigee lowered to 390 km with 34.32 m/s impulsive, 35.60 m/s as 459 arcs over 30.1 days (card NOM-014) | prop.yaml header; NUMBERS.md H2 |
 | Residual lifetime after disposal | 1.46 yr (mean activity); 4.17 yr (solar minimum) | NUMBERS.md H3 |
-| Disposal share of Δv capability | 51.3 % of 66.9 m/s; reserve of 38 m/s kept from mid-mission | NUMBERS.md H4 |
-| Propulsion | LMP-103S, 560 cm³ blowdown tank, 22.0 → 9.33 bar; Isp 220 → 196 s | prop.yaml |
-| Stored energy at end of life | Battery 100 Wh with no disconnect; residual pressurant 9.33 bar; four wheels | eps.yaml; prop.yaml; aocs.yaml |
+| Disposal share of Δv capability | 10.0 % of 354.3 m/s; reserve of 40 m/s, 170 h and 500 starts kept from mid-mission | NUMBERS.md H4 |
+| Propulsion | Iodine gridded-ion thruster, 0.80 mN at 60 W, Isp 1165 s; no pressurant | prop.yaml |
+| Stored energy at end of life | Battery 100 Wh with no disconnect; four wheels; solid iodine (no stored energy) | eps.yaml; prop.yaml; aocs.yaml |
 | Emissions | S-band 2 200 MHz downlink; UHF beacon 437.5 MHz, 1 W | ttc.yaml |
 | End-of-life cards | NOM-014 (disposal burns), EOL-001 (passivation), EOL-002 (transmitters off), EOL-003 (close-out) | procedures/nominal; O1 Ch. 19 |
 | Retroreflector | None fitted [EXTENSION X-7] | absence in configuration |
 
 *[Source: analysis/ch01_datasheet.py output; NUMBERS.md H1–H4; EOSAT1_EXTENSIONS.md X-7]*
 
-*Check.* The derived values are checked by a second route. The wet mass is the sum of dry mass and propellant, 12.0 + 0.400 = 12.40 kg, as `prop.yaml` states. The ballistic coefficient recomputed from mass, drag coefficient and area, 12.0/(2.2 × 0.07), gives 77.9 kg/m². The period from Kepler's third law, 94.88 min, differs by 0.40 min from the 94.49 min implied by the TLE's 15.24 revolutions per day; the difference is the one the series baseline assigns to D3 (an SGP4 mean motion is not the osculating period of an orbit at the mean geodetic altitude) and has no effect on any sustainability number. The lifetime and disposal values agree with those of O1 Chapter 19, which rounds them to 5.0, 14.2, 34.3, 1.5 and 4.2.
+*Check.* The derived values are checked by a second route. The wet mass is the sum of dry mass and propellant, 12.0 + 0.378 = 12.378 kg, as `prop.yaml` states. The ballistic coefficient recomputed from mass, drag coefficient and area, 12.0/(2.2 × 0.07), gives 77.9 kg/m². The period from Kepler's third law, 94.88 min, differs by 0.40 min from the 94.49 min implied by the TLE's 15.24 revolutions per day; the difference is the one the series baseline assigns to D3 (an SGP4 mean motion is not the osculating period of an orbit at the mean geodetic altitude) and has no effect on any sustainability number. The lifetime and disposal values agree with those of O1 Chapter 19, which rounds them to 5.0, 14.2, 34.3, 1.5 and 4.2.
 
 *Discussion.* A few entries in the table are already enough to see the shape of EOSAT-1's sustainability case. Its natural lifetime at solar minimum, 14.15 years, is inside the 25-year ceiling of the international guidelines but nearly three times the five-year limit that the FCC, ISED and ESA now apply, so the mission depends on its disposal burn. That burn takes about half of the propellant, so the reserve policy and the disposal reliability drive the design from Phase A onwards. And the 100 Wh battery has no disconnect, which makes passivation an operational procedure (card EOL-001) rather than a hardware feature. Chapters 3 to 7 take each of these in turn.
 
@@ -240,7 +240,7 @@ Where a topic is shared, L2 owns the *requirement and its verification*: what a 
 | Commons | LEO is rivalrous and non-excludable; one object adds as much collision rate to others as it bears; post-mission time is fixed at design |
 | Planetary-boundary analogy | Useful for framing capacity and equity; limited because capacity is a model output, the floor is undefined and lower shells clean themselves |
 | Instruments | Guidelines, standards, agency requirements, licence conditions, charters and ratings; each binds by a different route |
-| EOSAT-1 | 6U, 513 km SSO, 12.0/12.40 kg, B = 77.9 kg/m²; natural lifetime 4.95/14.15 yr; disposal 34.32 m/s to 513 × 390 km; residual 1.46/4.17 yr |
+| EOSAT-1 | 6U, 513 km SSO, 12.0/12.378 kg, B = 77.9 kg/m²; natural lifetime 4.95/14.15 yr; disposal 34.32 m/s to 513 × 390 km; residual 1.46/4.17 yr |
 
 ---
 

@@ -109,7 +109,7 @@ The EOSAT-1 simulator applies every burn as a single impulse at the burn mid-poi
 
 **Worked example 8.3 — Re-fitting the TLE after a 0.85 m/s burn.**
 
-**Inputs.** `orbit.yaml` TLE; the simulator's own `OrbitPropagator.apply_delta_v`; a 0.85 m/s prograde burn (the `orbit_manoeuvre` default in `planning/activity_types.yaml`) at 18:00 UTC, six hours after the epoch.
+**Inputs.** `orbit.yaml` TLE; the simulator's own `OrbitPropagator.apply_delta_v`; a 0.85 m/s prograde burn (the `orbit_manoeuvre` default of the former monopropellant baseline; the iodine thruster delivers the same Δv as eleven 20-minute arcs, which the simulator applies in 300 s segments) at 18:00 UTC, six hours after the epoch, applied as one impulse.
 
 **Method.** Call `apply_delta_v` and read its report and the new elset. Check Δa against the circular-orbit Gauss result 2aΔv/v with the WGS-72 μ. Compare the new elset with a numerical (J₂–J₄) propagation of the exact post-burn state at +1 orbit, +6 h and +24 h, and repeat the comparison for the old elset and an unburned numerical propagation, to separate the fit from SGP4's own behaviour. Measure the along-track offset between old and new elsets after 24 h.
 
@@ -139,7 +139,7 @@ The CCSDS Orbit Data Messages standard, CCSDS 502.0-B-3, defines four messages, 
 
 Each message carries a header (version, creation date, originator), metadata (object name and international designator, centre, reference frame, time system and, for an OEM, the start, stop and usable times and the interpolation), and data. The metadata are where most exchange errors live: a reference frame or time system that the receiver assumes instead of reads, an ephemeris interpolated past its usable stop time, or a covariance in a frame different from the states.
 
-A burn announcement for EOSAT-1's 0.85 m/s manoeuvre in an OPM carries the ignition epoch, a duration of 31.9 s at the beginning-of-life thrust of 0.33 N, a mass change of −4.88 g at 220 s specific impulse, and the Δv as (0, 0.85, 0) m/s in an RSW-type local frame (Problem 8.6).
+A manoeuvre announcement for one of EOSAT-1's planner arcs in an OPM carries the ignition epoch, a duration of 1207 s at 0.80 mN, a mass change of −0.084 g at 1165 s specific impulse, and the Δv as (0, 0.078, 0) m/s in an RSW-type local frame (Problem 8.6). A 20-minute arc spans 76° of orbit, so the screening service's propagator must model it as a finite thrust, with its thrust spread over the arc. The former 0.33 N thruster flew a 0.85 m/s burn in 31.9 s with a mass change of −4.88 g.
 
 ## 8.5 Ephemerides for screening and for the ground segment
 
@@ -229,7 +229,7 @@ SGP4 propagates mean elements analytically with J₂–J₄ and a one-parameter 
 
 **8.5** List the OMM keywords that carry each field of the TLE in Table 8.1, and the metadata an OMM adds that a TLE lacks.
 
-**8.6** Write the manoeuvre section of an OPM for EOSAT-1's 0.85 m/s prograde burn at beginning of life: duration at 0.33 N, mass change at 220 s, Δv components and frame. What else must the OPM contain for the screening service to use it?
+**8.6** Write the manoeuvre section of an OPM for one of EOSAT-1's 0.078 m/s prograde planner arcs: duration at 0.80 mN on 12.378 kg, mass change at 1165 s, Δv components and frame. What else must the OPM contain for the screening service to use it?
 
 **8.7** Decode the Alpha-5 catalogue numbers E1234 and J0042, and encode 270 000 and 339 999.
 
@@ -247,7 +247,7 @@ SGP4 propagates mean elements analytically with J₂–J₄ and a one-parameter 
 
 **8.5** Open answer (MEAN_MOTION, ECCENTRICITY, INCLINATION, RA_OF_ASC_NODE, ARG_OF_PERICENTER, MEAN_ANOMALY, EPOCH, BSTAR, MEAN_MOTION_DOT, NORAD_CAT_ID, OBJECT_ID; added: MEAN_ELEMENT_THEORY, REF_FRAME, TIME_SYSTEM, CENTER_NAME, full-precision epoch).
 
-**8.6** Duration 31.9 s, mass change −4.88 g, Δv (0, 0.85, 0) m/s in an RSW-type frame; plus the pre-burn state, its epoch, frame and time system, the spacecraft mass, and a covariance.
+**8.6** Duration 1207 s, mass change −0.084 g, Δv (0, 0.078, 0) m/s in an RSW-type frame; plus the pre-manoeuvre state, its epoch, frame and time system, the spacecraft mass, a covariance, and a statement that the manoeuvre is a finite arc (the former 0.85 m/s burn: 31.9 s, −4.88 g).
 
 **8.7** E1234 → 141 234; J0042 → 180 042; 270 000 → T0000; 339 999 → Z9999.
 

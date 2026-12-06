@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """S2 Chapter 9: heaters, thermostats and thermal control software (EOSAT-1).
 
-WE9.1  heater authority P/G and recovery time constant C/G (battery, OBC, catbed),
+WE9.1  heater authority P/G and recovery time constant C/G (battery, OBC, iodine reservoir),
        with the network's own steady-state rise as a second route.
 WE9.2  battery heater duty in the cold-season load shed with the heater lines ON,
        two electrical-extraction conventions, against the simulator (49 %) and
@@ -153,28 +153,28 @@ for pw in (8.0, 6.0):
                                   "battery_min": rr["min"]["battery"], "battery_mean": rr["mean"]["battery"]}
 out["WE9_3"] = we3
 
-# ─── WE9.4 catbed preheat ─────────────────────────────────────────────────
+# ─── WE9.4 iodine reservoir warm-up (since 2026-12-04; former catalyst-bed case in the text) ───
 Cth, Gth, Pth = C["thruster"], G_thr, P["thruster"]
 tau_th = Cth / Gth
-T_start, T_target = 10.0, 190.0
+T_start, T_target, T_hold = 15.0, 80.0, 90.0     # arm interlock 80 C; thermostat 85/95 C (tcs.yaml, prop.yaml)
 t_closed = -tau_th * math.log(1 - (T_target - T_start) / (Pth / Gth))
-# numerical: thruster + prop module (prop node free, coupled to structure held at +10 C)
+# numerical: reservoir + prop module (prop node free, coupled to structure and -X panel held at +10 C)
 Cp = C["prop"]
-G_ps = 0.4 + 0.3            # prop-structure + prop-(-X panel), both held at +10 C
+G_ps = h.node_g_sum("prop") - Gth          # prop-structure 0.4 + prop-(-X panel) 1.0 W/K (tcs.yaml)
 def rhs(t, y):
     Tt, Tp = y
     return [(Pth - Gth * (Tt - Tp)) / Cth, (Gth * (Tt - Tp) - G_ps * (Tp - 10.0)) / Cp]
-sol = solve_ivp(rhs, (0, 4000), [T_start, T_start], max_step=1.0, dense_output=True,
+sol = solve_ivp(rhs, (0, 4000), [T_start, 10.0], max_step=1.0, dense_output=True,
                 events=lambda t, y: y[0] - T_target)
 t_num = float(sol.t_events[0][0])
 tt = np.linspace(0, 3600, 361)
-out["WE9_4"] = {"tau_s": tau_th, "authority_K": Pth / Gth, "t_190_closed_s": t_closed,
-                "t_190_closed_min": t_closed / 60, "t_190_two_node_s": t_num,
-                "t_190_from_0C_s": -tau_th * math.log(1 - (T_target - 0.0) / (Pth / Gth)),
-                "t_190_from_-10C_s": -tau_th * math.log(1 - (T_target + 10.0) / (Pth / Gth)),
-                "prop_rise_at_190_K": float(sol.sol(t_num)[1] - T_start),
-                "hold_duty_at_210C_prop10": Gth * (210 - 10) / Pth,
-                "energy_to_190_Wh": Pth * t_closed / 3600,
+out["WE9_4"] = {"tau_s": tau_th, "authority_K": Pth / Gth, "t_80_closed_s": t_closed,
+                "t_80_closed_min": t_closed / 60, "t_80_two_node_s": t_num, "G_prop_out": G_ps,
+                "t_80_from_0C_s": -tau_th * math.log(1 - (T_target - 0.0) / (Pth / Gth)),
+                "t_80_from_-10C_s": -tau_th * math.log(1 - (T_target + 10.0) / (Pth / Gth)),
+                "prop_rise_at_80_K": float(sol.sol(t_num)[1] - 10.0),
+                "hold_W_at_90C_prop10": Gth * (T_hold - 10), "hold_duty_at_90C_prop10": Gth * (T_hold - 10) / Pth,
+                "energy_to_80_Wh": Pth * t_closed / 3600,
                 "fig_t_s": tt.tolist(),
                 "fig_T_closed": (T_start + Pth / Gth * (1 - np.exp(-tt / tau_th))).tolist(),
                 "fig_T_num": sol.sol(tt)[0].tolist()}

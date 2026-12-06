@@ -85,7 +85,7 @@ Table 12.2 is the phase table for EOSAT-1. It refines Table 1.1 for one spacecra
 | **Routine operations** | Deliver imagery at the planned rate with the spacecraft healthy; keep the orbit; trend | Phase 6 declared; commissioning review passed | End-of-mission decision at the end-of-life review | Working day; positions combined; passes automated or unattended out of hours; on-call engineer | Mission lifetime |
 | **Manoeuvre campaigns** (within routine) | Drag make-up or collision avoidance with the remaining velocity budget protected | Need identified by flight dynamics; propulsion healthy; burn authorised (NOM-004) | Post-burn orbit determined and passes re-predicted (NOM-013) | FD, FDYN, PROP, EPS/TCS, TT&C | Hours to days |
 | **Contingency and emergency** (overlay) | Make safe, diagnose, recover | An anomaly in any phase | Spacecraft back in the state it left, or an accepted degraded state; anomaly report raised (Chapter 17) | Call-in; FD plus the affected consoles | Minutes to weeks |
-| **End of life and disposal** | Lower the orbit, passivate, end emissions | End-of-life review passed | Disposal orbit confirmed; propellant depleted; battery charging disabled; transmitters off (NOM-014; Chapter 19) | FD, PROP, FDYN, EPS/TCS, TT&C, SYS | Weeks |
+| **End of life and disposal** | Lower the orbit, passivate, end emissions | End-of-life review passed | Disposal orbit confirmed; propulsion safed and inhibited; battery charging disabled; transmitters off (NOM-014; Chapter 19) | FD, PROP, FDYN, EPS/TCS, TT&C, SYS | Weeks |
 
 *[Source: procedure entry and exit states (LEOP-001…COM-013, NOM-004, NOM-013, NOM-014); Chapter 4 Table 4.5; durations from sim/configs/eosat1/manual/09_leop.md §2 (LEOP) and this chapter §12.2.3]*
 

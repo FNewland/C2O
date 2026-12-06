@@ -49,13 +49,14 @@ def test_seed_traces_reproduce_chapter_2(seed, cfg):
     by = {r.requirement: r for r in res}
     assert sum(1 for r in seed if r.config) == 40                              # traced
     assert sum(1 for v in st.values() if v in ("PASS", "FAIL")) == 33          # evaluated automatically
-    assert sorted(k for k, v in st.items() if v == "FAIL") == ["SR-MASS-001"]
-    assert sum(1 for v in st.values() if v == "PASS") == 32
+    # SSR-PROP-001 still asks for the former 0.400 kg load: D2 finding D2-DR-20
+    assert sorted(k for k, v in st.items() if v == "FAIL") == ["SR-MASS-001", "SSR-PROP-001"]
+    assert sum(1 for v in st.values() if v == "PASS") == 31
     assert by["SR-PL-001"].value == pytest.approx(33.3905, abs=1e-4)          # GSD, m
     assert by["SR-PL-002"].value_display == pytest.approx(273.535, abs=1e-3)  # swath, km
     assert by["SR-DAT-001"].value == pytest.approx(262.144)                   # s
     assert by["SR-PWR-001"].value == pytest.approx(45.1 / 26.5)
-    assert by["SR-MASS-001"].margin == pytest.approx(-0.40)
+    assert by["SR-MASS-001"].margin == pytest.approx(-0.378)
     # second routes: GSD by hand from payload.yaml numbers; dump time from the definition
     assert by["SR-PL-001"].value == pytest.approx(513e3 * 5.5e-6 / 0.0845)
     assert by["SR-DAT-001"].value == pytest.approx(4 * 1048576 * 8 / 128000)
@@ -64,39 +65,39 @@ def test_seed_traces_reproduce_chapter_2(seed, cfg):
 def test_b2_dv_trace_passes_with_provenance(seed, cfg):
     r = next(x for x in seed if x.id == "SR-DV-001")
     tr = trace.evaluate_trace(r.config[0], cfg, r.id)
-    assert tr.status == "PASS" and round(tr.value, 1) == 66.9 and round(tr.margin, 1) == 2.8
-    # the D2 values come from the former-propulsion overlay (prop.yaml now carries the iodine thruster)
-    assert any("d2.former_prop.propellant_mass_kg" in s for s in tr.sources)
+    assert tr.status == "PASS" and round(tr.value, 1) == 354.3 and round(tr.margin, 1) == 288.6
+    # since D2's iodine revision (2026-12-04) every value comes from prop.yaml itself
+    assert any("prop.yaml:propellant_mass_kg (blob" in s for s in tr.sources)
+    assert any("prop.yaml:isp_s (blob" in s for s in tr.sources)
     assert any("prop.yaml:sc_dry_mass_kg (blob" in s for s in tr.sources)
     # second route: series expansion of ln(1 + x) (D2 ch13_verification.py 13E)
-    x = 0.4 / 12.0
-    assert tr.value == pytest.approx(208 * g0 * (x - x * x / 2 + x ** 3 / 3), abs=0.01)
-    # threshold of propellant: the inverted rocket equation (D2 NUMBERS 2.22: 0.3831 kg)
-    assert 12.0 * (math.exp(64.1 / (208 * g0)) - 1) == pytest.approx(0.3831, abs=5e-5)
+    x = 0.378 / 12.0
+    assert tr.value == pytest.approx(1165 * g0 * (x - x * x / 2 + x ** 3 / 3), abs=0.01)
+    # threshold of propellant: the inverted rocket equation (D2 Chapter 2, answer 2.8: 0.0693 kg)
+    assert 12.0 * (math.exp(65.76 / (1165 * g0)) - 1) == pytest.approx(0.0693, abs=5e-5)
 
 
 def test_b3_dv_trace_fails_on_drift_in_a_temporary_copy(repo, tmp_path):
-    """A 20 g edit of the D2 propellant load in a copy of its source breaks SR-DV-001; the CLI exits 1.
+    """Removing 310 g of the 378 g of iodine in a copy of prop.yaml breaks SR-DV-001; the CLI exits 1.
 
-    D2's load lives in the former-propulsion overlay since prop.yaml moved to the iodine thruster,
-    so the copy that drifts is the overlay; the configuration copy is loaded beside it unchanged.
+    D2 Worked example 2C and Appendix B case B-3. The source configuration is not touched.
     """
     src = repo / "sim" / "configs" / "eosat1"
     dst = tmp_path / "eosat1"
     shutil.copytree(src, dst)
-    ovl = tmp_path / "d2_former_prop.yaml"
-    txt = cases.FORMER_PROP.read_text(encoding="utf-8")
-    assert txt.count("value: 0.400") == 1
-    ovl.write_text(txt.replace("value: 0.400", "value: 0.380"), encoding="utf-8")
-    pert = eosat1.load(dst, numbers=None, extensions=[ovl])
+    p = dst / "subsystems" / "prop.yaml"
+    txt = p.read_text(encoding="utf-8")
+    assert txt.count("propellant_mass_kg: 0.378") == 1
+    p.write_text(txt.replace("propellant_mass_kg: 0.378", "propellant_mass_kg: 0.068"), encoding="utf-8")
+    pert = eosat1.load(dst, numbers=None, extensions=[cases.PROP_UNIT])
     reqs = [r for r in model.load_requirements(EXAMPLES / "requirements") if r.id == "SR-DV-001"]
     tr = trace.evaluate_trace(reqs[0].config[0], pert, "SR-DV-001")
-    assert tr.status == "FAIL" and round(tr.value, 1) == 63.6 and round(tr.margin, 1) == -0.5
-    # linearised second route: d(dV)/d(m_p) = Isp g0 / (m_dry + m_p) at the mid point
-    assert 66.884 - tr.value == pytest.approx(0.020 * 208 * g0 / 12.39, rel=2e-3)
+    assert tr.status == "FAIL" and round(tr.value, 1) == 64.6 and round(tr.margin, 1) == -1.2
+    # second route: the closed form on the perturbed load
+    assert tr.value == pytest.approx(1165 * g0 * math.log(12.068 / 12.0), rel=1e-9)
     res = cases.run_trace(EXAMPLES / "requirements", cfg=pert)
     assert not res.passed and "SR-DV-001" in res.data["failed"]
-    assert cases.FORMER_PROP.read_text(encoding="utf-8").count("value: 0.400") == 1
+    assert (src / "subsystems" / "prop.yaml").read_text(encoding="utf-8").count("propellant_mass_kg: 0.378") == 1
 
 
 def test_b4_b5_timers_and_flowdown(cfg):

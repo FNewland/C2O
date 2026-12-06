@@ -1,7 +1,7 @@
 {
   "inputs": {
     "prop.yaml:sc_dry_mass_kg": 12.0,
-    "prop.yaml:propellant_mass_kg": 0.4,
+    "prop.yaml:propellant_mass_kg": 0.378,
     "geometry.yaml:bus.size_m": [
       0.1,
       0.226,
@@ -27,7 +27,7 @@
       "payload": 1.1,
       "aocs": 0.9,
       "battery": 0.6,
-      "prop_dry": 1.15
+      "prop_dry": 0.82
     },
     "aocs.yaml:mass_properties.inertia_kgm2": [
       [
@@ -51,31 +51,31 @@
   "H": {
     "H1": {
       "m_dry_kg": 12.0,
-      "m_prop_kg": 0.4,
-      "m_wet_kg": 12.4,
+      "m_prop_kg": 0.378,
+      "m_wet_kg": 12.378,
       "cds_6u_kg": 12.0,
-      "excess_over_cds_kg": 0.40000000000000036,
-      "excess_over_cds_pct": 3.333333333333336,
+      "excess_over_cds_kg": 0.3780000000000001,
+      "excess_over_cds_pct": 3.150000000000001,
       "nova_6u_kg": 14.0,
-      "margin_nova_6u_pct": 11.428571428571427,
+      "margin_nova_6u_pct": 11.585714285714285,
       "nova_6uxl_kg": 16.0,
-      "margin_nova_6uxl_pct": 22.499999999999996,
-      "tcs_node_sum_dry_kg": 11.23,
-      "tcs_unallocated_kg": 0.7699999999999996,
+      "margin_nova_6uxl_pct": 22.6375,
+      "tcs_node_sum_dry_kg": 10.9,
+      "tcs_unallocated_kg": 1.0999999999999996,
       "check_aocs_mass_kg": 12.0,
       "check_bus_length_m": 0.366
     },
     "H1b": {
-      "layout_mass_kg": 12.4,
+      "layout_mass_kg": 12.378,
       "cg_wet_m": [
         0.0,
-        -0.0051,
-        0.0004
+        -0.0052,
+        -0.0011
       ],
       "cg_dry_m": [
         0.0,
         -0.0053,
-        -0.0013
+        -0.0027
       ],
       "cds_limits_m": [
         0.02,
@@ -83,12 +83,12 @@
         0.07
       ],
       "within_cds": true,
-      "cg_offset_from_thrust_line_mm": 5.157618779788544,
+      "cg_offset_from_thrust_line_mm": 5.2594143013623365,
       "prop_yaml_thrust_offset_mm": 5.0,
       "cg_shift_wet_to_dry_mm": [
         0.0,
-        -0.17,
-        -1.72
+        -0.16,
+        -1.67
       ]
     },
     "H2": {
@@ -148,11 +148,11 @@
       "rho_h_kg_m2": 7.484820504211086,
       "f11_closed_form_Hz": 47.57262450381091,
       "f11_fd_grids_Hz": [
-        47.49830767049111,
-        47.55323862404592,
-        47.56766276485701
+        47.49830767049112,
+        47.553238624046095,
+        47.56766276485371
       ],
-      "f11_fd_richardson_Hz": 47.57247081179404,
+      "f11_fd_richardson_Hz": 47.57247081178958,
       "requirement_spacex_min_Hz": 40.0
     },
     "H5": {
@@ -197,9 +197,9 @@
       },
       "rail_end_example": {
         "n_axial_g": 10.0,
-        "F_limit_N": 1216.0246,
-        "sigma_limit_MPa": 7.195411834319527,
-        "MoS_yield_phaseB": 41.367065550642586
+        "F_limit_N": 1213.867137,
+        "sigma_limit_MPa": 7.182645781065089,
+        "MoS_yield_phaseB": 41.44236652350688
       }
     }
   }

@@ -88,7 +88,7 @@ Table A.2 reprints the first twenty lines of the compliance matrix of Chapter 2 
 | L-10 | RPUG 6.7.7 | Inhibits verified during random vibration, flight-like battery charge, RBF removed | X2 three separation switches | T | Open: test planned (Ch 10, Ch 11) |
 | L-11 | RPUG 6.7.7 | Power shut-off driven by the mechanical separation signal, not software | X2 switches in power path | I, T | Compliant by architecture; verify by DITL |
 | L-12 | RPUG Table 6-2 | Random vibration of a flown CubeSat not below the MPE, 1 min per axis | Protoflight 8.19 grms planned (series baseline) | T | Compliant: test level above MPE 5.57 grms |
-| L-13 | RPUG Table 4-1 | Quasi-static 10 g axial, 17 g lateral (dispenser assembly) | 12.40 kg at the CG | A | Compliant per S1 rail and structure margins (Ch 3) |
+| L-13 | RPUG Table 4-1 | Quasi-static 10 g axial, 17 g lateral (dispenser assembly) | 12.378 kg at the CG | A | Compliant per S1 rail and structure margins (Ch 3) |
 | L-14 | RPUG Table 4-2 | Sine MPE 1.4 g axial, 1.5 g lateral, 5-100 Hz | First mode goal 100 Hz (S1 E-07) | A, T | Compliant if survey confirms first mode above 100 Hz |
 | L-15 | RPUG Table 4-5 | Shock: LV environment and separation-system limit | Verified by analysis and similarity (S1 E-05) | A | Open: dispenser shock data to be obtained |
 | L-16 | RPUG 4.1.8 | Fairing pressure decay 2.8 kPa/s nominal (4.5 kPa/s up to 5 s) | Vent paths for internal volumes | A | Open: venting analysis (Ch 3) |

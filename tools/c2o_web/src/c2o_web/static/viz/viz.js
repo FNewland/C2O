@@ -83,7 +83,8 @@
   }
   function axisLabel(tx, ax) {
     const l = tx(ax.label);
-    return ax.unit ? l + " (" + ax.unit + ")" : l;
+    const u = typeof ax.unit === "string" && ax.unit.indexOf("viz.") === 0 ? tx(ax.unit) : ax.unit;
+    return u ? l + " (" + u + ")" : l;
   }
 
   /* scales and ticks */
@@ -309,7 +310,8 @@
       const narrow = W < 560;
       const endLabels = !narrow && series.length <= 6;
       const yTicks = ticks(yk, yd[0], yd[1], 5);
-      const m = { l: Math.max(56, 30 + 6.6 * Math.max.apply(null, yTicks.map((v) => fmt(v).length))), r: endLabels ? 132 : 16, t: narrow ? 30 : 12, b: 46 };
+      const longest = Math.max.apply(null, [0].concat(series.map((se) => se.name.length)));
+      const m = { l: Math.max(56, 30 + 6.6 * Math.max.apply(null, yTicks.map((v) => fmt(v).length))), r: endLabels ? Math.min(200, Math.max(132, 14 + 6.4 * Math.min(28, longest))) : 16, t: narrow ? 30 : 12, b: 46 };
       if (narrow) m.l -= 14;
       const H = Math.round(Math.min(380, Math.max(230, W * 0.48)));
       const X = scale(xk, xd[0], xd[1], m.l, W - m.r), Y = scale(yk, yd[0], yd[1], H - m.b, m.t);
@@ -350,7 +352,8 @@
         if (!isNum(l.y) || l.y < yd[0] || l.y > yd[1]) return;
         el("line", { class: "viz-limit", x1: m.l, x2: W - m.r, y1: Y(l.y), y2: Y(l.y) }, svg);
         const txt = tx(l.label) + " " + fmt(l.y) + (p.y.unit && p.y.unit !== "%" ? " " + p.y.unit : (p.y.unit || ""));
-        if (endLabels) labels.push({ y: Y(l.y), x: W - m.r, text: txt, limit: true });
+        // a limit label too long for the right margin goes above its line, inside the plot, never cut
+        if (endLabels && txt.length <= Math.floor((m.r - 14) / 6.4)) labels.push({ y: Y(l.y), x: W - m.r, text: txt, limit: true });
         else svgText(svg, W - m.r - 4, Y(l.y) - 5, txt, { "text-anchor": "end", class: "viz-limit-text" });
       });
       (p.vlines || []).forEach((l) => {
@@ -382,7 +385,7 @@
       });
       (p.markers || []).forEach((mk) => {
         if (!isNum(mk.x) || !isNum(mk.y)) return;
-        el("circle", { cx: X(mk.x), cy: Y(mk.y), r: 5, class: "viz-dot " + (mk.status ? "st-" + mk.status : "c-1") }, svg);
+        el("circle", { cx: X(mk.x), cy: Y(mk.y), r: 5, class: "viz-dot " + (mk.cls || (mk.status ? "st-" + mk.status : "c-1")) }, svg);
         const right = X(mk.x) > m.l + 0.7 * (W - m.r - m.l);
         svgText(svg, X(mk.x) + (right ? -8 : 8), Y(mk.y) + (Y(mk.y) < m.t + 30 ? 18 : -8), tx(mk.label), { class: "strong", "text-anchor": right ? "end" : "start" });
       });
@@ -394,8 +397,9 @@
       labels.forEach((l) => {
         const lx = W - m.r + 10;
         if (!l.limit) el("line", { class: "viz-leader", x1: l.x + 2, y1: l.y0 !== undefined ? l.y0 : l.y, x2: lx - 2, y2: l.y }, svg);
-        const t = svgText(svg, lx, l.y + 4, l.text.length > 20 ? l.text.slice(0, 19) + "…" : l.text, { class: l.limit ? "viz-limit-text" : "strong" });
-        if (l.text.length > 20) el("title", {}, t).textContent = l.text;
+        const maxc = Math.floor((m.r - 14) / 6.4);
+        const t = svgText(svg, lx, l.y + 4, l.text.length > maxc ? l.text.slice(0, maxc - 1) + "…" : l.text, { class: l.limit ? "viz-limit-text" : "strong" });
+        if (l.text.length > maxc) el("title", {}, t).textContent = l.text;
       });
       // crosshair: nearest x of the longest series, every series listed
       const ref = pts.reduce((a, b) => (b.length > a.length ? b : a), []);
@@ -480,23 +484,35 @@
     if (isNum(p.target)) vals.push(p.target);
     const e = extent(vals, xk) || [0, 1];
     const d = xk === "log" ? niceDomain(e[0], e[1], "log") : niceDomain(e[0], e[1], "linear", p.zero !== false);
+    // a narrow domain away from zero (12.000 to 12.030 kg) needs more digits than fmt's default, or every
+    // tick reads "12": digits follow the tick step, and values get one more
+    const tk0 = xk === "log" ? [] : ticks(xk, d[0], d[1], 6);
+    const step = tk0.length > 1 ? Math.abs(tk0[1] - tk0[0]) : 0;
+    const same = tk0.some((v, k) => k > 0 && fmt(v) === fmt(tk0[k - 1]));
+    const tdig = same && step > 0 ? Math.max(0, Math.ceil(-Math.log10(step) - 1e-9)) : undefined;
+    const fv = (v) => fmt(v, tdig !== undefined ? { digits: tdig + 1 } : undefined);
+    const ft = (v) => fmt(v, tdig !== undefined ? { digits: tdig } : undefined);
     const title = tx(p.title), xTitle = axisLabel(tx, p.x || { label: "viz.value", unit: p.unit });
     const anyStatus = items.some((it) => it.status && it.status !== "info");
     const desc = tx({ k: "viz.desc.bars", kw: { n: items.length, x: xTitle } }) + " " +
-      items.map((it) => tx(it.name) + " " + fmt(it.value) + (p.unit ? " " + p.unit : "") + (isNum(it.limit) ? " (" + tx("viz.limit") + " " + fmt(it.limit) + ")" : "") + (it.status && it.status !== "info" ? " " + statusWord(tx, it.status) : "")).join("; ") + ".";
+      items.map((it) => tx(it.name) + " " + fv(it.value) + (p.unit ? " " + p.unit : "") + (isNum(it.limit) ? " (" + tx("viz.limit") + " " + fmt(it.limit) + ")" : "") + (it.status && it.status !== "info" ? " " + statusWord(tx, it.status) : "")).join("; ") + ".";
     responsive(s, (W) => {
       const narrow = W < 520;
       const nameW = narrow ? 0 : Math.min(220, Math.max(90, W * 0.28));
       const rowH = narrow ? 44 : 30, barH = Math.min(18, rowH - 12);
-      const m = { l: narrow ? 8 : nameW + 12, r: anyStatus ? 120 : 70, t: 8, b: 40 };
+      const m = { l: narrow ? 8 : nameW + 12, r: narrow ? 16 : anyStatus ? 160 : 76, t: 8, b: 40 };
       const H = m.t + m.b + rowH * items.length;
       const X = scale(xk, d[0], d[1], m.l, W - m.r);
       const svg = svgRoot(s, W, H, title, desc);
       const grid = el("g", { class: "viz-grid", "aria-hidden": "true" }, svg);
       const ax = el("g", { class: "viz-axis", "aria-hidden": "true" }, svg);
+      let lastEnd = -Infinity;
       ticks(xk, d[0], d[1], narrow ? 3 : 6).forEach((v) => {
         el("line", { x1: X(v), x2: X(v), y1: m.t, y2: H - m.b }, grid);
-        svgText(ax, X(v), H - m.b + 16, fmt(v), { "text-anchor": "middle", class: "tick" });
+        const lab = ft(v), half = lab.length * 3.4 + 4;
+        if (X(v) - half < lastEnd) return;              // a label that would touch the last one is left out
+        lastEnd = X(v) + half;
+        svgText(ax, X(v), H - m.b + 16, lab, { "text-anchor": "middle", class: "tick" });
       });
       svgText(ax, (m.l + W - m.r) / 2, H - 6, xTitle, { "text-anchor": "middle", class: "axis-title" });
       const x0 = xk === "log" ? m.l : X(Math.max(d[0], Math.min(0, d[1])));
@@ -508,10 +524,14 @@
         const yTop = m.t + i * rowH;
         const by = yTop + (narrow ? 20 : (rowH - barH) / 2);
         const g = el("g", { class: "viz-item", tabindex: "0", role: "img",
-          "aria-label": tx(it.name) + ": " + fmt(it.value) + (p.unit ? " " + p.unit : "") + (isNum(it.limit) ? ", " + tx("viz.limit") + " " + fmt(it.limit) : "") + (it.status && it.status !== "info" ? ", " + statusWord(tx, it.status) : "") }, svg);
+          "aria-label": tx(it.name) + ": " + fv(it.value) + (p.unit ? " " + p.unit : "") + (isNum(it.limit) ? ", " + tx("viz.limit") + " " + fmt(it.limit) : "") + (it.status && it.status !== "info" ? ", " + statusWord(tx, it.status) : "") }, svg);
         el("rect", { class: "viz-hit", x: 0, y: yTop, width: W, height: rowH }, g);
-        if (narrow) svgText(g, m.l, yTop + 13, tx(it.name), { class: "strong" });
-        else {
+        if (narrow) {
+          const vt = fv(it.value) + (p.unit ? " " + p.unit : "") + (it.status && it.status !== "info" ? "  " + ICON[it.status] + " " + statusWord(tx, it.status) : "");
+          const nm = tx(it.name), max = Math.max(8, Math.floor((W - m.l - 14 - vt.length * 6.6) / 6.8));
+          const t = svgText(g, m.l, yTop + 13, nm.length > max ? nm.slice(0, max - 1) + "…" : nm, { class: "strong" });
+          if (nm.length > max) el("title", {}, t).textContent = nm;
+        } else {
           const nm = tx(it.name), max = Math.floor(nameW / 6.6);
           const t = svgText(g, nameW + 4, by + barH / 2 + 4, nm.length > max ? nm.slice(0, max - 1) + "…" : nm, { "text-anchor": "end" });
           if (nm.length > max) el("title", {}, t).textContent = nm;
@@ -524,12 +544,21 @@
         if (isNum(it.limit)) {
           el("line", { x1: X(it.limit), x2: X(it.limit), y1: by - 4, y2: by + barH + 4, class: "viz-limit", "stroke-dasharray": null, "stroke-width": 2 }, g);
         }
-        const valTxt = fmt(it.value) + (p.unit ? " " + p.unit : "");
-        const room = xv - 6 - valTxt.length * 6.6 > (narrow ? 2 : nameW + 8);     // space left of a negative bar
-        const after = xv >= x0 || !room;
-        svgText(g, Math.min(after ? Math.max(xv, x0) + 6 : xv - 6, W - m.r + 4), by + barH / 2 + 4, valTxt, { "text-anchor": after ? "start" : "end", class: "strong tick" });
-        if (it.status && it.status !== "info") {
-          svgText(g, W - 6, by + barH / 2 + 4, ICON[it.status] + " " + statusWord(tx, it.status), { "text-anchor": "end", class: "viz-icon " + (it.status === "fail" ? "strong" : "") });
+        const valTxt = fv(it.value) + (p.unit ? " " + p.unit : "");
+        if (narrow) {
+          // phones: the value sits on the name line, right-aligned, clear of the bar and the requirement tick
+          svgText(g, W - 6, yTop + 13, valTxt + (it.status && it.status !== "info" ? "  " + ICON[it.status] + " " + statusWord(tx, it.status) : ""), { "text-anchor": "end", class: "strong tick" });
+        } else {
+          const room = xv - 6 - valTxt.length * 6.6 > nameW + 8;     // space left of a negative bar
+          const after = xv >= x0 || !room;
+          // past the requirement tick when the tick sits just beyond the bar end
+          const tickX = isNum(it.limit) ? X(it.limit) : -Infinity;
+          let lx = after ? Math.max(xv, x0) + 6 : xv - 6;
+          if (after && tickX >= lx - 8 && tickX <= lx + valTxt.length * 6.6) lx = tickX + 6;
+          svgText(g, Math.min(lx, W - m.r + 4), by + barH / 2 + 4, valTxt, { "text-anchor": after ? "start" : "end", class: "strong tick" });
+          if (it.status && it.status !== "info") {
+            svgText(g, W - 6, by + barH / 2 + 4, ICON[it.status] + " " + statusWord(tx, it.status), { "text-anchor": "end", class: "viz-icon " + (it.status === "fail" ? "strong" : "") });
+          }
         }
         el("rect", { class: "viz-focus", x: 1, y: yTop + 1, width: W - 2, height: rowH - 2, rx: 3, fill: "none" }, g);
         const tipRows = [{ value: valTxt, name: tx(p.value_label || "viz.value") }];
@@ -551,7 +580,7 @@
     if (items.some((it) => isNum(it.ref))) head.push(tx("viz.example"));
     if (anyStatus) head.push(tx("viz.status"));
     tableTwin(s, tx, title, head, items.map((it) => {
-      const r = [tx(it.name), fmt(it.value)];
+      const r = [tx(it.name), fv(it.value)];
       if (head.indexOf(tx("viz.limit")) >= 0) r.push(isNum(it.limit) ? (it.cmp || "") + " " + fmt(it.limit) : "–");
       if (head.indexOf(tx("viz.example")) >= 0) r.push(isNum(it.ref) ? fmt(it.ref) : "–");
       if (anyStatus) r.push(it.status ? ICON[it.status] + " " + statusWord(tx, it.status) : "–");
@@ -698,7 +727,10 @@
         svgText(svg, X(acc) + 6, by + barH / 2 + 4, fmt(acc), { class: "strong tick" });
         if (g.total && isNum(g.total.value)) {
           el("line", { class: "viz-limit", x1: X(g.total.value), x2: X(g.total.value), y1: by - 6, y2: by + barH + 6, "stroke-dasharray": null, "stroke-width": 2 }, svg);
-          svgText(svg, X(g.total.value), by - 8, tx(g.total.label) + " " + fmt(g.total.value), { "text-anchor": X(g.total.value) > W - m.r - 60 ? "end" : "middle", class: "viz-limit-text" });
+          // one label for a run of rows with the same total (a model mass repeated on every mode row reads as noise)
+          const prev = i > 0 ? groups[i - 1].total : null;
+          if (!(prev && prev.value === g.total.value && tx(prev.label) === tx(g.total.label)))
+            svgText(svg, X(g.total.value), by - 8, tx(g.total.label) + " " + fmt(g.total.value), { "text-anchor": X(g.total.value) > W - m.r - 60 ? "end" : "middle", class: "viz-limit-text" });
         }
       });
       s.body.appendChild(svg);
@@ -852,7 +884,7 @@
     const items = (p.items || []).filter((it) => isNum(it.start) && isNum(it.end));
     const lanes = [];
     items.forEach((it) => { const l = tx(it.lane || it.name); if (lanes.indexOf(l) < 0) lanes.push(l); });
-    const e = extent([].concat(items.map((i) => i.start), items.map((i) => i.end)), "linear") || [0, 1];
+    const e = extent([].concat(items.map((i) => i.start), items.map((i) => i.end), (p.vlines || []).map((l) => l.x)), "linear") || [0, 1];
     const d = [Math.min(0, e[0]), e[1]];
     const title = tx(p.title), xTitle = axisLabel(tx, p.x || { label: "viz.time", unit: p.unit });
     const desc = tx({ k: "viz.desc.gantt", kw: { n: items.length, x: xTitle } }) + " " + items.map((it) => tx(it.name) + " " + fmt(it.start) + "–" + fmt(it.end) + (it.status ? " " + statusWord(tx, it.status) : "")).join("; ") + ".";
@@ -871,6 +903,11 @@
         svgText(ax, X(v), H - m.b + 16, fmt(v), { "text-anchor": "middle", class: "tick" });
       });
       svgText(ax, (m.l + W - m.r) / 2, H - 6, xTitle, { "text-anchor": "middle", class: "axis-title" });
+      (p.vlines || []).forEach((l) => {
+        if (!isNum(l.x) || l.x < d[0] || l.x > d[1] * 1.0001) return;
+        el("line", { class: "viz-limit", x1: X(l.x), x2: X(l.x), y1: m.t, y2: H - m.b }, svg);
+        svgText(svg, Math.min(X(l.x) + 4, W - 80), m.t + 10, tx(l.label), { class: "viz-limit-text" });
+      });
       lanes.forEach((l, i) => { if (narrow) svgText(svg, m.l, m.t + i * rowH + 12, l, { class: "strong" }); else svgText(svg, nameW + 4, m.t + i * rowH + rowH / 2 + 4, l.length > 28 ? l.slice(0, 27) + "…" : l, { "text-anchor": "end" }); });
       items.forEach((it) => {
         const i = lanes.indexOf(tx(it.lane || it.name));
@@ -889,7 +926,9 @@
     });
     const st = {};
     items.forEach((it) => { if (it.status) st[it.status] = true; });
-    legend(s, Object.keys(st).map((k) => ({ name: ICON[k] + " " + statusWord(tx, k), mark: "rect", cls: k === "fail" ? "st-fail" : k === "pass" ? "c-1" : k === "warn" ? "st-warn" : "c-other" })));
+    const sl = p.status_labels || {};
+    legend(s, Object.keys(st).map((k) => ({ name: ICON[k] + " " + (sl[k] ? tx(sl[k]) : statusWord(tx, k)), mark: "rect", cls: k === "fail" ? "st-fail" : k === "pass" ? "c-1" : k === "warn" ? "st-warn" : "c-other" }))
+      .concat((p.vlines || []).length ? [{ name: tx(p.vlines[0].label), cls: "viz-limit", dash: DASH.limit, w: 1.5 }] : []));
     tableTwin(s, tx, title, [tx("viz.item"), tx("viz.start"), tx("viz.end"), tx("viz.status")], items.map((it) => [tx(it.name), fmt(it.start), fmt(it.end), it.status ? ICON[it.status] + " " + statusWord(tx, it.status) : "–"]));
     return s.fig;
   }
@@ -931,16 +970,20 @@
     const by = {};
     nodes.forEach((n) => { by[n.id] = n; });
     responsive(s, (W) => {
-      const narrow = W < 520;
+      // the wide layout needs about 380 px of body between the wings; below that (a half-width compare
+      // column) the stacked layout keeps the inner units readable
+      const narrow = W < 680;
       const Hh = narrow ? 420 : 340;
       const svg = svgRoot(s, W, Hh, title, desc);
       // layout: wings left and right, six panels around a body box, internal units inside
       const bw = narrow ? W - 40 : Math.min(420, W - 300), bh = narrow ? 250 : 220;
       const bx = (W - bw) / 2, byy = narrow ? 70 : 60;
       el("rect", { class: "viz-body-outline", x: bx, y: byy, width: bw, height: bh, rx: 6 }, svg);
-      const placed = [];
+      const placed = [], centre = {};
+      const linkLayer = el("g", { class: "viz-links", "aria-hidden": "true" }, svg);
       const box = (n, x, y, w, hh) => {
         if (!n) return;
+        centre[n.id] = [x + w / 2, y + hh / 2];
         const cls = tempClass(n.value, mid, step);
         const g = el("g", { class: "viz-item", tabindex: "0", role: "img", "aria-label": n.name + ": " + fmt(n.value) + " " + (p.unit || "") +
           (isNum(n.lo) ? ", " + tx("viz.range") + " " + fmt(n.lo) + " … " + fmt(n.hi) : "") + (n.status && n.status !== "info" ? ", " + statusWord(tx, n.status) : "") }, svg);
@@ -976,7 +1019,7 @@
         box(by.wing_py, 8, byy - 62, (W - 24) / 2, 30);
         box(by.wing_my, W / 2 + 4, byy - 62, (W - 24) / 2, 30);
       }
-      const inner = nodes.filter((n) => placed.indexOf(n.id) < 0);
+      const inner = nodes.filter((n) => placed.indexOf(n.id) < 0 && centre[n.id] === undefined);
       const cols = narrow ? 2 : 3, gap = 8;
       const iw = (bw - 2 * pw - 2 * gap - (cols - 1) * gap) / cols;
       const innerW = narrow ? (bw - 3 * gap - 60) / 2 : iw;
@@ -987,11 +1030,27 @@
         const c = k % cols, r = Math.floor(k / cols);
         box(n, x0 + c * (innerW + gap), byy + ph + gap + r * (ih + gap) + (narrow ? 12 : -4), innerW, ih);
       });
+      // the network's links behind the nodes: conductive solid, radiative dashed, width by conductance
+      const gs = (p.links || []).map((l) => l[2]).filter((g) => isNum(g) && g > 0);
+      const gmax = Math.max.apply(null, gs.concat([1e-9])), gmin = Math.min.apply(null, gs.concat([gmax]));
+      (p.links || []).forEach((l) => {
+        const a = centre[l[0]], b = centre[l[1]];
+        if (!a || !b) return;
+        const wdt = gmax > gmin ? 1 + 3 * Math.log(l[2] / gmin) / Math.log(gmax / gmin) : 2;
+        el("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], class: "viz-link" + (l[3] === "rad" ? " rad" : ""), "stroke-width": wdt.toFixed(2) }, linkLayer);
+      });
       s.body.appendChild(svg);
     });
     scaleLegend(s, tx, mid, step, p.unit || "");
+    if ((p.links || []).length) legend(s, [{ name: tx("viz.th.conductive"), cls: "viz-link", w: 2.5 }, { name: tx("viz.th.radiative"), cls: "viz-link rad", dash: "4 3", w: 2 }]);
     tableTwin(s, tx, title, [tx("viz.node"), tx(p.value_label || "viz.mean") + " (" + (p.unit || "") + ")", tx("viz.range"), tx("viz.status")],
       nodes.map((n) => [n.name, fmt(n.value), isNum(n.lo) ? fmt(n.lo) + " … " + fmt(n.hi) : "–", n.status ? ICON[n.status] + " " + statusWord(tx, n.status) : "–"]));
+    if ((p.links || []).length) {
+      const nm = {}; nodes.forEach((n) => { nm[n.id] = n.name; });
+      tableTwin(s, tx, tx("viz.th.links"), [tx("viz.th.from"), tx("viz.th.to"), tx("viz.th.kind"), tx("viz.th.value")],
+        p.links.map((l) => [nm[l[0]] || l[0], nm[l[1]] || l[1], tx(l[3] === "rad" ? "viz.th.radiative" : "viz.th.conductive"),
+          fmt(l[2]) + (l[3] === "rad" ? " m²" : " W/K")]), null, tx("viz.th.links"));
+    }
     return s.fig;
   }
 
@@ -1063,7 +1122,7 @@
       void tx0;
       s.body.appendChild(svg);
     });
-    legend(s, [{ name: tx("viz.orbit_path"), cls: "c-1" }, { name: tx("viz.eclipse"), cls: "", dash: "2 3", w: 4 }]);
+    legend(s, [{ name: tx("viz.orbit_path"), cls: "c-1" }, { name: tx("viz.eclipse"), cls: "viz-mark", dash: "2 3", w: 4 }]);
     return s.fig;
   }
 
@@ -1101,9 +1160,280 @@
     return s.fig;
   }
 
+  /* ------------------------------------------------------------ layered node-link diagram
+     {nodes:[{id, name, sub, layer, shape:"box"|"and"|"or"|"vote"|"event"|"source"|"load", status, tip:[[name,value]]}],
+      edges:[{from, to, label, dash}], direction:"down"|"right", key:[{shape, label}], node_label, link_label}
+     Fault trees (gates drawn with their symbol and named), power trees, wiring diagrams, trace graphs. */
+  function graph(parent, p, tx) {
+    const s = shell(parent, p, tx);
+    const nodes = (p.nodes || []).slice(), edges = (p.edges || []).filter((e) => e && e.from !== undefined && e.to !== undefined);
+    const by = {};
+    nodes.forEach((n) => { by[n.id] = n; n._name = tx(n.name); n._sub = n.sub ? tx(n.sub) : ""; });
+    // layers: given, or the longest path from a node with no incoming edge
+    const inc = {}; edges.forEach((e) => { (inc[e.to] = inc[e.to] || []).push(e.from); });
+    const memo = {};
+    const depth = (id, seen) => {
+      if (memo[id] !== undefined) return memo[id];
+      if (seen[id]) return 0;
+      seen[id] = true;
+      const ps = (inc[id] || []).filter((q) => by[q]);
+      const d = ps.length ? 1 + Math.max.apply(null, ps.map((q) => depth(q, seen))) : 0;
+      memo[id] = d; return d;
+    };
+    nodes.forEach((n) => { n._layer = isNum(n.layer) ? n.layer : depth(n.id, {}); });
+    const nl = Math.max.apply(null, [0].concat(nodes.map((n) => n._layer))) + 1;
+    const layers = []; for (let i = 0; i < nl; i++) layers.push([]);
+    nodes.forEach((n) => layers[n._layer].push(n));
+    // order each layer by the mean position of its parents (one sweep down)
+    for (let i = 1; i < nl; i++) {
+      const pos = {}; layers[i - 1].forEach((n, k) => { pos[n.id] = k; });
+      layers[i].forEach((n, k) => { const ps = (inc[n.id] || []).filter((q) => pos[q] !== undefined); n._bar = ps.length ? ps.reduce((a, q) => a + pos[q], 0) / ps.length : k + 1000; });
+      layers[i].sort((a, b) => a._bar - b._bar);
+    }
+    const title = tx(p.title);
+    const desc = tx({ k: "viz.desc.graph", kw: { n: nodes.length, m: edges.length } }) + " " + nodes.map((n) => n._name + (n._sub ? " (" + n._sub + ")" : "") +
+      (n.status && n.status !== "info" ? " " + statusWord(tx, n.status) : "") + ((inc[n.id] || []).length ? " ← " + inc[n.id].map((q) => by[q] ? by[q]._name : q).join(", ") : "")).join("; ") + ".";
+    const right = p.direction === "right";
+    responsive(s, (W) => {
+      const narrow = W < 520;
+      const widest = Math.max.apply(null, layers.map((l) => l.length));
+      const gx = narrow ? 10 : 18, gy = right ? 14 : 46, nh = 42;
+      // a wide layer narrows the boxes first (down to 112 px); what still does not fit scrolls sideways
+      const nw = narrow ? 104 : (right ? 150 : Math.max(112, Math.min(150, (W - 20) / Math.max(1, widest) - gx)));
+      let Wd, Hd;
+      if (right) { Wd = Math.max(W, nl * (nw + 56) + 20); Hd = widest * (nh + gy) + 30; }
+      else { Wd = Math.max(W, widest * (nw + gx) + 20); Hd = nl * (nh + gy) + 20; }
+      const svg = svgRoot(s, Wd, Hd, title, desc);
+      svg.setAttribute("width", Wd); svg.style.width = Wd > W ? Wd + "px" : "100%"; svg.style.maxWidth = "none";
+      s.body.classList.toggle("viz-scroll", Wd > W);          // never cut off: the wider drawing scrolls
+      if (Wd > W) { s.body.setAttribute("tabindex", "0"); s.body.setAttribute("role", "region"); s.body.setAttribute("aria-label", title); }
+      let hint = s.fig.querySelector(".viz-scroll-hint");
+      if (Wd > W && !hint) { hint = h("p", { class: "viz-scroll-hint note" }, tx("viz.scroll_hint")); s.body.after(hint); }
+      if (hint) hint.hidden = !(Wd > W);
+      const at = {};
+      layers.forEach((l, i) => {
+        l.forEach((n, k) => {
+          let x, y;
+          if (right) { const span = l.length * (nh + gy); x = 10 + i * (Wd - 20 - nw) / Math.max(1, nl - 1); y = (Hd - span) / 2 + k * (nh + gy) + gy / 2; if (nl === 1) x = (Wd - nw) / 2; }
+          else { const span = l.length * (nw + gx) - gx; x = (Wd - span) / 2 + k * (nw + gx); y = 10 + i * (nh + gy) + (p.gate_room ? 10 : 0); }
+          at[n.id] = { x: x, y: y };
+        });
+      });
+      const eg = el("g", { "aria-hidden": "true" }, svg);
+      edges.forEach((e) => {
+        const a = at[e.from], b = at[e.to];
+        if (!a || !b) return;
+        let d;
+        if (right && Math.abs(a.x - b.x) < 1) { const x1 = a.x + nw, y1 = a.y + nh / 2, y2 = b.y + nh / 2, bx = x1 + 18 + Math.min(40, Math.abs(y2 - y1) / 6); d = `M${x1},${y1}C${bx},${y1} ${bx},${y2} ${x1},${y2}`; }
+        else if (right) { const x1 = a.x + nw, y1 = a.y + nh / 2, x2 = b.x, y2 = b.y + nh / 2, mx = (x1 + x2) / 2; d = `M${x1},${y1}C${mx},${y1} ${mx},${y2} ${x2},${y2}`; }
+        else { const x1 = a.x + nw / 2, y1 = a.y + nh, x2 = b.x + nw / 2, y2 = b.y, my = (y1 + y2) / 2; d = `M${x1},${y1}C${x1},${my} ${x2},${my} ${x2},${y2}`; }
+        el("path", { d: d, class: "viz-edge" + (e.cls ? " " + e.cls : ""), "stroke-dasharray": e.dash ? "5 3" : null }, eg);
+        if (e.label && !narrow) {
+          const lx = right ? (a.x + nw + b.x) / 2 : (a.x + b.x + nw) / 2, ly = right ? (a.y + b.y + nh) / 2 - 4 : (a.y + nh + b.y) / 2 + 4;
+          const lt = tx(e.label);
+          const bg = el("rect", { class: "viz-edge-label-bg", x: lx - lt.length * 3.3 - 3, y: ly - 11, width: lt.length * 6.6 + 6, height: 15, rx: 2 }, eg);
+          void bg;
+          svgText(eg, lx, ly, lt, { "text-anchor": "middle", class: "tick" });
+        }
+      });
+      nodes.forEach((n) => {
+        const q = at[n.id]; if (!q) return;
+        const shape = n.shape || "box";
+        const g = el("g", { class: "viz-item", tabindex: "0", role: "img", "aria-label": n._name + (n._sub ? ", " + n._sub : "") +
+          (shape === "and" || shape === "or" || shape === "vote" ? ", " + tx("viz.gate." + shape) : "") + (n.status && n.status !== "info" ? ", " + statusWord(tx, n.status) : "") }, svg);
+        const cls = n.status === "fail" ? "viz-node st-fail-line" : n.status === "warn" ? "viz-node st-warn-line" : "viz-node" + (shape === "event" ? " viz-node-event" : "");
+        if (shape === "event") el("rect", { class: cls, x: q.x, y: q.y, width: nw, height: nh, rx: nh / 2 }, g);
+        else el("rect", { class: cls, x: q.x, y: q.y, width: nw, height: nh, rx: 3 }, g);
+        if (shape === "and" || shape === "or" || shape === "vote") {           // gate symbol above the box, its word inside
+          const cx = q.x + nw / 2, gy0 = q.y - 2;
+          if (!right) {
+            const gw = 18, gh = 12;
+            const dsym = shape === "and" ? `M${cx - gw / 2},${gy0}V${gy0 - gh / 2}A${gw / 2},${gh / 1.2} 0 0 1 ${cx + gw / 2},${gy0 - gh / 2}V${gy0}Z`
+              : `M${cx - gw / 2},${gy0}Q${cx},${gy0 - 5} ${cx + gw / 2},${gy0}Q${cx + gw / 2},${gy0 - gh * 0.7} ${cx},${gy0 - gh - 2}Q${cx - gw / 2},${gy0 - gh * 0.7} ${cx - gw / 2},${gy0}Z`;
+            el("path", { d: dsym, class: "viz-gate" }, g);
+          }
+        }
+        if (n.status === "pass" || n.status === "fail" || n.status === "warn") svgText(g, q.x + nw - 6, q.y + 14, ICON[n.status], { "text-anchor": "end", class: "viz-icon" + (n.status === "fail" ? " strong" : "") });
+        const max = Math.floor((nw - 18) / 6.6);
+        const nm = n._name.length > max ? n._name.slice(0, max - 1) + "…" : n._name;
+        svgText(g, q.x + 8, q.y + 17, nm, { class: "strong" });
+        const sub = (shape === "and" || shape === "or" || shape === "vote" ? tx("viz.gate." + shape) + (n._sub ? " · " : "") : "") + n._sub;
+        if (sub) svgText(g, q.x + 8, q.y + 33, sub.length > max + 2 ? sub.slice(0, max + 1) + "…" : sub, { class: "tick" });
+        el("rect", { class: "viz-focus", x: q.x - 3, y: q.y - 3, width: nw + 6, height: nh + 6, rx: 4, fill: "none" }, g);
+        const rows = [];
+        if (n._sub) rows.push({ value: n._sub, name: "" });
+        (n.tip || []).forEach((r) => rows.push({ value: tx(r[1]), name: tx(r[0]) }));
+        if ((inc[n.id] || []).length) rows.push({ value: inc[n.id].map((x) => by[x] ? by[x]._name : x).join(", "), name: tx(p.parent_label || "viz.from") });
+        if (n.status && n.status !== "info") rows.push({ value: ICON[n.status], name: statusWord(tx, n.status) });
+        const on = () => { const pos = figPos(s, svg, q.x, q.y + nh); showTip(s, pos[0], pos[1], n._name, rows); };
+        g.addEventListener("pointerenter", on); g.addEventListener("focus", on);
+        g.addEventListener("pointerleave", () => hideTip(s)); g.addEventListener("blur", () => hideTip(s));
+      });
+      const wrap = h("div", { class: "viz-scroll" });
+      wrap.appendChild(svg);
+      s.body.appendChild(wrap);
+    });
+    if (p.key && p.key.length >= 2) legend(s, p.key.map((k) => ({ name: tx(k.label), mark: k.mark || "rect", cls: k.cls || "viz-node", w: 2 })));
+    tableTwin(s, tx, title, [tx(p.node_label || "viz.node"), tx("viz.detail"), tx(p.parent_label || "viz.from"), tx("viz.status")],
+      nodes.map((n) => [n._name, ((n.shape === "and" || n.shape === "or" || n.shape === "vote") ? tx("viz.gate." + n.shape) + " " : "") + n._sub,
+        (inc[n.id] || []).map((x) => by[x] ? by[x]._name : x).join(", ") || "–", n.status ? ICON[n.status] + " " + statusWord(tx, n.status) : "–"]));
+    if (edges.some((e) => e.tip)) {
+      const nm = (id) => (by[id] ? by[id]._name : id);
+      tableTwin(s, tx, tx({ k: "viz.links_of", kw: { t: { raw: title } } }), [tx("viz.th.from"), tx("viz.th.to"), tx("viz.th.value"), tx("viz.detail")],
+        edges.map((e) => [nm(e.from), nm(e.to), e.label ? tx(e.label) : "–", e.tip ? tx(e.tip) : "–"]), null, tx("viz.th.links"));
+    }
+    return s.fig;
+  }
+
+  /* ------------------------------------------------------------ message sequence (SIL test steps)
+     {lanes:[left, right], steps:[{name, out, back:[text], status, note}]} : one row per step, the
+     telecommand as an arrow from the left lifeline, what came back as an arrow from the right. */
+  function sequence(parent, p, tx) {
+    const s = shell(parent, p, tx);
+    const steps = p.steps || [];
+    const lanes = (p.lanes || ["viz.seq.ground", "viz.seq.space"]).map((l) => tx(l));
+    const title = tx(p.title);
+    const desc = tx({ k: "viz.desc.sequence", kw: { n: steps.length, a: lanes[0], b: lanes[1] } }) + " " +
+      steps.map((st, i) => (i + 1) + ". " + tx(st.name) + (st.status ? " " + statusWord(tx, st.status) : "")).join("; ") + ".";
+    responsive(s, (W) => {
+      const narrow = W < 560;
+      const rowH = narrow ? 64 : 50, top = 34;
+      const xl = narrow ? 18 : Math.min(260, W * 0.3), xr = narrow ? W - 90 : W - 150;
+      const H = top + steps.length * rowH + 10;
+      const svg = svgRoot(s, W, H, title, desc);
+      svgText(svg, xl, 16, lanes[0], { "text-anchor": narrow ? "start" : "middle", class: "strong" });
+      svgText(svg, xr, 16, lanes[1], { "text-anchor": narrow ? "end" : "middle", class: "strong" });
+      el("line", { x1: xl, x2: xl, y1: 22, y2: H - 4, class: "viz-lifeline" }, svg);
+      el("line", { x1: xr, x2: xr, y1: 22, y2: H - 4, class: "viz-lifeline" }, svg);
+      steps.forEach((st, i) => {
+        const y0 = top + i * rowH;
+        const g = el("g", { class: "viz-item", tabindex: "0", role: "img", "aria-label": (i + 1) + ". " + tx(st.name) + (st.out ? ", " + tx(st.out) : "") +
+          ((st.back || []).length ? ", " + st.back.map((b) => tx(b)).join(", ") : "") + (st.status ? ", " + statusWord(tx, st.status) : "") }, svg);
+        el("rect", { class: "viz-hit", x: 0, y: y0 - 2, width: W, height: rowH }, g);
+        const nm = (i + 1) + ". " + tx(st.name);
+        if (!narrow) {
+          const max = Math.floor((xl - 16) / 6.6);
+          const t = svgText(g, xl - 10, y0 + 14, nm.length > max ? nm.slice(0, max - 1) + "…" : nm, { "text-anchor": "end" });
+          if (nm.length > max) el("title", {}, t).textContent = nm;
+        } else svgText(g, xl + 4, y0 + 10, nm.length > 48 ? nm.slice(0, 47) + "…" : nm, { class: "strong" });
+        const ya = y0 + (narrow ? 24 : 16), yb = y0 + (narrow ? 46 : 36);
+        if (st.out) {
+          el("line", { x1: xl, x2: xr - 6, y1: ya, y2: ya, class: "viz-msg" }, g);
+          el("path", { d: `M${xr - 8},${ya - 4}L${xr},${ya}L${xr - 8},${ya + 4}Z`, class: "viz-msg-head" }, g);
+          svgText(g, (xl + xr) / 2, ya - 3, tx(st.out), { "text-anchor": "middle", class: "tick" });
+        }
+        if ((st.back || []).length) {
+          el("line", { x1: xr, x2: xl + 6, y1: yb, y2: yb, class: "viz-msg back" }, g);
+          el("path", { d: `M${xl + 8},${yb - 4}L${xl},${yb}L${xl + 8},${yb + 4}Z`, class: "viz-msg-head" }, g);
+          const bt = st.back.map((b) => tx(b)).join(" · ");
+          const max = Math.floor((xr - xl - 10) / 6.4);
+          svgText(g, (xl + xr) / 2, yb - 3, bt.length > max ? bt.slice(0, max - 1) + "…" : bt, { "text-anchor": "middle", class: "tick" });
+        }
+        if (st.status) svgText(g, W - 6, narrow ? y0 + 10 : y0 + 26, ICON[st.status] + " " + statusWord(tx, st.status), { "text-anchor": "end", class: "viz-icon" + (st.status === "fail" ? " strong" : "") });
+        el("rect", { class: "viz-focus", x: 1, y: y0 - 1, width: W - 2, height: rowH - 2, rx: 3, fill: "none" }, g);
+        const rows = [];
+        if (st.out) rows.push({ value: tx(st.out), name: lanes[0] + " → " + lanes[1] });
+        (st.back || []).forEach((b) => rows.push({ value: tx(b), name: lanes[1] + " → " + lanes[0] }));
+        if (st.note) rows.push({ value: tx(st.note), name: "" });
+        if (st.status) rows.push({ value: ICON[st.status], name: statusWord(tx, st.status) });
+        const on = () => { const pos = figPos(s, svg, xl + 20, y0 + rowH); showTip(s, pos[0], pos[1], nm, rows); };
+        g.addEventListener("pointerenter", on); g.addEventListener("focus", on);
+        g.addEventListener("pointerleave", () => hideTip(s)); g.addEventListener("blur", () => hideTip(s));
+      });
+      s.body.appendChild(svg);
+    });
+    tableTwin(s, tx, title, [tx("viz.step"), lanes[0] + " → " + lanes[1], lanes[1] + " → " + lanes[0], tx("viz.status")],
+      steps.map((st, i) => [(i + 1) + ". " + tx(st.name), st.out ? tx(st.out) : "–", (st.back || []).map((b) => tx(b)).join("; ") || "–",
+        st.status ? ICON[st.status] + " " + statusWord(tx, st.status) : "–"]));
+    return s.fig;
+  }
+
+  /* ------------------------------------------------------------ plan view to scale
+     {unit:"mm", x:{label}, y:{label}, rects:[{x0,x1,y0,y1,label,role:"allowed"|"body"|"swath"|"keep"}],
+      points:[{x,y,label,status}], arrows:[{x0,y0,x1,y1,label}]} : the allowed box, the outline and the
+      measured point, drawn with equal scales on both axes. */
+  function plan(parent, p, tx) {
+    const s = shell(parent, p, tx);
+    const rects = p.rects || [], pts = (p.points || []).filter((q) => isNum(q.x) && isNum(q.y)), arrows = p.arrows || [];
+    const xs = [], ys = [];
+    rects.forEach((r) => { xs.push(r.x0, r.x1); ys.push(r.y0, r.y1); });
+    pts.forEach((q) => { xs.push(q.x); ys.push(q.y); });
+    arrows.forEach((a) => { xs.push(a.x0, a.x1); ys.push(a.y0, a.y1); });
+    const xe = extent(xs, "linear") || [0, 1], ye = extent(ys, "linear") || [0, 1];
+    const padx = (xe[1] - xe[0]) * 0.08 || 1, pady = (ye[1] - ye[0]) * 0.08 || 1;
+    const xd = [xe[0] - padx, xe[1] + padx], yd = [ye[0] - pady, ye[1] + pady];
+    const title = tx(p.title), u = p.unit || "";
+    const xTitle = axisLabel(tx, p.x || { label: "x", unit: u }), yTitle = axisLabel(tx, p.y || { label: "y", unit: u });
+    const desc = tx({ k: "viz.desc.plan", kw: { x: xTitle, y: yTitle } }) + " " + rects.map((r) => tx(r.label) + " " + fmt(r.x0) + "…" + fmt(r.x1) + " × " + fmt(r.y0) + "…" + fmt(r.y1) + " " + u).join("; ") +
+      (pts.length ? "; " + pts.map((q) => tx(q.label) + " (" + fmt(q.x) + ", " + fmt(q.y) + ") " + u + (q.status ? " " + statusWord(tx, q.status) : "")).join("; ") : "") + ".";
+    responsive(s, (W) => {
+      const m = { l: 56, r: 16, t: 14, b: 44 };
+      const pw = W - m.l - m.r;
+      const k = pw / (xd[1] - xd[0]);
+      let ph = (yd[1] - yd[0]) * k;
+      let kk = k;
+      if (ph > 420) { kk = 420 / (yd[1] - yd[0]); ph = 420; }
+      const H = Math.round(ph + m.t + m.b);
+      const x0 = m.l + (pw - (xd[1] - xd[0]) * kk) / 2;
+      const X = (v) => x0 + (v - xd[0]) * kk, Y = (v) => m.t + ph - (v - yd[0]) * kk;
+      const svg = svgRoot(s, W, H, title, desc);
+      const grid = el("g", { class: "viz-grid", "aria-hidden": "true" }, svg);
+      const ax = el("g", { class: "viz-axis", "aria-hidden": "true" }, svg);
+      ticks("linear", xd[0], xd[1], W < 520 ? 4 : 7).forEach((v) => { el("line", { x1: X(v), x2: X(v), y1: m.t, y2: m.t + ph }, grid); svgText(ax, X(v), m.t + ph + 16, fmt(v), { "text-anchor": "middle", class: "tick" }); });
+      ticks("linear", yd[0], yd[1], 5).forEach((v) => { el("line", { x1: X(xd[0]), x2: X(xd[1]), y1: Y(v), y2: Y(v) }, grid); svgText(ax, X(xd[0]) - 6, Y(v) + 4, fmt(v), { "text-anchor": "end", class: "tick" }); });
+      svgText(ax, (X(xd[0]) + X(xd[1])) / 2, H - 6, xTitle, { "text-anchor": "middle", class: "axis-title" });
+      const yx = Math.max(12, X(xd[0]) - 44), ymid = (m.t + m.t + ph) / 2;
+      svgText(ax, yx, ymid, yTitle, { "text-anchor": "middle", class: "axis-title", transform: `rotate(-90 ${yx} ${ymid})` });
+      rects.forEach((r) => {
+        const cls = { allowed: "viz-allowed", body: "viz-body-rect", swath: "viz-swath", keep: "viz-keep" }[r.role] || "viz-body-rect";
+        el("rect", { class: cls, x: X(Math.min(r.x0, r.x1)), y: Y(Math.max(r.y0, r.y1)), width: Math.abs(X(r.x1) - X(r.x0)), height: Math.abs(Y(r.y0) - Y(r.y1)) }, svg);
+        if (r.label) {
+          if (r.role === "allowed")              // bottom right inside the box, clear of the outline's label at top left
+            svgText(svg, X(Math.max(r.x0, r.x1)) - 4, Y(Math.min(r.y0, r.y1)) - 6, tx(r.label), { class: "viz-limit-text", "text-anchor": "end" });
+          else svgText(svg, X(Math.min(r.x0, r.x1)) + 4, Y(Math.max(r.y0, r.y1)) + 14, tx(r.label), { class: "tick" });
+        }
+      });
+      arrows.forEach((a) => {
+        el("line", { x1: X(a.x0), y1: Y(a.y0), x2: X(a.x1), y2: Y(a.y1), class: "viz-msg" }, svg);
+        if (a.label) svgText(svg, (X(a.x0) + X(a.x1)) / 2, (Y(a.y0) + Y(a.y1)) / 2 - 5, tx(a.label), { "text-anchor": "middle", class: "tick" });
+      });
+      const placed = [];          // label boxes already drawn: points close together get stacked labels
+      pts.forEach((q) => {
+        const g = el("g", { class: "viz-item", tabindex: "0", role: "img", "aria-label": tx(q.label) + ": " + fmt(q.x) + ", " + fmt(q.y) + " " + u + (q.status ? ", " + statusWord(tx, q.status) : "") }, svg);
+        el("circle", { cx: X(q.x), cy: Y(q.y), r: 12, class: "viz-hit" }, g);
+        el("circle", { cx: X(q.x), cy: Y(q.y), r: 5, class: "viz-dot " + (q.status === "fail" ? "st-fail" : "c-1") }, g);
+        const rt = X(q.x) > W * 0.7;
+        const label = (q.status && q.status !== "info" ? ICON[q.status] + " " : "") + tx(q.label);
+        const lw = 7 * label.length, lx = X(q.x) + (rt ? -9 : 9);
+        const box = (y) => ({ x0: rt ? lx - lw : lx, x1: rt ? lx : lx + lw, y0: y - 12, y1: y + 3 });
+        let ly = Y(q.y) - 8;
+        const hits = (b) => placed.some((o) => b.x0 < o.x1 && o.x0 < b.x1 && b.y0 < o.y1 && o.y0 < b.y1);
+        while (hits(box(ly)) && ly < H) ly += 16;
+        placed.push(box(ly));
+        if (ly !== Y(q.y) - 8) el("line", { x1: X(q.x) + (rt ? -4 : 4), y1: Y(q.y), x2: lx + (rt ? 2 : -2), y2: ly - 4, class: "viz-leader" }, g);
+        svgText(g, lx, ly, label, { class: "strong", "text-anchor": rt ? "end" : "start" });
+        el("circle", { cx: X(q.x), cy: Y(q.y), r: 9, class: "viz-focus", fill: "none" }, g);
+        const on = () => { const pos = figPos(s, svg, X(q.x), Y(q.y)); showTip(s, pos[0], pos[1], tx(q.label), [{ value: "(" + fmt(q.x) + ", " + fmt(q.y) + ") " + u, name: "" }].concat(q.status ? [{ value: ICON[q.status], name: statusWord(tx, q.status) }] : [])); };
+        g.addEventListener("pointerenter", on); g.addEventListener("focus", on);
+        g.addEventListener("pointerleave", () => hideTip(s)); g.addEventListener("blur", () => hideTip(s));
+      });
+      s.body.appendChild(svg);
+    });
+    const leg = [];
+    const seen = {};
+    rects.forEach((r) => { const role = r.role || "body"; if (!seen[role]) { seen[role] = true; leg.push({ name: tx(r.key || ("viz.plan." + role)), mark: "rect", cls: { allowed: "viz-allowed", body: "viz-body-rect", swath: "viz-swath", keep: "viz-keep" }[role] || "viz-body-rect" }); } });
+    if (pts.length) leg.push({ name: tx(p.point_label || "viz.plan.point"), mark: "rect", cls: "c-1" });
+    legend(s, leg);
+    tableTwin(s, tx, title, [tx("viz.item"), xTitle, yTitle],
+      rects.map((r) => [tx(r.label || ("viz.plan." + (r.role || "body"))), fmt(r.x0) + " … " + fmt(r.x1), fmt(r.y0) + " … " + fmt(r.y1)])
+        .concat(pts.map((q) => [tx(q.label) + (q.status ? " " + ICON[q.status] : ""), fmt(q.x), fmt(q.y)])));
+    return s.fig;
+  }
+
   /* ------------------------------------------------------------ dispatch */
   const DRAW = { line: line, bars: bars, waterfall: waterfall, stack: stack, ranges: ranges, matrix: matrix,
-    gantt: gantt, network: network, cubenet: cubenet, orbit: orbit, stackup: stackup };
+    gantt: gantt, network: network, cubenet: cubenet, orbit: orbit, stackup: stackup, graph: graph,
+    sequence: sequence, plan: plan };
 
   function panel(box, p, T) {
     const tx = makeTx(T);
@@ -1141,8 +1471,12 @@
       const ex = exPanels[p.id];
       if (ex && p.type === "line" && !o.paired) {
         const q = JSON.parse(JSON.stringify(p));
-        q.series = q.series.map((se, i) => Object.assign(se, { name: se.name + " · " + mineName, slot: i }));
-        ex.series.slice(0, 3).forEach((se) => q.series.push(Object.assign({}, se, { name: se.name + " · " + exName, role: "example" })));
+        // at most three pairs: each of my series in its colour, the example's series of the same name in grey dashes
+        const mineS = q.series.slice(0, 3), names = mineS.map((se) => tx(se.name));
+        const exS = (ex.series || []).filter((se) => names.indexOf(tx(se.name)) >= 0);
+        q.series = mineS.map((se, i) => Object.assign(se, { name: tx(se.name) + " · " + mineName, slot: i }));
+        (exS.length ? exS : (ex.series || []).slice(0, 3)).forEach((se) => q.series.push(Object.assign({}, se, { name: tx(se.name) + " · " + exName, role: "example" })));
+        if (p.series.length > 3) q.say = { k: "viz.compare_first3", kw: { n: p.series.length } };
         q.bands = p.bands; q.area = false;
         panel(wrap, q, T);
       } else if (ex && p.type === "bars" && !o.paired) {
@@ -1186,7 +1520,66 @@
     return { type: "orbit", id: "preview-orbit", title: "viz.preview_orbit", say: alt === null ? "viz.preview_orbit_say_ref" : "viz.preview_orbit_say",
       alt_km: alt !== null ? (alt > 1e4 ? alt / 1e3 : alt) : 513, beta_deg: beta !== null ? beta : 0, inc_deg: inc };
   };
-  const TOOL_PREVIEW = { powerbal: "orbit", thermnet: "orbit", orbenv: "orbit", dvbud: "orbit", sclink: "orbit", adcsbud: "orbit", mmod: "orbit", radenv: "orbit" };
+  /* a length in µm from "35 um", "0.10 mm", "1.6mm" */
+  function um(v) {
+    if (isNum(v)) return v;
+    const m = /^\s*([\d.eE+-]+)\s*(um|µm|mm|mil|m)?\s*$/.exec(String(v || ""));
+    if (!m) return null;
+    const x = parseFloat(m[1]), u = m[2] || "um";
+    return u === "mm" ? x * 1000 : u === "mil" ? x * 25.4 : u === "m" ? x * 1e6 : x;
+  }
+  function tempC(v) {
+    const m = /^\s*([+-]?[\d.]+)\s*(degC|°C|C|K)?\s*$/.exec(String(v || ""));
+    if (!m) return null;
+    return m[2] === "K" ? parseFloat(m[1]) - 273.15 : parseFloat(m[1]);
+  }
+  PREVIEWS.stackup = function (doc) {
+    if (!doc || !Array.isArray(doc.layers) || !doc.layers.length) return null;
+    const layers = doc.layers.filter((l) => l && typeof l === "object").map((l) => ({ name: String(l.name || ""), kind: String(l.type || ""),
+      um: um(l.thickness), role: String(l.role || l.material || ""), net: String(l.net || "") }));
+    const t = layers.reduce((a, l) => a + (l.um || 0), 0);
+    return { type: "stackup", id: "preview-stackup", title: "viz.preview_stackup", say: { k: "viz.preview_stackup_say", kw: { t: t / 1000, n: layers.filter((l) => l.kind === "copper").length } }, layers: layers };
+  };
+  PREVIEWS.limits = function (doc) {
+    const lim = doc && doc.limits;
+    if (!lim || typeof lim !== "object") return PREVIEWS.orbit(doc);
+    const items = [];
+    for (const n in lim) {
+      const v = lim[n];
+      if (!Array.isArray(v) || v.length < 2) continue;
+      const lo = tempC(v[0]), hi = tempC(v[1]);
+      if (isNum(lo) && isNum(hi)) items.push({ name: { raw: n }, lo: lo, hi: hi, lim_lo: lo, lim_hi: hi });
+    }
+    if (!items.length) return PREVIEWS.orbit(doc);
+    return { type: "ranges", id: "preview-limits", title: "viz.preview_limits", say: { k: "viz.preview_limits_say", kw: { n: items.length } },
+      unit: "°C", x: { label: "viz.ax.temp", unit: "°C" }, items: items, range_label: "viz.allowed" };
+  };
+  PREVIEWS.link = function (doc) {
+    const els = (doc && Array.isArray(doc.elevations) ? doc.elevations : []).map(qty).filter(isNum);
+    if (els.length < 1) return PREVIEWS.orbit(doc);
+    const h = find(doc, ["altitude", "altitude_km", "alt_km"]);
+    const alt = h !== null ? (h > 1e4 ? h / 1e3 : h) : 513, Re = 6371;
+    const slant = (e) => { const r = e * Math.PI / 180; return Math.sqrt(Math.pow(Re + alt, 2) - Math.pow(Re * Math.cos(r), 2)) - Re * Math.sin(r); };
+    const xs = [], ys = [];
+    for (let e = 0; e <= 90; e += 2) { xs.push(e); ys.push(slant(e)); }
+    return { type: "line", id: "preview-link", title: "viz.preview_link", say: { k: "viz.preview_link_say", kw: { h: alt, r0: slant(Math.min.apply(null, els)), e0: Math.min.apply(null, els) } },
+      x: { label: "viz.preview_elev", unit: "°" }, y: { label: "viz.preview_range", unit: "km", zero: true },
+      series: [{ name: "viz.preview_range", x: xs, y: ys }], vlines: els.map((e) => ({ x: e, label: { raw: e + "°" } })), area: false };
+  };
+  PREVIEWS.connectors = function (doc) {
+    const units = doc && Array.isArray(doc.units) ? doc.units : null;
+    if (!units) return null;
+    const rows = [], cells = [];
+    units.forEach((u) => (u && Array.isArray(u.connectors) ? u.connectors : []).forEach((c) => {
+      rows.push({ raw: (u.id || "") + "." + (c.id || "") });
+      cells.push([{ v: { raw: String(c.family || "–") } }, { v: { raw: (c.classes || []).join(", ") || "–" } }]);
+    }));
+    if (!rows.length) return null;
+    return { type: "matrix", id: "preview-connectors", title: "viz.preview_connectors", say: { k: "viz.preview_connectors_say", kw: { n: rows.length, u: units.length } },
+      corner: "viz.hn.unit", rows: rows, cols: ["viz.preview_family", "viz.preview_classes"], cells: cells };
+  };
+  const TOOL_PREVIEW = { powerbal: "orbit", thermnet: "limits", orbenv: "orbit", dvbud: "orbit", sclink: "link", adcsbud: "orbit", mmod: "orbit",
+    radenv: "orbit", pcb: "stackup", harness: "connectors" };
   function preview(box, tool, doc, T) {
     const k = TOOL_PREVIEW[tool];
     if (!k || !doc) return null;

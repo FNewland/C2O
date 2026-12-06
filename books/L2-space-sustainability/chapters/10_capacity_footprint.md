@@ -120,7 +120,7 @@ The footprint of a mission grows steeply with altitude because two effects compo
 
 *[Source: analysis/ch10_footprint.py (F3 map)]*
 
-The same spacecraft abandoned at 800 km has 2 065 times EOSAT-1's natural-decay index; with disposal at $P_d$ = 0.92 it has 359 times EOSAT-1's baseline index. The disposal burn needed grows from 34.3 m/s at 513 km to 110.4 m/s at 800 km, more than EOSAT-1's whole propulsion capability of 66.9 m/s (H4a). A mission at 800 km cannot rely on drag at all: without disposal its footprint is two to three orders of magnitude larger than at 500 km. At high altitude the disposal probability matters far more than at low altitude, because the failed fraction stays for centuries; between $P_d$ = 0.90 and 0.99 the index at 800 km falls by a factor of 4.26. These factors are lower bounds, since the flux of objects larger than 1 cm, which this index holds constant, is itself several times higher at 800 km.
+The same spacecraft abandoned at 800 km has 2 065 times EOSAT-1's natural-decay index; with disposal at $P_d$ = 0.92 it has 359 times EOSAT-1's baseline index. The disposal Δv needed grows from 34.3 m/s at 513 km to 110.4 m/s at 800 km, a third of EOSAT-1's 354.3 m/s capability (H4) but about 1 480 twenty-minute arcs, nearly twice the thruster's 848 planned starts for the whole mission. A mission at 800 km cannot rely on drag at all: without disposal its footprint is two to three orders of magnitude larger than at 500 km. At high altitude the disposal probability matters far more than at low altitude, because the failed fraction stays for centuries; between $P_d$ = 0.90 and 0.99 the index at 800 km falls by a factor of 4.26. These factors are lower bounds, since the flux of objects larger than 1 cm, which this index holds constant, is itself several times higher at 800 km.
 
 ### 10.3.2 Number and reliability: Worked Example 10.3
 
@@ -155,7 +155,7 @@ The footprint gives a common currency for comparing disposal options whose other
 
 1. **Natural decay.** No burn; the spacecraft is passivated in its 513 km orbit.
 2. **NOM-014.** Perigee lowered to 390 km with 34.32 m/s, as flown (Chapter 6).
-3. **Perigee 300 km.** A deeper burn of 59.93 m/s, 25.61 m/s more than NOM-014. The propellant budget closes with only 2.8 m/s of margin (64.1 m/s required against 66.9 m/s capability, prop.yaml), so a 300 km perigee is possible only by giving up most of the drag make-up and collision-avoidance allocations.
+3. **Perigee 300 km.** A deeper disposal of 59.93 m/s, 25.61 m/s more than NOM-014. The iodine thruster has the Δv (354.3 m/s capability against 65.76 m/s required, prop.yaml), but 59.93 / 0.964 / 0.0776 = 801 arcs is 342 more than NOM-014's 459, a campaign of 53 days, and the starts would have to come out of the drag make-up allocation.
 4. **Drag sail.** A 2.2 m² sail of the class listed in NASA's state-of-the-art report (0.285 kg) [SSTSOA2026], deployed at end of life. Tumbling, its mean projected area is half its area, so the spacecraft's ballistic coefficient falls to 4.25 kg/m².
 
 **Table 10.3** — EOSAT-1's footprint for four end-of-life options (collision area 0.214 m² during operations).

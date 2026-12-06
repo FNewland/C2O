@@ -9,7 +9,7 @@
  "rows": [
   {
    "id": "R01",
-   "text": "Wet mass at launch <= 12.40 kg",
+   "text": "Wet mass at launch <= 12.378 kg",
    "methods": "I, A",
    "level": "System",
    "stage": "Pre-launch",
@@ -328,8 +328,8 @@
   },
   {
    "id": "R30",
-   "text": "Propellant 0.400 kg loaded, module leak-tight",
-   "methods": "T, I",
+   "text": "Iodine 0.378 kg on board as delivered, propulsion inhibits in place",
+   "methods": "I, T",
    "level": "System",
    "stage": "Pre-launch",
    "events": "V14",

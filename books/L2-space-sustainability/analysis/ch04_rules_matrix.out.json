@@ -1,7 +1,7 @@
 {
   "checks": {
     "Am_to_0_limit_km": 235.0,
-    "total_2yr_matches_prop_yaml_64.1": 64.1
+    "total_2yr_matches_prop_yaml_65.76": 65.75
   },
   "R1": {
     "A_over_m_m2_kg": 0.01333,
@@ -62,16 +62,26 @@
   },
   "R5": {
     "drag_makeup_m_s_per_yr": 7.56,
-    "deterministic_2yr": 55.5,
-    "total_2yr": 64.1,
-    "deterministic_3yr": 63.06,
-    "total_3yr": 72.8,
-    "capability_mean_isp": 66.9,
-    "margin_2yr_m_s": 2.8,
-    "margin_3yr_m_s": -5.9,
-    "capability_blowdown_integrated": 65.8,
-    "margin_3yr_blowdown_m_s": -7.0,
-    "max_deterministic_to_close": 57.9,
-    "max_third_year_dragmakeup": 2.4
+    "deterministic_2yr": 56.93,
+    "total_2yr": 65.75,
+    "deterministic_3yr": 64.49,
+    "total_3yr": 74.5,
+    "capability": 354.3,
+    "margin_2yr_m_s": 288.5,
+    "margin_3yr_m_s": 279.8,
+    "third_year_arcs": 112.5,
+    "third_year_firing_h": 37.5,
+    "starts_2yr": 848,
+    "starts_3yr": 961,
+    "qualified_cycles_published": 109,
+    "former": {
+      "deterministic_2yr": 55.5,
+      "total_2yr": 64.1,
+      "total_3yr": 72.8,
+      "capability_mean_isp": 66.9,
+      "capability_blowdown_integrated": 65.8,
+      "margin_3yr_m_s": -5.9,
+      "margin_3yr_blowdown_m_s": -7.0
+    }
   }
 }

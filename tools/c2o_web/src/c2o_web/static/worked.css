@@ -44,6 +44,7 @@ dl.wx-dl dt { font-weight: 600; }
 dl.wx-dl dd { margin: 0; min-width: 0; }
 dl.wx-dl ul { margin: 0; padding-left: 1.1rem; }
 ul.wx-seeds { margin: 0; padding-left: 1.1rem; }
+ul.wx-seeds code, ul.wx-seeds .mono { overflow-wrap: anywhere; }      /* long configuration paths wrap at 375 px */
 .wx-step-view { border-top: 1px solid var(--line-2); margin-top: 1.5rem; }
 pre.wx-yaml { max-height: 32rem; overflow: auto; white-space: pre; }
 
@@ -85,3 +86,8 @@ table.wx-diff tr:has(.wx-st.unit), table.wx-diff tr:has(.wx-st.only_mine), table
   table.wx-diff [data-label]::before { content: attr(data-label); display: block; font-size: 0.8rem; font-weight: 600; color: var(--tx3); }
   .wx-step { padding-left: 2.9rem; }
 }
+
+/* approval actions and step notes (worked example v3) */
+ul.wx-acts { margin: 0; padding-left: 1.1rem; }
+ul.wx-acts li { margin: 0.2rem 0; }
+dd.wx-notes { color: var(--tx2); }

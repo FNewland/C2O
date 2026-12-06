@@ -12,8 +12,8 @@ L = Log(6, "ch06_handling_transport.py", "Handling, storage and transport")
 g0 = 9.80665
 
 prop = load("subsystems/prop.yaml")
-m_dry = 12.0
-m_prop = 0.400
+m_dry = prop["sc_dry_mass_kg"]        # 12.0 kg
+m_prop = prop["propellant_mass_kg"]   # 0.378 kg iodine (iodine baseline 2026-12-04; was 0.400 kg)
 m_wet = m_dry + m_prop
 sim = load("simulation.yaml")
 t_sep = sim["phases"]["separation_timer_s"] if "phases" in sim else 1800.0
@@ -27,12 +27,12 @@ m_fix = 4.0  # kg handling fixture [ASSUMPTION]
 m_lift = m_wet + m_fix
 W = m_lift * g0
 KQ_hoist, KQ_failsafe = 2.0, 1.0
-L.add("C6.1", "Lifted mass, EOSAT-1 wet in handling fixture", m_lift, "kg", "12.40 kg wet + 4.0 kg fixture [ASSUMPTION]", "–", fmt="{:.2f}")
-L.add("C6.2", "Weight of lifted assembly", W, "N", "m g0", "16.40 x 9.807", fmt="{:.1f}")
+L.add("C6.1", "Lifted mass, EOSAT-1 wet in handling fixture", m_lift, "kg", f"{m_wet:.3f} kg wet + 4.0 kg fixture [ASSUMPTION]", "–", fmt="{:.2f}")
+L.add("C6.2", "Weight of lifted assembly", W, "N", "m g0", f"{m_lift:.3f} x 9.807", fmt="{:.1f}")
 beta = math.radians(60.0)   # sling angle from horizontal [ASSUMPTION]
 T_sling = W / (2 * math.sin(beta))
 L.add("C6.3", "Static tension per sling, two legs at 60° from horizontal", T_sling, "N", "W/(2 sin 60°)",
-      "90° limit gives W/2 = 80.4 N", fmt="{:.1f}")
+      f"90° limit gives W/2 = {W/2:.1f} N", fmt="{:.1f}")
 L.add("C6.4", "Hoisting test load per sling attachment (KQ = 2)", KQ_hoist * T_sling, "N", "ECSS-E-ST-32-10 Table 4-2 KQ 2", "–", fmt="{:.1f}")
 theta0 = math.pi / 2 - beta   # remaining sling 30° from vertical after the other leg fails
 T_fs_closed = W * (3 - 2 * math.cos(theta0))

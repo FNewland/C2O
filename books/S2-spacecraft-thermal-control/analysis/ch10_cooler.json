@@ -36,26 +36,26 @@
    "tec_lift_ZT0.73_K": 22.01217340768896
   },
   "hot_imaging_harness_sim": {
-   "sink_c": 38.083388781320174,
+   "sink_c": 38.05873616296335,
    "q_load_W": 2.0,
-   "lift_K": 32.77440496879738,
-   "lift_root_check_K": 32.774404968797384,
-   "floor_c": 5.308983812522797,
-   "margin_to_-15_K": -20.308983812522797,
-   "cop_needed_for_-15": 3.0824104878511207,
-   "carnot_fraction_needed_for_-15": 0.6338361197374388,
-   "tec_lift_ZT0.73_K": 22.020107462206372
+   "lift_K": 32.77298916175887,
+   "lift_root_check_K": 32.77298916175888,
+   "floor_c": 5.285747001204477,
+   "margin_to_-15_K": -20.285747001204477,
+   "cop_needed_for_-15": 3.081040897942408,
+   "carnot_fraction_needed_for_-15": 0.6332602599698854,
+   "tec_lift_ZT0.73_K": 22.01904103103761
   },
   "hot_imaging_harness_physical": {
-   "sink_c": 38.692590557308556,
+   "sink_c": 38.668896442778504,
    "q_load_W": 2.0,
-   "lift_K": 32.809373953926325,
-   "lift_root_check_K": 32.809373953926325,
-   "floor_c": 5.88321660338223,
-   "margin_to_-15_K": -20.88321660338223,
-   "cop_needed_for_-15": 3.116255030961587,
-   "carnot_fraction_needed_for_-15": 0.6481495465797924,
-   "tec_lift_ZT0.73_K": 22.046447775482104
+   "lift_K": 32.80801451400981,
+   "lift_root_check_K": 32.80801451400982,
+   "floor_c": 5.860881928768691,
+   "margin_to_-15_K": -20.86088192876869,
+   "cop_needed_for_-15": 3.1149386912654724,
+   "carnot_fraction_needed_for_-15": 0.6475898587919066,
+   "tec_lift_ZT0.73_K": 22.045423760373367
   },
   "historic_fixed_sink": {
    "sink_c": 12.0,

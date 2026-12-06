@@ -6,8 +6,10 @@ Script: `analysis/ch07_passivation.py` (output `ch07_passivation.out.json` / `.o
 
 | Input | Value | Label | Source |
 |---|---|---|---|
-| Tank volume; BOL pressure; EOL pressure | 560 cm³; 22.0 bar; 9.33 bar | [C] | prop.yaml |
-| Propellant load; density | 0.400 kg; 1 240 kg/m³ (ullage 237.4 cm³) | [C] | prop.yaml |
+| Iodine vapour 25 °C / 50 °C / 110 °C / 113.7 °C | 0.041 / 0.28 / 10.0 / 12.1 kPa | [C] | prop.yaml fit; `iodine.*` |
+| Iodine left after disposal (rocket / simulator basis); arcs to deplete | 296.8 / 178.4 g; 748 | [C] | `iodine.*`; S5 Ch 10 totals |
+| Former module: tank volume; BOL pressure; EOL pressure | 560 cm³; 22.0 bar; 9.33 bar | [C] | held constants (former prop.yaml) |
+| Former module: propellant load; density | 0.400 kg; 1 240 kg/m³ (ullage 237.4 cm³) | [C] | held constants |
 | Residue limit | 5 g | [C] | prop.yaml `interlocks.prop_min_g` |
 | Propellant after disposal | 0.044 kg | [C] | prop.yaml propellant check |
 | Pressurant gas | N₂ (γ = 1.4); He (γ = 5/3) alternative | [A] | `[ASSUMPTION: gas not named in the configuration]` |
@@ -29,7 +31,7 @@ Script: `analysis/ch07_passivation.py` (output `ch07_passivation.out.json` / `.o
 | pV at BOL / EOL | 522.3 / 522.5 | J | `pressurant.*.pV_J` | invariance of isothermal blowdown; dimensional: bar·cm³ = 0.1 J |
 | Isothermal work to 1 bar, BOL / EOL | 1 615 / 1 167 | J | `E_isothermal_to_1bar_J` | pV ln(p/p₀) by hand |
 | Isentropic vacuum bound N₂ / He | 1 306 / 784 (EOL); 1 306 / 783 (BOL) | J | `E_isentropic_vacuum_*` | pV/(γ−1) by hand |
-| EOL pressure check | 9.33 | bar | `check_isothermal_blowdown_p_eol_bar` | = prop.yaml |
+| EOL pressure check (former module) | 9.33 | bar | `check_isothermal_blowdown_p_eol_bar` | = former prop.yaml |
 | Pressurant TNT equivalent (N₂ bound) | 0.31 | g | `EOL_TNT_equiv_g_N2_bound` | 1306/4.184e6 |
 | Jet energy per kg at 196 / 220 s | 1.847 / 2.327 | MJ/kg | `propellant.jet_energy_*` | ½(Isp g₀)² by hand |
 | Propellant energy lower bounds: 5 g; 44 g; full load | 9.24 kJ; 81.3 kJ; 931 kJ | — | `propellant.*_lower_bound_kJ` | hand |
@@ -43,7 +45,7 @@ Script: `analysis/ch07_passivation.py` (output `ch07_passivation.out.json` / `.o
 | Wheel energy per wheel / total at 5 500 rpm | 8.62 / 34.5 | J | `wheels.*` | hand |
 | Coast-down from 1 200 rpm (Coulomb + viscous; Coulomb only) | 2 535; 3 267 | s | `coast_down_s_from_1200rpm`, `check_coulomb_only_s` | viscous term must shorten it |
 | Coast-down from 5 500 rpm (P8) | 7 050 | s | `text_checks.P7_8_coast_from_5500rpm_s` | hand |
-| Energy ratios: battery 70 % to propellant 44 g / pressurant / wheels 5 500 rpm | 3.1 / 193 / 7 304 | — | `text_checks.ratio_*` | hand |
+| Energy ratios: battery 70 % to former propellant 44 g / former pressurant / wheels 5 500 rpm | 3.1 / 193 / 7 304 | — | `text_checks.ratio_*` | hand |
 | Eclipse fraction β = 0 / 20.8 / 31.2° | 0.376 / 0.367 / 0.354 (mid 0.361) | — | `eclipse.*` | sim power_budget 0.351–0.372 (conical) |
 | Orbit period | 94.9 | min | `discharge.orbit_period_min` | 2π√(r³/μ) |
 | Discharge from 70 %: 7.5 W continuous / eclipse-only | 9.3 / 25.9 h (stepped 25.5 h) | h | `discharge.loads`, `discharge_series` | hand vs time-stepped within 1.5 % |

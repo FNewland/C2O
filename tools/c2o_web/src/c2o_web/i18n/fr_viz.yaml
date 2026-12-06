@@ -216,8 +216,8 @@ viz.sl.pattern_say: Le gain de l'antenne vers la station varie avec l'élévatio
 viz.sl.with_pattern: Marge avec le diagramme
 viz.sl.passes: Passages par jour
 viz.sl.passes_say: "{n} passages complets, {s} s chacun en moyenne."
-viz.sl.volume: Volume descendant, meilleure station
-viz.sl.volume_say: Données que la meilleure station seule peut recevoir en un jour.
+viz.sl.volume: Volume descendant, réseau de stations
+viz.sl.volume_say: "Données que le réseau de stations peut recevoir en un jour, en prenant à chaque instant la meilleure station visible ; les barres donnent chaque station seule."
 viz.sl.vol_title: Volume descendant par station
 viz.sl.vol_say: Les stations proches des pôles voient le satellite sur plus d'orbites.
 viz.sl.volume_axis: Volume
@@ -438,3 +438,679 @@ viz.pc.kind: Type
 viz.pc.thickness: Épaisseur
 viz.pc.role: Rôle
 viz.preview_orbit_say_ref: Ce cas reprend l'altitude d'EOSAT-1 (513 km sont tracés) ; l'angle bêta suit le formulaire.
+
+# second pass (2026-12-05)
+viz.desc.graph: Schéma de {n} éléments et {m} liens ; le tableau ci-dessous donne chaque élément et ce qui l'alimente.
+viz.desc.sequence: Séquence de {n} étapes entre {a} et {b}.
+viz.desc.plan: Vue en plan à l'échelle, {x} en abscisse et {y} en ordonnée.
+viz.gate.and: Porte ET
+viz.gate.or: Porte OU
+viz.gate.vote: Porte à vote
+viz.from: Alimenté par
+viz.detail: Détail
+viz.seq.ground: Sol
+viz.seq.space: Satellite
+viz.plan.allowed: Autorisé
+viz.plan.body: Contour
+viz.plan.swath: Fauchée
+viz.plan.keep: Zone interdite
+viz.plan.point: Point
+viz.th.conductive: Couplage conductif
+viz.th.radiative: Couplage radiatif
+viz.th.links: Couplages
+viz.th.from: De
+viz.th.to: Vers
+viz.th.kind: Type
+viz.th.value: Valeur
+viz.yes: Oui
+viz.no: Non
+viz.dep.top: Probabilité de l'événement redouté
+viz.dep.top_say: L'événement redouté a une probabilité de {q} sur la mission, issue de {n} coupes minimales.
+viz.dep.vote: '{k} sur {n}'
+viz.dep.q: q = {q}
+viz.dep.prob: Probabilité
+viz.dep.tree_title: Arbre de défaillance de {top}
+viz.dep.tree_say: Portes en haut, événements de base avec leur probabilité en bas ; l'événement redouté vaut {q} à partir de {n} événements de base.
+viz.dep.event_or_gate: Porte ou événement
+viz.dep.above: Porte au-dessus
+viz.dep.fv_title: Part de la probabilité de l'événement redouté par événement de base
+viz.dep.fv_say: '{e} porte la plus grande part, {v} % (importance de Fussell-Vesely).'
+viz.dep.fv: Importance de Fussell-Vesely
+viz.dep.r_mission: Fiabilité en fin de mission
+viz.dep.r_say: R = {r} après {y} ans pour une cible de {req}, marge {m}.
+viz.dep.r_say_nolim: R = {r} après {y} ans ; le cas ne fixe pas de cible.
+viz.dep.system: Système
+viz.dep.single_string: Chaîne simple (sans redondance)
+viz.dep.target: Cible
+viz.dep.mission_end: Fin de mission
+viz.dep.rt_title: Fiabilité au cours du temps et cible
+viz.dep.rt_say: 'Lire la courbe à la fin de mission : R = {r} à {y} ans ; le trait pointillé est la cible.'
+viz.dep.reliability: Fiabilité
+viz.dep.blocks_title: Non-fiabilité de chaque bloc en fin de mission
+viz.dep.blocks_say: '{b} est le bloc le plus faible, {v} % de non-fiabilité après {y} ans.'
+viz.dep.unrel: Non-fiabilité 1 − R
+viz.dep.n_critical: Éléments critiques
+viz.dep.crit_say: '{c} des {n} modes de défaillance sont critiques ; {s} sont des points de défaillance uniques.'
+viz.dep.crit_title: Matrice de criticité, gravité et probabilité
+viz.dep.crit_matrix_say: Chaque case compte les modes de défaillance à ce niveau de gravité et de probabilité ; {c} modes critiques sont dans les cases marquées ✗.
+viz.dep.sev_pn: Gravité \ indice de probabilité
+viz.dep.pn: IP {p}
+viz.dep.key_critical: contient un mode critique
+viz.dep.key_not_critical: aucun mode critique
+viz.dep.cn_title: Indice de criticité par mode de défaillance
+viz.dep.cn_say: Les indices les plus élevés d'abord ; ✗ marque les modes que le barème déclare critiques.
+viz.dep.cn: Indice de criticité
+viz.dep.stress_worst: Contrainte la plus haute face à son taux admis
+viz.dep.stress_say: '{p} fonctionne à {v} % de sa valeur nominale, admis {a} %, marge {m} points.'
+viz.dep.tj: Température de jonction, {p}
+viz.dep.tj_say: Tj {t} °C pour une limite de {l} °C, marge {m} K.
+viz.dep.stress_title: Taux de contrainte et taux admis par composant
+viz.dep.stress_bars_say: Chaque barre est la contrainte appliquée en pourcentage de la valeur nominale ; le repère est la limite de déclassement. Une barre au-delà échoue.
+viz.dep.stress: Contrainte, % de la valeur nominale
+viz.dep.allowed: Admis
+viz.dep.parts_say: Le comptage des composants donne {f} FIT, soit un temps moyen entre défaillances de {m} h.
+viz.dep.fit_title: Taux de défaillance par composant
+viz.dep.fit_say: '{p} contribue le plus, {f} FIT.'
+viz.dep.fit: Taux de défaillance
+viz.fp.lc: cellules logiques
+viz.fp.bram: RAM de bloc
+viz.fp.dsp: DSP
+viz.fp.spram: SPRAM
+viz.fp.io: E/S
+viz.fp.res_of: '{d} · {r}'
+viz.fp.used_of: '{u} utilisés sur {a}'
+viz.fp.util_worst: Plus forte utilisation d'une ressource
+viz.fp.util_say: '{d} utilise {u} {r} sur {a} du {dev}.'
+viz.fp.util_title: Ressources utilisées face à la capacité du {dev}
+viz.fp.util_bars_say: Chaque barre est la part du circuit utilisée par une conception ; le repère à 100 % est le circuit.
+viz.fp.util: Part du circuit
+viz.fp.device: Capacité du circuit
+viz.fp.fmax: Fmax {f} MHz
+viz.fp.slack_min: Plus petite marge de temps
+viz.fp.slack_say: '{d} dispose de {s} ns de marge à {f} MHz.'
+viz.fp.slack_title: Marge de temps par conception à {f} MHz
+viz.fp.slack_bars_say: La marge est la période d'horloge moins le délai du chemin critique ; chaque barre doit rester à droite de zéro.
+viz.fp.slack: Marge
+viz.fp.zero_slack: Marge nulle
+viz.fp.ratios_title: Coût de la triplication par rapport à la conception simple
+viz.fp.ratios_say: Un rapport supérieur à 1 signifie que la conception triplée est plus grande ou plus lente que la simple.
+viz.fp.ratio: Rapport
+viz.fp.formal_title: Preuves formelles
+viz.fp.formal_say: Chaque propriété prouvée ou réfutée par le solveur.
+viz.fp.proof: Preuve
+viz.fp.ratio_say: '{v} pour une limite de {l}, soit {p} % de la limite.'
+viz.fp.scrub_title: Indisponibilité selon la période de nettoyage
+viz.fp.scrub_say: Un nettoyage plus fréquent réduit l'indisponibilité ; le repère est la limite.
+viz.fp.unavail: Indisponibilité en simple
+viz.fp.limit: Limite
+viz.fp.between_title: Jours moyens entre interruptions fonctionnelles
+viz.fp.between_say: Le trait est la durée de mission, {l} jours ; les taux à sa gauche donnent des interruptions pendant la mission.
+viz.fp.days_between: Jours entre interruptions
+viz.fp.edac_title: Mots non corrigibles par an
+viz.fp.edac_say: Par cas de taux d'erreurs et période de nettoyage ; le repère est la limite.
+viz.fp.ue: Mots non corrigibles
+viz.fp.scrub_max: Plus longue période de nettoyage qui respecte la limite
+viz.fp.scrub_max_say: Nettoyer au moins toutes les {m} min pendant la pire semaine.
+viz.fp.simplex: Simple
+viz.fp.tmr: TMR
+viz.fp.tmr_voter: TMR avec voteur
+viz.fp.beta: TMR, cause commune β = {b}
+viz.fp.tmr_title: Fiabilité de la logique simple et triplée
+viz.fp.tmr_say: La triplication est favorable jusqu'au croisement à {c} ans.
+viz.fp.part_title: TMR partitionnée, fiabilité selon le nombre de modules
+viz.fp.part_say: '{n} modules donnent la meilleure fiabilité, {r} ; il faut au moins {m} modules pour dépasser la ligne en simple.'
+viz.fp.modules: Modules
+viz.fp.tmr_part: TMR partitionnée
+viz.fp.tmr_gain: Rapport de non-fiabilité, simple sur TMR
+viz.fp.tmr_gain_say: R passe de {t} avec TMR et voteur à {s} en simple.
+viz.fp.zf: zéro défaillance à {p} %
+viz.fp.zf_title: Essais nécessaires pour montrer une probabilité de défaillance sans défaillance
+viz.fp.zf_say: Une probabilité dix fois plus petite demande dix fois plus d'essais.
+viz.fp.tests: Essais
+viz.fp.beam_days: Temps de faisceau pour la fluence visée
+viz.fp.beam_say: '{f} particules/cm² à {x} particules/(cm²·s).'
+viz.fp.exhaustive: Injection de fautes exhaustive
+viz.fp.exhaustive_say: Temps pour inverser une fois chaque bit de configuration.
+viz.fs.event: événement {e}
+viz.fs.instructor: commande instructeur
+viz.fs.ground: Sol (CCS)
+viz.fs.obsw: Logiciel de bord externe
+viz.fs.sim: Simulateur
+viz.fs.steps_passed: Étapes réussies
+viz.fs.of_n: sur {n}
+viz.fs.steps_say: '{p} des {n} étapes réussies en mode {m}.'
+viz.fs.seq_title: Étapes de l'essai envoyées et répondues, mode {m}
+viz.fs.seq_say: Chaque ligne est une étape, avec la télécommande qui monte, la vérification et la télémesure qui reviennent, et le verdict.
+viz.fs.lat_title: Délai entre télécommande et rapport d'exécution TM[1,7]
+viz.fs.lat_say: Par étape, en millisecondes de temps réel à la vitesse du simulateur.
+viz.fs.latency: Délai
+viz.fs.cmp_title: Logiciel de bord externe et modèle de bord du simulateur
+viz.fs.cmp_say: Identique signifie que les deux ont produit les mêmes paquets pour l'étape.
+viz.fs.same: Identique
+viz.fs.differs: Diffère
+viz.fs.vs_sim: Par rapport au simulateur
+viz.fs.vectors_title: Vecteurs de test de paquets
+viz.fs.vectors_say: Chaque vecteur est encodé puis comparé octet par octet avec la référence.
+viz.fs.vector: Vecteur
+viz.fs.profile: Profil
+viz.fs.findings_title: Écarts par rapport à PUS-C
+viz.fs.findings_say: '{n} constats, chacun classé écart ou remarque.'
+viz.fs.finding: Constat
+viz.fs.class: Classe
+viz.fs.overhead_title: Octets d'en-tête par paquet
+viz.fs.overhead_say: Taille des en-têtes TM et TC pour chaque profil.
+viz.fs.tm_hdr: En-tête TM
+viz.fs.tc_hdr: En-tête TC
+viz.fs.octets: Octets
+viz.fs.hk_share: Part de la télémesure de servitude dans le débit
+viz.fs.hk_say: '{p} utilise {v} % de {tier}, marge {m} points.'
+viz.fs.hk_title: Débit de servitude face à {tier}
+viz.fs.hk_bars_say: Chaque barre doit rester à gauche du repère à 100 %.
+viz.fs.share: Part du débit
+viz.fs.tier: Débit du palier
+viz.fs.sids_title: Débit de servitude par SID
+viz.fs.sids_say: Bits par seconde de chaque structure de servitude pour chaque profil.
+viz.fs.rate: Débit
+viz.fs.mon_title: Surveillances de bord
+viz.fs.mon_say: Chaque paramètre surveillé avec ses limites et l'événement émis.
+viz.fs.parameter: Paramètre
+viz.fs.low: Bas
+viz.fs.high: Haut
+viz.fs.event_col: Événement
+viz.fs.own_title: Services pris en charge par le logiciel de bord externe
+viz.fs.own_say: Le reste est transmis au modèle de bord du simulateur.
+viz.fs.service: Service
+viz.fs.owned: Pris en charge
+viz.fs.notes: Remarques
+viz.fk.util_say2: U = {u} % pour {n} tâches face à la borne de Liu et Layland de {b} %, marge {m} points.
+viz.fk.tl_title: Chronogramme des tâches sur une trame majeure de {f} ms
+viz.fk.tl_say: Ordonnancement préemptif à priorités fixes depuis un réveil commun à zéro, le pire cas pour les temps de réponse.
+viz.fk.inv_title: Inversion de priorité, protocole {p}
+viz.fk.inv_say: La tâche prioritaire répond en {r} ms, dont {b} ms bloquée.
+viz.fk.holds_lock: tient le verrou
+viz.fk.runs: s'exécute
+viz.fk.service: S{n} {l}
+viz.fk.service_col: Service
+viz.fk.none_defined: aucun dans la norme
+viz.fk.tc_types: Types TC normalisés utilisés
+viz.fk.tm_types: Types TM normalisés utilisés
+viz.fk.n_tc: Télécommandes
+viz.fk.configured: Configuré
+viz.fk.key_used: utilisés sur définis dans l'ECSS-E-ST-70-41C
+viz.fk.tcs: Télécommandes
+viz.fk.tcs_say: '{n} télécommandes réparties sur {s} services utilisent {u} des {d} types TC normalisés de ces services.'
+viz.fk.pus_title: Couverture des services PUS
+viz.fk.pus_say: Types de messages utilisés sur définis par service ; une case pleine utilise tous les types normalisés.
+viz.fk.share_title: Part des types TC normalisés utilisés par service
+viz.fk.share_say: 100 % signifie que tous les sous-types de télécommande définis par la norme pour le service sont dans la base.
+viz.fk.share: Part utilisée
+viz.fk.dict_title: Comparaison des dictionnaires
+viz.fk.dict_say: Entrées appariées, présentes d'un seul côté, ou présentes des deux côtés avec un contenu différent.
+viz.fk.matched: Appariées
+viz.fk.only_a: Seulement dans A
+viz.fk.only_b: Seulement dans B
+viz.fk.mismatch: Différentes
+viz.fk.entries: Entrées
+viz.ak.class_g: Sol (G)
+viz.ak.class_s: Satellite (S)
+viz.ak.class_o: Opérateur (O)
+viz.ak.steps: Étapes réussies
+viz.ak.of_n: sur {n}
+viz.ak.steps_say: '{p} réussies, {d} effectuées sans contrôle, {f} en échec, sur {n} exigées.'
+viz.ak.min_margin: Plus petite marge de télémesure
+viz.ak.min_margin_say: '{m} % de la plage ; {n} mesure proche d''une limite, évaluée dans le rapport.'
+viz.ak.steps_title: Étapes de l'essai dans l'ordre avec leur résultat
+viz.ak.steps_seq_say: Chaque barre est une étape enregistrée ; la couleur et l'icône donnent son état.
+viz.ak.done: Effectuée
+viz.ak.skipped: Omise
+viz.ak.margins_title: Marge de télémesure par contrôle
+viz.ak.margins_say: Distance de chaque mesure au bord de sa plage, en pourcentage de la plage ; la plus petite d'abord.
+viz.ak.margin: Marge
+viz.ak.band_edge: Bord de la plage
+viz.ak.reqs_title: Exigences vérifiées par cet essai
+viz.ak.reqs_say: Chaque exigence avec sa méthode, les étapes contrôlées et le verdict.
+viz.ak.requirement: Exigence
+viz.ak.method: Méthode
+viz.ak.steps_checked: Étapes contrôlées
+viz.ak.verdict: Verdict
+viz.ak.verify_total: Lignes de vérification
+viz.ak.cov_say: '{v} lignes sur {c} fiches, {g} % contrôlées au sol, {s} % à bord et {o} % par l''opérateur.'
+viz.ak.duration: Durée estimée
+viz.ak.duration_say: '{b}.'
+viz.ak.cov_title: Lignes de vérification par fiche et par classe
+viz.ak.cov_bars_say: Où les contrôles de chaque fiche sont évalués.
+viz.ak.verify_lines: Lignes de vérification
+viz.ak.steps_word: Étapes de fiche
+viz.ak.convertible: Contrôles évaluables par l'automate
+viz.ak.convertible_say: '{a} automatiques, {o} laissés à l''opérateur ; {t} contrôles de télémesure en tout.'
+viz.ak.errors: Erreurs de procédure
+viz.ak.errors_say: '{e} erreurs et {w} avertissements de la conversion.'
+viz.ak.classes_title: Étapes et contrôles par classe
+viz.ak.classes_say: G s'exécute sur l'équipement sol, S à bord, O demande l'opérateur.
+viz.ak.count: Nombre
+viz.ak.verify_title: Lignes de vérification et évaluation automatique
+viz.ak.verify_say: Les lignes marquées Non demandent le jugement d'un opérateur.
+viz.ak.ref: Réf.
+viz.ak.class: Classe
+viz.ak.automatic: Automatique
+viz.ak.ncr_open: Non-conformités ouvertes
+viz.ak.ncr_say: '{n} fiches de non-conformité, {o} ouvertes et {c} closes ; {i} avec un dossier incomplet.'
+viz.ak.ncrs: Non-conformités
+viz.ak.open: Ouvertes
+viz.ak.closed: Closes
+viz.ak.ncr_title: Non-conformités par état
+viz.ak.ncr_bars_say: Fiches ouvertes et closes dans le registre.
+viz.ak.problems_title: Problèmes de dossier
+viz.ak.problems_say: Ce qui manque encore à chaque fiche.
+viz.ak.ncr: Fiche
+viz.ak.problem: Problème
+viz.hn.wiring_title: Schéma de câblage entre équipements
+viz.hn.wiring_say: "{u} équipements reliés par {n} réseaux, dessinés à partir de {h} ; le nombre sur chaque lien est le nombre de réseaux qu'il porte."
+viz.hn.unit: Équipement
+viz.hn.fed_from: Câblé depuis
+viz.hn.drop_worst: Plus forte chute de tension face à son allocation
+viz.hn.drop_say: '{n} chute de {d} mV sur une allocation de {a} mV.'
+viz.hn.drop_title: Chute de tension par réseau face à l'allocation
+viz.hn.drop_bars_say: La plus forte part de l'allocation d'abord ; chaque barre doit rester à gauche de son repère.
+viz.hn.drop: Chute de tension
+viz.hn.alloc: Allocation
+viz.hn.derate_title: Courant dans le fil face au courant déclassé
+viz.hn.derate_say: '{n} transporte {i} A pour un courant déclassé de {r} A dans son faisceau.'
+viz.hn.current: Courant
+viz.hn.derated: Courant déclassé
+viz.hn.contacts: Contacts utilisés
+viz.hn.of_n: sur {n}
+viz.hn.contacts_say: '{u} contacts sur {t} répartis sur {c} connecteurs.'
+viz.hn.contacts_title: Contacts par connecteur
+viz.hn.contacts_bars_say: Contacts utilisés, réservés et libres de chaque connecteur.
+viz.hn.used: Utilisés
+viz.hn.keepout: Réservés
+viz.hn.spare: Libres
+viz.hn.n_contacts: Contacts
+viz.hn.pins_title: Affectation des broches
+viz.hn.pins_say: Une ligne par connecteur, une colonne par broche ; la lettre donne le rôle de la broche.
+viz.hn.connector_pin: Connecteur \ broche
+viz.hn.role_supply: alimentation
+viz.hn.role_return: retour
+viz.hn.role_signal: signal ou données
+viz.hn.role_shield: blindage
+viz.hn.mass: Masse du harnais
+viz.hn.mass_say: '{l} m de fil ; {k}.'
+viz.hn.line_drop_title: Chute de tension par ligne en fil {g}
+viz.hn.line_drop_say: Chute au courant le plus défavorable sur la longueur de chaque ligne.
+viz.hn.trip_title: Courant de déclenchement sur courant le plus défavorable
+viz.hn.trip_say: Un rapport supérieur à 1 signifie que la protection ne déclenche pas en usage normal.
+viz.hn.trip_ratio: Déclenchement sur courant défavorable
+viz.hn.trip_one: Rapport 1
+viz.hn.bundle_say: 'Lignes qui déclencheraient au-dessus du courant déclassé : {t}.'
+viz.pc.p_in: Puissance d'entrée de la carte
+viz.pc.p_in_say: '{p} W en entrée pour une allocation de {a} W, marge {m} W ; rendement {e} %.'
+viz.pc.eff: Rendement de l'arbre d'alimentation
+viz.pc.eff_say: '{p} W en entrée pour {l} W fournis aux charges.'
+viz.pc.net_i: '{i} A'
+viz.pc.el_ratio: '{t}, {r} % de la valeur nominale'
+viz.pc.load_i: charge, {i} mA
+viz.pc.i_out: Courant de sortie (A)
+viz.pc.current: Courant (A)
+viz.pc.loss: Pertes (W)
+viz.pc.rating: Valeur nominale
+viz.pc.tree_title: Arbre d'alimentation
+viz.pc.tree_say: Les rails (arrondis) alimentent régulateurs et charges (carrés) ; ✗ marque un élément au-delà de son courant nominal.
+viz.pc.node: Rail ou élément
+viz.pc.fed_from: Alimenté par
+viz.pc.key_net: Rail
+viz.pc.key_element: Régulateur, interrupteur ou charge
+viz.pc.i_of: '{i} A sur {r} A'
+viz.pc.rating_title: Courant face à la valeur nominale par élément
+viz.pc.rating_say: '{e} fonctionne à {v} % de son courant nominal.'
+viz.pc.of_rating: Part de la valeur nominale
+viz.pc.trip_title: Déclenchement de protection sur courant défavorable
+viz.pc.trip_say: Un rapport supérieur à 1 signifie que la protection tient au courant le plus défavorable.
+viz.pc.trip_ratio: Déclenchement sur courant défavorable
+viz.pc.trip_one: Rapport 1
+viz.pc.trace_note: '{i} A dans {w} mm ({g})'
+viz.pc.rise_worst: Plus fort échauffement de piste
+viz.pc.rise_say: '{n} s''échauffe de {r} K pour {l} K admis.'
+viz.pc.rise_title: Échauffement des pistes face à l'échauffement admis
+viz.pc.rise_bars_say: À la largeur retenue et au courant de conception, chaque barre doit rester à gauche de son repère.
+viz.pc.rise: Échauffement
+viz.pc.rise_lim: Échauffement admis
+viz.pc.width_title: Largeur de piste face à la largeur nécessaire
+viz.pc.width_say: Le repère est la plus grande des largeurs données par le courant, la chute de tension et la largeur minimale.
+viz.pc.width: Largeur
+viz.pc.width_needed: Largeur nécessaire
+viz.pc.drop_title: Chute de tension le long de chaque piste
+viz.pc.drop_say: Chute au courant de conception sur la longueur de la piste.
+viz.pc.drop: Chute de tension
+viz.pc.tj: Température de jonction
+viz.pc.tj_say: '{p} atteint {t} °C pour une limite de {l} °C, marge {m} K.'
+viz.pc.tj_title: Température de jonction par composant
+viz.pc.tj_bars_say: Avec le bord de carte maintenu à {e} °C.
+viz.pc.tj_axis: Température de jonction
+viz.pc.tj_limit: Limite
+viz.pc.derate_title: Contrainte face au taux admis par composant
+viz.pc.derate_say: Contrainte appliquée en pourcentage de la valeur nominale ; le repère est la plus sévère des règles de déclassement.
+viz.li.envelope: Volume du distributeur
+viz.li.cg_box: Zone admise du centre de gravité
+viz.li.cg: Centre de gravité
+viz.li.cg_say: Centre de gravité à y {y} mm, z {z} mm ; il doit rester dans ±{by} mm sur ±{bz} mm.
+viz.li.y: y satellite
+viz.li.z: z satellite
+viz.li.mass: Masse au lancement
+viz.li.mass_say: '{m} kg pour la limite {d} de {l} kg, marge {r} kg ({p} %).'
+viz.li.rules_failed: Règles d'interface non respectées
+viz.li.rules_say: '{p} respectées, {f} non respectées, {o} ouvertes.'
+viz.li.plan_title: Volume et centre de gravité, {d} {s}
+viz.li.mass_title: Masse au lancement face à la limite de chaque distributeur
+viz.li.mass_bars_say: La même masse face à chaque emplacement ; une barre au-delà de son repère ne convient pas.
+viz.li.mass_axis: Masse
+viz.li.slot_limit: Limite de l'emplacement
+viz.li.matrix_title: Règles d'interface lanceur
+viz.li.matrix_say: Chaque règle avec la valeur, la limite, la marge et le verdict.
+viz.li.rule: Règle
+viz.li.value: Valeur
+viz.li.limit: Limite
+viz.li.margin: Marge
+viz.li.cg_title: Centre de gravité face à la zone admise ({s})
+viz.li.massprops_say: Le centre de gravité utilise {y} % du décalage admis en y et {z} % en z.
+viz.li.tipoff: Vitesse de basculement sans guidage
+viz.li.tipoff_say: Pour un décalage du centre de gravité de {o} mm par rapport à l'axe de poussée.
+viz.li.cg_use_title: Part du décalage admis du centre de gravité par axe
+viz.li.cg_use_say: Chaque barre doit rester à gauche de 100 %.
+viz.li.cg_use: Part du décalage admis
+viz.li.box_edge: Bord de la zone
+viz.li.icd_open: Valeurs ICD ouvertes
+viz.li.icd_say: '{n} lignes, {d} à définir et {c} à confirmer, {x} non conformes ; environ {r} clôtures par mois.'
+viz.li.icd_title: Lignes de l'ICD par section et par état
+viz.li.icd_bars_say: Où se trouvent les valeurs ouvertes.
+viz.li.rows: Lignes
+viz.li.inhibits_title: Inhibitions indépendantes par chemin de danger
+viz.li.inhibits_say: Inhibitions comptées face au nombre exigé par les règles.
+viz.li.inhibit_count: Inhibitions
+viz.li.required: Exigé
+viz.li.timers_title: Déploiement et première émission après la séparation
+viz.li.timers_say: La première émission doit suivre le trait des 45 min ; les déploiements attendent au moins 30 min.
+viz.li.deploy_of: '{d}, attente avant déploiement'
+viz.li.rf_of: '{d}, silence avant la première émission'
+viz.li.after_sep: Temps après la séparation
+viz.li.rf_rule: Pas d'émission avant 45 min
+viz.li.meets: Respecte la règle
+viz.li.too_early: Trop tôt
+viz.mf.float: marge {f} j
+viz.mf.duration: Durée AIT
+viz.mf.wd: j ouvr.
+viz.mf.duration_say: '{d} jours ouvrés du {s} au {f}, {m} jours ouvrés avant {a}.'
+viz.mf.anchor: '{a}'
+viz.mf.gantt_title: Planning AIT et chemin critique
+viz.mf.gantt_say: '{n} activités du chemin critique n''ont aucune marge ; le trait pointillé est la revue à tenir.'
+viz.mf.working_days: Jours ouvrés depuis le début
+viz.mf.critical: Chemin critique
+viz.mf.has_float: Avec marge
+viz.mf.float_min: Plus petite marge d'approvisionnement
+viz.mf.float_say: '{p} dispose de {f} jours entre sa date de commande et le plan actuel.'
+viz.mf.float_title: Marge d'approvisionnement par article
+viz.mf.float_bars_say: Jours de marge au délai à 80 % ; les barres à gauche de zéro sont en retard.
+viz.mf.float_axis: Marge
+viz.mf.need_date: Date de besoin
+viz.mf.closed: Étapes closes
+viz.mf.of_n: sur {n}
+viz.mf.trav_say: '{m} points d''inspection obligatoires et {k} points clés ; {h} h de travail ; {n} non-conformité ouverte.'
+viz.mf.trav_title: Étapes de la fiche suiveuse, {i}
+viz.mf.trav_gantt_say: Étapes bout à bout en heures de travail, avec le résultat d'inspection de chacune.
+viz.mf.hours: Heures de travail
+viz.mf.mass: Masse selon la nomenclature
+viz.mf.mass_say: '{m} kg pour une allocation de {a} kg, marge {r} kg ; {n} articles sans masse.'
+viz.mf.mass_title: Masse par sous-ensemble
+viz.mf.mass_bars_say: Le sous-ensemble le plus lourd d'abord.
+viz.mf.mass_axis: Masse
+viz.mf.cost_title: Coût par sous-ensemble ({c})
+viz.mf.cost_bars_say: Le sous-ensemble le plus coûteux d'abord.
+viz.mf.cost_axis: Coût
+viz.mf.p70: Coût à 70 % de confiance
+viz.mf.p70_say: L'estimation ponctuelle {p} se situe au {q}e centile ; P50 {m}, P80 {e}.
+viz.mf.var_title: Part de la variance du coût par ligne
+viz.mf.var_say: '{l} porte {v} % de la variance.'
+viz.mf.var_share: Part de la variance
+viz.mf.pct_title: Centiles du coût ({c})
+viz.mf.pct_say: L'estimation ponctuelle face aux centiles de Monte-Carlo.
+viz.mf.point: Estimation ponctuelle
+viz.mf.ready: Prêt pour la livraison
+viz.mf.ready_say: '{m} des {n} éléments de l''EIDP manquants.'
+viz.mf.eidp_title: Éléments de l'EIDP
+viz.mf.eidp_say: Chaque élément du dossier de livraison avec son état.
+viz.mf.eidp_item: Élément
+viz.mf.evidence_title: Preuves de vérification
+viz.mf.evidence_say: Chaque enregistrement avec son exigence et son résultat.
+viz.mf.evidence: Preuve
+viz.mf.note: Remarque
+viz.mf.mass_err: Masse telle que construite face à la mesure
+viz.mf.mass_err_say: Telle que construite {b} kg, mesurée {m} kg ; {n} non-conformités ouvertes, {x} écarts.
+viz.mf.masses_title: Masse prévue, telle que construite et mesurée
+viz.mf.masses_say: Les trois doivent concorder à l'incertitude de pesée près.
+viz.mf.predicted: Prévue
+viz.mf.as_built: Telle que construite
+viz.mf.measured: Mesurée
+viz.mf.disc_title: Écarts de configuration
+viz.mf.disc_say: Chaque écart et s'il est couvert par un document.
+viz.mf.part: Article
+viz.mf.kind: Type
+viz.mf.covered: Couvert
+viz.co.rules_pass: Règles de réduction des débris respectées
+viz.co.of_n: sur {n}
+viz.co.rules_say: '{p} respectées, {f} non respectées, {o} ouvertes, {n} sans objet.'
+viz.co.rules_title: Règles par référentiel
+viz.co.rules_matrix_say: Chaque règle avec sa limite, la valeur obtenue et le verdict.
+viz.co.rule: Règle
+viz.co.scen_title: Durée de vie par scénario d'activité solaire
+viz.co.scen_say: Les calculs de tri de SpaceCDF face à la limite de 25 ans.
+viz.co.lifetime: Durée de vie orbitale
+viz.co.limit_25: Limite de 25 ans
+viz.co.disposal_life: Durée de vie sur l'orbite de retrait, pire cas
+viz.co.disposal_say: '{t} ans pour une limite de {l} ans, marge {m} ans.'
+viz.co.natural_life: Décroissance naturelle, pire cas
+viz.co.natural_say: '{t} ans depuis l''orbite opérationnelle sans manœuvre.'
+viz.co.decay_title: Altitude de périgée jusqu'à la rentrée
+viz.co.decay_say: Chaque courbe doit atteindre la rentrée à gauche du trait des {l} ans.
+viz.co.perigee: Altitude de périgée
+viz.co.rule_yr: Règle des {l} ans
+viz.co.spread_title: Dispersion de la durée de vie sur le cycle solaire
+viz.co.spread_say: Barre du membre le plus court au plus long, repère à la médiane ; la piste s'arrête à {l} ans.
+viz.co.over_cycle: Sur le cycle
+viz.co.p_text: P50 {a} ans · P90 {b} ans · {s} % au-delà
+viz.co.casualty: Espérance de victimes
+viz.co.casualty_say: '{e} (1 sur {n}) pour une surface de risque de {a} m².'
+viz.co.frag_title: Énergie d'impact de chaque fragment survivant
+viz.co.frag_say: Les fragments au-dessus de {t} J comptent dans la surface de risque.
+viz.co.frag_note: '{n} pièces de {m} kg'
+viz.co.energy: Énergie d'impact
+viz.co.ke_threshold: Seuil
+viz.co.coll_title: Probabilité de collision par phase de mission
+viz.co.coll_say: Échelle logarithmique ; chaque phase a son propre flux, sa surface et sa durée.
+viz.co.probability: Probabilité
+viz.dv.decay_title: Altitude de périgée au cours du temps, décroissance naturelle et après abaissement
+viz.dv.decay_say: Chaque courbe doit atteindre la rentrée avant le trait des {t} ans.
+viz.dv.natural_of: Naturelle, {m}
+viz.dv.lowered_of: Périgée abaissé à {p} km, {m}
+viz.oe.decay_title: Altitude jusqu'à la rentrée
+viz.oe.decay_say: Le cas le plus long dure {w} ans ; le trait est la règle des {t} ans.
+viz.oe.altitude: Altitude
+viz.gn.bode_gain: Gain en boucle ouverte
+viz.gn.bode_phase: Phase en boucle ouverte
+viz.gn.gain_say: Le gain coupe 0 dB à {w} rad/s, la pulsation de coupure.
+viz.gn.phase_say: À la coupure, la phase en {m} est {p}° au-dessus de −180°, pour {r}° exigés, marge {d}°.
+viz.gn.phase_say0: La marge de phase est l'écart de la phase au-dessus de −180° à la coupure.
+viz.gn.freq: Pulsation
+viz.gn.gain: Gain
+viz.gn.phase: Phase
+viz.gn.zero_db: Gain unité
+viz.gn.minus180: Limite de stabilité
+viz.gn.pm_req_line: Marge exigée
+viz.gn.pm_mark: '{m} MP {p}°'
+viz.gn.wc_mark: Coupure, {m}
+viz.gn.gains_title: Gains écrits dans le simulateur
+viz.gn.gains_say: Gains proportionnel et dérivé par mode dans la surcouche.
+viz.gn.mode: Mode
+viz.op.swath: Largeur de fauchée
+viz.op.swath_say: '{s} km pour {l} km exigés, marge {m} km ; résolution au sol {g} m depuis {h} km.'
+viz.op.swath_lbl: Fauchée {s} km
+viz.op.req_lbl: Exigée {l} km
+viz.op.required: Fauchée exigée
+viz.op.ground_track: Trace au sol
+viz.op.fp_title: Empreinte au sol à l'échelle
+viz.op.fp_say: '{s} km en travers, une bande de {t} km le long de la trace à {v} km/s au sol.'
+viz.op.cross: En travers de la trace
+viz.op.along: Le long de la trace
+viz.op.gsd_title: Résolution au sol selon l'altitude
+viz.op.gsd_say: Le point est l'altitude du cas.
+viz.op.altitude: Altitude
+viz.op.gsd: Résolution au sol
+viz.op.at_case: '{g} m'
+viz.op.mtf_title: FTM système le long de la trace selon la fréquence spatiale
+viz.op.mtf_say: Lire chaque bande à Nyquist (0,5 cy/px), où elle doit rester au-dessus de {r}.
+viz.op.freq: Fréquence spatiale
+viz.op.mtf: FTM
+viz.op.mtf_req: Minimum à Nyquist
+viz.op.nyquist: Nyquist
+viz.op.snr_title: Rapport signal sur bruit selon la luminance, pleine résolution
+viz.op.snr_say: Calculé avec les termes de bruit de l'outil (photonique, obscurité, lecture, quantification) au temps d'intégration du cas ; l'agrégation l'augmente encore.
+viz.op.radiance: Luminance
+viz.op.snr_full: RSB
+viz.op.vol_share: Données produites face à la descente
+viz.op.vol_say: '{g} Mo/jour produits pour {d} Mo/jour de descente.'
+viz.re.rating_needed: Tenue nécessaire
+viz.re.part_rating: Tenue du composant
+viz.re.rating_say: À l'épaisseur de conception, la dose vaut {d} rad ; avec une marge de {k}, un composant doit tenir {r} rad.
+viz.rp.priority: Priorité
+viz.rp.evidence: Preuve
+viz.rp.criterion: Critère
+viz.rp.gates_title: Critères de passage de la {r}
+viz.rp.gates_say: Résultat {o}, avec {m} critères impératifs, dont {f} en échec, {p} partiellement remplis et {x} ouverts.
+viz.rp.key_p: réussi
+viz.rp.key_pa: partiellement rempli
+viz.rp.key_f: en échec
+viz.rp.key_o: ouvert
+viz.rp.risk_title: Matrice des risques, vraisemblance et conséquence
+viz.rp.risk_say: '{c} risques critiques, {h} élevés et {m} moyens ; {u} non acceptables sans action.'
+viz.rp.l_c: Vraisemblance \ conséquence
+viz.rp.l: V{n}
+viz.rp.c: C{n}
+viz.rp.margins_title: Marges des budgets face à la règle
+viz.rp.margins_say: Marge en pourcentage de l'allocation ; le repère est la marge exigée par la règle à cette revue.
+viz.rp.margin: Marge
+viz.rp.policy: Règle
+viz.rp.outcome: Résultat de la revue
+viz.rp.outcome_say: La {r} compte {m} critères impératifs, {x} ouverts et {f} en échec.
+viz.rp.t90: Délai de clôture de 90 % des actions
+viz.rp.weeks: semaines
+viz.rp.t90_say: '{n} actions ; 90 % closes après {t} semaines ; {p} % de chances qu''une action majeure soit encore ouverte à {h} semaines.'
+viz.rp.minor_open: Actions mineures ouvertes
+viz.rp.major_open: Actions majeures ouvertes
+viz.rp.rid_title: Actions de revue encore ouvertes après la revue
+viz.rp.rid_say: Clôture modélisée avec des constantes de temps de {a} semaines (mineures) et {b} semaines (majeures).
+viz.rp.after_review: Temps après la revue
+viz.rp.open_actions: Actions ouvertes
+viz.rp.t90_line: 90 % closes
+viz.rp.unacceptable: Risques non acceptables
+viz.rp.unacc_say: '{n} risques, total des scores {s}.'
+viz.rp.cpi: Indice de performance des coûts
+viz.rp.cpi_say: IPC {c}, un écart de coût de {v} {u} sur le travail réalisé (exigence 1 ou plus).
+viz.rp.spi: Indice de performance des délais
+viz.rp.spi_say: IPD {s} ; à ce rythme, la fin glisse de {m} mois.
+viz.rp.eac: Estimation à l'achèvement
+viz.rp.eac_say: '{e} {u} à l''IPC actuel pour un budget de {b} {u}.'
+viz.rp.evm_title: Valeur acquise au mois de situation
+viz.rp.evm_say: Au mois {m}, prévu {p} {u}, acquis {e} {u} et dépensé {a} {u} ; acquis sous prévu signifie un retard, dépensé au-dessus d'acquis un dépassement.
+viz.rp.month: Mois
+viz.rp.cost: Coût cumulé
+viz.rp.pv: Valeur planifiée (VP)
+viz.rp.ev_pt: VA {v}
+viz.rp.ac_pt: CR {v}
+viz.rp.bac: Budget à l'achèvement
+viz.rp.status_month: Mois de situation
+viz.rp.bac_title: Budget par lot de travaux ({u})
+viz.rp.bac_say: Le lot le plus important d'abord.
+viz.rp.budget: Budget
+viz.rp.tally_title: Traitement des fiches de revue
+viz.rp.tally_say: Comment les fiches émises ont été closes ou transmises.
+viz.rp.closed_col: Closes en colloque
+viz.rp.with_action: Avec une action
+viz.rp.to_board: Transmises au comité
+viz.rp.rejected: Retirées ou rejetées
+viz.rp.rids: Fiches
+viz.rp.open_of: '{t} ouvertes'
+viz.rp.open_say: '{l} listées, dont {m} majeures parmi les ouvertes.'
+viz.rp.stale_title: Résultats et changement de leurs entrées
+viz.rp.stale_say: Un résultat périmé repose sur des entrées modifiées après sa production.
+viz.rp.result: Résultat
+viz.rp.changed: Entrées modifiées
+viz.rp.reqs: Exigences qui en dépendent
+viz.se.trace_title: Traçabilité des exigences, parent vers enfant
+viz.se.trace_say: "{n} exigences et {e} liens, une colonne par niveau ; le rouge marque les {o} sans parent, l'ambre les {w} sans enfant ou sans méthode."
+viz.se.parent: Parent
+viz.se.level: Niveau
+viz.se.key_ok: Tracée
+viz.se.key_orphan: Orpheline (sans parent)
+viz.se.key_widow: Sans enfant ou sans méthode
+viz.sl.dct_what: '{s}, {t}, élévation {e}°'
+viz.sl.eirp: PIRE
+viz.sl.fspl: Affaiblissement en espace libre
+viz.sl.atm: Pertes atmosphériques
+viz.sl.pol: Pertes de polarisation
+viz.sl.point: Pertes de pointage
+viz.sl.impl: Pertes d'implémentation
+viz.sl.other: Autres pertes
+viz.sl.gt: G/T du récepteur
+viz.sl.k: Constante de Boltzmann
+viz.sl.cn0: C/N0
+viz.sl.rate: Débit
+viz.sl.ebn0: Eb/N0
+viz.sl.req: Eb/N0 exigé
+viz.sl.margin: Marge
+viz.fe.first_ax: Appui {s}, premier mode en {a}
+viz.fe.meff: mode {n}, masse effective {m} kg
+viz.fe.f1: Premier mode le plus bas
+viz.fe.f1_say: '{w} à {f} Hz pour un minimum de {r} Hz, marge {m} Hz.'
+viz.fe.modes_title: Premier mode par axe face au minimum du lanceur
+viz.fe.modes_say: Chaque barre doit atteindre le repère à {r} Hz.
+viz.fe.freq: Fréquence
+viz.fe.min_freq: Fréquence minimale
+viz.fe.mode_at: Mode {n}, {f} Hz
+viz.fe.total_mass: Masse du modèle
+viz.fe.meff_title: Masse effective par mode et par axe, appui A
+viz.fe.meff_say: Les modes qui entraînent une grande part de la masse sont ceux que le lanceur excite.
+viz.fe.meff_axis: Masse effective
+viz.fe.yield: limite élastique
+viz.fe.ultimate: rupture
+viz.fe.part_mos: '{p}, {k}'
+viz.fe.mos_title: Marges de sécurité issues des contraintes EF
+viz.fe.mos_say: La plus petite marge vaut {m} ; chaque barre doit rester à droite de zéro.
+viz.fe.mos: Marge de sécurité
+viz.fe.zero: Marge nulle
+viz.fe.err_f1: première fréquence
+viz.fe.err_defl: flèche en bout
+viz.fe.run_of: '{e}, {q}'
+viz.fe.signed: écart signé {v} %
+viz.fe.err_title: Écart des éléments par rapport à la poutre analytique
+viz.fe.err_say: La solution analytique donne f1 {f} Hz et une flèche de {t} mm ; chaque barre est l'écart EF en valeur absolue, le repère sa tolérance.
+viz.fe.err: Écart
+viz.fe.tol: Tolérance
+viz.dep.rt_title_nolim: Fiabilité au cours du temps
+viz.dep.rt_say_nolim: "R = {r} en fin de mission, à {y} ans ; le cas ne fixe pas de cible."
+viz.hn.n_nets: "{n} réseaux"
+viz.hn.linked_to: Câblé vers
+viz.links_of: "Liens de {t}"
+viz.preview_stackup: Empilement saisi
+viz.preview_stackup_say: "{n} couches de cuivre, {t} mm au total, dessinées à l'échelle."
+viz.preview_limits: Limites des nœuds saisies
+viz.preview_limits_say: "{n} nœuds avec limites ; le calcul tracera la plage prévue de chaque nœud dans ces pistes."
+viz.preview_link: Distance oblique selon l'élévation
+viz.preview_link_say: "Depuis {h} km, la station voit le satellite à {r0} km à la plus basse élévation saisie, {e0}°."
+viz.preview_elev: Élévation
+viz.preview_range: Distance oblique
+viz.preview_connectors: Connecteurs saisis
+viz.preview_connectors_say: "{n} connecteurs sur {u} équipements, chacun avec sa famille et les classes de réseaux qu'il peut porter."
+viz.preview_family: Famille
+viz.preview_classes: Classes de réseaux
+viz.compare_first3: "Les trois premières des {n} séries, chacune à côté de la même série de l'exemple EOSAT-1 en tirets gris."
+viz.hn.one_net: 1 réseau
+viz.scroll_hint: "Le schéma est plus large que la page : faites-le défiler latéralement pour le voir en entier."

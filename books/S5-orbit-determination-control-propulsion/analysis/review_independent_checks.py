@@ -54,8 +54,10 @@ rec("1_period_min", T_num, 94.49, 5e-5, "two-body integration timed to one revol
 rec("1_a_km", a / 1e3, 6871.93, 2e-6, "a from n; consistent with integrated period")
 
 # ---- 2. Rocket-equation capability at mean Isp (book H2a 66.9) and blowdown capability (H2b 65.8)
-md = prop.get("sc_dry_mass_kg", 12.0)
-mp = prop.get("propellant_mass_kg", 0.400)
+# Former module (LMP-103S blowdown), values as held in ch09_common.FORMER_MONOPROP; the live
+# prop.yaml carries the iodine thruster since 2026-12-04 (checked separately at the end).
+md = 12.0
+mp = 0.400
 isp_bol, isp_eol = 220.0, 196.0
 rec("2a_dv_mean_isp", 208 * G0 * math.log((md + mp) / md), 66.9, 1e-3, "closed form, mean Isp")
 # time-domain ODE: state (m_p, t); F = F0 P/P0, Isp linear in P, isothermal ullage
@@ -220,6 +222,18 @@ rec("17_alongtrack_7d_km", 0.75 * n * dadot * (7 * 86400) ** 2 / 1e3, 126.8, 5e-
 # ---- 18. Osculating a half-amplitude from J2 short-period term (Ch 2: 9.459 km)
 amp = 1.5 * J2 * RE ** 2 / a * math.sin(i) ** 2
 rec("18_osc_a_halfamp_km", amp / 1e3, 9.459, 3e-3, "first-order J2 short-period amplitude 3/2 J2 R^2/a sin^2 i")
+
+# ---- 19. Iodine baseline (live prop.yaml): capability by a second route, arc efficiency by quadrature
+F_io, isp_io = prop["thrust_n"], prop["isp_s"]
+md_io, mp_io = prop["sc_dry_mass_kg"], prop["propellant_mass_kg"]
+sol = integrate.solve_ivp(lambda t, y: [-F_io / (isp_io * G0), F_io / (md_io + y[0])],
+                          [0, mp_io * isp_io * G0 / F_io], [mp_io, 0.0], rtol=1e-11, atol=1e-12)
+rec("19a_iodine_capability", sol.y[1, -1], 354.3, 1e-3, "ODE of m and v at constant F and Isp (book: rocket equation)")
+phi = math.pi * 1200.0 / (86400 / 15.24)
+xs = np.linspace(-phi, phi, 20001)
+eta_e = np.trapezoid(np.cos(xs), xs) / (2 * phi) if hasattr(np, "trapezoid") else np.trapz(np.cos(xs), xs) / (2 * phi)
+rec("19b_arc_eta_ecc", eta_e, 0.928, 1e-3, "trapezoidal average of cos over the arc (book: sin phi / phi)")
+rec("19c_arc_eta_apsis", (1 + eta_e) / 2, 0.964, 1e-3, "(1 + eta_e)/2")
 
 (HERE / "review_independent_checks_out.json").write_text(json.dumps(out, indent=1))
 for k, v in out.items():

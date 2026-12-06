@@ -1,0 +1,42 @@
+schema: c2o.se_trace.evidence/1
+note: written by c2o_mfg 0.1.0 from hand-over HO-EO1-PFM-AR; configuration eosat1-AR
+evidence:
+- id: EV-MFG-0001
+  requirement: SR-MASS-001
+  kind: inspection
+  document: PFM weighing 2026-04-08; dry mass against the 12.00 kg allocation less
+    the 0.378 kg iodine load (11.622 kg)
+  tool: c2o_mfg 0.1.0
+  configuration_tag: eosat1-AR
+  result: fail
+  produced_by: AIT lead
+  checked_by: PA manager
+  model: PFM
+  date: '2026-05-04'
+  note: measured 12.030 kg vs max 11.622 kg
+- id: EV-MFG-0002
+  requirement: SR-RED-001
+  kind: inspection
+  document: 'ABCL eosat1-AR: cold-redundant OBC pair, two S-band transceivers and
+    power path installed; PCA'
+  tool: c2o_mfg 0.1.0
+  configuration_tag: eosat1-AR
+  result: pass
+  produced_by: configuration manager
+  checked_by: PA manager
+  model: PFM
+  date: '2026-05-04'
+  note: '2 discrepancies, 0 uncovered; open NCRs: none'
+- id: EV-MFG-0003
+  requirement: PA-05
+  kind: inspection
+  document: 'Harness traveller: crimps inspected before insertion by an inspector
+    who is not the operator'
+  tool: c2o_mfg 0.1.0
+  configuration_tag: eosat1-AR
+  result: pass
+  produced_by: AIT lead
+  checked_by: PA manager
+  model: PFM
+  date: '2026-05-04'
+  note: 10/10 steps closed, 4 MIP, 0 violations

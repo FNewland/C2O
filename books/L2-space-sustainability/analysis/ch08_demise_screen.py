@@ -143,7 +143,10 @@ def cylinder(name, mat, m, r, L, n=1, **kw):
 
 def components():
     prop, aocs = load("subsystems/prop.yaml"), load("subsystems/aocs.yaml")
-    V = prop["tank_volume_cm3"] * 1e-6
+    # The iodine baseline has no propellant tank. The former 560 cm3 Al tank (held constant,
+    # _prop_baselines.FORMER_MONOPROP) is kept only for Worked example 8.3 (Al vs Ti tank).
+    from _prop_baselines import FORMER_MONOPROP as FM
+    V = FM["tank_volume_cm3"] * 1e-6
     r_tank = (3 * V / (4 * math.pi)) ** (1 / 3)
     I = aocs["reaction_wheels"]["rotor_inertia_kgm2"]
     m_fw = 0.10                                    # X-5
@@ -155,7 +158,6 @@ def components():
     r_mtq, m_mtq = 0.004, 0.03
     L_mtq = m_mtq / (MAT["soft iron"][0] * math.pi * r_mtq ** 2)
     cl = [
-        sphere_shell("Propellant tank (Al, X-3)", "Al alloy", 0.18, r_tank),
         fw, lens,
         cylinder("Magnetorquer core (3, assumed 0.03 kg)", "soft iron", m_mtq, r_mtq, L_mtq, n=3),
         cylinder("18650 cell (8, assumed 0.045 kg, steel can)", "stainless steel", 0.045,
@@ -202,7 +204,9 @@ def main():
     t_ti = 1.0e-3
     m_ti = MAT["Ti-6Al-4V"][0] * 4 * math.pi * r_tank ** 2 * t_ti
     ti = sphere_shell("Propellant tank (Ti-6Al-4V, 1.0 mm wall)", "Ti-6Al-4V", m_ti, r_tank)
-    res["WE8_3"] = {"m_ti_kg": round(m_ti, 3), "Ti": entry(ti, st), "Al": scr["Propellant tank (Al, X-3)"]}
+    al = sphere_shell("Former propellant tank (Al, X-3)", "Al alloy", 0.18, r_tank)
+    res["WE8_3"] = {"basis": "former 560 cm3 tank (worked example; not in the iodine baseline)",
+                    "m_ti_kg": round(m_ti, 3), "Ti": entry(ti, st), "Al": entry(al, st)}
     # heavier Ti tank (2 mm wall, mass-equivalent sizing)
     ti2 = sphere_shell("Ti tank 2 mm", "Ti-6Al-4V", MAT["Ti-6Al-4V"][0] * 4 * math.pi * r_tank ** 2 * 2e-3, r_tank)
     res["WE8_3"]["Ti_2mm"] = entry(ti2, st)

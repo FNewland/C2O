@@ -27,3 +27,8 @@ c2o_launch_if = ["data/*.yaml", "i18n/*.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.c2o_web]
+# The web front-end copies the dispenser environment of testlevels into each run folder and points
+# a case's `environment:` at the copy (tools/c2o_web/src/c2o_web/registry.py, web_options).
+inputs = [{path = "tools/testlevels/examples/eosat1/spx_rpug_v11_environment.yaml", key = "environment"}]

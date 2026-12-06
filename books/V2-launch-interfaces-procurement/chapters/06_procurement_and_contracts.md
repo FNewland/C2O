@@ -152,7 +152,7 @@ It is not the price of a CubeSat slot. A CubeSat in a dispenser pays for a share
 
 The pro-rata value of EOSAT-1's mass at the published rate is
 
-$$C_{pro}=p_{kg}\,m=7000\times 12.40=86\ 800\ \mathrm{USD}$$
+$$C_{pro}=p_{kg}\,m=7000\times 12.378=86\ 646\ \mathrm{USD}$$
 
 and of the full 6UXL allowance, 16.0 kg, it is 112 000 USD. These are floors for the launch element alone. For the procurement plan this chapter assumes a 6UXL slot price, including the integrator's services, distributed triangularly between 200k, 300k and 400k USD with a mean of 300 000 USD [ASSUMPTION A6-1: no open source gives a CubeSat slot price; replace with a quotation]. The central value is 3.5 times the pro-rata value of EOSAT-1's mass, a ratio that reflects the dispenser and services and that a team should test against real quotations.
 
@@ -197,7 +197,7 @@ Launch procurement adds a handful of lines to the project risk register that a u
 ### 6.7.1 Inputs
 
 - Route: integrator slot, EXOpod Nova 6UXL, SSO Transporter-class rideshare [EXTENSION X1].
-- Mass: 12.40 kg wet (`prop.yaml`, H1a); slot allowance 16.0 kg [EXONOVA].
+- Mass: 12.378 kg wet (`prop.yaml`, H1a); slot allowance 16.0 kg [EXONOVA].
 - Published price point: from about US$350k for about 50 kg [SOA26].
 - Slot price: triangular 200k / 300k / 400k USD [ASSUMPTION A6-1].
 - Milestones: signature L-15 months and kick-off L-12 months [ASSUMPTION, Chapter 5]; range-safety submission L-6 months and licensing letter L-2 months [SXRPUG Table G-3]; shipment L-60 days [EXTENSION X7].

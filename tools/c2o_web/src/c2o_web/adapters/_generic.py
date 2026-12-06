@@ -41,6 +41,8 @@ def parse_check(c):
         cmp = "<="
     else:                                   # "vs" and "/": read the direction from the outcome
         cmp = ("<=" if v <= lim else ">=") if c.get("passed") else (">=" if v <= lim else "<=")
+    if unit.lower() in ("at", "for", "of", "in", "on", "to", "and", "with", "from", "per"):
+        unit = ""                              # a word of the sentence after the limit, not a unit
     return v, lim, cmp, unit if re.fullmatch(r"[A-Za-zµ°%²³/·\-^0-9]{0,12}", unit) else ""
 
 
@@ -80,6 +82,26 @@ def _table_bars(t, pid):
     return None
 
 
+def detail_text(d) -> str:
+    """A check detail as words: a Python mapping or list printed by a tool ("{'apid': 1, 'crc_ok': True}")
+    becomes "apid 1, crc_ok yes"; anything else is returned as it is."""
+    import ast
+    d = "" if d is None else str(d)
+    t = d.strip()
+    if not (t[:1] in "{[" and t[-1:] in "}]"):
+        return d
+    try:
+        v = ast.literal_eval(t)
+    except (ValueError, SyntaxError):
+        return d
+    word = lambda x: "yes" if x is True else "no" if x is False else str(x)  # noqa: E731
+    if isinstance(v, dict):
+        return ", ".join(f"{k} {word(x)}" for k, x in v.items())
+    if isinstance(v, (list, tuple)):
+        return ", ".join(word(x) for x in v)
+    return d
+
+
 def adapt(r):
     checks = _design_checks(r)
     parsed = [(c, parse_check(c)) for c in checks]
@@ -89,7 +111,7 @@ def adapt(r):
         if p:
             verdicts.append(tile(raw(c["name"]), p[0], p[3], p[1], p[2], st=st))
         else:
-            verdicts.append(tile(raw(c["name"]), None, st=st, text=raw(c.get("detail") or "")))
+            verdicts.append(tile(raw(c["name"]), None, st=st, text=raw(detail_text(c.get("detail") or ""))))
     panels = []
     used = [(c, p) for c, p in parsed if p and p[1] not in (0, 0.0)]
     if len(used) >= 2:
@@ -128,5 +150,8 @@ def with_generic(r, panels, verdicts=()):
     """A tool's own panels first, then the generic tiles and panels (for adapters that draw one
     or two pictures of their own and leave the rest to the generic view)."""
     g = adapt(r) or {"verdicts": [], "panels": []}
-    return {"verdicts": list(verdicts) + g["verdicts"][: max(0, MAX_TILES - len(verdicts))],
+    import json
+    own = {json.dumps(t.get("label"), sort_keys=True) for t in verdicts}
+    extra = [t for t in g["verdicts"] if json.dumps(t.get("label"), sort_keys=True) not in own]
+    return {"verdicts": list(verdicts) + extra[: max(0, MAX_TILES - len(verdicts))],
             "panels": list(panels) + g["panels"]}

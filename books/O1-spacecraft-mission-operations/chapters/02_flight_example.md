@@ -26,14 +26,14 @@ The spacecraft flies in a sun-synchronous orbit at a mean altitude of 513 km, cr
 
 | Item | Value |
 |---|---|
-| Form factor and mass | 6U; 12.0 kg dry; 0.4 kg propellant; 12.4 kg at beginning of life |
+| Form factor and mass | 6U; 12.0 kg dry; 0.378 kg iodine; 12.378 kg at beginning of life |
 | Orbit | Sun-synchronous, 513 km mean geodetic altitude, inclination 97.39°, near-circular |
 | Period | 94.5 min; 15.24 orbits per day |
 | Local time of ascending node | About 10:00 (10:01 at epoch) |
 | Eclipse | Every orbit, 33.2–35.2 min, all year |
 | Power | 0.438 m² of cells (body panels and two wings on a single-axis drive); 100 Wh lithium-ion battery, 28.8 V nominal; unregulated bus |
 | Attitude | Four reaction wheels, three magnetorquers; two star trackers, one magnetometer, three gyros, six coarse Sun sensors, GPS receiver |
-| Propulsion | Green monopropellant, 0.33 N; about 71 m/s ideal velocity change at beginning of life |
+| Propulsion | Iodine gridded-ion thruster, 0.80 mN; about 354 m/s ideal velocity change on the full iodine load |
 | Data handling | Cold-redundant on-board computer pair; dual data bus; mass memory with packet stores; 20 000 MB image store |
 | Radio | Cold-redundant S-band transponder: uplink 2025 MHz at 4 kbit/s; downlink 2200 MHz at 1, 16 or 128 kbit/s. UHF beacon: 437.5 MHz, 1 kbit/s, 1 W |
 | Payload | Four-band pushbroom imager with a cryocooled focal plane; about 33 m ground sampling distance and 273 km swath at 513 km |
@@ -216,23 +216,23 @@ The clock-step case shows how subsystems couple: the attitude solution depends o
 
 ### 2.5.1 What it is
 
-A 1U green-monopropellant module (an ammonium dinitramide blend) holds 0.4 kg of propellant in a 560 cm³ blowdown tank, whose pressure falls from 22 bar to about 9.3 bar as it empties. Thrust is 0.33 N at beginning of life, along +X, with a specific impulse of 220 s falling to 196 s; the ideal velocity change is 70.7 m/s at the first value and 63 m/s at the second, with no allowance for residuals. The propellant serves collision avoidance, limited drag make-up and disposal: natural decay from 513 km is too slow for the disposal rule, so the mission ends with a 34.3 m/s burn that lowers the perigee from 513 km to 390 km, and from mid-mission at least 38 m/s stays reserved for it (Chapters 9 and 19).
+An NPT30-I2-class gridded-ion thruster stores 0.378 kg of iodine as a solid in a heated reservoir; nothing on board is pressurised. Warmed to 80–100 °C, the iodine gives a vapour of a few kilopascals that a radio-frequency discharge ionises, and two grids accelerate the ions; one of two filament neutralisers keeps the spacecraft from charging. Thrust is 0.80 mN along +X at 60 W, with a design specific impulse of 1165 s, and the ideal velocity change on the full load is about 354 m/s. The thruster serves collision avoidance, limited drag make-up and disposal: natural decay from 513 km is too slow for the disposal rule, so the mission ends with about 460 arcs of 20 minutes, flown over about 30 days, that lower the perigee from 513 km to 390 km (35.6 m/s), and from mid-mission at least 40 m/s, 170 h of firing life and 500 firings stay reserved for it (Chapters 9 and 19). At this thrust a manoeuvre is a long arc, and the scarce items are firing time, firing cycles and daylight power, more than iodine.
 
-*[Source: number log (Mass and propulsion); subsystems/prop.yaml (propellant, tank volume and pressures, thrust axis; disposal and reserve figures in the file's velocity-change budget notes)]*
+*[Source: subsystems/prop.yaml (iodine load, thrust, specific impulse, firing power, thrust axis; disposal and reserve figures in the file's velocity-change budget notes); docs/compliance/EOSAT1_IODINE_BASELINE.md]*
 
 ### 2.5.2 What you monitor and command
 
-The propulsion operator watches tank pressure (yellow band 6–24 bar, red 4–26 bar), propellant remaining, catalyst-bed and tank temperatures, valve states, the velocity change accumulated in a burn, and the arming state with its list of inhibits.
+The propulsion operator watches the reservoir temperature (yellow band −20 to 105 °C, red −30 to 110 °C), the iodine remaining, the neutraliser states, the beam current and grid voltage while firing, the velocity change accumulated in an arc, and the arming state with its list of inhibits.
 
-A burn is deliberately hard to start. The catalyst bed must first be heated to at least 180 °C, which takes many minutes on the 12 W heater. The burn is then loaded (PROP_SET_BURN), the propulsion system is armed with an arming code (PROP_ARM), and only then can the burn be executed. The arming must follow the loading within 300 s, or it is refused and the burn must be loaded again. Arming is refused unless every interlock is satisfied: the catalyst bed hot enough, tank pressure between 6 and 24 bar, at least 5 g of propellant, the attitude in NOMINAL, FINE_POINT or INERTIAL with an error below 2°, a state of charge of at least 45 %, the routine phase declared, and the spacecraft in sunlight. Once firing, the burn aborts by itself if the attitude error exceeds 2°, tank pressure falls below 4 bar, the catalyst bed exceeds 350 °C or the burn runs longer than 300 s. A safe-mode entry always disarms the propulsion.
+An arc is deliberately hard to start. The iodine reservoir must first be warmed to at least 80 °C, which takes about 12 minutes on the 20 W heater, and the heater is then handed to its 85/95 °C thermostat. The arc is then loaded (PROP_SET_BURN), the propulsion system is armed with an arming code (PROP_ARM), and only then can the arc be executed; a 60 s ignition precedes the thrust. The arming must follow the loading within 300 s, or it is refused and the arc must be loaded again. Arming is refused unless every interlock is satisfied: the reservoir between 80 and 110 °C, at least 19 g of iodine, a healthy neutraliser selected, the attitude in NOMINAL, FINE_POINT or INERTIAL with an error below 2°, a state of charge of at least 45 %, the routine phase declared, and the spacecraft in sunlight. Once firing, the arc aborts by itself if the attitude error exceeds 2°, the reservoir falls below 75 °C or exceeds 110 °C, the spacecraft enters eclipse, the selected neutraliser fails, or the arc runs longer than 1800 s. A safe-mode entry always disarms the propulsion.
 
 This is two-step commanding as the operability standard intends it: no single command, sent at the wrong time, can fire the thruster. Loading a burn and arming are two of the five commands EOSAT-1's database classes as critical (Chapter 6).
 
-*[Source: subsystems/prop.yaml (interlocks, arm window, abort limits); monitoring/s19_rules.yaml (burn aborts and disarm on safe mode); number log (prop.tank_pressure limits); commands/tc_catalog.yaml (criticality)]*
+*[Source: subsystems/prop.yaml (interlocks, arm window, abort limits); monitoring/s19_rules.yaml (arc aborts and disarm on safe mode); mcs/limits.yaml (prop.tank_temp limits); commands/tc_catalog.yaml (criticality)]*
 
 ### 2.5.3 What goes wrong
 
-Propulsion anomalies (low pressure, a leak, a hot catalyst bed, an aborted burn) are handled by CTG-028. The spacecraft responds on board first: an out-of-band tank pressure, an over-temperature catalyst bed or a large attitude error during a burn aborts it, and a detected leak closes both latch-valve branches. The operator's job is to understand why the spacecraft acted and to decide whether the module can be used again.
+Propulsion anomalies (an iodine loss, a failed neutraliser, a grid short or failed ignition, an overheated reservoir, an aborted arc) are handled by CTG-028. The spacecraft responds on board first: a reservoir out of band or a large attitude error during an arc aborts it, an overheated reservoir switches its heater off, and a detected iodine loss sets the propulsion inhibit. The operator's job is to understand why the spacecraft acted and to decide whether the thruster can be used again.
 
 ---
 
@@ -248,7 +248,7 @@ EOSAT-1's thermal control is mostly passive: surface finishes, the placement of 
 |---|---|---|---|
 | Battery | 8 W | 5 °C / 10 °C | Keep the cells above their charging limit, especially at eclipse exit |
 | On-board computer | 4 W | −10 °C / −5 °C | Survival heater for long load sheds and cold seasons |
-| Thruster catalyst bed | 12 W | 190 °C / 230 °C | Pre-heat before a burn |
+| Thruster iodine reservoir | 20 W | 85 °C / 95 °C | Warm-up before an arc |
 
 *[Source: number log (Unit powers: heaters); subsystems/tcs.yaml]*
 
@@ -542,7 +542,7 @@ Three things have "beacon" in their history: the **UHF beacon**, the separate ra
 | The spacecraft | 6U, 12.0 kg dry; 513 km sun-synchronous orbit, ascending node near 10:00; cold-redundant computer, transponder and power path; magnetometer, gyros and propulsion single-string |
 | Power | 100 Wh battery, unregulated 28.8 V bus; bus-voltage limits equal the on-board protection levels; shedding runs payload, cooler, transmitter, wheels, propulsion; duty-cycled imaging only |
 | Attitude | Ten modes; detumble and Sun acquisition autonomous on rate and Sun-error thresholds; fine pointing only by command; a large clock step drops the AOCS to SAFE_BOOT |
-| Propulsion | 0.33 N green monopropellant, about 71 m/s ideal; heat, load, arm and execute, with interlocks and on-board aborts; at least 38 m/s reserved for disposal from mid-mission |
+| Propulsion | 0.80 mN iodine gridded-ion thruster, about 354 m/s ideal; warm, load, arm and execute, with interlocks and on-board aborts; at least 40 m/s, 170 h of firing life and 500 firings reserved for disposal from mid-mission |
 | Thermal | Passive, three thermostatic heaters; units cool when loads are shed; the +Y face never sees the Sun |
 | Data handling and radio | Boot loader then application; three resets leave the computer in the boot loader; receiver always on, transmitter held on for 300 s after each command; 24 h command-loss switch-over; UHF beacon as the lifeline |
 | Payload | Four-band pushbroom imager; cooler on ten minutes before imaging; limits are not readiness |
@@ -560,7 +560,7 @@ Three things have "beacon" in their history: the **UHF beacon**, the separate ra
 
 3. **Imaging duty.** At the worst season, generation is 45.1 W averaged over an orbit and the nominal load is 22.9 W. Imaging adds the payload (5.5 W instead of 2.4 W in standby), the cooler (15 W) and fine pointing (15 W instead of 9 W). Ignoring battery losses, compute the largest fraction of an orbit that can be spent imaging with the energy balance at zero, and compare it with the 95.5 % break-even recorded in the number log. Explain the difference.
 
-4. **Burn interlocks.** An operator heats the catalyst bed and loads a burn, and is interrupted by a voice-loop call. Seven minutes later they send the arming command. What happens, and why? List every other interlock of §2.5.2 that could refuse the arming, and give the telemetry the operator should check for each before arming.
+4. **Arc interlocks.** An operator warms the iodine reservoir and loads an arc, and is interrupted by a voice-loop call. Seven minutes later they send the arming command. What happens, and why? List every other interlock of §2.5.2 that could refuse the arming, and give the telemetry the operator should check for each before arming.
 
 5. **Mode reasoning.** After an unplanned reboot the console header reads SAFE, the attitude mode reads DETUMBLE and the on-board clock reads a date in the year 2000. Explain each of the three readings from §2.7.1 and §2.9, and list in order the cards you would expect to fly to return to routine operations.
 

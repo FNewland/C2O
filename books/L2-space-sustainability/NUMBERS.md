@@ -17,7 +17,7 @@ Python 3.13, numpy 2.5, scipy 1.18; runtime about 1.5 s.
 | Mean geodetic altitude | 513 km | [C] | orbit.yaml `altitude_km`; mission.yaml agrees (asserted) |
 | Inclination | 97.39° | [C] | orbit.yaml `inclination_deg` |
 | Dry mass | 12.0 kg | [C] | prop.yaml `sc_dry_mass_kg` |
-| Propellant at BOL | 0.400 kg | [C] | prop.yaml `propellant_mass_kg` |
+| Propellant at BOL | 0.378 kg iodine (former module 0.400 kg LMP-103S) | [C] | prop.yaml `propellant_mass_kg` |
 | Isp BOL / EOL | 220 / 196 s | [C] | prop.yaml `isp_bol_s`, `isp_eol_s` |
 | Drag coefficient | 2.2 | [C] | aocs.yaml `disturbances.cd` |
 | Ballistic coefficient B | 77.9 kg/m² | [C] | prop.yaml header comment; manual/07_orbit_ops.md |
@@ -41,10 +41,12 @@ Python 3.13, numpy 2.5, scipy 1.18; runtime about 1.5 s.
 | H2b | Perigee sensitivity | **3.58** | km per m/s | `H2.check_perigee_sensitivity_km_per_m_s` | Ratio of H2 inputs; O1 Table 19.3 gives 3.6 | yes |
 | H3a | Residual lifetime of 513 × 390 km orbit, mean activity | **1.46** | yr | `H3.residual_lifetime_mean_yr` | Bracket: circular at 390 km gives 0.54 yr (lower bound), circular at the mean altitude 451.5 km gives 1.71 yr (upper bound); the eccentric result lies between, nearer the upper bound because drag at perigee first circularises the orbit | prop.yaml 1.5 yr |
 | H3b | Residual lifetime, solar minimum | **4.17** | yr | `H3.residual_lifetime_solmin_yr` | 1/k scaling as H1b (4.17/1.46 = 2.86); margin to the 5-year rule 16.6 % | prop.yaml 4.2 yr; O1 "16 %" |
-| H4a | Δv capability, mean Isp (208 s) | **66.9** | m/s | `H4.dv_capability_mean_isp_m_s` | EOL-Isp bound 63.0 m/s (O1 number log 63) | prop.yaml 66.9 |
-| H4b | Disposal share of capability / of required budget | **51.3 / 53.5** | % | `H4.disposal_share_*` | 34.32/66.9 and 34.32/64.1 by hand | — (new) |
-| H4c | Disposal propellant | **0.207–0.217** | kg | `H4.disposal_propellant_kg_isp205/196` | Rocket equation from 12.255 kg (after 0.145 kg active-phase use, prop.yaml) at Isp 205 and 196 s brackets prop.yaml's blowdown-integrated 0.211 kg | prop.yaml 0.211 kg |
-| H4d | Reserve policy check | 1.1 × 34.32 = **37.8** | m/s | `H4.check_reserve_equals_1p1_dv` | rounds up to the 38 m/s reserve | prop.yaml/NOM-014 38 m/s |
+| H4a | Δv capability, Isp 1165 s, 12.378 / 12.0 kg | **354.3** | m/s | `H4.dv_capability_m_s` | 1165 × 9.80665 × ln(12.378/12.0) by hand | prop.yaml 354 (former 66.9 at 208 s) |
+| H4b | Disposal as arcs: Δv; arcs; days; firing h | **35.60; 459.1; 30.1; 153** | m/s, —, d, h | `H4.disposal_as_arcs` | 34.32/0.964; 35.60/0.0776; /15.24 | prop.yaml 35.60, ~460 arcs, ~30 d |
+| H4b2 | Disposal share of capability / of required budget | **10.0 / 54.1** | % | `H4.disposal_share_*` | 35.60/354.3 and 35.60/65.76 by hand | former 51.3 / 53.5 |
+| H4c | Disposal iodine, rocket equation / simulator 213 mg per arc | **38.4 / 97.8** | g | `H4.disposal_as_arcs.iodine_g_*` | from 12.351 kg (after 24.64 m/s active phase) | S5 Ch 10; former 0.207–0.217 kg |
+| H4c-former | Disposal propellant (former module) | 0.207–0.217 | kg | `H4.former.disposal_propellant_kg_isp205/196` | Rocket equation from 12.255 kg (after 0.145 kg active-phase use, prop.yaml) at Isp 205 and 196 s brackets prop.yaml's blowdown-integrated 0.211 kg | prop.yaml 0.211 kg |
+| H4d | Reserve policy check | 1.1 × 35.60 = **39.16** | m/s | `H4.check_reserve_1p1_dv_arcs` | rounds up to the 40 m/s reserve | prop.yaml 40 m/s, 170 h, 500 starts (former 38 m/s) |
 | H5 | Drag make-up at 513 km, design case (F10.7 ≈ 150) | **7.56** | m/s per yr | `H5.dragmakeup_m_s_per_yr` | Same physics written as dv/dt = (v/2a)·|da/dt| gives 7.56 (algebraic identity, so a consistency check only); the design density 6.456 × 10⁻¹³ kg/m³ matches prop.yaml's 6.45 × 10⁻¹³ | prop.yaml 7.6 m/s/yr |
 | H6a | Area-time product, no disposal (2 yr + natural decay), A = 0.07 m² | **0.487** (mean) / **1.130** (sol. min.) | m²·yr | `H6.area_time_m2_yr` | Hand: 0.07 × (2 + 4.95) = 0.4865; 0.07 × 16.15 = 1.1305 | — (new) |
 | H6b | Area-time product with disposal | **0.242** (mean) / **0.432** (sol. min.) | m²·yr | `H6.area_time_m2_yr` | Hand: 0.07 × 3.46 = 0.242; 0.07 × 6.17 = 0.432 | — (new) |
@@ -114,8 +116,8 @@ Labels: [C] configuration, [D] derived, [A] assumption.
 |---|---|---|---|---|
 | 94.88 | min | orbit.period_min_kepler | 513 km [C] above 6 378.137 km [A, as prop.yaml]; μ [C] | TLE mean motion 15.24 rev/day gives 94.49 min; 0.40 min difference explained (SGP4 mean element vs geodetic mean altitude; series baseline, D3) |
 | 7 605 | m/s | orbit.v_circ_m_s | as above | matches H5 `v_m_s` = 7605 |
-| 12.40 | kg | mass.wet_kg | 12.0 + 0.400 [C] | prop.yaml states 12.40 kg wet |
-| 3.23 | % | mass.prop_fraction_pct | 0.400/12.40 | hand |
+| 12.378 | kg | mass.wet_kg | 12.0 + 0.378 [C] | prop.yaml states 12.378 kg wet |
+| 3.05 | % | mass.prop_fraction_pct | 0.378/12.378 | hand |
 | 1.062 | m | geometry.deployed_span_m | 0.226 + 2 × 2 × 0.209 [C] | EOSAT1_EXTENSIONS X-2 quotes 1.06 m |
 | 0.366 | m | geometry.largest_dimension_m | geometry.yaml [C] | inspection |
 | 77.9 | kg/m² | drag.B_check | 12.0/(2.2 × 0.07) | H1 check_B_from_mass_area |
@@ -211,9 +213,10 @@ Script: `ch04_rules_matrix.py` (run 2026-12-03; output `ch04_rules_matrix.out.js
 | 16.6 / 8.0 | % | R3.margin_* | 4.17 and 4.60 yr vs 5 | hand |
 | 2.83; 43.4 % | —; % | R3.natural_solmin_* | 14.15 yr | hand |
 | 6.92; 6.65; 7.26 | Vmag | R4.* | 7.0 + 2.5 log₁₀(h/550) at 513/400/700 km | 7.00 at 550 km |
-| 64.1 / 2.8 | m/s | R5.total_2yr / margin_2yr | prop.yaml budget structure | reproduces prop.yaml 64.1 and +2.8 |
-| 63.06 / 72.8 / −5.9 (−7.0) | m/s | R5.*_3yr | + 7.56 m/s (H5); 5 % then 10 % | hand: 63.06 × 1.05 × 1.10 = 72.8 |
-| 57.9; 2.4 | m/s | R5.max_* | 66.9/(1.05 × 1.10) | hand |
+| 65.75 / 288.5 | m/s | R5.total_2yr / margin_2yr | prop.yaml budget structure | reproduces prop.yaml 65.76 to rounding |
+| 64.49 / 74.5 / 279.8 | m/s | R5.*_3yr | + 7.56 m/s (H5); 5 % then 10 % | hand: 64.49 × 1.05 × 1.10 = 74.5 (former 63.06 / 72.8 / −5.9) |
+| 112.5 arcs; 37.5 h; 961 starts | — | R5.third_year_*, starts_3yr | (74.5 − 65.76)/0.0776 | against 109 qualified (S5-DR-16) |
+| 57.9; 2.4 (former module only) | m/s | R5.former | 66.9/(1.05 × 1.10) | hand |
 
 ## Chapter 5 — The Debris Mitigation Plan and Compliance Verification
 
@@ -256,7 +259,7 @@ NUMBERS_ch06.md and only quoted in Chapter 5.
 | Constant-activity brackets, natural, F = 200 | 2.09 (A), 2.41 (B) | yr | `checks.bracket_*` | 4.95/k(200) = 4.95/2.37 = 2.09 (1/k scaling) |
 | Disposal eccentricity | 0.009 | — | (513−390)/(2R_E+903 km) | hand: 123/13659 = 0.0090 |
 
-Quoted from Chapter 3's script (not recomputed here): dated forecast p50 natural 8.26 yr, disposal 4.6 yr, disposal p90 5.41 yr (`ch03_lifetime.out.json` L7). Quoted from Chapter 6: extension margin −5.93 m/s, P_disposal 0.883, 2.54 yr.
+Quoted from Chapter 3's script (not recomputed here): dated forecast p50 natural 8.26 yr, disposal 4.6 yr, disposal p90 5.41 yr (`ch03_lifetime.out.json` L7). Quoted from Chapter 6: extension cost 8.73 m/s and about 113 starts (former module: margin −5.93 m/s), P_disposal 0.883, 2.54 yr.
 
 ## Chapter 6 — Design for Disposal
 
@@ -269,9 +272,9 @@ Integrator and density: `00_baseline_check.py` (CIRA-72 table, mean and ×0.35).
 |---|---|---|---|
 | r₁, r_p | R_E + 513 km, R_E + 390 km; R_E = 6 378.137 km | [C] | orbit.yaml, prop.yaml, NUMBERS.md inputs |
 | μ | 398 600.4418 km³/s² | [C] | prop.yaml |
-| Masses | 12.0 kg dry, 0.400 kg propellant, 0.145 kg active-phase use | [C] | prop.yaml |
+| Masses | 12.0 kg dry, 0.378 kg iodine, 24.64 m/s active phase (12.351 kg at disposal); former 0.400 kg, 0.145 kg | [C] | prop.yaml; S5 Ch 10 |
 | Isp | 220 / 196 s; 205 s bracket | [C] | prop.yaml |
-| Thrust | 0.33 N at 22 bar, ∝ p; 0.14 N at 9.33 bar; 0.15–0.22 N during disposal | [C] | prop.yaml; NOM-014 |
+| Thrust | 0.80 mN (N1), 20-min arcs of 0.0776 m/s; former 0.33 N at 22 bar to 0.14 N at 9.33 bar | [C] | prop.yaml; NOM-014 |
 | Drag make-up | 7.56 m/s/yr design case | [D] | NUMBERS.md H5 |
 | Sail classes | 1.0 m² / 0.25 kg; 2.2 m² / 0.285 kg | [E] | SSTSOA2026 (classes; datasheets not checked) |
 | Sail effective-area factor f | 1.0 face-on; 0.5 tumbling plate; 0.38 calibration | [D]/[E] | Cauchy plate average; SpaceCDF disposal.py `SAIL_EFFECTIVE_FRACTION` (primary source not re-checked) |
@@ -294,12 +297,12 @@ Integrator and density: `00_baseline_check.py` (CIRA-72 table, mean and ×0.35).
 | 6-10 | Margin at 390 km, solar minimum | 16.6 | % | `margin_solmin_pct_at_390` | = H3b note |
 | 6-11 | Perigee 200 km: Δv, lifetime mean / solmin (P1) | 88.89 m/s; 0.067 / 0.191 yr | — | `perigee_200_*` | 1/k: 0.191/0.067 = 2.85 |
 | 6-12 | Δv for 50 km perigee (direct re-entry) | 133.4 | m/s | `direct_reentry_perigee_50km_dv_m_s` | linearised ≈ 7605×463/(4×6891) = 128 |
-| 6-13 | Capability, mean Isp | 66.9 | m/s | `WE6_3.capability_mean_isp_m_s` | = H4a |
-| 6-14 | Disposal share of capability / of required | 51.3 / 53.5 | % | `share_*` | = H4b |
-| 6-15 | Disposal propellant | 0.207–0.217 | kg | `prop_disposal_isp*` | = H4c; brackets prop.yaml 0.211 |
-| 6-16 | Reserve 1.1 × Δv | 37.8 | m/s | `reserve_1p1_m_s` | = H4d |
+| 6-13 | Capability | 354.3 | m/s | `WE6_3.capability_m_s` | = H4a |
+| 6-14 | Disposal share of capability / of required | 10.0 / 54.1 | % | `share_*` | = H4b2 |
+| 6-15 | Disposal iodine | 38.4 / 97.8 | g | `disposal_iodine_g_*` | = H4c |
+| 6-16 | Reserve 1.1 × Δv as arcs | 39.16 | m/s | `reserve_1p1_m_s` | = H4d |
 | 6-17 | Drag make-up 2 yr; 20 % overrun; margin left | 15.1; 3.02; −0.22 | m/s | `dragmakeup_2yr_design_m_s`, `overrun_20pct_2yr_m_s`, `overrun_20pct_left_mean_isp_m_s` | 0.2 × 15.12 by hand |
-| 6-18 | One-year extension cost incl. 5 % + 10 % margins; margin after | 8.73; −5.93 (mean Isp), −7.03 (blowdown) | m/s | `extension_*`, `margin_after_*` | agrees with ch04_rules_matrix R5 (−5.9, −7.0) |
+| 6-18 | One-year extension cost incl. 5 % + 10 % margins; arcs; starts after | 8.73 m/s; 112.6 arcs; 961 starts | — | `extension_*`, `mission_starts_3yr` | agrees with ch04_rules_matrix R5; former margin after −5.93 / −7.03 m/s |
 | 6-19 | Sail lifetimes (Table 6.1) | see table | yr | `WE6_4.sails` | lifetime ∝ B: 14.15 × 9.77/77.9 = 1.77 |
 | 6-20 | Sail area for 5 yr solmin (0.25 kg sail) f = 1.0 / 0.5 / 0.38 | 0.132 / 0.264 / 0.348 | m² | `sail_area_needed_for_5yr_solmin_m2` | closed form from B ∝ lifetime |
 | 6-21 | Massless-sail sizing (P3): B, A_eff, added, deployed | 27.5 kg/m²; 0.198; 0.128; 0.26 / 0.34 m² | — | `P3_massless_sail` | hand |
@@ -321,8 +324,10 @@ Script: `analysis/ch07_passivation.py` (output `ch07_passivation.out.json` / `.o
 
 | Input | Value | Label | Source |
 |---|---|---|---|
-| Tank volume; BOL pressure; EOL pressure | 560 cm³; 22.0 bar; 9.33 bar | [C] | prop.yaml |
-| Propellant load; density | 0.400 kg; 1 240 kg/m³ (ullage 237.4 cm³) | [C] | prop.yaml |
+| Iodine vapour 25 °C / 50 °C / 110 °C / 113.7 °C | 0.041 / 0.28 / 10.0 / 12.1 kPa | [C] | prop.yaml fit; `iodine.*` |
+| Iodine left after disposal (rocket / simulator basis); arcs to deplete | 296.8 / 178.4 g; 748 | [C] | `iodine.*`; S5 Ch 10 totals |
+| Former module: tank volume; BOL pressure; EOL pressure | 560 cm³; 22.0 bar; 9.33 bar | [C] | held constants (former prop.yaml) |
+| Former module: propellant load; density | 0.400 kg; 1 240 kg/m³ (ullage 237.4 cm³) | [C] | held constants |
 | Residue limit | 5 g | [C] | prop.yaml `interlocks.prop_min_g` |
 | Propellant after disposal | 0.044 kg | [C] | prop.yaml propellant check |
 | Pressurant gas | N₂ (γ = 1.4); He (γ = 5/3) alternative | [A] | `[ASSUMPTION: gas not named in the configuration]` |
@@ -344,7 +349,7 @@ Script: `analysis/ch07_passivation.py` (output `ch07_passivation.out.json` / `.o
 | pV at BOL / EOL | 522.3 / 522.5 | J | `pressurant.*.pV_J` | invariance of isothermal blowdown; dimensional: bar·cm³ = 0.1 J |
 | Isothermal work to 1 bar, BOL / EOL | 1 615 / 1 167 | J | `E_isothermal_to_1bar_J` | pV ln(p/p₀) by hand |
 | Isentropic vacuum bound N₂ / He | 1 306 / 784 (EOL); 1 306 / 783 (BOL) | J | `E_isentropic_vacuum_*` | pV/(γ−1) by hand |
-| EOL pressure check | 9.33 | bar | `check_isothermal_blowdown_p_eol_bar` | = prop.yaml |
+| EOL pressure check (former module) | 9.33 | bar | `check_isothermal_blowdown_p_eol_bar` | = former prop.yaml |
 | Pressurant TNT equivalent (N₂ bound) | 0.31 | g | `EOL_TNT_equiv_g_N2_bound` | 1306/4.184e6 |
 | Jet energy per kg at 196 / 220 s | 1.847 / 2.327 | MJ/kg | `propellant.jet_energy_*` | ½(Isp g₀)² by hand |
 | Propellant energy lower bounds: 5 g; 44 g; full load | 9.24 kJ; 81.3 kJ; 931 kJ | — | `propellant.*_lower_bound_kJ` | hand |
@@ -358,7 +363,7 @@ Script: `analysis/ch07_passivation.py` (output `ch07_passivation.out.json` / `.o
 | Wheel energy per wheel / total at 5 500 rpm | 8.62 / 34.5 | J | `wheels.*` | hand |
 | Coast-down from 1 200 rpm (Coulomb + viscous; Coulomb only) | 2 535; 3 267 | s | `coast_down_s_from_1200rpm`, `check_coulomb_only_s` | viscous term must shorten it |
 | Coast-down from 5 500 rpm (P8) | 7 050 | s | `text_checks.P7_8_coast_from_5500rpm_s` | hand |
-| Energy ratios: battery 70 % to propellant 44 g / pressurant / wheels 5 500 rpm | 3.1 / 193 / 7 304 | — | `text_checks.ratio_*` | hand |
+| Energy ratios: battery 70 % to former propellant 44 g / former pressurant / wheels 5 500 rpm | 3.1 / 193 / 7 304 | — | `text_checks.ratio_*` | hand |
 | Eclipse fraction β = 0 / 20.8 / 31.2° | 0.376 / 0.367 / 0.354 (mid 0.361) | — | `eclipse.*` | sim power_budget 0.351–0.372 (conical) |
 | Orbit period | 94.9 | min | `discharge.orbit_period_min` | 2π√(r³/μ) |
 | Discharge from 70 %: 7.5 W continuous / eclipse-only | 9.3 / 25.9 h (stepped 25.5 h) | h | `discharge.loads`, `discharge_series` | hand vs time-stepped within 1.5 % |
@@ -386,7 +391,7 @@ Script: `analysis/ch08_demise_screen.py` (output `ch08_demise_screen.out.json` /
 | Hot-wall factor | 1 − c_p,air T/h₀, h₀ = v²/2 + c_p,air × 250 K | [E] | method |
 | Fragment C_D | 1.0 on S/4 | [A] | tumbling bluff body |
 | Materials (ρ, c_p, T_m, h_f, ε) | Al 2700, 960, 855 K, 390 kJ/kg, 0.30; stainless 7900, 500, 1700 K, 270 kJ/kg, 0.35; Ti-6Al-4V 4430, 560, 1900 K, 390 kJ/kg, 0.30; glass 2500, 840, 1500 K, 0, 0.85; soft iron 7870, 450, 1810 K, 250 kJ/kg, 0.35 | [E] | rounded handbook values; glass treated with a single softening temperature |
-| Tank | Al, 0.18 kg, 560 cm³ sphere | [A]/[C] | X-3; prop.yaml |
+| Former tank (WE 8.3 only; not in the baseline screen) | Al, 0.18 kg, 560 cm³ sphere | [A]/[C] | X-3; former prop.yaml |
 | Flywheels | 4 × 0.10 kg steel discs; r from I = mr²/2 | [A]/[C] | X-5; aocs.yaml |
 | Optics | 3 × 0.10 kg glass discs, 50 mm dia. | [A] | X-4 split `[ASSUMPTION]` |
 | MTQ cores | 3 × 0.03 kg soft iron, 8 mm dia. | [A] | `[ASSUMPTION]` (EXTENSIONS_ch08 X-11) |
@@ -435,11 +440,11 @@ Labels: [C] configuration, [E] estimated (basis given), [A] assumption, [D] deri
 | Input | Value | Label | Source |
 |---|---|---|---|
 | Altitude | 513 km | [C] | orbit.yaml |
-| Wet / dry mass | 12.40 / 12.0 kg | [C] | prop.yaml |
-| Thrust BOL / EOL | 0.33 / 0.14 N | [C]/[D] | prop.yaml (F0 × 9.33/22.0) |
+| Wet / dry mass | 12.378 / 12.0 kg | [C] | prop.yaml |
+| Thrust (N1); former BOL / EOL | 0.80 mN; 0.33 / 0.14 N | [C]/[D] | prop.yaml; former F0 × 9.33/22.0 |
 | CAM allocation | 0.6 m/s for 6 events | [C] | prop.yaml Δv budget |
 | Contact gaps, median / max | 33 / 79 min | [C] | orbit.yaml comment (pass_gap_analysis) |
-| Catbed preheat | 20 min | [C] | prop.yaml |
+| Reservoir warm-up (former catbed preheat) | 13 min (20 min) | [C] | design note §11.7 (former prop.yaml) |
 | Hard-body radius | 0.5 m (1.0 m intact) | [EXTENSION X-2] | EOSAT1_EXTENSIONS.md |
 | Tumbling area | 0.214 m² | [EXTENSION X-1] | NUMBERS S1a |
 | Sample CDM | miss (40, 150) m; σ (50, 300) m | [A] | example values |
@@ -476,9 +481,9 @@ Labels: [C] configuration, [E] estimated (basis given), [A] assumption, [D] deri
 | C3a | Period; mean motion | 5 693.1 s; 1.1037 × 10⁻³ rad/s | — | C3 | 2π/n |
 | C3b | Δv for 500 m at 1, 2, 3 orbits | 29.3, 14.6, 9.8 | mm/s | C3.dv_for_500m_* | linear 3Δv·t identical at whole orbits; O1 §9.6.5 gives 29, 15, 10 |
 | C3c | Along-track for 0.1 m/s at 24 h / 48 h | 25.6 / 51.55 | km | C3.alongtrack_* | linear 25.92 km at 24 h |
-| C3d | Burn time 0.1 m/s BOL / EOL | 3.76 / 8.76 | s | C3.burn_time_* | m·Δv/F by hand |
-| C3e | 12 h case: lead left; displacement; Δv for 1 km | 5.85 h; 6.66 km; 15.0 mm/s | — | C3.timeline_* | 12 − 4 − 1.32 − 0.33 − 0.5 |
-| C3f | Missed-CAM t_C; expected missed | 17.65 h; 0.0277 | — | C3.missed_* | 0.277 × 0.10 |
+| C3d | Burn time 0.1 m/s (iodine); former BOL / EOL | 1547 s (25.8 min, 97.8°); 3.76 / 8.76 s | — | C3.burn_time_*, C3.former_* | m·Δv/F by hand |
+| C3e | 12 h case: lead left; displacement; Δv for 1 km | 5.75 h; 6.49 km; 15.4 mm/s (former 5.85 h) | — | C3.timeline_* | 12 − 4 − 1.32 − 0.22 − 0.21 − 0.5 |
+| C3f | Missed-CAM t_C; expected missed | 17.75 h; 0.0277 | — | C3.missed_* | 0.277 × 0.10 |
 | C3g | Along-track zero crossing | 0.32 | h | CW root of 4 sin nt = 3nt: nt = 1.275 rad → 1 155 s | analytic root; Figure 9.2 |
 | C4a | Effective >1 cm flux (6U 10 kg) | 4.15 × 10⁻⁴ | m⁻² yr⁻¹ | C4.flux_eff_nominal | DISCOS-ratio route 3.96 × 10⁻⁴ (5 % lower) |
 | C4b | Flux for 6U 8 / 12 kg | 5.19 × 10⁻⁴ / 3.46 × 10⁻⁴ | m⁻² yr⁻¹ | C4.flux_eff_per_m2_yr_by_6U_mass | ∝ 1/m |
@@ -624,7 +629,7 @@ GCAT satcat file dated 2026 Nov 27). The script embeds the extracted values so i
 | Electron propellant (S1, S2, Curie) | 9 250, 2 100, 245 kg | source | same |
 | Kerosene primary EIs | H₂O 340, CO 318, CO₂ 637, BC 22 g/kg | source | Barker2024 Table 1 |
 | Transporter-4…-8 payload mass / count | 1 629/38; 1 698/51; 2 762/104; 2 167/48; 3 269/72 | source | GCAT2026 (sum of Mass, type P, per launch tag) |
-| EOSAT-1 wet / dry | 12.40 / 12.0 kg | [C] | prop.yaml |
+| EOSAT-1 wet / dry | 12.378 / 12.0 kg | [C] | prop.yaml |
 | Dispenser share | 5 kg (0, 10) | [A] | — |
 | Ablation, Al fraction, NO fraction | payload 80 %, 40 %; upper stage 65 %, 70 %; NO 40 % of mass | source | Barker2024 Methods |
 | Station power / control-centre share | 1, 2, 4 kW / 0.2, 0.5, 1.0 kW | [A] | — |
@@ -635,16 +640,16 @@ GCAT satcat file dated 2026 Nov 27). The script embeds the extracted values so i
 | ID | Quantity | Value | Unit | Key | Independent check |
 |---|---|---|---|---|---|
 | L1a | Falcon 9 propellant total | 524 350 | kg | L1.F9_propellant_kg | sum |
-| L1b | EOSAT-1 mass share (5 kg dispenser) | 0.532–1.068 | % | L1.per_launch | T-6 by hand 17.40/2 762 = 0.630 % |
+| L1b | EOSAT-1 mass share (5 kg dispenser) | 0.532–1.067 | % | L1.per_launch | T-6 by hand 17.40/2 762 = 0.630 % |
 | L1c | Share with dispenser 0–10 kg | 0.379–1.38 | % | L1.mass_share_all_* | — |
-| L1d | Allocated propellant | 2 791–5 601 (1 989–7 210) | kg | L1.prop_share_kg_* | share × 524 350 |
-| L1e | CO₂ / CO / H₂O / BC (primary) | 1 778–3 568 / 888–1 781 / 949–1 904 / 61.4–123.2 | kg | L1.*_kg_nominal_range | EI × propellant by hand |
+| L1d | Allocated propellant | 2 787–5 594 (1 985–7 203) | kg | L1.prop_share_kg_* | share × 524 350 |
+| L1e | CO₂ / CO / H₂O / BC (primary) | 1 776–3 563 / 886–1 779 / 948–1 902 / 61.3–123.1 | kg | L1.*_kg_nominal_range | EI × propellant by hand |
 | L1f | Table 12.2 rows | see table | — | L1.per_launch | — |
 | L1g | Per-payload propellant; ratio to mass allocation | 5 042–13 799 kg; 1.53–2.61 | — | L1.equal_* | ratio = EOSAT-1 mass / mean payload mass |
 | L1h | Electron propellant; kerosene; CO₂ | 11 595; 11 350; 7 230 | kg | L1.electron_* | — |
 | L1i | Electron / rideshare share | 2.1–4.2 | — | L1.electron_vs_rideshare_prop_ratio_range | — |
 | L2a | EOSAT-1 ablated / Al / Al₂O₃ / NO / unablated | 9.6 / 3.84 / 7.26 / 4.8 / 2.4 | kg | L2 | stoichiometry 1.889 |
-| L2b | Upper-stage share mass; Al₂O₃; NO | 22.6–45.4; 19.4–39.0; 9.0–18.2 | kg | L2.upper_stage_* | share × 4 250 |
+| L2b | Upper-stage share mass; Al₂O₃; NO | 22.6–45.4; 19.4–39.0; 9.0–18.1 | kg | L2.upper_stage_* | share × 4 250 |
 | L2c | Upper-stage / EOSAT-1 alumina; total alumina | 2.7–5.4; 26.7–46.3 kg | — | P.upper_stage_over_*, P.alumina_total_* | — |
 | L3a | Passes in 48 h | 103 | — | L3.passes_48h | orbit.yaml records 103 from sim/tools/pass_gap_analysis.py (independent code) |
 | L3b | Passes per day; mean duration | 51.5; 7.4 min | — | L3 | — |
@@ -682,8 +687,8 @@ imports the integrator and constants of `00_baseline_check.py` through `_l2base.
 |---|---|---|---|---|
 | ISED notice due | 2028-02-18 | date | timeline | EOOL − 182.6 days |
 | End of operational life | 2028-08-19 | date | timeline | t0 + 2 × 365.25 days |
-| Decommissioning | 2028-08-31 | date | timeline | EOOL + 12 days |
-| Final report due | 2028-10-30 | date | timeline | decommissioning + 60 days |
+| Decommissioning | 2028-09-21 | date | timeline | EOOL + 33 days (31-day campaign + 2 days) |
+| Final report due | 2028-11-20 | date | timeline | decommissioning + 60 days |
 | Re-entry, mean / solar minimum (×0.35) | 2030-02-03 / 2032-10-20 | date | timeline | EOOL + 1.46 / 4.17 yr (H3) |
 | Five-year deadline | 2033-08-19 | date | timeline | EOOL + 5 yr |
 | Re-entry without disposal, mean / solar minimum | 2033-08-01 / 2042-10-12 | date | timeline | EOOL + 4.95 / 14.15 yr (H1) |
@@ -695,7 +700,7 @@ imports the integrator and constants of `00_baseline_check.py` through `_l2base.
 | Propulsion / AOCS reliability needed for 0.99 | 0.9951 / 0.9976 | — | units_needed_for_0p99 | 1 − 0.040/8.17; 1 − 0.020/8.17 |
 | Passive backup reliability for 0.99 | 0.875 | — | backup_reliability_needed_for_0p99 | 1 − (1 − 0.92)(1 − 0.875) = 0.990 (check_backup) |
 | Targeting burn, 390 → 50 km perigee from 513 km apogee | 99.0 | m/s | controlled_reentry | linearised 93.8 m/s (first-order, low as expected); 133.4 m/s from circular 513 km in Ch 6 |
-| Ratio of targeting burn to capability | 1.48 | — | controlled_reentry | 99.0/66.9 |
+| Ratio of targeting burn to capability; arcs | 0.28; about 1 320 (former 1.48 of 66.9 m/s) | — | controlled_reentry | 99.0/354.3; 99.0/(0.964 × 0.0776) |
 | Altitude meeting 5 yr by natural decay at ×0.35 / mean (B 77.9) | 452.8 / 513.6 | km | natural_5yr_altitude_km | bisection on the H1 integrator; consistent with H1a 4.95 yr at 513 km |
 | Propulsion module dry share | 9.6 | % | prop_dry_share | 1.15/12.0 |
 | Problem 1: 3-yr EOOL / notice / deadline / re-entry | 2029-08-20 / 2029-02-18 / 2034-08-20 / 2033-10-21 | date | problems | t0 + 3 yr etc. |
@@ -755,7 +760,7 @@ Scripts: `analysis/ch15_extend_or_dispose.py` (≈2 min; output `ch15_extend_or_
 | Input | Value | Label | Source |
 |---|---|---|---|
 | Δv remaining at end of year 2 | 41 m/s | [A] scenario | PLAN WE 15.2 |
-| Reserve | 38 m/s | [C] | prop.yaml, NOM-014 |
+| Reserve | 38 m/s (former module, WE 15.2); iodine policy 40 m/s, 170 h, 500 starts | [C] | prop.yaml, NOM-014 |
 | Drag make-up, design / mean / ×0.35 | 7.56 / 6.66 / 2.33 m/s per yr | [D] | H5 and prop.yaml scalings |
 | Unit reliabilities (constant failure rates, calibrated at 2 yr) | 0.960 0.980 0.990 0.995 0.995 0.998 | [A] X-6 | Chapter 6 |
 | Budget structure | 15.1 m/s drag per 2 yr; 6.1 other; 34.3 disposal; ×1.05 ×1.10 | [C] | prop.yaml |
@@ -773,7 +778,7 @@ Scripts: `analysis/ch15_extend_or_dispose.py` (≈2 min; output `ch15_extend_or_
 | Option E3: altitude after 0.5 yr; Δv to 390; residual ×0.35; Δv left | 505.8 km; 32.33 m/s; 3.97 yr; 8.67 m/s | option_E3_half_year | — |
 | P(disposal) at 2 / 2.5 / 3 yr; time at 0.90 | 0.920 / 0.901 / 0.883; 2.54 yr | p_disposal | P(2)^(t/2): 0.920^1.25, 0.920^1.5; matches Chapter 6 |
 | Expected ATP ×0.35: D / E1 / E2 | 0.488 / 0.594 / 0.532 m²·yr | expected_atp_m2yr | A(t_act + P·L_res + (1 − P)·L_nat) by hand |
-| Three-year budget; shortfall; years that close | 72.8 m/s; 5.9 m/s; 2.32 yr | design_life_check | 2-yr case reproduces prop.yaml's 64.1 m/s; Chapter 4 gives 72.8 / −5.9 |
+| Three-year budget; margin; third-year arcs; starts | 74.5 m/s; 279.8 m/s; 112.5; 961 | design_life_check | 2-yr case reproduces prop.yaml's 65.76 m/s; former 72.8 m/s, −5.9 m/s, 2.32 yr |
 | Sail backup: P(disposal) at p_s 0.80 / 0.875 / 0.90 | 0.984 / 0.990 / 0.992 | ch15_successor sail_backup | 1 − 0.0797(1 − p_s) |
 | Depletion credited: perigee; residual; ATP (A 0.07) | 368 km; 1.12 / 3.19 yr; 0.218 / 0.363 m²·yr | depletion_credited | Chapter 7 (perigee check 367.7 km) |
 | Expected ATP ×0.35, P 0.99 with depletion | 0.371 m²·yr (from 0.488) | expected_atp | by hand |

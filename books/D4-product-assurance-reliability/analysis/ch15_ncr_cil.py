@@ -46,8 +46,8 @@ ROUTE = {
     "AOCS-04": ("retention rationale (single unit, three axes)", "AR"),
     "PLD-01": ("retention rationale (payload single string)", "AR"),
     "PLD-02": ("FDIR payload-off test; TVAC", "QR"),
-    "PROP-01": ("leak test (with S5)", "QR"),
-    "PROP-02": ("proof-pressure test; fracture control (with S1, S5)", "QR"),
+    "PROP-01": ("iodine-loss measurement in the thermal-vacuum test with the reservoir hot and cooling (with S5)", "QR"),
+    "PROP-02": ("thermostat and FDIR test of heater-off at reservoir hot; over-temperature limit below the melting point (with S2, S5)", "QR"),
 }
 EXTRA = [  # CIL candidates raised outside the Chapter 5 FMECA
     dict(id="HAR-01", item="PDM harness", why="Payload overcurrent trip above derated wire current (Ch. 13)",

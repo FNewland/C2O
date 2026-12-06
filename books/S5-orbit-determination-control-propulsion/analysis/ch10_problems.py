@@ -26,17 +26,29 @@ adot = -6.45e-13 * v * r / 77.9
 a["P4_cycle_days"] = 500 / abs(adot) / 86400
 a["P4_dv_per_corr_m_s"] = v * 500 / (2 * r)
 a["P4_corr_2yr"] = 2 * YEAR_S / (500 / abs(adot))
-# P5 38 m/s policy
-a["P5_available_active_m_s"] = b["cap_blowdown"] - 38.0
-a["P5_planned_active_m_s"] = b["propellant_check"]["active_dv_with_margins"]
-# P6 stop drag make-up after year 1: extra dv (with margins) moves to disposal
+# P5 disposal reserve policy (iodine): 40 m/s, 170 h, 500 cycles; active phase as planned
+bi = b["iodine"]
+disp_lt = bi["lines"]["End-of-life disposal 513 -> 390 km perigee"]["low_thrust"]
+active_lt = (bi["subtotal"] - disp_lt) * b["factor"]
+a["P5_active_dv_m_s"] = active_lt
+a["P5_active_arcs"] = active_lt / bi["dv_per_arc_m_s"]
+a["P5_active_h"] = a["P5_active_arcs"] * 1200 / 3600
+a["P5_available_dv_m_s"] = bi["cap_after_residual_and_startup_m_s"] - 40.0
+a["P5_available_h"] = 1500 - 170
+a["P5_cycles_left_of_1270_test"] = 1272 - 500
+# former baseline: 38 m/s policy
+a["P5_former_available_active_m_s"] = b["former"]["cap_blowdown"] - 38.0
+a["P5_former_planned_active_m_s"] = b["former"]["propellant_check"]["active_dv_with_margins"]
+# P6 stop drag make-up after year 1: the saved low-thrust dv (with margins) moves to disposal
 extra = b["drag_rate_m_s_per_yr"] * 1.155
-dv_new = b["lines"]["End-of-life disposal 513 -> 390 km perigee"] + extra
+dv_new = b["lines"]["End-of-life disposal 513 -> 390 km perigee"] + extra * bi["eta_apsis"]
 f = lambda rp: v - math.sqrt(MU * (2 / r - 2 / (r + rp))) - dv_new
 rp = brentq(f, RE + 100e3, r - 1)
 a["P6_extra_m_s"] = extra
 a["P6_disposal_dv_m_s"] = dv_new
 a["P6_perigee_km"] = (rp - RE) / 1e3
+a["P6_disposal_lt_m_s"] = dv_new / bi["eta_apsis"]
+a["P6_disposal_arcs"] = a["P6_disposal_lt_m_s"] / bi["dv_per_arc_m_s"]
 # P7 differential drag: B 68.1 (feathered) vs 21.3 (tracking), design density
 s = json.loads((H / "ch10_sensitivity_out.json").read_text())
 adot1 = 6.45e-13 * v * r / s["B"]["tracking_wet"]
@@ -55,14 +67,15 @@ dump("ch10_problems", a)
 print(json.dumps(a, indent=1))
 
 # values quoted in the chapter text (Ch 10) that are derived from the outputs above
-tc = {"margin_floor_pct": 100 * b["margin_floor"] / b["total"],
+tc = {"former_margin_floor_pct": 100 * b["former"]["margin_floor"] / b["total"],
       "geo_over_cfg_drag": s["drag_per_yr"]["tracking_wet"] / s["drag_per_yr"]["configured"],
       "density_change_2km_pct": 100 * (math.exp(2.0 / 63.822) - 1),
       "slant_range_change_pct": 100 * 1.0 / 513.0,
       "ltan_01deg_min_per_yr": 2 * 9.689015756943762,
       "cam_line_ratio": 0.1 / (2 * 0.0294),
       "active_lines_m_s": b["subtotal"] - b["lines"]["End-of-life disposal 513 -> 390 km perigee"],
-      "usable_end_g": 1e3 * (b["propellant_check"]["left_after_disposal_margins_kg"] - 0.005),
+      "former_usable_end_g": 1e3 * (b["former"]["propellant_check"]["left_after_disposal_margins_kg"] - 0.005),
+      "arcs_per_week_drag": b["iodine"]["per_manoeuvre"]["Drag make-up, 2 years"]["arcs"] / (2 * 52.18),
       "r134a_volume_L": a["P1_mp_kg"] / 1.21}
 a["text_checks"] = tc
 dump("ch10_problems", a)

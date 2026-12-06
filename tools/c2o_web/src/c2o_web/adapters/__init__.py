@@ -104,29 +104,74 @@ def jsonable(x, lang="en", depth=0):
     return str(x)
 
 
+_KEY_RE = None
+
+
+def _core_t(key, lang, kw=None):
+    """A tool's catalogue text through the shared c2o_core catalogue (tools register theirs);
+    the key itself when there is no such entry."""
+    import sys
+    i18n = getattr(sys.modules.get("c2o_core"), "i18n", None) or sys.modules.get("c2o_core.i18n")
+    if i18n is None:
+        return key
+    try:
+        out = i18n.t(key, lang, **(kw or {}))
+    except Exception:  # noqa: BLE001
+        return key
+    return out if isinstance(out, str) else key
+
+
+def _cell(x, lang, tool):
+    """A table cell or header: catalogue keys of the tool (``optpay.col.band``, or ``(key, kw)``)
+    translated, everything else as text."""
+    global _KEY_RE
+    if _KEY_RE is None:
+        import re
+        _KEY_RE = re.compile(r"^[a-z][a-z0-9_]*(\.[a-z0-9_]+){2,}$")
+    if isinstance(x, tuple) and len(x) == 2 and isinstance(x[0], str) and isinstance(x[1], dict):
+        return _core_t(x[0], lang, x[1])
+    if isinstance(x, str) and tool and x.startswith(tool + ".") and _KEY_RE.match(x):
+        return _core_t(x, lang)
+    return _text(x, lang)
+
+
 def normalise(res, lang="en", tool="") -> dict:
     """The CaseResult a tool returned, as plain JSON (see the module docstring)."""
     checks = []
     for c in getattr(res, "checks", []) or []:
-        checks.append({"name": _attr_text(c, "name", lang, label=True), "passed": bool(getattr(c, "passed", False)),
+        name = _attr_text(c, "name", lang, label=True)
+        if not name and isinstance(getattr(c, "key", None), str):      # Check(key, kw, ...): orbenv, optpay
+            name = _core_t(c.key, lang, getattr(c, "kw", None) if isinstance(getattr(c, "kw", None), dict) else None)
+        checks.append({"name": name, "passed": bool(getattr(c, "passed", False)),
                        "detail": _attr_text(c, "detail", lang)})
     tables = []
     for t in getattr(res, "tables", []) or []:
-        try:
-            name, head, rows = t
-        except (TypeError, ValueError):
-            continue
-        tables.append({"name": _text(name, lang), "head": [_text(h, lang) for h in head],
-                       "rows": [[_text(c, lang) if not isinstance(c, (int, float)) else c for c in row]
+        if hasattr(t, "rows") and hasattr(t, "head") and (hasattr(t, "key") or hasattr(t, "name")):
+            name, head, rows = getattr(t, "key", None) or getattr(t, "name", ""), t.head, t.rows   # Table dataclass
+        else:
+            try:
+                name, head, rows = t
+            except (TypeError, ValueError):
+                continue
+        tables.append({"name": _cell(name, lang, tool), "head": [_cell(h, lang, tool) for h in head],
+                       "rows": [[_cell(c, lang, tool) if not isinstance(c, (int, float)) else c for c in row]
                                 for row in rows]})
     rows = []
     for nr in getattr(res, "rows", []) or []:
         d = jsonable(nr, lang)
         if isinstance(d, dict):
             rows.append(d)
-    return {"tool": tool, "kind": getattr(res, "kind", None), "title": _text(getattr(res, "title", ""), lang),
+    data = getattr(res, "data", None)
+    kind = getattr(res, "kind", None)
+    if data is None and callable(getattr(res, "as_dict", None)):     # a result without data (review_pack's pack)
+        try:
+            data = res.as_dict()
+        except Exception:  # noqa: BLE001
+            data = {}
+        kind = kind or (data.get("kind") if isinstance(data, dict) else None)
+    return {"tool": tool, "kind": kind, "title": _text(getattr(res, "title", ""), lang),
             "passed": all(c["passed"] for c in checks), "checks": checks,
-            "data": jsonable(dict(getattr(res, "data", {}) or {}), lang),
+            "data": jsonable(dict(data or {}), lang),
             "series": jsonable(getattr(res, "series", None), lang),
             "tables": tables, "rows": rows}
 

@@ -30,3 +30,7 @@ phase 2028.63 (orbit.yaml epoch + 2 yr). Stop altitude 120 km (eccentric integra
 Assumptions: `[ASSUMPTION: platform reliability 1.0/0.98/0.95/0.92 and per-burn success 0.995, illustrative; D4 owns]`,
 `[ASSUMPTION: sail effective-area factors 0.38 (calibrated), 0.5 (random tumbling plate), 1.0]`, `[ASSUMPTION: C_D 2.2]`.
 Problem answers: `ch15_problems_out.json`.
+
+## Iodine baseline revision (2026-12-04)
+
+The values above are those of the former LMP-103S module unless they are orbit-only. The scripts of this chapter were retargeted on 2026-12-04: the former values are now read from `analysis/ch09_common.py` (FORMER_MONOPROP) and reproduce the table above; the iodine-baseline values the chapter quotes are listed in `NUMBERS.md`, section "Iodine baseline numbers (4 December 2026)", rows I1 to I42.

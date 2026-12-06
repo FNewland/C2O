@@ -57,9 +57,9 @@ By the PRR the orbit requirements should be written with their verification meth
 
 ### 1.2.2 Phases C and D: detailed budgets, OD design, propulsion qualification
 
-Phase C turns ranges into values. The orbit is specified to the precision the launch provider needs for the interface control document; the frozen-eccentricity target (Chapter 4) and the injection dispersions are agreed; the burn sequences are designed with their attitudes, interlocks and aborts (Chapter 9); the propellant budget is computed burn by burn with the blowdown model (Chapter 13); and the OD software is specified with its measurement models and force model. At CDR the Δv budget should be at its final structure, with every line traced to an analysis, and the propulsion qualification plan should be agreed.
+Phase C turns ranges into values. The orbit is specified to the precision the launch provider needs for the interface control document; the frozen-eccentricity target (Chapter 4) and the injection dispersions are agreed; the burn sequences are designed with their attitudes, interlocks and aborts (Chapter 9); the propellant budget is computed manoeuvre by manoeuvre, with the losses of the real thruster (Chapter 10); and the OD software is specified with its measurement models and force model. At CDR the Δv budget should be at its final structure, with every line traced to an analysis, and the propulsion qualification plan should be agreed.
 
-In phase D the propulsion module is built and tested: proof pressure, leak, functional and, where the programme allows, hot firing (Chapter 16). The OD software is validated against simulated tracking and, on EOSAT-1, against the simulator's own GPS telemetry (Chapter 7). The operations cards for manoeuvres and disposal are written jointly with the operations team, and the flight dynamics products are exercised in simulations before launch.
+In phase D the propulsion module is built and tested: for a chemical module proof pressure, leak, functional and, where the programme allows, hot firing; for EOSAT-1's electric thruster firing in vacuum, functional tests and a life test sized in on–off cycles (Chapter 16). The OD software is validated against simulated tracking and, on EOSAT-1, against the simulator's own GPS telemetry (Chapter 7). The operations cards for manoeuvres and disposal are written jointly with the operations team, and the flight dynamics products are exercised in simulations before launch.
 
 ### 1.2.3 Phases E and F: routine flight dynamics, conjunctions, disposal
 
@@ -86,10 +86,10 @@ EOSAT-1 is the series' flight example: a 6U Earth-observation CubeSat with a fou
 | Eccentricity, argument of perigee | 0.00012, 90.0° | `tle_line2` |
 | Mean altitude (informational) | 513.0 km (503–530 km over an orbit) | `orbit.yaml` `altitude_km` and comment |
 | Ground stations | Iqaluit, Troll, Svalbard, Inuvik, O'Higgins, 5° mask | `orbit.yaml` `ground_stations` |
-| Dry mass, propellant, wet mass | 12.0 kg, 0.400 kg, 12.40 kg | `prop.yaml` |
-| Propellant | LMP-103S (ADN-based) monopropellant | `prop.yaml` `propellant` |
-| Tank volume, pressure BOL/EOL | 560 cm³, 22.0/9.33 bar (blowdown) | `prop.yaml` |
-| Thrust BOL, Isp BOL/EOL | 0.33 N, 220/196 s | `prop.yaml` |
+| Dry mass (allocation), propellant, wet mass | 12.0 kg, 0.378 kg, 12.378 kg | `prop.yaml` |
+| Propellant | iodine, stored solid (NPT30-I2-class gridded-ion thruster) | `prop.yaml` `propellant` |
+| Storage | porous matrix, unpressurised; reservoir heated to 80–100 °C, 2–6 kPa of vapour | `prop.yaml` |
+| Thrust, Isp, firing power | 0.80 mN, 1165 s, 60 W (N1 mode) | `prop.yaml` |
 | Thrust axis | +X body (prograde in nominal attitude) | `prop.yaml` `thrust_axis` |
 | Ballistic coefficient used for drag | 77.9 kg/m² | `prop.yaml` comment |
 | Design life | 3 years (2-year active phase in the Δv budget) | `eps.yaml`, `prop.yaml` |
@@ -129,49 +129,48 @@ The figure shows features that shape the rest of the book. The five stations are
 
 ### 1.3.2 The propulsion module and its budget
 
-EOSAT-1 carries a 1U green-monopropellant blowdown module with one thruster on the −X face, thrusting along +X. In the nominal attitude +X points close to the velocity, so the thruster raises the orbit directly and lowers it only after a deliberate 180° yaw. The tank of 560 cm³ holds 0.400 kg of LMP-103S (323 cm³ at 1240 kg/m³) and 237 cm³ of pressurant at 22.0 bar. As propellant leaves, the gas expands isothermally and the pressure falls to 9.33 bar at depletion; thrust follows the pressure from 0.33 N to 0.14 N and the specific impulse falls from 220 s to 196 s (`prop.yaml`). The catalyst bed must be heated to at least 180 °C, at 12 W for about 20 minutes, before the thruster can be armed. The thruster is described in this book as a generic LMP-103S unit scaled to those numbers [EXTENSION X4]; no catalogue thruster matches them, and the nearest real product, the Bradford ECAPS 1N HPGP, is compared with it in Chapter 13.
+EOSAT-1 carries an iodine gridded-ion thruster of the ThrustMe NPT30-I2 class, a 1U unit with one thruster on the −X face, thrusting along +X [THRUSTME-NPT30; RAFALSKYI-2021]. In the nominal attitude +X points close to the velocity, so the thruster raises the orbit directly and lowers it only after a deliberate 180° yaw. The unit holds 0.378 kg of iodine as a solid in a porous matrix; a 20 W heater warms the reservoir to at least 80 °C, where the iodine's vapour pressure of about 2 kPa feeds a radio-frequency discharge, and grids at about a kilovolt accelerate the ions. In its thrust-locked mode the thruster gives 0.80 mN for 60 W at a design specific impulse of 1165 s (`prop.yaml`). The acceleration on 12.378 kg is $6.5 \times 10^{-5}$ m/s², so EOSAT-1 flies every manoeuvre as 20-minute arcs of 0.078 m/s, one per orbit, which the power budget allows (Chapter 14). Until December 2026 EOSAT-1 carried a 0.33 N LMP-103S monopropellant blowdown module instead; the change, made because that module would have been a controlled good in Canada, is explained in Chapter 13 (§13.7), and the former module is kept throughout Part IV as a worked example of chemical propulsion.
 
-**Worked example 1.2 — Δv capability bounds from the configuration.**
-*Inputs.* Dry mass $m_d$ = 12.0 kg (whole spacecraft, including 1.15 kg of propulsion hardware), propellant $m_p$ = 0.400 kg, $I_{sp}$ = 220 s at the start of the blowdown and 196 s at the end (`prop.yaml`); $g_0$ = 9.80665 m/s².
+**Worked example 1.2 — Δv capability from the configuration.**
+*Inputs.* Dry mass allocation $m_d$ = 12.0 kg (whole spacecraft, including the 0.82 kg dry thruster unit and 0.33 kg of unallocated margin), iodine $m_p$ = 0.378 kg, $I_{sp}$ = 1165 s, unusable residual 19 g (`prop.yaml`); $g_0$ = 9.80665 m/s².
 
-*Method.* The rocket equation with a constant specific impulse,
+*Method.* The rocket equation with the constant specific impulse of the thrust-locked mode,
 
 $$\Delta v = I_{sp}\, g_0 \ln\frac{m_d + m_p}{m_d}$$
 
-with the mass ratio 12.40/12.0 = 1.0333 and $\ln(1.0333)$ = 0.03279, evaluated at the two ends of the $I_{sp}$ range and at their mean, 208 s. The specific impulse varies during the blowdown, so the constant-$I_{sp}$ values bound the true capability.
+with the mass ratio 12.378/12.0 = 1.0315 and $\ln(1.0315)$ = 0.03101.
 
-*Result.* 63.0 m/s at 196 s, 70.7 m/s at 220 s, 66.9 m/s at 208 s. Total impulse at the mean specific impulse is $m_p I_{sp} g_0$ = 816 N s.
+*Result.* 354.3 m/s for the full load; 336.3 m/s above the 19 g residual. The load carries $m_p I_{sp} g_0$ = 4319 N s, which at 0.80 mN takes 1499 hours to deliver.
 
-*Check.* Integrating the blowdown burn by burn, with thrust proportional to tank pressure and $I_{sp}$ linear in pressure (the model of `prop_basic`), gives 65.8 m/s, inside the bounds and 1.1 m/s below the mean-$I_{sp}$ value because more of the propellant is expelled at the lower pressures than a straight average assumes. The integration also reproduces the 9.33 bar end pressure and a total firing time of 4055 s. A linearised check, $\Delta v \approx I_{sp} g_0 m_p / \bar m$ with the mean mass 12.2 kg, gives 66.9 m/s, as it should for a mass ratio this close to one. Chapter 13 develops the blowdown model.
+*Check.* A midpoint quadrature of $F/m$ over the firing, in 600 s steps, gives 354.3 m/s, agreeing to $10^{-8}$; the linearised form $I_{sp} g_0 m_p / \bar m$ with the mean mass 12.189 kg gives 354.3 m/s, as it should for a mass ratio this close to one. For the former module the same method gave 63.0 to 70.7 m/s between its end-of-life and beginning-of-life specific impulses, 66.9 m/s at the 208 s mean and 65.8 m/s integrated through its blowdown. Chapter 10 books the iodine capability against the thruster's ratings, and Chapter 12 develops both models.
 
 *[Source: analysis/ch01_baseline.py and analysis/00_baseline_check.py; NUMBERS H2a–H2c.]*
 
-The configuration's Δv budget, re-derived at 513 km in October 2026, is reproduced here because almost every later chapter works on one of its lines (Table 1.2). Chapter 10 takes it apart and Chapter 15 sizes the disposal line.
+The configuration's Δv budget is reproduced here because almost every later chapter works on one of its lines (Table 1.2). Chapter 10 takes it apart and Chapter 15 sizes the disposal line.
 
-**Table 1.2** — EOSAT-1 Δv budget as configured (`prop.yaml`), reproduced by analysis/00_baseline_check.py.
+**Table 1.2** — EOSAT-1 Δv budget as configured (`prop.yaml`), reproduced by analysis/00_baseline_check.py. The arc column applies the efficiencies of 20-minute arcs (Chapter 9).
 
-| Line | Δv (m/s) | Chapter that derives it |
-|---|---|---|
-| Drag make-up, 2 years at 7.56 m/s per year (design density 6.45 × 10⁻¹³ kg/m³, B = 77.9 kg/m²) | 15.1 | 5, 10 |
-| SMA/LTAN biasing | 3.0 | 4, 10 |
-| Collision avoidance (6 events) | 0.6 | 11 |
-| Commissioning and calibration | 1.0 | 9 |
-| Eccentricity control | 1.5 | 4, 10 |
-| Disposal, perigee 513 → 390 km | 34.3 | 15 |
-| Deterministic subtotal | 55.5 | |
-| ECSS phase C margin, 5 % | 2.8 | 10 |
-| Operations and dispersion reserve, 10 % | 5.8 | 10 |
-| **Total required** | **64.1** | |
-| Capability, mean $I_{sp}$ / blowdown-integrated | 66.9 / 65.8 | 13 |
-| Margin | +2.7 / +1.6 | |
+| Line | Δv, impulsive (m/s) | Δv as 20-min arcs (m/s) | Chapter that derives it |
+|---|---|---|---|
+| Drag make-up, 2 years at 7.56 m/s per year (design density 6.45 × 10⁻¹³ kg/m³, B = 77.9 kg/m²) | 15.1 | 15.1 | 5, 10 |
+| SMA/LTAN biasing | 3.0 | 3.0 | 4, 10 |
+| Collision avoidance (6 events) | 0.6 | 0.6 | 11 |
+| Commissioning and calibration | 1.0 | 1.0 | 9 |
+| Eccentricity control | 1.5 | 1.6 | 4, 10 |
+| Disposal, perigee 513 → 390 km | 34.3 | 35.6 | 15 |
+| Deterministic subtotal | 55.5 | 56.9 | |
+| ECSS phase C margin, 5 % | 2.8 | 2.8 | 10 |
+| Operations and dispersion reserve, 10 % | 5.8 | 6.0 | 10 |
+| **Total required** | **64.1** | **65.8** | |
+| Capability, full load / above the residual after start-up losses | | 354 / 327 | 10, 12 |
 
-The budget closes, and the configuration itself calls the closure thin. Most of the risk sits in the drag and disposal lines. Drag make-up depends on the density and on the ballistic coefficient, and the configured $B$ = 77.9 kg/m² implies a drag area of 0.070 m², smaller than the bus's own ram face of 0.083 m²; with the Sun-tracking wings swept through the flow once per orbit, the orbit-mean area is closer to 0.27 m². The series baseline gives S5 ownership of the corrected value, which Chapters 5 and 10 derive; until then every example uses the configured 77.9 kg/m². The disposal line depends on the solar activity assumed for the residual lifetime. A further, smaller, effect comes from the altitude convention and is the first design-review finding of this book (§1.4.1).
+The budget closes on propellant with a factor of five to spare; Chapter 10 shows that the scarce items of an electric thruster are its firing cycles, firing hours and power. Most of the orbit risk still sits in the drag and disposal lines. Drag make-up depends on the density and on the ballistic coefficient, and the configured $B$ = 77.9 kg/m² implies a drag area of 0.070 m², smaller than the bus's own ram face of 0.083 m²; with the Sun-tracking wings swept through the flow once per orbit, the orbit-mean area is closer to 0.27 m². The series baseline gives S5 ownership of the corrected value, which Chapters 5 and 10 derive; until then every example uses the configured 77.9 kg/m². The propulsion change kept the 12.0 kg dry allocation, so $B$ and every lifetime in the book are unchanged by it. The disposal line depends on the solar activity assumed for the residual lifetime. A further, smaller, effect comes from the altitude convention and is the first design-review finding of this book (§1.4.1).
 
 ### 1.3.3 What the simulator models and what it leaves out
 
-The simulator propagates the orbit with SGP4 from the TLE, applies each burn as a single impulse at the burn mid-point by re-fitting the TLE (a six-parameter differential correction, Chapter 8), models the GPS receiver with noise scaled by a dilution of precision (Chapter 6), integrates the blowdown burn at sub-second steps with interlocks and aborts, and predicts passes and eclipses. It is enough to fly every manoeuvre in O1 and to generate realistic telemetry for orbit determination.
+The simulator propagates the orbit with SGP4 from the TLE, applies each firing arc as a sequence of impulses of at most 300 s along the local velocity, each followed by a re-fit of the TLE (a six-parameter differential correction, Chapter 8), models the GPS receiver with noise scaled by a dilution of precision (Chapter 6), models the thruster's reservoir, neutralisers, beam, interlocks and aborts, and predicts passes and eclipses. It is enough to fly every manoeuvre in O1 and to generate realistic telemetry for orbit determination.
 
-It also leaves things out, and `prop.yaml` lists them: a single thruster with no thrust-vector control, no plane changes, no closed-loop orbit control, no real conjunction screening, no slosh, an isothermal blowdown. Two further limits come from SGP4 and matter for this book. SGP4 has no explicit force model that a user can change, so the effect of a different drag area or of solar activity on the orbit cannot be studied with it; and for orbits with periods below 225 minutes it omits the gravitational pull of the Sun and the Moon [VALLADO-2006], which Chapter 4 shows is the main cause of EOSAT-1's long-term LTAN drift. Where the book needs those effects it uses its own numerical propagator (§1.5).
+It also leaves things out, and `prop.yaml` lists them: the plasma physics of the discharge, grid erosion as a function of time, thrust-vector steering, plume back-flow and iodine deposition, the EMC of the RF discharge, closed-loop orbit control and real conjunction screening. Two further limits come from SGP4 and matter for this book. SGP4 has no explicit force model that a user can change, so the effect of a different drag area or of solar activity on the orbit cannot be studied with it; and for orbits with periods below 225 minutes it omits the gravitational pull of the Sun and the Moon [VALLADO-2006], which Chapter 4 shows is the main cause of EOSAT-1's long-term LTAN drift. Where the book needs those effects it uses its own numerical propagator (§1.5).
 
 ---
 
@@ -210,7 +209,7 @@ Rule 3 keeps the book consistent with the frozen configuration, and Chapter 10 q
 
 *Analysis.* With the NRLMSIS 2.1 global-mean scale height at F10.7 = 140 between 480 and 540 km, 64.7 km, density at 505.8 km is 1.118 times the density at 513 km (an exponential scale factor $e^{7.2/64.7}$; the model evaluated directly at the two heights gives the same ratio). Drag make-up rises from 7.56 to 8.45 m/s per year. Over the 2-year active phase, with the 5 % margin and 10 % reserve applied as `prop.yaml` applies them, the requirement grows by 2.1 m/s.
 
-*Consequence.* The blowdown-integrated margin is +1.6 m/s and the mean-$I_{sp}$ margin +2.7 m/s (Table 1.2). The convention alone removes the first and most of the second, before any change to the ballistic coefficient.
+*Consequence.* On the iodine baseline the extra 2.1 m/s is 27 more arcs of 20 minutes, inside a propellant margin of more than 250 m/s (Table 1.2); it adds to the cycle count that Chapter 16 asks a life test to cover. On the former monopropellant budget, whose margins were +1.6 m/s (blowdown) and +2.7 m/s (mean $I_{sp}$), the convention alone removed the first and most of the second, before any change to the ballistic coefficient.
 
 *Options.* (a) Restate the design density at the WGS-84 mean altitude and accept the smaller margin, with the drag line re-derived in Chapter 10; (b) keep the configured value and record the convention as a known optimism in the budget; (c) recover margin elsewhere, for example by a policy of feathered wings during long non-imaging periods, which Chapter 5 evaluates. The finding is logged in this volume's change record for the editor; the configuration is not changed by this book.
 
@@ -240,11 +239,11 @@ The simulator is the other tool. Running a manoeuvre on it and comparing the tel
 
 ## Verification note
 
-The values in this chapter are verified by analysis: the scripts read the configuration and reproduce each configured value by an independent route (Keplerian against SGP4 mean elements, rocket equation bounds against the integrated blowdown, three altitude conventions against one another). At a real review the same table of baseline values would be checked by inspection against the configuration-controlled files, with the configuration item and revision recorded beside each value.
+The values in this chapter are verified by analysis: the scripts read the configuration and reproduce each configured value by an independent route (Keplerian against SGP4 mean elements, the rocket equation against a quadrature of thrust over mass, three altitude conventions against one another). At a real review the same table of baseline values would be checked by inspection against the configuration-controlled files, with the configuration item and revision recorded beside each value.
 
 ## Summary
 
-The orbit engineer turns a measurement need into an orbit, an orbit-knowledge requirement, a Δv budget and a propulsion system, and then supports all four through operations and disposal. The products appear in a fixed order through the ECSS phases, from an orbit trade at the MDR to a passivated spacecraft at the MCR. EOSAT-1's TLE gives a Keplerian semi-major axis of 6871.93 km and a period of 94.49 min; its propulsion module gives 63.0 to 70.7 m/s depending on the specific impulse assumed, 65.8 m/s from the integrated blowdown, against a requirement of 64.1 m/s. The quoted 513 km altitude is a simulator convention 7.1 km above the WGS-84 mean height, and evaluating the design density at the WGS-84 height adds 2.1 m/s to the requirement, enough to remove the blowdown margin (finding S5-DR-01). The book uses the semi-major axis for geometry, geodetic height for density, and the configuration's own conventions where it reproduces configured values.
+The orbit engineer turns a measurement need into an orbit, an orbit-knowledge requirement, a Δv budget and a propulsion system, and then supports all four through operations and disposal. The products appear in a fixed order through the ECSS phases, from an orbit trade at the MDR to a passivated spacecraft at the MCR. EOSAT-1's TLE gives a Keplerian semi-major axis of 6871.93 km and a period of 94.49 min; its iodine thruster gives 354 m/s from 0.378 kg at 1165 s against a requirement of 65.8 m/s flown as 20-minute arcs, so propellant does not limit the mission. The quoted 513 km altitude is a simulator convention 7.1 km above the WGS-84 mean height, and evaluating the design density at the WGS-84 height adds 2.1 m/s and 27 arcs to the requirement (finding S5-DR-01); on the former monopropellant module it would have removed the margin. The book uses the semi-major axis for geometry, geodetic height for density, and the configuration's own conventions where it reproduces configured values.
 
 ## Problems
 
@@ -252,7 +251,7 @@ The orbit engineer turns a measurement need into an orbit, an orbit-knowledge re
 
 **1.2** Account for the 19.2 km difference between EOSAT-1's configured 513 km mean altitude and $a - R_E$ computed from the TLE. Give each contribution in kilometres and say which one a GPS receiver's altitude output would remove.
 
-**1.3** List the configuration values that the Δv achieved by a single EOSAT-1 burn depends on, and the file each comes from.
+**1.3** List the configuration values that the Δv achieved by a single EOSAT-1 firing arc depends on, and the file each comes from.
 
 **1.4** Classify each of the following as an orbit requirement, a propulsion requirement or neither, and name the review at which it should first be stated: (a) LTAN between 09:45 and 10:15 over the active phase; (b) MEOP no greater than 24 bar; (c) disposal within five years of the end of operations; (d) imager ground sampling distance below 40 m; (e) definitive orbit knowledge of 20 m (1σ).
 
@@ -260,9 +259,9 @@ The orbit engineer turns a measurement need into an orbit, an orbit-knowledge re
 
 **1.6** For each question, name the volume of the series that answers it: (a) the probability that a given conjunction leads to a collision; (b) the ops card used to execute a burn; (c) the catalyst-bed heater duty cycle; (d) the residual lifetime after the disposal burn; (e) the global number of conjunctions per year at 513 km.
 
-**1.7** If EOSAT-1's propellant load were raised to 0.500 kg with the same dry mass, what would the capability be at 196 s, 208 s and 220 s?
+**1.7** If EOSAT-1's iodine load were raised to 0.500 kg with the same dry mass, what would the capability be at the design specific impulse of 1165 s and at the brochure's 2400 s? What would the same load have given the former monopropellant at 208 s?
 
-**1.8** How long does a 1 m/s burn take at the start of the blowdown (0.33 N, 12.40 kg) and at the end (0.140 N, 12.0 kg)?
+**1.8** How long does a 1 m/s manoeuvre take with the iodine thruster (0.80 mN, 12.378 kg), and how many 20-minute arcs is that? How long did it take with the former module at the start of its blowdown (0.33 N, 12.40 kg) and at the end (0.140 N, 12.0 kg)?
 
 ## Answers
 
@@ -270,7 +269,7 @@ The orbit engineer turns a measurement need into an orbit, an orbit-knowledge re
 
 **1.2** 19.21 km in total: 7.14 km because the simulator's ellipsoid has a 6371 km equatorial radius instead of 6378.137 km; 10.51 km because the WGS-84 surface under a near-polar track averages 6367.6 km in radius; 1.46 km because the mean geocentric distance exceeds the Keplerian $a$; 0.11 km of rounding. A GPS receiver reports WGS-84 geodetic height, which removes the first term (its orbit mean is 505.8 km).
 
-**1.3** Commanded Δv and burn time (telecommand); spacecraft dry mass and propellant remaining (`prop.yaml`, `prop.propellant_mass` telemetry); tank volume, BOL pressure and propellant density (blowdown state); thrust at BOL and its pressure scaling; $I_{sp}$ at BOL and EOL; thrust axis and thrust offset (`prop.yaml`); attitude at the burn (`aocs.yaml` modes, interlock `att_err_max_deg`); the abort limits (`prop.yaml` `abort`).
+**1.3** Commanded Δv and arc duration (telecommand); spacecraft dry mass and iodine remaining (`prop.yaml`, `prop.propellant_mass` telemetry); thrust and specific impulse in the selected mode (`thrust_n`, `isp_s`, `thrust_low_n`, `PROP_SET_THRUST_MODE`); reservoir temperature, which sets the iodine flow (`interlocks.reservoir_min_c`); thrust axis and thrust offset (`prop.yaml`); attitude during the arc (`aocs.yaml` modes, interlock `att_err_max_deg`), which with the arc length sets the arc efficiency; the abort limits and watchdog (`prop.yaml` `abort`).
 
 **1.4** (a) orbit, PRR; (b) propulsion, PDR; (c) orbit (disposal) with a derived propulsion requirement, PRR; (d) neither (payload), driving the altitude band at MDR; (e) orbit determination, SRR.
 
@@ -278,14 +277,16 @@ The orbit engineer turns a measurement need into an orbit, an orbit-knowledge re
 
 **1.6** (a) S5 Chapter 11 for the operator's Pc, O3 for population analysis; (b) O1; (c) S2, with the 12 W, 20 min requirement from S5; (d) S5 Chapter 15; (e) O3.
 
-**1.7** 78.5 m/s, 83.3 m/s, 88.1 m/s.
+**1.7** 466 m/s at 1165 s; 961 m/s at 2400 s. The former monopropellant at 208 s: 83.3 m/s.
 
-**1.8** 37.6 s at the start of the blowdown, 85.7 s at the end.
+**1.8** 15 473 s (4.3 h), 12.9 arcs. Former module: 37.6 s at the start of the blowdown, 85.7 s at the end.
 
 *[Source for all answers: analysis/ch01_problems.py and ch01_baseline.py.]*
 
 ## References
 
+- [RAFALSKYI-2021] Rafalskyi, D. et al., "In-orbit demonstration of an iodine electric propulsion system", *Nature* 599, 411–415, 2021, DOI 10.1038/s41586-021-04015-y (open access).
+- [THRUSTME-NPT30] ThrustMe, *NPT30-I2: Smart Iodine Electric Propulsion System*, product brochure, © 2021, read 2026-12-04.
 [18SDS-SFS] 18th and 19th Space Defense Squadrons, *Spaceflight Safety Handbook for Satellite Operators*, Version 1.7, April 2023.
 [CCSDS-ODM] CCSDS, *Orbit Data Messages*, CCSDS 502.0-B-3, April 2023.
 [CDS-14.1] Cal Poly CubeSat Program, *CubeSat Design Specification*, Rev. 14.1, February 2022.

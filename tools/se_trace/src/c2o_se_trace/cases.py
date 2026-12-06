@@ -56,16 +56,18 @@ def _row(res: Result, label, value, unit, inputs, check, kind="calculated", basi
 
 
 FORMER_PROP = Path(__file__).resolve().parents[2] / "examples" / "eosat1" / "d2_former_prop.yaml"
+PROP_UNIT = Path(__file__).resolve().parents[2] / "examples" / "eosat1" / "d2_prop_unit.yaml"
 
 
 def _load_cfg(eosat1_root, extensions=None):
-    """The EOSAT-1 configuration with the D2 former-propulsion overlay (``ext:d2.former_prop.*``).
+    """The EOSAT-1 configuration with D2's propulsion extensions.
 
-    books/D2 was computed with the LMP-103S module; prop.yaml now carries the iodine thruster, so
-    the D2 cases read the three former values as tagged extensions and not from keys that are gone.
+    Since books/D2 moved to the iodine thruster (2026-12-04) its cases read prop.yaml directly and
+    need one extension, the unit's wet mass (``ext:d2.prop_unit.wet_mass_kg``). The former LMP-103S
+    values (``ext:d2.former_prop.*``) are still loaded, for other tools that cite them.
     """
     from c2o_core import eosat1
-    ext = list(extensions) if extensions is not None else ([FORMER_PROP] if FORMER_PROP.is_file() else [])
+    ext = list(extensions) if extensions is not None else [p for p in (PROP_UNIT, FORMER_PROP) if p.is_file()]
     return eosat1.load(eosat1_root, extensions=ext) if eosat1_root else eosat1.load(extensions=ext)
 
 
@@ -93,7 +95,10 @@ def run_check(path, rules: str = "d2", expect_children=None, strict: bool = Fals
                 "verification_coverage_pct": s.verification_pct, "no_closure_stage": s.no_stage,
                 "errors": s.errors, "quality_rules": rules,
                 "quality": quality.by_requirement(findings), "tbx": tbx,
-                "method_level_matrix": {f"{lv}-{m}": n for (lv, m), n in sorted(s.matrix.items())}}
+                "method_level_matrix": {f"{lv}-{m}": n for (lv, m), n in sorted(s.matrix.items())},
+                # the trace itself, for the web view's trace graph (additive)
+                "links": [{"id": r.id, "level": r.level, "parents": list(r.parent), "method": list(r.method)}
+                          for r in reqs]}
     res.tables.append(("summary", [t("col.quantity", lang), t("col.value", lang)], [
         [t("q.requirements", lang), s.n],
         [t("q.by_level", lang), ", ".join(f"{k} {v}" for k, v in s.by_level.items())],

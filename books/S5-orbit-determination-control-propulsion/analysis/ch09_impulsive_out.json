@@ -19,6 +19,29 @@
     "t_bol_blowdown_s": 20.840323590454805,
     "t_eol_blowdown_10g_s": 46.78996532818941
   },
+  "iodine": {
+    "m0_kg": 12.378,
+    "F_N": 0.0008,
+    "isp_s": 1165.0,
+    "ve_m_s": 11424.747249999999,
+    "accel_m_s2": 6.463079657456778e-05,
+    "arc_s": 1200.0,
+    "dv_per_arc_m_s": 0.07755695588948133,
+    "arc_deg": 76.2,
+    "phi_deg": 38.1,
+    "eta_apsis": 0.9639573681591356,
+    "eta_ecc": 0.927914736318271,
+    "da_per_arc_m": 140.5459024714804,
+    "t_1km_s": 8536.58732880733,
+    "arcs_1km": 7.113822774006109,
+    "mp_1km_g": 0.5977466998574805,
+    "former_to_iodine_time_ratio": 411.76814516129025
+  },
+  "planner_0078": {
+    "dv_m_s": 0.078,
+    "t_s": 1206.855,
+    "da_m": 141.34877093934873
+  },
   "planner_085": {
     "t_bol_blowdown_s": 32.197871412098785,
     "t_const_s": 31.939393939393934,
@@ -27,6 +50,10 @@
   "inc_005": {
     "dv_m_s": 6.636984509130278,
     "fraction_of_66p9": 0.09920754124260504,
+    "capability_iodine_m_s": 354.3277227687325,
+    "fraction_of_iodine_cap": 0.018731203015300603,
+    "iodine_g": 7.1886698761742,
+    "arcs": 85.57561901459853,
     "node_rate_change_deg_day": 0.006631769854170953,
     "ltan_drift_min_per_year": 9.689015756943762,
     "dv_small_angle_m_s": 6.636984719728313,
@@ -47,11 +74,32 @@
     "omega_dot_deg_day": -3.597611078064244,
     "e_after_1_burn": 0.0015042057819357835
   },
+  "disposal_arcs": {
+    "eta_apsis": 0.9639573681591356,
+    "dv_tracked_m_s": 35.603617528716626,
+    "arcs": 459.06414351088995,
+    "days_one_per_orbit": 30.12231912801115,
+    "firing_h": 153.02138117029665,
+    "omega_dot_start_deg_day": -3.485919528631159,
+    "apsis_rotation_deg": 105.00398049599394,
+    "eta_fixed_centre": 0.9017012392882302,
+    "dv_fixed_centre_m_s": 38.061796917366316,
+    "iodine_g_rocket_eq": 38.51425232254808,
+    "sunlit_arc_deg": 231.84,
+    "room_for_centre_to_move_deg": 155.64
+  },
+  "edelbaum_iodine": {
+    "t_continuous_days": 12.320159531883533,
+    "t_arcs_days": 58.20547810338677,
+    "arcs": 887.0514862956144,
+    "iodine_g": 74.31329345193193,
+    "ratio_to_perigee_lowering_arcs": 1.9323040120526676
+  },
   "edelbaum": {
     "dv_coplanar_m_s": 68.79701299432782,
     "dv_with_005deg_m_s": 69.58951138864828,
-    "t_continuous_days": 28.21041538127199,
-    "propellant_kg": 0.03474732537709531,
+    "t_continuous_days": 28.16036464430522,
+    "propellant_kg": 0.03468567689658756,
     "dv_inc_only_low_thrust_m_s": 10.42535121874309,
     "dv_circle_1km_low_thrust_m_s": 0.5517664663293544
   },
@@ -69,6 +117,8 @@
     "alongtrack_per_mm_s_per_orbit_m": 17.00787401574803,
     "de_from_1p5_pair": 0.0003944553119445275,
     "preheat_Wh": 4.0,
+    "warmup_Wh_iodine": 4.0,
+    "dv_1deg_over_iodine_cap": 0.37461931733554565,
     "disposal_linear_shortfall_pct": 1.1160679173227717,
     "eol_time_ratio_expected": 2.281920962555751,
     "thrust_ratio": 2.357984994640943,

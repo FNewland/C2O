@@ -45,7 +45,7 @@ import matplotlib.transforms as mt
 for ax, key, lab, col in ((a1, "dv_margin", "Delta-V margin (m/s)", C["blue"]),
                           (a2, "p_margin", "EOL power margin (% of capability)", C["orange"])):
     xs = dates + [end]
-    ys = [s[key] for s in st] + [st[-1][key]]
+    ys = [min(s[key], 55.0) for s in st] + [min(st[-1][key], 55.0)]   # S6 (ECR-006) is off scale
     ax.step(xs, ys, where="post", color=col, lw=1.8)
     ax.set_ylabel(lab)
     ax.set_ylim(0, 55)
@@ -56,9 +56,13 @@ for ax, key, lab, col in ((a1, "dv_margin", "Delta-V margin (m/s)", C["blue"]),
 tr = mt.blended_transform_factory(a1.transData, a1.transAxes)
 for rv in ("SRR", "PDR", "CDR", "QR", "AR"):
     a1.text(D[rv], 1.02, rv, transform=tr, fontsize=7, ha="center", color=C["grey"])
-labels = ["S0", "ECR-001 imager", "ECR-002 orbit", "ECR-003 OBC", "DCR-004 cooler", "ECR-005 disposal"]
+labels = ["S0", "ECR-001 imager", "ECR-002 orbit", "ECR-003 OBC", "DCR-004 cooler", "ECR-005 disposal",
+          "ECR-006 iodine"]
 for k, (x, l) in enumerate(zip(dates[1:], labels[1:])):
-    a1.text(x, 20 if k == 4 else 52 - 7 * (k % 3), " " + l, fontsize=6.5, va="center")
+    a1.text(x, 20 if k == 4 else (30 if k == 5 else 52 - 7 * (k % 3)), " " + l, fontsize=6.5, va="center")
+if st[-1]["dv_margin"] > 55:
+    a1.annotate(f"{st[-1]['dv_margin']:+.1f} m/s, off scale", (dates[-1], 55), (dates[-1], 42), fontsize=6.5,
+                color=C["blue"], ha="left", arrowprops=dict(arrowstyle="->", color=C["blue"], lw=.8))
 a2.axhline(15, color=C["grey"], ls="--", lw=.8)
 a2.text(D["SRR"], 16, "GSFC Phase B threshold 15 %", fontsize=6.5, color=C["grey"])
 save(fig, "fig_d2_06_2_change_timeline")

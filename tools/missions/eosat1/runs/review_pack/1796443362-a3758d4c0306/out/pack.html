@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EOSAT-1 acceptance review data pack from the thread&#x27;s own evidence</title>
+<style>body{font-family:Montserrat,'DejaVu Sans',sans-serif;max-width:60em;margin:2em auto;color:#222}table{border-collapse:collapse;margin:0.5em 0 1em}td,th{border:1px solid #bbb;padding:0.2em 0.5em;vertical-align:top}th{background:#e8eef5}h1,h2{color:#1f4e79}code{background:#f4f4f4}</style>
+</head>
+<body>
+<h1>EOSAT-1 acceptance review data pack from the thread's own evidence</h1>
+<p><strong>Acceptance review.</strong> Product free of workmanship errors; acceptance data complete; delivery authorised.</p>
+<table>
+<tr><th>Quantity</th><th>Value</th></tr>
+<tr><td>Baseline (configuration tag)</td><td>eosat1-thread-2026-12-05</td></tr>
+<tr><td>Date</td><td>2026-12-05</td></tr>
+<tr><td>Phase for margins</td><td>D</td></tr>
+<tr><td>Nearest NASA review</td><td>System acceptance review (G-11)</td></tr>
+<tr><td>Tool</td><td>c2o_review_pack 0.1.0</td></tr>
+<tr><td>SHA-256 of the pack inputs</td><td>cf43c02d9e31b50ba342ebdb2e318151f8eb41e72ebcdfdd056120947750d8f0</td></tr>
+</table>
+<p>D2 Worked Example 9B and Chapter 13 (Appendix D case D-7): the 30-line VCD sample of tool T1 at the AR, its evidence records, the PFM nonconformance log (teaching counts), measured mass and EOL power, and the stale-result list for the cached power-budget run.</p>
+<h2>1. The five questions every review asks</h2>
+<table>
+<tr><th>Q</th><th>Question</th><th>Answer in this pack</th></tr>
+<tr><td>Q1</td><td>Is the baseline under review identified?</td><td>baseline eosat1-thread-2026-12-05; 9 input files, SHA-256 cf43c02d9e31</td></tr>
+<tr><td>Q2</td><td>Do the requirements still hold?</td><td>not in this pack</td></tr>
+<tr><td>Q3</td><td>Do the budgets close with the margins this phase requires?</td><td>3 budget evaluations, 2 below policy (mass/d1_table_8_4, power/esa_sre_pa_2011_097)</td></tr>
+<tr><td>Q4</td><td>What has been verified, and what remains?</td><td>12 of 20 lines due by the AR closed; 8 open; 3 left to in-orbit verification</td></tr>
+<tr><td>Q5</td><td>What could still go wrong, and who owns it?</td><td>7 risks (2 high, 5 medium); sum of scores 57</td></tr>
+</table>
+<h2>2. Gate criteria and recommended outcome</h2>
+<p>Criteria: Acceptance review criteria for the EOSAT-1 PFM (ECSS AR objectives as books/D2 Appendix E Table E.2 states them and D2 Worked Example 9B applies them; SpaceCDF configs/gate_exit_criteria.yaml phase_d_ar (AR-RR-01 to AR-RR-04) for the review-record items).</p>
+<table>
+<tr><th>Id</th><th>Criterion</th><th>Priority</th><th>Status</th><th>Evidence</th><th>Disposition</th></tr>
+<tr><td>AR-01</td><td>Are the RIDs and actions of the earlier reviews closed?</td><td>must</td><td>pass</td><td>none open</td><td>-</td></tr>
+<tr><td>AR-02</td><td>Has the flight model passed its acceptance tests?</td><td>must</td><td>pass</td><td>PFM protoflight campaign (V1); functional tests after environment</td><td>-</td></tr>
+<tr><td>AR-03</td><td>Are the nonconformances of the campaign closed or waived?</td><td>must</td><td>FAIL</td><td>2 major NCR open (tally at the AR)</td><td>-</td></tr>
+<tr><td>AR-04</td><td>Are the VCD lines due by the AR closed?</td><td>must</td><td>partial</td><td>12 of 20 lines due by the AR closed (60.0 %)</td><td>-</td></tr>
+<tr><td>AR-05</td><td>Is the evidence current against the baseline?</td><td>must</td><td>open</td><td>no results manifest in the pack</td><td>-</td></tr>
+<tr><td>AR-06</td><td>Does the measured mass close against the allocation?</td><td>should</td><td>FAIL</td><td>mass under d1_table_8_4: total 12.386 kg against 12.00 kg, margin -0.386 kg (-3.2 %); power under gsfc_std_1000_rev_i: capability 45.67 W, required 39.20 W, margin +6.47 W; (C - D)/C = 14.2 % against 5 %; power under esa_sre_pa_2011_097: capability 45.67 W, required 51.74 W, margin -6.07 W; (C - D)/C = 14.2 %</td><td>-</td></tr>
+</table>
+<p><strong>Recommended outcome: NO GO</strong> (must-pass criteria 5: failed 1, partial 1, not assessed 1)</p>
+<p>Failed must-pass criteria without a disposition in the change process: AR-03.</p>
+<p>Actions for the board's list: AR-03, AR-04, AR-06.</p>
+<p>Rule (D2 §9.2.2): NO GO when more than 1 must-pass criterion fails or when a failed one has no disposition (disposition required: yes); GO WITH ACTIONS when a must-pass criterion fails with a disposition or is partial; GO when all pass. The board decides; the pack recommends.</p>
+<h2>4. Budgets and margins at the AR (phase D)</h2>
+<table>
+<tr><th>Budget</th><th>Margin policy</th><th>Estimate or capability</th><th>Allocation or requirement</th><th>Margin</th><th>Margin (%)</th><th>Notes</th><th>Status</th></tr>
+<tr><td>mass</td><td>d1_table_8_4</td><td>12.386 kg</td><td>12.00 kg</td><td>-0.386 kg</td><td>-3.2 %</td><td>allocation for zero margin 12.39 kg</td><td>FAIL</td></tr>
+<tr><td>power</td><td>gsfc_std_1000_rev_i</td><td>45.67 W</td><td>39.20 W</td><td>+6.47 W</td><td>+16.5 %</td><td>(C - D)/C 14.2 %; policy minimum 5 %</td><td>pass</td></tr>
+<tr><td>power</td><td>esa_sre_pa_2011_097</td><td>45.67 W</td><td>51.74 W</td><td>-6.07 W</td><td>-11.7 %</td><td>(C - D)/C 14.2 %</td><td>FAIL</td></tr>
+</table>
+<p>Margins computed by tool T1 (c2o_se_trace) from the budget files under each named policy; this pack repeats no margin arithmetic.</p>
+<h2>5. Verification control document at the AR</h2>
+<table>
+<tr><th>Quantity</th><th>Value</th></tr>
+<tr><td>Lines in the VCD</td><td>30</td></tr>
+<tr><td>Lines due by the AR</td><td>20</td></tr>
+<tr><td>Of those, closed</td><td>12</td></tr>
+<tr><td>Due and still open</td><td>8: SR-MASS-001, SR-EOL-001, SR-THM-001, SR-WDG-001, SR-CLK-001, SR-ITU-001, SR-CDS-001, SR-DRAG-001</td></tr>
+<tr><td>Left to in-orbit verification</td><td>3: MR-001, SR-AOCS-001, SR-PL-001</td></tr>
+<tr><td>Closed with a deviation or waiver</td><td>-</td></tr>
+<tr><td>Closed by an operating constraint</td><td>SR-PWR-002</td></tr>
+</table>
+<table>
+<tr><th>Review</th><th>Planned closures (cumulative)</th><th>Achieved closures (cumulative)</th></tr>
+<tr><td>SRR</td><td>0</td><td>0</td></tr>
+<tr><td>PDR</td><td>0</td><td>0</td></tr>
+<tr><td>CDR</td><td>8</td><td>5</td></tr>
+<tr><td>QR</td><td>10</td><td>7</td></tr>
+<tr><td>AR</td><td>20</td><td>12</td></tr>
+<tr><td>ORR</td><td>27</td><td>-</td></tr>
+<tr><td>CRR</td><td>30</td><td>-</td></tr>
+</table>
+<table>
+<tr><th>Id</th><th>Method</th><th>Level / stage</th><th>Status</th><th>Compliance</th><th>Documents</th></tr>
+<tr><td>MR-001</td><td>T,D</td><td>mission / CRR</td><td>open-iov</td><td>-</td><td>EM band test at QR; first light and calibration COM-011/012</td></tr>
+<tr><td>MR-002</td><td>A</td><td>mission / CDR</td><td>closed</td><td>yes</td><td>orbit.yaml, mission.yaml; launch-provider orbit</td></tr>
+<tr><td>MR-003</td><td>A,R</td><td>mission / CDR</td><td>closed</td><td>yes</td><td>prop.yaml 2-yr dV budget; eps.yaml 3-yr EOL case</td></tr>
+<tr><td>SR-MASS-001</td><td>I</td><td>system / AR</td><td>open-ncr</td><td>no</td><td>EV-MFG-0001 (inspection, PFM weighing 2026-04-08; dry mass against the 12.00 kg allocation less the 0.378 kg iodine load (11.622 kg): FAIL); EV-MFG-0001</td></tr>
+<tr><td>SR-PWR-001</td><td>A,T</td><td>system / AR</td><td>closed</td><td>yes</td><td>power_budget.py worst beta; array illumination test at AR</td></tr>
+<tr><td>SR-PWR-002</td><td>A,R</td><td>system / CDR</td><td>closed-ops</td><td>partial</td><td>imaging duty &lt;= 77.9 % rule in the flight operations manual</td></tr>
+<tr><td>SR-LNK-001</td><td>A,T</td><td>system / AR</td><td>closed</td><td>yes</td><td>link_budget_ladder.py; RF compatibility test with a station</td></tr>
+<tr><td>SR-DAT-001</td><td>A,D</td><td>system / ORR</td><td>closed</td><td>yes</td><td>end-to-end data-flow test, image dump at 128 kbit/s</td></tr>
+<tr><td>SR-DV-001</td><td>A</td><td>system / CDR</td><td>closed</td><td>yes</td><td>rocket equation, capability 354.3 vs 65.76 m/s</td></tr>
+<tr><td>SR-EOL-001</td><td>A</td><td>system / CDR</td><td>open-ncr</td><td>-</td><td>dvbud disposal: 5.19 yr</td></tr>
+<tr><td>SR-RED-001</td><td>R,I</td><td>system / AR</td><td>closed</td><td>yes</td><td>EV-MFG-0002 (inspection, ABCL eosat1-AR: cold-redundant OBC pair, two S-band transceivers and power path installed; PCA: pass); EV-MFG-0002</td></tr>
+<tr><td>SR-AOCS-001</td><td>A,T</td><td>system / CRR</td><td>open-iov</td><td>-</td><td>AOCS simulation (CDR); sensor tests (QR); COM-003/005 in orbit</td></tr>
+<tr><td>SR-PL-001</td><td>A,T</td><td>system / CRR</td><td>open-iov</td><td>-</td><td>payload.yaml geometry 33.4 m; EM optical test; first light</td></tr>
+<tr><td>SR-THM-001</td><td>A,T</td><td>system / AR</td><td>open-ncr</td><td>-</td><td>tcs.yaml network; PFM thermal-vacuum; S2 findings open</td></tr>
+<tr><td>SR-LCH-001</td><td>T</td><td>system / AR</td><td>closed</td><td>yes</td><td>PFM random vibration at protoflight level 8.19 grms (V1)</td></tr>
+<tr><td>SR-RAD-001</td><td>A</td><td>system / CDR</td><td>closed</td><td>yes</td><td>dose-depth analysis with 2.5 mm Al (D3)</td></tr>
+<tr><td>SR-WDG-001</td><td>I,T</td><td>subsystem / AR</td><td>open-ncr</td><td>-</td><td>obdh.yaml 30 s; manual states 10 s (S6/S7)</td></tr>
+<tr><td>SR-CLK-001</td><td>A,T</td><td>subsystem / AR</td><td>open-ncr</td><td>-</td><td>obdh.yaml 12 ppm; manual states &lt; 1 ms/day (S6/S7)</td></tr>
+<tr><td>SR-FDIR-001</td><td>T,D</td><td>system / ORR</td><td>closed</td><td>yes</td><td>17 protection rules exercised on FlatSat and simulator</td></tr>
+<tr><td>SR-ITU-001</td><td>A</td><td>system / CDR</td><td>open-ncr</td><td>-</td><td>S-band PFD vs ITU RR Article 21 (L1, S8 finding)</td></tr>
+<tr><td>SR-CDS-001</td><td>I,T</td><td>system / AR</td><td>open-ncr</td><td>-</td><td>first transmission vs CDS 45-min rule (V2, V1 finding)</td></tr>
+<tr><td>SR-DRAG-001</td><td>A</td><td>system / CDR</td><td>open-ncr</td><td>-</td><td>drag area 0.07 m2 below 0.0827 m2 ram face (S5 finding)</td></tr>
+<tr><td>SR-PROP-001</td><td>T,D</td><td>subsystem / ORR</td><td>closed</td><td>yes</td><td>arm interlocks: PFM functional test; simulator demonstration</td></tr>
+<tr><td>IR-EPS-001</td><td>T</td><td>interface / QR</td><td>closed</td><td>yes</td><td>EV-AIT-TR-AIT-EPS-001B-EX-01 (test, TR-AIT-EPS-001B-EX, run RUN-EXAMPLE-001, steps 1.1, 1.2, 1.3, 1.5, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 7.9: pass); EV-AIT-TR-AIT-EPS-001B-EX-01</td></tr>
+<tr><td>IR-PL-001</td><td>T</td><td>interface / QR</td><td>closed</td><td>yes</td><td>EM imager on FlatSat: 5.0 V rail, 5.5 / 2.4 W</td></tr>
+<tr><td>IR-TTC-001</td><td>T</td><td>interface / AR</td><td>closed</td><td>yes</td><td>PFM RF test, 2025.0 / 2200.0 MHz</td></tr>
+<tr><td>IR-GS-001</td><td>A</td><td>interface / ORR</td><td>closed</td><td>yes</td><td>station acceptance data, G/T 18.5-22.0 dB/K</td></tr>
+<tr><td>OR-001</td><td>T,D</td><td>operations / ORR</td><td>closed</td><td>yes</td><td>separation-timer test (AR); LEOP simulation (ORR)</td></tr>
+<tr><td>OR-002</td><td>T,D</td><td>operations / ORR</td><td>closed</td><td>yes</td><td>command-loss switch: FlatSat test; simulator run 24 h</td></tr>
+<tr><td>OR-003</td><td>D</td><td>operations / ORR</td><td>closed</td><td>yes</td><td>73 cards flown on the simulator; static audit, 0 findings</td></tr>
+</table>
+<h2>6. Risk register at the AR</h2>
+<p>Scoring scheme: D1 5 x 5 risk matrix (score = likelihood x consequence, four bands).</p>
+<table>
+<tr><th>Id</th><th>Risk</th><th>L</th><th>C</th><th>Score</th><th>Band</th><th>Cell in ecss_m_st_80c_example</th><th>Status</th><th>Mitigation or disposition</th></tr>
+<tr><td>R-02</td><td>Drag above design case -&gt; drag make-up uses dV margin -&gt; disposal reserve eroded</td><td>3</td><td>4</td><td>12</td><td>high</td><td>C4 medium (unacceptable)</td><td>open</td><td>S5 ruling on drag area (D2-DR-11); 38 m/s reserve rule in prop.yaml</td></tr>
+<tr><td>R-07</td><td>On-board parameter changed without verification -&gt; wrong control response -&gt; loss of spacecraft (Hitomi pattern)</td><td>2</td><td>5</td><td>10</td><td>high</td><td>B5 medium (unacceptable)</td><td>open</td><td>in-flight change procedure (D2 Chapter 14), verified at the ORR</td></tr>
+<tr><td>R-03</td><td>Low solar activity -&gt; slower decay after disposal -&gt; residual life &gt; 5 yr</td><td>3</td><td>3</td><td>9</td><td>medium</td><td>C3 low (acceptable)</td><td>open</td><td>-</td></tr>
+<tr><td>R-05</td><td>Single-string magnetometer, gyros, propulsion -&gt; unit failure -&gt; loss of capability</td><td>2</td><td>4</td><td>8</td><td>medium</td><td>B4 low (acceptable)</td><td>open</td><td>-</td></tr>
+<tr><td>R-01</td><td>Phase B mass growth -&gt; wet mass exceeds launch allocation -&gt; no launch slot without deviation</td><td>2</td><td>3</td><td>6</td><td>medium</td><td>B3 low (acceptable)</td><td>open</td><td>request for deviation on SR-MASS-001 and a mission-specific allocation (X-02); RFD-001</td></tr>
+<tr><td>R-04</td><td>Imager at TRL 5 at PDR -&gt; EM test failure -&gt; CDR slip</td><td>2</td><td>3</td><td>6</td><td>medium</td><td>B3 low (acceptable)</td><td>open</td><td>EM thermal-vacuum and imaging test before CDR</td></tr>
+<tr><td>R-06</td><td>Operator commands continuous imaging at worst beta -&gt; battery drained -&gt; safe mode, lost data</td><td>2</td><td>3</td><td>6</td><td>medium</td><td>B3 low (acceptable)</td><td>open</td><td>imaging duty rule in the flight operations manual (SR-PWR-002)</td></tr>
+</table>
+<p>Counts by band: critical 0, high 2, medium 5, low 0. Sum of scores 57. Unacceptable under the scheme: 2.</p>
+<h2>7. Open items at the AR</h2>
+<table>
+<tr><th>Type</th><th>Listed</th><th>Open</th><th>Open, major</th><th>Open items</th></tr>
+<tr><td>RFD</td><td>1</td><td>1</td><td>1</td><td>RFD-001</td></tr>
+</table>
+<p><strong>NCR tally (QR)</strong></p>
+<table>
+<tr><th>Quantity</th><th>Value</th></tr>
+<tr><td>Raised</td><td>27</td></tr>
+<tr><td>Withdrawn</td><td>0</td></tr>
+<tr><td>Rejected</td><td>0</td></tr>
+<tr><td>Valid</td><td>27</td></tr>
+<tr><td>Major</td><td>5</td></tr>
+<tr><td>Minor</td><td>22</td></tr>
+<tr><td>Open at the QR</td><td>11 (3 major)</td></tr>
+<tr><td>Open at the AR</td><td>6 (2 major)</td></tr>
+</table>
+<h2>10. Inputs</h2>
+<table>
+<tr><th>File</th><th>SHA-256</th></tr>
+<tr><td>budget_mass.yaml</td><td>5c138f3a1fe92a52</td></tr>
+<tr><td>budget_power_arc.yaml</td><td>462e63fcb408d450</td></tr>
+<tr><td>evidence_ait.yaml</td><td>64d14e54b9eb3e36</td></tr>
+<tr><td>evidence_mfg.yaml</td><td>9d6dbcf8a7ed1e5f</td></tr>
+<tr><td>gates_ar.yaml</td><td>7528daa1791519f3</td></tr>
+<tr><td>items_ar.yaml</td><td>54769b9c1a23d7f2</td></tr>
+<tr><td>pack_ar.yaml</td><td>e3fb7f08cac0421e</td></tr>
+<tr><td>risks_x09.yaml</td><td>d35dab6c50bce7d2</td></tr>
+<tr><td>vcd_ar.yaml</td><td>07bce621f9178ed0</td></tr>
+</table>
+<p><strong>Assumed data sets</strong></p>
+<ul>
+<li>risk register: [ASSUMPTION D2 X-09, E10-1] teaching register of the volume</li>
+<li>open items: items_ar.yaml: [ASSUMPTION D2 E9-3] NCR counts of the PFM campaign</li>
+</ul>
+<p><strong>Findings while building the pack</strong></p>
+<ul>
+<li>evidence EV-MFG-0003 names unknown requirement PA-05</li>
+</ul>
+<h2>Checks</h2>
+<ul>
+<li><strong>FAIL</strong> board outcome: NO GO: must-pass failed 1, partial 1, not assessed 1</li>
+</ul>
+</body>
+</html>

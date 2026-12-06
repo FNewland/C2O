@@ -451,3 +451,12 @@ Copied from analysis/CHANGES_chNN.md and CHANGES_appendices.md, which stay in pl
 #### Plan updates suggested for PLAN.md (not edited by this agent)
 - Chapter 13–15 script names as written; Appendix E added; tools: T7 `powerbal` replaces eps_sizing/battery_cycling.
 
+
+
+## 2026-12-04 — Iodine propulsion baseline (partial revision)
+
+- `analysis/ch10_trip_levels.py` no longer reads `catbed_heater_w` / `valve_power_w`: the `prop` line is `simulation.yaml` `eps.line_power_w.prop` = 82 W (60 W firing, 20 W reservoir heater, 2 W PPU standby). Rerun: prop row 82.0 W, 3.417 A, trip 4.00 A, ratio 1.17, fault power 133.6 W, proposed 5.15 A; sums 148.0 W, 6.17 A, trips 12.40 A.
+- `analysis/ch10_harness.py`: prop line 82 W (former 14 W). Rerun: 3.417 A; drop 673.5 / 423.5 / 266.4 mV in AWG 28 / 26 / 24; total loss 1.559 W (AWG 26).
+- Chapter 10: Table 10.1 row 8, Table 10.2 prop row, "two trips are tight", proposed trips, sanity check, harness paragraph. New finding S3-DR-27 (Appendix E): trip ratio 1.17, AWG 24 single pair over the 240 mV allocation (three paralleled pairs 88.8 mV), worst-case line sum 6.17 A above the 6 A pin rating.
+- `analysis/ch12_budget.py`: manoeuvre case is now one 20-minute iodine arc per orbit (27.1 Wh, 17.21 W orbit average): 40.05 W, ratio 1.14, GSFC margin 12.3 %, surplus 8.85 Wh; former case kept as `former_manoeuvre_W`. Chapter 12 WE 12.4, Tables 12.2 and 12.3, summary and answer 12.8 updated. The simulator export behind the 'simulator' column (`ch12_sim_export.py`) is still the former run and is marked to rerun; S5's 39.2 W is quoted meanwhile.
+- Appendix B trip row already reads 4.0 A (82 W line). Second pass (2026-12-04): Chapter 7 problem 7 (inhibits for an iodine thruster: no valves or pressure vessel, heater and high-voltage supplies), Chapter 12 opening (peak draw 148.0 W; 80.0 W with the former line), Chapter 13 (propulsion model bills reservoir heater, ignition and firing), Chapter 15 (manoeuvre-scheduling rule: an arc orbit with the FPA cooler is 40.05 + 15 × 1300/5669.3 = 43.49 W, ratio 1.04; disposal as 459 arcs over 30 days at 17.18 W above nominal). Still marked to rerun: `ch12_sim_export.py`. Draft PDF rebuilt 2026-12-04.

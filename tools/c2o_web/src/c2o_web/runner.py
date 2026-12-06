@@ -33,6 +33,7 @@ from pathlib import Path
 import yaml
 
 from .config import Config
+from . import registry
 from .registry import Tool
 from .workspace import Workspace, WorkspaceError
 
@@ -163,6 +164,7 @@ class Runner:
         self.started_total = 0
         (Path(cfg.data_dir) / "mplcache").mkdir(parents=True, exist_ok=True)
         self._read_roots = self._compute_read_roots()
+        self._repo = find_repo_root([t.root for t in self.tools.values()] + [self.cfg.eosat1_root])
 
     def _compute_read_roots(self) -> list[str]:
         roots: list[str] = list(self.cfg.extra_read_roots)
@@ -189,11 +191,24 @@ class Runner:
         return sorted(set(roots))
 
     # -- one child process
-    async def _exec(self, run_dir: Path, spec: dict, lang: str) -> tuple[str, dict]:
+    def _tool_sandbox(self, tool: Tool | None) -> dict:
+        """The exceptions a tool declared (registry.web_options), as worker spec keys."""
+        w = (tool.web if tool is not None else None) or {}
+        out: dict = {}
+        if w.get("loopback"):
+            out["net"] = "loopback"
+        if w.get("child_modules"):
+            out["child_modules"] = list(w["child_modules"])
+        if w.get("read") and self._repo is not None:
+            out["extra_read"] = [str(self._repo / r) for r in w["read"] if (self._repo / r).is_dir()]
+        return out
+
+    async def _exec(self, run_dir: Path, spec: dict, lang: str, tool: Tool | None = None) -> tuple[str, dict]:
         (run_dir / "tmp").mkdir(exist_ok=True)
-        spec = {**spec, "allow_read": self._read_roots,
+        extra = self._tool_sandbox(tool)
+        spec = {**spec, "allow_read": self._read_roots + extra.pop("extra_read", []),
                 "allow_write": [str(Path(self.cfg.data_dir).resolve() / "mplcache")],
-                "sys_path": list(self.cfg.extra_sys_path)}
+                "sys_path": list(self.cfg.extra_sys_path), **extra}
         (run_dir / "spec.json").write_text(json.dumps(spec), encoding="utf-8")
         log = open(run_dir / "log.txt", "wb")
         try:
@@ -263,14 +278,21 @@ class Runner:
                     dst = inp / rel
                     dst.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(p, dst)
+        self._copy_inputs(tool, inp)
         if source == "example":
             if name not in tool.examples:
                 raise WorkspaceError("err.no_example")
+            if (inp / name).parent != inp:
+                self._copy_inputs(tool, (inp / name).parent)          # beside an example in a sub-folder
+            self._localise(tool, inp / name)
             return str(inp / name)
         cdir = ws.cases_dir(tool.key)
         for c in ws.list_cases(tool.key):
             shutil.copyfile(cdir / c["name"], inp / c["name"])
+            if c["name"] != name:              # a sibling the case may name: the tool reads it too,
+                self._strip_meta(inp / c["name"])   # and refuses the metadata keys
         target = inp / name
+        self._localise(tool, target)
         try:
             doc = yaml.safe_load(target.read_text(encoding="utf-8"))
         except (OSError, yaml.YAMLError):
@@ -280,6 +302,41 @@ class Runner:
             target.write_text(yaml.safe_dump({k: v for k, v in doc.items() if k not in META_KEYS},
                                              sort_keys=False, allow_unicode=True), encoding="utf-8")
         return str(target)
+
+    def _copy_inputs(self, tool: Tool, inp: Path) -> None:
+        """The repository data files a tool declared (``inputs``), copied beside the cases."""
+        for i in (tool.web or {}).get("inputs", []):
+            if self._repo is None:
+                return
+            src = (self._repo / i["path"]).resolve()
+            if (src.is_file() and not (self._repo / i["path"]).is_symlink() and src.is_relative_to(self._repo.resolve())
+                    and src.stat().st_size < 1024 * 1024):
+                dst = inp / src.name
+                if not dst.exists():
+                    shutil.copyfile(src, dst)
+
+    @staticmethod
+    def _localise(tool: Tool, case: Path) -> None:
+        if not (tool.web or {}).get("inputs"):
+            return
+        try:
+            text = case.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            return
+        new = registry.localise_inputs(tool, text)
+        if new != text:
+            case.write_text(new, encoding="utf-8")
+
+    @staticmethod
+    def _strip_meta(path: Path) -> None:
+        """Remove the case metadata from a sibling file in the run's input (never from the saved case)."""
+        try:
+            doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+        except (OSError, yaml.YAMLError, UnicodeDecodeError):
+            return
+        if isinstance(doc, dict) and any(k in doc for k in META_KEYS):
+            path.write_text(yaml.safe_dump({k: v for k, v in doc.items() if k not in META_KEYS},
+                                           sort_keys=False, allow_unicode=True), encoding="utf-8")
 
     def queue_state(self) -> dict:
         return {"running": self.running, "waiting": self.waiting, "slots": self.cfg.concurrency,
@@ -330,7 +387,7 @@ class Runner:
                 try:
                     state, res = await self._exec(run_dir, {
                         "mode": "run", "tool": tool.key, "cli_module": tool.cli_module,
-                        "case": case_path, "out": str(run_dir / "out"), "lang": lang}, lang)
+                        "case": case_path, "out": str(run_dir / "out"), "lang": lang}, lang, tool)
                 finally:
                     self.running -= 1
             if state == "finished":

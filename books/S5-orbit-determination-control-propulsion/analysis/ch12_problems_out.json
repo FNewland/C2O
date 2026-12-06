@@ -8,15 +8,17 @@
     "LMP-103S": 0.30501775285556804,
     "Water (resistojet, illustrative Isp)": 0.5558372944488909,
     "R134a (cold gas)": 1.719190970640474,
-    "Butane (cold/warm gas)": 2.049478891108349
+    "Butane (cold/warm gas)": 2.049478891108349,
+    "Iodine (solid, gridded ion, EOSAT-1 design Isp)": 0.014478795773928401
   },
   "P5_ibit_mNs": 6.9953917050691246,
   "P5_dv_mm_s": 0.5829493087557603,
   "P6_units_dv": {
     "VACCO MiPS (max)": 20.697871870145526,
     "Busek BGT-X5": 46.04698813761708,
-    "EOSAT-1 module": 66.88412972531356,
-    "ENPULSION NANO R3": 431.189016386396
+    "EOSAT-1 former module": 66.88412972531356,
+    "ENPULSION NANO R3": 431.189016386396,
+    "ThrustMe NPT30-I2-1U (rated, at the EOSAT-1 design Isp)": 452.3879768958932
   },
   "P7_dv_wrong": 64.76046144394914,
   "P7_err_pct": -3.1751452700156335,
@@ -34,5 +36,11 @@
   "text_dv_2500s_at_fraction": 803.895789967711,
   "text_isp_shortfall_pct": 1.612367357725042,
   "text_volume_ratio_lmp_r134a": 0.17741935483870971,
-  "text_mdot_ratio_eol_bol": 0.47588991544833603
+  "text_mdot_ratio_eol_bol": 0.47588991544833603,
+  "P9_iodine_ve_m_s": 11424.747249999999,
+  "P9_iodine_mdot_mg_s": 0.07002343093410668,
+  "P9_jet_power_W": 4.569898899999999,
+  "P9_jet_eff": 0.07616498166666666,
+  "text_iodine_dv_40s": 12.165758721673217,
+  "text_iodine_dv_2500s": 760.3599201045762
 }

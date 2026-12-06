@@ -44,11 +44,11 @@ def case(module, name, source, expected, obtained, tol, unit, how):
 
 # ---------------------------------------------------------------- dispenser
 case("dispenser", "EOSAT-1 margin to CDS Rev 14.1 6U (12.00 kg)", "CDS14 Table 1; H1b",
-     -0.40, B["H1.margin[CDS Rev 14.1 6U (Table 1)]"]["value"], 0.005, "kg", "00_baseline_check")
+     -0.378, B["H1.margin[CDS Rev 14.1 6U (Table 1)]"]["value"], 0.005, "kg", "00_baseline_check")
 case("dispenser", "EOSAT-1 margin to EXOpod Nova 6UXL (16.0 kg)", "EXONOVA Table 1; H1c",
-     3.60, B["H1.margin[EXOpod Nova 6UXL (UM rev 1.2 Table 1)]"]["value"], 0.005, "kg", "00_baseline_check")
+     3.622, B["H1.margin[EXOpod Nova 6UXL (UM rev 1.2 Table 1)]"]["value"], 0.005, "kg", "00_baseline_check")
 case("dispenser", "EOSAT-1 margin to J-SSOD W6U (6.8 kg)", "JSSOD; H1d",
-     -5.60, B["H1.margin[J-SSOD W6U (JAXA web page)]"]["value"], 0.005, "kg", "00_baseline_check")
+     -5.578, B["H1.margin[J-SSOD W6U (JAXA web page)]"]["value"], 0.005, "kg", "00_baseline_check")
 if C04:
     case("dispenser", "Z length minus 6UXL rail (365.9 mm), within +-0.5 mm", "EXONOVA Table 1",
          0.1, C04["env.Z_minus_6UXL_rail"]["value"], 0.05, "mm", "ch04_dispenser_fit")
@@ -57,7 +57,7 @@ if C04:
          0.05, "%", "ch04_dispenser_fit (hand check 5.1/45)")
 
 # ---------------------------------------------------------------- pressure
-case("pressure", "Blowdown end pressure reproduces prop.yaml 9.33 bar", "prop.yaml tank_pressure_eol_bar",
+case("pressure", "Blowdown end pressure reproduces the former prop.yaml 9.33 bar", "former prop.yaml tank_pressure_eol_bar (held, _former_prop.py)",
      9.33, B["H2.check.EOL_pressure"]["value"], 0.005, "bar", "00_baseline_check")
 E_is = B["H2.stored_energy[N2]"]["value"]
 case("pressure", "Isentropic energy below the expansion-to-vacuum bound pV/(g-1)", "analytic limit",

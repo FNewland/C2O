@@ -51,9 +51,9 @@ ECSS-E-ST-32 applies its requirements across all of these, and the factors of sa
 
 ### 1.2.1 Envelope, mass and the unit layout
 
-EOSAT-1 is a 6U CubeSat with a body of 100 × 226 × 366 mm in its X, Y and Z axes (`geometry.yaml`). The deployment axis, along which the rails run and the dispenser ejects the spacecraft, is body Z. In orbit, −Z points at the Earth and carries the imager aperture; +Z carries the star trackers, the GPS antenna and a patch antenna. The configured dry mass is 12.0 kg and the propellant load 0.400 kg, so the wet mass at beginning of life is 12.40 kg (`prop.yaml`; NUMBERS H1.1).
+EOSAT-1 is a 6U CubeSat with a body of 100 × 226 × 366 mm in its X, Y and Z axes (`geometry.yaml`). The deployment axis, along which the rails run and the dispenser ejects the spacecraft, is body Z. In orbit, −Z points at the Earth and carries the imager aperture; +Z carries the star trackers, the GPS antenna and a patch antenna. The configured dry mass is 12.0 kg and the iodine load 0.378 kg, so the wet mass at beginning of life is 12.378 kg (`prop.yaml`; NUMBERS H1.1). Until 4 December 2026 EOSAT-1 carried an LMP-103S monopropellant module with 0.400 kg of propellant and a wet mass of 12.40 kg.
 
-That wet mass exceeds the 12.00 kg the CDS gives as the typical maximum for a 6U by 0.40 kg (3.3 %). The CDS allows a larger mass by agreement with the dispenser provider [CDS-14.1, 2.2.10], so the book adopts a SpaceX rideshare in an Exolaunch EXOpod Nova slot fitted for 6UXL rails `[EXTENSION E-01]`. The EOSAT-1 body length of 366 mm matches the Nova 6UXL rail length of 365.9 mm, and the Nova manual allows 16.0 kg in that slot [EXOPOD-NOVA], so EOSAT-1 has a 22.5 % margin to its dispenser limit (NUMBERS H1.4). The series baseline treats the CDS exceedance as a waiver to be agreed with the launch provider and taught openly; Section 1.3 writes it into a requirement, and V2, *Launch Interfaces and Procurement*, owns the agreement.
+That wet mass exceeds the 12.00 kg the CDS gives as the typical maximum for a 6U by 0.378 kg (3.2 %). The CDS allows a larger mass by agreement with the dispenser provider [CDS-14.1, 2.2.10], so the book adopts a SpaceX rideshare in an Exolaunch EXOpod Nova slot fitted for 6UXL rails `[EXTENSION E-01]`. The EOSAT-1 body length of 366 mm matches the Nova 6UXL rail length of 365.9 mm, and the Nova manual allows 16.0 kg in that slot [EXOPOD-NOVA], so EOSAT-1 has a 22.6 % margin to its dispenser limit (16.0 − 12.378)/16.0 (22.5 % with the former module; NUMBERS H1.4). The series baseline treats the CDS exceedance as a waiver to be agreed with the launch provider and taught openly; Section 1.3 writes it into a requirement, and V2, *Launch Interfaces and Procurement*, owns the agreement.
 
 The configuration fixes some positions and leaves others free. The imager sits on the −Z centreline (`geometry.yaml` payload position at z = −0.183 m, the −Z face). The thruster sits at the centre of the −X face and thrusts along +X. The star trackers are on +Z. Everything else is the structural designer's choice, and S1 places the units as in Table 1.1 `[EXTENSION E-10]`, which reproduces the configured thrust offset: the layout gives a centre of gravity at (0.0, −5.1, +0.4) mm wet, 5.2 mm from the thrust line against the 5.0 mm in `prop.yaml` (NUMBERS H1b.1, H1b.4).
 
@@ -62,17 +62,19 @@ The configuration fixes some positions and leaves others free. The imager sits o
 | Item | Mass (kg) | Centroid (x, y, z) mm | Reason for position |
 |---|---|---|---|
 | Structure (frame, decks, harness, fasteners) | 3.20 | (0, 0, 0) | Symmetric frame |
-| Unallocated dry mass | 0.77 | (0, 0, 0) | Held at the centre until allocated |
+| Unallocated dry mass | 1.10 | (0, 0, 0) | Held at the centre until allocated (0.77 kg plus the 0.33 kg the iodine unit saves) |
 | Body panels ±X, ±Y, +Z, −Z | 0.42, 0.42, 0.19, 0.19, 0.12, 0.15 | face centres | Cells on five faces, radiator on −Z |
 | Solar wings, stowed (two) | 1.07 each | symmetric pair | See the finding in §1.2.2 |
 | Imager | 1.10 | (0, 0, −95) | On the −Z centreline, 176 mm long |
-| Propulsion module, dry + propellant | 1.15 + 0.40 | (0, 0, +52) | 1U module above the imager; nozzle on −X |
+| Propulsion unit (iodine thruster), dry + iodine | 0.82 + 0.378 | (0, 0, +52) | 96 × 96 × 113 mm unit above the imager; thrust axis +X, exit plane on −X (S1-DR-11) |
 | Battery | 0.60 | (0, −75, −90) | Side bay beside the imager |
 | OBC stack | 0.35 | (0, +75, −90) | Side bay beside the imager |
 | TT&C | 0.30 | (0, +75, +100) | Near the zenith patch |
 | AOCS suite | 0.90 | (0, −75, +100) | Wheels; trackers on +Z |
 
-*[Source: `sim/configs/eosat1/subsystems/tcs.yaml`, `prop.yaml`, `geometry.yaml`; EOSAT1_EXTENSIONS.md E-10; NUMBERS H1b]*
+*[Source: `sim/configs/eosat1/subsystems/tcs.yaml`, `prop.yaml`, `geometry.yaml`; EOSAT1_EXTENSIONS.md E-10; NUMBERS H1b; iodine unit 1.2 kg wet (ThrustMe NPT30-I2 brochure, via S5), 0.82 kg dry by estimate]*
+
+Chapters 5 to 11 and 13 were computed with the former module in this position (1.15 kg dry plus 0.400 kg propellant, 0.77 kg unallocated, 12.40 kg wet). Their finite-element and load results are marked to be refreshed when the NX decks are next run; the wet mass is 0.18 % lower now, and Chapter 12 already uses the iodine unit.
 
 ![Figure 1.1](figures/out/fig_s1_01_1_exploded.png)
 
@@ -106,9 +108,9 @@ In a dispenser, EOSAT-1 touches the outside world only through its rails. Along 
 >
 > The bracket carries this force in compression or tension (depending on the sign of the load) to its four fasteners, 27.0 N each, which put it into the −Z deck as four point loads. The deck bends between its edge fasteners and passes the load to the frame side members, which carry it as shear to the four rails. The rails then deliver the whole spacecraft's axial load to the dispenser door or pusher plate through their ends:
 >
-> $$F_{sc,ax} = 12.40 \times 10 \times 9.80665 = 1\,216.0\ \mathrm{N}$$
+> $$F_{sc,ax} = 12.378 \times 10 \times 9.80665 = 1\,213.9\ \mathrm{N}$$
 >
-> or 304.0 N on each rail end, a bearing stress of 7.20 MPa on 6.5 × 6.5 mm.
+> or 303.5 N on each rail end, a bearing stress of 7.18 MPa on 6.5 × 6.5 mm (1 216.0 N, 304.0 N and 7.20 MPa with the former 12.40 kg).
 >
 > **Lateral case, 17 g in the X-Y plane.**
 >
@@ -118,7 +120,7 @@ In a dispenser, EOSAT-1 touches the outside world only through its rails. Along 
 >
 > **Design loads.** With the Phase B chain, the imager interface must be designed for 178.0 N axial and 302.6 N lateral at yield, and 202.3 N and 343.8 N at ultimate.
 >
-> **Sanity check.** The imager is 8.9 % of the wet mass, so its axial load should be 8.9 % of the spacecraft's 1 216.0 N, which it is (107.9 N). The rail-end stress of 7.20 MPa equals NUMBERS H6.7, computed independently in the baseline script. The quasi-static loads are small for a part this size; Chapter 9 shows that random vibration gives the imager a 3σ equivalent load of 444 N (NUMBERS H5.4), 2.42 times the lateral limit load and 1.29 times the lateral design ultimate load computed here, so the quasi-static case does not size this joint.
+> **Sanity check.** The imager is 8.9 % of the wet mass, so its axial load should be 8.9 % of the spacecraft's 1 213.9 N, which it is (107.9 N). The rail-end stress with the former 12.40 kg, 7.20 MPa, equals NUMBERS H6.7, computed independently in the baseline script. The quasi-static loads are small for a part this size; Chapter 9 shows that random vibration gives the imager a 3σ equivalent load of 444 N (NUMBERS H5.4), 2.42 times the lateral limit load and 1.29 times the lateral design ultimate load computed here, so the quasi-static case does not size this joint.
 >
 > *[Source: analysis/ch01_mass_breakdown.py; NUMBERS_ch01 N1.6–N1.12]*
 
@@ -194,9 +196,9 @@ Common faults in structural requirements are a missing boundary condition (a fre
 
 | ID | Requirement | Source | Method | Status in this book |
 |---|---|---|---|---|
-| STR-01 | Wet mass at launch ≤ 16.0 kg | EXOPOD-NOVA Table 1; E-01 | A (budget), T (weighing) | 12.40 kg, margin 22.5 % (H1.4) |
+| STR-01 | Wet mass at launch ≤ 16.0 kg | EXOPOD-NOVA Table 1; E-01 | A (budget), T (weighing) | 12.378 kg, margin 22.6 % (H1.4: 12.40 kg, 22.5 % with the former module) |
 | STR-02 | Wet mass above the CDS 6U typical maximum (12.00 kg) to be agreed in writing with the dispenser provider | CDS 2.2.10 | R | Open; owner V2 |
-| STR-03 | Centre of gravity within ±20, ±45, ±70 mm of the geometric centre in X, Y, Z | CDS Table 2 mapped to body axes (H1b.3) | A, T (CG measurement) | (0.0, −5.1, +0.4) mm (H1b.1) |
+| STR-03 | Centre of gravity within ±20, ±45, ±70 mm of the geometric centre in X, Y, Z | CDS Table 2 mapped to body axes (H1b.3) | A, T (CG measurement) | (0.0, −5.2, −1.1) mm (Chapter 12; former module (0.0, −5.1, +0.4) mm, H1b.1) |
 | STR-04 | Body envelope 100 × 226 × 366 mm; protrusions only within the dispenser's allowed envelope | CDS; EXOPOD-NOVA | I | Stowed wing stacks to be checked (S1-DR-01) |
 | STR-05 | Rails of a CDS-listed aluminium alloy, hard anodised on contact faces; rail-end contact ≥ 6.5 × 6.5 mm | CDS 2.2.12, 2.2.13 | I, R | 7075-T7351, Type III anodise (E-09, Ch. 3) |
 | STR-06 | First elastic mode, fixed at the rails, ≥ 40 Hz; design goal ≥ 100 Hz | SPX-RPUG §4.1.1; E-07 | A, T | Ch. 8, 10, 13 |
@@ -299,7 +301,7 @@ The results of this chapter are verified as follows. The mass and centre-of-grav
 
 The structure of a small spacecraft carries loads, provides stiffness and holds geometry, and it supplies every mechanical, thermal and electrical mounting interface. Primary structure carries the whole spacecraft's load to the launch interface; secondary structure carries units to the primary structure; mechanisms are structure that moves. On EOSAT-1 the primary structure is a 6U frame whose four rails are the only contact with the dispenser: axial load leaves through 6.5 mm rail ends and lateral load through the clamped rail faces.
 
-EOSAT-1's wet mass of 12.40 kg exceeds the CDS 6U typical figure and fits an EXOpod Nova 6UXL slot with 22.5 % margin. Its structure node is 3.20 kg, split in this book into frame, decks, fasteners, harness and allowances; 0.77 kg of dry mass is carried by no node and is shown as unallocated. Drawing the stowed configuration showed that the 209 mm wing panels can stow only on the 226 mm ±X faces (S1-DR-01).
+EOSAT-1's wet mass of 12.378 kg exceeds the CDS 6U typical figure and fits an EXOpod Nova 6UXL slot with 22.6 % margin. Its structure node is 3.20 kg, split in this book into frame, decks, fasteners, harness and allowances; 1.10 kg of dry mass is carried by no node and is shown as unallocated. Drawing the stowed configuration showed that the 209 mm wing panels can stow only on the 226 mm ±X faces (S1-DR-01).
 
 Structural requirements come from the CDS, the launcher guide, the dispenser manual and the mission, and each must carry a measurable criterion, a condition and a verification method. The structural engineer's deliverables follow the ECSS phases from a Phase A estimate to the Phase D correlation report. CubeSats use a protoflight model because a second spacecraft is unaffordable, which makes the choice of test levels a design decision. A parametric mass rule is useful in Phase A only with a clear statement of what it excludes; SpaceCDF's rule covers 1.14 kg of EOSAT-1's 3.20 kg structure node.
 

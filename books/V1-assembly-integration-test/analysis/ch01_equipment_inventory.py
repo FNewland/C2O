@@ -10,7 +10,8 @@ Independent checks
   * mass roll-up by two bookkeeping routes: (a) the thermal-network node masses
     of tcs.yaml plus the battery and propulsion entries it gives as heat
     capacities, (b) the dry mass in prop.yaml / aocs.yaml. Their difference is
-    the unallocated mass (series baseline: 11.23 kg vs 12.0 kg).
+    the unallocated mass (iodine baseline 2026-12-04: 10.90 kg vs 12.0 kg; the
+    former monopropellant module gave 11.23 kg).
   * wheel-mass check: 4 x the RW-0.03 datasheet mass quoted in aocs.yaml
     against the 0.9 kg AOCS node.
   * power-line count against eps.yaml power_lines.
@@ -46,8 +47,8 @@ nodes = {n["name"]: n for n in tcs["nodes"]}
 # Masses stated in the configuration (comments in tcs.yaml give the two
 # entries that the network stores as heat capacities).
 BATTERY_KG = 0.5 + 0.1          # tcs.yaml battery node comment: BPX 0.5 kg + 0.1 kg bracket
-PROP_DRY_KG = 1.15              # tcs.yaml prop node comment: module 1.15 kg dry
-THRUSTER_EST_KG = 50.0 / 900.0  # catbed node 50 J/K, at ~900 J/(kg K) [estimate]
+PROP_DRY_KG = 0.82              # tcs.yaml mass comment: iodine thruster 0.82 kg dry (prop + thruster nodes)
+FORMER_PROP_DRY_KG = 1.15       # former LMP-103S module, tcs.yaml at commit 300f32c (comparison only)
 RW_UNIT_KG = 0.185              # aocs.yaml reaction_wheels comment: RW-0.03 class ~185 g
 
 # Inventory rows: unit, supplier/reference document, config source, mass (kg or
@@ -75,8 +76,8 @@ rows = [
      None, "C", "S3 payload"),
     ("AOCS suite: 4 wheels, 3 rods, 2 star trackers, gyros, magnetometer, 6 Sun sensors, GPS", "RW-0.03 class wheels; NCTR-M016 class rods", "aocs.yaml; tcs.yaml aocs",
      nodes["aocs"]["mass_kg"], "B", "S2 avionics and RF"),
-    ("Green monopropellant module (dry)", "LMP-103S/ADN class 1U module", "prop.yaml; tcs.yaml prop",
-     PROP_DRY_KG, "C", "S3 payload and propulsion"),
+    ("Iodine gridded-ion thruster (dry)", "ThrustMe NPT30-I2-1U class", "prop.yaml; tcs.yaml prop, thruster",
+     PROP_DRY_KG, "B", "S3 payload and propulsion"),
 ]
 
 
@@ -96,9 +97,9 @@ def main():
     assert abs(route_a - m_rows) < 1e-9
     print(f"route B: prop.yaml dry              {dry_prop:.2f} kg   (aocs.yaml {dry_aocs:.2f})")
     print(f"unallocated dry mass                {unalloc:.2f} kg  = {unalloc/dry_prop*100:.1f} % of dry")
-    print(f"  with catbed estimate {THRUSTER_EST_KG:.3f} kg  -> route A {route_a+THRUSTER_EST_KG:.2f} kg,"
-          f" unallocated {dry_prop-route_a-THRUSTER_EST_KG:.2f} kg")
-    print(f"wet mass                            {wet:.2f} kg; over CDS 6U 12.00 kg by {wet-12.0:.2f} kg"
+    print(f"  former module {FORMER_PROP_DRY_KG} kg -> route A {route_a-PROP_DRY_KG+FORMER_PROP_DRY_KG:.2f} kg,"
+          f" unallocated {dry_prop-route_a+PROP_DRY_KG-FORMER_PROP_DRY_KG:.2f} kg (difference {FORMER_PROP_DRY_KG-PROP_DRY_KG:.2f} kg)")
+    print(f"wet mass                            {wet:.3f} kg; over CDS 6U 12.00 kg by {wet-12.0:.3f} kg"
           f" ({(wet-12.0)/12.0*100:.1f} %)")
     # largest contributors
     big = sorted([r for r in rows if r[3]], key=lambda r: -r[3])

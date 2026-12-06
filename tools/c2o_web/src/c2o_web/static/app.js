@@ -10,6 +10,7 @@
   const API = "/api/tools/" + encodeURIComponent(TOOL);
   let CAT = {};
   const caseTypes = JSON.parse((document.getElementById("case-types") || {}).textContent || "[]");
+  const caseFields = JSON.parse((document.getElementById("case-fields") || {}).textContent || "{}");
   const state = { editor: null, watching: null, shown: null, runs: [], pollTimer: null };
 
   function T(key, kw) {
@@ -201,7 +202,7 @@
           problemsList(probs, j.problems, T("ed.cannot_form")); probs.focus(); return false;
         }
         ed.doc = j.data;
-        ed.form = window.C2OForm.build(formHost, ed.doc, { T: T, keys: caseTypeOf(ed.doc).keys,
+        ed.form = window.C2OForm.build(formHost, ed.doc, { T: T, keys: caseTypeOf(ed.doc).keys, meta: caseFields,
           onChange: () => { ed.dirty = true; ed.formChanged = true; if (window.C2OVizApp) window.C2OVizApp.preview(pForm, TOOL, ed.form.getDoc(), T); } });
         if (window.C2OVizApp) window.C2OVizApp.preview(pForm, TOOL, ed.doc, T);
         ed.formChanged = false;
@@ -326,6 +327,7 @@
         const c = h("th", { scope: "row" });
         c.appendChild(h("span", { class: "mono" }, r.case || "–"));
         if (r.source === "example") c.appendChild(h("span", { class: "note" }, " (" + T("runs.example") + ")"));
+        if (r.source === "worked") c.appendChild(h("span", { class: "note" }, " (" + T("runs.worked") + ")"));
         row.appendChild(c);
         const o = h("td"); o.appendChild(runOutcome(r)); row.appendChild(o);
         const a = h("td"); const acts = h("span", { class: "actions" });
@@ -368,6 +370,7 @@
     const head = h("h3", { id: "result-h", tabindex: "-1" }, T("res.heading", { name: st.case || "" }));
     box.appendChild(head);
     if (r.title) box.appendChild(h("p", { class: "lead" }, r.title));
+    if (st.source === "worked") box.appendChild(h("p", { class: "note" }, T("res.worked_note")));
     // mission context and seeding (stored and shown, not yet enforced)
     if (st.context || (st.seeded_from && st.seeded_from.length)) {
       const dl = h("dl", { class: "stats" });
@@ -406,7 +409,7 @@
     const dl = h("p", { class: "buttons" });
     const z = h("a", { class: "button", href: API + "/runs/" + id + "/download" }, T("btn.download_zip"));
     dl.appendChild(z);
-    if (st.source === "case") {
+    if (st.source === "case" || st.source === "worked") {
       dl.appendChild(h("a", { class: "button", href: API + "/cases/" + encodeURIComponent(st.case) + "/download" }, T("btn.download_case")));
     }
     box.appendChild(dl);

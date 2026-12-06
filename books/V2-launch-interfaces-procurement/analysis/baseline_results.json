@@ -1,31 +1,31 @@
 {
   "H1.wet_mass": {
-    "value": 12.4,
+    "value": 12.378,
     "unit": "kg",
     "note": "prop.yaml sc_dry_mass_kg + propellant_mass_kg"
   },
   "H1.margin[CDS Rev 14.1 6U (Table 1)]": {
-    "value": -0.4,
+    "value": -0.378,
     "unit": "kg",
-    "note": "-3.3 % of the limit"
+    "note": "-3.2 % of the limit"
   },
   "H1.margin[EXOpod Nova 6U (UM rev 1.2 Table 1)]": {
-    "value": 1.6,
+    "value": 1.622,
     "unit": "kg",
-    "note": "+11.4 % of the limit"
+    "note": "+11.6 % of the limit"
   },
   "H1.margin[EXOpod Nova 6UXL (UM rev 1.2 Table 1)]": {
-    "value": 3.6,
+    "value": 3.622,
     "unit": "kg",
-    "note": "+22.5 % of the limit"
+    "note": "+22.6 % of the limit"
   },
   "H1.margin[J-SSOD W6U (JAXA web page)]": {
-    "value": -5.6,
+    "value": -5.578,
     "unit": "kg",
-    "note": "-82.4 % of the limit"
+    "note": "-82.0 % of the limit"
   },
   "H1.check.mass_per_U": {
-    "value": 2.067,
+    "value": 2.063,
     "unit": "kg/U",
     "note": "CDS Table 1 implies 2.00 kg/U"
   },

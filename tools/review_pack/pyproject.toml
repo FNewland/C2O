@@ -26,3 +26,12 @@ c2o_review_pack = ["data/*.yaml", "data/schemes/*.yaml", "i18n/*.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.c2o_web]
+# The web front-end copies the se_trace budgets, VCD and evidence the example packs name into each
+# run folder and points the case at the copies (tools/c2o_web/src/c2o_web/registry.py, web_options).
+inputs = [{path = "tools/se_trace/examples/eosat1/budgets/eosat1_mass.yaml"},
+          {path = "tools/se_trace/examples/eosat1/budgets/eosat1_power.yaml"},
+          {path = "tools/se_trace/examples/eosat1/budgets/eosat1_dv.yaml"},
+          {path = "tools/se_trace/examples/eosat1/vcd/eosat1_vcd_ar_sample.yaml"},
+          {path = "tools/se_trace/examples/eosat1/evidence/eosat1_evidence.yaml"}]

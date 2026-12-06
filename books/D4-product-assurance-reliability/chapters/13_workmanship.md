@@ -272,8 +272,8 @@ This worked example takes the harness from the PDM to the units as one helical b
 | FPA cooler | 15.0 W | `eps.yaml: fpa_cooler_power_w` |
 | Battery heater, OBC heater | 8.0 W, 4.0 W | `simulation.yaml: eps.line_power_w` |
 | AOCS line | 12.0 W | `simulation.yaml: eps.line_power_w.aocs_wheels` |
-| Propulsion line | 14.0 W (catbed 12 W + valves 2 W) | `simulation.yaml: eps.line_power_w.prop` |
-| Overcurrent thresholds | 0.3–2.5 A per line | `simulation.yaml: eps.overcurrent.thresholds_a` |
+| Propulsion line | 82.0 W (iodine thruster: 60 W firing + 20 W reservoir heater + 2 W PPU; former module 14.0 W) | `simulation.yaml: eps.line_power_w.prop` |
+| Overcurrent thresholds | 0.3–4.0 A per line (prop 4.0 A) | `simulation.yaml: eps.overcurrent.thresholds_a` |
 | Load-shed levels; over-voltage flag | 28.4, 27.8, 27.2, 26.5, 26.1 V; 34.0 V | `simulation.yaml: eps.load_shed.levels_v; eps.bus_protection.ov_v` |
 | Wire derating | Table 13.2 | MSFC-STD-3012A |
 | Bundle, wire, run | $N = 18$, 24 AWG, 0.5 m one way | assumption of this example |
@@ -296,15 +296,15 @@ The worst-case convention is the one Chapter 10 uses for the same lines, so that
 | htr_bat | 8.0 | 34.0 | 0.328 | 0.286 | 0.50 | 1.75 | 1.52 |
 | htr_obc | 4.0 | 34.0 | 0.164 | 0.143 | 0.30 | 2.10 | 1.83 |
 | aocs_wheels | 12.0 | 26.5 | 0.453 | 0.429 | 0.80 | 1.87 | 1.77 |
-| prop | 14.0 | 26.1 | 0.536 | 0.500 | 0.80 | 1.60 | 1.49 |
+| prop | 82.0 | 26.1 | 3.142 | 2.929 | 4.00 | 1.37 | 1.27 |
 
-*[Source: `analysis/ch13_harness.py`; inputs Table 13.3.]*
+*[Source: `analysis/ch13_harness.py`; inputs Table 13.3. The `prop` line is the iodine thruster's 82 W since 4 December 2026 (`simulation.yaml` `eps.line_power_w.prop`, trip 4.0 A); the former module's line was 14 W with a 0.80 A trip, 0.536 A worst case.]*
 
 Reading the table against the wire derating gives the following.
 
-**Load against wire.** The largest current is the FPA cooler's, 0.540 A at its 27.8 V shed level. That is 0.35 of the 1.53 A derated rating of a 24 AWG conductor of 150 °C wire in the bundle, and less again against 200 °C wire. Every line's load current fits 24 AWG with a wide margin. The voltage drop sanity check agrees: 24 AWG copper has a resistance of 78.4 mΩ/m, so the cooler loses 42 mV over a 2 × 0.5 m loop, 0.15 % of the bus voltage at its shed level.
+**Load against wire.** The largest current is now the propulsion line's, 3.142 A at its 26.1 V shed level, 2.06 times the 1.53 A derated rating of a 24 AWG conductor of 150 °C wire in the bundle and 1.34 times the 2.35 A rating for 200 °C wire; one 24 AWG pair cannot carry it, and over 2 × 0.5 m it drops 246 mV. Three paralleled pairs carry 1.05 A each, inside both ratings (finding D4-DR-16). Of the other lines the largest is the FPA cooler's, 0.540 A at its 27.8 V shed level, 0.35 of the 150 °C rating; those fit 24 AWG with a wide margin. The voltage drop sanity check agrees: 24 AWG copper has a resistance of 78.4 mΩ/m, so the cooler loses 42 mV over a 2 × 0.5 m loop, 0.15 % of the bus voltage at its shed level.
 
-**Trip against load.** The ratio of trip to the 28 V current spans 1.60 to 12.73, against the 1.5 the configuration comment states. The heater, cooler, AOCS, transmitter and propulsion lines sit between 1.60 and 2.55, a setting with room for inrush; Chapter 10 examines the low end, where the propulsion trip is only 1.49 times its worst-case current. The `ttc_rx`, `obc` and `payload` lines sit at 5.60, 9.33 and 12.73 times their 28 V current.
+**Trip against load.** The ratio of trip to the 28 V current spans 1.37 to 12.73, against the 1.5 the configuration comment states. The heater, cooler, AOCS and transmitter lines sit between 1.75 and 2.55, a setting with room for inrush. The propulsion line now sits at 1.37, and only 1.27 times its worst-case current, below the configuration's own 1.5 (S3 finding S3-DR-27). The `ttc_rx`, `obc` and `payload` lines sit at 5.60, 9.33 and 12.73 times their 28 V current.
 
 **Trip against wire.** Figure 13.3 shows the consequence. The payload trip of 2.5 A is above the derated bundle current of 24 AWG wire even for 200 °C wire (2.35 A). The OBC trip of 2.0 A is above the rating for 150 °C wire (1.53 A). A partial short on either line, drawing a current between the derated rating and the trip, would be allowed to persist indefinitely and would overheat the conductor inside the bundle, where it can damage the insulation of the neighbouring wires. The OBC line is worse placed than the table suggests: `obc` and `ttc_rx` are non-switchable, and the simulator's EPS model (`eps_basic.py`) applies the overcurrent trip only to switchable lines, so their configured thresholds are never enforced. Chapter 5 records that gap as a separate finding (D4-DR-04, no fault protection on the non-switchable lines); this chapter takes the payload line. Chapter 11 adds a second reason to look at the payload trip: with 2.3 A of headroom between load and trip, a single-event latch-up in a part behind the payload's converter cannot be seen at line level (D4-DR-10).
 
@@ -320,11 +320,13 @@ Reading the table against the wire derating gives the following.
 - **Second implementation.** Every worst-case current and trip ratio in Table 13.4 agrees with `analysis/ch10_derating.py`, written separately for Chapter 10.
 - **Second route.** The 150 °C bundle value is $4.7 \times 0.65 \times 0.5 = 1.53$ A by hand, as the script gives.
 - **Dimensional check.** $\rho/A = 1.724 \times 10^{-8}\ \Omega\,\mathrm{m} / 0.22 \times 10^{-6}\ \mathrm{m^2} = 0.0784\ \Omega/\mathrm{m}$.
-- **Bound.** All nine lines on at once, with no shedding, at 24.0 V would draw 3.21 A in total, which is the current the battery feed into the PDM must carry; that feed is a separate conductor (or pair of conductors) sized on its own and kept out of the 18-wire bundle.
+- **Bound.** All nine lines on at once, with no shedding, at 24.0 V would draw 6.04 A in total (3.21 A with the former 14 W propulsion line), which is the current the battery feed into the PDM must carry; that feed is a separate conductor (or pair of conductors) sized on its own and kept out of the 18-wire bundle.
 
 A side result is worth recording for the power budget. A resistive heater rated at 8 W at 28.8 V dissipates 11.15 W at 34.0 V, so near the top of the battery range the battery heater draws about 40 % more than the constant 8 W billed in `simulation.yaml`. In practice the heater runs when the battery is cold, which tends to be in eclipse and at lower state of charge, so the effect on the budget is small; S3, *Spacecraft Power Systems*, owns that question.
 
 ### 13.7.6 Design-review finding
+
+**D4-DR-16 — The iodine thruster's 82 W line exceeds one 24 AWG pair and loads the PDM input connector beyond its derating (4 December 2026).** The propulsion line's worst-case current of 3.142 A is above the derated bundle rating of a 24 AWG conductor for 150 °C and 200 °C wire, and its configured 4.0 A trip is above both as well, so a partial short between the rating and the trip would persist. Three paralleled 24 AWG pairs carry 1.05 A each and pass; the PFM harness case of the series' harness tool runs that arrangement (design note §11, item 4). With every line on, the PDM input carries about 5.95 A, 1.19 times the J1 connector rating at the 0.75 derating limit (design note, from the series' PCB tool). Options: (a) three paralleled pairs for the `prop` line and a trip coordinated with them; (b) a flight rule that excludes imaging and the high-rate transmitter during arcs, which brings the input inside the J1 derating; (c) a larger input connector. Owner: D4 with S3 (S3-DR-27) and S5.
 
 **D4-DR-13 — The payload line's overcurrent trip is not coordinated with the harness.** The configured payload trip of 2.5 A is 12.73 times the line current at 28 V and exceeds the derated current of a 24 AWG conductor in the PDM bundle for either wire rating (2.35 A for 200 °C wire, 1.53 A for 150 °C wire). A fault current between the wire rating and the trip would not be cleared. The OBC line's 2.0 A threshold would exceed the 150 °C rating as well, but it is not enforced at all (D4-DR-04, Chapter 5). The configuration comment ("about 150 % of nominal") describes, approximately, only the heater, cooler, AOCS and propulsion lines.
 

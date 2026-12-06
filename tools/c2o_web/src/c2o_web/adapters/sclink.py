@@ -29,7 +29,24 @@ def _budget(r):
         where = re.search(r"\((.*)\)", pc.get("detail", ""))
         verdicts.append(tile("viz.sl.worst", worst, "dB", pol, ">=", digits=1,
                              say=K("viz.sl.worst_say", m=worst, where=raw(where.group(1) if where else ""), p=pol)))
+    dt = get(r, "data", "design_table") or {}
     t = table(r, "design_table")
+    if num(dt.get("eirp_dbw")) is not None:          # the numbers the tool gives (no table text parsing)
+        L = [("viz.sl.eirp", dt.get("eirp_dbw"), "start"), ("viz.sl.fspl", -(num(dt.get("fspl_db")) or 0), "delta"),
+             ("viz.sl.atm", -(num(dt.get("atm_db")) or 0), "delta"), ("viz.sl.pol", -(num(dt.get("pol_db")) or 0), "delta"),
+             ("viz.sl.point", -(num(dt.get("pointing_db")) or 0), "delta"), ("viz.sl.impl", -(num(dt.get("impl_db")) or 0), "delta"),
+             ("viz.sl.other", -(num(dt.get("other_db")) or 0), "delta"), ("viz.sl.gt", dt.get("gt_dbk"), "delta"),
+             ("viz.sl.k", -(num(dt.get("k_dbw")) or 0), "delta"), ("viz.sl.cn0", dt.get("cn0_dbhz"), "total"),
+             ("viz.sl.rate", -(num(dt.get("rate_dbhz")) or 0), "delta"), ("viz.sl.ebn0", dt.get("ebn0_db"), "total"),
+             ("viz.sl.req", -(num(dt.get("required_ebn0_db")) or 0), "delta"), ("viz.sl.margin", dt.get("margin_db"), "total")]
+        steps = [{"name": n, "value": num(v), "kind": k} for n, v, k in L if num(v) is not None and (k != "delta" or abs(num(v)) > 1e-12)]
+        panels.append(panel("waterfall", "sl-dct", K("viz.sl.dct_title", what=K("viz.sl.dct_what", s=raw(dt.get("station", "")),
+                                                                                   t=raw(dt.get("tier", "")), e=num(dt.get("elevation_deg")) or 0)),
+                            say=K("viz.sl.dct_say", m=num(dt.get("margin_db")) or 0, p=pol if pol is not None else 0),
+                            unit="dB", y={"label": "viz.sl.level", "unit": "dB"}, steps=steps,
+                            limit={"value": pol, "label": "viz.sl.policy"} if pol is not None else None,
+                            gain_label="viz.sl.gain", loss_label="viz.sl.loss"))
+        t = None
     if t:
         steps = []
         for name, val, unit in (row[:3] for row in t["rows"]):

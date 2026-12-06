@@ -58,7 +58,7 @@ Until V4 passes, the lifetime results of this book are analyses with independent
 |---|---|---|---|
 | D1 Handbook thresholds | ESSBHBU003: steel flywheels above about 1 kg and similar dense parts may survive; aluminium parts demise | Steel flywheel series: 0.1, 0.25 and 0.5 kg demise; 1.0, 1.5, 2.0 and 3.0 kg survive (demise ratio 1.0 to 0.78) | Consistent with the handbook's threshold |
 | D2 EOSAT-1 screen | All parts demise at nominal heating | No survivor at nominal heating; with heating × 0.6 the four flywheels survive with 43.7 J each, casualty expectation 2.66 × 10⁻⁵ | Engineering estimate (masses and materials assumed, X-3 to X-5) |
-| D3 Material trade | Titanium tank against aluminium | Aluminium demises at 74.2 km; a titanium tank survives (demise ratio 0.72, 20.6 J), casualty area 0.477 m², expectation 7.67 × 10⁻⁶ | Engineering estimate |
+| D3 Material trade | Titanium tank against aluminium (former module's tank) | Aluminium demises at 74.2 km; a titanium tank survives (demise ratio 0.72, 20.6 J), casualty area 0.477 m², expectation 7.67 × 10⁻⁶ | Engineering estimate |
 | D4 Comparison with DRAMA/SARA or DAS | A published open comparison case | Not found (SOURCES.md, still to verify) | Pending |
 
 *[Source: `analysis/ch08_demise_screen.py` (output `ch08_demise_screen.out.json`); `analysis/appC_validation.py`]*

@@ -28,6 +28,9 @@ DAYS_PER_MONTH = 365.25 / 12.0          # mean Gregorian month, 30.4375 d
 ext = yaml.safe_load(open(HERE / "d2_extensions.yaml", encoding="utf-8"))
 orbit = yaml.safe_load(open(CFG / "orbit.yaml", encoding="utf-8"))
 prop = yaml.safe_load(open(CFG / "subsystems" / "prop.yaml", encoding="utf-8"))
+import sys as _sys  # noqa: E402
+_sys.path.insert(0, str(HERE))
+from _former_prop import FORMER_PROP, FORMER_ISP_MEAN_S, FORMER_DV_LINES  # noqa: E402
 
 ms = {k: (v if isinstance(v, dt.date) else dt.date.fromisoformat(str(v)))
       for k, v in ext["milestones"].items()}
@@ -113,17 +116,18 @@ cost_rows = {}
 for ph, (lo, hi) in factors.items():
     cost_rows[ph] = (lo * base_pw, hi * base_pw)
     print(f"    {ph:<34} x{lo:>4}-{hi:<5} -> {lo * base_pw:6.0f} - {hi * base_pw:6.0f} person-weeks")
-# EOSAT-1 detail: the change consumed dV margin instead of hardware
-m_dry, m_p = prop["sc_dry_mass_kg"], prop["propellant_mass_kg"]
-cap = ext["isp_mean_s"] * G0 * math.log((m_dry + m_p) / m_dry)
-calc = sum(ext["dv_lines"]["calculated"].values())
-maint = sum(ext["dv_lines"]["orbit_maintenance"].values())
-disp = ext["dv_lines"]["calculated"]["disposal_513_to_390"]
+# EOSAT-1 detail: the change consumed dV margin instead of hardware. The change was decided while
+# the LMP-103S module was the baseline, so this part runs on the former values (_former_prop.py).
+m_dry, m_p = prop["sc_dry_mass_kg"], FORMER_PROP["propellant_mass_kg"]
+cap = FORMER_ISP_MEAN_S * G0 * math.log((m_dry + m_p) / m_dry)
+calc = sum(FORMER_DV_LINES["calculated"].values())
+maint = sum(FORMER_DV_LINES["orbit_maintenance"].values())
+disp = FORMER_DV_LINES["calculated"]["disposal_513_to_390"]
 pol = ext["eosat_policy"]
 f = (1 + pol["phase_c_margin_pct"] / 100) * (1 + pol["ops_reserve_pct"] / 100)
 req_before = (calc + maint - disp) * f
 req_after = (calc + maint) * f
-print(f"  dV capability {cap:.1f} m/s; required before change {req_before:.1f} m/s"
+print(f"  former module: dV capability {cap:.1f} m/s; required before change {req_before:.1f} m/s"
       f" (margin {cap - req_before:+.1f}); after {req_after:.1f} m/s (margin {cap - req_after:+.1f})")
 print(f"  disposal line {disp} m/s with margins = {disp * f:.1f} m/s of the"
       f" {cap - req_before:.1f} m/s margin ({100 * disp * f / (cap - req_before):.0f} % consumed)")
@@ -131,12 +135,28 @@ print(f"  disposal line {disp} m/s with margins = {disp * f:.1f} m/s of the"
 assert abs((cap - req_before) - (cap - req_after) - disp * f) < 1e-9
 # Hardware alternative if the margin had not existed: extra propellant for 34.3*f m/s
 dv_needed = req_after
-mp_needed = m_dry * (math.exp(dv_needed / (ext["isp_mean_s"] * G0)) - 1)
+mp_needed = m_dry * (math.exp(dv_needed / (FORMER_ISP_MEAN_S * G0)) - 1)
 print(f"  propellant needed for {dv_needed:.1f} m/s at 208 s with 12.0 kg dry: {mp_needed:.3f} kg"
       f" (loaded {m_p:.3f} kg)")
+# The same line on the live iodine baseline (prop.yaml since 2026-12-04): dV is plentiful,
+# starts are not (one 20-min arc per start).
+mp_i = prop["propellant_mass_kg"]
+cap_i = prop["isp_s"] * G0 * math.log((m_dry + mp_i) / m_dry)
+calc_i = sum(ext["dv_lines"]["calculated"].values())
+maint_i = sum(ext["dv_lines"]["orbit_maintenance"].values())
+disp_i = ext["dv_lines"]["calculated"]["disposal_513_to_390"]
+rb_i, ra_i = (calc_i + maint_i - disp_i) * f, (calc_i + maint_i) * f
+dv_arc = prop["thrust_n"] / (m_dry + mp_i) * ext["iodine"]["arc_s"]
+st_disp, st_all = disp_i / dv_arc, ra_i / dv_arc
+print(f"  iodine baseline: capability {cap_i:.1f} m/s; required without disposal {rb_i:.2f}, with {ra_i:.2f} m/s;"
+      f" disposal with margins {disp_i*f:.1f} m/s = {100*disp_i*f/(cap_i-rb_i):.1f} % of the margin it found;"
+      f" disposal arcs {st_disp:.0f} of {st_all:.0f} starts ({100*st_disp/st_all:.0f} %)")
 out["1B"] = dict(base_pw=base_pw, cost_rows=cost_rows, cap=cap, req_before=req_before,
                  req_after=req_after, margin_before=cap - req_before, margin_after=cap - req_after,
-                 disp_with_margins=disp * f, mp_needed=mp_needed)
+                 disp_with_margins=disp * f, mp_needed=mp_needed,
+                 iodine=dict(cap=cap_i, req_before=rb_i, req_after=ra_i, disp_with_margins=disp_i * f,
+                             share_pct=100 * disp_i * f / (cap_i - rb_i), starts_disposal=st_disp,
+                             starts_total=st_all))
 
 # ------------------------------------------------------------------ problem 1.3: three late changes
 section("Problem 1.3  Three late changes, base effort 1 person-week each at SRR")

@@ -258,6 +258,10 @@ Format: **KEY** — citation. URL. Access. Checked. *Supports.*
     ingests XTCE; Ch. 7.*
 66. **OPENC3-DOCS** — OpenC3, *COSMOS documentation: Requirements*. https://docs.openc3.com/docs/getting-started/requirements
     Open. 2026-12-01 [page, repo]. *Open test-and-operations software used as EGSE by small-satellite teams; Ch. 7.*
+67. **SATSEARCH-NPT30** — satsearch, *ThrustMe NPT30-I2 1U Electric Propulsion System*, product listing.
+    https://satsearch.co/products/thrustme-npt30-i2-1u-electric-propulsion-system Open. 2026-12-04 [fetch]. *Operating
+    temperature −40 to 50 °C and > 20 krad for the 1U unit; ThrustMe's own brochure (THRUSTME-NPT30 in S5) gives neither,
+    which was also checked 2026-12-04 by fetch; Ch. 5, 6.*
 
 ## G. Open papers
 
@@ -300,6 +304,7 @@ LSP-317, SPX-RPUG, GS-BPX, SIMERA-TS100, KLESH-2019).
 Series-internal keys used (not external references; listed so the editor can harmonise their form across chapters):
 
 - **EOSAT1-BASELINE** — `books/kit/EOSAT1_SERIES_BASELINE.md`, editor's register, 1 December 2026.
+- **EOSAT1-IODINE** — `docs/compliance/EOSAT1_IODINE_BASELINE.md`, *EOSAT-1 propulsion baseline: iodine gridded-ion thruster*, design note, 4 December 2026 (with its §12 corrections); read 2026-12-04. Iodine thruster values (mass, vapour pressure, reservoir temperatures, grid voltage, starts against qualification); Ch. 1, 4, 6, 10, 15.
 - **TOOL_MAP** — `tools/TOOL_MAP.md`, C2O tool map, 1 December 2026.
 - **D1** — Newland, F., *Concurrent Spacecraft Design*, open textbook (CC BY 4.0); Chapter 14 used for the UniSat-1 matrix benchmark and the 9.6 grms / 4.98 Hz values.
 - **O1** — Newland, F., *Spacecraft Mission Operations*, open textbook (CC BY 4.0); Chapters 2, 5, 12, 14, 15 used.

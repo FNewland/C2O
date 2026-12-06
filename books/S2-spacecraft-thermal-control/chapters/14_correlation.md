@@ -82,17 +82,17 @@ whose diagonal gives each parameter's standard uncertainty and whose normalised 
 
 *Test article.* The simulator's network code, `thermal_network.py`, loaded read-only from `sim/` and run with the configured parameters of `tcs.yaml`, in the chamber configuration of Chapter 13 (wings stowed, black shroud at 100 K, absorbed-flux heaters at the powers of Table 13.3). Three balance cases: hot operational (hot-case dissipation, 41.55 W), cold operational (nominal dissipation, cold-operational heater powers), survival (OBC and receiver only, survival heater powers, battery heater active). The battery heater is represented as holding the battery at its thermostat mid-band, +7.5 °C, whenever the free solution would be colder, and the heater power needed is read as duty = P/8 W.
 
-*Measurements.* Steady temperatures at 14 thermocouple nodes (six panels, structure, OBC, battery, transceiver, imager, AOCS, propulsion module, catalyst bed) plus the battery heater duty, with Gaussian noise σ_T = 0.25 K (X5, ±0.5 K read as two standard deviations) and a fixed random seed. The true heater duties are 0 % (hot), 9.86 % (cold) and 45.47 % (survival).
+*Measurements.* Steady temperatures at 14 thermocouple nodes (six panels, structure, OBC, battery, transceiver, imager, AOCS, propulsion module, iodine reservoir) plus the battery heater duty, with Gaussian noise σ_T = 0.25 K (X5, ±0.5 K read as two standard deviations) and a fixed random seed. The true heater duties are 0 % (hot), 9.99 % (cold) and 45.54 % (survival).
 
 *Book model.* The independent code `analysis/ch13_netlib.py`, with 12 parameter multipliers: ten conductance groups, the internal radiative couplings as one group, and the external emittance of the six body faces. Started from a deliberately wrong set: each conductance multiplier 0.7 or 1.3 (±30 %), the internal radiation ×1.3, and the external emittance ×0.92 (an 8 % error, which is already large for a measured coating).
 
-*Step 1, code check.* At the true parameters the two codes agree to 3.6 × 10⁻¹² K in temperature and 1.7 × 10⁻¹³ W in heater power. The test article and the model solve the same physics; any disagreement below is parameter error.
+*Step 1, code check.* At the true parameters the two codes agree to 2.8 × 10⁻¹² K in temperature and 2.2 × 10⁻¹³ W in heater power. The test article and the model solve the same physics; any disagreement below is parameter error.
 
-*Step 2, statistics before correlation.* Mean error +4.85 K, standard deviation 1.81 K, maximum 9.85 K, 19 of 42 errors above 5 K, worst heater duty error 18.5 percentage points (the model needs no heater in the cold case and only 27.0 % in survival). The mean and duty criteria fail; the standard deviation passes, which shows why the mean must be checked separately. The bias comes almost entirely from the 8 % emittance error, as Figure 14.2 predicts.
+*Step 2, statistics before correlation.* Mean error +4.89 K, standard deviation 1.82 K, maximum 9.86 K, 20 of 42 errors above 5 K, worst heater duty error 18.5 percentage points (the model needs no heater in the cold case and only 27.0 % in survival). The mean and duty criteria fail; the standard deviation passes, which shows why the mean must be checked separately. The bias comes almost entirely from the 8 % emittance error, as Figure 14.2 predicts.
 
 *Step 3, adjustment.* Weighted least squares on ln p with bounds ×0.3 to ×3, σ_D set so that the GEVS 5 % duty tolerance counts as two standard deviations. Converged in 8 function evaluations.
 
-*Step 4, statistics after.* Mean error −0.0005 K, standard deviation 0.22 K, maximum 0.57 K, no error above 5 K, worst duty error 0.24 percentage points. All GEVS criteria pass by a wide margin, and the residual scatter equals the measurement noise, as it should when the model is structurally right.
+*Step 4, statistics after.* Mean error −0.0006 K, standard deviation 0.22 K, maximum 0.57 K, no error above 5 K, worst duty error 0.24 percentage points. All GEVS criteria pass by a wide margin, and the residual scatter equals the measurement noise, as it should when the model is structurally right.
 
 *Result.*
 
@@ -100,39 +100,39 @@ whose diagonal gives each parameter's standard uncertainty and whose normalised 
 
 | Parameter | Start | Fitted | 1σ (ln p) |
 |---|---|---|---|
-| G ±X panels–structure | 1.30 | 1.015 | 0.102 |
-| G ±Y panels–structure | 0.70 | 1.002 | 0.079 |
-| G +Z panel–structure | 1.30 | 0.933 | 0.107 |
-| G −Z panel–structure (imager island) | 0.70 | 0.915 | 0.259 |
-| G OBC–structure | 1.30 | 0.974 | 0.077 |
+| G ±X panels–structure | 1.30 | 1.018 | 0.104 |
+| G ±Y panels–structure | 0.70 | 1.003 | 0.080 |
+| G +Z panel–structure | 1.30 | 0.935 | 0.109 |
+| G −Z panel–structure (imager island) | 0.70 | 0.909 | 0.262 |
+| G OBC–structure | 1.30 | 0.969 | 0.077 |
 | G battery–+Y panel | 0.70 | 1.010 | 0.043 |
-| G battery–structure | 1.30 | 0.966 | 0.193 |
-| G imager–−Z panel | 0.70 | 1.049 | 0.088 |
-| G transceiver–structure | 1.30 | 0.990 | 0.037 |
-| G AOCS–structure | 0.70 | 0.957 | 0.018 |
-| (εA) internal, all links | 1.30 | 1.081 | 0.731 |
-| ε external, body faces | 0.92 | 1.0006 | 0.0011 |
+| G battery–structure | 1.30 | 0.962 | 0.195 |
+| G imager–−Z panel | 0.70 | 1.045 | 0.088 |
+| G transceiver–structure | 1.30 | 0.987 | 0.038 |
+| G AOCS–structure | 0.70 | 0.956 | 0.019 |
+| (εA) internal, all links | 1.30 | 1.104 | 0.718 |
+| ε external, body faces | 0.92 | 1.0007 | 0.0010 |
 
 *[Source: `analysis/ch14_correlation.py`; seed 20261201.]*
 
-*Sanity check.* Every fitted multiplier lies within two standard deviations of 1. The external emittance is recovered to 0.06 %, and its formal uncertainty of 0.11 % agrees with how strongly every sensor responds to it. The internal radiation is recovered to 8 %, but its uncertainty is ±0.73 in ln p, a factor of 2.08 either way: the fit landed close to the truth by luck, and the data would have accepted half or double. The scatter plot of Figure 14.1 shows the before-and-after errors.
+*Sanity check.* Eleven of the twelve fitted multipliers lie within two standard deviations of 1. The AOCS mount, at 0.956 with σ 0.019 in ln p, lies 2.4σ away, about what chance gives one parameter in twelve when each has a 5 % chance of falling outside 2σ. The external emittance is recovered to 0.07 %, and its formal uncertainty of 0.10 % agrees with how strongly every sensor responds to it. The internal radiation is recovered to 10 %, but its uncertainty is ±0.72 in ln p, a factor of 2.05 either way: the fit landed close to the truth by luck, and the data would have accepted half or double. The scatter plot of Figure 14.1 shows the before-and-after errors.
 
 ![Figure 14.1](figures/out/fig_S2_14_1_scatter.png)
 
 **Figure 14.1** — Model minus measured temperature at the 14 thermocouples of the three synthetic balance cases, before correlation (start set) and after. The shaded band is the GEVS ±1 °C limit on the mean error.
 
-The identifiability analysis explains Table 14.1's weak entries. The condition number of the scaled Jacobian is 1236, and the smallest singular value is 1.26 against 1559 for the largest. The worst-correlated pairs are:
+The identifiability analysis explains Table 14.1's weak entries. The condition number of the scaled Jacobian is 1220, and the smallest singular value is 1.28 against 1561 for the largest. The worst-correlated pairs are:
 
 **Table 14.2** — Parameter pairs most correlated after the three-case fit.
 
 | Pair | Correlation coefficient |
 |---|---|
 | G −Z panel–structure / (εA) internal | −0.991 |
-| G ±X panels–structure / (εA) internal | −0.914 |
-| G ±X panels–structure / G −Z panel–structure | +0.904 |
-| G ±Y panels–structure / (εA) internal | −0.875 |
-| G ±Y panels–structure / G −Z panel–structure | +0.867 |
-| G OBC–structure / (εA) internal | −0.865 |
+| G ±X panels–structure / (εA) internal | −0.910 |
+| G ±X panels–structure / G −Z panel–structure | +0.901 |
+| G ±Y panels–structure / (εA) internal | −0.873 |
+| G ±X panels–structure / G ±Y panels–structure | +0.871 |
+| G ±Y panels–structure / G −Z panel–structure | +0.865 |
 
 *[Source: `analysis/ch14_correlation.py`.]*
 
@@ -142,7 +142,7 @@ The first pair is physical. The −Z panel and imager form an island joined to t
 
 Two parameters with the same steady signature can be separated by a case that changes their relative weight. Radiation scales with T³ and conduction does not, so a case at a very different temperature helps a little; a case that drives heat through the island much harder helps more.
 
-The designed fourth case repeats the cold operational case with an extra 3 W test heater on the −Z face only. It raises the island's temperature difference relative to the rest of the spacecraft without changing anything else. Refitting with four cases reduces the uncertainty of the −Z conductance from 0.259 to 0.166 in ln p and that of the internal radiation from 0.731 to 0.590, and lowers the condition number from 1236 to 1095. The correlation between the two stays high (−0.985), because the internal-radiation parameter still lumps seven links of which only one touches the island. For test design this means that to correlate a specific conductance, the engineer puts a test heater where it drives heat through that conductance and through no other uncertain path, and gives the internal-radiation links their own parameter if they matter.
+The designed fourth case repeats the cold operational case with an extra 3 W test heater on the −Z face only. It raises the island's temperature difference relative to the rest of the spacecraft without changing anything else. Refitting with four cases reduces the uncertainty of the −Z conductance from 0.262 to 0.167 in ln p and that of the internal radiation from 0.718 to 0.590, and lowers the condition number from 1220 to 1098. The correlation between the two stays high (−0.985), because the internal-radiation parameter still lumps seven links of which only one touches the island. For test design this means that to correlate a specific conductance, the engineer puts a test heater where it drives heat through that conductance and through no other uncertain path, and gives the internal-radiation links their own parameter if they matter.
 
 Do they matter? Section 14.4 answers that by propagating the fitted uncertainty to the flight predictions.
 
@@ -164,7 +164,7 @@ That 5 K is a policy number; the fit does not produce it. It is useful to compar
 
 *Method.* Linearise the flight prediction with respect to ln p by central differences (G_f, 3 × 12), then propagate the covariance: $\mathbf{\Sigma}_T = \mathbf{G}_f \mathbf{\Sigma}_p \mathbf{G}_f^{\mathsf T}$.
 
-*Result.* Two standard deviations: OBC 0.33 K, battery 0.43 K, imager 0.47 K. The fitted model differs from the truth by −0.04, −0.11 and −0.17 K in these predictions. The start set, before correlation, was wrong by +4.28, +5.22 and +7.55 K.
+*Result.* Two standard deviations: OBC 0.33 K, battery 0.43 K, imager 0.47 K. The fitted model differs from the truth by −0.05, −0.12 and −0.17 K in these predictions. The start set, before correlation, was wrong by +4.31, +5.25 and +7.57 K.
 
 *Sanity check.* The poorly identified internal radiation barely matters for flight: its column in G_f is small for the same reason its column in S was small. A parameter that the test cannot see is one whose uncertainty the flight prediction does not feel, provided the flight configuration does not route heat through it much more strongly than the test did.
 
@@ -188,9 +188,9 @@ What flight data can identify differs from what a balance test can. The absorbed
 
 *Method.* Least squares over all samples, with the model run to its periodic state for each trial and interpolated to the sample times.
 
-*Result.* Before: mean error +0.17 K, standard deviation 1.55 K, maximum 5.04 K; the −Y panel has an RMS error of 1.91 K and the −Z panel, whose conductance was not perturbed, 0.23 K. After 13 evaluations: mean +0.02 K, standard deviation 0.253 K, maximum 0.96 K, every node's RMS equal to the injected noise. Fitted multipliers 1.000, 0.999, 0.994 and 1.009, with formal uncertainties of 0.002–0.003 in ln p and inter-parameter correlations below 0.21 in magnitude.
+*Result.* Before: mean error +0.19 K, standard deviation 1.55 K, maximum 5.26 K; the −Y panel has an RMS error of 1.94 K and the −Z panel, whose conductance was not perturbed, 0.23 K. After 29 evaluations: mean +0.02 K, standard deviation 0.254 K, maximum 0.96 K, every node's RMS equal to the injected noise. Fitted multipliers 1.000, 0.995, 0.994 and 1.011, with formal uncertainties of 0.001–0.003 in ln p.
 
-*Sanity check.* At the true parameters the model's residuals are already at the noise level (standard deviation 0.253 K, mean +0.026 K), which confirms the two codes agree in transient as they did in steady state. The fitted +Z and OBC multipliers lie 2.4 and 2.6 formal standard deviations from 1: the formal uncertainty is too small, because a residual of a few hundredths of a kelvin from the two integrators' different time steps is treated as information. Model-form error of this size, about 1 % in a conductance, sets the real floor of in-orbit correlation; it is invisible in the formal statistics.
+*Sanity check.* At the true parameters the model's residuals are already at the noise level (standard deviation 0.260 K, mean +0.032 K), which confirms the two codes agree in transient as they did in steady state. The fitted +Z and OBC multipliers both lie 4.3 formal standard deviations from 1, and the −Y multiplier 2.1: the formal uncertainty is too small, because a residual of a few hundredths of a kelvin from the two integrators' different time steps is treated as information. Model-form error of this size, about 1 % in a conductance, sets the real floor of in-orbit correlation; it is invisible in the formal statistics. The same noise reaches the correlations between parameters. The covariance the script reports, built from the optimiser's last finite-difference Jacobian, puts the +Z and OBC multipliers at a correlation of 1.000, which would mean the data cannot separate them; a Jacobian recomputed at the solution does not reproduce it. A formal statistic from a fit to a numerically noisy model should be recomputed with a step larger than the noise before anyone reads a conclusion into it.
 
 *[Source: `analysis/ch14_inflight.py`.]*
 
@@ -210,7 +210,7 @@ Once correlated, the model becomes a reference against which the mission's data 
 
 The worked examples used a test article whose structure matches the model exactly, so correlation could succeed completely. A real EOSAT-1 campaign would differ in ways worth planning for:
 
-- **Data set.** The three balance cases of Section 13.7 plus the designed −Z case, with heater powers measured and 28 thermocouples. The fourth case costs about 12 chamber hours and is the cheapest way to separate the imager island's conductance from the internal radiation.
+- **Data set.** The three balance cases of Section 13.7 plus the designed −Z case, with heater powers measured and 28 thermocouples. The fourth case costs about 11 chamber hours and is the cheapest way to separate the imager island's conductance from the internal radiation.
 - **Parameters.** The ten conductance groups and the external emittance of Table 14.1, plus separate parameters for the −Z low-emittance back and for the OBC's internal radiation if the island and the OBC's cold-case margin justify them.
 - **Criteria.** GEVS §2.6.4.5, with the prediction differences above 3 °C assessed before any adjustment.
 - **Reserved check.** One balance case or a transient segment held out of the fit and predicted.
@@ -220,7 +220,7 @@ Open question Q8 of the plan asks whether a real CubeSat thermal-vacuum data set
 
 ## Summary
 
-Correlation adjusts a thermal model's uncertain parameters until its predictions match a thermal-balance test within criteria: under GEVS, mean error within ±1 °C, standard deviation below 2.5 °C, errors over 5 °C justified, heater duties within 5 %. Parameters are chosen by uncertainty, influence and distinguishability, read from the sensitivity matrix. For EOSAT-1 the external emittance dominates every node's response, local conductances mainly move their own node, and the internal radiation barely shows. A synthetic correlation against the simulator's own network code took the model from a +4.85 K mean error and 18.5-point duty error to −0.0005 K and 0.24 points, recovering every parameter within two standard deviations, while the internal radiation remained uncertain to a factor of two because it trades against the imager island's mounts. A designed case with a heater on the −Z face reduces that ambiguity. The fitted parameters predict flight temperatures to under 0.5 K (2σ) for parameter error alone; the 5 K post-correlation policy covers model-form and environment errors the test cannot reach. Housekeeping at 60 s identifies panel conductances from eclipse transients to about 1 %, a limit set by model-form error, since the noise averages out over hundreds of samples.
+Correlation adjusts a thermal model's uncertain parameters until its predictions match a thermal-balance test within criteria: under GEVS, mean error within ±1 °C, standard deviation below 2.5 °C, errors over 5 °C justified, heater duties within 5 %. Parameters are chosen by uncertainty, influence and distinguishability, read from the sensitivity matrix. For EOSAT-1 the external emittance dominates every node's response, local conductances mainly move their own node, and the internal radiation barely shows. A synthetic correlation against the simulator's own network code took the model from a +4.89 K mean error and 18.5-point duty error to −0.0006 K and 0.24 points, recovering eleven of the twelve parameters within two standard deviations, while the internal radiation remained uncertain to a factor of two because it trades against the imager island's mounts. A designed case with a heater on the −Z face reduces that ambiguity. The fitted parameters predict flight temperatures to under 0.5 K (2σ) for parameter error alone; the 5 K post-correlation policy covers model-form and environment errors the test cannot reach. Housekeeping at 60 s identifies panel conductances from eclipse transients to about 1 %, a limit set by model-form error, since the noise averages out over hundreds of samples.
 
 ## Problems
 
@@ -228,24 +228,24 @@ Correlation adjusts a thermal model's uncertain parameters until its predictions
 
 **14.2** In Worked example 14.1, which two parameters are most correlated, and with what coefficient? Show physically why both fit equally well, and quantify how much the designed −Z heater case improves the uncertainty of each.
 
-**14.3** In the cold operational balance case the battery is held at +7.5 °C with a heater duty of 9.86 % of 8 W, while the +Y panel reads +1.61 °C and the structure +7.19 °C. With the battery's internal heat at 0.7 W and its structure mount fixed at 0.05 W/K, find the conductance of its +Y mount. How much does a +0.5 K error in the +Y panel reading change the answer?
+**14.3** In the cold operational balance case the battery is held at +7.5 °C with a heater duty of 9.99 % of 8 W, while the +Y panel reads +1.57 °C and the structure +7.14 °C. With the battery's internal heat at 0.7 W and its structure mount fixed at 0.05 W/K, find the conductance of its +Y mount. How much does a +0.5 K error in the +Y panel reading change the answer?
 
 **14.4** The fitted model predicts the flight hot-case OBC, battery and imager temperatures with 2σ uncertainties of 0.33, 0.43 and 0.47 K. Why is the post-correlation uncertainty applied in design still 5 K? List the error sources it covers.
 
 **14.5** How many TCS housekeeping samples does EOSAT-1 return per orbit at 60 s, and about how many fall in eclipse at β −31.2° (eclipse fraction 0.354)? Why are the eclipse samples worth more than the sunlit ones for fitting conductances?
 
-**14.6** After the three-case fit, the external emittance has a 1σ uncertainty of 0.0011 in ln p and the internal radiation 0.73. Express the latter as a multiplicative factor and explain the difference using Figure 14.2.
+**14.6** After the three-case fit, the external emittance has a 1σ uncertainty of 0.0010 in ln p and the internal radiation 0.72. Express the latter as a multiplicative factor and explain the difference using Figure 14.2.
 
 **14.7** Propose a balance case that would separate the battery's +Y mount from its structure mount, and explain which sensor carries the information.
 
 ### Answers
 
 **14.1** Mean +1.39 K (fails ±1.0 °C); standard deviation 2.08 K (passes < 2.5 °C); one error above 5 K (5.6 K, must be justified); duty error 5 points (at the limit; fails "within 5 %" if read strictly).
-**14.2** G of the −Z panel mount and the internal radiation, −0.991. Both are parallel paths across the imager island. With the fourth case, 1σ in ln p falls from 0.259 to 0.166 (−Z mount) and from 0.731 to 0.590 (internal radiation).
-**14.3** P_heater = 0.789 W; G = (0.789 + 0.7 − 0.05 × 0.31)/5.89 = 0.250 W/K, the configured value. With the +Y panel reading 0.5 K high, G = 0.273 W/K (+9 %).
+**14.2** G of the −Z panel mount and the internal radiation, −0.991. Both are parallel paths across the imager island. With the fourth case, 1σ in ln p falls from 0.262 to 0.167 (−Z mount) and from 0.718 to 0.590 (internal radiation).
+**14.3** P_heater = 0.799 W; G = (0.799 + 0.7 − 0.05 × 0.36)/5.93 = 0.250 W/K, the configured value. With the +Y panel reading 0.5 K high, G = 0.273 W/K (+9 %).
 **14.4** The 0.33–0.47 K covers parameter error with a structurally exact model. The 5 K covers environment variability (albedo, OLR, β, solar distance), dissipation by mode, the test-to-flight configuration change (wings, harness), node breakdown and unmodelled paths.
 **14.5** 94.5 samples per orbit, about 33 in eclipse. In sunlight a conductance error looks like an absorptance error; the eclipse cooling rate depends on C/(G + 4εσAT³) alone.
-**14.6** A factor of 2.08 either way. The internal-radiation column of the sensitivity matrix is small for every sensor, while the emittance column moves every node by 5–7 K per 10 %.
+**14.6** A factor of 2.05 either way. The internal-radiation column of the sensitivity matrix is small for every sensor, while the emittance column moves every node by 5–7 K per 10 %.
 **14.7** One possible answer: repeat a stable cold case with an extra heater on the +Y face. The +Y mount then carries more heat than the structure mount, and the battery heater duty (not the battery temperature, which is held) carries the information.
 
 ## References

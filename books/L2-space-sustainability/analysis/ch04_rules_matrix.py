@@ -97,24 +97,34 @@ def main():
     out["R4"]["formula_400_700km"] = [round(7.0 + 2.5 * math.log10(h / 550.0), 2) for h in (400.0, 700.0)]
     out["R1"]["eosat1_disposal_over_geo_reorbit"] = round(34.32 / R1["dv_hohmann_dH_CR1.5_m_s"], 2)
 
-    # R5 3-year design-life budget (prop.yaml structure)
+    # R5 3-year design-life budget (prop.yaml structure, iodine baseline since 2026-12-04):
+    # drag 15.11 + SMA/LTAN/CAM/commissioning 4.60 + eccentricity 1.62 + disposal 35.60 (as arcs)
+    import sys as _s
+    _s.path.insert(0, str(HERE))
+    from _prop_baselines import SUBTOTAL_2YR_DV, REQUIRED_2YR_DV, MISSION_STARTS, QUAL_CYCLES
     dm = res["H5"]["dragmakeup_m_s_per_yr"]
-    det2 = 15.1 + 6.1 + 34.3                       # prop.yaml deterministic subtotal 55.5
+    det2 = SUBTOTAL_2YR_DV                         # prop.yaml deterministic subtotal 56.93
     det3 = det2 + dm                               # one more year of design-case drag make-up
     def total(det):
         m1 = 0.05 * det
         m2 = 0.10 * (det + m1)
         return det + m1 + m2
-    cap = res["H4"]["dv_capability_mean_isp_m_s"]
-    out["R5"] = {"drag_makeup_m_s_per_yr": dm, "deterministic_2yr": round(det2, 1),
-                 "total_2yr": round(total(det2), 1), "deterministic_3yr": round(det3, 2),
-                 "total_3yr": round(total(det3), 1), "capability_mean_isp": cap,
+    cap = res["H4"]["dv_capability_m_s"]
+    dv_arc = res["H4"]["dv_per_arc_m_s"]
+    ext_arcs = (total(det3) - total(det2)) / dv_arc
+    out["R5"] = {"drag_makeup_m_s_per_yr": dm, "deterministic_2yr": round(det2, 2),
+                 "total_2yr": round(total(det2), 2), "deterministic_3yr": round(det3, 2),
+                 "total_3yr": round(total(det3), 1), "capability": cap,
                  "margin_2yr_m_s": round(cap - total(det2), 1), "margin_3yr_m_s": round(cap - total(det3), 1),
-                 "capability_blowdown_integrated": 65.8,
-                 "margin_3yr_blowdown_m_s": round(65.8 - total(det3), 1)}
-    out["R5"]["max_deterministic_to_close"] = round(cap / (1.05 * 1.10), 1)
-    out["R5"]["max_third_year_dragmakeup"] = round(cap / (1.05 * 1.10) - det2, 1)
-    out["checks"]["total_2yr_matches_prop_yaml_64.1"] = round(total(det2), 1)
+                 "third_year_arcs": round(ext_arcs, 1),
+                 "third_year_firing_h": round(ext_arcs * 1200 / 3600, 1),
+                 "starts_2yr": MISSION_STARTS, "starts_3yr": round(MISSION_STARTS + ext_arcs),
+                 "qualified_cycles_published": QUAL_CYCLES,
+                 "former": {"deterministic_2yr": 55.5, "total_2yr": 64.1, "total_3yr": 72.8,
+                            "capability_mean_isp": 66.9, "capability_blowdown_integrated": 65.8,
+                            "margin_3yr_m_s": -5.9, "margin_3yr_blowdown_m_s": -7.0}}
+    out["checks"]["total_2yr_matches_prop_yaml_65.76"] = round(total(det2), 2)
+    assert abs(total(det2) - REQUIRED_2YR_DV) < 0.01
     txt = json.dumps(out, indent=2)
     (HERE / "ch04_rules_matrix.out.json").write_text(txt, encoding="utf-8")
     (HERE / "ch04_rules_matrix.out.txt").write_text(txt, encoding="utf-8")

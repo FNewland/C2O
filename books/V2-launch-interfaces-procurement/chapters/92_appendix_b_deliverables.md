@@ -58,7 +58,7 @@ Table B.1 merges the three sources into one list against L-x.
 
 Read top to bottom, Table B.1 hides the dependencies that make it hard. The chains below decide whether EOSAT-1 meets its dates.
 
-**Mass properties to safety to campaign.** The mass properties at ±15 % (L-8 M) feed the provider's coupled-loads and separation analyses; the final ±1 % values (L-3 M) are the as-built check. Because EOSAT-1's wet mass is 0.40 kg over the CDS 6U figure, the waiver of Chapter 11 must be accepted before the final values are submitted, or the submission reopens the dispenser allocation (V2-DR-04).
+**Mass properties to safety to campaign.** The mass properties at ±15 % (L-8 M) feed the provider's coupled-loads and separation analyses; the final ±1 % values (L-3 M) are the as-built check. Because EOSAT-1's wet mass is 0.378 kg over the CDS 6U figure, the waiver of Chapter 11 must be accepted before the final values are submitted, or the submission reopens the dispenser allocation (V2-DR-04).
 
 **Pressure system to safety data package.** The range-safety declaration at L-6 M needs the MEOP, the classification and the proof and burst factors of Chapter 9. EOSAT-1's MEOP rests on a hot-case temperature not yet bounded by analysis (V2-DR-11); if S2's analysis raises it, the tank's qualification evidence and the declaration change together, so the analysis has to land before L-6 M.
 

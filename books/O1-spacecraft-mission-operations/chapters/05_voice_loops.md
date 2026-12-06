@@ -68,7 +68,7 @@ Table 5.1 lists the EOSAT-1 loops with their talk and monitor rights. The config
 |---|---|---|---|
 | FD loop | Decisions, polls, holds, anomaly call-outs | Every position | Talk for the Flight Director; monitor for everyone else |
 | Ops coordination | Position-to-position coordination off the FD loop | Every position | Off; monitor for the Flight Director |
-| EPS / TCS | Power (electrical power subsystem, EPS) and thermal (thermal control subsystem, TCS) discipline loop | Power & Thermal, Flight Director, Propulsion (the catalyst-bed heater is a thermal circuit) | Talk for Power & Thermal |
+| EPS / TCS | Power (electrical power subsystem, EPS) and thermal (thermal control subsystem, TCS) discipline loop | Power & Thermal, Flight Director, Propulsion (the iodine reservoir heater is a thermal circuit) | Talk for Power & Thermal |
 | AOCS / Flight Dynamics | Attitude and orbit control system (AOCS) and flight dynamics discipline loop | Flight Dynamics (AOCS), Flight Director, Propulsion (receives the manoeuvre vector) | Talk for Flight Dynamics (AOCS); monitor for Propulsion |
 | TT&C | Telemetry, tracking and command (TT&C) discipline loop; the ground station | TT&C, Flight Director, the ground station | Talk for TT&C |
 | Payload | Payload discipline loop | Payload Operations, Flight Director | Talk for Payload Operations |
@@ -76,7 +76,7 @@ Table 5.1 lists the EOSAT-1 loops with their talk and monitor rights. The config
 | Propulsion | Propulsion discipline loop | Propulsion, Flight Dynamics (AOCS), Flight Director | Talk for Propulsion |
 | Instructor / SIM | Training only: simulation officer and role players | Simulation officer and role players only | Not available to operating positions |
 
-In Table 5.1 the FD may talk on every loop, but opens the panel talking only on the FD loop, so that the FD's voice does not land on a discipline loop by accident. Propulsion may talk on the EPS / TCS and AOCS loops as well as its own, because its work depends on both: the catalyst bed must be heated before arming, and the burn needs the manoeuvre vector and the attitude. The ground station has a voice on the TT&C loop, because the station's "carrier acquired" or "antenna fault" is the first information the TT&C engineer needs at acquisition of signal (AOS).
+In Table 5.1 the FD may talk on every loop, but opens the panel talking only on the FD loop, so that the FD's voice does not land on a discipline loop by accident. Propulsion may talk on the EPS / TCS and AOCS loops as well as its own, because its work depends on both: the iodine reservoir must be warmed before arming, and the burn needs the manoeuvre vector and the attitude. The ground station has a voice on the TT&C loop, because the station's "carrier acquired" or "antenna fault" is the first information the TT&C engineer needs at acquisition of signal (AOS).
 
 ![Figure 5.1](figures/out/fig_b2_05_1_voice_loops.png)
 

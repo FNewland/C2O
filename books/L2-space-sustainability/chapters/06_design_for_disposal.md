@@ -2,7 +2,7 @@
 
 A spacecraft in low Earth orbit leaves it in one of four ways: the atmosphere brings it down unaided, its own propulsion lowers it, a device it carries increases its drag, or another spacecraft removes it. The first costs nothing and is the slowest. The other three cost mass, volume, power, reliability analysis and operations time, and they have to be paid for at the design stage, years before the disposal happens.
 
-This chapter sizes those options for a real design. It derives the velocity change needed to lower a perigee, solves the inverse problem of finding the perigee that gives a target lifetime, sizes a drag sail, and builds the reliability argument that a regulator now asks for: the probability that the disposal will actually happen. EOSAT-1 runs through all of it. Its propulsive disposal of 34.32 m/s takes just over half of its velocity-change capability, and the chapter shows why that share, the 38 m/s reserve behind it and the reliability of the chain that delivers it shape the whole mission and not only its last week.
+This chapter sizes those options for a real design. It derives the velocity change needed to lower a perigee, solves the inverse problem of finding the perigee that gives a target lifetime, sizes a drag sail, and builds the reliability argument that a regulator now asks for: the probability that the disposal will actually happen. EOSAT-1 runs through all of it. Its propulsive disposal of 34.32 m/s, flown by an iodine ion thruster as about 460 thrust arcs over a month, takes a tenth of its velocity-change capability, and the chapter shows why the 40 m/s reserve, the thruster's start count and the reliability of the chain that delivers the disposal shape the whole mission and not only its last week.
 
 Chapter 3 supplies the lifetime physics and Chapter 5 the compliance method. O1, *Spacecraft Mission Operations*, Chapter 19, flies the disposal; this chapter explains the design behind the card.
 
@@ -33,7 +33,7 @@ A spacecraft with a thruster can lower its perigee until drag finishes the job w
 - **Perigee lowering** leaves the re-entry uncontrolled: where and when the spacecraft comes down is set by the atmosphere, months or years later. The velocity change is modest, and the remaining lifetime has to be computed with the same uncertainty as natural decay.
 - **Direct re-entry** places the perigee low enough, typically below about 50 km, that the spacecraft enters on the next pass. If the burn is timed, the impact footprint can be placed over an empty ocean, which is a controlled re-entry in ESA's sense: surviving debris confined to a designated area no longer than one revolution's ground track [ESSBSTU007, 3.2.9]. It needs a much larger velocity change, delivered quickly, which needs thrust that small spacecraft do not have.
 
-For EOSAT-1 the gap is decisive. Lowering the perigee from 513 km to 390 km costs 34.32 m/s; lowering it to 50 km would cost 133.4 m/s, twice the spacecraft's whole capability of 66.9 m/s. And the 0.14 to 0.33 N thruster would need many orbits of burns to deliver it, which removes any control over where the re-entry happens. EOSAT-1 can lower its orbit; it cannot target its re-entry.
+For EOSAT-1 the gap is decisive. Lowering the perigee from 513 km to 390 km costs 34.32 m/s; lowering it to 50 km would cost 133.4 m/s. The iodine thruster's 354.3 m/s capability could pay for that, but at 0.80 mN it delivers 0.0776 m/s per 20-minute arc, so 133.4 m/s would take about 1 800 arcs spread over four months, which removes any control over where the re-entry happens. EOSAT-1 can lower its orbit; it cannot target its re-entry.
 
 ### 6.1.3 Drag augmentation and electrodynamic tethers
 
@@ -107,44 +107,46 @@ Why did EOSAT-1's designers choose 390 km and not 405.8 km? Because the solar-mi
 
 ### 6.2.3 Burn splitting and operational constraints
 
-A 34.32 m/s burn with a 0.14 to 0.33 N thruster takes a long time. The thrust of EOSAT-1's blowdown system falls with tank pressure, from 0.33 N at 22 bar to about 0.14 N at the 9.33 bar end state. At the start of disposal the spacecraft weighs 12.255 kg (12.40 kg wet less the 0.145 kg used in the active phase, prop.yaml). The whole disposal as one burn would take over half an hour at end-of-life thrust, during which the velocity vector turns through more than a full radian. Three constraints set the split.
+A 34.32 m/s velocity change from a 0.80 mN thruster takes a month. EOSAT-1's iodine thruster gives 0.80 mN at 60 W and 1165 s (prop.yaml). At the start of disposal the spacecraft weighs 12.351 kg (12.378 kg wet less the iodine used in the active phase), so its acceleration is 0.80 × 10⁻³ / 12.35 = 6.5 × 10⁻⁵ m/s², and a 34.32 m/s change would need 34.32 / 6.5 × 10⁻⁵ ≈ 5.3 × 10⁵ s of thrust, about six days of continuous firing. Three constraints turn that into a campaign of short arcs.
 
-- **Burn duration.** The flight software caps a single commanded Δv at 20 m/s, and the default burn watchdog is 300 s. NOM-014 raises the watchdog to 600 s and splits the disposal into six burns of 5.72 m/s. Each lasts 319 s at 0.22 N, 467 s at 0.15 N and 501 s at the end-of-life 0.14 N, inside the 600 s watchdog in every case.
-- **Arc loss.** The burn is flown from an inertial attitude held at the mid-point direction. During a burn of duration $t_b$ the velocity vector turns through $2\pi t_b/T$, where $T$ = 94.9 min is the orbital period. If the attitude is held fixed, the useful component of the thrust averages $\sin x / x$ with $x = \pi t_b / T$. A 480 s burn sweeps 30.4° of arc and loses 1.17 % of its Δv; a 319 s burn sweeps 20.2° and loses 0.52 %. The 10 % dispersion reserve covers this comfortably, which is why NOM-014 notes "about 1 %".
-- **Interlocks.** Each burn needs daylight (the arm interlock refuses eclipse burns), an attitude error below 2°, a catalyst bed above 180 °C and a battery state of charge above 45 % (prop.yaml interlocks). Six burns on consecutive orbits fit these constraints; one long burn would not.
+- **Power and heat.** The thruster draws 60 W while firing, and the 82 W propulsion line carries the reservoir heater and the power unit as well. The arrays cannot carry that for a whole orbit, so each firing is limited to one 20-minute arc per orbit, which costs 27.1 Wh and keeps the orbit-average load within what the power system can sustain (S5 Chapter 10). An arc delivers 0.80 × 10⁻³ × 1200 / 12.378 = 0.0776 m/s.
+- **Arc loss.** Each arc is centred on the point that will become the apogee, with the thrust held retrograde along the velocity. During a 20-minute arc the spacecraft sweeps 2π × 1200 / 5669 = 1.33 rad, or 76.2°, of the orbit. Thrust away from the apsis changes the perigee less than thrust at the apsis: with the half-angle $\varphi$ = 0.665 rad, the useful fraction for a perigee change is $(1 + \sin\varphi/\varphi)/2$ = 0.964. The disposal therefore flies 34.32 / 0.964 = 35.60 m/s, 3.7 % more than the impulsive value.
+- **Interlocks.** Each arc needs daylight (the arm interlock refuses eclipse firings), an attitude error below 2°, an iodine reservoir between 80 and 110 °C and a battery state of charge above 45 % (prop.yaml interlocks). The reservoir takes about 13 minutes to warm up before each arc.
 
-All six burns are flown at the same point of the orbit. Each retrograde impulse lowers the opposite side of the orbit and leaves the burn point as the apogee, so the next burn at the same point lowers the same perigee again. Figure 6.2 shows the perigee after each burn, computed from vis-viva with the apogee held at 513 km.
+The campaign is 35.60 / 0.0776 = 459 arcs. At one arc per orbit and 15.24 orbits per day it lasts 30.1 days and accumulates 153 hours of firing. Each arc lowers the same perigee a little, as long as the arc centre is kept on the apogee; the J2 drift of the line of apsides, about 3.5° per day, means the arc timing is moved each day (S5 Chapter 15). Figure 6.2 shows the perigee as the campaign proceeds, computed from vis-viva with the apogee held at 513 km.
 
 ![Figure 6.2](figures/out/fig_l2_6_2_burns.png)
 
-**Figure 6.2** — EOSAT-1's perigee after each of the six NOM-014 disposal burns of 5.72 m/s and after the depletion burn of NOM-014 Step 8 (Chapter 7), apogee held at 513 km.
+**Figure 6.2** — EOSAT-1's perigee during the NOM-014 disposal campaign of 459 arcs, sampled every five days, apogee held at 513 km.
 
-The computed sequence is 513, 492.3, 471.7, 451.2, 430.7, 410.3 and 390.0 km; NOM-014 Step 1 lists 513, 492, 471, 451, 431, 410 and 390 km, which agrees to rounding. The burns are additive: six impulses of 5.72 m/s at the apogee give the same 390.0 km as one impulse of 34.32 m/s.
+The computed perigee falls by about 20.5 km every five days (513, 492.4, 471.9, 451.4, 431.0, 410.7 and 390.5 km) and reaches 390.0 km after 30.1 days. The arcs are additive in the same way that impulses are: 459 arcs of 0.0776 m/s, each worth 0.964 of an impulse, give 459.1 × 0.0776 × 0.964 = 34.32 m/s and the same 390.0 km as one impulse.
 
-*[Source: analysis/ch06_disposal_trade.py (burns); prop.yaml; procedures/nominal/eol_disposal.md]*
+The former monopropellant module, a 0.33 N blowdown thruster, flew the same disposal as six burns of 5.72 m/s on consecutive orbits, each lasting 319 to 501 s, with perigees of 492.3, 471.7, 451.2, 430.7, 410.3 and 390.0 km. Problem 9 uses it to show why even a chemical thruster splits a long burn.
+
+*[Source: analysis/ch06_disposal_trade.py (arcs; burns for the former module); prop.yaml; S5 Chapters 10 and 15; procedures/nominal/eol_disposal.md]*
 
 ### 6.2.4 Worked Example 6.3: the disposal's share of the budget
 
-*Inputs.* Dry mass 12.0 kg, propellant 0.400 kg, specific impulse 220 s at beginning of life and 196 s at end of life (prop.yaml); disposal 34.32 m/s; required budget 64.1 m/s (prop.yaml Δv budget); active-phase propellant 0.145 kg.
+*Inputs.* Dry mass 12.0 kg, iodine 0.378 kg, specific impulse 1165 s, thrust 0.80 mN (prop.yaml); disposal 34.32 m/s impulsive, 35.60 m/s as arcs; required budget 65.76 m/s (prop.yaml Δv budget); active phase 24.64 m/s (S5 Chapter 10).
 
-*Method.* Rocket equation at mean specific impulse for the capability; disposal propellant from the mass at the start of disposal at 205 s and 196 s, which bracket the specific impulse over the disposal burns.
+*Method.* Rocket equation for the capability and for the disposal iodine, from the mass at the start of disposal; the simulator's iodine use of 213 mg per arc, which includes the start and cool-down losses, as the upper estimate.
 
 *Result.*
 
-- Capability: $\Delta v = \bar I_{sp} g_0 \ln(m_\mathrm{wet}/m_\mathrm{dry})$ = 208 × 9.80665 × ln(12.40/12.0) = **66.9 m/s**.
-- Disposal share: 34.32/66.9 = **51.3 %** of capability; 34.32/64.1 = **53.5 %** of the required budget.
-- Disposal propellant: **0.207–0.217 kg**, bracketing prop.yaml's blowdown-integrated 0.211 kg.
-- Reserve: 1.1 × 34.32 = **37.8 m/s**, rounded up to the 38 m/s policy.
+- Capability: $\Delta v = I_{sp} g_0 \ln(m_\mathrm{wet}/m_\mathrm{dry})$ = 1165 × 9.80665 × ln(12.378/12.0) = **354.3 m/s**.
+- Disposal share: 35.60/354.3 = **10.0 %** of capability; 35.60/65.76 = **54.1 %** of the required budget.
+- Disposal iodine: 12.351 × (1 − e^(−35.60/(1165 × 9.80665))) = **38.4 g** by the rocket equation; 459.1 × 213 mg = **97.8 g** at the simulator's rate.
+- Reserve: 1.1 × 35.60 = **39.16 m/s**, rounded up to the 40 m/s policy.
 
-*Check.* The propellant brackets the configuration's value from a blowdown integration (NUMBERS.md H4c); the reserve reproduces the NOM-014 precondition.
+*Check.* 38.4 g at 1165 s carries 0.0384 × 1165 × 9.80665 = 439 N s, and 35.60 m/s × 12.33 kg (the mean mass over the campaign) = 439 N s.
 
-*[Source: analysis/ch06_disposal_trade.py, WE 6.3]*
+*[Source: analysis/ch06_disposal_trade.py (WE6_3); analysis/00_baseline_check.py H4; prop.yaml]*
 
-More than half of EOSAT-1's propellant exists to remove it from orbit. The rest pays for two years of drag make-up (15.1 m/s at the design-case density), orbit biasing, collision avoidance, commissioning and margins. The budget closes with 2.8 m/s to spare at mean specific impulse and 1.7 m/s on the blowdown-integrated capability, and that thin margin shapes the operations.
+Half of EOSAT-1's Δv budget is the disposal, but a tenth of its capability: the iodine thruster's specific impulse is more than five times the former module's 208 s mean, so velocity change is no longer the scarce item. The scarce items are the thruster's starts and its firing time. The two-year mission needs about 848 starts and 283 hours of firing, against 109 starts in the published ground qualification and a rated firing life of about 1500 hours (S5 Chapter 10, finding S5-DR-16). The former module's budget closed with 2.8 m/s to spare at mean specific impulse, and that thin margin shaped its operations; the iodine budget has 288.5 m/s of Δv to spare and a start count that a life test of 1272 cycles has still to demonstrate.
 
-**The reserve is a mission constraint from mid-mission onwards.** prop.yaml sets the rule: keep `prop.dv_remaining` at or above 38 m/s from mid-mission, and do not use that reserve for drag make-up. If the solar activity is higher than the design case, the drag make-up costs more, and the operations team lets the orbit decay rather than spend the reserve. The disposal requirement therefore limits the payload's orbit control in the second half of the mission.
+**The reserve is a mission constraint from mid-mission onwards.** prop.yaml sets the rule: from mid-mission keep `prop.dv_remaining` at or above 40 m/s, 170 hours of firing life and 500 starts for the disposal. The Δv part of the rule is easy to hold. The start count is the binding part: every drag make-up arc in the second year spends a start that the disposal may need, and the disposal itself needs 459 starts plus margin (S5 Chapter 10 finds that 500 is five short of 1.1 × 459, finding S5-DR-15).
 
-**The margin is smaller than the uncertainty in drag make-up.** A 20 % overrun in drag make-up over two years costs 3.02 m/s, which exceeds the 2.8 m/s margin by 0.22 m/s. The design-case density is itself a choice (F10.7 ≈ 150), and a year near solar maximum can exceed it. The budget closes on paper and is fragile in flight, a point Chapter 15 returns to with the extend-or-dispose decision.
+**A drag overrun now costs starts.** A 20 % overrun in drag make-up over two years costs 3.02 m/s, which the iodine budget absorbs many times over, and 3.02 / 0.0776 = 39 more arcs and starts, which it does not absorb so easily while the life test is unproven. The design-case density is itself a choice (F10.7 ≈ 150), and a year near solar maximum can exceed it. Chapter 15 returns to this with the extend-or-dispose decision.
 
 ---
 
@@ -224,7 +226,7 @@ A redundant pair (two transponders, two computers) is drawn as one block whose r
 
 **Worked Example 6.5 — EOSAT-1's probability of successful disposal.**
 
-*Inputs.* The NOM-014 chain needs the propulsion (latch valves, thruster, catalyst-bed heater, valve drivers), the AOCS for the inertial hold (star tracker, gyro, three of the four wheels), the EPS (battery, regulation, the propulsion power line), the OBC (a cold-redundant pair) and TT&C commanding (two transponders); and it needs the spacecraft not to have been disabled by an impact. [ASSUMPTION: unit reliabilities at the end of the two-year mission are 0.960, 0.980, 0.990, 0.995, 0.995 and 0.998 respectively; placeholders pending D4, chosen to be plausible for a commercial 6U platform and to reproduce extension X-6.] GPS is not in the chain: a disposal can be planned on ground-radar orbit data if the receiver fails.
+*Inputs.* The NOM-014 chain needs the propulsion (thruster, power unit, two neutralisers and reservoir heater), the AOCS for the inertial hold (star tracker, gyro, three of the four wheels), the EPS (battery, regulation, the propulsion power line), the OBC (a cold-redundant pair) and TT&C commanding (two transponders); and it needs the spacecraft not to have been disabled by an impact. [ASSUMPTION: unit reliabilities at the end of the two-year mission are 0.960, 0.980, 0.990, 0.995, 0.995 and 0.998 respectively; placeholders pending D4, chosen to be plausible for a commercial 6U platform and to reproduce extension X-6.] GPS is not in the chain: a disposal can be planned on ground-radar orbit data if the receiver fails.
 
 *Method.* Series product at two years; constant failure rates $\lambda_i = -\ln R_i / 2$ yr for other times.
 
@@ -242,17 +244,17 @@ $P$ = **0.920** at two years. With the same failure rates, $P$ = 0.959 at mid-mi
 
 The example shows more than arithmetic.
 
-**The propulsion dominates.** Its assumed 0.960 contributes half of the total unreliability. A team that wants a better figure looks there first: a second thruster behind the existing latch-valve branches, better heritage data for the thruster and catalyst bed, or a test campaign on the flight valves. To hold 0.90 at three years with everything else unchanged, the propulsion would need a three-year reliability of 0.9589, equivalent to 0.9724 at two years.
+**The propulsion dominates.** Its assumed 0.960 contributes half of the total unreliability. A team that wants a better figure looks there first: a second thruster, flight heritage data for the thruster and its power unit, or a life test that covers the disposal's 459 starts with margin. The value 0.960 was set for the former monopropellant module and has been kept as a placeholder; for the iodine unit it has to cover a month-long campaign of about 460 starts, so it needs a new basis. To hold 0.90 at three years with everything else unchanged, the propulsion would need a three-year reliability of 0.9589, equivalent to 0.9724 at two years.
 
-**The figure is a design-time estimate that ages.** At mid-mission, ESA asks for it to be reassessed (clause 5.4.1.2 f). By then the team has flight data: the valves have cycled, the catalyst bed has fired for collision avoidance and orbit trim, and the AOCS has held inertial attitude many times. Flight evidence of this kind is the strongest reliability data a small mission will ever have, and it can raise or lower the figure. The SDMR update at mid-mission is where it is used.
+**The figure is a design-time estimate that ages.** At mid-mission, ESA asks for it to be reassessed (clause 5.4.1.2 f). By then the team has flight data: the thruster has started a few hundred times for collision avoidance and drag make-up, and the AOCS has held inertial attitude many times. Flight evidence of this kind is the strongest reliability data a small mission will ever have, and it can raise or lower the figure. The SDMR update at mid-mission is where it is used.
 
 ### 6.4.2 Reserves, end-of-life triggers and mission extensions
 
 The probability of successful disposal falls with time, the propellant falls with use, and both are needed at the end. A disposal design therefore needs triggers that end the mission before either falls below what disposal requires. EOSAT-1 has three, of which two are explicit:
 
-- **Propellant trigger.** When `prop.dv_remaining` approaches the 38 m/s reserve, the mission is at its end (prop.yaml; O1 §19.3).
+- **Propulsion trigger.** When `prop.dv_remaining` approaches the 40 m/s reserve, or the remaining firing life or starts approach 170 hours or 500 starts, the mission is at its end (prop.yaml; O1 §19.3).
 - **Reliability trigger.** When the reassessed probability of successful disposal approaches 0.90, the mission is at its end. With the assumed failure rates this happens at 2.54 years, before the three-year design life of the power system.
-- **Health trigger.** A failure in the disposal chain (a valve, a catalyst-bed heater, the star tracker) brings the end-of-life review forward. CTG-028, the propulsion anomaly card, is a disposal card as much as a propulsion card.
+- **Health trigger.** A failure in the disposal chain (a neutraliser filament, the reservoir heater, the star tracker) brings the end-of-life review forward. CTG-028, the propulsion anomaly card, is a disposal card as much as a propulsion card.
 
 The extension question of Chapter 5 is the reliability trigger in practice. A one-year extension takes EOSAT-1 to 0.883, below the floor, and to a Δv margin of −5.93 m/s. Three responses are open to the end-of-life review: decline the extension; dispose first and fly the extension in the disposal orbit, where the payload still works but drag make-up stops; or produce flight evidence that raises the unit reliabilities enough to keep 0.90 at three years. The third option needs the propulsion's three-year reliability to reach 0.9589.
 
@@ -296,7 +298,7 @@ The scores are judgement, and the reader should test them. The main ones rest on
 
 The baseline wins by a small margin over the dual option. The margin is within the uncertainty of the scores, and the decision would reverse if the probability criterion were weighted at 0.30 instead of 0.20 or if the propulsion reliability turned out lower than assumed. The trade is therefore decisive in excluding natural decay and finely balanced between the two propulsive options. A review board should see both the scores and the sensitivity before it accepts the baseline.
 
-EOSAT-1 flies the baseline. Its design for disposal therefore consists of: the 38 m/s reserve and the rule that protects it; the six-burn NOM-014 plan and its interlocks; the depletion burn that removes the propellant and lowers the perigee further, to about 368 km (Chapter 7); the end-of-life triggers of section 6.4.2; and the contingency path through CTG-028 to EOL-001 when the propulsion has failed, which leaves the spacecraft to natural decay with the non-compliance reported.
+EOSAT-1 flies the baseline. Its design for disposal therefore consists of: the reserve of 40 m/s, 170 hours and 500 starts and the rule that protects it; the 459-arc NOM-014 campaign and its interlocks; the switch-off that leaves the iodine cold and solid (Chapter 7); the end-of-life triggers of section 6.4.2; and the contingency path through CTG-028 to EOL-001 when the propulsion has failed, which leaves the spacecraft to natural decay with the non-compliance reported.
 
 ### 6.6.1 Design-review findings
 
@@ -310,9 +312,9 @@ EOSAT-1 flies the baseline. Its design for disposal therefore consists of: the 3
 
 **L2-DR-05: the Δv budget margin is smaller than a plausible drag make-up overrun.**
 
-*Finding.* The margin of 2.8 m/s at mean specific impulse (1.7 m/s blowdown-integrated) is exceeded by a 20 % overrun in drag make-up over two years (3.02 m/s). The configured drag area, which is smaller than the ram face (NUMBERS.md N-1), makes the design-case make-up optimistic.
+*Finding (closed 4 December 2026 by the change to the iodine thruster; kept as a worked finding).* With the former module, the margin of 2.8 m/s at mean specific impulse (1.7 m/s blowdown-integrated) was exceeded by a 20 % overrun in drag make-up over two years (3.02 m/s). With the iodine thruster the Δv margin is 288.5 m/s, and the overrun's cost moves to the start count (39 arcs), which finding S5-DR-16 owns. The configured drag area, which is smaller than the ram face (NUMBERS.md N-1), still makes the design-case make-up optimistic.
 
-*Options.* (1) Accept, and rely on the operational rule that the 38 m/s reserve is never spent on drag make-up: the orbit decays instead, which is benign for disposal. (2) Lower the active-phase drag make-up allocation and accept a decaying orbit in the second year. (3) Wait for S5's corrected drag area and re-derive the budget.
+*Options (as raised for the former module).* (1) Accept, and rely on the operational rule that the reserve is never spent on drag make-up: the orbit decays instead, which is benign for disposal. (2) Lower the active-phase drag make-up allocation and accept a decaying orbit in the second year. (3) Wait for S5's corrected drag area and re-derive the budget.
 
 *Analysis behind it.* analysis/ch06_disposal_trade.py, WE 6.3; NUMBERS.md H5.
 
@@ -325,8 +327,8 @@ EOSAT-1 flies the baseline. Its design for disposal therefore consists of: the 3
 | Options | Natural decay; propulsive perigee lowering or direct re-entry; drag sails and tethers; removal by a servicer |
 | Perigee lowering | $\Delta v = \sqrt{\mu/r_1} - \sqrt{\mu(2/r_1 - 2/(r_1+r_p))}$; linear form $\Delta v \approx v_c\delta/(4r_1)$, 3.6 km per m/s at 513 km |
 | EOSAT-1 | 34.32 m/s to 513 × 390 km; residual 1.46 yr (mean), 4.17 yr (solar minimum); five years at solar minimum needs 405.8 km and 29.87 m/s; direct re-entry would need 133.4 m/s |
-| Budget | Disposal is 51.3 % of the 66.9 m/s capability; 0.207–0.217 kg; 38 m/s reserve from mid-mission; margin 2.8 m/s, smaller than a 20 % drag overrun |
-| Burns | Six burns of 5.72 m/s at one apsis; 319–501 s each; arc loss 0.5–1.2 % |
+| Budget | Disposal is 35.60 m/s as arcs, 10.0 % of the 354.3 m/s capability; 38.4 g of iodine (97.8 g at the simulator's rate); reserve of 40 m/s, 170 h and 500 starts from mid-mission; the start count is the scarce item |
+| Arcs | 459 arcs of 20 min (0.0776 m/s each), one per orbit, 30.1 days, 153 h of firing; apsis efficiency 0.964 |
 | Drag sail | Lifetime ∝ B; 0.26 m² of tumbling sail meets 5 yr at solar minimum; area-time product of the decay is unchanged by a sail; propulsion cuts it to about a third |
 | Reliability | Series RBD; P = 0.920 at 2 yr, 0.883 at 3 yr, 0.90 reached at 2.54 yr; propulsion dominates |
 | Removal | ESA's design-for-removal features target large missions; for a 6U, record the reason for not carrying them |
@@ -349,18 +351,18 @@ EOSAT-1 flies the baseline. Its design for disposal therefore consists of: the 3
 
 7. **Design for removal.** Should a 6U carry design-for-removal markers? Argue for and against in one paragraph each, using ESAD4R2026's scope.
 
-8. **Simulator exercise.** Run the simulator's `prop_underperformance` scenario. With the reduced thrust and specific impulse it imposes, re-plan the disposal: how many burns, how long each, and what perigee can be reached with the propellant remaining?
+8. **Simulator exercise.** Run the simulator's `prop_underperformance` scenario. With the reduced thrust it imposes, re-plan the disposal: how many arcs, how many days, and what perigee can be reached within the starts the reserve rule holds?
 
-9. **Arc loss.** Show that a burn of duration $t_b$ held at the mid-point inertial direction delivers $\sin x / x$ of its Δv along the velocity, with $x = \pi t_b/T$. Evaluate it for one 34.32 m/s burn at 0.14 N from 12.255 kg.
+9. **Arc loss.** Show that a burn of duration $t_b$ held at the mid-point inertial direction delivers $\sin x / x$ of its Δv along the velocity, with $x = \pi t_b/T$. Evaluate it for one 34.32 m/s burn at 0.14 N from 12.255 kg, the former monopropellant module at the end of its blowdown, and compare it with the 20-minute arc of the iodine thruster.
 
 ### Answers
 
-1. 88.89 m/s; 0.067 yr (mean), 0.191 yr (solar minimum). It exceeds the 38 m/s reserve by more than 50 m/s and uses 133 % of the 66.9 m/s capability, so it is not feasible.
+1. 88.89 m/s; 0.067 yr (mean), 0.191 yr (solar minimum). It exceeds the 40 m/s reserve by more than 45 m/s and takes 88.89 / 0.964 / 0.0776 ≈ 1 190 arcs, which is more than the thruster's 848 planned starts for the whole mission; Δv is available (26 % of the 354.3 m/s capability as arcs), but the starts are not.
 2. 405.8 km and 29.87 m/s. The configuration rounds the perigee to 405 km, for which the formula gives 30.1 m/s.
 3. B must fall to 77.9 × 5/14.15 = 27.5 kg/m², so $A_\mathrm{eff}$ = 12.0/(2.2 × 27.5) = 0.198 m² and the sail adds 0.128 m² of effective area: 0.26 m² deployed at f = 0.5, 0.34 m² at f = 0.38. (The script, which includes a 0.25 kg sail mass, gives 0.264 and 0.348 m².)
-4. For example: thruster or latch valve failure (CTG-028), catalyst-bed heater failure (CTG-028), star tracker or gyro loss preventing the inertial hold (AOCS contingency cards), loss of commanding (EMG-004), battery failure (CTG battery card). In each case the residual lifetime is that of natural decay from the current orbit, 4.95 yr (mean) and 14.15 yr (solar minimum) from 513 km, with the passivation still flown (EOL-001).
-5. 3.02 m/s against a 2.8 m/s margin: 0.22 m/s short. Under the reserve rule the team stops drag make-up once `prop.dv_remaining` reaches 38 m/s and lets the orbit decay.
+4. For example: thruster or power-unit failure (CTG-028), loss of both neutraliser filaments or of the reservoir heater (CTG-028), star tracker or gyro loss preventing the inertial hold (AOCS contingency cards), loss of commanding (EMG-004), battery failure (CTG battery card). In each case the residual lifetime is that of natural decay from the current orbit, 4.95 yr (mean) and 14.15 yr (solar minimum) from 513 km, with the passivation still flown (EOL-001).
+5. 3.02 m/s, which the 288.5 m/s Δv margin absorbs; it costs 3.02 / 0.0776 = 39 extra arcs and starts. Under the reserve rule the team stops drag make-up once the remaining starts reach 500 and lets the orbit decay. (With the former module, 3.02 m/s against a 2.8 m/s margin was 0.22 m/s short.)
 6. P = 0.883; margin −5.93 m/s at mean specific impulse. Propulsion reliability at three years 0.9589 (0.9724 at two years).
 7. Open answer.
-8. Open answer; expect more, longer burns and a higher perigee, reported against the five-year limit.
-9. Integrate the thrust component $\cos\theta$ over $\theta \in [-x, x]$; mean $\sin x/x$. A single burn of 34.32 m/s at 0.14 N lasts 12.255 × 34.32/0.14 = 3 005 s, which sweeps 190° of arc: $x$ = 1.66 rad and $\sin x/x$ = 0.601, a 40 % loss, which is why the disposal is split into six burns.
+8. Open answer; expect more arcs, a longer campaign and a higher perigee if the reserve of starts runs out first, reported against the five-year limit.
+9. Integrate the thrust component $\cos\theta$ over $\theta \in [-x, x]$; mean $\sin x/x$. A single burn of 34.32 m/s at 0.14 N lasts 12.255 × 34.32/0.14 = 3 005 s, which sweeps 190° of arc: $x$ = 1.66 rad and $\sin x/x$ = 0.601, a 40 % loss, which is why the former module split the disposal into six burns. The iodine thruster's 20-minute arc sweeps 76.2°, with $x$ = 0.665 rad and $\sin x/x$ = 0.928 for a fixed attitude; holding the thrust along the velocity and centring the arc on the apsis raises the useful fraction for the perigee to 0.964.

@@ -13,10 +13,10 @@ Status column: **V** = source read and confirmed (web fetch on 2026-12-04 unless
 | D1 5 x 5 band of L3 C3 (medium; rank 1 low to 4 critical) | 2 | 2 | ±0 | pass | books/D2-space-systems-engineering Chapter 10 §10.1 (D1 bands low 1-4, medium 5-9, high 10-15, critical 16-25) and Table 10.2 (V, 2026-12-04) |
 | D1 5 x 5 band of L3 C4 (high; rank 1 low to 4 critical) | 3 | 3 | ±0 | pass | books/D2-space-systems-engineering Chapter 10 §10.1 (D1 bands low 1-4, medium 5-9, high 10-15, critical 16-25) and Table 10.2 (V, 2026-12-04) |
 | D1 5 x 5 band of L5 C4 (critical; rank 1 low to 4 critical) | 4 | 4 | ±0 | pass | books/D2-space-systems-engineering Chapter 10 §10.1 (D1 bands low 1-4, medium 5-9, high 10-15, critical 16-25) and Table 10.2 (V, 2026-12-04) |
-| EOSAT-1 PDR pack: dV margin, EOSAT-1 rule, m/s (D2 Appendix D, D-6) | 2.8 | 2.78163 | ±0.05 | pass | consistency with books/D2-space-systems-engineering analysis/ch09_reviews.py (9A) and NUMBERS H1-H3 (consistency, 2026-12-04) |
-| EOSAT-1 PDR pack: dV margin, ESA rule, m/s (D2 Appendix D, D-6) | -7.2 | -7.16087 | ±0.05 | pass | consistency with books/D2-space-systems-engineering analysis/ch09_reviews.py (9A) and NUMBERS H1-H3 (consistency, 2026-12-04) |
-| EOSAT-1 PDR pack: allocation for zero margin kg (D2 Appendix D, D-6) | 14.95 | 14.9473 | ±0.005 | pass | consistency with books/D2-space-systems-engineering analysis/ch09_reviews.py (9A) and NUMBERS H1-H3 (consistency, 2026-12-04) |
-| EOSAT-1 PDR pack: mass margin % (D2 Appendix D, D-6) | -24.6 | -24.5608 | ±0.05 | pass | consistency with books/D2-space-systems-engineering analysis/ch09_reviews.py (9A) and NUMBERS H1-H3 (consistency, 2026-12-04) |
+| EOSAT-1 PDR pack: dV margin, EOSAT-1 rule, m/s (D2 Appendix D, D-6) | 288.57 | 288.574 | ±0.05 | pass | consistency with books/D2-space-systems-engineering analysis/ch09_reviews.py (9A) and NUMBERS H1-H3 (consistency, 2026-12-04) |
+| EOSAT-1 PDR pack: dV margin, ESA rule, m/s (D2 Appendix D, D-6) | 278.66 | 278.658 | ±0.05 | pass | consistency with books/D2-space-systems-engineering analysis/ch09_reviews.py (9A) and NUMBERS H1-H3 (consistency, 2026-12-04) |
+| EOSAT-1 PDR pack: allocation for zero margin kg (D2 Appendix D, D-6) | 14.961 | 14.9609 | ±0.005 | pass | consistency with books/D2-space-systems-engineering analysis/ch09_reviews.py (9A) and NUMBERS H1-H3 (consistency, 2026-12-04) |
+| EOSAT-1 PDR pack: mass margin % (D2 Appendix D, D-6) | -24.67 | -24.6741 | ±0.05 | pass | consistency with books/D2-space-systems-engineering analysis/ch09_reviews.py (9A) and NUMBERS H1-H3 (consistency, 2026-12-04) |
 | EOSAT-1 PDR pack: power (C - D)/C % (D2 Appendix D, D-6) | 41.2 | 41.2417 | ±0.05 | pass | consistency with books/D2-space-systems-engineering analysis/ch09_reviews.py (9A) and NUMBERS H1-H3 (consistency, 2026-12-04) |
 | EOSAT-1 AR pack: VCD lines closed (D2 Appendix D, D-7) | 14 | 14 | ±0 | pass | consistency with books/D2-space-systems-engineering analysis/ch13_verification.py (13A) and ch09_reviews.py (9B) (consistency, 2026-12-04) |
 | EOSAT-1 AR pack: VCD lines due (D2 Appendix D, D-7) | 20 | 20 | ±0 | pass | consistency with books/D2-space-systems-engineering analysis/ch13_verification.py (13A) and ch09_reviews.py (9B) (consistency, 2026-12-04) |
@@ -95,9 +95,9 @@ Status column: **V** = source read and confirmed (web fetch on 2026-12-04 unless
 | D-3 TCPI | 1.182 | 1.182 | NUMBERS 5.5 |
 | D-4 forecast T/SPI (months) | 35.5 | 35.5 | NUMBERS 5.6 |
 | 11D earned schedule ES; SPI(t); forecast | 13.62; 0.908; 34.1 | 13.62; 0.908; 34.1 | NUMBERS_ch11 11.18 |
-| D-6 mass margin; allocation for zero margin | -24.6 %; 14.95 kg | -24.6 %; 14.95 kg | ch09 9A |
+| D-6 mass margin; allocation for zero margin | -24.7 %; 14.96 kg | -24.7 %; 14.96 kg | ch09 9A |
 | D-6 power (C - D)/C | 41.2 % | 41.2 % | ch09 9A |
-| D-6 dV margin EOSAT-1 rule / ESA rule | +2.8 / -7.2 m/s | +2.8 / -7.2 m/s | ch09 9A |
+| D-6 dV margin EOSAT-1 rule / ESA rule | +288.6 / +278.7 m/s | +288.6 / +278.7 m/s | ch09 9A |
 | D-6 critical / high risks | 1 / 3 | 1 / 3 | ch09 9A |
 | D-6 outcome | GO WITH ACTIONS | GO WITH ACTIONS | ch09 9A |
 | RID actions open at CDR; t90; P(major open) | 0.73; 18.3 wk; 0.496 | 0.73; 18.3 wk; 0.496 | NUMBERS 9.10-9.12 |

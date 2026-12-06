@@ -141,36 +141,36 @@ CCSDS 504.0-B-2, *Attitude Data Messages* (Issue 2, January 2024), defines stand
 
 ### 9.5.1 EOSAT-1's propulsion
 
-EOSAT-1 carries a small green-monopropellant module: 0.4 kg of an ADN-based propellant, a single thruster of 0.33 N at beginning of life, and a specific impulse that falls from 220 s to 196 s as the tank pressure drops from 22 bar to about 9 bar. On a 12.0 kg dry spacecraft, the rocket equation gives
+EOSAT-1 carries an NPT30-I2-class iodine gridded-ion thruster: 0.378 kg of iodine stored as a solid, a thrust of 0.80 mN at 60 W, and a design specific impulse of 1165 s. On a 12.0 kg dry spacecraft, the rocket equation gives
 
 $$\Delta v = I_{\text{sp}}\, g_0 \ln\frac{m_\text{dry} + m_\text{prop}}{m_\text{dry}}$$
 
-which is 70.7 m/s at the beginning-of-life specific impulse, 63.0 m/s at the end-of-life value, and about 67 m/s using their mean. Chapter 2 describes the module from the operator's view.
+which is about 354 m/s on the full load, against the 65.8 m/s the mission needs. The limits lie elsewhere: firing time (about 283 h of a 1500 h rating), the number of firings (about 848) and daylight power, since every arc draws 60 W. Chapter 2 describes the thruster from the operator's view.
 
 Propellant is spent on three kinds of manoeuvre:
 
 - **Orbit maintenance**: small prograde burns to make up altitude lost to drag;
 - **Collision avoidance**: small burns to change the time of arrival at a predicted close approach (§9.6);
-- **Disposal**: the end-of-life burn that lowers the orbit so that it decays in time (Chapter 19).
+- **Disposal**: the end-of-life arcs that lower the orbit so that it decays in time (Chapter 19).
 
-The disposal burn is mandatory, and its propellant is reserved from the first day. EOSAT-1's manoeuvre-planning card (NOM-004) treats the remaining velocity change as a safety budget rather than a fuel gauge: every routine burn spends margin that collision avoidance and disposal may later need, and the card sets a floor below which routine burns are refused. Only a credible conjunction threat may be allowed to erode the reserve, and only on the Flight Director's decision.
+The disposal is mandatory, and its velocity change, firing hours and firings are reserved from the first day. EOSAT-1's manoeuvre-planning card (NOM-004) treats the remaining velocity change as a safety budget rather than a fuel gauge: every routine burn spends margin that collision avoidance and disposal may later need, and the card sets a floor below which routine burns are refused. Only a credible conjunction threat may be allowed to erode the reserve, and only on the Flight Director's decision.
 
 ### 9.5.2 From need to burn
 
 A manoeuvre is a chain of cards with clear ownership at each link.
 
-1. **Design (Flight Dynamics).** Compute the velocity change, direction and burn epoch, the predicted burn duration, and the predicted orbit and pass times after the burn. For drag make-up, the semi-major axis lost since the last burn is restored at about 1.8 km per m/s. At 0.33 N, 1 m/s takes about 38 s of thrust on EOSAT-1. A burn against the direction of flight requires a 180° yaw, because the thruster points along one body axis.
-2. **Health check (Propulsion).** Tank pressure, propellant mass, latch valves, inhibit status and remaining velocity change. Any fault stops the chain and calls the propulsion anomaly card (CTG-028).
+1. **Design (Flight Dynamics).** Compute the velocity change, direction and burn epoch, the predicted burn duration, and the predicted orbit and pass times after the burn. For drag make-up, the semi-major axis lost since the last burn is restored at about 1.8 km per m/s. At 0.80 mN, 1 m/s takes about 4.3 h of firing on EOSAT-1, so a manoeuvre is a train of 20-minute arcs of 0.078 m/s, one per orbit. A burn against the direction of flight requires a 180° yaw, because the thruster points along one body axis.
+2. **Health check (Propulsion).** Reservoir temperature, iodine mass, neutraliser states, inhibit status and remaining velocity change. Any fault stops the chain and calls the propulsion anomaly card (CTG-028).
 3. **Authorisation (Flight Director).** The manoeuvre vector and the execution pass are approved; conflicting activities are removed from the plan; power is checked.
 4. **Upload.** The burn parameters and the arm and execute commands are loaded as time-tagged commands, or flown live during a pass. EOSAT-1's arming sequence has a 300 s window: the arm command must follow the burn set-up within that time.
-5. **Execution (NOM-013).** The catalyst bed is preheated for about 20 minutes to at least 180 °C; the attitude control is placed in a burn-capable mode; the burn executes; the spacecraft disarms and closes its valves.
+5. **Execution (NOM-013).** The iodine reservoir is warmed for about 12 minutes to at least 80 °C and handed to its thermostat; the attitude control is placed in a burn-capable mode; the arc ignites (60 s) and fires; the spacecraft disarms and the reservoir heater is switched off, because a warm reservoir loses iodine vapour.
 6. **Post-burn orbit determination.** New tracking or GPS data, a new orbit solution, new pass and eclipse predictions, and a check of the achieved velocity change against the plan. This step is mandatory even if the burn was aborted, because a partial burn has still changed the orbit.
 
 ### 9.5.3 Interlocks and aborts
 
-A spacecraft that can change its own orbit protects itself against doing so wrongly. EOSAT-1's propulsion will not arm unless all of the following hold: catalyst bed at or above 180 °C; tank pressure between 6 and 24 bar; at least 5 g of propellant; attitude control in nominal, fine-pointing or inertial mode with an attitude error of at most 2°; battery state of charge at least 45 %; mission phase nominal or later; and the spacecraft in sunlight. During the burn it aborts if the attitude error exceeds 2°, the tank pressure falls below 4 bar, the catalyst bed exceeds 350 °C, or the burn exceeds 300 s.
+A spacecraft that can change its own orbit protects itself against doing so wrongly. EOSAT-1's propulsion will not arm unless all of the following hold: iodine reservoir between 80 and 110 °C; at least 19 g of iodine; a healthy neutraliser selected; attitude control in nominal, fine-pointing or inertial mode with an attitude error of at most 2°; battery state of charge at least 45 %; mission phase nominal or later; and the spacecraft in sunlight. During the arc it aborts if the attitude error exceeds 2°, the reservoir falls below 75 °C or exceeds 110 °C, the spacecraft enters eclipse, the selected neutraliser fails, or the arc exceeds 1800 s.
 
-For the planner these interlocks become constraints: the burn itself must be in daylight, as well as the activity start, because 20 minutes of preheat can carry the spacecraft from sunlight into eclipse. EOSAT-1's planning configuration records exactly this failure: a manoeuvre whose activity began in daylight but whose burn fell in eclipse was refused at arming.
+For the planner these interlocks become constraints: the whole arc must be in daylight, as well as the activity start, because about 12 minutes of warm-up, a 1-minute ignition and a 20-minute arc take 33 minutes of a sunlit period of about 61 minutes. EOSAT-1's planning configuration records exactly this failure: a manoeuvre whose activity began in daylight but whose burn fell in eclipse was refused at arming.
 
 ---
 
@@ -250,9 +250,9 @@ The threshold itself is a mission-level decision, set before launch and recorded
 For a small spacecraft with a weak thruster, the most efficient avoidance is usually a small along-track change made several orbits ahead. A small prograde or retrograde velocity change alters the orbital period, and the along-track displacement it produces grows roughly linearly with time, at about three times the velocity change multiplied by the elapsed time. For EOSAT-1:
 
 - an along-track separation of 500 m at TCA needs about 29 mm/s one orbit ahead, 15 mm/s two orbits ahead, and 10 mm/s three orbits ahead;
-- a burn of 0.05 m/s, about 1.9 s of thrust, gives about 0.85 km one orbit ahead and 2.5 km three orbits ahead.
+- an arc of 0.05 m/s, about 13 minutes of firing, gives about 0.85 km one orbit ahead and 2.5 km three orbits ahead.
 
-The velocity changes are tiny compared with the propellant budget. The binding constraint is time. Before the burn EOSAT-1 needs a catalyst-bed preheat of about 20 minutes, a burn in sunlight, a burn-capable attitude, and, in practice, a pass to upload and verify, so the manoeuvre-planning card states that a lead time of less than one orbit makes an avoidance manoeuvre ineffective, and that the team should then work with the screening service for a better solution rather than attempt a late burn. The decision must be taken early enough to be useful, which means that conjunction warnings are read every day, including at weekends.
+The velocity changes are tiny compared with the iodine budget. The binding constraint is time. Before the arc EOSAT-1 needs about 12 minutes of reservoir warm-up, then about 26 minutes of firing for 0.1 m/s, all in sunlight, a burn-capable attitude, and, in practice, a pass to upload and verify, so the manoeuvre-planning card states that a lead time of less than one orbit makes an avoidance manoeuvre ineffective, and that the team should then work with the screening service for a better solution rather than attempt a late arc. The decision must be taken early enough to be useful, which means that conjunction warnings are read every day, including at weekends.
 
 ### 9.6.6 Non-manoeuvrable spacecraft
 
@@ -270,9 +270,9 @@ Many CubeSats cannot manoeuvre. Their operators still have duties: keep the orbi
 | Staleness | Errors grow along-track; procedures set maximum prediction age (4 h for pass start-up, 6 h in CTG-019); +1 m/s moves passes 34 s after 24 h |
 | Eclipses | One shadow model everywhere; 15 eclipses a day of about 34 min; fraction 0.351–0.372 over the year |
 | Attitude | Timeline, sensor-blinding windows, momentum predictions, reconstruction; ADM 504.0-B-2 |
-| Manoeuvres | About 67 m/s total; disposal reserve protected; design → health → authorise → upload → execute → post-burn OD; interlocks become planning constraints |
+| Manoeuvres | About 354 m/s on the full iodine load against 65.8 m/s needed; firing hours, firings and daylight power bind; disposal reserve protected; design → health → authorise → upload → execute → post-burn OD; interlocks become planning constraints |
 | Conjunctions | Screening service notifies; operator assesses and decides; NASA and ESA use 1 × 10⁻⁴ as a mitigation threshold; decide at the commitment point; screen the manoeuvre; coordinate |
-| EOSAT-1 CAM | 10–30 mm/s suffices for 500 m one to three orbits ahead; lead time is the limit (propellant is ample); under one orbit is too late |
+| EOSAT-1 CAM | 10–30 mm/s suffices for 500 m one to three orbits ahead; lead time is the limit (iodine is ample, and 0.05 m/s is a 13-minute arc); under one orbit is too late |
 
 ---
 
@@ -286,7 +286,7 @@ Many CubeSats cannot manoeuvre. Their operators still have duties: keep the orbi
 
 4. **Eclipse product.** The Power and Thermal console asks for "tomorrow's eclipses". List the fields you would deliver, state the shadow model and its assumptions, and explain why delivering umbra times only might mislead the battery heater planning.
 
-5. **Velocity budget.** Using the rocket equation and the values of §9.5.1, compute EOSAT-1's velocity change for a propellant load of 0.35 kg instead of 0.4 kg. If disposal needs a fixed velocity change, which other use of propellant is squeezed, and how should the operations plan respond?
+5. **Velocity budget.** Using the rocket equation and the values of §9.5.1, compute EOSAT-1's velocity change for an iodine load of 0.30 kg instead of 0.378 kg. Does velocity change still constrain the mission? Which resources do, and how should the operations plan track them?
 
 6. **Manoeuvre chain.** Write the sequence of cards, owners and hold points for a drag make-up burn of 0.5 m/s on EOSAT-1, starting from the flight dynamics trend that shows the semi-major axis has decayed by 0.9 km. Include the post-burn steps and the products that must be reissued.
 

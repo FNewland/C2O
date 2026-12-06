@@ -21,96 +21,115 @@ support:
 - eps_tcs
 go_authority: flight_director
 duration:
-  en: About 1 day (six burns on consecutive orbits)
-  fr: Environ 1 jour (six poussées sur orbites consécutives)
+  en: About 30 days (about 460 arcs, one per orbit)
+  fr: Environ 30 jours (environ 460 arcs, un par orbite)
 revision:
-  id: '1.1'
-  date: '2026-11-28'
+  id: '2.0'
+  date: '2026-12-04'
   note:
     en: >-
-      Split at the propulsion safing (ruling 13): payload, wheels, battery and RF silence now in EOL-001 and EOL-002.
+      Iodine thruster: six chemical burns become about 460 low-thrust arcs; the depletion step becomes an iodine
+      record. The card still ends at the propulsion safing (ruling 13).
     fr: >-
-      Scindée à la mise en sécurité de la propulsion (décision 13) : charge utile, roues, batterie et silence radio dans
-      EOL-001 et EOL-002.
+      Propulseur à iode : les six poussées chimiques deviennent environ 460 arcs à faible poussée ; l'étape
+      d'épuisement devient un relevé de l'iode. La fiche s'arrête toujours à la mise en sécurité de la propulsion
+      (décision 13).
 objective:
   en: >-
-    Lower the perigee to about 390 km so EOSAT-1 re-enters within 5 years at solar minimum, then deplete the propellant
-    and make the propulsion safe.
+    Lower the perigee to about 390 km so EOSAT-1 re-enters within 5 years at solar minimum, then make the propulsion
+    safe.
   fr: >-
-    Abaisser le périgée à environ 390 km pour une rentrée sous 5 ans au minimum solaire, puis épuiser l'ergol et mettre
-    la propulsion en sécurité.
+    Abaisser le périgée à environ 390 km pour une rentrée sous 5 ans au minimum solaire, puis mettre la propulsion en
+    sécurité.
 trigger: null
 entry_state:
-  en: Phase 6 kept throughout. Plan 6 × 5.72 m/s retrograde = 34.3 m/s.
-  fr: Phase 6 maintenue. Plan 6 × 5,72 m/s rétrogrades = 34,3 m/s.
+  en: Phase 6 kept throughout. Plan about 460 retrograde arcs of 0.078 m/s = 35.6 m/s (34.3 m/s impulsive).
+  fr: Phase 6 maintenue. Plan d'environ 460 arcs rétrogrades de 0,078 m/s = 35,6 m/s (34,3 m/s en impulsionnel).
 preconditions:
 - en: End of mission declared; last data downlinked
   fr: Fin de mission déclarée ; dernières données vidées
 - en: '`eps.bat_soc` > 55 %'
   fr: '`eps.bat_soc` > 55 %'
-- en: '`prop.dv_remaining` ≥ 38 m/s (34.3 + 10 %)'
-  fr: '`prop.dv_remaining` ≥ 38 m/s (34,3 + 10 %)'
-- en: FDYN plan for six daylight burns
-  fr: Plan FDYN de six poussées de jour
+- en: '`prop.dv_remaining` ≥ 40 m/s (35.6 + 10 %); `prop.total_on_time` leaves ≥ 170 h of the rated life'
+  fr: '`prop.dv_remaining` ≥ 40 m/s (35.6 + 10 %) ; `prop.total_on_time` laisse ≥ 170 h de la durée de vie nominale'
+- en: A healthy neutraliser selected; FDYN arc plan (one arc per orbit, re-planned daily)
+  fr: Un neutraliseur sain sélectionné ; plan d'arcs FDYN (un arc par orbite, replanifié chaque jour)
 telemetry:
 - parameter: prop.dv_remaining
   label:
     en: Δv remaining
     fr: Δv restant
   expected:
-    en: ≥ 38 m/s at start
-    fr: ≥ 38 m/s au départ
+    en: ≥ 40 m/s at start
+    fr: ≥ 40 m/s au départ
   watch_for: null
-  red_line: < 1 or > 100 m/s
+  red_line: < 10 or > 400 m/s
   derived: false
 - parameter: prop.burn_dv_achieved
   label:
-    en: Δv achieved per burn
-    fr: Δv obtenu par poussée
+    en: Δv achieved per arc
+    fr: Δv obtenu par arc
   expected:
-    en: 5.72 m/s ± 2 % each
-    fr: 5,72 m/s ± 2 % chacune
+    en: 0.078 m/s ± 2 % each
+    fr: 0,078 m/s ± 2 % chacun
   watch_for: null
   red_line: null
+  derived: false
+- parameter: prop.tank_temp
+  label:
+    en: Iodine reservoir temperature
+    fr: Température du réservoir d'iode
+  expected:
+    en: 80–110 °C during each arc; heater off between arcs
+    fr: 80–110 °C pendant chaque arc ; réchauffeur coupé entre les arcs
+  watch_for: null
+  red_line: '> 110 °C'
   derived: false
 - parameter: aocs.gps_alt
   label:
     en: GPS altitude
     fr: Altitude GPS
   expected:
-    en: minimum 380–400 km after
-    fr: minimum 380–400 km après
+    en: minimum about 4 km lower each day; 380–400 km at the end
+    fr: minimum environ 4 km plus bas chaque jour ; 380–400 km à la fin
   watch_for: null
   red_line: null
   derived: false
 - parameter: prop.propellant_mass
   label:
-    en: Propellant remaining
-    fr: Ergol restant
+    en: Iodine remaining
+    fr: Iode restant
   expected:
-    en: < 5 g at depletion
-    fr: < 5 g à l'épuisement
+    en: about 300 g left at the end (recorded, not expelled)
+    fr: environ 300 g restants à la fin (consignés, non expulsés)
   watch_for: null
-  red_line: < 5 or > 401 g
+  red_line: < 19 or > 379 g
   derived: false
 background: null
 abort:
 - kind: ABORT
   text:
-    en: 'A burn aborts: NOM-013 abort rules, then CTG-028; FDYN re-plans the rest from the new orbit.'
+    en: 'An arc aborts: NOM-013 abort rules, then CTG-028; FDYN re-plans the remaining arcs from the new orbit.'
     fr: >-
-      ABANDON : une poussée s'interrompt : règles d'abandon de NOM-013, puis CTG-028 ; FDYN replanifie la suite depuis la
-      nouvelle orbite.
+      ABANDON : un arc s'interrompt : règles d'abandon de NOM-013, puis CTG-028 ; FDYN replanifie les arcs restants
+      depuis la nouvelle orbite.
   goto:
   - NOM-013
   - CTG-028
 - kind: IF
   text:
+    en: 'A neutraliser fails: select the other (CTG-028) and continue single-string.'
+    fr: 'SI : un neutraliseur tombe en panne : sélectionner l''autre (CTG-028) et continuer sans redondance.'
+  goto:
+  - CTG-028
+- kind: IF
+  text:
     en: >-
-      Δv below plan: lower the perigee as far as possible (≈ 3.6 km per m/s); report the residual lifetime.
+      Firing life or cycles running out: lower the perigee as far as possible (≈ 3.6 km per m/s, ≈ 0.28 km per arc);
+      report the residual lifetime.
     fr: >-
-      SI : Δv inférieur au plan : abaisser le périgée autant que possible (≈ 3,6 km par m/s) ; rapporter la durée de vie
-      résiduelle.
+      SI : durée de poussée ou nombre de cycles épuisés : abaisser le périgée autant que possible (≈ 3,6 km par m/s,
+      ≈ 0,28 km par arc) ; rapporter la durée de vie résiduelle.
   goto: []
 - kind: IF
   text:
@@ -123,8 +142,8 @@ off_nominal: []
 steps:
 - n: '1'
   title:
-    en: Check propulsion; raise the burn watchdog
-    fr: Contrôler la propulsion ; relever le chien de garde
+    en: Check propulsion; confirm the firing watchdog
+    fr: Contrôler la propulsion ; confirmer le chien de garde de poussée
   who: propulsion
   tc:
   - pus: TC[3,5]
@@ -133,14 +152,18 @@ steps:
     args_fr: HK propulsion
   - pus: TC[8,1]
     name: PROP_SET_LIMITS
-    args: t_burn_max_s=600
+    args: att_err_max_deg=2.0, reservoir_min_c=75, reservoir_max_c=110, t_burn_max_s=1800 (defaults)
+    args_fr: att_err_max_deg=2,0, reservoir_min_c=75, reservoir_max_c=110, t_burn_max_s=1800 (valeurs par défaut)
   expected:
-  - en: '`prop.state` = 0; pressure in band; Δv ≥ 38 m/s'
-    fr: '`prop.state` = 0 ; pression dans la plage ; Δv ≥ 38 m/s'
+  - en: '`prop.state` = 0; reservoir −20 to 60 °C; Δv ≥ 40 m/s'
+    fr: '`prop.state` = 0 ; réservoir −20 à 60 °C ; Δv ≥ 40 m/s'
+  caution:
+  - en: Do not raise the 1800 s watchdog; a longer arc runs into eclipse.
+    fr: Ne pas relever le chien de garde de 1800 s ; un arc plus long entre en éclipse.
 - n: '2'
   title:
-    en: Power, preheat, open valves (T−25 min)
-    fr: Alimenter, préchauffer, ouvrir les vannes (T−25 min)
+    en: Power and reservoir warm-up (T−15 min, every arc)
+    fr: Alimentation et chauffe du réservoir (T−15 min, à chaque arc)
   who: eps_tcs
   tc:
   - pus: TC[8,1]
@@ -150,12 +173,12 @@ steps:
     name: HEATER_THRUSTER
     args: on=1
   - pus: TC[8,1]
-    name: PROP_ISO_OPEN
-    args: branch=2 (both)
-    args_fr: branch=2 (les deux)
+    name: HEATER_AUTO_MODE
+    args: circuit=2 (thruster), once the reservoir passes 80 °C
+    args_fr: circuit=2 (propulseur), dès que le réservoir dépasse 80 °C
   expected:
-  - en: '`eps.pl_prop` = 1; latch valves open; catbed ≥ 180 °C ≤ 25 min'
-    fr: '`eps.pl_prop` = 1 ; vannes ouvertes ; lit ≥ 180 °C ≤ 25 min'
+  - en: '`eps.pl_prop` = 1; `tcs.temp_thruster` ≥ 80 °C within 20 min; held at 85–95 °C'
+    fr: '`eps.pl_prop` = 1 ; `tcs.temp_thruster` ≥ 80 °C en moins de 20 min ; maintenu à 85–95 °C'
 - n: '3'
   title:
     en: Retrograde inertial hold
@@ -174,14 +197,14 @@ steps:
     fr: '`aocs.mode` = 9 (≤ 120 s) ; erreur < 0,5° ≤ 600 s'
 - n: '4'
   title:
-    en: Disposal burn (× 6)
-    fr: Poussée de retrait (× 6)
+    en: Disposal arc (once per orbit, about 460 times)
+    fr: Arc de retrait (une fois par orbite, environ 460 fois)
   who: propulsion
   tc:
   - pus: TC[8,1]
     name: PROP_SET_BURN
-    args: dv_m_s=5.72, retrograde, Δv cut-off
-    args_fr: dv_m_s=5,72, rétrograde, coupure Δv
+    args: dv_m_s=0.078, retrograde, Δv cut-off
+    args_fr: dv_m_s=0,078, rétrograde, coupure Δv
     criticality: critical
   - pus: TC[8,1]
     name: PROP_ARM
@@ -193,12 +216,19 @@ steps:
     criticality: critical
   - pus: TC[8,1]
     name: PROP_DISARM
+  - pus: TC[8,1]
+    name: HEATER_THRUSTER
+    args: on=0
   expected:
-  - en: Time within 10 % of FDYN; done ≤ 600 s; Δv ± 2 %
-    fr: Durée à 10 % près ; fin ≤ 600 s ; Δv ± 2 %
+  - en: Firing time within 10 % of FDYN; arc complete ≤ 1800 s; Δv ± 2 %; heater off after the arc
+    fr: Durée de poussée à 10 % près ; arc achevé ≤ 1800 s ; Δv ± 2 % ; réchauffeur coupé après l'arc
   if_not:
-    en: Repeat 3–4 for all six (NOMINAL between)
-    fr: Reprendre 3–4 pour les six (NOMINAL entre)
+    en: >-
+      Return to NOMINAL for the eclipse and repeat 2–4 on the next orbit; load each day's arcs as time-tagged
+      sequences (NOM-004) and check arc count, Δv and GPS perigee once a day
+    fr: >-
+      Revenir en NOMINAL pour l'éclipse et reprendre 2–4 à l'orbite suivante ; charger les arcs de chaque jour en
+      séquences datées (NOM-004) et contrôler une fois par jour le nombre d'arcs, le Δv et le périgée GPS
 - n: '5'
   title:
     en: Confirm the disposal orbit (one orbit of GPS)
@@ -214,26 +244,16 @@ steps:
     fr: '`aocs.gps_alt` min 380–400 km ; durée < 5 ans (min. solaire)'
 - n: '6'
   title:
-    en: Deplete the propellant (retrograde hold, daylight)
-    fr: Épuiser l'ergol (maintien rétrograde, de jour)
+    en: Record the iodine left on board
+    fr: Consigner l'iode restant à bord
   who: propulsion
-  tc:
-  - pus: TC[8,1]
-    name: PROP_SET_BURN
-    args: dv_m_s=remaining, retrograde, open loop
-    args_fr: dv_m_s=restant, rétrograde, boucle ouverte
-    criticality: critical
-  - pus: TC[8,1]
-    name: PROP_ARM
-    args: arm_code=<arm key>
-    args_fr: arm_code=<clé d'armement>
-    criticality: critical
-  - pus: TC[8,1]
-    name: PROP_EXECUTE
-    criticality: critical
   expected:
-  - en: '`prop.propellant_mass` < 5 g ≤ 900 s (split if > 600 s)'
-    fr: '`prop.propellant_mass` < 5 g ≤ 900 s (fractionner si > 600 s)'
+  - en: >-
+      `prop.propellant_mass` recorded (about 300 g). It stays as a solid in the unheated reservoir, with no pressure
+      and no stored energy; expelling it would take more than 1000 h of firing.
+    fr: >-
+      `prop.propellant_mass` consigné (environ 300 g). Il reste solide dans le réservoir non chauffé, sans pression ni
+      énergie stockée ; l'expulser demanderait plus de 1000 h de poussée.
 - n: '7'
   title:
     en: Safe and inhibit propulsion
@@ -252,14 +272,15 @@ steps:
     name: EPS_POWER_OFF
     args: line_index=8 (prop)
   expected:
-  - en: '`prop.state` = 0; inhibit latched; `eps.pl_prop` = 0; log tank pressure'
-    fr: '`prop.state` = 0 ; inhibit verrouillé ; `eps.pl_prop` = 0 ; consigner la pression'
+  - en: '`prop.state` = 0; inhibit latched; `eps.pl_prop` = 0, so the reservoir cannot be heated again'
+    fr: '`prop.state` = 0 ; inhibit verrouillé ; `eps.pl_prop` = 0, le réservoir ne peut donc plus être chauffé'
 end_state:
 - en: Perigee ≈ 390 km; lifetime < 5 years at solar minimum
   fr: Périgée ≈ 390 km ; durée de vie < 5 ans au minimum solaire
-- en: Propellant < 5 g; propulsion disarmed, inhibited, line off; burn data logged for EOL-003
+- en: Propulsion disarmed, inhibited, heater and line off; arcs, beam-on hours and iodine left logged for EOL-003
   fr: >-
-    Ergol < 5 g ; propulsion désarmée, inhibée, ligne coupée ; données de poussée consignées pour EOL-003
+    Propulsion désarmée, inhibée, réchauffeur et ligne coupés ; arcs, heures de faisceau et iode restant consignés pour
+    EOL-003
 next_card:
   id: EOL-001
   title:
@@ -271,18 +292,11 @@ signoff:
   third: pass
 notes:
 - en: >-
-    C1 cut, background: The earlier "1.7-4.8 years, no deorbit capability" was derived at the retired 450 km altitude. Derivation
-    and budget:. Each retrograde burn lowers the orbit on the opposite side, so the burn point stays the apogee and every
-    burn lowers the same perigee. Six burns keep each one inside the arm interlocks (daylight, attitude error < 2°) and
-    inside the 600 s burn watchdog set in Step 3.
-  fr: null
-- en: >-
-    C1 cut, off-nominal: **`prop.dv_remaining` below the plan.** Lower the perigee as far as the propellant allows and report
-    the achieved residual lifetime. Every 1 m/s of retrograde dV lowers the perigee by about 3.6 km.
-  fr: null
-- en: >-
-    C1 cut, off-nominal: **Propulsion unusable at end of life.** The spacecraft decays naturally in about 5 years at mean
-    solar activity, 14 at solar minimum. Passivate (Steps 9-12) and report the non-compliance.
+    C1 cut, background: The earlier "1.7-4.8 years, no deorbit capability" was derived at the retired 450 km altitude.
+    Each retrograde arc lowers the orbit on the opposite side, so the arc centre stays the apogee and every arc lowers
+    the same perigee; the centre follows the apogee as J2 turns the apsides by −3.5°/day (about 105° over the
+    campaign). Burning at a fixed point instead costs about 2.5 m/s more (38.1 m/s). Firing: about 153 h of beam-on
+    time and about 460 ignitions; iodine used about 38 g of the 378 g load.
   fr: null
 - en: >-
     C1 cut, off-nominal: **Mission phase.** There is no DISPOSAL phase in `SYS_SET_MISSION_PHASE` (phases 3-6 only). The
@@ -292,12 +306,16 @@ notes:
     E1 (2026-11-28): ruling 13. The card ends at the propulsion safing (simulator procedure step 9; card step 7) with next
     card EOL-001. The former card steps 8 (payload off, wheels spun down), 9 (charge regulator off) and 10 (RF silence)
     are flown in EOL-001 and EOL-002. The card is printed in Chapter 19 beside EOL-001…003. No new card ID was needed: NOM-014
-    is itself the disposal-burn card.
+    is itself the disposal card.
+  fr: null
+- en: >-
+    2026-12-04: rewritten for the iodine thruster from the simulator procedure revision 2.0 (six burns become about
+    460 arcs; no latch valves; no propellant depletion). Logged in CHANGES.md.
   fr: null
 position_roles:
-  flight_director: Authorise the disposal plan and each burn
-  propulsion: Burn watchdog, preheat, six retrograde burns, depletion, safing
-  aocs: Retrograde inertial hold for each burn; disposal orbit from GPS
+  flight_director: Authorise the disposal plan and each day's arcs
+  propulsion: Firing watchdog, reservoir warm-up, about 460 retrograde arcs, iodine record, safing
+  aocs: Retrograde inertial hold for each arc; disposal orbit from GPS
   eps_tcs: Propulsion line and thruster heater
 source:
   en: sim/configs/eosat1/procedures/nominal/eol_disposal.md

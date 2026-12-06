@@ -18,9 +18,10 @@ import numpy as np
 from scipy.integrate import solve_ivp
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ch09_common import MU, RE, J2, prop_cfg, tle_elements, dump
+from ch09_common import MU, RE, J2, ARC_S, former_prop, iodine, sinc, tle_elements, dump
 
-prop = prop_cfg()
+prop = former_prop()     # former monopropellant module, for the comparison in the text
+io = iodine()            # live iodine baseline
 tle = tle_elements()
 T = tle["period_s"]
 n = 2 * math.pi / T
@@ -32,11 +33,21 @@ dv1 = d_target / (3 * T)
 out["dv_500m_1orbit_mm_s"] = dv1 * 1e3
 out["dv_500m_2orbit_mm_s"] = d_target / (3 * 2 * T) * 1e3
 out["dv_500m_3orbit_mm_s"] = d_target / (3 * 3 * T) * 1e3
+# iodine baseline: firing time, arc angle and the radial-effect efficiency sinc(phi) of the arc
+def fire(dv):
+    t = io["m0"] * dv / io["F"]
+    phi = math.pi * t / T
+    return {"dv_mm_s": dv * 1e3, "t_s": t, "t_min": t / 60, "arc_deg": 2 * math.degrees(phi),
+            "frac_of_20min_arc": t / ARC_S, "eta_radial": sinc(phi),
+            "iodine_g": 1e3 * io["m0"] * (1 - math.exp(-dv / io["ve"]))}
+out["iodine"] = {"29p4": fire(dv1), "41p0": fire(0.0410), "17p0": fire(0.0170), "100": fire(0.100)}
+# former baseline (0.33 N blowdown)
 m_wet = prop["sc_dry_mass_kg"] + prop["propellant_mass_kg"]
-out["burn_time_bol_s"] = m_wet * dv1 / prop["thrust_bol_n"]
 f_eol = prop["thrust_bol_n"] * prop["tank_pressure_eol_bar"] / prop["tank_pressure_bol_bar"]
-out["burn_time_eol_s"] = prop["sc_dry_mass_kg"] * dv1 / f_eol
-out["impulse_bits_bol"] = dv1 / (prop["thrust_bol_n"] * 0.10 / m_wet)
+out["former"] = {"burn_time_bol_s": m_wet * dv1 / prop["thrust_bol_n"],
+                 "burn_time_eol_s": prop["sc_dry_mass_kg"] * dv1 / f_eol,
+                 "impulse_bits_bol": dv1 / (prop["thrust_bol_n"] * 0.10 / m_wet),
+                 "burn_0p1_s": m_wet * 0.1 / prop["thrust_bol_n"]}
 # half-orbit radial displacement for a 350 m raise (Aeolus-style) and dv for it
 out["dv_350m_radial_halforbit_mm_s"] = 350.0 * n / 4 * 1e3
 

@@ -161,15 +161,15 @@ The same relation sizes a small phasing burn. A tangential velocity change makes
 
 **Table 16.3** — Velocity change for a 500 m along-track displacement, by lead time.
 
-| Lead time | $\Delta v$ | Thrust time at 0.33 N (12.4 kg) |
+| Lead time | $\Delta v$ | Firing time at 0.80 mN (12.378 kg) |
 |---|---|---|
-| 1 orbit (94.5 min) | 29.4 mm/s | 1.1 s |
-| 2 orbits | 14.7 mm/s | 0.55 s |
-| 3 orbits | 9.8 mm/s | 0.37 s |
+| 1 orbit (94.5 min) | 29.4 mm/s | 7.6 min |
+| 2 orbits | 14.7 mm/s | 3.8 min |
+| 3 orbits | 9.8 mm/s | 2.5 min |
 
-*[Source: scripts/D4_calc.py §D; subsystems/prop.yaml thrust_bol_n; number log wet mass]*
+*[Source: scripts/D4_calc.py §D; subsystems/prop.yaml thrust_n; number log wet mass]*
 
-The earlier the burn, the smaller it is: three orbits of lead time cost a third of the velocity of one, and conjunction response rests on this arithmetic (Chapter 9 §9.6). For routine maintenance burns, each metre per second costs about 38 s of thrust at the beginning-of-life thrust.
+The earlier the burn, the smaller it is: three orbits of lead time cost a third of the velocity of one, and conjunction response rests on this arithmetic (Chapter 9 §9.6). For routine maintenance, each metre per second costs about 4.3 h of firing, flown as 20-minute arcs of 0.078 m/s, one per orbit.
 
 ### 16.3.5 Eclipse-exit state of charge
 
@@ -373,7 +373,7 @@ The high rung has to be earned. On board it needs the antenna deployed (done onc
 
 Manoeuvres are planned on one card and flown on another, because they have different authorities and different timescales. NOM-004 is the planning half: flight dynamics designs the burn (velocity change, direction, epoch, predicted orbit and pass shifts, §16.3.4); the propulsion engineer confirms the system's health; the Flight Director authorises; the burn is uploaded as time-tagged commands.
 
-The card's main protection is a floor. The remaining velocity budget must exceed the planned burn plus a reserve kept for collision avoidance, and the disposal reserve is protected throughout the mission (Chapter 9 §9.5.1). A routine burn that would cut into either is refused. The state of charge must also allow the catalyst-bed preheat, which costs about 4 Wh, and the arming interlock's own state-of-charge limit. Any propulsion health flag that is not nominal sends the team to the propulsion anomaly card first.
+The card's main protection is a floor. The remaining velocity budget must exceed the planned burn plus a reserve kept for collision avoidance, and the disposal reserve is protected throughout the mission (Chapter 9 §9.5.1). A routine burn that would cut into either is refused. The state of charge must also allow the reservoir warm-up, which costs about 4 Wh, the battery's share of a 60 W arc in sunlight (about 6 Wh), and the arming interlock's own state-of-charge limit. Any propulsion health flag that is not nominal sends the team to the propulsion anomaly card first.
 
 {{card NOM-004}}
 
@@ -441,17 +441,17 @@ The handover card is a quick card of five steps that transfer the state of the m
 
 ### 16.4.13 Manoeuvre execution (NOM-013)
 
-The execution half of a manoeuvre turns the authorised plan into a burn. It powers the propulsion line and preheats the catalyst bed (about 20 minutes to the 180 °C arming temperature, so the activity starts some 25 minutes before the burn); places the attitude control in a burn-capable mode and attitude; loads, arms and executes; watches the burn against standing abort criteria that need no Flight Director call; determines the new orbit; and safes the system.
+The execution half of a manoeuvre turns the authorised plan into a burn. It powers the propulsion line and warms the iodine reservoir (about 12 minutes to the 80 °C arming temperature, then the thermostat holds 85–95 °C, so the activity starts some 15 minutes before the arc); places the attitude control in a burn-capable mode and attitude; loads, arms and executes, with a 60 s ignition before the beam; watches the burn against standing abort criteria that need no Flight Director call; determines the new orbit; and safes the system.
 
-The arming interlocks of Chapter 9 §9.5.3 are the spacecraft's own checklist: catalyst-bed temperature, tank pressure, propellant, attitude mode and error, state of charge, mission phase, and sunlight. The card's own rules add two of the team's. A burn that under-performs is followed by orbit determination and a re-planned trim burn, never by an ad hoc extension. And the post-burn orbit determination is mandatory even after an abort, because a partial burn has still changed the orbit, and every pass prediction made before it is now wrong by the amount §16.3.4 computes.
+The arming interlocks of Chapter 9 §9.5.3 are the spacecraft's own checklist: reservoir temperature, iodine, neutraliser, attitude mode and error, state of charge, mission phase, and sunlight. The card's own rules add two of the team's. A burn that under-performs is followed by orbit determination and a re-planned trim burn, never by an ad hoc extension. And the post-burn orbit determination is mandatory even after an abort, because a partial burn has still changed the orbit, and every pass prediction made before it is now wrong by the amount §16.3.4 computes.
 
 {{card NOM-013}}
 
 ### 16.4.14 End-of-life disposal burns (NOM-014)
 
-The disposal card is a nominal card because it is planned from the first day, but it is flown once, and it matters to routine operations long before then. Its precondition reserves at least 38 m/s of velocity change (the disposal burns plus a dispersion margin), which is more than half of EOSAT-1's capacity at the beginning of life. To keep that reserve, the manoeuvre planning card (NOM-004) protects a disposal floor on every routine burn. The card itself, the burns it flies and the passivation cards that follow it are in Chapter 19 §19.9.
+The disposal card is a nominal card because it is planned from the first day, but it is flown once, and it matters to routine operations long before then. Its precondition reserves at least 40 m/s of velocity change (the 35.6 m/s of disposal arcs plus a dispersion margin), 170 h of firing life and 500 firings; the velocity change is about a ninth of EOSAT-1's 354 m/s capacity, and the firing life and firings are the reserves that bind. To keep that reserve, the manoeuvre planning card (NOM-004) protects a disposal floor on every routine burn. The card itself, the arcs it flies and the passivation cards that follow it are in Chapter 19 §19.9.
 
-*[Source: procedure NOM-014 (disposal velocity change, reserve); number log (velocity capacity 70.7 m/s at the beginning-of-life specific impulse)]*
+*[Source: procedure NOM-014 (disposal velocity change, reserve); subsystems/prop.yaml (reserve policy); number log (velocity capacity 354.3 m/s on the full load)]*
 
 ---
 
@@ -494,7 +494,7 @@ A mission that flies the same day for years has to make that day cheap enough to
 
 3. **Burn timing.** A drag make-up burn of 0.85 m/s prograde is executed at 10:00 UTC. A time-tagged dump was scheduled from the old prediction for a pass 30 hours later, starting 60 s after AOS. Will the dump start before or after the new AOS, and by how much? Should the dump be re-timed? Show your arithmetic and state the sign convention.
 
-4. **Phasing.** A conjunction is predicted 2.5 orbits from now. Flight dynamics wants 400 m of along-track separation. Estimate the velocity change, the thrust time and the propellant used (Isp 220 s, wet mass 12.4 kg). What would the same separation cost if the burn waited one more orbit?
+4. **Phasing.** A conjunction is predicted 2.5 orbits from now. Flight dynamics wants 400 m of along-track separation. Estimate the velocity change, the firing time and the iodine used (thrust 0.80 mN, Isp 1165 s, wet mass 12.378 kg). What would the same separation cost if the burn waited one more orbit?
 
 5. **Eclipse.** The spacecraft enters a 35-minute eclipse at 68 % state of charge with the cooler running for an imaging session planned just after eclipse exit. Estimate the exit state of charge and the open-circuit voltage, and say whether any protection threshold is at risk. What would you advise the Flight Director?
 

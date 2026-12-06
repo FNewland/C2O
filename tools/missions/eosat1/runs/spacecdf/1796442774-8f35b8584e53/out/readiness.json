@@ -1,0 +1,1623 @@
+{
+ "study_id": "eosat1-thread",
+ "study_name": "EOSAT-1",
+ "dataset": "reference",
+ "areas": [
+  {
+   "id": "mission",
+   "label": {
+    "en": "Mission and orbit",
+    "fr": "Mission et orbite"
+   },
+   "design": 4,
+   "default": 2,
+   "missing": 0,
+   "unsupported": 0,
+   "total": 6,
+   "items": [
+    {
+     "area": "mission",
+     "item": "RAAN / LTAN",
+     "status": "design",
+     "file": "orbit.yaml",
+     "key": "tle_line2",
+     "source": "OrbitRequirements.raan_deg"
+    },
+    {
+     "area": "mission",
+     "item": "ground stations",
+     "status": "design",
+     "file": "orbit.yaml",
+     "key": "ground_stations",
+     "source": "selected ground stations (KB ground_stations)"
+    },
+    {
+     "area": "mission",
+     "item": "mission name",
+     "status": "design",
+     "file": "mission.yaml",
+     "key": "name",
+     "source": "study / MissionRequirements.name"
+    },
+    {
+     "area": "mission",
+     "item": "reference orbit (TLE)",
+     "status": "design",
+     "file": "orbit.yaml",
+     "key": "tle_line1",
+     "source": "OrbitRequirements (altitude, inclination, eccentricity) at T-0"
+    },
+    {
+     "area": "mission",
+     "item": "argument of perigee / mean anomaly at T-0",
+     "status": "default",
+     "file": "orbit.yaml",
+     "key": "tle_line2",
+     "source": "90° / 270° (EOSAT-1 injection phase)"
+    },
+    {
+     "area": "mission",
+     "item": "reference epoch (T-0)",
+     "status": "default",
+     "file": "orbit.yaml",
+     "key": "t0_epoch",
+     "source": "no launch date in the study: EOSAT-1 reference epoch"
+    }
+   ]
+  },
+  {
+   "id": "eps",
+   "label": {
+    "en": "Power (EPS)",
+    "fr": "Puissance (EPS)"
+   },
+   "design": 12,
+   "default": 21,
+   "missing": 0,
+   "unsupported": 0,
+   "total": 33,
+   "items": [
+    {
+     "area": "eps",
+     "item": "AOCS wheel line",
+     "status": "design",
+     "file": "simulation.yaml",
+     "key": "eps.line_power_w.aocs_wheels",
+     "source": "Reaction wheel"
+    },
+    {
+     "area": "eps",
+     "item": "OBC line power",
+     "status": "design",
+     "file": "subsystems/eps.yaml",
+     "key": "obc_power_w",
+     "source": "OBC + EPS boards (element power, always-on platform line)"
+    },
+    {
+     "area": "eps",
+     "item": "battery capacity",
+     "status": "design",
+     "file": "subsystems/eps.yaml",
+     "key": "battery.capacity_wh",
+     "source": "battery Battery (KB capacity_wh)"
+    },
+    {
+     "area": "eps",
+     "item": "battery over-temperature event",
+     "status": "design",
+     "file": "simulation.yaml",
+     "key": "eps.event_thresholds.bat_overtemp_c",
+     "source": "Battery operating range max - 5 K"
+    },
+    {
+     "area": "eps",
+     "item": "battery under-temperature event",
+     "status": "design",
+     "file": "simulation.yaml",
+     "key": "eps.event_thresholds.bat_undertemp_c",
+     "source": "Battery operating range min + 5 K"
+    },
+    {
+     "area": "eps",
+     "item": "battery voltage curve",
+     "status": "design",
+     "file": "subsystems/eps.yaml",
+     "key": "battery.soc_0_v",
+     "source": "battery Battery (KB voltage_v.min)"
+    },
+    {
+     "area": "eps",
+     "item": "body-mounted cell areas",
+     "status": "design",
+     "file": "subsystems/eps.yaml",
+     "key": "solar_panels.px_area_m2",
+     "source": "solar array elements (performance.face_areas_m2 / area spread over the four long faces)"
+    },
+    {
+     "area": "eps",
+     "item": "cell efficiency",
+     "status": "design",
+     "file": "subsystems/eps.yaml",
+     "key": "cell_efficiency",
+     "source": "solar array KB cell efficiency"
+    },
+    {
+     "area": "eps",
+     "item": "design life (EOL sizing case)",
+     "status": "design",
+     "file": "subsystems/eps.yaml",
+     "key": "array_losses.design_life_years",
+     "source": "MissionRequirements.design_lifetime_years"
+    },
+    {
+     "area": "eps",
+     "item": "propulsion line",
+     "status": "design",
+     "file": "simulation.yaml",
+     "key": "eps.line_power_w.prop",
+     "source": "Iodine ion thruster"
+    },
+    {
+     "area": "eps",
+     "item": "solar array drive (SADA)",
+     "status": "design",
+     "file": "subsystems/eps.yaml",
+     "key": "solar_panels.sada_present",
+     "source": "Solar array drive"
+    },
+    {
+     "area": "eps",
+     "item": "wing cell areas",
+     "status": "design",
+     "file": "subsystems/eps.yaml",
+     "key": "solar_panels.wing_py_area_m2",
+     "source": "deployable solar array elements (area split over the ±Y wings)"
+    },
+    {
+     "area": "eps",
+     "item": "LCL trip aocs_wheels",
+     "status": "default",
+     "file": "simulation.yaml",
+     "key": "eps.overcurrent.thresholds_a.aocs_wheels",
+     "source": "no design LCL for this line (EOSAT-1 value)"
+    },
+    {
+     "area": "eps",
+     "item": "LCL trip fpa_cooler",
+     "status": "default",
+     "file": "simulation.yaml",
+     "key": "eps.overcurrent.thresholds_a.fpa_cooler",
+     "source": "no design LCL for this line (EOSAT-1 value)"
+    },
+    {
+     "area": "eps",
+     "item": "LCL trip htr_bat",
+     "status": "default",
+     "file": "simulation.yaml",
+     "key": "eps.overcurrent.thresholds_a.htr_bat",
+     "source": "no design LCL for this line (EOSAT-1 value)"
+    },
+    {
+     "area": "eps",
+     "item": "LCL trip htr_obc",
+     "status": "default",
+     "file": "simulation.yaml",
+     "key": "eps.overcurrent.thresholds_a.htr_obc",
+     "source": "no design LCL for this line (EOSAT-1 value)"
+    },
+    {
+     "area": "eps",
+     "item": "LCL trip obc",
+     "status": "default",
+     "file": "simulation.yaml",
+     "key": "eps.overcurrent.thresholds_a.obc",
+     "source": "no design LCL for this line (EOSAT-1 value)"
+    },
+    {
+     "area": "eps",
+     "item": "LCL trip payload",
+     "status": "default",
+     "file": "simulation.yaml",
+     "key": "eps.overcurrent.thresholds_a.payload",
+     "source": "no design LCL for this line (EOSAT-1 value)"
+    },
+    {
+     "area": "eps",
+     "item": "LCL trip prop",
+     "status": "default",
+     "file": "simulation.yaml",
+     "key": "eps.overcurrent.thresholds_a.prop",
+     "source": "no design LCL for this line (EOSAT-1 value)"
+    },
+    {
+     "area": "eps",
+     "item": "LCL trip ttc_rx",
+     "status": "default",
+     "file": "simulation.yaml",
+     "key": "eps.overcurrent.thresholds_a.ttc_rx",
+     "source": "no design LCL for this line (EOSAT-1 value)"
+    },
+    {
+     "area": "eps",
+     "item": "LCL trip ttc_tx",
+     "status": "default",
+     "file": "simulation.yaml",
+     "key": "eps.overcurrent.thresholds_a.ttc_tx",
+     "source": "no design LCL for this line (EOSAT-1 value)"
+    },
+    {
+     "area": "eps",
+     "item": "array loss stack",
+     "status": "default",
+     "file": "subsystems/eps.yaml",
+     "key": "array_losses.inherent_degradation",
+     "source": "array loss stack not in the design (EOSAT-1 TJ GaAs values)"
+    },
+    {
+     "area": "eps",
+     "item": "battery internal_r_ohm",
+     "status": "default",
+     "file": "subsystems/eps.yaml",
+     "key": "battery.internal_r_ohm",
+     "source": "battery model parameter not in the KB (EOSAT-1 BPX value)"
+    },
+    {
+     "area": "eps",
+     "item": "line aocs_wheels at power-on",
+     "status": "default",
+     "file": "subsystems/eps.yaml",
+     "key": "power_lines.aocs_wheels",
+     "source": "no design line feeds this simulator line (EOSAT-1 state)"
+    },
+    {
+     "area": "eps",
+     "item": "line fpa_cooler at power-on",
+     "status": "default",
+     "file": "subsystems/eps.yaml",
+     "key": "power_lines.fpa_cooler",
+     "source": "no design line feeds this simulator line (EOSAT-1 state)"
+    },
+    {
+     "area": "eps",
+     "item": "line htr_bat at power-on",
+     "status": "default",
+     "file": "subsystems/eps.yaml",
+     "key": "power_lines.htr_bat",
+     "source": "no design line feeds this simulator line (EOSAT-1 state)"
+    },
+    {
+     "area": "eps",
+     "item": "line htr_obc at power-on",
+     "status": "default",
+     "file": "subsystems/eps.yaml",
+     "key": "power_lines.htr_obc",
+     "source": "no design line feeds this simulator line (EOSAT-1 state)"
+    },
+    {
+     "area": "eps",
+     "item": "line obc at power-on",
+     "status": "default",
+     "file": "subsystems/eps.yaml",
+     "key": "power_lines.obc",
+     "source": "no design line feeds this simulator line (EOSAT-1 state)"
+    },
+    {
+     "area": "eps",
+     "item": "line payload at power-on",
+     "status": "default",
+     "file": "subsystems/eps.yaml",
+     "key": "power_lines.payload",
+     "source": "no design line feeds this simulator line (EOSAT-1 state)"
+    },
+    {
+     "area": "eps",
+     "item": "line prop at power-on",
+     "status": "default",
+     "file": "subsystems/eps.yaml",
+     "key": "power_lines.prop",
+     "source": "no design line feeds this simulator line (EOSAT-1 state)"
+    },
+    {
+     "area": "eps",
+     "item": "line ttc_rx at power-on",
+     "status": "default",
+     "file": "subsystems/eps.yaml",
+     "key": "power_lines.ttc_rx",
+     "source": "no design line feeds this simulator line (EOSAT-1 state)"
+    },
+    {
+     "area": "eps",
+     "item": "line ttc_tx at power-on",
+     "status": "default",
+     "file": "subsystems/eps.yaml",
+     "key": "power_lines.ttc_tx",
+     "source": "no design line feeds this simulator line (EOSAT-1 state)"
+    },
+    {
+     "area": "eps",
+     "item": "wing deployment time",
+     "status": "default",
+     "file": "subsystems/eps.yaml",
+     "key": "solar_panels.wing_deploy_time_s",
+     "source": "hinge release time not in the design (EOSAT-1 30 s)"
+    }
+   ]
+  },
+  {
+   "id": "aocs",
+   "label": {
+    "en": "Attitude and orbit control (AOCS)",
+    "fr": "Contrôle d’attitude et d’orbite (SCAO)"
+   },
+   "design": 25,
+   "default": 3,
+   "missing": 0,
+   "unsupported": 0,
+   "total": 28,
+   "items": [
+    {
+     "area": "aocs",
+     "item": "AOCS mode COARSE_SUN (gains, dwell, power, pointing)",
+     "status": "design",
+     "file": "subsystems/aocs.yaml",
+     "key": "control.modes.COARSE_SUN",
+     "source": "CDR AOCS modes"
+    },
+    {
+     "area": "aocs",
+     "item": "AOCS mode DESAT (gains, dwell, power, pointing)",
+     "status": "design",
+     "file": "subsystems/aocs.yaml",
+     "key": "control.modes.DESAT",
+     "source": "CDR AOCS modes"
+    },
+    {
+     "area": "aocs",
+     "item": "AOCS mode DETUMBLE (gains, dwell, power, pointing)",
+     "status": "design",
+     "file": "subsystems/aocs.yaml",
+     "key": "control.modes.DETUMBLE",
+     "source": "CDR AOCS modes"
+    },
+    {
+     "area": "aocs",
+     "item": "AOCS mode ECLIPSE (gains, dwell, power, pointing)",
+     "status": "design",
+     "file": "subsystems/aocs.yaml",
+     "key": "control.modes.ECLIPSE",
+     "source": "CDR AOCS modes"
+    },
+    {
+     "area": "aocs",
+     "item": "AOCS mode FINE_POINT (gains, dwell, power, pointing)",
+     "status": "design",
+     "file": "subsystems/aocs.yaml",
+     "key": "control.modes.FINE_POINT",
+     "source": "CDR AOCS modes"
+    },
+    {
+     "area": "aocs",
+     "item": "AOCS mode INERTIAL (gains, dwell, power, pointing)",
+     "status": "design",
+     "file": "subsystems/aocs.yaml",
+     "key": "control.modes.INERTIAL",
+     "source": "CDR AOCS modes"
+    },
+    {
+     "area": "aocs",
+     "item": "AOCS mode NOMINAL (gains, dwell, power, pointing)",
+     "status": "design",
+     "file": "subsystems/aocs.yaml",
+     "key": "control.modes.NOMINAL",
+     "source": "CDR AOCS modes"
+    },
+    {
+     "area": "aocs",
+     "item": "AOCS mode OFF (gains, dwell, power, pointing)",
+     "status": "design",
+     "file": "subsystems/aocs.yaml",
+     "key": "control.modes.OFF",
+     "source": "CDR AOCS modes"
+    },
+    {
+     "area": "aocs",
+     "item": "AOCS mode SAFE_BOOT (gains, dwell, power, pointing)",
+     "status": "design",
+     "file": "subsystems/aocs.yaml",
+     "key": "control.modes.SAFE_BOOT",
+     "source": "CDR AOCS modes"
+    },
+    {
+     "area": "aocs",
+     "item": "AOCS mode SLEW (gains, dwell, power, pointing)",
+     "status": "design",
+     "file": "subsystems/aocs.yaml",
+     "key": "control.modes.SLEW",
+     "source": "CDR AOCS modes"
+    },
+    {
+     "area": "aocs",
+     "item": "AOCS mode codes",
+     "status": "design",
+     "file": "aocs/aocs_mode_codes.yaml",
+     "key": "",
+     "source": "CDR database (EOSAT-1 reference import)"
+    },
+    {
+     "area": "aocs",
+     "item": "B-dot gain",
+     "status": "design",
+     "file": "subsystems/aocs.yaml",
+     "key": "magnetorquers.bdot_gain_am2_per_tps",
+     "source": "CDR AOCS control.bdot_gain_am2_per_tps"
+    },
+    {
+     "area": "aocs",
+     "item": "CP-CG offset",
+     "status": "design",
+     "file": "subsystems/aocs.yaml",
+     "key": "disturbances.cp_cg_offset_m",
+     "source": "physics closure: CP-CG offset"
+    },
+    {
+     "area": "aocs",
+     "item": "DETUMBLE exit rate",
+     "status": "design",
+     "file": "subsystems/aocs.yaml",
+     "key": "control.transitions.detumble_exit_rate_dps",
+     "source": "CDR AOCS control.detumble_exit_rate_dps"
+    },
+    {
+     "area": "aocs",
+     "item": "desaturation law",
+     "status": "design",
+     "file": "subsystems/aocs.yaml",
+     "key": "magnetorquers.desaturation.gain_per_s",
+     "source": "CDR AOCS control.desaturation.gain_per_s"
+    },
+    {
+     "area": "aocs",
+     "item": "inertia tensor",
+     "status": "design",
+     "file": "subsystems/aocs.yaml",
+     "key": "mass_properties.inertia_kgm2",
+     "source": "physics closure: inertia tensor (design z-nadir frame rotated 180° about X into the sim body frame)"
+    },
+    {
+     "area": "aocs",
+     "item": "magnetorquer dipole",
+     "status": "design",
+     "file": "subsystems/aocs.yaml",
+     "key": "magnetorquers.max_dipole_am2",
+     "source": "Magnetorquer (KB dipole)"
+    },
+    {
+     "area": "aocs",
+     "item": "pointing deadband",
+     "status": "design",
+     "file": "subsystems/aocs.yaml",
+     "key": "attitude_error_deadband_deg",
+     "source": "CDR AOCS control.attitude_error_deadband_deg"
+    },
+    {
+     "area": "aocs",
+     "item": "residual dipole",
+     "status": "design",
+     "file": "subsystems/aocs.yaml",
+     "key": "disturbances.residual_dipole_am2",
+     "source": "Magnetorquer KB residual dipole (magnitude split equally over the axes)"
+    },
+    {
+     "area": "aocs",
+     "item": "spacecraft mass",
+     "status": "design",
+     "file": "subsystems/aocs.yaml",
+     "key": "mass_properties.mass_kg",
+     "source": "physics closure: mass properties"
+    },
+    {
+     "area": "aocs",
+     "item": "star tracker noise",
+     "status": "design",
+     "file": "subsystems/aocs.yaml",
+     "key": "sensors.star_tracker.nea_cross_arcsec",
+     "source": "Star tracker (KB accuracy)"
+    },
+    {
+     "area": "aocs",
+     "item": "wheel bias speed",
+     "status": "design",
+     "file": "subsystems/aocs.yaml",
+     "key": "reaction_wheels.nominal_speed_rpm",
+     "source": "CDR AOCS control.wheel_bias_rpm"
+    },
+    {
+     "area": "aocs",
+     "item": "wheel max speed",
+     "status": "design",
+     "file": "subsystems/aocs.yaml",
+     "key": "reaction_wheels.max_speed_rpm",
+     "source": "Reaction wheel (KB max_speed_rpm)"
+    },
+    {
+     "area": "aocs",
+     "item": "wheel max torque",
+     "status": "design",
+     "file": "subsystems/aocs.yaml",
+     "key": "reaction_wheels.max_torque_nm",
+     "source": "Reaction wheel (KB max_torque_nm)"
+    },
+    {
+     "area": "aocs",
+     "item": "wheel rotor inertia",
+     "status": "design",
+     "file": "subsystems/aocs.yaml",
+     "key": "reaction_wheels.rotor_inertia_kgm2",
+     "source": "Reaction wheel: momentum / max speed"
+    },
+    {
+     "area": "aocs",
+     "item": "gyro model",
+     "status": "default",
+     "file": "subsystems/aocs.yaml",
+     "key": "sensors.gyro",
+     "source": "no gyro / IMU KB category (EOSAT-1 MEMS gyro model)"
+    },
+    {
+     "area": "aocs",
+     "item": "transition guards",
+     "status": "default",
+     "file": "subsystems/aocs.yaml",
+     "key": "control.transitions.coarse_sun_error_deg",
+     "source": "transition guard not in the design (EOSAT-1 value)"
+    },
+    {
+     "area": "aocs",
+     "item": "wheel friction model",
+     "status": "default",
+     "file": "subsystems/aocs.yaml",
+     "key": "reaction_wheels.motor_tau_s",
+     "source": "wheel friction / motor model not in the KB (EOSAT-1 RW-0.03 values)"
+    }
+   ]
+  },
+  {
+   "id": "tcs",
+   "label": {
+    "en": "Thermal (TCS)",
+    "fr": "Thermique (TCS)"
+   },
+   "design": 10,
+   "default": 7,
+   "missing": 0,
+   "unsupported": 0,
+   "total": 17,
+   "items": [
+    {
+     "area": "tcs",
+     "item": "battery heater line",
+     "status": "design",
+     "file": "simulation.yaml",
+     "key": "eps.line_power_w.htr_bat",
+     "source": "heater Battery heater"
+    },
+    {
+     "area": "tcs",
+     "item": "battery heater power",
+     "status": "design",
+     "file": "subsystems/tcs.yaml",
+     "key": "heaters.0.power_w",
+     "source": "heater element Battery heater (power)"
+    },
+    {
+     "area": "tcs",
+     "item": "battery temperature alarm",
+     "status": "design",
+     "file": "subsystems/tcs.yaml",
+     "key": "event_thresholds.temperature_alarm.battery",
+     "source": "Battery operating range ± 10 K (C2O alarm margin)"
+    },
+    {
+     "area": "tcs",
+     "item": "battery temperature warning",
+     "status": "design",
+     "file": "subsystems/tcs.yaml",
+     "key": "event_thresholds.temperature_warning.battery",
+     "source": "Battery operating range"
+    },
+    {
+     "area": "tcs",
+     "item": "thermal node aocs",
+     "status": "design",
+     "file": "subsystems/tcs.yaml",
+     "key": "network.nodes.13.mass_kg",
+     "source": "Reaction wheel + Star tracker + Magnetorquer + GNSS receiver (mass)"
+    },
+    {
+     "area": "tcs",
+     "item": "thermal node battery",
+     "status": "design",
+     "file": "subsystems/tcs.yaml",
+     "key": "network.nodes.10.capacitance_j_per_k",
+     "source": "battery mass × 1000 J/(kg K) (Li-ion cells + bracket)"
+    },
+    {
+     "area": "tcs",
+     "item": "thermal node obc",
+     "status": "design",
+     "file": "subsystems/tcs.yaml",
+     "key": "network.nodes.9.mass_kg",
+     "source": "OBC (mass)"
+    },
+    {
+     "area": "tcs",
+     "item": "thermal node payload",
+     "status": "design",
+     "file": "subsystems/tcs.yaml",
+     "key": "network.nodes.12.mass_kg",
+     "source": "Imager (mass)"
+    },
+    {
+     "area": "tcs",
+     "item": "thermal node structure",
+     "status": "design",
+     "file": "subsystems/tcs.yaml",
+     "key": "network.nodes.0.mass_kg",
+     "source": "Structure 6U (mass)"
+    },
+    {
+     "area": "tcs",
+     "item": "thermal node ttc",
+     "status": "design",
+     "file": "subsystems/tcs.yaml",
+     "key": "network.nodes.11.mass_kg",
+     "source": "S-band transceiver + S-band patch (mass)"
+    },
+    {
+     "area": "tcs",
+     "item": "FPA thermal envelope",
+     "status": "default",
+     "file": "subsystems/tcs.yaml",
+     "key": "fpa_envelope",
+     "source": "no FPA cooler / detector thermal ICD in the design (EOSAT-1 envelope)"
+    },
+    {
+     "area": "tcs",
+     "item": "battery heater set-points",
+     "status": "default",
+     "file": "subsystems/tcs.yaml",
+     "key": "heaters.0",
+     "source": "no thermostat set-points in the design (EOSAT-1 5 / 10 °C)"
+    },
+    {
+     "area": "tcs",
+     "item": "obc heater",
+     "status": "default",
+     "file": "subsystems/tcs.yaml",
+     "key": "heaters",
+     "source": "no obc heater in the design (EOSAT-1 circuit)"
+    },
+    {
+     "area": "tcs",
+     "item": "obc temperature limits",
+     "status": "default",
+     "file": "subsystems/tcs.yaml",
+     "key": "event_thresholds.temperature_warning.obc",
+     "source": "no operating range in the design (EOSAT-1 limits)"
+    },
+    {
+     "area": "tcs",
+     "item": "thermal environment",
+     "status": "default",
+     "file": "simulation.yaml",
+     "key": "tcs.environment",
+     "source": "orbital thermal environment (EOSAT-1 constants: 1361 W/m², albedo 0.30, OLR 237 W/m²)"
+    },
+    {
+     "area": "tcs",
+     "item": "thermal network couplings, surfaces and coatings",
+     "status": "default",
+     "file": "subsystems/tcs.yaml",
+     "key": "network",
+     "source": "the 16-node EOSAT-1 network (no per-face coating map or internal radiative couplings in the design)"
+    },
+    {
+     "area": "tcs",
+     "item": "thruster heater",
+     "status": "default",
+     "file": "subsystems/tcs.yaml",
+     "key": "heaters",
+     "source": "no thruster heater in the design (EOSAT-1 circuit)"
+    }
+   ]
+  },
+  {
+   "id": "obdh",
+   "label": {
+    "en": "On-board data handling (OBDH)",
+    "fr": "Gestion bord (OBDH)"
+   },
+   "design": 0,
+   "default": 6,
+   "missing": 0,
+   "unsupported": 1,
+   "total": 7,
+   "items": [
+    {
+     "area": "obdh",
+     "item": "CPU budget",
+     "status": "default",
+     "file": "subsystems/obdh.yaml",
+     "key": "cpu_baseline_pct",
+     "source": "FSW / onboard-clock parameter not in the design (EOSAT-1 value)"
+    },
+    {
+     "area": "obdh",
+     "item": "OBC modes",
+     "status": "default",
+     "file": "subsystems/obdh.yaml",
+     "key": "modes",
+     "source": "FSW / onboard-clock parameter not in the design (EOSAT-1 value)"
+    },
+    {
+     "area": "obdh",
+     "item": "boot into bootloader",
+     "status": "default",
+     "file": "mission.yaml",
+     "key": "start_in_bootloader",
+     "source": "boot concept: power-up in the bootloader (no design decision yet)"
+    },
+    {
+     "area": "obdh",
+     "item": "onboard clock stability",
+     "status": "default",
+     "file": "subsystems/obdh.yaml",
+     "key": "clock_drift_ppm_nominal",
+     "source": "FSW / onboard-clock parameter not in the design (EOSAT-1 value)"
+    },
+    {
+     "area": "obdh",
+     "item": "separation timer",
+     "status": "default",
+     "file": "simulation.yaml",
+     "key": "phases.separation_timer_s",
+     "source": "separation inhibit timer (CDS 30 min, EOSAT-1)"
+    },
+    {
+     "area": "obdh",
+     "item": "watchdog period",
+     "status": "default",
+     "file": "subsystems/obdh.yaml",
+     "key": "watchdog_period_ticks",
+     "source": "FSW / onboard-clock parameter not in the design (EOSAT-1 value)"
+    },
+    {
+     "area": "obdh",
+     "item": "OBC redundancy",
+     "status": "unsupported",
+     "file": "subsystems/obdh.yaml",
+     "key": "",
+     "source": "single OBC in the design; the simulator always models OBC A/B"
+    }
+   ]
+  },
+  {
+   "id": "ttc",
+   "label": {
+    "en": "TT&C and RF",
+    "fr": "TT&C et RF"
+   },
+   "design": 15,
+   "default": 5,
+   "missing": 0,
+   "unsupported": 0,
+   "total": 20,
+   "items": [
+    {
+     "area": "ttc",
+     "item": "EIRP",
+     "status": "design",
+     "file": "subsystems/ttc.yaml",
+     "key": "eirp_dbw",
+     "source": "S-band transceiver RF power + antenna gain"
+    },
+    {
+     "area": "ttc",
+     "item": "PA levels",
+     "status": "design",
+     "file": "subsystems/ttc.yaml",
+     "key": "pa_nominal_power_w",
+     "source": "S-band transceiver RF power"
+    },
+    {
+     "area": "ttc",
+     "item": "TC uplink rate",
+     "status": "design",
+     "file": "subsystems/ttc.yaml",
+     "key": "tc_uplink_rate_bps",
+     "source": "CDR TT&C settings.tc_uplink_rate_bps"
+    },
+    {
+     "area": "ttc",
+     "item": "TM rate ladder",
+     "status": "design",
+     "file": "subsystems/ttc.yaml",
+     "key": "tm_rate_tiers",
+     "source": "CDR TT&C rate ladder"
+    },
+    {
+     "area": "ttc",
+     "item": "antenna gain",
+     "status": "design",
+     "file": "subsystems/ttc.yaml",
+     "key": "sc_gain_dbi",
+     "source": "S-band patch (KB gain)"
+    },
+    {
+     "area": "ttc",
+     "item": "beacon",
+     "status": "design",
+     "file": "subsystems/ttc.yaml",
+     "key": "beacon.enabled",
+     "source": "CDR TT&C beacon.enabled"
+    },
+    {
+     "area": "ttc",
+     "item": "beacon / bootloader tier",
+     "status": "design",
+     "file": "subsystems/ttc.yaml",
+     "key": "beacon_tier",
+     "source": "CDR TT&C settings.beacon_tier"
+    },
+    {
+     "area": "ttc",
+     "item": "command-loss RSSI threshold",
+     "status": "design",
+     "file": "subsystems/ttc.yaml",
+     "key": "cmd_loss_rssi_threshold_dbm",
+     "source": "CDR TT&C settings.cmd_loss_rssi_threshold_dbm"
+    },
+    {
+     "area": "ttc",
+     "item": "command-loss timer",
+     "status": "design",
+     "file": "subsystems/ttc.yaml",
+     "key": "cmd_loss_switch_timeout_s",
+     "source": "CDR TT&C settings.cmd_loss_switch_timeout_s"
+    },
+    {
+     "area": "ttc",
+     "item": "default tier",
+     "status": "design",
+     "file": "subsystems/ttc.yaml",
+     "key": "default_tier",
+     "source": "CDR TT&C settings.default_tier"
+    },
+    {
+     "area": "ttc",
+     "item": "downlink frequency",
+     "status": "design",
+     "file": "subsystems/ttc.yaml",
+     "key": "dl_freq_mhz",
+     "source": "S-band transceiver (KB frequency_mhz)"
+    },
+    {
+     "area": "ttc",
+     "item": "ground station G/T",
+     "status": "design",
+     "file": "subsystems/ttc.yaml",
+     "key": "gs_g_t_db",
+     "source": "selected ground stations: lowest G/T"
+    },
+    {
+     "area": "ttc",
+     "item": "safe-mode tier",
+     "status": "design",
+     "file": "subsystems/ttc.yaml",
+     "key": "safe_tier",
+     "source": "CDR TT&C settings.safe_tier"
+    },
+    {
+     "area": "ttc",
+     "item": "transmitter power (HIGH tier)",
+     "status": "design",
+     "file": "subsystems/eps.yaml",
+     "key": "transponder_hi_power_w",
+     "source": "S-band transceiver (downlink mode / peak power)"
+    },
+    {
+     "area": "ttc",
+     "item": "transmitter power (LOW tier)",
+     "status": "design",
+     "file": "subsystems/eps.yaml",
+     "key": "transponder_power_w",
+     "source": "S-band transceiver (nominal mode / element power)"
+    },
+    {
+     "area": "ttc",
+     "item": "S-band antenna accommodation",
+     "status": "default",
+     "file": "subsystems/ttc.yaml",
+     "key": "sband_antennas",
+     "source": "S-band antenna pair (EOSAT-1 +Z / -Z patches)"
+    },
+    {
+     "area": "ttc",
+     "item": "auto TX hold",
+     "status": "default",
+     "file": "simulation.yaml",
+     "key": "ttc.auto_tx_hold_s",
+     "source": "auto TX-off hold after contact (EOSAT-1 300 s)"
+    },
+    {
+     "area": "ttc",
+     "item": "link-budget losses",
+     "status": "default",
+     "file": "subsystems/ttc.yaml",
+     "key": "implementation_loss_db",
+     "source": "link-budget loss (EOSAT-1 value)"
+    },
+    {
+     "area": "ttc",
+     "item": "receiver power",
+     "status": "default",
+     "file": "subsystems/eps.yaml",
+     "key": "transponder_rx_power_w",
+     "source": "receiver power not in the KB (EOSAT-1 1.5 W)"
+    },
+    {
+     "area": "ttc",
+     "item": "uplink frequency",
+     "status": "default",
+     "file": "subsystems/ttc.yaml",
+     "key": "ul_freq_mhz",
+     "source": "no uplink frequency in the KB (EOSAT-1 2025 MHz)"
+    }
+   ]
+  },
+  {
+   "id": "payload",
+   "label": {
+    "en": "Payload",
+    "fr": "Charge utile"
+   },
+   "design": 8,
+   "default": 5,
+   "missing": 0,
+   "unsupported": 0,
+   "total": 13,
+   "items": [
+    {
+     "area": "payload",
+     "item": "detector pixels",
+     "status": "design",
+     "file": "subsystems/payload.yaml",
+     "key": "pixels_across_track",
+     "source": "Imager (detector)"
+    },
+    {
+     "area": "payload",
+     "item": "focal length",
+     "status": "design",
+     "file": "subsystems/payload.yaml",
+     "key": "focal_length_mm",
+     "source": "Imager (focal length)"
+    },
+    {
+     "area": "payload",
+     "item": "imager data rate",
+     "status": "design",
+     "file": "subsystems/payload.yaml",
+     "key": "data_rate_mbps",
+     "source": "Imager (data rate)"
+    },
+    {
+     "area": "payload",
+     "item": "imager field of view",
+     "status": "design",
+     "file": "planning/planner.yaml",
+     "key": "imaging.fov_deg",
+     "source": "payload element / stack builder FOV"
+    },
+    {
+     "area": "payload",
+     "item": "line rate",
+     "status": "design",
+     "file": "subsystems/payload.yaml",
+     "key": "line_rate_hz",
+     "source": "Imager: data rate / (pixels × bits × 4 bands)"
+    },
+    {
+     "area": "payload",
+     "item": "payload imaging power",
+     "status": "design",
+     "file": "subsystems/eps.yaml",
+     "key": "payload_power_w",
+     "source": "Imager: power in the imaging mode"
+    },
+    {
+     "area": "payload",
+     "item": "payload standby power",
+     "status": "design",
+     "file": "subsystems/eps.yaml",
+     "key": "payload_standby_power_w",
+     "source": "Imager: power in the nominal mode"
+    },
+    {
+     "area": "payload",
+     "item": "pixel pitch",
+     "status": "design",
+     "file": "subsystems/payload.yaml",
+     "key": "pixel_pitch_um",
+     "source": "Imager (detector pitch)"
+    },
+    {
+     "area": "payload",
+     "item": "FPA and storage model",
+     "status": "default",
+     "file": "subsystems/payload.yaml",
+     "key": "fpa_cooler_target_c",
+     "source": "imager thermal / storage model value (EOSAT-1)"
+    },
+    {
+     "area": "payload",
+     "item": "FPA cooler power",
+     "status": "default",
+     "file": "subsystems/eps.yaml",
+     "key": "fpa_cooler_power_w",
+     "source": "no FPA cooler element (EOSAT-1 15 W Stirling)"
+    },
+    {
+     "area": "payload",
+     "item": "bits per pixel",
+     "status": "default",
+     "file": "subsystems/payload.yaml",
+     "key": "bits_per_pixel",
+     "source": "no ADC depth in the design (12 bit)"
+    },
+    {
+     "area": "payload",
+     "item": "mass memory",
+     "status": "default",
+     "file": "subsystems/payload.yaml",
+     "key": "total_storage_mb",
+     "source": "no mass-memory size in the design (EOSAT-1 20 GB)"
+    },
+    {
+     "area": "payload",
+     "item": "spectral bands",
+     "status": "default",
+     "file": "subsystems/payload.yaml",
+     "key": "",
+     "source": "the simulator's 4-band table (443/560/665/865 nm) is in the payload model"
+    }
+   ]
+  },
+  {
+   "id": "prop",
+   "label": {
+    "en": "Propulsion",
+    "fr": "Propulsion"
+   },
+   "design": 4,
+   "default": 1,
+   "missing": 0,
+   "unsupported": 0,
+   "total": 5,
+   "items": [
+    {
+     "area": "prop",
+     "item": "dry mass",
+     "status": "design",
+     "file": "subsystems/prop.yaml",
+     "key": "sc_dry_mass_kg",
+     "source": "physics closure: spacecraft mass"
+    },
+    {
+     "area": "prop",
+     "item": "propellant mass",
+     "status": "design",
+     "file": "subsystems/prop.yaml",
+     "key": "propellant_mass_kg",
+     "source": "propulsion.propellant_mass_kg"
+    },
+    {
+     "area": "prop",
+     "item": "specific impulse",
+     "status": "design",
+     "file": "subsystems/prop.yaml",
+     "key": "isp_bol_s",
+     "source": "Iodine ion thruster (KB isp_s)"
+    },
+    {
+     "area": "prop",
+     "item": "thrust",
+     "status": "design",
+     "file": "subsystems/prop.yaml",
+     "key": "thrust_bol_n",
+     "source": "Iodine ion thruster (KB thrust_n)"
+    },
+    {
+     "area": "prop",
+     "item": "propulsion inhibits and interlocks",
+     "status": "default",
+     "file": "subsystems/prop.yaml",
+     "key": "interlocks",
+     "source": "propulsion safety table not in the design (EOSAT-1 inhibits / interlocks)"
+    }
+   ]
+  },
+  {
+   "id": "geometry",
+   "label": {
+    "en": "Configuration and geometry",
+    "fr": "Configuration et géométrie"
+   },
+   "design": 0,
+   "default": 0,
+   "missing": 1,
+   "unsupported": 0,
+   "total": 1,
+   "items": [
+    {
+     "area": "geometry",
+     "item": "spacecraft geometry",
+     "status": "missing",
+     "file": "geometry.yaml",
+     "key": "",
+     "source": "no approved stack layout: EOSAT-1 geometry (display only)"
+    }
+   ]
+  },
+  {
+   "id": "tmtc",
+   "label": {
+    "en": "TM/TC database",
+    "fr": "Base de données TM/TC"
+   },
+   "design": 9,
+   "default": 2,
+   "missing": 0,
+   "unsupported": 0,
+   "total": 11,
+   "items": [
+    {
+     "area": "tmtc",
+     "item": "HK enabled at boot",
+     "status": "design",
+     "file": "simulation.yaml",
+     "key": "housekeeping.default_enabled_sids",
+     "source": "CDR database (EOSAT-1 reference import) (enabled at boot)"
+    },
+    {
+     "area": "tmtc",
+     "item": "PUS version",
+     "status": "design",
+     "file": "mission.yaml",
+     "key": "pus_version",
+     "source": "CDR TM/TC settings.pus_version"
+    },
+    {
+     "area": "tmtc",
+     "item": "TC catalogue",
+     "status": "design",
+     "file": "commands/tc_catalog.yaml",
+     "key": "",
+     "source": "CDR database (EOSAT-1 reference import)"
+    },
+    {
+     "area": "tmtc",
+     "item": "TM parameters",
+     "status": "design",
+     "file": "telemetry/parameters.yaml",
+     "key": "",
+     "source": "CDR database (EOSAT-1 reference import)"
+    },
+    {
+     "area": "tmtc",
+     "item": "application APID",
+     "status": "design",
+     "file": "mission.yaml",
+     "key": "spacecraft_apid",
+     "source": "CDR TM/TC settings.application_apid"
+    },
+    {
+     "area": "tmtc",
+     "item": "bootloader APID",
+     "status": "design",
+     "file": "mission.yaml",
+     "key": "bootloader_apid",
+     "source": "CDR TM/TC settings.bootloader_apid"
+    },
+    {
+     "area": "tmtc",
+     "item": "event catalogue",
+     "status": "design",
+     "file": "events/event_catalog.yaml",
+     "key": "",
+     "source": "CDR database (EOSAT-1 reference import)"
+    },
+    {
+     "area": "tmtc",
+     "item": "housekeeping structures",
+     "status": "design",
+     "file": "telemetry/hk_structures.yaml",
+     "key": "",
+     "source": "CDR database (EOSAT-1 reference import)"
+    },
+    {
+     "area": "tmtc",
+     "item": "spacecraft id (SCID)",
+     "status": "design",
+     "file": "rfsim.yaml",
+     "key": "ccsds.scid",
+     "source": "CDR TM/TC settings.spacecraft_id"
+    },
+    {
+     "area": "tmtc",
+     "item": "CUC epoch",
+     "status": "default",
+     "file": "mission.yaml",
+     "key": "time_epoch",
+     "source": "CUC epoch J2000 (no CDR time-code decision)"
+    },
+    {
+     "area": "tmtc",
+     "item": "per-subsystem HK APIDs",
+     "status": "default",
+     "file": "mission.yaml",
+     "key": "hk_apids",
+     "source": "single application APID (no subsystem APID plan)"
+    }
+   ]
+  },
+  {
+   "id": "fdir",
+   "label": {
+    "en": "FDIR",
+    "fr": "FDIR"
+   },
+   "design": 12,
+   "default": 1,
+   "missing": 0,
+   "unsupported": 0,
+   "total": 13,
+   "items": [
+    {
+     "area": "fdir",
+     "item": "FDIR rule table",
+     "status": "design",
+     "file": "subsystems/fdir.yaml",
+     "key": "rules",
+     "source": "CDR database (EOSAT-1 reference import)"
+    },
+    {
+     "area": "fdir",
+     "item": "S12 monitoring table",
+     "status": "design",
+     "file": "monitoring/s12_definitions.yaml",
+     "key": "",
+     "source": "CDR database (EOSAT-1 reference import)"
+    },
+    {
+     "area": "fdir",
+     "item": "S19 event-action table",
+     "status": "design",
+     "file": "monitoring/s19_rules.yaml",
+     "key": "",
+     "source": "CDR database (EOSAT-1 reference import)"
+    },
+    {
+     "area": "fdir",
+     "item": "bus protection aocs_safe_v",
+     "status": "design",
+     "file": "simulation.yaml",
+     "key": "eps.bus_protection.aocs_safe_v",
+     "source": "CDR load-shed table, bus protection aocs_safe_v"
+    },
+    {
+     "area": "fdir",
+     "item": "bus protection cascade_v",
+     "status": "design",
+     "file": "simulation.yaml",
+     "key": "eps.bus_protection.cascade_v",
+     "source": "CDR load-shed table, bus protection cascade_v"
+    },
+    {
+     "area": "fdir",
+     "item": "bus protection eps_safe_v",
+     "status": "design",
+     "file": "simulation.yaml",
+     "key": "eps.bus_protection.eps_safe_v",
+     "source": "CDR load-shed table, bus protection eps_safe_v"
+    },
+    {
+     "area": "fdir",
+     "item": "bus protection ov_v",
+     "status": "design",
+     "file": "simulation.yaml",
+     "key": "eps.bus_protection.ov_v",
+     "source": "CDR load-shed table, bus protection ov_v"
+    },
+    {
+     "area": "fdir",
+     "item": "bus protection uv_v",
+     "status": "design",
+     "file": "simulation.yaml",
+     "key": "eps.bus_protection.uv_v",
+     "source": "CDR load-shed table, bus protection uv_v"
+    },
+    {
+     "area": "fdir",
+     "item": "load shed auto_restore",
+     "status": "design",
+     "file": "simulation.yaml",
+     "key": "eps.load_shed.auto_restore",
+     "source": "CDR load-shed table auto_restore"
+    },
+    {
+     "area": "fdir",
+     "item": "load shed restore_hysteresis_v",
+     "status": "design",
+     "file": "simulation.yaml",
+     "key": "eps.load_shed.restore_hysteresis_v",
+     "source": "CDR load-shed table restore_hysteresis_v"
+    },
+    {
+     "area": "fdir",
+     "item": "load-shed SoC stages",
+     "status": "design",
+     "file": "simulation.yaml",
+     "key": "eps.load_shed.soc_stage_thresholds_pct",
+     "source": "CDR load-shed stages (SoC)"
+    },
+    {
+     "area": "fdir",
+     "item": "load-shed order",
+     "status": "design",
+     "file": "simulation.yaml",
+     "key": "eps.load_shed.order",
+     "source": "CDR load-shed table (stages, mapped to simulator lines)"
+    },
+    {
+     "area": "fdir",
+     "item": "EPS event soc_low_pct",
+     "status": "default",
+     "file": "simulation.yaml",
+     "key": "eps.event_thresholds.soc_low_pct",
+     "source": "EPS event level (no design monitoring table entry)"
+    }
+   ]
+  },
+  {
+   "id": "ops",
+   "label": {
+    "en": "Operations",
+    "fr": "Exploitation"
+   },
+   "design": 3,
+   "default": 1,
+   "missing": 1,
+   "unsupported": 0,
+   "total": 5,
+   "items": [
+    {
+     "area": "ops",
+     "item": "GO/NO-GO matrix",
+     "status": "design",
+     "file": "mcs/gonogo_matrix.yaml",
+     "key": "",
+     "source": "CDR database (EOSAT-1 reference import)"
+    },
+    {
+     "area": "ops",
+     "item": "MCS limits",
+     "status": "design",
+     "file": "mcs/limits.yaml",
+     "key": "",
+     "source": "CDR database (EOSAT-1 reference import)"
+    },
+    {
+     "area": "ops",
+     "item": "operator positions",
+     "status": "design",
+     "file": "mcs/positions.yaml",
+     "key": "",
+     "source": "CDR database (EOSAT-1 reference import)"
+    },
+    {
+     "area": "ops",
+     "item": "flight operations procedures",
+     "status": "default",
+     "file": "procedures/",
+     "key": "",
+     "source": "not exported: write them for the design (README.md)"
+    },
+    {
+     "area": "ops",
+     "item": "flight rules",
+     "status": "missing",
+     "file": "ops/flight_rules.yaml",
+     "key": "",
+     "source": "no CDR flight rules"
+    }
+   ]
+  }
+ ],
+ "totals": {
+  "design": 102,
+  "default": 54,
+  "missing": 2,
+  "unsupported": 1
+ },
+ "ready": false,
+ "files": [
+  "README.md",
+  "aocs/aocs_mode_codes.yaml",
+  "commands/tc_catalog.yaml",
+  "events/event_catalog.yaml",
+  "fdir/fault_propagation.yaml",
+  "fdir/procedures/aocs_reset.yaml",
+  "fdir/procedures/aocs_safe_mode_recovery.yaml",
+  "fdir/procedures/emergency_power_down.yaml",
+  "fdir/procedures/load_shed_stage1.yaml",
+  "fdir/procedures/load_shed_stage2.yaml",
+  "fdir/procedures/load_shed_stage3.yaml",
+  "fdir/procedures/safe_mode_entry.yaml",
+  "fdir/procedures/ttc_antenna_switch.yaml",
+  "fdir/procedures/ttc_emergency_shutdown.yaml",
+  "fdir/procedures/ttc_reduce_power.yaml",
+  "geometry.yaml",
+  "instructor/expected_symptoms.yaml",
+  "mcs/alarm_procedures.yaml",
+  "mcs/display_config.yaml",
+  "mcs/displays.yaml",
+  "mcs/gonogo_matrix.yaml",
+  "mcs/limits.yaml",
+  "mcs/positions.yaml",
+  "mcs/pus_services.yaml",
+  "mcs/runner_step_map.yaml",
+  "mcs/staleness.yaml",
+  "memory/memory_map.yaml",
+  "mission.yaml",
+  "monitoring/s12_definitions.yaml",
+  "monitoring/s19_rules.yaml",
+  "obcp/01_pass_preparation.yaml",
+  "obcp/02_safe_mode_entry.yaml",
+  "obcp/03_payload_checkout.yaml",
+  "obcp/04_orbit_manoeuvre.yaml",
+  "orbit.yaml",
+  "planning/activity_types.yaml",
+  "planning/ground_stations.yaml",
+  "planning/imaging_targets.yaml",
+  "planning/planner.yaml",
+  "planning/standard_plans.yaml",
+  "reports/anomaly_investigation.yaml",
+  "reports/daily_ops_review.yaml",
+  "reports/pass_report.yaml",
+  "rfsim.yaml",
+  "scenarios/aocs_actuator_stuck.yaml",
+  "scenarios/aocs_sensor_cascade.yaml",
+  "scenarios/aocs_star_tracker_failure.yaml",
+  "scenarios/aocs_wheel_failure.yaml",
+  "scenarios/debris_impact_hermes3.yaml",
+  "scenarios/eps_anomaly.yaml",
+  "scenarios/eps_overcurrent.yaml",
+  "scenarios/eps_progressive_load_shed.yaml",
+  "scenarios/eps_sada_stuck.yaml",
+  "scenarios/eps_solar_panel_loss.yaml",
+  "scenarios/eps_undervoltage.yaml",
+  "scenarios/first_contact.yaml",
+  "scenarios/fpa_overtemp.yaml",
+  "scenarios/gs_antenna_failure.yaml",
+  "scenarios/gs_rf_degradation.yaml",
+  "scenarios/gs_tracking_loss.yaml",
+  "scenarios/nominal_ops.yaml",
+  "scenarios/obc_bus_failure.yaml",
+  "scenarios/obc_clock_drift.yaml",
+  "scenarios/obc_crash.yaml",
+  "scenarios/obc_watchdog.yaml",
+  "scenarios/obdh_bootloader_recovery.yaml",
+  "scenarios/obdh_bus_isolation.yaml",
+  "scenarios/payload_corrupt_image.yaml",
+  "scenarios/payload_memory_failure.yaml",
+  "scenarios/prop_attitude_loss_mid_burn.yaml",
+  "scenarios/prop_burn_eclipse_power.yaml",
+  "scenarios/prop_neutraliser_failure.yaml",
+  "scenarios/prop_slow_leak.yaml",
+  "scenarios/prop_underperformance.yaml",
+  "scenarios/rw_bearing.yaml",
+  "scenarios/scenario_2_cerise_adcs_fault.yaml",
+  "scenarios/separation.yaml",
+  "scenarios/separation_sequence.yaml",
+  "scenarios/sequential_checkout.yaml",
+  "scenarios/transponder_failure.yaml",
+  "scenarios/ttc_no_tm_at_aos.yaml",
+  "scenarios/ttc_pa_overheat.yaml",
+  "simulation.yaml",
+  "subsystems/aocs.yaml",
+  "subsystems/eps.yaml",
+  "subsystems/fdir.yaml",
+  "subsystems/memory_map.yaml",
+  "subsystems/obdh.yaml",
+  "subsystems/payload.yaml",
+  "subsystems/prop.yaml",
+  "subsystems/tcs.yaml",
+  "subsystems/ttc.yaml",
+  "telemetry/derived.yaml",
+  "telemetry/hk_structures.yaml",
+  "telemetry/parameters.yaml",
+  "voice/voice_loops.yaml"
+ ],
+ "validation": {
+  "available": true,
+  "errors": [
+   "subsystems/prop.yaml: 2 validation errors for PropConfig\nthrust_bol_n\n  Extra inputs are not permitted [type=extra_forbidden, input_value=0.0011, input_type=float]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden\nisp_bol_s\n  Extra inputs are not permitted [type=extra_forbidden, input_value=2450.0, input_type=float]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+  ],
+  "checked": [
+   "mission.yaml",
+   "orbit.yaml",
+   "subsystems/eps.yaml",
+   "subsystems/aocs.yaml",
+   "subsystems/tcs.yaml",
+   "subsystems/obdh.yaml",
+   "subsystems/ttc.yaml",
+   "subsystems/payload.yaml",
+   "subsystems/prop.yaml",
+   "subsystems/fdir.yaml",
+   "simulation.yaml",
+   "telemetry/hk_structures.yaml",
+   "telemetry/parameters.yaml",
+   "mcs/limits.yaml",
+   "commands/tc_catalog.yaml",
+   "events/event_catalog.yaml",
+   "mcs/displays.yaml",
+   "mcs/positions.yaml",
+   "subsystems/memory_map.yaml",
+   "mcs/pus_services.yaml",
+   "planning/activity_types.yaml",
+   "geometry.yaml",
+   "scenarios/aocs_actuator_stuck.yaml",
+   "scenarios/aocs_sensor_cascade.yaml",
+   "scenarios/aocs_star_tracker_failure.yaml",
+   "scenarios/aocs_wheel_failure.yaml",
+   "scenarios/debris_impact_hermes3.yaml",
+   "scenarios/eps_anomaly.yaml",
+   "scenarios/eps_overcurrent.yaml",
+   "scenarios/eps_progressive_load_shed.yaml",
+   "scenarios/eps_sada_stuck.yaml",
+   "scenarios/eps_solar_panel_loss.yaml",
+   "scenarios/eps_undervoltage.yaml",
+   "scenarios/first_contact.yaml",
+   "scenarios/fpa_overtemp.yaml",
+   "scenarios/gs_antenna_failure.yaml",
+   "scenarios/gs_rf_degradation.yaml",
+   "scenarios/gs_tracking_loss.yaml",
+   "scenarios/nominal_ops.yaml",
+   "scenarios/obc_bus_failure.yaml",
+   "scenarios/obc_clock_drift.yaml",
+   "scenarios/obc_crash.yaml",
+   "scenarios/obc_watchdog.yaml",
+   "scenarios/obdh_bootloader_recovery.yaml",
+   "scenarios/obdh_bus_isolation.yaml",
+   "scenarios/payload_corrupt_image.yaml",
+   "scenarios/payload_memory_failure.yaml",
+   "scenarios/prop_attitude_loss_mid_burn.yaml",
+   "scenarios/prop_burn_eclipse_power.yaml",
+   "scenarios/prop_neutraliser_failure.yaml",
+   "scenarios/prop_slow_leak.yaml",
+   "scenarios/prop_underperformance.yaml",
+   "scenarios/rw_bearing.yaml",
+   "scenarios/scenario_2_cerise_adcs_fault.yaml",
+   "scenarios/separation.yaml",
+   "scenarios/separation_sequence.yaml",
+   "scenarios/sequential_checkout.yaml",
+   "scenarios/transponder_failure.yaml",
+   "scenarios/ttc_no_tm_at_aos.yaml",
+   "scenarios/ttc_pa_overheat.yaml",
+   "monitoring/s12_definitions.yaml",
+   "monitoring/s19_rules.yaml",
+   "commands (commanding catalogue)"
+  ]
+ }
+}

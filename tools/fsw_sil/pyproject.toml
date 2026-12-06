@@ -30,3 +30,10 @@ c2o_fsw_sil = ["i18n/*.yaml", "data/*.yaml", "data/*.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.c2o_web]
+# The web front-end's run sandbox (tools/c2o_web/src/c2o_web/worker.py): SIL cases start the
+# simulator and the external OBSW as `python -m` children and talk to them over loopback TCP.
+loopback = true
+child_modules = ["smo_simulator.server", "c2o_fsw_sil.runtime"]
+read = ["sim/packages"]

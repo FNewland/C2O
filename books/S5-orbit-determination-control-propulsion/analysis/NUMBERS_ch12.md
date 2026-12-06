@@ -32,3 +32,7 @@ Assumptions: `[ASSUMPTION: γ 1.20–1.25]`, `[ASSUMPTION: Tc 1900 K, M 21.5 g/m
 `[ASSUMPTION: p_c 15 bar at BOL]`, `[ASSUMPTION: μ 6e-5 Pa s]`, `[ASSUMPTION: R134a 1210 kg/m³, butane 580 kg/m³, water resistojet 150 s, butane 70 s — to verify against an open property database]`.
 Problem answers and text values: `ch12_problems_out.json`.
 
+
+## Iodine baseline revision (2026-12-04)
+
+The values above are those of the former LMP-103S module unless they are orbit-only. The scripts of this chapter were retargeted on 2026-12-04: the former values are now read from `analysis/ch09_common.py` (FORMER_MONOPROP) and reproduce the table above; the iodine-baseline values the chapter quotes are listed in `NUMBERS.md`, section "Iodine baseline numbers (4 December 2026)", rows I1 to I42.

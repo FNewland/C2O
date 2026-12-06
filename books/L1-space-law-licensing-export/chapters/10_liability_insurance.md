@@ -152,7 +152,7 @@ and a third when $E_c^3/6 \ge 10^{-7}$, at $E_c \ge 8.434 \times 10^{-3}$. Every
 
 ### 10.4.1 Inputs
 
-- **Fragment list.** L2 owns EOSAT-1's survivability analysis and has not yet published it (E-6). This example uses the screening component list of Chapter 12 (`analysis/ch12_debris.py` block D8), which is partly assumed: four reaction wheels at 0.13 kg each and two star-tracker optics at 0.05 kg each inside the 0.9 kg AOCS node of `tcs.yaml`; a 0.50 kg battery pack (`tcs.yaml` comment, GomSpace BPX); a 0.25 kg imager lens and filter assembly inside the 1.1 kg payload node; a 0.10 kg titanium thruster and valve body; 0.15 kg of fasteners.
+- **Fragment list.** L2 owns EOSAT-1's survivability analysis and has not yet published it (E-6). This example uses the screening component list of Chapter 12 (`analysis/ch12_debris.py` block D8), which is partly assumed: four reaction wheels at 0.13 kg each and two star-tracker optics at 0.05 kg each inside the 0.9 kg AOCS node of `tcs.yaml`; a 0.50 kg battery pack (`tcs.yaml` comment, GomSpace BPX); a 0.25 kg imager lens and filter assembly inside the 1.1 kg payload node; 0.15 kg of fasteners. The list carried a 0.10 kg titanium thruster and valve body until 4 December 2026; EOSAT-1's iodine electric thruster has no titanium or pressurised part (S5, Chapter 14), so the item is removed.
 - **Inclination.** 97.39° (`mission.yaml`), giving the screening population density of 14 people/km².
 - **Value per casualty.** $V$ = €10 million [assumption, §10.3.2].
 - **Thresholds.** 1 × 10⁻⁴ casualty criterion [NASA-STD-8719.14; TC-LAUNCH-REQ]; 1 × 10⁻⁷ MPL probability [US-14CFR440 §440.3]; €60 million UK baseline [UK-CAA-INS].
@@ -169,29 +169,28 @@ Run `reentry_casualty()` on the list; recompute the casualty area and $E_c$ from
 |---|---|---|---|---|---|---|---|
 | Battery pack | steel cell cans | 4 | 0.025 | 0.000216 | 23.2 | yes | 1.5113 |
 | Imager lens and filter | glass | 1 | 0.125 | 0.001478 | 84.7 | yes | 0.4076 |
-| Thruster and valve body | titanium | 1 | 0.100 | 0.000799 | 100.3 | yes | 0.3947 |
 | Reaction wheels | steel rotors | 16 | 0.0097 | 0.000115 | 6.6 | no (< 15 J) | 0 |
 | Star-tracker optics | glass | 2 | 0.025 | 0.000505 | 9.9 | no (< 15 J) | 0 |
 | Fasteners | steel | 75 | 0.002 | 0.000040 | 0.8 | no (< 15 J) | 0 |
-| **Total** | | **6 counted** | | | | | **2.3136** |
+| **Total** | | **5 counted** | | | | | **1.9189** |
 
-*[Source: `analysis/ch10_insurance_mpl.json`, SpaceCDF `reentry_casualty()`, run 1 December 2026]*
+*[Source: `analysis/ch10_insurance_mpl.json`, SpaceCDF `reentry_casualty()`, run 1 December 2026 and rerun 4 December 2026 without the former thruster body]*
 
-The counted fragments have a surviving mass of 0.325 kg and a total casualty area of 2.3136 m². With 14 people/km² (1.4 × 10⁻⁵ people/m²):
-
-$$
-E_c = 2.3136 \times 1.4 \times 10^{-5} = 3.239 \times 10^{-5} ,
-$$
-
-or one in 30 873, a factor of 3.09 inside the 1:10 000 criterion. The expected third-party loss is
+The counted fragments have a surviving mass of 0.225 kg and a total casualty area of 1.9189 m². With 14 people/km² (1.4 × 10⁻⁵ people/m²):
 
 $$
-E[L] = 3.239 \times 10^{-5} \times 1.0 \times 10^{7} \ \mathrm{EUR} = 324 \ \mathrm{EUR} .
+E_c = 1.9189 \times 1.4 \times 10^{-5} = 2.686 \times 10^{-5} ,
+$$
+
+or one in 37 224, a factor of 3.72 inside the 1:10 000 criterion. With the former monopropellant module's titanium thruster body the value was 3.239 × 10⁻⁵ (one in 30 873). The expected third-party loss is
+
+$$
+E[L] = 2.686 \times 10^{-5} \times 1.0 \times 10^{7} \ \mathrm{EUR} = 269 \ \mathrm{EUR} .
 $$
 
 For comparison, a re-entry exactly at the 1:10 000 criterion would have an expected loss of €1 000, and one at 1:100 000 of €100.
 
-The probability of at least one casualty is 3.239 × 10⁻⁵ by both routes. The probability of at least two is 5.245 × 10⁻¹⁰ from the Poisson approximation and 4.371 × 10⁻¹⁰ exactly; both are far below 10⁻⁷. The MPL-style count is therefore one casualty, by both routes, and the MPL-style loss is €10 million under the assumed $V$.
+The probability of at least one casualty is 2.686 × 10⁻⁵ (Poisson) and 2.687 × 10⁻⁵ (exact). The probability of at least two is 3.607 × 10⁻¹⁰ from the Poisson approximation and 2.886 × 10⁻¹⁰ exactly; both are far below 10⁻⁷. The MPL-style count is therefore one casualty, by both routes, and the MPL-style loss is €10 million under the assumed $V$.
 
 ![Figure 10.2](figures/out/fig_L1_10_2_expected_loss.png)
 
@@ -199,21 +198,21 @@ The probability of at least one casualty is 3.239 × 10⁻⁵ by both routes. Th
 
 *[Source: `analysis/ch10_insurance_mpl.py`; figure `figures/scripts/fig_L1_10_2_expected_loss.py`]*
 
-The UK baseline is 185 242 times EOSAT-1's expected loss and 6.0 times its MPL-style loss. Read the other way, the €60 million figure is consistent with an MPL that includes a handful of casualties at the assumed $V$, or with a much higher value per casualty, plus collision and property claims that this example does not model. It is a policy figure for a standard mission and was never computed for EOSAT-1, and the CAA's provision for waiving it for low-risk missions exists because many small satellites have expected losses of this order.
+The UK baseline is 223 380 times EOSAT-1's expected loss and 6.0 times its MPL-style loss. Read the other way, the €60 million figure is consistent with an MPL that includes a handful of casualties at the assumed $V$, or with a much higher value per casualty, plus collision and property claims that this example does not model. It is a policy figure for a standard mission and was never computed for EOSAT-1, and the CAA's provision for waiving it for low-risk missions exists because many small satellites have expected losses of this order.
 
 ### 10.4.4 Sanity checks
 
-- **Second implementation.** The casualty area recomputed from the fragment areas is 2.314 m², and $E_c$ 3.239 × 10⁻⁵, matching SpaceCDF.
-- **Floor.** Six counted pieces must give at least 6 × 0.36 = 2.16 m²; the result, 2.314 m², exceeds it by the fragments' own areas, as it must.
+- **Second implementation.** The casualty area recomputed from the fragment areas is 1.919 m², and $E_c$ 2.687 × 10⁻⁵, matching SpaceCDF to rounding.
+- **Floor.** Five counted pieces must give at least 5 × 0.36 = 1.80 m²; the result, 1.919 m², exceeds it by the fragments' own areas, as it must.
 - **Dimensions.** m² × people/m² = people; people × €/person = €.
-- **Approximation.** The Poisson value of $P(N \ge 2)$ is 1.20 times the exact value, as expected: the Poisson model lets one fragment cause two casualties, which the exact sum does not, so it overstates multiple-casualty probabilities. The difference changes no conclusion, since both are more than two orders of magnitude below 10⁻⁷.
-- **Cross-chapter.** Chapter 12 reports the same $E_c$ from the same list (3.239 × 10⁻⁵, one in 30 873).
+- **Approximation.** The Poisson value of $P(N \ge 2)$ is 1.25 times the exact value, as expected: the Poisson model lets one fragment cause two casualties, which the exact sum does not, so it overstates multiple-casualty probabilities. The difference changes no conclusion, since both are more than two orders of magnitude below 10⁻⁷.
+- **Cross-chapter.** Chapter 12 reports the same $E_c$ from the same list (2.686 × 10⁻⁵, one in 37 224).
 
 ### 10.4.5 Design-review finding L1-DR-13
 
-**Finding.** EOSAT-1's baseline contains no casualty expectation. RSSSA Schedule 1 item 12 asks for the probability of casualty in the disposal plan [CA-RSSSR], a launch provider or partner that invokes NASA-STD-8719.14 will ask for it against the 1:10 000 criterion [NASA-STD-8719.14], and every insurance and indemnity discussion in this chapter rests on it. The screening value of 3.239 × 10⁻⁵ rests on an assumed component list in which two of the three counted items (the lens assembly and the titanium thruster body) are assumptions about masses and materials that no EOSAT-1 configuration defines.
+**Finding.** EOSAT-1's baseline contains no casualty expectation. RSSSA Schedule 1 item 12 asks for the probability of casualty in the disposal plan [CA-RSSSR], a launch provider or partner that invokes NASA-STD-8719.14 will ask for it against the 1:10 000 criterion [NASA-STD-8719.14], and every insurance and indemnity discussion in this chapter rests on it. The screening value of 2.686 × 10⁻⁵ rests on an assumed component list in which one of the two counted items, the lens assembly, is an assumption about mass and material that no EOSAT-1 configuration defines. The change to an iodine thruster removed the other assumed item, the titanium thruster body, and lowered the value from 3.239 × 10⁻⁵.
 
-**Options.** (1) Wait for L2's analysis (E-6), keeping the screening value as a placeholder marked "estimate" in every filing draft. (2) Run NASA's DAS on the configuration's mass breakdown as a project task before the RSSSA application (2025-12-23 in the EOSAT-1 calendar). (3) Specify demisable alternatives for the counted items (aluminium thruster body, demisable optics mounts), which would reduce $E_c$ but not to zero while the battery cans survive.
+**Options.** (1) Wait for L2's analysis (E-6), keeping the screening value as a placeholder marked "estimate" in every filing draft. (2) Run NASA's DAS on the configuration's mass breakdown as a project task before the RSSSA application (2025-12-23 in the EOSAT-1 calendar). (3) Specify demisable alternatives for the counted items (demisable optics mounts), which would reduce $E_c$ but not to zero while the battery cans survive.
 
 **Recommendation for the author.** Option 2 for the project; option 1 for the book, with L2 owning the number. The compliance register carries this as item C-15 (Chapter 11).
 
@@ -273,7 +272,7 @@ Each answer feeds the compliance register (Chapter 11, item C-17, owned by couns
 
 The Liability Convention makes launching States absolutely liable for surface damage and liable for fault in space, jointly and severally when more than one State launches. Under EOSAT-1's reference arrangement, Canada (which procures the launch) and the United States (the launch territory) are its launching States. Whether liability then passes to the operator depends on national law. In the launch phase, the US and Canadian launch regimes require the launch operator to insure third-party liability, naming customers and the Government, and the US requires reciprocal waivers of claims among all parties to a launch; Canada's draft also requires an operator indemnity. In orbit, the UK requires OSA licensees to indemnify the Government up to a licence limit, with a €60 million insurance and indemnity baseline for standard missions and, since February 2026, a mandatory liability limit in every SIA licence; no general Canadian instrument requiring insurance or indemnity from a satellite operator was found among those reviewed.
 
-The casualty expectation of an uncontrolled re-entry is the debris casualty area times the population density under the ground track. For EOSAT-1, on Chapter 12's assumed fragment list, six fragments survive with 0.325 kg and a casualty area of 2.3136 m², giving 3.239 × 10⁻⁵ (one in 30 873), a factor of 3.09 inside 1:10 000. At an assumed €10 million per casualty the expected third-party loss is €324; the MPL-style loss, using the FAA's one-in-ten-million threshold, is one casualty, €10 million, for any casualty expectation between 10⁻⁷ and 4.472 × 10⁻⁴. The UK baseline is 6.0 times that MPL-style figure. The cross-waiver regime means that a university cannot recover from other launch parties for loss of its satellite, and must flow the waiver down to its own contractors.
+The casualty expectation of an uncontrolled re-entry is the debris casualty area times the population density under the ground track. For EOSAT-1, on Chapter 12's assumed fragment list, five fragments survive with 0.225 kg and a casualty area of 1.9189 m², giving 2.686 × 10⁻⁵ (one in 37 224), a factor of 3.72 inside 1:10 000. At an assumed €10 million per casualty the expected third-party loss is €269; the MPL-style loss, using the FAA's one-in-ten-million threshold, is one casualty, €10 million, for any casualty expectation between 10⁻⁷ and 4.472 × 10⁻⁴. The UK baseline is 6.0 times that MPL-style figure. The cross-waiver regime means that a university cannot recover from other launch parties for loss of its satellite, and must flow the waiver down to its own contractors.
 
 ---
 
@@ -301,7 +300,7 @@ The casualty expectation of an uncontrolled re-entry is the debris casualty area
 
 **10.2** €1 000 and €100; factors of 60 000 and 600 000 below €60 million.
 
-**10.3** UK: €60 million insurance and indemnity baseline; Canada: none found. The UK figure is 185 242 times the expected loss (€324) and 6.0 times the MPL-style loss (€10 million).
+**10.3** UK: €60 million insurance and indemnity baseline; Canada: none found. The UK figure is 223 380 times the expected loss (€269) and 6.0 times the MPL-style loss (€10 million).
 
 **10.4** The launch operator and its contractors and subcontractors; the broker (first-tier customer); the dispenser supplier; the university and its contractors involved in launch services; every other customer and its contractors; and, where the US Government is involved, the FAA. Each waives claims against the others for damage to its own property and injury to its own employees, assumes responsibility for those losses and indemnifies the others against its employees' claims, regardless of fault. None waives third-party claims, which stay with the launching States and the launch operator's insurance.
 
@@ -311,4 +310,4 @@ The casualty expectation of an uncontrolled re-entry is the debris casualty area
 
 **10.7** $A_c = (0.6 + \sqrt{0.001478})^2 = (0.6 + 0.0384)^2 = 0.4076$ m²; contribution $0.4076 \times 1.4 \times 10^{-5} = 5.71 \times 10^{-6}$.
 
-**10.8** $P(N \ge 1) = 3.239 \times 10^{-5}$; $P(N \ge 2) = 5.245 \times 10^{-10}$ (Poisson), 4.371 × 10⁻¹⁰ (exact). The Poisson model allows one fragment to cause more than one casualty, which the exact sum over individual fragments excludes.
+**10.8** $P(N \ge 1) = 2.686 \times 10^{-5}$; $P(N \ge 2) = 3.607 \times 10^{-10}$ (Poisson), 2.886 × 10⁻¹⁰ (exact). The Poisson model allows one fragment to cause more than one casualty, which the exact sum over individual fragments excludes.

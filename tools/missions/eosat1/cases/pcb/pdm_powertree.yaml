@@ -1,0 +1,236 @@
+schema: c2o.pcb.powertree/1
+title: EOSAT-1 PDM-A power tree, nine lines, with the 82 W iodine thruster line
+note: 'Topology of the D4 Ch. 9 PDM: input hot-swap controller U1 (LM5069) driving pass MOSFET Q1 (CSD19534Q5A,
+  R_DS(on) 15.1 mohm max); one eFuse (TPS2663) on each switchable line 2-8; one 20 mohm shunt and one INA901-SP
+  monitor on every line 0-8. Line powers, shed levels and trips are read from the EOSAT-1 configuration. The PDM''s
+  own housekeeping (3 W) is inside the obc line''s 6.0 W (eps.yaml comment), so it is not a separate load here.
+  [ASSUMPTION A-PCB-1: eFuse R_ON 30 mohm, to be read from the TPS2663 data sheet] [ASSUMPTION A-PCB-2: harness
+  and Micro-D contacts from the battery bus VBUS to the board input VBUS_IN, 10 mohm]
+
+  '
+source:
+  net: VBUS
+  min:
+    eosat1: subsystems/eps.yaml:battery.soc_0_v
+  nom:
+    eosat1: subsystems/eps.yaml:battery.voltage_nom
+    unit: V
+  max:
+    eosat1: simulation.yaml:eps.bus_protection.ov_v
+elements:
+- name: J1
+  type: series
+  from: VBUS
+  to: VBUS_IN
+  r: 10 mohm
+  i_rating: 5 A
+  note: 'A-PCB-2: harness and J1 contacts'
+- name: Q1
+  type: series
+  from: VBUS_IN
+  to: VBUS_PDM
+  r: 15.1 mohm
+  i_rating: 50 A
+  note: CSD19534Q5A R_DS(on) max at VGS 10 V (D4 Ch. 10.3.6)
+- name: RS1
+  type: series
+  from: VBUS_PDM
+  to: L_OBC
+  r: 20 mohm
+- name: obc
+  type: load
+  from: L_OBC
+  power:
+    eosat1: subsystems/eps.yaml:obc_power_w
+  trip:
+    eosat1: simulation.yaml:eps.overcurrent.thresholds_a.obc
+    unit: A
+- name: RS2
+  type: series
+  from: VBUS_PDM
+  to: L_TTC_RX
+  r: 20 mohm
+- name: ttc_rx
+  type: load
+  from: L_TTC_RX
+  power:
+    eosat1: subsystems/eps.yaml:transponder_rx_power_w
+  trip:
+    eosat1: simulation.yaml:eps.overcurrent.thresholds_a.ttc_rx
+    unit: A
+- name: U4
+  type: series
+  from: VBUS_PDM
+  to: F_TTC_TX
+  r: 30 mohm
+  note: A-PCB-1
+- name: RS3
+  type: series
+  from: F_TTC_TX
+  to: L_TTC_TX
+  r: 20 mohm
+- name: ttc_tx
+  type: load
+  from: L_TTC_TX
+  power:
+    eosat1: subsystems/eps.yaml:transponder_hi_power_w
+  on_above:
+    eosat1: simulation.yaml:eps.load_shed.levels_v.ttc_tx
+    unit: V
+  trip:
+    eosat1: simulation.yaml:eps.overcurrent.thresholds_a.ttc_tx
+    unit: A
+- name: U5
+  type: series
+  from: VBUS_PDM
+  to: F_PAYLOAD
+  r: 30 mohm
+  note: A-PCB-1
+- name: RS4
+  type: series
+  from: F_PAYLOAD
+  to: L_PAYLOAD
+  r: 20 mohm
+- name: payload
+  type: load
+  from: L_PAYLOAD
+  power:
+    eosat1: subsystems/eps.yaml:payload_power_w
+  on_above:
+    eosat1: simulation.yaml:eps.load_shed.levels_v.payload
+    unit: V
+  trip:
+    eosat1: simulation.yaml:eps.overcurrent.thresholds_a.payload
+    unit: A
+- name: U6
+  type: series
+  from: VBUS_PDM
+  to: F_FPA_COOLER
+  r: 30 mohm
+  note: A-PCB-1
+- name: RS5
+  type: series
+  from: F_FPA_COOLER
+  to: L_FPA_COOLER
+  r: 20 mohm
+- name: fpa_cooler
+  type: load
+  from: L_FPA_COOLER
+  power:
+    eosat1: subsystems/eps.yaml:fpa_cooler_power_w
+  on_above:
+    eosat1: simulation.yaml:eps.load_shed.levels_v.fpa_cooler
+    unit: V
+  trip:
+    eosat1: simulation.yaml:eps.overcurrent.thresholds_a.fpa_cooler
+    unit: A
+- name: U7
+  type: series
+  from: VBUS_PDM
+  to: F_HTR_BAT
+  r: 30 mohm
+  note: A-PCB-1
+- name: RS6
+  type: series
+  from: F_HTR_BAT
+  to: L_HTR_BAT
+  r: 20 mohm
+- name: htr_bat
+  type: load
+  from: L_HTR_BAT
+  model: resistive
+  power:
+    eosat1: simulation.yaml:eps.line_power_w.htr_bat
+    unit: W
+  v_rated:
+    eosat1: subsystems/eps.yaml:battery.voltage_nom
+    unit: V
+  trip:
+    eosat1: simulation.yaml:eps.overcurrent.thresholds_a.htr_bat
+    unit: A
+- name: U8
+  type: series
+  from: VBUS_PDM
+  to: F_HTR_OBC
+  r: 30 mohm
+  note: A-PCB-1
+- name: RS7
+  type: series
+  from: F_HTR_OBC
+  to: L_HTR_OBC
+  r: 20 mohm
+- name: htr_obc
+  type: load
+  from: L_HTR_OBC
+  model: resistive
+  power:
+    eosat1: simulation.yaml:eps.line_power_w.htr_obc
+    unit: W
+  v_rated:
+    eosat1: subsystems/eps.yaml:battery.voltage_nom
+    unit: V
+  trip:
+    eosat1: simulation.yaml:eps.overcurrent.thresholds_a.htr_obc
+    unit: A
+- name: U9
+  type: series
+  from: VBUS_PDM
+  to: F_AOCS_WHEELS
+  r: 30 mohm
+  note: A-PCB-1
+- name: RS8
+  type: series
+  from: F_AOCS_WHEELS
+  to: L_AOCS_WHEELS
+  r: 20 mohm
+- name: aocs_wheels
+  type: load
+  from: L_AOCS_WHEELS
+  power:
+    eosat1: simulation.yaml:eps.line_power_w.aocs_wheels
+    unit: W
+  on_above:
+    eosat1: simulation.yaml:eps.load_shed.levels_v.aocs_wheels
+    unit: V
+  trip:
+    eosat1: simulation.yaml:eps.overcurrent.thresholds_a.aocs_wheels
+    unit: A
+- name: U10
+  type: series
+  from: VBUS_PDM
+  to: F_PROP
+  r: 30 mohm
+  note: A-PCB-1
+- name: RS9
+  type: series
+  from: F_PROP
+  to: L_PROP
+  r: 20 mohm
+- name: prop
+  type: load
+  from: L_PROP
+  power:
+    eosat1: simulation.yaml:eps.line_power_w.prop
+    unit: W
+  on_above:
+    eosat1: simulation.yaml:eps.load_shed.levels_v.prop
+    unit: V
+  trip:
+    eosat1: simulation.yaml:eps.overcurrent.thresholds_a.prop
+    unit: A
+checks:
+  min_trip_ratio: 1.25
+  max_current_ratio: 0.75
+context:
+  phase: C
+seeded_from:
+- tool: eosat1
+  output: simulation.yaml:eps.line_power_w.prop
+  value: 82.0
+  unit: W
+  into: elements[name=prop].power
+- tool: eosat1
+  output: simulation.yaml:eps.overcurrent.thresholds_a.prop
+  value: 4.0
+  unit: A
+  into: elements[name=prop].trip

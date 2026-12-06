@@ -1,5 +1,5 @@
 {
- "date": "2026-12-01",
+ "date": "2026-12-04",
  "12A": {
   "trl": {
    "Imager (custom pushbroom, cooled FPA)": {
@@ -125,6 +125,24 @@
    "c1k": 333.33333333333337,
    "bgt": 380.0,
    "mps": 647.0588235294118
+  }
+ },
+ "12C": {
+  "I_use": 813.9048687000002,
+  "I_rated": 5500,
+  "wet": 1.2,
+  "ns_per_kg_used": 678.2540572500002,
+  "ns_per_kg_rated": 4583.333333333334,
+  "starts": 847.8175715625002,
+  "hours": 282.6058571875001,
+  "life_test": 1271.7263573437504,
+  "evidence": {
+   "ground qualification (Rafalskyi et al. 2021)": {
+    "h": 120,
+    "cycles": 109,
+    "x_h": 2.355048809895834,
+    "x_cycles": 7.778142858371562
+   }
   }
  },
  "problems": {

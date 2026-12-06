@@ -69,7 +69,7 @@ the rate a stuck-on heater produces in the first minutes and the quantity the th
 
 ### 9.1.3 Worked example WE9.1: EOSAT-1 heater authority
 
-**Inputs.** All from `subsystems/tcs.yaml`. Battery: heater 8.0 W; node capacitance 540 J/K (GomSpace BPX 0.5 kg at 900 J/kg·K plus a 0.1 kg aluminium bracket); conductors 0.25 W/K to the +Y panel and 0.05 W/K to the structure. OBC: heater 4.0 W; node 315 J/K (0.35 kg stack); 0.6 W/K to the structure plus an internal radiative coupling (εA)_eff = 0.01 m². Catalyst bed: heater 12.0 W; 50 J/K; 0.0417 W/K to the propulsion module.
+**Inputs.** All from `subsystems/tcs.yaml`. Battery: heater 8.0 W; node capacitance 540 J/K (GomSpace BPX 0.5 kg at 900 J/kg·K plus a 0.1 kg aluminium bracket); conductors 0.25 W/K to the +Y panel and 0.05 W/K to the structure. OBC: heater 4.0 W; node 315 J/K (0.35 kg stack); 0.6 W/K to the structure plus an internal radiative coupling (εA)_eff = 0.01 m². Iodine reservoir: heater 20.0 W; 200 J/K; 0.057 W/K to the thruster body (the former catalyst bed, 12.0 W, 50 J/K and 0.0417 W/K, is kept in Table 9.1 for comparison).
 
 **Method.** $G$ is the sum of the node's conductors. For the OBC the radiative coupling is linearised as $4\sigma(\varepsilon A)T^3$ at 288 K. Authority $P/G$ and time constant $C/G$ follow directly. As a second route, the script solves the orbit-average steady state of the whole 16-node network (Chapter 6) in the cold-season load shed with and without each heater, and reports the node rise with every neighbour free to warm. Script `analysis/ch09_heater_duty.py`.
 
@@ -81,17 +81,18 @@ the rate a stuck-on heater produces in the first minutes and the quantity the th
 |---|---|---|---|---|---|---|
 | Battery | 8.0 | 0.30 | 26.7 | 540 | 1800 | 37.6 |
 | OBC | 4.0 | 0.654 (0.600 conduction + 0.054 radiation) | 6.1 (6.7 conduction only) | 315 | 481 | 10.5 |
-| Catalyst bed | 12.0 | 0.0417 | 287.8 | 50 | 1199 | not run (bed coupled only to the module) |
+| Iodine reservoir | 20.0 | 0.057 | 350.9 | 200 | 3509 | not run (reservoir coupled only to the module) |
+| *Former catalyst bed* | *12.0* | *0.0417* | *287.8* | *50* | *1199* | *(LMP-103S module, until 4 December 2026)* |
 
-**Sanity checks.** The battery and OBC authorities match NUMBERS H5 of this volume, and `tcs.yaml` quotes 6.7 K for the OBC on conduction alone. In the limiting case where the neighbours are held fixed, the network reproduces $P/G$ exactly (26.7 K for the battery). With the neighbours free, the battery rises 37.6 K because its 8 W leaves mostly through the +Y panel, a 171 J/K plate that warms by 11.6 K in the process; the OBC's 4 W lifts the structure by 4.4 K and the OBC by 10.5 K. Both rises exceed $P/G$, as §9.1.1 predicts.
+**Sanity checks.** The battery and OBC authorities match NUMBERS H5 of this volume, and `tcs.yaml` quotes 6.7 K for the OBC on conduction alone. In the limiting case where the neighbours are held fixed, the network reproduces $P/G$ exactly (26.7 K for the battery). With the neighbours free, the battery rises 37.6 K because its 8 W leaves mostly through the +Y panel, a 171 J/K plate that warms by 11.6 K in the process; the OBC's 4 W lifts the structure by 4.3 K and the OBC by 10.5 K. Both rises exceed $P/G$, as §9.1.1 predicts.
 
-**Interpretation.** The battery heater has ample authority: 26.7 K is more than the 10–20 K by which the battery would otherwise sit below its thermostat in the cold season (WE9.2). The OBC heater has little. It cannot recover a deep cold soak, and it was never meant to; Chapter 12 tells the story of how the OBC's limits and heater were re-based on hardware once that was understood. The catalyst bed has enormous authority because it is thermally isolated by design, which is what makes a 12 W preheat of a 50 J/K bed practical (WE9.4).
+**Interpretation.** The battery heater has ample authority: 26.7 K is more than the 10–20 K by which the battery would otherwise sit below its thermostat in the cold season (WE9.2). The OBC heater has little. It cannot recover a deep cold soak, and it was never meant to; Chapter 12 tells the story of how the OBC's limits and heater were re-based on hardware once that was understood. The iodine reservoir has the largest authority because it is thermally isolated by design, which lets a 20 W heater warm a 200 J/K reservoir to 80 °C in about 12 minutes (WE9.4).
 
 Figure 9.2 turns the sizing equation into a chart. For each unit it plots the steady heater power needed to hold a target temperature against the cold-season load-shed sink with the heater off, and the installed power that keeps the duty at 70 %.
 
 ![Figure 9.2](figures/out/fig_S2_09_2_sizing.png)
 
-**Figure 9.2** — Heater power needed to hold a target temperature for the EOSAT-1 battery (G = 0.30 W/K, conductance-weighted sink −11.5 °C) and OBC (G = 0.65 W/K, sink −11.1 °C) in the cold-season load shed. Solid: steady requirement $G(T - T_s)$; dashed: installed power for a 70 % duty ceiling; dotted: the configured heaters. At the battery's +5 °C ON point the steady need is 4.96 W and the installed requirement 7.09 W, inside the configured 8 W. At the OBC's −10 °C ON point the need is 0.74 W.
+**Figure 9.2** — Heater power needed to hold a target temperature for the EOSAT-1 battery (G = 0.30 W/K, conductance-weighted sink −11.6 °C) and OBC (G = 0.65 W/K, sink −11.1 °C) in the cold-season load shed. Solid: steady requirement $G(T - T_s)$; dashed: installed power for a 70 % duty ceiling; dotted: the configured heaters. At the battery's +5 °C ON point the steady need is 4.97 W and the installed requirement 7.10 W, inside the configured 8 W. At the OBC's −10 °C ON point the need is 0.75 W.
 *[Source: `analysis/ch09_heater_duty.py`, sinks from the 16-node network with the simulator's electrical convention (§9.5).]*
 
 ---
@@ -115,7 +116,7 @@ $$T_{\mathrm{off}} - T_{\mathrm{on}} \ge 2u_s + \left(\dot T_{\mathrm{heat}} + \
 
 and the ON point must sit above the protected limit by at least $u_s + \dot T_{\mathrm{cool}}\,\Delta t_s$ plus the sensor-to-unit offset. GEVS allows the cold margin of a unit whose minimum is set by a fixed-setpoint heater to fall to 5 °C [GEVS]. The thermostat then decides the minimum temperature, and a duty-cycle check (§9.2.2) takes the place of the modelling uncertainty.
 
-EOSAT-1's battery thermostat switches ON at +5 °C and OFF at +10 °C (`tcs.yaml heaters[0]`). The ON point is 5 K above the 0 °C charge limit and 3 K above the +2 °C yellow-low limit in `mcs/limits.yaml`. The 5 K band comfortably exceeds the 2.5 K minimum that the formula gives with ±0.5 K sensors, 60 s sampling and the heating and cooling rates of 0.68 and 0.80 K/min found in WE9.2. That surplus buys long heater cycles and few switchings per orbit.
+EOSAT-1's battery thermostat switches ON at +5 °C and OFF at +10 °C (`tcs.yaml heaters[0]`). The ON point is 5 K above the 0 °C charge limit and 3 K above the +2 °C yellow-low limit in `mcs/limits.yaml`. The 5 K band comfortably exceeds the 2.5 K minimum that the formula gives with ±0.5 K sensors, 60 s sampling and the heating and cooling rates of 0.70 and 0.77 K/min found in WE9.2. That surplus buys long heater cycles and few switchings per orbit.
 
 The OBC thermostat switches ON at −10 °C and OFF at −5 °C. The ON point coincides with the OBC's yellow-low limit and sits 15 K above the iOBC-class −25 °C rating [iOBC]. That placement is deliberate: Chapter 12 shows how an earlier +5/+10 °C setting made every heater cycle a yellow alarm. With the ON point at the yellow limit, a running OBC heater is itself the signal that the spacecraft is cold, and the operators read it that way.
 
@@ -147,20 +148,20 @@ This is the heater's design case. The spacecraft has shed its loads after a powe
 
 | Electrical convention | β = −30.4° (simulator epoch) | β = −20.8° (cold case) | β = −31.2° |
 |---|---|---|---|
-| Simulator (array at maximum power, surplus discarded) | 51.8 % | 54.4 % | 52.1 % |
-| Energy-conserving (array delivers only the load) | 36.0 % | 37.6 % | 35.6 % |
+| Simulator (array at maximum power, surplus discarded) | 52.0 % | 52.3 % | 52.6 % |
+| Energy-conserving (array delivers only the load) | 35.8 % | 40.9 % | 35.9 % |
 | Simulator engine, same case (OBC_THERMAL_ANALYSIS §8.1) | 49 % | — | — |
 
-The battery's minimum stays at the thermostat's +4.9 °C and its maximum at +10.1 °C in every run. Figure 9.1 shows two orbits of the simulator-convention case at the run epoch.
+The battery's minimum stays at the thermostat's +4.9 to +5.0 °C and its maximum at +10.1 °C in every run. Figure 9.1 shows two orbits of the simulator-convention case at the run epoch.
 
 ![Figure 9.1](figures/out/fig_S2_09_1_thermostat.png)
 
-**Figure 9.1** — Battery thermostat cycling over two orbits of the cold-season load shed with heater lines on (simulator electrical convention, β −30.4°). The +Y panel, to which the battery is mounted, swings between −15.3 and +0.8 °C and the structure between −13.8 and −2.2 °C; the heater holds the battery between +5 and +10 °C with three to four cycles per orbit. Grey bands: eclipse.
+**Figure 9.1** — Battery thermostat cycling over two orbits of the cold-season load shed with heater lines on (simulator electrical convention, β −30.4°). The +Y panel, to which the battery is mounted, swings between −14.8 and +0.8 °C and the structure between −13.7 and −2.1 °C; the heater holds the battery between +5 and +10 °C with three to four cycles per orbit. Grey bands: eclipse.
 *[Source: `analysis/ch09_heater_duty.py`, key `fig9_1`.]*
 
-**Sanity checks.** (1) The harness reproduces the simulator engine's 49 % within 3 percentage points at the same epoch, its structure, OBC and battery temperatures in the same case within 0.5 K, and the imager within 1.4 K (Chapter 12, §12.4). (2) The duty can be estimated by hand from the time-averaged balance: the battery sits on average at +7.5 °C against neighbours that average −11.5 °C with the heater off, which requires $0.30 \times 19.1 = 5.7$ W, or 72 %; the network value is lower because the heated battery warms its +Y panel by several kelvin, so the real sink is warmer than the heater-off sink (the caveat of §9.1.1). The fixed-sink estimate is therefore conservative, as it should be. (3) The longest eclipse (β −20.8°) gives the highest duty, which confirms −20.8° as the cold-case β for the battery.
+**Sanity checks.** (1) The harness reproduces the simulator engine's 49 % within 3 percentage points at the same epoch, its structure, OBC and battery temperatures in the same case within 0.5 K, and the imager within 1.4 K (Chapter 12, §12.4). (2) The duty can be estimated by hand from the time-averaged balance: the battery sits on average at +7.6 °C against neighbours that average −11.6 °C with the heater off, which requires $0.30 \times 19.2 = 5.75$ W, or 72 %; the network value is lower because the heated battery warms its +Y panel by several kelvin, so the real sink is warmer than the heater-off sink (the caveat of §9.1.1). The fixed-sink estimate is therefore conservative, as it should be. (3) On the energy-conserving convention the longest eclipse (β −20.8°) gives the highest duty, 40.9 % against about 36 %; on the simulator convention the three epochs lie within 0.6 points of each other (52.0 to 52.6 %). β −20.8° therefore stays the cold-case β for the battery, with β −31.2° equal to it within the model's resolution.
 
-**Verdict.** The worst predicted duty, 54.4 % on the conservative convention, is inside GEVS's 70 % ceiling. On the last orbit the heater ran for 6.26 Wh, 2.97 Wh of it during the 33-minute eclipse: 3.0 % of the BPX's 100 Wh capacity, and less than the load-shed spacecraft's own eclipse drain of 7.7 W × 0.556 h = 4.3 Wh.
+**Verdict.** The worst predicted duty, 52.6 % on the conservative convention, is inside GEVS's 70 % ceiling. On the last orbit the heater ran for 6.96 Wh, 3.08 Wh of it during the 33-minute eclipse: 3.1 % of the BPX's 100 Wh capacity, and less than the load-shed spacecraft's own eclipse drain of 7.7 W × 0.556 h = 4.3 Wh.
 
 ### 9.2.4 Worked example WE9.3: the BPX integrated heaters against the configured 8 W
 
@@ -174,12 +175,12 @@ The GomSpace BPX datasheet describes four integrated heating elements with their
 
 | Heater | Authority P/G (K) | Duty, simulator convention | Duty, energy-conserving | Battery min (°C) |
 |---|---|---|---|---|
-| 8 W (configured) | 26.7 | 54.4 % | 37.6 % | +4.9 |
-| 6 W (BPX integrated) | 20.0 | 70.0 % | 53.3 % | +5.0 |
+| 8 W (configured) | 26.7 | 52.3 % | 40.9 % | +5.0 |
+| 6 W (BPX integrated) | 20.0 | 70.2 % | 53.6 % | +4.9 |
 
-**Sanity check.** Duty scales close to $1/P$ when the required average power does not change: 54.4 % × 8/6 = 72.5 %, against 70.0 % computed. The small difference is the network feedback: a heater that runs longer at lower power warms the +Y panel slightly differently.
+**Sanity check.** Duty scales close to $1/P$ when the required average power does not change: 52.3 % × 8/6 = 69.7 %, against 70.2 % computed. The small difference is the network feedback: a heater that runs longer at lower power warms the +Y panel slightly differently.
 
-**Verdict.** With the BPX's own 6 W heaters the battery still holds its band, but the conservative duty reaches the GEVS ceiling exactly, which leaves no reserve for a degraded bus voltage (§9.1.1: 69 % of rating at 24.0 V) or for model error. The configured 8 W is consistent with the 70 % rule; the datasheet's 6 W is not, unless the energy-conserving convention is accepted as the design basis. This is recorded as design-review finding **S2-DR-09** with three options: confirm that the configured 8 W heater exists in addition to, or in place of, the BPX's elements; reduce the heat leak of the battery mount (a lower-conductance bracket, Chapter 5); or accept the energy-conserving case as the design case after the test correlation of Chapter 14 has shown which convention the hardware follows.
+**Verdict.** With the BPX's own 6 W heaters the battery still holds its band, but the conservative duty reaches the GEVS ceiling (70.2 %), which leaves no reserve for a degraded bus voltage (§9.1.1: 69 % of rating at 24.0 V) or for model error. The configured 8 W is consistent with the 70 % rule; the datasheet's 6 W is not, unless the energy-conserving convention is accepted as the design basis. This is recorded as design-review finding **S2-DR-09** with three options: confirm that the configured 8 W heater exists in addition to, or in place of, the BPX's elements; reduce the heat leak of the battery mount (a lower-conductance bracket, Chapter 5); or accept the energy-conserving case as the design case after the test correlation of Chapter 14 has shown which convention the hardware follows.
 
 ---
 
@@ -216,17 +217,17 @@ EOSAT-1's flight software implements three heater duty limits through its FDIR c
 
 | Duty limit | Where it comes from | Achieved duty | Battery mean (°C) | Battery min (°C) |
 |---|---|---|---|---|
-| 100 % | no limit | 54.4 % | +7.7 | +4.9 |
-| 50 % | stage 1 | 45.9 % | +4.8 | +2.5 |
-| 30 % | undervoltage cascade | 31.3 % | −0.7 | −3.6 |
-| 10 % | stage 3 | 11.2 % | −8.2 | −11.1 |
-| 0 % | stage 2 | 0 % | −12.6 | −15.4 |
+| 100 % | no limit | 52.3 % | +7.3 | +5.0 |
+| 50 % | stage 1 | 46.0 % | +4.8 | +2.7 |
+| 30 % | undervoltage cascade | 31.3 % | −0.7 | −3.5 |
+| 10 % | stage 3 | 11.2 % | −8.2 | −11.0 |
+| 0 % | stage 2 | 0 % | −12.6 | −15.2 |
 
-**Sanity check.** At 0 % the battery reaches −15.4 °C. The open-circuit run of §9.5.4, in the same case, gives −14.7 °C; the 0.7 K difference is the OBC heater, which the 0 % limit also blocks and the open-circuit run leaves under thermostat. The minimum rises monotonically with the limit.
+**Sanity check.** At 0 % the battery reaches −15.2 °C. The open-circuit run of §9.5.4, in the same case, gives −14.6 °C; the 0.6 K difference is the OBC heater, which the 0 % limit also blocks and the open-circuit run leaves under thermostat. The minimum rises monotonically with the limit.
 
 **Finding S2-DR-08.** Every FDIR heater limit except stage 1 takes the battery below its 0 °C charge limit in the cold season, and stages 2 and 3 take it to −11 to −15 °C. The battery cannot then be charged safely when the Sun returns, which is exactly when a power-emergency spacecraft needs to recharge. The stage ordering is also inconsistent: stage 3, the deeper emergency, restores a 10 % duty that stage 2 had removed. Options for the design review:
 
-1. Exempt the battery heater from the duty limits and limit only the OBC and catalyst-bed heaters (the catalyst bed is unpowered anyway once stage 3 opens the `prop` line). This is the thermal recommendation.
+1. Exempt the battery heater from the duty limits and limit only the OBC and iodine-reservoir heaters (the reservoir heater is unpowered anyway once stage 3 opens the `prop` line). This is the thermal recommendation.
 2. Replace the percentage limits with a lower battery thermostat band in load shed (for example ON +2 °C / OFF +5 °C), which cuts heater energy while keeping the charge limit.
 3. Keep the limits and add an operational rule that charging is inhibited below 0 °C, with the recharge strategy that follows from it. This moves the problem to the power subsystem and is the least attractive.
 
@@ -258,38 +259,38 @@ EOSAT-1 has no external multilayer insulation and cells on five faces (Chapter 1
 
 - **Battery heater (8 W, +5/+10 °C).** The battery sits on the +Y wall, the face that never sees the Sun because EOSAT-1's β is negative all year. It therefore runs colder than the electronics, which keeps it well below its +45 °C charge limit in the hot case, and the thermostat keeps it above the charge limit in the cold case. Its duty is 0 % in the hot case, 7–17 % in nominal operations and 37–54 % in the cold-season load shed.
 - **OBC survival heater (4 W, −10/−5 °C).** Idle in nominal and safe operations, where the OBC's own 3 W keeps it 4.5 K above the structure; it matters only in a long load shed in the cold season, a cold soak or an anomaly.
-- **Catalyst-bed heater (12 W, 190/230 °C hold).** Manual by default; it preheats the thruster for a manoeuvre (card NOM-013) and then holds the bed in its operating band.
+- **Iodine reservoir heater (20 W, 85/95 °C hold).** Manual by default; it warms the reservoir for an arc (card NOM-013), holds it in its band while the thruster fires, and is switched off at the end of every arc, because a hot reservoir loses iodine vapour. It draws from the `prop` line. Until 4 December 2026 this was a 12 W catalyst-bed heater holding 190–230 °C for the former monopropellant thruster.
 
 A note on the model behind the numbers. The simulator removes the full maximum-power output of each solar cell face from that face's absorbed heat, whether or not the electrical load uses it (`eps_basic` publishes the array's maximum-power currents and `tcs_basic` subtracts them). In a spacecraft whose battery is full, the unused part stays on board as heat, in the cells or in a shunt regulator. The difference makes the simulator up to 6 K colder than an energy-conserving model in the cases studied here. Chapter 12 (§12.8) records it as finding S2-DR-12. For heater sizing the simulator's convention is the conservative one, and this chapter uses it for every verdict, showing the energy-conserving result alongside.
 
-### 9.5.2 Worked example WE9.4: catalyst-bed preheat
+### 9.5.2 Worked example WE9.4: iodine reservoir warm-up
 
-**Inputs.** `tcs.yaml`: bed capacitance 50 J/K, conductance to the propulsion module 0.0417 W/K, heater 12 W, hold band 190–230 °C. The module (1830 J/K) is coupled to the structure by 0.4 W/K and to the −X panel by 0.3 W/K. Start at +10 °C [ASSUMPTION: module and bed at a typical nominal-operations temperature; the simulator shows the bed at +8 °C before a soak, OBC_THERMAL_ANALYSIS §8.2].
+**Inputs.** `tcs.yaml`: reservoir capacitance 200 J/K (0.378 kg of iodine at 145 J/(kg·K) and the matrix, tank and heater block), conductance to the propulsion module 0.057 W/K, heater 20 W, thermostat 85/95 °C; arm interlock at 80 °C and over-temperature limit 110 °C, below the 113.7 °C melting point (`prop.yaml`). The module (600 J/K) is coupled to the structure by 0.4 W/K and to the −X panel by 1.0 W/K. Start at +15 °C [ASSUMPTION: the start the design note uses; the nominal case of Table 6.1 has the reservoir between +6.0 and +10.6 °C].
 
-**Method.** Closed form with the module held at +10 °C, from §9.1.2: $\tau = 50/0.0417 = 1199$ s, authority 287.8 K, so the steady temperature would be 297.8 °C and
+**Method.** Closed form with the sink at the starting temperature, from §9.1.2: $\tau = 200/0.057 = 3509$ s, authority 350.9 K, and
 
-$$t_{190} = -1199\,\ln\!\left(1 - \frac{190 - 10}{287.8}\right) = 1178\ \mathrm{s}.$$
+$$t_{80} = -3509\,\ln\!\left(1 - \frac{80 - 15}{350.9}\right) = 719\ \mathrm{s}.$$
 
-Second route: a two-node numerical integration in which the module is free to warm through its own conductances (`scipy.integrate.solve_ivp`).
+Second route: a two-node numerical integration in which the module starts at +10 °C and is free to warm through its own conductances (`scipy.integrate.solve_ivp`).
 
-**Results.** The bed reaches 190 °C 1178 s (19.6 min) after the heater is switched on by the closed form and 1170 s by the two-node model, which lets the module warm by 2.4 K. Starting from 0 °C the time is 1294 s, and from −10 °C it is 1424 s. The preheat costs 3.93 Wh. Holding the bed at the middle of its band (210 °C) needs $0.0417 \times 200 = 8.3$ W, a 69.5 % duty on the 12 W heater.
+**Results.** The reservoir reaches the 80 °C arm threshold 719 s (12.0 min) after the heater is switched on by the closed form and 729 s by the two-node model, in which the module warms by 1.5 K. Starting from 0 °C the time is 908 s, and from −10 °C it is 1040 s. The warm-up costs 4.0 Wh. Holding the reservoir at 90 °C with the module at +10 °C needs $0.057 \times 80 = 4.6$ W, a 22.8 % duty on the 20 W heater; while firing, the discharge returns about 3 W to the reservoir and the duty falls (S5 Chapter 14). The simulator, with its full network, measured 800 s from 15 °C to 80 °C (design note §11.1).
 
 ![Figure 9.3](figures/out/fig_S2_09_3_catbed.png)
 
-**Figure 9.3** — Catalyst-bed preheat from +10 °C: closed form with the propulsion module held at +10 °C, and the two-node numerical solution with the module free. The curves are indistinguishable at this scale; the bed enters the 190–230 °C hold band at 19.6 min.
+**Figure 9.3** — Iodine reservoir warm-up from +15 °C: closed form with the sink at the starting temperature, and the two-node numerical solution with the propulsion module free. The reservoir crosses the 80 °C arm threshold at 12.0 min and approaches the 85–95 °C thermostat band; the iodine melting point, 113.7 °C, lies 18.7 K above the band's top.
 *[Source: `analysis/ch09_heater_duty.py`, key `WE9_4`.]*
 
-**Sanity checks.** The two routes agree within 8 s (0.7 %). The early heating rate, $12/50 = 0.24$ K/s, matches the initial slope of Figure 9.3 (about 14 K per minute). The closed form is slightly slower than the numerical model because holding the module fixed is the colder boundary condition.
+**Sanity checks.** The two routes agree within 10 s (1.4 %). The early heating rate, $20/200 = 0.10$ K/s, matches the initial slope of Figure 9.3 (6 K per minute). The closed form here is the faster one because its sink stays at +15 °C while the two-node module starts at +10 °C. The simulator's 800 s is 11 % longer than the closed form, as expected for a network in which the module and its −X radiator also absorb heat.
 
-**For operations.** The preheat step in NOM-013 must allow at least 20 minutes from a +10 °C start and longer if the module is cold, and the propulsion arm interlock that reads the bed temperature (0x0409) should not be expected to clear sooner. The hold duty of about 70 % means the bed heater draws a mean 8.3 W while armed: a third of EOSAT-1's nominal orbit-average load, which is a reason to arm late and disarm promptly.
+**For operations.** The warm-up step in NOM-013 must allow at least 12 minutes from +15 °C and up to 17 minutes from −10 °C before the arm interlock clears. With the former catalyst bed the same step needed 19.6 minutes to 190 °C and a 69.5 % hold duty (8.3 W), so the iodine reservoir is quicker to arm and cheaper to hold. Its heater must be switched off at the end of each arc: the reservoir's large time constant keeps it above 75 °C for many minutes, and the simulator loses iodine vapour throughout that cool-down (114.6 mg per arc; design note EOSAT1_IODINE_BASELINE.md §11.1).
 
 ### 9.5.3 Stuck-on battery heater
 
 A heater whose switch has failed closed delivers its full power regardless of the thermostat. For the battery, the danger is the +45 °C charge limit and the red-high limit at the same value.
 
-**Inputs.** The battery heater forced on from the periodic steady state of two cases: nominal operations with the cooler off (battery starting at +8.1 °C) and the hot case of Chapter 11 (imaging all orbit in the hot environment, battery starting at +19.4 °C). Simulator convention.
+**Inputs.** The battery heater forced on from the periodic steady state of two cases: nominal operations with the cooler off (battery starting at +8.0 °C) and the hot case of Chapter 11 (imaging all orbit in the hot environment, battery starting at +19.3 °C). Simulator convention.
 
-**Results.** The initial heating rate is $8/540 \times 60 = 0.89$ K/min. In nominal operations the battery reaches the +40 °C yellow-high limit after 126 min and settles at a mean of +41.2 °C with peaks of +43.8 °C, just below red. In the hot case it reaches +40 °C after 28 min and +45 °C after 42 min, and would settle at a mean of +56.0 °C (peaks +58.7 °C), above the charge limit and close to the +60 °C discharge limit.
+**Results.** The initial heating rate is $8/540 \times 60 = 0.89$ K/min. In nominal operations the battery reaches the +40 °C yellow-high limit after 127 min and settles at a mean of +41.2 °C with peaks of +43.7 °C, just below red. In the hot case it reaches +40 °C after 29 min and +45 °C after 43 min, and would settle at a mean of +55.9 °C (peaks +58.5 °C), above the charge limit and close to the +60 °C discharge limit.
 
 **Response.** The FDIR rule `tcs_battery_overtemp` fires at +45 °C, reduces the charge rate and commands an emergency heater-off. A heater that is stuck on does not respond to a software off command, so the effective action is to open power line 5, which removes power from the element whatever its switch is doing; the operations manual specifies that sequence (`manual/03_tcs.md` §3.3). In the hot case the ground has about 14 minutes between the yellow and red limits to recognise the signature and act, or the onboard rule must open the line itself. In the simulator a duty limit of 0 % also stops a stuck-on heater, because the limit is applied after the stuck-on state in `tcs_basic.tick`. Real hardware would not behave that way, since a welded relay ignores software. That is recorded as minor finding S2-DR-10 so that trainees do not learn a recovery that would fail in flight.
 
@@ -297,7 +298,7 @@ A heater whose switch has failed closed delivers its full power regardless of th
 
 An open-circuit heater is commanded on and draws nothing. In EOSAT-1's simulator, as on many spacecraft, the power system still bills the heater's nominal power, because the heater line's consumption is computed from the commanded state rather than measured.
 
-**Results.** In the cold-season load shed at β −20.8° with the battery heater open, the thermostat commands the heater on continuously (duty 100 %) while the battery falls to a mean of −11.9 °C and a minimum of −14.7 °C.
+**Results.** In the cold-season load shed at β −20.8° with the battery heater open, the thermostat commands the heater on continuously (duty 100 %) while the battery falls to a mean of −11.9 °C and a minimum of −14.6 °C.
 
 **Signature in telemetry.** The heater state (0x040A) stays 1 and the duty (0x040E) climbs to 100 %, while the battery temperature (0x0407) keeps falling through the +5 °C ON point with no change in slope. The heater is on, and nothing happens. A stuck-on heater shows the opposite: the state stays 1 while the temperature rises through the OFF point. Without a heater current measurement the open circuit can only be inferred from the thermal response, and the inference takes about one battery time constant (30 min) to become unambiguous. That argues for publishing heater currents if the power-distribution unit can measure them. Card EMG-006 in O1 uses this signature.
 
@@ -305,13 +306,13 @@ An open-circuit heater is commanded on and draws nothing. In EOSAT-1's simulator
 
 **Table 9.5** — EOSAT-1 heater design summary (sources as listed).
 
-| Item | Battery | OBC | Catalyst bed |
+| Item | Battery | OBC | Iodine reservoir |
 |---|---|---|---|
-| Power, thermostat | 8 W, +5/+10 °C | 4 W, −10/−5 °C | 12 W, 190/230 °C (auto) |
-| Authority P/G, τ | 26.7 K, 1800 s | 6.1 K, 481 s | 287.8 K, 1199 s |
-| Worst-cold duty (conservative) | 54.4 % (cold-season load shed, β −20.8°) | 0 % in every design case; cycling under a −20 K soak (Ch. 12) | 69.5 % holding 210 °C |
+| Power, thermostat | 8 W, +5/+10 °C | 4 W, −10/−5 °C | 20 W, 85/95 °C (auto; manual by default) |
+| Authority P/G, τ | 26.7 K, 1800 s | 6.1 K, 481 s | 350.9 K, 3509 s |
+| Worst-cold duty (conservative) | 52.6 % (cold-season load shed, β −31.2°; 52.3 % at β −20.8°) | 0 % in every design case; cycling under a −20 K soak (Ch. 12) | 22.8 % holding 90 °C with the module at +10 °C (former bed: 69.5 % at 210 °C) |
 | 70 % rule | met (WE9.2); at the limit with 6 W (S2-DR-09) | met | not applicable (operational hold) |
-| Failure signatures | stuck-on: +45 °C in 42 min (hot case); open: −14.7 °C, duty 100 % | — | — |
+| Failure signatures | stuck-on: +45 °C in 43 min (hot case); open: −14.6 °C, duty 100 % | — | — |
 | Open findings | S2-DR-08 (FDIR duty limits), S2-DR-09 (6 W vs 8 W) | see Chapter 12 | — |
 
 ---
@@ -326,11 +327,11 @@ On EOSAT-1 the battery heater has 26.7 K of authority and runs at 54 % in the wo
 
 1. **Heater for a cold unit.** A unit with 0.2 W/K to a sink at −30 °C and no internal dissipation in the cold case must stay above −10 °C. Find the steady heater power needed and the installed power under the 70 % rule. *Answer: 4.0 W; 5.7 W.*
 
-2. **Hysteresis.** A software thermostat reads a ±0.5 K thermistor every 60 s. At the thresholds the node heats at 0.68 K/min with the heater on and cools at 0.80 K/min with it off (EOSAT-1's battery in WE9.2). Find the minimum hysteresis. *Answer: 2 × 0.5 + (0.68 + 0.80) × 1 = 2.5 K. EOSAT-1's 5 K band is twice that.*
+2. **Hysteresis.** A software thermostat reads a ±0.5 K thermistor every 60 s. At the thresholds the node heats at 0.70 K/min with the heater on and cools at 0.77 K/min with it off (EOSAT-1's battery in WE9.2). Find the minimum hysteresis. *Answer: 2 × 0.5 + (0.70 + 0.77) × 1 = 2.5 K. EOSAT-1's 5 K band is twice that.*
 
-3. **Eclipse energy.** In the cold-season load shed the battery heater was on for 22.3 minutes of the eclipse (WE9.2, last orbit). What energy does it draw from the battery per eclipse, and what share of the 100 Wh capacity is that? *Answer: 2.97 Wh; 3.0 %.*
+3. **Eclipse energy.** In the cold-season load shed the battery heater was on for 23.1 minutes of the eclipse (WE9.2, last orbit). What energy does it draw from the battery per eclipse, and what share of the 100 Wh capacity is that? *Answer: 3.08 Wh; 3.1 %.*
 
-4. **Stuck-on heater.** Using $dT/dt \approx P/C$, estimate how long the 8 W heater takes to raise the 540 J/K battery from +19.4 °C to +45 °C, and compare with the network result for the hot case. Explain the difference. *Answer: 25.6 K at 0.89 K/min gives 28.8 min; the network gives 42 min because the battery loses an increasing share of the 8 W to the +Y panel and structure as it warms.*
+4. **Stuck-on heater.** Using $dT/dt \approx P/C$, estimate how long the 8 W heater takes to raise the 540 J/K battery from +19.3 °C to +45 °C, and compare with the network result for the hot case. Explain the difference. *Answer: 25.7 K at 0.89 K/min gives 28.9 min; the network gives 43 min because the battery loses an increasing share of the 8 W to the +Y panel and structure as it warms.*
 
 5. **Open circuit.** List the telemetry an operator would see in the first hour after the battery heater goes open-circuit in the cold-season load shed, and give the battery temperature after one time constant if it starts at +5 °C and its heater-off equilibrium is −12 °C. *Answer: 0x040A = 1, 0x040E rising to 100 %, 0x0411 showing 8 W billed, 0x0407 falling through +5 °C without a change of slope; after 30 min, $-12 + 17e^{-1} = -5.7$ °C.*
 
@@ -338,4 +339,4 @@ On EOSAT-1 the battery heater has 26.7 K of authority and runs at 54 % in the wo
 
 7. **Load-shed order.** The OBC heater shares the load-shed duty limits with the battery heater (§9.3.3). Using Table 9.1 and the result that the OBC heater's duty is 0 % in every design case, argue whether the OBC heater should be shed before or after the battery heater, and what the duty limit should be for each. *Answer: shed the OBC heater first; it is idle in every design case and only matters in a soak or anomaly, while the battery heater needs 54 % in the worst case. Limit the OBC heater freely; exempt the battery heater or lower its band (option 2 of S2-DR-08).*
 
-8. **Preheat from cold.** How long does EOSAT-1's catalyst bed take to reach 190 °C from −10 °C, and what installed power would bring that down to 15 minutes from the same start? *Answer: 1424 s (23.7 min); solving $900 = -1199\ln(1 - 200\,G/P)$ with G = 0.0417 W/K gives P = 15.8 W.*
+8. **Warm-up from cold.** How long does EOSAT-1's iodine reservoir take to reach 80 °C from −10 °C, and what installed power would bring that down to 12 minutes from the same start? *Answer: 1040 s (17.3 min); solving $720 = -3509\ln(1 - 90\,G/P)$ with G = 0.057 W/K gives P = 27.7 W.*

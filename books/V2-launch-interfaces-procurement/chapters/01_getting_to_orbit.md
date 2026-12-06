@@ -248,7 +248,7 @@ Two tests show whether the winner depends on the weights. The one-at-a-time test
 | Input | Value | Source |
 |---|---|---|
 | Mission orbit | 513 km, 97.39°, LTAN 10:05 (TLE) | `orbit.yaml`; LTAN computed in `ch01_launch_trade.py` |
-| Wet mass | 12.40 kg (12.0 kg dry + 0.400 kg propellant) | `prop.yaml` |
+| Wet mass | 12.378 kg (12.0 kg dry + 0.378 kg of iodine) | `prop.yaml` |
 | Envelope | 100 × 226 × 366 mm | `geometry.yaml` |
 | Propulsion capability and margin | 65.8 m/s; 1.7 m/s margin after a 64.1 m/s budget including 34.3 m/s disposal | `prop.yaml` |
 | Hazardous systems | 100 Wh 8S Li-ion battery; blowdown tank at 22.0 bar with green monopropellant | `eps.yaml`, `prop.yaml` |
@@ -258,7 +258,7 @@ Two tests show whether the winner depends on the weights. The one-at-a-time test
 
 **Method.** Five candidate routes (Table 1.5), two gates, six weighted criteria, three sensitivity tests, all in `analysis/ch01_launch_trade.py`.
 
-**Gates.** The ISS route fails both. Its orbit is 45.79° of inclination away from EOSAT-1's, a 5 918 m/s plane change against 65.8 m/s of capability; and EOSAT-1's 12.40 kg is 5.60 kg above the W6U limit and 4.42 kg above the 1.33 kg/U rule applied to six units (Chapter 4). The other four routes pass: each can deliver a Sun-synchronous orbit near 513 km, and each can accept a 12.40 kg 6U, the rideshare routes through a dispenser with a published allowance above the CDS figure (EXOpod Nova 6UXL, 16.0 kg).
+**Gates.** The ISS route fails both. Its orbit is 45.79° of inclination away from EOSAT-1's, a 5 918 m/s plane change against 65.8 m/s of capability; and EOSAT-1's 12.378 kg is 5.60 kg above the W6U limit and 4.42 kg above the 1.33 kg/U rule applied to six units (Chapter 4). The other four routes pass: each can deliver a Sun-synchronous orbit near 513 km, and each can accept a 12.378 kg 6U, the rideshare routes through a dispenser with a published allowance above the CDS figure (EXOpod Nova 6UXL, 16.0 kg).
 
 **Scores and evidence.**
 
@@ -282,7 +282,7 @@ Figure 1.3 shows the scores by criterion and the weighted totals with their spre
 
 **Figure 1.3** — Launch-route trade for EOSAT-1. Left: scores by criterion, with the agreed weights; the hatched ISS row failed the gates. Right: weighted totals with the 5–95 % range of the total over 2 000 random weight vectors.
 
-**Sanity check.** Three independent observations agree with the result. The series baseline, built from the plans of S1, V1 and V2 separately, chose the same route. NASA's survey describes Sun-synchronous rideshare as the common route for CubeSats to such orbits [SOA26 10.3]. And at the reference rate EOSAT-1's launch costs about US$86 800 for its 12.40 kg, or US$112 000 if the provider prices the 16.0 kg slot allowance rather than the actual mass, against the price of a whole small launcher for the dedicated route; any plausible weighting that values money at all lands on the rideshare.
+**Sanity check.** Three independent observations agree with the result. The series baseline, built from the plans of S1, V1 and V2 separately, chose the same route. NASA's survey describes Sun-synchronous rideshare as the common route for CubeSats to such orbits [SOA26 10.3]. And at the reference rate EOSAT-1's launch costs about US$86 800 for its 12.378 kg, or US$112 000 if the provider prices the 16.0 kg slot allowance rather than the actual mass, against the price of a whole small launcher for the dedicated route; any plausible weighting that values money at all lands on the rideshare.
 
 **What the trade leaves open.** The trade selects a route. The specific mission, its delivered LTAN and its date come from the integrator's manifest. The trade also takes as given the 6UXL dispenser allowance. If EOSAT-1 had to fit a dispenser limited to the CDS 6U figure of 12.00 kg, it would need to shed 0.40 kg, and a 340.5 mm rail would not take its 366 mm length at all (Chapter 4).
 
@@ -314,7 +314,7 @@ For a Sun-synchronous mission the launcher also controls the LTAN through its in
 *Answer: 0.70; 0.09; 1.28 months.*
 
 **1.4** At the SOA26 reference rate (US$350 000 for 50 kg), estimate the launch price of a 12 kg 6U and of a 24 kg 12U. Explain why a provider that prices by slot allowance changes the comparison for EOSAT-1.
-*Answer: US$84 000 and US$168 000. At the reference rate EOSAT-1 costs US$86 800 for its actual 12.40 kg; priced on the 16.0 kg 6UXL allowance it costs US$112 000, so the spacecraft pays for 3.60 kg it does not use.*
+*Answer: US$84 000 and US$168 000. At the reference rate EOSAT-1 costs US$86 646 for its actual 12.378 kg; priced on the 16.0 kg 6UXL allowance it costs US$112 000, so the spacecraft pays for 3.622 kg it does not use.*
 
 **1.5** Using Table 1.3, state the |β| range EOSAT-1 would see if delivered at LTAN 09:30 or 10:30, and the effect on the eclipse fraction. Which of the two would you rather accept for power, and which for an ocean-colour imager that wants a morning crossing?
 *Answer: 09:30, 28.4–39.4° and eclipse fraction 0.337–0.358; 10:30, 15.0–25.2° and 0.363–0.372. Power favours 09:30 (shorter eclipses); imaging geometry favours staying near 10:00, and the power budget (O1) closes with margin across both.*

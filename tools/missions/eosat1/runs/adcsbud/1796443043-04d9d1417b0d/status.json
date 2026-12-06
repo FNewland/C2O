@@ -1,0 +1,1 @@
+{"state": "done", "tool": "adcsbud", "source": "case", "case": "eosat1_pointing.yaml", "lang": "en", "context": {"phase": "B"}, "seeded_from": [{"tool": "spacecdf", "case": "eosat1_study.yaml", "output": "payload_pointing_accuracy_deg", "value": 0.1}], "exit_code": 0, "passed": true, "error": null, "denied": false}

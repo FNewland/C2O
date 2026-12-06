@@ -22,13 +22,6 @@ def _book_module_text(name):
     return (D2 / "analysis" / name).read_text(encoding="utf-8")
 
 
-D2_PROP_PENDING = pytest.mark.xfail(
-    strict=False,
-    reason="books/D2 analysis script reads prop.yaml keys or values of the former LMP-103S module "
-           "(isp_bol_s, isp_eol_s, 0.400 kg); prop.yaml carries the iodine thruster since 2026-12-04 "
-           "(docs/compliance/EOSAT1_IODINE_BASELINE.md). Remove when D2 is revised.")
-
-
 def test_seed_example_equals_the_book_seed_set(seed):
     """examples/eosat1/requirements is the book's SEED, field by field."""
     if D2 is None:
@@ -47,7 +40,6 @@ def test_seed_example_equals_the_book_seed_set(seed):
                         "consistency": "keys", "range": "keys", "none": "none"}[kind], r.id
 
 
-@D2_PROP_PENDING
 def test_chapter_2_metrics_script(seed, cfg, tmp_path):
     b = run_book_script("ch02_requirements_metrics.py", [], tmp_path)
     s = graph.structure(seed)
@@ -61,7 +53,7 @@ def test_chapter_2_metrics_script(seed, cfg, tmp_path):
     st = trace.requirement_status(res)
     assert b["n_traced"] == sum(1 for r in seed if r.config)
     assert b["n_auto"] == sum(1 for v in st.values() if v in ("PASS", "FAIL"))
-    assert b["n_pass"] == sum(1 for v in st.values() if v == "PASS") and b["fails"] == ["SR-MASS-001"]
+    assert b["n_pass"] == sum(1 for v in st.values() if v == "PASS") and b["fails"] == ["SR-MASS-001", "SSR-PROP-001"]
     by = {r.requirement: r for r in res}
     for rid, (status, val, _src) in b["eval"].items():
         if status in ("PASS", "FAIL"):
@@ -79,23 +71,21 @@ def test_chapter_2_metrics_script(seed, cfg, tmp_path):
             assert by[rid].status == ("MANUAL" if status == "MANUAL" else "NONE"), rid
 
 
-@D2_PROP_PENDING
 def test_chapter_2_dv_trace_script(repo):
-    """Worked example 2C: 66.9 m/s pass on the live configuration, 63.6 m/s fail on the copy."""
+    """Worked example 2C: 354.3 m/s pass on the live configuration, 64.6 m/s fail on the copy."""
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
     p = subprocess.run([sys.executable, str(D2 / "analysis" / "ch02_dv_trace.py")], capture_output=True, text=True,
                        env=env, timeout=300)
     assert p.returncode == 0, p.stderr[-2000:]
     live, pert = re.findall(r"dV = .*?= ([\d.]+) m/s -> (PASS|FAIL)|dV = ([\d.]+) m/s -> (PASS|FAIL)", p.stdout)[:2]
-    assert (live[0] or live[2], live[1] or live[3]) == ("66.9", "PASS")
-    assert (pert[0] or pert[2], pert[1] or pert[3]) == ("63.6", "FAIL")
-    m = re.search(r"propellant for exactly 64.1 m/s = ([\d.]+) kg", p.stdout)
+    assert (live[0] or live[2], live[1] or live[3]) == ("354.3", "PASS")
+    assert (pert[0] or pert[2], pert[1] or pert[3]) == ("64.6", "FAIL")
+    m = re.search(r"propellant for exactly 65.76 m/s = ([\d.]+) kg", p.stdout)
     import math
     from c2o_core.units import g0
-    assert float(m.group(1)) == pytest.approx(12.0 * (math.exp(64.1 / (208 * g0)) - 1), abs=5e-5)
+    assert float(m.group(1)) == pytest.approx(12.0 * (math.exp(65.76 / (1165 * g0)) - 1), abs=5e-5)
 
 
-@D2_PROP_PENDING
 def test_baseline_check_h1_to_h3(cfg, tmp_path):
     b = run_book_script("00_baseline_check.py", [], tmp_path)
     mass = bud.evaluate_budget(bud.load_budget(EXAMPLES / "budgets" / "eosat1_mass.yaml", cfg))
@@ -135,7 +125,6 @@ def test_chapter_7_results(cfg):
     assert tr["slope"] == pytest.approx(c7["problems"]["P8"]["slope"]) and tr["reaches"](10) == pytest.approx(c7["problems"]["P8"]["t10"])
 
 
-@D2_PROP_PENDING
 def test_chapter_13_script(cfg, tmp_path):
     """13A VCD roll-up, 13C timers (B-4, B-5), 13E delta-V."""
     if not (D2 / "analysis" / "ch13_power_budget_run.json").is_file():
@@ -161,11 +150,10 @@ def test_chapter_13_script(cfg, tmp_path):
     assert tm["flowdown"][0]["shortfall"] == pytest.approx(-b["ops"]["sep_minus_cds_s"])
     seed = model.load_requirements(EXAMPLES / "requirements")
     dv = next(x for x in trace.evaluate_requirements(seed, cfg) if x.requirement == "SR-DV-001")
-    assert dv.value == pytest.approx(b["dv"]["cap_mean"]) and dv.margin == pytest.approx(b["dv"]["margin"])
+    assert dv.value == pytest.approx(b["dv"]["cap"]) and dv.margin == pytest.approx(b["dv"]["margin"])
     assert sum(1 for _ in cfg.raw("procedures/procedure_index.yaml:procedures")) == b["ops"]["procedures"]
 
 
-@D2_PROP_PENDING
 def test_chapter_14_reserve(cfg, tmp_path):
     b = run_book_script("ch14_operations_eol.py", [], tmp_path)["dv"]
     r = bud.evaluate_budget(bud.load_budget(EXAMPLES / "budgets" / "eosat1_dv_elr_reserve.yaml", cfg))[0]
@@ -180,11 +168,11 @@ def test_appendix_tables_quote_the_same_numbers():
         pytest.skip("books/D2 not found")
     b = (D2 / "chapters" / "92_appendix_b_se_trace.md").read_text(encoding="utf-8")
     c = (D2 / "chapters" / "93_appendix_c_margins.md").read_text(encoding="utf-8")
-    for s in ("capability 66.9 m/s ≥ 64.1 m/s", "capability 63.6 m/s < 64.1 m/s", "1800 s and 86 400 s",
+    for s in ("capability 354.3 m/s ≥ 65.76 m/s", "capability 64.6 m/s < 65.76 m/s", "1800 s and 86 400 s",
               "fails by 900 s", "20 due by AR, 14 closed (70.0 %)"):
         assert s in b
-    for s in ("wet 16.27 kg; margin −35.6 %", "wet 14.95 kg; margin −24.6 %", "wet 14.06 kg; margin −17.2 %",
-              "wet 12.41 kg; margin −3.4 %", "10.1 % over CBE", "41.2 % against capability; 70.2 % over load",
-              "required 64.1 m/s; margin +2.8 m/s", "required 74.0 m/s; margin −7.2 m/s",
-              "margin 11.7 % against 6.00 kg", "margin 25.3 %", "45.7 m/s at ELR; reserve met to 1.51 × design drag"):
+    for s in ("wet 16.29 kg; margin −35.7 %", "wet 14.96 kg; margin −24.7 %", "wet 14.09 kg; margin −17.4 %",
+              "wet 12.39 kg; margin −3.2 %", "10.4 % over CBE", "41.2 % against capability; 70.2 % over load",
+              "required 65.75 m/s; margin +288.6 m/s", "required 75.67 m/s; margin +278.7 m/s",
+              "margin 11.7 % against 6.00 kg", "margin 25.3 %", "333.0 m/s at ELR; 40 m/s reserve met to 20.4 × design drag"):
         assert s in c

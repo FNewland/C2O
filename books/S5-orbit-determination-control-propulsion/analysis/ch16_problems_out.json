@@ -17,10 +17,32 @@
     "water_kg": 0.32193484,
     "diff_g": 78.06515999999999
   },
-  "P6": {
+  "P6_former": {
     "t_empty_h": 3.5395833333333333
   },
-  "P7": {
+  "P7_former": {
     "t_detect_min": 16.72727272727273
+  },
+  "P3_iodine": {
+    "extra_loss_g": 35.61079365048134
+  },
+  "P5_iodine": {
+    "cycles": 1271.814058945762,
+    "days_at_flight_cadence": 83.45236607255656,
+    "fire_h": 423.93801964858733,
+    "vs_qual_h": 120.0,
+    "vs_qual_cycles": 109
+  },
+  "P6_iodine": {
+    "filament_B_h": 153.02138117029665,
+    "frac_of_3600h": 0.04250593921397129
+  },
+  "P7_iodine": {
+    "warmup_m5C_s": 973.3395194534197,
+    "warmup_15C_s": 718.8560044367233
+  },
+  "P4_iodine_series": {
+    "three": 1e-09,
+    "two": 1e-06
   }
 }

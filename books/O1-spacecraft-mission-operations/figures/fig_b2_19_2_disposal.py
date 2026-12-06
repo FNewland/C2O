@@ -1,5 +1,5 @@
-"""Figure 19.2 — EOSAT-1's disposal (Chapter 19 §19.5, Table 19.3). Perigee after
-each of the six burns and residual lifetimes as printed in Table 19.3 and §19.5.1,
+"""Figure 19.2 — EOSAT-1's disposal (Chapter 19 §19.5, Table 19.3). Perigee during
+the iodine arc campaign (about 460 arcs over about 30 days; 2026-12-04, was six burns) and residual lifetimes as printed in Table 19.3 and §19.5.1,
 which quote subsystems/prop.yaml (decay method results: natural decay from 513 km
 5.0 y mean / 14.2 y solar minimum; 513 x 390 km disposal orbit 1.5 y / 4.2 y;
 F10.7 = 70 sustained upper bound 7.2 y). Limits: ISED five years; IADC 25 years."""
@@ -7,9 +7,11 @@ import numpy as np
 from b2_common import *
 
 NAME = "fig_b2_19_2_disposal"
-prop_txt = (CFG / "subsystems" / "prop.yaml").read_text(encoding="utf-8")
-assert "1.5 yr (mean), 4.2 yr (solar min)" in prop_txt
-PERIGEE = [513, 492, 471, 451, 431, 410, 390]       # Table 19.3 (NOM-014 burn plan, Step 4)
+proc_txt = (CFG / "procedures" / "nominal" / "eol_disposal.md").read_text(encoding="utf-8")
+assert "~1.5 years (mean solar activity), ~4.2 years (solar minimum)" in proc_txt
+assert "513 -> ~470 after 10 days -> ~430 after 20 -> 390 km" in proc_txt
+DAYS = [0, 10, 20, 30.1]                            # NOM-014 Step 1 (daily plan); 30.1 days from the design note §5
+PERIGEE = [513, 470, 430, 390]
 APOGEE = 513
 LIFE = {("Natural decay\nfrom 513 km", "mean"): 5.0, ("Natural decay\nfrom 513 km", "solar min."): 14.2,
         ("Disposal orbit\n513 × 390 km", "mean"): 1.5, ("Disposal orbit\n513 × 390 km", "solar min."): 4.2}
@@ -17,20 +19,19 @@ UPPER = 7.2
 
 fig = plt.figure(figsize=(W, 2.85))
 a1 = fig.add_axes([0.11, 0.22, 0.36, 0.66])
-burns = np.arange(0, 7)
-a1.step(burns, PERIGEE, where="post", color=BLUE, lw=1.6)
-a1.plot(burns, PERIGEE, "o", color=BLUE, ms=3.5)
+a1.plot(DAYS, PERIGEE, "-", color=BLUE, lw=1.6)
+a1.plot(DAYS, PERIGEE, "o", color=BLUE, ms=3.5)
 a1.axhline(APOGEE, color=GREY, lw=0.9, ls="--")
-a1.text(6.0, APOGEE + 3, "apogee ≈ 513 km", fontsize=FS_SMALL, ha="right", va="bottom", color=GREY)
-for b, p in zip(burns[1:], PERIGEE[1:]):
-    a1.text(b + 0.12, p + 2, f"{p}", fontsize=FS_SMALL, ha="left", va="bottom", color=BLUE)
-a1.set_xlim(-0.3, 6.6)
+a1.text(30.0, APOGEE + 3, "apogee ≈ 513 km", fontsize=FS_SMALL, ha="right", va="bottom", color=GREY)
+for b, p in zip(DAYS[1:], PERIGEE[1:]):
+    a1.text(b + 0.6, p + 2, f"{p}", fontsize=FS_SMALL, ha="left", va="bottom", color=BLUE)
+a1.set_xlim(-1, 33)
 a1.set_ylim(380, 530)
-a1.set_xticks(burns)
-a1.set_xlabel("After burn", fontsize=FS_SMALL)
+a1.set_xticks([0, 10, 20, 30])
+a1.set_xlabel("Day of the arc campaign", fontsize=FS_SMALL)
 a1.set_ylabel("Perigee altitude (km)", fontsize=FS_SMALL)
 a1.tick_params(labelsize=FS_SMALL)
-a1.set_title("Perigee after each burn", fontsize=FS_SMALL, loc="left")
+a1.set_title("Perigee during the arcs", fontsize=FS_SMALL, loc="left")
 
 a2 = fig.add_axes([0.60, 0.22, 0.38, 0.66])
 cases = ["Natural decay\nfrom 513 km", "Disposal orbit\n513 × 390 km"]

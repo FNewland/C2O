@@ -1,0 +1,36 @@
+schema: c2o.launch_if.fit/1
+title: EOSAT-1 against a CDS Rev. 14.1 6U slot, weighed mass and the iodine thruster length
+note: 'Exits 1 on purpose: the weighed dry mass plus the iodine load is over the CDS 6U figure, and the 113 mm thruster
+  unit makes the stowed envelope 113 mm on the 100 mm axis (EOSAT1_IODINE_BASELINE 11.3 item 3): it must sit in
+  the dispenser''s extra volume or the envelope needs a waiver.'
+extensions:
+- v2_extensions.yaml
+dispenser: cds-14.1
+slot: 6U
+spacecraft:
+  name: EOSAT-1
+  mass:
+  - 12.03 kg
+  - eosat1: prop.propellant_mass_kg
+  envelope:
+  - 113 mm
+  - eosat1: geometry.bus.size_m[1]
+  - eosat1: geometry.bus.size_m[2]
+  envelope_schematic: true
+  axis_map:
+    x: y
+    y: x
+    z: z
+  cg:
+  - eosat1: v2.s1e10.cg_wet_x
+  - eosat1: v2.s1e10.cg_wet_y
+  - eosat1: v2.s1e10.cg_wet_z
+context:
+  phase: D
+seeded_from:
+- tool: mfg
+  case: eosat1_asbuilt_pfm.yaml
+  output: measured_mass_kg
+  value: 12.03
+  unit: kg
+  into: spacecraft.mass

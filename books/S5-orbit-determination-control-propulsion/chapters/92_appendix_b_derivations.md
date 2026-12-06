@@ -92,7 +92,17 @@ The work the gas can do expanding isentropically to vacuum is its internal energ
 
 The pressure decay from a liquid leak $\dot m_L$ at constant temperature follows from differentiating $P V_u$ = constant: $\dot P = -P\,\dot V_u/V_u = -(P/V_u)(\dot m_L/\rho)$.
 
-*Check.* EOSAT-1: $V_p$ = 322.6 cm³, $B$ = 2.36 gives $V_t$ = 560.0 cm³; $P_{end}$ = 22.0/2.36 = 9.33 bar; the adiabatic end pressure $22.0 \times 0.424^{1.4}$ = 6.62 bar (Chapter 13).
+*Check.* EOSAT-1's former module: $V_p$ = 322.6 cm³, $B$ = 2.36 gives $V_t$ = 560.0 cm³; $P_{end}$ = 22.0/2.36 = 9.33 bar; the adiabatic end pressure $22.0 \times 0.424^{1.4}$ = 6.62 bar (Chapter 13).
+
+## B.5a Arc efficiency of a low-thrust arc
+
+For a near-circular orbit, a tangential impulse $\Delta v$ at argument of latitude $u_0$ moves the eccentricity vector by $(2\Delta v/v)(\cos u_0, \sin u_0)$ and changes the radius at $u$ by $(2a\Delta v/v)(1 + \cos(u - u_0))$ for a prograde impulse. Spread the same $\Delta v$ uniformly over an arc of half-angle $\phi$ centred on $u_0$, with the thrust tracking the velocity. The semi-major-axis change is unchanged, because it does not depend on $u$. The eccentricity change is the vector sum of the elements,
+
+$$\Delta \mathbf{e} = \frac{2\Delta v}{v} \frac{1}{2\phi} \int_{-\phi}^{\phi} (\cos(u_0 + \alpha), \sin(u_0 + \alpha))\, d\alpha = \frac{2\Delta v}{v} \frac{\sin\phi}{\phi} (\cos u_0, \sin u_0),$$
+
+so $\eta_e = \sin\phi/\phi$. At the opposite apsis the radius change is $\Delta a + a\,|\Delta\mathbf{e}|$, which against the impulsive $2\Delta a$ gives $\eta_{apsis} = (1 + \sin\phi/\phi)/2$.
+
+*Check.* EOSAT-1's 20-minute arc, $\phi$ = 38.1°: $\eta_e$ = 0.928, $\eta_{apsis}$ = 0.964; Cowell integration with thrust and mass flow gives 0.928502 and 0.964252 at the `prop.yaml` radius against 0.928503 and 0.964251 in closed form (Chapter 9, Worked example 9.3).
 
 ## B.6 Low-thrust spiral between circular orbits
 

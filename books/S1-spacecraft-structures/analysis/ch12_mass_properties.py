@@ -47,7 +47,11 @@ def main():
     a, b, c = geom["bus"]["size_m"]
     m_dry, m_p = prop["sc_dry_mass_kg"], prop["propellant_mass_kg"]
     pw, ph = geom["wings"][0]["panel_size_m"]
-    unalloc = m_dry - 11.23                                   # NUMBERS H1.6
+    # Iodine baseline (2026-12-04): the thruster unit is 1.2 kg wet, 96 x 96 x 113 mm [DS]; dry about
+    # 0.82 kg (prop.yaml estimate). The 0.33 kg saved against the former 1.15 kg module is held as
+    # unallocated margin (prop.yaml), so as-built 11.23 - 0.33 = 10.90 kg and unallocated 1.10 kg.
+    PROP_DRY_KG = 0.82
+    unalloc = m_dry - (11.23 - (1.15 - PROP_DRY_KG))          # NUMBERS H1.6, iodine baseline
     # name: (mass, centroid, inertia-model, dims)   dims are ASSUMED unit envelopes (m)
     items = {
         "structure":  (3.20, (0, 0, 0), "shell", (a, b, c)),
@@ -62,8 +66,8 @@ def main():
         "wing_py": (1.07, (a / 2 + 0.005, 0, 0), "box", (0.010, pw, ph)),
         "wing_my": (1.07, (-a / 2 - 0.005, 0, 0), "box", (0.010, pw, ph)),
         "payload": (1.10, (0, 0, -0.183 + 0.176 / 2), "box", (0.098, 0.098, 0.176)),
-        "prop_dry": (1.15, (0, 0, 0.052), "box", (0.090, 0.090, 0.100)),
-        "propellant": (m_p, (0, 0, 0.052), "box", (0.090, 0.090, 0.080)),
+        "prop_dry": (PROP_DRY_KG, (0, 0, 0.052), "box", (0.096, 0.096, 0.113)),
+        "propellant": (m_p, (0, 0, 0.052), "box", (0.080, 0.080, 0.060)),     # iodine in the reservoir [ASSUMED envelope]
         "battery": (0.60, (0, -0.075, -0.090), "box", (0.090, 0.060, 0.090)),
         "obc": (0.35, (0, 0.075, -0.090), "box", (0.090, 0.060, 0.060)),
         "ttc": (0.30, (0, 0.075, 0.100), "box", (0.090, 0.060, 0.050)),
@@ -118,9 +122,8 @@ def main():
         mig.append({"fraction": f, "cg_mm": (cg * 1e3).round(3).tolist(), "offset_mm": off * 1e3})
 
     # thrust torque and wheel momentum
-    F0 = prop["thrust_bol_n"]
-    p_bol, p_eol = prop["tank_pressure_bol_bar"], prop["tank_pressure_eol_bar"]
-    F_eol = F0 * p_eol / p_bol
+    F0 = prop["thrust_n"]                                   # 0.80 mN, iodine N1 mode
+    F_eol = F0                                              # no blowdown: thrust held by the power unit
     off_w = mig[-1]["offset_mm"] * 1e-3
     off_d = mig[0]["offset_mm"] * 1e-3
     rvec_w = cg_w - thr; F = np.array([F0, 0, 0])
@@ -134,10 +137,10 @@ def main():
     tz_auth = 4 * aocs["reaction_wheels"]["max_torque_nm"] * math.sin(el)
     t_sat_bol = hz_auth / abs(tau_bol[2])
     t_sat_eol = hz_auth / abs(tau_eol[2])
-    # disposal burn: 5.72 m/s at EOL thrust (prop.yaml comment: six 5.72 m/s burns)
-    dv_burn = 5.72
-    t_burn_eol = M_d * dv_burn / F_eol
-    t_cap = prop["abort"]["t_burn_max_s"]                     # 300 s on-board cap
+    # disposal: 20-min arcs (prop.yaml); one arc = 1200 s of thrust
+    t_burn_eol = 1200.0
+    dv_burn = F_eol * t_burn_eol / M_d
+    t_cap = prop["abort"]["t_burn_max_s"]                     # 1800 s watchdog
     H_burn_eol = abs(tau_eol[2]) * t_burn_eol
     H_cap_bol = abs(tau_bol[2]) * t_cap
     # allowable offset for a burn of duration T at thrust F to use at most half the Z authority
@@ -167,10 +170,10 @@ def main():
         "tau_bol_mNm": (tau_bol * 1e3).round(3).tolist(), "tau_eol_mNm": (tau_eol * 1e3).round(3).tolist(),
         "hz_authority_Nms": hz_auth, "hxy_authority_cfg_Nms": hxy_auth_cfg, "tz_authority_mNm": tz_auth * 1e3,
         "t_sat_bol_s": t_sat_bol, "t_sat_eol_s": t_sat_eol, "t_burn_disposal_eol_s": t_burn_eol,
-        "t_burn_cap_s": t_cap, "H_disposal_burn_Nms": H_burn_eol, "H_300s_bol_Nms": H_cap_bol,
+        "t_burn_cap_s": t_cap, "H_disposal_burn_Nms": H_burn_eol, "H_tcap_bol_Nms": H_cap_bol, "dv_per_arc_m_s": dv_burn, "prop_dry_kg": PROP_DRY_KG, "unallocated_kg": unalloc,
         "H_ratio_disposal": H_burn_eol / hz_auth,
         "offset_allow_eol_mm": off_allow_eol * 1e3, "offset_allow_bol_mm": off_allow_bol * 1e3,
-        "tau_per_mm_bol_mNm": tau_1mm * 1e3, "H_per_mm_300s_Nms": tau_1mm * t_cap,
+        "tau_per_mm_bol_mNm": tau_1mm * 1e3, "H_per_mm_tcap_Nms": tau_1mm * t_cap,
         "balance_mass_to_null_y_kg": m_bal_null,
     }
     return res

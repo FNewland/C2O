@@ -1,0 +1,1 @@
+{"state": "done", "tool": "powerbal", "source": "case", "case": "eosat1_sizing.yaml", "lang": "en", "context": {"phase": "B"}, "seeded_from": [{"tool": "eosat1", "output": "EOSAT1_IODINE_BASELINE 11.1: orbit-average load on the arc profile [SIM]", "value": 39.2}], "exit_code": 0, "passed": true, "error": null, "denied": false}

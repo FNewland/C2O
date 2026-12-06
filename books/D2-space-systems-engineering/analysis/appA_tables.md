@@ -28,7 +28,7 @@ Chapter 2 works with a seed set of 47 of these requirements (6 mission, 15 syste
 | IF-EPS-PL-02 | EPS | PL | E | fpa_cooler line 15.0 W | eps.yaml, payload.yaml |
 | IF-EPS-AOCS-01 | EPS | AOCS | E | aocs_wheels line, 4-15 W by mode | simulation.yaml, aocs.yaml |
 | IF-EPS-TCS-01 | EPS | TCS | E | htr_bat 8 W, htr_obc 4 W | tcs.yaml, simulation.yaml |
-| IF-EPS-PROP-01 | EPS | PROP | E | prop line: catbed 12 W, valves 2 W | prop.yaml |
+| IF-EPS-PROP-01 | EPS | PROP | E | prop line: firing 60 W + reservoir heater 20 W + PPU 2 W; rating 82 W, trip 4.0 A | prop.yaml; simulation.yaml |
 | IF-OBC-EPS-01 | OBDH | EPS | D | line switching TCs; HK 0x0100-0x010A | eps.yaml param_ids |
 | IF-OBC-AOCS-01 | OBDH | AOCS | D | mode TCs; HK 0x02xx | aocs.yaml |
 | IF-OBC-TTC-01 | OBDH | TT&C | D | TC frames 4 kbit/s in, TM 1/16/128 kbit/s out | ttc.yaml |
@@ -38,11 +38,11 @@ Chapter 2 works with a seed set of 47 of these requirements (6 mission, 15 syste
 | IF-AOCS-EPS-01 | AOCS | EPS | D | Sun vector for SADA tracking (0x02B3-B5) | eps.yaml, aocs |
 | IF-AOCS-PL-01 | AOCS | PL | D | FINE_POINT required for capture | power_budget.py profile |
 | IF-AOCS-PROP-01 | AOCS | PROP | D | arm interlock modes 4/5/9, att. error <= 2 deg | prop.yaml interlocks |
-| IF-PROP-AOCS-01 | PROP | AOCS | M | thrust offset 5 mm -> 1.65 mN m torque | prop.yaml |
+| IF-PROP-AOCS-01 | PROP | AOCS | M | thrust offset 5 mm -> 4.0 uN m torque | prop.yaml |
 | IF-TCS-PL-01 | TCS | PL | T | FPA target -15 C; payload-panel_mz 1.5 W/K | payload.yaml, tcs.yaml |
 | IF-TCS-EPS-01 | TCS | EPS | T | battery-panel_py 0.25 W/K; 0-45 C red limits | tcs.yaml, limits.yaml |
 | IF-TCS-OBC-01 | TCS | OBDH | T | obc-structure 0.6 W/K | tcs.yaml |
-| IF-TCS-PROP-01 | TCS | PROP | T | catbed >= 180 C before arm | prop.yaml interlocks |
+| IF-TCS-PROP-01 | TCS | PROP | T | iodine reservoir 80-110 C to arm | prop.yaml interlocks |
 | IF-STR-EPS-01 | STR | EPS | M | wings on +/-Y, 1.07 kg each, hinge 0.05 W/K | eps.yaml, tcs.yaml |
 | IF-STR-PL-01 | STR | PL | M | −Z face aperture, no cells on -Z | eps.yaml, tcs.yaml |
 | IF-STR-PROP-01 | STR | PROP | M | thruster on -X, thrust +X body | prop.yaml |
@@ -59,12 +59,12 @@ Chapter 2 works with a seed set of 47 of these requirements (6 mission, 15 syste
 
 | Phase (review) | Dry MEV (kg) | System margin | Wet total (kg) | Margin against 12.00 kg |
 |---|---|---|---|---|
-| A (SRR) | 13.22 | 20 % | 16.27 | −35.6 % |
-| B (PDR) | 13.22 | 10 % | 14.95 | −24.6 % |
-| C (CDR) | 13.01 | 5 % | 14.06 | −17.2 % |
-| D (AR, measured) | 12.00 | 0 % | 12.41 | −3.4 % |
+| A (SRR) | 13.25 | 20 % | 16.29 | −35.7 % |
+| B (PDR) | 13.25 | 10 % | 14.96 | −24.7 % |
+| C (CDR) | 13.05 | 5 % | 14.09 | −17.4 % |
+| D (AR, measured) | 12.00 | 0 % | 12.39 | −3.2 % |
 
-Node masses sum to 11.23 kg against 12.0 kg dry; unallocated 0.77 kg (X-01). Equipment maturity allowance at Phase A/B: 10.1 %.
+Node masses sum to 10.90 kg against 12.0 kg dry; unallocated 1.10 kg (X-01). Equipment maturity allowance at Phase A/B: 10.4 %.
 
 **Table A.4** — EOSAT-1 power and ΔV budgets.
 
@@ -73,10 +73,13 @@ Node masses sum to 11.23 kg against 12.0 kg dry; unallocated 0.77 kg (X-01). Equ
 | EOL orbit-average generation, worst beta | 45.1 W |
 | Orbit-average load, nominal imaging | 26.5 W |
 | Power margin against capability / over load | 41.2 % / 70.2 % |
-| ΔV capability (mean Isp 208 s) | 66.9 m/s |
-| ΔV required, EOSAT-1 rule / ESA rule | 64.1 / 74.0 m/s |
-| ΔV margin, EOSAT-1 rule / ESA rule | +2.8 / −7.2 m/s |
-| ΔV remaining at ELR (design drag) / reserve | 45.7 / 38 m/s |
+| ΔV capability (iodine thruster, Isp 1165 s) | 354.3 m/s |
+| ΔV required, EOSAT-1 rule / ESA rule | 65.75 / 75.67 m/s |
+| ΔV margin, EOSAT-1 rule / ESA rule | +288.6 / +278.7 m/s |
+| Thruster starts / firing time for the budget | 848 (109 qualified) / 283 h (1500 h rated) |
+| Power ratio, one arc per orbit, EOL worst beta | 1.15 (≥ 1.10 required) |
+| ΔV remaining at ELR (design drag) / reserve | 333.0 / 40 m/s |
+| Starts remaining at ELR (design drag) / reserve | 575 / 500 |
 
 *[Source: analysis/00_baseline_check.py (H1–H3); analysis/ch14_operations_eol.py; appA_datapack.py]*
 
@@ -85,7 +88,7 @@ Node masses sum to 11.23 kg against 12.0 kg dry; unallocated 0.77 kg (X-01). Equ
 | ID | Risk | L | C | Score | Band |
 |---|---|---|---|---|---|
 | R-01 | Wet mass exceeds launch allocation | 5 | 4 | 20 | critical |
-| R-02 | ΔV reserve eroded by drag above design case | 3 | 4 | 12 | high |
+| R-02 | Start reserve eroded by drag above design case | 3 | 4 | 12 | high |
 | R-03 | Disposal lifetime > 5 yr under low solar activity | 3 | 3 | 9 | medium |
 | R-04 | Imager TRL 5 at PDR delays CDR | 3 | 4 | 12 | high |
 | R-05 | Single-string magnetometer, gyros and propulsion | 2 | 4 | 8 | medium |
@@ -120,7 +123,7 @@ Node masses sum to 11.23 kg against 12.0 kg dry; unallocated 0.77 kg (X-01). Equ
 |---|---|
 | Bottom-up hardware / total to end of operations | 944 / 2108 kCAD |
 | Monte Carlo P50 / P70 / P80 | 2126 / 2209 / 2261 kCAD |
-| D1 mass-CER total for the same 7 lines / bottom-up | 6672 / 924 kCAD (ratio 7.2) |
+| D1 mass-CER total for the same 7 lines / bottom-up | 6573 / 924 kCAD (ratio 7.1) |
 | EVM at month 15: CPI / SPI / EAC (BAC/CPI) | 0.857 / 0.873 / 1465 kCAD |
 
 *[Source: analysis/00_baseline_check.py (H4, H5); appA_datapack.py]*

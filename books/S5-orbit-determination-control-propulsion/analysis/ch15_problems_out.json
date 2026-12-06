@@ -18,10 +18,15 @@
   },
   "P5": {
     "three": 0.92178405,
-    "six": 0.8944061419309499
+    "six": 0.8944061419309499,
+    "iodine_R_prop_min_Rp095": 0.9473684210526316,
+    "iodine_lambda_max_per_h_Rp095": 7.478842769999662e-05,
+    "iodine_campaign_h": 722.9356590722678
   },
   "P6": {
-    "E_J": 1306.2
+    "former_E_J": 1306.2,
+    "iodine_residual_g": 19.0,
+    "iodine_vapour_kPa_50C": 0.2805579194258844
   },
   "P7": {
     "ratio_F70_expmin": 1.578563251036673
@@ -31,7 +36,10 @@
     "sail_m2": 0.2141084149479866
   },
   "P9": {
-    "policy": 37.752,
-    "weak_cycle": 39.25025614579408
+    "former_policy": 37.752,
+    "former_weak_cycle": 39.25025614579408,
+    "iodine_policy": 39.16397928158829,
+    "iodine_weak_cycle": 40.71783404773397,
+    "iodine_weak_cycle_arcs": 525.0055727529699
   }
 }

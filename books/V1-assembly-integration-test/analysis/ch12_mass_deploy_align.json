@@ -1,22 +1,22 @@
 {
  "W.wet_kg": {
-  "value": 12.4,
+  "value": 12.378,
   "unit": "kg",
-  "inputs": "prop.yaml 12.0 + 0.400",
+  "inputs": "prop.yaml 12.0 + 0.378 iodine",
   "check": "H6.1",
   "label": "calculated",
-  "fmt": "{:.2f}"
+  "fmt": "{:.3f}"
  },
  "W.over_cds_kg": {
-  "value": 0.40000000000000036,
+  "value": 0.3780000000000001,
   "unit": "kg",
   "inputs": "CDS-14.1 Table 1 6U 12.00 kg",
-  "check": "3.3 %",
+  "check": "3.2 %",
   "label": "calculated",
-  "fmt": "{:.2f}"
+  "fmt": "{:.3f}"
  },
  "W.over_cds_pct": {
-  "value": 3.333333333333336,
+  "value": 3.150000000000001,
   "unit": "%",
   "inputs": "",
   "check": "",
@@ -32,39 +32,39 @@
   "fmt": "{:.2f}"
  },
  "W.rollup_dry_kg": {
-  "value": 11.23,
+  "value": 10.9,
   "unit": "kg",
-  "inputs": "+ battery 0.5 + bracket 0.1 + prop module dry 1.15 (tcs.yaml comments)",
-  "check": "EOSAT1_SERIES_BASELINE 11.23 kg",
+  "inputs": "+ battery 0.5 + bracket 0.1 + iodine thruster dry 0.82 (tcs.yaml comments)",
+  "check": "former module 1.15 kg gave 11.23 kg",
   "label": "calculated",
   "fmt": "{:.2f}"
  },
  "W.unallocated_kg": {
-  "value": 0.7699999999999996,
+  "value": 1.0999999999999996,
   "unit": "kg",
   "inputs": "12.0 - roll-up",
-  "check": "series baseline 0.77 kg",
+  "check": "0.77 kg + 0.33 kg saved against the former module (prop.yaml)",
   "label": "calculated",
   "fmt": "{:.2f}"
  },
- "W.catbed_est_kg": {
-  "value": 0.05555555555555555,
+ "W.former_rollup_dry_kg": {
+  "value": 11.23,
   "unit": "kg",
-  "inputs": "50 J/K / 900 J/(kg K)",
-  "check": "explains H6.3 11.29 vs 11.23",
-  "label": "estimated",
+  "inputs": "same with the former 1.15 kg monopropellant module (tcs.yaml at 300f32c)",
+  "check": "comparison only",
+  "label": "calculated",
   "fmt": "{:.2f}"
  },
  "W.imager_delta_kg": {
   "value": 0.15999999999999992,
   "unit": "kg",
   "inputs": "TriScape100 product page 1.26 vs configured 1.10 (S1 E-14)",
-  "check": "21 % of the unallocated mass",
+  "check": "15 % of the unallocated mass",
   "label": "calculated",
   "fmt": "{:.2f}"
  },
  "W.gevs_tol_g": {
-  "value": 24.800000000000004,
+  "value": 24.756,
   "unit": "g",
   "inputs": "GEVS 1.13 weight +/-0.2 %",
   "check": "V1-X12 asks +/-5 g",
@@ -74,29 +74,29 @@
  "G.layout_dry_kg": {
   "value": 12.0,
   "unit": "kg",
-  "inputs": "S1 E-10 items incl. 0.77 kg unallocated at centre",
+  "inputs": "S1 E-10 items incl. 1.10 kg unallocated at centre",
   "check": "= 12.00 kg",
   "label": "calculated",
   "fmt": "{:.2f}"
  },
  "G.cg_wet_mm": {
-  "value": "(0.0, -5.1, 0.4)",
+  "value": "(0.0, -5.2, -1.1)",
   "unit": "mm",
   "inputs": "body axes, origin geometric centre",
-  "check": "S1 E-10 (0.0, -5.1, +0.4)",
+  "check": "S1 ch12_mass_properties (0, -5.15, -1.07)",
   "label": "calculated",
   "fmt": null
  },
  "G.cg_dry_mm": {
-  "value": "(0.0, -5.3, -1.3)",
+  "value": "(0.0, -5.3, -2.7)",
   "unit": "mm",
   "inputs": "body axes",
-  "check": "S1 E-10 (0.0, -5.3, -1.3)",
+  "check": "S1 ch12_mass_properties (0, -5.31, -2.74)",
   "label": "calculated",
   "fmt": null
  },
  "G.margin_cds_X_mm": {
-  "value": 39.858870967741936,
+  "value": 39.84973339796412,
   "unit": "mm",
   "inputs": "CDS X (body Y): limit +/-45 mm",
   "check": "used 11 % of the half-width",
@@ -112,23 +112,23 @@
   "fmt": "{:.1f}"
  },
  "G.margin_cds_Z_mm": {
-  "value": 69.58790322580646,
+  "value": 68.93407658749395,
   "unit": "mm",
   "inputs": "CDS Z (body Z): limit +/-70 mm",
-  "check": "used 1 % of the half-width",
+  "check": "used 2 % of the half-width",
   "label": "calculated",
   "fmt": "{:.1f}"
  },
  "G.prop_shift_x_mm": {
-  "value": -1.2903225806451613,
+  "value": -1.221522055259331,
   "unit": "mm",
-  "inputs": "0.400 kg moved 40 mm towards -X",
+  "inputs": "0.378 kg iodine moved 40 mm towards -X",
   "check": "CDS Y limit +/-20 mm",
   "label": "calculated",
   "fmt": "{:.2f}"
  },
  "G.loadcell_err_mm": {
-  "value": 0.025179278268539735,
+  "value": 0.025224030580860618,
   "unit": "mm",
   "inputs": "sqrt(sum x_i^2) dF / W, 3 cells at 0.25 m, dF 0.01 N",
   "check": "negligible against fixture datum error",
@@ -184,7 +184,7 @@
   "fmt": "{:.2f}"
  },
  "I.axis_offset_1mm_pct": {
-  "value": 0.020666666666666667,
+  "value": 0.02063,
   "unit": "%",
   "inputs": "m d^2 / I_zz for d = 1 mm",
   "check": "rotation axis must pass through the CG",
@@ -192,7 +192,7 @@
   "fmt": "{:.3f}"
  },
  "I.axis_offset_5mm_pct": {
-  "value": 0.5166666666666667,
+  "value": 0.51575,
   "unit": "%",
   "inputs": "m d^2 / I_zz for d = 5 mm",
   "check": "rotation axis must pass through the CG",
@@ -464,25 +464,25 @@
   "fmt": "{:.1f}"
  },
  "P.unalloc_pct_wet": {
-  "value": 6.209677419354839,
+  "value": 8.886734529003068,
   "unit": "%",
-  "inputs": "0.77 / 12.40",
+  "inputs": "1.10 / 12.378",
   "check": "",
   "label": "calculated",
   "fmt": "{:.1f}"
  },
  "P.unalloc_cg_shift_mm": {
-  "value": 2.794354838709677,
+  "value": 3.9990305380513798,
   "unit": "mm",
-  "inputs": "0.77 kg at 45 mm",
+  "inputs": "1.10 kg at 45 mm",
   "check": "",
   "label": "calculated",
   "fmt": "{:.1f}"
  },
  "P.p1_pct_halfwidth": {
-  "value": 6.45,
+  "value": 6.107610276296656,
   "unit": "%",
-  "inputs": "1.29 / 20 mm",
+  "inputs": "1.22 / 20 mm",
   "check": "",
   "label": "calculated",
   "fmt": "{:.1f}"
@@ -520,9 +520,9 @@
   "fmt": "{:.2f}"
  },
  "P.p7_unalloc_left_kg": {
-  "value": 0.61,
+  "value": 0.9399999999999996,
   "unit": "kg",
-  "inputs": "0.77 - 0.16",
+  "inputs": "1.10 - 0.16",
   "check": "",
   "label": "calculated",
   "fmt": "{:.2f}"
@@ -536,15 +536,15 @@
   "fmt": "{:.2f}"
  },
  "P.p7_wet_kg": {
-  "value": 12.56,
+  "value": 12.538,
   "unit": "kg",
-  "inputs": "+ 0.400 propellant",
+  "inputs": "+ 0.378 iodine",
   "check": "",
   "label": "calculated",
-  "fmt": "{:.2f}"
+  "fmt": "{:.3f}"
  },
  "P.p7_over_cds_pct": {
-  "value": 4.6666666666666705,
+  "value": 4.483333333333335,
   "unit": "%",
   "inputs": "",
   "check": "",

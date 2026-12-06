@@ -86,7 +86,7 @@ chk("1 nT axial distance m (Ch. 11)", (2e-7 * m / 1e-9) ** (1 / 3), 1.31, 0.005,
 
 # 9. TVAC settling: numerical nonlinear one-node cool-down vs tau ln rule (Ch. 10 P5)
 epsA = 0.2838 * 0.871
-Ctot = 2.15 * 3600 * 4 * SIG * epsA * 293.0 ** 3
+Ctot = 1.94 * 3600 * 4 * SIG * epsA * 293.0 ** 3   # tau 1.94 h (iodine network, 2026-12-04; was 2.15 h)
 T, Ts, t, dt = 303.0, None, 0.0, 1.0
 Tsh = None
 # shroud chosen so the steady state is 293 K with a constant internal load that balances it
@@ -97,7 +97,7 @@ while True:
         break
     T += dT * dt
     t += dt
-chk("Time to 0.1 K/h after 10 K step, h (Ch. 10)", t / 3600, 8.3, 0.15, "nonlinear ODE, explicit Euler 1 s")
+chk("Time to 0.1 K/h after 10 K step, h (Ch. 10)", t / 3600, 7.6, 0.15, "nonlinear ODE, explicit Euler 1 s")
 
 # 10. Separation timer and 45 min energy (Ch. 6, 15, App. D)
 chk("Timer set for 1 % tolerance s", 1800 / 0.99, 1818.2, 0.05, "T/(1-delta)")
@@ -107,8 +107,8 @@ chk("45 min timer energy Wh", 7.5 * 0.25, 1.875, 1e-9, "P t")
 chk("Receiver floor dBm, 800 K, 4 kHz", 10 * math.log10(KB * 800 * 4000) + 30, -133.5, 0.05, "kTB")
 
 # 12. Mass fractions (Ch. 1, 12)
-chk("Unallocated % of dry", 100 * 0.77 / 12.0, 6.4, 0.05, "ratio")
-chk("Unallocated % of wet", 100 * 0.77 / 12.40, 6.2, 0.05, "ratio")
+chk("Unallocated % of dry", 100 * 1.10 / 12.0, 9.2, 0.05, "ratio")   # iodine baseline (was 0.77 kg)
+chk("Unallocated % of wet", 100 * 1.10 / 12.378, 8.9, 0.05, "ratio")
 
 # 13. Gravity torque vs spring (Ch. 12)
 chk("Gravity / 60 mN m spring", 0.548 / 0.060, 9.1, 0.05, "ratio")

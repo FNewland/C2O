@@ -5,6 +5,11 @@ Plan drafted 2026-12-01 against C2O commit 77a9368 (`sim/configs/eosat1/` unmodi
 Companion files: `SOURCES.md` (67 verified references, keys used below), `NUMBERS.md`, `EOSAT1_EXTENSIONS.md`
 (`V1-Xnn`), `TOOLS.md`, `analysis/00_baseline_check.py`.
 
+**Status 2026-12-04.** EOSAT-1's propulsion moved to an NPT30-I2-class iodine gridded-ion thruster
+(`docs/compliance/EOSAT1_IODINE_BASELINE.md`). The chapters carry the new baseline (wet 12.378 kg, 0.82 kg unit, 0.378 kg
+solid iodine, 1.10 kg unallocated, no pressure system, no loading operation); where this plan still names the former
+monopropellant module, its propellant loading or its leak and proof tests, the chapters win (CHANGES.md 2026-12-04).
+
 ## Purpose and audience
 
 The book teaches how a spacecraft that has passed its critical design review becomes a spacecraft that can be handed
@@ -960,7 +965,8 @@ target after editing 100 000–115 000.
 4. **Bake-out.** The LSP-style 70 °C bake is 25 K above the battery's 45 °C red limit. Is "battery-out system bake plus
    separate battery bake" (V1-X08) acceptable as the EOSAT-1 answer?
 5. **Propellant.** Is the green monopropellant loaded before environmental testing (fuelled tests) or at the launch
-   site? This changes Chapters 6, 9 and 15.
+   site? This changes Chapters 6, 9 and 15. *Settled 2026-12-04 by the iodine baseline: the unit arrives loaded with
+   solid iodine and there is no loading operation (Chapters 6, 15).*
 6. **CDS RF timing.** The UHF beacon starts at about 31 min, before the CDS 45 min rule (carried from O1). Should V1
    verify a modified configuration with a ≥ 45 min inhibit, or teach the waiver route?
 7. **Named facilities.** May V1 name real test facilities (for example a Canadian national test centre or your own

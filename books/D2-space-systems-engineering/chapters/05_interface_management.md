@@ -283,21 +283,21 @@ The space–ground ICD therefore records a requirement (SR-LNK-001: at least 3 d
 
 ### 5.6.4 Worked Example 5C: the launch ICD mass line
 
-**Inputs.** Dry mass 12.0 kg and propellant 0.400 kg (`prop.yaml`), so a wet mass of 12.40 kg; CDS Rev 14.1 Table 1, 6U typical maximum 12.00 kg [CDS-14.1]; requirement SR-MASS-001 written at SRR as "wet mass within the launch allocation, ≤ 12.00 kg" (X-02).
+**Inputs.** Dry mass 12.0 kg and iodine propellant 0.378 kg (`prop.yaml`), so a wet mass of 12.378 kg; CDS Rev 14.1 Table 1, 6U typical maximum 12.00 kg [CDS-14.1]; requirement SR-MASS-001 written at SRR as "wet mass within the launch allocation, ≤ 12.00 kg" (X-02).
 
 **Method.** Compare the mass line with the requirement and with the dispenser rule; identify who can change which number.
 
-**Result.** The wet mass exceeds the CDS figure by 0.40 kg, 3.3 % of 12.00 kg, before any margin is applied. Under D2's margin schedule (Chapter 7) the predicted mass at PDR, including the system margin, is 14.95 kg, so an allocation of at least that value would have been needed for zero margin at PDR (NUMBERS 1.10).
+**Result.** The wet mass exceeds the CDS figure by 0.38 kg, 3.2 % of 12.00 kg, before any margin is applied. Under D2's margin schedule (Chapter 7) the predicted mass at PDR, including the system margin, is 14.96 kg, so an allocation of at least that value would have been needed for zero margin at PDR (NUMBERS 1.10).
 
-**Sanity check.** The excess is visible in the configuration alone, 12.0 + 0.400 − 12.00 = 0.40 kg, with no margin policy involved. The margin policy only makes the gap larger at earlier phases.
+**Sanity check.** The excess is visible in the configuration alone, 12.0 + 0.378 − 12.00 = 0.378 kg, with no margin policy involved. With the former 0.400 kg monopropellant load the excess was 0.40 kg; the iodine thruster changed it by 22 g because `prop.yaml` kept the 12.0 kg dry allocation. The margin policy only makes the gap larger at earlier phases.
 
 Because the CDS lets the launch provider accept a larger mass mission by mission, the project's action is a **request for deviation** against SR-MASS-001, supported by the dispenser's own slot limit, and a change to the requirement once the launch-service agreement fixes the mission-specific allocation. Chapter 6 follows the request through the change control board (Worked Example 6C), and Chapter 7 shows the margin history against both the CDS figure and the allocation the project needed.
 
-> **Design-review finding D2-DR-04.** *Launch mass interface not controlled against the dispenser actually flown.* SR-MASS-001 and the launch ICD quote the CDS 6U typical maximum (12.00 kg); EOSAT-1's 12.40 kg wet mass exceeds it by 0.40 kg (3.3 %). **Options.** (a) Raise an RFD now and replace the CDS figure with the EXOpod Nova 6UXL slot limit from the launch-service agreement (preferred; value owned by V2); (b) remove 0.40 kg of dry mass (the configuration offers no unit whose removal keeps every function); (c) off-load propellant (each 10 g removed costs 1.64 m/s of a ΔV margin of 2.8 m/s; Chapter 7). **Owner:** launch interface lead with V2.
+> **Design-review finding D2-DR-04.** *Launch mass interface not controlled against the dispenser actually flown.* SR-MASS-001 and the launch ICD quote the CDS 6U typical maximum (12.00 kg); EOSAT-1's 12.378 kg wet mass exceeds it by 0.378 kg (3.2 %). **Options.** (a) Raise an RFD now and replace the CDS figure with the EXOpod Nova 6UXL slot limit from the launch-service agreement (preferred; value owned by V2); (b) remove 0.38 kg of dry mass (the configuration offers no unit whose removal keeps every function, although 1.10 kg of the dry allocation is unallocated, D2-DR-06); (c) off-load iodine (each 10 g removed costs 9.23 m/s of a ΔV margin of 288.6 m/s, but SR-DV-001 needs at least 69 g, Chapter 2, so off-loading alone stops at least 69 g above 12.00 kg). **Owner:** launch interface lead with V2.
 
 *[Source: `analysis/ch05_interfaces.py` §5C; prop.yaml; CDS Rev 14.1 Table 1 and §2.2.10.1; series baseline]*
 
-The figure of 1.64 m/s per 10 g in option (c) follows from the rocket equation at the mean specific impulse: $\partial \Delta v/\partial m_p \approx I_{sp} g_0 / m_{wet} = 208 \times 9.807 / 12.4 = 164.5$ m/s per kg.
+The figure of 9.23 m/s per 10 g in option (c) follows from the rocket equation at the design specific impulse: $\partial \Delta v/\partial m_p \approx I_{sp} g_0 / m_{wet} = 1165 \times 9.807 / 12.378 = 923.0$ m/s per kg. With the former module (208 s, 12.40 kg) it was 164.5 m/s per kg.
 
 ---
 
@@ -323,7 +323,7 @@ EOSAT-1's register holds 30 internal interfaces over 22 of 28 possible pairs and
 
 **5.5** Treat the EOSAT-1 real-time housekeeping definition as an ICD between the flight software and the ground. `ttc.yaml` states that the shipped housekeeping structures generate 1378.5 bit/s of packets, which becomes 1588 bit/s of channel after framing and coding. What fraction of the LOW rung does real-time housekeeping occupy? Which ICD lines would change if a new housekeeping structure were added?
 
-**5.6** Write an MCO-style unit check for EOSAT-1's propulsion interface. A burn at the BOL thrust of 0.33 N lasts 32 s. Compute the impulse, the number a tool would write if it reported pound-force seconds, the error if the navigation software read that number as newton seconds, and the true and modelled velocity changes for the 12.4 kg wet spacecraft. Describe the test that would catch the error before flight.
+**5.6** Write an MCO-style unit check for EOSAT-1's propulsion interface. One arc at the N1 thrust of 0.80 mN lasts 20 min. Compute the impulse, the number a tool would write if it reported pound-force seconds, the error if the navigation software read that number as newton seconds, and the true and modelled velocity changes for the 12.378 kg wet spacecraft. Describe the test that would catch the error before flight.
 
 **5.7** A three-organisation project (a university building the bus, a company supplying the imager, a national agency providing the ground stations) has the interfaces EPS–imager, OBC–imager, spacecraft–ground and spacecraft–dispenser. Assign the owner of each side and of each document, and state which party's document governs each external interface.
 
@@ -335,11 +335,11 @@ EOSAT-1's register holds 30 internal interfaces over 22 of 28 possible pairs and
 
 **5.3** Path loss 151.76 dB; $C/N_0$ 63.64 dB·Hz; $E_b/N_0$ 33.64 dB; margin 31.5 dB.
 
-**5.4** Mass: non-compliant with the CDS figure by 0.40 kg (3.3 %), deviation required; 14.95 kg allocation for zero margin at PDR. Envelope and inhibits: TBD against the 6UXL user guide (V2). Quiet period: 1800 s configured.
+**5.4** Mass: non-compliant with the CDS figure by 0.378 kg (3.2 %), deviation required; 14.96 kg allocation for zero margin at PDR. Envelope and inhibits: TBD against the 6UXL user guide (V2). Quiet period: 1800 s configured.
 
 **5.5** 1588/16 000 = 9.9 % of the LOW rung. Lines affected: housekeeping structure list and rates, the generated packet rate, the channel load on each rung, the ground database version.
 
-**5.6** Impulse 10.56 N·s; written as 2.374 lbf·s; read as N·s the error is 8.19 N·s (77.5 % missing); true Δv 852 mm/s, modelled 191 mm/s. The test passes a known impulse from the propulsion model through the tool chain to the navigation input and compares the two values with a stated tolerance.
+**5.6** Impulse 0.80 × 10⁻³ × 1200 = 0.960 N·s; written as 0.2158 lbf·s; read as N·s the error is 0.744 N·s (77.5 % missing); true Δv 77.6 mm/s, modelled 17.4 mm/s. Over the 459 arcs of the disposal campaign the navigation model would expect a perigee drop of less than a quarter of the true one. The test passes a known impulse from the propulsion model through the tool chain to the navigation input and compares the two values with a stated tolerance.
 
 **5.7** One owner per side (the party that builds or operates it); the system engineer of the bus owner owns the internal ICDs and the compliance matrices; the agency's station document governs the space–ground interface and the dispenser provider's document governs the launch interface.
 

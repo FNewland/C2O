@@ -1,0 +1,40 @@
+# mission.yaml — simulator configuration exported by SpaceCDF from study EOSAT-1
+# Each value carries its source: `design: ...` (the SpaceCDF design model) or
+# `C2O default: ...` (a documented default; the EOSAT-1 reference value unless stated).
+# A key without its own note takes the note of the block above it.
+#
+name: EOSAT-1  # design: study / MissionRequirements.name
+description: earth observation — simulator configuration exported from the SpaceCDF study EOSAT-1  # design: MissionRequirements.mission_type
+spacecraft_apid: 1  # design: CDR TM/TC settings.application_apid
+bootloader_apid: 2  # design: CDR TM/TC settings.bootloader_apid
+start_in_bootloader: true  # C2O default: boot concept: power-up in the bootloader (no design decision yet)
+pus_version: 2  # design: CDR TM/TC settings.pus_version
+time_epoch: '2000-01-01T12:00:00'  # C2O default: CUC epoch J2000 (no CDR time-code decision)
+time_source: sim  # C2O default: simulator implementation detail (not a design decision)
+orbit:
+  type: SSO  # design: OrbitRequirements.orbit_type
+  altitude_km: 513.0  # design: OrbitRequirements.altitude_km
+  inclination_deg: 97.39  # design: OrbitRequirements.inclination_deg
+payload:
+  type: Imager  # design: payload element
+  bands: [443, 560, 665, 865]  # C2O default: EOSAT-1 reference value (no design source)
+  target: ocean_current_monitoring  # C2O default: EOSAT-1 reference value (no design source)
+network:  # C2O default: simulator implementation detail (not a design decision)
+  tc_port: 8001
+  tm_port: 8002
+  instr_port: 8003
+  http_port: 8080
+  sim_tick_hz: 1.0
+  tm_max_clients: 8
+  vr_enabled: true
+  vr_tcp_port: 8100
+  vr_ws_port: 8101
+  vr_power_tcp_port: 8102
+  vr_power_ws_port: 8103
+  vr_request_tcp_port: 8104
+  vr_request_ws_port: 8105
+  vr2_tcp_port: 8106
+  vr2_ws_port: 8107
+  vr2_power_tcp_port: 8108
+  vr2_power_ws_port: 8109
+  vr_max_rate_hz: 10.0

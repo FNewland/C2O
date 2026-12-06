@@ -1,0 +1,49 @@
+schema: c2o.mfg.parts/1
+title: Separation-switch board EO1-1140, parts from its KiCad BOM (DNP left out)
+source: eosat1_switch_board_kicad_bom.csv of the mfg examples (KiCad 9 sch export bom), written as a parts file
+  because a worked-example package holds YAML cases only; parts [ASSUMPTION]
+parts:
+- pn: EO1-1140-EO1-RBF-HDR4
+  name: RBF_header PinHeader_1x04_P2.54mm_Vertical
+  kind: buy
+  rev: '-'
+  supplier: '[ASSUMPTION] generic'
+  mass: 2.0 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 6 wk
+    p: 10 wk
+- pn: EO1-1140-EO1-MDR9-PCB
+  name: MicroD_9_receptacle MicroD_9_PCB
+  kind: buy
+  rev: '-'
+  supplier: '[ASSUMPTION] generic'
+  mass: 5.0 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 6 wk
+    p: 10 wk
+- pn: EO1-1140-RCP0603W10K0GEA
+  name: 10k R_0603_1608Metric
+  kind: buy
+  rev: '-'
+  supplier: '[ASSUMPTION] generic thin-film'
+  mass: 0.01 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 6 wk
+    p: 10 wk
+- pn: EO1-1140-EO1-SW-SNAP-SPDT
+  name: SnapAction_SPDT SW_SnapAction_Subminiature
+  kind: buy
+  rev: '-'
+  supplier: '[ASSUMPTION] generic subminiature'
+  mass: 1.2 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 6 wk
+    p: 10 wk

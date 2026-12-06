@@ -1,6 +1,6 @@
 # Chapter 14 — Electric propulsion
 
-A chemical thruster carries its energy in the propellant, and the chemistry caps the exhaust velocity at a few kilometres per second. An electric thruster separates the two: the propellant is only reaction mass, and the energy comes from the solar array. Exhaust velocities of 10 to 40 km/s become possible, so a small mass of propellant gives a large velocity change, and the limit moves from propellant to power. A 6U spacecraft with tens of watts to spare can carry hundreds of metres per second of Δv in a unit smaller than EOSAT-1's tank, provided it can wait weeks for the thrust to deliver it. This chapter develops the power relation that governs every electric thruster, describes the four families used on small spacecraft (electrothermal, gridded ion, Hall effect and electrospray or field-emission), treats low-thrust operations under eclipse and power limits, and lists the integration issues that do not arise with a chemical system. EOSAT-1 has no electric propulsion; the last section asks what it would look like with a commercial FEEP unit in place of its monopropellant module, using the same Δv budget and the power budget the simulator verifies. Every number is computed by `analysis/ch14_ep_sizing.py` and `analysis/ch14_problems.py` and recorded in `analysis/NUMBERS_ch14.md`.
+A chemical thruster carries its energy in the propellant, and the chemistry caps the exhaust velocity at a few kilometres per second. An electric thruster separates the two: the propellant is only reaction mass, and the energy comes from the solar array. Exhaust velocities of 10 to 40 km/s become possible, so a small mass of propellant gives a large velocity change, and the limit moves from propellant to power. A 6U spacecraft with tens of watts to spare can carry hundreds of metres per second of Δv in a 1U unit, provided it can wait weeks for the thrust to deliver it. EOSAT-1 is such a spacecraft: since December 2026 it flies an iodine gridded-ion thruster of the ThrustMe NPT30-I2 class, chosen when its former monopropellant module was found to be a controlled good (Chapter 13, §13.7). This chapter develops the power relation that governs every electric thruster, describes the four families used on small spacecraft (electrothermal, gridded ion, Hall effect and electrospray or field-emission), treats low-thrust operations under eclipse and power limits, and lists the integration issues that do not arise with a chemical system. Section 14.8 then describes EOSAT-1's thruster as a design: its operating point and efficiency, the storage and sublimation of its iodine, its neutraliser and plume, its power and heat in a 20-minute arc, and its life. Section 14.9 compares it with a commercial FEEP unit. Every number is computed by `analysis/ch14_ep_sizing.py` and `analysis/ch14_problems.py` and recorded in `analysis/NUMBERS_ch14.md`.
 
 ## Learning outcomes
 
@@ -10,6 +10,7 @@ After working through this chapter you will be able to:
 2. Describe the physics of resistojets, gridded ion, Hall-effect and electrospray or FEEP thrusters, and compute their exhaust velocities from first principles.
 3. Plan a low-thrust manoeuvre with eclipse and power constraints, and use Edelbaum's result for a spiral between circular orbits.
 4. Assess the integration issues of electric propulsion: neutralisation, plume, contamination, EMC, charging and propellant storage.
+5. Size an iodine gridded-ion system on a small spacecraft: operating point, reservoir warm-up and vapour pressure, power per firing arc, module heat and cycle life.
 
 ---
 
@@ -31,13 +32,13 @@ At fixed power and efficiency, thrust falls in inverse proportion to specific im
 
 ![Figure 14.1](figures/out/fig_s5_14_1_thrust_power.png)
 
-**Figure 14.1** — Thrust per unit input power against specific impulse for total efficiencies of 0.1 to 0.7, with the 75 mN/kW line of [SST-SOA-4] and the ENPULSION NANO R3 datasheet point (350 µN at 45 W, 2500 s).
+**Figure 14.1** — Thrust per unit input power against specific impulse for total efficiencies of 0.1 to 0.7, with the 75 mN/kW line of [SST-SOA-4], the ENPULSION NANO R3 datasheet point (350 µN at 45 W, 2500 s) and EOSAT-1's iodine thruster at its design point (0.80 mN at 60 W, 1165 s).
 
-*[Source: `figures/scripts/fig_s5_14_1_thrust_power.py`; datasheet values from [ENPULSION-NANO]]*
+*[Source: `figures/scripts/fig_s5_14_1_thrust_power.py`; datasheet values from [ENPULSION-NANO], [THRUSTME-NPT30], [RAFALSKYI-2021]]*
 
 The NANO R3 point shows what the total efficiency of a small unit can be. Its jet power at 350 µN and 2500 s is 4.29 W, against a datasheet input of 30–50 W [ENPULSION-NANO]; taking 45 W, the total efficiency is 9.5 % and the thrust per kilowatt 7.8 mN/kW, an order of magnitude below the larger thrusters the survey describes. Part of a small thruster's power goes to fixed loads (heaters that keep the propellant liquid, the neutraliser, the control electronics) that do not scale down with thrust, so efficiency falls with size.
 
-For comparison, EOSAT-1's monopropellant thruster at BOL produces 0.33 N at 220 s, a jet power of 356 W from chemical energy. No 6U spacecraft could supply that electrically; the chemical thruster's advantage is that its energy comes in the tank.
+EOSAT-1's iodine thruster sits at 13.3 mN/kW: 0.80 mN for a 60 W input. At its design specific impulse of 1165 s the jet power is $\tfrac12 \times 0.80 \times 10^{-3} \times 11\,425 = 4.57$ W, a total efficiency of 7.6 %, in the same range as the NANO R3 (section 14.8.2 explains where the rest goes). For comparison, the monopropellant thruster EOSAT-1 carried until December 2026 produced 0.33 N at 220 s, a jet power of 356 W from chemical energy. No 6U spacecraft could supply that electrically; the chemical thruster's advantage is that its energy comes in the tank.
 
 *[Source: `analysis/ch14_ep_sizing.py`]*
 
@@ -112,7 +113,7 @@ independent of the propellant. At 1000 V across 1 mm the limit is 7.87 N/m², or
 
 The thruster also needs a **neutraliser**, a cathode that emits electrons into the beam at the same rate as ions leave. Without it, the spacecraft would charge negatively until the ions were pulled back (section 14.7).
 
-**Iodine.** Xenon is stored as a gas at high pressure, which needs a pressure vessel and, on a small spacecraft, a large fraction of the volume. Iodine is a solid at room temperature with a density of about 4.9 g/cm³ [ASSUMPTION: handbook value], so it stores compactly at low pressure and is sublimed by heating. Rafalskyi and colleagues reported the in-orbit demonstration of an iodine electric propulsion system on a small satellite, including the orbit changes it produced [RAFALSKYI-2021]. Iodine is corrosive to some materials and condenses on cold surfaces, so its feed system and the spacecraft's surfaces near the plume need attention.
+**Iodine.** Xenon is stored as a gas at high pressure, which needs a pressure vessel and, on a small spacecraft, a large fraction of the volume. Iodine is a solid at room temperature with a density of 4.933 g/cm³ and a melting point of 113.7 °C [RSC-IODINE], so it stores compactly without pressure and is sublimed by heating. Rafalskyi and colleagues reported the in-orbit demonstration of an iodine gridded-ion system on a 12U satellite launched in November 2020, with firings of 80 to 90 minutes that each raised the orbit by 200 to 400 m [RAFALSKYI-2021]. They also report a propellant mass utilisation of about 60 % for iodine against about 40 % for xenon in the same thruster. Iodine is corrosive to some materials and condenses on cold surfaces, so its feed system and the spacecraft's surfaces near the plume need attention. EOSAT-1's thruster is of this kind (section 14.8).
 
 ---
 
@@ -161,9 +162,11 @@ A low-thrust manoeuvre is planned differently from an impulsive one. The thrust 
 
 **Power and duty cycle.** The thruster draws its power from the array and battery. The energy available for propulsion per orbit is the orbit-average generation less the orbit-average load of everything else, and the thruster's duty cycle is that surplus divided by its input power. A spacecraft that fires only in sunlight avoids cycling the battery for propulsion, at the cost of firing on only the sunlit fraction of each orbit.
 
+**Arcs and their efficiency.** A thruster that fires for part of each orbit flies arcs, and an arc spread over an angle $2\phi$ of orbit changes the semi-major axis fully (with velocity-tracking thrust) but changes the eccentricity vector by only $\sin\phi/\phi$ of an impulse of the same size, and an apsis radius by $(1 + \sin\phi/\phi)/2$. Chapter 9 (§9.3) derives the law and verifies it by integration; for EOSAT-1's 20-minute arcs of 76°, the factors are 0.928 and 0.964.
+
 **Attitude.** For a change of semi-major axis, the thrust should point along the velocity vector (or against it) throughout. The spacecraft's attitude during thrusting must then be compatible with its array's Sun pointing, its thermal design and its payload. Many small spacecraft cannot hold an along-track attitude and track the Sun at the same time, which adds a further constraint on when thrust can be applied.
 
-**Firing in sunlight only.** The power budget can be checked arc by arc. EOSAT-1's simulator-verified figures (end-of-life orbit-average generation 45.1 W at the worst β angle against a 28.8 W nominal load, `sim/tools/power_budget.py`) imply, at the worst-case eclipse fraction of 0.372, a mean generation of 71.8 W while in sunlight. A 45 W thruster firing in sunlight on top of the nominal load would draw 1.98 W more than the array supplies, so the battery would discharge slowly even in daylight and would still have to carry the eclipse load. Energy per orbit is the binding constraint: with 16.3 W of orbit-average surplus the thruster can fire for 36.2 % of each orbit, which is 58 % of the sunlit arc. A plan that fires for the first part of each sunlit arc and leaves the rest for charging meets the energy balance without using the battery for propulsion, and the 45 % state-of-charge floor that guards EOSAT-1's chemical burns (`prop.yaml`) would be the natural guard for an electric one.
+**Firing in sunlight only.** The power budget can be checked arc by arc. EOSAT-1's simulator-verified figures (end-of-life orbit-average generation 45.1 W at the worst β angle against a 28.8 W nominal load, `sim/tools/power_budget.py`) imply, at the worst-case eclipse fraction of 0.372, a mean generation of 71.8 W while in sunlight. A 45 W thruster firing in sunlight on top of the nominal load would draw 1.98 W more than the array supplies, so the battery would discharge slowly even in daylight and would still have to carry the eclipse load. Energy per orbit is the binding constraint: with 16.3 W of orbit-average surplus the thruster can fire for 36.2 % of each orbit, which is 58 % of the sunlit arc. A plan that fires for the first part of each sunlit arc and leaves the rest for charging meets the energy balance without using the battery for propulsion, and the 45 % state-of-charge floor that guards EOSAT-1's own arcs (`prop.yaml`) would be the natural guard. EOSAT-1's 60 W iodine thruster is a larger load than this 45 W unit, and section 14.8.5 works its balance on the simulator's manoeuvre profile.
 
 *[Source: `analysis/ch14_ep_sizing.py`]*
 
@@ -181,7 +184,7 @@ which is Edelbaum's result for the coplanar case (Chapter 9 gives the general fo
 
 **Worked example 14.1 — Numerical check of the spiral result.**
 
-*Inputs.* Circular orbit of radius $R_E$ + 513 km; constant retrograde tangential acceleration $1 \times 10^{-4}$ m/s² for 10 days [ASSUMPTION: an acceleration 3.5 times the NANO R3's on EOSAT-1, chosen so that the change is large enough to measure]; two-body gravity.
+*Inputs.* Circular orbit of radius $R_E$ + 513 km; constant retrograde tangential acceleration $1 \times 10^{-4}$ m/s² for 10 days [ASSUMPTION: 1.5 times the acceleration of EOSAT-1's iodine thruster and 3.5 times a NANO R3's on EOSAT-1, chosen so that the change is large enough to measure]; two-body gravity.
 
 *Method.* Integrate the Cartesian equations of motion with an eighth-order Runge–Kutta integrator (DOP853, relative tolerance $10^{-11}$), then compute the circular speed of the final orbit from its energy and compare its change with the applied velocity change $f\,t$.
 
@@ -195,7 +198,7 @@ which is Edelbaum's result for the coplanar case (Chapter 9 gives the general fo
 
 ## 14.7 Integration: plume, contamination, EMC and charging
 
-Electric propulsion brings integration issues that a monopropellant does not.
+Electric propulsion brings integration issues that a monopropellant does not. Section 14.8.4 applies them to EOSAT-1.
 
 **Neutralisation and charging.** An ion beam carries positive charge away from the spacecraft. The NANO R3 at 350 µN and 2500 s expels $1.43 \times 10^{-8}$ kg/s of indium; if every particle is a singly charged ion, the beam current is 12.0 mA. Without a neutraliser emitting an equal electron current, a spacecraft with a capacitance of about 100 pF to the surrounding plasma would charge at $1.2 \times 10^8$ V/s, which is to say at once, until the returning ions stopped the thrust (Problem 14.5). The neutraliser is therefore a single point of failure for the thruster, and its failure mode must be in the FMECA (D4, *Product Assurance and Reliability*).
 
@@ -207,25 +210,125 @@ Electric propulsion brings integration issues that a monopropellant does not.
 
 **Thermal and power.** A unit that dissipates most of its input as heat, for weeks at a time, is a large thermal load on a 6U. The NANO R3 at 45 W puts 4.3 W into its jet and 40.7 W into the spacecraft, more than the 28.8 W of EOSAT-1's whole nominal load, and its power is nearly three times the orbit-average surplus. S2 and S3 must model the propulsion case explicitly, with the thruster's heat path to a radiator as much a design item as its power.
 
-**Life.** Electric thrusters wear while they fire. Ion bombardment erodes the grids of a gridded thruster and the channel walls of a Hall thruster, and emitter tips degrade in electrospray and FEEP units. Their qualified life is therefore stated in hours of firing or in total impulse, and a mission's firing time must sit inside it with margin. EOSAT-1's whole budget would use 26 days, about 630 hours, of firing (Table 14.3), and 15 % of the NANO R3's rated impulse.
+**Life.** Electric thrusters wear while they fire. Ion bombardment erodes the grids of a gridded thruster and the channel walls of a Hall thruster, and emitter tips degrade in electrospray and FEEP units. Their qualified life is therefore stated in hours of firing, in total impulse and, for a thruster that is switched on and off, in start cycles, and a mission's use must sit inside each with margin. EOSAT-1's budget uses 283 hours of its iodine thruster's roughly 1500 and 848 starts against 109 in the published ground qualification (section 14.8.7); with the NANO R3 it would use about 630 hours (Table 14.4).
 
 **Test.** Electric thrusters need high-vacuum facilities for performance and life tests, because background gas changes the discharge and the thrust measurement. Direct thrust measurement at micronewton levels needs specialised thrust balances. These facilities set the verification approach (Chapter 16).
 
 ---
 
-## 14.8 What-if: EOSAT-1 with an FEEP thruster
+## 14.8 EOSAT-1's iodine ion thruster
 
-EOSAT-1 carries a 1.15 kg (dry) monopropellant module with 0.400 kg of LMP-103S (`prop.yaml`). Suppose instead it carried an ENPULSION NANO R3 [ENPULSION-NANO], with the same Δv budget and the power budget the simulator verifies. This is a teaching comparison; it changes nothing in the EOSAT-1 configuration.
+### 14.8.1 The unit and why it was chosen
 
-**Worked example 14.2 — EOSAT-1 with a NANO R3.**
+EOSAT-1's thruster is defined as a class, "NPT30-I2-class iodine gridded-ion thruster", anchored on one real unit: the ThrustMe NPT30-I2-1U. Its brochure gives a thrust of 0.3–1.1 mN, a specific impulse of up to 2400 s, a total impulse of up to 5500 N s, a total power of 35–65 W at 12–28 V, a wet mass of 1.2 kg and an envelope of 96 × 96 × 113 mm [THRUSTME-NPT30]; the satsearch listing of the same unit adds an operating range of −40 to +50 °C, more than 20 krad of radiation tolerance and I2C and CAN interfaces [SATSEARCH-NPT30]. Rafalskyi and colleagues describe the flight unit in detail [RAFALSKYI-2021]: an inductively coupled RF discharge, grids with a net accelerating voltage of 800 to 1300 V, two thermionic filament neutralisers rated at 3600 hours each, a nominal point of 0.8 mN at 55 W, a thrust-locked mode (N1) at 0.8 mN with a 60 W ceiling and a reduced mode at 0.35 mN and 50 W, a typical iodine flow of 0.07 mg/s, and 5500 N s corresponding to about 1500 hours of firing. The unit was qualified on the ground for 120 hours over 109 on–off cycles. EOSAT-1 uses the N1 mode throughout (`prop.yaml` thrust_n, firing_power_w).
+
+The unit was chosen because it carries the mission's Δv outside Canada's controlled-goods schedule (Chapter 13, §13.7). US Munitions List Category XV(e)(11)(iv) covers electric propulsion with more than 300 mN of thrust and more than 1500 s of specific impulse, or more than 15 kW of input power. Both thrust and specific impulse must exceed their thresholds: the unit's 1.1 mN maximum is 0.37 % of 300 mN, so it is outside, even though its specific impulse is above 1500 s [EOSAT1-IODINE, §2.2]. A summary that says both values are below their thresholds misdescribes it.
+
+### 14.8.2 Operating point, specific impulse and efficiency
+
+The design specific impulse comes from the paper's operating point: $I_{sp} = F/(\dot m\, g_0) = 0.80 \times 10^{-3}/(0.07 \times 10^{-6} \times 9.80665) = 1165$ s, half the brochure's "up to 2400 s". The difference is the propellant that leaves without being accelerated.
+
+**Worked example 14.2 — Where the 60 W goes.**
+
+*Inputs.* $F$ = 0.80 mN, $I_{sp}$ = 1165 s, $P$ = 60 W (`prop.yaml`); grid voltage 1100 V [ASSUMPTION in `prop.yaml`: middle of the published 800–1300 V]; singly charged iodine ions, 126.90 u; ion exhaust speed about 40 km/s [RAFALSKYI-2021].
+
+*Method.* Jet power $\tfrac12 F v_e$ at the design exhaust velocity; ion speed $\sqrt{2qV/M}$; the beam current that would carry all the thrust, $I_b = F q / (M v_{ion})$, its power $I_b V$, and the ion mass flow $I_b M/q$ against the total flow.
+
+*Result.* The effective exhaust velocity is 11 425 m/s and the jet power 4.57 W, a total efficiency of 7.6 % and 13.3 mN/kW. An I⁺ ion falling through 1100 V leaves at 40.9 km/s (4170 s), close to the paper's 40 km/s. Carrying 0.80 mN at that speed needs a beam of 14.9 mA, whose power is 16.4 W, 27 % of the input; the paper's 40 km/s gives 16.0 W. The ion mass flow is then 0.020 mg/s, so 28 % of the 0.07 mg/s leaves as ions and 72 % as neutral vapour that contributes almost no thrust. The remaining 44 W heats the discharge, the RF generator, the power unit and the neutraliser filaments.
+
+*Sanity check.* The ratio of effective to ion exhaust velocity, $11.4/40.9 = 0.28$, equals the mass utilisation, as it must if neutrals add no momentum. At the 60 % utilisation the paper reports for the unit's best point, the effective exhaust velocity would be $0.6 \times 40 = 24$ km/s, about 2450 s, the brochure's figure. The design value therefore assumes the thruster runs well below its best utilisation, which is conservative for propellant, and the simulator's `beam_current_ma` of 12 mA [ASSUMPTION] sits between the two cases once divergence (10–15° [RAFALSKYI-2021]) and doubly charged ions are allowed for.
+
+*[Source: `analysis/ch14_ep_sizing.py`, block E8]*
+
+The neutraliser must emit an electron current equal to the beam's, about 15 mA. Without it the spacecraft charges negatively at the rate of Problem 14.5 and the beam stalls; with two filaments, the failure of one is a reconfiguration (`PROP_NEUT_SELECT`) and the failure of both ends propulsion, disposal included (Chapter 15, §15.5).
+
+### 14.8.3 Iodine storage, sublimation and the reservoir
+
+EOSAT-1 carries 0.378 kg of iodine, the paper's typical flow over the rated 1500 hours ($0.07 \times 10^{-6} \times 5.4 \times 10^6$ s), held solid in a porous ceramic matrix inside the unit [RAFALSKYI-2021]. Its volume at 4.933 g/cm³ is 77 cm³ before porosity. The unit's dry mass, $1.2 - 0.378 = 0.82$ kg, is an estimate, because the maker publishes neither figure [EOSAT1-IODINE, §3.3]. The propellant reaches the discharge as vapour: the reservoir is heated to 80–100 °C, where iodine's saturation pressure of 2–6 kPa drives the flow through an orifice, and when the heater is off the vapour cools and deposits in the orifice, which closes the flow path without a valve [RAFALSKYI-2021].
+
+`prop.yaml` models the vapour pressure with a two-point Clausius–Clapeyron fit, $\ln(P/\mathrm{kPa}) = 21.576 - 7383/T$, through 0.0413 kPa at 25 °C and 12.07 kPa at the 113.7 °C triple point. Table 14.3 evaluates it.
+
+**Table 14.3** — Iodine vapour pressure from the `prop.yaml` fit.
+
+| Reservoir temperature (°C) | 20 | 50 | 80 | 90 | 100 | 110 | 113.7 |
+|---|---|---|---|---|---|---|---|
+| Vapour pressure (kPa) | 0.027 | 0.28 | 1.95 | 3.47 | 5.99 | 10.0 | 12.07 |
+
+*[Source: `analysis/ch14_ep_sizing.py`, E8; anchors as stated in `prop.yaml`]*
+
+The fit reproduces the paper's 2–6 kPa over 80–100 °C. The arm interlock uses 80 °C (about 2 kPa, enough flow for N1) and the over-temperature limit 110 °C, below the melting point, so that the iodine never liquefies in the matrix (Chapter 9, Table 9.5). The vapour pressure doubles about every 10 K near the operating point, so reservoir temperature is the throttle of the thruster.
+
+**Worked example 14.3 — Reservoir warm-up.**
+
+*Inputs.* Reservoir node: 0.378 kg of iodine at about 145 J/(kg K) plus matrix, tank and heater block, $C$ = 200 J/K, linked to the module at $G$ = 0.057 W/K [ASSUMPTION: design note §7, the values the simulator's thermal network carries]; heater 20 W (`prop.yaml` reservoir_heater_w); start at 15 °C; target 80 °C.
+
+*Method.* The single-node model of Chapter 13 (§13.4.3), $t^* = -\tau \ln(1 - (T^* - T_m)G/P)$, $\tau = C/G$.
+
+*Result.* $\tau$ = 3509 s, and $t^* = -3509 \ln(1 - 65 \times 0.057/20) = 719$ s, 12.0 minutes, inside the paper's 10 minutes of cold-start heating and 10 to 20 minutes from switch-on to thrust. The simulator, whose network adds the module's own heating and losses, measures 800 s from 15 °C to 80 °C. From a −5 °C module the lumped model gives 973 s. Holding 90 °C against a 20 °C module costs $0.057 \times 70 = 4.0$ W, so the reservoir heater hands over to an 85/95 °C thermostat once it reaches 80 °C; left on, its 20 W would drive the node towards 366 °C and through the 110 °C limit within the arc.
+
+*Sanity check.* $C$ is dominated by the matrix and housing: the iodine alone is $0.378 \times 145 = 55$ J/K. During firing the discharge back-heats the reservoir (the simulator puts 5 % of the firing power, 3.0 W, into it), and the simulator's reservoir runs at 90.7 to 96.2 °C through an arc.
+
+*[Source: `analysis/ch14_ep_sizing.py`, E8; `analysis/ch14_problems.py`; simulator values from the design note §11.1]*
+
+A hot reservoir without a discharge loses iodine through the open orifice until it cools. The simulator models that loss as the nominal flow scaled by the vapour pressure and measures 114.6 mg per arc as the reservoir cools, plus 13.7 mg at each start, against 84 mg used for thrust in a 20-minute arc (design note §11.1). Chapter 10 books those losses; the procedures switch the reservoir heater off at the end of every arc to limit them. The real unit should lose less, because its orifice blocks as the vapour deposits [RAFALSKYI-2021], so the simulator's figure is a conservative bound.
+
+### 14.8.4 Plume, contamination, EMC and the neutraliser
+
+The beam leaves along +X from the −X face with a divergence of 10–15° [RAFALSKYI-2021]. A wing panel turned edge-on by the array drive reaches about 55 mm beyond the −X face; there a 15° cone from a grid of about 15 mm radius [ASSUMPTION] has a radius of about 30 mm, against wing inner edges 113 mm from the axis, so the main beam does not strike the wings [EOSAT1-IODINE, §8.1]. Charge-exchange ions and neutral iodine still reach the wings and the −X radiator. Iodine condenses on cold surfaces and attacks silver solar-cell interconnects and bare aluminium, so no cold optical surface may see the exit plane; the −Z imager aperture is 90° away and shadowed by the body. About 12 mg of iodine leaves as neutral vapour at each start [RAFALSKYI-2021]. The RF discharge at a few megahertz and the kilovolt grids are new emitters on the spacecraft, and S8, *Spacecraft Communications*, must check the S-band and UHF receivers against the unit's emission data before the books claim compatibility. The neutraliser is a single point of failure only if both filaments fail; D4, *Product Assurance and Reliability*, carries the FMECA rows.
+
+### 14.8.5 Power during a firing arc
+
+**Worked example 14.4 — Power per arc and the orbit-average balance.**
+
+*Inputs.* Per arc: reservoir warm-up 20 W for 12 min; ignition (neutraliser filament, RF start, grid high voltage) 35 W for 60 s; firing 60 W for 20 min; power-unit housekeeping 2 W while the line is on, 45 min; attitude hold during firing 3 W above NOMINAL (`prop.yaml`; design note §6 [ASSUMPTION for the 3 W and 45 min]). Spacecraft: manoeuvre-profile load without propulsion 22.8 W, end-of-life orbit-average generation at worst β 45.1 W, eclipse fraction 0.356, battery 100 W h, margin rule generation/load ≥ 1.10 (`sim/tools/power_budget.py`, `eps.yaml`); period 5669 s.
+
+*Method.* Energy per arc; orbit-average propulsion load at one arc per orbit; ratio to generation; the longest arc that keeps the ratio at 1.10; the battery's share while firing in sunlight.
+
+*Result.* Per arc: 4.0 + 0.58 + 20.0 + 1.5 + 1.0 = 27.1 W h. At one arc per orbit that is an orbit-average load of $27.1/1.575 = 17.2$ W, a total of 40.0 W against 45.1 W, a ratio of 1.13. The longest arc at the 1.10 limit is 21.5 minutes. In sunlight the array delivers $45.1/0.644 = 70.0$ W while the firing load is $22.8 + 60 + 2 + 3 = 87.8$ W, so the battery supplies 17.8 W for 20 minutes (5.9 W h), and the eclipse then takes 12.8 W h; the worst depth of discharge per orbit is about 19 %. The same arc in eclipse would draw 29 W h from the battery, which is why `allow_eclipse_burn` stays false.
+
+*Sanity check.* The simulator's power-budget tool, with the arc profile added, gives 45.1 W of generation against 39.2 W of load, a ratio of 1.15, and a minimum state of charge of 84.3 % (design note §11.1): close to the hand calculation, which rounds the warm-up and housekeeping up. Warm-up, ignition and arc together take 33 to 34 minutes, inside the 61-minute sunlit arc at worst β.
+
+*[Source: `analysis/ch14_ep_sizing.py`, E8]*
+
+The power budget is what sets the arc length, and with it the arc efficiency of Chapter 9 and the cycle count of section 14.8.7. The `prop` power line now carries up to 82 W (heater and firing together) and trips at 4.0 A, against 14 W for the former module; S3, *Spacecraft Power Systems*, and D4 carry the harness and power-distribution consequences, including the finding that the line needs three paralleled 24 AWG pairs.
+
+### 14.8.6 Heat: the module temperature
+
+Of the 60 W input, about 16 W leaves in the beam and 3 W back-heats the reservoir, so about 41 W stays in the module during an arc. The former thermal network linked the propulsion module to the structure at 0.4 W/K and to the −X panel at 0.3 W/K; at that conductance a 20-minute arc took the simulated module to 56.8 °C, past the unit's +50 °C operating limit. A doubler from the thruster flange to the −X panel raises that link to 1.0 W/K, and the simulator then measures a peak of 50.6 °C in one arc (design note §11.1).
+
+**Design-review finding S5-DR-18. The propulsion module reaches 50.6 °C in a 20-minute arc, at the unit's +50 °C operating limit.**
+
+*Observation.* With the 1.0 W/K doubler, the simulator's module peaks at 50.6 °C [EOSAT1-IODINE, §11.1]; the satsearch listing gives an operating range of −40 to +50 °C [SATSEARCH-NPT30].
+
+*Analysis.* About 41 W of the firing power stays in the module (Worked example 14.2); the temperature rise in one arc scales with that heat and the arc length, so the margin is zero before any uncertainty is added.
+
+*Consequence.* In the hot season a nominal arc reaches the limit; any error in the network's conductances or in the unit's dissipation puts it over.
+
+*Options.* (a) Shorten arcs to 18 minutes in the hot season, which lowers the peak roughly in proportion to the firing heat and raises the cycle count to 942. (b) Add a second conductive path from the unit to the structure. (c) Set a module red limit at 50 °C with an on-board abort, which protects the unit at the cost of aborted arcs. *Owner:* S2, *Spacecraft Thermal Control*, with S5; the S2 network values come from the design note.
+
+### 14.8.7 Life: hours, impulse and starts
+
+Chapter 10 booked EOSAT-1's mission against the ratings: 814 N s of 5500 N s, 283 h of about 1500 h, 283 h of each neutraliser filament's 3600 h, and 848 starts. The first three close with large margins; the starts do not, since the published qualification covered 109. Longer arcs reduce the count: at 21.5 minutes, the power limit, the mission needs 789 starts, and at 24 minutes, with the payload's standby load shed during campaigns, about 707. Chapter 16 (§16.3.2) turns the gap into a verification requirement, a cycle-life test to 1272 starts, and records it as finding S5-DR-16. Grid erosion sets the 1500-hour rating, and flakes from eroded grids can short them; the simulator models a grid short cleared by a restart, and Chapter 16 lists the failure among those the FDIR must handle.
+
+### 14.8.8 Packaging
+
+The unit is 113 mm long along its thrust axis in the brochure (106 mm in the paper's drawing) and EOSAT-1's bus is 100 mm deep in X, so the thruster protrudes from the −X face, as the former module did. It must sit in the dispenser's extra volume or the X envelope needs a waiver; V2, *Launch Interfaces and Procurement*, Chapter 4, owns the finding.
+
+---
+
+## 14.9 Comparison: EOSAT-1 with an FEEP thruster
+
+Electric propulsion is a family, and the choice within it is a trade. This section asks what EOSAT-1 would look like with an indium FEEP unit, the ENPULSION NANO R3 [ENPULSION-NANO], in place of a 1.15 kg propulsion module, with the impulsive Δv budget and the power budget the simulator verifies. It changes nothing in the EOSAT-1 configuration.
+
+**Worked example 14.5 — EOSAT-1 with a NANO R3.**
 
 *Inputs.* NANO R3: 350 µN, 2500 s, 45 W [ASSUMPTION: within the datasheet's 30–50 W], dry mass 1.28 kg (datasheet upper bound), indium for 5300 N s, 0.216 kg [ENPULSION-NANO]. Spacecraft dry mass 12.0 − 1.15 + 1.28 = 12.13 kg. Δv lines from Chapter 10: total requirement 64.14 m/s, disposal 34.32 m/s, drag make-up 7.56 m/s per year at design density. Power: end-of-life orbit-average generation 45.1 W at the worst β angle against a 28.8 W nominal load, as verified by the simulator's `sim/tools/power_budget.py` (`tools/TOOL_MAP.md` §0), a surplus of 16.3 W; orbital period 5669 s.
 
 *Method.* Propellant by the rocket equation, impulse $I = m_p v_e$, firing time $I/F$, energy $P\,t$. Duty cycle from the power surplus, $16.3/45$ = 36.2 %, so that propulsion uses only the energy left after the nominal load [ASSUMPTION: battery charge efficiency and payload campaigns ignored]. Calendar time is firing time divided by duty.
 
-*Result.* Table 14.3.
+*Result.* Table 14.4.
 
-**Table 14.3** — EOSAT-1 with an ENPULSION NANO R3 in place of its monopropellant module.
+**Table 14.4** — EOSAT-1 with an ENPULSION NANO R3 in place of its propulsion module (impulsive budget lines).
 
 | Manoeuvre | Δv (m/s) | Indium (g) | Impulse (N s) | Firing time (days) | Energy (kWh) | Calendar time at 36 % duty (days) |
 |---|---|---|---|---|---|---|
@@ -240,29 +343,29 @@ The spacecraft's acceleration is $2.83 \times 10^{-5}$ m/s².
 
 *Sanity check.* The whole budget uses 15 % of the unit's rated impulse (791 of 5300 N s), consistent with the trade of Table 13.4. The firing time is the impulse divided by the thrust, 791/350 × 10⁻⁶ = 2.26 × 10⁶ s.
 
-The table changes the picture.
+Set beside the iodine thruster, the FEEP unit differs in three ways.
 
-First, propellant is no longer the constraint. The NANO R3 carries six times the impulse the mission needs, so a longer mission, a lower altitude with more drag make-up, or a larger budget margin all become affordable in propellant.
+First, both carry several times the impulse the mission needs, so neither is limited by propellant: the NANO R3 has six times the need, and the iodine load is 3.8 times the need on the rocket-equation model and 1.9 times at the simulator's loss rate (Chapter 10).
 
-Second, time and power become the constraint. The whole budget needs 26 days of thrust and 28 kWh, spread over about 72 days if propulsion uses only the surplus power. Drag make-up of a week or so per year is easy to schedule. Disposal is not.
+Second, the iodine thruster is faster and hungrier. At 0.80 mN it delivers 2.3 times the NANO R3's thrust for 60 W against 45 W, so the disposal's impulsive-equivalent 34.32 m/s takes 6.1 days of firing against 14.0; but 60 W cannot be carried continuously, and EOSAT-1 flies it as 20-minute arcs, one per orbit (section 14.8.5), which turns the 35.60 m/s of arc-flown disposal into 30 days of operations. The NANO R3 at a 36 % duty cycle would need 38.7 days for 34.32 m/s.
 
-Third, the disposal itself changes. A low-thrust system cannot lower only the perigee. With continuous tangential thrust it spirals down a nearly circular orbit, so the target is a circular orbit with the same residual lifetime as the 513 × 390 km ellipse of Chapter 15. With the configuration's lifetime method (Chapter 5), that circular orbit is at 442.8 km with the mean density scaling and 442.7 km with the solar-minimum scaling, and the spiral to it costs 39.1 m/s by Edelbaum's result, 14 % more than the 34.32 m/s impulsive burn. It takes 15.9 days of thrust and about 44 days of calendar time. Spiralling to a circular 390 km orbit would cost 68.8 m/s. The 64.14 m/s budget would have to carry the extra 4.8 m/s of disposal and its margins, which the propellant allows easily.
+Third, the disposal geometry is a choice. A low-thrust system that fires continuously spirals down a nearly circular orbit, so its natural target is a circular orbit with the same residual lifetime as the 513 × 390 km ellipse of Chapter 15. With the configuration's lifetime method (Chapter 5) that circular orbit is at 442.8 km with the mean density scaling and 442.7 km with the solar-minimum scaling, and the spiral to it costs 39.1 m/s by Edelbaum's result, 14 % more than the 34.32 m/s impulsive perigee lowering. EOSAT-1's arcs, centred on the apogee, keep the perigee-lowering strategy and pay 3.6 % for arc length instead (Chapter 9, §9.3.2); spiralling to a circular 390 km orbit would cost 68.8 m/s.
 
 *[Source: `analysis/ch14_ep_sizing.py`]*
 
-**Collision avoidance with an electric thruster.** The 29.4 mm/s avoidance burn of Chapter 11 takes 17.3 minutes of thrust and 13 Wh at 350 µN, during which the spacecraft travels 66° around its orbit. That is too long to treat as an impulse in the separation calculation of Chapter 11, but short enough to plan one orbit or more ahead, provided the indium is already molten. The thruster's warm-up time, which the datasheet treats separately, then becomes part of the commitment-point chain of Chapter 11, as the catalyst-bed preheat is for the monopropellant.
+**Collision avoidance with an electric thruster.** The 29.4 mm/s avoidance manoeuvre of Chapter 11 takes 17.3 minutes of thrust and 13 Wh at 350 µN, during which the spacecraft travels 66° around its orbit; EOSAT-1's iodine thruster takes 7.6 minutes and 29°. Either is too long to treat as an impulse for a radial-effect manoeuvre half an orbit ahead (Chapter 11, Problem 11.7), and short enough for an along-track manoeuvre one orbit or more ahead. The warm-up, about 13 minutes for the iodine reservoir and a datasheet item for the molten indium, becomes part of the commitment-point chain of Chapter 11, as the catalyst-bed preheat was for the former monopropellant.
 
-**What else changes.** The thruster's plume must clear the deployed wings and the imager aperture, the neutraliser becomes a single point of failure for every manoeuvre including disposal, and the power and thermal subsystems must carry a 45 W load for days at a time. For EOSAT-1 the monopropellant module is the better fit, because the mission needs short-notice collision avoidance and a disposal that can be completed within a single week of operations, and because its Δv requirement is small enough for chemical propulsion to meet in 1U. A mission at lower altitude, with a larger drag make-up line or a constellation phasing requirement, would tip the trade the other way.
+**What decided EOSAT-1's choice.** Both units are below the US Munitions List threshold and both store a solid. The iodine unit has a real 1U product with a published in-orbit demonstration at the operating point EOSAT-1 uses, higher thrust for short-notice collision avoidance, and two neutralisers; the NANO R3 has a lower power draw and finer thrust control. The author's design note chose the iodine class [EOSAT1-IODINE]. A mission with a tighter power budget, or one that needed fine thrust control for formation flying, would weigh the two the other way.
 
 ---
 
 ## Verification note
 
-The power relation is verified dimensionally and against the 75 mN/kW figure of the survey, which it reproduces for realistic efficiencies. The electrostatic exhaust velocities and the Child–Langmuir thrust density are checked by dimensional analysis and by the identity that the latter is independent of ion mass. The electrothermal table reproduces Chapter 12's assumed water-resistojet specific impulse. Edelbaum's coplanar result is verified by numerical integration to eight significant figures. The EOSAT-1 what-if rests on datasheet values (thrust, specific impulse, power, mass) that a flight programme would verify by acceptance test of the unit in a vacuum facility with a calibrated thrust balance, and on the power surplus verified by `sim/tools/power_budget.py`; the duty-cycle assumption ignores charge efficiency and payload campaigns, which a power-budget run with the thruster as a load would replace.
+The power relation is verified dimensionally and against the 75 mN/kW figure of the survey, which it reproduces for realistic efficiencies. The electrostatic exhaust velocities and the Child–Langmuir thrust density are checked by dimensional analysis and by the identity that the latter is independent of ion mass. The electrothermal table reproduces Chapter 12's assumed water-resistojet specific impulse. Edelbaum's coplanar result is verified by numerical integration to eight significant figures. EOSAT-1's iodine figures are checked by independent routes: the design specific impulse against the ion speed and mass utilisation (Worked example 14.2), the lumped reservoir model against the simulator's network (Worked example 14.3), and the hand power balance against `sim/tools/power_budget.py` (Worked example 14.4). What analysis cannot verify (thrust, specific impulse and power at the operating point, warm-up time, start-up loss, thrust-vector accuracy, cycle life) a flight programme verifies by test of the unit in a vacuum facility with a calibrated thrust balance (Chapter 16). The FEEP comparison rests on datasheet values and on a duty-cycle assumption that ignores charge efficiency and payload campaigns.
 
 ## Summary
 
-An electric thruster's input power is $F v_e/(2\eta)$, so thrust per unit power falls as specific impulse rises; small units reach about 8 mN/kW (the NANO R3, at 9.5 % total efficiency) and larger ones up to about 75 mN/kW. For a fixed mission time and power-system specific mass $\alpha$, the best exhaust velocity is $\sqrt{2\eta t/\alpha}$. Resistojets heat a gas and stay in the chemical range of specific impulse; gridded ion thrusters accelerate ions through a voltage, reaching about 39 km/s for xenon at 1 kV, with a space-charge thrust limit of $(8/9)\varepsilon_0 (V/d)^2$ per unit grid area; Hall thrusters avoid the space-charge limit with a quasi-neutral plasma; electrospray and FEEP thrusters emit ions from a liquid and give fine control at micronewton thrust. A low-thrust spiral between circular orbits costs the difference of the circular speeds. EOSAT-1 with a NANO R3 would carry six times its required impulse but need 26 days of thrust and about 72 days of calendar time for its budget, and its disposal would become a 39.1 m/s spiral to 442.8 km taking about 44 days. The integration issues (neutralisation, plume, contamination, EMC, power and thermal loads, vacuum test facilities) are as much a part of the choice as the propellant mass.
+An electric thruster's input power is $F v_e/(2\eta)$, so thrust per unit power falls as specific impulse rises; small units reach about 8 to 13 mN/kW and larger ones up to about 75 mN/kW. For a fixed mission time and power-system specific mass $\alpha$, the best exhaust velocity is $\sqrt{2\eta t/\alpha}$. Resistojets heat a gas and stay in the chemical range of specific impulse; gridded ion thrusters accelerate ions through a voltage, reaching about 39 km/s for xenon or iodine at 1 kV, with a space-charge thrust limit of $(8/9)\varepsilon_0 (V/d)^2$ per unit grid area; Hall thrusters avoid the space-charge limit with a quasi-neutral plasma; electrospray and FEEP thrusters emit ions from a liquid and give fine control at micronewton thrust. A low-thrust spiral between circular orbits costs the difference of the circular speeds. EOSAT-1 flies an NPT30-I2-class iodine gridded-ion thruster at 0.80 mN and 60 W: its design specific impulse of 1165 s implies that 28 % of the iodine leaves as 41 km/s ions, its total efficiency is 7.6 %, its reservoir needs about 13 minutes at 20 W to reach 80 °C and about 2 kPa of iodine vapour, and one 20-minute arc per orbit costs 27 W h and keeps the power ratio at 1.13 to 1.15. Two items remain open: the module reaches 50.6 °C against a +50 °C limit (S5-DR-18), and the mission's 848 starts exceed the published qualification (S5-DR-16, Chapter 16). An indium FEEP unit would carry the same mission at lower power and thrust, with a disposal spiral of 39.1 m/s over about 44 days.
 
 ## Problems
 
@@ -270,7 +373,7 @@ An electric thruster's input power is $F v_e/(2\eta)$, so thrust per unit power 
 
 **14.2** *Optimum specific impulse.* For a 90-day manoeuvre with $\alpha$ = 0.05 kg/W and $\eta$ = 0.5, find the exhaust velocity and specific impulse that minimise the sum of propellant and power-system mass.
 
-**14.3** *Iodine against xenon.* Compare the storage volumes of 0.200 kg of propellant as solid iodine (4.93 g/cm³) and as xenon stored at 1.6 g/cm³ [ASSUMPTION: typical supercritical storage density]. What does the xenon volume not include?
+**14.3** *Iodine against xenon.* Compare the storage volumes of 0.200 kg of propellant as solid iodine (4.933 g/cm³ [RSC-IODINE]) and as xenon stored at 1.6 g/cm³ [ASSUMPTION: typical supercritical storage density]. What does the xenon volume not include?
 
 **14.4** *FEEP disposal in daylight only.* EOSAT-1 with a NANO R3 needs 14.0 days of thrust for the impulsive-equivalent disposal. If it can fire only in sunlight, with a worst-case eclipse fraction of 0.372, how many calendar days does that take, assuming enough power in sunlight?
 
@@ -278,9 +381,15 @@ An electric thruster's input power is $F v_e/(2\eta)$, so thrust per unit power 
 
 **14.6** *Hall thruster for a 12U.* A 24 kg 12U needs 300 m/s from a 100 W Hall thruster at 1500 s and 50 % total efficiency. Compute the thrust, the firing time and the propellant mass.
 
-**14.7** *Electric disposal from 513 km.* Using Worked example 14.2, give the circular altitude with the same residual lifetime as EOSAT-1's 513 × 390 km disposal orbit at solar minimum, the spiral Δv, the firing time and the calendar time.
+**14.7** *Electric disposal from 513 km.* Using Worked example 14.5, give the circular altitude with the same residual lifetime as EOSAT-1's 513 × 390 km disposal orbit at solar minimum, the spiral Δv, the firing time and the calendar time.
 
 **14.8** *Child–Langmuir limit.* What is the space-charge-limited thrust density of a gridded ion thruster with 1200 V across a 1 mm gap, and what grid area would 10 mN need, ignoring transparency and divergence?
+
+**14.9** *EOSAT-1's beam.* For singly charged iodine ions accelerated through 1100 V, compute the ion speed, the beam current that would carry 0.80 mN, its power, and the fraction of the 0.07 mg/s flow that leaves as ions.
+
+**14.10** *Longest arc.* Using the inputs of Worked example 14.4, find the longest firing arc that keeps the orbit-average generation-to-load ratio at 1.10, and the number of starts the 65.76 m/s mission then needs.
+
+**14.11** *Cold reservoir.* With the lumped reservoir of Worked example 14.3, how long does the warm-up to 80 °C take from a −5 °C module? What does that do to the commitment-point chain of Chapter 11?
 
 ## Answers
 
@@ -300,6 +409,12 @@ An electric thruster's input power is $F v_e/(2\eta)$, so thrust per unit power 
 
 **14.8** 11.3 N/m²; 8.8 cm².
 
+**14.9** 40.9 km/s; 14.9 mA; 16.4 W; 28 %.
+
+**14.10** 21.5 min; 789 starts.
+
+**14.11** 973 s (16.2 min) against 719 s from 15 °C; about 4 minutes more in the chain, inside the 600 s reservoir-wait allowance of Worked example 11.4.
+
 *[Source: `analysis/ch14_problems.py`]*
 
 ## References
@@ -307,8 +422,12 @@ An electric thruster's input power is $F v_e/(2\eta)$, so thrust per unit power 
 - [EDELBAUM-1961] Edelbaum, T. N., "Propulsion Requirements for Controllable Satellites", *ARS Journal*, 1961 (closed; further reading, see Chapter 9).
 - [ENPULSION-NANO] ENPULSION, *NANO R3 datasheet*, DAT-00007_1.00, 2026.
 - [EP-GOEBEL] Goebel, D. M. and Katz, I., *Fundamentals of Electric Propulsion: Ion and Hall Thrusters*, JPL Space Science and Technology Series, Jet Propulsion Laboratory, March 2008.
+- [EOSAT1-IODINE] *EOSAT-1 propulsion baseline: iodine gridded-ion thruster*, design note, `docs/compliance/EOSAT1_IODINE_BASELINE.md`, 4 December 2026, with `eosat1_iodine_sizing.py`.
 - [MIT-16.522] Martinez-Sanchez, M. and Lozano, P., *16.522 Space Propulsion*, MIT OpenCourseWare, Spring 2015 (CC BY-NC-SA 4.0), further reading on electrothermal and electrostatic acceleration.
-- [RAFALSKYI-2021] Rafalskyi, D. et al., "In-orbit demonstration of an iodine electric propulsion system", *Nature* 599, 411–415, 2021.
+- [RAFALSKYI-2021] Rafalskyi, D., Martínez Martínez, J., Habl, L., Zorzoli Rossi, E., Proynov, P., Boré, A., Baret, T., Poyet, A., Lafleur, T., Dudin, S. and Aanesland, A., "In-orbit demonstration of an iodine electric propulsion system", *Nature* 599, 411–415, 2021, DOI 10.1038/s41586-021-04015-y (open access, CC BY 4.0).
+- [RSC-IODINE] Royal Society of Chemistry, *Periodic Table: Iodine*, read 2026-12-04.
+- [SATSEARCH-NPT30] satsearch, *ThrustMe NPT30-I2 1U Electric Propulsion System*, product listing, read 2026-12-04.
+- [THRUSTME-NPT30] ThrustMe, *NPT30-I2: Smart Iodine Electric Propulsion System*, product brochure, © 2021, read 2026-12-04.
 - [SST-SOA-4] NASA Small Spacecraft Systems Virtual Institute, *State-of-the-Art of Small Spacecraft Technology*, Chapter 4 "In-Space Propulsion", 2026.
 - [TUMMALA-2017] Tummala, A. R. and Dutta, A., "An Overview of Cube-Satellite Propulsion Technologies and Trends", *Aerospace* 4(4), 58, 2017.
-- EOSAT-1 configuration: `sim/configs/eosat1/subsystems/prop.yaml`; power budget `sim/tools/power_budget.py` as summarised in `tools/TOOL_MAP.md`.
+- EOSAT-1 configuration: `sim/configs/eosat1/subsystems/prop.yaml`, `tcs.yaml`; power budget `sim/tools/power_budget.py` as summarised in `tools/TOOL_MAP.md`.

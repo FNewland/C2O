@@ -1,0 +1,15 @@
+# orbit.yaml — simulator configuration exported by SpaceCDF from study EOSAT-1
+# Each value carries its source: `design: ...` (the SpaceCDF design model) or
+# `C2O default: ...` (a documented default; the EOSAT-1 reference value unless stated).
+# A key without its own note takes the note of the block above it.
+#
+tle_line1: 1 99001U 26001A   26232.50000000  .00000100  00000-0  10000-4 0  9994  # design: OrbitRequirements (altitude, inclination, eccentricity) at T-0
+tle_line2: 2 99001  97.3900 120.0000 0001200  90.0000 270.0000 15.19992586    19  # design: OrbitRequirements (altitude, inclination, eccentricity, RAAN) at T-0
+t0_epoch: '2026-08-20T12:00:00Z'  # C2O default: no launch date in the study: EOSAT-1 reference epoch
+altitude_km: 513.0  # design: OrbitRequirements.altitude_km
+inclination_deg: 97.39  # design: OrbitRequirements.inclination_deg
+earth_radius_km: 6371.0  # C2O default: propagator constant
+ground_stations:  # design: selected ground stations (KB ground_stations)
+  - {name: SvalSat, lat_deg: 78.23, lon_deg: 15.39, alt_km: 0.5, min_elevation_deg: 5.0}
+  - {name: TrollSat, lat_deg: -72.01, lon_deg: 2.53, alt_km: 1.27, min_elevation_deg: 5.0}
+  - {name: Inuvik, lat_deg: 68.32, lon_deg: -133.55, alt_km: 0.1, min_elevation_deg: 5.0}

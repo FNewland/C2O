@@ -14,6 +14,15 @@ E5  Low-thrust disposal: circular altitude with the same residual lifetime as th
 E6  Numerical check of the Edelbaum/circular-spiral result: two-body + constant tangential
     thrust integrated for 10 days; dv_applied vs change in circular speed.
 E7  Optimum exhaust velocity for fixed mission time with power-system specific mass alpha.
+E8  EOSAT-1's baseline, the NPT30-I2-class iodine gridded-ion thruster (prop.yaml since
+    2026-12-04): thrust to power, jet and beam power, total efficiency, ion velocity at the
+    configured grid voltage, beam current and mass utilisation implied by the design Isp,
+    neutraliser current; iodine vapour pressure from the prop.yaml fit; reservoir warm-up
+    (lumped node, design note 7) and hold power; module heat while firing; power per arc and
+    orbit-average balance (design note 6 inputs: 22.8 W manoeuvre-profile load, 45.1 W EOL
+    worst-beta generation, eclipse fraction 0.356, 100 Wh battery, 1.10 margin rule);
+    offset torque and momentum per arc; cycles against the published qualification.
+    E4/E5 (NANO R3) are kept as the comparison of section 14.9.
 
 Run: python3 -I ch14_ep_sizing.py
 """
@@ -141,8 +150,91 @@ def main():
     t = 30 * 86400.0
     v_opt = math.sqrt(2 * eta * t / alpha)
     out["E7"] = {"alpha_kg_W": alpha, "eta": eta, "t_days": 30, "v_opt": v_opt, "isp_opt": v_opt / C.G0}
+    out["E8"] = e8_iodine()
     C.dump("ch14_ep_sizing", out)
     print(json.dumps(out, indent=1))
+
+
+def e8_iodine():
+    """EOSAT-1's iodine thruster from prop.yaml and the design note's stated inputs."""
+    p = C.prop_cfg()
+    io = C.iodine(p)
+    F, P, ve = io["F"], io["P"], io["ve"]
+    M_I = 126.90447 * AMU
+    o = {"F_mN": F * 1e3, "P_W": P, "isp_s": io["isp"], "thrust_to_power_mN_kW": F / P * 1e6}
+    pj = 0.5 * F * ve
+    o["jet_power_W"] = pj
+    o["total_eff"] = pj / P
+    V = p["grid_voltage_v"]
+    v_ion = math.sqrt(2 * Q * V / M_I)
+    o["grid_V"] = V
+    o["v_ion_m_s"] = v_ion
+    o["isp_ion_s"] = v_ion / C.G0
+    Ib = F * Q / (M_I * v_ion)          # beam current if all thrust came from I+ at v_ion
+    o["beam_current_if_all_thrust_mA"] = Ib * 1e3
+    o["beam_current_cfg_mA"] = p["beam_current_ma"]
+    o["beam_power_W"] = Ib * V
+    o["beam_power_cfg_W"] = p["beam_current_ma"] * 1e-3 * V
+    o["beam_power_paper_40kms_W"] = 0.5 * F * 40e3
+    mdot_ion = Ib * M_I / Q
+    o["mass_utilisation_implied"] = mdot_ion / io["mdot"]
+    o["ve_over_vion"] = ve / v_ion
+    o["isp_at_60pc_utilisation_s"] = 0.6 * 40e3 / C.G0
+    o["neutraliser_current_mA"] = Ib * 1e3
+    # vapour pressure fit of prop.yaml
+    A, B = p["vapour_a"], p["vapour_b_k"]
+    o["vapour_kPa"] = {str(t): math.exp(A - B / (t + 273.15)) for t in (20, 25, 50, 80, 90, 100, 110, 113.7)}
+    # reservoir warm-up, lumped node (design note 7) [ASSUMED C, G]
+    Cr, Gr, Ph = 200.0, 0.057, p["reservoir_heater_w"]
+    t_w = -Cr / Gr * math.log(1 - (80.0 - 15.0) / (Ph / Gr))
+    o["reservoir"] = {"C_J_K": Cr, "G_W_K": Gr, "P_heater_W": Ph, "tau_s": Cr / Gr,
+                      "warmup_15_80_s": t_w, "warmup_sim_s": 800.0,
+                      "hold_90C_from_20C_W": Gr * 70.0, "T_ss_from_15C": 15.0 + Ph / Gr}
+    # module heat while firing: input less beam power less reservoir back-heating (5 % of firing power, tcs.yaml)
+    back = 0.05 * P
+    o["module_heat_firing_W"] = P - o["beam_power_cfg_W"] - back
+    o["module_heat_firing_paper_W"] = P - o["beam_power_paper_40kms_W"] - back
+    # power per arc (design note 6), warm-up at the simulator's 800 s and at the 12 min estimate
+    T_orb = 86400 / 15.24
+    arc = C.ARC_S
+    base, gen, ecl, bat = 22.8, 45.1, 0.356, 100.0
+    e = {"warmup_12min_Wh": Ph * 12 / 60, "ignition_Wh": p["ignition_power_w"] * p["ignition_time_s"] / 3600,
+         "firing_Wh": P * arc / 3600, "ppu_45min_Wh": p["ppu_standby_power_w"] * 45 / 60,
+         "aocs_extra_Wh": 3.0 * arc / 3600}
+    e["total_Wh"] = sum(e.values())
+    o["arc_energy"] = e
+    prop_avg = e["total_Wh"] / (T_orb / 3600)
+    o["prop_orbit_avg_W"] = prop_avg
+    o["load_W"] = base + prop_avg
+    o["ratio"] = gen / (base + prop_avg)
+    fixed = e["total_Wh"] - e["firing_Wh"] - e["aocs_extra_Wh"]
+    o["max_arc_min_at_1p10"] = ((gen / 1.10 - base) * T_orb / 3600 - fixed) / (P + 3.0) * 60
+    p_day = gen / (1 - ecl)
+    deficit = base + P + p["ppu_standby_power_w"] + 3.0 - p_day
+    o["daylight_gen_W"] = p_day
+    o["firing_load_W"] = base + P + p["ppu_standby_power_w"] + 3.0
+    o["battery_during_arc_W"] = deficit
+    o["battery_during_arc_Wh"] = deficit * arc / 3600
+    o["eclipse_Wh"] = base * ecl * T_orb / 3600
+    o["dod_per_orbit"] = (max(deficit, 0) * arc / 3600 + o["eclipse_Wh"]) / bat
+    o["eclipse_arc_Wh"] = o["firing_load_W"] * arc / 3600
+    o["sunlit_min"] = (1 - ecl) * T_orb / 60
+    o["sequence_min_sim"] = 800 / 60 + p["ignition_time_s"] / 60 + arc / 60
+    # attitude
+    tq = F * io["offset_m"]
+    o["offset_torque_uNm"] = tq * 1e6
+    o["momentum_per_arc_mNms"] = tq * arc * 1e3
+    o["accel_m_s2"] = io["accel"]
+    # cycles and hours (Chapter 10)
+    b = json.loads((HERE.parent / "ch10_budget_out.json").read_text())["iodine"]
+    o["cycles"] = b["cycles"]; o["fire_h"] = b["fire_h"]
+    o["cycles_over_qual"] = b["cycles_over_qual"]; o["life_test_cycles"] = b["life_test_cycles_1p5"]
+    o["cycles_at_21p5min"] = b["total"] / (io["accel"] * 21.5 * 60)
+    o["cycles_at_24min"] = b["total"] / (io["accel"] * 24 * 60)
+    o["cycles_at_18min"] = b["total"] / (io["accel"] * 18 * 60)
+    # XV(e)(11)(iv) check
+    o["usml_thrust_ratio"] = 1.1 / 300.0
+    return o
 
 
 if __name__ == "__main__":

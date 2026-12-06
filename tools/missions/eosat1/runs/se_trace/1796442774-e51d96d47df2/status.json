@@ -1,0 +1,1 @@
+{"state": "done", "tool": "se_trace", "source": "case", "case": "eosat1_requirements.yaml", "lang": "en", "context": {"phase": "B", "element": "1000 Space segment", "baseline": "FB-1"}, "exit_code": 0, "passed": true, "error": null, "denied": false}

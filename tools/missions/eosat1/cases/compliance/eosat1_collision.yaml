@@ -1,0 +1,55 @@
+schema: c2o.compliance.collision/1
+title: EOSAT-1 collision exposure (books/L2 Chapter 9, C2 and C4)
+note: 'Catalogued objects: spatial density 5e-8 per km^3 at 513 km and 7.6 km/s (O3 Chapter 5, [E]), cross-section
+  (sqrt 0.214 + sqrt 1)^2 (tumbling EOSAT-1 X-1 and a 1 m^2 mean object). Objects above 1 cm: flux calibrated on
+  ESA''s small-satellite curve (ESA-TECQI-HO-2025-003724 slide 16: cumulative Pc 1.2e-4 at 513 km for a 6U of A/m
+  0.0112 m^2/kg, 10 kg assumed, lifetime 2.5793 yr at B = 40.58 kg/m^2 on the CIRA-72 mean table); L2 C4 rounds
+  the probability linearly, the tool inverts the Poisson law (difference 6e-5 relative). Operations 2 years (prop.yaml
+  active phase).'
+phases:
+- name: operations catalogued 10 cm
+  measure: collision_probability_large_ops
+  spatial_density_per_km3: 5.0e-08
+  relative_speed: 7.6 km/s
+  areas:
+  - 0.214 m^2
+  - 1 m^2
+  duration: 2 yr
+- name: operations 1 cm
+  measure: collision_probability_small_ops
+  flux_from_reference: &id001
+    probability: 0.00012
+    area: 0.112 m^2
+    duration: 2.5793 yr
+  area: 0.214 m^2
+  duration: 2 yr
+- name: post-EOL disposal mean
+  measure: cumulative_pc_1cm_post_eol
+  flux_from_reference: *id001
+  area: 0.214 m^2
+  duration_from:
+    case: eosat1_lifetime.yaml
+    orbit: disposal
+    activity: mean
+- name: post-EOL disposal solar minimum
+  measure: cumulative_pc_1cm_post_eol
+  flux_from_reference: *id001
+  area: 0.214 m^2
+  duration_from:
+    case: eosat1_lifetime.yaml
+    orbit: disposal
+    activity: solar minimum
+- name: post-EOL natural mean
+  flux_from_reference: *id001
+  area: 0.214 m^2
+  duration_from:
+    case: eosat1_lifetime.yaml
+    orbit: natural
+    activity: mean
+- name: post-EOL natural solar minimum
+  flux_from_reference: *id001
+  area: 0.214 m^2
+  duration_from:
+    case: eosat1_lifetime.yaml
+    orbit: natural
+    activity: solar minimum

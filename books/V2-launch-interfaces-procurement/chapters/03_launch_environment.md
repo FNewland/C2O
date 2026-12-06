@@ -93,9 +93,9 @@ A CubeSat in a rail dispenser carries its quasi-static loads through its rails. 
 
 The inertial forces on EOSAT-1 at the rideshare guide's factors are
 
-$$F_{ax}=m\,n_{ax}\,g_0=12.40\times10\times9.80665=1\,216\ \mathrm{N}$$
+$$F_{ax}=m\,n_{ax}\,g_0=12.378\times10\times9.80665=1\,214\ \mathrm{N}$$
 
-$$F_{lat}=m\,n_{lat}\,g_0=12.40\times17\times9.80665=2\,067\ \mathrm{N}$$
+$$F_{lat}=m\,n_{lat}\,g_0=12.378\times17\times9.80665=2\,064\ \mathrm{N}$$
 
 (`ch03_env_levels.py`). If the axial load is shared equally by four rail ends, each 6.5 × 6.5 mm, the bearing stress is
 
@@ -261,7 +261,7 @@ This example uses the C2O test-level tool, `tools/testlevels` (tool T5 of `tools
 - Random MPE, SpaceX rideshare guide v11 Table 4-6 (P95/50): 0.01 g²/Hz at 20 Hz; 0.015 at 50 and 700 Hz; 0.03 at 800 and 925 Hz; 0.00644 at 2 000 Hz; published overall level 5.57 grms [SXRPUG].
 - GEVS workmanship spectrum: 0.01 g²/Hz at 20 Hz, +3 dB/oct to 0.04 at 80 Hz, flat to 500 Hz, −3 dB/oct to 0.01 at 2 000 Hz; published 6.8 grms [GEVS Table 2.4-4].
 - Protoflight rule: envelope of MPE + 3 dB (factor 2 on ASD) and workmanship, one minute per axis (series baseline; S1 E-03; [GEVS Table 2.2-2]).
-- Quasi-static factors 10 g axial, 17 g lateral [SXRPUG Table 4-1]; wet mass 12.40 kg (`prop.yaml`).
+- Quasi-static factors 10 g axial, 17 g lateral [SXRPUG Table 4-1]; wet mass 12.378 kg (`prop.yaml`).
 
 **Method.** `PSD.grms()` for each spectrum (closed-form log-log integration); `random_level(mpe, "protoflight", "gevs")` for the envelope; the decibel ratio of workmanship to MPE + 3 dB on 20 001 log-spaced frequencies for the enveloping check; `miles()` and `sdof_grms()` for the responses in Table 3.3; the inertial forces and rail stress of section 3.3.
 

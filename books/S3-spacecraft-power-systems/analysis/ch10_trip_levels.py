@@ -59,8 +59,10 @@ LINES = {
     "htr_bat": (sim["line_power_w"]["htr_bat"], sim["line_power_w"]["htr_bat"], "simulation.yaml"),
     "htr_obc": (sim["line_power_w"]["htr_obc"], sim["line_power_w"]["htr_obc"], "simulation.yaml"),
     "aocs_wheels": (aocs_nom, aocs_max, f"aocs.yaml NOMINAL {aocs_nom} / max mode {aocs_max} W"),
-    "prop": (prop["catbed_heater_w"] + prop["valve_power_w"], prop["catbed_heater_w"] + prop["valve_power_w"],
-             "prop.yaml catbed 12 + valves 2 W"),
+    # Iodine thruster line (since 2026-12-04): firing 60 W + reservoir heater 20 W + PPU standby 2 W,
+    # billed as simulation.yaml eps.line_power_w.prop = 82 W. Former module: catbed 12 + valves 2 W.
+    "prop": (sim["line_power_w"]["prop"], sim["line_power_w"]["prop"],
+             "simulation.yaml line_power_w.prop 82 W (60 firing + 20 heater + 2 PPU)"),
 }
 CIN = {"obc": 100e-6, "ttc_rx": 22e-6, "ttc_tx": 100e-6, "payload": 47e-6, "fpa_cooler": 220e-6,
        "htr_bat": 0.0, "htr_obc": 0.0, "aocs_wheels": 220e-6, "prop": 47e-6}

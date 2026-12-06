@@ -8,7 +8,7 @@ After working through this chapter you will be able to:
 
 1. Read a CDM and identify the quantities that drive the collision risk.
 2. Compute the short-encounter probability of collision from the encounter-plane geometry and the combined covariance, and check it by an independent method.
-3. Design an along-track or radial avoidance burn that meets a target Pc reduction, and compute the lead time it needs.
+3. Design an along-track or radial-effect avoidance manoeuvre that meets a target Pc reduction, flown as an impulse or a low-thrust arc, and compute the lead time it needs.
 4. Explain covariance realism and how a covariance that is too small or too large changes the decision.
 5. Specify what EOSAT-1 must share with the screening service, and when.
 
@@ -140,11 +140,11 @@ The along-track term has a secular part $-3\Delta v\, t$ and an oscillating part
 
 **Worked example 11.2 — 500 m of along-track separation one orbit ahead.**
 
-*Inputs.* EOSAT-1 period $T$ = 5669.3 s from the TLE mean motion (`orbit.yaml`); target separation 500 m at TCA; BOL thrust 0.33 N, wet mass 12.40 kg, EOL thrust 0.140 N at 12.0 kg; minimum on-time 0.10 s [EXTENSION X4].
+*Inputs.* EOSAT-1 period $T$ = 5669.3 s from the TLE mean motion (`orbit.yaml`); target separation 500 m at TCA; iodine thruster 0.80 mN on 12.378 kg (`prop.yaml`).
 
 *Method.* $\Delta v = d / (3T)$ for a one-orbit lead. Checked by integrating the burned and unburned orbits numerically, first with two-body gravity and then with J₂ added (DOP853, relative tolerance $10^{-12}$).
 
-*Result.* $\Delta v$ = 29.4 mm/s (NUMBERS H6a). Two orbits ahead it is 14.7 mm/s, three orbits ahead 9.8 mm/s. The burn lasts 1.10 s at BOL and 2.52 s at EOL, and is 11 impulse bits at BOL.
+*Result.* $\Delta v$ = 29.4 mm/s (NUMBERS H6a). Two orbits ahead it is 14.7 mm/s, three orbits ahead 9.8 mm/s. At $6.46 \times 10^{-5}$ m/s² the manoeuvre is a firing of $12.378 \times 0.0294/0.0008 = 455$ s, 7.6 minutes, which sweeps 28.9° of orbit and uses 0.03 g of iodine. The lead time is counted from the centre of the arc. The former 0.33 N thruster flew the same manoeuvre in 1.10 s at beginning of life.
 
 *Sanity check.* The two-body integration gives 500.008 m after one orbit, agreeing with the CW result to 0.002 %. With J₂ the separation is 498.17 m, 0.37 % less, and after 15 orbits (one day) 7472.5 m against the CW 7500.0 m, the same 0.37 %. Half an orbit after the burn the integration gives a radial offset of 106.10 m against the CW $4\Delta v / n$ = 106.10 m. O1 Chapter 9 quotes 29, 15 and 10 mm/s for one, two and three orbits, which these values round to.
 
@@ -166,7 +166,7 @@ $$x(t) = \frac{\Delta v_R}{n} \sin nt,$$
 
 $$y(t) = \frac{2 \Delta v_R}{n} \left( \cos nt - 1 \right),$$
 
-a bounded oscillation with no secular drift. A normal impulse moves the spacecraft out of plane by $(\Delta v_N / n) \sin nt$. For EOSAT-1 both need attitude changes that the configuration does not support for burns (Chapter 9, §9.6.1), and radial burns are in any case inefficient: 29 mm/s radial gives at most 18 m of radial displacement (Problem 11.4). What EOSAT-1 can exploit is the radial displacement of a tangential burn, $4\Delta v/n$ at half an orbit, which is four times larger than a radial burn of the same size achieves. Near a head-on encounter, where along-track displacement hardly appears in the encounter plane, a tangential burn placed half an orbit (or one and a half orbits) before TCA works through its radial effect. ESA's Aeolus avoidance in September 2019 followed this pattern: with a predicted Pc near $10^{-3}$ against a $10^{-4}$ threshold, the spacecraft raised its orbit by about 350 m with burns half an orbit before the close approach [ESA-AEOLUS]. For EOSAT-1, 350 m of radial displacement at half an orbit needs 97.0 mm/s (Problem 11.7).
+a bounded oscillation with no secular drift. A normal impulse moves the spacecraft out of plane by $(\Delta v_N / n) \sin nt$. For EOSAT-1 both need attitude changes that the configuration does not support for firing arcs (Chapter 9, §9.6.1), and radial thrust is in any case inefficient: 29 mm/s radial gives at most 18 m of radial displacement (Problem 11.4). What EOSAT-1 can exploit is the radial displacement of a tangential burn, $4\Delta v/n$ at half an orbit, which is four times larger than a radial burn of the same size achieves. Near a head-on encounter, where along-track displacement hardly appears in the encounter plane, a tangential burn placed half an orbit (or one and a half orbits) before TCA works through its radial effect. ESA's Aeolus avoidance in September 2019 followed this pattern: with a predicted Pc near $10^{-3}$ against a $10^{-4}$ threshold, the spacecraft raised its orbit by about 350 m with burns half an orbit before the close approach [ESA-AEOLUS]. For EOSAT-1, 350 m of radial displacement at half an orbit needs 97.0 mm/s as an impulse. Flown by the iodine thruster that is a 25-minute arc spanning 95°, which delivers only $\sin\phi/\phi = 0.889$ of the impulse's radial effect, so the arc must grow to 114.5 mm/s and 29.5 minutes (Problem 11.7). A low-thrust spacecraft pays for radial-effect avoidance in arc length as well as in Δv.
 
 **Worked example 11.3 — Avoidance burn for the synthetic CDM.**
 
@@ -191,7 +191,7 @@ a bounded oscillation with no secular drift. A normal impulse moves the spacecra
 
 *Sanity check.* Beyond one orbit the required burn falls in inverse proportion to the lead time (41.0, 20.5, 13.7, 6.8, 2.7 mm/s at 1, 2, 3, 6 and 15 orbits), as the secular term $3\Delta v\,t$ predicts. The half-orbit value is smaller than the one-orbit value because at half an orbit the burn's radial displacement acts along the covariance's narrow (22 m) axis, while at whole orbits only the along-track displacement acts, reduced by $\cos 70°$ and along the wide (87 m) axis.
 
-The example shows what the 500 m rule hides. The rule's 29.4 mm/s one orbit ahead reduces this event's Pc by a factor of 11, about one order of magnitude, short of the 1.5 orders recommended; 41.0 mm/s is needed at that lead time. A burn half an orbit ahead, retrograde, needs only 17.0 mm/s, because it moves EOSAT-1 down and away from a secondary that passes 5 m above it. A retrograde burn needs the 180° yaw of Chapter 9 before it, so the cheaper burn is also the slower one to prepare. Figure 11.4 maps the whole trade: lead time buys Δv, and the radial minima at half-orbit intervals are where a tangential burn's radial component does the work.
+The example shows what the 500 m rule hides. The rule's 29.4 mm/s one orbit ahead reduces this event's Pc by a factor of 11, about one order of magnitude, short of the 1.5 orders recommended; 41.0 mm/s is needed at that lead time, a 10.6-minute arc of 40°. A manoeuvre half an orbit ahead, retrograde, needs only 17.0 mm/s, because it moves EOSAT-1 down and away from a secondary that passes 5 m above it; it is a 4.4-minute arc of 17°, whose radial effect is 0.996 of an impulse's. A retrograde arc needs the 180° yaw of Chapter 9 before it, so the cheaper manoeuvre is also the slower one to prepare. Figure 11.4 maps the whole trade: lead time buys Δv, and the radial minima at half-orbit intervals are where a tangential burn's radial component does the work.
 
 ![Figure 11.4](figures/out/fig_s5_11_4_cam_trade.png)
 
@@ -199,7 +199,7 @@ The example shows what the 500 m rule hides. The rule's 29.4 mm/s one orbit ahea
 
 *[Source: `figures/scripts/fig_s5_11_4_cam_trade.py`, data from `analysis/ch11_pc.py`]*
 
-The covariance is held fixed in this analysis. In reality a burn adds its own execution error to EOSAT-1's covariance (Chapter 9, §9.5): for a 41 mm/s burn calibrated to 0.46 % the magnitude error is 0.19 mm/s, which after one orbit adds 3.2 m of along-track uncertainty, negligible against the 200 m prediction error. An uncalibrated 5 % error would add 35 m, still small. Calibration matters more for the restoring burn that returns EOSAT-1 to its station after the event; the CAM line of the budget (0.6 m/s for six events, Chapter 10) allows 100 mm/s per event for the avoidance burn and its return.
+The covariance is held fixed in this analysis. In reality a manoeuvre adds its own execution error to EOSAT-1's covariance (Chapter 9, §9.5): for a 41 mm/s arc calibrated to 0.39 % the magnitude error is 0.16 mm/s, which after one orbit adds 2.7 m of along-track uncertainty, negligible against the 200 m prediction error. An uncalibrated 5 % error would add 35 m, still small. Calibration matters more for the restoring manoeuvre that returns EOSAT-1 to its station after the event; the CAM line of the budget (0.6 m/s for six events, Chapter 10) allows 100 mm/s per event for the avoidance manoeuvre and its return, and 100 mm/s in one arc is 25.8 minutes of firing.
 
 ### 11.4.3 Screening the manoeuvre and the new orbit
 
@@ -215,17 +215,29 @@ What the engineering adds is the **commitment point**: the latest time at which 
 
 **Worked example 11.4 — EOSAT-1's commitment point.**
 
-*Inputs.* From the configuration and O1's NUMBER_LOG: longest gap between contacts with the five stations 79.3 min, median 33 min; mean pass 7.5 min; `orbit_manoeuvre` activity lead time to the burn 1230 s, with a catalyst-bed wait of up to 600 s more; the burn must be in daylight (longest eclipse 35.2 min) and in contact (`requires_contact: true`); period 94.49 min. Screening of the planned manoeuvre by the service: one hour [ASSUMPTION: turnaround to be agreed with the service].
+*Inputs.* From the configuration and O1's NUMBER_LOG: longest gap between contacts with the five stations 79.3 min, median 33 min; mean pass 7.5 min; `orbit_manoeuvre` activity lead time to arming 1080 s, with the reservoir wait able to add up to its 600 s timeout in the worst case, then 60 s of ignition; firing times from Worked example 11.2 and Table 11.3; the arc must be in daylight (longest eclipse 35.2 min) and the activity in contact (`requires_contact: true`); period 94.49 min. Screening of the planned manoeuvre by the service: one hour [ASSUMPTION: turnaround to be agreed with the service].
 
-*Method.* Add the chain from a go decision to the burn: wait for a pass, upload and verify during it, run the activity up to the burn, and wait if needed for a burn window that is both sunlit and in contact (the two waits overlap, so the worst case is the longer, 79.3 min). Add the screening turnaround and the lead time from burn to TCA (half an orbit for the radial-effect burn, one orbit for the along-track burn).
+*Method.* Add the chain from a go decision to the centre of the arc: wait for a pass, upload and verify during it, run the activity through warm-up and ignition, fire for half the arc, and wait if needed for a window that is both sunlit and in contact (the two waits overlap, so the worst case is the longer, 79.3 min). Add the screening turnaround and the lead time from the arc centre to TCA (half an orbit for the radial-effect manoeuvre, one orbit for the along-track manoeuvre).
 
-*Result.* Worst case, the chain takes 196.6 min (79.3 + 7.5 + 30.5 + 79.3); with screening, 256.6 min. The decision must be taken 5.1 h before TCA for a half-orbit burn and 5.9 h before TCA for a one-orbit burn. In the typical case (33 min to the next pass, no wait for the burn window, nominal preheat) the chain is 61.0 min, 121.0 min with screening, and the commitment points are 2.8 h and 3.6 h before TCA.
+*Result.* For the 41.0 mm/s arc one orbit ahead the worst-case chain takes 200.4 min (79.3 + 7.5 + 34.3 + 79.3), 260.4 min with screening, so the decision must be taken 5.9 h before TCA; for the 17.0 mm/s retrograde arc half an orbit ahead it is 5.1 h. In the typical case (33 min to the next pass, no wait for the window, nominal warm-up) the commitment points are 3.6 h and 2.8 h before TCA. For a manoeuvre that spends the whole 100 mm/s budgeted per event in one 25.8-minute arc, the worst case is 6.0 h.
 
-*Sanity check.* O1's manoeuvre-planning card states that a lead time of less than one orbit makes an avoidance manoeuvre ineffective for EOSAT-1; the chain above shows that even a one-orbit lead requires the decision several hours ahead, so the card's one-orbit rule bounds the time from burn to TCA, and the decision has to come hours earlier. Table 11.3 adds a second point: for the synthetic geometry a retrograde burn half an orbit ahead is the cheapest effective option, which the card's one-orbit minimum would exclude. This is recorded as finding S5-DR-09 for O1: the minimum lead time should be stated as half an orbit for burns designed on their radial effect, with the 180° yaw included in the preparation time.
+*Sanity check.* The former monopropellant chain, with a 1230 s lead to the burn, a catalyst-bed wait of up to 600 s and a burn of about a second, gave 196.6 min in the worst case and 5.85 h for the one-orbit burn. The iodine chain is longer by half the firing time plus the ignition less the shorter lead: 0.7 min for the 17 mm/s arc, 3.8 min for the 41 mm/s arc and 11.4 min for the 100 mm/s arc. O1's manoeuvre-planning card states that a lead time of less than one orbit makes an avoidance manoeuvre ineffective for EOSAT-1; the chain above shows that even a one-orbit lead requires the decision several hours ahead, so the card's one-orbit rule bounds the time from manoeuvre to TCA, and the decision has to come hours earlier. Table 11.3 adds a second point: for the synthetic geometry a retrograde arc half an orbit ahead is the cheapest effective option, which the card's one-orbit minimum would exclude. This is recorded as finding S5-DR-09 for O1: the minimum lead time should be stated as half an orbit for manoeuvres designed on their radial effect, with the 180° yaw included in the preparation time.
 
-*[Source: `analysis/ch11_commitment_point.py`; `planning/activity_types.yaml`; O1 `NUMBER_LOG.md`]*
+*[Source: `analysis/ch11_commitment_point.py`, `analysis/ch11_cam_sizing.py`; `planning/activity_types.yaml`; O1 `NUMBER_LOG.md`]*
 
-The ground segment drives the worst case: two waits for contact account for 159 of the 197 minutes, and the manoeuvre activity itself, preheat included, for 30.5. A burn uploaded as a time-tagged command and flown out of contact would remove the second wait, at the cost of the execution card's practice of watching the burn live. With a one-day lead the burn size is a few millimetres per second (Table 11.3), and the commitment point is set by when the team trusts the CDM enough to act, which in practice means reading conjunction messages every day, weekends included (O1 Chapter 9).
+The ground segment drives the worst case: two waits for contact account for 159 of the 200 minutes, and the manoeuvre activity itself, warm-up and half the arc included, for 34. A manoeuvre uploaded as a time-tagged command and flown out of contact would remove the second wait, at the cost of the execution card's practice of watching the firing live; with arcs of 4 to 26 minutes and passes of 7.5 minutes, the card can watch only the start of an arc in any case. With a one-day lead the manoeuvre is a few millimetres per second (Table 11.3), a few minutes of firing, and the commitment point is set by when the team trusts the CDM enough to act, which in practice means reading conjunction messages every day, weekends included (O1 Chapter 9).
+
+The design note of the propulsion change estimates that the commitment point moves about one orbit earlier than for the former few-second burn [EOSAT1-IODINE], against the 1 to 11 minutes of this chain. The two estimates rest on different scheduling rules. This chain lets the arc start in any window that is sunlit and in contact within the worst-case 79.3 min wait; a planner that also demands that the whole arc, from arming to cut-off, falls inside one sunlit window after the upload pass can be pushed to the next orbit when the go decision comes late in the sunlit arc, which is the note's case. Until the operations plan fixes the rule, O1's card should use the note's conservative figure.
+
+**Design-review finding S5-DR-19. The collision-avoidance commitment point for low-thrust arcs is not settled.**
+
+*Observation.* The design note estimates that the commitment point moves about one orbit earlier than for the former few-second burn; the chain of Worked example 11.4 moves it by 0.7 to 11.4 minutes.
+
+*Analysis.* The difference is the scheduling rule. A planner that may start the arc in any window that is sunlit and in contact gives this chapter's figures; one that demands that arming, ignition and the whole arc fall inside the first sunlit window after the upload pass is pushed to the next orbit whenever the go decision comes late in the sunlit arc, because the arc and its 13-minute warm-up need up to 40 of the 59 sunlit minutes.
+
+*Consequence.* O1's NOM-004 and the L1 text on collision-avoidance capability quote a lead time that depends on a rule nobody has fixed.
+
+*Options.* (a) Adopt the conservative rule and state the commitment point as one orbit earlier than the chain gives, about 7.5 h before TCA in the worst case. (b) Simulate the chain pass by pass over a year of the simulator's contact and eclipse windows and quote the distribution. (c) Allow the reservoir warm-up to start before the upload is verified, which removes part of the chain. *Owner:* O1, with S5 and L1.
 
 ---
 
@@ -237,19 +249,20 @@ Table 11.4 summarises what EOSAT-1 can do against a conjunction, and what it mus
 
 | Item | Value | Source |
 |---|---|---|
-| Typical avoidance burn | 10–41 mm/s at 1–3 orbits lead; 17 mm/s retrograde at half an orbit for the synthetic CDM | Worked examples 11.2, 11.3 |
-| Burn duration | 1.1 s (29.4 mm/s, BOL) to 2.5 s (EOL) | `analysis/ch11_cam_sizing.py` |
-| Resolution | impulse bit 2.7 mm/s (BOL), 1.2 mm/s (EOL) | Chapter 9 [EXTENSION X4] |
+| Typical avoidance manoeuvre | 10–41 mm/s at 1–3 orbits lead; 17 mm/s retrograde at half an orbit for the synthetic CDM | Worked examples 11.2, 11.3 |
+| Firing time | 4.4 min (17 mm/s) to 10.6 min (41 mm/s); 25.8 min for the 100 mm/s budgeted per event | `analysis/ch11_cam_sizing.py` |
+| Warm-up and ignition before the arc | about 13 min of reservoir warm-up (800 s in the simulator) and 60 s of ignition | Chapter 9, §9.6.2 |
+| Resolution | cut-off to one 1 s sub-step, 0.065 mm/s | Chapter 9, Table 9.4 |
 | Budget | 0.6 m/s for 6 events, 100 mm/s per event | `prop.yaml` |
-| Propellant per 29.4 mm/s burn | 0.18 g | Chapter 12 |
-| Decision lead before TCA | 2.8–5.9 h (typical to worst, including 1 h screening) | Worked example 11.4 |
+| Iodine per 29.4 mm/s manoeuvre | 0.03 g for thrust, plus about 0.2 g of start-up and cool-down loss | `analysis/ch11_cam_sizing.py`; Chapter 10 |
+| Decision lead before TCA | 2.8–6.0 h (typical to worst, including 1 h screening); see S5-DR-19 | Worked example 11.4 |
 | Hard-body radius | 0.6 m | [EXTENSION X5] |
 | Ephemeris to share | predicted OEM with covariance, at least daily and after every burn, including planned burns | [NASA-CA-HB], [18SDS-SFS], Chapter 8 |
 | Covariance requirement | realistic (consistency-tested), with 24 h along-track prediction below 1 km (1σ) | [EXTENSION X3], Chapter 7 |
 
 *[Source: as listed]*
 
-Propellant is not the constraint: 0.6 m/s is 0.9 % of the budget, and a single burn uses less than a gram. The constraints are time, attitude and ground contact. The arm interlocks of Chapter 9 apply to an avoidance burn as to any other, so a conjunction during an eclipse-heavy part of the orbit, at low battery charge or in safe mode cannot be answered at short notice. A spacecraft in safe mode is, for collision avoidance, a non-manoeuvrable spacecraft.
+Propellant is not the constraint: 0.6 m/s is 0.9 % of the budget, and a single manoeuvre uses a fraction of a gram. The constraints are time, attitude, daylight and ground contact. The arm interlocks of Chapter 9 apply to an avoidance arc as to any other, so a conjunction during an eclipse-heavy part of the orbit, at low battery charge, with a cold reservoir or in safe mode cannot be answered at short notice, and a 26-minute arc must fit inside the 59-minute sunlit part of the orbit. A spacecraft in safe mode is, for collision avoidance, a non-manoeuvrable spacecraft.
 
 For a spacecraft that cannot manoeuvre at all, such as most CubeSats without propulsion, the obligations are different. It cannot reduce its own risk, so it must make the other operator's decision as good as possible: share an accurate ephemeris with a realistic covariance, keep its contact details current with the screening service, answer quickly when an active operator asks, and accept that the manoeuvrable party will usually act. NASA's handbook sets out these expectations [NASA-CA-HB], and Problem 11.9 asks you to write them as an operations rule. Differential drag (Chapter 10) gives some CubeSats a slow, weak form of avoidance by changing attitude, useful only with days of warning.
 
@@ -261,7 +274,7 @@ The Pc computation is verified by three independent routes for the synthetic CDM
 
 ## Summary
 
-A CDM gives the time of closest approach, the miss vector and the two objects' covariances; the short-encounter Pc is the integral of the combined covariance, projected on the plane perpendicular to the relative velocity, over a disc of the combined hard-body radius. For EOSAT-1's synthetic CDM it is $2.45 \times 10^{-4}$, above the common $10^{-4}$ threshold, and three methods agree. Pc scales with the square of the hard-body radius and depends on the covariance in a way that can mislead: in the dilution region, a poorer orbit gives a lower Pc, so covariance realism is the operator's first duty. A tangential burn displaces the spacecraft along track by $3\Delta v\,t$ at whole orbits and radially by up to $4\Delta v/n$ at half orbits; 29.4 mm/s gives 500 m one orbit ahead, checked to 0.002 % by integration. The encounter geometry decides what that displacement buys: for a 140° crossing only 34 % of along-track motion appears in the encounter plane, and the synthetic event needs 41.0 mm/s one orbit ahead or 17.0 mm/s retrograde half an orbit ahead to reach $3 \times 10^{-6}$. Propellant is plentiful; time is not. With worst-case contact gaps, preheat, daylight and an hour for screening, EOSAT-1 must commit 5.9 hours before TCA for a one-orbit burn.
+A CDM gives the time of closest approach, the miss vector and the two objects' covariances; the short-encounter Pc is the integral of the combined covariance, projected on the plane perpendicular to the relative velocity, over a disc of the combined hard-body radius. For EOSAT-1's synthetic CDM it is $2.45 \times 10^{-4}$, above the common $10^{-4}$ threshold, and three methods agree. Pc scales with the square of the hard-body radius and depends on the covariance in a way that can mislead: in the dilution region, a poorer orbit gives a lower Pc, so covariance realism is the operator's first duty. A tangential burn displaces the spacecraft along track by $3\Delta v\,t$ at whole orbits and radially by up to $4\Delta v/n$ at half orbits; 29.4 mm/s gives 500 m one orbit ahead, checked to 0.002 % by integration. The encounter geometry decides what that displacement buys: for a 140° crossing only 34 % of along-track motion appears in the encounter plane, and the synthetic event needs 41.0 mm/s one orbit ahead or 17.0 mm/s retrograde half an orbit ahead to reach $3 \times 10^{-6}$. EOSAT-1's iodine thruster flies these manoeuvres as arcs of 4 to 11 minutes, and 100 mm/s, the budget per event, as a 26-minute arc. Propellant is plentiful and time is short: with worst-case contact gaps, reservoir warm-up, half the arc, daylight and an hour for screening, EOSAT-1 must commit 5.9 hours before TCA for a one-orbit manoeuvre, and earlier if the planner demands that the whole arc fit one sunlit window (finding S5-DR-19).
 
 ## Problems
 
@@ -277,7 +290,7 @@ A CDM gives the time of closest approach, the miss vector and the two objects' c
 
 **11.6** *Pc dilution.* For a miss distance of 200 m and HBR 1.0 m with an isotropic covariance, find the covariance size that maximises Pc and the maximum Pc. What does a reported Pc of $10^{-7}$ with a 2 km covariance tell you?
 
-**11.7** *The Aeolus case.* Compute the tangential Δv EOSAT-1 needs to be displaced 350 m radially half an orbit after the burn, and its duration at BOL.
+**11.7** *The Aeolus case.* Compute the tangential impulse EOSAT-1 would need to be displaced 350 m radially half an orbit after the manoeuvre. Then compute the firing time of that Δv at 0.80 mN, the arc it spans, the fraction $\sin\phi/\phi$ of the radial effect it keeps, and the Δv and firing time of an arc that does deliver 350 m.
 
 **11.8** *Screening the post-burn orbit.* After the 41.0 mm/s burn of Table 11.3, how far along track is EOSAT-1 from its pre-burn ephemeris one day (15 orbits) later? What must the team do with that information?
 
@@ -293,11 +306,11 @@ A CDM gives the time of closest approach, the miss vector and the two objects' c
 
 **11.4** 340.2 m along-track; 18.0 m radial at most.
 
-**11.5** 5.85 h before TCA; the two waits for contact (79.3 min each).
+**11.5** 5.91 h before TCA for the 41.0 mm/s arc; the two waits for contact (79.3 min each).
 
 **11.6** $\sigma$ = 141.4 m; Pc$_{max}$ = $9.20 \times 10^{-6}$. With a 2 km covariance the event is deep in the dilution region: the low Pc reflects poor knowledge, and better tracking may raise it.
 
-**11.7** 97.0 mm/s; 3.6 s.
+**11.7** 97.0 mm/s as an impulse; 1500 s of firing, an arc of 95.3°, $\sin\phi/\phi$ = 0.889; the arc that delivers 350 m needs 114.5 mm/s and 1772 s (29.5 min). The former 0.33 N thruster needed 3.6 s.
 
 **11.8** 10.4 km. Generate and share a new ephemeris with covariance, have it screened, and update station and imaging predictions.
 
@@ -307,6 +320,7 @@ A CDM gives the time of closest approach, the miss vector and the two objects' c
 
 ## References
 
+- [EOSAT1-IODINE] *EOSAT-1 propulsion baseline: iodine gridded-ion thruster*, design note, `docs/compliance/EOSAT1_IODINE_BASELINE.md`, 4 December 2026.
 - [18SDS-SFS] 18th and 19th Space Defense Squadrons, *Spaceflight Safety Handbook for Satellite Operators*, Version 1.7, April 2023.
 - [CARA-SDK] NASA CARA team, *CARA Analysis Tools*, repository nasa/CARA_Analysis_Tools.
 - [CCSDS-CDM] CCSDS, *Conjunction Data Message*, CCSDS 508.0-B-1, June 2013, with Technical Corrigendum 2, October 2021.

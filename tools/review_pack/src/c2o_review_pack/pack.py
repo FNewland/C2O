@@ -33,6 +33,9 @@ from typing import Any
 
 import yaml
 
+from . import _core as _c2o_core_path  # noqa: F401,E402  (puts c2o_core on the path)
+from c2o_core.casefile import without_meta  # provenance keys context, seeded_from  # noqa: E402
+
 from . import TOOL, __version__
 from . import evm as _evm
 from . import gates as _gates
@@ -163,7 +166,7 @@ def build(path: str | Path, eosat1_root: str | Path | None = None, review: str |
         return i18n.t(f"review_pack.{key}", lang, **kw)
     path = Path(path)
     base = path.parent
-    doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+    doc = without_meta(yaml.safe_load(path.read_text(encoding="utf-8")))
     if not isinstance(doc, dict) or doc.get("schema") != PACK_SCHEMA:
         raise PackError(f"{path}: schema must be {PACK_SCHEMA}")
     bad = set(doc) - PACK_KEYS

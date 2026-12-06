@@ -1,0 +1,102 @@
+schema: c2o.struct.modal/1
+title: EOSAT-1 stowed stick model in X with the iodine thruster module
+note: 'Box EI and GA from the S1-X5-01 frame (eosat1_beam_frame.yaml). Local frequencies are S1 inputs: wing on
+  12 hold-downs 127.97 Hz (N6.19, Ritz plate, not in this tool), imager 300 Hz (E-13), propulsion module on struts
+  462.5 Hz (N5.36). Masses from tcs.yaml and the E-10 layout; z from the geometric centre.'
+extensions:
+- s1_extensions.yaml
+length:
+  eosat1: geometry.bus.size_m[2]
+beam:
+  material: Al7075-T7351
+  rail:
+    type: equal_angle
+    leg: 8.5 mm
+    t: 2.0 mm
+  box:
+    wall_t: 1.0 mm
+    shear_eff: 0.4
+    widths:
+      x:
+        eosat1: geometry.bus.size_m[0]
+  axis: x
+n_el: 6
+bc: fixed
+origin: centre
+masses:
+- name: structure
+  mass:
+    eosat1: tcs.network.nodes.structure.mass_kg
+  kind: dist
+- name: unallocated (E-08)
+  mass: 1.10 kg
+  kind: dist
+- name: panels +X/-X
+  mass:
+  - eosat1: tcs.network.nodes.panel_px.mass_kg
+  - eosat1: tcs.network.nodes.panel_mx.mass_kg
+  kind: dist
+- name: panels +Y/-Y
+  mass:
+  - eosat1: tcs.network.nodes.panel_py.mass_kg
+  - eosat1: tcs.network.nodes.panel_my.mass_kg
+  kind: dist
+- name: panel +Z
+  mass:
+    eosat1: tcs.network.nodes.panel_pz.mass_kg
+  z: 183 mm
+- name: panel -Z
+  mass:
+    eosat1: tcs.network.nodes.panel_mz.mass_kg
+  z: -183 mm
+- name: battery
+  mass: 0.60 kg
+  z: -90 mm
+- name: obc
+  mass:
+    eosat1: tcs.network.nodes.obc.mass_kg
+  z: -90 mm
+- name: ttc
+  mass:
+    eosat1: tcs.network.nodes.ttc.mass_kg
+  z: 100 mm
+- name: aocs
+  mass:
+    eosat1: tcs.network.nodes.aocs.mass_kg
+  z: 100 mm
+oscillators:
+- name: wing +X
+  mass:
+    eosat1: tcs.network.nodes.wing_py.mass_kg
+  f_local: 127.97 Hz
+  z: 0 mm
+- name: wing -X
+  mass:
+    eosat1: tcs.network.nodes.wing_my.mass_kg
+  f_local: 127.97 Hz
+  z: 0 mm
+- name: imager
+  mass:
+    eosat1: tcs.network.nodes.payload.mass_kg
+  f_local: 300 Hz
+  z: -95 mm
+- name: propulsion module (wet)
+  mass: &id001
+  - 0.82 kg
+  - 0.378 kg
+  f_local: 462.5 Hz
+  z: 52 mm
+n_modes: 5
+first_mode_min:
+  eosat1: s1.e07.first_mode_goal
+context:
+  phase: B
+seeded_from:
+- tool: eosat1
+  output: 'EOSAT1_IODINE_BASELINE 3.3: module dry mass and iodine load'
+  value: *id001
+  into: oscillators[name=propulsion module (wet)].mass
+- tool: eosat1
+  output: 'EOSAT1_IODINE_BASELINE 3.3: unallocated margin 0.77 -> 1.10 kg'
+  value: 1.10 kg
+  into: masses[name=unallocated (E-08)].mass

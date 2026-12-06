@@ -79,7 +79,7 @@ Each derived EOSAT-1 number in Chapters 3, 9 and 10 also has a second route reco
 
 - the protoflight envelope, 8.19 grms, lies between its larger parent (7.87 grms, MPE + 3 dB) and the root-sum-square of the two parents (10.40 grms), as an envelope must (NUMBERS H1.5);
 - the displacement demand at 5 Hz, 18.6 mm, is reproduced through the velocity amplitude (Appendix D.4);
-- the linear TVAC cycle formula gives the same 12.19 h in the baseline script, `ch03_test_levels.py` and the retest script (NUMBERS H4.7); Chapter 10 then replaces it with the 22.0 h cycle of the full thermal network, because the formula ignores the lag of the spacecraft behind the chamber, and the retest script reads that value from the Chapter 10 output;
+- the linear TVAC cycle formula gives the same 12.19 h in the baseline script, `ch03_test_levels.py` and the retest script (NUMBERS H4.7); Chapter 10 then replaces it with the 21.7 h cycle of the full thermal network, because the formula ignores the lag of the spacecraft behind the chamber, and the retest script reads that value from the Chapter 10 output;
 - the radiative time constant and settling time of the chamber are checked against the nonlinear equation integrated numerically (Appendix D.5).
 
 ## A.5 What the package must add for V1

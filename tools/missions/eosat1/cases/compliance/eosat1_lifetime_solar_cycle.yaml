@@ -1,0 +1,49 @@
+schema: c2o.compliance.lifetime/1
+title: 'EOSAT-1 lifetime: deterministic cases with the cycle-25/26 forecast, and the solar-cycle ensemble'
+note: '11 yearly start phases of a 70-200 sfu sinusoidal cycle, two density models (CIRA-72 scaled log-linearly
+  through prop.yaml''s anchors, and SpaceCDF''s NRLMSIS 2.1 global-mean table), B = 77.9 kg/m^2. Reproduces books/L2
+  Chapter 5 (ch05_lifetime_compliance.py). Takes about a minute. Thread v3: the deterministic cases add the NRLMSIS
+  2.1 global-mean table along the NOAA cycle-25 prediction with a cycle-26 scenario, from the end of the routine
+  phase (2028.63), as S5-DR-12 and dvbud use.'
+ballistic_coefficient: 77.9 kg/m^2
+orbits:
+- name: natural
+  altitude:
+    eosat1: orbit.yaml:altitude_km
+- name: disposal
+  apogee:
+    eosat1: orbit.yaml:altitude_km
+  perigee: 390 km
+reentry_altitude: 120 km
+activity:
+- name: mean
+  model: cira72
+  scale: 1.0
+- name: solar minimum
+  model: cira72
+  scale: 0.35
+- name: forecast nominal (cycle 25/26)
+  model: spacecdf
+  scenario: nominal
+  start_year: 2028.633812457221
+- name: forecast weak (cycle 25/26)
+  model: spacecdf
+  scenario: weak
+  start_year: 2028.633812457221
+probabilistic:
+  orbits:
+  - natural
+  - disposal
+  models:
+  - cira72_f107
+  - nrlmsis_table
+  phases: 11
+  b_multipliers:
+  - 1.0
+  cycle:
+    mean: 135
+    amplitude: 65
+    period: 11 yr
+  limit: 5 yr
+second_route: false
+disposal_dv: false

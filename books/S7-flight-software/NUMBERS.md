@@ -37,9 +37,9 @@ Script: `analysis/00_baseline_check.py` (run 2026-12-01, Python 3, PyYAML; also 
 | Quantity | Value | Source |
 |---|---|---|
 | Telecommands in the catalogue | 220 (120 of them service 8 functions) | `commands/tc_catalog.yaml` (agrees with O1 Ch. 3) |
-| S12 monitoring definitions | 41 | `monitoring/s12_definitions.yaml` (agrees with O1) |
+| S12 monitoring definitions | 38 | `monitoring/s12_definitions.yaml` (41 before the iodine change of 2026-12-04) |
 | S19 event-action rules | 30 | `monitoring/s19_rules.yaml` (O1: 29 enabled) |
-| Event types catalogued | 155 | `events/event_catalog.yaml` |
+| Event types catalogued | 156 | `events/event_catalog.yaml` (155 before 2026-12-04) |
 | OBCP capacity | 16 procedures × 32 steps | `mcs/pus_services.yaml` s18 |
 | S11 schedule capacity | 256 commands | `mcs/pus_services.yaml` s11 `max_commands` |
 | HK structures | 11 | `telemetry/hk_structures.yaml` |
@@ -235,7 +235,7 @@ reference model; PyYAML; xml.etree). Output: `analysis/ch06_pus_core.json`.
 | 6-10 | Request id example TM[1,1] / TM[1,3] | 0x0000402A / 0x002A | — | C | seq 42, APID 1 | (1≪14)|42 = 0x402A (S7-DR-12) |
 | 6-11 | SID 2: params, octets now → new, saved | 76; 134→115 param, 153→134 packet; 19 octets, 38.0 bit/s, 2.16 % of HK | | C, A (sub-mode <16) | `hk_structures.yaml`, `parameters.yaml`, 10 AOCS modes | TMBuilder builds 153 octets |
 | 6-12 | Gyro-bias S12 limits vs SID 2 range | ±0.5 vs −0.32768…+0.32767 | deg/s | C | int16, scale 100 000 | Range = 32767/1e5 (S7-DR-13) |
-| 6-13 | XTCE: parameters 471 vs 458; HK containers for SIDs 1–6, 12; missing 7, 8, 9, 11 | — | — | C | `xtce/eosat1.xml` | All 458 YAML params present (S7-DR-14) |
+| 6-13 | XTCE: parameters 472 vs 459; HK containers for SIDs 1–6, 12; missing 7, 8, 9, 11 | — | — | C | `xtce/eosat1.xml` | All 459 YAML params present (S7-DR-14) |
 | 6-14 | Problem 6.3: 64-octet beacon params; booleans | 45; 280 | octets; — | C | 19-octet overhead; SID 11 present 10 octets | |
 | 6-15 | Problem 6.8 octets; SAFE time | 229; 1.83 s | | C | 21+19+71+118 | |
 
@@ -280,17 +280,17 @@ Output: `analysis/ch08_autonomy.json`.
 
 | # | Quantity | Value | Unit | Label | Inputs | Independent check |
 |---|---|---|---|---|---|---|
-| 8-1 | S12 defs / repetition-1 / delta | 41 / 39 / 1 | — | C | `s12_definitions.yaml` | NUMBERS.md 41 |
+| 8-1 | S12 defs / repetition-1 / delta | 38 / 36 / 0 | — | C | `s12_definitions.yaml` (iodine baseline; was 41 / 39 / 1) | NUMBERS.md 38 |
 | 8-2 | S19 rules / enabled / event / param triggers | 30 / 29 / 10 / 20 | — | C | `s19_rules.yaml` | O1: 29 enabled |
 | 8-3 | WE8.1 SoC trace; first below 10 %; latency | 10.3, 10.1, 9.9, 9.7, 9.5; cycle 3; 0 cycles | | C | engine; 0.2 %/s forced | Code reading of `_tick_once` order; sim test of rule 1001 |
 | 8-4 | WE8.1 rules fired (order) | 1001, 1002, 1003, 8006 | — | C | event 0x0102 | Table order |
-| 8-5 | OBCP 4 step times; total | 0, 2, 1202, 1212, 1222, 1342, 1347, 1349; 1349 s | s | C | `04_orbit_manoeuvre.yaml` | Engine: cycles 1, 2, 1202 … 1349 |
-| 8-6 | Set→arm; execute→disarm; disarm margin | 10; 120; 88 | s | C | arm window 300 s, burn 32 s (yaml comments) | |
-| 8-7 | Burn Δv in step data | 0.85 | m/s | C | 0x3F59999A float32 | Comment says 0.85 |
+| 8-5 | OBCP 4 step times; total | 0, 2, 842, 962, 972, 982, 2302, 2307, 2309; 2309 s | s | C | `04_orbit_manoeuvre.yaml` (iodine, nine steps) | Engine: cycles 1, 2, 842 … 2309 |
+| 8-6 | Set→arm; execute→disarm; disarm margin | 10; 1320; 53 | s | C | arm window 300 s; arc 60 s ignition + 1207 s firing (0.078 m/s × 12.378 kg / 0.80 mN, `prop.yaml`) | |
+| 8-7 | Arc Δv in step data | 0.078 | m/s | C | 0x3D9FBE77 float32 | Comment says 0.078 |
 | 8-8 | OBCP 2 total | 4 | s | C | `02_safe_mode_entry.yaml` | Engine: steps at cycles 1,1,2,3,4 |
 | 8-9 | WE8.2 engine outcomes | OBCP 4: ARM refused 0x0B04, EXECUTE refused 0x0B11, COMPLETED, no STEP_FAILED; OBCP 2: AOCS step TM[1,2] 0x0004, COMPLETED, no STEP_FAILED | — | C | | S7-DR-19 |
 | 8-10 | Rule graph edges; cycle | 3003→8005, 5004→8005; none | — | C | action→event table from code reading | DFS |
-| 8-11 | Multi-monitor bindings | 3001 (0x0408: 14 / 17.5 °C), 8002 (0x0B01: 3 monitors) | — | C | | S7-DR-20 |
+| 8-11 | Multi-monitor bindings | 3001 (0x0408: 14 / 17.5 °C), 8002 (0x0B04: 2 monitors, 105 / 110 °C) | — | C | | S7-DR-20 |
 | 8-12 | False reports/day at 1 Hz, p=0.02, N=1…5 | 1693.4, 33.87, 0.677, 0.0135, 2.71e-4 | /day | C | $86400(1-p)p^N$ | Limiting case N→∞ → 0 |
 | 8-13 | p=0.05, N=1…5 | 4104, 205.2, 10.26, 0.513, 0.0257 | /day | C | | |
 | 8-14 | N for <1/yr at p=0.02; rate | 5; 0.099/yr | | C | | |

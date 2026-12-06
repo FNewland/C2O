@@ -94,6 +94,7 @@ runs.case: Cas
 runs.outcome: Résultat
 runs.actions: Actions
 runs.example: exemple
+runs.worked: exemple traité, exécution approuvée
 runs.queue: "Serveur : {running} exécutions en cours sur {slots}, {waiting} en attente."
 
 run.queued: En attente
@@ -222,8 +223,8 @@ wx.spacecraft: Satellite
 wx.built: Produit le
 wx.mission_help: "Chaque étape ci-dessous est en lecture seule. Le cas de chaque étape a été alimenté par les étapes précédentes et approuvé avant que l'étape suivante ne l'utilise."
 wx.my_workspace: Mon espace de travail
-wx.ws_help_all: "Chargez des copies des cas de toutes les étapes dans votre espace de travail pour partir de l'exemple, ou effacez vos cas de tous les outils du fil pour construire le vôtre. L'exemple lui-même ne change jamais."
-wx.ws_help_tool: "Chargez une copie du cas de l'exemple dans votre espace de travail pour partir de lui, ou effacez vos cas de cet outil pour construire le vôtre. L'exemple lui-même ne change jamais."
+wx.ws_help_all: "Chargez des copies des cas de toutes les étapes dans votre espace de travail pour partir de l'exemple, ou effacez vos cas de tous les outils du fil pour construire le vôtre. Chaque cas chargé affiche le résultat approuvé de l'exemple jusqu'à ce que vous le modifiiez. L'exemple lui-même ne change jamais."
+wx.ws_help_tool: "Chargez une copie du cas de l'exemple dans votre espace de travail pour partir de lui, ou effacez vos cas de cet outil pour construire le vôtre. Un cas chargé affiche le résultat approuvé de l'exemple jusqu'à ce que vous le modifiiez. L'exemple lui-même ne change jamais."
 wx.load_tool: Charger l'exemple dans mon espace
 wx.load_all: Charger tout l'exemple dans mon espace
 wx.clear_tool: Effacer mes cas de cet outil
@@ -242,7 +243,7 @@ wx.confirm_no: Annuler
 wx.replace_yes: Remplacer mes cas
 wx.replace_no: Garder les miens
 wx.noscript: "Le chargement et l'effacement nécessitent JavaScript. Vous pouvez télécharger les cas de l'exemple ci-dessous et les ouvrir dans l'outil."
-wx.loaded: "{n} fichiers de cas copiés dans votre espace de travail."
+wx.loaded: "{n} fichiers de cas copiés dans votre espace de travail. Chacun affiche le résultat approuvé de l'exemple jusqu'à ce que vous le modifiiez."
 wx.loaded_none: Votre espace de travail contient déjà ces cas, inchangés.
 wx.cleared: "{cases} cas et {runs} exécutions supprimés de votre espace de travail."
 wx.kept: Rien n'a été modifié. Vos propres cas restent tels quels.
@@ -291,6 +292,14 @@ wx.ap.changes: Modifications par rapport à la proposition
 wx.ap.evidence: Preuves
 wx.ap.content: Contenu approuvé
 wx.ap.content_ok: correspond aux fichiers de cas
+wx.notes: Notes
+wx.ap.actions: Actions
+wx.ap.due_short: "échéance {g}"
+wx.ap.owner_due: "responsable {owner}, échéance {g}"
+wx.ap.assigned: attribuée par les postes décideurs
+wx.ap.merges: "regroupe {ids}"
+wx.tool.spacecdf: Étude de concept SpaceCDF
+wx.tool.simconfig: Configuration du simulateur
 wx.ap.file: Fichier de l'enregistrement
 wx.cases: Fichiers de cas
 wx.case_text: "Fichier de cas {name}"
@@ -342,6 +351,7 @@ wx.cmp.no_example_run: L'exemple n'a pas d'exécution enregistrée pour ce cas.
 wx.cmp.no_mine_run: "Exécutez {name} pour comparer les sorties."
 wx.cmp.go_run: Aller à la page de l'outil pour l'exécuter.
 wx.cmp.runs: "Mon exécution {mine} ; exécution de l'exemple {example}."
+wx.cmp.runs_linked: "Votre cas n'a pas changé depuis son chargement : il affiche l'exécution approuvée de l'exemple {example}. Modifiez-le et exécutez-le pour comparer votre propre résultat."
 wx.st.same: Identique
 wx.st.close: Identique à la tolérance près
 wx.st.differs: Diffère
@@ -352,3 +362,5 @@ wx.err.no_mission: Exemple traité introuvable.
 wx.err.no_step: Cet outil n'a pas d'étape dans l'exemple traité.
 wx.err.exists: "Vous avez déjà des cas portant ces noms avec un contenu différent : {names}."
 wx.err.confirm: La suppression n'a pas été confirmée.
+form.range: "Plage admise de {lo} à {hi} {u}."
+res.worked_note: Le résultat approuvé de l'exemple traité pour ce cas, affiché en lecture seule jusqu'à ce que vous modifiiez le cas. Exécutez le cas pour obtenir votre propre résultat.

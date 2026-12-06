@@ -81,7 +81,7 @@ A mission ends by decision. The decision may be planned, at the end of the desig
 
 *[Source: ISED, SMSE-009-26, paragraph 99 (definition of end of operational life)]*
 
-For EOSAT-1 the prudent trigger is explicit. The propulsion budget keeps at least 38 m/s of velocity change in reserve from mid-mission, enough for the 34.3 m/s disposal burn plus a 10 % dispersion margin, and that reserve is not available for drag make-up. When the remaining velocity change approaches the reserve, the mission is at its end whatever the state of the payload.
+For EOSAT-1 the prudent trigger is explicit. The propulsion budget keeps at least 40 m/s of velocity change in reserve from mid-mission, enough for the 35.6 m/s of disposal arcs plus a 10 % dispersion margin, together with 170 h of firing life and 500 firings, and that reserve is not available for drag make-up. When the remaining velocity change, firing life or firings approach the reserve, the mission is at its end whatever the state of the payload.
 
 *[Source: subsystems/prop.yaml (velocity-change budget notes; reserve policy); NOM-014 preconditions]*
 
@@ -138,7 +138,7 @@ Table 19.2 turns the obligations into operations actions.
 | Notice of decommissioning or de-orbit | ISED conditions of licence §19.3 | At least 6 months before | Notice sent; disposal plan confirmed at the end-of-life review | EOL-001 precondition |
 | Notice of decision to discontinue operation | Remote Sensing Space Systems Regulations s.12(f) | Without delay after the decision | Notice sent by the operator | EOL-001 precondition; EOL-003 Step 5 |
 | De-orbit (D10) or controlled re-entry (licence §15) within five years of end of operational life; satellites launched from about April 2028 (D19) | ISED SMSE-009-26 D10, D19; conditions of licence §15 | Starting at end of operational life | Disposal burns; residual lifetime under five years at solar minimum | NOM-014 |
-| Passivation of stored energy | IADC 5.2.1; ISO 24113 | During disposal, as soon as each store is no longer needed | Propellant depleted, propulsion inhibited, autonomy disabled, wheels stopped, battery charge path opened | NOM-014, EOL-001 |
+| Passivation of stored energy | IADC 5.2.1; ISO 24113 | During disposal, as soon as each store is no longer needed | Propulsion safed and inhibited (solid iodine left unheated), autonomy disabled, wheels stopped, battery charge path opened | NOM-014, EOL-001 |
 | Cessation of emissions | Radio Regulations No. 22.1 | End of mission | Every transmitter off, verified as far as possible | EOL-002 |
 | Final debris-mitigation report | ISED conditions of licence §19.3 | Within 60 days of decommissioning | Report filed | EOL-003 Step 4 |
 | Space situational awareness provider kept informed | ISED SMSE-009-26 D4–D5 | Operational life; end of operations | Provider told that operations have ended | EOL-003 Step 3 |
@@ -165,37 +165,37 @@ The configuration also records a cross-check with a modern atmosphere model, NRL
 
 At 14 years at solar minimum, natural decay from 513 km does not meet ISED's five-year limit, so EOSAT-1 must lower its orbit.
 
-### 19.5.2 The disposal burn
+### 19.5.2 The disposal arcs
 
-EOSAT-1's disposal design lowers the perigee from 513 km to 390 km with retrograde burns made at one point of the orbit, which becomes the apogee (Table 19.3).
+EOSAT-1's disposal design lowers the perigee from 513 km to 390 km with retrograde arcs of its iodine thruster, each centred on the apogee and moved with it as the Earth's oblateness turns the apsides (Table 19.3).
 
 **Table 19.3** — EOSAT-1's disposal design.
 
 | Quantity | Value | Source |
 |---|---|---|
 | Disposal orbit | Apogee about 513 km, perigee 390 km | subsystems/prop.yaml |
-| Velocity change | 34.3 m/s, retrograde | Derived: circular speed at 513 km minus apogee speed of the 513 × 390 km orbit; reproduced by D5 |
-| Burns | Six of about 5.72 m/s, each 320–480 s at end-of-life thrust, inside a 600 s burn watchdog | NOM-014; subsystems/prop.yaml |
-| Perigee after each burn | 513 → about 492, 471, 451, 431, 410 → 390 km | NOM-014 (burn plan, Step 4) |
+| Velocity change | 34.3 m/s impulsive, retrograde; 35.6 m/s as 20-minute arcs (arc efficiency 0.964) | Derived: circular speed at 513 km minus apogee speed of the 513 × 390 km orbit, reproduced by D5; arc loss from subsystems/prop.yaml |
+| Arcs | About 460 of 0.078 m/s, one per orbit, over about 30 days; each about 20 min inside an 1800 s firing watchdog | NOM-014; subsystems/prop.yaml |
+| Perigee during the campaign | 513 → about 470 after 10 days, 430 after 20 → 390 km | NOM-014 (arc plan, Step 1) |
 | Residual lifetime | About 1.5 years at mean activity; about 4.2 years at solar minimum | subsystems/prop.yaml (same method as §19.5.1) |
 | Sensitivity | About 3.6 km of perigee per m/s of retrograde velocity change | Derived: 123 km / 34.3 m/s |
-| Reserve kept from mid-mission | At least 38 m/s (disposal plus 10 %) | subsystems/prop.yaml; NOM-014 |
-| Total capability at beginning of life | 63–71 m/s ideal, at end-of-life and beginning-of-life specific impulse | number log (Mass and propulsion) |
+| Reserve kept from mid-mission | At least 40 m/s (disposal plus 10 %), 170 h of firing life and 500 firings | subsystems/prop.yaml; NOM-014 |
+| Total capability at beginning of life | About 354 m/s ideal on the full iodine load | number log (Mass and propulsion) |
 
 Four operational consequences follow.
 
 - **The margin is about 16 %, at solar minimum.** A residual lifetime of 4.2 years is 16 % below the five-year limit, which leaves little room. The configuration notes that 5.0 years at solar minimum would need a perigee of 405 km, or 30.1 m/s; the plan adds margin by going lower.
-- **The model uncertainty is larger than the margin.** With the NRLMSIS flux held at 70, the residual lifetime from a 390 km perigee is 7.2 years. Lower targets that would meet five years even under that bound do not fit in the propellant budget. The disposal report must therefore state the method and the solar-activity assumption, and EOL-003 asks flight dynamics to give both the mean and the solar-minimum figure.
-- **Every burn is a manoeuvre.** Each of the six burns is armed, executed and verified like any orbit manoeuvre, with the same interlocks, aborts and two-step commanding (Chapter 6 §6.8.4; Chapter 9). A burn that aborts leaves its partial velocity change in the orbit, and flight dynamics re-plans the rest from the new orbit.
+- **The model uncertainty is larger than the margin.** With the NRLMSIS flux held at 70, the residual lifetime from a 390 km perigee is 7.2 years. A 360 km perigee would meet five years even under that bound and fits the iodine budget (44.4 m/s as arcs, about 113 more arcs and 7.5 more days), but the configuration keeps 390 km. The disposal report must therefore state the method and the solar-activity assumption, and EOL-003 asks flight dynamics to give both the mean and the solar-minimum figure.
+- **Every arc is a manoeuvre.** Each of the about 460 arcs is armed, executed and verified like any orbit manoeuvre, with the same interlocks, aborts and two-step commanding (Chapter 6 §6.8.4; Chapter 9); the ground loads each day's arcs as time-tagged sequences and checks them once a day. An arc that aborts leaves its partial velocity change in the orbit, and flight dynamics re-plans the rest from the new orbit.
 - **If propulsion fails, the team still passivates.** A spacecraft that cannot lower its orbit decays naturally in about 5 years at mean activity and 14 at solar minimum. The team safes the propulsion (NOM-014 Step 7), passivates the spacecraft with the cards of §19.9 and reports the non-compliance; a propulsion anomaly late in the mission (CTG-028) is therefore also a disposal question.
 
 *[Source: subsystems/prop.yaml; procedures/nominal/eol_disposal.md (NOM-014) deviations; card NOM-014]*
 
-<!-- FIG: Two panels. Left: perigee altitude after each of the six disposal burns (bars or step plot), 513 → 492 → 471 → 451 → 431 → 410 → 390 km, with the apogee held at about 513 km as a horizontal dashed line. Right: residual lifetime (years, log scale) for three cases — natural decay from 513 km and the 513 × 390 km disposal orbit — each shown at mean solar activity and at solar minimum (5.0 and 14.2 years; 1.5 and 4.2 years), with the five-year ISED limit as a horizontal red line and the 25-year IADC ceiling as a grey line; an error whisker on the disposal-orbit bar reaching 7.2 years labelled "sustained F10.7 = 70 (upper bound)". Data: Table 19.3; subsystems/prop.yaml. House style. -->
+<!-- FIG: Two panels. Left: perigee altitude over the about 30-day arc campaign, 513 → about 470 → 430 → 390 km, with the apogee held at about 513 km as a horizontal dashed line. Right: residual lifetime (years, log scale) for three cases — natural decay from 513 km and the 513 × 390 km disposal orbit — each shown at mean solar activity and at solar minimum (5.0 and 14.2 years; 1.5 and 4.2 years), with the five-year ISED limit as a horizontal red line and the 25-year IADC ceiling as a grey line; an error whisker on the disposal-orbit bar reaching 7.2 years labelled "sustained F10.7 = 70 (upper bound)". Data: Table 19.3; subsystems/prop.yaml. House style. -->
 
 ![Figure 19.2](figures/out/fig_b2_19_2_disposal.png)
 
-**Figure 19.2** — EOSAT-1's disposal: the perigee after each burn, and the residual lifetime before and after disposal against the five-year and 25-year limits.
+**Figure 19.2** — EOSAT-1's disposal: the perigee during the arc campaign, and the residual lifetime before and after disposal against the five-year and 25-year limits.
 
 ---
 
@@ -207,16 +207,15 @@ Passivation removes every store of energy that could break the spacecraft apart 
 
 | Store | Action | Card and step | Verified by | Residue |
 |---|---|---|---|---|
-| Propellant | Burned retrograde to depletion, from the disposal attitude | NOM-014 Step 6 | Propellant mass below 5 g | Below 5 g the arming interlock refuses: the last few grams cannot be expelled |
-| Pressurant | No venting path on EOSAT-1 | — | Tank pressure recorded | About 9–10 bar remains; a known limitation, stated in the disposal report |
-| Propulsion arming | Disarmed; catalyst-bed heater off; ground inhibit latched; propulsion line off | NOM-014 Step 7 | Propulsion state safe; inhibit flag set; line off | None |
+| Propellant | Left on board as solid iodine in the unheated reservoir; expelling it would take more than 1000 h of firing | NOM-014 Step 6 | Iodine mass recorded | About 300 g of solid iodine, with no pressure and no stored energy |
+| Propulsion arming | Disarmed; reservoir heater off; ground inhibit latched; propulsion line off, so the reservoir cannot be heated again | NOM-014 Step 7 | Propulsion state safe; inhibit flag set; line off | None |
 | On-board automation | Schedule disabled and emptied; on-board procedures stopped | EOL-001 Step 1 | Schedule and procedure status reports | None |
 | On-board autonomy | On-board monitoring disabled; the two event-actions that act on the radio disabled | EOL-001 Step 2 | Event-action definitions report | Event-triggered rules that only switch things off or disarm remain |
 | Reaction wheels | Automatic momentum management off; all wheels spun down; attitude control and its power line off | EOL-001 Step 4 | Total momentum near zero; line off | None; the spacecraft is now uncontrolled |
 | Battery | Charge regulator off, so the arrays can no longer charge it; it discharges through the loads that remain | EOL-001 Step 5 | Charge current zero in sunlight; state of charge falling | The battery cannot be disconnected; it ends discharged but still connected |
 | Transmitters | S-band amplifier and transmitter off, then the UHF beacon | EOL-002 Steps 2–4 | Carrier loss; beacon report; then loss of the beacon | Receiver and computer remain powered until the battery is exhausted |
 
-*[Source: cards NOM-014 Steps 6–7 (procedures/nominal/eol_disposal.md Steps 8–9); commands/tc_catalog.yaml; subsystems/ttc.yaml (beacon on the non-switchable receiver line); cards EOL-001, EOL-002]*
+*[Source: cards NOM-014 Steps 6–7 (procedures/nominal/eol_disposal.md Steps 8–9, revision 2.0); commands/tc_catalog.yaml; subsystems/ttc.yaml (beacon on the non-switchable receiver line); cards EOL-001, EOL-002]*
 
 Two items in the table deserve a closer look.
 
@@ -250,7 +249,7 @@ When the spacecraft is silent the work is not finished. EOL-003, a ground-only c
 
 - **The record.** The FD logs the decommissioning date and the time of the last emission, which start the 60-day clock for ISED's final report.
 - **The final orbit.** Flight dynamics fits the last orbit and predicts the residual lifetime at mean activity and at solar minimum, stating the method (§19.5).
-- **The notifications.** The space situational awareness provider is told that operations have ended and the spacecraft can no longer manoeuvre. ISED receives the final debris-mitigation report within 60 calendar days: the disposal manoeuvres, the propellant residue, the state of passivation of the battery, wheels and pressurant, the end of emissions, the predicted re-entry and any residual risk. The remote-sensing authority already holds the notice of discontinued operation; the team confirms it.
+- **The notifications.** The space situational awareness provider is told that operations have ended and the spacecraft can no longer manoeuvre. ISED receives the final debris-mitigation report within 60 calendar days: the disposal manoeuvres, the iodine left on board, the state of passivation of the battery, wheels and iodine reservoir, the end of emissions, the predicted re-entry and any residual risk. The remote-sensing authority already holds the notice of discontinued operation; the team confirms it.
 - **The archive.** Telemetry, the operations log, the cards with their redlines, the anomaly records and the disposal report go to the mission archive, with a named owner. Chapter 11 §11.7 explains why the lessons in that archive are written for the next team.
 - **The long tail.** Re-entry comes years later, after the team has moved on. The card names an owner who reviews the decay prediction at least once a year and, after re-entry, notifies ISED of the removal and gives the national registry the date for the United Nations register.
 
@@ -262,14 +261,14 @@ The long tail is the part most often forgotten. A mission close-out review (Chap
 
 EOSAT-1's end of life is flown with four cards, printed below in flight order.
 
-- **NOM-014, End-of-Life Disposal Burns**, is the simulator's disposal procedure. It is a nominal card, because it is planned from the first day of the mission, and it is printed here rather than with the routine cards of Chapter 16 because it begins the end-of-life chain. It checks the propulsion and raises the burn watchdog, preheats the catalyst bed, flies the six retrograde burns of Table 19.3 from an inertial hold, confirms the disposal orbit from one orbit of GPS data, burns the rest of the propellant to depletion, and ends by making the propulsion safe: disarmed, heater off, ground inhibit latched and line off. Its next card is EOL-001. Its precondition, at least 38 m/s of velocity change, is the reserve the manoeuvre planning card protects throughout the mission (Chapter 16 §16.4.4).
+- **NOM-014, End-of-Life Disposal Burns**, is the simulator's disposal procedure. It is a nominal card, because it is planned from the first day of the mission, and it is printed here rather than with the routine cards of Chapter 16 because it begins the end-of-life chain. It checks the propulsion and confirms the 1800 s firing watchdog, warms the iodine reservoir before every arc, flies the about 460 retrograde arcs of Table 19.3 from an inertial hold over about 30 days, confirms the disposal orbit from one orbit of GPS data, records the iodine left on board, and ends by making the propulsion safe: disarmed, heater off, ground inhibit latched and line off. Its next card is EOL-001. Its precondition, at least 40 m/s of velocity change with 170 h of firing life, is the reserve the manoeuvre planning card protects throughout the mission (Chapter 16 §16.4.4).
 - **EOL-001, Passivation of On-Board Autonomy and Stored Energy**, follows the propulsion safing. It disables on-board automation and the radio event-actions before any load is touched (§19.6), then switches off the payload and cooler lines, spins the wheels down, switches attitude control and its power line off, and opens the battery charge path. Its last step starts a clock: EOL-002 follows in the same pass or the next.
 - **EOL-002, Final Transmitter Shut-Down**, ends the emissions in the verifiable order of §19.7 and closes with two listening passes.
 - **EOL-003, Disposal Reporting and Close-Out**, is the ground-only card of §19.8.
 
 The split between NOM-014 and the EOL cards follows the kind of work. The burns are flown by propulsion and flight dynamics over a day or more and need a working thruster; passivation and shut-down are platform work done in one or two passes, and they must happen even when no burn is possible. A spacecraft whose propulsion has failed therefore skips the burns, safes what it can of the propulsion and goes straight to EOL-001.
 
-<!-- FIG: Card chain for end of life, left to right: NOM-014 (Steps 1–7: watchdog, preheat, six burns, disposal orbit confirmed, depletion, propulsion safed) → EOL-001 (autonomy off, loads off, wheels stopped, charge path open) → EOL-002 (S-band off, beacon off, two listening passes) → EOL-003 (reports, archive, tracking to re-entry). A dashed bypass arrow from "Propulsion unusable (CTG-028)" directly to EOL-001 labelled "natural decay; report non-compliance". Under each card: lead console and duration (NOM-014 PROP, about a day; EOL-001 SYS, 1–2 passes; EOL-002 TT&C, 1 pass + 2 listening; EOL-003 FD, 60 days + until re-entry). House style. -->
+<!-- FIG: Card chain for end of life, left to right: NOM-014 (Steps 1–7: watchdog, warm-up, about 460 arcs, disposal orbit confirmed, iodine recorded, propulsion safed) → EOL-001 (autonomy off, loads off, wheels stopped, charge path open) → EOL-002 (S-band off, beacon off, two listening passes) → EOL-003 (reports, archive, tracking to re-entry). A dashed bypass arrow from "Propulsion unusable (CTG-028)" directly to EOL-001 labelled "natural decay; report non-compliance". Under each card: lead console and duration (NOM-014 PROP, about 30 days; EOL-001 SYS, 1–2 passes; EOL-002 TT&C, 1 pass + 2 listening; EOL-003 FD, 60 days + until re-entry). House style. -->
 
 ![Figure 19.3](figures/out/fig_b2_19_3_eol_chain.png)
 
@@ -309,11 +308,11 @@ The split between NOM-014 and the EOL cards follows the kind of work. The burns 
 |---|---|
 | Emergency | Waiting is a risk: FD direct control, emergency team called in, every station requested, Mission Manager informed; handed back deliberately once stable |
 | EMG cards | EMG-001 master card on two or more indicators; EMG-002 power (SoC below 10 %); EMG-003 commanded reboot; EMG-004 loss of communication, gates at 12, 24 and 48 h, 30-day listening; EMG-005 tumbling above 2°/s; EMG-006 runaway heater |
-| End-of-life decision | Mission complete, fuel depleted or unrecoverable anomaly (ISED's definition); for EOSAT-1, the 38 m/s reserve; reassess disposal capability before any extension |
+| End-of-life decision | Mission complete, fuel depleted or unrecoverable anomaly (ISED's definition); for EOSAT-1, the 40 m/s, 170 h and 500-firing reserve; reassess disposal capability before any extension |
 | Canadian rules | ISED: de-orbit within five years of end of operational life, 90 % probability, notice 6 months before, final report within 60 days, removal notice; remote-sensing licence: disposal plan, notice of discontinuation, 21-day failure report |
 | International | IADC Rev. 4: 25-year ceiling, passivation list; ISO 24113: passivate, dispose, plan, reassess before extending; Radio Regulations 22.1: cessation by telecommand; Registration Convention Art. IV(3) |
-| EOSAT-1 disposal | Natural decay 5.0 years (mean) and 14.2 years (solar minimum) from 513 km: not compliant. Six burns, 34.3 m/s, perigee 390 km: 1.5 and 4.2 years. Model spread up to 7.2 years: state the assumption |
-| Passivation | Autonomy before loads; propellant to depletion, pressurant recorded, wheels stopped, battery charge path opened; residues reported |
+| EOSAT-1 disposal | Natural decay 5.0 years (mean) and 14.2 years (solar minimum) from 513 km: not compliant. About 460 arcs over 30 days, 35.6 m/s (34.3 m/s impulsive), perigee 390 km: 1.5 and 4.2 years. Model spread up to 7.2 years: state the assumption |
+| Passivation | Autonomy before loads; propulsion safed with the solid iodine left unheated, wheels stopped, battery charge path opened; residues reported |
 | Emissions | S-band first, verified by the beacon; beacon last; nothing sent afterwards; two listening passes |
 | Close-out | Final report in 60 days; SSA provider, licensing and registry authorities informed; archive closed; an owner tracks to re-entry |
 | Cases | ERS-2: many verified manoeuvres, full passivation; Envisat: lost before disposal |

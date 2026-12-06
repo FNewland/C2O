@@ -1,0 +1,12 @@
+schema: c2o.sclink.volume/1
+title: EOSAT-1 contacts and downlink volume over 48 h from the TLE epoch (books/S8 Ch. 2 WE 2.2)
+note: 'SGP4 from the orbit.yaml TLE, 2 s steps, the five stations at their 5 deg masks. The ladder is flown adaptively:
+  the highest rung with at least 3 dB margin (E13) and, for HIGH, the 10 deg ground policy of ttc.yaml.
+
+  '
+from_eosat1: downlink
+duration: 48 h
+step: 2 s
+margin_policy_db: 3.0
+context:
+  phase: B

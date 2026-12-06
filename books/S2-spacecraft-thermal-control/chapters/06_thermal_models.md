@@ -222,29 +222,32 @@ The C2O thermal network tool proposed in TOOLS.md (`tools/thermnet`) does not ye
 
 *Results.*
 1. Radau and backward Euler (step 7.87 s, 720 steps per orbit) agree within 0.19 K on every node over the orbit; the largest difference is on a wing, whose temperature changes fastest at eclipse entry.
-2. Against the simulator's solver with identical inputs, the largest difference on any node's orbit mean, minimum or maximum is 0.26 K, on the wings; every body node agrees within 0.07 K. The battery heater duty is 9.2 % in both. The target is met.
-3. Against the engine (Table 6.1), the body nodes agree within 0.3 to 0.9 K in the nominal case, with the AOCS node 1.6 K warm and the battery 0.7 K cool, and within 0.6 K in the hot case apart from the AOCS node (0.8 K warm) and the battery.
+2. Against the simulator's solver with identical inputs, the largest difference on any node's orbit mean, minimum or maximum is 0.26 K, on the wings; every body node agrees within 0.07 K. The battery heater duty is 9.0 % in both (9.2 % on the former network). The target is met.
+3. Against the engine (Table 6.1, engine run on the former network), the body nodes other than the propulsion node agree within 0.3 to 0.9 K in the nominal case, with the AOCS node 1.6 K warm and the battery 0.7 K cool, and within 0.6 K in the hot case apart from the AOCS node (0.8 K warm) and the battery.
 
-**Table 6.1** — EOSAT-1 orbit-average node temperatures (°C, with orbit minimum and maximum) from the book's solver and the simulator engine, nominal case with the cooler off and hot case imaging all orbit, β −30.44°.
+**Table 6.1** — EOSAT-1 orbit-average node temperatures (°C, with orbit minimum and maximum) from the book's solver on the iodine-thruster network of `tcs.yaml` (rerun 4 December 2026) and the simulator engine, nominal case with the cooler off and hot case imaging all orbit, β −30.44°, no thruster firing. The engine columns are the November 2026 run on the former network (propulsion node 1830 J/K, catalyst bed 50 J/K) and are to be rerun.
 
 | Node | Nominal, book | Nominal, engine | Hot, book | Hot, engine |
 |---|---|---|---|---|
-| structure | +10.7 [+3.0, +16.8] | +9.9 [+2.1, +16.3] | +27.6 [+19.8, +33.8] | +27.7 [+19.5, +34.3] |
-| panel_px | +6.7 [−5.8, +22.0] | +6.4 [−6.5, +21.2] | +21.2 [+8.5, +36.4] | +21.6 [+8.3, +36.5] |
-| panel_py | +4.7 [−3.3, +9.4] | +4.2 [−4.2, +9.2] | +19.0 [+11.0, +23.9] | +19.5 [+10.8, +24.8] |
-| panel_my | +11.6 [−4.7, +21.1] | +11.2 [−5.6, +20.8] | +26.4 [+9.8, +36.0] | +26.8 [+9.4, +36.4] |
+| structure | +10.7 [+3.3, +16.6] | +9.9 [+2.1, +16.3] | +27.6 [+20.0, +33.7] | +27.7 [+19.5, +34.3] |
+| panel_px | +6.7 [−5.4, +21.9] | +6.4 [−6.5, +21.2] | +21.1 [+8.8, +36.3] | +21.6 [+8.3, +36.5] |
+| panel_py | +4.7 [−3.1, +9.3] | +4.2 [−4.2, +9.2] | +18.9 [+11.2, +23.7] | +19.5 [+10.8, +24.8] |
+| panel_my | +11.6 [−4.4, +21.0] | +11.2 [−5.6, +20.8] | +26.3 [+10.0, +35.6] | +26.8 [+9.4, +36.4] |
 | panel_mz | +9.6 [+8.4, +11.5] | +9.3 [+8.1, +11.1] | +34.5 [+33.1, +36.4] | +34.4 [+32.9, +36.3] |
-| wing_py | +15.9 [−44.7, +56.2] | +14.2 [−49.4, +55.9] | +20.6 [−41.5, +63.0] | +19.4 [−46.3, +63.4] |
-| obc | +15.3 [+9.3, +20.6] | +14.4 [+8.4, +20.1] | +32.2 [+26.0, +37.6] | +32.0 [+25.8, +38.0] |
-| battery | +8.1 [+5.0, +10.1] | +8.8 [+5.0, +10.0] | +20.4 [+17.5, +23.2] | +24.1 [+20.6, +26.9] |
-| ttc | +17.9 [+11.3, +23.5] | +17.0 [+10.4, +23.0] | +34.8 [+28.1, +40.6] | +34.7 [+27.8, +41.0] |
-| payload | +11.2 [+10.4, +12.1] | +10.9 [+10.1, +11.7] | +38.0 [+37.1, +39.0] | +37.9 [+37.0, +38.9] |
-| aocs | +19.7 [+14.9, +24.2] | +18.1 [+13.1, +23.3] | +36.6 [+31.7, +41.3] | +35.8 [+30.6, +41.3] |
-| prop | +9.1 [+6.5, +12.5] | +8.3 [+5.8, +11.8] | +25.1 [+22.4, +28.5] | +24.9 [+22.3, +28.7] |
+| wing_py | +15.9 [−44.7, +56.2] | +14.2 [−49.4, +55.9] | +20.6 [−41.4, +63.0] | +19.4 [−46.3, +63.4] |
+| obc | +15.2 [+9.6, +20.3] | +14.4 [+8.4, +20.1] | +32.1 [+26.2, +37.4] | +32.0 [+25.8, +38.0] |
+| battery | +8.1 [+5.0, +10.1] | +8.8 [+5.0, +10.0] | +20.4 [+17.6, +23.0] | +24.1 [+20.6, +26.9] |
+| ttc | +17.8 [+11.6, +23.2] | +17.0 [+10.4, +23.0] | +34.8 [+28.3, +40.4] | +34.7 [+27.8, +41.0] |
+| payload | +11.2 [+10.4, +12.0] | +10.9 [+10.1, +11.7] | +38.0 [+37.1, +38.9] | +37.9 [+37.0, +38.9] |
+| aocs | +19.7 [+15.2, +24.0] | +18.1 [+13.1, +23.3] | +36.6 [+31.9, +41.0] | +35.8 [+30.6, +41.3] |
+| prop | +8.2 [−0.2, +21.2] | +8.3 [+5.8, +11.8] | +23.5 [+15.0, +36.8] | +24.9 [+22.3, +28.7] |
+| thruster (iodine reservoir) | +8.2 [+6.0, +10.6] | — | +23.5 [+21.3, +26.0] | — |
 
 *[Source: `analysis/ch06_network.py` and `analysis/ch06_network.json`; engine values from `docs/plan_2026-11/obc_thermal/network_summary.json` (cases `nominal_nocooler` and `hot`).]*
 
-*Sanity check.* Energy closes to round-off (2.3 × 10⁻⁹ J on 1.68 MJ per orbit). The periodic solution converges in nine orbits, as the slowest eigenvalue predicts. The book's orbit-average absorbed heat on the body and wings, after electrical extraction, is 272.1 W nominal; the electrical extraction is 50.1 W.
+*Sanity check.* Energy closes to round-off (1.4 × 10⁻⁹ J on 1.68 MJ per orbit). The periodic solution converges in nine orbits, as the slowest eigenvalue predicts. The book's orbit-average absorbed heat on the body and wings, after electrical extraction, is 272.1 W nominal; the electrical extraction is 50.1 W.
+
+*The propulsion nodes.* The iodine thruster changed two nodes: the module body is now 600 J/K, linked to the −X panel at 1.0 W/K through a doubler, and the reservoir 200 J/K behind a 0.057 W/K link with its own 20 W heater. With the lighter body node and the stronger link to the −X radiator, the module follows the panel much more closely: its nominal orbit range widens from 6.5–12.5 °C to −0.2 to +21.2 °C, while the reservoir, insulated from it, swings only 6.0 to 10.6 °C. The other nodes of Table 6.1 moved by 0.3 K or less (the −X panel, not in the table, by up to 1.2 K at its maximum), so the comparisons with the former engine run still test the solver for them. The firing case, in which the module reaches 50.6 °C against its +50 °C limit, is Chapter 9's and finding S2-DR-19's.
 
 *Explaining the end-to-end residuals.* The residuals of comparison 3 have identifiable causes, and a modeller should be able to name them before trusting either result.
 - *Load allocation.* The book's loads total 0.5 W less than the engine's in the nominal case, yet the book's bus is warmer by up to 0.9 K. The engine's EPS bills the AOCS line from the live wheel and sensor states, and its array model curtails generation when the battery is full; the book uses the 9 W default AOCS load and full extraction at every sunlit instant. The AOCS node sits 9.0 K above the structure in the book and 8.2 K in the engine; across its 1.0 W/K mount that is 0.8 W less AOCS dissipation in the engine than the default.

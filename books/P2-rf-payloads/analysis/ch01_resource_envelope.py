@@ -105,11 +105,12 @@ R["check_segment_days_from_orbits"] = seg_mb / R["ais_mb_per_orbit"] / N_REV
 dry = float(prop["sc_dry_mass_kg"])
 R["dry_kg"] = dry
 R["variant_dry_kg"] = dry + M_AIS
-R["wet_kg"] = 12.40   # prop.yaml comment / series baseline
-R["variant_wet_kg"] = 12.40 + M_AIS
+R["wet_kg"] = dry + float(prop["propellant_mass_kg"])   # 12.378 kg, iodine baseline 2026-12-04 (was 12.40)
+R["variant_wet_kg"] = R["wet_kg"] + M_AIS
 R["cds_6u_kg"] = 12.00
 R["variant_over_cds_kg"] = R["variant_wet_kg"] - 12.00
-R["unmodelled_mass_kg"] = 12.0 - 11.23   # series baseline (tcs node sum)
+R["unmodelled_mass_kg"] = 12.0 - 10.90   # tcs node sum with the 0.82 kg iodine unit (11.23 kg with the former module)
+R["iodine_saving_kg"] = 1.15 - 0.82       # held as unallocated margin by prop.yaml (EOSAT1_IODINE_BASELINE §3.3)
 R["ais_mass_fraction_of_dry"] = M_AIS / dry
 
 # ---- faces and antenna real estate

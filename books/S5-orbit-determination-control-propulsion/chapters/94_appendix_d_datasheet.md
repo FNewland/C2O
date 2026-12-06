@@ -34,8 +34,8 @@ Every EOSAT-1 value the volume uses, with its source: a configuration file under
 
 | Quantity | Value | Source |
 |---|---|---|
-| Dry mass | 12.0 kg (includes 1.15 kg propulsion dry mass) | CFG `prop.yaml` |
-| Wet mass at BOL | 12.40 kg | CFG; SB mass status |
+| Dry mass | 12.0 kg allocation (includes the 0.82 kg dry thruster unit and 0.33 kg of unallocated margin; as built 11.67 kg) | CFG `prop.yaml`; [EOSAT1-IODINE] §3.3 |
+| Wet mass at BOL | 12.378 kg (12.40 kg with the former module) | CFG; SB mass status |
 | Inertia (body) | diag 0.180, 0.150, 0.060 kg m² with small products | CFG `aocs.yaml` |
 | Ballistic coefficient | 77.9 kg/m² | CFG `prop.yaml`; finding S5-DR-04 |
 | Implied drag area, $C_D$ 2.2 | 0.070 m² | NUMBERS supporting values; finding S5-DR-04 |
@@ -66,59 +66,76 @@ Every EOSAT-1 value the volume uses, with its source: a configuration file under
 
 ## D.4 Propulsion
 
-**Table D.4** — Propulsion module.
+**Table D.4** — Propulsion: the iodine gridded-ion thruster (baseline since 4 December 2026).
 
 | Quantity | Value | Source |
 |---|---|---|
-| Propellant | LMP-103S (ADN-class), 0.400 kg, 1240 kg/m³ (322.6 cm³) | CFG `prop.yaml` |
-| Tank | 560 cm³, 237.4 cm³ initial ullage, nitrogen | CFG; NUMBERS_ch13 |
-| Propellant management | elastomeric diaphragm | X8 (`EOSAT1_EXTENSIONS.md`); finding S5-DR-13 |
-| Pressure, BOL / EOL | 22.0 / 9.33 bar (blowdown ratio 2.36, isothermal) | CFG; NUMBERS_ch13 |
-| Pressurant mass | 6.00 g of nitrogen at 20 °C loading | NUMBERS_ch13 [ASSUMPTION: loading temperature] |
-| Hot-case pressure, 50 °C | 24.76 bar | NUMBERS_ch13; finding S5-DR-11 |
-| MEOP / MDP | not defined; 24.76 bar recommended for the 50 °C case | X6 (`EOSAT1_EXTENSIONS.md`); finding S5-DR-11 |
-| Thrust, BOL / EOL | 0.33 / 0.140 N, proportional to tank pressure | CFG; NUMBERS_ch12 |
-| Specific impulse, BOL / EOL / mean / mass-averaged | 220 / 196 / 208 / 204.6 s | CFG; NUMBERS_ch12, ch13 |
-| Thruster identity | generic LMP-103S thruster scaled to 0.33 N; nearest real unit ECAPS 1 N HPGP | X4 |
-| Minimum on-time, impulse bit | 0.10 s; 0.033 N s (2.66 mm/s) at BOL | X4; NUMBERS_ch12 |
-| Thrust-vector misalignment | 0.5° (3σ) | X4 |
-| Thrust offset from centre of mass | 5.0 mm (1.65 mN m at BOL, 0.70 mN m at EOL) | CFG; NUMBERS_ch13; finding S5-DR-10 |
-| Thrust axis | +X body; retrograde burns need a 180° yaw | CFG |
-| Capability, mean Isp / blowdown / 5 g floor | 66.9 / 65.8 / 65.0 m/s | H2a, H2b; NUMBERS_ch10; finding S5-DR-08 |
-| Total impulse, mean Isp / blowdown | 816 / 803 N s | H2c; NUMBERS_ch12, ch13 |
-| Total firing time | 4055 s (1.13 h) | H2c; NUMBERS_ch13 |
-| Catalyst-bed heater | 12 W; preheat to 180 °C in 15.5–21.6 min (3.1–4.3 Wh) for module at 25 to −10 °C; 20 min nominal (4.0 Wh) | CFG `prop.yaml`, `tcs.yaml`; NUMBERS_ch13 |
-| Catalyst-bed thermal model | 50 J/K, 0.0417 W/K to module, τ 1199 s; thermostat 190–230 °C | CFG `tcs.yaml` |
-| Valve power | 2.0 W while armed or firing | CFG |
+| Thruster class | NPT30-I2-class iodine gridded-ion thruster (RF inductively coupled discharge, two filament neutralisers); reference unit ThrustMe NPT30-I2-1U | CFG `prop.yaml`; [THRUSTME-NPT30]; [RAFALSKYI-2021] |
+| Envelope, wet mass | 96 × 96 × 113 mm (brochure), 1.2 kg | [THRUSTME-NPT30]; V2 owns the 113 mm protrusion |
+| Unit dry mass | 0.82 kg (1.2 − 0.378; maker publishes neither) | [EOSAT1-IODINE] §3.3 |
+| Propellant | iodine, 0.378 kg, solid in a porous matrix (77 cm³ at 4.933 g/cm³) | CFG; [RSC-IODINE]; NUMBERS_ch12 |
+| Unusable residual | 19 g (5 % of the load); arm interlock `prop_min_g` 19 | CFG |
+| Thrust, N1 / LOW | 0.80 mN at ≤ 60 W / 0.35 mN at ≤ 50 W | CFG; [RAFALSKYI-2021] |
+| Specific impulse | 1165 s design (0.8 mN at 0.07 mg/s); "up to 2400 s" in the brochure | CFG; NUMBERS_ch14 |
+| Total efficiency, thrust to power | 7.6 %; 13.3 mN/kW | NUMBERS_ch14 |
+| Ion speed, beam current, implied mass utilisation | 40.9 km/s at 1100 V; 14.9 mA; 28 % | NUMBERS_ch14 [ASSUMPTION: grid voltage] |
+| Reservoir | 80 °C arm, 85/95 °C thermostat, 110 °C abort; vapour 1.95 / 3.47 / 5.99 kPa at 80 / 90 / 100 °C | CFG; NUMBERS_ch14 |
+| Reservoir heater, warm-up | 20 W; 12.0 min (lumped), 13.3 min (simulator) from 15 °C | CFG; NUMBERS_ch14 |
+| Ignition | 60 s at 35 W | CFG [ASSUMPTION in `prop.yaml`] |
+| Iodine per 20-min arc | 84 mg for thrust; 213 mg from all causes in the simulator | [EOSAT1-IODINE] §11.1 |
+| Thrust offset, torque, momentum per arc | 5.0 mm; 4.0 µN m; 4.8 mN m s | CFG; NUMBERS_ch09, ch13 |
+| Thrust-vector misalignment | 1° (3σ) | X4 |
+| Thrust axis | +X body; retrograde arcs need a 180° yaw | CFG |
+| Capability, full load / above residual / after start-up losses | 354.3 / 336.3 / 326.9 m/s | H2a; NUMBERS_ch10 |
+| Total impulse of the load; rated | 4319 N s at 1165 s; up to 5500 N s | NUMBERS_ch12; [THRUSTME-NPT30] |
+| Ratings used by the mission | 814 N s (14.8 %), 283 h of about 1500 h (18.8 %), 283 h of 3600 h per neutraliser filament | NUMBERS_ch10 |
+| Starts | 848 for the mission, 109 in the published qualification; 1272-cycle life test required | NUMBERS_ch10, ch16; finding S5-DR-16 |
+| Power per 20-min arc, orbit average | 27.1 W h; 17.2 W; generation/load 1.13 (hand), 1.15 (simulator) | NUMBERS_ch14 |
+| EPS `prop` line | 82 W, trip 4.0 A, last in load-shed order | CFG `simulation.yaml` |
 | Arming | `PROP_SET_BURN` then `PROP_ARM` with code 0xA5C3 within 300 s | CFG |
-| Arm interlocks | catbed ≥ 180 °C; tank 6–24 bar; propellant ≥ 5 g; AOCS mode 4, 5 or 9; attitude error < 2°; SoC ≥ 45 %; phase ≥ 6; no eclipse burn; a latch branch open | CFG `prop.yaml`; `prop_basic` |
-| Burn aborts | attitude error > 2°; P < 4 bar; catbed > 350 °C; burn > 300 s (raised by `PROP_SET_LIMITS`) | CFG |
-| Valves | latch A (open at power-on in the simulator), latch B (normally closed) in parallel; FCV normally closed | CFG; `prop_basic`; finding S5-DR-14 |
-| EPS line | `prop` switched line, off by default, last in load-shed order | CFG `eps.yaml` |
-| Leak isolation | S19 rule `prop_isolate_on_leak` closes both latch branches | CFG `monitoring/s19_rules.yaml` |
+| Arm interlocks | reservoir 80–110 °C; iodine ≥ 19 g; neutraliser selected; AOCS mode 4, 5 or 9; attitude error < 2°; SoC ≥ 45 %; phase ≥ 6; no eclipse arc | CFG `prop.yaml`; `prop_basic` |
+| Arc aborts | attitude error > 2°; reservoir < 75 °C or > 110 °C; arc > 1800 s; beam faults | CFG |
+| On-board actions | S19 rules 8001–8006 | CFG `monitoring/s19_rules.yaml` |
+| Module temperature in an arc | 50.6 °C peak with a 1.0 W/K doubler, against +50 °C | [EOSAT1-IODINE] §11.1; finding S5-DR-18 |
 | Wheels | four RW-0.03 class, 30 mN m s and 2 mN m each; 36.7 mN m s about X/Y, 60 mN m s about Z | CFG `aocs.yaml` |
-| Magnetorquer torque | about 4.8 × 10⁻⁵ N m | CFG `aocs.yaml` |
 | Battery | 100 Wh (GomSpace NanoPower BPX class) | CFG `eps.yaml` |
+
+**Table D.4a** — Former baseline: the LMP-103S blowdown module (until 4 December 2026), kept for the worked examples of Chapters 9–16.
+
+| Quantity | Value | Source |
+|---|---|---|
+| Propellant | LMP-103S (ADN-class), 0.400 kg, 1240 kg/m³ (322.6 cm³) | `analysis/ch09_common.py` FORMER_MONOPROP |
+| Tank | 560 cm³, 237.4 cm³ initial ullage, nitrogen; elastomeric diaphragm assumed | FORMER_MONOPROP; X8 |
+| Pressure, BOL / EOL; hot case 50 °C | 22.0 / 9.33 bar; 24.76 bar | NUMBERS_ch13; finding S5-DR-11 (closed) |
+| Thrust, BOL / EOL | 0.33 / 0.140 N | NUMBERS_ch12 |
+| Specific impulse, BOL / EOL / mean / mass-averaged | 220 / 196 / 208 / 204.6 s | NUMBERS_ch12, ch13 |
+| Capability, mean Isp / blowdown / 5 g floor | 66.9 / 65.8 / 65.0 m/s | H2_former; NUMBERS_ch10 |
+| Total impulse, firing time | 816 N s (mean Isp), 803 N s (blowdown); 4055 s | NUMBERS_ch12, ch13 |
+| Catalyst bed | 12 W; preheat to 180 °C in 15.5–21.6 min; 50 J/K, 0.0417 W/K | NUMBERS_ch13 |
+| Offset torque | 1.65 mN m at BOL | NUMBERS_ch13; finding S5-DR-10 (closed) |
+| Controlled-goods status | module, ADN and tank would be controlled goods in Canada | Chapter 13, §13.7 |
 
 ## D.5 Δv budget and disposal
 
-**Table D.5** — Δv budget (two-year active phase and disposal).
+**Table D.5** — Δv budget (two-year active phase and disposal), iodine baseline.
 
-| Line | Δv (m/s) | Source |
-|---|---|---|
-| Drag make-up, 2 × 7.56 m/s per year | 15.11 | H3a; finding S5-DR-04 |
-| SMA/LTAN biasing | 3.0 | CFG |
-| Collision avoidance, 6 events | 0.6 | CFG |
-| Commissioning and calibration | 1.0 | CFG |
-| Eccentricity control | 1.5 | CFG |
-| Disposal, 513 → 390 km perigee (six burns of 5.720 m/s) | 34.32 | H4a; NUMBERS_ch15 |
-| Subtotal | 55.53 | NUMBERS_ch10 |
-| Margin 5 % | 2.78 | NUMBERS_ch10 |
-| Reserve 10 % | 5.83 | NUMBERS_ch10 |
-| Total required | 64.14 | H5a |
-| Margin against mean-Isp / blowdown capability | +2.74 / +1.64 | NUMBERS_ch10 |
-| Disposal reserve policy (disposal + 10 %) | 37.75 (≈ 38) | NUMBERS_ch10, ch15 |
-| Collision-avoidance burn for 500 m one orbit ahead | 29.4 mm/s (1.1 s at BOL) | H6a |
+| Line | Impulsive Δv (m/s) | As 20-min arcs (m/s) | Source |
+|---|---|---|---|
+| Drag make-up, 2 × 7.56 m/s per year | 15.11 | 15.11 | H3a; finding S5-DR-04 |
+| SMA/LTAN biasing | 3.0 | 3.0 | CFG |
+| Collision avoidance, 6 events | 0.6 | 0.6 | CFG |
+| Commissioning and calibration | 1.0 | 1.0 | CFG |
+| Eccentricity control (η 0.928) | 1.5 | 1.62 | CFG; NUMBERS_ch09 |
+| Disposal, 513 → 390 km perigee (η 0.964; 459 arcs, 30.1 days) | 34.32 | 35.60 | H4a; NUMBERS_ch09, ch15 |
+| Subtotal | 55.53 | 56.93 | NUMBERS_ch10 |
+| Margin 5 % | 2.78 | 2.85 | NUMBERS_ch10 |
+| Reserve 10 % | 5.83 | 5.98 | NUMBERS_ch10 |
+| Total required | 64.14 | 65.76 | H5a; NUMBERS_ch10 |
+| Margin on Δv against 326.9 m/s | | +261.1 | NUMBERS_ch10 |
+| Arcs (starts) for the mission | | 848 | NUMBERS_ch10 |
+| Disposal reserve policy | | 40 m/s, 170 h, 500 cycles configured (505 by its basis) | CFG; NUMBERS_ch10; finding S5-DR-15 |
+| Collision-avoidance manoeuvre for 500 m one orbit ahead | 29.4 mm/s | 455 s of firing (1.1 s with the former module) | H6a; NUMBERS_ch11 |
+| Former monopropellant margin, mean Isp / blowdown | +2.74 / +1.64 | | NUMBERS_ch10 |
 
 **Table D.6** — Lifetime and disposal.
 
@@ -126,16 +143,19 @@ Every EOSAT-1 value the volume uses, with its source: a configuration file under
 |---|---|---|
 | Natural lifetime from 513 km, exponential mean / 0.35 × mean | 4.95 / 14.15 years | NUMBERS_ch05 (prop.yaml 5.0 / 14.2) |
 | Natural lifetime, NRLMSIS 2.1, F10.7 140 / 70 | 5.45 / 29.2 years | NUMBERS_ch05 |
-| Residual lifetime 513 × 390 km, exponential mean / 0.35 × mean | 1.46 / 4.18 years | NUMBERS_ch15 (prop.yaml 1.5 / 4.2) |
+| Residual lifetime 513 × 390 km, exponential mean / 0.35 × mean | 1.46 / 4.18 years | NUMBERS_ch15 |
 | Residual lifetime 513 × 390 km, NRLMSIS cycle forecast nominal / weak, from 2028.63 | 4.94 / 5.20 years | NUMBERS_ch15; finding S5-DR-12 |
-| Residual lifetime 513 × 390 km, NRLMSIS F10.7 70 sustained | 6.59 years | NUMBERS_ch15 (prop.yaml 7.2) |
-| Perigee for 5 years, weak cycle | 385.2 km, 35.68 m/s | NUMBERS_ch15 |
-| Pressurant after depletion | 9.33 bar, 1306 J | NUMBERS_ch13, ch15; finding S5-DR-13 |
+| Residual lifetime 513 × 390 km, NRLMSIS F10.7 70 sustained | 6.59 years | NUMBERS_ch15 (former prop.yaml 7.2) |
+| Perigee for 5 years, weak cycle | 385.2 km, 35.68 m/s impulsive, 37.02 m/s and 477 arcs | NUMBERS_ch15 |
+| Stored energy after passivation | none in propulsion; 19 g solid iodine at 0.28 kPa (50 °C) | NUMBERS_ch15, ch16 |
+| Former module: pressurant after depletion | 9.33 bar, 1306 J | NUMBERS_ch13, ch15; finding S5-DR-13 (closed) |
 | What-if drag sail | 2.0 m², 0.3U, 0.25 kg | X7 |
 
 ## D.6 Verification levels
 
-**Table D.7** — Pressure verification levels (ECSS-E-ST-32-02C Rev.2, Table 4-1, unmanned; MDP 24.76 bar).
+The iodine reservoir is not a pressure vessel: its vapour pressure is 10.0 kPa at the 110 °C abort limit and 12.1 kPa at the melting point, against the 0.69 MPa threshold of ECSS-E-ST-32-02C (NUMBERS_ch16). The levels below are those of the former module, kept as the worked example of Chapter 16.
+
+**Table D.7** — Former baseline: pressure verification levels (ECSS-E-ST-32-02C Rev.2, Table 4-1, unmanned; MDP 24.76 bar).
 
 | Item | Proof (bar) | Design burst (bar) |
 |---|---|---|
@@ -144,4 +164,4 @@ Every EOSAT-1 value the volume uses, with its source: a configuration file under
 | Valves, filter, transducer (1.5 / 2.5) | 37.1 | 61.9 |
 | Helium leak acceptance (1 % pressurant over 3 years) | 1.3 × 10⁻⁶ scc/s | |
 
-*[Source: NUMBERS_ch16; finding S5-DR-11]*
+*[Source: NUMBERS_ch16; finding S5-DR-11 (closed)]*

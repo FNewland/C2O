@@ -105,9 +105,10 @@
  },
  "n_traced": 40,
  "n_auto": 33,
- "n_pass": 32,
+ "n_pass": 31,
  "fails": [
-  "SR-MASS-001"
+  "SR-MASS-001",
+  "SSR-PROP-001"
  ],
  "eval": {
   "MR-001": [
@@ -162,7 +163,7 @@
   ],
   "SR-MASS-001": [
    "FAIL",
-   12.4,
+   12.378,
    "computed:wet_mass_kg"
   ],
   "SR-PWR-001": [
@@ -192,7 +193,7 @@
   ],
   "SR-DV-001": [
    "PASS",
-   66.8841,
+   354.3277,
    "computed:dv_capability"
   ],
   "SR-EOL-001": [
@@ -223,12 +224,12 @@
   "SSR-PL-001": [
    "PASS",
    8192,
-   "subsystems/payload.yaml:pixels_across_track (blob 96025fbd76)"
+   "subsystems/payload.yaml:pixels_across_track (blob 08c5c6b673)"
   ],
   "SSR-PL-002": [
    "PASS",
    5.5,
-   "subsystems/eps.yaml:payload_power_w (blob 97407f7034)"
+   "subsystems/eps.yaml:payload_power_w (blob 406c9d57ef)"
   ],
   "SSR-PL-003": [
    "PASS",
@@ -241,27 +242,27 @@
   "SSR-PL-004": [
    "PASS",
    -15.0,
-   "subsystems/payload.yaml:fpa_cooler_target_c (blob 96025fbd76)"
+   "subsystems/payload.yaml:fpa_cooler_target_c (blob 08c5c6b673)"
   ],
   "SSR-OBC-001": [
    "PASS",
    6.0,
-   "subsystems/eps.yaml:obc_power_w (blob 97407f7034)"
+   "subsystems/eps.yaml:obc_power_w (blob 406c9d57ef)"
   ],
   "SSR-OBC-002": [
    "PASS",
    20000.0,
-   "subsystems/payload.yaml:total_storage_mb (blob 96025fbd76)"
+   "subsystems/payload.yaml:total_storage_mb (blob 08c5c6b673)"
   ],
   "SSR-EPS-001": [
    "PASS",
    100.0,
-   "subsystems/eps.yaml:battery.capacity_wh (blob 97407f7034)"
+   "subsystems/eps.yaml:battery.capacity_wh (blob 406c9d57ef)"
   ],
   "SSR-EPS-002": [
    "PASS",
    0.295,
-   "subsystems/eps.yaml:cell_efficiency (blob 97407f7034)"
+   "subsystems/eps.yaml:cell_efficiency (blob 406c9d57ef)"
   ],
   "SSR-TTC-001": [
    "PASS",
@@ -271,7 +272,7 @@
   "SSR-TTC-002": [
    "PASS",
    11.0,
-   "subsystems/eps.yaml:transponder_hi_power_w (blob 97407f7034)"
+   "subsystems/eps.yaml:transponder_hi_power_w (blob 406c9d57ef)"
   ],
   "SSR-AOCS-001": [
    "PASS",
@@ -279,14 +280,14 @@
    "subsystems/aocs.yaml:control.modes.NOMINAL.pointing_sigma_deg (blob cf4d115830)"
   ],
   "SSR-PROP-001": [
-   "PASS",
-   0.4,
-   "subsystems/prop.yaml:propellant_mass_kg (blob 0bd867d547)"
+   "FAIL",
+   0.378,
+   "subsystems/prop.yaml:propellant_mass_kg (blob 1790206b02)"
   ],
   "SSR-PROP-002": [
    "PASS",
-   196.0,
-   "subsystems/prop.yaml:isp_eol_s (blob 0bd867d547)"
+   1165.0,
+   "subsystems/prop.yaml:isp_s (blob 1790206b02)"
   ],
   "SSR-TCS-001": [
    "PASS",
@@ -314,7 +315,7 @@
   "IR-PL-001": [
    "PASS",
    5.5,
-   "subsystems/eps.yaml:payload_power_w (blob 97407f7034)"
+   "subsystems/eps.yaml:payload_power_w (blob 406c9d57ef)"
   ],
   "IR-TTC-001": [
    "PASS",
@@ -339,7 +340,7 @@
   "OR-001": [
    "PASS",
    1800.0,
-   "simulation.yaml:phases.separation_timer_s (blob b5fe69ad58)"
+   "simulation.yaml:phases.separation_timer_s (blob 8e4c5b8304)"
   ],
   "OR-002": [
    "PASS",
@@ -372,8 +373,8 @@
   },
   "D": {
    "touched": 4,
-   "events": 4,
-   "pct": 8.51063829787234,
+   "events": 5,
+   "pct": 10.638297872340425,
    "pct_unique": 8.51063829787234
   }
  }

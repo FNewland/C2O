@@ -82,19 +82,22 @@ w("| Budget | Value |\n|---|---|")
 w(f"| EOL orbit-average generation, worst beta | {h2['gen']:.1f} W |")
 w(f"| Orbit-average load, nominal imaging | {h2['load']:.1f} W |")
 w(f"| Power margin against capability / over load | {h2['margin_vs_capability_pct']:.1f} % / {h2['margin_over_load_pct']:.1f} % |")
-w(f"| ΔV capability (mean Isp 208 s) | {h3['capability']:.1f} m/s |")
-w(f"| ΔV required, EOSAT-1 rule / ESA rule | {h3['req_eosat']:.1f} / {h3['req_esa']:.1f} m/s |")
+w(f"| ΔV capability (iodine thruster, Isp {h3['isp']:.0f} s) | {h3['capability']:.1f} m/s |")
+w(f"| ΔV required, EOSAT-1 rule / ESA rule | {h3['req_eosat']:.2f} / {h3['req_esa']:.2f} m/s |")
 w(f"| ΔV margin, EOSAT-1 rule / ESA rule | {h3['capability']-h3['req_eosat']:+.1f} / {h3['capability']-h3['req_esa']:+.1f} m/s |")
+w(f"| Thruster starts / firing time for the budget | {h3['starts']:.0f} (109 qualified) / {h3['firing_h']:.0f} h (1500 h rated) |")
+w(f"| Power ratio, one arc per orbit, EOL worst beta | {h3['power_ratio']:.2f} (≥ 1.10 required) |")
 r14 = j("ch14_results.json")
 if r14:
     d = r14["dv"]
     w(f"| ΔV remaining at ELR (design drag) / reserve | {d['remaining_at_ELR']:.1f} / {d['reserve_rule']:.0f} m/s |")
+    w(f"| Starts remaining at ELR (design drag) / reserve | {d['starts_at_ELR']:.0f} / {d['reserve_starts']} |")
 w("\n*[Source: analysis/00_baseline_check.py (H1–H3); analysis/ch14_operations_eol.py; appA_datapack.py]*\n")
 
 # A.5 risks
 r10 = j("ch10_results.json")
 if r10:
-    titles = {"R-01": "Wet mass exceeds launch allocation", "R-02": "ΔV reserve eroded by drag above design case",
+    titles = {"R-01": "Wet mass exceeds launch allocation", "R-02": "Start reserve eroded by drag above design case",
               "R-03": "Disposal lifetime > 5 yr under low solar activity", "R-04": "Imager TRL 5 at PDR delays CDR",
               "R-05": "Single-string magnetometer, gyros and propulsion", "R-06": "Continuous imaging drains battery (operator error)",
               "R-07": "Unverified on-board parameter change (Hitomi pattern)"}

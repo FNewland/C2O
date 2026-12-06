@@ -63,7 +63,9 @@ header.site .brand a { color: var(--tx); text-decoration: none; }
 header.site nav ul { display: flex; gap: 1rem; list-style: none; margin: 0; padding: 0; }
 header.site .who { margin: 0 0 0 auto; color: var(--tx2); font-size: 0.9rem; }
 footer.site { max-width: 72rem; margin: 0 auto; padding: 1rem 1.25rem 2rem; color: var(--tx3); font-size: 0.9rem; }
-nav.crumbs ol { display: flex; gap: 0.5rem; list-style: none; padding: 0; margin: 0.5rem 0 0; font-size: 0.9rem; }
+nav.crumbs ol { display: flex; flex-wrap: wrap; gap: 0.15rem 0.5rem; list-style: none; padding: 0; margin: 0.5rem 0 0; font-size: 0.9rem; }
+nav.crumbs li { white-space: nowrap; }          /* a crumb wraps as a whole, never inside its own column */
+nav.crumbs li[aria-current] { white-space: normal; min-width: 0; }
 nav.crumbs li + li::before { content: "/"; margin-right: 0.5rem; color: var(--tx3); }
 
 ol.chain { list-style: none; counter-reset: stage; padding: 0; }

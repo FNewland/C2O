@@ -1,7 +1,7 @@
 """orbenv: density against altitude, orbital lifetime against the rule, atomic-oxygen erosion."""
 from __future__ import annotations
 
-from ._h import K, get, num, panel, raw, series, tile, vs
+from ._h import get, K, num, panel, raw, series, tile, vs
 
 
 def adapt(r):
@@ -48,10 +48,22 @@ def _lifetime(r):
     if not items:
         return None
     worst = max(items, key=lambda it: it["value"])
+    panels = []
+    lines = []
+    for (k, v), it in zip([(k, v) for k, v in life.items() if num((v or {}).get("lifetime_yr")) is not None], items):
+        h = (v or {}).get("history") or []
+        if h:
+            lines.append(series(it["name"]["raw"], [p[0] for p in h], [p[1] for p in h]))
+    if lines:
+        lines.sort(key=lambda s_: -max(x for x in s_["x"] if x is not None))
+        panels.append(panel("line", "oe-decay", "viz.oe.decay_title", say=K("viz.oe.decay_say", w=worst["value"], t=lim or 0),
+                            x={"label": "viz.ax.time", "unit": "yr"}, y={"label": "viz.oe.altitude", "unit": "km", "zero": False},
+                            series=lines[:6], vlines=[{"x": lim, "label": K("viz.co.rule_yr", l=lim)}] if lim else [], area=False))
+    panels.append(panel("bars", "oe-life", "viz.oe.life_title", say=K("viz.oe.life_say", t=lim), unit="viz.dv.years",
+                        x={"label": "viz.dv.lifetime", "unit": "yr"}, items=items))
     return {"verdicts": [tile("viz.oe.life_worst", worst["value"], "viz.dv.years", lim, "<=", digits=1,
                               say=K("viz.oe.life_worst_say", s=worst["name"]))],
-            "panels": [panel("bars", "oe-life", "viz.oe.life_title", say=K("viz.oe.life_say", t=lim), unit="viz.dv.years",
-                             x={"label": "viz.dv.lifetime", "unit": "yr"}, items=items)]}
+            "panels": panels}
 
 
 def _ao(r):

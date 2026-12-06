@@ -29,7 +29,14 @@ API (JSON; writes need the X-C2O-Tools header like every other write):
 
 The package is never written: the only writes go to the person's own
 workspace through ``Workspace`` (same name rules, quota and confinement as the
-case editor). Packages live in ``C2O_WEB_MISSIONS`` (default ``tools/missions``);
+case editor).
+
+Loading a case also links it to the example's approved run (``links/<tool>.json``
+in the workspace: case name, mission id, run id, SHA-256 of the text written).
+While the case's text is unchanged the tool page lists that run beside the
+person's own runs, served read-only from the package (``linked_runs``,
+``linked_run``); once the case is edited, replaced or deleted the link no
+longer matches and the run disappears from the list. Nothing is copied. Packages live in ``C2O_WEB_MISSIONS`` (default ``tools/missions``);
 when there is none the pages say so and the tool pages show nothing extra.
 
 Chart hook for the comparison: if ``c2o_web.views`` (module or package) has
@@ -41,17 +48,21 @@ charts side by side when both have them, and always the field tables.
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import importlib
+import io
 import json
 import logging
+import os
 import shutil
+import zipfile
 from pathlib import Path, PurePosixPath
 
 import yaml
 from aiohttp import web
 
-from . import __version__, chain, compare, i18n, mdrender
+from . import __version__, chain, compare, i18n, mdrender, registry
 from . import runner as runner_mod
 from . import workspace as ws_mod
 from . import toolpage
@@ -138,6 +149,137 @@ def read_verified(m, rel: str) -> bytes:
     return data
 
 
+# ---------------------------------------------------------------------- loaded cases linked to the example's runs
+def _sha(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _links_path(ws, tool: str) -> Path:
+    return ws.root / "links" / f"{ws._tool(tool)}.json"
+
+
+def read_links(ws, tool: str) -> dict:
+    try:
+        doc = json.loads(_links_path(ws, tool).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return doc if isinstance(doc, dict) else {}
+
+
+def _write_links(ws, tool: str, links: dict) -> None:
+    p = _links_path(ws, tool)
+    if not links:
+        p.unlink(missing_ok=True)
+        return
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_name(p.name + ".tmp")
+    tmp.write_text(json.dumps(links, sort_keys=True), encoding="utf-8")
+    os.replace(tmp, p)
+
+
+def _step_run(m, tool: str, run_id: str, name: str):
+    """The package run ``run_id`` of ``tool`` whose case is copied under ``name``, or None."""
+    for st in m.steps_for(tool):
+        for r in st.runs:
+            if r.id == run_id and ws_mod.normal_case_name(PurePosixPath(r.case).name) == name:
+                return r
+    return None
+
+
+def _live_links(store, ws, tool: str):
+    """(name, mission, run) for each loaded case still equal to the text that was loaded."""
+    for name, ln in sorted(read_links(ws, tool).items()):
+        if not isinstance(ln, dict):
+            continue
+        m = store.get(str(ln.get("mission") or ""))
+        run = _step_run(m, tool, str(ln.get("run") or ""), name) if m is not None else None
+        if run is None:
+            continue
+        try:
+            text = ws.read_case(tool, name)
+        except (FileNotFoundError, ws_mod.WorkspaceError):
+            continue
+        if _sha(text) == ln.get("sha"):
+            yield name, m, run
+
+
+def linked_runs(app, ws, tool: str) -> list[dict]:
+    """Run-list entries (as ``Workspace.list_runs``) for the example runs of unchanged loaded cases."""
+    out = []
+    for name, m, run in _live_links(app["missions"], ws, tool):
+        try:
+            st = json.loads(read_verified(m, f"{run.dir}/status.json"))
+        except (FileNotFoundError, ValueError):
+            st = {"state": "done"}
+        if not isinstance(st, dict):
+            st = {"state": "done"}
+        try:
+            res = json.loads(read_verified(m, f"{run.dir}/web_result.json"))
+        except (FileNotFoundError, ValueError):
+            res = {}
+        st.update(id=run.id, case=name, source="worked", mission=m.id, created=int(run.id.split("-")[0]),
+                  passed=res.get("passed", st.get("passed")), exit_code=res.get("exit_code", st.get("exit_code")))
+        out.append(st)
+    return out
+
+
+def linked_run(app, ws, tool: str, run_id: str):
+    """(mission, run, case name) when ``run_id`` is the example run of an unchanged loaded case."""
+    for name, m, run in _live_links(app["missions"], ws, tool):
+        if run.id == run_id:
+            return m, run, name
+    return None
+
+
+def linked_result(request, ws, tool: str, run_id: str) -> dict | None:
+    hit = linked_run(request.app, ws, tool, run_id)
+    if hit is None:
+        return None
+    m, run, name = hit
+    out = _run_result(m, run, request.get("lang", "en"))
+    out["status"] = dict(out.get("status") or {}, case=name, source="worked", mission=m.id)
+    return out
+
+
+def linked_file(request, ws, tool: str, run_id: str, fname: str) -> tuple[str, bytes] | None:
+    hit = linked_run(request.app, ws, tool, run_id)
+    if hit is None or "/" in fname or "\\" in fname or fname.startswith("."):
+        return None
+    m, run, _name = hit
+    try:
+        return fname, read_verified(m, f"{run.dir}/out/{fname}")
+    except FileNotFoundError:
+        return None
+
+
+def linked_zip(request, ws, tool: str, run_id: str, readme: str) -> bytes | None:
+    hit = linked_run(request.app, ws, tool, run_id)
+    if hit is None:
+        return None
+    m, run, name = hit
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr(f"case/{name}", read_verified(m, run.case))
+        prefix = f"{run.dir}/out/"
+        for rel in sorted(m.manifest):
+            if rel.startswith(prefix) and "/" not in rel[len(prefix):]:
+                z.writestr(f"results/{rel[len(prefix):]}", read_verified(m, rel))
+        if f"{run.dir}/web_result.json" in m.manifest:
+            z.writestr("results/web_result.json", read_verified(m, f"{run.dir}/web_result.json"))
+        z.writestr("README.txt", readme)
+    return buf.getvalue()
+
+
+def unlink_run(app, ws, tool: str, run_id: str) -> bool:
+    """Forget the link that shows ``run_id`` (the person's "Delete" on an example run)."""
+    links = read_links(ws, tool)
+    keep = {k: v for k, v in links.items() if not (isinstance(v, dict) and v.get("run") == run_id)}
+    if keep == links:
+        return False
+    _write_links(ws, tool, keep)
+    return True
+
+
 def _run_result(m, run, lang: str) -> dict:
     out = runner_mod.read_run(m.root / run.dir)
     if "markdown" in out:
@@ -181,6 +323,9 @@ def _tool_title(request, key: str) -> tuple[str, str]:
     if key in chain.TOOLS:
         ti = chain.TOOLS[key][1]
         return (ti.get(request["lang"]) or ti["en"]), (request["lang"] if ti.get(request["lang"]) else "en")
+    name = _t(request, f"wx.tool.{key}")         # steps recorded by the thread job (spacecdf, simconfig)
+    if name != f"wx.tool.{key}":
+        return name, request["lang"]
     return key, "en"
 
 
@@ -309,7 +454,13 @@ async def missions_page(request):
             continue
         t, tl = _bi(request, m.title, m.id)
         d, dl = _bi(request, m.description)
-        tools = ", ".join(f'<a href="{e(_step_url(m, s))}">{e(_tool_title(request, s.tool)[0])}</a>' for s in m.thread)
+        first = {}                                # each tool once, linked to its first step
+        for s in m.thread:
+            first.setdefault(s.tool, s)
+        tools = ", ".join(
+            (f'<a href="{e(_step_url(m, s))}">{e(_tool_title(request, s.tool)[0])}</a>' if s.tool in request.app["tools"]
+             else f'<a href="/missions/{e(mid)}#s-{e(s.id)}">{e(_tool_title(request, s.tool)[0])}</a>')
+            for s in first.values())
         rows.append(f'<li class="wx-card"><h2><a href="/missions/{e(mid)}"{_lang_attr(request, tl)}>{e(t)}</a></h2>'
                     f'<p{_lang_attr(request, dl)}>{e(d)}</p><p>{e(_t(request, "wx.thread_tools"))} {tools}</p></li>')
     body = _crumbs(request, [(_t(request, "nav.all_tools"), "/"), (title, None)]) + f"<h1>{e(title)}</h1>"
@@ -400,14 +551,17 @@ async def mission_page(request):
             f'<li class="wx-step" id="s-{e(st.id)}"><div class="wx-step-head"><span class="wx-n" aria-hidden="true">{i}</span>'
             f'<h3><span class="visually-hidden">{e(_t(request, "wx.step_n", n=i))} </span>'
             f'<span{_lang_attr(request, stl)}>{e(stt)}</span></h3>'
-            f'<p class="wx-tags"><span{_lang_attr(request, ttl)}>{e(tt)}</span> <code>c2o-{e(st.tool)}</code>'
+            f'<p class="wx-tags"><span{_lang_attr(request, ttl)}>{e(tt)}</span>'
+            + (f' <code>c2o-{e(st.tool)}</code>' if installed else "")
+            + ''
             + (" · " + " · ".join(tags) if tags else "") + "</p></div>"
             f'<dl class="wx-dl"><dt>{e(_t(request, "wx.seeded_from"))}</dt><dd>{_seed_list(request, m, st, compact=True)}</dd>'
             f'<dt>{e(_t(request, "wx.feeds"))}</dt><dd>{feeds}</dd>'
             f'<dt>{e(_t(request, "wx.approval"))}</dt><dd>{_decision(request, st.approval)}'
             + (f' <code>{e(str(st.approval.get("id", "")))}</code>' if st.approval else "") + "</dd>"
             f'<dt>{e(_t(request, "wx.cases"))}</dt><dd>' + ", ".join(f'<code>{e(PurePosixPath(c).name)}</code>' for c in st.cases)
-            + f'</dd></dl><p class="wx-links">{links}</p></li>')
+            + "</dd>" + _notes_dd(request, st) + _actions_dd(request, st, compact=True)
+            + f'</dl><p class="wx-links">{links}</p></li>')
     body = (_crumbs(request, [(_t(request, "nav.all_tools"), "/"), (_t(request, "wx.missions_title"), "/missions"),
                               (title, None)])
             + f'<h1{_lang_attr(request, tl)}>{e(title)}</h1><p class="lead"{_lang_attr(request, dl)}>{e(desc)}</p>'
@@ -447,7 +601,39 @@ def _approval_block(request, st) -> str:
                  + _outcome("pass", _t(request, "wx.ap.content_ok"))))
     if st.approval_file:
         rows.append((_t(request, "wx.ap.file"), f'<code>{e(st.approval_file)}</code>'))
-    return '<dl class="wx-dl">' + "".join(f"<dt>{e(k)}</dt><dd>{v}</dd>" for k, v in rows) + "</dl>"
+    return ('<dl class="wx-dl">' + "".join(f"<dt>{e(k)}</dt><dd>{v}</dd>" for k, v in rows)
+            + _actions_dd(request, st) + _notes_dd(request, st) + "</dl>")
+
+
+def _notes_dd(request, st) -> str:
+    """The step's notes (how it was run, platform notes), in the page language."""
+    if not getattr(st, "notes", None):
+        return ""
+    t, tl = _bi(request, st.notes)
+    return f'<dt>{e(_t(request, "wx.notes"))}</dt><dd class="wx-notes"{_lang_attr(request, tl)}>{e(t)}</dd>'
+
+
+def _actions_dd(request, st, compact: bool = False) -> str:
+    """The approval's actions: id, text, owner and due gate (WORKFLOW 3.4); compact gives ids and gates only."""
+    acts = [a for a in ((st.approval or {}).get("actions") or []) if isinstance(a, dict)]
+    if not acts:
+        return ""
+    if compact:
+        items = ", ".join(f'<span class="mono">{e(str(a.get("id", "")))}</span> ({e(_t(request, "wx.ap.due_short", g=str(a.get("due", "–"))))})'
+                          for a in acts)
+        return f'<dt>{e(_t(request, "wx.ap.actions"))}</dt><dd>{items}</dd>'
+    lis = []
+    for a in acts:
+        txt = a.get("text")
+        t, tl = _bi(request, txt) if isinstance(txt, dict) else (str(txt or ""), "en")
+        meta = _t(request, "wx.ap.owner_due", owner=str(a.get("owner", "")), g=str(a.get("due", "–")))
+        if a.get("assigned"):
+            meta += " · " + _t(request, "wx.ap.assigned")
+        if a.get("merges"):
+            meta += " · " + _t(request, "wx.ap.merges", ids=", ".join(str(x) for x in a["merges"]))
+        lis.append(f'<li><span class="mono">{e(str(a.get("id", "")))}</span> <span{_lang_attr(request, tl)}>{e(t)}</span>'
+                   f' <span class="note">({e(meta)})</span></li>')
+    return f'<dt>{e(_t(request, "wx.ap.actions"))}</dt><dd><ul class="wx-acts">{"".join(lis)}</ul></dd>'
 
 
 def _result_block(request, m, run, res: dict) -> str:
@@ -468,6 +654,9 @@ def _result_block(request, m, run, res: dict) -> str:
         parts.append(f'<p lang="en">{e(str(res["error"]))}</p>')
     parts.append(f'<p class="note">{e(_t(request, "wx.run_id", id=run.id))}'
                  + (f' · {e(_t(request, "wx.run_lang", language=st.get("lang")))}' if st.get("lang") else "") + "</p></div>")
+    viz = res.get("viz") or {}
+    if viz.get("panels") or viz.get("verdicts"):     # the graphic view, drawn by static/viz (viz_app.js)
+        parts.append(f'<div class="wx-viz-run" data-viz-run="{e(json.dumps(viz))}"></div>')
     if checks:
         rows = [[e(str(c.get("name", ""))),
                  _outcome("pass" if c.get("passed") else "fail", _t(request, "res.pass" if c.get("passed") else "res.fail")),
@@ -480,7 +669,7 @@ def _result_block(request, m, run, res: dict) -> str:
         rows = [[e(r[0])] + [f'<span class="mono">{e(c)}</span>' for c in r[1:len(head)]] for r in nums["rows"]]
         parts.append(_table(_t(request, "res.numbers"), head, rows))
     view = res.get("view") or {}
-    if view.get("charts"):
+    if view.get("charts") and not (viz.get("panels") or viz.get("verdicts")):
         parts.append(f'<div class="wx-charts" data-charts="{e(json.dumps(view["charts"]))}"></div>')
     for f in res.get("figures") or []:
         parts.append(f'<figure class="png"><img src="{e(files_url + f)}" alt="{e(_t(request, "res.figure_alt", name=f))}">'
@@ -582,6 +771,18 @@ def _latest_run(ws, tool: str, case: str):
     return None
 
 
+def _mine_result(request, ws, tool: str, name: str):
+    """(run id, read_run result) of my latest run of ``name``, else of the example run it is
+    still linked to (an unchanged loaded case), else (None, None)."""
+    rid = _latest_run(ws, tool, name)
+    if rid:
+        return rid, runner_mod.read_run(ws.run_path(tool, rid))
+    for n, m, run in _live_links(request.app["missions"], ws, tool):
+        if n == name:
+            return run.id, _run_result(m, run, request.get("lang", "en"))
+    return None, None
+
+
 def comparison(request, m, tool: str, mine_name: str | None, ex_path: str | None) -> dict:
     """Everything the compare page and API show. Reads only the person's own workspace."""
     p = request["person"]
@@ -595,7 +796,9 @@ def comparison(request, m, tool: str, mine_name: str | None, ex_path: str | None
         mine_name = None
     if mine_name is None and mine_cases:
         names = {PurePosixPath(c).name: c for c in ex_cases}
-        mine_name = next((n for n in mine_cases if n in names), mine_cases[0])
+        ran = {PurePosixPath(r.case).name for st in steps for r in st.runs}     # not a sibling data file
+        mine_name = next((n for n in mine_cases if n in ran),
+                         next((n for n in mine_cases if n in names), mine_cases[0]))
     if ex_path is None and ex_cases:
         ex_path = next((c for c in ex_cases if PurePosixPath(c).name == mine_name), ex_cases[0])
     out = {"mission": m.id, "tool": tool, "mine": mine_name, "example": ex_path, "mine_cases": mine_cases,
@@ -617,9 +820,8 @@ def comparison(request, m, tool: str, mine_name: str | None, ex_path: str | None
         mine_doc = None
         out["mine_unreadable"] = True
     out["inputs"] = compare.diff_docs(mine_doc, yaml.safe_load(ex_text), m.rel_tol, m.abs_tol)
-    rid = _latest_run(ws, tool, mine_name)
+    rid, mine_res = _mine_result(request, ws, tool, mine_name)
     out["mine_run"] = rid
-    mine_res = runner_mod.read_run(ws.run_path(tool, rid)) if rid else None
     if mine_res is not None and ex_res is not None:
         out["outputs"] = compare.diff_outputs(mine_res, ex_res, m.rel_tol, m.abs_tol)
         out["checks"] = compare.diff_checks(mine_res, ex_res)
@@ -739,7 +941,8 @@ async def compare_page(request):
             parts.append(f'<p>{e(_t(request, "wx.cmp.no_mine_run", name=c["mine"]))} '
                          f'<a href="/{e(key)}">{e(_t(request, "wx.cmp.go_run"))}</a></p>')
         else:
-            parts.append(f'<p class="note">{e(_t(request, "wx.cmp.runs", mine=c["mine_run"], example=c["example_run"]))}</p>')
+            key = "wx.cmp.runs_linked" if c["mine_run"] == c["example_run"] else "wx.cmp.runs"
+            parts.append(f'<p class="note">{e(_t(request, key, mine=c["mine_run"], example=c["example_run"]))}</p>')
             if c.get("viz"):
                 labels = {"mine": _t(request, "wx.cmp.mine"), "example": _t(request, "wx.cmp.example")}
                 parts.append(f'<div class="wx-viz" data-viz-mine="{e(json.dumps(c["viz"]["mine"]))}" '
@@ -853,12 +1056,16 @@ async def api_load(request):
     tools = _scope(request, m, data.get("tool"))
     overwrite = data.get("overwrite") is True
     ws = _srv().ws_of(request, p)
-    plan, conflicts = [], []
+    plan, conflicts, links = [], [], {}
     for t in tools:
         for st in m.steps_for(t):
+            run_of = {r.case: r.id for r in st.runs}
             for c in st.cases:
                 name = ws_mod.normal_case_name(PurePosixPath(c).name)
                 text = read_verified(m, c).decode("utf-8")
+                text = registry.localise_inputs(request.app["tools"][t], text)
+                if c in run_of:                  # show the approved run until the case is edited
+                    links.setdefault(t, {})[name] = {"mission": m.id, "run": run_of[c], "sha": _sha(text)}
                 try:
                     have = ws.read_case(t, name)
                 except FileNotFoundError:
@@ -877,6 +1084,8 @@ async def api_load(request):
     for t, name, text in plan:
         ws.write_case(t, name, text, cfg.user_quota_mb)
         written.append({"tool": t, "name": name})
+    for t, new in links.items():
+        _write_links(ws, t, {**read_links(ws, t), **new})
     msg = _t(request, "wx.loaded", n=len(written)) if written else _t(request, "wx.loaded_none")
     return web.json_response({"written": written, "message": msg})
 
@@ -897,6 +1106,7 @@ async def api_clear(request):
         for c in ws.list_cases(t):
             if ws.delete_case(t, c["name"]):
                 n_cases += 1
+        _write_links(ws, t, {})
         rd = ws.runs_dir(t)
         if rd.is_dir():
             for r in list(rd.iterdir()):

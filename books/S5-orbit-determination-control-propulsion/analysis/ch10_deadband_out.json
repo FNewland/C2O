@@ -6,14 +6,18 @@
     "dv_per_correction_m_s": 1.1036530347118334,
     "corrections_2yr": 13.69432258467921,
     "dv_2yr_m_s": 15.113780678904007,
-    "burn_time_bol_s": 20.735299440040507
+    "burn_time_bol_s_former": 20.735299440040507,
+    "arcs_per_correction": 14.230226316315703,
+    "arcs_2yr": 194.87330962861856
   },
   "alt_pm500m": {
     "cycle_days": 26.671636931397433,
     "dv_per_correction_m_s": 0.5518265173559167,
     "corrections_2yr": 27.38864516935842,
     "dv_2yr_m_s": 15.113780678904007,
-    "burn_time_bol_s": 10.367649720020253
+    "burn_time_bol_s_former": 10.367649720020253,
+    "arcs_per_correction": 7.115113158157851,
+    "arcs_2yr": 194.87330962861856
   },
   "alt_pm1000m_k1p5": {
     "cycle_days": 35.56218257519658

@@ -15,7 +15,7 @@ Script: `analysis/ch08_demise_screen.py` (output `ch08_demise_screen.out.json` /
 | Hot-wall factor | 1 − c_p,air T/h₀, h₀ = v²/2 + c_p,air × 250 K | [E] | method |
 | Fragment C_D | 1.0 on S/4 | [A] | tumbling bluff body |
 | Materials (ρ, c_p, T_m, h_f, ε) | Al 2700, 960, 855 K, 390 kJ/kg, 0.30; stainless 7900, 500, 1700 K, 270 kJ/kg, 0.35; Ti-6Al-4V 4430, 560, 1900 K, 390 kJ/kg, 0.30; glass 2500, 840, 1500 K, 0, 0.85; soft iron 7870, 450, 1810 K, 250 kJ/kg, 0.35 | [E] | rounded handbook values; glass treated with a single softening temperature |
-| Tank | Al, 0.18 kg, 560 cm³ sphere | [A]/[C] | X-3; prop.yaml |
+| Former tank (WE 8.3 only; not in the baseline screen) | Al, 0.18 kg, 560 cm³ sphere | [A]/[C] | X-3; former prop.yaml |
 | Flywheels | 4 × 0.10 kg steel discs; r from I = mr²/2 | [A]/[C] | X-5; aocs.yaml |
 | Optics | 3 × 0.10 kg glass discs, 50 mm dia. | [A] | X-4 split `[ASSUMPTION]` |
 | MTQ cores | 3 × 0.03 kg soft iron, 8 mm dia. | [A] | `[ASSUMPTION]` (EXTENSIONS_ch08 X-ch8-1) |

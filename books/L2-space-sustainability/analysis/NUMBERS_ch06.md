@@ -9,9 +9,9 @@ Integrator and density: `00_baseline_check.py` (CIRA-72 table, mean and ×0.35).
 |---|---|---|---|
 | r₁, r_p | R_E + 513 km, R_E + 390 km; R_E = 6 378.137 km | [C] | orbit.yaml, prop.yaml, NUMBERS.md inputs |
 | μ | 398 600.4418 km³/s² | [C] | prop.yaml |
-| Masses | 12.0 kg dry, 0.400 kg propellant, 0.145 kg active-phase use | [C] | prop.yaml |
+| Masses | 12.0 kg dry, 0.378 kg iodine, 24.64 m/s active phase (12.351 kg at disposal); former 0.400 kg, 0.145 kg | [C] | prop.yaml; S5 Ch 10 |
 | Isp | 220 / 196 s; 205 s bracket | [C] | prop.yaml |
-| Thrust | 0.33 N at 22 bar, ∝ p; 0.14 N at 9.33 bar; 0.15–0.22 N during disposal | [C] | prop.yaml; NOM-014 |
+| Thrust | 0.80 mN (N1), 20-min arcs of 0.0776 m/s; former 0.33 N at 22 bar to 0.14 N at 9.33 bar | [C] | prop.yaml; NOM-014 |
 | Drag make-up | 7.56 m/s/yr design case | [D] | NUMBERS.md H5 |
 | Sail classes | 1.0 m² / 0.25 kg; 2.2 m² / 0.285 kg | [E] | SSTSOA2026 (classes; datasheets not checked) |
 | Sail effective-area factor f | 1.0 face-on; 0.5 tumbling plate; 0.38 calibration | [D]/[E] | Cauchy plate average; SpaceCDF disposal.py `SAIL_EFFECTIVE_FRACTION` (primary source not re-checked) |
@@ -34,12 +34,12 @@ Integrator and density: `00_baseline_check.py` (CIRA-72 table, mean and ×0.35).
 | 6-10 | Margin at 390 km, solar minimum | 16.6 | % | `margin_solmin_pct_at_390` | = H3b note |
 | 6-11 | Perigee 200 km: Δv, lifetime mean / solmin (P1) | 88.89 m/s; 0.067 / 0.191 yr | — | `perigee_200_*` | 1/k: 0.191/0.067 = 2.85 |
 | 6-12 | Δv for 50 km perigee (direct re-entry) | 133.4 | m/s | `direct_reentry_perigee_50km_dv_m_s` | linearised ≈ 7605×463/(4×6891) = 128 |
-| 6-13 | Capability, mean Isp | 66.9 | m/s | `WE6_3.capability_mean_isp_m_s` | = H4a |
-| 6-14 | Disposal share of capability / of required | 51.3 / 53.5 | % | `share_*` | = H4b |
-| 6-15 | Disposal propellant | 0.207–0.217 | kg | `prop_disposal_isp*` | = H4c; brackets prop.yaml 0.211 |
-| 6-16 | Reserve 1.1 × Δv | 37.8 | m/s | `reserve_1p1_m_s` | = H4d |
+| 6-13 | Capability | 354.3 | m/s | `WE6_3.capability_m_s` | = H4a |
+| 6-14 | Disposal share of capability / of required | 10.0 / 54.1 | % | `share_*` | = H4b2 |
+| 6-15 | Disposal iodine | 38.4 / 97.8 | g | `disposal_iodine_g_*` | = H4c |
+| 6-16 | Reserve 1.1 × Δv as arcs | 39.16 | m/s | `reserve_1p1_m_s` | = H4d |
 | 6-17 | Drag make-up 2 yr; 20 % overrun; margin left | 15.1; 3.02; −0.22 | m/s | `dragmakeup_2yr_design_m_s`, `overrun_20pct_2yr_m_s`, `overrun_20pct_left_mean_isp_m_s` | 0.2 × 15.12 by hand |
-| 6-18 | One-year extension cost incl. 5 % + 10 % margins; margin after | 8.73; −5.93 (mean Isp), −7.03 (blowdown) | m/s | `extension_*`, `margin_after_*` | agrees with ch04_rules_matrix R5 (−5.9, −7.0) |
+| 6-18 | One-year extension cost incl. 5 % + 10 % margins; arcs; starts after | 8.73 m/s; 112.6 arcs; 961 starts | — | `extension_*`, `mission_starts_3yr` | agrees with ch04_rules_matrix R5; former margin after −5.93 / −7.03 m/s |
 | 6-19 | Sail lifetimes (Table 6.1) | see table | yr | `WE6_4.sails` | lifetime ∝ B: 14.15 × 9.77/77.9 = 1.77 |
 | 6-20 | Sail area for 5 yr solmin (0.25 kg sail) f = 1.0 / 0.5 / 0.38 | 0.132 / 0.264 / 0.348 | m² | `sail_area_needed_for_5yr_solmin_m2` | closed form from B ∝ lifetime |
 | 6-21 | Massless-sail sizing (P3): B, A_eff, added, deployed | 27.5 kg/m²; 0.198; 0.128; 0.26 / 0.34 m² | — | `P3_massless_sail` | hand |

@@ -39,6 +39,8 @@ where it is first used.
 
 ### X-3 Propellant tank material and mass: aluminium alloy liner, 0.18 kg [ASSUMPTION]
 
+> **Status 2026-12-04.** The iodine baseline has no propellant tank, so X-3 now applies only to the former monopropellant module used in Worked Example 8.3. The iodine thruster (1.2 kg wet, about 0.82 kg dry by estimate) is not in the demise screen because its materials are not published; an extension for it waits on supplier data.
+
 - **Proposed value.** Aluminium-alloy tank of 560 cm³ (prop.yaml `tank_volume_cm3`), about
   0.18 kg, inside the 1.15 kg propulsion dry mass (prop.yaml comment).
 - **Reasoning.** Chapter 8's demise screening needs a tank material; ESSBHBU003 names titanium
@@ -141,6 +143,8 @@ Chapter-local identifiers were renumbered on merging: X-ch7-1 → X-10, X-ch8-1 
 ## From Chapter 7
 
 ### X-10 Pressurant gas: nitrogen [ASSUMPTION]
+
+> **Status 2026-12-04.** The iodine baseline has no pressurant; X-10 applies only to the former module's worked examples in Chapter 7.
 
 - **Proposed value.** Nitrogen (γ = 1.4); helium (γ = 5/3) shown as the alternative.
 - **Reasoning.** The stored-energy bound pV/(γ−1) needs γ. prop.yaml gives pressures and volumes but not the gas.

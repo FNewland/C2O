@@ -183,9 +183,9 @@ E4, E5 (48 B), E6 (0.30 kg); [ASSUMPTION A4] 10⁶ messages/day.
 | Segment size | 2500 | MB | 20 000 / 8 | — |
 | Decoded AIS per day / per orbit | 48.0 / 3.15 | MB | 48 B × 10⁶ [A4]; /15.24 | — |
 | Days of AIS in segment 7 | 52.1 | days | 2500 / 48 | via per-orbit route: 52.08 |
-| Variant dry / wet mass | 12.3 / 12.7 | kg | 12.0 / 12.40 + 0.30 | — |
-| Excess over CDS 12.00 kg | 0.7 | kg | 12.7 − 12.00 | — |
-| Unmodelled mass (series baseline) | 0.77 | kg | 12.0 − 11.23 | baseline register |
+| Variant dry / wet mass | 12.3 / 12.678 | kg | 12.0 / 12.378 + 0.30 (iodine baseline; 12.7 before 2026-12-04) | — |
+| Excess over CDS 12.00 kg | 0.678 | kg | 12.678 − 12.00 | — |
+| Unmodelled mass | 1.10 (0.77 + 0.33 saved by the iodine unit) | kg | 12.0 − 10.90 | iodine baseline note §3.3 |
 | Face areas ±X / ±Y / ±Z | 0.0827 / 0.0366 / 0.0226 | m² | `geometry.yaml` bus size | 0.226×0.366 etc. |
 | λ at 161.975 MHz; λ/4 | 1.851; 0.4627 | m | c/f | S1 in NUMBERS.md (0.4627 m) |
 | Bus Z / λ (AIS) | 0.198 | — | 0.366/1.851 | — |

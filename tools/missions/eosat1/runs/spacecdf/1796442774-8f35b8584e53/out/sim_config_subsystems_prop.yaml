@@ -1,0 +1,72 @@
+# subsystems/prop.yaml — simulator configuration exported by SpaceCDF from study EOSAT-1
+# Each value carries its source: `design: ...` (the SpaceCDF design model) or
+# `C2O default: ...` (a documented default; the EOSAT-1 reference value unless stated).
+# A key without its own note takes the note of the block above it.
+#
+model: prop_basic  # C2O default: EOSAT-1 reference value (no design source)
+propellant: iodine (solid)  # C2O default: EOSAT-1 reference value (no design source)
+sc_dry_mass_kg: 4.648  # design: physics closure: spacecraft mass
+propellant_mass_kg: 0.1  # design: propulsion.propellant_mass_kg
+residual_propellant_kg: 0.019  # C2O default: EOSAT-1 reference value (no design source)
+thrust_n: 0.0008  # C2O default: EOSAT-1 reference value (no design source)
+isp_s: 1165.0  # C2O default: EOSAT-1 reference value (no design source)
+firing_power_w: 60.0  # C2O default: EOSAT-1 reference value (no design source)
+thrust_low_n: 0.00035  # C2O default: EOSAT-1 reference value (no design source)
+isp_low_s: 1165.0  # C2O default: EOSAT-1 reference value (no design source)
+firing_power_low_w: 50.0  # C2O default: EOSAT-1 reference value (no design source)
+thrust_axis: [1.0, 0.0, 0.0]  # C2O default: EOSAT-1 reference value (no design source)
+thrust_offset_mm: 5.0  # C2O default: EOSAT-1 reference value (no design source)
+ignition_time_s: 60.0  # C2O default: EOSAT-1 reference value (no design source)
+ignition_power_w: 35.0  # C2O default: EOSAT-1 reference value (no design source)
+ppu_standby_power_w: 2.0  # C2O default: EOSAT-1 reference value (no design source)
+grid_voltage_v: 1100.0  # C2O default: EOSAT-1 reference value (no design source)
+beam_current_ma: 12.0  # C2O default: EOSAT-1 reference value (no design source)
+vapour_a: 21.576  # C2O default: EOSAT-1 reference value (no design source)
+vapour_b_k: 7383.0  # C2O default: EOSAT-1 reference value (no design source)
+vapour_nominal_kpa: 3.47  # C2O default: EOSAT-1 reference value (no design source)
+reservoir_heater_w: 20.0  # C2O default: EOSAT-1 reference value (no design source)
+arm_code: 0xA5C3  # C2O default: propulsion safety table not in the design (EOSAT-1 inhibits / interlocks)
+arm_window_s: 300.0  # C2O default: propulsion safety table not in the design (EOSAT-1 inhibits / interlocks)
+max_burn_dv_m_s: 0.5  # C2O default: EOSAT-1 reference value (no design source)
+interlocks:  # C2O default: propulsion safety table not in the design (EOSAT-1 inhibits / interlocks)
+  reservoir_min_c: 80.0
+  reservoir_max_c: 110.0
+  prop_min_g: 19.0
+  aocs_modes: [4, 5, 9]
+  att_err_max_deg: 2.0
+  soc_min_pct: 45.0
+  min_phase: 6
+  allow_eclipse_burn: false
+abort: {att_err_max_deg: 2.0, reservoir_min_c: 75.0, reservoir_max_c: 110.0, t_burn_max_s: 1800.0}  # C2O default: propulsion safety table not in the design (EOSAT-1 inhibits / interlocks)
+param_ids:
+  state: 0x0B00  # C2O default: EOSAT-1 reference value (no design source)
+  propellant_mass: 0x0B02  # C2O default: EOSAT-1 reference value (no design source)
+  propellant_pct: 0x0B03  # C2O default: EOSAT-1 reference value (no design source)
+  tank_temp: 0x0B04  # C2O default: EOSAT-1 reference value (no design source)
+  thrust_est: 0x0B09  # C2O default: EOSAT-1 reference value (no design source)
+  isp_est: 0x0B0A  # C2O default: EOSAT-1 reference value (no design source)
+  dv_accum: 0x0B0B  # C2O default: EOSAT-1 reference value (no design source)
+  dv_remaining: 0x0B0C  # C2O default: EOSAT-1 reference value (no design source)
+  burn_status: 0x0B0D  # C2O default: EOSAT-1 reference value (no design source)
+  burn_dv_cmd: 0x0B0E  # C2O default: EOSAT-1 reference value (no design source)
+  burn_dv_achieved: 0x0B0F  # C2O default: EOSAT-1 reference value (no design source)
+  burn_time_cmd: 0x0B10  # C2O default: EOSAT-1 reference value (no design source)
+  burn_time_elapsed: 0x0B11  # C2O default: EOSAT-1 reference value (no design source)
+  burn_count: 0x0B12  # C2O default: EOSAT-1 reference value (no design source)
+  total_on_time: 0x0B13  # C2O default: EOSAT-1 reference value (no design source)
+  abort_reason: 0x0B14  # C2O default: EOSAT-1 reference value (no design source)
+  arm_inhibit_mask: 0x0B15  # C2O default: EOSAT-1 reference value (no design source)
+  leak_rate: 0x0B16  # C2O default: EOSAT-1 reference value (no design source)
+  thrust_offset_torque: 0x0B17  # C2O default: EOSAT-1 reference value (no design source)
+  sc_mass: 0x0B18  # C2O default: EOSAT-1 reference value (no design source)
+  orbit_epoch_version: 0x0B19  # C2O default: EOSAT-1 reference value (no design source)
+  sma_km: 0x0B1A  # C2O default: EOSAT-1 reference value (no design source)
+  power_draw: 0x0B1B  # C2O default: EOSAT-1 reference value (no design source)
+  reservoir_vapour: 0x0B1C  # C2O default: EOSAT-1 reference value (no design source)
+  neut_select: 0x0B1D  # C2O default: EOSAT-1 reference value (no design source)
+  neut_a_state: 0x0B1E  # C2O default: EOSAT-1 reference value (no design source)
+  neut_b_state: 0x0B1F  # C2O default: EOSAT-1 reference value (no design source)
+  beam_current: 0x0B20  # C2O default: EOSAT-1 reference value (no design source)
+  grid_voltage: 0x0B21  # C2O default: EOSAT-1 reference value (no design source)
+thrust_bol_n: 0.0011  # design: Iodine ion thruster (KB thrust_n)
+isp_bol_s: 2450.0  # design: Iodine ion thruster (KB isp_s)

@@ -1,0 +1,207 @@
+schema: c2o.spacecdf.study/1
+title: EOSAT-1 study as entered in SpaceCDF
+template: 6u_eo_cubesat
+mission_need:
+  problem_statement: Coastal agencies lack frequent multispectral ocean-colour imagery
+    to follow surface currents and blooms between the passes of the large missions.
+  operational_context: One 6U spacecraft in a 513 km Sun-synchronous orbit (LTAN 10:00),
+    operated by a student team from one control room through Svalbard, Troll and Inuvik.
+  objectives:
+  - id: OBJ-1
+    text: Image coastal waters in four bands (443, 560, 665, 865 nm).
+    priority: primary
+    type: performance
+    measurable_criterion: Ground sample distance <= 10 m at nadir, SNR >= 100 at 443
+      nm
+  - id: OBJ-2
+    text: Deliver the images of a day to the ground within 24 h.
+    priority: primary
+    type: timeliness
+    measurable_criterion: '>= 2 GB per day downlinked'
+  - id: OBJ-3
+    text: Operate for 3 years.
+    priority: primary
+    type: performance
+    measurable_criterion: Design life 3 years with end-of-life power balance positive
+  - id: OBJ-4
+    text: Leave orbit within 5 years of the end of the mission.
+    priority: constraint
+    type: sustainability
+    measurable_criterion: Residual lifetime <= 5 years after disposal
+  success_criteria:
+  - One year of four-band imagery of the reference coastal sites delivered
+  - Disposal manoeuvres completed and passivation confirmed
+requirements:
+  name: EOSAT-1
+  mission_type: earth_observation
+  orbit:
+    orbit_type: sso
+    altitude_km: 513.0
+    inclination_deg: 97.39
+    eccentricity: 0.00012
+    raan_deg: 120.0
+    ltan: '10:00'
+    repeat_cycle_days: null
+    delta_v_insertion_ms: 0.0
+    delta_v_maintenance_ms: 0.0
+    mission_duration_years: 3.0
+    deorbit_required: true
+  payloads:
+  - name: Multispectral Imager
+    type: optical_imager
+    mass_kg: 1.5
+    power_w: 20.0
+    power_peak_w: 45.0
+    data_rate_mbps: 100.0
+    data_volume_per_day_gb: 2.0
+    pointing_accuracy_deg: 0.1
+    pointing_stability_deg_s: 0.01
+    temperature_range_c:
+    - -20.0
+    - 40.0
+    fov_deg: 5.0
+    duty_cycle_percent: 25.0
+    description: 4-band ocean colour imager (443, 560, 665, 865 nm)
+    gsd_m: null
+    swath_km: null
+    wavelengths_nm: []
+    data_per_image_mb: null
+  design_lifetime_years: 3.0
+  reliability_target: 0.9
+  success_horizon_months: null
+  target_cost_meur: 10.0
+  target_mass_kg: 16.0
+  spacecraft_class: nano
+  num_spacecraft: 1
+  launch_date_target: null
+  ground_stations:
+  - KSAT Svalbard
+  - KSAT Troll
+  link:
+    band: null
+    downlink_frequency_mhz: null
+    uplink_frequency_mhz: null
+    downlink_rate_bps: null
+    uplink_rate_bps: null
+    tx_power_w: null
+    tx_antenna_gain_dbi: null
+    tx_losses_db: null
+    rx_antenna_gain_dbi: null
+    system_noise_temp_k: null
+    slant_range_km: null
+    required_ebn0_db: null
+    margin_db: null
+    source: null
+  launch_vehicle: null
+  disposal_method: null
+  constraints: {}
+product_tree:
+- subsystem: Structure
+  domain: structure
+  parts:
+  - name: Structure 6U
+    kb: struct-isis-6u
+    quantity: 1
+- subsystem: EPS
+  domain: power
+  parts:
+  - name: EPS PCDU
+    kb: eps-gom-nanopow-p60
+    quantity: 1
+    overrides:
+      power_avg_w: 3.0
+  - name: Battery
+    kb: bat-gom-nanopow-bp8
+    quantity: 1
+  - name: Body solar cells
+    kb: null
+    quantity: 1
+    overrides:
+      performance:
+        face_areas_m2:
+          px: 0.06
+          mx: 0.06
+          py: 0.03
+          my: 0.03
+          pz: 0.018
+          mz: 0.0
+        cell_efficiency_percent: 29.5
+        cell_type: triple_junction_gaas
+        deployment: body_mounted
+  - name: Solar wing
+    kb: null
+    quantity: 2
+    overrides:
+      performance:
+        area_m2: 0.12
+        deployment: deployable
+  - name: Solar array drive
+    kb: null
+    quantity: 1
+    overrides:
+      power_avg_w: 0.0
+- subsystem: AOCS
+  domain: aocs
+  parts:
+  - name: Reaction wheel
+    kb: rw-cubespace-cubewheel-medium
+    quantity: 4
+    overrides:
+      power_avg_w: 0.5
+  - name: Star tracker
+    kb: st-berlin-space-nst1
+    quantity: 2
+  - name: Magnetorquer
+    kb: mtq-newspace-nctr-m012
+    quantity: 1
+  - name: GNSS receiver
+    kb: gps-skyfox-picostar
+    quantity: 1
+- subsystem: Communications
+  domain: ttc
+  parts:
+  - name: S-band transceiver
+    kb: txr-endurosat-sband
+    quantity: 1
+    overrides:
+      power_avg_w: 5.0
+      power_peak_w: 11.0
+  - name: S-band patch
+    kb: ant-endurosat-sband-patch
+    quantity: 1
+- subsystem: On-Board Computer
+  domain: obc
+  parts:
+  - name: OBC
+    kb: obc-gom-nanomind-a3200
+    quantity: 1
+    overrides:
+      power_avg_w: 3.0
+- subsystem: Payload
+  domain: payload
+  parts:
+  - name: Imager
+    kb: pl-imager-2u-eosat
+    quantity: 1
+    overrides:
+      power_avg_w: 2.4
+      power_peak_w: 5.5
+- subsystem: Thermal
+  domain: thermal
+  parts:
+  - name: Battery heater
+    kb: th-heater-kapton-05
+    quantity: 1
+    overrides:
+      power_avg_w: 8.0
+- subsystem: Propulsion
+  domain: propulsion
+  parts:
+  - name: Iodine ion thruster
+    kb: thr-thrustme-npt30-1u
+    quantity: 1
+ground_stations:
+- svalbard
+- troll
+- inuvik
+cdr_database: EOSAT-1 reference import (read only)

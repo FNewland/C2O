@@ -48,7 +48,7 @@ def main():
              base.lifetime_eccentric(h0, 390e3, B, base.SOLMIN))
 
     eool = add_years(t0, active)                                  # end of operational life
-    campaign_days = 10      # [ASSUMPTION: NOM-014 six burns + depletion + GPS check, ~10 days]
+    campaign_days = 31      # [ASSUMPTION: NOM-014 ~460 arcs over 30.1 days + a GPS orbit check]
     passivation_days = 2    # [ASSUMPTION: EOL-001 and EOL-002 in one or two days of passes]
     decom = eool + timedelta(days=campaign_days + passivation_days)
     ised_d19_applies_from = date(2028, 4, 1)   # SMSE-009-26 April 2026 + 2 yr (D19; O1 Ch 19)
@@ -157,11 +157,16 @@ def main():
     out["controlled_reentry"] = {
         "dv_390_to_50km_perigee_m_s": round(dv_target, 1),
         "check_linearised_m_s": round(dv_lin, 1),
-        "ratio_to_capability_66p9": round(dv_target / 66.9, 2),
+        "ratio_to_capability_354p3": round(dv_target / 354.3, 2),
+        "former_ratio_to_capability_66p9": round(dv_target / 66.9, 2),
+        "iodine_arcs_impulsive_equiv": round(dv_target / (0.0776 * 0.964), 0),
+        "note": "a targeted re-entry needs one short high-thrust burn; 0.80 mN cannot place the impact",
     }
     out["natural_5yr_altitude_km"] = {"solar_min": round(h5_min / 1e3, 1),
                                       "mean": round(h5_mean / 1e3, 1)}
-    out["prop_dry_share"] = {"prop_module_dry_kg": 1.15, "share_of_12kg_pct": round(100 * 1.15 / 12.0, 1)}
+    out["prop_dry_share"] = {"prop_unit_dry_kg_est": 0.82, "share_of_12kg_pct": round(100 * 0.82 / 12.0, 1),
+                             "former_prop_module_dry_kg": 1.15,
+                             "former_share_of_12kg_pct": round(100 * 1.15 / 12.0, 1)}
     (HERE / "ch13_obligations.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
     print(json.dumps(out, indent=2))
 

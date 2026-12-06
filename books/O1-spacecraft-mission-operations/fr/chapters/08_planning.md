@@ -101,7 +101,7 @@ Chaque type d'activité indique au minimum :
 | Collecte de servitude | 60 s | Non | Non | — | — | NOM-009 |
 | Chargement de logiciel | 1200 s (600–2400 s) | Oui | Non | État de charge de la batterie supérieur à 60 % | Prise de vue, vidage | NOM-006 |
 | Désaturation des roues | 1800 s (1200–3600 s) | Non | Non | Pas en pointage fin ; pas pendant une prise de vue | Prise de vue, vidage | NOM-007 |
-| Manœuvre orbitale | 2100 s (1500–3000 s) | Oui | Oui, pour la poussée | Préchauffage du lit catalytique de 1200 s avant la poussée ; pas de poussée en éclipse | Prise de vue, vidage, désaturation, étalonnage | NOM-004 / NOM-013 |
+| Manœuvre orbitale | 2700 s (2400–3600 s) | Oui | Oui, pour l'arc | Chauffe du réservoir d'environ 12 min, puis un arc de 20 min ; pas de poussée en éclipse | Prise de vue, vidage, désaturation, étalonnage | NOM-004 / NOM-013 |
 
 Les durées du tableau 8.3 couvrent toute la séquence, bien plus longue que sa partie « intéressante ». L'acquisition d'image, par exemple, prend des vues pendant environ 2 minutes, mais l'activité est réservée pour 660 s, car la séquence met d'abord en marche le refroidisseur du détecteur et attend 480 s que le plan focal atteigne sa température de prise de vue, attend ensuite que le contrôle d'attitude se stabilise en pointage fin, et seulement alors ouvre l'obturateur et prend les vues. La configuration de planification d'EOSAT-1 réservait autrefois 120 s pour cette même activité ; le contrôleur de conflits ne pouvait pas voir les chevauchements qui en résultaient, et des acquisitions planifiées échouaient à bord. La durée réservée doit couvrir toute la séquence.
 
@@ -122,10 +122,10 @@ Le modèle de puissance vérifie que la batterie reste au-dessus de son plancher
 | Repos (sans charge utile) | 19,8 | +25,3 | 19,9 | +27,1 |
 | Opérations nominales | 22,9 | +22,2 | 22,9 | +24,1 |
 | Journée nominale avec prise de vue | 26,5 | +18,6 | 26,4 | +20,6 |
-| Journée de manœuvre | 25,8 | +19,2 | 25,8 | +21,2 |
+| Journée de manœuvre (un arc de 20 min par orbite) | 39,6 | +5,5 | 39,0 | +8,0 |
 | Prise de vue continue | 46,1 | −1,0 | 46,6 | +0,4 |
 
-L'exploitation courante d'EOSAT-1 est largement excédentaire en puissance : une journée nominale avec deux acquisitions d'image laisse une marge de plus de 18 W au point le plus défavorable de l'année. La prise de vue continue, en revanche, ne peut pas être tenue. Le refroidisseur du détecteur et la charge des roues en pointage fin doublent à peu près la charge du bus. À l'époque de plus faible production, la batterie n'est à l'équilibre que si la prise de vue n'occupe pas plus d'environ 95 % de chaque orbite, et la limite tenable qui conserve une marge de conception de 10 % est d'environ 78 %. En pratique, une limite plus stricte s'impose avant (§8.3.5).
+L'exploitation courante d'EOSAT-1 est largement excédentaire en puissance : une journée nominale avec deux acquisitions d'image laisse une marge de plus de 18 W au point le plus défavorable de l'année. Une journée de manœuvre avec un arc de 60 W à chaque orbite, le rythme de la campagne de retrait, laisse 5,5 W, et le planificateur refuse déjà toute prise de vue pendant l'arc lui-même. La prise de vue continue, en revanche, ne peut pas être tenue. Le refroidisseur du détecteur et la charge des roues en pointage fin doublent à peu près la charge du bus. À l'époque de plus faible production, la batterie n'est à l'équilibre que si la prise de vue n'occupe pas plus d'environ 95 % de chaque orbite, et la limite tenable qui conserve une marge de conception de 10 % est d'environ 78 %. En pratique, une limite plus stricte s'impose avant (§8.3.5).
 
 Le modèle de planification n'est qu'une approximation. Le modèle de puissance d'un planificateur est généralement plus simple que le modèle d'ingénierie : il peut utiliser une charge de base fixe, une production fixe des générateurs pondérée par le cosinus de l'angle bêta, et une puissance d'activité ajoutée par-dessus. L'outil de planification d'EOSAT-1 est volontairement prudent de cette façon, et son état de charge absolu est inférieur à celui que prévoit la clôture d'ingénierie. L'équipe l'utilise pour ce qu'il fait bien : l'ordre des contraintes, les tendances sur une journée et les avertissements. L'affirmation de clôture relève de l'analyse d'ingénierie. Le même partage existe dans toute mission, et le travail de l'opérateur est de savoir à quel chiffre se fier pour quelle question.
 
@@ -151,7 +151,7 @@ Les contraintes thermiques entrent généralement dans le plan sous forme de lim
 
 Les activités qui exigent une attitude particulière se la disputent. Sur EOSAT-1, la prise de vue exige le pointage fin, une désaturation des roues ne peut pas se dérouler en pointage fin, et la manœuvre orbitale exige un mode compatible avec la poussée, avec une erreur d'attitude maintenue sous 2°. Le planificateur les traite comme des conflits et comme des intervalles obligatoires : une désaturation de 30 minutes au plus, suivie du temps de réacquisition du pointage fin, doit être achevée avant qu'une acquisition d'image puisse commencer.
 
-Les ergols interviennent à l'horizon à long terme. EOSAT-1 emporte 0,4 kg de monergol vert, de quoi fournir environ 67 m/s d'incrément de vitesse sur la durée de la mission. Le chapitre 9 explique comment ce bilan est réparti, et pourquoi l'essentiel en est une réserve à laquelle le plan ne doit jamais toucher.
+Les ergols interviennent à l'horizon à long terme. EOSAT-1 emporte 0,378 kg d'iode pour son propulseur électrique, de quoi fournir environ 354 m/s d'incrément de vitesse ; les heures de poussée, le nombre d'allumages et la puissance de jour qu'exige chaque arc s'épuisent avant l'iode. Le chapitre 9 explique comment ce bilan est réparti, et pourquoi l'essentiel en est une réserve à laquelle le plan ne doit jamais toucher.
 
 ### 8.3.7 Visualiser les ressources
 

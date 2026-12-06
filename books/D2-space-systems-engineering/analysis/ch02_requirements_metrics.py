@@ -18,6 +18,9 @@ Usage:  python3 ch02_requirements_metrics.py [--json out.json]
 Imported by ch04_exchange_audit.py and the Chapter 2 figure scripts (REQS, evaluate()).
 """
 import argparse
+import sys as _sys
+from pathlib import Path as _P
+_sys.path.insert(0, str(_P(__file__).resolve().parent))
 import json
 import math
 import pathlib
@@ -88,8 +91,8 @@ SEED = r"""
    text: "The payload mass memory shall store no fewer than 1000 images of 4 MiB.",
    trace: {kind: computed, fn: images_stored, op: ">=", value: 1000}}
 - {id: SR-DV-001, lvl: SR, parent: [MR-002, MR-004], method: [A], owner: PROP,
-   text: "The propulsion system shall provide a delta-V capability of at least 64.1 m/s at the mean specific impulse.",
-   trace: {kind: computed, fn: dv_capability, op: ">=", value: 64.1}}
+   text: "The propulsion system shall provide a delta-V capability of at least 65.76 m/s at the design specific impulse.",
+   trace: {kind: computed, fn: dv_capability, op: ">=", value: 65.76}}
 - {id: SR-EOL-001, lvl: SR, parent: [MR-004], method: [A], owner: FDYN,
    text: "After the disposal burns the predicted residual lifetime at solar minimum shall be less than 5 years.",
    trace: {kind: manual, ref: "prop.yaml comment: 4.2 yr at solar minimum from 513 x 390 km"}}
@@ -145,7 +148,7 @@ SEED = r"""
    trace: {kind: config, key: "subsystems/prop.yaml:propellant_mass_kg", op: ">=", value: 0.400}}
 - {id: SSR-PROP-002, lvl: SSR, parent: [SR-DV-001], method: [T], owner: PROP,
    text: "The thruster specific impulse shall be no less than 196 s at end-of-life tank pressure.",
-   trace: {kind: config, key: "subsystems/prop.yaml:isp_eol_s", op: ">=", value: 196.0}}
+   trace: {kind: config, key: "subsystems/prop.yaml:isp_s", op: ">=", value: 196.0}}
 - {id: SSR-TCS-001, lvl: SSR, parent: [SR-THM-001], method: [T], owner: TCS,
    text: "The battery heater shall provide no less than 8.0 W.",
    trace: {kind: number, name: "Heater: battery", op: ">=", value: 8.0}}
@@ -205,6 +208,8 @@ CHANGES = [
      "modified": ["SSR-PL-003"], "deleted": []},
     {"x10": "b", "what": "disposal burn added (34.3 m/s)", "phase": "D", "added": ["OR-004"],
      "modified": ["SR-DV-001", "SR-EOL-001", "MR-004"], "deleted": []},
+    {"x10": "f", "what": "propulsion: LMP-103S module -> iodine gridded-ion thruster", "phase": "D", "added": [],
+     "modified": ["SR-DV-001"], "deleted": []},
 ]
 
 
@@ -251,7 +256,7 @@ def images_stored():
 def dv_capability(prop_override=None):
     m_dry = _v("subsystems/prop.yaml:sc_dry_mass_kg")
     m_p = _v("subsystems/prop.yaml:propellant_mass_kg") if prop_override is None else prop_override
-    isp = 0.5 * (_v("subsystems/prop.yaml:isp_bol_s") + _v("subsystems/prop.yaml:isp_eol_s"))
+    isp = _v("subsystems/prop.yaml:isp_s")
     return isp * G0 * math.log((m_dry + m_p) / m_dry)
 
 
@@ -486,8 +491,8 @@ def problems():
     base, mod, add, dele = 180, 12, 3, 2
     print(f"  P2.7 volatility: ({mod}+{add}+{dele})/{base} = {100 * (mod + add + dele) / base:.1f} %")
     md = _v("subsystems/prop.yaml:sc_dry_mass_kg")
-    isp = 0.5 * (_v("subsystems/prop.yaml:isp_bol_s") + _v("subsystems/prop.yaml:isp_eol_s"))
-    print(f"  P2.8 propellant at which SR-DV-001 just fails: {md * (math.exp(64.1 / (isp * G0)) - 1):.4f} kg")
+    isp = _v("subsystems/prop.yaml:isp_s")
+    print(f"  P2.8 propellant at which SR-DV-001 just fails: {md * (math.exp(65.76 / (isp * G0)) - 1):.4f} kg")
 
 
 if __name__ == "__main__":

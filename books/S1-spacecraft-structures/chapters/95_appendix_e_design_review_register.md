@@ -16,10 +16,11 @@ A finding is closed by a ruling of the editor (for findings against the shared b
 | S1-DR-04 | S1-DR-22 | 6; 8, 9, 11, 14 | Four hold-down points leave the stowed wing at 14 Hz |
 | S1-DR-05 | S1-DR-32 | 10 | AOCS unit mode below its frequency allocation |
 | S1-DR-06 | S1-DR-31 | 11 | Fold-latch shock of the wing hinge |
-| S1-DR-07 | S1-DR-12 | 12 | Tank volume does not fit the 1U propulsion module |
+| S1-DR-07 | S1-DR-12 | 12 | Tank volume does not fit the 1U propulsion module (former module; closed 2026-12-04) |
 | S1-DR-08 | S1-DR-13 | 12; formalises E-15 | Configured inertia tensor is the stowed tensor |
-| S1-DR-09 | S1-DR-14 | 12; 14 | Thrust-line offset exceeds the wheels' momentum authority over a burn |
+| S1-DR-09 | S1-DR-14 | 12; 14 | Thrust-line offset exceeds the wheels' momentum authority over a burn (former module; closed 2026-12-04) |
 | S1-DR-10 | E-14 (plan) | Plan; 1 and 4 (problems), 4 and 9 (text) | Imager mass in the configuration below the datasheet |
+| S1-DR-11 | — (raised 2026-12-04) | 12 | Iodine thruster (113 mm) longer than the 100 mm body X |
 
 *[Source: chapters 1–14 and `EOSAT1_EXTENSIONS.md`; provisional numbers as recorded in the per-chapter CHANGES files on 2026-12-01; final identifiers applied in the chapters at the review of 2026-12-03.]*
 
@@ -129,6 +130,11 @@ Two further consistency notes in `EOSAT1_EXTENSIONS.md` are not findings: E-16 (
 
 *Recommended.* The plan kept 1.1 kg (configuration wins) and asked for a ruling. *Owner.* Editor; P1.
 
+
+### S1-DR-11 — Iodine thruster longer than the bus in body X
+
+*Finding (4 December 2026).* The NPT30-I2-class unit that replaced the LMP-103S module is 96 × 96 × 113 mm (ThrustMe brochure); mounted on the −X face and firing along +X, its 113 mm runs along the 100 mm body-X dimension. *Options.* (a) Mount along body Z or Y and turn the thrust line with it; (b) protrude through −X into the dispenser's allowed volume, checked by V2; (c) a shorter configuration from the supplier. *Status.* Open; Chapter 12 §12.6.
+
 ## E.3 Status summary
 
 Table E.2 gives the status of each finding, the requirement it affects and the activity it blocks.
@@ -143,10 +149,11 @@ Table E.2 gives the status of each finding, the requirement it affects and the a
 | S1-DR-04 | Design adopted (twelve points); editor ruling on S1-X6-03 pending | STR-10, MEC-02 | Stowed-wing survey criteria |
 | S1-DR-05 | Open | STR-06 (allocation) | +Z deck design |
 | S1-DR-06 | Open | STR-12, MEC-06 | Latch design and deployment test |
-| S1-DR-07 | Open | STR-13 | Propulsion module procurement |
+| S1-DR-07 | Closed 2026-12-04 (iodine unit has no tank) | STR-13 | Propulsion module procurement |
 | S1-DR-08 | Open | — (handover to O1, S4) | Attitude control after LEOP-004 |
-| S1-DR-09 | Open, non-compliant | STR-14 | Burn concept, layout |
+| S1-DR-09 | Closed 2026-12-04 (0.0051 N·m·s per arc) | STR-14 | Burn concept, layout |
 | S1-DR-10 | Open | STR-01, STR-03 | Mass and CG closure |
+| S1-DR-11 | Open | STR-13 | Thruster mounting, dispenser protrusion (V2) |
 
 *[Source: this appendix; Table 14.5.]*
 

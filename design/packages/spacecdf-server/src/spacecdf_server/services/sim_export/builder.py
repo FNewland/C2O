@@ -1172,25 +1172,34 @@ def _payload(ex: SimConfigExport, d: Design) -> None:
 # ── propulsion ────────────────────────────────────────────────────────────
 
 def _prop(ex: SimConfigExport, d: Design) -> None:
+    # Keys follow the iodine-thruster prop.yaml schema (smo_common PropConfig, 2026-12):
+    # thrust_n, isp_s, firing_power_w. The former thrust_bol_n / isp_bol_s keys were retired
+    # with the monopropellant module and the simulator loader refuses them (extra="forbid").
     rel = "subsystems/prop.yaml"
     th = d.units("propulsion")
     mp = d.f.get("mass_properties") or {}
     if not th:
         ex.note("prop", "propulsion", "unsupported",
-                "the design has no propulsion; the simulator's propulsion model stays (EOSAT-1 ADN thruster), its line off", rel, "")
+                "the design has no propulsion; the simulator's propulsion model stays (EOSAT-1 iodine gridded-ion "
+                "thruster), its line off", rel, "")
         ex.headers[rel] = _header(rel, ex)[:1] + ["C2O default: the design has no propulsion; EOSAT-1 model kept, its power line stays off.", ""]
         return
     p = d.kbp(th[0])
-    for k, src, lab in (("thrust_bol_n", "thrust_n", "thrust"), ("isp_bol_s", "isp_s", "specific impulse")):
+    for k, src, lab in (("thrust_n", "thrust_n", "thrust"), ("isp_s", "isp_s", "specific impulse")):
         if _num(p.get(src)):
             ex.design("prop", rel, (k,), float(p[src]), f"{d.name(th[0])} (KB {src})", lab)
         else:
             ex.default("prop", rel, (k,), f"no {src} in the KB", lab, "missing")
+    pw = d.power(th[0], peak=True)
+    if pw:
+        ex.design("prop", rel, ("firing_power_w",), _r(pw, 2), f"{d.name(th[0])} (peak or KB power)", "firing power")
+    else:
+        ex.default("prop", rel, ("firing_power_w",), "no thruster power in the design (EOSAT-1 60 W)", "firing power", "missing")
     pm = _num(d.f.get("flat", {}).get("propulsion.propellant_mass_kg")) or _num(p.get("propellant_mass_kg"))
     if pm:
         ex.design("prop", rel, ("propellant_mass_kg",), pm, "propulsion.propellant_mass_kg", "propellant mass")
     else:
-        ex.default("prop", rel, ("propellant_mass_kg",), "no propellant budget in the design (EOSAT-1 0.4 kg)", "propellant mass", "missing")
+        ex.default("prop", rel, ("propellant_mass_kg",), "no propellant budget in the design (EOSAT-1 0.378 kg iodine)", "propellant mass", "missing")
     if _num(mp.get("total_mass_kg")):
         ex.design("prop", rel, ("sc_dry_mass_kg",), _r(mp["total_mass_kg"], 3), "physics closure: spacecraft mass", "dry mass")
     for k in ("arm_code", "arm_window_s", "interlocks", "abort"):

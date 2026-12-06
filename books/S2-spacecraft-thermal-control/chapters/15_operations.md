@@ -37,7 +37,8 @@ The largest credible rise comes from the fastest physical heating mechanism, whi
 |---|---|---|---|
 | Battery | 8 | 540 | 0.89 |
 | OBC | 4 | 315 | 0.76 |
-| Catalyst bed | 12 | 50 | 14.4 |
+| Iodine reservoir | 20 | 200 | 6.0 |
+| *Former catalyst bed* | *12* | *50* | *14.4* |
 
 *[Source: `analysis/ch15_limits_audit.py`.]*
 
@@ -95,7 +96,7 @@ Four findings come out of the table.
 
 ### 15.1.5 Heater power limit
 
-The total heater power 0x0411 has an onboard S12 high limit of 24.5 W, set when the catalyst-bed heater made the installed heater power 24 W. The ground limits in `mcs/limits.yaml` are yellow 12.5 W and red 14 W, dating from before the catalyst-bed heater. A routine manoeuvre preheat with the battery heater on draws 8 + 12 = 20 W, which the ground shows red and the spacecraft considers normal. This is **S2-DR-16**.
+The total heater power 0x0411 has an onboard S12 high limit of 24.5 W, set when the former catalyst-bed heater made the installed heater power 24 W. The ground limits in `mcs/limits.yaml` are yellow 12.5 W and red 14 W, dating from before the catalyst-bed heater. The iodine reservoir heater is 20 W, so the installed heater power is now 8 + 4 + 20 = 32 W, and a routine reservoir warm-up with the battery heater on draws 8 + 20 = 28 W. That is red on the ground and above the onboard limit as well, so every arc in the cold season would raise an S12 event. With the former bed the same case drew 20 W, red on the ground only. This is **S2-DR-16**.
 
 ## 15.2 Thermal constraints in planning
 
@@ -143,11 +144,11 @@ The power budget allows 77.9 % (β −31.2°) to 83.7 % (β −20.8°) imaging d
 
 ### 15.2.2 Manoeuvre preheat
 
-The catalyst bed must reach +190 °C before a firing (`tcs.yaml` thruster heater hold 190/230 °C; card NOM-013 in O1). With C = 50 J/K on 0.0417 W/K to the propulsion module, the 12 W heater has 288 K of authority and a time constant of 1199 s. From the module's nominal +8 °C the heater would settle at +295.8 °C, and the bed reaches +190 °C after
+The iodine reservoir must reach +80 °C before the thruster can be armed (`prop.yaml` interlock; `tcs.yaml` thruster heater, thermostat 85/95 °C; card NOM-013 in O1). With C = 200 J/K on 0.057 W/K to the propulsion module, the 20 W heater has 351 K of authority and a time constant of 3509 s. From the reservoir's nominal +8 °C the heater would settle at +358.9 °C, and the reservoir reaches +80 °C after
 
-$$t = \tau \ln\frac{T_\infty - T_0}{T_\infty - 190} = 1199 \ln\frac{287.8}{105.8} = 1200\ \mathrm{s}$$
+$$t = \tau \ln\frac{T_\infty - T_0}{T_\infty - 80} = 3509 \ln\frac{350.9}{278.9} = 806\ \mathrm{s}$$
 
-20.0 minutes, using 4.0 Wh. From the cold-season module temperature of −11.7 °C it takes 24.1 minutes and 4.8 Wh. The preheat is therefore longer than most ground contacts and must be time-tagged, and if it falls in eclipse its 4–5 Wh comes from the 100 Wh battery on top of the eclipse load, which the power plan must carry.
+13.4 minutes, using 4.5 Wh. From the cold-season temperature of −11.7 °C it takes 17.7 minutes and 5.9 Wh. The warm-up fits inside one contact more often than the former catalyst-bed preheat did (20.0 minutes from +8 °C), but it is still time-tagged, because every arc follows it. The arc is flown in sunlight (`allow_eclipse_burn: false`), and the warm-up, ignition and arc together take about 33 minutes of the 61-minute sunlit arc (S5 Chapter 9); a warm-up that starts in eclipse draws its 4.5–5.9 Wh from the 100 Wh battery on top of the eclipse load, which the power plan must carry. The heater goes off at the end of each arc.
 
 ### 15.2.3 Safe mode, load shed and survival
 
@@ -189,9 +190,9 @@ Mechanical thermostats in series with the software-controlled switch are the sta
 
 | Case | Battery before (°C) | To +40 °C | To +45 °C | To +50 °C | Final orbit mean / max (°C) |
 |---|---|---|---|---|---|
-| Nominal, network | +9.7 | 113 min | 316 min | not reached | +43.2 / +45.9 |
-| Hot, network | +21.8 | 23.5 min | 33.6 min | 85.6 min | +58.6 / +61.3 |
-| Hot, single node (mounts fixed) | +21.8 | 34.4 min | 61.2 min | not reached ($T_\infty$ = +48.5) | — |
+| Nominal, network | +9.8 | 114 min | 317 min | not reached | +43.2 / +45.7 |
+| Hot, network | +21.7 | 23.9 min | 34.1 min | 85.2 min | +58.6 / +61.1 |
+| Hot, single node (mounts fixed) | +21.7 | 34.7 min | 61.8 min | not reached ($T_\infty$ = +48.4) | — |
 
 *[Source: `analysis/ch15_stuck_heater.py`.]*
 
@@ -254,7 +255,7 @@ Thermal limits sit between the flight predictions and the allowables: red inset 
 
 **15.2** Using Table 15.4, how long after a battery heater sticks on in the hot season does the battery reach yellow, red and +50 °C? Given 60 s housekeeping and a contact gap of up to 90 min, can a ground response be relied on?
 
-**15.3** Plan a manoeuvre with catalyst-bed preheat that falls in eclipse. Compute the preheat time and energy from a module temperature of +8 °C and of −11.7 °C, and state what the power plan must allow.
+**15.3** Plan an iodine arc whose reservoir warm-up falls in eclipse. Compute the warm-up time and energy from a reservoir temperature of +8 °C and of −11.7 °C, and state what the power plan must allow.
 
 **15.4** Write the outline of the thermal section of EOSAT-1's hand-over document, naming the source of each item.
 
@@ -267,11 +268,11 @@ Thermal limits sit between the flight predictions and the allowables: red inset 
 ### Answers
 
 **15.1** Red −5 … +45 °C, yellow 0 … +40 °C. No published parameter carries the imager body temperature: 0x0601 and 0x0617 are the cold finger and the die. A new housekeeping parameter for the imager node is needed.
-**15.2** 23.5 min to yellow, 33.6 min to red, 85.6 min to +50 °C. No: the hazard level is reached in about one orbit, within a possible contact gap; onboard protection is required (S2-DR-18).
-**15.3** From +8 °C: τ = 1199 s, 20.0 min, 4.0 Wh. From −11.7 °C: 24.1 min, 4.8 Wh. Time-tag the preheat; add 4–5 Wh (4–5 % of the 100 Wh battery) to the eclipse discharge.
+**15.2** 23.9 min to yellow, 34.1 min to red, 85.2 min to +50 °C. No: the hazard level is reached in about one orbit, within a possible contact gap; onboard protection is required (S2-DR-18).
+**15.3** From +8 °C: τ = 3509 s, 13.4 min, 4.5 Wh. From −11.7 °C: 17.7 min, 5.9 Wh. Time-tag the warm-up; add 4.5–6 Wh (4.5–6 % of the 100 Wh battery) to the eclipse discharge, and start the arc only in sunlight.
 **15.4** See Section 15.6: architecture (`tcs.yaml`), limits with derivation (X1, `mcs/limits.yaml`, S12, cards), predictions by mode and season (correlated model), planning constraints (this chapter), anomaly signatures (O1 cards), trending plan (Chapter 14), open findings (Appendix F).
 **15.5** (1) Compare with the β history: between November and July the season warms −Y by 0.71 K while the other panels cool by 1.0–2.2 K, and the pattern reverses with β. (2) Check the −Z and +Y panels: Δα = 0.05 adds 0.69 K on −Y, 0.98 K on −Z and 0.56 K on +Y, rising steadily and independent of β.
-**15.6** Battery 0.89, OBC 0.76, catalyst bed 14.4 K/min (adiabatic bounds). Only the catalyst bed exceeds 2.0 °C/min, and only during normal preheats. For example, 0.5 K/min on 0x0407, active only when the battery heater is commanded off by the thermostat.
+**15.6** Battery 0.89, OBC 0.76, iodine reservoir 6.0 K/min (adiabatic bounds; the former catalyst bed 14.4). Only the reservoir exceeds 2.0 °C/min, and only during normal warm-ups. For example, 0.5 K/min on 0x0407, active only when the battery heater is commanded off by the thermostat.
 **15.7** 8 + 12 = 20 W: red on the ground (red-high 14 W), normal onboard (S12 limit 24.5 W).
 
 ## References

@@ -19,16 +19,18 @@ rows = [("ECAPS 1N HPGP", 0.25, 1.0, 204, 231, "ECAPS-1N", (2.0, 600)),
         ("ECAPS 100mN HPGP", 0.03, 0.10, 196, 209, "ECAPS-100mN", (2e-3, 450)),
         ("Busek BGT-X5", 0.5, 0.5, 220, 225, "BUSEK-BGTX5", (2.0, 330)),
         ("VACCO MiPS (R134a)", 0.010, 0.010, 40, 40, "VACCO-MIPS", (2e-2, 34)),
-        ("ENPULSION NANO R3 (at 350 µN)", 350e-6, 350e-6, 2500, 2500, "ENPULSION-NANO", (5e-4, 3500)),
-        ("EOSAT-1 (prop.yaml, 22→9.33 bar)", 0.14, 0.33, 196, 220, "prop.yaml", (0.6, 120))]
+        ("ENPULSION NANO R3 (at 350 µN)", 350e-6, 350e-6, 2500, 2500, "ENPULSION-NANO", (4e-3, 2700)),
+        ("ThrustMe NPT30-I2-1U, 0.3–1.1 mN, Isp up to 2400 s (lower edge: EOSAT-1 design)", 0.3e-3, 1.1e-3, 1165, 2400, "THRUSTME-NPT30", (1.2e-4, 4300)),
+        ("EOSAT-1 iodine, design point 0.80 mN, 1165 s", 0.8e-3, 0.8e-3, 1165, 1165, "prop.yaml", (2e-3, 1500)),
+        ("former EOSAT-1 module (22→9.33 bar)", 0.14, 0.33, 196, 220, "FORMER_MONOPROP", (0.6, 120))]
 fig, ax = plt.subplots(figsize=(6.8, 4.3))
 for i, (n, f0, f1, i0, i1, src, pos) in enumerate(rows):
-    c = COLORS["accent_2"] if n.startswith("EOSAT") else COLORS["accent"]
+    c = COLORS["accent_2"] if "EOSAT" in n else COLORS["accent"]
     if f0 == f1 and i0 == i1:
         ax.plot(f0, i0, "o", color=c)
     else:
         ax.add_patch(plt.Rectangle((f0, i0), f1 - f0, max(i1 - i0, 2), color=c, alpha=0.35))
-        if n.startswith("EOSAT"):   # Isp linear in P and F proportional to P: a line, not a box
+        if n.startswith("former EOSAT"):   # Isp linear in P and F proportional to P: a line
             ax.plot([f0, f1], [i0, i1], color=c, lw=1.8)
     ax.annotate(f"{n} [{src}]", xy=(np.sqrt(f0 * f1), np.sqrt(i0 * i1)), xytext=pos, fontsize=7.5, color=c,
                 arrowprops=dict(arrowstyle="-", color=c, lw=0.7))

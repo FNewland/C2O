@@ -26,3 +26,7 @@ read 2026-12-01 (see `SOURCES_ch16.md`).
 Assumptions: `[ASSUMPTION: MDP = MEOP at the hot-case tank temperature (no regulator); to confirm against ECSS-E-ST-32 definitions]`,
 `[ASSUMPTION: 1 % pressurant and propellant leak allocations over 3 years]`, `[ASSUMPTION: molecular-flow leak scaling]`,
 `[ASSUMPTION: transducer noise 0.05 bar 1σ]`, `[ASSUMPTION: inhibit failure probability 1e-3, illustrative]`.
+
+## Iodine baseline revision (2026-12-04)
+
+The values above are those of the former LMP-103S module unless they are orbit-only. The scripts of this chapter were retargeted on 2026-12-04: the former values are now read from `analysis/ch09_common.py` (FORMER_MONOPROP) and reproduce the table above; the iodine-baseline values the chapter quotes are listed in `NUMBERS.md`, section "Iodine baseline numbers (4 December 2026)", rows I1 to I42.

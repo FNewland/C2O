@@ -4,8 +4,8 @@ title: EOSAT-1 mass margin at SRR (Phase A, D1 Table 8.4) against 12.00 kg (D2 c
 method: c2o_se_trace.benchfns:eosat1_budget
 inputs: {file: eosat1_mass.yaml, review: SRR, key: margin_pct}
 output_unit: "%"
-expected: -35.6
+expected: -35.72
 tolerance: {abs: 0.05}
-citation: "consistency with books/D2 NUMBERS.md 1.5 (wet 16.27 kg) and Appendix C case C-1 (-35.6 %)"
+citation: "consistency with books/D2 NUMBERS.md 1.5 (wet 16.29 kg) and Appendix C case C-1 (-35.7 %)"
 date_checked: 2026-12-04
 status: consistency

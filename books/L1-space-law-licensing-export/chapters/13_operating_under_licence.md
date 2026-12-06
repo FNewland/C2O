@@ -20,7 +20,7 @@ By the end of this chapter you will be able to:
 
 Every condition of licence an operator holds becomes one or more of four artefacts.
 
-- **A flight rule** constrains what may be commanded and when. It is written in the flight rules document, checked by the command system where possible, and cited on the cards that could break it. Example: the minimum propellant reserve for disposal.
+- **A flight rule** constrains what may be commanded and when. It is written in the flight rules document, checked by the command system where possible, and cited on the cards that could break it. Example: the minimum iodine residue, 19 g (`prop_min_g` in prop.yaml), below which the thruster may not be started.
 - **A procedure step** makes the operations team do something at a defined point: a GO/NO-GO, a verification, a notice. Example: EOL-003 Step 4, the final debris-mitigation report.
 - **A calendar task** is a dated obligation that does not depend on the spacecraft's state: an annual report, a fee, a review of the disposal plan.
 - **A record** is what proves later that the condition was met: a log of transmissions, an archive of commands, the registration confirmation from an SSA service.
@@ -203,9 +203,9 @@ O1 Chapter 19 carries EOSAT-1 from the end-of-life decision to the removal notic
 
 **Notices first.** The ISED notice (six months before decommissioning) and the RSSSA notice of the decision to discontinue are sent on the same day in EOSAT-1's calendar (events 8 and 9). The ISED notice also carries a certification that no unplanned service disruption will result (N2 s. 19.3), which for an Earth-observation mission with no service customers is a short statement, but it must be made.
 
-**The disposal campaign and the last emission.** NOM-014 flies the six burns; EOL-001 passivates; EOL-002 ends emissions, the last emission being the decommissioning that starts the 60-day clock for the final report (N2 s. 19.3).
+**The disposal campaign and the last emission.** NOM-014 flies about 460 thrust arcs over about 30 days; EOL-001 passivates; EOL-002 ends emissions, the last emission being the decommissioning that starts the 60-day clock for the final report (N2 s. 19.3).
 
-**The final report.** EOL-003 Step 4 lists its content: disposal manoeuvres, propellant residue, passivation state of the battery, wheels and pressurant, the end of emissions, the predicted re-entry with both solar cases and the method, and any residual risk. Chapter 12 adds one item: if the campaign achieved less than the minimum velocity change for compliance (29.87 m/s under the compliance case), the report says so.
+**The final report.** EOL-003 Step 4 lists its content: disposal manoeuvres, iodine residue, passivation state of the battery, wheels and iodine reservoir (heater off, power unit off), the end of emissions, the predicted re-entry with both solar cases and the method, and any residual risk. Chapter 12 adds one item: if the campaign achieved less than the minimum velocity change for compliance (29.87 m/s under the compliance case), the report says so.
 
 **What outlives the mission.** Two sets of obligations continue after the last emission, and O1's close-out card covers only one.
 

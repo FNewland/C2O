@@ -68,7 +68,7 @@ Le tableau 5.1 liste les boucles d'EOSAT-1 avec leurs droits de parole et d'éco
 |---|---|---|---|
 | Boucle DV | Décisions, tours de table, attentes, annonces d'anomalie | Tous les postes | Parole pour la Direction de vol ; écoute pour tous les autres |
 | Coordination ops | Coordination de poste à poste hors de la boucle DV | Tous les postes | Arrêt ; écoute pour la Direction de vol |
-| EPS / TCS | Boucle de discipline puissance (sous-système d'alimentation électrique, EPS) et thermique (sous-système de contrôle thermique, TCS) | Puissance et thermique, Direction de vol, Propulsion (le réchauffeur du lit catalytique est un circuit thermique) | Parole pour Puissance et thermique |
+| EPS / TCS | Boucle de discipline puissance (sous-système d'alimentation électrique, EPS) et thermique (sous-système de contrôle thermique, TCS) | Puissance et thermique, Direction de vol, Propulsion (le réchauffeur du réservoir d'iode est un circuit thermique) | Parole pour Puissance et thermique |
 | SCAO / Dynamique du vol | Boucle de discipline du système de contrôle d'attitude et d'orbite (SCAO) et de la dynamique du vol | Dynamique du vol (SCAO), Direction de vol, Propulsion (reçoit le vecteur de manœuvre) | Parole pour Dynamique du vol (SCAO) ; écoute pour Propulsion |
 | TT&C | Boucle de discipline télémesure, poursuite et télécommande (TT&C) ; la station sol | TT&C, Direction de vol, la station sol | Parole pour TT&C |
 | Charge utile | Boucle de discipline de la charge utile | Opérations charge utile, Direction de vol | Parole pour Opérations charge utile |
@@ -76,7 +76,7 @@ Le tableau 5.1 liste les boucles d'EOSAT-1 avec leurs droits de parole et d'éco
 | Propulsion | Boucle de discipline de la propulsion | Propulsion, Dynamique du vol (SCAO), Direction de vol | Parole pour Propulsion |
 | Instructeur / SIM | Formation uniquement : officier de simulation et figurants | Officier de simulation et figurants uniquement | Inaccessible aux postes opérationnels |
 
-Dans le tableau 5.1, le DV peut parler sur toutes les boucles, mais n'ouvre le panneau en parole que sur la boucle DV, afin que sa voix n'arrive pas par accident sur une boucle de discipline. La Propulsion peut parler sur les boucles EPS / TCS et SCAO en plus de la sienne, car son travail dépend des deux : le lit catalytique doit être chauffé avant l'armement, et la poussée exige le vecteur de manœuvre et l'attitude. La station sol a la parole sur la boucle TT&C, car son « porteuse acquise » ou son « panne d'antenne » est la première information dont l'ingénieur TT&C a besoin à l'acquisition du signal (AOS).
+Dans le tableau 5.1, le DV peut parler sur toutes les boucles, mais n'ouvre le panneau en parole que sur la boucle DV, afin que sa voix n'arrive pas par accident sur une boucle de discipline. La Propulsion peut parler sur les boucles EPS / TCS et SCAO en plus de la sienne, car son travail dépend des deux : le réservoir d'iode doit être chauffé avant l'armement, et la poussée exige le vecteur de manœuvre et l'attitude. La station sol a la parole sur la boucle TT&C, car son « porteuse acquise » ou son « panne d'antenne » est la première information dont l'ingénieur TT&C a besoin à l'acquisition du signal (AOS).
 
 ![Figure 5.1](figures/out/fig_b2_05_1_voice_loops.png)
 

@@ -62,7 +62,7 @@ Springs that deploy antennas, booms and solar wings store far less energy (tens 
 
 ### 7.2.3 Chemicals: propellants and other hazardous materials
 
-Propellants are hazardous by toxicity, flammability or reactivity, and their handling at the launch site is a hazardous operation in its own right. A green monopropellant of the ammonium dinitramide (ADN) family, which EOSAT-1 carries (0.400 kg, `prop.yaml`), is less toxic than hydrazine but is still toxic and flammable and is loaded under a hazardous procedure (Chapter 9). Other hazardous materials on a CubeSat include battery electrolyte, adhesives and some coatings; the CDS requires hazardous materials to conform to the range manual [CDS14], and the rideshare provider's licensing certificate requires the customer to have declared hazardous materials and quantities against the US hazardous materials table [SXRPUG].
+Propellants are hazardous by toxicity, flammability or reactivity, and their handling at the launch site is a hazardous operation in its own right. A green monopropellant of the ammonium dinitramide (ADN) family, which EOSAT-1 carried until 4 December 2026 (0.400 kg), is less toxic than hydrazine but is still toxic and flammable and is loaded under a hazardous procedure (Chapter 9). EOSAT-1 now carries 0.378 kg of solid iodine in its thruster (`prop.yaml`): corrosive and harmful, subliming slowly at room temperature, loaded by the thruster's supplier and declared as a hazardous material rather than handled as a propellant at the launch site. Other hazardous materials on a CubeSat include battery electrolyte, adhesives and some coatings; the CDS requires hazardous materials to conform to the range manual [CDS14], and the rideshare provider's licensing certificate requires the customer to have declared hazardous materials and quantities against the US hazardous materials table [SXRPUG].
 
 ### 7.2.4 Radio frequency
 
@@ -197,10 +197,10 @@ Where a requirement cannot be met and the risk is judged acceptable, the custome
 ### 7.7.1 Inputs
 
 - Battery: GomSpace BPX 100 Wh, 8S1P 18650 Li-ion, 24.0–33.6 V, separation SoC 90 % (`eps.yaml`, `simulation.yaml`).
-- Pressure system: 560 cm³ tank, 22.0 bar at 20 °C load, nitrogen pressurant, MEOP 24.86 bar at 50 °C, isentropic stored energy 863 J, burst 49.7 bar and proof 37.3 bar (`prop.yaml`; H2c, H2d, H2f; X3).
-- Propellant: 0.400 kg LMP-103S, ADN-based green monopropellant (`prop.yaml`).
+- Pressure system: none since 4 December 2026. The iodine reservoir is not a pressure vessel: iodine vapour is 0.041 kPa at 25 °C, 10.0 kPa at the 110 °C over-temperature limit and 12.1 kPa at the 113.7 °C melting point (`prop.yaml`; design note EOSAT1_IODINE_BASELINE.md §7). The former module (560 cm³ tank, 22.0 bar, MEOP 24.86 bar, 863 J; H2c, H2d, H2f; X3) is kept as the worked example of Chapter 9.
+- Hazardous material: 0.378 kg of solid iodine in the thruster's reservoir, of which 19 g is unusable (`prop.yaml`); reservoir heater 20 W, MANUAL by default (`tcs.yaml`); grid supplies up to 1300 V while firing.
 - Transmitters: S-band 1.0/2.0/5.0 W RF into 3 dBi patches at 2200 MHz; UHF beacon 1.0 W into a 0 dBi dipole at 437.5 MHz (`ttc.yaml`).
-- Inhibit architecture: three separation switches on the −Z rail feet (SW-A and SW-B in series in the battery positive line, SW-C in the return) and an RBF pin [EXTENSION X2]; propellant path power line held off by the switches and by software until phase 6, normally-closed latch valves A and B in parallel, normally-closed flow-control valve [EXTENSION X4].
+- Inhibit architecture: three separation switches on the −Z rail feet (SW-A and SW-B in series in the battery positive line, SW-C in the return) and an RBF pin [EXTENSION X2]; propulsion power line held off by the switches and default OFF in software, then the reservoir heater (commanded, MANUAL by default) and the two-step arm within 300 s with the phase-6 interlock for the iodine thruster; for the former module, normally-closed latch valves A and B in parallel, normally-closed flow-control valve [EXTENSION X4].
 - Deployables: UHF dipole by burn wire at timer expiry, 1800 s after separation; two solar wings by burn wire on ground command (`simulation.yaml`; `manual/09_leop.md`; `eps.yaml`).
 
 ### 7.7.2 Method
@@ -216,12 +216,13 @@ Table 7.1 is EOSAT-1's hazard list for the safety data package.
 | No. | Hazard | Source | Characteristic value | Severity | Control type | Fault tolerance achieved |
 |---|---|---|---|---|---|---|
 | H-01 | Battery thermal runaway, venting, fire | BPX 100 Wh Li-ion | 360 kJ full, 324 kJ at 90 % SoC | Catastrophic | Design for minimum risk | n/a (cell screening, protection, Ch 8) |
-| H-02 | Pressure vessel burst | Propellant tank, N₂ ullage | 863 J at MEOP 24.86 bar; burst factor 2.0 | Catastrophic | Design for minimum risk | n/a (burst ≥ 49.7 bar, proof 37.3 bar, Ch 9) |
-| H-03 | Inadvertent propellant release in dispenser | LMP-103S, 0.400 kg | toxic, flammable | Catastrophic | Inhibits | 2 (X4 counting) |
+| H-02 | Pressure vessel burst | Retired 4 December 2026: no pressure vessel (iodine vapour ≤ 12.1 kPa) | — | — | — | — (former tank: 863 J at MEOP 24.86 bar, Ch 9) |
+| H-03 | Inadvertent iodine heating and vapour release in dispenser | 0.378 kg iodine, 20 W reservoir heater | corrosive vapour, 1.95 kPa at 80 °C | Critical | Inhibits | 1 (X4 counting) |
+| H-03a | Inadvertent thruster firing in dispenser | Heater, power unit and grid supplies (to 1300 V) | 0.80 mN; high voltage | Critical | Inhibits | 2 (X4 counting) |
 | H-04 | Inadvertent RF emission before 45 min | S-band 9.98 W EIRP max; UHF 1.0 W EIRP | 0.794 W/m² at 1 m (S-band HIGH) | Catastrophic (interference with launcher) | Inhibits | 2 |
 | H-05 | Premature deployment in dispenser | UHF dipole, solar wings (burn wires) | dispenser jam | Critical | Inhibits | 2 |
 | H-06 | Detached parts / debris | Fasteners, deployables, covers | — | Critical | Design for minimum risk | n/a (CDS 2.1.1 retention) |
-| H-07 | Toxic propellant exposure during fuelling | LMP-103S | — | Critical | Procedure | n/a (hazardous procedure, Ch 9) |
+| H-07 | Iodine exposure during handling of the loaded unit | 0.378 kg iodine | — | Critical | Procedure | n/a (handling procedure; no fuelling, Ch 12) |
 
 *[Source: `analysis/ch07_safety.py`; `eps.yaml`, `prop.yaml`, `ttc.yaml`; X2, X3, X4; H2]*
 
@@ -237,13 +238,13 @@ Figure 7.2 places each hazard by severity against the fault tolerance or the typ
 
 **Premature deployment (H-05).** The burn wires draw battery current, so the same three switches stand between the battery and every burn wire, and the fault tolerance is 2, one more than a critical hazard requires.
 
-**Propellant release (H-03).** Counted naively, the path from tank to nozzle is blocked by five barriers in series: SW-A, SW-B, SW-C, a latch valve and the flow-control valve, giving a fault tolerance of 4. Extension X4 counts more conservatively. It treats the propulsion power line (held off by the switches and by software) as one inhibit, the two latch valves in parallel as one, and the flow-control valve as one, giving two paths (via latch A or latch B), each with three barriers, a minimum cut set of three and a fault tolerance of 2. The conservative count meets the catastrophic requirement and is the one the hazard report should claim, because it does not depend on arguing that three switches actuated by the same dispenser face are independent of each other for this path (§7.7.6).
+**Iodine heating and thruster firing (H-03, H-03a).** The iodine cannot leave the reservoir in any quantity until the reservoir is hot, and the 20 W heater draws from the propulsion line. Extension X4's counting treats that line (held off by the three switches and default OFF in software) as one inhibit and the commanded heater as a second, so heating needs two failures and has a fault tolerance of 1, as a critical hazard requires. A firing also needs the two-step arm within 300 s, a third inhibit, giving a fault tolerance of 2. The vapour release is graded critical because 0.378 kg of iodine can corrode and contaminate the dispenser and its neighbours but cannot burst or burn; if the launch provider grades it catastrophic, the count must reach two before launch, for instance with a hardware enable on the heater circuit, and the safety data package should ask. For the former module the same paragraph read as follows. **Propellant release (former H-03).** Counted naively, the path from tank to nozzle is blocked by five barriers in series: SW-A, SW-B, SW-C, a latch valve and the flow-control valve, giving a fault tolerance of 4. Extension X4 counts more conservatively. It treats the propulsion power line (held off by the switches and by software) as one inhibit, the two latch valves in parallel as one, and the flow-control valve as one, giving two paths (via latch A or latch B), each with three barriers, a minimum cut set of three and a fault tolerance of 2. The conservative count meets the catastrophic requirement and is the one the hazard report should claim, because it does not depend on arguing that three switches actuated by the same dispenser face are independent of each other for this path (§7.7.6).
 
-The script's brute-force search agrees with the path-length calculation in all four cases.
+The script's brute-force search agrees with the path-length calculation in all six cases.
 
 ### 7.7.5 Three hazard reports
 
-Table 7.2 covers the battery, Table 7.3 the pressure system and propellant, and Table 7.4 RF emission.
+Table 7.2 covers the battery, Table 7.3 the iodine thruster, and Table 7.4 RF emission.
 
 **Table 7.2** — Hazard report HR-EOSAT-01, battery (H-01). Severity catastrophic; control by design for minimum risk.
 
@@ -256,14 +257,14 @@ Table 7.2 covers the battery, Table 7.3 the pressure system and propellant, and 
 | Overheating in dispenser or on pad | Thermal analysis of integrated and pad environment; battery temperature limits | Analysis (S2) | Open (TBD in ICD) |
 | Mechanical damage | Bracket design to 10 g / 17 g quasi-static and protoflight random | Analysis; random vibration test with battery at flight charge | Open |
 
-**Table 7.3** — Hazard report HR-EOSAT-02, pressure system and propellant (H-02, H-03). Severity catastrophic.
+**Table 7.3** — Hazard report HR-EOSAT-02, iodine thruster (H-03, H-03a, H-07; H-02 retired). Severity critical. The former module's report covered tank burst, over-pressure, leak and valve opening (Chapter 9).
 
 | Cause | Control | Verification | Status |
 |---|---|---|---|
-| Tank burst at MEOP | Design burst ≥ 2.0 × MEOP = 49.7 bar; all-metal tank (X3) | Burst test of qualification tank or supplier qualification; analysis | Open |
-| Over-pressure from heating | MEOP derived at 50 °C hot case with liquid expansion (24.86 bar, H2c) | Analysis (Ch 9); thermal analysis (S2) | TBC |
-| Leak of pressurant or propellant | Proof test at 37.3 bar; helium leak test | Test reports | Open |
-| Inadvertent valve opening | Three inhibits: power line, latch valves (A ∥ B counted once), flow-control valve (X4); arm code and phase-6 interlock not counted | Inhibit test before and after vibration; DITL | Open |
+| Reservoir heated in the dispenser or on the pad | Propulsion line held off by three switches and default OFF in software; heater MANUAL by default (X4: two inhibits); pad thermal environment below the 80 °C arm threshold | Inhibit test before and after vibration; thermal analysis (S2) | Open |
+| Iodine vapour or sublimate escaping a cold reservoir | Iodine held in a porous matrix; vapour 0.041 kPa at 25 °C; unit bagged until integration | Supplier data; inspection | Open |
+| Inadvertent firing (high voltage on the grids) | Three inhibits: power line, heater, two-step arm within 300 s (X4); phase-6 interlock not counted | Inhibit test; DITL | Open |
+| Exposure of personnel during handling | Handling procedure for the loaded unit; no fuelling at the launch site | Procedure review | Open |
 | Propulsive manoeuvre within 7 days or within 1 km of co-payloads | Arm interlock min_phase 6 plus operational constraint until T+7 d | Procedure review; ops card constraint | Open (Ch 10) |
 
 **Table 7.4** — Hazard report HR-EOSAT-03, RF emission (H-04). Severity catastrophic (interference with launcher systems and co-payloads).
@@ -294,7 +295,7 @@ The recommendation is option 1, which turns the claim of independence into a pro
 
 - **Inverse-square law.** The script's density at 2 m is a quarter of that at 1 m (ratio 0.25), as it must be.
 - **Far field.** At 437.5 MHz the wavelength is 0.686 m, and the far-field distance $2D^2/\lambda$ for a dipole of 0.34 m tip-to-tip length [ASSUMPTION: dipole length] is 0.34 m, so the 1 m UHF figure is a far-field value. The S-band patch is a few centimetres across, so 1 m is well into its far field.
-- **Energy ratio.** The pressurant energy is 4.3 % of the rideshare guide's 20 000 J stored-energy threshold for pressure vessels (Chapter 9), confirming that EOSAT-1's tank is classified by pressure rather than by energy.
+- **Energy ratio.** The pressurant energy is 4.3 % of the rideshare guide's 20 000 J stored-energy threshold for pressure vessels (Chapter 9), confirming that the former EOSAT-1 tank was classified by pressure rather than by energy; the iodine thruster has no pressure vessel to classify.
 
 ---
 
@@ -307,7 +308,7 @@ Table 7.5 collects the chapter's main points.
 | Topic | Main points |
 |---|---|
 | Why it matters | Ground crew, launcher and co-payloads; range rules flow down through the launch provider (SSCMAN 91-710) and the CDS; every CubeSat has at least one hazardous system (its battery) |
-| Hazard sources | Battery (EOSAT-1 324 kJ at separation), pressure (863 J but burst factor 2.0 is below 4:1), propellant toxicity, RF (0.794 W/m² at 1 m at S-band HIGH), deployables, detached parts, propulsion near co-payloads |
+| Hazard sources | Battery (EOSAT-1 324 kJ at separation), pressure (none since the iodine thruster; the former tank's 863 J with a burst factor of 2.0 is below 4:1), iodine (corrosive vapour when heated), RF (0.794 W/m² at 1 m at S-band HIGH), deployables, detached parts, propulsion near co-payloads |
 | Severity and fault tolerance | Catastrophic needs two-fault tolerance (three independent inhibits), critical one; timers and software flags are not inhibits; pressure vessels and batteries are controlled by design for minimum risk |
 | Cut sets | Fault tolerance = minimum cut set size − 1; parallel valves count once; common cause can reduce apparently independent inhibits to one |
 | Hazard reports | Causes, controls, verifications and status for each hazard; verifications name AIT evidence |

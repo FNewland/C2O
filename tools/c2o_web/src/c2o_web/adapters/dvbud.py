@@ -1,7 +1,7 @@
 """dvbud: delta-v budget waterfall against capability, propellant used and left, disposal options."""
 from __future__ import annotations
 
-from ._h import K, check, col, get, num, panel, raw, table, tile, vs
+from ._h import check, col, get, K, num, panel, raw, series, table, tile, vs
 
 
 def adapt(r):
@@ -78,6 +78,19 @@ def _disposal(r):
         panels.append(panel("bars", "dv-life", "viz.dv.life_title", say=K("viz.dv.life_say", t=target), unit="viz.dv.years",
                             x={"label": "viz.dv.lifetime", "unit": "yr"}, items=items))
     prop = d.get("propulsive") or {}
+    lines = []
+    for k, h in (get(d, "natural", "history") or {}).items():
+        if h:
+            lines.append(series(K("viz.dv.natural_of", m=raw(get(d, "inputs", "models", k, default=k))), [p[0] for p in h], [p[1] for p in h]))
+    first = next(iter(get(d, "natural", "history") or {}), None)
+    hp = (prop.get("history") or {}).get(first) if first else None
+    if hp:
+        lines.insert(0, series(K("viz.dv.lowered_of", p=num(prop.get("perigee_km")) or 0, m=raw(get(d, "inputs", "models", first, default=first))),
+                               [p[0] for p in hp], [p[1] for p in hp]))
+    if lines:
+        panels.append(panel("line", "dv-decay", "viz.dv.decay_title", say=K("viz.dv.decay_say", t=target or 0),
+                            x={"label": "viz.ax.time", "unit": "yr"}, y={"label": "viz.co.perigee", "unit": "km", "zero": False},
+                            series=lines[:6], vlines=[{"x": target, "label": K("viz.co.rule_yr", l=target)}] if target else [], area=False))
     if num(prop.get("dv_m_s")) is not None:
         verdicts.append(tile("viz.dv.lower", num(prop["dv_m_s"]), "m/s", st="info", digits=1,
                              say=K("viz.dv.lower_say", p=num(prop.get("perigee_km")), n=num(prop.get("burns")))))

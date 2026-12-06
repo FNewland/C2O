@@ -17,11 +17,16 @@ mass_items:
   - {name: S-band transponder + patch,                           node: ttc,        cat: [A, A]}
   - {name: imager (custom wide-field pushbroom, cooled FPA),     node: payload,    cat: [D, C]}
   - {name: AOCS suite (4 RW, star trackers, IMU, MTQ),           node: aocs,       cat: [C, B]}
-  - {name: propulsion module dry (1U green monoprop),            node: prop,       cat: [C, B]}
+  - {name: propulsion unit dry (NPT30-I2-class iodine thruster),  node: prop,       cat: [C, B]}
 # The tcs.yaml comment says structure = "12 kg budget minus every unit below = 3.2 kg", but the
 # nodes sum to 11.23 kg. D2 carries the 0.77 kg difference as an explicit unallocated line
-# (UHF beacon and antenna, GPS receiver, magnetometer, thruster bed, fasteners, balance mass),
-# category D, until the editor rules (EOSAT1_EXTENSIONS.md X-01).
+# (UHF beacon and antenna, GPS receiver, magnetometer, fasteners, balance mass),
+# category D, until the editor rules (EOSAT1_EXTENSIONS.md X-01). Since the iodine thruster
+# (2026-12-04) the unit is about 0.82 kg dry against the former module's 1.15 kg; prop.yaml keeps the
+# 12.0 kg dry allocation, so the 0.33 kg saved joins the unallocated line (1.10 kg).
+# Unit wet mass from the ThrustMe NPT30-I2-1U brochure (read 2026-12-04), as the design note
+# docs/compliance/EOSAT1_IODINE_BASELINE.md §2.1 quotes it; dry = wet - prop.yaml propellant_mass_kg.
+prop_unit_wet_mass_kg: 1.2
 unallocated_category: [D, D]
 
 maturity_margin_pct: {A: 5, B: 5, C: 10, D: 20}            # ESA SRE-PA/2011.097 Iss.1 Rev.3
@@ -35,18 +40,31 @@ gsfc_power_margin_pct: {preA: 25, A: 20, B: 15, C: 10, D: 5}
 esa_power_system_margin_pct: 20
 esa_power_mean_maturity_pct: 10        # [ASSUMPTION] load-weighted mean of unit categories
 
-# ---- Delta-V budget lines (m/s), copied from subsystems/prop.yaml comment block (2026-10-30)
+# ---- Delta-V budget lines (m/s), copied from the subsystems/prop.yaml comment block (iodine
+# thruster, 2026-12-04): low-thrust values, i.e. impulsive lines divided by the arc efficiency
+# (eccentricity 0.928, disposal 0.964, docs/compliance/EOSAT1_IODINE_BASELINE.md §3.5).
 dv_lines:
   calculated:      # ESA SRE-PA/2011.097: 5 % on accurately calculated manoeuvres
-    disposal_513_to_390: 34.3
-    sma_ltan_biasing: 3.0
-    cam_6_events: 0.6
-    commissioning_cal: 1.0
+    disposal_513_to_390: 35.60
+    sma_ltan_biasing: 3.00
+    cam_6_events: 0.60
+    commissioning_cal: 1.00
   orbit_maintenance:   # ESA SRE-PA/2011.097: 100 % on orbit maintenance / attitude manoeuvres
-    drag_makeup_2yr: 15.1
-    eccentricity_control: 1.5
+    drag_makeup_2yr: 15.11
+    eccentricity_control: 1.62
 eosat_policy: {phase_c_margin_pct: 5, ops_reserve_pct: 10}   # prop.yaml's own rule
-isp_mean_s: 208.0      # prop.yaml comment: mean of 220 -> 196 s blowdown
+# ---- Iodine thruster life and reserve figures (design note §4, §5, §11; S5 Chapter 10)
+iodine:
+  arc_s: 1200                 # one 20-min arc per orbit (prop.yaml comment; note §3.4)
+  cam_events: 6              # one arc of about 26 min per 0.1 m/s event (note §5)
+  rated_firing_h: 1500        # [PAPER] 5500 N s ~ 1500 h of firing
+  rated_impulse_ns: 5500      # [DS]
+  qualified_cycles: 109       # [PAPER] ground qualification, 120 h with 109 on-off cycles
+  qualified_h: 120
+  life_test_cycles: 1272      # note §5: 1.5 x 848, S5-DR-16
+  reserve: {dv_m_s: 40.0, firing_h: 170, starts: 500}   # prop.yaml / note §4 disposal reserve rule
+  power_arc_profile: {gen_w: 45.1, load_w: 39.2, ratio: 1.15, min_soc_pct: 84.3}   # note §11.1 [SIM]
+  power_ratio_required: 1.10  # sim/tools/power_budget.py criterion (note §6)
 
 # ---- Cost (kCAD, 2025). D1 illustrative CERs (D1 §16.1.3) and a D2 bottom-up baseline.
 # Every bottom-up line is [ASSUMPTION] scaled from D1 Table §16.1.6 (EOSat-3U bottom-up) unless
@@ -76,7 +94,7 @@ bottom_up:   # name: [kCAD, distribution, sigma_frac, basis]
   thermal:    [8,   normal,     0.10, "D1 thermal 4.7 + TEC cooler drive"]
   harness:    [12,  normal,     0.10, "D1 harness 7.9 x1.5"]
   payload:    [300, lognormal,  0.30, "custom pushbroom + cooled FPA, NRE dominated"]
-  propulsion: [200, lognormal,  0.30, "1U green-monoprop module, no D1 analogue"]
+  propulsion: [200, lognormal,  0.30, "1U propulsion unit; estimated for the former monopropellant module and carried for the iodine unit, no D1 analogue"]
   software:   [76,  triangular, 0.40, "8 % of hardware (D1 factor)"]
   ait:        [113, lognormal,  0.25, "12 % of hardware (D1 factor)"]
   pm_se_ma:   [123, normal,     0.15, "13 % of hardware (D1 factor)"]

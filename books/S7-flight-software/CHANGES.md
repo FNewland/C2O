@@ -512,3 +512,28 @@ Per-chapter NUMBERS, SOURCES, EXTENSIONS and CHANGES files merged into the volum
 "As written" section. Eleven R-status sources confirmed (4 fetched, 7 by search); CCSDS-660 replaced by OMG XTCE 1.2.
 House-style hits rewritten (11 announced counts, 5 reversal frames, 1 summary closer, 1 US spelling). 17 answers or
 answer outlines added to problems in Ch. 9–16; headings harmonised.
+
+## 2026-12-04 — Iodine propulsion baseline (revision pass)
+
+EOSAT-1's propulsion moved to an NPT30-I2-class iodine gridded-ion thruster (`docs/compliance/EOSAT1_IODINE_BASELINE.md`);
+the simulator's catalogues, monitoring tables and OBCP 4 changed with it (commits 5cc6af0 to 19a658b).
+
+- **Scripts.** `ch06_pus_core.py` rerun: 459 parameters (472 in XTCE), 38 S12 definitions, 156 events, 51 failure codes
+  (0x0B01–0x0B14; new 0x0B14 thrust-mode refusal; 0x0B01–0x0B03, 0x0B08, 0x0B09, 0x0B0C, 0x0B0E, 0x0B12 re-texted).
+  `ch08_autonomy.py`: OBCP 4 steps located by function id (the iodine procedure has nine steps); the arc duration is
+  computed from `prop.yaml` (60 s ignition + 1207 s firing) instead of the former "32 s" comment; the engine run lasts
+  the procedure's 2309 s plus 40 cycles. Rerun: ARM refused 0x0B04 and EXECUTE refused 0x0B11 as before, procedure
+  COMPLETED, no OBCP_STEP_FAILED (S7-DR-19 unchanged). `figures/scripts/gen_appendix_a.py` rerun (Appendix A: Table
+  A.15 functions 113–115, Table A.16 codes, events 0x0805–0x080E, 156 events); "serialised" kept in UK spelling.
+- **Numbers that moved.** S12 definitions 41 → 38, repetition-1 39 → 36, delta checks 1 → 0; events 155 → 156;
+  failure codes 50 → 51; parameters 458 → 459; OBCP 4 total 1349 → 2309 s, execute→disarm 120 → 1320 s, disarm margin
+  88 → 53 s, arc Δv 0.85 → 0.078 m/s; rule 8002 now bound to 0x0B04 with two monitors (105 / 110 °C).
+- **Chapters.** Ch 6 (Table 6.1 S12 row, failure codes, XTCE count); Ch 8 (S12 count and the removed delta check,
+  repetition, WE8.2 inputs, results and checks, rule 8002, S7-DR-19 clean-up, interlock runs, Table 8.4, summary,
+  answers 8.4 and 8.6); Ch 9 (S12 row; problem and answer 9.1(b) on the reservoir thermistor); Ch 11 (problem and
+  answer 11.6 on the 840 s warm-up wait); Appendix A regenerated.
+- **Findings.** S7-DR-19 stands, and the iodine procedure makes its clean-up steps matter more: a hot reservoir left on
+  after a refused arc keeps losing iodine. S7-DR-20 restated: the tank-pressure case (abort on a rate excursion its
+  description did not name) went with the module; rule 8002 now fires on the 105 °C reservoir warning, which its
+  description covers; 3001 remains the live case.
+- Figures 6.3 (database counts) and 8.2 (rule graph) redrawn on rerun. Draft PDF rebuilt 2026-12-04.

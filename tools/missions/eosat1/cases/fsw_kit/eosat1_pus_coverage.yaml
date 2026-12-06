@@ -1,0 +1,5 @@
+schema: c2o.fsw_kit.pus_coverage/1
+title: EOSAT-1 PUS-C service and subservice coverage (S7 Appendix A Table A.1, Ch. 1 counts)
+standard: ecss-e-st-70-41c
+context:
+  phase: C

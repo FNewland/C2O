@@ -1,0 +1,24 @@
+schema: c2o.review_pack.pack/1
+title: EOSAT-1 acceptance review data pack from the thread's own evidence
+project: EOSAT-1
+review: AR
+baseline: eosat1-thread-2026-12-05
+date: '2026-12-05'
+note: 'D2 Worked Example 9B and Chapter 13 (Appendix D case D-7): the 30-line VCD sample of tool T1 at the AR, its
+  evidence records, the PFM nonconformance log (teaching counts), measured mass and EOL power, and the stale-result
+  list for the cached power-budget run.'
+gates: gates_ar.yaml
+vcd: vcd_ar.yaml
+evidence:
+- evidence_ait.yaml
+- evidence_mfg.yaml
+budgets:
+- budget_mass.yaml
+- budget_power_arc.yaml
+risks: risks_x09.yaml
+items:
+- items_ar.yaml
+fail_on:
+- outcome
+context:
+  phase: D

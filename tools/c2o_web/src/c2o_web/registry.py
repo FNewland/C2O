@@ -58,6 +58,7 @@ class Tool:
     examples_dir: Path | None
     examples: dict[str, Example] = field(default_factory=dict)
     describe: dict | None = None
+    web: dict = field(default_factory=dict)          # [tool.c2o_web] of the tool's pyproject.toml
 
     @property
     def stage(self) -> str:
@@ -121,6 +122,62 @@ class Tool:
         return keys
 
 
+_MODULE_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)*$")
+_REL_RE = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.\-]*(/[A-Za-z0-9_][A-Za-z0-9_.\-]*)*$")
+
+
+def web_options(root: Path | None) -> dict:
+    """What a tool asks of the run sandbox, from ``[tool.c2o_web]`` in its pyproject.toml.
+
+    Only these keys are read, each checked here (anything else is ignored)::
+
+        loopback = true                          # sockets on 127.0.0.0/8 and ::1 only
+        child_modules = ["pkg.mod"]              # `python -m pkg.mod` children, same sandbox
+        read = ["sim/packages"]                  # repository folders the run may read
+        inputs = [{path = "design/configs/x.yaml", key = "rates"}]
+                                                 # repository files copied into the run folder;
+                                                 # a case's `key: .../x.yaml` is pointed at the copy
+
+    Paths are relative to the repository root, plain (no ``..``, no leading ``/``).
+    """
+    out: dict = {"loopback": False, "child_modules": [], "read": [], "inputs": []}
+    if root is None:
+        return out
+    try:
+        import tomllib
+        doc = tomllib.loads((Path(root) / "pyproject.toml").read_text(encoding="utf-8"))
+    except (OSError, ValueError, ImportError):
+        return out
+    w = (doc.get("tool") or {}).get("c2o_web") or {}
+    if not isinstance(w, dict):
+        return out
+    out["loopback"] = w.get("loopback") is True
+    out["child_modules"] = [m for m in w.get("child_modules") or [] if isinstance(m, str) and _MODULE_RE.match(m)]
+    out["read"] = [r for r in w.get("read") or [] if isinstance(r, str) and _REL_RE.match(r) and ".." not in r.split("/")]
+    for i in w.get("inputs") or []:
+        if (isinstance(i, dict) and isinstance(i.get("path"), str) and _REL_RE.match(i["path"])
+                and ".." not in i["path"].split("/")
+                and (i.get("key") is None or (isinstance(i.get("key"), str) and re.fullmatch(r"[a-z_][a-z0-9_]{0,40}", i["key"])))):
+            out["inputs"].append({"path": i["path"], "key": i.get("key")})
+    return out
+
+
+def localise_inputs(tool: "Tool", text: str) -> str:
+    """Point a case's declared input keys at the run folder's copy (``key: file.yaml``).
+
+    ``rates: ../../../../design/configs/reliability_rates.yaml`` becomes
+    ``rates: reliability_rates.yaml``; comments and every other line stay as written."""
+    for inp in (tool.web or {}).get("inputs", []):
+        base = inp["path"].rsplit("/", 1)[-1]
+        # the repository path the case names, from its tail: ".../<parent folder>/<file>"
+        tail = "/".join(inp["path"].split("/")[-2:])
+        lead = (rf"\s*{re.escape(inp['key'])}\s*:\s*\[?\s*" if inp.get("key")
+                else r"\s*(?:-\s+|[A-Za-z_][\w]*\s*:\s*\[?\s*)")
+        pat = re.compile(rf"^({lead})([\"']?)[^\s\"'#\[\]]*?/{re.escape(tail)}\2(\s*\]?[ \t]*(#.*)?)$", re.M)
+        text = pat.sub(lambda m: f"{m.group(1)}{base}{m.group(3)}", text)
+    return text
+
+
 def load_yaml(path: Path):
     try:
         if path.stat().st_size > MAX_EXAMPLE_BYTES:
@@ -173,7 +230,7 @@ def _tool_from(key: str, value: str, dist) -> Tool | None:
     return Tool(key=key, cli_module=module, package=package,
                 dist=(md["Name"] if md else package), version=(dist.version if dist else "?"),
                 summary=(md["Summary"] or "") if md else "", src_dir=src_dir, root=root,
-                examples_dir=examples_dir, examples=scan_examples(examples_dir))
+                examples_dir=examples_dir, examples=scan_examples(examples_dir), web=web_options(root))
 
 
 def discover(only: frozenset[str] | set[str] = frozenset()) -> dict[str, Tool]:
@@ -199,4 +256,4 @@ def make_tool(key: str, cli_module: str, root: Path, summary: str = "", version:
     ex = ex if ex.is_dir() else (root / "examples" if (root / "examples").is_dir() else None)
     return Tool(key=key, cli_module=cli_module, package=cli_module.split(".")[0], dist=key,
                 version=version, summary=summary, src_dir=src if src.is_dir() else None, root=root,
-                examples_dir=ex, examples=scan_examples(ex))
+                examples_dir=ex, examples=scan_examples(ex), web=web_options(root))

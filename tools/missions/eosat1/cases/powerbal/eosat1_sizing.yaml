@@ -1,0 +1,45 @@
+schema: c2o.powerbal.sizing/1
+title: EOSAT-1 wing and battery sizing with the arc-campaign load
+source: eosat1
+orbit:
+  altitude: tle
+  node_rate: j2
+  cases:
+  - worst_beta
+  - max_eclipse
+wing:
+  loads:
+    nominal: 22.9 W
+    nominal_imaging: 26.5 W
+    arc_campaign: 39.2 W
+battery_sizing:
+  chemistry: NMC
+  mission: 3 yr
+  cases:
+  - name: A_dod35
+    p_ecl: 22.9 W
+    t_ecl: max_eclipse
+    dod: 0.35
+  - name: B_cycle_life
+    p_ecl: 22.9 W
+    t_ecl: max_eclipse
+    dod: cycle_life
+  - name: B_cycle_life_fade20
+    p_ecl: 22.9 W
+    t_ecl: max_eclipse
+    dod: cycle_life
+    fade: 0.2
+  - name: C_safe_cold
+    p_ecl: 19.5 W
+    t_ecl: max_eclipse
+    dod: 0.35
+checks:
+  min_configured_ratio: 1.0
+context:
+  phase: B
+seeded_from:
+- tool: eosat1
+  output: 'EOSAT1_IODINE_BASELINE 11.1: orbit-average load on the arc profile [SIM]'
+  value: 39.2
+  unit: W
+  into: wing.loads.arc_campaign

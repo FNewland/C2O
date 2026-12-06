@@ -6,77 +6,77 @@
       "mass_share_nominal_min": 0.00532,
       "mass_share_nominal_max": 0.0107,
       "mass_share_all_min": 0.00379,
-      "mass_share_all_max": 0.0138,
+      "mass_share_all_max": 0.0137,
       "prop_share_kg_nominal_range": [
-        2791,
-        5601
+        2787,
+        5594
       ],
       "prop_share_kg_all_range": [
-        1989,
-        7210
+        1985,
+        7203
       ],
       "per_launch": {
         "Transporter-4 (2022-033)": {
           "payloads": 38,
           "payload_mass_kg": 1629.0,
-          "share_pct": 1.068,
-          "prop_kg": 5601,
-          "CO2_kg": 3568,
-          "BC_kg": 123.2,
+          "share_pct": 1.067,
+          "prop_kg": 5594,
+          "CO2_kg": 3563,
+          "BC_kg": 123.1,
           "per_payload_prop_kg": 13799
         },
         "Transporter-5 (2022-057)": {
           "payloads": 51,
           "payload_mass_kg": 1698.0,
-          "share_pct": 1.025,
-          "prop_kg": 5373,
-          "CO2_kg": 3423,
-          "BC_kg": 118.2,
+          "share_pct": 1.023,
+          "prop_kg": 5366,
+          "CO2_kg": 3418,
+          "BC_kg": 118.1,
           "per_payload_prop_kg": 10281
         },
         "Transporter-6 (2023-001)": {
           "payloads": 104,
           "payload_mass_kg": 2762.0,
-          "share_pct": 0.63,
-          "prop_kg": 3303,
-          "CO2_kg": 2104,
-          "BC_kg": 72.7,
+          "share_pct": 0.629,
+          "prop_kg": 3299,
+          "CO2_kg": 2102,
+          "BC_kg": 72.6,
           "per_payload_prop_kg": 5042
         },
         "Transporter-7 (2023-054)": {
           "payloads": 48,
           "payload_mass_kg": 2167.0,
-          "share_pct": 0.803,
-          "prop_kg": 4210,
-          "CO2_kg": 2682,
-          "BC_kg": 92.6,
+          "share_pct": 0.802,
+          "prop_kg": 4205,
+          "CO2_kg": 2679,
+          "BC_kg": 92.5,
           "per_payload_prop_kg": 10924
         },
         "Transporter-8 (2023-084)": {
           "payloads": 72,
           "payload_mass_kg": 3269.0,
           "share_pct": 0.532,
-          "prop_kg": 2791,
-          "CO2_kg": 1778,
-          "BC_kg": 61.4,
+          "prop_kg": 2787,
+          "CO2_kg": 1776,
+          "BC_kg": 61.3,
           "per_payload_prop_kg": 7283
         }
       },
       "H2O_kg_nominal_range": [
-        948.9,
-        1904.3
+        947.7,
+        1901.9
       ],
       "CO_kg_nominal_range": [
-        887.5,
-        1781.1
+        886.4,
+        1778.8
       ],
       "CO2_kg_nominal_range": [
-        1777.8,
-        3567.7
+        1775.6,
+        3563.2
       ],
       "BC_kg_nominal_range": [
-        61.4,
-        123.2
+        61.3,
+        123.1
       ],
       "equal_share_prop_kg_range": [
         5042,
@@ -103,7 +103,7 @@
       "Al2O3_per_Al": 1.889,
       "upper_stage_share_kg_range": [
         22.6,
-        45.4
+        45.3
       ],
       "upper_stage_share_Al2O3_kg_range": [
         19.4,
@@ -111,7 +111,7 @@
       ],
       "upper_stage_share_NO_kg_range": [
         9.0,
-        18.2
+        18.1
       ],
       "check_Al_in_ablated_kg": 3.84
     },
@@ -161,8 +161,8 @@
     },
     "L4_summary_CO2e_kg": {
       "launch_CO2_primary_range": [
-        1777.8,
-        3567.7
+        1775.6,
+        3563.2
       ],
       "ground_ops_range": [
         244,

@@ -29,11 +29,11 @@ revision:
     fr: null
 objective:
   en: >-
-    Design a collision-avoidance or drag make-up burn, verify propulsion health, and load the burn as a time-tagged
+    Design a collision-avoidance or drag make-up arc, verify propulsion health, and load the arc as a time-tagged
     sequence.
   fr: >-
-    Concevoir une manœuvre d'évitement ou de compensation de traînée, vérifier la santé de la propulsion et charger
-    la manœuvre en séquence datée.
+    Concevoir un arc d'évitement ou de compensation de traînée, vérifier la santé de la propulsion et charger l'arc
+    en séquence datée.
 trigger: null
 entry_state:
   en: Routine operations (phase 6); conjunction warning or SMA below reference.
@@ -43,6 +43,8 @@ preconditions:
   fr: Phase 6 ; aucune mise en sécurité FDIR active
 - en: '`prop.state` = 0 (SAFED); no latched inhibit'
   fr: '`prop.state` = 0 (SAFED) ; aucun inhibit verrouillé'
+- en: Iodine above the 19 g residual; a neutraliser healthy
+  fr: Iode au-dessus du résidu de 19 g ; un neutraliseur sain
 - en: '`prop.dv_remaining` > plan + 1.0 m/s reserve'
   fr: '`prop.dv_remaining` > plan + 1,0 m/s de réserve'
 - en: '`eps.bat_soc` > 55 % (arm interlock 45 %)'
@@ -58,43 +60,43 @@ telemetry:
   watch_for: null
   red_line: null
   derived: false
-- parameter: prop.tank_pressure
+- parameter: prop.tank_temp
   label:
-    en: Tank/feed pressure
-    fr: Pression réservoir/alimentation
+    en: Iodine reservoir temperature
+    fr: Température du réservoir d'iode
   expected:
-    en: 6.0–24.0 bar
-    fr: 6,0–24,0 bar
+    en: near ambient (heater off)
+    fr: proche de l'ambiante (réchauffeur coupé)
   watch_for: null
-  red_line: < 4 or > 26 bar
+  red_line: < −30 or > 110 °C
   derived: false
 - parameter: prop.propellant_mass
   label:
-    en: Propellant mass
-    fr: Masse d'ergol
+    en: Iodine mass
+    fr: Masse d'iode
   expected:
     en: matches book-kept load
     fr: conforme au bilan tenu
   watch_for: null
-  red_line: < 5 or > 401 g
+  red_line: < 19 or > 379 g
   derived: false
 - parameter: prop.dv_remaining
   label:
     en: Δv remaining
     fr: Δv restant
   expected:
-    en: '> plan + 1.0 m/s'
-    fr: '> plan + 1,0 m/s'
+    en: '> plan + 1.0 m/s; ≥ 40 m/s disposal reserve'
+    fr: '> plan + 1,0 m/s ; réserve de retrait ≥ 40 m/s'
   watch_for: null
-  red_line: < 1 or > 100 m/s
+  red_line: < 10 or > 400 m/s
   derived: false
 - parameter: prop.arm_inhibit_mask
   label:
     en: Arm inhibit mask
     fr: Masque d'inhibition d'armement
   expected:
-    en: cold catbed, no burn loaded only
-    fr: seulement lit froid, aucune poussée chargée
+    en: reservoir cold, no arc loaded only
+    fr: seulement réservoir froid, aucun arc chargé
   watch_for: null
   red_line: null
   derived: false
@@ -102,20 +104,22 @@ background: null
 abort:
 - kind: ABORT
   text:
-    en: 'Propulsion health not nominal (latch valve fault, pressure out of band): defer; go to CTG-028.'
-    fr: >-
-      ABANDON : santé de la propulsion non nominale (défaut de vanne, pression hors plage) : reporter ; passer à
+    en: >-
+      Propulsion health not nominal (both neutralisers failed, or iodine falling with the reservoir cold): defer; go to
       CTG-028.
+    fr: >-
+      ABANDON : santé de la propulsion non nominale (deux neutraliseurs défaillants, ou iode en baisse avec le réservoir
+      froid) : reporter ; passer à CTG-028.
   goto:
   - CTG-028
 - kind: HOLD
   text:
     en: >-
-      Conjunction lead time < 1 orbit: a burn is no longer effective; ask the screening authority for a new TCA
-      solution.
+      Conjunction lead time < 1 orbit: a low-thrust arc is no longer effective; ask the screening authority for a new
+      TCA solution.
     fr: >-
-      ATTENTE : délai avant rapprochement < 1 orbite : la manœuvre n'est plus efficace ; demander une nouvelle solution
-      TCA à l'autorité de surveillance.
+      ATTENTE : délai avant rapprochement < 1 orbite : un arc à faible poussée n'est plus efficace ; demander une
+      nouvelle solution TCA à l'autorité de surveillance.
   goto: []
 off_nominal: []
 steps:
@@ -125,8 +129,10 @@ steps:
     fr: Concevoir la manœuvre (FDYN)
   who: aocs
   action:
-  - en: Record Δv, direction, burn epoch, duration and predicted AOS shift.
-    fr: Consigner Δv, sens, date de poussée, durée et décalage d'AOS prévu.
+  - en: Record Δv (at most 0.5 m/s per load), direction, arc start epoch, firing duration and predicted AOS shift.
+    fr: >-
+      Consigner Δv (au plus 0,5 m/s par chargement), sens, date de début d'arc, durée de poussée et décalage d'AOS
+      prévu.
   caution:
   - en: Retrograde needs a 180° yaw in INERTIAL.
     fr: La poussée rétrograde exige un lacet de 180° en INERTIAL.
@@ -135,8 +141,10 @@ steps:
     fr: >-
       Évitement : 500 m le long de la trace à 3 orbites ≈ 9,8 mm/s (2 orbites ≈ 14,7 mm/s) ; 0,05 m/s donne ≈ 5×
       de marge
-  - en: 'Drag make-up: Δa ≈ 1.80 km per m/s'
-    fr: 'Traînée : Δa ≈ 1,80 km par m/s'
+  - en: 'At 0.80 mN, 0.1 m/s is ≈ 26 min of firing after a 12 min warm-up: commit ≥ 1 orbit before TCA'
+    fr: 'À 0,80 mN, 0,1 m/s représente ≈ 26 min de poussée après 12 min de chauffe : décider ≥ 1 orbite avant le TCA'
+  - en: 'Drag make-up: Δa ≈ 1.80 km per m/s; one 20 min arc is 0.078 m/s (≈ 0.14 km)'
+    fr: 'Traînée : Δa ≈ 1,80 km par m/s ; un arc de 20 min vaut 0,078 m/s (≈ 0,14 km)'
 - n: '2'
   title:
     en: Check propulsion health
@@ -148,32 +156,36 @@ steps:
     args: propulsion HK
     args_fr: HK propulsion
   expected:
-  - en: '`prop.state` = 0; pressure in band; mass and Δv cover the plan'
-    fr: '`prop.state` = 0 ; pression dans la plage ; masse et Δv couvrent le plan'
+  - en: '`prop.state` = 0; reservoir near ambient; iodine and Δv cover the plan'
+    fr: '`prop.state` = 0 ; réservoir proche de l''ambiante ; iode et Δv couvrent le plan'
   if_not:
-    en: 'Latch valve fault or pressure out of band: CTG-028'
-    fr: 'Défaut de vanne ou pression hors plage : CTG-028'
+    en: 'Both neutralisers failed, or iodine falling with the reservoir cold: CTG-028'
+    fr: 'Deux neutraliseurs défaillants, ou iode en baisse avec le réservoir froid : CTG-028'
 - row: hold
   text:
     en: >-
-      FD authorises the vector and execution pass; imaging, dumps and desaturation cleared; preheat and burn in
-      daylight.
+      FD authorises the vector and execution pass; imaging, dumps and desaturation cleared; warm-up, ignition and arc
+      (about 33 min) inside one sunlit arc of about 61 min.
     fr: >-
-      Le DV autorise le vecteur et le passage d'exécution ; prises de vue, vidages et désaturations dégagés ; préchauffage
-      et poussée de jour.
+      Le DV autorise le vecteur et le passage d'exécution ; prises de vue, vidages et désaturations dégagés ; chauffe,
+      allumage et arc (environ 33 min) dans une même période éclairée d'environ 61 min.
 - n: '3'
   title:
     en: Load the time-tagged sequence
     fr: Charger la séquence datée
   who: propulsion
   caution:
-  - en: PROP_ARM must follow PROP_SET_BURN within 300 s, after preheat.
-    fr: PROP_ARM doit suivre PROP_SET_BURN sous 300 s, après le préchauffage.
+  - en: PROP_ARM must follow PROP_SET_BURN within 300 s, after the reservoir warm-up.
+    fr: PROP_ARM doit suivre PROP_SET_BURN sous 300 s, après la chauffe du réservoir.
   tc:
   - pus: TC[11,4]
     name: SCHEDULE_TC
-    args: HEATER_THRUSTER on=1 at T−25 min
-    args_fr: HEATER_THRUSTER on=1 à T−25 min
+    args: HEATER_THRUSTER on=1 at T−15 min
+    args_fr: HEATER_THRUSTER on=1 à T−15 min
+  - pus: TC[11,4]
+    name: SCHEDULE_TC
+    args: HEATER_AUTO_MODE circuit=2 at T−3 min
+    args_fr: HEATER_AUTO_MODE circuit=2 à T−3 min
   - pus: TC[11,4]
     name: SCHEDULE_TC
     args: PROP_SET_BURN at T−5 min
@@ -202,8 +214,8 @@ steps:
     en: Sequence loaded; hand over to NOM-013
     fr: Séquence chargée ; passage à NOM-013
 end_state:
-- en: Burn authorised and loaded on board; propulsion SAFED
-  fr: Poussée autorisée et chargée à bord ; propulsion SAFED
+- en: Arc authorised and loaded on board; propulsion SAFED
+  fr: Arc autorisé et chargé à bord ; propulsion SAFED
 next_card:
   id: NOM-013
   title:
@@ -216,15 +228,16 @@ signoff:
 notes:
 - en: >-
     C1 cut, background: Flight Dynamics (FDS) produces the manoeuvre vector; the Propulsion Engineer verifies system
-    health; the Flight Director authorises execution. EOSAT-1's propulsion is a minimal 1U green-monopropellant
-    module sized for debris avoidance, limited orbit maintenance and the end-of-life disposal burn (66.9 m/s total).
-    Natural decay from this orbit takes about 14 years at solar minimum, so 34.3 m/s is reserved for the disposal
-    burn (NOM-014): keep `prop.dv_remaining` at or above 38 m/s after any routine burn. Every burn spends the collision-avoidance
-    and disposal reserves — the dV budget is a safety budget, not a fuel gauge.
+    health; the Flight Director authorises execution. EOSAT-1's propulsion is an NPT30-I2-class iodine gridded-ion
+    thruster (0.80 mN, 60 W, 1165 s design Isp, 378 g of solid iodine) sized for debris avoidance, limited orbit
+    maintenance and the end-of-life disposal (about 354 m/s on the full load). Iodine is plentiful; the scarce items
+    are firing hours, firing cycles and daylight power. Natural decay from this orbit takes about 14 years at solar
+    minimum, so the disposal (NOM-014: 35.6 m/s as about 460 arcs) is reserved: keep `prop.dv_remaining` at or above
+    40 m/s, and 170 h of firing life and 500 cycles, from mid-mission (iodine baseline, 2026-12-04).
   fr: null
 - en: >-
-    C1 cut, off-nominal: **Conjunction lead time < 1 orbit** → a CAM is no longer effective; coordinate screening
-    authority for a revised TCA solution instead of attempting a late burn.
+    C1 cut, off-nominal: **Conjunction lead time < 1 orbit** → a low-thrust CAM is no longer effective; coordinate
+    screening authority for a revised TCA solution instead of attempting a late arc.
   fr: null
 - en: >-
     C1 cut, off-nominal: **dv_remaining below plan + reserve** → FD decision: accept reserve erosion only for a

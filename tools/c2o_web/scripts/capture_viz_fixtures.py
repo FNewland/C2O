@@ -40,9 +40,45 @@ def thin(x):
     return x
 
 
+def run_one(tool, cases, p):
+    """The result object of one example: ``run_case``, or the CLI's ``run`` with the same capture
+    the web worker uses (tools whose CLI dispatches to ``run_*``/``build``)."""
+    if callable(getattr(cases, "run_case", None)):
+        return cases.run_case(str(p))
+    import contextlib
+    import io
+    from c2o_web.worker import patch_runners
+    cli = importlib.import_module(f"c2o_{tool}.cli")
+    got = []
+
+    def wrap(fn):
+        def inner(*a, **kw):
+            r = fn(*a, **kw)
+            got.append(r)
+            return r
+        return inner
+    patched = patch_runners(cli, cases, wrap)
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            try:
+                cli.main(["run", "--input", str(p), "--format", "md"])
+            except SystemExit:
+                pass
+    finally:
+        for mod, name, fn in patched:
+            setattr(mod, name, fn)
+    if not got:
+        raise RuntimeError("no result captured")
+    return got[0]
+
+
 def main(argv):
     tool, only = argv[0], set(argv[1:])
     cases = importlib.import_module(f"c2o_{tool}.cases")
+    try:                                     # some tools register their catalogue in the CLI module
+        importlib.import_module(f"c2o_{tool}.cli")
+    except Exception:  # noqa: BLE001
+        pass
     exdir = TOOLS / tool / "examples" / "eosat1"
     (OUT / tool).mkdir(parents=True, exist_ok=True)
     for p in sorted(exdir.rglob("*.yaml")):
@@ -52,7 +88,7 @@ def main(argv):
         cwd = os.getcwd()
         try:
             os.chdir(p.parent)
-            res = cases.run_case(str(p))
+            res = run_one(tool, cases, p)
         except Exception as exc:  # noqa: BLE001
             print(f"{tool}/{rel}: {type(exc).__name__}: {str(exc)[:120]}")
             continue

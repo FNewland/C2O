@@ -119,7 +119,7 @@ Burn-wire tie lines and any consumable release element are replaced after every 
 
 GEVS treats mass-properties requirements as mission-dependent, verified by analysis supplemented by measurement as needed; where measurement is needed, weight, centre of gravity and moments of inertia are determined for all configurations that matter to the mission [GEVS §2.4.7]. Appendix B adds only that verification depends on the mission's requirements [GEVS App. B §2.4.7]. For a CubeSat the requirements come from two directions: the dispenser provider needs mass and centre of gravity (CG) against its limits, and the attitude control needs the inertia tensor. GEVS's default measurement tolerances are ±0.2 % on weight, ±0.15 cm on CG and ±1.5 % on moments of inertia [GEVS §1.13]. V1-X12 asks for ±5 g on mass (tighter than GEVS's 24.8 g at 12.40 kg), ±1 mm on CG and ±5 % on inertia.
 
-**Mass** is measured on a calibrated scale with a resolution of 1 g or better, with the spacecraft in launch configuration (stowed, RBF pin removed or its mass recorded separately, propellant loaded or not, as declared). The measurement is repeated three times with the spacecraft lifted off and replaced, and the scale is checked with a reference mass of similar value immediately before.
+**Mass** is measured on a calibrated scale with a resolution of 1 g or better, with the spacecraft in launch configuration (stowed, RBF pin removed or its mass recorded separately, iodine on board, as delivered). The measurement is repeated three times with the spacecraft lifted off and replaced, and the scale is checked with a reference mass of similar value immediately before.
 
 **Centre of gravity** is measured with a three-point load-cell platform or a moment table. On a load-cell platform the CG position is the force-weighted mean of the cell positions,
 
@@ -151,7 +151,7 @@ The CubeSat Design Specification gives 12.00 kg as the typical maximum mass of a
 
 **Worked example 12.3.** *The EOSAT-1 mass case.*
 
-*Inputs.* Dry mass 12.0 kg and propellant 0.400 kg (`prop.yaml`); CDS 6U typical maximum 12.00 kg; the thermal network's node masses (`tcs.yaml`) and the masses its comments give for the nodes defined by capacitance (battery 0.5 kg with a 0.1 kg bracket; propulsion module 1.15 kg dry); the unit layout proposed by S1 (S1 E-10), which places the unallocated mass at the geometric centre; the TriScape100's current published mass (S1 E-14).
+*Inputs.* Dry mass 12.0 kg and iodine 0.378 kg (`prop.yaml`); CDS 6U typical maximum 12.00 kg; the thermal network's node masses (`tcs.yaml`) and the masses its comments give for the nodes defined by capacitance (battery 0.5 kg with a 0.1 kg bracket; iodine thruster 0.82 kg dry, split between its body and reservoir nodes); the unit layout proposed by S1 (S1 E-10), which places the unallocated mass at the geometric centre; the TriScape100's current published mass (S1 E-14).
 
 *Method.* Two independent bookkeeping routes for the dry mass: the configured budget, and a roll-up of the thermal network's nodes. CG of the S1 layout, wet and dry, in body axes, mapped to CDS axes and compared with the box. Sensitivity of the CG to the propellant position.
 
@@ -161,36 +161,36 @@ The CubeSat Design Specification gives 12.00 kg as the typical maximum mass of a
 
 | Quantity | Value | Source |
 |---|---|---|
-| Wet mass at BOL | 12.40 kg | `prop.yaml` |
-| Above the CDS 6U typical maximum | 0.40 kg (3.3 %) | CDS-14.1 Table 1 |
+| Wet mass at BOL | 12.378 kg | `prop.yaml` |
+| Above the CDS 6U typical maximum | 0.378 kg (3.2 %) | CDS-14.1 Table 1 |
 | Thermal-network node masses | 9.48 kg | `tcs.yaml` |
-| Roll-up with battery 0.6 kg and propulsion module 1.15 kg | 11.23 kg | `tcs.yaml` comments; EOSAT1_SERIES_BASELINE |
-| Unallocated against the 12.0 kg dry budget | 0.77 kg | 12.0 − 11.23 |
-| TriScape100 published mass minus configured mass | 0.16 kg (21 % of the unallocated) | S1 E-14 |
-| Predicted CG, wet (body X, Y, Z) | (0.0, −5.1, 0.4) mm | S1 E-10 layout |
-| Predicted CG, dry | (0.0, −5.3, −1.3) mm | S1 E-10 layout |
-| Margin to the CDS box, CDS X (body Y) | 39.9 mm of 45 mm (11 % used) | CDS-14.1 Table 2 |
+| Roll-up with battery 0.6 kg and iodine thruster 0.82 kg | 10.90 kg | `tcs.yaml` comments |
+| Unallocated against the 12.0 kg dry budget | 1.10 kg | 12.0 − 10.90 |
+| TriScape100 published mass minus configured mass | 0.16 kg (15 % of the unallocated) | S1 E-14 |
+| Predicted CG, wet (body X, Y, Z) | (0.0, −5.2, −1.1) mm | S1 E-10 layout, iodine unit |
+| Predicted CG, dry | (0.0, −5.3, −2.7) mm | S1 E-10 layout, iodine unit |
+| Margin to the CDS box, CDS X (body Y) | 39.8 mm of 45 mm (11 % used) | CDS-14.1 Table 2 |
 | Margin, CDS Y (body X) | 20.0 mm of 20 mm | |
-| Margin, CDS Z (body Z) | 69.6 mm of 70 mm (1 % used) | |
-| CG shift if the propellant sits 40 mm towards −X | −1.29 mm in body X (CDS Y) | |
+| Margin, CDS Z (body Z) | 68.9 mm of 70 mm (2 % used) | |
+| CG shift if the iodine sits 40 mm towards −X | −1.22 mm in body X (CDS Y) | |
 
 *[Source: analysis/ch12_mass_deploy_align.py sections W and G]*
 
-*Checks.* The S1 layout sums to 12.00 kg dry and reproduces S1's published CG to 0.1 mm. The roll-up of 11.23 kg agrees with the series baseline; NUMBERS H6.3 gave 11.29 kg because it also included an estimated 0.06 kg for the catalyst bed node, which `tcs.yaml` defines only by its 50 J/K capacitance. The predicted CG is well inside the CDS box, and so is the effect of the propellant position.
+*Checks.* The S1 layout sums to 12.00 kg dry and reproduces the CG of S1's revised mass-properties script, (0, −5.15, −1.07) mm wet, to 0.1 mm. With the former 1.15 kg monopropellant module the same roll-up gives 11.23 kg, the series baseline's figure; the 0.33 kg difference is the mass the iodine unit saves, which `prop.yaml` holds as unallocated margin. The predicted CG is well inside the CDS box, and so is the effect of the iodine position.
 
-The series baseline asks every volume to teach the mass case openly as findings (EOSAT1_SERIES_BASELINE, "Mass status" and "Unallocated mass"). At 12.40 kg wet the spacecraft is 0.40 kg above the CDS typical figure; this is within the slot limit of the 6UXL dispenser of the reference launch, and the dispenser provider's acceptance is a launch-interface document that V2 owns [CDS-14.1, §2.2.10.1]. The CG prediction carries 0.77 kg of unallocated mass placed, by assumption, at the geometric centre. That is 6.2 % of the wet mass at an unknown position. If the whole 0.77 kg sat at the end of the 45 mm CDS X half-width it would move the CG by 2.8 mm; the prediction cannot be made better than the uncertainty in where the harness, fasteners and brackets actually are.
+The series baseline asks every volume to teach the mass case openly as findings (EOSAT1_SERIES_BASELINE, "Mass status" and "Unallocated mass"). At 12.378 kg wet the spacecraft is 0.378 kg above the CDS typical figure; this is within the slot limit of the 6UXL dispenser of the reference launch, and the dispenser provider's acceptance is a launch-interface document that V2 owns [CDS-14.1, §2.2.10.1]. The CG prediction carries 1.10 kg of unallocated mass placed, by assumption, at the geometric centre. That is 8.9 % of the wet mass at an unknown position. If the whole 1.10 kg sat at the end of the 45 mm CDS X half-width it would move the CG by 4.0 mm; the prediction cannot be made better than the uncertainty in where the harness, fasteners and brackets actually are.
 
 This is the second half of design-review finding **V1-DR-01**, opened in Chapter 1: the mass-properties measurement on EOSAT-1 is the first point at which the unallocated mass is located, and its result must be reconciled with S1's model before the CG and inertia predictions are used for the separation analysis or for S4's control gains. The options are:
 
 - *Measure and reconcile (recommended).* Weigh every unit and harness segment as it is integrated (the integration procedure of Chapter 8 records them), build the as-built mass list, compare it with the measured total and CG, and update S1's model and the configuration.
 - *Measure only at the end.* Cheaper during integration, but a disagreement between measurement and model cannot then be traced to a component, and the inertia derivation for the deployed case inherits the error.
-- *Adjust the configuration now.* Allocate the 0.77 kg in `tcs.yaml` and in S1's layout to named items (harness, fasteners, brackets) with estimated positions. This improves the prediction but is still an estimate; it does not remove the need to measure.
+- *Adjust the configuration now.* Allocate the 1.10 kg in `tcs.yaml` and in S1's layout to named items (harness, fasteners, brackets) with estimated positions. This improves the prediction but is still an estimate; it does not remove the need to measure.
 
 Figure 12.2 shows the predicted CG in the CDS box.
 
 ![Figure 12.2](figures/out/fig_v1_12_2_cg_box.png)
 
-**Figure 12.2** — The CDS 6U CG box in CubeSat axes with EOSAT-1's body-axis mapping, the predicted wet and dry CG from S1's layout, and the wet CG with the propellant 40 mm towards −X.
+**Figure 12.2** — The CDS 6U CG box in CubeSat axes with EOSAT-1's body-axis mapping, the predicted wet and dry CG from S1's layout, and the wet CG with the iodine 40 mm towards −X.
 
 GEVS recommends that, where a balance requirement exists, an initial balance be done before the environmental programme and a final one after it, so that the method of attaching balance masses is itself exposed to the environments, and that changes after final balance be minimised and assessed [GEVS §2.4.7.1]. EOSAT-1 has no balance requirement beyond the CDS box, but the same logic applies to the measurements: measure mass and CG before the environmental campaign (to catch a gross error while it can be fixed), and again after the last configuration change before shipment, which is the value reported to the launch provider.
 
@@ -269,8 +269,8 @@ The audit produces a list of discrepancies, each of which is either closed befor
 | Off-loading | Gravity on a 0.535 kg panel gives 0.548 N·m about a horizontal hinge, nine times a 60 mN·m spring: an off-loading rig is needed; its residuals (1.10 and 0.96 mN·m) are under 2 % of the spring |
 | Torque margin | GEVS TM = T_avail/(1.5 T_known + 2.0 T_var) − 1, positive at worst-case predicted temperature, before and after the environments; illustrative 0.90 ambient, 0.18 cold, zero at 2.2 × the ambient friction |
 | Timers | Deployables commanded in LEOP, well after the 30 min rule; the beacon at about 31 min is 14 min before the 45 min rule (V1-DR-02): inhibit timer, waiver or longer separation timer |
-| Mass | 12.40 kg wet, 0.40 kg above the CDS typical maximum; network roll-up 11.23 kg dry, 0.77 kg unallocated; measurement locates it (V1-DR-01) |
-| CG and inertia | Predicted CG (0.0, −5.1, 0.4) mm, 11 % of the CDS X half-width; CG budget 0.77 mm; torsion-pendulum inertia to 0.50 %, dominated by stiffness calibration and axis offset; deployed tensor derived from the stowed measurement |
+| Mass | 12.378 kg wet, 0.378 kg above the CDS typical maximum; network roll-up 10.90 kg dry, 1.10 kg unallocated; measurement locates it (V1-DR-01) |
+| CG and inertia | Predicted CG (0.0, −5.2, −1.1) mm, 11 % of the CDS X half-width; CG budget 0.77 mm; torsion-pendulum inertia to 0.50 %, dominated by stiffness calibration and axis offset; deployed tensor derived from the stowed measurement |
 | Alignment | IFOV 13.4″, GSD 33.4 m; RSS knowledge budget 21.8″ (30 % of the 72″ pointing σ, 1.6 GSD); measured after integration, vibration and TVAC |
 | Audit | Physical configuration audit compares the as-built spacecraft with its documents and closes the chapter's records |
 
@@ -278,7 +278,7 @@ The audit produces a list of discrepancies, each of which is either closed befor
 
 ## Problems
 
-1. **Propellant position.** Compute the CG shift of EOSAT-1 if the 0.400 kg of propellant sits 40 mm from the module centroid towards the thruster (−X), and compare it with the CDS limit in that axis. *(Answer: −1.29 mm in body X, which maps to CDS Y with a ±20 mm limit; 6.5 % of the half-width.)*
+1. **Propellant position.** Compute the CG shift of EOSAT-1 if the 0.378 kg of iodine sits 40 mm from the unit centroid towards the exit plane (−X), and compare it with the CDS limit in that axis. *(Answer: −1.22 mm in body X, which maps to CDS Y with a ±20 mm limit; 6.1 % of the half-width.)*
 
 2. **Off-loading rig.** Design an off-loading rig for one EOSAT-1 wing and estimate its residual torques for a trolley friction coefficient of 0.002 and a rig level of 0.1°. What fraction of a 60 mN·m spring do they consume, and what would a friction coefficient of 0.02 do? *(Answer: 1.10 and 0.96 mN·m, together 3.4 % of 60 mN·m; at μ = 0.02 friction alone is 11.0 mN·m, 18 % of the spring, and must enter the torque-margin calculation.)*
 
@@ -290,7 +290,7 @@ The audit produces a list of discrepancies, each of which is either closed befor
 
 6. **Pendulum errors.** For the torsion pendulum of Worked example 12.2, how many periods must be timed with a 10 ms stopwatch to keep the timing contribution below 0.1 %? What dominates the error budget? *(Answer: with a 10 ms stopwatch over 20 periods the timing contribution is 0.05 %; it scales as 1/n, so about 10 periods reach 0.1 % and 20 give a factor of two in hand; the stiffness calibration (0.5 %) and the axis offset dominate.)*
 
-7. **Mass case.** If the TriScape100's published mass of 1.26 kg replaces the configured 1.10 kg, how much unallocated mass remains, and by how much does the wet mass exceed the CDS typical figure if the dry budget must grow to absorb the difference? *(Answer: 0.61 kg of unallocated mass remains if the imager's extra 0.16 kg is absorbed; if instead the 0.77 kg is all real hardware, the dry mass grows to 12.16 kg and the wet mass to 12.56 kg, 0.56 kg (4.7 %) above 12.00 kg.)*
+7. **Mass case.** If the TriScape100's published mass of 1.26 kg replaces the configured 1.10 kg, how much unallocated mass remains, and by how much does the wet mass exceed the CDS typical figure if the dry budget must grow to absorb the difference? *(Answer: 0.94 kg of unallocated mass remains if the imager's extra 0.16 kg is absorbed; if instead the 1.10 kg is all real hardware, the dry mass grows to 12.16 kg and the wet mass to 12.538 kg, 0.538 kg (4.5 %) above 12.00 kg.)*
 
 ---
 

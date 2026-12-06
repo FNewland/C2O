@@ -1,0 +1,36 @@
+schema: c2o.ait_kit.asrun/1
+run_id: RUN-EXAMPLE-001
+synthetic: true
+note: >
+  Illustrative values, not measurements: they show the report format. Bus voltage 30.1 V is the
+  example value of V1 Appendix C.2; the step-7 reading under load is set close to the 28.4 V lower
+  bound on purpose so the report shows a near-limit pass and its assessment.
+procedure: {id: AIT-EPS-001B, version: "1.0"}
+configuration: {database: sim/configs/eosat1 (see procedure section 2), limit_set: AIT (V1-X15), fsw: "[TO BE COMPLETED]", mcs: sim smo-mcs}
+item: {name: EOSAT-1, model: PFM, serial: "001"}
+facility: integration clean room
+start_utc: "2026-12-04T13:00:00Z"
+end_utc: "2026-12-04T13:40:00Z"
+operators: [test conductor, quality representative]
+records:
+  - {ref: "1.1", status: pass, time_utc: "13:01:00", by: runner}
+  - {ref: "1.2", status: pass, measured: 30.1, time_utc: "13:01:03", by: runner}
+  - {ref: "1.3", status: pass, measured: 30.1, time_utc: "13:01:03", by: runner}
+  - {ref: "1.4", status: done, time_utc: "13:01:30", by: TC, note: "30.1 V recorded"}
+  - {ref: "1.5", status: pass, time_utc: "13:02:00", by: TC}
+  - {ref: "2.1", status: pass, time_utc: "13:03:00", by: runner}
+  - {ref: "2.2", status: pass, time_utc: "13:03:05", by: runner}
+  - {ref: "2.3", status: pass, measured: 30.0, time_utc: "13:03:08", by: runner}
+  - {ref: "2.4", status: pass, measured: 30.0, time_utc: "13:03:08", by: runner}
+  - {ref: "2.5", status: pass, measured: 78.0, time_utc: "13:03:08", by: runner}
+  - {ref: "2.6", status: done, time_utc: "13:04:00", by: TC}
+  - {ref: "2.7", status: pass, time_utc: "13:04:30", by: TC}
+  - {ref: "7.1", status: done, time_utc: "13:10:00", by: TC}
+  - {ref: "7.2", status: done, time_utc: "13:10:20", by: TC, note: "eps.pl_htr_bat entry state 0 (OFF)"}
+  - {ref: "7.3", status: pass, time_utc: "13:11:00", by: runner}
+  - {ref: "7.4", status: pass, measured: 28.6, time_utc: "13:11:02", by: runner}
+  - {ref: "7.5", status: pass, measured: 28.6, time_utc: "13:11:02", by: runner}
+  - {ref: "7.6", status: pass, time_utc: "13:11:10", by: runner}
+  - {ref: "7.7", status: pass, time_utc: "13:11:20", by: TC, note: "eps.pl_htr_bat back to 0"}
+  - {ref: "7.8", status: pass, time_utc: "13:11:30", by: TC, note: "30.0 V; criterion 'returns to [28.8 V, 34.0 V]' is prose"}
+  - {ref: "7.9", status: pass, time_utc: "13:12:00", by: TC}

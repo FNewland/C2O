@@ -65,7 +65,7 @@ This appendix lists the acronyms and the key terms of space sustainability used 
 | Reference mitigation scenario | scénario de référence de réduction | The behaviour against which the SSR's relative index is computed |
 | Registration | immatriculation | Entering a space object in a national register and the UN register |
 | Re-entry | rentrée atmosphérique | The descent of an object through the atmosphere at the end of its orbital life |
-| Reserve (disposal) | réserve (pour l'élimination) | Δv kept for disposal and not available for other manoeuvres; 38 m/s for EOSAT-1 |
+| Reserve (disposal) | réserve (pour l'élimination) | Δv, firing time and thruster starts kept for disposal and not available for other manoeuvres; 40 m/s, 170 h and 500 starts for EOSAT-1 |
 | Residual lifetime | durée de vie résiduelle | The orbital lifetime remaining after the disposal manoeuvre |
 | Residue | résidu | Stored energy or material that passivation cannot remove, reported in the final report |
 | Solar minimum | minimum solaire | The low-activity part of the solar cycle, when density is low and lifetimes long |

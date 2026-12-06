@@ -6,7 +6,7 @@ inputs:
   budget: mass
   policy: d1_table_8_4
   field: margin_pct
-expected: -24.6
+expected: -24.67
 tolerance:
   abs: 0.05
 citation: consistency with books/D2-space-systems-engineering analysis/ch09_reviews.py (9A) and NUMBERS H1-H3

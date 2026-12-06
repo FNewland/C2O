@@ -1,0 +1,1 @@
+{"state": "done", "tool": "se_trace", "source": "case", "case": "eosat1_spacecdf_rtm.yaml", "lang": "en", "context": {"phase": "A", "element": "0000 Mission", "baseline": "MB-1"}, "seeded_from": [{"tool": "spacecdf", "case": "eosat1_study.yaml", "output": "export/rtm.csv", "value": "11 requirements"}], "exit_code": 0, "passed": true, "error": null, "denied": false}

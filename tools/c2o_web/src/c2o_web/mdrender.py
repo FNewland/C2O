@@ -36,6 +36,7 @@ def render(md: str, shift: int = 2, table_label: str = "") -> str:
     out: list[str] = []
     i, n = 0, len(lines)
     para: list[str] = []
+    last_head, n_tables = "", 0
 
     def flush():
         if para:
@@ -59,6 +60,7 @@ def render(md: str, shift: int = 2, table_label: str = "") -> str:
         if m:
             flush()
             lvl = min(6, len(m.group(1)) + shift)
+            last_head = re.sub(r"[*_`]", "", m.group(2)).strip()
             out.append(f"<h{lvl}>{_inline(m.group(2))}</h{lvl}>")
             i += 1
             continue
@@ -70,7 +72,9 @@ def render(md: str, shift: int = 2, table_label: str = "") -> str:
             while j < n and lines[j].strip().startswith("|"):
                 rows.append(_cells(lines[j]))
                 j += 1
-            lab = f' aria-label="{html.escape(table_label)}"' if table_label else ""
+            n_tables += 1                    # each table region gets its own name (axe landmark-unique)
+            name = f"{table_label} {n_tables}" + (f", {last_head}" if last_head else "")
+            lab = f' aria-label="{html.escape(name)}"' if table_label else ""
             t = [f'<div class="table-wrap" role="region" tabindex="0"{lab}><table>',
                  "<thead><tr>" + "".join(f'<th scope="col">{_inline(c)}</th>' for c in head) + "</tr></thead><tbody>"]
             for r in rows:

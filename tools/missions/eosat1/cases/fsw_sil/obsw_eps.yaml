@@ -1,0 +1,33 @@
+schema: c2o.fsw_sil.obsw/1
+name: EOSAT-1 external OBSW, EPS slice (T23 P1)
+source: >-
+  SIDs, parameters, events and monitor limits from sim/configs/eosat1 (hk_structures.yaml SID 1,
+  event_catalog.yaml 0x0100-0x0113, monitoring/s12_definitions.yaml EPS rules). The FDIR action
+  is a teaching choice [ASSUMPTION]: shed the OBC heater line on the SoC warning.
+apid: 1
+profile: eosat1
+subsystem: eps
+hk:
+  - {sid: 1, enabled: true, interval: "1 s"}     # HK_EPS, 1 s as in hk_structures.yaml
+events:
+  # The events this OBSW's FDIR raises (event_catalog.yaml). The simulator's own copies of them
+  # are withheld in proxy mode and logged as shadow; every other event passes through.
+  owned: [0x0101, 0x0102, 0x0103, 0x0109]
+parameters:
+  settable:
+    # eps.battery_heater_setpoint (degC); also carried in SID 1. Range [ASSUMPTION].
+    - {id: 0x0139, min: -10.0, max: 25.0}
+monitors:
+  # s12_definitions.yaml "EPS Battery SoC Warning" / "Critical" and "EPS Bus Voltage Low"
+  - {param: eps.bat_soc, low: 20.0, event: 0x0101, repetition: 1, name: SOC_WARNING,
+     source: "s12_definitions.yaml: EPS Battery SoC Warning (low 20 %)"}
+  - {param: eps.bat_soc, low: 10.0, event: 0x0102, repetition: 1, name: SOC_CRITICAL,
+     source: "s12_definitions.yaml: EPS Battery SoC Critical (low 10 %)"}
+  - {param: eps.bus_voltage, low: 28.4, event: 0x0103, repetition: 2, name: BUS_UV,
+     source: "s12_definitions.yaml: EPS Bus Voltage Low (28.4 V)"}
+  - {param: eps.bat_temp, high: 45.0, event: 0x0109, repetition: 2, name: BAT_OVERTEMP,
+     source: "event_catalog.yaml BATTERY_OVERTEMP (45 C)"}
+actions:
+  - {on_event: 0x0101, tc: EPS_POWER_OFF, args: {line_index: 6}, reason: "shed OBC heater [ASSUMPTION]"}
+internal_seq: {start: 0x3F00}
+sensor_sids: [1]

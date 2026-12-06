@@ -4,6 +4,8 @@
 
 A propulsion system is the one part of a CubeSat that is dangerous while it sits on the ground. A battery can be inhibited and a transmitter switched off, but a tank pressurised at the developer's facility stays pressurised through shipping, integration, encapsulation and the climb to orbit, beside people and beside other customers' spacecraft. The launch provider therefore wants to know three things about it before anything else: how high the pressure can go, how much energy is stored behind the tank wall, and what evidence shows that the wall will hold. This chapter teaches how to answer those questions for a blowdown monopropellant system. It derives the maximum expected operating pressure (MEOP) of a tank whose ullage is compressed by expanding liquid as it warms, computes the stored energy of the pressurant by three routes, classifies the system against the rideshare thresholds, applies the design and test factors, and plans the leak tests and the fuelling at the launch site. The EOSAT-1 worked example takes the 560 cm³ tank of `prop.yaml` from loading to separation and finds that the extension temperature on which its MEOP rests is lower than the hot boundary the launch provider publishes, a design-review finding the chapter carries through to its options.
 
+> **EOSAT-1's propulsion since 4 December 2026.** EOSAT-1 now carries an iodine gridded-ion thruster whose 0.378 kg of iodine is a solid; its vapour pressure is 12.1 kPa even at the 113.7 °C melting point, so EOSAT-1 has no pressure vessel and no pressure system to declare, and its safety data package declares the iodine as a hazardous material instead (S5 Chapter 16). This chapter keeps the former LMP-103S blowdown module (560 cm³, 22.0 bar, 0.400 kg) as its worked example, with the values held as constants in `analysis/_former_prop.py`, because a CubeSat with chemical propulsion meets every step of it.
+
 ## Learning objectives
 
 By the end of this chapter, you will be able to:
@@ -50,7 +52,7 @@ The choice of pressurant enters through $\gamma$. Helium ($\gamma = 1.66$) store
 
 The rideshare guide counts chemical energy as well as pneumatic energy when it applies its 20 000 J threshold [SXRPUG 5.5.2]. For a tank of monopropellant the chemical term dwarfs the pneumatic one. A lower bound for EOSAT-1 needs nothing beyond the configuration: the exhaust kinetic energy of the whole load at the mean specific impulse of `prop.yaml` (208 s) is $\tfrac{1}{2} m_p (g_0 I_{sp})^2 = 0.832$ MJ, which is 42 times the threshold, and the chemical energy released by decomposition is larger still because the nozzle does not convert all of it into jet power. Section 9.3 returns to what this means for classification.
 
-*[Source: analysis/ch09_pressure.py, E_chem_lower_bound; subsystems/prop.yaml isp_bol_s 220, isp_eol_s 196, propellant_mass_kg 0.400]*
+*[Source: analysis/ch09_pressure.py, E_chem_lower_bound; former module values held in analysis/_former_prop.py (prop.yaml before 4 December 2026: isp_bol_s 220, isp_eol_s 196, propellant_mass_kg 0.400)]*
 
 ---
 
@@ -62,7 +64,7 @@ The maximum expected operating pressure is the highest pressure the pressurised 
 
 ### 9.2.2 Ullage compression in a warming tank
 
-EOSAT-1's tank is a blowdown tank: the propellant and its pressurant gas share one vessel, with a diaphragm or propellant management device between them, and no regulator. When the tank warms, two things raise the pressure. The gas in the ullage warms, and the liquid expands into the ullage and compresses the gas. The first effect is Charles' law; the second needs the liquid's volumetric expansion coefficient $\beta$.
+The former EOSAT-1 tank is a blowdown tank: the propellant and its pressurant gas share one vessel, with a diaphragm or propellant management device between them, and no regulator. When the tank warms, two things raise the pressure. The gas in the ullage warms, and the liquid expands into the ullage and compresses the gas. The first effect is Charles' law; the second needs the liquid's volumetric expansion coefficient $\beta$.
 
 Let the tank of volume $V_t$ be loaded at temperature $T_0$ with propellant of mass $m_p$ and density $\rho$ (at $T_0$), and pressurised to $p_0$. The ullage volume at temperature $T$ is
 
@@ -84,9 +86,9 @@ The first term is the gas alone. The second is the liquid's contribution, and it
 
 ![Figure 9.1](figures/out/fig_v2_09_1_meop.png)
 
-**Figure 9.1** — EOSAT-1 tank pressure against tank temperature for four propellant loads, all pressurised to 22.0 bar at 20 °C. The heavy line is the configured 0.400 kg load. Vertical lines mark the maximum ground processing temperature, the X3 hot case and the hot conductive boundary temperature of the rideshare guide; horizontal lines mark the propulsion arm interlock and the MCS red limit on parameter 0x0B01.
+**Figure 9.1** — Former EOSAT-1 tank pressure against tank temperature for four propellant loads, all pressurised to 22.0 bar at 20 °C. The heavy line is the former module's 0.400 kg load. Vertical lines mark the maximum ground processing temperature, the X3 hot case and the hot conductive boundary temperature of the rideshare guide; horizontal lines mark the propulsion arm interlock and the MCS red limit on parameter 0x0B01.
 
-*[Source: analysis/ch09_pressure.py; figures/scripts/fig_v2_09_1_meop.py; subsystems/prop.yaml; mcs/limits.yaml]*
+*[Source: analysis/ch09_pressure.py; figures/scripts/fig_v2_09_1_meop.py; analysis/_former_prop.py (former prop.yaml); mcs/limits.yaml]*
 
 Figure 9.1 shows two features of the model that a design team should know before it argues about a degree or two of hot case. The curves for different loads cross at the loading point and diverge slowly: between 0.30 kg and 0.45 kg the MEOP at 50 °C moves by less than half a bar, because at these fill fractions the gas term dominates. And the curves are close to straight over the range that matters, at roughly 0.1 bar per kelvin, so each degree of uncertainty in the hot case costs about 0.1 bar of MEOP. The second feature matters more than the first.
 
@@ -113,7 +115,7 @@ Launch providers classify pressurised items because the evidence they demand ris
 - a **pressure system** is anything intended to be pressurised that does not meet the vessel definition, including the valves, fittings and lines downstream of a vessel that can see pressure between delivery and deployment;
 - **other pressurised equipment and sealed containers** covers items that may become pressurised without being intended as pressure hardware, for example batteries, cryostats and sealed boxes that see 1 atm differential on orbit. If such a container cannot be pressurised in test, a vacuum test is required.
 
-The 100 psid line is low. It corresponds to 7.91 bar absolute at sea level, a pressure most propulsion tanks exceed at loading. The energy line is high by comparison: EOSAT-1's 231.6 cm³ ullage would need about 421 bar of nitrogen to hold 20 000 J of pneumatic energy, as Figure 9.2 shows. For a small blowdown tank, then, the pressure criterion decides the classification and the energy criterion never comes into play. The guide's inclusion of chemical energy in the 20 000 J test would decide it a second time for any tank carrying propellant, since the lower bound of §9.1.2 is 42 times the threshold. Either way, EOSAT-1's tank is a pressure vessel, and a customer gains nothing by negotiating the classification.
+The 100 psid line is low. It corresponds to 7.91 bar absolute at sea level, a pressure most propulsion tanks exceed at loading. The energy line is high by comparison: the former EOSAT-1 tank's 231.6 cm³ ullage would need about 421 bar of nitrogen to hold 20 000 J of pneumatic energy, as Figure 9.2 shows. For a small blowdown tank, then, the pressure criterion decides the classification and the energy criterion never comes into play. The guide's inclusion of chemical energy in the 20 000 J test would decide it a second time for any tank carrying propellant, since the lower bound of §9.1.2 is 42 times the threshold. Either way, EOSAT-1's tank is a pressure vessel, and a customer gains nothing by negotiating the classification.
 
 ![Figure 9.2](figures/out/fig_v2_09_2_energy.png)
 
@@ -149,7 +151,7 @@ A factor of safety separates the load a part is expected to see from the load it
 
 The small lines carry the highest factor, 4.0 on ultimate, because they are the parts most exposed to damage in handling and least likely to be individually tested to burst; a thin-walled 1/8 in titanium line rated for hundreds of bar meets 99.4 bar easily, and the requirement is met by specification rather than by design effort. The tank's factor of 2.0 on burst, by contrast, drives its wall thickness, and it is the number a tank vendor's qualification report must show.
 
-The rideshare guide also states that ranges usually treat as hazardous any pressurised system operating below a 4-to-1 safety factor [SXRPUG 11.2]. EOSAT-1's tank, designed to 2.0, falls on the hazardous side of that line, which means its loading and any operation with it pressurised are hazardous operations needing approved procedures (§9.6). A team that hopes to avoid hazardous-operations status by choosing a heavier tank would need a burst capability of 99.4 bar at the X3 MEOP, twice that of the tank as specified.
+The rideshare guide also states that ranges usually treat as hazardous any pressurised system operating below a 4-to-1 safety factor [SXRPUG 11.2]. The former EOSAT-1 tank, designed to 2.0, falls on the hazardous side of that line, which means its loading and any operation with it pressurised are hazardous operations needing approved procedures (§9.6). A team that hopes to avoid hazardous-operations status by choosing a heavier tank would need a burst capability of 99.4 bar at the X3 MEOP, twice that of the tank as specified.
 
 The evidence a non-DOT vessel needs depends on whether it meets the 15 % rule [SXRPUG 6.8.3, Table 6-8]. A vessel that meets it needs a combined structural loading analysis showing that pressure provides at least 85 % of its maximum combined flight stress; qualification by proof, vibration, pressure cycling, leak, burst and inspection; and acceptance by proof, leak and inspection. A vessel that does not meet it must also be vibration-qualified while pressurised to 1.25 × MEOP in a flight-like mounting, or analysed with MEOP replaced by its qualified burst capability. A small titanium propellant tank bolted to a CubeSat structure through a compliant bracket meets the 15 % rule easily, because launch accelerations on a few hundred grams of liquid and metal produce small stresses beside a 25 bar hoop stress. The analysis still has to be written, with the quasi-static design loads of 10 g axial and 17 g lateral for a CubeSat dispenser (Chapter 3).
 
@@ -206,13 +208,13 @@ The controls in this sequence map to the hazard reports of Chapter 7: the area c
 
 ---
 
-## 9.7 Worked example: the EOSAT-1 tank from loading to separation
+## 9.7 Worked example: the former EOSAT-1 tank from loading to separation
 
 ### 9.7.1 Inputs
 
 Table 9.2 lists the inputs and where each comes from.
 
-**Table 9.2** — Inputs to the EOSAT-1 pressure-system analysis.
+**Table 9.2** — Inputs to the pressure-system analysis of the former EOSAT-1 module.
 
 | Quantity | Value | Source |
 |---|---|---|
@@ -242,7 +244,7 @@ The tank must be proof-tested to **37.3 bar** at acceptance and its design quali
 
 Table 9.3 gives the tank pressure at the temperatures that matter at the launch interface.
 
-**Table 9.3** — Tank pressure at the temperatures that matter to EOSAT-1's launch interface (0.400 kg load, 22.0 bar at 20 °C).
+**Table 9.3** — Former EOSAT-1 tank pressure at the temperatures that matter to the launch interface (0.400 kg load, 22.0 bar at 20 °C).
 
 | Tank temperature | Pressure (bar abs) | What sets this temperature |
 |---|---|---|
@@ -301,7 +303,7 @@ Operations inherits three numbers from this chapter. The first is the loading re
 
 A blowdown propulsion system is a stored-energy hazard from loading to separation, and the launch provider's requirements address its four failure modes: burst, structural release, inadvertent release and leakage. MEOP is the pressure on which every factor rests; for a blowdown tank it follows from the loading conditions and the hottest tank temperature, with the ullage compressed by the liquid's thermal expansion as well as by the gas's own warming. The stored pneumatic energy is estimated by isentropic expansion and bounded by the isothermal and expansion-to-vacuum cases; for a small tank it is far below the rideshare guide's 20 000 J threshold, but the 100 psid pressure criterion classifies the tank as a pressure vessel anyway, as does the chemical energy of its propellant. The design and test factors then set proof and burst pressures for the tank and its components, and leak tests at MEOP close the file.
 
-For EOSAT-1 the tank holds 0.400 kg of ADN-class monopropellant with a 237.4 cm³ ullage at 22.0 bar. At the X3 hot case of 50 °C the MEOP is 24.86 bar, the nitrogen stored energy 863 J, and the required proof and burst 37.3 and 49.7 bar. The X3 temperature is not yet bounded by analysis against the guide's 69 °C hot boundary, at which the pressure would be 26.75 bar; finding V2-DR-11 asks S2 to close it, with a higher MEOP as the fallback. The same numbers tell the AIT team to keep the tank below MEOP in thermal testing and tell the operations team how to read the first tank pressure in orbit as a leak check.
+For the former EOSAT-1 module the tank held 0.400 kg of ADN-class monopropellant with a 237.4 cm³ ullage at 22.0 bar. At the X3 hot case of 50 °C the MEOP is 24.86 bar, the nitrogen stored energy 863 J, and the required proof and burst 37.3 and 49.7 bar. The X3 temperature is not yet bounded by analysis against the guide's 69 °C hot boundary, at which the pressure would be 26.75 bar; finding V2-DR-11 asked S2 to close it, with a higher MEOP as the fallback; with the iodine thruster the same 69 °C boundary is a question for the iodine reservoir and the module's +50 °C limit instead (S2-DR-19). The same numbers tell the AIT team to keep the tank below MEOP in thermal testing and tell the operations team how to read the first tank pressure in orbit as a leak check.
 
 ---
 
@@ -317,9 +319,9 @@ For EOSAT-1 the tank holds 0.400 kg of ADN-class monopropellant with a 237.4 cm�
 
 **9.5** A launch provider limits MEOP to 100 psid for all secondary payloads. (a) To what pressure at 20 °C would EOSAT-1 have to be loaded to meet it at the X3 hot case, keeping the 0.400 kg load? (b) What would the blowdown end pressure and the beginning-of-life thrust be? (c) Compare (b) with the arm interlock `tank_p_min_bar` and say what the design change would cost the mission.
 
-**9.6** EOSAT-1's propellant load is increased to 0.450 kg with the same 22.0 bar loading pressure at 20 °C. Compute the new ullage and the MEOP at 50 °C, and explain why the change in MEOP is small.
+**9.6** The former EOSAT-1 module's propellant load is increased to 0.450 kg with the same 22.0 bar loading pressure at 20 °C. Compute the new ullage and the MEOP at 50 °C, and explain why the change in MEOP is small.
 
-**9.7** Using Table 9.3, at what tank temperature does EOSAT-1 reach its arm interlock, and why does this not matter during LEOP? What would the operator see in telemetry?
+**9.7** Using Table 9.3, at what tank temperature would the former EOSAT-1 module reach its arm interlock, and why does this not matter during LEOP? What would the operator see in telemetry?
 
 **9.8** A tank passes its acceptance leak test at exactly 1 × 10⁻⁴ sccs of helium. Estimate the nitrogen pressure loss over 90 days of processing for EOSAT-1's ullage, assuming molecular flow, and state two reasons why the estimate may be pessimistic or optimistic.
 

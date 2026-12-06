@@ -214,7 +214,7 @@ The script evaluates $f$ at each review and checks it by a Monte Carlo draw of 2
 
 The result turns several practices of this book from good habits into necessities.
 
-- **Rationale in the requirement record.** The requirements justification file of ECSS-E-ST-10C Annex O (Chapter 2) is the record a new student reads to learn why SR-DV-001 is 64.1 m/s. Keeping the rationale field in the YAML next to the requirement is the cheapest way to make it survive.
+- **Rationale in the requirement record.** The requirements justification file of ECSS-E-ST-10C Annex O (Chapter 2) is the record a new student reads to learn why SR-DV-001 is 65.76 m/s, and why it was 64.1 m/s before the propulsion change. Keeping the rationale field in the YAML next to the requirement is the cheapest way to make it survive.
 - **Decisions in the repository.** Every CCB decision (Chapter 6) is a merged pull request with its discussion attached. A decision that was taken in a meeting and not written down will be re-litigated by the next team.
 - **Generated status.** The VCD, the budgets and the open list are generated, so a new systems lead can see the project's state on the first day without asking anyone.
 - **Term hand-over as a review.** At each term boundary the outgoing and incoming leads hold a short hand-over against the open list and the VCD, and the incoming lead signs that they have received it. Seven hand-overs before launch make this the most frequent review in the project.
@@ -262,7 +262,7 @@ A tailored plan should say plainly what it gives up. EOSAT-1's university plan g
 3. **Independence of product assurance.** The merged plan has no separate PA manager. The independent signatory for nonconformance dispositions is the mitigation; a supervisor who also leads the design cannot fill that role.
 4. **Cost visibility.** Without earned value, a cost overrun shows only when money runs out. For a project paid largely in student time this is acceptable; for the hardware purchases, a monthly cost-to-complete line in the schedule and cost sheet is kept.
 
-None of these four is a reason to run the full professional set. Each is a known, owned risk whose mitigation costs some hours of attention and no new documents. The large risks of EOSAT-1 (the launch mass of Chapter 7, the ΔV reserve of Chapter 14, the unclassed parameter commands of Chapter 14, the imager's maturity of Chapter 12) are the same in both plans, because the tailored plan keeps every process that catches them.
+None of these four is a reason to run the full professional set. Each is a known, owned risk whose mitigation costs some hours of attention and no new documents. The large risks of EOSAT-1 (the launch mass of Chapter 7, the thruster start reserve of Chapter 14, the unclassed parameter commands of Chapter 14, the imager's maturity of Chapter 12) are the same in both plans, because the tailored plan keeps every process that catches them.
 
 ---
 

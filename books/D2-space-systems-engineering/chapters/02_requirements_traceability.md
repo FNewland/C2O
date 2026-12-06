@@ -221,27 +221,29 @@ The child graph also answers the question asked at every change board: what does
 
 A requirement is closed when there is evidence that the product meets it. For many requirements the evidence is a number in the product's own configuration: the battery capacity, the downlink frequency, the separation timer. If each requirement carries the address of that number and the comparison that must hold, compliance can be checked by a program, on every change, exactly as a software test suite checks code. The `config:` trace of the EOSAT-1 seed set does this. Each trace names a file and key in `sim/configs/eosat1/` (or a computation from several keys, or a value in O1's number log) together with a comparator and a threshold. The read-only configuration reader of the C2O tools, `c2o_core.eosat1` (tool T0), returns each value with its provenance: file, key path and the Git blob identifier of the file contents.
 
-Of the 47 requirements, 40 carry a trace. Seven are manual: they rest on analyses or documents that a script cannot read (for example SR-EOL-001, whose 4.2-year residual lifetime is recorded in a prop.yaml comment, and MR-004, whose 5-year rule comes from the licensing regime described in O1 Chapter 19). The other 33 are evaluated automatically. Thirty-two pass. One fails: SR-MASS-001, the wet mass at launch of no more than 12.00 kg, against a configured wet mass of 12.40 kg. That failure is the subject of the request for deviation in Chapter 6 and of the mass budget in Chapter 7; the trace keeps it visible in every run until the deviation is approved and the requirement is changed to the mission-specific allocation (X-02).
+Of the 47 requirements, 40 carry a trace. Seven are manual: they rest on analyses or documents that a script cannot read (for example SR-EOL-001, whose 4.2-year residual lifetime is recorded in a prop.yaml comment, and MR-004, whose 5-year rule comes from the licensing regime described in O1 Chapter 19). The other 33 are evaluated automatically. Thirty-one pass and two fail. SR-MASS-001, the wet mass at launch of no more than 12.00 kg, fails against a configured wet mass of 12.378 kg. That failure is the subject of the request for deviation in Chapter 6 and of the mass budget in Chapter 7; the trace keeps it visible in every run until the deviation is approved and the requirement is changed to the mission-specific allocation (X-02). SSR-PROP-001 fails because it still asks for the 0.400 kg of propellant the former LMP-103S module carried, and the iodine thruster that replaced it (Chapter 6, ECR-006) is loaded with 0.378 kg. Its sibling SSR-PROP-002 passes, but only because its trace now reads the iodine thruster's 1165 s against a 196 s floor that was written for a blowdown tank.
+
+> **Design-review finding D2-DR-20.** *Two propulsion requirements still describe the former module.* ECR-006 changed SR-DV-001 to the iodine thruster's budget (65.76 m/s) and left its children as they were. SSR-PROP-001 (load ≥ 0.400 kg) fails against 0.378 kg, although 0.378 kg gives 354.3 m/s against the 65.76 m/s required. SSR-PROP-002 (specific impulse ≥ 196 s at end-of-life tank pressure) names a tank pressure the iodine unit does not have. Neither child constrains what now limits the thruster: its starts (848 for the mission against 109 in the published qualification) and its firing time (283 h of a 1500 h rating). **Options.** (a) Rewrite SSR-PROP-001 as an iodine load derived from SR-DV-001 with the start-up and cool-down losses (about 200 g with the 19 g residual, S5 Chapter 10) and SSR-PROP-002 as the specific impulse at the N1 operating point, and add children for starts and firing hours with the 1272-cycle life test as their verification (S5-DR-16); (b) delete the two children and let SR-DV-001 carry the propulsion allocation; (c) keep them with a recorded deviation. The book leaves the requirement texts as they are and recommends (a). **Owner:** system engineer with S5.
 
 Some traces check more than a single value. SSR-PL-003, the focal-plane cooler power, is a *consistency* trace: it reads the cooler power from both eps.yaml and payload.yaml and passes only if they agree and meet the threshold. In the configuration's history the two files once disagreed, 10 W against 15 W (change X-10(d)); a consistency trace would have failed on the day they drifted apart. IR-EPS-001, the bus voltage range, is a *range* trace on two keys at once, the battery open-circuit voltages at 0 % and 100 % state of charge.
 
 > **Worked example 2C. A requirement traced to its configuration key, and the trace failing**
 >
-> *Inputs.* SR-DV-001: the propulsion system shall provide a ΔV capability of at least 64.1 m/s at the mean specific impulse (the total required by prop.yaml's ΔV budget, NUMBERS.md 3.3). Configuration: dry mass 12.0 kg and propellant 0.400 kg (prop.yaml), specific impulse 220 s at beginning of life and 196 s at end of life, mean 208 s.
+> *Inputs.* SR-DV-001: the propulsion system shall provide a ΔV capability of at least 65.76 m/s (the total required by prop.yaml's ΔV budget for the iodine thruster that EOSAT-1 carries since 4 December 2026). Configuration: dry mass 12.0 kg, iodine 0.378 kg and specific impulse 1165 s (prop.yaml).
 >
 > *Method.* The trace evaluates the rocket equation on the live configuration,
 >
 > $$\Delta V = I_{sp}\, g_0 \ln\frac{m_{dry} + m_p}{m_{dry}}$$
 >
-> with $g_0$ = 9.80665 m/s². The script `analysis/ch02_dv_trace.py` then copies the whole configuration tree to a temporary directory, changes `propellant_mass_kg` from 0.400 to 0.380 kg in the copy (never in `sim/`), loads the copy with the same reader and evaluates the trace again.
+> with $g_0$ = 9.80665 m/s². The script `analysis/ch02_dv_trace.py` then copies the whole configuration tree to a temporary directory, changes `propellant_mass_kg` from 0.378 to 0.068 kg in the copy (never in `sim/`), loads the copy with the same reader and evaluates the trace again.
 >
-> *Result.* Live configuration: ΔV = 208 × 9.80665 × ln(12.400/12.0) = 66.9 m/s, PASS, margin +2.8 m/s. Perturbed copy: 63.6 m/s, FAIL, margin −0.5 m/s. The reader reports a different blob identifier for the perturbed prop.yaml, so the failing result is tied to the exact file contents that produced it.
+> *Result.* Live configuration: ΔV = 1165 × 9.80665 × ln(12.378/12.0) = 354.3 m/s, PASS, margin +288.6 m/s. Perturbed copy: 64.6 m/s, FAIL, margin −1.2 m/s. The reader reports a different blob identifier for the perturbed prop.yaml, so the failing result is tied to the exact file contents that produced it.
 >
-> *Sanity checks.* Inverting the rocket equation, the propellant that gives exactly 64.1 m/s is 0.3831 kg; 0.380 kg lies below it and 0.400 kg above, consistent with the two results. The linear sensitivity $I_{sp} g_0 / (m_{dry} + m_p)$ is 164 m/s per kilogram, so removing 20 g should cost about 3.3 m/s; the computed change is 66.9 − 63.6 = 3.3 m/s. With zero propellant the equation gives zero ΔV, as it must.
+> *Sanity checks.* Inverting the rocket equation, the propellant that gives exactly 65.76 m/s is 0.0693 kg; 0.068 kg lies below it and 0.378 kg above, consistent with the two results. The linear sensitivity $I_{sp} g_0 / (m_{dry} + m_p)$ is 923 m/s per kilogram at the full load. With zero propellant the equation gives zero ΔV, as it must.
 >
-> *Reading.* The 20 g that turns PASS into FAIL is 5 % of the propellant load and 0.16 % of the spacecraft mass, well inside the uncertainty of a propellant loading operation. A trace like this belongs in the acceptance review's evidence: the loaded propellant mass, measured at the launch site, is entered into the as-built configuration and the trace is run again.
+> *Reading.* The trace fails only when 82 % of the iodine is missing, so for this thruster a ΔV trace is a weak check: the scarce quantities are the thruster's starts (about 848 for the mission against 109 in the published qualification) and its firing time, which need traces of their own (S5, finding S5-DR-16). With the former LMP-103S module, whose mean specific impulse was 208 s, the same requirement of 64.1 m/s passed at 66.9 m/s and failed at 63.6 m/s when 20 g, 5 % of the load, was removed; a trace like that belongs in the acceptance review's evidence, run again on the propellant mass measured at the launch site.
 
-*[Source: analysis/ch02_dv_trace.py, run 2026-12-01]*
+*[Source: analysis/ch02_dv_trace.py, run 2026-12-04]*
 
 Running traces on every change turns the RTM from a document that is updated before reviews into a check that fails as soon as the design drifts. It does not replace verification: a trace confirms that the configuration says what the requirement asks, and the configuration in turn has to be shown, by test, analysis or inspection, to describe the real spacecraft. Chapter 13 develops this as continuous verification by analysis.
 
@@ -273,15 +275,15 @@ with $N_{add}$, $N_{mod}$ and $N_{del}$ the numbers of requirements added, modif
 
 > **Worked example 2D. Volatility of EOSAT-1's requirement set over Phases B to D**
 >
-> *Inputs.* The five configuration rulings of X-10, dated into the project history as in Chapter 6 (change requests ECR-001 to ECR-005): (a) the orbit moved from 450 to 513 km and (e) the imager re-ruled as an 8192-pixel pushbroom, in Phase B; (c) the on-board computer power line rebalanced from 15 to 6 W and (d) the focal-plane cooler restored from 10 to 15 W, in Phase C; (b) the disposal burn added, in Phase D. Each change is mapped to the requirements it added or modified. Baseline: the 47 requirements of the seed set.
+> *Inputs.* The six configuration rulings of X-10, dated into the project history as in Chapter 6 (change requests ECR-001 to ECR-006): (a) the orbit moved from 450 to 513 km and (e) the imager re-ruled as an 8192-pixel pushbroom, in Phase B; (c) the on-board computer power line rebalanced from 15 to 6 W and (d) the focal-plane cooler restored from 10 to 15 W, in Phase C; (b) the disposal burn added and (f) the monopropellant module replaced by an iodine ion thruster, in Phase D. Each change is mapped to the requirements it added or modified. Baseline: the 47 requirements of the seed set.
 >
 > *Method.* Count change events per phase and divide by the baseline size.
 >
-> *Result.* Phase B: 6 events, V = 12.8 %. Phase C: 2 events, V = 4.3 %. Phase D: 4 events, V = 8.5 %. Total over Phases B to D: 12 events, 25.5 %.
+> *Result.* Phase B: 6 events, V = 12.8 %. Phase C: 2 events, V = 4.3 %. Phase D: 5 events, V = 10.6 %. Total over Phases B to D: 13 events, 27.7 %.
 >
-> *Sanity check.* Each change touches between one and four requirements; the per-phase sums 6 + 2 + 4 = 12 match the total, and 12/47 = 25.5 %.
+> *Sanity check.* Each change touches between one and four requirements; the per-phase sums 6 + 2 + 5 = 13 match the total, and 13/47 = 27.7 %. SR-DV-001 is modified twice in Phase D and counts as two events, so Phase D touches four distinct requirements.
 >
-> *Reading.* The profile falls from Phase B to Phase C and then rises again in Phase D, when a late and costly change (the disposal burn, Worked example 1B) arrives. A rising volatility after CDR is the pattern a review board should question; here the cause is known and the change was absorbed by margin, but the trend would still appear on the project's requirement-trend chart.
+> *Reading.* The profile falls from Phase B to Phase C and then rises again in Phase D, when two late changes arrive (the disposal burn, Worked example 1B, and the propulsion replacement). A rising volatility after CDR is the pattern a review board should question; here the cause is known and the change was absorbed by margin, but the trend would still appear on the project's requirement-trend chart.
 
 *[Source: analysis/ch02_requirements_metrics.py, volatility(); X-10]*
 
@@ -315,15 +317,16 @@ Table 2.3 lists a representative third of the seed set with its trace results. T
 | MR-002 | SSO, 513 km, 97.39° | A | mission.yaml `orbit.altitude_km` | 513 | PASS |
 | SR-PL-001 | GSD ≤ 40 m at nadir | A, T | pitch × altitude / focal length | 33.39 m | PASS |
 | SR-PL-002 | Swath ≥ 240 km | A, T | GSD × 8192 pixels | 273.5 km | PASS |
-| SR-MASS-001 | Wet mass ≤ 12.00 kg | I | dry + propellant (prop.yaml) | 12.40 kg | FAIL |
+| SR-MASS-001 | Wet mass ≤ 12.00 kg | I | dry + propellant (prop.yaml) | 12.378 kg | FAIL |
 | SR-PWR-001 | EOL generation ≥ 1.10 × nominal-imaging load | A, T | O1 number log | ratio 1.70 | PASS |
 | SR-LNK-001 | Downlink margin at 5° ≥ 3 dB | A, T | O1 number log | 26 dB | PASS |
 | SR-DAT-001 | 4 MiB image in ≤ 300 s at HIGH | A, D | image size / HIGH rate | 262.1 s | PASS (D2-DR-01) |
 | SR-DAT-002 | ≥ 1000 images stored | A, I | memory / image size | 5000 | PASS |
-| SR-DV-001 | ΔV ≥ 64.1 m/s at mean Isp | A | rocket equation (prop.yaml) | 66.9 m/s | PASS |
+| SR-DV-001 | ΔV ≥ 65.76 m/s | A | rocket equation (prop.yaml) | 354.3 m/s | PASS |
 | SR-AOCS-001 | Pointing ≤ 0.10° (3σ) | A, T | 3 × NOMINAL σ (aocs.yaml) | 0.060° | PASS |
 | SSR-PL-003 | FPA cooler ≤ 15.0 W | T | eps.yaml = payload.yaml | 15.0 = 15.0 W | PASS |
 | SSR-OBC-001 | OBC ≤ 6.0 W | T | eps.yaml `obc_power_w` | 6.0 W | PASS |
+| SSR-PROP-001 | Propellant ≥ 0.400 kg | I | prop.yaml `propellant_mass_kg` | 0.378 kg | FAIL (D2-DR-20) |
 | IR-EPS-001 | Bus 24.0–33.6 V at every user | T | eps.yaml battery OCV 0 / 100 % | 24.0, 33.6 V | PASS |
 | IR-GS-001 | Station G/T ≥ 18.5 dB/K | A | minimum over five stations | 18.5 dB/K | PASS |
 | OR-001 | No transmission for 1800 s after separation | T, D | simulation.yaml `phases.separation_timer_s` | 1800 s | PASS |
@@ -341,8 +344,8 @@ The set is small on purpose. A real 6U mission carries a few hundred requirement
 - ECSS-E-ST-10-06C clause 8 lists the characteristics of a technical requirement and 27 forbidden terms; the NASA SEH Appendix C checklist overlaps them. A script can check the mechanical rules and must leave correctness to reviewers; on the EOSAT-1 seed set it flags 9 requirements, 3 of them false positives.
 - Allocation produces derived requirements and budget requirements. EOSAT-1's nominal-imaging power load of 26.5 W becomes 29.18 W of MEV, needs 35.0 W under ESA's 20 % system margin against 45.1 W available, and leaves the system engineer a reserve of 8.4 W.
 - The RTM (ECSS-E-ST-10C Annex N) requires every product requirement to have a child. The EOSAT-1 audit gives 97.6 % upward, 90.5 % downward and 97.9 % verification-method coverage, with four named findings.
-- Requirements traced to configuration keys can be checked on every change. Of 33 automatic traces, 32 pass and SR-MASS-001 fails (12.40 kg against 12.00 kg). Removing 20 g of propellant in a temporary copy makes SR-DV-001 fail.
-- Nine TBD/TBC items at SRR fall to 5 at PDR and 2 at CDR; volatility over Phases B to D is 25.5 %. Finding D2-DR-01 shows a trace that passes on a basis the payload design does not support.
+- Requirements traced to configuration keys can be checked on every change. Of 33 automatic traces, 31 pass. SR-MASS-001 fails (12.378 kg against 12.00 kg), and SSR-PROP-001 fails because it still asks for the former module's load (D2-DR-20). SR-DV-001 fails in a temporary copy only when 310 g of the 378 g of iodine are removed.
+- Nine TBD/TBC items at SRR fall to 5 at PDR and 2 at CDR; volatility over Phases B to D is 27.7 %. Finding D2-DR-01 shows a trace that passes on a basis the payload design does not support.
 
 ---
 
@@ -358,7 +361,7 @@ The set is small on purpose. A real 6U mission carries a few hundred requirement
 
 **2.5** From SR-DAT-001 derive the requirements that the planner and the ground segment need. Using the 449 s mean pass and the 262.1 s dump time, how many images can be dumped per mean pass if 60 s are reserved for acquisition and housekeeping, and how much time is left? Repeat for 120 s.
 
-**2.6** Write the disposal requirement set for EOSAT-1 as it should have stood at PDR: a mission requirement, the system requirements on ΔV and residual lifetime, and the operations requirements on the burn sequence, the propellant reserve (prop.yaml keeps at least 38 m/s from mid-mission) and passivation. State a verification method for each.
+**2.6** Write the disposal requirement set for EOSAT-1 as it should have stood at PDR: a mission requirement, the system requirements on ΔV and residual lifetime, and the operations requirements on the disposal campaign, the propulsion reserve (prop.yaml keeps 40 m/s, 170 h of firing and 500 starts from mid-mission) and passivation. State a verification method for each.
 
 **2.7** In one quarter of Phase C a 180-requirement baseline sees 12 modifications, 3 additions and 2 deletions. Compute the volatility. What would you look for in the change log before raising it at the CDR?
 
@@ -378,11 +381,11 @@ The set is small on purpose. A real 6U mission carries a few hundred requirement
 
 **2.5** One image per mean pass in both cases, leaving 127 s (60 s overhead) and 67 s (120 s overhead). Derived requirements: the planner shall schedule at most one image dump per pass of mean duration; the ground station shall support the HIGH rate for at least 262 s per pass above the elevation mask.
 
-**2.6** Open answer. A complete set includes MR-004 (re-entry within 5 years), SR-DV-001 (≥ 64.1 m/s capability, analysis), SR-EOL-001 (< 5 years residual lifetime at solar minimum after disposal, analysis), an OR on keeping at least 38 m/s from mid-mission (demonstration on the simulator, review), an OR on the six-burn sequence (demonstration) and an OR on passivation (test of the commands, demonstration).
+**2.6** Open answer. A complete set includes MR-004 (re-entry within 5 years), SR-DV-001 (≥ 65.76 m/s capability, analysis), SR-EOL-001 (< 5 years residual lifetime at solar minimum after disposal, analysis), an OR on keeping at least 40 m/s, 170 h of firing and 500 starts in reserve from mid-mission (demonstration on the simulator, review), an OR on the disposal campaign of about 459 arcs over 30 days (demonstration) and an OR on passivation (test of the commands, demonstration).
 
 **2.7** V = 17/180 = 9.4 %. Look for changes concentrated in one subsystem or one interface, repeated modification of the same requirement, and changes originating in test results rather than design maturity.
 
-**2.8** Open answer for the three traces. SR-DV-001 just fails below 0.3831 kg of propellant.
+**2.8** Open answer for the three traces. SR-DV-001 just fails below 0.0693 kg of iodine (0.3831 kg of propellant with the former module).
 
 ---
 

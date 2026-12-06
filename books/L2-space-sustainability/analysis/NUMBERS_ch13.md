@@ -24,8 +24,8 @@ imports the integrator and constants of `00_baseline_check.py` through `_l2base.
 |---|---|---|---|---|
 | ISED notice due | 2028-02-18 | date | timeline | EOOL − 182.6 days |
 | End of operational life | 2028-08-19 | date | timeline | t0 + 2 × 365.25 days |
-| Decommissioning | 2028-08-31 | date | timeline | EOOL + 12 days |
-| Final report due | 2028-10-30 | date | timeline | decommissioning + 60 days |
+| Decommissioning | 2028-09-21 | date | timeline | EOOL + 33 days (31-day campaign + 2 days) |
+| Final report due | 2028-11-20 | date | timeline | decommissioning + 60 days |
 | Re-entry, mean / solar minimum (×0.35) | 2030-02-03 / 2032-10-20 | date | timeline | EOOL + 1.46 / 4.17 yr (H3) |
 | Five-year deadline | 2033-08-19 | date | timeline | EOOL + 5 yr |
 | Re-entry without disposal, mean / solar minimum | 2033-08-01 / 2042-10-12 | date | timeline | EOOL + 4.95 / 14.15 yr (H1) |
@@ -37,7 +37,7 @@ imports the integrator and constants of `00_baseline_check.py` through `_l2base.
 | Propulsion / AOCS reliability needed for 0.99 | 0.9951 / 0.9976 | — | units_needed_for_0p99 | 1 − 0.040/8.17; 1 − 0.020/8.17 |
 | Passive backup reliability for 0.99 | 0.875 | — | backup_reliability_needed_for_0p99 | 1 − (1 − 0.92)(1 − 0.875) = 0.990 (check_backup) |
 | Targeting burn, 390 → 50 km perigee from 513 km apogee | 99.0 | m/s | controlled_reentry | linearised 93.8 m/s (first-order, low as expected); 133.4 m/s from circular 513 km in Ch 6 |
-| Ratio of targeting burn to capability | 1.48 | — | controlled_reentry | 99.0/66.9 |
+| Ratio of targeting burn to capability; arcs | 0.28; about 1 320 (former 1.48 of 66.9 m/s) | — | controlled_reentry | 99.0/354.3; 99.0/(0.964 × 0.0776) |
 | Altitude meeting 5 yr by natural decay at ×0.35 / mean (B 77.9) | 452.8 / 513.6 | km | natural_5yr_altitude_km | bisection on the H1 integrator; consistent with H1a 4.95 yr at 513 km |
 | Propulsion module dry share | 9.6 | % | prop_dry_share | 1.15/12.0 |
 | Problem 1: 3-yr EOOL / notice / deadline / re-entry | 2029-08-20 / 2029-02-18 / 2034-08-20 / 2033-10-21 | date | problems | t0 + 3 yr etc. |

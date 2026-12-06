@@ -46,8 +46,8 @@ The worksheet has 27 rows; 17 rows are critical, 6 are single-point failures and
 | AOCS-06 | CSS head (one of six) | Open circuit | 4 | 1.31e-03 | 3 | 3 | — | — | ground: TM 0x027A-0x027F head currents (ground) | Six-head geometry |
 | PLD-01 | Imager detector chain | No valid image data | 2 | 1.31e-02 | 3 | 9 | Y | Y | S12 0x0609 | None (single string) |
 | PLD-02 | FPA cooler | Cooler fails on, FPA overheats | 3 | 5.25e-03 | 3 | 6 | Y | — | S12 0x0408; S19 ea 3001 | Payload line off (ea 3001) |
-| PROP-01 | Propellant feed (latch valves) | External leak | 3 | 1.31e-02 | 3 | 6 | Y | — | S12 0x0B01 | Series latch valves A and B |
-| PROP-02 | Propellant tank | Rupture | 1 | 1.00e-06 | 1 | 4 | Y | — | S12 0x0B01 | Design for minimum risk; proof test |
+| PROP-01 | Iodine reservoir (seal, flow restrictor) | Iodine loss outside firing | 3 | 1.31e-02 | 3 | 6 | Y | — | S12 0x0B04; S19 ea 8004 | Reservoir heater off after each arc; inhibit on iodine loss (ea 8004) |
+| PROP-02 | Iodine reservoir heater | Heater stuck on, reservoir above the iodine melting point (113.7 °C) | 1 | 1.00e-06 | 1 | 4 | Y | — | S12 0x0B04 | Design for minimum risk; heater off on reservoir hot (ea 8003); prop line off |
 
 *[Source: `analysis/chB_fmeca_table.py` from `analysis/ch05_fmeca.py`; configuration references from `subsystems/fdir.yaml`, `monitoring/s12_definitions.yaml`, `monitoring/s19_rules.yaml`, `fdir/fault_propagation.yaml` and `subsystems/ttc.yaml`. Finding numbers are the final ones of Appendix F.]*
 
@@ -76,8 +76,8 @@ The critical-item list holds the 17 critical rows of Table B.1 and three items r
 | AOCS-04 | Gyro unit (3 FOG axes) | SPF | retention rationale (single unit, three axes) | AR |
 | PLD-01 | Imager detector chain | SPF | retention rationale (payload single string) | AR |
 | PLD-02 | FPA cooler | CN >= 6 | FDIR payload-off test; TVAC | QR |
-| PROP-01 | Propellant feed (latch valves) | CN >= 6 | leak test (with S5) | QR |
-| PROP-02 | Propellant tank | catastrophic | proof-pressure test; fracture control (with S1, S5) | QR |
+| PROP-01 | Iodine reservoir (seal, flow restrictor) | CN >= 6 | iodine-loss measurement in the thermal-vacuum test with the reservoir hot and cooling (with S5) | QR |
+| PROP-02 | Iodine reservoir heater | catastrophic | thermostat and FDIR test of heater-off at reservoir hot; over-temperature limit below the melting point (with S2, S5) | QR |
 | HAR-01 | PDM harness | derating | design change: trip lowered and verified on the EM | CDR |
 | LL-01 | Battery (8S1P) | limited life | limited-life analysis against supplier cycle data | AR |
 | LL-02 | Reaction wheels | limited life | limited-life analysis; 3-of-4 retention rationale | AR |

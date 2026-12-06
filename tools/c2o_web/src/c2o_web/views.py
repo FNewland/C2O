@@ -152,14 +152,32 @@ def _overlay(mine_chart: dict, ex_chart: dict, mine_lbl: str, ex_lbl: str) -> di
     return out
 
 
-def _from_viz(p: dict) -> dict | None:
+def _text_of(x, lang: str) -> str:
+    """A view-spec text (key, {k, kw} or {raw}) as a string in ``lang``."""
+    from . import i18n
+    if isinstance(x, dict):
+        if "raw" in x:
+            return str(x["raw"])
+        if "k" in x:
+            kw = {k: (_text_of(v, lang) if isinstance(v, dict) else (f"{v:g}" if isinstance(v, float) else v))
+                  for k, v in (x.get("kw") or {}).items()}
+            try:
+                return i18n.t(x["k"], lang, **kw)
+            except Exception:  # noqa: BLE001
+                return str(x["k"])
+    if isinstance(x, str) and x.startswith("viz."):
+        return i18n.t(x, lang)
+    return "" if x is None else str(x)
+
+
+def _from_viz(p: dict, lang: str = "en") -> dict | None:
     """A static/viz line panel in the chart.js format (titles and labels are catalogue keys)."""
     if p.get("type") != "line" or not isinstance(p.get("title"), str):
         return None
     return {"id": p.get("id"), "title": p["title"],
             "x": {"label": p.get("x", {}).get("label", ""), "scale": p.get("x", {}).get("scale", "linear")},
             "y": {"label": p.get("y", {}).get("label", ""), "scale": p.get("y", {}).get("scale", "linear")},
-            "series": [{"name": s.get("name", ""), "x": s.get("x", []), "y": s.get("y", [])} for s in p.get("series", [])],
+            "series": [{"name": _text_of(s.get("name", ""), lang), "x": s.get("x", []), "y": s.get("y", [])} for s in p.get("series", [])],
             "bands": p.get("bands") or [], "bands_label": "view.eclipse",
             "hlines": [{"name": "limit", "y": h["y"]} for h in p.get("hlines") or [] if h.get("y") is not None]}
 
@@ -177,7 +195,7 @@ def compare_charts(tool: str, mine: dict, example: dict, lang: str):
     def charts(r):
         out = list(((r or {}).get("view") or {}).get("charts") or [])
         if not out:
-            out = [c for c in (_from_viz(p) for p in ((r or {}).get("viz") or {}).get("panels") or []) if c]
+            out = [c for c in (_from_viz(p, lang) for p in ((r or {}).get("viz") or {}).get("panels") or []) if c]
         return {c.get("id"): c for c in out}
     cm, ce = charts(mine), charts(example)
     res = [_overlay(cm[k], ce[k], mine_lbl, ex_lbl) for k in cm if k in ce]

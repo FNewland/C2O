@@ -68,7 +68,7 @@ $$\tau = \frac{C}{4\,\varepsilon\,\sigma\,A\,\bar{T}^3}$$
 
 After a step, the temperature approaches the new plateau as $e^{-t/\tau}$, so reaching within 1 K of a 10 K step takes $\tau \ln 10$.
 
-*Check.* With the EOSAT-1 network values (C = 10 939 J/K, A = 0.2838 m², ε = 0.870, NUMBERS H4.1–H4.3) and $\bar{T}$ = 293.15 K, τ = 2.15 h. The nonlinear equation integrated numerically for a 10 K step from 293.15 K to 303.15 K reaches within 1 K in 4.57 h; the linear estimate at the mean temperature gives 4.71 h, 3 % longer. Both reproduce NUMBERS H4.4 and H4.5. The result explains why a CubeSat chamber uses a temperature-controlled baseplate as well as the shroud: radiation alone takes most of a working shift to settle each plateau (Chapter 10).
+*Check.* With the EOSAT-1 network values (C = 9 859 J/K, A = 0.2838 m², ε = 0.870, NUMBERS H4.1–H4.3) and $\bar{T}$ = 293.15 K, τ = 1.94 h. The nonlinear equation integrated numerically for a 10 K step from 293.15 K to 303.15 K reaches within 1 K in 4.12 h; the linear estimate at the mean temperature gives 4.25 h, 3 % longer. Both reproduce NUMBERS H4.4 and H4.5. The result explains why a CubeSat chamber uses a temperature-controlled baseplate as well as the shroud: radiation alone takes most of a working shift to settle each plateau (Chapter 10).
 
 *[Source: analysis/ch94_derivations.py §D.5; analysis/00_baseline_check.py H4]*
 

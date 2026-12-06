@@ -54,7 +54,7 @@ ECSS-E-ST-10-02C Rev.1 asks the supplier for a verification plan, with its conte
 |---|---|---|---|
 | Analysis (A) | Cases that cannot be tested on the ground (end-of-life power, orbit lifetime, radiation dose, worst beta angle); exploring every case cheaply; rerunning after every change | Only as good as its model; a model must itself be validated by test or published benchmark | SR-PWR-001 by `power_budget.py`; SR-DV-001 by the rocket equation; SR-EOL-001 by orbit decay |
 | Test (T) | Direct evidence on real hardware; finds what nobody modelled | Expensive; tests one article in one configuration; some environments cannot be reproduced | Protoflight random vibration and thermal vacuum (V1); RF tests at 2025/2200 MHz; FlatSat bus tests |
-| Inspection (I) | Presence, configuration, workmanship, mass, dimensions, labels | Says nothing about performance | PFM mass 12.40 kg; harness redundancy; connector keying |
+| Inspection (I) | Presence, configuration, workmanship, mass, dimensions, labels | Says nothing about performance | PFM mass 12.38 kg; harness redundancy; connector keying |
 | Review of design (R) | Requirements that are met by the design itself (redundancy, use of a standard, a documented process) | Can miss errors that only build or test reveal (Genesis, Chapter 16) | Cold redundancy SR-RED-001 at CDR; operating rules in the flight operations manual |
 | Demonstration (D) | Functional and operational behaviour with a pass/fail outcome; procedures | Few runs prove little statistically (§13.2.3) | Operations cards flown on the simulator; command-loss transponder switch |
 
@@ -120,12 +120,12 @@ D2 writes EOSAT-1's VCD as the output of a small script over the requirement bas
 | MR-001 | M | T, D | CRR | planned (IOV) | EM band test at QR; first light and calibration in orbit |
 | MR-002 | M | A | CDR | closed | orbit analysis; launch-provider orbit |
 | MR-003 | M | A, R | CDR | closed | 2-year ΔV budget; 3-year EOL power case |
-| SR-MASS-001 | S | I | AR | closed with RFD | PFM mass 12.40 kg against 12.00 kg; deviation and mission-specific allocation |
+| SR-MASS-001 | S | I | AR | closed with RFD | PFM mass 12.38 kg against 12.00 kg; deviation and mission-specific allocation |
 | SR-PWR-001 | S | A, T | AR | closed | `power_budget.py` at worst beta; array illumination test |
 | SR-PWR-002 | S | A, R | CDR | closed by operating rule | imaging duty ≤ 77.9 % in the flight operations manual |
 | SR-LNK-001 | S | A, T | AR | closed | link-budget ladder; RF compatibility test with a station |
 | SR-DAT-001 | S | A, D | ORR | planned (ORR) | end-to-end data flow, image dump at 128 kbit/s |
-| SR-DV-001 | S | A | CDR | closed | rocket equation: 66.9 against 64.1 m/s |
+| SR-DV-001 | S | A | CDR | closed | rocket equation: 354.3 against 65.76 m/s |
 | SR-EOL-001 | S | A | CDR | closed | decay analysis: 4.2 years at solar minimum |
 | SR-RED-001 | S | R, I | AR | closed | design review at CDR; PFM harness inspection |
 | SR-AOCS-001 | S | A, T | CRR | planned (IOV) | AOCS simulation, 0.10° at 3σ; sensor tests; COM-003/005 in orbit |
@@ -244,13 +244,13 @@ The general lesson for continuous verification is that the pass rule has to be t
 
 Not every analysis belongs in continuous integration. A useful rule is to automate an analysis when three things hold: its inputs live in the controlled configuration, it runs in minutes, and its pass rule can be written as a comparison. The power budget passes all three (the run above takes a few minutes). So do the ΔV closure, the mass roll-up of Chapter 7, the link margin of SR-LNK-001 from `link_budget_ladder.py`, the procedure audit of §13.5.3, and the consistency gates that already check that `eps.yaml`, `payload.yaml` and `tcs.yaml` agree.
 
-The ΔV closure shows how short such a check can be. With dry mass $m_d$ = 12.0 kg, propellant $m_p$ = 0.400 kg and mean specific impulse $I_{sp}$ = 208 s,
+The ΔV closure shows how short such a check can be. With dry mass $m_d$ = 12.0 kg, iodine $m_p$ = 0.378 kg and design specific impulse $I_{sp}$ = 1165 s,
 
 $$\Delta V = I_{sp}\, g_0 \ln\frac{m_d + m_p}{m_d}$$
 
-gives 66.9 m/s against the 64.1 m/s required, a margin of 2.8 m/s (4.3 % of the requirement). The script checks the logarithm against its series expansion $x - x^2/2 + x^3/3$ with $x = m_p/m_d$, which agrees to 0.01 m/s, and against the limiting cases at beginning-of-life and end-of-life specific impulse, 70.7 and 63.0 m/s. The second of those is below the requirement, which is why prop.yaml quotes a blowdown-integrated capability (65.8 m/s) as its conservative figure and why Chapter 7 treats the ΔV margin as thin.
+gives 354.3 m/s against the 65.76 m/s required, a margin of 288.6 m/s. The script checks the logarithm against its series expansion $x - x^2/2 + x^3/3$ with $x = m_p/m_d$, which agrees to 0.01 m/s, and against the limiting case in which the 19 g residual is unusable, 336.3 m/s. With the former monopropellant module the same check gave 66.9 against 64.1 m/s, and its end-of-life limiting case (63.0 m/s) failed. A check this far from its threshold verifies little; the propulsion lines whose closure needs evidence are the life test of 1272 starts and the firing-time budget (Chapter 7, S5-DR-16), and those close by test at the supplier and by review at QR.
 
-*[Source: analysis/ch13_verification.py (13E); subsystems/prop.yaml]*
+*[Source: analysis/ch13_verification.py (13E); subsystems/prop.yaml; S5 Chapter 16]*
 
 Analyses that need a human in the loop stay out: a structural finite-element model with a mesh study, a thermal correlation against test data, an orbit-lifetime study whose answer depends on the choice of atmosphere model. For those the CI job can still do something useful, which is to detect that an input they used has changed and mark their VCD lines "evidence stale". The planned review-pack tool of the series (T2, `review_pack`) lists such stale results by comparing the hash of each analysis's inputs with the current configuration; Appendix D sets out the rule.
 
@@ -349,7 +349,7 @@ The line closes at CDR on the analysis. It stays visible because its risk does, 
 
 ## Problems
 
-**13.1** Write the verification plan section for EOSAT-1's propulsion module: verification levels, stages and methods for (a) the ΔV capability, (b) the arming interlocks, (c) the tank proof pressure and (d) leak tightness. State which line closes at CDR, QR, AR and ORR. *(Answer: (a) analysis at CDR, 66.9 m/s against 64.1 m/s required; (b) test at AR, demonstration at ORR; (c) test at supplier acceptance, review of supplier data at QR; (d) test at AR and before launch.)*
+**13.1** Write the verification plan section for EOSAT-1's iodine propulsion unit: verification levels, stages and methods for (a) the ΔV capability, (b) the arming interlocks, (c) the cycle life and (d) the module temperature during a 20-minute arc. State which line closes at CDR, QR, AR and ORR. *(Answer: (a) analysis at CDR, 354.3 m/s against 65.76 m/s required; (b) test at AR, demonstration on the simulator at ORR; (c) life test of 1272 cycles at the supplier on a unit of the flight design, review of the test report at QR (S5-DR-16); (d) analysis at CDR with the thermal model, confirmed in the thermal-vacuum test at AR, where the 50.6 °C simulator result against the +50 °C limit must be closed (S2-DR-19). With a solid propellant there is no proof-pressure or leak-tightness line.)*
 
 **13.2** Choose the primary verification method and stage for: the 4 MB image dump in one pass; the 2200.0 MHz downlink frequency; the presence of a cold-redundant on-board computer; the 33.4 m ground sample distance; the 12.40 kg wet mass; the residual lifetime after disposal; the 17 protection rules; the separation timer; the battery capacity of 100 Wh; the 24 h command-loss switch. *(Answer: A+D at ORR; T at AR; R at CDR with I at AR; A at CDR, T in orbit; I at AR; A at CDR; T+D at ORR; T at AR; T at acceptance; T+D at ORR.)*
 

@@ -72,7 +72,7 @@ These are minima for the reworked unit. The rest of the spacecraft has its own p
 
 **Worked example 14.1: a watchdog reset in the EOSAT-1 system TVAC**
 
-*The anomaly (teaching case).* EOSAT-1's system thermal-vacuum test is planned as four cycles in a two-zone chamber, with the OBC governing both plateaus at its Chapter 10 targets of −25.0 °C and +48.0 °C (the GEVS protoflight temperatures capped at the unit's allowable range), 1 °C/min transitions, a comprehensive performance test (CPT) on the first cycle and a reduced functional test, the limited performance test of Chapter 8, on the others; one cycle takes 22.0 h on the full thermal network (Chapter 10, Worked example 10.2). Cycle 1 passes. Forty minutes into the cold plateau of cycle 2, during the reduced functional test, the S-band downlink on the RF SCOE drops, returns 38 s later carrying the boot loader's beacon report, and the MCS raises the event for an on-board reboot. The housekeeping shows `obdh.reboot_count` (0x030A) incremented by one, and the on-demand `obdh.last_reboot_cause` (0x0316), read after the application is rebooted, gives 2, the watchdog.
+*The anomaly (teaching case).* EOSAT-1's system thermal-vacuum test is planned as four cycles in a two-zone chamber, with the OBC governing both plateaus at its Chapter 10 targets of −25.0 °C and +48.0 °C (the GEVS protoflight temperatures capped at the unit's allowable range), 1 °C/min transitions, a comprehensive performance test (CPT) on the first cycle and a reduced functional test, the limited performance test of Chapter 8, on the others; one cycle takes 21.7 h on the full thermal network (Chapter 10, Worked example 10.2). Cycle 1 passes. Forty minutes into the cold plateau of cycle 2, during the reduced functional test, the S-band downlink on the RF SCOE drops, returns 38 s later carrying the boot loader's beacon report, and the MCS raises the event for an on-board reboot. The housekeeping shows `obdh.reboot_count` (0x030A) incremented by one, and the on-demand `obdh.last_reboot_cause` (0x0316), read after the application is rebooted, gives 2, the watchdog.
 
 *Stop, safe, record.* The test conductor pauses the procedure runner, holds the plateau, and marks the archive. Nothing is power-cycled. The OBC is rebooted into its application by the operations command sequence of the contingency card for a watchdog reset (CTG-010, OBDH watchdog recovery), which is itself a validation of that card on hardware. The reduced functional test is repeated at the same plateau and passes. The conductor raises an anomaly report and, because a reset at a plateau is not explained by the test set-up, an NCR.
 
@@ -90,7 +90,7 @@ These are minima for the reworked unit. The rest of the spacecraft has its own p
 
 $$t_{cycle} = \frac{2\,\Delta T}{\dot{T}} + 2\,(t_{dwell} + t_{test})$$
 
-which, with $\Delta T$ = 73.0 K (the OBC's −25.0 to +48.0 °C) and $\dot{T}$ = 1 °C/min, gives 6.43 h for a unit cycle with 1 h of dwell and 1 h of functional test per plateau `[ASSUMPTION: a small unit settles quickly]`. The same linear formula would give 12.2 h for a system cycle (NUMBERS H4.7), but Chapter 10 showed that it ignores the lag of the spacecraft behind the chamber; the system cycle used here is the 22.0 h of the full-network transient. A return to the chamber costs 32 h of pump-down, bake and set-up (NUMBERS H4.8 assumptions); the unit chamber 8 h `[ASSUMPTION]`. Before the failure the OBC had 8 cycles in its supplier's acceptance record `[ASSUMPTION: the supplier-evidence option of V1-DR-14 in Chapter 10]` and 1 completed system cycle; the failed cycle does not count. Script: `analysis/ch14_retest_cycles.py`.
+which, with $\Delta T$ = 73.0 K (the OBC's −25.0 to +48.0 °C) and $\dot{T}$ = 1 °C/min, gives 6.43 h for a unit cycle with 1 h of dwell and 1 h of functional test per plateau `[ASSUMPTION: a small unit settles quickly]`. The same linear formula would give 12.2 h for a system cycle (NUMBERS H4.7), but Chapter 10 showed that it ignores the lag of the spacecraft behind the chamber; the system cycle used here is the 21.7 h of the full-network transient. A return to the chamber costs 32 h of pump-down, bake and set-up (NUMBERS H4.8 assumptions); the unit chamber 8 h `[ASSUMPTION]`. Before the failure the OBC had 8 cycles in its supplier's acceptance record `[ASSUMPTION: the supplier-evidence option of V1-DR-14 in Chapter 10]` and 1 completed system cycle; the failed cycle does not count. Script: `analysis/ch14_retest_cycles.py`.
 
 *Results.* Table 14.1 compares four options.
 
@@ -98,10 +98,10 @@ which, with $\Delta T$ = 73.0 K (the OBC's −25.0 to +48.0 °C) and $\dot{T}$ =
 
 | Option | Unit cycles | System cycles | After rework (goal 12) | OBC total | Rest of spacecraft (plan 4) | Unit chamber (h) | System chamber (h) | Delta vs plan (h, days) |
 |---|---|---|---|---|---|---|---|---|
-| A, GEVS minimum | 6 | 2 | 8 (short 4) | 17 | 3, short of plan | 46.6 | 76.1 | 56.6, 2.4 |
-| B, finish the plan | 6 | 3 | 9 (short 3) | 18 | 4 | 46.6 | 98.1 | 78.6, 3.3 |
-| C, finish the plan, more unit cycles | 9 | 3 | 12 | 21 | 4 | 65.9 | 98.1 | 97.9, 4.1 |
-| D, more system cycles | 6 | 6 | 12 | 21 | 7 | 46.6 | 164.2 | 144.7, 6.0 |
+| A, GEVS minimum | 6 | 2 | 8 (short 4) | 17 | 3, short of plan | 46.6 | 75.4 | 56.9, 2.4 |
+| B, finish the plan | 6 | 3 | 9 (short 3) | 18 | 4 | 46.6 | 97.0 | 78.6, 3.3 |
+| C, finish the plan, more unit cycles | 9 | 3 | 12 | 21 | 4 | 65.9 | 97.0 | 97.9, 4.1 |
+| D, more system cycles | 6 | 6 | 12 | 21 | 7 | 46.6 | 162.1 | 143.6, 6.0 |
 
 *[Source: analysis/ch14_retest_cycles.py; GEVS §2.6.2.2.2 and Table 2.6-1 note 1]*
 
@@ -167,7 +167,7 @@ ECSS-E-ST-10-03 makes each block of tests (mechanical, EMC, thermal, functional)
 |---|---|---|---|
 | 1a | Approved AIT plan | AIT plan with the TVAC block and its position after vibration (Chapter 4) | Approved |
 | 1b | Approved test specification | TVAC test specification: unit test temperatures by the GEVS route capped at the allowable ranges (OBC −25.0 … +48.0 °C), two-zone chamber, cycle count per V1-DR-14, GEVS dwell criterion, thermal balance cases (Chapter 10, V1-X07) | Approved |
-| 1c | Test predictions | Plateau timing from the full-network transient (22.0 h cycle) and the 2.15 h radiative time constant (NUMBERS H4.4); predicted unit temperatures per plateau (Chapter 10, Table 10.3) | Issued |
+| 1c | Test predictions | Plateau timing from the full-network transient (21.7 h cycle) and the 1.94 h radiative time constant (NUMBERS H4.4); predicted unit temperatures per plateau (Chapter 10, Table 10.3) | Issued |
 | 1d | Approved procedures, with contingency and emergency procedures | TVAC procedure; CPT and RFT procedures (Chapter 8); contingency cards to be used in the chamber (watchdog reset, load shed) | Approved; `procedure_audit.py` reports no unresolved TC or TM |
 | 1e | Measurement point plan | Thermocouple map beside each flight thermistor (V1-X07) | Approved |
 | 1f | Facility readiness report | Chamber pressure, shroud and baseplate capability, calibration (ECSS-Q-ST-20-07) | Received |
@@ -259,7 +259,7 @@ The cost of not doing these things appears in orbit, where an anomaly whose grou
 
 2. 10 unit cycles; 72.3 h of unit chamber time (8 h overhead + 10 × 6.43 h); 10 cycles after rework; short by 2.
 3. At least 4 unit cycles before reinstallation, then at least 2 subsystem cycles; 8 unit cycles if no subsystem cycles follow.
-7. With 2 h of testing per plateau the system cycle is 22.04 − 2 = 20.04 h. Against the shortened plan, options A to D add 58.6, 78.6, 97.9 and 138.7 h (B and C are unchanged because they run exactly the remaining planned cycles; only the cycles above or below the plan change). The recommendation (C) does not change.
+7. With 2 h of testing per plateau the system cycle is 21.68 − 2 = 19.68 h. Against the shortened plan, options A to D add 58.9, 78.6, 97.9 and 137.6 h (B and C are unchanged because they run exactly the remaining planned cycles; only the cycles above or below the plan change). The recommendation (C) does not change.
 
 **Answer outlines for the discussion problems.**
 

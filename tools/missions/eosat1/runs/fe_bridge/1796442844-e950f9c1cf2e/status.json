@@ -1,0 +1,1 @@
+{"state": "done", "tool": "fe_bridge", "source": "case", "case": "eosat1_frame_fe.yaml", "lang": "en", "context": {"phase": "C"}, "seeded_from": [{"tool": "eosat1", "output": "subsystems/prop.yaml: sc_dry_mass_kg + propellant_mass_kg (12.0 + 0.378 kg)", "value": "12.378 kg"}], "exit_code": 0, "passed": true, "error": null, "denied": false, "sandbox": false}

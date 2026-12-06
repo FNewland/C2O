@@ -21,6 +21,9 @@ Usage:  python3 ch13_verification.py [--cached PATH_TO_power_budget_json] [--jso
 Stdlib + numpy + PyYAML. Text CC BY 4.0, code MIT, as the series.
 """
 import argparse
+import sys as _sys
+from pathlib import Path as _P
+_sys.path.insert(0, str(_P(__file__).resolve().parent))
 import datetime as dt
 import importlib.util
 import json
@@ -61,12 +64,12 @@ VCD = [
     ("MR-001",      "M",  "T,D", "IOV", "open-IOV",  "EM band test at QR; first light and calibration COM-011/012"),
     ("MR-002",      "M",  "A",   "CDR", "closed",    "orbit.yaml, mission.yaml; launch-provider orbit"),
     ("MR-003",      "M",  "A,R", "CDR", "closed",    "prop.yaml 2-yr dV budget; eps.yaml 3-yr EOL case"),
-    ("SR-MASS-001", "S",  "I",   "AR",  "closed-RFD","PFM mass 12.40 kg > 12.00 kg; RFD and mission-specific allocation (X-02)"),
+    ("SR-MASS-001", "S",  "I",   "AR",  "closed-RFD","PFM mass 12.38 kg > 12.00 kg; RFD and mission-specific allocation (X-02)"),
     ("SR-PWR-001",  "S",  "A,T", "AR",  "closed",    "power_budget.py worst beta; array illumination test at AR"),
     ("SR-PWR-002",  "S",  "A,R", "CDR", "closed-OPS","imaging duty <= 77.9 % rule in the flight operations manual"),
     ("SR-LNK-001",  "S",  "A,T", "AR",  "closed",    "link_budget_ladder.py; RF compatibility test with a station"),
     ("SR-DAT-001",  "S",  "A,D", "ORR", "closed",    "end-to-end data-flow test, image dump at 128 kbit/s"),
-    ("SR-DV-001",   "S",  "A",   "CDR", "closed",    "rocket equation, capability 66.9 vs 64.1 m/s"),
+    ("SR-DV-001",   "S",  "A",   "CDR", "closed",    "rocket equation, capability 354.3 vs 65.76 m/s"),
     ("SR-EOL-001",  "S",  "A",   "CDR", "closed",    "prop.yaml decay analysis 4.2 yr at solar minimum"),
     ("SR-RED-001",  "S",  "R,I", "AR",  "closed",    "design review CDR; inspection of PFM harness"),
     ("SR-AOCS-001",  "S",  "A,T", "IOV", "open-IOV",  "AOCS simulation (CDR); sensor tests (QR); COM-003/005 in orbit"),
@@ -261,16 +264,16 @@ def dv_numbers():
     prop = load(CFG / "subsystems" / "prop.yaml")
     md = prop["sc_dry_mass_kg"]
     mp = prop["propellant_mass_kg"]
-    isp = ext["isp_mean_s"]
+    isp = prop["isp_s"]
     cap = isp * G0 * math.log((md + mp) / md)
-    cap_bol = prop["isp_bol_s"] * G0 * math.log((md + mp) / md)
-    cap_eol = prop["isp_eol_s"] * G0 * math.log((md + mp) / md)
-    req = 64.1
+    res = prop["residual_propellant_kg"]
+    cap_res = isp * G0 * math.log((md + mp) / (md + res))     # limiting case: the 19 g residual unusable
+    req = 65.76                                                # SR-DV-001 (prop.yaml TOTAL REQUIRED)
     # second method: small-mass-ratio expansion dv ~ Isp g0 (mp/md)(1 - mp/(2 md))
     x = mp / md
     approx = isp * G0 * (x - x * x / 2 + x ** 3 / 3)
     assert abs(approx - cap) < 0.01
-    return {"cap_mean": cap, "cap_bol": cap_bol, "cap_eol": cap_eol, "required": req,
+    return {"cap": cap, "cap_above_residual": cap_res, "required": req,
             "margin": cap - req, "margin_pct_of_req": 100 * (cap - req) / req, "series_check": approx}
 
 
@@ -320,7 +323,7 @@ def main():
         print(f"13D R={t['R']} C={t['C']}: n={t['n_exact']:.2f} -> {t['n']}  (R^n={t['R_pow_n']:.4f})")
     print(f"    R_L after 5 successes at 90 %: {s['RL_5_at_90']:.3f}; after 1: {s['RL_1_at_90']:.3f}")
     d = res["dv"]
-    print(f"13E dV cap mean {d['cap_mean']:.1f} BOL {d['cap_bol']:.1f} EOL {d['cap_eol']:.1f} req {d['required']} "
+    print(f"13E dV cap {d['cap']:.1f} (above the residual {d['cap_above_residual']:.1f}) req {d['required']} "
           f"margin {d['margin']:.1f} m/s ({d['margin_pct_of_req']:.1f} %) series {d['series_check']:.2f}")
     print("Problems", res["problems"])
     with open(a.json, "w", encoding="utf-8") as f:

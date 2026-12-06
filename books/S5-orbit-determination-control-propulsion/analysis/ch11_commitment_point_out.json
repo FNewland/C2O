@@ -1,10 +1,82 @@
 {
   "T_min": 94.48818897637794,
-  "activity_duration_min": 35.0,
-  "lead_min": 20.5,
+  "activity_duration_min": 45.0,
+  "lead_min": 18.0,
   "requires_daylight": true,
   "requires_contact": true,
-  "worst": {
+  "halforbit_17mm_worst": {
+    "chain_min": 197.2919375,
+    "chain_plus_screen_min": 257.2919375,
+    "commit_before_TCA_h": 5.075600533136483,
+    "parts": {
+      "pass_wait": 79.3,
+      "upload": 7.5,
+      "activity_to_arc_centre": 31.1919375,
+      "arc_window_wait": 79.3
+    },
+    "arm_to_cutoff_min": 5.383875000000001
+  },
+  "halforbit_17mm_typical": {
+    "chain_min": 61.6919375,
+    "chain_plus_screen_min": 121.6919375,
+    "commit_before_TCA_h": 2.815600533136483,
+    "parts": {
+      "pass_wait": 33.0,
+      "upload": 7.5,
+      "activity_to_arc_centre": 21.1919375,
+      "arc_window_wait": 0.0
+    },
+    "arm_to_cutoff_min": 5.383875000000001
+  },
+  "1orbit_41mm_worst": {
+    "chain_min": 200.3864375,
+    "chain_plus_screen_min": 260.3864375,
+    "commit_before_TCA_h": 5.914577107939633,
+    "parts": {
+      "pass_wait": 79.3,
+      "upload": 7.5,
+      "activity_to_arc_centre": 34.2864375,
+      "arc_window_wait": 79.3
+    },
+    "arm_to_cutoff_min": 11.572875
+  },
+  "1orbit_41mm_typical": {
+    "chain_min": 64.7864375,
+    "chain_plus_screen_min": 124.7864375,
+    "commit_before_TCA_h": 3.654577107939632,
+    "parts": {
+      "pass_wait": 33.0,
+      "upload": 7.5,
+      "activity_to_arc_centre": 24.286437499999998,
+      "arc_window_wait": 0.0
+    },
+    "arm_to_cutoff_min": 11.572875
+  },
+  "1orbit_100mm_budget_worst": {
+    "chain_min": 207.99374999999998,
+    "chain_plus_screen_min": 267.99375,
+    "commit_before_TCA_h": 6.041365649606299,
+    "parts": {
+      "pass_wait": 79.3,
+      "upload": 7.5,
+      "activity_to_arc_centre": 41.89375,
+      "arc_window_wait": 79.3
+    },
+    "arm_to_cutoff_min": 26.7875
+  },
+  "1orbit_100mm_budget_typical": {
+    "chain_min": 72.39375,
+    "chain_plus_screen_min": 132.39375,
+    "commit_before_TCA_h": 3.7813656496062995,
+    "parts": {
+      "pass_wait": 33.0,
+      "upload": 7.5,
+      "activity_to_arc_centre": 31.89375,
+      "arc_window_wait": 0.0
+    },
+    "arm_to_cutoff_min": 26.7875
+  },
+  "former_worst": {
     "chain_min": 196.6,
     "chain_plus_screen_min": 256.6,
     "commit_before_TCA_halforbit_h": 5.064068241469816,
@@ -16,7 +88,7 @@
       "burn_window_wait": 79.3
     }
   },
-  "typical": {
+  "former_typical": {
     "chain_min": 61.0,
     "chain_plus_screen_min": 121.0,
     "commit_before_TCA_halforbit_h": 2.804068241469816,
@@ -27,5 +99,10 @@
       "activity_to_burn": 20.5,
       "burn_window_wait": 0.0
     }
+  },
+  "shift_vs_former_worst_min": {
+    "halforbit_17mm": 0.6919374999999945,
+    "1orbit_41mm": 3.7864375000000052,
+    "1orbit_100mm_budget": 11.393749999999983
   }
 }

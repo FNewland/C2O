@@ -208,16 +208,20 @@ ROWS = [
          sev=3, prob=("fit", FIT["payload"], 0.2),
          det=[("s12", 0x0408), ("s19", 3001)],
          comp="Payload line off (ea 3001)", spf=False),
-    dict(id="PROP-01", item="Propellant feed (latch valves)", mode="External leak", cause="Seat or seal degradation",
+    # iodine thruster since 2026-12-04 (prop.yaml); rows as tools/dependability eosat1_fmeca.yaml, same scores
+    # as the former rows (latch-valve leak; tank rupture)
+    dict(id="PROP-01", item="Iodine reservoir (seal, flow restrictor)", mode="Iodine loss outside firing",
+         cause="Seal degradation; reservoir left hot after an arc",
          phase="Routine", end="Disposal delta-v lost",
          sev=3, prob=("fit", FIT["thruster"], 0.25),
-         det=[("s12", 0x0B01)],
-         comp="Series latch valves A and B", spf=False),
-    dict(id="PROP-02", item="Propellant tank", mode="Rupture", cause="Overpressure, flaw growth",
-         phase="Ground, launch", end="Fragments and toxic propellant release (hazard report, Ch. 8)",
+         det=[("s12", 0x0B04), ("s19", 8004)],
+         comp="Reservoir heater off after each arc; inhibit on iodine loss (ea 8004)", spf=False),
+    dict(id="PROP-02", item="Iodine reservoir heater", mode="Heater stuck on, reservoir above the iodine melting point (113.7 °C)",
+         cause="Heater switch failure",
+         phase="Ground, launch", end="Hot iodine vapour and liquid released (toxic, corrosive; hazard report, Ch. 8)",
          sev=1, prob=("given", 1e-6, "[ASSUMPTION] design for minimum risk, not quantified"),
-         det=[("s12", 0x0B01)],
-         comp="Design for minimum risk; proof test", spf=False),
+         det=[("s12", 0x0B04)],
+         comp="Design for minimum risk; heater off on reservoir hot (ea 8003); prop line off", spf=False),
 ]
 
 

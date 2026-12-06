@@ -1,0 +1,1 @@
+{"state": "done", "tool": "orbenv", "source": "case", "case": "eosat1_ao.yaml", "lang": "en", "context": {"phase": "B"}, "seeded_from": [{"tool": "eosat1", "output": "subsystems/eps.yaml: array_losses.design_life_years (3-year design life, the exposure baseline)", "value": "3 yr"}], "exit_code": 1, "passed": false, "error": null, "denied": false}

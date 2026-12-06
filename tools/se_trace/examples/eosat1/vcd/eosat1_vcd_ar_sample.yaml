@@ -16,7 +16,7 @@ lines:
   - {id: MR-003, level: mission, method: [A, R], closes_at: CDR, status: closed,
      evidence: "prop.yaml 2-yr dV budget; eps.yaml 3-yr EOL case"}
   - {id: SR-MASS-001, level: system, method: [I], closes_at: AR, status: closed-rfd,
-     evidence: "PFM mass 12.40 kg > 12.00 kg; RFD and mission-specific allocation (X-02)"}
+     evidence: "PFM mass 12.38 kg > 12.00 kg; RFD and mission-specific allocation (X-02)"}
   - {id: SR-PWR-001, level: system, method: [A, T], closes_at: AR, status: closed,
      evidence: "power_budget.py worst beta; array illumination test at AR"}
   - {id: SR-PWR-002, level: system, method: [A, R], closes_at: CDR, status: closed-ops,
@@ -26,7 +26,7 @@ lines:
   - {id: SR-DAT-001, level: system, method: [A, D], closes_at: ORR, status: closed,
      evidence: "end-to-end data-flow test, image dump at 128 kbit/s"}
   - {id: SR-DV-001, level: system, method: [A], closes_at: CDR, status: closed,
-     evidence: "rocket equation, capability 66.9 vs 64.1 m/s"}
+     evidence: "rocket equation, capability 354.3 vs 65.76 m/s"}
   - {id: SR-EOL-001, level: system, method: [A], closes_at: CDR, status: closed,
      evidence: "prop.yaml decay analysis 4.2 yr at solar minimum"}
   - {id: SR-RED-001, level: system, method: [R, I], closes_at: AR, status: closed,

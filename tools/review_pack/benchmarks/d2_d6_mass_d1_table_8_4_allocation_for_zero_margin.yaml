@@ -6,7 +6,7 @@ inputs:
   budget: mass
   policy: d1_table_8_4
   field: allocation_for_zero_margin
-expected: 14.95
+expected: 14.961
 tolerance:
   abs: 0.005
 citation: consistency with books/D2-space-systems-engineering analysis/ch09_reviews.py (9A) and NUMBERS H1-H3

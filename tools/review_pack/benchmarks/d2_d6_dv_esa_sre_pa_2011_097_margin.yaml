@@ -6,7 +6,7 @@ inputs:
   budget: dv
   policy: esa_sre_pa_2011_097
   field: margin
-expected: -7.2
+expected: 278.66
 tolerance:
   abs: 0.05
 citation: consistency with books/D2-space-systems-engineering analysis/ch09_reviews.py (9A) and NUMBERS H1-H3

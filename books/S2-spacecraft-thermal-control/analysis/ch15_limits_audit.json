@@ -114,9 +114,9 @@
       "rate_monitor_fires": false
     },
     "thruster": {
-      "P_W": 12.0,
-      "C_J_per_K": 50.0,
-      "rate_K_per_min": 14.399999999999999,
+      "P_W": 20.0,
+      "C_J_per_K": 200.0,
+      "rate_K_per_min": 6.0,
       "rate_monitor_fires": true
     }
   },
@@ -198,8 +198,8 @@
       "s12_high": [
         24.5
       ],
-      "installed_W": 24.0,
-      "battery_plus_catbed_W": 20.0
+      "installed_W": 32.0,
+      "battery_plus_catbed_W": 28.0
     }
   },
   "unmonitored_temperatures": [
@@ -208,7 +208,8 @@
     "0x0402",
     "0x0403",
     "0x0404",
-    "0x0405"
+    "0x0405",
+    "0x0409"
   ],
   "t_onboard_s": 68.0,
   "t_ground_s": 5400.0

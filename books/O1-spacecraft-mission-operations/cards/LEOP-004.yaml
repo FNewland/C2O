@@ -282,7 +282,7 @@ notes:
   fr: null
 - en: >-
     C1 cut, off-nominal: If `eps.bat_soc` dropping rapidly (> 2% per minute): Reduce spacecraft load. Do not count
-    on the thruster catbed heater: it is already OFF in LEOP (manual by default), so `HEATER_THRUSTER(on=0)` saves
+    on the iodine reservoir heater: it is already OFF in LEOP (manual by default), so `HEATER_THRUSTER(on=0)` saves
     nothing. Ensure AOCS detumble is using magnetorquers only (lower power). Prioritize sun acquisition.
   fr: null
 position_roles:

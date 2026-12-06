@@ -19,14 +19,15 @@ requirements:
   - id: SR-DV-001
     text: >-
       The propulsion subsystem shall provide a total velocity change capability of
-      at least 64.1 m/s, of which at least 38 m/s shall remain reserved for disposal
+      at least 65.76 m/s, of which at least 40 m/s shall remain reserved for disposal
       from mid-mission.
     type: performance         # functional | performance | interface | operations | design | ...
     level: system             # mission | system | subsystem | interface | operations
     parent: [MR-003]
     rationale: >-
-      2-year active phase plus disposal (prop.yaml budget, 2026-10-30), with the
-      EOSAT-1 rule of +5 % Phase C margin and +10 % operations reserve.
+      2-year active phase plus disposal flown as 20-minute iodine arcs (prop.yaml
+      budget, 2026-12-04), with the EOSAT-1 rule of +5 % Phase C margin and +10 %
+      operations reserve. Was 64.1 m/s and 38 m/s before ECR-006.
     method: [A]               # any of A, T, I, R, D
     verification_level: system
     closes_at: CDR            # CDR | QR | AR | ORR | CRR
@@ -35,9 +36,9 @@ requirements:
     tbx: []                   # list of {kind: TBD|TBC, field, due}
     config:                   # optional trace to the configuration
       - key: subsystems/prop.yaml#propellant_mass_kg
-        derive: rocket_equation(isp=208, dry=subsystems/prop.yaml#sc_dry_mass_kg)
+        derive: rocket_equation(isp=subsystems/prop.yaml#isp_s, dry=subsystems/prop.yaml#sc_dry_mass_kg)
         compare: ">="
-        threshold: 64.1
+        threshold: 65.76
         unit: m/s
 ```
 
@@ -90,8 +91,8 @@ Each case states its inputs, the expected result and the script that produces th
 | Case | Inputs | Expected result | Produced today by |
 |---|---|---|---|
 | B-1 Requirement baseline counts | EOSAT-1 requirement set (X-04) | 205 requirements: 10 mission, 50 system, 100 subsystem, 25 interface, 20 operations | `analysis/ch09_reviews.py` (9A) |
-| B-2 ΔV trace passes | SR-DV-001; prop.yaml as configured | capability 66.9 m/s ≥ 64.1 m/s: pass | `analysis/ch13_verification.py` (13E); Chapter 2 |
-| B-3 ΔV trace fails on drift | SR-DV-001; temporary copy with `propellant_mass_kg` = 0.38 kg | capability 63.6 m/s < 64.1 m/s: fail, non-zero exit | Chapter 2 worked example 2C (`analysis/ch02_dv_trace.py`) |
+| B-2 ΔV trace passes | SR-DV-001; prop.yaml as configured | capability 354.3 m/s ≥ 65.76 m/s: pass | `analysis/ch13_verification.py` (13E); Chapter 2 |
+| B-3 ΔV trace fails on drift | SR-DV-001; temporary copy with `propellant_mass_kg` = 0.068 kg | capability 64.6 m/s < 65.76 m/s: fail, non-zero exit | Chapter 2 worked example 2C (`analysis/ch02_dv_trace.py`) |
 | B-4 Timer traces | OR-001, OR-002 | 1800 s and 86 400 s found, pass | `analysis/ch13_verification.py` (13C) |
 | B-5 Parent not satisfied | OR-001 traced to SR-CDS-001 (45 min) | child passes, parent fails by 900 s; both reported | `analysis/ch13_verification.py` (13C) |
 | B-6 VCD roll-up at AR | 30-line sample of Chapter 13 | 20 due by AR, 14 closed (70.0 %), 1 RFD, 1 operating rule, 6 open, 3 in orbit | `analysis/ch13_verification.py` (13A) |
@@ -100,7 +101,7 @@ Each case states its inputs, the expected result and the script that produces th
 
 *[Source: the scripts named in the table; X-04; Chapters 2, 4, 9 and 13]*
 
-Case B-3 is the one that shows why the configuration trace matters: a 20 g change in the propellant load, well inside what a careless edit could produce, breaks the ΔV requirement, and the trace catches it on the change that causes it.
+Case B-3 shows what the configuration trace catches and what it does not. With the former monopropellant module a 20 g change in the propellant load, well inside what a careless edit could produce, broke the ΔV requirement. With the iodine thruster the trace fails only when 310 g of the 378 g are removed, so it guards against gross errors alone; the propulsion requirements that a careless edit could break are the ones written in starts and firing hours, which D2-DR-20 asks the project to add.
 
 ## B.6 What the tool does not do
 

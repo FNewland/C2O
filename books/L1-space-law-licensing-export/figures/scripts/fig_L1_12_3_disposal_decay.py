@@ -25,7 +25,7 @@ for k, col, lab in (("mean", "#1f4e79", "mean activity"), ("solmin", "#c55a11", 
     ax.text(h["t_end_yr"] - 0.07, 128, f"{LAB[k]:.2f} yr", ha="right", fontsize=8, color=col)
 ax.axvline(5.0, color="0.45", lw=0.9, ls=":")
 ax.text(4.93, 260, "5-year limit", rotation=90, va="center", ha="right", fontsize=8, color="0.3")
-ax.set_xlabel("Years after the disposal burns")
+ax.set_xlabel("Years after the disposal campaign")
 ax.set_ylabel("Altitude (km)")
 ax.set_xlim(0, 5.3); ax.set_ylim(100, 530)
 ax.legend(frameon=False, fontsize=7.5, loc="lower left", bbox_to_anchor=(0.36, 0.04))

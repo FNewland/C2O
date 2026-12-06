@@ -12,9 +12,9 @@ The procedure audit ran on the configuration at the time of writing; rerunning a
 | C7.4 | tlm_check steps generated (a range gives two checks) | 11 |  | C7.3 | – | calculated |
 | C7.5 | COM-001 verifications on the bench as is / with a solar array simulator / orbit only | 6 / 8 / 0 |  | step classification in this script | sum = C7.2 | calculated |
 | C7.6 | Procedures scanned / audit findings | 73 / 0 |  | sim/tools/procedure_audit.py (output redirected) | procedure_index lists 73 | calculated |
-| C7.7 | TC catalogue entries / TM parameters / in HK / on demand | 233 / 458 / 323 / 129 |  | audit summary | HK + on-demand ≤ catalogue | calculated |
+| C7.7 | TC catalogue entries / TM parameters / in HK / on demand | 233 / 459 / 324 / 129 |  | audit summary | HK + on-demand ≤ catalogue | calculated |
 | C7.14 | XTCE MetaCommands / catalogue commands / names in one but not the other | 220 / 220 / 0 |  | xtce/eosat1.xml; commands/tc_catalog.yaml | set difference empty | calculated |
-| C7.15 | XTCE Parameter elements / of which packet-header fields (CCSDS, PUS, SID) | 471 / 13 |  | xtce/eosat1.xml | 471 − 13 = 458 vs 458 in parameters.yaml | calculated |
+| C7.15 | XTCE Parameter elements / of which packet-header fields (CCSDS, PUS, SID) | 472 / 13 |  | xtce/eosat1.xml | 472 − 13 = 459 vs 459 in parameters.yaml | calculated |
 | C7.8b | BATTERY cold plateau minus flight red-low / yellow-low | -5.0 / -7.0 | K | plateau -5.0 °C (H3); limits.yaml | negative = alarm in flight limit set | calculated |
 | C7.9b | BATTERY cold plateau margin to AIT red-low | +5.0 | K | AIT red-low -10.0 °C (V1-X15) | must exceed chamber tolerance 2.0 K | calculated |
 | C7.10b | BATTERY hot plateau margin to flight yellow-high | +8.0 | K | plateau 32.0 °C | positive = no hot alarm | calculated |
@@ -22,6 +22,6 @@ The procedure audit ran on the configuration at the time of writing; rerunning a
 | C7.9o | OBC cold plateau margin to AIT red-low | +2.4 | K | AIT red-low -25.0 °C (V1-X15) | must exceed chamber tolerance 2.0 K | calculated |
 | C7.10o | OBC hot plateau margin to flight yellow-high | +17.0 | K | plateau 43.0 °C | positive = no hot alarm | calculated |
 | C7.11 | FPA decontamination (+50 °C) above FPA red-high, expected alarm in TVAC bake | 32.5 | K | tc_catalog; limits 0x0408 | same as C5.15 | calculated |
-| C7.12 | Raw TM archive for 144 h of TVAC at 16 kbit/s | 1038 | MB | ttc.yaml LOW; ch10_tvac.json | 16 000/8 B/s × 518937 s | calculated |
-| C7.13 | Same with HIGH tier 128 kbit/s throughout (upper bound) | 8303 | MB | ×8 | – | calculated |
+| C7.12 | Raw TM archive for 143 h of TVAC at 16 kbit/s | 1028 | MB | ttc.yaml LOW; ch10_tvac.json | 16 000/8 B/s × 513791 s | calculated |
+| C7.13 | Same with HIGH tier 128 kbit/s throughout (upper bound) | 8221 | MB | ×8 | – | calculated |
 | P7.6 | Archive for a 14-day campaign at 16 kbit/s, 3 copies | 7.3 | GB | problem data | – | calculated |

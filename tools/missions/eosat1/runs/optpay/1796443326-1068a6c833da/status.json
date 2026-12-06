@@ -1,0 +1,1 @@
+{"state": "done", "tool": "optpay", "source": "case", "case": "eosat1_datavol.yaml", "lang": "en", "context": {"phase": "B"}, "seeded_from": [{"tool": "eosat1", "output": "planning/standard_plans.yaml nominal_ops_day: two daylight imaging acquisitions per 24 h", "value": 2}], "exit_code": 0, "passed": true, "error": null, "denied": false}

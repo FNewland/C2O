@@ -261,7 +261,7 @@ Conductance is $kA/L$ for a bar and $kt\,W/L$ for a sheet; series resistances ad
 3. **Battery bracket.** Using the aluminium standoff path of Section 5.5.3 (0.0753 W/K per path), how many standoffs give at least 0.25 W/K? What conductance does that number give?
 4. **Wing fin efficiency.** A deployed EOSAT-1 wing panel is 342 mm long from its hinge and radiates from both faces with ε = 0.85. Assuming its in-plane conduction is that of 1 mm of aluminium, compute its fin efficiency from the hinge at its cold extreme of −45 °C. What does the result say about heat conducted into the wing through the hinge?
 5. **Filler under the OBC.** The OBC dissipates 3 W, conducts 0.6 W/K to the structure and has a linearised radiative coupling of 0.0543 W/K. Compute its self-heating rise, and the rise if a gap filler doubled the conduction.
-6. **Catalyst bed.** The catalyst bed has $C$ = 50 J/K and a single conductor of 0.0417 W/K to the propulsion module (`tcs.yaml`). Compute its time constant and the authority $P/G$ of its 12 W heater. With the module at +10 °C, how long does the heater take to bring the bed from +10 °C to its 190 °C hold temperature? What does this imply for planning a manoeuvre (Chapter 9, Chapter 15)?
+6. **Iodine reservoir.** The iodine reservoir has $C$ = 200 J/K and a single conductor of 0.057 W/K to the propulsion module (`tcs.yaml`). Compute its time constant and the authority $P/G$ of its 20 W heater. With the module at +10 °C, how long does the heater take to bring the reservoir from +10 °C to the 80 °C arm threshold? What does this imply for planning a manoeuvre (Chapter 9, Chapter 15)?
 7. **Three-path mount.** A unit is held by three paths to the frame: (a) a 15 mm titanium standoff (path conductance as in WE5.2), (b) a 2 mm G-10 washer (as in WE5.2), and (c) an aluminium 6061 bracket 30 mm wide, 2 mm thick and 40 mm long with a 0.26 W/K joint at each end. Compute each path's conductance and the total. Which path should be changed to isolate the unit, and by how much would the total fall if it were removed?
 
 ### Answers
@@ -271,7 +271,7 @@ Conductance is $kA/L$ for a bar and $kt\,W/L$ for a sheet; series resistances ad
 3. 3.32 paths are needed, so four standoffs; four give 0.301 W/K.
 4. $h_r$ (both faces) = 4.58 W/(m²·K), $m$ = 5.45 m⁻¹, $mL$ = 1.86, η = 0.51. Only about half the wing is effective as a radiator for heat entering at the hinge, and the 0.05 W/K hinge conductance limits that heat in any case: the wing's temperature is set by its own radiation balance, as the simulator's −49…+56 °C wing swing in the nominal case shows (Chapter 6).
 5. 4.59 K; with the filler 2.39 K.
-6. τ = 1199 s; authority 288 K; 1178 s, about 20 min. A manoeuvre plan must start the preheat at least 20 min before the burn, and in practice longer to allow for a colder module and for the thermostat band (Chapter 9 WE9.4).
+6. τ = 200/0.057 = 3509 s; authority 20/0.057 = 351 K; $t = -3509\ln(1 - 70/350.9) = 781$ s, about 13 min (the former catalyst bed needed 1178 s to 190 °C). An arc plan must start the warm-up at least 13 min before ignition, and longer if the module is cold, and switch the heater off at the end of the arc.
 7. (a) 0.00545, (b) 0.0115, (c) 0.0833 W/K; total 0.100 W/K. The aluminium bracket carries 83 % of the heat; replacing it with an isolating element is the change that matters, and removing it would cut the total to 0.0169 W/K.
 
 *[Source: answers computed by `analysis/ch05_conductance.py` and `analysis/ch05_fin_panel.py`; see `analysis/NUMBERS_ch05.md`.]*

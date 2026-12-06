@@ -104,14 +104,14 @@ The imager governs both ends. Mounted on a low-conductance island with its own r
 
 *Result, two zones.* With a separate shroud panel (or a temperature-controlled plate) facing the −Z face, the main zone can drive the bus while the second zone holds the imager at its limit. The hot plateau is then set by the OBC reaching +48 °C with the main zone at +32.4 °C and the −Z zone at +5.1 °C; the battery reaches +42.1 °C, above its +37 °C target and 2.9 K inside its charge limit. The cold plateau needs one more decision. If the battery may charge, its 0 °C limit is reached with its heater saturated at a main-zone temperature of −39.6 °C, where the OBC is at −19.7 °C, 5.3 K short. With charging inhibited (the bus held on the EGSE supply through the umbilical and the battery on discharge only, the arrangement V1-X06 proposed), the battery's limit becomes its −20 °C discharge AFT and the OBC governs: −25.0 °C with the main zone at −45.3 °C and the −Z zone at −14.6 °C; the battery sits at −5.3 °C with its 8 W heater at 100 % duty, and the OBC heater is also saturated at 4 W.
 
-*Checks.* (1) Global energy balance at the two-zone hot plateau: dissipation minus radiation to both zones minus baseplate conduction is −7.1 × 10⁻¹⁵ W, i.e. the solution conserves energy to rounding. (2) A one-node hand balance at the single-zone hot plateau, P = εAσ(T⁴ − T_c⁴) + G_bp(T − T_c), gives a mean skin temperature of +28.6 °C against the network's area-weighted skin temperature of +28.3 °C. (3) At that plateau 41 % of the dissipation leaves by radiation and 59 % through the baseplate, which shows how strongly a 2 W/K baseplate path shapes the test.
+*Checks.* (1) Global energy balance at the two-zone hot plateau: dissipation minus radiation to both zones minus baseplate conduction is −7.1 × 10⁻¹⁵ W, i.e. the solution conserves energy to rounding. (2) A one-node hand balance at the single-zone hot plateau, P = εAσ(T⁴ − T_c⁴) + G_bp(T − T_c), gives a mean skin temperature of +28.6 °C against the network's area-weighted skin temperature of +28.3 °C. (3) At that plateau 42 % of the dissipation leaves by radiation and 58 % through the baseplate, which shows how strongly a 2 W/K baseplate path shapes the test.
 
 **Table 10.3** — Predicted temperature of each published EOSAT-1 thermistor (and the unpublished nodes) at the plateaus, from the tcs.yaml network. Two-zone values are the recommended test; single-zone values show why the second zone is needed. All values in °C.
 
 | ID | Node | Hot, 1 zone | Hot, 2 zones | Cold, 1 zone | Cold, 2 zones (charge inhibited) |
 |---|---|---|---|---|---|
 | 0x0400 | +X panel | +26.3 | +41.1 | −22.1 | −37.1 |
-| 0x0401 | −X panel | +26.5 | +41.3 | −22.0 | −37.0 |
+| 0x0401 | −X panel | +26.6 | +41.4 | −22.0 | −37.0 |
 | 0x0402 | +Y panel | +27.0 | +41.8 | −16.8 | −31.1 |
 | 0x0403 | −Y panel | +26.9 | +41.7 | −21.8 | −36.8 |
 | 0x0404 | +Z panel | +26.9 | +41.7 | −21.8 | −36.8 |
@@ -119,11 +119,11 @@ The imager governs both ends. Mounted on a low-conductance island with its own r
 | 0x0406 | OBC | +33.2 | **+48.0** | −10.1 | **−25.0** |
 | 0x0407 | Battery | +27.3 | +42.1 | +6.3 | −5.3 |
 | 0x0603 | Imager body | **+50.0** | +50.0 | **−25.0** | −25.0 |
-| 0x0409 | Catalyst bed (unpowered) | +27.7 | +42.6 | −21.4 | −36.5 |
+| 0x0409 | Iodine reservoir (heater off) | +27.2 | +42.0 | −21.7 | −36.7 |
 | – | Structure | +28.7 | +43.5 | −21.0 | −36.1 |
 | – | TT&C | +35.9 | +50.7 | −19.1 | −34.2 |
 | – | AOCS suite | +37.7 | +52.5 | −17.0 | −32.1 |
-| – | Propulsion module | +27.7 | +42.6 | −21.4 | −36.5 |
+| – | Thruster body | +27.2 | +42.0 | −21.7 | −36.7 |
 
 Bold marks the governing unit at each plateau. *[Source: analysis/ch10_tvac.py C.T_*; tcs.yaml param_ids; payload.yaml param_ids (0x0603)]*
 
@@ -161,11 +161,11 @@ GEVS suggests a maximum transition rate of 1 °C/min at every level of assembly,
 
 ### 10.3.3 Time constants and chamber time
 
-A lumped estimate gives the order of magnitude. The spacecraft's heat capacity is the sum of the network's node capacitances, 10 939 J/K (NUMBERS H4.1). Linearised at 293 K, its radiative conductance to a shroud is G_rad = 4σεAT³ = 1.41 W/K, so the radiation-only time constant is
+A lumped estimate gives the order of magnitude. The spacecraft's heat capacity is the sum of the network's node capacitances, 9 859 J/K (NUMBERS H4.1). Linearised at 293 K, its radiative conductance to a shroud is G_rad = 4σεAT³ = 1.41 W/K, so the radiation-only time constant is
 
 $$\tau = \frac{C}{4\sigma\varepsilon A T^3 + G_{bp}}$$
 
-which gives 2.15 h with no baseplate and 0.89 h with the 2 W/K baseplate. After a 10 K step, a first-order system approaches its plateau as ΔT(t) = ΔT₀ e^{−t/τ} and its rate of change is ΔT₀/τ · e^{−t/τ}, so it takes τ ln(ΔT₀/1 K) to come within 1 K (4.96 h radiation only at 293 K; 2.05 h with the baseplate) and τ ln(ΔT₀/(0.1 K/h · τ)) to fall below 0.1 K/h (8.3 h and 4.2 h). The nonlinear radiation-only solution reaches 1 K in 4.57 h because radiation is stronger at the warmer plateau than the 293 K linearisation assumes (NUMBERS H4.5). Figure 10.2 compares the two.
+which gives 1.94 h with no baseplate and 0.80 h with the 2 W/K baseplate. After a 10 K step, a first-order system approaches its plateau as ΔT(t) = ΔT₀ e^{−t/τ} and its rate of change is ΔT₀/τ · e^{−t/τ}, so it takes τ ln(ΔT₀/1 K) to come within 1 K (4.47 h radiation only at 293 K; 1.85 h with the baseplate) and τ ln(ΔT₀/(0.1 K/h · τ)) to fall below 0.1 K/h (7.6 h and 3.9 h). The nonlinear radiation-only solution reaches 1 K in 4.12 h because radiation is stronger at the warmer plateau than the 293 K linearisation assumes (NUMBERS H4.5). Figure 10.2 compares the two.
 
 ![Figure 10.2](figures/out/fig_v1_10_2_settling.png)
 
@@ -179,20 +179,20 @@ which gives 2.15 h with no baseplate and 0.89 h with the 2 W/K baseplate. After 
 
 *Method.* Integrate the 16-node transient (LSODA, maximum step 120 s) from the cold plateau steady state through the hot leg and back. Dwell starts when the OBC, battery, imager, TT&C, AOCS, structure and propulsion nodes are all within 2 °C of their steady-state plateau values (GEVS system criterion).
 
-*Result.* From the start of the ramp, the units are stable at the hot plateau after 6.8 h and at the cold plateau after 9.2 h; the cold leg is slower because the thermostatic heaters fight the transition and the radiative coupling weakens as the spacecraft cools. With a 3 h CPT at each plateau a cycle takes 22.0 h. Figure 10.3 shows the computed cycle.
+*Result.* From the start of the ramp, the units are stable at the hot plateau after 6.6 h and at the cold plateau after 9.0 h; the cold leg is slower because the thermostatic heaters fight the transition and the radiative coupling weakens as the spacecraft cools. With a 3 h CPT at each plateau a cycle takes 21.7 h. Figure 10.3 shows the computed cycle.
 
-*Sanity check.* The D1-style linear formula t = 2ΔT/Ṫ + 2(t_dwell + t_CPT) with a 2 h dwell gives 12.6 h for the same plateaus, because it ignores the lag of the spacecraft behind the chamber; the single-node baseplate time constant (0.89 h) would allow the main structure to settle within about 3 h of the end of the ramp, but the network's slower units (the imager on its low-conductance island and the propellant-loaded module) take longer, and they set the dwell start.
+*Sanity check.* The D1-style linear formula t = 2ΔT/Ṫ + 2(t_dwell + t_CPT) with a 2 h dwell gives 12.6 h for the same plateaus, because it ignores the lag of the spacecraft behind the chamber; the single-node baseplate time constant (0.80 h) would allow the main structure to settle within about 3 h of the end of the ramp, but the network's slower units (the imager on its low-conductance island, and the thruster with its iodine reservoir on a 0.057 W/K link) take longer, and they set the dwell start.
 
 ![Figure 10.3](figures/out/fig_v1_10_3_profile.png)
 
 **Figure 10.3** — One computed EOSAT-1 TVAC cycle in a two-zone chamber: chamber zones (grey), OBC, battery and imager, with the hot and cold CPT windows. The OBC governs both plateaus (+48 °C and −25 °C); the −Z zone holds the imager at its +50 °C limit and its −25 °C survival limit. The battery's flat segment near +5 °C is its heater thermostat.
 
-**Table 10.4** — EOSAT-1 TVAC chamber time for four and twelve cycles (cycle 22.0 h; fixed allowances 24 h pump-down and bake, 8 h set-up, 24 h thermal balance, NUMBERS H4.8).
+**Table 10.4** — EOSAT-1 TVAC chamber time for four and twelve cycles (cycle 21.7 h; fixed allowances 24 h pump-down and bake, 8 h set-up, 24 h thermal balance, NUMBERS H4.8).
 
 | Cycles | Chamber time | Hot CPT hours (3 h per cycle) |
 |---|---|---|
-| 4 (V1-X06) | 144 h (6.0 days) | 12 h |
-| 12 (GEVS goal) | 320 h (13.4 days) | 36 h |
+| 4 (V1-X06) | 143 h (5.9 days) | 12 h |
+| 12 (GEVS goal) | 316 h (13.2 days) | 36 h |
 
 *[Source: analysis/ch10_tvac.py T.cycle_h, T.campaign_*, T.hot_cpt_hours_*]*
 
@@ -212,13 +212,13 @@ A TVAC chamber for EOSAT-1 needs a vacuum of 1 × 10⁻⁵ hPa or better (V1-X14
 
 ### 10.4.2 Instrumentation
 
-Test thermocouples are bonded beside each published thermistor (0x0400 to 0x0409, V1-X07), on each unit that has no thermistor of its own (TT&C, AOCS suite, propulsion tank, imager body), on the fixture and adapter, and on the shroud zones and baseplate. The flight thermistors read through the EGSE; the test thermocouples read through the facility logger with a common time reference, so that S2 can compare the two and calibrate the flight sensors. GEVS asks that test temperature sensors be placed so that they represent the unit's reference point, usually its baseplate, and be agreed in advance [GEVS §2.6.2.4.3]. Chamber pressure, shroud zone temperatures, heater-plate powers and spacecraft bus voltage and current are logged at the same rate as the temperatures.
+Test thermocouples are bonded beside each published thermistor (0x0400 to 0x0409, V1-X07), on each unit that has no thermistor of its own (TT&C, AOCS suite, thruster body, imager body), with a witness plate in view of the thruster exit plane (V1-DR-19), on the fixture and adapter, and on the shroud zones and baseplate. The flight thermistors read through the EGSE; the test thermocouples read through the facility logger with a common time reference, so that S2 can compare the two and calibrate the flight sensors. GEVS asks that test temperature sensors be placed so that they represent the unit's reference point, usually its baseplate, and be agreed in advance [GEVS §2.6.2.4.3]. Chamber pressure, shroud zone temperatures, heater-plate powers and spacecraft bus voltage and current are logged at the same rate as the temperatures.
 
 The MCS used as EGSE (Chapter 7) runs the test-mode limit set V1-X15. Table 10.3 shows why it is needed: at the cold plateau the OBC sits at −25 °C and at the hot plateau the battery at +42.1 °C, both beyond flight yellow limits, and the OBC cold value is also beyond its −20 °C red-low limit in `mcs/limits.yaml` (NUMBERS H3.4). Without the test-mode set every plateau would raise alarms that operators learn to ignore, which is the worst habit a test can teach. The AIT red-low that Chapter 7 derived for the OBC, −25 °C, now equals the cold target, so the test-mode set leaves no room for the chamber's control tolerance; finding V1-DR-17 records this, and Chapter 14 resolves it at the test readiness review.
 
 ### 10.4.3 Time constants and orientation
 
-The time constants of §10.3.3 drive the facility choices. A spacecraft coupled only by radiation takes more than 8 hours to meet a 0.1 °C/h criterion after a 10 K step; the baseplate halves that. The spacecraft's orientation in the chamber matters for heat pipes and for any liquid inside it: EOSAT-1 carries 0.400 kg of liquid propellant if it is fuelled before the test (`prop.yaml`; PLAN open question Q5), and the propellant's heat capacity (800 J/K of the module's 1830 J/K, `tcs.yaml`) is one reason the propulsion module is among the slowest nodes.
+The time constants of §10.3.3 drive the facility choices. A spacecraft coupled only by radiation takes more than 7 hours to meet a 0.1 °C/h criterion after a 10 K step; the baseplate halves that. The spacecraft's orientation in the chamber matters for heat pipes and for any liquid inside it. EOSAT-1 carries none: its 0.378 kg of iodine is a solid held in the reservoir's porous matrix (`prop.yaml`) and adds 55 J/K to the reservoir node's 200 J/K (`tcs.yaml`). The reservoir is among the slowest nodes because of its weak link to the thruster body. At the hot plateau it sits at +42.0 °C, where the iodine vapour pressure is 0.16 kPa; with the feed path open to vacuum the simulator's open-orifice law gives up to 11 mg/h (C5.24), which is why the reservoir heater stays off throughout the test and a witness plate watches the exit plane (V1-DR-19).
 
 ---
 
@@ -228,7 +228,7 @@ The time constants of §10.3.3 drive the facility choices. A spacecraft coupled 
 
 V1-X07 proposes two steady-state balance cases in the same chamber run: hot operational (imaging duty, FPA cooler on) and cold safe mode (survival heaters only). For each, the chamber boundary is set to reproduce S2's predicted orbit-average absorbed heat on each face, the spacecraft runs in the mode of the case, and the test waits for stability. The deliverables to S2 are the steady temperatures of every thermocouple and thermistor, the dissipation of every powered unit (from the EPS telemetry of each line and the facility supply), the heater duty cycles, and the chamber boundary temperatures and heater-plate powers, all time-tagged.
 
-The stabilisation criterion for balance is stricter than for cycling, because the purpose is a measured energy balance. GEVS proposes either the overall criterion of less than 0.1 °C/h, or a zone-by-zone criterion in which the energy change rate MC_p dT/dt of each thermally distinct zone is below 3 % of that zone's dissipation; for zones cycling on thermostats, a heater is considered stable when its duty cycle repeats within 5 % over three successive cycles [GEVS §2.6.4.2.5]. Applied to the whole of EOSAT-1, the 3 % rule allows 0.41 K/h in the hot case (41.25 W) and 0.11 K/h in the cold case (11.5 W); the cold case is close to the 0.1 °C/h overall criterion and the hot case is four times looser. With radiation-only coupling (τ = 2.15 h) a 10 K approach meets the 3 % rule in 5.2 h (hot) and 8.0 h (cold). The 24 h balance allowance of NUMBERS H4.8 covers the two cases with a few hours for set-up, and no more: a project should plan on extending it if the first case does not converge.
+The stabilisation criterion for balance is stricter than for cycling, because the purpose is a measured energy balance. GEVS proposes either the overall criterion of less than 0.1 °C/h, or a zone-by-zone criterion in which the energy change rate MC_p dT/dt of each thermally distinct zone is below 3 % of that zone's dissipation; for zones cycling on thermostats, a heater is considered stable when its duty cycle repeats within 5 % over three successive cycles [GEVS §2.6.4.2.5]. Applied to the whole of EOSAT-1, the 3 % rule allows 0.45 K/h in the hot case (41.25 W) and 0.13 K/h in the cold case (11.5 W); the cold case is close to the 0.1 °C/h overall criterion and the hot case is four times looser. With radiation-only coupling (τ = 1.94 h) a 10 K approach meets the 3 % rule in 4.7 h (hot) and 7.2 h (cold). The 24 h balance allowance of NUMBERS H4.8 covers the two cases with a few hours for set-up, and no more: a project should plan on extending it if the first case does not converge.
 
 *[Source: GSFC-STD-7000B §2.6.4.2.5; analysis/ch10_tvac.py section B]*
 
@@ -260,7 +260,7 @@ Chapter 5 records the residual question, which is a design-review item already: 
 
 The sequence for Run B puts the steps in the order that protects the hardware and gives the earliest warning:
 
-1. Pump-down with the spacecraft off; monitor pressure for outgassing bursts and for any leak from the propulsion module.
+1. Pump-down with the spacecraft off; monitor pressure for outgassing bursts; the iodine reservoir heater (`HEATER_THRUSTER`) is off and inhibited for the whole run.
 2. Cold non-operating soak at −10 °C; cold switch-on of the imager at its −10 °C operating minimum; CPT baseline in vacuum.
 3. Thermal balance, cold case (survival heaters only), then hot case (imaging duty, cooler on, FPA set-point demonstration per V1-DR-15). Data to S2 for a quick-look correlation.
 4. Cycling: the number of cycles per V1-DR-14, each hot operational and cold operational plateau with a CPT on the first cycle and a reduced functional test on the others; cold OBC restart on the first cold plateau.
@@ -284,8 +284,8 @@ The simulator's thermal network is the model that produced every number in this 
 | Governing units | In a single-zone chamber the imager governs both ends (+50 °C at +16.6 °C chamber; −25 °C at −29.1 °C), leaving the OBC 14.8 K and 14.9 K short. A second zone at the −Z face lets the OBC govern (V1-DR-13) |
 | Cold plateau | Battery charging inhibited (bus on EGSE) so the OBC can reach −25 °C; both heaters saturate |
 | Cycles | GEVS goal 12 before flight; four system cycles meet a third of it without supplier evidence (V1-DR-14); burn-in is the alternative |
-| Time | τ = 2.15 h radiation only, 0.89 h with a 2 W/K baseplate; the full network gives a 22.0 h cycle; 4 cycles 6.0 days, 12 cycles 13.4 days of chamber time |
-| Balance | Two cases; GEVS 3 % energy-rate criterion is 0.41 K/h hot and 0.11 K/h cold; about 5 h and 8 h to converge |
+| Time | τ = 1.94 h radiation only, 0.80 h with a 2 W/K baseplate; the full network gives a 21.7 h cycle; 4 cycles 5.9 days, 12 cycles 13.2 days of chamber time |
+| Balance | Two cases; GEVS 3 % energy-rate criterion is 0.45 K/h hot and 0.13 K/h cold; about 5 h and 7 h to converge |
 | FPA cooler | Floor about +15 °C at the hot plateau: criteria moved to the hot balance case (V1-DR-15) |
 | Runs | Run A battery-out 70 °C bake with the imager protected; battery baked at ≤ 40 °C; Run B balance, cycles and tests |
 
@@ -301,9 +301,9 @@ The simulator's thermal network is the model that produced every number in this 
 
 4. **Balance design.** Design a two-case thermal balance test for EOSAT-1. For each case list the spacecraft mode, the chamber boundary, the stabilisation criterion and the measurements S2 needs. *(Answer outline: hot operational and cold safe; LN₂ shroud with face heaters set from S2 absorbed fluxes, low-conductance supports; 3 % energy-rate or 0.1 °C/h for 4 h, heater duty repeatable within 5 % over three cycles; all thermistors and thermocouples, line powers, heater duty, boundary temperatures and plate powers.)*
 
-5. **Baseplate.** Show the effect of a conductive baseplate of G = 2 W/K on the EOSAT-1 time constant, and compute the time to fall below 0.1 °C/h after a 10 K step with and without it. *(Answer: τ from 2.15 h to 0.89 h; 8.3 h to 4.2 h.)*
+5. **Baseplate.** Show the effect of a conductive baseplate of G = 2 W/K on the EOSAT-1 time constant, and compute the time to fall below 0.1 °C/h after a 10 K step with and without it. *(Answer: τ from 1.94 h to 0.80 h; 7.6 h to 3.9 h.)*
 
-6. **A run under five days.** Combine bake-out, thermal balance and four cycles into a schedule under five days of chamber time, stating every assumption. Is it possible with the 22.0 h cycle of Worked example 10.2? What would you change? *(Answer: 4 × 22.0 + 56 h = 144 h exceeds 120 h; options are moving the bake to its own battery-out run (Run A), shortening the CPT at intermediate plateaus to a reduced functional test, or accepting the alternate GEVS approach with fewer system cycles plus burn-in.)*
+6. **A run under five days.** Combine bake-out, thermal balance and four cycles into a schedule under five days of chamber time, stating every assumption. Is it possible with the 21.7 h cycle of Worked example 10.2? What would you change? *(Answer: 4 × 21.7 + 56 h = 143 h exceeds 120 h; options are moving the bake to its own battery-out run (Run A), shortening the CPT at intermediate plateaus to a reduced functional test, or accepting the alternate GEVS approach with fewer system cycles plus burn-in.)*
 
 7. **ECSS route.** Repeat Table 10.1 for the OBC with ECSS's 10 K uncertainty, 5 K acceptance and 5 K qualification margins. Where does the result exceed the OBC rating, and what does that imply for a system-level test? *(Answer: −32.6 to +53.0 °C; the cold end is 7.6 K beyond the −25 °C rating, so the system test cannot reach it and the margin must come from unit-level evidence or a waiver.)*
 

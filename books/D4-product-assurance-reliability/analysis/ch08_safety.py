@@ -41,12 +41,16 @@ bat = dict(E_kJ=E_bat_J / 1e3, Ah=cap_wh / v_nom, Wh_per_cell=cap_wh / n_series,
 bat["t_at_bound_s"] = E_bat_J / bat["p_short_bound_W"]
 
 # ------------------------------------------------------------------ (b) tank
+# Former LMP-103S blowdown tank, held constants (prop.yaml at commit 300f32c). The iodine thruster
+# that replaced it on 2026-12-04 has no pressurised tank (iodine vapour <= 12.1 kPa at 113.7 C).
+FORMER_TANK = {"tank_volume_cm3": 560.0, "propellant_mass_kg": 0.400, "propellant_density_kg_m3": 1240.0,
+               "tank_pressure_bol_bar": 22.0, "tank_pressure_eol_bar": 9.33}
 pa = 1.01325e5
-V_tank = float(PROP["tank_volume_cm3"]) * 1e-6
-m_p = float(PROP["propellant_mass_kg"]); rho = float(PROP["propellant_density_kg_m3"])
+V_tank = FORMER_TANK["tank_volume_cm3"] * 1e-6
+m_p = FORMER_TANK["propellant_mass_kg"]; rho = FORMER_TANK["propellant_density_kg_m3"]
 V0 = V_tank - m_p / rho
-p0 = float(PROP["tank_pressure_bol_bar"]) * 1e5
-p_eol = float(PROP["tank_pressure_eol_bar"]) * 1e5
+p0 = FORMER_TANK["tank_pressure_bol_bar"] * 1e5
+p_eol = FORMER_TANK["tank_pressure_eol_bar"] * 1e5
 gam = 1.4                                         # X7: nitrogen
 pV = p0 * V0
 
@@ -89,8 +93,12 @@ audit = {
                        count_independent=2),
     "Deployables (wings, patches, UHF dipole, mag boom)": dict(hw=["dep switch 1", "dep switch 2", "burn-wire enable switch (X8)"],
                                                               sw=["deploy commands not issued before timer"], count_independent=3),
-    "Propulsion": dict(hw=["dep switch 1", "dep switch 2", "prop line default OFF", "latch valve A", "latch valve B"],
-                       sw=["arm code 0xA5C3 within 300 s", "phase >= 6 interlock"], count_independent=5),
+    # Iodine thruster (2026-12-04): reservoir heater and PPU high-voltage enable are further barriers, but
+    # S5-DR-14 has not yet shown them independent of the line switch, so three are counted.
+    # Former module: latch valves A and B (parallel branches; S5 counted them as one) gave 5 listed.
+    "Propulsion": dict(hw=["dep switch 1", "dep switch 2", "prop line default OFF", "reservoir heater OFF (S5-DR-14)",
+                           "PPU HV enable (S5-DR-14)"],
+                       sw=["arm code 0xA5C3 within 300 s", "phase >= 6 interlock"], count_independent=3),
 }
 # ------------------------------------------------------------------ (d) timing
 sep = float(SIM["phases"]["separation_timer_s"]) if "phases" in SIM else 1800.0

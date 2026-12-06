@@ -179,6 +179,9 @@ def _run_lifetime_cached(path: str, eosat1_root: str) -> _result.CaseResult:
                                  start_year=a["start_year"])
             t = lt.lifetime(o["ha"], o["hp"], B, dens, h_stop)
             res.data["lifetime_yr"][o["name"]][a["name"]] = _yr(t)
+            # altitude against time, for the web view's decay curve (additive)
+            res.data.setdefault("history", {}).setdefault(o["name"], {})[a["name"]] = \
+                lt.decay_history(o["ha"], o["hp"], B, dens, h_stop) if math.isfinite(t) else []
             check = ""
             if case.get("second_route", True) and a["model"] == "cira72":
                 if o["ha"] == o["hp"]:

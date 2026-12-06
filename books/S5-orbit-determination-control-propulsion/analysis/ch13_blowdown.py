@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""S5 Ch 13 -- EOSAT-1 blowdown feed system.
+"""S5 Ch 13 -- EOSAT-1's FORMER blowdown feed system (LMP-103S module, baseline until 2026-12-04),
+kept as the worked design of Chapter 13. Values from ch09_common.FORMER_MONOPROP.
 
 B1  Tank sizing: propellant volume, ullage, blowdown ratio, end pressure (prop.yaml).
 B2  Pressurant (N2) mass and stored gas energy at BOL and at depletion.
@@ -27,11 +28,11 @@ M_N2 = 0.0280134          # kg/mol
 GAMMA_N2 = 1.40
 T_LOAD_C = 20.0           # [ASSUMPTION] loading temperature at which 22.0 bar is set
 BETA_LIQ = 5.0e-4         # [ASSUMPTION] volumetric expansion coefficient of LMP-103S, 1/K
-P_ARM_MAX = 24.0          # prop.yaml interlocks.tank_p_max_bar
+P_ARM_MAX = 24.0          # former prop.yaml interlocks.tank_p_max_bar
 
 
 def main():
-    p = C.prop_cfg()
+    p = C.former_prop()
     v_tank = p["tank_volume_cm3"]
     rho = p["propellant_density_kg_m3"]
     m0 = p["propellant_mass_kg"]

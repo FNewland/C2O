@@ -49,17 +49,15 @@ def box(ax, x, y, w, h, text, fc="#e8eef5", ec="#1f4e79", fs=8, bold=False):
 def arrow(ax, x0, y0, x1, y1, color="#444444"):
     ax.annotate("", xy=(x1, y1), xytext=(x0, y0),
                 arrowprops=dict(arrowstyle="-|>", color=color, lw=1.0, shrinkA=0, shrinkB=0))
-d = jload("ch06_disposal_trade.out.json")["burns"]
-p7 = jload("ch07_passivation.out.json")["propellant"]
-per = d["perigee_after_each_km"] + [p7["perigee_after_depletion_km"]]
-x = list(range(len(per)))
+d = jload("ch06_disposal_trade.out.json")["arcs"]
+per = d["perigee_every_5_days_km"]
+days = [5 * k for k in range(len(per) - 1)] + [d["days"]]
 fig, ax = plt.subplots(figsize=(6.4, 3.0))
-ax.step(x, per, where="post", color=C["blue"])
-ax.plot(x, per, "o", color=C["blue"], ms=4)
-ax.plot(x[-1], per[-1], "o", color=C["orange"], ms=5)
-ax.axhline(513, color=C["grey"], ls="--", lw=0.8); ax.text(0.1, 516, "apogee held at 513 km", fontsize=7.5, color=C["grey"])
-for i, p in enumerate(per):
-    ax.text(i + 0.08, p - 9, f"{p:.0f}", fontsize=7.5)
-ax.set_xticks(x, ["start"] + [f"burn {k}" for k in range(1, 7)] + ["depletion"], fontsize=7.5)
+ax.plot(days, per, "-o", color=C["blue"], ms=4)
+ax.axhline(513, color=C["grey"], ls="--", lw=0.8); ax.text(0.3, 516, "apogee held at 513 km", fontsize=7.5, color=C["grey"])
+for x, p in zip(days[:-1], per[:-1]):
+    ax.text(x + 0.4, p - 9, f"{p:.0f}", fontsize=7.5)
+ax.text(days[-1] - 0.4, per[-1] - 11, f"{per[-1]:.0f} km after {d['arcs']:.0f} arcs", fontsize=7.5, ha="right")
+ax.set_xlabel("Days of disposal campaign (one 20-min arc per orbit, 15.24 per day)", fontsize=8)
 ax.set_ylabel("Perigee altitude (km)"); ax.set_ylim(350, 530)
 save(fig, "fig_l2_6_2_burns")

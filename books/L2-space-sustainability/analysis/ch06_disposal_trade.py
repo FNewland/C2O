@@ -46,10 +46,16 @@ def life(hp_km, scale, B=B0, ha_km=H0):
 
 def main():
     prop, aocs, geom = load("subsystems/prop.yaml"), load("subsystems/aocs.yaml"), load("geometry.yaml")
-    m_dry, m_prop = float(prop["sc_dry_mass_kg"]), float(prop["propellant_mass_kg"])
-    isp_bol, isp_eol = float(prop["isp_bol_s"]), float(prop["isp_eol_s"])
-    F0 = float(prop["thrust_bol_n"])
-    p_bol, p_eol = float(prop["tank_pressure_bol_bar"]), float(prop["tank_pressure_eol_bar"])
+    # Live iodine baseline (prop.yaml) and the former monopropellant held as constants
+    # (_prop_baselines.FORMER_MONOPROP) for the blowdown worked example.
+    from _prop_baselines import live, disposal_as_arcs, FORMER_MONOPROP as FM, \
+        REQUIRED_2YR_DV, SUBTOTAL_2YR_DV, MISSION_STARTS, QUAL_CYCLES, ARC_PER_DAY, ARC_S
+    L = live(prop)
+    m_dry, m_prop = L["m_dry"], L["m_p"]
+    f_dry, f_prop = FM["sc_dry_mass_kg"], FM["propellant_mass_kg"]
+    isp_bol, isp_eol = FM["isp_bol_s"], FM["isp_eol_s"]
+    F0 = FM["thrust_bol_n"]
+    p_bol, p_eol = FM["tank_pressure_bol_bar"], FM["tank_pressure_eol_bar"]
     cd = float(aocs["disturbances"]["cd"])
     res = {}
 
@@ -65,14 +71,35 @@ def main():
         "v_circ_513_m_s": round(v1, 1),
     }
 
-    # burn-by-burn perigee, six equal burns at the same apsis
+    # Iodine baseline: the disposal is flown as 20-min arcs centred on apogee, one per orbit.
+    arcs = disposal_as_arcs(prop, dv)
+    per_day = L["dv_arc"] * L["eta_apsis"] * ARC_PER_DAY          # impulsive-equivalent m/s per day
+    ladder = []
+    d = 0
+    while True:
+        dvi = min(d * per_day, dv)
+        ladder.append(round(perigee_after(H0, dvi), 1))
+        if dvi >= dv:
+            break
+        d += 5
+    res["arcs"] = dict(arcs, **{
+        "dv_per_arc_m_s": round(L["dv_arc"], 4), "arc_s": ARC_S,
+        "arc_deg": round(2 * L["phi_deg"], 1), "eta_apsis": round(L["eta_apsis"], 3),
+        "impulsive_equiv_per_day_m_s": round(per_day, 3),
+        "perigee_every_5_days_km": ladder,
+        "check_arcs_times_dv": round(arcs["arcs"] * L["dv_arc"] * L["eta_apsis"], 2),
+        "thrust_n": L["F"], "isp_s": L["isp"],
+    })
+
+    # FORMER blowdown module (worked example kept): six equal burns at the same apsis
     nb = 6
     per = [round(perigee_after(H0, k * dv / nb), 1) for k in range(nb + 1)]
-    m_before = m_dry + m_prop - 0.145          # prop.yaml: active phase uses 0.145 kg
+    m_before = f_dry + f_prop - FM["active_phase_use_kg"]      # former: active phase used 0.145 kg
     # burn duration: thrust scales with pressure; EOL thrust 0.33 x 9.33/22 = 0.14 N;
     # NOM-014 quotes 0.15-0.22 N over the disposal burns
     F_eol = F0 * p_eol / p_bol
     res["burns"] = {
+        "basis": "former LMP-103S blowdown module (held constants)",
         "n_burns": nb, "dv_each_m_s": round(dv / nb, 2),
         "perigee_after_each_km": per,
         "check_single_impulse_perigee_km": round(perigee_after(H0, dv), 1),
@@ -120,25 +147,46 @@ def main():
         "direct_reentry_perigee_50km_dv_m_s": round(dv_perigee(H0, 50), 1),
     }
 
-    # ---------------- WE 6.3 budget share and overrun
+    # ---------------- WE 6.3 budget share and overrun (iodine baseline)
     m_wet = m_dry + m_prop
-    cap_mean = 0.5 * (isp_bol + isp_eol) * G0 * math.log(m_wet / m_dry)
+    cap = L["capability"]
     dm_yr = 7.56  # H5, m/s per year design case
+    ext = dm_yr * 1.05 * 1.10                         # one more year of drag make-up with margins
+    ext_arcs = ext / L["dv_arc"]                      # tangential arcs: no apsis loss
+    f_wet = f_dry + f_prop
+    f_cap = 0.5 * (isp_bol + isp_eol) * G0 * math.log(f_wet / f_dry)
     res["WE6_3"] = {
-        "capability_mean_isp_m_s": round(cap_mean, 1),
-        "share_of_capability_pct": round(100 * dv / cap_mean, 1),
-        "share_of_required_64p1_pct": round(100 * dv / 64.1, 1),
-        "prop_disposal_isp196_kg": round(m_before * (1 - math.exp(-dv / (isp_eol * G0))), 3),
-        "prop_disposal_isp205_kg": round(m_before * (1 - math.exp(-dv / (205 * G0))), 3),
-        "reserve_1p1_m_s": round(1.1 * dv, 1),
+        "capability_m_s": round(cap, 1),
+        "required_2yr_m_s": REQUIRED_2YR_DV,
+        "share_of_capability_pct": round(100 * arcs["dv_arcs_m_s"] / cap, 1),
+        "share_of_required_pct": round(100 * arcs["dv_arcs_m_s"] / REQUIRED_2YR_DV, 1),
+        "disposal_iodine_g_rocket": arcs["iodine_g_rocket"],
+        "disposal_iodine_g_sim": arcs["iodine_g_sim"],
+        "reserve_1p1_m_s": round(1.1 * arcs["dv_arcs_m_s"], 2),
+        "dv_margin_capability_minus_required_m_s": round(cap - REQUIRED_2YR_DV, 1),
         "dragmakeup_2yr_design_m_s": round(2 * dm_yr, 1),
         "overrun_20pct_2yr_m_s": round(0.2 * 2 * dm_yr, 2),
-        "budget_margin_mean_isp_m_s": 2.8, "budget_margin_blowdown_m_s": 1.7,
         "extension_1yr_dragmakeup_m_s": round(dm_yr, 2),
-        "extension_1yr_dragmakeup_plus_margins_m_s": round(dm_yr * 1.05 * 1.10, 2),
-        "margin_after_1yr_extension_mean_isp_m_s": round(2.8 - dm_yr * 1.05 * 1.10, 2),
-        "margin_after_1yr_extension_blowdown_m_s": round(1.7 - dm_yr * 1.05 * 1.10, 2),
-        "overrun_20pct_left_mean_isp_m_s": round(2.8 - 0.2 * 2 * dm_yr, 2),
+        "extension_1yr_dragmakeup_plus_margins_m_s": round(ext, 2),
+        "extension_1yr_arcs": round(ext_arcs, 1),
+        "extension_1yr_firing_h": round(ext_arcs * ARC_S / 3600, 1),
+        "mission_starts_2yr": MISSION_STARTS,
+        "mission_starts_3yr": round(MISSION_STARTS + ext_arcs),
+        "qualified_cycles_published": QUAL_CYCLES,
+        "life_test_1p5x_2yr": round(1.5 * MISSION_STARTS),
+        "life_test_1p5x_3yr": round(1.5 * (MISSION_STARTS + ext_arcs)),
+        "former": {
+            "capability_mean_isp_m_s": round(f_cap, 1),
+            "share_of_capability_pct": round(100 * dv / f_cap, 1),
+            "share_of_required_64p1_pct": round(100 * dv / 64.1, 1),
+            "prop_disposal_isp196_kg": round(m_before * (1 - math.exp(-dv / (isp_eol * G0))), 3),
+            "prop_disposal_isp205_kg": round(m_before * (1 - math.exp(-dv / (205 * G0))), 3),
+            "reserve_1p1_m_s": round(1.1 * dv, 1),
+            "budget_margin_mean_isp_m_s": 2.8, "budget_margin_blowdown_m_s": 1.7,
+            "margin_after_1yr_extension_mean_isp_m_s": round(2.8 - ext, 2),
+            "margin_after_1yr_extension_blowdown_m_s": round(1.7 - ext, 2),
+            "overrun_20pct_left_mean_isp_m_s": round(2.8 - 0.2 * 2 * dm_yr, 2),
+        },
     }
 
     # ---------------- WE 6.4 drag-sail trade (deployed at end of mission at 513 km)
@@ -213,7 +261,7 @@ def main():
 
     # ---------------- WE 6.5 probability of successful disposal (series RBD)
     # [ASSUMPTION] unit reliabilities over the 2-year mission (end of mission), D4 to replace.
-    units = {"Propulsion (latch valves, thruster, catbed heater, drivers)": 0.960,
+    units = {"Propulsion (thruster, power unit, two neutralisers, reservoir heater)": 0.960,
              "AOCS for inertial hold (star tracker, gyro, 3 of 4 wheels)": 0.980,
              "EPS (battery, regulation, propulsion line)": 0.990,
              "OBC (cold-redundant pair)": 0.995,
@@ -238,7 +286,7 @@ def main():
     }
     rp3 = res["WE6_5"]["propulsion_needed_for_3yr_P0p90"]
     res["WE6_5"]["propulsion_R2_equiv_for_3yr"] = round(rp3 ** (2.0 / 3.0), 4)
-    show(res["WE6_1"]); show(res["burns"]); show(res["WE6_2"]); show(res["WE6_3"])
+    show(res["WE6_1"]); show(res["arcs"]); show(res["burns"]); show(res["WE6_2"]); show(res["WE6_3"])
     show({k: v for k, v in res["WE6_4"].items() if k != "sweep_f0p5"}); show(res["decision_matrix"]["weighted"])
     show(res["WE6_5"])
     dump(res, HERE / "ch06_disposal_trade.out.json")

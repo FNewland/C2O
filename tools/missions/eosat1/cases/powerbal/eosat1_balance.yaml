@@ -1,0 +1,25 @@
+schema: c2o.powerbal.balance/1
+title: EOSAT-1 energy balance over the year, end of life, nominal operations
+source: eosat1
+orbit:
+  altitude: tle
+  node_rate: j2
+  cases:
+  - worst_beta
+  - max_eclipse
+loads:
+  orbit_average: 22.9 W
+battery:
+  soc_start: 0.9
+life:
+  chemistry: NMC
+  mission: 3 yr
+simulate:
+  dt: 10 s
+checks:
+  min_margin_ratio: 1.1
+  max_dod: 0.35
+  min_cycle_life_ratio: 1.0
+  min_voltage: 28.4 V
+context:
+  phase: B

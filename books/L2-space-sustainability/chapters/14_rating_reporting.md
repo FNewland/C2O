@@ -131,7 +131,7 @@ A report that a reviewer can audit has five properties.
 
 **Assumptions are stated where they are used.** The reliability of the disposal chain, 0.92, rests on assumed unit reliabilities (X-6). A report that quotes 0.92 without saying so invites a reviewer to treat it as demonstrated, and a rating body to assign a factor of 1.0 to an assertion.
 
-**Weaknesses are reported as plainly as strengths.** EOSAT-1's tank cannot be vented, its battery cannot be disconnected, it carries no retroreflector, and it cannot perform a controlled re-entry. A report that omits them will be found out by any reviewer who reads Chapter 7, and the omission costs more credibility than the weakness.
+**Weaknesses are reported as plainly as strengths.** EOSAT-1's battery cannot be disconnected, its thruster's start count is not yet qualified for the disposal, it carries no retroreflector, and it cannot perform a controlled re-entry. A report that omits them will be found out by any reviewer who reads Chapter 7, and the omission costs more credibility than the weakness.
 
 **Each claim is mapped to the instrument that asks for it.** The compliance matrix of Chapter 4 and the trace table of Chapter 15 do this, and the report can reproduce their rows.
 
@@ -213,7 +213,7 @@ against 0.487 m²·yr for the reference, so $I_r = 0.538$ and $S_r = 1 - 0.538^3
 
 **Collision avoidance is limited by the team.** The three elements are all at Medium for the same reason: a university team that works fixed hours and has no automated screening. Raising them needs an operations arrangement (24-hour contact, automated screening through the service) more than spacecraft hardware.
 
-**Verifiability dominates.** Going from assertion (0.5) to public release of documentation (0.8), with the data-sharing change that goes with it, raises the total from 0.362 to 0.614, a change of 0.252. That is six times the effect of the disposal burns on the total, and it needs no change to the spacecraft.
+**Verifiability dominates.** Going from assertion (0.5) to public release of documentation (0.8), with the data-sharing change that goes with it, raises the total from 0.362 to 0.614, a change of 0.252. That is six times the effect of the disposal on the total, and it needs no change to the spacecraft.
 
 ### 14.5.3 Worked Example 14.2: raising verifiability
 
@@ -236,7 +236,7 @@ against 0.487 m²·yr for the reference, so $I_r = 0.538$ and $S_r = 1 - 0.538^3
 - A rating gives a graded, public, comparative judgement where compliance gives a private pass or fail. The Space Sustainability Rating published its framework in 2021: a Mission Index (50 %), detectability, identification and tracking (15 %), collision avoidance capabilities (15 %), data sharing (15 %) and standards (5 %), with external services as a bonus and a verifiability factor of 0.5 to 1.0 on every answer.
 - The Mission Index combines an absolute score, logarithmic in the mission's share of capacity, with a relative score, $1 - I_r^3$, against a reference mitigation scenario, weighted 0.4 and 0.1.
 - EOSAT-1's unofficial self-assessment gives 0.362 with every answer asserted and 0.614 with public documentation and wider data sharing; with independent review it would be 0.767. No tier can be given, because tier thresholds are not published.
-- For a small mission the Mission Index is close to saturated: EOSAT-1's disposal burns change its total by 0.042 at a factor of 0.5, while publishing its documentation and data changes it by 0.252.
+- For a small mission the Mission Index is close to saturated: EOSAT-1's disposal changes its total by 0.042 at a factor of 0.5, while publishing its documentation and data changes it by 0.252.
 - Compliance, ESA's health index and the rating answer different questions; a mission can comply and rate poorly, or rate well and not comply. A sustainability report should give both compliance and behaviour beyond it.
 - An auditable report states a number, method and source for every claim, states assumptions where they are used, reports weaknesses plainly, maps each claim to the instrument that asks for it, and makes its evidence available.
 
@@ -253,7 +253,7 @@ against 0.487 m²·yr for the reference, so $I_r = 0.538$ and $S_r = 1 - 0.538^3
 
 ### Answers
 
-1. (a) 0.462; (b) 0.466: the lower perigee raises $S_i$ more (residual lifetime 1.28 years). Δv 59.93 m/s from 513 km, against the 38 m/s reserve kept for disposal; the rest of the 66.9 m/s capability is spent on the active phase.
+1. (a) 0.462; (b) 0.466: the lower perigee raises $S_i$ more (residual lifetime 1.28 years). Δv 59.93 m/s from 513 km, about 801 arcs, against the 40 m/s reserve kept for disposal; the Δv is available within the 354.3 m/s capability, but the arcs are 342 more than the planned 459 and would come out of the starts reserved for the active phase.
 2. Discussion; the debris mitigation plan, data-sharing policy and orbit products deposited with a public body or regulator for public review.
 3. 0.317 (data-sharing points 22 of 222, collision avoidance 0.222), against 0.362 for Case A.
 4. Discussion.

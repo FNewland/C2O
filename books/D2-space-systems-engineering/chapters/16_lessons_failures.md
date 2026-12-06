@@ -64,7 +64,7 @@ The team found that the Mars '98 projects (the orbiter and the lander) had been 
 
 *[Source: MPIAT summary report, 14 March 2000]*
 
-The causes here are organisational, and the processes they map onto are margin management (Chapter 7), cost and schedule (Chapter 11) and risk (Chapter 10). The systems engineering lesson is specific: a margin is only a protection if its erosion is reported against a policy at every review, and if the review has the authority to change something other than the margin. Chapter 7's margin history plotted against the policy envelope, and Chapter 10's link between margins, cost reserve and schedule reserve, are designed to put that erosion in front of a board as a number. EOSAT-1's ΔV budget shows how quickly a thin margin becomes a decision: at design drag the disposal reserve is met with 7.7 m/s to spare at the end-of-life review, and at 1.51 times design drag it is not met at all (Chapter 14, finding D2-DR-16). The MPIAT pattern would be to let the drag make-up spend that margin month by month without anyone deciding to.
+The causes here are organisational, and the processes they map onto are margin management (Chapter 7), cost and schedule (Chapter 11) and risk (Chapter 10). The systems engineering lesson is specific: a margin is only a protection if its erosion is reported against a policy at every review, and if the review has the authority to change something other than the margin. Chapter 7's margin history plotted against the policy envelope, and Chapter 10's link between margins, cost reserve and schedule reserve, are designed to put that erosion in front of a board as a number. EOSAT-1's propulsion budget shows how quickly a thin margin becomes a decision: at design drag the 500-start disposal reserve is met with 75 starts to spare at the end-of-life review, and at 1.38 times design drag it is not met at all (Chapter 14, finding D2-DR-16). With the former monopropellant module the same story was told in ΔV, 7.7 m/s to spare and broken at 1.51 times design drag. The MPIAT pattern would be to let the drag make-up spend that margin month by month without anyone deciding to.
 
 ---
 
@@ -144,7 +144,7 @@ The systems engineering point that MarCO illustrates is that tailoring (Chapter 
 | MCO | Verification | Every ICD parameter has a VCD line with evidence produced by the receiving side | `se_trace` rule (planned, Appendix B) |
 | MCO | Risk and culture | Every trajectory or attitude residual outside its tolerance opens an anomaly report | Operations rule (O1 Ch 17) |
 | MPIAT | Margins | Margin history against the policy envelope at every review; erosion beyond the envelope is a review action | `margintrack` view (Chapter 7, Appendix C) |
-| MPIAT | Reviews | The review pack shows ΔV, mass and power margin trends, not only current values | `review_pack` page (planned, Appendix D) |
+| MPIAT | Reviews | The review pack shows thruster-start, mass and power margin trends, not only current values | `review_pack` page (planned, Appendix D) |
 | Genesis | Verification | A VCD line closed by similarity lists the differences and the method that checked each against the physical article | `se_trace` rule (planned) |
 | Genesis | Config. mgmt | A change of verification method is a change request with impact analysis | Change control (Chapter 6) |
 | Genesis | Reviews | Board members sample at least one evidence record per subsystem in depth | Review plan (Chapter 9) |
@@ -159,11 +159,11 @@ The systems engineering point that MarCO illustrates is that tailoring (Chapter 
 
 **Method.** The script walks every subsystem configuration file and classifies each numeric leaf key. A key is *with unit* when its name ends in, or contains as a separate token, a recognised unit (for example `_s`, `_w`, `_kg`, `_mhz`, `_bar`, `_ppm`, `_kgm3`); *dimensionless* when its name marks it as a count, ratio, factor, flag, mode, gain or similar; an *identifier* when it is a parameter ID or a memory-map address; and *unknown* otherwise. The rule set is written in the script and can be read and argued with; it is a heuristic, and a human should review its results.
 
-**Result.** Of 614 numeric leaf values in nine files, 156 are identifiers. Of the remaining 458, 300 (65.5 %) carry a unit in their name, 101 are dimensionless by name, and 57 (12.4 %) have no unit that can be read from the key name.
+**Result.** Of 623 numeric leaf values in nine files, 157 are identifiers. Of the remaining 466, 307 (65.9 %) carry a unit in their name, 101 are dimensionless by name, and 58 (12.4 %) have no unit that can be read from the key name. (Before the iodine thruster replaced the monopropellant module in `prop.yaml` the counts were 614, 156, 458, 300 and 57.)
 
 *[Source: analysis/ch16_lessons.py (16C); NUMBERS.md]*
 
-**Check.** The classes sum to the total (300 + 101 + 57 + 156 = 614). A spot check of the unknown list shows what the heuristic catches and what it misreads: `battery.voltage_nom` (28.8, a voltage with no unit in its name) is a real case; the 17 thresholds of the fault-protection rules in `fdir.yaml` have no unit because their unit is that of the parameter each rule watches (`eps.bat_soc` in percent, `aocs.att_error` in degrees), which the telemetry database defines; the surface normals of the thermal network are unit vectors, dimensionless in fact but not by name.
+**Check.** The classes sum to the total (307 + 101 + 58 + 157 = 623). A spot check of the unknown list shows what the heuristic catches and what it misreads: `battery.voltage_nom` (28.8, a voltage with no unit in its name) is a real case; the 17 thresholds of the fault-protection rules in `fdir.yaml` have no unit because their unit is that of the parameter each rule watches (`eps.bat_soc` in percent, `aocs.att_error` in degrees), which the telemetry database defines; the surface normals of the thermal network are unit vectors, dimensionless in fact but not by name.
 
 **Reading the result.** Two-thirds of EOSAT-1's numeric configuration states its unit in the key name, a convention the configuration's authors plainly follow. The remainder are mostly cases where the unit is defined elsewhere (the fault-protection thresholds) or is obvious to the author (`voltage_nom`). MCO's software interface specification also stated its units; the failure was that the producer did not follow it and nothing checked. A unit that lives in another file is checkable only if a tool joins the two files. D2 records this as finding **D2-DR-19** (Appendix G), low severity: 57 numeric keys in the EOSAT-1 subsystem configuration carry no machine-readable unit. Options: (a) extend the naming convention to every key (rename `voltage_nom` to `voltage_nom_v`), which touches the simulator code; (b) add a schema file that declares the unit of every key and have the consistency gates check it, leaving the files unchanged; (c) for the fault-protection thresholds, have the gate resolve each threshold's unit through its parameter in `telemetry/parameters.yaml`. D2 recommends (b) with (c); the configuration owner decides.
 
@@ -192,15 +192,16 @@ The patterns of the six cases are not confined to large missions or to the past.
 | Finding | What it is | Class if unresolved | Pattern |
 |---|---|---|---|
 | D2-DR-15 | The power CI gate checks the `nominal` profile while SR-PWR-001 names `nominal_imaging` | Contributing | MCO: a check that exists but does not test the interface or requirement as written |
-| D2-DR-16 | The 38 m/s disposal reserve is met only below 1.51 × design drag | Organisational, if the erosion goes unreported | MPIAT: margin consumed month by month without a decision |
-| D2-DR-17 | The ISED notice falls 156 days before the scheduled ELR | Contributing | Columbia, in a mild form: a schedule that puts a commitment ahead of the review meant to decide it |
+| D2-DR-16 | The 500-start disposal reserve is met only below 1.38 × design drag | Organisational, if the erosion goes unreported | MPIAT: margin consumed month by month without a decision |
+| D2-DR-17 | The ISED notice falls 149 days before the scheduled ELR | Contributing | Columbia, in a mild form: a schedule that puts a commitment ahead of the review meant to decide it |
 | D2-DR-18 | Parameter- and memory-writing telecommands carry no criticality class | Contributing | Hitomi: parameter changes without the controls given to other hazardous commands |
-| D2-DR-19 | 57 numeric configuration keys carry no machine-readable unit | Contributing | MCO: units stated in one place and not checked in another |
+| D2-DR-19 | 58 numeric configuration keys carry no machine-readable unit | Contributing | MCO: units stated in one place and not checked in another |
+| D2-DR-20 | Two propulsion child requirements still describe the replaced module | Contributing | Genesis: a requirement carried over from an earlier design and not checked against the article |
 | SR-CDS-001 (V2, V1) | Separation timer 1800 s against the CDS 45-minute rule | Contributing | MCO and Genesis: a child requirement verified against itself while its parent is not |
 | SR-DRAG-001 (S5) | Drag area 0.07 m² below the 0.0827 m² ram face | Contributing | Genesis: an input copied from an earlier assumption and not checked against the article |
 | Watchdog and clock (S6, S7) | Configuration and manual disagree | Contributing | Hitomi: ground documentation and flight configuration diverge |
 
-*[Source: Chapters 13–16; EOSAT1_SERIES_BASELINE.md]*
+*[Source: Chapters 2, 13–16; EOSAT1_SERIES_BASELINE.md]*
 
 Two observations follow from the table. None of the findings is a direct cause of anything; each is a condition that would let a direct cause happen or go undetected, which is exactly the class of cause that the reports show systems engineering is placed to catch. And every finding was found by the same act: comparing two records that were supposed to agree (a gate and its requirement, a reserve and its drag case, a schedule and a licence condition, a command class and a risk, a key and its unit, a child and its parent, an input and the article, a manual and a configuration). The checks of Table 16.1 make that comparison routine, so that the next mismatch is found when it is introduced instead of when someone happens to look.
 
@@ -212,7 +213,7 @@ Two observations follow from the table. None of the findings is a direct cause o
 - Mars Climate Orbiter was lost because ground software produced impulse in pound-force seconds where the interface specified newton seconds (factor 4.448222, 77.5 % of the impulse missing) and nothing verified the producer's output against the interface.
 - The Mars Program assessment found fixed constraints and under-funding of at least 30 % that left margins as the only variable; Genesis found inverted G-switches that a drawing comparison, substituted for a planned test, could not detect; Columbia found a recurring anomaly treated as normal; Hitomi found an unverified parameter change that a different anomaly brought into play.
 - Of fourteen causes mapped onto seven processes, verification collects six, risk and culture five, reviews four.
-- Run on EOSAT-1, the MCO-derived check finds 57 of 458 non-identifier numeric configuration keys (12.4 %) with no machine-readable unit (D2-DR-19); the Hitomi-derived check finds six parameter- and memory-writing telecommands with no criticality class (D2-DR-18).
+- Run on EOSAT-1, the MCO-derived check finds 58 of 466 non-identifier numeric configuration keys (12.4 %) with no machine-readable unit (D2-DR-19); the Hitomi-derived check finds six parameter- and memory-writing telecommands with no criticality class (D2-DR-18).
 - Both checks run on every configuration change, so they keep working after the team that wrote them has left; a lesson kept only as a sentence in a database does not.
 
 ---
@@ -229,7 +230,7 @@ Two observations follow from the table. None of the findings is a direct cause o
 
 **16.5** Read the MarCO flight review (MARCO-2019) and write two lessons from it for your own team as checks in the form of Table 16.1. *(Answer: open; for example, "the engineering model is kept running as a testbed after delivery, and every in-flight command sequence is run on it first", and "each telemetry channel used by fault protection has an owner who trends it weekly", the second from the Sun sensor threshold the paper reports.)*
 
-**16.6** A lessons-learned database entry reads: "Ensure all thruster data are in SI units." Rewrite it as a check that runs on a configuration repository, with its pass rule and its owner, and estimate how many EOSAT-1 configuration keys your check would flag, using §16.8.2. *(Answer: a check of the form of §16.8.2; on EOSAT-1 it flags 57 keys before any schema is added.)*
+**16.6** A lessons-learned database entry reads: "Ensure all thruster data are in SI units." Rewrite it as a check that runs on a configuration repository, with its pass rule and its owner, and estimate how many EOSAT-1 configuration keys your check would flag, using §16.8.2. *(Answer: a check of the form of §16.8.2; on EOSAT-1 it flags 58 keys before any schema is added.)*
 
 **16.7** A value of 12.5 lbf·s is entered into a model as 12.5 N·s. What impulse should have been entered, and by what percentage is the modelled impulse low? If the correct value had been entered in N·s and the model had multiplied it by 4.448222 by mistake, by what factor would the impulse be high? *(Answer: 55.6 N·s; 77.5 % low; 4.45 times high.)*
 

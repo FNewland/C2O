@@ -110,14 +110,14 @@ The bus temperature therefore falls with internal dissipation at a rate fixed by
 
 **Method.** Periodic steady state for each load; linear fit of orbit-average temperature against $P_{\mathrm{int}}$. Second route: the single-node slope. Third: the simulator engine's mode-to-mode change, which also changes attitude. Script `analysis/ch12_obc_modes.py`.
 
-**Results.** At fixed attitude the structure moves 0.86 K/W (0.95 K/W at the low end of the range, 0.79 K/W at the high end) and the OBC 1.06 K/W. In the engine, going from nominal with the cooler running (38.5 W) to the load shed (7.7 W) cools both the structure and the OBC by 0.99 K/W. The OBC sits above the structure by its own dissipation over its mount, $3\ \mathrm{W}/0.654\ \mathrm{W/K} = 4.6$ K by hand and 5.2 K on average in the network runs, where the OBC also exchanges heat with the warmer units around it.
+**Results.** At fixed attitude the structure moves 0.86 K/W (0.95 K/W at the low end of the range, 0.78 K/W at the high end) and the OBC 1.05 K/W. In the engine, going from nominal with the cooler running (38.5 W) to the load shed (7.7 W) cools both the structure and the OBC by 0.99 K/W. The OBC sits above the structure by its own dissipation over its mount, $3\ \mathrm{W}/0.654\ \mathrm{W/K} = 4.6$ K by hand and 5.2 K on average in the network runs, where the OBC also exchanges heat with the warmer units around it.
 
 ![Figure 12.2](figures/out/fig_S2_12_2_k_per_w.png)
 
 **Figure 12.2** — Orbit-average structure and OBC temperature against internal dissipation on the EOSAT-1 network at fixed nadir attitude (nominal environment), with the OBC's orbit range shaded, and the simulator engine's OBC by operating mode. The engine's mode points fall close to the fixed-attitude line except safe mode, where pointing +X at the Sun changes the absorbed heat as well as the dissipation.
 *[Source: `analysis/ch12_obc_modes.py`; engine points from OBC_THERMAL_ANALYSIS §8.1.]*
 
-**Sanity checks.** The single-node slope falls as the bus warms, and so does the network's (0.95 to 0.79 K/W from 8 to 45 W), as $T/(4(Q+P))$ predicts. The OBC's slope exceeds the structure's because its own share of the load rises with the scaling and its mount adds a dissipation-proportional offset.
+**Sanity checks.** The single-node slope falls as the bus warms, and so does the network's (0.95 to 0.78 K/W from 8 to 45 W), as $T/(4(Q+P))$ predicts. The OBC's slope exceeds the structure's because its own share of the load rises with the scaling and its mount adds a dissipation-proportional offset.
 
 **What it means for modes.** About 1 K per watt is the rule of thumb the study arrived at and the network confirms. Every operating decision that changes internal power changes the bus temperature in proportion: the 15 W cooler is worth about 13 K on the structure (the engine shows +23.1 °C with it and +9.9 °C without), a load shed to 7.7 W costs 17 to 31 K on the structure depending on what it sheds from, and safe mode, with less power and a Sun-pointed attitude, sits about 9 K below the cooler-off nominal in the engine.
 
@@ -182,11 +182,11 @@ The change touched `mcs/limits.yaml` (parameter 0x0406), the onboard monitoring 
 
 The high side was left at red +70 °C and yellow +60 °C on the grounds that the ratings were "65–85 °C" (OBC_THERMAL_ANALYSIS §8.5). That range mixes two parts: the iOBC is rated to +65 °C [iOBC] and the A3200 to +85 °C [A3200]. EOSAT-1's limits are based on the iOBC class, so a red-high of +70 °C lies 5 K above the unit's rating and the yellow-high only 5 K below it. The series baseline assigns this finding to S2.
 
-The thermal analysis shows that the limit can be brought inside the rating at no cost. The worst predicted OBC temperature in any design case is +40.2 °C (HOT-OP, Chapter 11), +50.2 °C with the 10 K pre-correlation uncertainty, and +42.8 °C at the Monte Carlo 95th percentile. A red-high of +60 °C (5 K inside the rating, matching the cold side) and a yellow-high of +55 °C would leave 9.8 K between the design maximum and the new red limit. **Options:** adopt red +60 / yellow +55 °C (recommended, and the subject of problem 5); or name an OBC part rated to at least +75 °C and re-base the whole envelope on it, which would also move the cold limits.
+The thermal analysis shows that the limit can be brought inside the rating at no cost. The worst predicted OBC temperature in any design case is +40.0 °C (HOT-OP, Chapter 11), +50.0 °C with the 10 K pre-correlation uncertainty, and +42.6 °C at the Monte Carlo 95th percentile. A red-high of +60 °C (5 K inside the rating, matching the cold side) and a yellow-high of +55 °C would leave 10.0 K between the design maximum and the new red limit. **Options:** adopt red +60 / yellow +55 °C (recommended, and the subject of problem 5); or name an OBC part rated to at least +75 °C and re-base the whole envelope on it, which would also move the cold limits.
 
 ### 12.5.3 The survival heater
 
-The OBC heater keeps its 4 W and its line (PDM line 6) but changes role. With the network, the nominal OBC sits at +8 to +20 °C with the cooler off and +22 to +33 °C with it running (OBC_THERMAL_ANALYSIS §8.1); the heater never runs. Its authority, 6.1 K including the internal radiative path (6.7 K on conduction alone, Chapter 9), is small, and that is the right size for its new job: catching the bottom of each orbit in a long cold-season load shed, where the network OBC dips to −12.6 °C with lines off (engine) and the harness's design case SURV-OFF reaches −12.4 °C. With the lines on, the heater's duty is 0 % in every design case of Chapter 11, because the battery heater's 8 W warms the structure enough to keep the OBC above −10 °C. The case in which it does run is a cold soak.
+The OBC heater keeps its 4 W and its line (PDM line 6) but changes role. With the network, the nominal OBC sits at +8 to +20 °C with the cooler off and +22 to +33 °C with it running (OBC_THERMAL_ANALYSIS §8.1); the heater never runs. Its authority, 6.1 K including the internal radiative path (6.7 K on conduction alone, Chapter 9), is small, and that is the right size for its new job: catching the bottom of each orbit in a long cold-season load shed, where the network OBC dips to −12.6 °C with lines off (engine) and the harness's design case SURV-OFF reaches −12.2 °C. With the lines on, the heater's duty is 0 % in every design case of Chapter 11, because the battery heater's 8 W warms the structure enough to keep the OBC above −10 °C. The case in which it does run is a cold soak.
 
 ---
 
@@ -208,19 +208,19 @@ On the network the instructor's `cold_soak` is an extra heat leak $G_{\mathrm{zo
 
 | Phase | Harness mean / min (°C) | Engine mean / min (°C) |
 |---|---|---|
-| Before the soak | +15.4 | +14.9 |
-| Soak, heater lines off | −13.4 / −19.8 | −13.6 / −20.4 |
-| Soak, heater lines on | −8.3 / −11.9 (OBC heater duty 52 %) | −8.6 / −12.8 (duty 55 %) |
-| After clearing | +14.3 | +12.6 |
+| Before the soak | +15.3 | +14.9 |
+| Soak, heater lines off | −13.9 / −19.9 | −13.6 / −20.4 |
+| Soak, heater lines on | −8.3 / −11.6 (OBC heater duty 53 %) | −8.6 / −12.8 (duty 55 %) |
+| After clearing | +14.7 | +12.6 |
 
-The zone moves 1.44 times the offset (the engine's "about 1.4×"). The scan with lines on gives: at −15 K the heater cycles at 17 % duty with a minimum of −10.0 °C; at −20 K, 50 % duty, minimum −11.9 °C; at −25 K the heater runs continuously (100 %) and the OBC averages −10.7 °C with a minimum of −16.8 °C; at −30 K and deeper the OBC falls to its red limit or below even with the heater on. The deepest soak the 4 W heater wins back to its thermostat band is therefore −20 K, the default the configuration now uses.
+The zone moves 1.46 times the offset (the engine's "about 1.4×"). The scan with lines on gives: at −15 K the heater cycles at 15 % duty with a minimum of −10.0 °C; at −20 K, 50 % duty, minimum −11.6 °C; at −25 K the heater runs continuously (100 %) and the OBC averages −10.7 °C with a minimum of −16.5 °C; at −30 K and deeper the OBC falls to its red limit or below even with the heater on. The deepest soak the 4 W heater wins back to its thermostat band is therefore −20 K, the default the configuration now uses.
 
 ![Figure 12.3](figures/out/fig_S2_12_3_soak.png)
 
 **Figure 12.3** — The OBC under the default −20 K cold soak from the cooler-off nominal state: heater lines off for three orbits, on for four, then the soak cleared (blue), against the case where the lines stay off (grey). With the lines on the heater cycles in its −10/−5 °C band; passively the OBC touches the −20 °C red limit at the bottom of each orbit.
 *[Source: `analysis/ch12_obc_soak.py`, key `fig12_3`.]*
 
-**Sanity checks.** (1) The harness reproduces the engine within 0.3 K on the soak means and within 3 percentage points on the duty. (2) Heater authority sets the depth limit: the soak's leak at −25 K is 15 W, and with a network gain of 2.44 K per watt at the OBC (calculated by adding 1 W to the OBC node in the orbit-average steady state), the 4 W heater recovers about 9.8 K of the −36 K the soak would otherwise impose ($1.44 \times 25$), which is not enough to reach −10 °C.
+**Sanity checks.** (1) The harness reproduces the engine within 0.4 K on the soak means and within 3 percentage points on the duty. (2) Heater authority sets the depth limit: the soak's leak at −25 K is 15 W, and with a network gain of 2.44 K per watt at the OBC (calculated by adding 1 W to the OBC node in the orbit-average steady state), the 4 W heater recovers about 9.8 K of the −36 K the soak would otherwise impose ($1.46 \times 25$), which is not enough to reach −10 °C.
 
 ### 12.6.3 Worked example WE12.4: what not to fix with heater power
 
@@ -237,10 +237,10 @@ The conclusion is the same on both models. Either figure is a large fraction of 
 The network makes the spacecraft's power state visible in its temperatures, and that changes what operators must watch.
 
 - **Safe mode** costs about 9 K on the bus compared with the cooler-off nominal (engine: structure +0.6 °C against +9.9 °C). The battery heater cycles at 22 % (engine) and the OBC stays near +5 °C, inside green. The manual's advice to keep heater lines 5 and 6 powered under thermostat in safe mode (`manual/03_tcs.md` §6) follows from this.
-- **A long load shed with heater lines off** takes the battery below its 0 °C charge limit (−7 °C in the engine's nominal-season run, −15.4 °C in the cold-season design case). Line 5 must stay powered; Chapter 9 showed that the FDIR duty limits currently undo that (S2-DR-08).
+- **A long load shed with heater lines off** takes the battery below its 0 °C charge limit (−7 °C in the engine's nominal-season run, −15.3 °C in the cold-season design case). Line 5 must stay powered; Chapter 9 showed that the FDIR duty limits currently undo that (S2-DR-08).
 - **The OBC in a cold-season load shed** reaches its −10 °C heater ON point at the bottom of each orbit. A yellow OBC limit in this situation is the system working as designed; the card that handles it should say so, so that operators do not chase it.
 
-Problem 3 asks which face to point at the Sun in safe mode. The harness answers it: with +X at the Sun the OBC averages +10.8 °C in the cold environment, while with −Y at the Sun it averages −6.5 °C, because the solar array drive axis (body Y) then points at the Sun, the wings turn edge-on and the array's orbit-average capability collapses from 53.5 W to 5.4 W, which would leave the spacecraft power-negative (calculated; `analysis/ch12_obc_modes.py`). The thermal and power answers agree: +X.
+Problem 3 asks which face to point at the Sun in safe mode. The harness answers it: with +X at the Sun the OBC averages +10.7 °C in the cold environment, while with −Y at the Sun it averages −6.6 °C, because the solar array drive axis (body Y) then points at the Sun, the wings turn edge-on and the array's orbit-average capability collapses from 53.5 W to 5.4 W, which would leave the spacecraft power-negative (calculated; `analysis/ch12_obc_modes.py`). The thermal and power answers agree: +X.
 
 ### 12.7.2 The FPA monitors in long survival
 
@@ -287,11 +287,11 @@ The OBC's limits were re-based on the iOBC-class −25 to +65 °C rating with a 
 
 2. **Deepest recoverable soak.** On the zone model, find the deepest soak from which the 4 W heater could bring the OBC back to +6.5 °C (the old yellow-low plus 1.5 K) with the battery at +7.5 °C. Then give the corresponding answer on the network from §12.6.2. *Answer: −9.4 K on the zone model; −20 K on the network, to the new −10/−5 °C band.*
 
-3. **Safe-mode attitude.** Should EOSAT-1's safe mode point +X or −Y at the Sun for a warmer OBC? Give the cold-environment OBC mean for each and the array's orbit-average capability. *Answer: +X: OBC +10.8 °C, array 53.5 W; −Y: OBC −6.5 °C, array 5.4 W (the wings are edge-on). +X on both thermal and power grounds.*
+3. **Safe-mode attitude.** Should EOSAT-1's safe mode point +X or −Y at the Sun for a warmer OBC? Give the cold-environment OBC mean for each and the array's orbit-average capability. *Answer: +X: OBC +10.7 °C, array 53.5 W; −Y: OBC −6.6 °C, array 5.4 W (the wings are edge-on). +X on both thermal and power grounds.*
 
-4. **Move the OBC to the +Y wall.** If the OBC's 0.6 W/K mount were moved from the structure to the +Y panel (the battery's wall), what would happen to its nominal mean and minimum and its hot-case maximum? *Answer: nominal mean +15.4 → +11.3 °C and minimum +9.3 → +5.5 °C; hot-case maximum +37.7 → +30.6 °C. The +Y wall is the cold face, so the OBC runs about 4 to 7 K colder, which helps the hot case and costs margin in the cold case.*
+4. **Move the OBC to the +Y wall.** If the OBC's 0.6 W/K mount were moved from the structure to the +Y panel (the battery's wall), what would happen to its nominal mean and minimum and its hot-case maximum? *Answer: nominal mean +15.3 → +11.3 °C and minimum +9.6 → +5.8 °C; hot-case maximum +37.5 → +30.4 °C. The +Y wall is the cold face, so the OBC runs about 4 to 7 K colder, which helps the hot case and costs margin in the cold case.*
 
-5. **Change request for the OBC red-high limit.** Write the change request for S2-DR-01: current values, proposed values, basis and the parameters and files affected. *Answer (numbers): red-high +70 → +60 °C and yellow-high +60 → +55 °C, against the iOBC +65 °C rating; design maximum +50.2 °C leaves 9.8 K to the new red limit; affects `mcs/limits.yaml` 0x0406, S12 0x0406, `tcs.yaml event_thresholds.obc`, manual 03/08 and the cards.*
+5. **Change request for the OBC red-high limit.** Write the change request for S2-DR-01: current values, proposed values, basis and the parameters and files affected. *Answer (numbers): red-high +70 → +60 °C and yellow-high +60 → +55 °C, against the iOBC +65 °C rating; design maximum +50.0 °C leaves 10.0 K to the new red limit; affects `mcs/limits.yaml` 0x0406, S12 0x0406, `tcs.yaml event_thresholds.obc`, manual 03/08 and the cards.*
 
 6. **The FPA monitor gating.** In the engine's cold-season load shed the unpowered FPA node averages −26.7 °C. Against the FPA warning (−22 °C) and alarm (−25.5 °C) bands, explain what would happen without the 0x0426 validity condition, and what the gating does not fix. *Answer: the node would sit 1.2 K beyond the alarm band and trigger the payload-off rule on a payload already off; the gating suppresses the alarm but the imager remains below its −25 °C survivable limit (S2-DR-02).*
 

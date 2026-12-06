@@ -202,12 +202,17 @@ except Exception as exc:  # pragma: no cover - diagnostic only
     print("propagator check skipped:", exc)
 
 m_wet = NUM["Wet mass at BOL"]["value"]
-F = float(prop["thrust_bol_n"])
+F = float(prop["thrust_n"])          # iodine N1 thrust, 0.80 mN (2026-12-04; was thrust_bol_n 0.33 N)
 for k in (1, 2, 3):
     dv = 500.0 / (3 * k * T_s)                               # along-track drift 3*dv*t
     print(f"NOM-004 phasing: 500 m along-track in {k} orbit(s): dv = {dv*1000:.1f} mm/s, "
-          f"thrust time {dv*m_wet/F:.2f} s at {F} N")
-print(f"thrust time per 1 m/s: {1.0*m_wet/F:.0f} s")
+          f"firing time {dv*m_wet/F:.0f} s ({dv*m_wet/F/60:.1f} min) at {F*1e3:.2f} mN")
+print(f"firing time per 1 m/s: {1.0*m_wet/F:.0f} s ({1.0*m_wet/F/3600:.2f} h)")
+# problem 16.4: 400 m in 2.5 orbits, iodine used at the design Isp
+for k in (2.5, 3.5):
+    dv = 400.0 / (3 * k * T_s)
+    mp = m_wet * (1 - math.exp(-dv / (prop["isp_s"] * 9.80665)))
+    print(f"P16.4: 400 m in {k} orbits: dv = {dv*1000:.1f} mm/s, firing {dv*m_wet/F/60:.1f} min, iodine {mp*1e6:.0f} mg")
 
 
 # ====================================================================== E

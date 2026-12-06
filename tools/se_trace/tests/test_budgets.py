@@ -22,32 +22,36 @@ def mass(cfg):
 
 
 def test_c1_to_c4_mass_by_review(mass):
-    want = {"SRR": (16.27, -35.6), "PDR": (14.95, -24.6), "CDR": (14.06, -17.2), "AR": (12.41, -3.4)}
+    want = {"SRR": (16.29, -35.7), "PDR": (14.96, -24.7), "CDR": (14.09, -17.4), "AR": (12.39, -3.2)}
     for rev, (wet, m) in want.items():
         r = _by(mass, rev)
         assert round(r["total"], 2) == wet and round(r["margin_pct"], 1) == m
         assert not r["passed"]
-    assert round(_by(mass, "PDR")["allocation_for_zero_margin"], 2) == 14.95
+    assert round(_by(mass, "PDR")["allocation_for_zero_margin"], 2) == 14.96
 
 
 def test_c5_equipment_allowance_and_limiting_cases(mass, cfg):
     r = _by(mass, "PDR")
-    assert round(r["maturity_allowance_pct"], 1) == 10.1
+    assert round(r["maturity_allowance_pct"], 1) == 10.4
     assert 5.0 < r["maturity_allowance_pct"] < 20.0             # bounded by all-A and all-D
-    # node masses recovered from tcs.yaml (X-01): sum 11.23 kg, unallocated 0.77 kg
+    # node masses (X-01): sum 10.90 kg, unallocated 1.10 kg; iodine unit 1.2 kg wet - 0.378 kg = 0.822 kg
     cbe = {i["name"]: i["cbe"] for i in r["items"]}
-    assert cbe["unallocated (X-01)"] == pytest.approx(0.77, abs=1e-3)          # (1830 - 800)/896 = 1.1496 kg
-    assert cbe["propulsion module dry"] == pytest.approx(1.15, abs=1e-3)
+    assert cbe["unallocated (X-01)"] == pytest.approx(1.098, abs=1e-3)
+    assert cbe["propulsion unit dry"] == pytest.approx(0.822, abs=1e-9)
+    # second route for the propulsion line: tcs.yaml prop (600 J/K) and reservoir (200 J/K) nodes
+    c1 = cfg.raw("subsystems/tcs.yaml:network.nodes.prop.capacitance_j_per_k")
+    c2 = cfg.raw("subsystems/tcs.yaml:network.nodes.thruster.capacitance_j_per_k")
+    assert (c1 + c2 - 0.378 * 145) / 896 == pytest.approx(cbe["propulsion unit dry"], abs=0.02)
     # second route for the battery line: the tcs.yaml capacitance comment 0.5 kg x 900 + 0.1 kg x 896
     cap = cfg.raw("subsystems/tcs.yaml:network.nodes.battery.capacitance_j_per_k")
     assert abs(0.5 * 900 + 0.1 * 896 - cap) < 1.0
     # limiting cases: every item category A or D (D2 ch07 7A), system margin of Phase A
     for cat, k in (("A", 1.05), ("D", 1.20)):
         doc = {"budget": "mass", "policy": "d1_table_8_4", "allocation": "12.00 kg", "phase": "A",
-               "propellant": {"value": "0.400 kg"},
+               "propellant": {"value": "0.378 kg"},
                "items": [{"name": "all", "cbe": "12.0 kg", "category": cat}]}
         x = bud.evaluate_budget(bud.budget_from_dict(doc))[0]
-        assert x["total"] == pytest.approx(12.0 * k * 1.20 + 0.408)
+        assert x["total"] == pytest.approx(12.0 * k * 1.20 + 0.378 * 1.02)
 
 
 def test_margin_equals_core_helper(mass):
@@ -81,16 +85,17 @@ def test_c7_c8_dv_two_policies(cfg):
     res = bud.evaluate_budget(bud.load_budget(B / "eosat1_dv.yaml", cfg))
     own = _by(res, policy="eosat1_prop_rule")
     esa = _by(res, policy="esa_sre_pa_2011_097")
-    assert round(own["capability"], 1) == 66.9 and round(own["required"], 1) == 64.1
-    assert round(own["margin"], 1) == 2.8 and round(own["margin_pct_of_required"], 1) == 4.3 and own["passed"]
-    assert round(esa["required"], 1) == 74.0 and round(esa["margin"], 1) == -7.2 and not esa["passed"]
-    # by hand: 38.9 x 1.05 + 16.6 x 2 ; 55.5 x 1.05 x 1.10 ; capability 208 g0 ln(12.4/12)
-    assert esa["required"] == pytest.approx(38.9 * 1.05 + 16.6 * 2.0)
-    assert own["required"] == pytest.approx(55.5 * 1.05 * 1.10)
-    assert own["capability"] == pytest.approx(208 * g0 * math.log(12.4 / 12.0))
-    # D2 7.23: drag factor for zero margin 1.16 = (66.9/1.155 - 55.5)/15.1 + 1
+    # iodine thruster (D2 revised 2026-12-04): both rules close (the former module gave +2.8 / -7.2 m/s)
+    assert round(own["capability"], 1) == 354.3 and round(own["required"], 2) == 65.75
+    assert round(own["margin"], 1) == 288.6 and own["passed"]
+    assert round(esa["required"], 2) == 75.67 and round(esa["margin"], 1) == 278.7 and esa["passed"]
+    # by hand: 40.20 x 1.05 + 16.73 x 2 ; 56.93 x 1.05 x 1.10 ; capability 1165 g0 ln(12.378/12)
+    assert esa["required"] == pytest.approx(40.20 * 1.05 + 16.73 * 2.0)
+    assert own["required"] == pytest.approx(56.93 * 1.05 * 1.10)
+    assert own["capability"] == pytest.approx(1165 * g0 * math.log(12.378 / 12.0))
+    # D2 Chapter 7: drag factor for zero dV margin 17.5 = (354.3/1.155 - 56.93)/15.11 + 1
     k = own["zero_margin_factor"]["drag make-up, 2 yr"]
-    assert round(k, 2) == 1.16 and k == pytest.approx((own["capability"] / 1.155 - 55.5) / 15.1 + 1)
+    assert round(k, 1) == 17.5 and k == pytest.approx((own["capability"] / 1.155 - 56.93) / 15.11 + 1)
 
 
 def test_zero_margin_factor_really_zeroes_the_margin(cfg):
@@ -105,8 +110,8 @@ def test_zero_margin_factor_really_zeroes_the_margin(cfg):
 
 def test_c11_elr_reserve(cfg):
     r = bud.evaluate_budget(bud.load_budget(B / "eosat1_dv_elr_reserve.yaml", cfg))[0]
-    assert round(r["remaining_before_reserve"], 1) == 45.7 and r["reserve"] == pytest.approx(38.0)
-    assert round(r["zero_margin_factor"]["drag make-up, 2 yr"], 2) == 1.51 and r["passed"]
+    assert round(r["remaining_before_reserve"], 1) == 333.0 and r["reserve"] == pytest.approx(40.0)
+    assert round(r["zero_margin_factor"]["drag make-up, 2 yr"], 1) == 20.4 and r["passed"]
 
 
 def test_unit_and_policy_errors():
@@ -172,10 +177,10 @@ def test_appendix_c_input_forms(cfg):
            "allocation": {"value": 12.00, "unit": "kg", "source": "CDS Rev 14.1 Table 1 (SR-MASS-001)"},
            "items": [{"name": "primary structure", "cbe": {"eosat1": "tcs.yaml#network.nodes.structure.mass_kg"},
                       "category": "C"},
-                     {"name": "unallocated (X-01)", "cbe": "0.77 kg", "category": "D"}],
+                     {"name": "unallocated (X-01)", "cbe": "1.10 kg", "category": "D"}],
            "propellant": {"value": {"eosat1": "prop.yaml#propellant_mass_kg"}, "residual": 0.02}}
     b = bud.budget_from_dict(doc, cfg)
     r = bud.evaluate_budget(b)[0]
     assert b.allocation == 12.0 and b.allocation_source.startswith("CDS")
     mp = cfg.get("subsystems/prop.yaml:propellant_mass_kg").v      # live: 0.378 kg iodine since 2026-12
-    assert r["total"] == pytest.approx((3.2 * 1.10 + 0.77 * 1.20) * 1.10 + mp * 1.02)
+    assert r["total"] == pytest.approx((3.2 * 1.10 + 1.10 * 1.20) * 1.10 + mp * 1.02)

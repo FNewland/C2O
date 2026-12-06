@@ -1,0 +1,56 @@
+schema: c2o.struct.random/1
+title: EOSAT-1 imager on its bracket under the protoflight random envelope (S1 WE 9.1; NUMBERS H5, R9.1-R9.9)
+note: Envelope = max(SpaceX RPUG v11 Table 4-6 MPE x 2 (+3 dB), GEVS Table 2.4-4 workmanship), S1 E-03; 8.19 g rms.
+  RPUG values cited, table not reproduced (copyright SpaceX).
+extensions:
+- s1_extensions.yaml
+spectra:
+- name: SpaceX RPUG v11 MPE + 3 dB
+  breakpoints:
+  - - 20
+    - 0.01
+  - - 50
+    - 0.015
+  - - 700
+    - 0.015
+  - - 800
+    - 0.03
+  - - 925
+    - 0.03
+  - - 2000
+    - 0.00644
+  factor: 2.0
+  source: RPUG v11 Table 4-6; +3 dB as x 2 on the ASD (GEVS and S1 convention)
+- name: GEVS workmanship
+  breakpoints:
+  - - 20
+    - 0.010047545726038321
+  - - 80
+    - 0.04
+  - - 500
+    - 0.04
+  - - 2000
+    - 0.010047545726038321
+  source: GSFC-STD-7000B Table 2.4-4
+responses:
+- name: imager (E-13)
+  fn_hz:
+    eosat1: s1.e13.imager_mode
+  q:
+    eosat1: s1.e12.q
+  mass:
+    eosat1: tcs.network.nodes.payload.mass_kg
+- name: imager at the Ch. 8 bracket allocation
+  fn_hz: 384.7
+  q:
+    eosat1: s1.e12.q
+  mass:
+    eosat1: tcs.network.nodes.payload.mass_kg
+- name: imager Q 25
+  fn_hz: 300
+  q: 25
+  mass:
+    eosat1: tcs.network.nodes.payload.mass_kg
+sigma: 3
+context:
+  phase: B

@@ -39,7 +39,7 @@
     {
       "group": "Mass",
       "quantity": "Propellant at BOL",
-      "value": 0.4,
+      "value": 0.378,
       "unit": "kg",
       "file": "subsystems/prop.yaml",
       "key": "propellant_mass_kg",
@@ -48,70 +48,70 @@
     {
       "group": "Propulsion",
       "quantity": "Propellant",
-      "value": "LMP-103S/ADN",
+      "value": "iodine (solid)",
       "unit": "\u2014",
       "file": "subsystems/prop.yaml",
       "key": "propellant",
       "chapters": "7, 12"
     },
     {
-      "group": "Propulsion",
-      "quantity": "Isp at BOL",
-      "value": 220.0,
-      "unit": "s",
+      "group": "Mass",
+      "quantity": "Unusable iodine residual",
+      "value": 0.019,
+      "unit": "kg",
       "file": "subsystems/prop.yaml",
-      "key": "isp_bol_s",
-      "chapters": "6"
-    },
-    {
-      "group": "Propulsion",
-      "quantity": "Isp at EOL",
-      "value": 196.0,
-      "unit": "s",
-      "file": "subsystems/prop.yaml",
-      "key": "isp_eol_s",
-      "chapters": "6"
-    },
-    {
-      "group": "Propulsion",
-      "quantity": "Thrust at BOL",
-      "value": 0.33,
-      "unit": "N",
-      "file": "subsystems/prop.yaml",
-      "key": "thrust_bol_n",
-      "chapters": "6, 9"
-    },
-    {
-      "group": "Propulsion",
-      "quantity": "Tank volume",
-      "value": 560.0,
-      "unit": "cm\u00b3",
-      "file": "subsystems/prop.yaml",
-      "key": "tank_volume_cm3",
-      "chapters": "7, 8"
-    },
-    {
-      "group": "Propulsion",
-      "quantity": "Tank pressure at BOL",
-      "value": 22.0,
-      "unit": "bar",
-      "file": "subsystems/prop.yaml",
-      "key": "tank_pressure_bol_bar",
+      "key": "residual_propellant_kg",
       "chapters": "7"
     },
     {
       "group": "Propulsion",
-      "quantity": "Tank pressure at end of blowdown",
-      "value": 9.33,
-      "unit": "bar",
+      "quantity": "Specific impulse (design)",
+      "value": 1165.0,
+      "unit": "s",
       "file": "subsystems/prop.yaml",
-      "key": "tank_pressure_eol_bar",
-      "chapters": "4, 7"
+      "key": "isp_s",
+      "chapters": "6"
+    },
+    {
+      "group": "Propulsion",
+      "quantity": "Thrust, N1 mode",
+      "value": 0.0008,
+      "unit": "N",
+      "file": "subsystems/prop.yaml",
+      "key": "thrust_n",
+      "chapters": "6, 9"
+    },
+    {
+      "group": "Propulsion",
+      "quantity": "Firing power, N1 mode",
+      "value": 60.0,
+      "unit": "W",
+      "file": "subsystems/prop.yaml",
+      "key": "firing_power_w",
+      "chapters": "6"
+    },
+    {
+      "group": "Propulsion",
+      "quantity": "Reservoir heater",
+      "value": 20.0,
+      "unit": "W",
+      "file": "subsystems/prop.yaml",
+      "key": "reservoir_heater_w",
+      "chapters": "7"
+    },
+    {
+      "group": "Propulsion",
+      "quantity": "Arm interlock: reservoir maximum",
+      "value": 110.0,
+      "unit": "\u00b0C",
+      "file": "subsystems/prop.yaml",
+      "key": "interlocks.reservoir_max_c",
+      "chapters": "7"
     },
     {
       "group": "Propulsion",
       "quantity": "Arm interlock: minimum propellant",
-      "value": 5.0,
+      "value": 19.0,
       "unit": "g",
       "file": "subsystems/prop.yaml",
       "key": "interlocks.prop_min_g",
@@ -295,22 +295,28 @@
       "H3"
     ],
     [
-      "\u0394v capability (mean Isp) / disposal share",
-      "66.9 / 51.3 %",
+      "Disposal flown as 20-min arcs: \u0394v / arcs / days",
+      "35.6 / 459.1 / 30.1",
+      "m/s, \u2014, d",
+      "H4"
+    ],
+    [
+      "\u0394v capability / disposal share",
+      "354.3 / 10.0 %",
       "m/s, %",
       "H4"
     ],
     [
-      "Disposal propellant",
-      "0.207\u20130.217",
-      "kg",
+      "Disposal iodine, rocket equation / simulator",
+      "38.4 / 97.8",
+      "g",
       "H4"
     ],
     [
       "Reserve kept from mid-mission",
-      "38",
+      "40",
       "m/s",
-      "prop.yaml; H4d"
+      "prop.yaml; H4"
     ],
     [
       "Drag make-up, design case",

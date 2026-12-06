@@ -152,7 +152,7 @@
   "fmt": "{:.1f}"
  },
  "C.sz_hot_tc_need_obc": {
-  "value": 32.06138222451505,
+  "value": 32.07826957698769,
   "unit": "C",
   "inputs": "chamber at which obc reaches its target +48.0 C",
   "check": "single zone",
@@ -160,7 +160,7 @@
   "fmt": "{:+.1f}"
  },
  "C.sz_hot_tc_need_battery": {
-  "value": 26.786062173189304,
+  "value": 26.800307658629322,
   "unit": "C",
   "inputs": "chamber at which battery reaches its target +37.0 C",
   "check": "single zone",
@@ -168,7 +168,7 @@
   "fmt": "{:+.1f}"
  },
  "C.sz_hot_tc_limit_battery": {
-  "value": 35.14707826096986,
+  "value": 35.162041584120665,
   "unit": "C",
   "inputs": "chamber at which battery reaches its limit +45 C",
   "check": "single zone",
@@ -176,7 +176,7 @@
   "fmt": "{:+.1f}"
  },
  "C.sz_hot_tc_limit_obc": {
-  "value": 49.77856813986686,
+  "value": 49.797432073068485,
   "unit": "C",
   "inputs": "chamber at which obc reaches its limit +65 C",
   "check": "single zone",
@@ -184,7 +184,7 @@
   "fmt": "{:+.1f}"
  },
  "C.sz_hot_tc_limit_payload": {
-  "value": 16.610176184667704,
+  "value": 16.616304218743586,
   "unit": "C",
   "inputs": "chamber at which payload reaches its limit +50 C",
   "check": "single zone",
@@ -200,7 +200,7 @@
   "fmt": null
  },
  "C.sz_hot_tc_c": {
-  "value": 16.610176184667704,
+  "value": 16.616304218743586,
   "unit": "C",
   "inputs": "single-zone hot plateau",
   "check": "",
@@ -208,7 +208,7 @@
   "fmt": "{:+.1f}"
  },
  "C.sz_hot_battery_c": {
-  "value": 27.276969979336286,
+  "value": 27.270110604267813,
   "unit": "C",
   "inputs": "at the single-zone hot plateau",
   "check": "target +37.0; shortfall 9.7 K",
@@ -216,7 +216,7 @@
   "fmt": "{:+.1f}"
  },
  "C.sz_hot_obc_c": {
-  "value": 33.19887681893886,
+  "value": 33.19035125291714,
   "unit": "C",
   "inputs": "at the single-zone hot plateau",
   "check": "target +48.0; shortfall 14.8 K",
@@ -224,7 +224,7 @@
   "fmt": "{:+.1f}"
  },
  "C.tz_hot_tc_c": {
-  "value": 32.39757173996698,
+  "value": 32.414204593333885,
   "unit": "C",
   "inputs": "two-zone hot plateau, main zone",
   "check": "set by obc reaching its target",
@@ -232,7 +232,7 @@
   "fmt": "{:+.1f}"
  },
  "C.tz_hot_tz_c": {
-  "value": 5.11751352465116,
+  "value": 5.117513528091314,
   "unit": "C",
   "inputs": "-Z zone temperature holding the imager at +50 C",
   "check": "",
@@ -248,7 +248,7 @@
   "fmt": null
  },
  "C.sz_cold_tc_limit_battery": {
-  "value": -39.37271702991759,
+  "value": -39.3684943747831,
   "unit": "C",
   "inputs": "chamber at which battery reaches +0 C",
   "check": "single zone, heaters on thermostat",
@@ -256,7 +256,7 @@
   "fmt": "{:+.1f}"
  },
  "C.sz_cold_tc_limit_obc": {
-  "value": -44.855003011690044,
+  "value": -44.850846815553304,
   "unit": "C",
   "inputs": "chamber at which obc reaches -25 C",
   "check": "single zone, heaters on thermostat",
@@ -264,7 +264,7 @@
   "fmt": "{:+.1f}"
  },
  "C.sz_cold_tc_limit_payload": {
-  "value": -29.121703653172784,
+  "value": -29.11917646760799,
   "unit": "C",
   "inputs": "chamber at which payload reaches -25 C",
   "check": "single zone, heaters on thermostat",
@@ -280,7 +280,7 @@
   "fmt": null
  },
  "C.sz_cold_obc_c": {
-  "value": -10.059765393942882,
+  "value": -10.062103089832249,
   "unit": "C",
   "inputs": "OBC at the single-zone cold plateau",
   "check": "target -25; shortfall 14.9 K",
@@ -288,7 +288,7 @@
   "fmt": "{:+.1f}"
  },
  "C.tz_cold_charging_tc_c": {
-  "value": -39.62061904934679,
+  "value": -39.61622498694897,
   "unit": "C",
   "inputs": "two-zone cold plateau if the battery may charge (limit 0 C)",
   "check": "battery heater saturated",
@@ -296,7 +296,7 @@
   "fmt": "{:+.1f}"
  },
  "C.tz_cold_charging_obc_c": {
-  "value": -19.67904097870283,
+  "value": -19.679340009229406,
   "unit": "C",
   "inputs": "OBC reached in that case",
   "check": "shortfall 5.3 K to -25 C",
@@ -304,7 +304,7 @@
   "fmt": "{:+.1f}"
  },
  "C.tz_cold_tc_c": {
-  "value": -45.26905525014217,
+  "value": -45.2646611902259,
   "unit": "C",
   "inputs": "two-zone cold op plateau, charging inhibited, main zone",
   "check": "governing: obc",
@@ -312,7 +312,7 @@
   "fmt": "{:+.1f}"
  },
  "C.tz_cold_tz_c": {
-  "value": -14.636389365713134,
+  "value": -14.63638927155228,
   "unit": "C",
   "inputs": "-Z zone holding the imager at -25 C",
   "check": "",
@@ -360,7 +360,7 @@
   "fmt": null
  },
  "C.T_panel_mx": {
-  "value": "+26.5 / +41.3 / -22.0 / -37.0",
+  "value": "+26.6 / +41.4 / -22.0 / -37.0",
   "unit": "C",
   "inputs": "0x0401: hot 1-zone / hot 2-zone / cold 1-zone / cold 2-zone",
   "check": "",
@@ -424,7 +424,7 @@
   "fmt": null
  },
  "C.T_thruster": {
-  "value": "+27.7 / +42.6 / -21.4 / -36.5",
+  "value": "+27.2 / +42.0 / -21.7 / -36.7",
   "unit": "C",
   "inputs": "0x0409: hot 1-zone / hot 2-zone / cold 1-zone / cold 2-zone",
   "check": "",
@@ -456,7 +456,7 @@
   "fmt": null
  },
  "C.T_prop": {
-  "value": "+27.7 / +42.6 / -21.4 / -36.5",
+  "value": "+27.2 / +42.0 / -21.7 / -36.7",
   "unit": "C",
   "inputs": "-: hot 1-zone / hot 2-zone / cold 1-zone / cold 2-zone",
   "check": "",
@@ -464,7 +464,7 @@
   "fmt": null
  },
  "C.hot_balance_residual_W": {
-  "value": -7.105427357601002e-15,
+  "value": -6.750155989720952e-14,
   "unit": "W",
   "inputs": "sum P - radiation - baseplate (2-zone hot)",
   "check": "should be ~0",
@@ -472,7 +472,7 @@
   "fmt": "{:.1e}"
  },
  "C.hand_one_node_c": {
-  "value": 28.566993112040336,
+  "value": 28.57281671386187,
   "unit": "C",
   "inputs": "one-node balance at the single-zone hot plateau",
   "check": "area-weighted network skin +28.3 C",
@@ -480,18 +480,18 @@
   "fmt": "{:+.1f}"
  },
  "C.sz_hot_rad_share_pct": {
-  "value": 41.48293504338133,
+  "value": 41.55416026949632,
   "unit": "%",
   "inputs": "radiated / dissipated, single zone hot",
-  "check": "baseplate 59 %",
+  "check": "baseplate 58 %",
   "label": "calculated",
   "fmt": "{:.0f}"
  },
  "T.C_total_JK": {
-  "value": 10939.2,
+  "value": 9859.2,
   "unit": "J/K",
   "inputs": "sum of node capacitances",
-  "check": "H4.1 10 940",
+  "check": "H4.1 9 859",
   "label": "calculated",
   "fmt": "{:.0f}"
  },
@@ -504,15 +504,15 @@
   "fmt": "{:.2f}"
  },
  "T.tau_rad_h": {
-  "value": 2.152644357826726,
+  "value": 1.9401191360140828,
   "unit": "h",
   "inputs": "C/G_rad",
-  "check": "H4.4 2.15 h",
+  "check": "H4.4 1.94 h",
   "label": "calculated",
   "fmt": "{:.2f}"
  },
  "T.tau_bp_h": {
-  "value": 0.8906874177181676,
+  "value": 0.802752064937743,
   "unit": "h",
   "inputs": "C/(G_rad + 2.0 W/K)",
   "check": "baseplate shortens tau",
@@ -520,7 +520,7 @@
   "fmt": "{:.2f}"
  },
  "T.t_1K_rad_h": {
-  "value": 4.95664680884956,
+  "value": 4.4672894012185145,
   "unit": "h",
   "inputs": "tau ln(10 K / 1 K), linear",
   "check": "",
@@ -528,7 +528,7 @@
   "fmt": "{:.2f}"
  },
  "T.t_0p1Kph_rad_h": {
-  "value": 8.262867602866509,
+  "value": 7.648766044995279,
   "unit": "h",
   "inputs": "tau ln(dT0/(0.1 K/h x tau))",
   "check": "GEVS system criterion < 0.1 C/h",
@@ -536,7 +536,7 @@
   "fmt": "{:.1f}"
  },
  "T.t_1K_bp_h": {
-  "value": 2.0508835705552135,
+  "value": 1.8484049380958354,
   "unit": "h",
   "inputs": "tau ln(10 K / 1 K), linear",
   "check": "",
@@ -544,7 +544,7 @@
   "fmt": "{:.2f}"
  },
  "T.t_0p1Kph_bp_h": {
-  "value": 4.204874661864776,
+  "value": 3.873182029604307,
   "unit": "h",
   "inputs": "tau ln(dT0/(0.1 K/h x tau))",
   "check": "GEVS system criterion < 0.1 C/h",
@@ -552,7 +552,7 @@
   "fmt": "{:.1f}"
  },
  "T.ramp_h": {
-  "value": 1.2944437831684859,
+  "value": 1.2946477630593298,
   "unit": "h",
   "inputs": "largest zone change at 1 C/min",
   "check": "chamber transition",
@@ -560,7 +560,7 @@
   "fmt": "{:.2f}"
  },
  "T.to_hot_stable_h": {
-  "value": 6.793215997523334,
+  "value": 6.637592389223505,
   "unit": "h",
   "inputs": "full network: start of ramp to all units within 2 C of hot steady state",
   "check": "GEVS system criterion (98 % within 2 C)",
@@ -568,7 +568,7 @@
   "fmt": "{:.1f}"
  },
  "T.to_cold_stable_h": {
-  "value": 9.244079154524538,
+  "value": 9.04235001416373,
   "unit": "h",
   "inputs": "same, hot to cold (heaters on thermostat)",
   "check": "",
@@ -576,7 +576,7 @@
   "fmt": "{:.1f}"
  },
  "T.cycle_linear_formula_h": {
-  "value": 12.588887566336972,
+  "value": 12.58929552611866,
   "unit": "h",
   "inputs": "2 dT/rate + 2(2 h dwell + 3 h CPT), H4.7 formula with these plateaus",
   "check": "first-order lag ignored",
@@ -584,7 +584,7 @@
   "fmt": "{:.1f}"
  },
  "T.cycle_h": {
-  "value": 22.03729515204787,
+  "value": 21.679942403387237,
   "unit": "h",
   "inputs": "network transitions to stability + 2 x 3 h CPT",
   "check": "",
@@ -600,15 +600,15 @@
   "fmt": "{:.0f}"
  },
  "T.campaign_4cyc_h": {
-  "value": 144.1491806081915,
+  "value": 142.71976961354895,
   "unit": "h",
   "inputs": "4 cycles + 24 h pump/bake + 8 h set-up + 24 h balance (H4.8 assumptions)",
-  "check": "6.0 days",
+  "check": "5.9 days",
   "label": "calculated",
   "fmt": "{:.0f}"
  },
  "T.campaign_4cyc_d": {
-  "value": 6.006215858674646,
+  "value": 5.9466570672312065,
   "unit": "d",
   "inputs": "",
   "check": "",
@@ -624,15 +624,15 @@
   "fmt": "{:.0f}"
  },
  "T.campaign_12cyc_h": {
-  "value": 320.44754182457444,
+  "value": 316.1593088406469,
   "unit": "h",
   "inputs": "12 cycles + 24 h pump/bake + 8 h set-up + 24 h balance (H4.8 assumptions)",
-  "check": "13.4 days",
+  "check": "13.2 days",
   "label": "calculated",
   "fmt": "{:.0f}"
  },
  "T.campaign_12cyc_d": {
-  "value": 13.351980909357268,
+  "value": 13.173304535026952,
   "unit": "d",
   "inputs": "",
   "check": "",
@@ -640,15 +640,15 @@
   "fmt": "{:.1f}"
  },
  "B.rate_3pct_hot_Kph": {
-  "value": 0.40725098727512066,
+  "value": 0.4518622200584225,
   "unit": "K/h",
-  "inputs": "0.03 x 41.2 W / 10939 J/K",
+  "inputs": "0.03 x 41.2 W / 9859 J/K",
   "check": "compare with 0.1 C/h overall criterion",
   "label": "calculated",
   "fmt": "{:.2f}"
  },
  "B.t_to_3pct_hot_h": {
-  "value": 5.239996343964872,
+  "value": 4.722664541686639,
   "unit": "h",
   "inputs": "tau_rad ln(10 K/(rate x tau))",
   "check": "first-order estimate",
@@ -656,15 +656,15 @@
   "fmt": "{:.1f}"
  },
  "B.rate_3pct_cold_Kph": {
-  "value": 0.11353663887670029,
+  "value": 0.12597370983446932,
   "unit": "K/h",
-  "inputs": "0.03 x 11.5 W / 10939 J/K",
+  "inputs": "0.03 x 11.5 W / 9859 J/K",
   "check": "compare with 0.1 C/h overall criterion",
   "label": "calculated",
   "fmt": "{:.2f}"
  },
  "B.t_to_3pct_cold_h": {
-  "value": 7.989577759433779,
+  "value": 7.2007866247814745,
   "unit": "h",
   "inputs": "tau_rad ln(10 K/(rate x tau))",
   "check": "first-order estimate",
@@ -672,7 +672,7 @@
   "fmt": "{:.1f}"
  },
  "P.bat_hot_to_charge_2zone_K": {
-  "value": 2.9120156646965256,
+  "value": 2.9099513649626374,
   "unit": "K",
   "inputs": "45 C minus battery at two-zone hot plateau",
   "check": "",
@@ -696,10 +696,10 @@
   "fmt": "{:.0f}"
  },
  "P.prop_propellant_C_JK": {
-  "value": 800.0,
+  "value": 54.81,
   "unit": "J/K",
-  "inputs": "0.400 kg x 2000 J/(kg K) (tcs.yaml comment)",
-  "check": "of the module's 1830 J/K",
+  "inputs": "0.378 kg iodine x 145 J/(kg K) (tcs.yaml comment)",
+  "check": "of the reservoir node's 200 J/K",
   "label": "calculated",
   "fmt": "{:.0f}"
  },
@@ -712,7 +712,7 @@
   "fmt": null
  },
  "P.p2_ramp_1cpm_h": {
-  "value": 1.2944437831684859,
+  "value": 1.2946477630593298,
   "unit": "h",
   "inputs": "77.7 K at 1 C/min",
   "check": "",
@@ -720,7 +720,7 @@
   "fmt": "{:.2f}"
  },
  "P.p2_ramp_3cpm_h": {
-  "value": 0.43148126105616197,
+  "value": 0.4315492543531099,
   "unit": "h",
   "inputs": "77.7 K at 3 C/min",
   "check": "",
@@ -728,7 +728,7 @@
   "fmt": "{:.2f}"
  },
  "P.p3_battery_no_heater_c": {
-  "value": -39.296161336823104,
+  "value": -39.29455782226265,
   "unit": "C",
   "inputs": "two-zone cold plateau, battery heater disabled",
   "check": "discharge AFT -20 C",
@@ -736,7 +736,7 @@
   "fmt": "{:+.1f}"
  },
  "P.p3_obc_no_bat_heater_c": {
-  "value": -27.80919863447113,
+  "value": -27.807776117917456,
   "unit": "C",
   "inputs": "OBC in the same case",
   "check": "",
@@ -760,7 +760,7 @@
   "fmt": "{:.3f}"
  },
  "F.floor_hot_c": {
-  "value": 15.369999954062486,
+  "value": 15.369999953801198,
   "unit": "C",
   "inputs": "payload sink +50.0 C, linear extrapolation of lift",
   "check": "imaging needs <= -3 C (tcs.yaml); -15 C setpoint not holdable",

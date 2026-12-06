@@ -39,6 +39,10 @@
 
 ---
 
+## 2026-12-04 — Iodine propulsion baseline
+
+- Chapter 14 §14.x: the low-solar-activity perigee options re-read on the iodine thruster (both fit in ΔV; 518 and 546 arcs over 34.0 and 35.8 days, above the 500-start disposal reserve; former-module reading kept). Front matter wet mass 12.378 kg. Chapter 13 mention of latch valves is generic and stays. Draft PDF rebuilt 2026-12-04.
+
 # Merged per-chapter change logs (review pass, December 2026)
 
 The drafting agents wrote per-chapter files in `analysis/`; they are appended here by chapter and left in place. Provisional design-review numbers in them have been replaced by the final identifiers of Appendix G.

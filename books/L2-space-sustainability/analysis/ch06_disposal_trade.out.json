@@ -6,7 +6,34 @@
     "local_sensitivity_at_513_km_per_m_s": 3.62,
     "v_circ_513_m_s": 7605.4
   },
+  "arcs": {
+    "dv_arcs_m_s": 35.6,
+    "arcs": 459.1,
+    "days": 30.1,
+    "firing_h": 153.0,
+    "iodine_g_rocket": 38.4,
+    "iodine_g_sim": 97.8,
+    "dv_per_arc_m_s": 0.0776,
+    "arc_s": 1200.0,
+    "arc_deg": 76.2,
+    "eta_apsis": 0.964,
+    "impulsive_equiv_per_day_m_s": 1.139,
+    "perigee_every_5_days_km": [
+      513.0,
+      492.4,
+      471.9,
+      451.4,
+      431.0,
+      410.7,
+      390.5,
+      390.0
+    ],
+    "check_arcs_times_dv": 34.32,
+    "thrust_n": 0.0008,
+    "isp_s": 1165.0
+  },
   "burns": {
+    "basis": "former LMP-103S blowdown module (held constants)",
     "n_burns": 6,
     "dv_each_m_s": 5.72,
     "perigee_after_each_km": [
@@ -246,21 +273,38 @@
     "direct_reentry_perigee_50km_dv_m_s": 133.4
   },
   "WE6_3": {
-    "capability_mean_isp_m_s": 66.9,
-    "share_of_capability_pct": 51.3,
-    "share_of_required_64p1_pct": 53.5,
-    "prop_disposal_isp196_kg": 0.217,
-    "prop_disposal_isp205_kg": 0.207,
-    "reserve_1p1_m_s": 37.8,
+    "capability_m_s": 354.3,
+    "required_2yr_m_s": 65.76,
+    "share_of_capability_pct": 10.0,
+    "share_of_required_pct": 54.1,
+    "disposal_iodine_g_rocket": 38.4,
+    "disposal_iodine_g_sim": 97.8,
+    "reserve_1p1_m_s": 39.16,
+    "dv_margin_capability_minus_required_m_s": 288.6,
     "dragmakeup_2yr_design_m_s": 15.1,
     "overrun_20pct_2yr_m_s": 3.02,
-    "budget_margin_mean_isp_m_s": 2.8,
-    "budget_margin_blowdown_m_s": 1.7,
     "extension_1yr_dragmakeup_m_s": 7.56,
     "extension_1yr_dragmakeup_plus_margins_m_s": 8.73,
-    "margin_after_1yr_extension_mean_isp_m_s": -5.93,
-    "margin_after_1yr_extension_blowdown_m_s": -7.03,
-    "overrun_20pct_left_mean_isp_m_s": -0.22
+    "extension_1yr_arcs": 112.6,
+    "extension_1yr_firing_h": 37.5,
+    "mission_starts_2yr": 848,
+    "mission_starts_3yr": 961,
+    "qualified_cycles_published": 109,
+    "life_test_1p5x_2yr": 1272,
+    "life_test_1p5x_3yr": 1441,
+    "former": {
+      "capability_mean_isp_m_s": 66.9,
+      "share_of_capability_pct": 51.3,
+      "share_of_required_64p1_pct": 53.5,
+      "prop_disposal_isp196_kg": 0.217,
+      "prop_disposal_isp205_kg": 0.207,
+      "reserve_1p1_m_s": 37.8,
+      "budget_margin_mean_isp_m_s": 2.8,
+      "budget_margin_blowdown_m_s": 1.7,
+      "margin_after_1yr_extension_mean_isp_m_s": -5.93,
+      "margin_after_1yr_extension_blowdown_m_s": -7.03,
+      "overrun_20pct_left_mean_isp_m_s": -0.22
+    }
   },
   "WE6_4": {
     "sails": {
@@ -514,7 +558,7 @@
   },
   "WE6_5": {
     "units_R_2yr": {
-      "Propulsion (latch valves, thruster, catbed heater, drivers)": 0.96,
+      "Propulsion (thruster, power unit, two neutralisers, reservoir heater)": 0.96,
       "AOCS for inertial hold (star tracker, gyro, 3 of 4 wheels)": 0.98,
       "EPS (battery, regulation, propulsion line)": 0.99,
       "OBC (cold-redundant pair)": 0.995,

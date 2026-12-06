@@ -38,3 +38,7 @@ Constants as NUMBERS.md; R_u = 8.314462618 J/(mol K), M_N2 = 28.0134 g/mol, γ_N
 Assumptions: `[ASSUMPTION: 22.0 bar set at 20 °C]`, `[ASSUMPTION: LMP-103S volumetric expansion 5e-4 /K]`, `[ASSUMPTION: module
 temperatures −10/10/25 °C]`, `[ASSUMPTION: conduction-limited ullage film coefficient]`, `[ASSUMPTION: slosh pendulum length 0.5 × equivalent
 sphere radius]`. Problem answers: `ch13_problems_out.json`.
+
+## Iodine baseline revision (2026-12-04)
+
+The values above are those of the former LMP-103S module unless they are orbit-only. The scripts of this chapter were retargeted on 2026-12-04: the former values are now read from `analysis/ch09_common.py` (FORMER_MONOPROP) and reproduce the table above; the iodine-baseline values the chapter quotes are listed in `NUMBERS.md`, section "Iodine baseline numbers (4 December 2026)", rows I1 to I42.

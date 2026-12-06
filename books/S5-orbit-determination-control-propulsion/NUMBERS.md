@@ -1,7 +1,7 @@
 # S5 — Numbers
 
 Every computed or assumed number in the volume, with the script that produces it. Baseline run:
-`python3 -I analysis/00_baseline_check.py --json analysis/baseline_out.json`, 2026-12-01, against
+`python3 -I analysis/00_baseline_check.py --json analysis/baseline_out.json`, 2026-12-01, rerun 2026-12-04 on the iodine baseline (`prop.yaml` after commit 5cc6af0; the former module's values are held in `analysis/ch09_common.py` FORMER_MONOPROP), against
 `sim/configs/eosat1/` as found in the working tree on that date (O1 NUMBER_LOG baseline commit 2373ae0;
 `orbit.yaml`, `subsystems/prop.yaml`, `subsystems/aocs.yaml`, `geometry.yaml`). Constants:
 μ = 398 600.4418 km³/s², R_E = 6378.137 km, J₂ = 1.08262668 × 10⁻³, g₀ = 9.80665 m/s², Sun rate
@@ -18,13 +18,17 @@ directly from the configuration.
 | H1b | Period | 94.49 | min | C | n | 1440/15.24 | identical |
 | H1c | J₂-only SSO inclination for the Kepler a | 97.378 | deg | C | a, e = 0.00012, J₂ | config ruling 97.39° (SGP4 J₂+J₄ with Brouwer a) | differs by 0.012°: J₂-only/Kepler-a is a first approximation; the Ch 4 example shows both |
 | H1d | Node drift rate, SGP4, 60 days | 0.98554 | °/day | C | TLE propagated with sgp4 2.27, orbit-averaged node | Sun rate 0.98565 °/day; config states residual −0.00013 °/day | residual −0.00011 °/day (−0.15 min of LTAN per year); agrees with the config comment to 2 × 10⁻⁵ °/day |
-| H2a | Δv capability, rocket equation at mean Isp 208 s | 66.9 | m/s | C | `prop.yaml` m_dry 12.0, m_p 0.400, Isp 220/196 s | prop.yaml quotes 66.9 m/s | identical |
-| H2b | Δv capability, blowdown integrated | 65.8 | m/s | C | tank 560 cm³, 22.0 → 9.33 bar isothermal, F ∝ P, Isp linear in P | prop.yaml quotes 65.8 m/s; bounds 63.0 (EOL Isp) and 70.7 (BOL Isp) from NUMBER_LOG | identical; lies inside the bounds; end pressure 9.33 bar reproduced |
-| H2c | Total impulse (mean Isp) / total firing time | 816 / 4055 | N s / s | C | as H2b | 0.400 kg × 208 s × g₀ = 816 N s; mean thrust ≈ 816/4055 = 0.20 N, between 0.33 and 0.14 N | consistent |
+| H2a | Δv capability, iodine full load, rocket equation at 1165 s | 354.3 | m/s | C | `prop.yaml` (since 2026-12-04): m_dry 12.0, m_p 0.378 kg, Isp 1165 s | midpoint quadrature of F/m over the firing, 600 s steps: 354.33 m/s | agrees to 10⁻⁸; design note 354 m/s |
+| H2b | Δv capability above the 19 g residual / after 848 × 12 mg start-up losses | 336.3 / 326.9 | m/s | C | residual_propellant_kg 0.019; 12 mg per start [Rafalskyi 2021] | simulator 0x0B0C reads 336.6 m/s at load; design note 328 m/s (residual taken from the load) | 0.1 % from the simulator (Isp rounding); 1.1 m/s below the note, which treats the residual as removed from the initial mass |
+| H2c | Total impulse of the load / firing time of the load | 4319 / 1499 | N s / h | C | 0.378 kg × 1165 s × g₀; at 0.80 mN | rated 5500 N s ≈ 1500 h [paper]; 5500 N s implies 1484 s average | firing time matches the rating; impulse 21 % below the rating because the design Isp is conservative |
+| H2a′ | Former module: Δv capability, rocket equation at mean Isp 208 s | 66.9 | m/s | C | FORMER_MONOPROP (`analysis/ch09_common.py`): m_dry 12.0, m_p 0.400, Isp 220/196 s | former prop.yaml quoted 66.9 m/s | identical |
+| H2b′ | Former module: Δv capability, blowdown integrated | 65.8 | m/s | C | tank 560 cm³, 22.0 → 9.33 bar isothermal, F ∝ P, Isp linear in P | former prop.yaml 65.8 m/s; bounds 63.0 (EOL Isp) and 70.7 (BOL Isp) | identical; end pressure 9.33 bar reproduced |
+| H2c′ | Former module: total impulse (mean Isp) / total firing time | 816 / 4055 | N s / s | C | as H2b′ | 0.400 kg × 208 s × g₀ = 816 N s; mean thrust ≈ 0.20 N, between 0.33 and 0.14 N | consistent |
 | H3a | Drag make-up Δv at 513 km, design density | 7.56 | m/s per year | C | ρ = 6.45 × 10⁻¹³ kg/m³ (prop.yaml, F10.7 ≈ 150), B = 77.9 kg/m², r = R_E + 513 km | numerical two-body + drag integration over 10 orbits (Δa = −24.7 m), Δv = (v/2a)|Δa| | 7.556 vs 7.557 m/s per year; prop.yaml 7.6 |
 | H4a | Disposal burn 513 → 390 km perigee | 34.32 | m/s | C | vis-viva, r₁ = R_E + 513, r_p = R_E + 390 | small-burn limit Δv ≈ vΔr/(4a) = 33.9 m/s; numerical integration of the post-burn orbit gives perigee 390.000 km | agrees (1.1 % linearisation error, as expected); prop.yaml 34.3; six burns of 5.72 m/s reproduce it |
-| H5a | Δv required, 2-year mission + disposal | 64.14 | m/s | C | lines of prop.yaml: drag 2 × H3a, SMA/LTAN 3.0, CAM 0.6, commissioning 1.0, e-control 1.5, disposal H4a; +5 % margin, then +10 % reserve on the sum | prop.yaml 64.1 m/s | identical; margin +2.7 m/s (mean Isp), +1.6 m/s (blowdown) vs prop.yaml +2.8/+1.7 (rounding) |
-| H6a | Along-track Δv for 500 m separation one orbit after the burn | 29.4 | mm/s | C | T = 5669 s from the TLE; |Δy| = 3 Δv t | numerical two-body integration of burned and unburned orbits for one period: separation 500.008 m | agrees to 0.002 %; O1 Ch 9 quotes 29 mm/s; burn time at 0.33 N ≈ 1.1 s |
+| H5a | Δv required, 2-year mission + disposal, flown as 20-min arcs | 65.76 | m/s | C | lines of prop.yaml: drag 2 × H3a, SMA/LTAN 3.0, CAM 0.6, commissioning 1.0, e-control 1.5/0.928, disposal H4a/0.964; +5 % margin, then +10 % reserve on the sum | prop.yaml 65.76 m/s; design note §4 | identical; impulsive total 64.14 m/s as before; margin on Δv +261.1 m/s against H2b |
+| H5a′ | Former module: Δv required (impulsive) and margins | 64.14 | m/s | C | as H5a without arc efficiencies | former prop.yaml 64.1 m/s | margin +2.7 m/s (mean Isp), +1.6 m/s (blowdown) |
+| H6a | Along-track Δv for 500 m separation one orbit after the burn | 29.4 | mm/s | C | T = 5669 s from the TLE; |Δy| = 3 Δv t | numerical two-body integration of burned and unburned orbits for one period: separation 500.008 m | agrees to 0.002 %; O1 Ch 9 quotes 29 mm/s; firing time at 0.80 mN 455 s (former 0.33 N: 1.1 s) |
 
 ## Supporting values
 
@@ -72,6 +76,55 @@ directly from the configuration.
 ---
 
 <!-- merged-per-chapter -->
+## Iodine baseline numbers (4 December 2026)
+
+EOSAT-1 changed on 4 December 2026 from the LMP-103S blowdown module to an NPT30-I2-class iodine gridded-ion thruster (design note `docs/compliance/EOSAT1_IODINE_BASELINE.md`). The per-chapter tables below (merged 3 December) hold the former baseline's values for Chapters 9–16; where a chapter now quotes an iodine value, it is listed here. All scripts were rerun on 2026-12-04 with `python3 -I`. Labels as above; [SIM] is a value measured in the simulator and quoted from the design note §11.1.
+
+| # | Quantity | Value | Unit | Label | Script | Inputs | Independent check |
+|---|---|---|---|---|---|---|---|
+| I1 | Acceleration at 0.80 mN on 12.378 kg | 6.463 × 10⁻⁵ | m/s² | C | ch09_impulsive | `prop.yaml` thrust_n, masses | design note 6.46 × 10⁻⁵ |
+| I2 | Δv of one 20-min arc; arc angle (TLE period) | 0.0776; 76.2 | m/s; deg | C | ch09_impulsive | ARC_S 1200 s, T 5669.3 s | design note 0.0776, 76.2° |
+| I3 | Arc efficiency, eccentricity / apsis, φ = 38.1° | 0.928 / 0.964 | – | C | ch09_impulsive, ch09_finite_burn | sin φ/φ; (1 + sin φ/φ)/2 | Cowell integration at the prop.yaml radius: 0.928502 / 0.964252 against 0.928503 / 0.964251 |
+| I4 | Retrograde 20-min arc held inertially fixed: apsis efficiency | 0.931 | – | C | ch09_finite_burn | INERTIAL thrust law | finding S5-DR-17; disposal 36.87 m/s |
+| I5 | Raise a by 1 km: firing time, arcs, iodine | 8537 s; 7.1; 0.60 g | – | C | ch09_impulsive | dv 0.5517 m/s | 7.1 × 141 m = 1.0 km |
+| I6 | Planner arc 0.078 m/s: firing time, Δa | 1207 s; 141 m | – | C | ch09_impulsive | activity_types.yaml PROP_SET_BURN | 2a/v × 0.078 |
+| I7 | Disposal: Δv as arcs, arcs, days, firing hours | 35.60; 459; 30.1; 153 | m/s; –; d; h | C | ch09_impulsive, ch15_disposal | H4a / I3 | design note 35.60, 459, 30.1, 153.0 |
+| I8 | Apsidal rate at start / end of disposal; rotation over the campaign; Δv with fixed centre | −3.49 / −3.60; 105; 38.06 | °/day; deg; m/s | C | ch09_impulsive | J₂ at 513 km circular and 513 × 390 km | design note −3.49 °/day, 105°, 38.06 |
+| I9 | Execution errors per arc (1° 3σ misalignment, 2° abort, 1 s cut-off) | 1.35 mm/s (3σ) normal; ≤ 2.7 mm/s; 0.065 mm/s | – | C/A | ch09_execution_error | X4 1° [A] | Monte Carlo 99.73 % for 459 arcs 0.0290 m/s = RSS 0.0290 m/s |
+| I10 | Thrust-scale calibration, 5 m σ on a per OD: one arc / 13 arcs | 5.0 / 0.39 | % | C/A | ch09_execution_error | 5 m [A] | √2 × 5 m over Δa 141 m / 1827 m |
+| I11 | Offset torque; momentum per arc | 4.0; 4.8 | µN m; mN m s | C | ch09_execution_error, ch13_interfaces | 5 mm offset | 16 % of one 30 mN m s wheel |
+| I12 | Daylight start window for one arc (ARM at 1080 s, 60 s ignition, 1200 s arc) | 38.3 | min | C | ch09_problems | sunlit 59.3 min | 59.3 − 21.0 |
+| I13 | Low-thrust budget: subtotal, margin, reserve, total | 56.93; 2.85; 5.98; 65.76 | m/s | C | ch10_budget | H5a lines, I3 | design note §4 identical |
+| I14 | Iodine for 65.76 m/s; start-up losses (848 × 12 mg); residual; required | 71.0; 10.2; 19; 100.2 | g | C | ch10_budget | rocket equation, [paper] | load 3.8 × need |
+| I15 | Iodine at the simulator's 213 mg per arc, with residual | 199.6 | g | C/SIM | ch10_budget | design note §11.1 [SIM] | load 1.9 × need; design note 200 g |
+| I16 | Total impulse used; firing time; neutraliser fraction; cycles | 814 N s (14.8 %); 283 h (18.8 %); 7.9 %; 848 | – | C | ch10_budget | ratings 5500 N s, 1500 h, 3600 h | design note identical |
+| I17 | Cycles over the published qualification; life test 1.5 × | 7.8; 1272 | –; cycles | C | ch10_budget | 109 cycles, 120 h [paper] | finding S5-DR-16 |
+| I18 | Disposal reserve basis: 1.1 × disposal Δv / hours / arcs | 39.16; 168.3; 505 | m/s; h; arcs | C | ch10_budget | I7 | configured 40 m/s, 170 h, 500 cycles; finding S5-DR-15 |
+| I19 | Break-even drag factor k: iodine at 213 mg/arc / capability / rated hours / rated impulse | 4.72 / 15.96 / 17.23 / 22.69 | – | C | ch10_sensitivity | I13–I16 | former k 1.157 / 1.094 / 1.048 |
+| I20 | S5-DR-04 option B (B = 21.3): total, arcs, hours, iodine (SIM) | 112.17 m/s; 1446; 482 h; 327 g | – | C | ch10_sensitivity | drag 27.65 m/s/yr | former margin −44.8 m/s |
+| I21 | Collision avoidance: firing for 29.4 / 41.0 / 17.0 / 100 mm/s | 455 / 634 / 263 / 1547 | s | C | ch11_cam_sizing | 0.80 mN, 12.378 kg | arc angles 28.9°, 40.3°, 16.7°, 98.3° |
+| I22 | Commitment point, worst case: 41 mm/s one orbit / 17 mm/s half orbit / 100 mm/s | 5.91 / 5.08 / 6.04 | h before TCA | C | ch11_commitment_point | lead 1080 s, 600 s reservoir wait, 60 s ignition, half arc | former 5.85 / 5.06 h; finding S5-DR-19 |
+| I23 | Aeolus case: radial efficiency of a 97 mm/s arc; arc Δv for 350 m | 0.889; 114.5 | –; mm/s | C | ch11_problems | iteration on sinc(φ) | arc 95.3°, 1772 s |
+| I24 | Iodine load: Δv, impulse, firing time, volume | 354.3 m/s; 4319 N s; 1499 h; 77 cm³ | – | C | ch12_rocket_eq | ρ 4.933 g/cm³ [RSC] | 5500 N s implies 1484 s |
+| I25 | Iodine per manoeuvre at 1165 s: CAM 29.4 mm/s, 1 km raise, 0.05°, disposal, whole budget | 0.03; 0.60; 7.19; 38.5; 71.0 | g | C | ch12_rocket_eq | rocket equation | linear forms |
+| I26 | Thrust to power; jet power; total efficiency | 13.3 mN/kW; 4.57 W; 7.6 % | – | C | ch14_ep_sizing | ½ F v_e | Fig 14.1 point |
+| I27 | Ion speed at 1100 V; beam current for 0.8 mN; beam power; mass utilisation | 40.9 km/s; 14.9 mA; 16.4 W; 28 % | – | C | ch14_ep_sizing | grid_voltage_v [A] | paper 40 km/s; 60 % utilisation ↔ 2447 s |
+| I28 | Iodine vapour pressure at 20/50/80/90/100/110/113.7 °C | 0.027/0.28/1.95/3.47/5.99/10.0/12.07 | kPa | C | ch14_ep_sizing | prop.yaml fit | paper 2–6 kPa at 80–100 °C |
+| I29 | Reservoir warm-up 15 → 80 °C (lumped, 200 J/K, 0.057 W/K, 20 W); from −5 °C; hold at 90 °C | 719 s; 973 s; 4.0 W | – | C/A | ch14_ep_sizing, ch14_problems | design note §7 [A] | simulator 800 s [SIM] |
+| I30 | Power per arc; orbit average; load; ratio; longest arc at 1.10 | 27.1 W h; 17.2 W; 40.0 W; 1.13; 21.5 min | – | C/A | ch14_ep_sizing | design note §6 inputs | simulator 39.2 W, 1.15, min SoC 84.3 % [SIM] |
+| I31 | Battery during a sunlit arc; DoD per orbit; eclipse arc | 17.8 W (5.9 W h); 19 %; 29.3 W h | – | C | ch14_ep_sizing | 70.0 W daylight generation | design note identical |
+| I32 | Module heat while firing | 41 | W | C | ch14_ep_sizing | 60 − 16 − 3 W | simulator peak 50.6 °C [SIM]; finding S5-DR-18 |
+| I33 | Starts at 21.5 / 24 / 18 min arcs | 789 / 707 / 942 | – | C | ch14_ep_sizing | I13 | – |
+| I34 | Partial disposal: arcs and days per sixth | 76.5; 5.0 | –; d | C | ch15_disposal | I7 | perigees identical to the former six burns |
+| I35 | Weak-cycle disposal as arcs; arcs; reserve | 37.02 m/s; 477; 40.72 m/s, 525 arcs | – | C | ch15_disposal, ch15_problems | Table 15.2 | 18 arcs more than 390 km |
+| I36 | Required propulsion reliability over the 723 h campaign for P ≥ 0.90, R_p 0.95 / 0.92; λ max | 0.947 / 0.978; 7.5 × 10⁻⁵ / 3.0 × 10⁻⁵ per h | – | C/A | ch15_disposal | R_p [A] | former per-burn 0.9910 / 0.9963 |
+| I37 | Residual iodine vapour pressure at 50 °C after passivation | 0.28 | kPa | C | ch15_disposal | prop.yaml fit | 0.69 MPa threshold |
+| I38 | Reservoir vapour at 110 °C / at melting point; fraction of 0.69 MPa | 10.0 / 12.07 kPa; 1.7 % | – | C | ch16_pressure_levels | prop.yaml fit | not a pressure vessel |
+| I39 | Verification matrix: requirements; methods T / A / R / I | 19; 16 / 8 / 4 / 2 | – | C | ch16_verification_matrix | prop.yaml, simulation.yaml | – |
+| I40 | Life test at flight cadence: cycles, days, firing hours | 1272; 83.5; 424 | –; d; h | C | ch16_problems | 94.5 min per cycle | 3.5 × 120 h, 11.7 × 109 cycles |
+| I41 | Heater left on 10 min per arc at 0.07 mg/s, 848 arcs | 35.6 | g | C | ch16_problems | – | – |
+| I42 | Iodine-unit trade row: Δv from rated 5500 N s at 1165 s on 12.40 kg; time for 5.72 m/s | 452; 87 230 | m/s; s | C | ch13_interfaces | datasheet | NANO R3 431 m/s, 199 383 s |
+
 ## Per-chapter numbers (merged 3 December 2026)
 
 Appended by the editorial review of 3 December 2026 from `analysis/NUMBERS_ch01.md` to `NUMBERS_ch16.md`, in chapter order. The per-chapter files stay in `analysis/` as the working copies; if a script changes, update the per-chapter file and re-merge. Every script was rerun from a clean shell on 3 December 2026 and reproduced these values (REVIEW.md §1); the one value changed in review is marked in the Chapter 8 table. Design-review finding numbers in these tables are the drafting (provisional) numbers where the drafts used them; Appendix F, Table F.1, maps them to the final S5-DR-01 to S5-DR-14.
@@ -418,6 +471,8 @@ Run 2026-12-01, `python3 -I`; sgp4 2.27; simulator propagator imported from `sim
 <!-- from analysis/NUMBERS_ch09.md -->
 ### NUMBERS — Chapter 9
 
+*Former baseline (LMP-103S module) unless re-listed in the iodine section above; the scripts now carry these values from FORMER_MONOPROP.*
+
 Every computed number in `chapters/09_manoeuvre_design.md`, produced by the scripts named, run on 2026-12-01 with
 `python3 -I analysis/<script>.py` against `sim/configs/eosat1/` as found in the working tree. Each script writes
 `analysis/<script>_out.json`; the values below are read from those files. Labels: **C** calculated, **E** estimated,
@@ -461,6 +516,8 @@ Text values (Table 9.1 sensitivities, 132.7 m/s per degree, 118 min/yr, 4.0 W h 
 
 <!-- from analysis/NUMBERS_ch10.md -->
 ### NUMBERS — Chapter 10
+
+*Former baseline (LMP-103S module) unless re-listed in the iodine section above; the scripts now carry these values from FORMER_MONOPROP.*
 
 Every computed number in `chapters/10_dv_budgets_station_keeping.md`, produced by the scripts named, run on 2026-12-01 with
 `python3 -I analysis/<script>.py` against `sim/configs/eosat1/` as found in the working tree. Each script writes
@@ -506,6 +563,8 @@ Assumptions: `[ASSUMPTION: C_D = 2.2]`; `[ASSUMPTION: constant density inside a 
 <!-- from analysis/NUMBERS_ch11.md -->
 ### NUMBERS — Chapter 11
 
+*Former baseline (LMP-103S module) unless re-listed in the iodine section above; the scripts now carry these values from FORMER_MONOPROP.*
+
 Every computed number in `chapters/11_conjunction_assessment.md`, produced by the scripts named, run on 2026-12-01 with
 `python3 -I analysis/<script>.py` against `sim/configs/eosat1/` as found in the working tree. Each script writes
 `analysis/<script>_out.json`; the values below are read from those files. Labels: **C** calculated, **E** estimated,
@@ -538,6 +597,8 @@ CARA SDK test cases not run in this pass (planned for Appendix C). Problem answe
 
 <!-- from analysis/NUMBERS_ch12.md -->
 ### NUMBERS — Chapter 12
+
+*Former baseline (LMP-103S module) unless re-listed in the iodine section above; the scripts now carry these values from FORMER_MONOPROP.*
 
 Every computed number in `chapters/12_propulsion_fundamentals.md`, produced by the scripts named, run on 2026-12-01 with
 `python3 -I analysis/<script>.py` against `sim/configs/eosat1/` as found in the working tree. Each script writes
@@ -573,6 +634,8 @@ Problem answers and text values: `ch12_problems_out.json`.
 
 <!-- from analysis/NUMBERS_ch13.md -->
 ### NUMBERS — Chapter 13
+
+*Former baseline (LMP-103S module) unless re-listed in the iodine section above; the scripts now carry these values from FORMER_MONOPROP.*
 
 Every computed number in `chapters/13_chemical_propulsion_systems.md`, produced by the scripts named, run on 2026-12-01 with
 `python3 -I analysis/<script>.py` against `sim/configs/eosat1/` as found in the working tree. Each script writes
@@ -616,6 +679,8 @@ sphere radius]`. Problem answers: `ch13_problems_out.json`.
 <!-- from analysis/NUMBERS_ch14.md -->
 ### NUMBERS — Chapter 14
 
+*Former baseline (LMP-103S module) unless re-listed in the iodine section above; the scripts now carry these values from FORMER_MONOPROP.*
+
 Every computed number in `chapters/14_electric_propulsion.md`, from `ch14_ep_sizing.py` and `ch14_problems.py`, run 2026-12-01.
 Constants: q, u, ε₀ CODATA 2018; g₀ exact. Labels as NUMBERS_ch13.
 
@@ -645,6 +710,8 @@ indium melting point ≈ 157 °C — handbook values]`. Problem answers: `ch14_p
 
 <!-- from analysis/NUMBERS_ch15.md -->
 ### NUMBERS — Chapter 15
+
+*Former baseline (LMP-103S module) unless re-listed in the iodine section above; the scripts now carry these values from FORMER_MONOPROP.*
 
 Every computed number in `chapters/15_end_of_life_disposal.md`, from `ch15_disposal.py`, `ch15_disposal_scan.py`,
 `ch15_sail_sizing.py` and `ch15_problems.py`, run 2026-12-01. Density: `ch05_lifetime.py` exponential table (configuration
@@ -679,6 +746,8 @@ Problem answers: `ch15_problems_out.json`.
 
 <!-- from analysis/NUMBERS_ch16.md -->
 ### NUMBERS — Chapter 16
+
+*Former baseline (LMP-103S module) unless re-listed in the iodine section above; the scripts now carry these values from FORMER_MONOPROP.*
 
 Every computed number in `chapters/16_propulsion_verification_safety.md`, from `ch16_pressure_levels.py`,
 `ch16_verification_matrix.py` and `ch16_problems.py`, run 2026-12-01. Factors from ECSS-E-ST-32-02C Rev.2 Table 4-1 (unmanned),

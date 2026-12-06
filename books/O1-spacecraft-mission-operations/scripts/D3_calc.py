@@ -146,13 +146,11 @@ g0 = 9.80665
 m_dry = prop["sc_dry_mass_kg"]
 m_p = prop["propellant_mass_kg"]
 lnr = math.log((m_dry + m_p) / m_dry)
-dv_bol = prop["isp_bol_s"] * g0 * lnr
-dv_eol = prop["isp_eol_s"] * g0 * lnr
-dv_mean = 0.5 * (prop["isp_bol_s"] + prop["isp_eol_s"]) * g0 * lnr
+dv_full = prop["isp_s"] * g0 * lnr          # iodine design Isp 1165 s (2026-12-04; was isp_bol_s / isp_eol_s)
 # semi-major-axis change per 1 m/s tangential (Gauss, circular): da = 2 a dv / v
 da_per_mps = 2 * a_km * (1.0 / 1000.0) / v_kms
 # burn time for 1 m/s at BOL thrust
-burn_s_1mps = (m_dry + m_p) * 1.0 / prop["thrust_bol_n"]
+burn_s_1mps = (m_dry + m_p) * 1.0 / prop["thrust_n"]
 
 # ---------------------------------------------------------------- report
 P = print
@@ -185,15 +183,15 @@ for k, v in act_wh.items():
 P("")
 P(f"S11 capacity {pus['services']['s11']['max_commands'] if 'services' in pus else 'see file'}")
 P("")
-P(f"Propulsion: dry {m_dry} kg, propellant {m_p} kg, Isp {prop['isp_bol_s']}/{prop['isp_eol_s']} s")
-P(f"  dV BOL Isp {dv_bol:.1f} m/s, EOL Isp {dv_eol:.1f} m/s, mean Isp {dv_mean:.1f} m/s")
-P(f"  da per 1 m/s tangential: {da_per_mps:.2f} km; burn time for 1 m/s at {prop['thrust_bol_n']} N: {burn_s_1mps:.0f} s")
+P(f"Propulsion: dry {m_dry} kg, iodine {m_p} kg, Isp {prop['isp_s']} s")
+P(f"  dV full load {dv_full:.1f} m/s")
+P(f"  da per 1 m/s tangential: {da_per_mps:.2f} km; firing time for 1 m/s at {prop['thrust_n']*1e3:.2f} mN: {burn_s_1mps:.0f} s")
 
 # period change and along-track timing shift after 24 h for +1 m/s prograde
 dP_per_orbit = 1.5 * da_per_mps / a_km * period_min * 60
 shift_24h = dP_per_orbit * n_rev_day
 P(f"  +1 m/s prograde: period +{dP_per_orbit:.2f} s per orbit; arrival {shift_24h:.1f} s LATER after 24 h")
-P(f"  0.05 m/s CAM burn time at {prop['thrust_bol_n']} N: {(m_dry+m_p)*0.05/prop['thrust_bol_n']:.1f} s")
+P(f"  0.05 m/s CAM firing time at {prop['thrust_n']*1e3:.2f} mN: {(m_dry+m_p)*0.05/prop['thrust_n']:.0f} s")
 
 # ---------------------------------------------------------------- CAM sizing (linearised along-track drift)
 # A small tangential dv changes the period; after time t the along-track

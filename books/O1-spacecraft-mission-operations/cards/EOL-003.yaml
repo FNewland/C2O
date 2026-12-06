@@ -43,8 +43,8 @@ entry_state:
 preconditions:
 - en: EOL-002 complete; time of last emission logged
   fr: EOL-002 achevée ; heure de la dernière émission consignée
-- en: 'NOM-014 disposal data to hand: orbit, delta-V used, residual propellant and tank pressure'
-  fr: 'Données de retrait de NOM-014 disponibles : orbite, delta-V consommé, propergol et pression résiduels'
+- en: 'NOM-014 disposal data to hand: orbit, delta-V used, arcs flown, beam-on hours and iodine left on board'
+  fr: 'Données de retrait de NOM-014 disponibles : orbite, delta-V consommé, arcs effectués, heures de faisceau et iode restant à bord'
 - en: 'EOL-001 and EOL-002 records to hand: final state of charge, wheels, lines, event-actions'
   fr: 'Relevés d''EOL-001 et d''EOL-002 disponibles : état de charge final, roues, lignes, actions sur événement'
 telemetry: []
@@ -107,11 +107,11 @@ steps:
   who: flight_director
   action:
   - en: >-
-      Disposal manoeuvres, propellant residue, passivation state (battery, wheels, pressurant), end of emissions,
-      predicted re-entry, any residual risk.
+      Disposal manoeuvres, iodine residue, passivation state (battery, wheels, iodine reservoir unpowered), end of
+      emissions, predicted re-entry, any residual risk.
     fr: >-
-      Manœuvres de retrait, reliquat de propergol, état de passivation (batterie, roues, pressurisant), fin des
-      émissions, rentrée prévue, tout risque résiduel.
+      Manœuvres de retrait, reliquat d'iode, état de passivation (batterie, roues, réservoir d'iode hors tension), fin
+      des émissions, rentrée prévue, tout risque résiduel.
   expected:
   - en: Submitted within 60 calendar days of decommissioning; reference logged
     fr: Soumis dans les 60 jours civils suivant la mise hors service ; référence consignée
@@ -188,7 +188,7 @@ notes:
 position_roles:
   flight_director: Owns every notification and the close-out
   aocs: Flight dynamics specialist (support duty at the Flight Dynamics console) produces the final orbit and lifetime
-  propulsion: Supplies the propellant and pressurant figures for the report
+  propulsion: Supplies the iodine and firing figures for the report
   fdir_systems: Closes the archive
 source:
   en: none (new card, Book 2 Chapter 19); ground actions only

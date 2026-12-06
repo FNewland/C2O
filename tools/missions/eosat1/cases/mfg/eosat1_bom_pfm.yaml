@@ -1,0 +1,136 @@
+schema: c2o.mfg.bom/1
+title: EOSAT-1 protoflight model, design baseline at CDR, iodine thruster
+top: EO1-1000
+model: PFM
+baseline: eosat1-CDR
+currency: kCAD
+parts:
+- eosat1_parts.yaml
+allocation:
+  mass: 12.00 kg
+  source: CDS Rev 14.1 Table 1 6U typical maximum (D2 X-02, SR-MASS-001); dry BOM; the thruster unit arrives loaded
+    with 0.378 kg of solid iodine, booked outside the dry BOM
+structure:
+  EO1-1000:
+  - pn: EO1-1100
+    qty: 1
+    find: '1'
+  - pn: EO1-1200
+    qty: 1
+    find: '2'
+  - pn: EO1-1300
+    qty: 1
+    find: '3'
+  - pn: EO1-1400
+    qty: 1
+    find: '4'
+  - pn: EO1-1500
+    qty: 1
+    find: '5'
+  - pn: EO1-1600
+    qty: 1
+    find: '6'
+  - pn: EO1-1190
+    qty: 1
+    find: '7'
+  - pn: EO1-1800
+    qty: 1
+    find: '8'
+  - pn: EO1-1700
+    qty: 1
+    find: '9'
+  - pn: EO1-1990
+    qty: 1
+    find: '10'
+  EO1-1100:
+  - pn: EO1-1110-001
+    qty: 1
+  - pn: EO1-1120
+    qty: 1
+  - pn: EO1-1140
+    qty: 1
+  EO1-1120:
+  - pn: EO1-1120-PX
+    qty: 1
+  - pn: EO1-1120-MX
+    qty: 1
+  - pn: EO1-1120-PY
+    qty: 1
+  - pn: EO1-1120-MY
+    qty: 1
+  - pn: EO1-1120-PZ
+    qty: 1
+  - pn: EO1-1120-MZ
+    qty: 1
+  EO1-1140:
+  - pn: EO1-1140-PCB
+    qty: 1
+  EO1-1200:
+  - pn: EO1-1210-001
+    qty: 2
+    refdes:
+    - WING-PY
+    - WING-MY
+  - pn: EO1-1230-001
+    qty: 1
+  EO1-1300:
+  - pn: EO1-1310-001
+    qty: 1
+  - pn: EO1-1330-001
+    qty: 1
+  EO1-1400:
+  - pn: EO1-1410-001
+    qty: 4
+    refdes:
+    - RW1
+    - RW2
+    - RW3
+    - RW4
+  - pn: EO1-1420-001
+    qty: 2
+    refdes:
+    - ST1
+    - ST2
+  - pn: EO1-1430-001
+    qty: 1
+  - pn: EO1-1450-001
+    qty: 3
+    refdes:
+    - MTQ-X
+    - MTQ-Y
+    - MTQ-Z
+  - pn: EO1-1470-001
+    qty: 6
+  EO1-1500:
+  - pn: EO1-1510-001
+    qty: 1
+  - pn: EO1-1530-001
+    qty: 1
+  EO1-1600:
+  - pn: EO1-1610-001
+    qty: 3
+    refdes:
+    - HTR-BAT
+    - HTR-OBC
+    - HTR-THR
+  - pn: EO1-1620-001
+    qty: 1
+  EO1-1700:
+  - pn: EO1-1710-001
+    qty: 1
+  EO1-1800:
+  - pn: EO1-1810-001
+    qty: 1
+imports:
+- parent: EO1-1140
+  source: separation-switch board parts from its KiCad BOM (eosat1_switch_board_parts.yaml)
+  parts: eosat1_switch_board_parts.yaml
+  qty:
+    EO1-1140-EO1-RBF-HDR4: 1
+    EO1-1140-EO1-MDR9-PCB: 1
+    EO1-1140-RCP0603W10K0GEA: 3
+    EO1-1140-EO1-SW-SNAP-SPDT: 3
+- harness: eosat1_harness_wirelist.yaml
+  parent: EO1-1190
+context:
+  phase: D

@@ -1,0 +1,69 @@
+schema: c2o.optpay.instrument/1
+name: EOSAT-1 four-band ocean-colour pushbroom (P1 Optical Payloads baseline)
+# Config values come from sim/configs/eosat1 through c2o_core.eosat1 (read-only, with
+# provenance). Values the config does not define come from P1's EOSAT1_EXTENSIONS.md through
+# the overlay p1_extensions.yaml. Radiances and SNR specifications are IOCCG Report 13
+# Table 4.1 (McClain and Meister, 2012); EOSAT-1's 560 nm band uses the 555 nm entry.
+extensions: [p1_extensions.yaml]
+orbit:
+  altitude: {eosat1: "orbit.yaml:altitude_km"}               # 513 km mean (TLE-true)
+  earth_radius: {eosat1: "orbit.yaml:earth_radius_km"}       # 6371.0 km
+  inclination: {eosat1: "orbit.yaml:inclination_deg"}        # 97.39 deg
+optics:
+  focal_length: {eosat1: "subsystems/payload.yaml:focal_length_mm"}
+  f_number: {eosat1: p1.optics.f_number}                     # X-02
+  aberration_mtf_nyquist: {eosat1: p1.mtf.aberration_nyquist} # A-01
+detector:
+  pixels_across: {eosat1: "subsystems/payload.yaml:pixels_across_track"}
+  pitch: {eosat1: "subsystems/payload.yaml:pixel_pitch_um"}
+  bits: {eosat1: "subsystems/payload.yaml:bits_per_pixel"}
+  read_noise_e: {eosat1: p1.detector.read_noise_e}           # X-04
+  full_well_e: {eosat1: p1.detector.full_well_e}             # X-04
+  dark_e_per_s: {eosat1: p1.detector.dark_e_per_s}           # X-04
+# Band centres are mission.yaml payload.bands (443, 560, 665, 865 nm); the config stores them
+# as bare numbers, so they are written here with their unit and a test checks they agree.
+bands:
+  - name: "443"
+    centre: "443 nm"
+    width: {eosat1: p1.width.443}
+    transmittance: {eosat1: p1.tau.443}
+    qe: {eosat1: p1.qe.443}
+    radiance: {min: "42 W/m2/um/sr", typ: "70.2 W/m2/um/sr", high: "101 W/m2/um/sr", max: "664 W/m2/um/sr"}
+    snr_spec: {value: 1000, cell: "1 km", level: typ}
+  - name: "560"
+    centre: "560 nm"
+    width: {eosat1: p1.width.560}
+    transmittance: {eosat1: p1.tau.560}
+    qe: {eosat1: p1.qe.560}
+    radiance: {min: "19 W/m2/um/sr", typ: "33.9 W/m2/um/sr", high: "52 W/m2/um/sr", max: "643 W/m2/um/sr"}
+    snr_spec: {value: 1000, cell: "1 km", level: typ}
+  - name: "665"
+    centre: "665 nm"
+    width: {eosat1: p1.width.665}
+    transmittance: {eosat1: p1.tau.665}
+    qe: {eosat1: p1.qe.665}
+    radiance: {min: "10 W/m2/um/sr", typ: "16.0 W/m2/um/sr", high: "38 W/m2/um/sr", max: "536 W/m2/um/sr"}
+    snr_spec: {value: 1000, cell: "1 km", level: typ}
+  - name: "865"
+    centre: "865 nm"
+    width: {eosat1: p1.width.865}
+    transmittance: {eosat1: p1.tau.865}
+    qe: {eosat1: p1.qe.865}
+    radiance: {min: "2.2 W/m2/um/sr", typ: "4.5 W/m2/um/sr", high: "16 W/m2/um/sr", max: "333 W/m2/um/sr"}
+    snr_spec: {value: 600, cell: "1 km", level: typ}
+operations:
+  line_rate: {eosat1: "subsystems/payload.yaml:line_rate_hz"}  # 244 Hz, sized at the retired 450 km
+  integration_time: line        # X-07: the full configured line period, 4.098 ms
+  lines_per_frame: 2048         # PAYLOAD_CAPTURE default (manual 06)
+pointing:
+  jitter_px_rms: {eosat1: p1.pointing.jitter_px_rms}          # A-02
+  pointing_error: {eosat1: "subsystems/aocs.yaml:control.modes.FINE_POINT.pointing_sigma_deg"}
+data:
+  storage: {eosat1: "subsystems/payload.yaml:total_storage_mb"}   # 20 000 MB (decimal)
+  downlink_rate: {eosat1: "subsystems/ttc.yaml:tm_rate_hi_bps"}    # HIGH rung, 128 kbit/s
+  downlink_efficiency: 0.8      # O1 Ch. 8 planner protocol allowance
+  contact_per_day: "5.6 h"      # O1 Ch. 8: five stations, overlaps counted once
+  # payload.yaml image_size_mb: 4.0 is used as 4 MiB by ttc and O1 (327.7 s dump); the
+  # c2o_core loader reads the _mb suffix as 10^6 bytes, so the value is written here.
+  image_size: "4 MiB"
+  compression_ratio: 2.15       # P1 ch11 synthetic open-ocean scene, 3-D predictor entropy (estimate)

@@ -22,7 +22,7 @@ Script: `analysis/ch03_test_levels.py` (run 2026-12-01). Reproduces NUMBERS H1�
 | C3.16 | Minutes at MPE equivalent to 1 min at +3 dB, b = 4, 6, 8 | 4, 8, 16 | min | 2^(b/2) | – | calculated |
 | C3.17 | Sine sweep 5–100 Hz: octaves; at 4 and 2 oct/min | 4.322; 1.08; 2.16 | oct; min | log2(20) | NUMBERS H2.1 | calculated |
 | C3.18 | PF sine lateral/axial; disp at 5 Hz; crossover for 12.7 mm | 1.875/1.750 g; 18.6/17.4 mm; 6.06/5.85 Hz | – | SPX-RPUG Table 4-2 × 1.25 | v/ω route (NUMBERS H2.2) | calculated |
-| C3.19 | Quasi-static on 12.40 kg: limit; ×1.25 | 1.22/2.07 kN; 1.52/2.58 kN (12.5/21.25 g) | kN | series baseline 10/17 g | F = m n g0 | calculated |
+| C3.19 | Quasi-static on 12.378 kg: limit; ×1.25 | 1.21/2.06 kN; 1.52/2.58 kN (12.5/21.25 g) | kN | series baseline 10/17 g | F = m n g0 | calculated |
 | C3.20 | TVAC battery: acceptance; PF; margins to rating | 0.0…+27.0; −5.0…+32.0 °C; −5.0 / +13.0 K | °C, K | V1-X06 predicted | GEVS ±10 = ECSS 5 + 5 | calculated |
 | C3.21 | TVAC OBC: acceptance; PF; margins to rating; to MCS red | −17.6…+38.0; −22.6…+43.0 °C; +2.4/+22.0 K; −2.6/+27.0 K | °C, K | V1-X06; `mcs/limits.yaml`; OBC allowable −25…+65 °C (S2 X1; review 2026-12-03, was +85 °C assumed) | as above | calculated |
 | C3.22 | If simulator ranges are "calculated" (+10 K uncertainty): PF ranges (V1-DR-04) | battery −15…+42 °C; OBC −32.6…+53.0 °C (7.6 K below −25 °C rating) | °C | ECSS-E-ST-31 uncertainty ≥ 10 K | – | calculated |

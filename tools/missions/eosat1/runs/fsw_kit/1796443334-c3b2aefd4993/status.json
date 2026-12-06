@@ -1,0 +1,1 @@
+{"state": "done", "tool": "fsw_kit", "source": "case", "case": "eosat1_pus_coverage.yaml", "lang": "en", "context": {"phase": "C"}, "exit_code": 0, "passed": true, "error": null, "denied": false}

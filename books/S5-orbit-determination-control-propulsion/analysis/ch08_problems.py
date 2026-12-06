@@ -44,8 +44,10 @@ def main():
     aa = np.array(aa)
     print(f"P8.3 osculating a over one orbit (WGS-84 mu): min {aa.min():.2f} max {aa.max():.2f} mean {aa.mean():.2f} km; "
           f"Kepler a from n 6871.93 km; SGP4 Brouwer a {sat.a*6378.135:.2f} km (orbit.yaml quotes 6868.9)")
-    dv, m, isp, g0, F = 0.85, 12.40, 220.0, 9.80665, 0.33
-    print(f"P8.6 OPM manoeuvre: duration at BOL thrust {dv*m/F:.1f} s; delta mass {m*(1-math.exp(-dv/(isp*g0)))*1e3:.2f} g")
+    dv, m, isp, g0, F = 0.078, 12.378, 1165.0, 9.80665, 0.0008      # iodine baseline: planner arc
+    print(f"P8.6 OPM manoeuvre (iodine arc): duration {dv*m/F:.1f} s; delta mass {m*(1-math.exp(-dv/(isp*g0)))*1e3:.4f} g")
+    dv, m, isp, g0, F = 0.85, 12.40, 220.0, 9.80665, 0.33           # former baseline: 0.85 m/s burn
+    print(f"P8.6 former OPM manoeuvre: duration at BOL thrust {dv*m/F:.1f} s; delta mass {m*(1-math.exp(-dv/(isp*g0)))*1e3:.2f} g")
     for s in ("E1234", "J0042"):
         print(f"P8.7 {s} -> {alpha5_decode(s)}")
     for nn in (270000, 339999):

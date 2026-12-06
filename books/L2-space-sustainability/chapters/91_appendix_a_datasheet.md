@@ -14,15 +14,15 @@ The configuration is the authority. Where it is ambiguous (three drag areas, a d
 | Orbit | Inclination | 97.39 | ° | `orbit.yaml` | `inclination_deg` | 1, 8, 11 |
 | Orbit | TLE epoch (taken as launch) | 2026-08-20T12:00:00Z | UTC | `orbit.yaml` | `t0_epoch` | 13, 15 |
 | Mass | Dry mass | 12.0 | kg | `subsystems/prop.yaml` | `sc_dry_mass_kg` | 3, 6, 8 |
-| Mass | Propellant at BOL | 0.4 | kg | `subsystems/prop.yaml` | `propellant_mass_kg` | 6, 7 |
-| Propulsion | Propellant | LMP-103S/ADN | — | `subsystems/prop.yaml` | `propellant` | 7, 12 |
-| Propulsion | Isp at BOL | 220.0 | s | `subsystems/prop.yaml` | `isp_bol_s` | 6 |
-| Propulsion | Isp at EOL | 196.0 | s | `subsystems/prop.yaml` | `isp_eol_s` | 6 |
-| Propulsion | Thrust at BOL | 0.33 | N | `subsystems/prop.yaml` | `thrust_bol_n` | 6, 9 |
-| Propulsion | Tank volume | 560.0 | cm³ | `subsystems/prop.yaml` | `tank_volume_cm3` | 7, 8 |
-| Propulsion | Tank pressure at BOL | 22.0 | bar | `subsystems/prop.yaml` | `tank_pressure_bol_bar` | 7 |
-| Propulsion | Tank pressure at end of blowdown | 9.33 | bar | `subsystems/prop.yaml` | `tank_pressure_eol_bar` | 4, 7 |
-| Propulsion | Arm interlock: minimum propellant | 5.0 | g | `subsystems/prop.yaml` | `interlocks.prop_min_g` | 7 |
+| Mass | Propellant at BOL | 0.378 | kg | `subsystems/prop.yaml` | `propellant_mass_kg` | 6, 7 |
+| Propulsion | Propellant | iodine (solid) | — | `subsystems/prop.yaml` | `propellant` | 7, 12 |
+| Mass | Unusable iodine residual | 0.019 | kg | `subsystems/prop.yaml` | `residual_propellant_kg` | 7 |
+| Propulsion | Specific impulse (design) | 1165.0 | s | `subsystems/prop.yaml` | `isp_s` | 6 |
+| Propulsion | Thrust, N1 mode | 0.0008 | N | `subsystems/prop.yaml` | `thrust_n` | 6, 9 |
+| Propulsion | Firing power, N1 mode | 60.0 | W | `subsystems/prop.yaml` | `firing_power_w` | 6 |
+| Propulsion | Reservoir heater | 20.0 | W | `subsystems/prop.yaml` | `reservoir_heater_w` | 7 |
+| Propulsion | Arm interlock: reservoir maximum | 110.0 | °C | `subsystems/prop.yaml` | `interlocks.reservoir_max_c` | 7 |
+| Propulsion | Arm interlock: minimum propellant | 19.0 | g | `subsystems/prop.yaml` | `interlocks.prop_min_g` | 7 |
 | Drag | Drag coefficient | 2.2 | — | `subsystems/aocs.yaml` | `disturbances.cd` | 3 |
 | Drag | Drag area (AOCS disturbance model) | 0.06 | m² | `subsystems/aocs.yaml` | `disturbances.drag_area_m2` | 3 (N-1) |
 | Geometry | Bus envelope | 0.1 × 0.226 × 0.366 | m | `geometry.yaml` | `bus.size_m` | 1, 8, 9, 11 |
@@ -46,8 +46,8 @@ Notes on Table A.1:
 
 - **Altitude.** 513 km is the configuration's mean geodetic altitude, used with the WGS 84 equatorial radius for every altitude in this book. The TLE's mean motion of 15.24 rev/day gives a period of 94.49 min, while a circular Keplerian orbit 513 km above the equatorial radius has 94.88 min (Chapter 13, Problem 3); the series baseline gives D3 the explanation.
 - **Drag area.** Three values coexist: 0.07 m² behind B = 77.9 kg/m² (manual and prop.yaml), 0.06 m² in the AOCS disturbance model, and 0.0827 m² for the bus's own ram face, rising to 0.369 m² with the wings normal to the flow. Every compliance number uses B = 77.9 kg/m²; S5 owns the corrected value (S5-DR-04; NUMBERS.md N-1).
-- **Design life.** The three years of eps.yaml are the power system's sizing case; the propellant budget covers a two-year active phase (finding L2-DR-03).
-- **No passivation hardware.** The configuration has no pressurant vent and no battery disconnect; both are reported as residues (Chapter 7) and the vent as a finding (S5-DR-13).
+- **Design life.** The three years of eps.yaml are the power system's sizing case; the propulsion budget, and the thruster's start count, cover a two-year active phase (finding L2-DR-03).
+- **Passivation hardware.** The iodine thruster has no pressurant, so nothing needs venting; the battery has no disconnect and is reported as a residue (Chapter 7). The former monopropellant module's unventable tank (S5-DR-13, L2-DR-07) closed with the change of propulsion on 4 December 2026.
 
 ## A.2 Headline computed numbers
 
@@ -59,9 +59,10 @@ Notes on Table A.1:
 | Natural lifetime from 513 km, mean / solar minimum | 4.95 / 14.15 | yr | H1 |
 | Disposal Δv, perigee 513 → 390 km | 34.32 | m/s | H2 |
 | Residual lifetime of 513 × 390 km, mean / solar minimum | 1.46 / 4.17 | yr | H3 |
-| Δv capability (mean Isp) / disposal share | 66.9 / 51.3 % | m/s, % | H4 |
-| Disposal propellant | 0.207–0.217 | kg | H4 |
-| Reserve kept from mid-mission | 38 | m/s | prop.yaml; H4d |
+| Disposal flown as 20-min arcs: Δv / arcs / days | 35.6 / 459.1 / 30.1 | m/s, —, d | H4 |
+| Δv capability / disposal share | 354.3 / 10.0 % | m/s, % | H4 |
+| Disposal iodine, rocket equation / simulator | 38.4 / 97.8 | g | H4 |
+| Reserve kept from mid-mission | 40 | m/s | prop.yaml; H4 |
 | Drag make-up, design case | 7.56 | m/s per yr | H5 |
 | Area-time product, no disposal / disposal (mean) | 0.487 / 0.242 | m²·yr | H6 |
 | Area-time product, no disposal / disposal (solar min.) | 1.13 / 0.432 | m²·yr | H6 |
@@ -80,14 +81,14 @@ The values below are not defined by the configuration. Each is defined once, in 
 |---|---|---|---|---|
 | X-1 | Tumbling mean cross-section 0.214 m²; B = 25.5 kg/m² if tumbling | Computed from geometry.yaml (Cauchy; Monte Carlo check) | 3, 9, 10, 14, 15 | — |
 | X-2 | Hard-body radius 0.5 m against small debris, 1.0 m against an intact spacecraft | Deployed span 1.06 m; rounded | 9 | O3 |
-| X-3 | Aluminium tank, 0.18 kg (titanium variant 0.146 / 0.291 kg in WE 8.3) | Assumption | 8 | S5 |
+| X-3 | Former module's aluminium tank, 0.18 kg (titanium variant 0.146 / 0.291 kg in WE 8.3); not in the iodine baseline | Assumption | 8 | S5 |
 | X-4 | Glass optics 0.30 kg, as three 0.10 kg elements of 50 mm | Assumption | 8 | P1 |
 | X-5 | Steel flywheels 4 × 0.10 kg (radius 32.2 mm reproduces the rotor inertia) | Assumption checked against aocs.yaml | 7, 8 | S4 |
 | X-6 | Probability of successful disposal 0.92 at 2 years, from unit reliabilities 0.960, 0.980, 0.990, 0.995, 0.995, 0.998 with constant failure rates | Assumption | 6, 10, 13, 14, 15 | D4 |
 | X-7 | No laser retroreflector | Absence from the configuration | 9, 14 | — |
 | X-8 | Diffuse reflectance 1 − α from tcs.yaml; specular fraction 0.2 on cell faces | α from tcs.yaml; specular fraction assumed | 11 | S2 |
 | X-9 | Launch allocated by mass fraction of a Transporter-class rideshare | Method assumption | 12 | V2 |
-| X-10 | Pressurant gas nitrogen (helium as alternative) | Assumption | 7 | S5 |
+| X-10 | Former module's pressurant gas nitrogen (helium as alternative); no pressurant in the iodine baseline | Assumption | 7 | S5 |
 | X-11 | Magnetorquer cores 3 × 0.03 kg soft-iron rods | Assumption | 8 | S4 |
 | X-12 | Battery cells 8 × 0.045 kg 18650 with steel cans | Assumption | 8 | S3 |
 | X-13 | Launch date taken as the TLE epoch, 20 August 2026 | Assumption | 13, 15 | V2 |

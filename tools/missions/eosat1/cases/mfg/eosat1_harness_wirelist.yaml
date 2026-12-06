@@ -1,0 +1,604 @@
+schema: c2o.mfg.harness/1
+title: EOSAT-1 PFM harness wire list from the harness-pfm step (thread's own harness)
+source: harness-pfm run wiring list and connector table (c2o-harness); masses per metre and per part are engineering
+  estimates [ASSUMPTION]
+prefix: EO1-1190
+service_loop: 0.1
+wire_types:
+  W24:
+    pn: EO1-1190-W24
+    name: Wire 24 AWG, ETFE, silver-plated copper
+    mass_per_m: 3.7 gram
+    lead: &id001
+      dist: pert
+      o: 2 wk
+      m: 4 wk
+      p: 8 wk
+    source: '[ASSUMPTION] engineering estimate of mass per metre (mfg example)'
+  COAX:
+    pn: EO1-1190-CX
+    name: RF coaxial cable, RG-178 class
+    mass_per_m: 12.0 gram
+    lead: *id001
+    source: 'harness-pfm run: coax mass over coax length'
+  W26:
+    pn: EO1-1190-W26
+    name: Wire 26 AWG, ETFE, silver-plated copper
+    mass_per_m: 2.4 gram
+    lead: *id001
+    source: '[ASSUMPTION] engineering estimate of mass per metre (mfg example)'
+wires:
+- id: W001
+  type: W24
+  from: PDM.J1:28
+  to: OBC.J1:1
+  length: 0.252 m
+- id: W002
+  type: W24
+  from: PDM.J1:19
+  to: OBC.J1:8
+  length: 0.252 m
+- id: W003
+  type: W24
+  from: PDM.J1:33
+  to: TTC.J1:6
+  length: 0.286 m
+- id: W004
+  type: W24
+  from: PDM.J1:17
+  to: TTC.J1:4
+  length: 0.286 m
+- id: W005
+  type: W24
+  from: PDM.J1:22
+  to: TTC.J1:1
+  length: 0.286 m
+- id: W006
+  type: W24
+  from: PDM.J1:18
+  to: TTC.J1:8
+  length: 0.286 m
+- id: W007
+  type: W24
+  from: PDM.J1:9
+  to: PL.J1:6
+  length: 0.283 m
+- id: W008
+  type: W24
+  from: PDM.J1:12
+  to: PL.J1:4
+  length: 0.283 m
+- id: W009
+  type: W24
+  from: PDM.J1:21
+  to: PL.J1:1
+  length: 0.283 m
+- id: W010
+  type: W24
+  from: PDM.J1:7
+  to: PL.J1:8
+  length: 0.283 m
+- id: W011
+  type: W24
+  from: PDM.J1:4
+  to: BAT.J1:1
+  length: 0.252 m
+- id: W012
+  type: W24
+  from: PDM.J1:37
+  to: BAT.J1:8
+  length: 0.252 m
+- id: W013
+  type: W24
+  from: PDM.J1:29
+  to: OBC.J1:6
+  length: 0.252 m
+- id: W014
+  type: W24
+  from: PDM.J1:13
+  to: OBC.J1:4
+  length: 0.252 m
+- id: W015
+  type: W24
+  from: PDM.J1:20
+  to: ADCS.J1:1
+  length: 0.206 m
+- id: W016
+  type: W24
+  from: PDM.J1:6
+  to: ADCS.J1:11
+  length: 0.206 m
+- id: W017
+  type: W24
+  from: PDM.J1:1
+  to: PROP.J1:1
+  length: 0.286 m
+- id: W018
+  type: W24
+  from: PDM.J1:2
+  to: PROP.J1:2
+  length: 0.286 m
+- id: W019
+  type: W24
+  from: PDM.J1:3
+  to: PROP.J1:3
+  length: 0.286 m
+- id: W020
+  type: W24
+  from: PDM.J1:24
+  to: PROP.J1:16
+  length: 0.286 m
+- id: W021
+  type: W24
+  from: PDM.J1:25
+  to: PROP.J1:17
+  length: 0.286 m
+- id: W022
+  type: W24
+  from: PDM.J1:26
+  to: PROP.J1:18
+  length: 0.286 m
+- id: W023
+  type: COAX
+  from: TTC.J2:1
+  to: ANT_Z.J1:1
+  length: 0.251 m
+- id: W024
+  type: COAX
+  from: TTC.J3:1
+  to: ANT_N.J1:1
+  length: 0.553 m
+- id: W025
+  type: COAX
+  from: TTC.J4:1
+  to: ANT_U.J1:1
+  length: 0.220 m
+- id: W026
+  type: W26
+  from: PL.J2:1
+  to: PROP.J1:4
+  length: 0.374 m
+- id: W027
+  type: W26
+  from: PL.J2:2
+  to: PROP.J1:5
+  length: 0.374 m
+- id: W028
+  type: W26
+  from: PROP.J1:6
+  to: PDM.J2:1
+  length: 0.297 m
+- id: W029
+  type: W26
+  from: PROP.J1:7
+  to: PDM.J2:2
+  length: 0.297 m
+- id: W030
+  type: W26
+  from: PDM.J2:3
+  to: ADCS.J2:1
+  length: 0.206 m
+- id: W031
+  type: W26
+  from: PDM.J2:4
+  to: ADCS.J2:2
+  length: 0.206 m
+- id: W032
+  type: W26
+  from: ADCS.J2:3
+  to: OBC.J2:1
+  length: 0.275 m
+- id: W033
+  type: W26
+  from: ADCS.J2:4
+  to: OBC.J2:2
+  length: 0.275 m
+- id: W034
+  type: W26
+  from: OBC.J2:3
+  to: GPS.J1:2
+  length: 0.206 m
+- id: W035
+  type: W26
+  from: OBC.J2:4
+  to: GPS.J1:3
+  length: 0.206 m
+- id: W036
+  type: W26
+  from: GPS.J1:4
+  to: TTC.J1:2
+  length: 0.263 m
+- id: W037
+  type: W26
+  from: GPS.J1:5
+  to: TTC.J1:3
+  length: 0.263 m
+- id: W038
+  type: W26
+  from: PL.J2:3
+  to: PROP.J1:8
+  length: 0.374 m
+- id: W039
+  type: W26
+  from: PL.J2:4
+  to: PROP.J1:9
+  length: 0.374 m
+- id: W040
+  type: W26
+  from: PROP.J1:10
+  to: PDM.J2:5
+  length: 0.297 m
+- id: W041
+  type: W26
+  from: PROP.J1:11
+  to: PDM.J2:6
+  length: 0.297 m
+- id: W042
+  type: W26
+  from: PDM.J2:7
+  to: ADCS.J2:5
+  length: 0.206 m
+- id: W043
+  type: W26
+  from: PDM.J2:8
+  to: ADCS.J2:6
+  length: 0.206 m
+- id: W044
+  type: W26
+  from: ADCS.J2:7
+  to: OBC.J2:5
+  length: 0.275 m
+- id: W045
+  type: W26
+  from: ADCS.J2:8
+  to: OBC.J2:6
+  length: 0.275 m
+- id: W046
+  type: W26
+  from: OBC.J2:7
+  to: GPS.J1:6
+  length: 0.206 m
+- id: W047
+  type: W26
+  from: OBC.J2:8
+  to: GPS.J1:7
+  length: 0.206 m
+- id: W048
+  type: W26
+  from: GPS.J1:8
+  to: TTC.J1:5
+  length: 0.263 m
+- id: W049
+  type: W26
+  from: GPS.J1:15
+  to: TTC.J1:9
+  length: 0.263 m
+- id: W050
+  type: W26
+  from: OBC.J2:9
+  to: PL.J2:5
+  length: 0.351 m
+- id: W051
+  type: W26
+  from: OBC.J2:10
+  to: PL.J2:9
+  length: 0.351 m
+- id: W052
+  type: W26
+  from: PL.J2:6
+  to: OBC.J2:11
+  length: 0.351 m
+- id: W053
+  type: W26
+  from: PL.J2:7
+  to: OBC.J2:21
+  length: 0.351 m
+- id: W054
+  type: W26
+  from: ADCS.J2:9
+  to: ST1.J1:2
+  length: 0.341 m
+- id: W055
+  type: W26
+  from: ADCS.J2:10
+  to: ST1.J1:3
+  length: 0.341 m
+- id: W056
+  type: W26
+  from: ADCS.J2:11
+  to: ST2.J1:2
+  length: 0.341 m
+- id: W057
+  type: W26
+  from: ADCS.J2:12
+  to: ST2.J1:3
+  length: 0.341 m
+- id: W058
+  type: W24
+  from: ADCS.J1:7
+  to: ST1.J1:1
+  length: 0.329 m
+- id: W059
+  type: W24
+  from: ADCS.J1:12
+  to: ST1.J1:8
+  length: 0.329 m
+- id: W060
+  type: W24
+  from: ADCS.J1:8
+  to: ST2.J1:1
+  length: 0.329 m
+- id: W061
+  type: W24
+  from: ADCS.J1:3
+  to: ST2.J1:8
+  length: 0.329 m
+- id: W062
+  type: W24
+  from: ADCS.J1:6
+  to: GPS.J1:1
+  length: 0.263 m
+- id: W063
+  type: W24
+  from: ADCS.J1:4
+  to: GPS.J1:11
+  length: 0.263 m
+- id: W064
+  type: W26
+  from: BAT.J1:2
+  to: OBC.J2:12
+  length: 0.297 m
+- id: W065
+  type: W26
+  from: BAT.J1:3
+  to: OBC.J2:13
+  length: 0.297 m
+- id: W066
+  type: W24
+  from: PDM.J1:10
+  to: WING_PY.J1:1
+  length: 0.415 m
+- id: W067
+  type: W24
+  from: PDM.J1:31
+  to: WING_PY.J1:8
+  length: 0.415 m
+- id: W068
+  type: W24
+  from: PDM.J1:15
+  to: WING_MY.J1:1
+  length: 0.415 m
+- id: W069
+  type: W24
+  from: PDM.J1:36
+  to: WING_MY.J1:8
+  length: 0.415 m
+- id: W070
+  type: W26
+  from: WING_PY.J1:2
+  to: PDM.J2:9
+  length: 0.427 m
+- id: W071
+  type: W26
+  from: WING_PY.J1:3
+  to: PDM.J2:10
+  length: 0.427 m
+- id: W072
+  type: W26
+  from: WING_MY.J1:2
+  to: PDM.J2:11
+  length: 0.427 m
+- id: W073
+  type: W26
+  from: WING_MY.J1:3
+  to: PDM.J2:12
+  length: 0.427 m
+connectors:
+- ref: P-PL.J1
+  pn: EO1-1190-MDM9
+  name: Micro-D 9-way plug with backshell
+  mass: 4.5 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: P-PL.J2
+  pn: EO1-1190-MDM9
+  name: Micro-D 9-way plug with backshell
+  mass: 4.5 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: P-ST1.J1
+  pn: EO1-1190-MDM9
+  name: Micro-D 9-way plug with backshell
+  mass: 4.5 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: P-ST2.J1
+  pn: EO1-1190-MDM9
+  name: Micro-D 9-way plug with backshell
+  mass: 4.5 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: P-PROP.J1
+  pn: EO1-1190-MDM21
+  name: Micro-D 21-way plug with backshell
+  mass: 7.5 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: P-ANT_Z.J1
+  pn: EO1-1190-SMA
+  name: SMA RF plug
+  mass: 2.0 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: P-ANT_N.J1
+  pn: EO1-1190-SMA
+  name: SMA RF plug
+  mass: 2.0 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: P-ANT_U.J1
+  pn: EO1-1190-MMCX
+  name: MMCX RF plug
+  mass: 1.0 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: P-BAT.J1
+  pn: EO1-1190-MDM9
+  name: Micro-D 9-way plug with backshell
+  mass: 4.5 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: P-PDM.J1
+  pn: EO1-1190-MDM37
+  name: Micro-D 37-way plug with backshell
+  mass: 11.0 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: P-PDM.J2
+  pn: EO1-1190-MDM15
+  name: Micro-D 15-way plug with backshell
+  mass: 6.0 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: P-OBC.J1
+  pn: EO1-1190-MDM9
+  name: Micro-D 9-way plug with backshell
+  mass: 4.5 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: P-OBC.J2
+  pn: EO1-1190-MDM21
+  name: Micro-D 21-way plug with backshell
+  mass: 7.5 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: P-TTC.J1
+  pn: EO1-1190-MDM9
+  name: Micro-D 9-way plug with backshell
+  mass: 4.5 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: P-TTC.J2
+  pn: EO1-1190-SMA
+  name: SMA RF plug
+  mass: 2.0 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: P-TTC.J3
+  pn: EO1-1190-SMA
+  name: SMA RF plug
+  mass: 2.0 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: P-TTC.J4
+  pn: EO1-1190-MMCX
+  name: MMCX RF plug
+  mass: 1.0 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: P-ADCS.J1
+  pn: EO1-1190-MDM15
+  name: Micro-D 15-way plug with backshell
+  mass: 6.0 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: P-ADCS.J2
+  pn: EO1-1190-MDM15
+  name: Micro-D 15-way plug with backshell
+  mass: 6.0 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: P-GPS.J1
+  pn: EO1-1190-MDM15
+  name: Micro-D 15-way plug with backshell
+  mass: 6.0 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: P-WING_PY.J1
+  pn: EO1-1190-MDM9
+  name: Micro-D 9-way plug with backshell
+  mass: 4.5 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+- ref: P-WING_MY.J1
+  pn: EO1-1190-MDM9
+  name: Micro-D 9-way plug with backshell
+  mass: 4.5 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 8 wk
+    p: 16 wk
+contacts:
+- pn: EO1-1190-CT24
+  name: Crimp contact, size 22-28 AWG
+  qty: 140
+  mass: 0.05 gram
+  lead:
+    dist: pert
+    o: 4 wk
+    m: 6 wk
+    p: 12 wk

@@ -4,7 +4,7 @@
 
 Dependability asks whether the spacecraft will do its job. Safety asks whether it will hurt anyone or anything while trying: the people who build and test it, the launch site, the launch vehicle, the other payloads in the dispenser, and the public. The two use some of the same tools (hazard analysis is a close relative of the FMECA, and failure tolerance is a statement about fault-tree cut sets), but safety has a different authority. The project decides how much dependability it can afford. The launch safety authority decides whether the spacecraft may be integrated at all, and its requirements are not negotiable in the way a reliability target is.
 
-A CubeSat carries two stored energies that a launch safety engineer cares about immediately, a lithium-ion battery and, on EOSAT-1, a pressurised propellant tank, plus RF transmitters and spring-loaded deployables that must stay inert until the spacecraft is clear of the launch vehicle. This chapter teaches the safety programme and the hazard analysis of the ECSS Q-40 branch, the failure-tolerance and inhibit rules that follow from them, the battery and pressure-vessel hazards, and the safety data package; it then audits EOSAT-1 against the CDS and finds one function that has fewer inhibits than the specification requires.
+A CubeSat carries two stored energies that a launch safety engineer cares about immediately, a lithium-ion battery and, on many CubeSats, a pressurised propellant tank, plus RF transmitters and spring-loaded deployables that must stay inert until the spacecraft is clear of the launch vehicle. This chapter teaches the safety programme and the hazard analysis of the ECSS Q-40 branch, the failure-tolerance and inhibit rules that follow from them, the battery and pressure-vessel hazards, and the safety data package; it then audits EOSAT-1 against the CDS and finds one function that has fewer inhibits than the specification requires.
 
 ## Learning objectives
 
@@ -116,7 +116,7 @@ $$E_{\mathrm{adi}} = \frac{p_0 V}{\gamma - 1}\left[1 - \left(\frac{p_a}{p_0}\rig
 
 with $\gamma$ the ratio of specific heats. A rupture is closer to adiabatic, and $E_{\mathrm{adi}} < E_{\mathrm{iso}}$ for every $\gamma > 1$. Both scale with $p_0 V$, which has units of energy and is the quickest order-of-magnitude check.
 
-EOSAT-1's blowdown tank has a volume of 560 cm³, holds 0.400 kg of LMP-103S (ADN-based) propellant at 1240 kg/m³, and is pressurised to 22.0 bar at the beginning of life (`prop.yaml`). The pressurant is not named in the configuration; this book uses nitrogen, $\gamma = 1.4$ [EXTENSION X7]. The ullage is
+EOSAT-1's iodine thruster stores no pneumatic energy: its 0.378 kg of iodine is a solid whose vapour pressure is 0.041 kPa at 25 °C and 12.1 kPa even at the 113.7 °C melting point, and there is no pressurant (`prop.yaml`; S5 Chapter 16). The former monopropellant module, which the series carried until 4 December 2026, is the worked example of this section, with its values held as constants in `analysis/ch08_safety.py`. Its blowdown tank had a volume of 560 cm³, held 0.400 kg of LMP-103S (ADN-based) propellant at 1240 kg/m³, and was pressurised to 22.0 bar at the beginning of life. The pressurant is not named in the configuration; this book uses nitrogen, $\gamma = 1.4$ [EXTENSION X7]. The ullage is
 
 $$V_0 = 560\ \mathrm{cm^3} - \frac{400\ \mathrm{g}}{1.240\ \mathrm{g/cm^3}} = 237.4\ \mathrm{cm^3} ,$$
 
@@ -124,17 +124,19 @@ so $p_0 V_0 = 522.3$ J, and the pneumatic energy at the beginning of life lies b
 
 ![Figure 8.2](figures/out/fig_d4_08_2_tank_energy.png)
 
-**Figure 8.2** — Pneumatic energy that EOSAT-1's tank would release on expansion to 1 atm, against tank pressure over an isothermal blowdown from 22.0 bar to 9.33 bar. The shaded band lies between the adiabatic (nitrogen) and isothermal limits.
+**Figure 8.2** — Pneumatic energy that the former EOSAT-1 monopropellant tank (flown in the series until 4 December 2026; the iodine thruster has none) would release on expansion to 1 atm, against tank pressure over an isothermal blowdown from 22.0 bar to 9.33 bar. The shaded band lies between the adiabatic (nitrogen) and isothermal limits.
 
 *[Source: `prop.yaml`; extension X7; values from `analysis/ch08_safety.py`; drawn by `figures/scripts/fig_d4_08_2_tank_energy.py`]*
 
-The battery's 360 kJ is about 224 times the tank's isothermal 1608 J, so the battery dominates EOSAT-1's stored-energy hazard by more than two orders of magnitude. The tank still needs its own treatment, because its failure mode (fragments and a release of propellant) is different and because pressure systems carry their own requirements: the CDS sends propulsion systems to AFSPCMAN 91-710 Volume 3 for design, integration and test [CDS-R14.1, 2.1.3]. That document, which this book has not yet verified, sets the classification of pressure vessels and their design and test factors; under ECSS, a pressure vessel is a design-for-minimum-risk item whose safety rests on margins, fracture control and proof testing [ECSS-L2-Q40-2023].
+With the former module the battery's 360 kJ was about 224 times the tank's isothermal 1608 J; with the iodine thruster the battery is the only stored energy of that kind on board. A tank, where a design has one, still needs its own treatment, because its failure mode (fragments and a release of propellant) is different and because pressure systems carry their own requirements: the CDS sends propulsion systems to AFSPCMAN 91-710 Volume 3 for design, integration and test [CDS-R14.1, 2.1.3]. That document, which this book has not yet verified, sets the classification of pressure vessels and their design and test factors; under ECSS, a pressure vessel is a design-for-minimum-risk item whose safety rests on margins, fracture control and proof testing [ECSS-L2-Q40-2023].
 
-### 8.5.2 Green monopropellant handling
+### 8.5.2 Iodine and green monopropellant handling
+
+EOSAT-1's iodine is a solid, loaded into the thruster's porous matrix by the supplier before delivery, so the integrator and the launch site do no propellant loading. Iodine vapour is toxic and corrosive, and the unit releases it only when the reservoir is heated (80–110 °C) without a discharge; the hazard report (HZ-04) therefore controls hot tests and storage temperature, and the unit enters the safety data package as a hazardous-material declaration of 0.378 kg of solid iodine (S5 Chapter 16). The paragraphs below describe the former LMP-103S module, kept as the example of a liquid propellant that needs loading at the range.
 
 LMP-103S is an ammonium dinitramide (ADN) blend used in monopropellant thrusters with a heated catalyst bed. Its hazard report treats it as a toxic and energetic liquid: loading is a hazardous operation with its own procedure, protective equipment and controlled area, and the loaded spacecraft is handled under the range's rules for fuelled payloads. On EOSAT-1 the thruster also needs its catalyst bed above 180 °C before firing (`prop.yaml: interlocks.catbed_min_c`), heated by a 12 W heater (`catbed_heater_w`), so the catalyst-bed heater is itself a thermal hazard on the ground and a power load in flight.
 
-The propulsion inhibits are the richest set on the spacecraft, as the inhibit audit of Section 8.7.2 shows: the battery-to-bus chain, the `prop` power line held off by default (`eps.yaml: power_lines.prop: false`), two latching valves in series in the feed (`prop.yaml` publishes `latch_a_state` and `latch_b_state`) and a flow-control valve, and in software a two-step arm with a code (`arm_code: 0xA5C3`) that must be followed by the firing command within a 300 s window (`arm_window_s`), plus an interlock that refuses firing below spacecraft phase 6 (`interlocks.min_phase`). Counting only hardware that physically interrupts the path, the propulsion function has more than the three inhibits the CDS asks for, and the software arm adds protection against operator error.
+The propulsion inhibits are the richest set on the spacecraft, as the inhibit audit of Section 8.7.2 shows: the battery-to-bus chain, the `prop` power line held off by default (`eps.yaml: power_lines.prop: false`), two latching valves in series in the feed (`prop.yaml` publishes `latch_a_state` and `latch_b_state`) and a flow-control valve, and in software a two-step arm with a code (`arm_code: 0xA5C3`) that must be followed by the firing command within a 300 s window (`arm_window_s`), plus an interlock that refuses firing below spacecraft phase 6 (`interlocks.min_phase`). Counting only hardware that physically interrupts the path, the propulsion function has more than the three inhibits the CDS asks for, and the software arm adds protection against operator error. With the iodine thruster the hardware barriers are the battery-to-bus chain, the `prop` line held off by default, the reservoir heater and the power unit's high-voltage enable; S5 has still to show the last two independent of the line switch (S5-DR-14), so Table 8.2 counts three. The description above is the former module's.
 
 ## 8.6 Hazardous materials and the range-safety documents
 
@@ -154,12 +156,12 @@ Table 8.1 is EOSAT-1's preliminary hazard list for ground processing, launch and
 |---|---|---|---|---|---|
 | HZ-01 | Battery thermal runaway (360 kJ electrical, plus chemical) | Ground charging, storage, launch | Injury to personnel; fire in facility or dispenser | Catastrophic | Cell screening; protection circuit (CDS 2.3.6); RBF and deployment switches; charge procedure with monitored limits; containment |
 | HZ-02 | Battery external short (bound 672 A) | Integration, harness mating | Burns; damage to spacecraft and GSE | Critical | Fused GSE; RBF in place during mating; insulated tools; connector keying |
-| HZ-03 | Tank rupture (764–1608 J pneumatic; toxic propellant) | Loading, transport, launch | Fragments; toxic release; injury | Catastrophic | Design for minimum risk; proof test; leak test; loading procedure |
-| HZ-04 | Propellant leak (LMP-103S) | Loading, storage | Exposure of personnel; contamination | Critical | Series latch valves; leak test; protective equipment; controlled area |
-| HZ-05 | Inadvertent thruster firing | Dispenser, first hour | Damage to launch vehicle or other payloads | Catastrophic | Battery-to-bus chain; `prop` line off; latch valves A and B; arm code and phase interlock |
+| HZ-03 | Tank rupture | — | — | — | Retired 4 December 2026: the iodine thruster has no pressurised tank (iodine vapour ≤ 12.1 kPa at 113.7 °C, S5 Chapter 16). The former module's 764–1608 J tank is kept in §8.5 as a worked example |
+| HZ-04 | Iodine release (0.378 kg solid, loaded by the supplier) | Storage, integration, thermal test | Exposure of personnel to iodine vapour; corrosion and contamination of nearby hardware | Critical | Unit sealed and loaded before delivery; reservoir heater off outside test; hazardous-material declaration; ventilation and protective equipment during hot tests |
+| HZ-05 | Inadvertent thruster firing | Dispenser, first hour | Damage to launch vehicle or other payloads (0.80 mN, 1100 V grids) | Catastrophic | Battery-to-bus chain; `prop` line off; reservoir heater off; power-unit high-voltage enable; arm code and phase interlock |
 | HZ-06 | Inadvertent RF transmission (S-band 2 W; UHF 1 W) | Dispenser, first 45 min | Interference with the launch vehicle or other payloads; regulatory breach | Catastrophic (range classification) | Battery-to-bus chain; `ttc_tx` line off; transmit timers; see D4-DR-07 |
 | HZ-07 | Inadvertent deployment (wings, patches, UHF dipole, magnetometer boom) | Dispenser | Jam in dispenser; damage to neighbours | Catastrophic (range classification) | Battery-to-bus chain; burn-wire enable switch (X8); 30-minute wait |
-| HZ-08 | Catalyst-bed heater (>180 °C) | Ground test | Burns; ignition of nearby material | Critical | `prop` line off by default; test procedure; temperature telemetry |
+| HZ-08 | Reservoir heater (80–110 °C) and grid high voltage (about 1100 V, assumed) | Ground test | Burns; electric shock; iodine release if over-heated | Critical | `prop` line off by default; test procedure; temperature telemetry |
 | HZ-09 | Outgassing and contamination | Dispenser, orbit | Contamination of other payloads' optics | Critical | Materials list against CDS 2.1.7 limits (Chapter 12); bake-out |
 
 *[Source: CDS-R14.1; ECSS-L2-Q40-2023; values from `eps.yaml`, `prop.yaml`, `ttc.yaml` and `analysis/ch08_safety.py`; severity assignments are this book's]*
@@ -183,7 +185,7 @@ EOSAT-1's configuration models the software side of its inhibits: it starts in t
 | S-band transmission | deployment switch 1; deployment switch 2; `ttc_tx` line switch (default off) | 3 | bootloader start; TX auto-off 300 s | 3 (2.3.7) | Meets, if the `ttc_tx` switch is independent of the switches' control |
 | UHF beacon transmission | deployment switch 1; deployment switch 2 | 2 | `beacon_tx_on` default true; separation timer | 3 (2.3.7) | **Does not meet** (D4-DR-07) |
 | Deployables | deployment switch 1; deployment switch 2; burn-wire enable switch (X8) | 3 | deploy commands not issued before the timer | 3 (2.3.8) | Meets with X8 |
-| Propulsion | deployment switch 1; deployment switch 2; `prop` line switch; latch valve A; latch valve B | 5 | arm code within 300 s; phase ≥ 6 interlock | 3 (2.1.4) | Meets |
+| Propulsion | deployment switch 1; deployment switch 2; `prop` line switch; reservoir heater off; power-unit HV enable | 3 counted (5 listed) | arm code within 300 s; phase ≥ 6 interlock | 3 (2.1.4) | Meets with the three counted; the heater and HV enable count only once S5-DR-14 shows them independent of the line switch |
 
 *[Source: CDS-R14.1; `eps.yaml`, `ttc.yaml`, `prop.yaml`, `mission.yaml`; extension X8; audit in `analysis/ch08_safety.py`]*
 
@@ -202,22 +204,21 @@ The beacon row is the finding. The UHF beacon is a separate radio on the non-swi
 | Battery capacity in ampere-hours | 3.47 Ah | 100 Wh / 28.8 V |
 | Energy per cell | 12.5 Wh at 3.60 V nominal, 4.20 V full charge | 8 cells in series |
 | Short-circuit bound at full charge | 672 A, 22 579 W | 33.6 V, 0.05 Ω model resistance |
-| Tank volume, ullage, pressure | 560 cm³; 237.4 cm³ at BOL; 22.0 bar BOL, 9.33 bar EOL | `prop.yaml`; ullage computed |
-| Pneumatic energy at BOL | 764 J (adiabatic, N₂) to 1608 J (isothermal) | Section 8.5.1, X7 |
-| Pneumatic energy at EOL | 613 J (adiabatic) to 1160 J (isothermal) | isothermal blowdown |
-| Battery energy / tank isothermal energy | 224 | ratio |
+| Propulsion pressure system | None: 0.378 kg solid iodine; vapour 6.0 kPa at 100 °C, 10.0 kPa at the 110 °C limit, 12.1 kPa at the 113.7 °C melting point; no pressurant | `prop.yaml`; S5 Chapter 16 |
+| Hazardous material declared | 0.378 kg iodine (corrosive, harmful), solid in the thruster's matrix | `prop.yaml`; V2 Chapter 12 |
+| *Former module (until 4 December 2026), kept as the worked example of §8.5.1* | *tank 560 cm³, 237.4 cm³ ullage at BOL, 22.0 → 9.33 bar; pneumatic energy 764–1608 J at BOL, 613–1160 J at EOL; battery/tank ratio 224* | *`analysis/ch08_safety.py` (held constants), X7* |
 
-*[Source: `eps.yaml`, `prop.yaml`; extension X7; `analysis/ch08_safety.py` (all computed values); NUMBERS.md H6 for the BOL values]*
+*[Source: `eps.yaml`, `prop.yaml`; extension X7; `analysis/ch08_safety.py` (all computed values); NUMBERS.md H6 for the former module's BOL values; iodine vapour pressures from the design note EOSAT1_IODINE_BASELINE.md §7]*
 
 ### 8.7.4 The safety data package summary
 
 The summary that goes to the launch broker for EOSAT-1, in the order of the ECSS contents of Section 8.6:
 
-1. **System description.** 6U Earth-observation CubeSat, 12.40 kg wet (above the CDS 6U figure of 12.00 kg; the series baseline carries it as a waiver, owned by V2, within the 6UXL slot limit), 100 Wh lithium-ion battery, 560 cm³ blowdown tank with 0.400 kg of LMP-103S at 22.0 bar, S-band transmitter at 2 W RF and UHF beacon at 1 W RF, and four kinds of deployable (solar wings, S-band patches, UHF dipole, magnetometer boom).
+1. **System description.** 6U Earth-observation CubeSat, 12.378 kg wet (above the CDS 6U figure of 12.00 kg; the series baseline carries it as a waiver, owned by V2, within the 6UXL slot limit), 100 Wh lithium-ion battery, iodine gridded-ion thruster with 0.378 kg of solid iodine (hazardous material; no pressure vessel), S-band transmitter at 2 W RF and UHF beacon at 1 W RF, and four kinds of deployable (solar wings, S-band patches, UHF dipole, magnetometer boom).
 2. **Hazard analysis.** Table 8.1 with a hazard report per hazard; severity per ECSS-Q-ST-40-02C.
 3. **Inhibits.** Table 8.2 with the circuit diagram of the battery-to-bus chain and each line switch; the independence argument for each inhibit (separate actuators, no shared control signal); the open item D4-DR-07.
 4. **Battery.** Cell type, lot and screening; protection circuit description and its test evidence (overcharge, overdischarge, short-circuit); thermal control and FDIR limits (Chapter 5, EPS-04); the stored energy of Table 8.3; transport classification.
-5. **Pressure system.** Tank design data, maximum expected operating pressure, proof and leak test results, pressurant and propellant, loading procedure, hazardous-operations list; compliance with AFSPCMAN 91-710 Volume 3 as the CDS requires.
+5. **Pressure system and hazardous materials.** EOSAT-1 has no pressure system since the change to the iodine thruster; the package states that, with the vapour-pressure argument, and declares the 0.378 kg of solid iodine and the lithium-ion cells as hazardous materials with their handling precautions. A chemical module would need tank design data, maximum expected operating pressure, proof and leak test results, pressurant and propellant, loading procedure and hazardous-operations list, in compliance with AFSPCMAN 91-710 Volume 3 as the CDS requires.
 6. **Hazardous materials.** Propellant safety data; materials list against CDS 2.1.6 and 2.1.7 (Chapter 12).
 7. **Timing.** Deployment wait and first-transmission time against CDS 2.4.4 and 2.4.5, with the open V1/V2 finding on the 45-minute rule.
 8. **Verification tracking log.** Every control with method, evidence and status; open items, waivers and deviations listed.
@@ -226,7 +227,7 @@ The summary that goes to the launch broker for EOSAT-1, in the order of the ECSS
 
 - The ECSS safety programme finds hazards by energy source and phase, assigns severity to consequences, controls hazards in an order of precedence that prefers design over procedure, and documents each in a hazard report verified to closure.
 - No single failure may be critical or catastrophic and no two catastrophic; common causes count as single failures. For CubeSats this becomes three independent inhibits on RF transmission, deployables and propulsion (CDS 2.3.7, 2.3.8, 2.1.4), with timers not counted.
-- EOSAT-1 stores 360 kJ in its battery and 764 to 1608 J in its tank at the beginning of life; the battery dominates by a factor of 224. The ullage computation reproduces the configured 9.33 bar end-of-life pressure.
+- EOSAT-1 stores 360 kJ in its battery; its iodine thruster stores no pneumatic energy. The former module's tank held 764 to 1608 J at the beginning of life, 224 times less than the battery, and its ullage computation reproduces the 9.33 bar end-of-life pressure.
 - The inhibit audit with extension X8 shows that the S-band transmitter, the deployables and the propulsion system meet the CDS counts, and that the UHF beacon, on the non-switchable `ttc_rx` line, has two hardware inhibits in the dispenser instead of three (D4-DR-07).
 
 ## Problems
@@ -235,11 +236,11 @@ The summary that goes to the launch broker for EOSAT-1, in the order of the ECSS
 
 **8.2** Show, using the fault-tree notation of Chapter 6, that three independent inhibits in series give two-failure tolerance against inadvertent transmission. If each inhibit fails closed with probability $10^{-3}$, compute the probability of inadvertent transmission with two and with three independent inhibits, and with three inhibits sharing a common cause of β = 0.05.
 
-**8.3** A 2-litre tank holds helium at 10 bar. Compute its isothermal and adiabatic stored energy for expansion to 1 atm, and compare with EOSAT-1's tank.
+**8.3** A 2-litre tank holds helium at 10 bar. Compute its isothermal and adiabatic stored energy for expansion to 1 atm, and compare with the former EOSAT-1 tank of §8.5.1.
 
 **8.4** An 8-cell pack is to fly on a rideshare. One cell can be driven into thermal runaway by an internal short. What test evidence would you offer the launch provider to show that runaway does not propagate to the other cells, and what design features would you show?
 
-**8.5** Write the hazard report for EOSAT-1's LMP-103S propellant during loading, with all the fields of Section 8.2.3, including the propagation time.
+**8.5** Write the hazard report for the iodine in EOSAT-1's thruster during integration and launch-site storage (corrosive vapour from a warm reservoir; condensation on cold optics), and, for comparison, for the former module's LMP-103S propellant during loading, with all the fields of Section 8.2.3, including the propagation time.
 
 **8.6** Map each CDS requirement used in this chapter (2.1.3, 2.1.4, 2.1.6, 2.1.7, 2.3.1, 2.3.2, 2.3.5, 2.3.6, 2.3.7, 2.3.8, 2.4.4, 2.4.5) to a verification method (analysis, test, inspection, review of design) and to the evidence you would put in the verification tracking log.
 
@@ -249,11 +250,11 @@ The summary that goes to the launch broker for EOSAT-1, in the order of the ECSS
 
 ### Answers
 
-**8.1** Open answer; the list should include at least HZ-01 to HZ-04 and HZ-08 of Table 8.1, plus handling (mass 12.40 kg) and electrostatic discharge.
+**8.1** Open answer; the list should include at least HZ-01 to HZ-04 and HZ-08 of Table 8.1, plus handling (mass 12.378 kg), iodine vapour from a warm reservoir and electrostatic discharge.
 
 **8.2** Cut set of size three; two independent: $10^{-6}$; three independent: $10^{-9}$; three with β = 0.05: $5.00 \times 10^{-5}$.
 
-**8.3** $pV$ = 2000 J; isothermal 4579 J; adiabatic (helium) 1799 J. About 2.85 times EOSAT-1's isothermal 1608 J.
+**8.3** $pV$ = 2000 J; isothermal 4579 J; adiabatic (helium) 1799 J. About 2.85 times the former EOSAT-1 tank's isothermal 1608 J.
 
 **8.4** Open answer: a propagation test on a representative pack with one cell triggered (heater or nail), temperature records of the neighbours, cell spacing or barriers, venting path, and the protection circuit's response.
 

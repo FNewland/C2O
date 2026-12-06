@@ -20,6 +20,9 @@ from typing import Any
 
 import yaml
 
+from . import _core as _c2o_core_path  # noqa: F401,E402  (puts c2o_core on the path)
+from c2o_core.casefile import without_meta  # provenance keys context, seeded_from  # noqa: E402
+
 from . import TOOL, __version__
 from . import card as _card, catalog as _catalog, coverage as _cov, ncr as _ncr, render
 from . import report as _report
@@ -61,7 +64,7 @@ class CaseResult:
 
 
 def _read(path: Path) -> dict:
-    doc = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    doc = without_meta(yaml.safe_load(Path(path).read_text(encoding="utf-8")))
     if not isinstance(doc, dict):
         raise CaseError(f"{path}: a case file is a mapping")
     return doc

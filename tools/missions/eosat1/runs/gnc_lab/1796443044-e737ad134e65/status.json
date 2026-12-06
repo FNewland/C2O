@@ -1,0 +1,1 @@
+{"state": "done", "tool": "gnc_lab", "source": "case", "case": "eosat1_control.yaml", "lang": "en", "context": {"phase": "C"}, "seeded_from": [{"tool": "adcsbud", "case": "eosat1_disturbances.yaml", "output": "rss", "value": 6.48e-07}], "exit_code": 0, "passed": true, "error": null, "denied": false}

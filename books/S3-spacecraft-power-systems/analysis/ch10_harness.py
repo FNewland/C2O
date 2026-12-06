@@ -39,7 +39,7 @@ V_MIN = 24.0
 LENGTH = {"obc": 0.15, "ttc_rx": 0.25, "ttc_tx": 0.25, "payload": 0.35, "fpa_cooler": 0.35,
           "htr_bat": 0.20, "htr_obc": 0.15, "aocs_wheels": 0.30, "prop": 0.40}
 P_MAX = {"obc": 6.0, "ttc_rx": 1.5, "ttc_tx": 11.0, "payload": 5.5, "fpa_cooler": 15.0,
-         "htr_bat": 8.0, "htr_obc": 4.0, "aocs_wheels": 15.0, "prop": 14.0}
+         "htr_bat": 8.0, "htr_obc": 4.0, "aocs_wheels": 15.0, "prop": 82.0}  # prop: iodine line 82 W (former 14 W)
 
 
 def awg_ohm_per_m(n: int, T: float = 20.0) -> float:

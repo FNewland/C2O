@@ -1,0 +1,1 @@
+{"state": "done", "tool": "compliance", "source": "case", "case": "eosat1_lifetime_solar_cycle.yaml", "lang": "en", "exit_code": 0, "passed": true, "error": null, "denied": false}

@@ -1,5 +1,7 @@
 # S5 — Tools
 
+> **2026-12-04.** The EOSAT-1 propulsion examples now use the iodine thruster; `tools/dvbud` carries the electric system with arc losses and the former S5 monopropellant cases as `s5_former_monoprop_*.yaml`. The chapter scripts hold the former module's values in `analysis/ch09_common.py`.
+
 What the volume needs from software. Existing simulator capabilities are used and documented, not
 rebuilt. New tools go in `C2O/tools/<name>/` as small MIT-licensed Python packages (README, CLI, YAML
 inputs, tests that reproduce an open benchmark), per the drafting brief §8. `tools/TOOL_MAP.md` does not

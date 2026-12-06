@@ -30,7 +30,7 @@ def test_eosat1_examples_through_the_cli(capsys, tmp_path):
         (("vcd", "--input", EXAMPLES / "requirements", "--at", "CDR"), 0),
         (("testmatrix", "--input", EXAMPLES / "vcd", "--evidence", EXAMPLES / "evidence"), 0),
         (("margins", "--input", EXAMPLES / "budgets" / "eosat1_dv.yaml", "--policy", "eosat1_prop_rule"), 0),
-        (("margins", "--input", EXAMPLES / "budgets" / "eosat1_dv.yaml"), 1),   # fails under ESA's rule
+        (("margins", "--input", EXAMPLES / "budgets" / "eosat1_dv.yaml"), 0),   # iodine thruster: both rules close
         (("margins", "--input", EXAMPLES / "budgets" / "eosat1_power.yaml"), 0),
         (("margins", "--input", EXAMPLES / "budgets" / "eosat1_dv_elr_reserve.yaml"), 0),
         (("margins", "--input", EXAMPLES / "budgets" / "eosat1_mass.yaml"), 1),  # negative against 12.00 kg
@@ -48,9 +48,10 @@ def test_json_output_and_numbers_rows(capsys, tmp_path):
     code, out = _run(capsys, "margins", "--input", EXAMPLES / "budgets" / "eosat1_dv.yaml", "--format", "json",
                      "--out", tmp_path)
     d = json.loads(out.out)
-    assert code == 1 and d["passed"] is False and d["tool"] == "c2o_se_trace"
+    # iodine thruster: both policies close (the former module failed the ESA rule, exit status 1)
+    assert code == 0 and d["passed"] is True and d["tool"] == "c2o_se_trace"
     req = {r["policy"]: round(r["required"], 1) for r in d["result"]["budgets"][0]["results"]}
-    assert req == {"eosat1_prop_rule": 64.1, "esa_sre_pa_2011_097": 74.0}
+    assert req == {"eosat1_prop_rule": 65.8, "esa_sre_pa_2011_097": 75.7}
     text = (tmp_path / "NUMBERS.md").read_text(encoding="utf-8")
     assert "dv required at CDR (eosat1_prop_rule)" in text and "c2o_se_trace" in text
     assert (tmp_path / "margins_result.json").is_file()

@@ -1,8 +1,12 @@
 """Versioned YAML case files (TOOL_MAP principle 3).
 
 A case file starts with ``schema: c2o.<tool>.<case>/<n>``. Unknown keys are
-errors. Values may be quantities with units (``"513 km"``) for keys whose
-dimension is declared, and may pull EOSAT-1 values by reference:
+errors, except the two provenance keys ``context`` and ``seeded_from``
+(TOOLS_WEB section 11, the mission-package contract): a case downloaded from
+the tools host or a worked example carries them, and every loader here drops
+them before checking keys, so the case runs on the command line as it is.
+Values may be quantities with units (``"513 km"``) for keys whose dimension is
+declared, and may pull EOSAT-1 values by reference:
 ``mass: {eosat1: aocs.mass_properties.mass_kg}``.
 """
 from __future__ import annotations
@@ -22,6 +26,17 @@ class CaseError(ValueError):
     pass
 
 
+#: provenance keys a case may carry (written by c2o_core.seed and the tools host); not tool inputs
+META_KEYS = ("context", "seeded_from")
+
+
+def without_meta(doc: Any) -> Any:
+    """``doc`` without the provenance keys :data:`META_KEYS` (a mapping; anything else as is)."""
+    if isinstance(doc, dict) and any(k in doc for k in META_KEYS):
+        return {k: v for k, v in doc.items() if k not in META_KEYS}
+    return doc
+
+
 def load_case(path: str | Path, schema: str, allowed: set[str] | None = None,
               dims: Mapping[str, str] | None = None, eosat1=None) -> dict[str, Any]:
     """Load and check a case file.
@@ -38,7 +53,7 @@ def load_case(path: str | Path, schema: str, allowed: set[str] | None = None,
 
 
 def _load(path, schema, allowed, dims, eosat1):
-    doc = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    doc = without_meta(yaml.safe_load(Path(path).read_text(encoding="utf-8")))
     if not isinstance(doc, dict):
         raise CaseError(f"{path}: a case file is a mapping")
     if doc.get("schema") != schema:

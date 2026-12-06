@@ -1,0 +1,72 @@
+schema: c2o.fpga_flow.seu/1
+title: Scrub period for an SRAM alternative to the EOSAT-1 payload FPGA, with the radenv upset rate
+note: 'Analysis-only values of S6 EXTENSION E14-b (N_c, f_e, port); per-bit rates from S6 NUMBERS H3b (D1 rule 1-10
+  upsets/day/GB and the simulator''s training rate) and Chapter 7 WE7.2. The flight payload FPGA (E8) is flash based
+  and needs no configuration scrubbing.
+
+  '
+config_bits: 100000000.0
+essential_fraction: 0.1
+essential_fraction_range:
+- 0.05
+- 0.3
+upset_rates:
+  D1_low: 1.25e-10 /day
+  D1_high: 1.25e-9 /day
+  simulator: 4.95e-9 /day
+  ch7_sdram: 3.2549e-09 /day
+  ch7_gr712_sram: 4.15e-7 /day
+  radenv_total: 5.0219e-09 /day
+central: radenv_total
+orbit_period: eosat1
+life:
+  eosat1: subsystems/eps.yaml:array_losses.design_life_years
+scrub_periods:
+- 1 s
+- 10 s
+- 60 s
+- 600 s
+- 3600 s
+- 86400 s
+partitions:
+- 1
+- 100
+targets:
+  unavailability:
+  - 1.0e-05
+  - 1.0e-06
+  tmr_life_probability:
+  - 0.001
+port:
+  width_bits: 32
+  clock: 100 MHz
+blind_scrub:
+  width_bits: 4
+  clock: 50 MHz
+monte_carlo:
+  rate: 1e-3 /s
+  scrub_period: 50 s
+  partitions: 4
+  horizon: 2e4 s
+  runs: 20000
+  seed: 1111
+checks:
+  scrub_period: 60 s
+  max_unavailability: 1.0e-05
+  max_tmr_life_probability: 0.001
+  partitions: 1
+context:
+  phase: C
+seeded_from:
+- tool: radenv
+  case: eosat1_see_sdram.yaml
+  output: heavy_ion["GCR LIS (upper bound)"].rate_per_bit_day
+  value: 3.2549e-09
+  unit: per bit per day
+  into: upset_rates.ch7_sdram
+- tool: radenv
+  case: eosat1_see_sdram.yaml
+  output: heavy_ion["GCR LIS (upper bound)"].total_per_bit_day
+  value: 5.0219e-09
+  unit: per bit per day
+  into: upset_rates.radenv_total

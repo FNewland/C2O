@@ -1,10 +1,10 @@
 # Chapter 6 — Handling, Storage and Transport
 
-> **Recommended background.** ECSS-Q-ST-20-08C (Storage, handling and transportation of spacecraft hardware); ECSS-E-ST-32-10C Rev.2 Corr.1 (Structural factors of safety for spaceflight hardware), clause 4.3.1 and Table 4-2; the CubeSat Design Specification Rev. 14.1 on deployment switches, the remove-before-flight pin and the 30 and 45 minute inhibits; LSP-REQ-317.01 Rev. B on RF inhibits. Chapter 5 covers the cleanliness and ESD rules that apply to every operation in this chapter. S1, *Spacecraft Structures*, owns the spacecraft's structural margins; S3 owns battery charge and storage rules; S5 owns the propulsion module's pressure limits; V2, *Launch Interfaces and Procurement*, owns the shipping contract and the launch-site interface.
+> **Recommended background.** ECSS-Q-ST-20-08C (Storage, handling and transportation of spacecraft hardware); ECSS-E-ST-32-10C Rev.2 Corr.1 (Structural factors of safety for spaceflight hardware), clause 4.3.1 and Table 4-2; the CubeSat Design Specification Rev. 14.1 on deployment switches, the remove-before-flight pin and the 30 and 45 minute inhibits; LSP-REQ-317.01 Rev. B on RF inhibits. Chapter 5 covers the cleanliness and ESD rules that apply to every operation in this chapter. S1, *Spacecraft Structures*, owns the spacecraft's structural margins; S3 owns battery charge and storage rules; S5 owns the thruster's temperature limits and test rules; V2, *Launch Interfaces and Procurement*, owns the shipping contract and the launch-site interface.
 
 Between the moment a spacecraft is first assembled and the moment it separates from its dispenser, it is moved dozens of times: lifted onto a bench, rotated to reach a panel, carried to the shaker, lowered into a thermal vacuum chamber, packed into a container, driven or flown to another site, unpacked and moved again. None of these moves is a test, and none of them is in the verification matrix, yet each can damage the spacecraft as surely as an over-test. The engineering of these operations is modest. The discipline is in the configuration checks: knowing, before every move, that every bolt is in, every inhibit is set, the battery is at the right state of charge, and the person who signs the step has looked.
 
-This chapter covers the mechanical ground support equipment (MGSE) and the factors used to size and test it, the safe states that keep a CubeSat with a charged battery and a pressurised propulsion module harmless during AIT, storage, transport and its monitoring, and the lessons of a well-documented handling mishap. On EOSAT-1, the chapter computes the hoisting loads for a lift in a handling fixture, including the case where a sling fails, and the shock the spacecraft sees in a transport container with and without isolators.
+This chapter covers the mechanical ground support equipment (MGSE) and the factors used to size and test it, the safe states that keep a CubeSat with a charged battery and an iodine-loaded electric thruster harmless during AIT, storage, transport and its monitoring, and the lessons of a well-documented handling mishap. On EOSAT-1, the chapter computes the hoisting loads for a lift in a handling fixture, including the case where a sling fails, and the shock the spacecraft sees in a transport container with and without isolators.
 
 ## Learning objectives
 
@@ -12,7 +12,7 @@ By the end of this chapter, you will be able to:
 
 1. Derive hoisting and fail-safe test loads for a spacecraft's lifting interfaces using the ECSS test factors, and distinguish them from the rules that size the lifting equipment itself
 2. Specify a transport container and its monitoring (temperature, humidity, shock) for a spacecraft with a lithium-ion battery and a propulsion system, and show whether transport is enveloped by test
-3. Plan safe states and inhibits during handling: remove-before-flight pin, deployment switches, separation timer, battery state of charge, propellant state
+3. Plan safe states and inhibits during handling: remove-before-flight pin, deployment switches, separation timer, battery state of charge, thruster and reservoir-heater state
 4. Explain from a published mishap why handling procedures need physical configuration checks and witnessed sign-offs
 5. Write a handling procedure for a hazardous operation with hold points and independent verification
 
@@ -24,7 +24,7 @@ Vendor products are named in this chapter as representative examples; no endorse
 
 ### 6.1.1 Handling fixtures, dollies and rotation fixtures
 
-A 6U CubeSat of 12.40 kg wet mass (`prop.yaml`) is light enough for one person to lift, and that is a hazard in itself: it invites lifting by hand, by whatever surface is closest, in whatever orientation is convenient. Deployable wings, antennas, sun sensors and the imager aperture are all on the outside of the box, and the four rails are the only surfaces designed to carry load (they are the dispenser interface). The EOSAT-1 MGSE therefore has one rule: the spacecraft is touched by the rails or by its fixture, never by a panel.
+A 6U CubeSat of 12.378 kg wet mass (`prop.yaml`) is light enough for one person to lift, and that is a hazard in itself: it invites lifting by hand, by whatever surface is closest, in whatever orientation is convenient. Deployable wings, antennas, sun sensors and the imager aperture are all on the outside of the box, and the four rails are the only surfaces designed to carry load (they are the dispenser interface). The EOSAT-1 MGSE therefore has one rule: the spacecraft is touched by the rails or by its fixture, never by a panel.
 
 The MGSE for a CubeSat campaign is a short list:
 
@@ -56,7 +56,7 @@ Keeping the two questions apart prevents a common error: sizing the fixture with
 
 | Input | Value | Basis |
 |---|---|---|
-| Spacecraft wet mass | 12.40 kg | `prop.yaml`: 12.0 kg dry + 0.400 kg propellant |
+| Spacecraft wet mass | 12.378 kg | `prop.yaml`: 12.0 kg dry + 0.378 kg iodine |
 | Handling fixture mass | 4.0 kg | assumption |
 | Sling angle from horizontal, $\beta$ | 60° | assumption (sling geometry) |
 | Hoisting test factor, nominal / fail-safe | 2 / 1 | ECSS-E-ST-32-10 Table 4-2 |
@@ -64,19 +64,19 @@ Keeping the two questions apart prevents a common error: sizing the fixture with
 | GSE design factor on yield | 3 | assumption (project rule; ECSS sets none for GSE) |
 | Fixture rated working load | 25 kg | assumption |
 
-The propellant is carried in the wet mass because the conservative case is a loaded spacecraft; whether EOSAT-1 is fuelled before environmental testing is an open question for the author (PLAN.md Q5), and §6.2.3 discusses both cases.
+The iodine is carried in the wet mass because the thruster arrives loaded and stays loaded through every AIT operation (§6.2.3).
 
-**Method.** The lifted mass is $m$ = 12.40 + 4.0 = 16.40 kg and its weight $W = m g_0$ = 160.8 N (C6.1, C6.2). With two legs at angle $\beta$ to the horizontal, each leg carries
+**Method.** The lifted mass is $m$ = 12.378 + 4.0 = 16.38 kg and its weight $W = m g_0$ = 160.6 N (C6.1, C6.2). With two legs at angle $\beta$ to the horizontal, each leg carries
 
 $$T = \frac{W}{2\sin\beta}$$
 
-which is 92.9 N (C6.3). The hoisting qualification test load at each sling attachment is $K_Q T$ = 185.7 N (C6.4).
+which is 92.7 N (C6.3). The hoisting qualification test load at each sling attachment is $K_Q T$ = 185.7 N (C6.4).
 
 For the fail-safe case, suppose one leg fails. The assembly is then hanging from the other leg, displaced from directly below its attachment by the angle the leg made with the vertical, $\theta_0 = 90° - \beta$ = 30°, and it swings. Treating the assembly as a point mass on the remaining leg, energy conservation gives the tension at the bottom of the swing:
 
 $$T_{max} = W\,(3 - 2\cos\theta_0)$$
 
-which is 203.9 N (C6.5). With $K_Q$ = 1 on this load, the fail-safe test load exceeds the nominal hoisting test load by a factor of 1.10 (C6.6). The sling-loss case governs.
+which is 203.6 N (C6.5). With $K_Q$ = 1 on this load, the fail-safe test load exceeds the nominal hoisting test load by a factor of 1.10 (C6.6). The sling-loss case governs.
 
 For the lug screws, the whole fail-safe load shared by two M6 screws gives 102 N each against a yield load of 9.04 kN per screw (C6.7). With the GSE design factor of 3, the margin of safety
 
@@ -84,7 +84,7 @@ $$\mathrm{MoS} = \frac{F_y}{\mathrm{FOS}\,F} - 1$$
 
 is 28.6 (C6.8). The fixture's proof test at twice its 25 kg rating is a load of 490 N (C6.9).
 
-**Checks.** In the limit $\beta \to 90°$ (vertical legs), $T \to W/2$ = 80.4 N, the expected static share. In the limit $\theta_0 \to 0$, the swing formula returns $T_{max} = W$, the static load on a single vertical leg. A numerical integration of the pendulum equation from $\theta_0$ = 30° gives 203.9 N, the same as the closed form (`analysis/ch06_handling_transport.py`). The point-mass model ignores the rotational inertia of the assembly about its centre of mass, which lowers the peak tension slightly, so the closed form is conservative.
+**Checks.** In the limit $\beta \to 90°$ (vertical legs), $T \to W/2$ = 80.3 N, the expected static share. In the limit $\theta_0 \to 0$, the swing formula returns $T_{max} = W$, the static load on a single vertical leg. A numerical integration of the pendulum equation from $\theta_0$ = 30° gives 203.6 N, the same as the closed form (`analysis/ch06_handling_transport.py`). The point-mass model ignores the rotational inertia of the assembly about its centre of mass, which lowers the peak tension slightly, so the closed form is conservative.
 
 **Interpretation.** The fail-safe case governs, by 10 %, for a 60° sling; at shallower sling angles the nominal case grows faster than the fail-safe case and the order reverses, so the governing case has to be computed for the actual sling geometry. The screw margin, for its part, is very large. Strength is almost never what limits CubeSat MGSE; stiffness, keep-out clearances, positive locking and the correct assembly of the fixture are. The mishap in §6.5 involved a fixture whose bolts had not been installed at all.
 
@@ -126,15 +126,15 @@ For storage, lithium-ion cells age fastest when held fully charged and warm. The
 
 The BPX's thermal ratings set the storage and transport temperature range: discharge (and therefore storage with any load) from −20 °C to +60 °C, charge from 0 °C to +45 °C [GS-BPX]. The EOSAT-1 storage and transport specification is the room's 15–25 °C, well inside both.
 
-### 6.2.3 Propellant and pressure systems
+### 6.2.3 Propellant and high voltage
 
-EOSAT-1 carries a green monopropellant module with 0.400 kg of propellant (`prop.yaml`). A loaded and pressurised propulsion system changes every handling operation: it becomes a hazardous operation with its own safety controls, the launch provider's safety rules apply from loading onwards, and leak checks bracket every move. ECSS-E-ST-35 [ECSS-E-ST-35] sets the general requirements for propulsion AIT, including leak testing and propellant loading.
+EOSAT-1 carries an NPT30-I2-class iodine gridded-ion thruster with 0.378 kg of iodine (`prop.yaml`), stored as a solid in a porous matrix inside the unit's reservoir. Nothing in it is pressurised: the iodine vapour pressure is about 0.04 kPa at room temperature and reaches the 2–6 kPa the thruster runs on only when its reservoir heater holds 80–100 °C [EOSAT1-IODINE §7]. Heating the reservoir releases iodine vapour, which is toxic and corrodes silver, bare aluminium and some coatings, and powering the thruster raises its grids to the order of a kilovolt (`prop.yaml` uses 1100 V within the published 800–1300 V). ECSS-E-ST-35 [ECSS-E-ST-35] sets the general requirements for propulsion AIT.
 
-Whether the module is loaded before environmental testing (so that vibration and TVAC are done on a flight-loaded spacecraft) or at the launch site is open question Q5 in PLAN.md. This chapter assumes the more common CubeSat practice for green monopropellant modules supplied as sealed units: the module arrives from its supplier loaded and sealed, with its pressure and leak status certified, and the safe state is "valves unpowered, propulsion power line OFF" (`eps.yaml power_lines.prop: false`), with the module's own mechanical inhibits in place. If the author's answer is loading at the launch site, the AIT-phase safe state becomes "module dry and vented", the wet mass in Worked example 6.1 falls by 0.400 kg, and loading moves to Chapter 15.
+The iodine change settles open question Q5 of PLAN.md. The unit arrives from its supplier with its iodine loaded, there is no loading operation anywhere in the campaign, and vibration and TVAC are done on a flight-loaded spacecraft. The AIT safe state is "propulsion power line OFF, reservoir heater OFF" (`eps.yaml power_lines.prop: false`; `HEATER_THRUSTER` off), with the exit plane covered whenever the spacecraft is out of the chamber. Storage and transport at the room's 15–25 °C sit inside the unit's listed −40 to +50 °C operating range [SATSEARCH-NPT30]. The shipping documents declare the iodine as a hazardous material carried on board (V2, *Launch Interfaces and Procurement*).
 
 ### 6.2.4 Writing a hazardous handling procedure
 
-The battery installation, the first application of power, the propulsion module integration and any lift are hazardous operations. Their procedures follow the general format of Chapter 7 and add four features:
+The battery installation, the first application of power, the thruster integration and any lift are hazardous operations. Their procedures follow the general format of Chapter 7 and add four features:
 
 1. **A safe-state block at the start and the end**, stating the configuration to be verified (RBF in, switches depressed, propulsion line off, battery voltage in range) and how each item is verified (by looking, by measurement, by telemetry).
 2. **Hold points** before each irreversible or high-energy step, at which the test conductor stops and the quality representative inspects and signs before work continues. A hold point that is signed without the inspection having been made is worse than no hold point, because it creates a false record.
@@ -275,7 +275,7 @@ A university CubeSat team shares equipment, works long hours near a deadline, ha
 |---|---|
 | MGSE | Handling fixture on the rails, rotation fixture with locks, test adapters, container; each is a configuration item with rating, proof test and inspection date |
 | Factors | ECSS-E-ST-32-10 Table 4-2: hoisting $K_Q$ 2, fail-safe (sling loss) $K_Q$ 1, transport 2 local and 1.4 other, for the flight structure only; GSE follows project and national rules |
-| Hoisting example | 16.40 kg lifted; 92.9 N per leg; test load 185.7 N; sling-loss peak 203.9 N governs by 10 %; screw margin 28.6, so the risk lies in configuration |
+| Hoisting example | 16.38 kg lifted; 92.7 N per leg; test load 185.5 N; sling-loss peak 203.6 N governs by 10 %; screw margin 28.6, so the risk lies in configuration |
 | Safe states | RBF pin, deployment switches, 1800 s separation timer; battery drains in 12.0 h through 7.5 W if inhibits are bypassed; storage at 50 % SoC (assumed) |
 | Findings | Beacon 14 min before the CDS 45 min limit (V1-DR-02, V1-X16); timer equals the 30 min deployable limit with zero margin (V1-DR-07) |
 | Storage | Safe state, covers, purge; dew point of 25 °C/65 % air is 18.0 °C, so seal with dry nitrogen |
@@ -323,3 +323,4 @@ A university CubeSat team shares equipment, works long hours near a deadline, ha
 7. GomSpace, *NanoPower BPX 100 Wh datasheet*, document 1076870 v1.1.0, 2025. [GS-BPX]
 8. Space Exploration Technologies Corp., *Rideshare Payload User's Guide*, Version 11, August 2026. [SPX-RPUG]
 9. NASA Mishap Investigation Board, *NOAA N-PRIME Mishap Investigation Final Report*, 13 September 2004. https://www.nasa.gov/pdf/65776main_noaa_np_mishap.pdf [NOAA-NP-MIB-2004]
+10. satsearch, *ThrustMe NPT30-I2 1U Electric Propulsion System*, product listing, read 4 December 2026. https://satsearch.co/products/thrustme-npt30-i2-1u-electric-propulsion-system [SATSEARCH-NPT30]

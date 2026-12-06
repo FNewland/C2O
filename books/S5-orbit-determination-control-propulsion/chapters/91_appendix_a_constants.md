@@ -41,9 +41,10 @@ The SGP4 propagator uses its own WGS-72 constants, as the theory requires; Chapt
 | Nitrogen, $M$ | 28.0134 g/mol; $\gamma$ = 1.40 | standard values |
 | Helium, $M$ | 4.0026 g/mol | standard value |
 | Xenon, iodine, indium (ion mass) | 131.293, 126.904, 114.818 u | standard atomic weights |
-| LMP-103S density | 1240 kg/m³ | `prop.yaml`; confirmed by [ECAPS-1N] density impulse |
-| LMP-103S volumetric expansion | 5 × 10⁻⁴ K⁻¹ | [ASSUMPTION] Chapter 13 |
-| Iodine (solid) density | 4.93 g/cm³ | [ASSUMPTION: handbook value] Chapter 14 |
+| LMP-103S density (former module) | 1240 kg/m³ | former `prop.yaml`; confirmed by [ECAPS-1N] density impulse |
+| LMP-103S volumetric expansion (former module) | 5 × 10⁻⁴ K⁻¹ | [ASSUMPTION] Chapter 13 |
+| Iodine (solid) density; melting point | 4.933 g/cm³; 113.7 °C | [RSC-IODINE], Chapters 12, 14 |
+| Iodine vapour-pressure fit | $\ln(P/\mathrm{kPa}) = 21.576 - 7383/T$ | `prop.yaml`; Chapter 14 |
 | Indium melting point | about 157 °C | [ASSUMPTION: handbook value] Chapter 14 |
 | Nitrogen density at 0 °C, 1 atm | 1.2506 kg/m³ | standard value, Chapter 16 |
 

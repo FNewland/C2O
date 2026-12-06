@@ -47,10 +47,10 @@
 #   ops / dispersion reserve 10 %                                     5.98
 #   TOTAL REQUIRED                                                   65.76 m/s
 #   capability, 0.378 kg at 1165 s from 12.378 kg                     354 m/s
-#   (328 m/s after a 5 % residual and 848 x 12 mg start-up losses)
+#   (326.9 m/s after a 5 % residual and 848 x 12 mg start-up losses)
 # Propellant no longer limits. The scarce items are firing time (283 h of a
 # 1500 h rating), firing CYCLES (~848 against 109 in the published ground
-# qualification: a life test to 1270 cycles is a verification requirement)
+# qualification: a life test to 1272 cycles is a verification requirement)
 # and orbit-average power (17.2 W per 20 min arc per orbit; gen/load 1.13 at
 # EOL worst beta). Disposal: ~460 retrograde arcs over ~30 days, burn centre
 # tracking the apogee (J2 apsidal drift -3.49 deg/day).
@@ -95,7 +95,7 @@ ignition_time_s: 60.0            # [ASSUMED] inside the 10-20 min start-up
 ignition_power_w: 35.0           # [ASSUMED] datasheet lower bound
 # PPU housekeeping while the EPS prop line is on and the thruster is idle.
 ppu_standby_power_w: 2.0         # [ASSUMED]
-# Grid voltage and beam current while firing (N1) [PAPER: 900-1300 V net].
+# Grid voltage and beam current while firing (N1) [PAPER: 800-1300 V net].
 grid_voltage_v: 1100.0           # [ASSUMED] mid-range
 beam_current_ma: 12.0            # [ASSUMED] ~16 W beam at 1.1-1.3 kV
 # Iodine vapour pressure fit ln(P/kPa) = A - B/T (25 C and triple-point

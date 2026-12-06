@@ -6,13 +6,15 @@ Reads the frozen EOSAT-1 configuration (sim/configs/eosat1/) and computes:
   H1  Orbit from the TLE: Kepler semi-major axis, period, J2 sun-synchronous
       inclination for that orbit; checked by propagating the TLE with SGP4 for
       60 days and measuring the node drift against the Sun's 0.98565 deg/day.
-  H2  Propulsion capability: rocket-equation delta-v at the mean Isp; checked by
-      integrating the isothermal blowdown model of prop.yaml burn by burn.
+  H2  Propulsion capability. Iodine baseline (prop.yaml since 2026-12-04): rocket
+      equation at the constant design Isp; checked by integrating thrust and mass flow.
+      H2_former: the former LMP-103S blowdown module (values held in ch09_common
+      FORMER_MONOPROP): mean-Isp rocket equation, checked by integrating the blowdown.
   H3  Drag make-up delta-v per year at 513 km (design density of prop.yaml);
       checked by a numerical two-body + drag integration over 10 orbits.
   H4  End-of-life disposal burn (513 km -> 390 km perigee); checked by the
       small-burn linearisation and by numerically integrating the post-burn orbit.
-  H5  Delta-v budget closure (prop.yaml lines) against H2.
+  H5  Delta-v budget closure (prop.yaml lines) against H2, impulsive and as 20-min arcs.
   H6  Collision-avoidance along-track displacement from a small prograde burn;
       checked by numerical integration (two-body) of the burned and unburned orbits.
 
@@ -42,6 +44,11 @@ RE = 6378.137             # km, equatorial radius (J2 formulae use this)
 J2 = 1.08262668e-3
 G0 = 9.80665              # m/s^2
 SUN_RATE_DEG_DAY = 360.0 / 365.2422   # mean Sun motion in right ascension, 0.98565 deg/day
+
+
+import sys as _sys
+_sys.path.insert(0, str(HERE.parent))
+import ch09_common as _C  # noqa: E402  (former-module values and arc helpers)
 
 
 def load():
@@ -102,6 +109,25 @@ def h1_orbit(orbit):
 
 
 # ---------------------------------------------------------- H2 propulsion capability
+def h2_iodine(prop):
+    """Iodine baseline: constant thrust and Isp; rocket equation, checked by integration."""
+    m_dry, m_p0 = prop["sc_dry_mass_kg"], prop["propellant_mass_kg"]
+    F, isp = prop["thrust_n"], prop["isp_s"]
+    c = isp * G0
+    dv = c * math.log((m_dry + m_p0) / m_dry)
+    # independent route: quadrature of dv = (F/m) dt by the midpoint rule in 600 s steps
+    m, t, dv_num, dt = m_dry + m_p0, 0.0, 0.0, 600.0
+    mdot = F / c
+    while m - mdot * dt > m_dry:
+        dv_num += F / (m - 0.5 * mdot * dt) * dt; m -= mdot * dt; t += dt
+    dt_last = (m - m_dry) / mdot
+    dv_num += F / (m - 0.5 * mdot * dt_last) * dt_last; t += dt_last
+    return {"isp_s": isp, "thrust_n": F, "dv_rocket_eq_m_s": dv, "dv_integrated_m_s": dv_num,
+            "total_impulse_n_s": m_p0 * c, "total_firing_time_h": t / 3600,
+            "dv_above_residual_m_s": c * math.log((m_dry + m_p0) / (m_dry + prop["residual_propellant_kg"])),
+            "wet_mass_kg": m_dry + m_p0}
+
+
 def blowdown_state(prop, m_p):
     v_tank = prop["tank_volume_cm3"] * 1e-6
     rho = prop["propellant_density_kg_m3"]
@@ -181,7 +207,7 @@ def h3_drag(prop):
         "rho_design_kg_m3": rho, "ballistic_coeff_kg_m2": bc, "v_circ_m_s": v,
         "a_drag_m_s2": a_d, "dv_per_year_m_s": dv_yr,
         "da_10_orbits_m": da_km * 1e3, "dv_per_year_numerical_m_s": dv_yr_num,
-        "drag_area_implied_m2_dry": prop["sc_dry_mass_kg"] / (2.2 * bc),
+        "drag_area_implied_m2_dry": prop["sc_dry_mass_kg"] / (2.2 * bc),   # 12.0 kg allocation, unchanged
     }
 
 
@@ -200,7 +226,8 @@ def h3b_drag_area_from_geometry(prop, drag):
                   for w in geo["wings"])
     a_track = a_body + a_wings * 2 / math.pi
     a_ram = a_body + a_wings
-    m = prop["sc_dry_mass_kg"] + prop["propellant_mass_kg"]
+    m = 12.40   # the wet mass on which the series defined the geometric B (S5-DR-04); the iodine
+    #            wet mass 12.378 kg would lower B by 0.2 %, inside the rounding of 21.3 kg/m2
     out = {"body_ram_face_m2": a_body, "wing_area_total_m2": a_wings,
            "area_tracking_mean_m2": a_track, "area_wings_face_on_m2": a_ram,
            "area_feathered_m2": a_body}
@@ -256,7 +283,8 @@ def h6_cam(a, target_sep_m=500.0):
     sep = np.linalg.norm(sa.y[:3, -1] - sb.y[:3, -1]) * 1e3
     return {"period_s": T, "dv_for_500m_one_orbit_mm_s": dv_1orbit * 1e3,
             "separation_numerical_m": sep,
-            "burn_time_at_bol_thrust_s": dv_1orbit * 12.4 / 0.33}
+            "firing_time_iodine_s": dv_1orbit * 12.378 / 0.0008,
+            "burn_time_former_bol_thrust_s": dv_1orbit * 12.4 / 0.33}
 
 
 def main():
@@ -266,7 +294,8 @@ def main():
     orbit, prop, aocs = load()
     out = {"run_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     out["H1_orbit"] = h1_orbit(orbit)
-    out["H2_capability"] = h2_capability(prop)
+    out["H2_capability"] = h2_iodine(prop)
+    out["H2_former"] = h2_capability(_C.former_prop())
     out["H3_drag"] = h3_drag(prop)
     out["H3b_area_check"] = h3b_drag_area_from_geometry(prop, out["H3_drag"])
     out["H4_disposal"] = h4_disposal()
@@ -276,13 +305,23 @@ def main():
     # prop.yaml convention: 5 % ECSS margin on the deterministic subtotal, then
     # a 10 % ops/dispersion reserve on (subtotal + margin): 55.5 -> 58.3 -> 64.1
     total = det * 1.05 * 1.10
-    cap_m = out["H2_capability"]["dv_mean_isp_m_s"]
-    cap_b = out["H2_capability"]["dv_blowdown_integrated_m_s"]
+    cap_m = out["H2_former"]["dv_mean_isp_m_s"]
+    cap_b = out["H2_former"]["dv_blowdown_integrated_m_s"]
+    tle_T = 86400.0 / out["H1_orbit"]["mean_motion_rev_day"]
+    phi = _C.arc_half_angle(_C.ARC_S, tle_T)
+    lt = dict(lines)
+    lt["eccentricity control"] = lines["eccentricity control"] / _C.eta_ecc(phi)
+    lt["disposal 513->390 km"] = lines["disposal 513->390 km"] / _C.eta_apsis(phi)
+    total_lt = sum(lt.values()) * 1.05 * 1.10
+    cap_io = out["H2_capability"]["dv_rocket_eq_m_s"]
     out["H5_budget"] = {"lines_m_s": lines, "deterministic_m_s": det,
                         "with_5pc_margin_and_10pc_reserve_m_s": total,
-                        "margin_vs_mean_isp_m_s": cap_m - total,
-                        "margin_vs_blowdown_m_s": cap_b - total,
-                        "prop_yaml_total_m_s": 64.1}
+                        "lines_as_arcs_m_s": lt, "total_as_arcs_m_s": total_lt,
+                        "margin_iodine_full_load_m_s": cap_io - total_lt,
+                        "prop_yaml_total_m_s": 65.76,
+                        "former_margin_vs_mean_isp_m_s": cap_m - total,
+                        "former_margin_vs_blowdown_m_s": cap_b - total,
+                        "former_prop_yaml_total_m_s": 64.1}
     out["H6_cam"] = h6_cam(out["H1_orbit"]["a_kepler_km"])
     out["gps_noise_model"] = {"sigma_pos_m_at_pdop_1p8": 5.0 * 1.8,
                               "sigma_vel_m_s_at_pdop_1p8": 0.05 * 1.8,

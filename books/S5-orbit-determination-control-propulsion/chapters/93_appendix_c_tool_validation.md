@@ -40,20 +40,22 @@ Remaining: CCSDS TDM input [CCSDS-TDM], OEM output with covariance (Chapter 8 wr
 
 ## C.3 tools/deltav — Δv budgets, propellant and burn planning
 
-Stand-in: `analysis/ch09_common.py` (configuration reader and blowdown model) with `ch09_*`, `ch10_budget.py`, `ch12_rocket_eq.py`, `ch13_blowdown.py` and `ch15_disposal.py`.
+Stand-in: `analysis/ch09_common.py` (configuration reader, iodine-baseline arc helpers, and the former module's blowdown model with its values held in FORMER_MONOPROP) with `ch09_*`, `ch10_budget.py`, `ch12_rocket_eq.py`, `ch13_blowdown.py` and `ch15_disposal.py`. The shared tool now exists as `tools/dvbud`, which carries the electric system with arc losses for EOSAT-1 and the former S5 cases as `s5_former_monoprop_*.yaml`.
 
 **Table C.3** — deltav benchmarks.
 
 | Benchmark (TOOLS.md) | Tolerance | Stand-in result | Where | Status |
 |---|---|---|---|---|
-| (a) `prop.yaml` capability 66.9 / 65.8 m/s and requirement 64.1 m/s | rounding | 66.88 / 65.79 m/s; 64.14 m/s; margins +2.74 / +1.64 m/s against the configuration's rounded +2.8 / +1.7 | Ch 10, Ch 12, Ch 13 | met |
-| (b) D1 deorbit (600 → 200 km, 112 m/s) and Hohmann LEO–GEO (3.85 km/s) | as D1 | the perigee-lowering formula reproduces the configuration's disposal (34.32 m/s) and its six-burn split; the D1 cases are not yet run | Ch 9, Ch 15 | partly met |
+| (a) `prop.yaml` iodine budget: requirement 65.76 m/s as arcs, capability 354 m/s, 848 arcs, 814 N s, 283 h | rounding | 65.76 m/s; 354.3 m/s; 847.9 arcs; 814.0 N s; 282.6 h | Ch 10 | met |
+| (a′) Former module: capability 66.9 / 65.8 m/s and requirement 64.1 m/s | rounding | 66.88 / 65.79 m/s; 64.14 m/s; margins +2.74 / +1.64 m/s against the former configuration's rounded +2.8 / +1.7 | Ch 10, Ch 12, Ch 13 | met |
+| Arc efficiency of a 20-min arc, closed form against integration | 10⁻⁵ | 0.964251 / 0.964252 (apsis), 0.928503 / 0.928502 (eccentricity) | Ch 9 | met |
+| (b) D1 deorbit (600 → 200 km, 112 m/s) and Hohmann LEO–GEO (3.85 km/s) | as D1 | the perigee-lowering formula reproduces the configuration's disposal (34.32 m/s), its 459-arc campaign and the former six-burn split; the D1 cases are not yet run | Ch 9, Ch 15 | partly met |
 | (c) Total impulse of the BGT-X5 and NANO R3 from their Isp and propellant | – | Δv from rated impulse on 12.4 kg: BGT-X5 46.0 m/s, NANO R3 431 m/s, identical in Chapters 12 and 13 by independent scripts | Ch 12, Ch 13 | met |
-| Blowdown end pressure 9.33 bar and firing time 4055 s | – | reproduced | Ch 13, Worked example 13.1 | met |
+| Former module: blowdown end pressure 9.33 bar and firing time 4055 s | – | reproduced | Ch 13, Worked example 13.1 | met |
 | Along-track CAM sizing (3Δv·t) against integration | – | 500.008 m two-body, 498.17 m with $J_2$, for 29.4 mm/s | Ch 11 | met |
-| Finite-burn gravity loss of a 32 s burn (`prop.yaml` 0.005 %) | – | reproduced for inertially fixed thrust; zero for velocity-tracking thrust | Ch 9 | met, with explanation |
+| Finite-burn loss of the former 32 s burn (former `prop.yaml` 0.005 %) | – | reproduced for inertially fixed thrust; zero for velocity-tracking thrust | Ch 9 | met, with explanation |
 
-Remaining: YAML case files in the `prop.yaml` schema, the unusable-propellant line (finding S5-DR-08), thrust-offset momentum per burn (finding S5-DR-10) as a burn-planning check, and the D1 benchmarks.
+Remaining: the D1 benchmarks, the inertially fixed retrograde arc (finding S5-DR-17) as a `dvbud` case, and a cycle and firing-hour budget alongside the Δv budget. The unusable-propellant line (former finding S5-DR-08) and the thrust-offset momentum (former S5-DR-10) closed with the change of propulsion.
 
 ## C.4 tools/lifetime — orbital lifetime and disposal compliance
 

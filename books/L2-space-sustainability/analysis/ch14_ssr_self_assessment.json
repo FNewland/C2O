@@ -183,7 +183,9 @@
   "raise_A_to_B_public": 0.252,
   "problems": {
     "p1_dv_513_to_300km_perigee_m_s": 59.93,
-    "p1_dv_excess_over_capability_m_s": -7.0,
+    "p1_dv_share_of_capability_pct": 17.5,
+    "p1_arcs": 801.0,
+    "p1_former_dv_excess_over_capability_m_s": -7.0,
     "p3_compliant_minimal_DS_earned": 22,
     "p3_compliant_minimal_CA": 0.222,
     "p3_compliant_minimal_total": 0.317,

@@ -81,7 +81,7 @@ Une mission se termine par une décision. Cette décision peut être planifiée,
 
 *[Source : ISDE, SMSE-009-26, paragraphe 99 (définition de la fin de la vie opérationnelle)]*
 
-Pour EOSAT-1, le déclencheur prudent est explicite. Le budget de propulsion garde en réserve, à partir du milieu de la mission, au moins 38 m/s d'incrément de vitesse, de quoi assurer la poussée de retrait de 34,3 m/s plus une marge de dispersion de 10 %, et cette réserve n'est pas disponible pour la compensation de traînée. Quand l'incrément de vitesse restant approche de la réserve, la mission est à son terme, quel que soit l'état de la charge utile.
+Pour EOSAT-1, le déclencheur prudent est explicite. Le budget de propulsion garde en réserve, à partir du milieu de la mission, au moins 40 m/s d'incrément de vitesse, de quoi assurer les 35,6 m/s des arcs de retrait plus une marge de dispersion de 10 %, ainsi que 170 h de durée de poussée et 500 allumages, et cette réserve n'est pas disponible pour la compensation de traînée. Quand l'incrément de vitesse, la durée de poussée ou les allumages restants approchent de la réserve, la mission est à son terme, quel que soit l'état de la charge utile.
 
 *[Source : subsystems/prop.yaml (notes sur le budget d'incrément de vitesse ; politique de réserve) ; conditions préalables de NOM-014]*
 
@@ -138,7 +138,7 @@ Le tableau 19.2 traduit les obligations en actions d'exploitation.
 | Avis de mise hors service ou de désorbitation | Conditions de licence d'ISDE, §19.3 | Au moins 6 mois avant | Avis envoyé ; plan de retrait confirmé lors de la revue de fin de vie | Condition préalable d'EOL-001 |
 | Avis de décision de cesser l'exploitation | Règlement sur les systèmes de télédétection spatiale, art. 12(f) | Sans délai après la décision | Avis envoyé par l'opérateur | Condition préalable d'EOL-001 ; EOL-003, étape 5 |
 | Désorbitation (D10) ou rentrée contrôlée (licence, §15) dans les cinq ans suivant la fin de la vie opérationnelle ; satellites lancés à partir d'avril 2028 environ (D19) | ISDE SMSE-009-26 D10, D19 ; conditions de licence, §15 | À partir de la fin de la vie opérationnelle | Poussées de retrait ; durée de vie résiduelle inférieure à cinq ans au minimum solaire | NOM-014 |
-| Passivation de l'énergie stockée | IADC 5.2.1 ; ISO 24113 | Pendant le retrait, dès que chaque réserve n'est plus nécessaire | Ergols épuisés, propulsion inhibée, autonomie désactivée, roues arrêtées, chemin de charge de la batterie ouvert | NOM-014, EOL-001 |
+| Passivation de l'énergie stockée | IADC 5.2.1 ; ISO 24113 | Pendant le retrait, dès que chaque réserve n'est plus nécessaire | Propulsion en sécurité et inhibée (iode solide laissé non chauffé), autonomie désactivée, roues arrêtées, chemin de charge de la batterie ouvert | NOM-014, EOL-001 |
 | Cessation des émissions | Règlement des radiocommunications, n° 22.1 | Fin de la mission | Tous les émetteurs éteints, vérifiés autant que possible | EOL-002 |
 | Rapport final de réduction des débris | Conditions de licence d'ISDE, §19.3 | Dans les 60 jours suivant la mise hors service | Rapport déposé | EOL-003, étape 4 |
 | Fournisseur de surveillance de l'espace tenu informé | ISDE SMSE-009-26 D4–D5 | Vie opérationnelle ; fin des opérations | Fournisseur informé de la fin des opérations | EOL-003, étape 3 |
@@ -165,37 +165,37 @@ La configuration consigne aussi une vérification croisée avec un modèle d'atm
 
 Avec 14 ans au minimum solaire, la décroissance naturelle depuis 513 km ne respecte pas la limite de cinq ans d'ISDE, si bien qu'EOSAT-1 doit abaisser son orbite.
 
-### 19.5.2 La poussée de retrait
+### 19.5.2 Les arcs de retrait
 
-La conception du retrait d'EOSAT-1 abaisse le périgée de 513 km à 390 km par des poussées rétrogrades effectuées en un point de l'orbite, qui devient l'apogée (tableau 19.3).
+La conception du retrait d'EOSAT-1 abaisse le périgée de 513 km à 390 km par des arcs rétrogrades de son propulseur à iode, chacun centré sur l'apogée et déplacé avec lui à mesure que l'aplatissement terrestre fait tourner la ligne des apsides (tableau 19.3).
 
 **Tableau 19.3** — La conception du retrait d'EOSAT-1.
 
 | Grandeur | Valeur | Source |
 |---|---|---|
 | Orbite de retrait | Apogée d'environ 513 km, périgée de 390 km | subsystems/prop.yaml |
-| Incrément de vitesse | 34,3 m/s, rétrograde | Dérivé : vitesse circulaire à 513 km moins vitesse à l'apogée de l'orbite 513 × 390 km ; reproduit par D5 |
-| Poussées | Six d'environ 5,72 m/s, chacune de 320 à 480 s à la poussée de fin de vie, dans un chien de garde de poussée de 600 s | NOM-014 ; subsystems/prop.yaml |
-| Périgée après chaque poussée | 513 → environ 492, 471, 451, 431, 410 → 390 km | NOM-014 (plan de poussées, étape 4) |
+| Incrément de vitesse | 34,3 m/s en impulsionnel, rétrograde ; 35,6 m/s en arcs de 20 minutes (rendement d'arc 0,964) | Dérivé : vitesse circulaire à 513 km moins vitesse à l'apogée de l'orbite 513 × 390 km, reproduit par D5 ; perte d'arc d'après subsystems/prop.yaml |
+| Arcs | Environ 460 de 0,078 m/s, un par orbite, sur environ 30 jours ; chacun d'environ 20 min dans un chien de garde de poussée de 1800 s | NOM-014 ; subsystems/prop.yaml |
+| Périgée pendant la campagne | 513 → environ 470 après 10 jours, 430 après 20 → 390 km | NOM-014 (plan d'arcs, étape 1) |
 | Durée de vie résiduelle | Environ 1,5 an à activité moyenne ; environ 4,2 ans au minimum solaire | subsystems/prop.yaml (même méthode qu'au §19.5.1) |
 | Sensibilité | Environ 3,6 km de périgée par m/s d'incrément de vitesse rétrograde | Dérivé : 123 km / 34,3 m/s |
-| Réserve gardée à partir du milieu de la mission | Au moins 38 m/s (retrait plus 10 %) | subsystems/prop.yaml ; NOM-014 |
-| Capacité totale en début de vie | 63–71 m/s idéaux, aux impulsions spécifiques de fin de vie et de début de vie | journal des valeurs (Mass and propulsion) |
+| Réserve gardée à partir du milieu de la mission | Au moins 40 m/s (retrait plus 10 %), 170 h de durée de poussée et 500 allumages | subsystems/prop.yaml ; NOM-014 |
+| Capacité totale en début de vie | Environ 354 m/s idéaux sur la pleine charge d'iode | journal des valeurs (Mass and propulsion) |
 
 Quatre conséquences opérationnelles en découlent.
 
 - **La marge est d'environ 16 %, au minimum solaire.** Une durée de vie résiduelle de 4,2 ans est inférieure de 16 % à la limite de cinq ans, ce qui laisse peu de latitude. La configuration note que 5,0 ans au minimum solaire exigeraient un périgée de 405 km, soit 30,1 m/s ; le plan ajoute de la marge en descendant plus bas.
-- **L'incertitude du modèle est plus grande que la marge.** Avec le flux NRLMSIS maintenu à 70, la durée de vie résiduelle depuis un périgée de 390 km est de 7,2 ans. Des cibles plus basses qui respecteraient cinq ans même sous cette borne ne tiennent pas dans le budget d'ergols. Le rapport de retrait doit donc indiquer la méthode et l'hypothèse d'activité solaire, et EOL-003 demande à la dynamique du vol de fournir à la fois la valeur moyenne et la valeur au minimum solaire.
-- **Chaque poussée est une manœuvre.** Chacune des six poussées est armée, exécutée et vérifiée comme toute manœuvre d'orbite, avec les mêmes verrouillages, les mêmes critères d'abandon et la même commande en deux temps (chapitre 6, §6.8.4 ; chapitre 9). Une poussée abandonnée laisse son incrément de vitesse partiel dans l'orbite, et la dynamique du vol replanifie le reste à partir de la nouvelle orbite.
+- **L'incertitude du modèle est plus grande que la marge.** Avec le flux NRLMSIS maintenu à 70, la durée de vie résiduelle depuis un périgée de 390 km est de 7,2 ans. Un périgée de 360 km respecterait cinq ans même sous cette borne et tient dans le budget d'iode (44,4 m/s en arcs, environ 113 arcs et 7,5 jours de plus), mais la configuration garde 390 km. Le rapport de retrait doit donc indiquer la méthode et l'hypothèse d'activité solaire, et EOL-003 demande à la dynamique du vol de fournir à la fois la valeur moyenne et la valeur au minimum solaire.
+- **Chaque arc est une manœuvre.** Chacun des quelque 460 arcs est armé, exécuté et vérifié comme toute manœuvre d'orbite, avec les mêmes verrouillages, les mêmes critères d'abandon et la même commande en deux temps (chapitre 6, §6.8.4 ; chapitre 9) ; le sol charge les arcs de chaque jour en séquences datées et les contrôle une fois par jour. Un arc abandonné laisse son incrément de vitesse partiel dans l'orbite, et la dynamique du vol replanifie le reste à partir de la nouvelle orbite.
 - **Si la propulsion tombe en panne, l'équipe passive quand même.** Un satellite qui ne peut pas abaisser son orbite décroît naturellement en environ 5 ans à activité moyenne et 14 ans au minimum solaire. L'équipe met la propulsion en sécurité (NOM-014, étape 7), passive le satellite avec les fiches du §19.9 et signale la non-conformité ; une anomalie de propulsion en fin de mission (CTG-028) est donc aussi une question de retrait.
 
 *[Source : subsystems/prop.yaml ; procedures/nominal/eol_disposal.md (NOM-014), écarts ; fiche NOM-014]*
 
-<!-- FIG: Two panels. Left: perigee altitude after each of the six disposal burns (bars or step plot), 513 → 492 → 471 → 451 → 431 → 410 → 390 km, with the apogee held at about 513 km as a horizontal dashed line. Right: residual lifetime (years, log scale) for three cases — natural decay from 513 km and the 513 × 390 km disposal orbit — each shown at mean solar activity and at solar minimum (5.0 and 14.2 years; 1.5 and 4.2 years), with the five-year ISED limit as a horizontal red line and the 25-year IADC ceiling as a grey line; an error whisker on the disposal-orbit bar reaching 7.2 years labelled "sustained F10.7 = 70 (upper bound)". Data: Table 19.3; subsystems/prop.yaml. House style. -->
+<!-- FIG: Two panels. Left: perigee altitude over the about 30-day arc campaign, 513 → about 470 → 430 → 390 km, with the apogee held at about 513 km as a horizontal dashed line. Right: residual lifetime (years, log scale) for three cases — natural decay from 513 km and the 513 × 390 km disposal orbit — each shown at mean solar activity and at solar minimum (5.0 and 14.2 years; 1.5 and 4.2 years), with the five-year ISED limit as a horizontal red line and the 25-year IADC ceiling as a grey line; an error whisker on the disposal-orbit bar reaching 7.2 years labelled "sustained F10.7 = 70 (upper bound)". Data: Table 19.3; subsystems/prop.yaml. House style. -->
 
 ![Figure 19.2](figures/out/fig_b2_19_2_disposal.png)
 
-**Figure 19.2** — Le retrait d'EOSAT-1 : le périgée après chaque poussée, et la durée de vie résiduelle avant et après le retrait par rapport aux limites de cinq ans et de 25 ans.
+**Figure 19.2** — Le retrait d'EOSAT-1 : le périgée pendant la campagne d'arcs, et la durée de vie résiduelle avant et après le retrait par rapport aux limites de cinq ans et de 25 ans.
 
 ---
 
@@ -207,9 +207,8 @@ La passivation élimine toute réserve d'énergie susceptible de faire éclater 
 
 | Réserve | Action | Fiche et étape | Vérifiée par | Résidu |
 |---|---|---|---|---|
-| Ergols | Brûlés en rétrograde jusqu'à épuisement, depuis l'attitude de retrait | NOM-014, étape 6 | Masse d'ergols inférieure à 5 g | Sous 5 g, le verrouillage d'armement refuse : les derniers grammes ne peuvent pas être expulsés |
-| Gaz de pressurisation | Aucun circuit de mise à l'air libre sur EOSAT-1 | — | Pression du réservoir enregistrée | Il reste environ 9–10 bar ; limitation connue, déclarée dans le rapport de retrait |
-| Armement de la propulsion | Désarmée ; réchauffeur du lit catalytique éteint ; inhibition sol verrouillée ; ligne de propulsion coupée | NOM-014, étape 7 | État de la propulsion sûr ; indicateur d'inhibition positionné ; ligne coupée | Aucun |
+| Ergols | Laissés à bord sous forme d'iode solide dans le réservoir non chauffé ; les expulser demanderait plus de 1000 h de poussée | NOM-014, étape 6 | Masse d'iode consignée | Environ 300 g d'iode solide, sans pression ni énergie stockée |
+| Armement de la propulsion | Désarmée ; réchauffeur du réservoir éteint ; inhibition sol verrouillée ; ligne de propulsion coupée, si bien que le réservoir ne peut plus être chauffé | NOM-014, étape 7 | État de la propulsion sûr ; indicateur d'inhibition positionné ; ligne coupée | Aucun |
 | Automatisation de bord | Plan bord désactivé et vidé ; procédures de bord arrêtées | EOL-001, étape 1 | Rapports d'état du plan bord et des procédures | Aucun |
 | Autonomie de bord | Surveillance bord désactivée ; les deux règles événement-action qui agissent sur la radio désactivées | EOL-001, étape 2 | Rapport des définitions événement-action | Restent les règles déclenchées par événement qui ne font qu'éteindre ou désarmer |
 | Roues de réaction | Gestion automatique du moment cinétique arrêtée ; toutes les roues ralenties jusqu'à l'arrêt ; contrôle d'attitude et sa ligne d'alimentation coupés | EOL-001, étape 4 | Moment cinétique total proche de zéro ; ligne coupée | Aucun ; le satellite n'est plus contrôlé |
@@ -250,7 +249,7 @@ Quand le satellite est silencieux, le travail n'est pas fini. EOL-003, une fiche
 
 - **L'enregistrement.** Le DV consigne la date de mise hors service et l'heure de la dernière émission, qui font démarrer le délai de 60 jours du rapport final à ISDE.
 - **L'orbite finale.** La dynamique du vol ajuste la dernière orbite et prévoit la durée de vie résiduelle à activité moyenne et au minimum solaire, en indiquant la méthode (§19.5).
-- **Les notifications.** Le fournisseur de surveillance de l'espace est informé que les opérations ont pris fin et que le satellite ne peut plus manœuvrer. ISDE reçoit le rapport final de réduction des débris dans les 60 jours civils : les manœuvres de retrait, le résidu d'ergols, l'état de passivation de la batterie, des roues et du gaz de pressurisation, la fin des émissions, la rentrée prévue et tout risque résiduel. L'autorité de télédétection détient déjà l'avis de cessation d'exploitation ; l'équipe le confirme.
+- **Les notifications.** Le fournisseur de surveillance de l'espace est informé que les opérations ont pris fin et que le satellite ne peut plus manœuvrer. ISDE reçoit le rapport final de réduction des débris dans les 60 jours civils : les manœuvres de retrait, l'iode restant à bord, l'état de passivation de la batterie, des roues et du réservoir d'iode, la fin des émissions, la rentrée prévue et tout risque résiduel. L'autorité de télédétection détient déjà l'avis de cessation d'exploitation ; l'équipe le confirme.
 - **L'archive.** La télémesure, le journal d'exploitation, les fiches avec leurs annotations, les dossiers d'anomalie et le rapport de retrait rejoignent l'archive de la mission, avec un responsable nommément désigné. Le chapitre 11, §11.7, explique pourquoi les enseignements de cette archive sont rédigés pour l'équipe suivante.
 - **La longue traîne.** La rentrée a lieu des années plus tard, après que l'équipe est passée à autre chose. La fiche nomme un responsable qui revoit la prévision de décroissance au moins une fois par an et qui, après la rentrée, avise ISDE du retrait et communique la date au registre national pour le registre des Nations unies.
 
@@ -262,14 +261,14 @@ La longue traîne est la partie la plus souvent oubliée. Une revue de clôture 
 
 La fin de vie d'EOSAT-1 est exécutée avec quatre fiches, reproduites ci-dessous dans l'ordre de vol.
 
-- **NOM-014, Poussées de retrait en fin de vie**, est la procédure de retrait du simulateur. C'est une fiche nominale, car elle est planifiée dès le premier jour de la mission, et elle est reproduite ici plutôt qu'avec les fiches de routine du chapitre 16 parce qu'elle ouvre la chaîne de fin de vie. Elle contrôle la propulsion et relève le chien de garde de poussée, préchauffe le lit catalytique, exécute les six poussées rétrogrades du tableau 19.3 depuis un maintien inertiel, confirme l'orbite de retrait à partir d'une orbite de données GPS, brûle le reste des ergols jusqu'à épuisement, et se termine par la mise en sécurité de la propulsion : désarmée, réchauffeur éteint, inhibition sol verrouillée et ligne coupée. Sa fiche suivante est EOL-001. Sa condition préalable, au moins 38 m/s d'incrément de vitesse, est la réserve que la fiche de planification de manœuvre protège pendant toute la mission (chapitre 16, §16.4.4).
+- **NOM-014, Poussées de retrait en fin de vie**, est la procédure de retrait du simulateur. C'est une fiche nominale, car elle est planifiée dès le premier jour de la mission, et elle est reproduite ici plutôt qu'avec les fiches de routine du chapitre 16 parce qu'elle ouvre la chaîne de fin de vie. Elle contrôle la propulsion et confirme le chien de garde de poussée de 1800 s, chauffe le réservoir d'iode avant chaque arc, exécute les quelque 460 arcs rétrogrades du tableau 19.3 depuis un maintien inertiel sur environ 30 jours, confirme l'orbite de retrait à partir d'une orbite de données GPS, consigne l'iode restant à bord, et se termine par la mise en sécurité de la propulsion : désarmée, réchauffeur éteint, inhibition sol verrouillée et ligne coupée. Sa fiche suivante est EOL-001. Sa condition préalable, au moins 40 m/s d'incrément de vitesse avec 170 h de durée de poussée, est la réserve que la fiche de planification de manœuvre protège pendant toute la mission (chapitre 16, §16.4.4).
 - **EOL-001, Passivation de l'autonomie de bord et de l'énergie stockée**, fait suite à la mise en sécurité de la propulsion. Elle désactive l'automatisation de bord et les règles événement-action radio avant de toucher à la moindre charge (§19.6), puis coupe les lignes de la charge utile et du refroidisseur, arrête les roues, coupe le contrôle d'attitude et sa ligne d'alimentation, et ouvre le chemin de charge de la batterie. Sa dernière étape fait démarrer un compte à rebours : EOL-002 suit pendant le même passage ou le suivant.
 - **EOL-002, Arrêt définitif des émetteurs**, met fin aux émissions dans l'ordre vérifiable du §19.7 et se termine par deux passages d'écoute.
 - **EOL-003, Rapports de retrait et clôture**, est la fiche exclusivement sol du §19.8.
 
 La séparation entre NOM-014 et les fiches EOL suit la nature du travail. Les poussées sont exécutées par la propulsion et la dynamique du vol sur un jour ou plus et exigent un propulseur en état de marche ; la passivation et l'arrêt sont un travail de plateforme fait en un ou deux passages, et ils doivent avoir lieu même quand aucune poussée n'est possible. Un satellite dont la propulsion est en panne saute donc les poussées, met en sécurité ce qu'il peut de la propulsion et passe directement à EOL-001.
 
-<!-- FIG: Card chain for end of life, left to right: NOM-014 (Steps 1–7: watchdog, preheat, six burns, disposal orbit confirmed, depletion, propulsion safed) → EOL-001 (autonomy off, loads off, wheels stopped, charge path open) → EOL-002 (S-band off, beacon off, two listening passes) → EOL-003 (reports, archive, tracking to re-entry). A dashed bypass arrow from "Propulsion unusable (CTG-028)" directly to EOL-001 labelled "natural decay; report non-compliance". Under each card: lead console and duration (NOM-014 PROP, about a day; EOL-001 SYS, 1–2 passes; EOL-002 TT&C, 1 pass + 2 listening; EOL-003 FD, 60 days + until re-entry). House style. -->
+<!-- FIG: Card chain for end of life, left to right: NOM-014 (Steps 1–7: watchdog, warm-up, about 460 arcs, disposal orbit confirmed, iodine recorded, propulsion safed) → EOL-001 (autonomy off, loads off, wheels stopped, charge path open) → EOL-002 (S-band off, beacon off, two listening passes) → EOL-003 (reports, archive, tracking to re-entry). A dashed bypass arrow from "Propulsion unusable (CTG-028)" directly to EOL-001 labelled "natural decay; report non-compliance". Under each card: lead console and duration (NOM-014 PROP, about 30 days; EOL-001 SYS, 1–2 passes; EOL-002 TT&C, 1 pass + 2 listening; EOL-003 FD, 60 days + until re-entry). House style. -->
 
 ![Figure 19.3](figures/out/fig_b2_19_3_eol_chain.png)
 
@@ -309,11 +308,11 @@ La séparation entre NOM-014 et les fiches EOL suit la nature du travail. Les po
 |---|---|
 | Urgence | Attendre est un risque : conduite directe par le DV, équipe d'urgence rappelée, toutes les stations demandées, responsable de mission informé ; conduite restituée de façon délibérée une fois la situation stable |
 | Fiches EMG | EMG-001, fiche maîtresse sur deux indicateurs ou plus ; EMG-002 puissance (SoC sous 10 %) ; EMG-003 redémarrage commandé ; EMG-004 perte de communication, points de décision à 12, 24 et 48 h, écoute de 30 jours ; EMG-005 culbutage au-delà de 2°/s ; EMG-006 emballement d'un réchauffeur |
-| Décision de fin de vie | Mission achevée, carburant épuisé ou anomalie irrécupérable (définition d'ISDE) ; pour EOSAT-1, la réserve de 38 m/s ; réévaluer la capacité de retrait avant toute prolongation |
+| Décision de fin de vie | Mission achevée, carburant épuisé ou anomalie irrécupérable (définition d'ISDE) ; pour EOSAT-1, la réserve de 40 m/s, 170 h et 500 allumages ; réévaluer la capacité de retrait avant toute prolongation |
 | Règles canadiennes | ISDE : désorbitation dans les cinq ans suivant la fin de la vie opérationnelle, probabilité de 90 %, avis 6 mois avant, rapport final dans les 60 jours, avis de retrait ; licence de télédétection : plan de retrait, avis de cessation, rapport de défaillance sous 21 jours |
 | International | IADC Rev. 4 : plafond de 25 ans, liste de passivation ; ISO 24113 : passiver, retirer, planifier, réévaluer avant de prolonger ; Règlement des radiocommunications 22.1 : cessation par télécommande ; Convention sur l'immatriculation, art. IV(3) |
-| Retrait d'EOSAT-1 | Décroissance naturelle de 5,0 ans (moyenne) et 14,2 ans (minimum solaire) depuis 513 km : non conforme. Six poussées, 34,3 m/s, périgée de 390 km : 1,5 et 4,2 ans. Écart de modèle jusqu'à 7,2 ans : indiquer l'hypothèse |
-| Passivation | L'autonomie avant les charges ; ergols jusqu'à épuisement, gaz de pressurisation enregistré, roues arrêtées, chemin de charge de la batterie ouvert ; résidus déclarés |
+| Retrait d'EOSAT-1 | Décroissance naturelle de 5,0 ans (moyenne) et 14,2 ans (minimum solaire) depuis 513 km : non conforme. Environ 460 arcs sur 30 jours, 35,6 m/s (34,3 m/s en impulsionnel), périgée de 390 km : 1,5 et 4,2 ans. Écart de modèle jusqu'à 7,2 ans : indiquer l'hypothèse |
+| Passivation | L'autonomie avant les charges ; propulsion en sécurité avec l'iode solide laissé non chauffé, roues arrêtées, chemin de charge de la batterie ouvert ; résidus déclarés |
 | Émissions | La bande S d'abord, vérifiée par la balise ; la balise en dernier ; rien n'est envoyé ensuite ; deux passages d'écoute |
 | Clôture | Rapport final sous 60 jours ; fournisseur SSA, autorités de licence et registre informés ; archive close ; un responsable suit jusqu'à la rentrée |
 | Cas | ERS-2 : nombreuses manœuvres vérifiées, passivation complète ; Envisat : perdu avant son retrait |

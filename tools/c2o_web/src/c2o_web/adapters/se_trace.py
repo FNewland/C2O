@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 
-from ._h import K, col, get, num, panel, raw, table, tile
+from ._h import col, get, K, num, panel, raw, table, tile
 
 METHODS = ("A", "T", "I", "R", "D")
 
@@ -84,9 +84,37 @@ def _check(r):
             verdicts.append(tile(lbl, float(len(v)), "", 0.0, "<=", digits=0,
                                  say=raw(", ".join(map(str, v))) if v else "viz.se.none_found", st="pass" if not v else "warn"))
     lv = d.get("by_level") or {}
-    panels = [panel("bars", "se-cov", "viz.se.cov_title", say="viz.se.cov_say", unit="%",
+    graph = _trace_graph(d)
+    panels = ([graph] if graph else []) + [panel("bars", "se-cov", "viz.se.cov_title", say="viz.se.cov_say", unit="%",
                     x={"label": "viz.se.coverage", "unit": "%"}, items=items)]
     if lv:
         panels.append(panel("bars", "se-levels", "viz.se.levels_title", say="viz.se.levels_say", unit="",
                             x={"label": "viz.se.count"}, items=[{"name": raw(k), "value": float(v)} for k, v in lv.items()]))
     return {"verdicts": verdicts, "panels": panels}
+
+
+LEVEL_ORDER = ("mission", "system", "subsystem", "interface", "operations")
+
+
+def _trace_graph(d):
+    """Requirement -> child requirement, one column per level; orphans and widows marked."""
+    links = d.get("links") or []
+    if not links:
+        return None
+    levels = [lv for lv in LEVEL_ORDER if any(x.get("level") == lv for x in links)]
+    levels += sorted({x.get("level") for x in links} - set(levels))
+    orphans, widows = set(d.get("orphans") or []), set(d.get("widows") or [])
+    no_method = set(d.get("no_method") or [])
+    nodes, edges = [], []
+    for x in links:
+        st = "fail" if x["id"] in orphans else ("warn" if x["id"] in widows or x["id"] in no_method else None)
+        sub = "/".join(x.get("method") or []) or None
+        nodes.append({"id": x["id"], "name": raw(x["id"]), "sub": raw(sub) if sub else None, "layer": levels.index(x.get("level")),
+                      "status": st, "tip": [["viz.se.level", raw(x.get("level"))]]})
+        for p_ in x.get("parents") or []:
+            edges.append({"from": p_, "to": x["id"]})
+    return panel("graph", "se-trace", "viz.se.trace_title",
+                 say=K("viz.se.trace_say", n=len(nodes), e=len(edges), o=len(orphans), w=len(widows)),
+                 nodes=nodes, edges=edges, direction="right", node_label="viz.se.requirement", parent_label="viz.se.parent",
+                 key=[{"label": "viz.se.key_ok", "cls": "viz-node"}, {"label": "viz.se.key_orphan", "cls": "viz-node st-fail-line"},
+                      {"label": "viz.se.key_widow", "cls": "viz-node st-warn-line"}])

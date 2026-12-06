@@ -2,7 +2,7 @@
 
 *Online appendix to* Spacecraft Mission Operations. *Generated from the EOSAT-1 simulator configuration; do not edit by hand.*
 
-Configuration baseline: C2O commit bebe7c3.
+Configuration baseline: C2O commit 2b4ff9c.
 
 This appendix lists, for EOSAT-1, every downlinked telemetry parameter with its unit, meaning and ground limits; every event the spacecraft reports; every on-board monitoring definition (PUS service 12); every event-action rule (service 19); and the on-board fault detection, isolation and recovery (FDIR) logic, from the threshold rules to the escalation ladder. The chapters explain how these are used: Chapter 6 (limits, staleness and alarms), Chapter 17 (on-board FDIR and the anomaly method) and Chapter 18 (contingency cards). Parameters, events and commands are named by their EOSAT-1 identifiers; numeric identifiers are deliberately left out.
 
@@ -15,7 +15,7 @@ This appendix lists, for EOSAT-1, every downlinked telemetry parameter with its 
 
 ## B.1 Telemetry parameters
 
-EOSAT-1 defines 394 spacecraft telemetry parameters, grouped below by subsystem. A further 28 quantities are computed on the ground and are listed in B.2. Simulator-only values (model coefficients visible to an instructor, 33 in all) and 14 reserved placeholders are not spacecraft telemetry and are omitted.
+EOSAT-1 defines 395 spacecraft telemetry parameters, grouped below by subsystem. A further 28 quantities are computed on the ground and are listed in B.2. Simulator-only values (model coefficients visible to an instructor, 33 in all) and 14 reserved placeholders are not spacecraft telemetry and are omitted.
 
 ### Electrical power (EPS)
 
@@ -256,7 +256,7 @@ EOSAT-1 defines 394 spacecraft telemetry parameters, grouped below by subsystem.
 | tcs.htr_duty_obc | % | OBC heater duty cycle | — | — | TCS | — |
 | tcs.htr_duty_thruster | % | Thruster catalyst-bed heater duty cycle (real 12 W catbed heater) | — | — | On request | — |
 | tcs.htr_obc | — | — | — | — | TCS | — |
-| tcs.htr_thruster | — | Thruster catalyst-bed heater state (12 W, EPS prop line) | — | — | On request | — |
+| tcs.htr_thruster | — | Iodine reservoir heater state (20 W, EPS prop line) | — | — | On request | — |
 | tcs.htr_total_power | W | Total heater power consumption | 0 to 12.5 | 0 to 14 | TCS | CTG-004 |
 | tcs.setpoint_bat | °C | Battery heater setpoint | — | — | On request | — |
 | tcs.setpoint_obc | °C | OBC heater setpoint | — | — | On request | — |
@@ -278,7 +278,7 @@ EOSAT-1 defines 394 spacecraft telemetry parameters, grouped below by subsystem.
 | tcs.temp_radiator_n | °C | Radiator North temp (first-order proxy off the -Z panel) | — | — | On request | — |
 | tcs.temp_radiator_s | °C | Radiator South temp (first-order proxy off the -Z panel) | — | — | On request | — |
 | tcs.temp_regulation_margin | °C | Minimum margin of any regulated zone (battery/OBC/FPA) to its alarm band; negative = out of band | — | — | On request | — |
-| tcs.temp_thruster | °C | Thruster catalyst-bed temperature (propulsion arm interlock >= 180 C) | — | — | On request | — |
+| tcs.temp_thruster | °C | Iodine reservoir temperature (propulsion arm interlock >= 80 C, limit 110 C) | — | — | On request | — |
 | tcs.thermal_gradient | °C | Thermal gradient (max-min temperature between all zones) | — | — | TCS | — |
 
 ### On-board data handling (OBDH)
@@ -430,30 +430,31 @@ EOSAT-1 defines 394 spacecraft telemetry parameters, grouped below by subsystem.
 
 | Parameter | Unit | Description | Yellow | Red | Packet | Card |
 |---|---|---|---|---|---|---|
-| prop.abort_reason | — | Last abort: 0=none, 1=att_err, 2=low_P, 3=overtemp, 4=low_SoC/shed, 5=eclipse, 6=ground, 7=timeout, 8=valve | — | — | PROP | — |
-| prop.arm_inhibit_mask | — | Bitmask of interlocks blocking arm: b0 catbed, b1 tank P, b2 propellant, b3 AOCS mode, b4 att err, b5 SoC, b6 phase, b7 eclipse, b8 valves, b9 inhibit latched, b10 no burn loaded | — | — | PROP | — |
-| prop.burn_count | — | Completed/aborted burn count | — | — | PROP | — |
-| prop.burn_dv_achieved | m/s | Achieved delta-V, last burn (post-burn OD cross-check) | — | — | PROP | — |
-| prop.burn_dv_cmd | m/s | Commanded burn delta-V | — | — | PROP | — |
-| prop.burn_status | — | Burn status: 0=idle, 1=armed, 2=firing, 3=complete, 4=aborted | — | — | PROP | — |
-| prop.burn_time_cmd | s | Predicted burn duration at current tank state | — | — | PROP | — |
-| prop.burn_time_elapsed | s | Elapsed burn time | — | — | PROP | — |
-| prop.catbed_temp | °C | Catalyst-bed temperature (mirror of tcs.temp_thruster) | −20 to 300 | −30 to 350 | PROP | CTG-028 |
+| prop.abort_reason | — | Last abort: 0=none, 1=att_err, 2=low_flow (reservoir cold / iodine depleted), 3=reservoir_overtemp, 4=low_SoC/shed, 5=eclipse, 6=ground, 7=timeout, 8=beam_fault (grid short / neutraliser) | — | — | PROP | — |
+| prop.arm_inhibit_mask | — | Bitmask of interlocks blocking arm: b0 reservoir cold, b1 reservoir hot, b2 iodine, b3 AOCS mode, b4 att err, b5 SoC, b6 phase, b7 eclipse, b8 neutraliser, b9 inhibit latched, b10 no burn loaded | — | — | PROP | — |
+| prop.beam_current | mA | Ion beam current (about 12 mA while firing in N1; 0 otherwise) | — | — | PROP | — |
+| prop.burn_count | — | Completed/aborted firing count | — | — | PROP | — |
+| prop.burn_dv_achieved | m/s | Achieved delta-V, last arc (post-burn OD cross-check) | — | — | PROP | — |
+| prop.burn_dv_cmd | m/s | Commanded arc delta-V | — | — | PROP | — |
+| prop.burn_status | — | Burn status: 0=idle, 1=armed, 2=igniting/firing, 3=complete, 4=aborted | — | — | PROP | — |
+| prop.burn_time_cmd | s | Predicted firing duration of the loaded arc (excludes the 60 s ignition) | — | — | PROP | — |
+| prop.burn_time_elapsed | s | Elapsed firing time of the current arc | — | — | PROP | — |
 | prop.dv_accum | m/s | Accumulated delta-V, lifetime (NOM-013 'dv vs plan') | — | — | PROP | — |
-| prop.dv_remaining | m/s | Tsiolkovsky remaining delta-V on live propellant (CTG-028 usable envelope) | 5 to 100 | 1 to 100 | PROP | CTG-028 |
-| prop.fcv_state | — | Flow-control (firing) valve: 0=closed, 1=open | — | — | PROP | — |
-| prop.isp_est | s | Live specific impulse Isp(P) (220 BOL -> 196 EOL) | — | — | PROP | — |
-| prop.latch_a_state | — | Latch valve branch A: 0=closed, 1=open, 2=fault | — | — | PROP | — |
-| prop.latch_b_state | — | Latch valve branch B: 0=closed, 1=open, 2=fault | — | — | PROP | — |
-| prop.power_draw | W | Live propulsion power draw (valves while armed/firing + catbed heater) — the EPS prop line bills this | — | — | On request | — |
-| prop.propellant_mass | g | Propellant remaining (400 -> 0 g) | 20 to 401 | 5 to 401 | PROP | CTG-028 |
-| prop.propellant_pct | % | Propellant remaining, percent of load | — | — | PROP | — |
-| prop.sc_mass | kg | Spacecraft mass m_dry + m_prop (12.40 BOL -> 12.00 dry) | — | — | PROP | — |
-| prop.state | — | Propulsion state: 0=SAFED, 1=ARMED, 2=FIRING, 3=INHIBIT | — | — | PROP | — |
-| prop.tank_pressure | bar | Tank/feed pressure (blowdown 22.00 -> 9.33 bar) | 6 to 24 | 4 to 26 | PROP | CTG-028 |
-| prop.tank_temp | °C | Tank temperature | — | — | PROP | — |
-| prop.thrust_est | mN | Thrust estimate at current feed pressure incl. degradation (330 BOL -> 140 EOL); physical thrust only while FIRING | 100 to 400 | 50 to 450 | PROP | CTG-028 |
-| prop.total_on_time | s | Cumulative thruster on-time | — | — | PROP | — |
+| prop.dv_remaining | m/s | Tsiolkovsky remaining delta-V on the usable iodine (CTG-028 usable envelope) | 40 to 400 | 10 to 400 | PROP | CTG-028 |
+| prop.grid_voltage | V | Screen-grid high voltage (1100 V while firing; 0 otherwise) | — | — | PROP | — |
+| prop.isp_est | s | Specific impulse at the locked flow (1165 s design; falls with thrust degradation) | 900 to 3000 | 600 to 3000 | PROP | CTG-028 |
+| prop.neut_a_state | — | Neutraliser A: 0=off, 1=emitting, 2=failed | — | — | PROP | — |
+| prop.neut_b_state | — | Neutraliser B: 0=off, 1=emitting, 2=failed | — | — | PROP | — |
+| prop.neut_select | — | Neutraliser selected for the next ignition: 0=A, 1=B | — | — | PROP | — |
+| prop.power_draw | W | Live propulsion power draw (PPU 2 W standby, 35 W ignition, 60 W firing, + 20 W reservoir heater) — the EPS prop line bills this | — | — | On request | — |
+| prop.propellant_mass | g | Iodine remaining (378 g at BOL; 19 g unusable residual) | 40 to 379 | 19 to 379 | PROP | CTG-028 |
+| prop.propellant_pct | % | Iodine remaining, percent of load | — | — | PROP | — |
+| prop.reservoir_vapour | kPa | Iodine vapour pressure in the reservoir, from its temperature (about 2 kPa at 80 C, 6 kPa at 100 C) | — | — | PROP | — |
+| prop.sc_mass | kg | Spacecraft mass m_dry + m_iodine (12.378 BOL -> 12.019 at the residual) | — | — | PROP | — |
+| prop.state | — | Propulsion state: 0=SAFED, 1=ARMED, 2=FIRING, 3=INHIBIT, 4=IGNITION | — | — | PROP | — |
+| prop.tank_temp | °C | Iodine reservoir temperature (mirror of tcs.temp_thruster; arm >= 80 C, limit 110 C) | −20 to 105 | −30 to 110 | PROP | CTG-028 |
+| prop.thrust_est | mN | Thrust the PPU locks to in the selected mode incl. degradation (N1 0.80, LOW 0.35 mN); physical thrust only while FIRING | — | — | PROP | — |
+| prop.total_on_time | s | Cumulative beam-on time (rated life about 1500 h) | — | — | PROP | — |
 
 ### Spacecraft-level status
 
@@ -495,7 +496,7 @@ These values are not measured on board. The ground computes them from received t
 | proc.progress | % | Procedure execution progress | — | — |
 | proc.state | — | Procedure state (0=idle, 1=running, 2=paused, 3=complete, 4=aborted) | — | — |
 | proc.total_steps | — | Total number of procedure steps | — | — |
-| prop.catbed_ready_eta | s | Time until catbed temperature reaches interlocks.catbed_min_c at the current archive heat-up slope | — | — |
+| prop.reservoir_ready_eta | s | Time until the iodine reservoir temperature reaches interlocks.reservoir_min_c at the current archive warm-up slope | — | — |
 | prop.sma_km | km | Semi-major axis from the active (post-burn) element set | — | — |
 | ttc.active_gs | — | Active ground station: 1-based index into the station list, 0 = out of contact | — | — |
 | ttc.agc_level | dB | Automatic gain control level | — | — |
@@ -527,7 +528,7 @@ Periodic housekeeping is grouped into the packets below (PUS service 3). The int
 | Payload | 8 s | 29 |
 | TTC | 8 s | 25 |
 | AOCS_DETERMINATION | 4 s | 42 |
-| PROP | 8 s | 23 |
+| PROP | 8 s | 24 |
 | Beacon | 30 s | 7 |
 | GPS_NAV | 8 s | 12 |
 
@@ -673,21 +674,22 @@ Events are reported by PUS service 5 with one of four severities: information, a
 | PROP_ARMED | PROP | Medium | Propulsion armed (all interlocks passed) | — |
 | PROP_DISARMED | PROP | Info | Propulsion disarmed (ground command, safing or line unpowered) | — |
 | PROP_ARM_REJECTED | PROP | Medium | PROP_ARM refused — an interlock failed (see prop.arm_inhibit_mask) | — |
-| PROP_BURN_START | PROP | Medium | Burn started (PROP_EXECUTE or S11 time-tag) | — |
+| PROP_BURN_START | PROP | Medium | Arc started: ignition begins (PROP_EXECUTE or S11 time-tag) | — |
 | PROP_BURN_COMPLETE | PROP | Info | Burn completed nominally (achieved dv in prop.burn_dv_achieved) | — |
-| PROP_BURN_ABORTED | PROP | High | Burn aborted (reason in prop.abort_reason); partial dv still applied to the orbit | — |
-| PROP_TANK_PRESSURE_LOW | PROP | Medium | Tank pressure below the 6.0 bar operating floor | — |
-| PROP_TANK_PRESSURE_HIGH | PROP | High | Tank pressure above 24.0 bar (burst-disc margin eroding — CTG-028 escalation) | — |
-| PROP_CATBED_UNDERTEMP | PROP | Medium | Catalyst bed below minimum while armed/firing | — |
-| PROP_CATBED_OVERTEMP | PROP | High | Catalyst bed over temperature limit | — |
-| PROP_VALVE_FAULT | PROP | High | Latch valve fault (stuck) — CTG-028: isolate and bound remaining dv | — |
-| PROP_LEAK_DETECTED | PROP | High | Propellant leak detected (prop.leak_rate non-zero) | — |
-| PROP_UNDERPERFORMANCE | PROP | Medium | Thrust below prediction (catbed poisoning / feed restriction) | — |
-| PROP_PROPELLANT_LOW | PROP | Medium | Propellant below 20 g | — |
-| PROP_PROPELLANT_DEPLETED | PROP | High | Propellant depleted | — |
+| PROP_BURN_ABORTED | PROP | High | Arc aborted (reason in prop.abort_reason); partial dv still applied to the orbit | — |
+| PROP_RESERVOIR_COLD | PROP | Medium | Iodine reservoir below 80 C while armed, igniting or firing | — |
+| PROP_RESERVOIR_HOT | PROP | High | Iodine reservoir above 110 C (iodine melts at 113.7 C) — heater off, CTG-028 | — |
+| PROP_IGNITION_FAILED | PROP | Medium | Ignition sequence ended without a beam (reason in the text and 0x0B14) | — |
+| PROP_GRID_SHORT | PROP | High | Grid high voltage tripped: screen-accelerator short (CTG-028) | — |
+| PROP_NEUTRALISER_FAULT | PROP | High | Neutraliser failed — CTG-028: select the other neutraliser | — |
+| PROP_LEAK_DETECTED | PROP | High | Iodine loss outside firing above the hot-reservoir figure (injected loss) | — |
+| PROP_UNDERPERFORMANCE | PROP | Medium | Thrust below the locked set point (grid erosion / low mass utilisation) | — |
+| PROP_PROPELLANT_LOW | PROP | Medium | Iodine below 40 g | — |
+| PROP_PROPELLANT_DEPLETED | PROP | High | Usable iodine depleted (at the 19 g residual) | — |
 | PROP_ORBIT_UPDATED | PROP | Info | Burn delta-V applied to the orbit (carries da and epoch_version) | — |
 | PROP_INHIBIT_LATCHED | PROP | High | Second abort — propulsion inhibit latched, cleared only by PROP_INHIBIT_CLR | — |
 | PROP_ORBIT_FIT_FAILED | PROP | High | Post-burn element re-fit did not converge — orbit unchanged, FDS to investigate | — |
+| PROP_BEAM_ON | PROP | Info | Ignition complete: ion beam on, thrust delivered | — |
 | FDIR_FAULT_DETECTED | FDIR | Medium | FDIR fault detected | — |
 | FDIR_RECOVERY_STARTED | FDIR | Medium | FDIR recovery action initiated | — |
 | FDIR_RECOVERY_COMPLETE | FDIR | Info | FDIR recovery completed successfully | — |
@@ -696,7 +698,7 @@ Events are reported by PUS service 5 with one of four severities: information, a
 
 ## B.5 On-board monitoring (PUS service 12)
 
-The on-board software checks 41 monitoring definitions once a second. An *absolute* check tests the value against a low and a high limit; a *delta* check tests the change since the previous check. *Repetition* is the number of consecutive out-of-limit checks needed before the monitor reports; a *validity* condition means the monitor is checked only while another parameter says the check makes sense (for example, only while the solar-array string is lit). A crossing is reported to the ground as a check-transition report and an event; where a rule in B.6 is armed on the parameter, the spacecraft also acts on its own.
+The on-board software checks 38 monitoring definitions once a second. An *absolute* check tests the value against a low and a high limit; a *delta* check tests the change since the previous check. *Repetition* is the number of consecutive out-of-limit checks needed before the monitor reports; a *validity* condition means the monitor is checked only while another parameter says the check makes sense (for example, only while the solar-array string is lit). A crossing is reported to the ground as a check-transition report and an event; where a rule in B.6 is armed on the parameter, the spacecraft also acts on its own.
 
 **Table B.14** — On-board monitoring definitions
 
@@ -735,14 +737,11 @@ The on-board software checks 41 monitoring definitions once a second. An *absolu
 | 31 | Payload FPA Temperature | payload.fpa_temp | Absolute | −22.5 | 13.5 | °C | Warning | valid only while tcs.fpa_limits_valid matches | 6002 | CTG-006 |
 | 32 | Payload Storage Full | payload.store_used | Absolute | 0 | 95 | % | Warning | — | 6001 | — |
 | 33 | Payload Checksum Errors | payload.checksum_errors | Absolute | 0 | 0.5 | — | Warning | — | 6003 | — |
-| 34 | PROP Tank Pressure Band | prop.tank_pressure | Absolute | 6 | 24 | bar | Warning | — | 8002 | CTG-028 |
-| 35 | PROP Tank Pressure Out-of-Band | prop.tank_pressure | Absolute | 4 | 26 | bar | Alarm | — | 8002 | CTG-028 |
-| 36 | PROP Tank Pressure Rate | prop.tank_pressure | Delta | −0.2 | 0.2 | bar | Alarm | — | 8002 | CTG-028 |
-| 37 | PROP Catbed Temperature Band | prop.catbed_temp | Absolute | −20 | 300 | °C | Warning | — | — | CTG-028 |
-| 38 | PROP Catbed Overtemp | prop.catbed_temp | Absolute | −30 | 350 | °C | Alarm | — | — | CTG-028 |
-| 39 | PROP Propellant Low | prop.propellant_mass | Absolute | 20 | 401 | g | Warning | — | — | CTG-028 |
-| 40 | PROP Low Thrust | prop.thrust_est | Absolute | 100 | 400 | mN | Warning | — | — | CTG-028 |
-| 41 | PROP dV Envelope Low | prop.dv_remaining | Absolute | 5 | 100 | m/s | Warning | — | — | CTG-028 |
+| 34 | PROP Reservoir Temperature Band | prop.tank_temp | Absolute | −20 | 105 | °C | Warning | — | 8002 | CTG-028 |
+| 35 | PROP Reservoir Overtemp | prop.tank_temp | Absolute | −30 | 110 | °C | Alarm | — | 8002 | CTG-028 |
+| 36 | PROP Iodine Low | prop.propellant_mass | Absolute | 40 | 379 | g | Warning | — | — | CTG-028 |
+| 37 | PROP Low Isp | prop.isp_est | Absolute | 900 | 3000 | s | Warning | — | — | CTG-028 |
+| 38 | PROP dV Envelope Low | prop.dv_remaining | Absolute | 40 | 400 | m/s | Warning | — | — | CTG-028 |
 
 ## B.6 Event-action rules (PUS service 19)
 
@@ -776,12 +775,12 @@ An event-action rule links an on-board condition to one function that the spacec
 | 2006 | AOCS Wheel 2 Overspeed → Disable Wheel 2 | Monitor on aocs.rw2_speed | either | AOCS_DISABLE_WHEEL (wheel 2) | TC[8,1] | Yes | — |
 | 2007 | AOCS Wheel 3 Overspeed → Disable Wheel 3 | Monitor on aocs.rw3_speed | either | AOCS_DISABLE_WHEEL (wheel 3) | TC[8,1] | Yes | — |
 | 2008 | AOCS Wheel 4 Overspeed → Disable Wheel 4 | Monitor on aocs.rw4_speed | either | AOCS_DISABLE_WHEEL (wheel 4) | TC[8,1] | Yes | — |
-| 8001 | Attitude error out of limits during burn → abort the burn (thrust off-axis; see CTG-002 for the AOCS recovery) | Monitor on aocs.att_error | either | PROP_ABORT | TC[8,1] | Yes | CTG-002 |
-| 8002 | Tank pressure out of band → abort the burn | Monitor on prop.tank_pressure | either | PROP_ABORT | TC[8,1] | Yes | CTG-028 |
-| 8003 | Catalyst bed over temperature → abort the burn | Event PROP_CATBED_OVERTEMP | — | PROP_ABORT | TC[8,1] | Yes | — |
-| 8004 | Propellant leak → isolate both latch-valve branches | Event PROP_LEAK_DETECTED | — | PROP_ISO_CLOSE (branch both) | TC[8,1] | Yes | — |
+| 8001 | Attitude error out of limits during an arc → abort the arc (thrust off-axis; see CTG-002 for the AOCS recovery) | Monitor on aocs.att_error | either | PROP_ABORT | TC[8,1] | Yes | CTG-002 |
+| 8002 | Iodine reservoir out of band → abort the arc | Monitor on prop.tank_temp | either | PROP_ABORT | TC[8,1] | Yes | CTG-028 |
+| 8003 | Iodine reservoir over 110 C → reservoir heater off (iodine melts at 113.7 C) | Event PROP_RESERVOIR_HOT | — | HEATER_THRUSTER (state off) | TC[8,1] | Yes | — |
+| 8004 | Iodine loss outside firing → set the propulsion inhibit until the ground has bounded the loss | Event PROP_LEAK_DETECTED | — | PROP_INHIBIT_SET (state set) | TC[8,1] | Yes | — |
 | 8005 | Safe-mode entry → disarm propulsion (safing must always disarm) | Event SAFE_MODE_ENTRY | — | PROP_DISARM | TC[8,1] | Yes | — |
-| 8006 | Battery SoC critical → abort the burn (a manoeuvre is a power activity) | Event BATTERY_SOC_CRITICAL | — | PROP_ABORT | TC[8,1] | Yes | CTG-001 |
+| 8006 | Battery SoC critical → abort the arc (60 W of firing is the largest switchable load) | Event BATTERY_SOC_CRITICAL | — | PROP_ABORT | TC[8,1] | Yes | CTG-001 |
 
 The *Purpose* column is the rule's own description; the *Action* column is what the rule actually commands. Where the two disagree, the action is what the spacecraft does.
 

@@ -34,7 +34,7 @@ policy: d1_table_8_4             # named policy file
 items:
   - {name: primary structure,  cbe: {eosat1: tcs.yaml#network.nodes.structure.mass}, category: C}
   - {name: deployable wings,   cbe: {eosat1: tcs.yaml#network.nodes.wings.mass},     category: A}
-  - {name: unallocated (X-01), cbe: 0.77, category: D}
+  - {name: unallocated (X-01), cbe: 1.10, category: D}
 propellant: {value: {eosat1: prop.yaml#propellant_mass_kg}, residual: 0.02}
 ```
 
@@ -64,22 +64,22 @@ c2o-se_trace margins  --input budgets/ --policy policies/esa_sre_pa.yaml --budge
 
 | Case | Inputs | Expected result | Produced today by |
 |---|---|---|---|
-| C-1 EOSAT-1 mass, Phase A (SRR) | tcs.yaml nodes, X-01, X-03 categories, D1 Table 8.4, CDS 12.00 kg | wet 16.27 kg; margin −35.6 % | `analysis/00_baseline_check.py` (H1); `analysis/ch07_margins.py` (7A) |
-| C-2 EOSAT-1 mass, Phase B (PDR) | as C-1, 10 % system margin | wet 14.95 kg; margin −24.6 %; allocation for zero margin 14.95 kg | as C-1 |
-| C-3 EOSAT-1 mass, Phase C (CDR) | as C-1, Phase C categories, 5 % | wet 14.06 kg; margin −17.2 % | as C-1 |
-| C-4 EOSAT-1 mass, Phase D (measured) | 12.00 kg dry, 0 % system, 2 % residual | wet 12.41 kg; margin −3.4 % | as C-1 |
-| C-5 Equipment allowance, Phase A/B | as C-1 | 10.1 % over CBE; bounded by all-A (5 %) and all-D (20 %) | `analysis/00_baseline_check.py` (H1) |
+| C-1 EOSAT-1 mass, Phase A (SRR) | tcs.yaml nodes, X-01, X-03 categories, D1 Table 8.4, CDS 12.00 kg | wet 16.29 kg; margin −35.7 % | `analysis/00_baseline_check.py` (H1); `analysis/ch07_margins.py` (7A) |
+| C-2 EOSAT-1 mass, Phase B (PDR) | as C-1, 10 % system margin | wet 14.96 kg; margin −24.7 %; allocation for zero margin 14.96 kg | as C-1 |
+| C-3 EOSAT-1 mass, Phase C (CDR) | as C-1, Phase C categories, 5 % | wet 14.09 kg; margin −17.4 % | as C-1 |
+| C-4 EOSAT-1 mass, Phase D (measured) | 12.00 kg dry, 0 % system, 2 % residual | wet 12.39 kg; margin −3.2 % | as C-1 |
+| C-5 Equipment allowance, Phase A/B | as C-1 | 10.4 % over CBE; bounded by all-A (5 %) and all-D (20 %) | `analysis/00_baseline_check.py` (H1) |
 | C-6 EOSAT-1 power at EOL, worst beta | generation 45.1 W, nominal-imaging load 26.5 W | 41.2 % against capability; 70.2 % over load; above GSFC-STD-1000 thresholds at every phase | `analysis/00_baseline_check.py` (H2); `sim/tools/power_budget.py` |
-| C-7 EOSAT-1 ΔV, EOSAT-1 rule | capability 66.9 m/s; 38.9 m/s calculated, 16.6 m/s maintenance | required 64.1 m/s; margin +2.8 m/s | `analysis/00_baseline_check.py` (H3); `analysis/ch07_margins.py` (7C) |
-| C-8 EOSAT-1 ΔV, ESA rule | as C-7, 5 % on calculated, 100 % on maintenance | required 74.0 m/s; margin −7.2 m/s | as C-7 |
+| C-7 EOSAT-1 ΔV, EOSAT-1 rule | capability 354.3 m/s; 40.20 m/s calculated, 16.73 m/s maintenance | required 65.75 m/s; margin +288.6 m/s | `analysis/00_baseline_check.py` (H3); `analysis/ch07_margins.py` (7C) |
+| C-8 EOSAT-1 ΔV, ESA rule | as C-7, 5 % on calculated, 100 % on maintenance | required 75.67 m/s; margin +278.7 m/s | as C-7 |
 | C-9 D1 EOSat-3U Phase A mass | D1 §8.4.2 inputs | CBE 3.68 kg → 5.30 kg; margin 11.7 % against 6.00 kg | D1 §8.4.2 (published result) |
 | C-10 D1 UniSat-1 Phase A mass | D1 §8.4.2 inputs | margin 25.3 % | D1 §8.4.2 (published result) |
-| C-11 Reserve rule at ELR | Chapter 14 inputs | 45.7 m/s at ELR; reserve met to 1.51 × design drag | `analysis/ch14_operations_eol.py` (14B) |
+| C-11 Reserve rule at ELR | Chapter 14 inputs | 333.0 m/s at ELR; 40 m/s reserve met to 20.4 × design drag | `analysis/ch14_operations_eol.py` (14B) |
 
 *[Source: the scripts named in the table; NUMBERS.md H1–H3; D1 §8.4.2]*
 
-Cases C-7 and C-8 are the pair that gives the margin tracker its reason to take the policy as an input: the same ΔV budget closes under the spacecraft's own rule and fails under ESA's assessment-study rule, and a review board needs to see both.
+Cases C-7 and C-8 are the pair that gives the margin tracker its reason to take the policy as an input. With the former monopropellant module they gave +2.8 and −7.2 m/s: the same ΔV budget closed under the spacecraft's own rule and failed under ESA's assessment-study rule, and a review board needed to see both. With the iodine thruster both close by a wide margin, and case C-11 shows the limit of a ΔV-only tracker: the binding reserve at the ELR is the 500 thruster starts, met only to 1.38 times design drag (Chapter 14), and the tracker has no start budget yet.
 
 ## C.6 Limits
 
-The tracker computes what its inputs and its policy imply. It does not decide the maturity category of an item (Chapter 7 and X-03 argue those), it does not know that a capability has been computed with an optimistic model (the blowdown-integrated ΔV of `prop.yaml` is lower than the mean-Isp value), and it cannot tell an allocation agreed with a launch provider from one assumed by the team. Each input therefore carries its source, and the tracker prints the sources in its report.
+The tracker computes what its inputs and its policy imply. It does not decide the maturity category of an item (Chapter 7 and X-03 argue those), it does not know that a capability has been computed with an optimistic model (the iodine capability assumes a constant specific impulse and leaves out the iodine lost on each start and while the reservoir cools, 213 mg per arc in all in the simulator), and it cannot tell an allocation agreed with a launch provider from one assumed by the team. Each input therefore carries its source, and the tracker prints the sources in its report.

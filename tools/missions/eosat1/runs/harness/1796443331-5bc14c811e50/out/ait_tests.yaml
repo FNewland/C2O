@@ -1,0 +1,6057 @@
+schema: c2o.harness.ait_tests/1
+harness: EOSAT-1 PFM harness, P1 baseline
+order:
+- continuity
+- dwv
+- ir
+dwv_V: 707.0
+dwv_form: dc
+dwv_levels:
+  849 V dc: 86
+  1061 V dc: 4
+  707 V dc: 2
+counts:
+  continuity: 92
+  dwv: 92
+  ir: 92
+  bond: 16
+  isolation: 15
+tests:
+- id: HT-001
+  kind: continuity
+  item: W001 PWR_obc.supply
+  from: PDM.J1:28
+  to: OBC.J1:1
+  limit: 0.037196
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.021196
+- id: HT-002
+  kind: continuity
+  item: W002 PWR_obc.return
+  from: PDM.J1:19
+  to: OBC.J1:8
+  limit: 0.037196
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.021196
+- id: HT-003
+  kind: continuity
+  item: W003 PWR_ttc_rx.supply
+  from: PDM.J1:33
+  to: TTC.J1:6
+  limit: 0.040087
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.024087
+- id: HT-004
+  kind: continuity
+  item: W004 PWR_ttc_rx.return
+  from: PDM.J1:17
+  to: TTC.J1:4
+  limit: 0.040087
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.024087
+- id: HT-005
+  kind: continuity
+  item: W005 PWR_ttc_tx.supply
+  from: PDM.J1:22
+  to: TTC.J1:1
+  limit: 0.040087
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.024087
+- id: HT-006
+  kind: continuity
+  item: W006 PWR_ttc_tx.return
+  from: PDM.J1:18
+  to: TTC.J1:8
+  limit: 0.040087
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.024087
+- id: HT-007
+  kind: continuity
+  item: W007 PWR_payload.supply
+  from: PDM.J1:9
+  to: PL.J1:6
+  limit: 0.039798
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.023798
+- id: HT-008
+  kind: continuity
+  item: W008 PWR_payload.return
+  from: PDM.J1:12
+  to: PL.J1:4
+  limit: 0.039798
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.023798
+- id: HT-009
+  kind: continuity
+  item: W009 PWR_fpa_cooler.supply
+  from: PDM.J1:21
+  to: PL.J1:1
+  limit: 0.039798
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.023798
+- id: HT-010
+  kind: continuity
+  item: W010 PWR_fpa_cooler.return
+  from: PDM.J1:7
+  to: PL.J1:8
+  limit: 0.039798
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.023798
+- id: HT-011
+  kind: continuity
+  item: W011 PWR_htr_bat.supply
+  from: PDM.J1:4
+  to: BAT.J1:1
+  limit: 0.037196
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.021196
+- id: HT-012
+  kind: continuity
+  item: W012 PWR_htr_bat.return
+  from: PDM.J1:37
+  to: BAT.J1:8
+  limit: 0.037196
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.021196
+- id: HT-013
+  kind: continuity
+  item: W013 PWR_htr_obc.supply
+  from: PDM.J1:29
+  to: OBC.J1:6
+  limit: 0.037196
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.021196
+- id: HT-014
+  kind: continuity
+  item: W014 PWR_htr_obc.return
+  from: PDM.J1:13
+  to: OBC.J1:4
+  limit: 0.037196
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.021196
+- id: HT-015
+  kind: continuity
+  item: W015 PWR_aocs_wheels.supply
+  from: PDM.J1:20
+  to: ADCS.J1:1
+  limit: 0.033342
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.017342
+- id: HT-016
+  kind: continuity
+  item: W016 PWR_aocs_wheels.return
+  from: PDM.J1:6
+  to: ADCS.J1:11
+  limit: 0.033342
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.017342
+- id: HT-017
+  kind: continuity
+  item: W017 PWR_prop.supply
+  from: PDM.J1:1
+  to: PROP.J1:1
+  limit: 0.040087
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.024087
+- id: HT-018
+  kind: continuity
+  item: W018 PWR_prop.supply
+  from: PDM.J1:2
+  to: PROP.J1:2
+  limit: 0.040087
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.024087
+- id: HT-019
+  kind: continuity
+  item: W019 PWR_prop.supply
+  from: PDM.J1:3
+  to: PROP.J1:3
+  limit: 0.040087
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.024087
+- id: HT-020
+  kind: continuity
+  item: W020 PWR_prop.return
+  from: PDM.J1:24
+  to: PROP.J1:16
+  limit: 0.040087
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.024087
+- id: HT-021
+  kind: continuity
+  item: W021 PWR_prop.return
+  from: PDM.J1:25
+  to: PROP.J1:17
+  limit: 0.040087
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.024087
+- id: HT-022
+  kind: continuity
+  item: W022 PWR_prop.return
+  from: PDM.J1:26
+  to: PROP.J1:18
+  limit: 0.040087
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.024087
+- id: HT-023
+  kind: continuity
+  item: W023 RF_sband_patch_zenith.core
+  from: TTC.J2:1
+  to: ANT_Z.J1:1
+  limit: 0.006
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.0
+- id: HT-024
+  kind: continuity
+  item: W024 RF_sband_patch_nadir.core
+  from: TTC.J3:1
+  to: ANT_N.J1:1
+  limit: 0.006
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.0
+- id: HT-025
+  kind: continuity
+  item: W025 RF_uhf_dipole.core
+  from: TTC.J4:1
+  to: ANT_U.J1:1
+  limit: 0.01
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.0
+- id: HT-026
+  kind: continuity
+  item: W026 CAN_A.H
+  from: PL.J2:1
+  to: PROP.J1:4
+  limit: 0.066348
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.050348
+- id: HT-027
+  kind: continuity
+  item: W027 CAN_A.L
+  from: PL.J2:2
+  to: PROP.J1:5
+  limit: 0.066348
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.050348
+- id: HT-028
+  kind: continuity
+  item: W028 CAN_A.H
+  from: PROP.J1:6
+  to: PDM.J2:1
+  limit: 0.056032
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.040032
+- id: HT-029
+  kind: continuity
+  item: W029 CAN_A.L
+  from: PROP.J1:7
+  to: PDM.J2:2
+  limit: 0.056032
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.040032
+- id: HT-030
+  kind: continuity
+  item: W030 CAN_A.H
+  from: PDM.J2:3
+  to: ADCS.J2:1
+  limit: 0.043715
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.027715
+- id: HT-031
+  kind: continuity
+  item: W031 CAN_A.L
+  from: PDM.J2:4
+  to: ADCS.J2:2
+  limit: 0.043715
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.027715
+- id: HT-032
+  kind: continuity
+  item: W032 CAN_A.H
+  from: ADCS.J2:3
+  to: OBC.J2:1
+  limit: 0.052953
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.036953
+- id: HT-033
+  kind: continuity
+  item: W033 CAN_A.L
+  from: ADCS.J2:4
+  to: OBC.J2:2
+  limit: 0.052953
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.036953
+- id: HT-034
+  kind: continuity
+  item: W034 CAN_A.H
+  from: OBC.J2:3
+  to: GPS.J1:2
+  limit: 0.043715
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.027715
+- id: HT-035
+  kind: continuity
+  item: W035 CAN_A.L
+  from: OBC.J2:4
+  to: GPS.J1:3
+  limit: 0.043715
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.027715
+- id: HT-036
+  kind: continuity
+  item: W036 CAN_A.H
+  from: GPS.J1:4
+  to: TTC.J1:2
+  limit: 0.051413
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.035413
+- id: HT-037
+  kind: continuity
+  item: W037 CAN_A.L
+  from: GPS.J1:5
+  to: TTC.J1:3
+  limit: 0.051413
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.035413
+- id: HT-038
+  kind: continuity
+  item: W038 CAN_B.H
+  from: PL.J2:3
+  to: PROP.J1:8
+  limit: 0.066348
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.050348
+- id: HT-039
+  kind: continuity
+  item: W039 CAN_B.L
+  from: PL.J2:4
+  to: PROP.J1:9
+  limit: 0.066348
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.050348
+- id: HT-040
+  kind: continuity
+  item: W040 CAN_B.H
+  from: PROP.J1:10
+  to: PDM.J2:5
+  limit: 0.056032
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.040032
+- id: HT-041
+  kind: continuity
+  item: W041 CAN_B.L
+  from: PROP.J1:11
+  to: PDM.J2:6
+  limit: 0.056032
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.040032
+- id: HT-042
+  kind: continuity
+  item: W042 CAN_B.H
+  from: PDM.J2:7
+  to: ADCS.J2:5
+  limit: 0.043715
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.027715
+- id: HT-043
+  kind: continuity
+  item: W043 CAN_B.L
+  from: PDM.J2:8
+  to: ADCS.J2:6
+  limit: 0.043715
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.027715
+- id: HT-044
+  kind: continuity
+  item: W044 CAN_B.H
+  from: ADCS.J2:7
+  to: OBC.J2:5
+  limit: 0.052953
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.036953
+- id: HT-045
+  kind: continuity
+  item: W045 CAN_B.L
+  from: ADCS.J2:8
+  to: OBC.J2:6
+  limit: 0.052953
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.036953
+- id: HT-046
+  kind: continuity
+  item: W046 CAN_B.H
+  from: OBC.J2:7
+  to: GPS.J1:6
+  limit: 0.043715
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.027715
+- id: HT-047
+  kind: continuity
+  item: W047 CAN_B.L
+  from: OBC.J2:8
+  to: GPS.J1:7
+  limit: 0.043715
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.027715
+- id: HT-048
+  kind: continuity
+  item: W048 CAN_B.H
+  from: GPS.J1:8
+  to: TTC.J1:5
+  limit: 0.051413
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.035413
+- id: HT-049
+  kind: continuity
+  item: W049 CAN_B.L
+  from: GPS.J1:15
+  to: TTC.J1:9
+  limit: 0.051413
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.035413
+- id: HT-050
+  kind: continuity
+  item: W050 PL_CMD.A
+  from: OBC.J2:9
+  to: PL.J2:5
+  limit: 0.063269
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.047269
+- id: HT-051
+  kind: continuity
+  item: W051 PL_CMD.B
+  from: OBC.J2:10
+  to: PL.J2:9
+  limit: 0.063269
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.047269
+- id: HT-052
+  kind: continuity
+  item: W052 PL_TLM.A
+  from: PL.J2:6
+  to: OBC.J2:11
+  limit: 0.063269
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.047269
+- id: HT-053
+  kind: continuity
+  item: W053 PL_TLM.B
+  from: PL.J2:7
+  to: OBC.J2:21
+  limit: 0.063269
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.047269
+- id: HT-054
+  kind: continuity
+  item: W054 ST1_LINK.A
+  from: ADCS.J2:9
+  to: ST1.J1:2
+  limit: 0.061883
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.045883
+- id: HT-055
+  kind: continuity
+  item: W055 ST1_LINK.B
+  from: ADCS.J2:10
+  to: ST1.J1:3
+  limit: 0.061883
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.045883
+- id: HT-056
+  kind: continuity
+  item: W056 ST2_LINK.A
+  from: ADCS.J2:11
+  to: ST2.J1:2
+  limit: 0.061883
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.045883
+- id: HT-057
+  kind: continuity
+  item: W057 ST2_LINK.B
+  from: ADCS.J2:12
+  to: ST2.J1:3
+  limit: 0.061883
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.045883
+- id: HT-058
+  kind: continuity
+  item: W058 PWR5_ST1.supply
+  from: ADCS.J1:7
+  to: ST1.J1:1
+  limit: 0.043748
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.027748
+- id: HT-059
+  kind: continuity
+  item: W059 PWR5_ST1.return
+  from: ADCS.J1:12
+  to: ST1.J1:8
+  limit: 0.043748
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.027748
+- id: HT-060
+  kind: continuity
+  item: W060 PWR5_ST2.supply
+  from: ADCS.J1:8
+  to: ST2.J1:1
+  limit: 0.043748
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.027748
+- id: HT-061
+  kind: continuity
+  item: W061 PWR5_ST2.return
+  from: ADCS.J1:3
+  to: ST2.J1:8
+  limit: 0.043748
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.027748
+- id: HT-062
+  kind: continuity
+  item: W062 PWR5_GPS.supply
+  from: ADCS.J1:6
+  to: GPS.J1:1
+  limit: 0.03816
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.02216
+- id: HT-063
+  kind: continuity
+  item: W063 PWR5_GPS.return
+  from: ADCS.J1:4
+  to: GPS.J1:11
+  limit: 0.03816
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.02216
+- id: HT-064
+  kind: continuity
+  item: W064 BAT_TEMP.sig
+  from: BAT.J1:2
+  to: OBC.J2:12
+  limit: 0.056032
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.040032
+- id: HT-065
+  kind: continuity
+  item: W065 BAT_TEMP.rtn
+  from: BAT.J1:3
+  to: OBC.J2:13
+  limit: 0.056032
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.040032
+- id: HT-066
+  kind: continuity
+  item: W066 BW_PY.cmd
+  from: PDM.J1:10
+  to: WING_PY.J1:1
+  limit: 0.050974
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.034974
+- id: HT-067
+  kind: continuity
+  item: W067 BW_PY.rtn
+  from: PDM.J1:31
+  to: WING_PY.J1:8
+  limit: 0.050974
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.034974
+- id: HT-068
+  kind: continuity
+  item: W068 BW_MY.cmd
+  from: PDM.J1:15
+  to: WING_MY.J1:1
+  limit: 0.050974
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.034974
+- id: HT-069
+  kind: continuity
+  item: W069 BW_MY.rtn
+  from: PDM.J1:36
+  to: WING_MY.J1:8
+  limit: 0.050974
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.034974
+- id: HT-070
+  kind: continuity
+  item: W070 DEP_PY.sig
+  from: WING_PY.J1:2
+  to: PDM.J2:9
+  limit: 0.073431
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.057431
+- id: HT-071
+  kind: continuity
+  item: W071 DEP_PY.rtn
+  from: WING_PY.J1:3
+  to: PDM.J2:10
+  limit: 0.073431
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.057431
+- id: HT-072
+  kind: continuity
+  item: W072 DEP_MY.sig
+  from: WING_MY.J1:2
+  to: PDM.J2:11
+  limit: 0.073431
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.057431
+- id: HT-073
+  kind: continuity
+  item: W073 DEP_MY.rtn
+  from: WING_MY.J1:3
+  to: PDM.J2:12
+  limit: 0.073431
+  unit: ohm max
+  method: 4-wire resistance through break-out boxes at both ends
+  clause: '18.3.3: point-to-point electrical continuity; books/V1 Table 8.1'
+  i18n:
+    method:
+    - m.continuity
+    - {}
+  expected: 0.057431
+- id: HT-074
+  kind: continuity
+  item: S_RF_sband_patch_zenith_0 shield
+  from: TTC.J2:shell
+  to: ANT_Z.J1:shell
+  limit: null
+  unit: continuity
+  method: shield to backshell at the termination end(s)
+  clause: books/V1 Table 8.1 (shield continuity)
+  i18n:
+    item:
+    - i.shield
+    - id: S_RF_sband_patch_zenith_0
+    method:
+    - m.shield
+    - {}
+- id: HT-075
+  kind: continuity
+  item: S_RF_sband_patch_nadir_0 shield
+  from: TTC.J3:shell
+  to: ANT_N.J1:shell
+  limit: null
+  unit: continuity
+  method: shield to backshell at the termination end(s)
+  clause: books/V1 Table 8.1 (shield continuity)
+  i18n:
+    item:
+    - i.shield
+    - id: S_RF_sband_patch_nadir_0
+    method:
+    - m.shield
+    - {}
+- id: HT-076
+  kind: continuity
+  item: S_RF_uhf_dipole_0 shield
+  from: TTC.J4:shell
+  to: ANT_U.J1:shell
+  limit: null
+  unit: continuity
+  method: shield to backshell at the termination end(s)
+  clause: books/V1 Table 8.1 (shield continuity)
+  i18n:
+    item:
+    - i.shield
+    - id: S_RF_uhf_dipole_0
+    method:
+    - m.shield
+    - {}
+- id: HT-077
+  kind: continuity
+  item: S_CAN_A_0 shield
+  from: PL.J2:shell
+  to: PROP.J1:shell
+  limit: null
+  unit: continuity
+  method: shield to backshell at the termination end(s)
+  clause: books/V1 Table 8.1 (shield continuity)
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_A_0
+    method:
+    - m.shield
+    - {}
+- id: HT-078
+  kind: continuity
+  item: S_CAN_A_1 shield
+  from: PROP.J1:shell
+  to: PDM.J2:shell
+  limit: null
+  unit: continuity
+  method: shield to backshell at the termination end(s)
+  clause: books/V1 Table 8.1 (shield continuity)
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_A_1
+    method:
+    - m.shield
+    - {}
+- id: HT-079
+  kind: continuity
+  item: S_CAN_A_2 shield
+  from: PDM.J2:shell
+  to: ADCS.J2:shell
+  limit: null
+  unit: continuity
+  method: shield to backshell at the termination end(s)
+  clause: books/V1 Table 8.1 (shield continuity)
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_A_2
+    method:
+    - m.shield
+    - {}
+- id: HT-080
+  kind: continuity
+  item: S_CAN_A_3 shield
+  from: ADCS.J2:shell
+  to: OBC.J2:shell
+  limit: null
+  unit: continuity
+  method: shield to backshell at the termination end(s)
+  clause: books/V1 Table 8.1 (shield continuity)
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_A_3
+    method:
+    - m.shield
+    - {}
+- id: HT-081
+  kind: continuity
+  item: S_CAN_A_4 shield
+  from: OBC.J2:shell
+  to: GPS.J1:shell
+  limit: null
+  unit: continuity
+  method: shield to backshell at the termination end(s)
+  clause: books/V1 Table 8.1 (shield continuity)
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_A_4
+    method:
+    - m.shield
+    - {}
+- id: HT-082
+  kind: continuity
+  item: S_CAN_A_5 shield
+  from: GPS.J1:shell
+  to: TTC.J1:shell
+  limit: null
+  unit: continuity
+  method: shield to backshell at the termination end(s)
+  clause: books/V1 Table 8.1 (shield continuity)
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_A_5
+    method:
+    - m.shield
+    - {}
+- id: HT-083
+  kind: continuity
+  item: S_CAN_B_0 shield
+  from: PL.J2:shell
+  to: PROP.J1:shell
+  limit: null
+  unit: continuity
+  method: shield to backshell at the termination end(s)
+  clause: books/V1 Table 8.1 (shield continuity)
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_B_0
+    method:
+    - m.shield
+    - {}
+- id: HT-084
+  kind: continuity
+  item: S_CAN_B_1 shield
+  from: PROP.J1:shell
+  to: PDM.J2:shell
+  limit: null
+  unit: continuity
+  method: shield to backshell at the termination end(s)
+  clause: books/V1 Table 8.1 (shield continuity)
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_B_1
+    method:
+    - m.shield
+    - {}
+- id: HT-085
+  kind: continuity
+  item: S_CAN_B_2 shield
+  from: PDM.J2:shell
+  to: ADCS.J2:shell
+  limit: null
+  unit: continuity
+  method: shield to backshell at the termination end(s)
+  clause: books/V1 Table 8.1 (shield continuity)
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_B_2
+    method:
+    - m.shield
+    - {}
+- id: HT-086
+  kind: continuity
+  item: S_CAN_B_3 shield
+  from: ADCS.J2:shell
+  to: OBC.J2:shell
+  limit: null
+  unit: continuity
+  method: shield to backshell at the termination end(s)
+  clause: books/V1 Table 8.1 (shield continuity)
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_B_3
+    method:
+    - m.shield
+    - {}
+- id: HT-087
+  kind: continuity
+  item: S_CAN_B_4 shield
+  from: OBC.J2:shell
+  to: GPS.J1:shell
+  limit: null
+  unit: continuity
+  method: shield to backshell at the termination end(s)
+  clause: books/V1 Table 8.1 (shield continuity)
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_B_4
+    method:
+    - m.shield
+    - {}
+- id: HT-088
+  kind: continuity
+  item: S_CAN_B_5 shield
+  from: GPS.J1:shell
+  to: TTC.J1:shell
+  limit: null
+  unit: continuity
+  method: shield to backshell at the termination end(s)
+  clause: books/V1 Table 8.1 (shield continuity)
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_B_5
+    method:
+    - m.shield
+    - {}
+- id: HT-089
+  kind: continuity
+  item: S_PL_CMD_0 shield
+  from: OBC.J2:shell
+  to: PL.J2:shell
+  limit: null
+  unit: continuity
+  method: shield to backshell at the termination end(s)
+  clause: books/V1 Table 8.1 (shield continuity)
+  i18n:
+    item:
+    - i.shield
+    - id: S_PL_CMD_0
+    method:
+    - m.shield
+    - {}
+- id: HT-090
+  kind: continuity
+  item: S_PL_TLM_0 shield
+  from: PL.J2:shell
+  to: OBC.J2:shell
+  limit: null
+  unit: continuity
+  method: shield to backshell at the termination end(s)
+  clause: books/V1 Table 8.1 (shield continuity)
+  i18n:
+    item:
+    - i.shield
+    - id: S_PL_TLM_0
+    method:
+    - m.shield
+    - {}
+- id: HT-091
+  kind: continuity
+  item: S_ST1_LINK_0 shield
+  from: ADCS.J2:shell
+  to: ST1.J1:shell
+  limit: null
+  unit: continuity
+  method: shield to backshell at the termination end(s)
+  clause: books/V1 Table 8.1 (shield continuity)
+  i18n:
+    item:
+    - i.shield
+    - id: S_ST1_LINK_0
+    method:
+    - m.shield
+    - {}
+- id: HT-092
+  kind: continuity
+  item: S_ST2_LINK_0 shield
+  from: ADCS.J2:shell
+  to: ST2.J1:shell
+  limit: null
+  unit: continuity
+  method: shield to backshell at the termination end(s)
+  clause: books/V1 Table 8.1 (shield continuity)
+  i18n:
+    item:
+    - i.shield
+    - id: S_ST2_LINK_0
+    method:
+    - m.shield
+    - {}
+- id: HT-093
+  kind: dwv
+  item: W001 PWR_obc.supply
+  from: PDM.J1:28
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-094
+  kind: dwv
+  item: W002 PWR_obc.return
+  from: PDM.J1:19
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-095
+  kind: dwv
+  item: W003 PWR_ttc_rx.supply
+  from: PDM.J1:33
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-096
+  kind: dwv
+  item: W004 PWR_ttc_rx.return
+  from: PDM.J1:17
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-097
+  kind: dwv
+  item: W005 PWR_ttc_tx.supply
+  from: PDM.J1:22
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-098
+  kind: dwv
+  item: W006 PWR_ttc_tx.return
+  from: PDM.J1:18
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-099
+  kind: dwv
+  item: W007 PWR_payload.supply
+  from: PDM.J1:9
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-100
+  kind: dwv
+  item: W008 PWR_payload.return
+  from: PDM.J1:12
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-101
+  kind: dwv
+  item: W009 PWR_fpa_cooler.supply
+  from: PDM.J1:21
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-102
+  kind: dwv
+  item: W010 PWR_fpa_cooler.return
+  from: PDM.J1:7
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-103
+  kind: dwv
+  item: W011 PWR_htr_bat.supply
+  from: PDM.J1:4
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-104
+  kind: dwv
+  item: W012 PWR_htr_bat.return
+  from: PDM.J1:37
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-105
+  kind: dwv
+  item: W013 PWR_htr_obc.supply
+  from: PDM.J1:29
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-106
+  kind: dwv
+  item: W014 PWR_htr_obc.return
+  from: PDM.J1:13
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-107
+  kind: dwv
+  item: W015 PWR_aocs_wheels.supply
+  from: PDM.J1:20
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-108
+  kind: dwv
+  item: W016 PWR_aocs_wheels.return
+  from: PDM.J1:6
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-109
+  kind: dwv
+  item: W017 PWR_prop.supply
+  from: PDM.J1:1
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-110
+  kind: dwv
+  item: W018 PWR_prop.supply
+  from: PDM.J1:2
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-111
+  kind: dwv
+  item: W019 PWR_prop.supply
+  from: PDM.J1:3
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-112
+  kind: dwv
+  item: W020 PWR_prop.return
+  from: PDM.J1:24
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-113
+  kind: dwv
+  item: W021 PWR_prop.return
+  from: PDM.J1:25
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-114
+  kind: dwv
+  item: W022 PWR_prop.return
+  from: PDM.J1:26
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-115
+  kind: dwv
+  item: W023 RF_sband_patch_zenith.core
+  from: TTC.J2:1
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 1061 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the sma connector
+    1061 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '1061'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: sma
+          v: '1061'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-116
+  kind: dwv
+  item: W024 RF_sband_patch_nadir.core
+  from: TTC.J3:1
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 1061 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the sma connector
+    1061 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '1061'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: sma
+          v: '1061'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-117
+  kind: dwv
+  item: W025 RF_uhf_dipole.core
+  from: TTC.J4:1
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 707 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the mmcx connector
+    707 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '707'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: mmcx
+          v: '707'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-118
+  kind: dwv
+  item: W026 CAN_A.H
+  from: PL.J2:1
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-119
+  kind: dwv
+  item: W027 CAN_A.L
+  from: PL.J2:2
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-120
+  kind: dwv
+  item: W028 CAN_A.H
+  from: PROP.J1:6
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-121
+  kind: dwv
+  item: W029 CAN_A.L
+  from: PROP.J1:7
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-122
+  kind: dwv
+  item: W030 CAN_A.H
+  from: PDM.J2:3
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-123
+  kind: dwv
+  item: W031 CAN_A.L
+  from: PDM.J2:4
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-124
+  kind: dwv
+  item: W032 CAN_A.H
+  from: ADCS.J2:3
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-125
+  kind: dwv
+  item: W033 CAN_A.L
+  from: ADCS.J2:4
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-126
+  kind: dwv
+  item: W034 CAN_A.H
+  from: OBC.J2:3
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-127
+  kind: dwv
+  item: W035 CAN_A.L
+  from: OBC.J2:4
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-128
+  kind: dwv
+  item: W036 CAN_A.H
+  from: GPS.J1:4
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-129
+  kind: dwv
+  item: W037 CAN_A.L
+  from: GPS.J1:5
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-130
+  kind: dwv
+  item: W038 CAN_B.H
+  from: PL.J2:3
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-131
+  kind: dwv
+  item: W039 CAN_B.L
+  from: PL.J2:4
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-132
+  kind: dwv
+  item: W040 CAN_B.H
+  from: PROP.J1:10
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-133
+  kind: dwv
+  item: W041 CAN_B.L
+  from: PROP.J1:11
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-134
+  kind: dwv
+  item: W042 CAN_B.H
+  from: PDM.J2:7
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-135
+  kind: dwv
+  item: W043 CAN_B.L
+  from: PDM.J2:8
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-136
+  kind: dwv
+  item: W044 CAN_B.H
+  from: ADCS.J2:7
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-137
+  kind: dwv
+  item: W045 CAN_B.L
+  from: ADCS.J2:8
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-138
+  kind: dwv
+  item: W046 CAN_B.H
+  from: OBC.J2:7
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-139
+  kind: dwv
+  item: W047 CAN_B.L
+  from: OBC.J2:8
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-140
+  kind: dwv
+  item: W048 CAN_B.H
+  from: GPS.J1:8
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-141
+  kind: dwv
+  item: W049 CAN_B.L
+  from: GPS.J1:15
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-142
+  kind: dwv
+  item: W050 PL_CMD.A
+  from: OBC.J2:9
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-143
+  kind: dwv
+  item: W051 PL_CMD.B
+  from: OBC.J2:10
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-144
+  kind: dwv
+  item: W052 PL_TLM.A
+  from: PL.J2:6
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-145
+  kind: dwv
+  item: W053 PL_TLM.B
+  from: PL.J2:7
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-146
+  kind: dwv
+  item: W054 ST1_LINK.A
+  from: ADCS.J2:9
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-147
+  kind: dwv
+  item: W055 ST1_LINK.B
+  from: ADCS.J2:10
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-148
+  kind: dwv
+  item: W056 ST2_LINK.A
+  from: ADCS.J2:11
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-149
+  kind: dwv
+  item: W057 ST2_LINK.B
+  from: ADCS.J2:12
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-150
+  kind: dwv
+  item: W058 PWR5_ST1.supply
+  from: ADCS.J1:7
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-151
+  kind: dwv
+  item: W059 PWR5_ST1.return
+  from: ADCS.J1:12
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-152
+  kind: dwv
+  item: W060 PWR5_ST2.supply
+  from: ADCS.J1:8
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-153
+  kind: dwv
+  item: W061 PWR5_ST2.return
+  from: ADCS.J1:3
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-154
+  kind: dwv
+  item: W062 PWR5_GPS.supply
+  from: ADCS.J1:6
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-155
+  kind: dwv
+  item: W063 PWR5_GPS.return
+  from: ADCS.J1:4
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-156
+  kind: dwv
+  item: W064 BAT_TEMP.sig
+  from: BAT.J1:2
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-157
+  kind: dwv
+  item: W065 BAT_TEMP.rtn
+  from: BAT.J1:3
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-158
+  kind: dwv
+  item: W066 BW_PY.cmd
+  from: PDM.J1:10
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-159
+  kind: dwv
+  item: W067 BW_PY.rtn
+  from: PDM.J1:31
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-160
+  kind: dwv
+  item: W068 BW_MY.cmd
+  from: PDM.J1:15
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-161
+  kind: dwv
+  item: W069 BW_MY.rtn
+  from: PDM.J1:36
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-162
+  kind: dwv
+  item: W070 DEP_PY.sig
+  from: WING_PY.J1:2
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-163
+  kind: dwv
+  item: W071 DEP_PY.rtn
+  from: WING_PY.J1:3
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-164
+  kind: dwv
+  item: W072 DEP_MY.sig
+  from: WING_MY.J1:2
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-165
+  kind: dwv
+  item: W073 DEP_MY.rtn
+  from: WING_MY.J1:3
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-166
+  kind: dwv
+  item: S_RF_sband_patch_zenith_0 shield
+  from: TTC.J2:shell
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 1061 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the sma connector
+    1061 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    item:
+    - i.shield
+    - id: S_RF_sband_patch_zenith_0
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '1061'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: sma
+          v: '1061'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-167
+  kind: dwv
+  item: S_RF_sband_patch_nadir_0 shield
+  from: TTC.J3:shell
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 1061 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the sma connector
+    1061 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    item:
+    - i.shield
+    - id: S_RF_sband_patch_nadir_0
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '1061'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: sma
+          v: '1061'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-168
+  kind: dwv
+  item: S_RF_uhf_dipole_0 shield
+  from: TTC.J4:shell
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 707 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the mmcx connector
+    707 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    item:
+    - i.shield
+    - id: S_RF_uhf_dipole_0
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '707'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: mmcx
+          v: '707'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-169
+  kind: dwv
+  item: S_CAN_A_0 shield
+  from: PL.J2:shell
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_A_0
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-170
+  kind: dwv
+  item: S_CAN_A_1 shield
+  from: PROP.J1:shell
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_A_1
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-171
+  kind: dwv
+  item: S_CAN_A_2 shield
+  from: PDM.J2:shell
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_A_2
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-172
+  kind: dwv
+  item: S_CAN_A_3 shield
+  from: ADCS.J2:shell
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_A_3
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-173
+  kind: dwv
+  item: S_CAN_A_4 shield
+  from: OBC.J2:shell
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_A_4
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-174
+  kind: dwv
+  item: S_CAN_A_5 shield
+  from: GPS.J1:shell
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_A_5
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-175
+  kind: dwv
+  item: S_CAN_B_0 shield
+  from: PL.J2:shell
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_B_0
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-176
+  kind: dwv
+  item: S_CAN_B_1 shield
+  from: PROP.J1:shell
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_B_1
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-177
+  kind: dwv
+  item: S_CAN_B_2 shield
+  from: PDM.J2:shell
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_B_2
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-178
+  kind: dwv
+  item: S_CAN_B_3 shield
+  from: ADCS.J2:shell
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_B_3
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-179
+  kind: dwv
+  item: S_CAN_B_4 shield
+  from: OBC.J2:shell
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_B_4
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-180
+  kind: dwv
+  item: S_CAN_B_5 shield
+  from: GPS.J1:shell
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_B_5
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-181
+  kind: dwv
+  item: S_PL_CMD_0 shield
+  from: OBC.J2:shell
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    item:
+    - i.shield
+    - id: S_PL_CMD_0
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-182
+  kind: dwv
+  item: S_PL_TLM_0 shield
+  from: PL.J2:shell
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    item:
+    - i.shield
+    - id: S_PL_TLM_0
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-183
+  kind: dwv
+  item: S_ST1_LINK_0 shield
+  from: ADCS.J2:shell
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    item:
+    - i.shield
+    - id: S_ST1_LINK_0
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-184
+  kind: dwv
+  item: S_ST2_LINK_0 shield
+  from: ADCS.J2:shell
+  to: all other conductors, shields and connector bodies
+  limit: 0.001
+  unit: A max
+  method: 849 V dc, ramp >= 500 V/s, >= 5 s (limited by DWV of the micro-d connector
+    849 V dc (from the ac rms rating x sqrt 2))
+  clause: 18.3.4a-e
+  i18n:
+    item:
+    - i.shield
+    - id: S_ST2_LINK_0
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.dwv
+    - v: '849'
+      form: dc
+      ramp: '500'
+      dwell: '5'
+      why:
+      - - why.conn
+        - fam: micro-d
+          v: '849'
+          form: dc
+          conv: x
+  flag: '[TO CONFIRM] DWV form converted'
+- id: HT-185
+  kind: ir
+  item: W001 PWR_obc.supply
+  from: PDM.J1:28
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-186
+  kind: ir
+  item: W002 PWR_obc.return
+  from: PDM.J1:19
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-187
+  kind: ir
+  item: W003 PWR_ttc_rx.supply
+  from: PDM.J1:33
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-188
+  kind: ir
+  item: W004 PWR_ttc_rx.return
+  from: PDM.J1:17
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-189
+  kind: ir
+  item: W005 PWR_ttc_tx.supply
+  from: PDM.J1:22
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-190
+  kind: ir
+  item: W006 PWR_ttc_tx.return
+  from: PDM.J1:18
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-191
+  kind: ir
+  item: W007 PWR_payload.supply
+  from: PDM.J1:9
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-192
+  kind: ir
+  item: W008 PWR_payload.return
+  from: PDM.J1:12
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-193
+  kind: ir
+  item: W009 PWR_fpa_cooler.supply
+  from: PDM.J1:21
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-194
+  kind: ir
+  item: W010 PWR_fpa_cooler.return
+  from: PDM.J1:7
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-195
+  kind: ir
+  item: W011 PWR_htr_bat.supply
+  from: PDM.J1:4
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-196
+  kind: ir
+  item: W012 PWR_htr_bat.return
+  from: PDM.J1:37
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-197
+  kind: ir
+  item: W013 PWR_htr_obc.supply
+  from: PDM.J1:29
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-198
+  kind: ir
+  item: W014 PWR_htr_obc.return
+  from: PDM.J1:13
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-199
+  kind: ir
+  item: W015 PWR_aocs_wheels.supply
+  from: PDM.J1:20
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-200
+  kind: ir
+  item: W016 PWR_aocs_wheels.return
+  from: PDM.J1:6
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-201
+  kind: ir
+  item: W017 PWR_prop.supply
+  from: PDM.J1:1
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-202
+  kind: ir
+  item: W018 PWR_prop.supply
+  from: PDM.J1:2
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-203
+  kind: ir
+  item: W019 PWR_prop.supply
+  from: PDM.J1:3
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-204
+  kind: ir
+  item: W020 PWR_prop.return
+  from: PDM.J1:24
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-205
+  kind: ir
+  item: W021 PWR_prop.return
+  from: PDM.J1:25
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-206
+  kind: ir
+  item: W022 PWR_prop.return
+  from: PDM.J1:26
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-207
+  kind: ir
+  item: W023 RF_sband_patch_zenith.core
+  from: TTC.J2:1
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-208
+  kind: ir
+  item: W024 RF_sband_patch_nadir.core
+  from: TTC.J3:1
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-209
+  kind: ir
+  item: W025 RF_uhf_dipole.core
+  from: TTC.J4:1
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-210
+  kind: ir
+  item: W026 CAN_A.H
+  from: PL.J2:1
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-211
+  kind: ir
+  item: W027 CAN_A.L
+  from: PL.J2:2
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-212
+  kind: ir
+  item: W028 CAN_A.H
+  from: PROP.J1:6
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-213
+  kind: ir
+  item: W029 CAN_A.L
+  from: PROP.J1:7
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-214
+  kind: ir
+  item: W030 CAN_A.H
+  from: PDM.J2:3
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-215
+  kind: ir
+  item: W031 CAN_A.L
+  from: PDM.J2:4
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-216
+  kind: ir
+  item: W032 CAN_A.H
+  from: ADCS.J2:3
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-217
+  kind: ir
+  item: W033 CAN_A.L
+  from: ADCS.J2:4
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-218
+  kind: ir
+  item: W034 CAN_A.H
+  from: OBC.J2:3
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-219
+  kind: ir
+  item: W035 CAN_A.L
+  from: OBC.J2:4
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-220
+  kind: ir
+  item: W036 CAN_A.H
+  from: GPS.J1:4
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-221
+  kind: ir
+  item: W037 CAN_A.L
+  from: GPS.J1:5
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-222
+  kind: ir
+  item: W038 CAN_B.H
+  from: PL.J2:3
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-223
+  kind: ir
+  item: W039 CAN_B.L
+  from: PL.J2:4
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-224
+  kind: ir
+  item: W040 CAN_B.H
+  from: PROP.J1:10
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-225
+  kind: ir
+  item: W041 CAN_B.L
+  from: PROP.J1:11
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-226
+  kind: ir
+  item: W042 CAN_B.H
+  from: PDM.J2:7
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-227
+  kind: ir
+  item: W043 CAN_B.L
+  from: PDM.J2:8
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-228
+  kind: ir
+  item: W044 CAN_B.H
+  from: ADCS.J2:7
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-229
+  kind: ir
+  item: W045 CAN_B.L
+  from: ADCS.J2:8
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-230
+  kind: ir
+  item: W046 CAN_B.H
+  from: OBC.J2:7
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-231
+  kind: ir
+  item: W047 CAN_B.L
+  from: OBC.J2:8
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-232
+  kind: ir
+  item: W048 CAN_B.H
+  from: GPS.J1:8
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-233
+  kind: ir
+  item: W049 CAN_B.L
+  from: GPS.J1:15
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-234
+  kind: ir
+  item: W050 PL_CMD.A
+  from: OBC.J2:9
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-235
+  kind: ir
+  item: W051 PL_CMD.B
+  from: OBC.J2:10
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-236
+  kind: ir
+  item: W052 PL_TLM.A
+  from: PL.J2:6
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-237
+  kind: ir
+  item: W053 PL_TLM.B
+  from: PL.J2:7
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-238
+  kind: ir
+  item: W054 ST1_LINK.A
+  from: ADCS.J2:9
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-239
+  kind: ir
+  item: W055 ST1_LINK.B
+  from: ADCS.J2:10
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-240
+  kind: ir
+  item: W056 ST2_LINK.A
+  from: ADCS.J2:11
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-241
+  kind: ir
+  item: W057 ST2_LINK.B
+  from: ADCS.J2:12
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-242
+  kind: ir
+  item: W058 PWR5_ST1.supply
+  from: ADCS.J1:7
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-243
+  kind: ir
+  item: W059 PWR5_ST1.return
+  from: ADCS.J1:12
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-244
+  kind: ir
+  item: W060 PWR5_ST2.supply
+  from: ADCS.J1:8
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-245
+  kind: ir
+  item: W061 PWR5_ST2.return
+  from: ADCS.J1:3
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-246
+  kind: ir
+  item: W062 PWR5_GPS.supply
+  from: ADCS.J1:6
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-247
+  kind: ir
+  item: W063 PWR5_GPS.return
+  from: ADCS.J1:4
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-248
+  kind: ir
+  item: W064 BAT_TEMP.sig
+  from: BAT.J1:2
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-249
+  kind: ir
+  item: W065 BAT_TEMP.rtn
+  from: BAT.J1:3
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-250
+  kind: ir
+  item: W066 BW_PY.cmd
+  from: PDM.J1:10
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-251
+  kind: ir
+  item: W067 BW_PY.rtn
+  from: PDM.J1:31
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-252
+  kind: ir
+  item: W068 BW_MY.cmd
+  from: PDM.J1:15
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-253
+  kind: ir
+  item: W069 BW_MY.rtn
+  from: PDM.J1:36
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-254
+  kind: ir
+  item: W070 DEP_PY.sig
+  from: WING_PY.J1:2
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-255
+  kind: ir
+  item: W071 DEP_PY.rtn
+  from: WING_PY.J1:3
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-256
+  kind: ir
+  item: W072 DEP_MY.sig
+  from: WING_MY.J1:2
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-257
+  kind: ir
+  item: W073 DEP_MY.rtn
+  from: WING_MY.J1:3
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-258
+  kind: ir
+  item: S_RF_sband_patch_zenith_0 shield
+  from: TTC.J2:shell
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    item:
+    - i.shield
+    - id: S_RF_sband_patch_zenith_0
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-259
+  kind: ir
+  item: S_RF_sband_patch_nadir_0 shield
+  from: TTC.J3:shell
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    item:
+    - i.shield
+    - id: S_RF_sband_patch_nadir_0
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-260
+  kind: ir
+  item: S_RF_uhf_dipole_0 shield
+  from: TTC.J4:shell
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    item:
+    - i.shield
+    - id: S_RF_uhf_dipole_0
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-261
+  kind: ir
+  item: S_CAN_A_0 shield
+  from: PL.J2:shell
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_A_0
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-262
+  kind: ir
+  item: S_CAN_A_1 shield
+  from: PROP.J1:shell
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_A_1
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-263
+  kind: ir
+  item: S_CAN_A_2 shield
+  from: PDM.J2:shell
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_A_2
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-264
+  kind: ir
+  item: S_CAN_A_3 shield
+  from: ADCS.J2:shell
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_A_3
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-265
+  kind: ir
+  item: S_CAN_A_4 shield
+  from: OBC.J2:shell
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_A_4
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-266
+  kind: ir
+  item: S_CAN_A_5 shield
+  from: GPS.J1:shell
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_A_5
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-267
+  kind: ir
+  item: S_CAN_B_0 shield
+  from: PL.J2:shell
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_B_0
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-268
+  kind: ir
+  item: S_CAN_B_1 shield
+  from: PROP.J1:shell
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_B_1
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-269
+  kind: ir
+  item: S_CAN_B_2 shield
+  from: PDM.J2:shell
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_B_2
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-270
+  kind: ir
+  item: S_CAN_B_3 shield
+  from: ADCS.J2:shell
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_B_3
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-271
+  kind: ir
+  item: S_CAN_B_4 shield
+  from: OBC.J2:shell
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_B_4
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-272
+  kind: ir
+  item: S_CAN_B_5 shield
+  from: GPS.J1:shell
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    item:
+    - i.shield
+    - id: S_CAN_B_5
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-273
+  kind: ir
+  item: S_PL_CMD_0 shield
+  from: OBC.J2:shell
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    item:
+    - i.shield
+    - id: S_PL_CMD_0
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-274
+  kind: ir
+  item: S_PL_TLM_0 shield
+  from: PL.J2:shell
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    item:
+    - i.shield
+    - id: S_PL_TLM_0
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-275
+  kind: ir
+  item: S_ST1_LINK_0 shield
+  from: ADCS.J2:shell
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    item:
+    - i.shield
+    - id: S_ST1_LINK_0
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-276
+  kind: ir
+  item: S_ST2_LINK_0 shield
+  from: ADCS.J2:shell
+  to: all other conductors, shields and connector bodies
+  limit: 1.0e8
+  unit: ohm min
+  method: 500 V dc, stabilised reading, <= 60 s
+  clause: 18.3.5
+  i18n:
+    item:
+    - i.shield
+    - id: S_ST2_LINK_0
+    to:
+    - t.rest
+    - {}
+    method:
+    - m.ir
+    - v: '500'
+      t: '60'
+- id: HT-277
+  kind: bond
+  item: PL case
+  from: PL:case
+  to: structure
+  limit: 0.01
+  unit: ohm max
+  method: 4-wire milliohmmeter
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.case
+    - u: PL
+    to:
+    - t.structure
+    - {}
+    method:
+    - m.bond
+    - {}
+- id: HT-278
+  kind: isolation
+  item: PL power return to case
+  from: PL:return
+  to: PL:case
+  limit: 1.0e6
+  unit: ohm min
+  method: insulation tester, <= 50 V
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.ret_case
+    - u: PL
+    method:
+    - m.iso
+    - v: '50'
+- id: HT-279
+  kind: bond
+  item: ST1 case
+  from: ST1:case
+  to: structure
+  limit: 0.01
+  unit: ohm max
+  method: 4-wire milliohmmeter
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.case
+    - u: ST1
+    to:
+    - t.structure
+    - {}
+    method:
+    - m.bond
+    - {}
+- id: HT-280
+  kind: isolation
+  item: ST1 power return to case
+  from: ST1:return
+  to: ST1:case
+  limit: 1.0e6
+  unit: ohm min
+  method: insulation tester, <= 50 V
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.ret_case
+    - u: ST1
+    method:
+    - m.iso
+    - v: '50'
+- id: HT-281
+  kind: bond
+  item: ST2 case
+  from: ST2:case
+  to: structure
+  limit: 0.01
+  unit: ohm max
+  method: 4-wire milliohmmeter
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.case
+    - u: ST2
+    to:
+    - t.structure
+    - {}
+    method:
+    - m.bond
+    - {}
+- id: HT-282
+  kind: isolation
+  item: ST2 power return to case
+  from: ST2:return
+  to: ST2:case
+  limit: 1.0e6
+  unit: ohm min
+  method: insulation tester, <= 50 V
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.ret_case
+    - u: ST2
+    method:
+    - m.iso
+    - v: '50'
+- id: HT-283
+  kind: bond
+  item: PROP case
+  from: PROP:case
+  to: structure
+  limit: 0.01
+  unit: ohm max
+  method: 4-wire milliohmmeter
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.case
+    - u: PROP
+    to:
+    - t.structure
+    - {}
+    method:
+    - m.bond
+    - {}
+- id: HT-284
+  kind: isolation
+  item: PROP power return to case
+  from: PROP:return
+  to: PROP:case
+  limit: 1.0e6
+  unit: ohm min
+  method: insulation tester, <= 50 V
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.ret_case
+    - u: PROP
+    method:
+    - m.iso
+    - v: '50'
+- id: HT-285
+  kind: bond
+  item: ANT_Z case
+  from: ANT_Z:case
+  to: structure
+  limit: 0.01
+  unit: ohm max
+  method: 4-wire milliohmmeter
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.case
+    - u: ANT_Z
+    to:
+    - t.structure
+    - {}
+    method:
+    - m.bond
+    - {}
+- id: HT-286
+  kind: isolation
+  item: ANT_Z power return to case
+  from: ANT_Z:return
+  to: ANT_Z:case
+  limit: 1.0e6
+  unit: ohm min
+  method: insulation tester, <= 50 V
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.ret_case
+    - u: ANT_Z
+    method:
+    - m.iso
+    - v: '50'
+- id: HT-287
+  kind: bond
+  item: ANT_N case
+  from: ANT_N:case
+  to: structure
+  limit: 0.01
+  unit: ohm max
+  method: 4-wire milliohmmeter
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.case
+    - u: ANT_N
+    to:
+    - t.structure
+    - {}
+    method:
+    - m.bond
+    - {}
+- id: HT-288
+  kind: isolation
+  item: ANT_N power return to case
+  from: ANT_N:return
+  to: ANT_N:case
+  limit: 1.0e6
+  unit: ohm min
+  method: insulation tester, <= 50 V
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.ret_case
+    - u: ANT_N
+    method:
+    - m.iso
+    - v: '50'
+- id: HT-289
+  kind: bond
+  item: ANT_U case
+  from: ANT_U:case
+  to: structure
+  limit: 0.01
+  unit: ohm max
+  method: 4-wire milliohmmeter
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.case
+    - u: ANT_U
+    to:
+    - t.structure
+    - {}
+    method:
+    - m.bond
+    - {}
+- id: HT-290
+  kind: isolation
+  item: ANT_U power return to case
+  from: ANT_U:return
+  to: ANT_U:case
+  limit: 1.0e6
+  unit: ohm min
+  method: insulation tester, <= 50 V
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.ret_case
+    - u: ANT_U
+    method:
+    - m.iso
+    - v: '50'
+- id: HT-291
+  kind: bond
+  item: BAT case
+  from: BAT:case
+  to: structure
+  limit: 0.01
+  unit: ohm max
+  method: 4-wire milliohmmeter
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.case
+    - u: BAT
+    to:
+    - t.structure
+    - {}
+    method:
+    - m.bond
+    - {}
+- id: HT-292
+  kind: isolation
+  item: BAT power return to case
+  from: BAT:return
+  to: BAT:case
+  limit: 1.0e6
+  unit: ohm min
+  method: insulation tester, <= 50 V
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.ret_case
+    - u: BAT
+    method:
+    - m.iso
+    - v: '50'
+- id: HT-293
+  kind: bond
+  item: PDM case
+  from: PDM:case
+  to: structure
+  limit: 0.01
+  unit: ohm max
+  method: 4-wire milliohmmeter
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.case
+    - u: PDM
+    to:
+    - t.structure
+    - {}
+    method:
+    - m.bond
+    - {}
+- id: HT-294
+  kind: bond
+  item: OBC case
+  from: OBC:case
+  to: structure
+  limit: 0.01
+  unit: ohm max
+  method: 4-wire milliohmmeter
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.case
+    - u: OBC
+    to:
+    - t.structure
+    - {}
+    method:
+    - m.bond
+    - {}
+- id: HT-295
+  kind: isolation
+  item: OBC power return to case
+  from: OBC:return
+  to: OBC:case
+  limit: 1.0e6
+  unit: ohm min
+  method: insulation tester, <= 50 V
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.ret_case
+    - u: OBC
+    method:
+    - m.iso
+    - v: '50'
+- id: HT-296
+  kind: bond
+  item: TTC case
+  from: TTC:case
+  to: structure
+  limit: 0.01
+  unit: ohm max
+  method: 4-wire milliohmmeter
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.case
+    - u: TTC
+    to:
+    - t.structure
+    - {}
+    method:
+    - m.bond
+    - {}
+- id: HT-297
+  kind: isolation
+  item: TTC power return to case
+  from: TTC:return
+  to: TTC:case
+  limit: 1.0e6
+  unit: ohm min
+  method: insulation tester, <= 50 V
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.ret_case
+    - u: TTC
+    method:
+    - m.iso
+    - v: '50'
+- id: HT-298
+  kind: bond
+  item: ADCS case
+  from: ADCS:case
+  to: structure
+  limit: 0.01
+  unit: ohm max
+  method: 4-wire milliohmmeter
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.case
+    - u: ADCS
+    to:
+    - t.structure
+    - {}
+    method:
+    - m.bond
+    - {}
+- id: HT-299
+  kind: isolation
+  item: ADCS power return to case
+  from: ADCS:return
+  to: ADCS:case
+  limit: 1.0e6
+  unit: ohm min
+  method: insulation tester, <= 50 V
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.ret_case
+    - u: ADCS
+    method:
+    - m.iso
+    - v: '50'
+- id: HT-300
+  kind: bond
+  item: GPS case
+  from: GPS:case
+  to: structure
+  limit: 0.01
+  unit: ohm max
+  method: 4-wire milliohmmeter
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.case
+    - u: GPS
+    to:
+    - t.structure
+    - {}
+    method:
+    - m.bond
+    - {}
+- id: HT-301
+  kind: isolation
+  item: GPS power return to case
+  from: GPS:return
+  to: GPS:case
+  limit: 1.0e6
+  unit: ohm min
+  method: insulation tester, <= 50 V
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.ret_case
+    - u: GPS
+    method:
+    - m.iso
+    - v: '50'
+- id: HT-302
+  kind: bond
+  item: WING_PY case
+  from: WING_PY:case
+  to: structure
+  limit: 0.01
+  unit: ohm max
+  method: 4-wire milliohmmeter
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.case
+    - u: WING_PY
+    to:
+    - t.structure
+    - {}
+    method:
+    - m.bond
+    - {}
+- id: HT-303
+  kind: isolation
+  item: WING_PY power return to case
+  from: WING_PY:return
+  to: WING_PY:case
+  limit: 1.0e6
+  unit: ohm min
+  method: insulation tester, <= 50 V
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.ret_case
+    - u: WING_PY
+    method:
+    - m.iso
+    - v: '50'
+- id: HT-304
+  kind: bond
+  item: WING_MY case
+  from: WING_MY:case
+  to: structure
+  limit: 0.01
+  unit: ohm max
+  method: 4-wire milliohmmeter
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.case
+    - u: WING_MY
+    to:
+    - t.structure
+    - {}
+    method:
+    - m.bond
+    - {}
+- id: HT-305
+  kind: isolation
+  item: WING_MY power return to case
+  from: WING_MY:return
+  to: WING_MY:case
+  limit: 1.0e6
+  unit: ohm min
+  method: insulation tester, <= 50 V
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.ret_case
+    - u: WING_MY
+    method:
+    - m.iso
+    - v: '50'
+- id: HT-306
+  kind: isolation
+  item: primary return to structure, single-point link open
+  from: PDM:return
+  to: structure
+  limit: 1.0e6
+  unit: ohm min
+  method: insulation tester, <= 50 V
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.spg_open
+    - {}
+    to:
+    - t.structure
+    - {}
+    method:
+    - m.iso
+    - v: '50'
+- id: HT-307
+  kind: bond
+  item: single-point ground link closed
+  from: PDM:return
+  to: structure
+  limit: 0.01
+  unit: ohm max
+  method: 4-wire milliohmmeter
+  clause: books/V1 V1-X19
+  i18n:
+    item:
+    - i.spg_closed
+    - {}
+    to:
+    - t.structure
+    - {}
+    method:
+    - m.bond
+    - {}
+note: Harness-level rows (continuity, dwv, ir) are run on the unmated harness; bond
+  and isolation rows after integration (books/V1 §8.2), and again after vibration
+  and thermal cycling.

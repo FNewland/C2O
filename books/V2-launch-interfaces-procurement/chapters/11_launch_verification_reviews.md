@@ -123,7 +123,7 @@ Witnessing is less formal on a commercial rideshare than on a NASA mission: the 
 
 The mass-properties report gives the spacecraft's mass, centre of gravity, moments and products of inertia in a stated coordinate system. A first estimate goes in early, because the launch provider uses it for its own load and trajectory analyses, and the measured values must stay inside the tolerances of that estimate; a spacecraft whose final mass properties fall outside them can be removed from the manifest [CS101 6.4]. The rideshare guide sets the tolerances: ±15 % on the current best estimate at kick-off, refined to ±1 % for payloads of 10 kg or more (±5 % below) for the final Monte Carlo trajectory analysis, with later updates required to fall inside the bounds already given, and an as-measured mass at L−2 months adjusted for any non-flight items present during the measurement [SXRPUG App. G, Table G-3]. The dispenser provider adds a centre-of-gravity guideline for a 6U or 6UXL slot of ±45 mm in X, ±20 mm in Y and ±70 mm in Z from the geometric centre, which it describes as a guideline rather than a firm limit [EXONOVA Table 2].
 
-For EOSAT-1 at 12.40 kg wet, the final tolerance of ±1 % is ±0.124 kg and the kick-off tolerance ±1.86 kg.
+For EOSAT-1 at 12.378 kg wet, the final tolerance of ±1 % is ±0.124 kg and the kick-off tolerance ±1.86 kg.
 
 ### 11.3.2 Centre of gravity by weighing
 
@@ -143,7 +143,7 @@ Moments of inertia are usually computed from the CAD mass model rather than meas
 
 ### 11.3.3 The mass line and the CDS limit
 
-EOSAT-1's wet mass of 12.40 kg is 0.40 kg (3.3 %) above the CubeSat Design Specification's 6U limit of 12.00 kg and 3.60 kg below the EXOpod Nova 6UXL slot allowance of 16.0 kg (H1). The measurement tolerance cannot change the conclusion either way. At the low end of the ±1 % band the spacecraft would weigh 12.276 kg, still 0.276 kg over the CDS limit; at the high end, 12.524 kg, leaving 3.476 kg of margin to the slot allowance. A measurement error of 3.2 % would be needed to hide the CDS exceedance, which is more than three times the provider's tolerance. Line L-01 (slot allowance) closes by test; line L-02 (CDS limit) can close only by waiver (§11.6.3).
+EOSAT-1's wet mass of 12.378 kg is 0.378 kg (3.2 %) above the CubeSat Design Specification's 6U limit of 12.00 kg and 3.622 kg below the EXOpod Nova 6UXL slot allowance of 16.0 kg (H1). The measurement tolerance cannot change the conclusion either way. At the low end of the ±1 % band the spacecraft would weigh 12.254 kg, still 0.254 kg over the CDS limit; at the high end, 12.502 kg, leaving 3.498 kg of margin to the slot allowance. A measurement error of 3.2 % would be needed to hide the CDS exceedance, which is more than three times the provider's tolerance. Line L-01 (slot allowance) closes by test; line L-02 (CDS limit) can close only by waiver (§11.6.3).
 
 *[Source: analysis/ch11_vcd.py, mass_tol_*, m_wet_low_1pct, CDS_excess_at_low_bound, EXONOVA_margin_at_high_bound, CDS_needed_meas_error]*
 
@@ -221,7 +221,7 @@ The requirements come from the compliance matrix of Chapter 2 and the analyses o
 | ID | Requirement | Source | Method | Event | Evidence | Status at FRR |
 |---|---|---|---|---|---|---|
 | L-01 | Wet mass within dispenser slot allowance (16.0 kg) | EXONOVA T1 | T | Mass properties measurement | Mass report, calibrated scale | closed |
-| L-02 | Wet mass within CDS 6U limit (12.00 kg) | CDS14 T1 | T | Mass properties measurement | Waiver W-01 (12.40 kg) | waiver |
+| L-02 | Wet mass within CDS 6U limit (12.00 kg) | CDS14 T1 | T | Mass properties measurement | Waiver W-01 (12.378 kg) | waiver |
 | L-03 | CG within dispenser guideline box | EXONOVA T2 | T | Mass properties measurement | CG report, three-point weighing | closed |
 | L-04 | Rail dimensions and envelope | EXONOVA 2.3.1 | I | Fit check | Rail measurement sheet, fit-check record | closed |
 | L-05 | Protrusions within 25.0 / 39.5 mm | EXONOVA T1 | I | Fit check | Dimensional inspection | closed |
@@ -260,7 +260,7 @@ The vibration evidence for L-06 compares as follows. The GEVS workmanship spectr
 **Waiver W-01: EOSAT-1 wet mass above the CubeSat Design Specification 6U limit.**
 
 - *Requirement.* CDS Rev. 14.1, Table 1: 6U maximum mass 12.00 kg.
-- *Actual condition.* Wet mass 12.40 kg (dry 12.0 kg plus 0.400 kg propellant), measured with a tolerance of ±0.124 kg; the excess is 0.40 kg (3.3 %), and at least 0.276 kg at the low end of the measurement tolerance.
+- *Actual condition.* Wet mass 12.378 kg (dry 12.0 kg plus 0.378 kg of iodine), measured with a tolerance of ±0.124 kg; the excess is 0.40 kg (3.3 %), and at least 0.276 kg at the low end of the measurement tolerance.
 - *Cause.* The propulsion module and its disposal propellant (34.3 m/s of the 64.1 m/s budget in `prop.yaml`) were added after the mass baseline; removing them would forfeit the disposal capability on which the mission's debris-mitigation case rests.
 - *Effect on the interface the requirement protects.* The CDS mass limit exists to keep CubeSats within the qualified capability of generic dispensers. EOSAT-1 flies in an EXOpod Nova 6UXL slot whose allowance is 16.0 kg, qualified primarily on Falcon 9 environments [EXONOVA Table 1]; the spacecraft is 3.476 kg below that allowance at the top of its measurement tolerance. The higher mass raises the rail loads and lowers the ejection velocity slightly; both are inside the dispenser provider's qualified envelope for the slot, and the ejection velocity is set in the mission ICD.
 - *Controls and evidence.* Measured mass properties (L-01, L-03); fit check in the flight dispenser type (L-04, L-05); protoflight random vibration at the baseline level in a TestPod configured for the 6UXL slot (L-06); quasi-static loads at 10 g axial and 17 g lateral analysed with the measured mass (Chapter 3).

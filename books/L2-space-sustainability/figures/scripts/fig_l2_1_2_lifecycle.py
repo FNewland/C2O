@@ -41,10 +41,10 @@ for r, x in reviews:
 points = [
     (0.7, "Orbit choice sets\nnatural lifetime\n(4.95 / 14.15 yr)"),
     (3.9, "SDMP approved\nat SRR (ESA)"),
-    (4.6, "Disposal capability\nand reserve sized\n(34.3 m/s, 38 m/s)"),
+    (4.6, "Disposal capability\nand reserve sized\n(34.3 m/s, 40 m/s)"),
     (7.7, "Passivation and\ndemise verified;\nSDMR at AR/QAR"),
     (10.3, "Collision avoidance,\nreserve kept,\nextension reassessed"),
-    (12.6, "NOM-014 burns,\nEOL-001 passivation,\nEOL-002 silence"),
+    (12.6, "NOM-014 arcs,\nEOL-001 passivation,\nEOL-002 silence"),
     (14.4, "Re-entry 1.5-4.2 yr\nlater; EOL-003\nreports"),
 ]
 for i, (x, t) in enumerate(points):

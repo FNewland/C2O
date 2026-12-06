@@ -1,5 +1,50 @@
 # D2 change log
 
+## 2026-12-04 — Iodine propulsion baseline (revision pass, prose and scripts)
+
+EOSAT-1 replaced the LMP-103S monopropellant module with an NPT30-I2-class iodine gridded-ion thruster
+(`docs/compliance/EOSAT1_IODINE_BASELINE.md`). This pass brings D2 onto that baseline. The change itself is taught
+as configuration change ECR-006 (Chapter 6), dated inside the X-07 schedule like ECR-001 to ECR-005.
+
+- **Scripts.** All analysis scripts read the live `prop.yaml` (`isp_s`, `thrust_n`, `propellant_mass_kg`,
+  `residual_propellant_kg`) and the low-thrust ΔV lines now in `d2_extensions.yaml` (eccentricity 1.62, disposal
+  35.60 m/s); `isp_mean_s` removed; new `prop_unit_wet_mass_kg` (1.2 kg, brochure) and an `iodine:` block (arc
+  length, life ratings, reserve rule, simulator power profile). `_former_prop.py` is kept only for passages that
+  show the former design on purpose: Ch 1 WE 1B (the disposal change as decided), Ch 3 D2-DR-02 as raised at PDR,
+  Ch 6 states S0–S5, Ch 7 comparison line, Ch 12 §12.6.2. New computations: starts, firing hours, impulse and power
+  ratio (H3, 7C), start reserve and its drag break point (7C, 10, 14B), ECR-006 state S6 and iodine split (6A),
+  iodine TRA (12C), three-reserve ELR analysis (14B). Decommissioning moved to ELR + 35 d for the 30.1-day campaign.
+  Every script and figure script rerun 2026-12-04; `review_independent_checks.py` 46/46 (new checks: iodine
+  capability, starts by variable-mass simulation, start-reserve factor).
+- **Numbers that moved** (NUMBERS.md H1, H3 and the new revision table): wet 12.378 kg; unallocated 1.10 kg;
+  wet by review 16.29 / 14.96 / 14.09 / 12.39 kg, margins −35.7 / −24.7 / −17.4 / −3.2 %; ΔV 354.3 m/s against
+  65.75 (own rule) and 75.67 m/s (ESA), margins +288.6 / +278.7 m/s; 848 starts (7.8 × the 109 qualified),
+  283 h, 814 N·s; start reserve met to 1.38 × design drag; ELR 575 starts (+75); trade 3.00 / 3.60; CER 6 573 kCAD;
+  ISED notice 149 d before the ELR; unit audit 623 / 58 unknown.
+- **Chapters.** Front matter; Ch 1 (WE 1B reading on the iodine baseline); Ch 2 (traces 31 pass, two fail;
+  volatility with ECR-006; Table 2.3; answers); Ch 3 (D2-DR-02 as raised and its closure; SEP line for starts);
+  Ch 4 (SysML listing and roll-up); Ch 5 (mass, ∂Δv/∂mp, problem 5.6); Ch 6 (ECR-006, state S6, 6B 1.10 kg, 6C,
+  digest); Ch 7 (mass tables, new §7.5 with Table 7.5 life budget, history, Table 7.7; tables renumbered); Ch 8
+  (product tree, trade rescored with three changes marked, TPMs); Ch 9 (PDR pack, problems 9.5, 9.8); Ch 10 (R-02 on
+  starts, D2-DR-11, Table 10.5, problem 10.2); Ch 11 (CER table); Ch 12 (new §12.6.3 iodine TRA); Ch 13 (SR-DV-001
+  closure, problem 13.1); Ch 14 (§14.5.1–14.5.3 rewritten, Table 14.4, D2-DR-16, -17, problems); Ch 15, 16;
+  Appendices A (regenerated), B, C, D, E, G.
+- **Findings.** D2-DR-02 closed for ΔV and re-scoped to thruster life; D2-DR-04, -06, -07, -11, -14, -16, -17, -19
+  updated with the new numbers; new **D2-DR-20** (SSR-PROP-001/002 still describe the former module; the
+  requirement texts are left unchanged for the author). Table G.2 lists the S5, S2, S1, V2, S3 and D4 propulsion
+  findings D2 cites.
+- **Tools.** `tools/se_trace`: D2 cases read live keys; new `examples/eosat1/d2_prop_unit.yaml`
+  (`ext:d2.prop_unit.wet_mass_kg`); `d2_former_prop.yaml` kept (still read by `tools/missions`, not touched); four
+  xfails removed from `tests/test_book.py`; trace, budget and CLI tests, nine benchmarks, VALIDATION.md and the
+  validation notes updated: 74 passed, 2 skipped. `tools/review_pack`: two xfails removed, D-6 benchmarks and
+  README updated, VALIDATION.md regenerated: 54 passed.
+- **Sources.** RAFALSKYI-2021, THRUSTME-NPT30, EOSAT1-IODINE added (entries as verified for S5). The ThrustMe 2021
+  SmallSat paper's test-hours figure quoted in the design note could not be confirmed from its abstract and is not
+  used.
+- **Open for the author.** The 200 kCAD propulsion cost line was estimated for the former module and is carried
+  unchanged [ASSUMPTION]. ECR-006 is dated 2025-06-23 inside the teaching schedule; the as-flown ruling is
+  2026-12-04. The trade-score changes in Table 8.2 are D2's judgement and are marked.
+
 ## 2026-12-01 — Integrating review (independent reviewer)
 
 - Reran all 21 analysis and 42 figure scripts from a clean shell, twice: all pass, none writes outside the volume.
@@ -316,3 +361,9 @@ The drafting logs of each chapter pass, merged in chapter order; the files remai
 - Finding **D2-DR-19** (final; provisional D2-DR-17): 57 of 458 non-identifier numeric keys without machine-readable unit. The telecommand audit reproduces D2-DR-18 (Chapter 14).
 - Unresolved: the MarCO paper's full text could not be retrieved (WebFetch and direct download refused); the chapter cites only the title and authors and leaves the lessons to Problem 16.5. Next pass: read the PDF and summarise two lessons.
 - Causes are paraphrased from the reports as listed in SOURCES.md; the unit-audit heuristic is approximate and says so.
+
+## 2026-12-04 — Iodine propulsion baseline (scripts; prose largely not yet revised)
+
+- Worked example 2C now runs on the live iodine baseline: `analysis/ch02_dv_trace.py` reads `isp_s`; SR-DV-001 threshold 65.76 m/s (prop.yaml TOTAL REQUIRED); live 1165 × 9.80665 × ln(12.378/12.0) = 354.3 m/s, PASS, margin +288.6 m/s; perturbed copy 0.378 → 0.068 kg gives 64.6 m/s, FAIL; propellant for exactly 65.76 m/s 0.0693 kg; sensitivity 923 m/s per kg. Chapter 2 WE 2C, Table 2.3 row SR-DV-001 and answer 2.8 updated, with the former module's 66.9 / 63.6 m/s kept in the reading. The se_trace test for this worked example was updated to the live numbers and its xfail removed.
+- The other scripts listed in the design note §11.6 (`00_baseline_check.py`, `ch02_requirements_metrics.py`, `ch03_tailoring.py`, `ch05_interfaces.py`, `ch07_margins.py`, `ch12_readiness.py`, `ch13_verification.py`) and `ch14_operations_eol.py`, which ran but mixed 0.378 kg with the former Isp, now overlay the former LMP-103S values held in the new `analysis/_former_prop.py` (including the former 1830 J/K propulsion-node capacitance from which D2 derives the 1.15 kg module). All run; their outputs equal the committed ones apart from run dates, so the book's numbers stand as former-module numbers.
+- Not yet revised: D2's prose, tables, NUMBERS and requirement set still describe the former module in about 150 passages (`docs/compliance/EOSAT1_IODINE_PASSAGES.md`, D2 section): the 64.1 m/s requirement and 66.9 m/s capability (now 65.76 and 354.3 m/s), the 0.400 kg load in the mass budget (12.378 kg wet, 1.10 kg unallocated), the tailoring example on the tank, the ICD propulsion rows (82 W line), margins, readiness and verification tables, and the end-of-life review (remaining Δv). When they are revised, `_former_prop.py` should be retired and the se_trace overlay `examples/eosat1/d2_former_prop.yaml` replaced by live keys, after which the four remaining D2 xfails in `tools/se_trace/tests/test_book.py` can be removed. Draft PDF rebuilt 2026-12-04.

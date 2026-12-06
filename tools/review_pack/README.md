@@ -87,7 +87,7 @@ Common options: `--format md|json|yaml`, `--lang en|fr`, `--eosat1 PATH`, `--out
 Exit status 1 when a check fails: a margin below its policy, a stale result, a recommended outcome
 of NO GO or NOT READY, a blocking risk (`risks`), a benchmark not reproduced. A pack file's
 `fail_on: [budgets, stale, outcome]` chooses which checks set the exit status. The EOSAT-1 PDR pack
-exits 1 on purpose (mass margin -24.6 %, as T1 reports) and the AR pack exits 1 because two major
+exits 1 on purpose (mass margin -24.7 %, as T1 reports) and the AR pack exits 1 because two major
 NCRs are open without approved waivers (D2 9B).
 
 ### Input files
@@ -122,7 +122,7 @@ Results:
 | D-1 CV, SV; CPI, SPI | -100.5, -87.9 kCAD; 0.857, 0.873 | same |
 | D-2 EAC (CPI, budget, composite); VAC | 1 465, 1 356, 1 576; -209.3 kCAD | same |
 | D-3 TCPI; D-4 T/SPI; earned schedule | 1.182; 35.5 months; ES 13.62, forecast 34.1 months | same |
-| D-6 PDR | mass -24.6 % (14.95 kg needed), power 41.2 %, dV +2.8 / -7.2 m/s, 1 critical and 3 high risks, GO WITH ACTIONS | same |
+| D-6 PDR | mass -24.7 % (14.96 kg needed), power 41.2 %, dV +288.6 / +278.7 m/s (iodine thruster; +2.8 / -7.2 m/s with the former module), 1 critical and 3 high risks, GO WITH ACTIONS | same |
 | D-7 AR VCD | 20 due, 14 closed, 6 open, 3 in orbit | same |
 | D-8, D-9 | byte-identical rebuild; stale after one EPS line changes, with SR-PWR-001 and SR-PWR-002 | tests |
 

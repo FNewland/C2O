@@ -72,20 +72,22 @@ Coatings degrade in orbit, mostly by a rise in solar absorptance under ultraviol
 
 | Node | HOT-OP | COLD-OP | SAFE-C | SURV-ON | SURV-OFF |
 |---|---|---|---|---|---|
-| Battery | +19.4 / +22.5 / +25.3 | +5.0 / +7.8 / +10.2 | +5.0 / +7.2 / +10.1 | +5.0 / +7.8 / +10.1 | −15.4 / −12.6 / −9.5 |
-| Battery heater duty | 0 % | 17 % | 18 % | 54 % | lines off |
-| OBC | +27.8 / +34.4 / +40.2 | +6.4 / +12.3 / +17.5 | +4.7 / +10.8 / +16.7 | −8.3 / −3.3 / +1.4 | −12.4 / −7.4 / −2.7 |
-| Imager | +38.5 / +39.5 / +40.6 | +6.7 / +7.5 / +8.3 | −30.7 / −29.7 / −28.8 | −28.3 / −27.0 / −25.6 | −30.5 / −29.2 / −27.8 |
-| Transponder | +29.8 / +37.1 / +43.2 | +3.1 / +9.6 / +15.1 | +1.3 / +8.1 / +14.3 | −11.6 / −6.1 / −1.1 | −15.7 / −10.2 / −5.2 |
-| AOCS units | +33.7 / +38.9 / +43.9 | +12.0 / +16.7 / +21.1 | +10.2 / +15.2 / +20.3 | −11.9 / −8.0 / −4.0 | −16.0 / −12.1 / −8.1 |
-| Structure | +21.5 / +29.9 / +36.5 | +0.2 / +7.7 / +13.7 | −1.5 / +6.2 / +12.7 | −14.4 / −8.0 / −2.4 | −18.5 / −12.1 / −6.5 |
-| Propulsion module | +24.5 / +27.3 / +31.0 | +3.6 / +6.2 / +9.6 | +0.7 / +3.0 / +5.2 | −10.4 / −8.8 / −6.9 | −14.3 / −12.7 / −10.8 |
+| Battery | +19.5 / +22.4 / +25.1 | +5.0 / +7.7 / +10.1 | +4.9 / +7.1 / +10.1 | +5.0 / +7.3 / +10.1 | −15.3 / −12.6 / −9.6 |
+| Battery heater duty | 0 % | 17 % | 18 % | 53 % | lines off |
+| OBC | +28.1 / +34.4 / +40.0 | +6.7 / +12.3 / +17.2 | +4.7 / +10.7 / +16.7 | −8.2 / −3.3 / +1.4 | −12.2 / −7.4 / −2.7 |
+| Imager | +38.5 / +39.5 / +40.5 | +6.8 / +7.5 / +8.2 | −30.7 / −29.7 / −28.8 | −28.3 / −27.0 / −25.7 | −30.5 / −29.2 / −27.8 |
+| Transponder | +30.1 / +37.0 / +43.0 | +3.4 / +9.5 / +14.8 | +1.4 / +8.0 / +14.3 | −11.5 / −6.1 / −1.0 | −15.6 / −10.2 / −5.1 |
+| AOCS units | +33.9 / +38.8 / +43.6 | +12.2 / +16.7 / +20.9 | +10.2 / +15.1 / +20.2 | −11.9 / −8.0 / −4.0 | −15.9 / −12.1 / −8.1 |
+| Structure | +21.7 / +29.8 / +36.3 | +0.5 / +7.7 / +13.6 | −1.5 / +6.1 / +12.9 | −14.3 / −8.0 / −2.3 | −18.4 / −12.1 / −6.4 |
+| Propulsion module | +16.7 / +25.8 / +40.0 | −2.9 / +5.4 / +19.0 | −5.7 / +1.1 / +6.6 | −15.2 / −9.3 / −3.8 | −18.9 / −13.0 / −7.6 |
 | Deployable wing (+Y) | −41.3 / +22.6 / +65.6 | −48.1 / +14.9 / +56.8 | −48.5 / +17.4 / +59.9 | −55.4 / −12.0 / +14.8 | −55.7 / −12.3 / +14.6 |
 | P_int (W) | 41.2 | 24.5 | 17.9 | 12.0 | 7.7 |
 
 The EOL absorptance shift adds 0.9 K to the imager and 0.8 K to the OBC maximum in the hot case (HOT-OP against the same case with BOL properties). The FPA cooler's achievable temperature in HOT-OP is +6.7 °C (+5.8 °C with BOL properties), against its −15 °C setpoint.
 
-**Sanity checks.** (1) The cold-case battery minimum is the thermostat ON point in every case where the heater line is powered, as it must be when the heater has authority. (2) SURV-OFF reproduces the simulator engine's cold-season load shed (structure −11.4 °C mean, OBC −6.7 °C, battery −10.9 °C, OBC_THERMAL_ANALYSIS §8.1) within 1.7 K; the harness runs at β −20.8° and the engine at −30.4°, and WE9.2 shows the β effect on these nodes to be about 0.5 K. (3) The ordering is right: SURV-OFF is colder than SURV-ON everywhere except the imager, which is isolated from the heated battery and changes by only 2 K. (4) The wing swings by over 100 K in every case, as a 963 J/K plate on 0.05 W/K hinges should.
+The propulsion module swings much further than any other internal node: 23.3 K over the hot orbit and 22.0 K over the cold operational orbit, with no thruster firing in any case. The iodine unit's body is 600 J/K on a 1.0 W/K link to the −X panel (the doubler of the iodine baseline) and 0.4 W/K to the structure, so it follows the −X panel through the orbit; the former monopropellant module, 1830 J/K on 0.7 W/K, swung by 6.5 K in the same hot case. The orbit mean barely moved (+25.8 °C against +27.3 °C), but the hot maximum rose from +31.0 to +40.0 °C, and that maximum is what the margin of §11.4 uses.
+
+**Sanity checks.** (1) The cold-case battery minimum is the thermostat ON point in every case where the heater line is powered, as it must be when the heater has authority (SAFE-C undershoots it by 0.1 K between thermostat samples). (2) SURV-OFF reproduces the simulator engine's cold-season load shed (structure −11.4 °C mean, OBC −6.7 °C, battery −10.9 °C, OBC_THERMAL_ANALYSIS §8.1) within 1.7 K; the harness runs at β −20.8° and the engine at −30.4°, and WE9.2 shows the β effect on these nodes to be about 0.5 K. (3) The ordering is right: SURV-OFF is colder than SURV-ON everywhere except the imager, which is isolated from the heated battery and changes by only 2 K. (4) The wing swings by over 100 K in every case, as a 963 J/K plate on 0.05 W/K hinges should.
 
 ---
 
@@ -138,28 +140,28 @@ A useful check links the two: for independent inputs with uniform distributions,
 **Figure 11.3** — One-at-a-time sensitivities of four EOSAT-1 outputs. Red: input group at the upper end of its range; blue: lower end. Duty is in percentage points.
 *[Source: `analysis/ch11_monte_carlo.py`, key `tornado`.]*
 
-The tornado ranks internal dissipation first for both hot outputs: ±10 % moves the OBC maximum by ±2.7 K and the imager maximum by ±3.7 K. Emittance (±1.4 to 1.5 K on the OBC) and absorptance (±1.3 K) follow for the OBC, and OLR and emittance (about ±1.2 and ±1.1 K) and the imager's own mounts (+1.0 / −0.7 K) for the imager. For the cold imager the other conductors lead (+1.2 / −1.3 K), because the island is fed by the structure, followed by absorptance (±1.2 K), emittance and OLR. The OBC minimum in SURV-ON is clamped by its own heater at −10 °C, so its sensitivities are small and one-sided. The battery duty varies by at most 10 points across all groups; its tornado is ragged because the duty of a thermostat cycling three or four times an orbit changes in steps even when averaged over three orbits.
+The tornado ranks internal dissipation first for both hot outputs: ±10 % moves the OBC maximum by ±2.7 K and the imager maximum by ±3.7 K. Emittance (±1.4 to 1.5 K on the OBC) and absorptance (±1.3 K) follow for the OBC, and OLR and emittance (about ±1.2 and ±1.1 K) and the imager's own mounts (+1.0 / −0.7 K) for the imager. For the cold imager the other conductors lead (+1.2 / −1.3 K), because the island is fed by the structure, followed by absorptance (±1.2 K), emittance and OLR. The OBC minimum in SURV-ON is clamped by its own heater at −10 °C, so its sensitivities are small and one-sided. The battery duty varies by at most 9 points across all groups; its tornado is ragged because the duty of a thermostat cycling three or four times an orbit changes in steps even when averaged over three orbits.
 
 **Table 11.3** — Deterministic stack against Monte Carlo (N = 2000), EOSAT-1 (calculated; `analysis/ch11_monte_carlo.py`).
 
 | Output | Nominal inputs | Monte Carlo mean (σ) | Monte Carlo P95 or P5 [95 % CI] | Deterministic stack | Stack − percentile |
 |---|---|---|---|---|---|
-| OBC max, HOT-OP | +39.9 °C | +40.0 (1.79) | P95 +42.8 [+42.7, +43.0] | +48.7 °C | 5.8 K |
-| Imager max, HOT-OP | +40.4 °C | +40.4 (2.35) | P95 +44.1 [+44.0, +44.2] | +49.5 °C | 5.4 K |
-| Imager min, SURV-ON | −28.5 °C | −28.6 (1.08) | P5 −30.4 [−30.5, −30.3] | −34.5 °C | 4.1 K |
-| OBC min, SURV-ON | −8.6 °C | −8.5 (1.09) | P5 −10.0 [−10.1, −10.0] | −10.0 °C | 0.0 K |
-| Battery duty, SURV-ON | 52 % | 54 % (4.8) | P95 62 % [61, 62] | 77 % | 16 points |
+| OBC max, HOT-OP | +39.7 °C | +39.7 (1.78) | P95 +42.6 [+42.5, +42.7] | +48.2 °C | 5.7 K |
+| Imager max, HOT-OP | +40.3 °C | +40.3 (2.35) | P95 +44.0 [+43.9, +44.2] | +49.4 °C | 5.4 K |
+| Imager min, SURV-ON | −28.5 °C | −28.6 (1.09) | P5 −30.4 [−30.5, −30.3] | −34.5 °C | 4.1 K |
+| OBC min, SURV-ON | −8.5 °C | −8.4 (1.10) | P5 −10.0 [−10.0, −10.0] | −10.0 °C | 0.0 K |
+| Battery duty, SURV-ON | 56 % | 54 % (4.7) | P95 62 % [62, 62] | 76 % | 14 points |
 
 ![Figure 11.4](figures/out/fig_S2_11_4_mc.png)
 
 **Figure 11.4** — Monte Carlo distributions (2000 runs per case) for four EOSAT-1 outputs, with the result at nominal inputs, the 95th (or 5th) percentile and the deterministic stack.
 *[Source: `analysis/ch11_monte_carlo.py`, key `mc`.]*
 
-**Sanity checks.** (1) The Monte Carlo means agree with the nominal-input results within 0.12 K for every temperature output, as they should for inputs that enter almost linearly and are drawn symmetrically. (2) The root-sum-square estimate from the tornado gives σ = 2.08 K for the OBC maximum and 2.47 K for the imager maximum, against 1.79 and 2.35 K from the Monte Carlo; the estimate is higher, as expected, because the tornado moves each group's members together. (3) The deterministic stack lies beyond every one of the 2000 samples for the hot outputs and the imager minimum, which is what "every input adverse at once" should mean for eight independent groups.
+**Sanity checks.** (1) The Monte Carlo means agree with the nominal-input results within 0.13 K for every temperature output, as they should for inputs that enter almost linearly and are drawn symmetrically. (2) The root-sum-square estimate from the tornado gives σ = 2.06 K for the OBC maximum and 2.46 K for the imager maximum, against 1.78 and 2.35 K from the Monte Carlo; the estimate is higher, as expected, because the tornado moves each group's members together. (3) The deterministic stack lies beyond every one of the 2000 samples for the hot outputs and the imager minimum, which is what "every input adverse at once" should mean for eight independent groups.
 
-**Adequacy of the 10 K allowance.** For the hot outputs the 95th percentile lies 2.9 K (OBC) and 3.7 K (imager) beyond the nominal prediction, and the deterministic stack 8.7 and 9.1 K beyond. The 10 K pre-correlation uncertainty therefore covers the stack of the parameter uncertainties considered here with about 1 K to spare, but leaves little room for modelling errors that the parameter set does not represent, such as the attitude law (the 8 K safe-mode difference of §11.1.2) or the array convention (up to 6 K, S2-DR-12). It follows that the 10 K value is not conservative for EOSAT-1's safe-mode predictions until the attitude law is resolved, and that the thermal-balance test of Chapter 13 must include a case that exercises the array convention, so that the correlation can settle it.
+**Adequacy of the 10 K allowance.** For the hot outputs the 95th percentile lies 2.9 K (OBC) and 3.7 K (imager) beyond the nominal prediction, and the deterministic stack 8.6 and 9.1 K beyond. The 10 K pre-correlation uncertainty therefore covers the stack of the parameter uncertainties considered here with about 1 K to spare, but leaves little room for modelling errors that the parameter set does not represent, such as the attitude law (the 8 K safe-mode difference of §11.1.2) or the array convention (up to 6 K, S2-DR-12). It follows that the 10 K value is not conservative for EOSAT-1's safe-mode predictions until the attitude law is resolved, and that the thermal-balance test of Chapter 13 must include a case that exercises the array convention, so that the correlation can settle it.
 
-The battery duty shows the other side of the stack. Its deterministic stack, 77 %, breaks the 70 % rule; its 95th percentile, 62 %, does not. Which number the review uses is a policy decision. GEVS writes its 70 % rule on the worst-cold-case prediction [GEVS], and the stack is a defensible reading of that. On this reading the configured 8 W heater has no reserve once every parameter is adverse, which reinforces the recommendation of S2-DR-08 (keep the battery heater out of the load-shed duty limits).
+The battery duty shows the other side of the stack. Its deterministic stack, 76 %, breaks the 70 % rule; its 95th percentile, 62 %, does not. Which number the review uses is a policy decision. GEVS writes its 70 % rule on the worst-cold-case prediction [GEVS], and the stack is a defensible reading of that. On this reading the configured 8 W heater has no reserve once every parameter is adverse, which reinforces the recommendation of S2-DR-08 (keep the battery heater out of the load-shed duty limits).
 
 ---
 
@@ -188,7 +190,7 @@ GEVS works from the allowable flight temperature (AFT) outwards: the test temper
 
 ### 11.4.1 Worked example WE11.2: the margin table
 
-**Inputs.** The case results of Table 11.1; the allowable ranges of EOSAT-1's three units with published ratings [EXTENSION X1]: GomSpace BPX battery, charge 0 to +45 °C and discharge −20 to +60 °C [BPX]; iOBC-class OBC −25 to +65 °C [iOBC]; Simera TriScape100 imager, operating −10 to +50 °C and survivable −25 to +65 °C [TriScape100]. The transponder, AOCS units and wings have no verified ratings yet (X1 lists them as TBD), so they are predicted but not margined. Uncertainty 10 K [EXTENSION X2].
+**Inputs.** The case results of Table 11.1; the allowable ranges of EOSAT-1's three units with published ratings [EXTENSION X1]: GomSpace BPX battery, charge 0 to +45 °C and discharge −20 to +60 °C [BPX]; iOBC-class OBC −25 to +65 °C [iOBC]; Simera TriScape100 imager, operating −10 to +50 °C and survivable −25 to +65 °C [TriScape100]. The transponder, AOCS units and wings have no verified ratings yet (X1 lists them as TBD), so they are predicted but not margined. The iodine propulsion unit has a published operating range, −40 to +50 °C (the satsearch listing of the NPT30-I2-1U, quoted in `docs/compliance/EOSAT1_IODINE_BASELINE.md` §2.1); `ch11_margins.py` does not yet carry it, so its margin is worked by hand after the table. Uncertainty 10 K [EXTENSION X2].
 
 **Method.** Cold margin $= (T_{\min} - U) - T_{\mathrm{AFT,low}}$ and hot margin $= T_{\mathrm{AFT,high}} - (T_{\max} + U)$; negative is a violation. A unit is checked against its operating range in cases where it is powered and its non-operating range otherwise; the battery is "operating" (charged every orbit) whenever its heater line is powered. Thermostat-controlled minima take the ON point without the uncertainty, and their check is the duty (Chapter 9). Script `analysis/ch11_margins.py`.
 
@@ -198,21 +200,21 @@ GEVS works from the allowable flight temperature (AFT) outwards: the test temper
 
 | Case | Unit (state) | AFT (°C) | Predicted min / max (°C) | Cold margin (K) | Hot margin (K) | Note |
 |---|---|---|---|---|---|---|
-| HOT-OP | Battery (op.) | 0 / +45 | +19.4 / +25.3 | +9.4 | +9.7 | |
-| HOT-OP | OBC (op.) | −25 / +65 | +27.8 / +40.2 | +42.8 | +14.8 | |
-| HOT-OP | Imager (op.) | −10 / +50 | +38.5 / +40.6 | +38.5 | **−0.6** | S2-DR-11 (BOL: +0.4) |
+| HOT-OP | Battery (op.) | 0 / +45 | +19.5 / +25.1 | +9.5 | +9.9 | |
+| HOT-OP | OBC (op.) | −25 / +65 | +28.1 / +40.0 | +43.1 | +15.0 | |
+| HOT-OP | Imager (op.) | −10 / +50 | +38.5 / +40.5 | +38.5 | **−0.5** | S2-DR-11 (BOL: +0.5) |
 | HOT-OP | FPA (setpoint −15 °C) | — | floor +6.7 | — | **−21.7** | S2-DR-11 |
-| COLD-OP | Battery (op.) | 0 / +45 | +5.0 / +10.2 | +5.0 (thermostat; duty 17 %) | +24.8 | |
-| COLD-OP | OBC (op.) | −25 / +65 | +6.4 / +17.5 | +21.4 | +37.5 | |
-| COLD-OP | Imager (op.) | −10 / +50 | +6.7 / +8.3 | +6.7 | +31.7 | |
-| SAFE-C | Battery (op.) | 0 / +45 | +5.0 / +10.1 | +5.0 (thermostat; duty 18 %) | +24.9 | |
+| COLD-OP | Battery (op.) | 0 / +45 | +5.0 / +10.1 | +5.0 (thermostat; duty 17 %) | +24.9 | |
+| COLD-OP | OBC (op.) | −25 / +65 | +6.7 / +17.2 | +21.7 | +37.8 | |
+| COLD-OP | Imager (op.) | −10 / +50 | +6.8 / +8.2 | +6.8 | +31.8 | |
+| SAFE-C | Battery (op.) | 0 / +45 | +4.9 / +10.1 | +4.9 (thermostat; duty 18 %) | +24.9 | |
 | SAFE-C | OBC (op.) | −25 / +65 | +4.7 / +16.7 | +19.7 | +38.3 | |
 | SAFE-C | Imager (non-op.) | −25 / +65 | −30.7 / −28.8 | **−15.7** | +83.8 | S2-DR-02; attitude-law caveat |
-| SURV-ON | Battery (op.) | 0 / +45 | +5.0 / +10.1 | +5.0 (thermostat; duty 54 %) | +24.9 | duty stack 77 % (§11.2.3) |
-| SURV-ON | OBC (op.) | −25 / +65 | −8.3 / +1.4 | +6.7 | +53.6 | |
-| SURV-ON | Imager (non-op.) | −25 / +65 | −28.3 / −25.6 | **−13.3** | +80.6 | S2-DR-02 |
-| SURV-OFF | Battery (non-op.) | −20 / +60 | −15.4 / −9.5 | **−5.4** | +59.5 | below charge limit; S2-DR-08 |
-| SURV-OFF | OBC (op.) | −25 / +65 | −12.4 / −2.7 | +2.6 | +57.7 | |
+| SURV-ON | Battery (op.) | 0 / +45 | +5.0 / +10.1 | +5.0 (thermostat; duty 53 %) | +24.9 | duty stack 76 % (§11.2.3) |
+| SURV-ON | OBC (op.) | −25 / +65 | −8.2 / +1.4 | +6.8 | +53.6 | |
+| SURV-ON | Imager (non-op.) | −25 / +65 | −28.3 / −25.7 | **−13.3** | +80.7 | S2-DR-02 |
+| SURV-OFF | Battery (non-op.) | −20 / +60 | −15.3 / −9.6 | **−5.3** | +59.6 | below charge limit; S2-DR-08 |
+| SURV-OFF | OBC (op.) | −25 / +65 | −12.2 / −2.7 | +2.8 | +57.7 | |
 | SURV-OFF | Imager (non-op.) | −25 / +65 | −30.5 / −27.8 | **−15.5** | +82.8 | S2-DR-02 |
 
 ![Figure 11.2](figures/out/fig_S2_11_2_margins.png)
@@ -220,7 +222,9 @@ GEVS works from the allowable flight temperature (AFT) outwards: the test temper
 **Figure 11.2** — Predicted ranges per case (thick bars), widened by the 10 K pre-correlation uncertainty (thin lines), against the operating (green) and non-operating (grey) allowable ranges of the battery, OBC and imager. The battery's cold end in the heater-controlled cases is the +5 °C thermostat ON point, which carries no modelling uncertainty (§11.3.1).
 *[Source: `analysis/ch11_margins.py`, `analysis/ch11_cases.py`.]*
 
-**The ECSS chain for the margined units.** Over all operating cases the OBC's predicted range is −12.4 to +40.2 °C, its design range −22.4 to +50.2 °C, acceptance −27.4 to +55.2 °C and qualification −32.4 to +60.2 °C. The cold end of the acceptance and qualification ranges lies below the iOBC's −25 °C rating, so the OBC's unit tests would be run to its rating at the cold end and the design must show its margin at the design range, which it does (2.6 K in SURV-OFF). By GEVS the protoflight test levels would be −35 and +75 °C, 10 °C beyond the AFT, both outside the published rating; a CubeSat buying a commercial OBC cannot test it there, which is part of why Chapter 13 tailors the test levels. The battery's chain runs from the +5 °C thermostat floor to a design maximum of +35.3 °C, with acceptance to +40.3 °C and qualification to +45.3 °C, the last just above its +45 °C charge rating.
+**The ECSS chain for the margined units.** Over all operating cases the OBC's predicted range is −12.2 to +40.0 °C, its design range −22.2 to +50.0 °C, acceptance −27.2 to +55.0 °C and qualification −32.2 to +60.0 °C. The cold end of the acceptance and qualification ranges lies below the iOBC's −25 °C rating, so the OBC's unit tests would be run to its rating at the cold end and the design must show its margin at the design range, which it does (2.8 K in SURV-OFF). By GEVS the protoflight test levels would be −35 and +75 °C, 10 °C beyond the AFT, both outside the published rating; a CubeSat buying a commercial OBC cannot test it there, which is part of why Chapter 13 tailors the test levels. The battery's chain runs from the +5 °C thermostat floor to a design maximum of +35.1 °C, with acceptance to +40.1 °C and qualification to +45.1 °C, the last just above its +45 °C charge rating.
+
+**The propulsion module, by hand.** Over all cases the module's predicted range is −18.9 °C (SURV-OFF) to +40.0 °C (HOT-OP), so its design range is −28.9 to +50.0 °C against the unit's −40 to +50 °C operating range. The cold margin is +11.1 K. The hot margin is +0.0 K (+0.02 K before rounding): the orbit-periodic hot case, with the thruster off, already uses the whole 10 K uncertainty. Its acceptance and qualification maxima, +55.0 and +60.0 °C, lie outside the published range, so the unit, like the OBC, would be tested to its rating. With the former module the same case peaked at +31.0 °C and left 9 K. The simulator puts a 20-minute arc at 50.6 °C (S2-DR-19); on this hot orbit the arc's own heat comes on top of a node that is already at its design limit without it.
 
 **Sanity checks.** Every margin in Table 11.4 can be recomputed by hand from Table 11.1 and the two formulas; the script asserts nothing beyond that arithmetic. The negative margins survive without the 10 K allowance: the imager's survival margins remain negative (−3.3 to −5.7 K) even with no uncertainty at all, and the FPA shortfall is 20 K before any uncertainty is applied.
 
@@ -230,9 +234,11 @@ The table yields the findings below, under the identifiers of the register in Ap
 
 **S2-DR-02 — Imager survival in cold safe mode and load shed.** The unpowered TriScape100 falls to −28.3 to −30.7 °C in SAFE-C, SURV-ON and SURV-OFF, below its −25 °C survivable limit before any uncertainty. The series baseline already lists this as an S2 finding, and the simulator's own runs show it (−26.7 °C mean in the engine's cold-season load shed). Options, from the trade of Chapter 10: a 1.5 W payload survival heater on a line kept powered in load shed (minimum −18.8 °C, 6.2 K of margin before uncertainty); an operational rule limiting the time spent with the payload line off in the cold season; or both. The SAFE-C result carries the attitude-law caveat of §11.1.2; the simulator engine, in the nominal environment, puts the imager at −18.4 °C mean in safe mode.
 
-**S2-DR-11 — Imager hot margin and the FPA in continuous hot-case imaging.** Imaging for the whole orbit in the hot case takes the imager to +40.6 °C, a margin of −0.6 K against its +50 °C operating limit after the 10 K uncertainty, and the FPA cooler cannot hold its setpoint (achievable +6.7 °C against −15 °C). The imager's own margin is positive at BOL (+0.4 K) and depends on the provisional EOL shift, so its sign will change with X3's final value. The FPA shortfall is large and does not depend on the EOL value. Options: an operating constraint on imaging duty in the hot season, sized in Chapter 12 (§12.7) from the island's 1.7 h time constant; a larger or better-isolated imager radiator, which the 100 × 226 mm nadir face cannot provide; or acceptance that the detector runs warm in long hot-season acquisitions.
+**S2-DR-11 — Imager hot margin and the FPA in continuous hot-case imaging.** Imaging for the whole orbit in the hot case takes the imager to +40.5 °C, a margin of −0.5 K against its +50 °C operating limit after the 10 K uncertainty, and the FPA cooler cannot hold its setpoint (achievable +6.7 °C against −15 °C). The imager's own margin is positive at BOL (+0.5 K) and depends on the provisional EOL shift, so its sign will change with X3's final value. The FPA shortfall is large and does not depend on the EOL value. Options: an operating constraint on imaging duty in the hot season, sized in Chapter 12 (§12.7) from the island's 1.7 h time constant; a larger or better-isolated imager radiator, which the 100 × 226 mm nadir face cannot provide; or acceptance that the detector runs warm in long hot-season acquisitions.
 
-**S2-DR-08 (from Chapter 9) — Battery below its charge limit when heater lines are shed.** SURV-OFF takes the battery to −15.4 °C, inside its non-operating (discharge) range with 5.4 K of margin but far below the 0 °C charge limit, so it cannot be recharged when the Sun returns. The operations manual already advises keeping line 5 powered; the FDIR duty limits of Chapter 9 currently undo that advice.
+**S2-DR-08 (from Chapter 9) — Battery below its charge limit when heater lines are shed.** SURV-OFF takes the battery to −15.3 °C, inside its non-operating (discharge) range with 5.3 K of margin but far below the 0 °C charge limit, so it cannot be recharged when the Sun returns. The operations manual already advises keeping line 5 powered; the FDIR duty limits of Chapter 9 currently undo that advice.
+
+**S2-DR-19 (re-scoped by this chapter) — Propulsion module hot margin.** The hand margin above leaves the iodine unit with no hot margin in HOT-OP before it fires: +40.0 °C predicted, +50.0 °C design, against a +50 °C operating limit. The design range stops at the limit, and any firing in the hot season goes past it, since the simulator's 20-minute arc alone reaches 50.6 °C. The finding was raised from the simulator's arc; the network adds that the margin is gone on the hot orbit itself, because the 600 J/K body follows the −X panel through its 1.0 W/K doubler. Options, in addition to those of Appendix F: a hot case with a 20-minute arc added, run on the network before CDR, to size the fix; a second conductive path to the structure, which lowers the orbit swing as well as the arc peak; a lower-absorptance or lower-emittance finish on the −X panel near the unit, checked against the cold cases; and the hot-season arc limits of S5.
 
 **Pre-correlation uncertainty in safe mode.** Not a baseline problem, but a model problem for the review to note: the 10 K allowance does not cover the 8 K attitude-law difference between the harness and the simulator in safe mode together with the parameter stack. The fix is to resolve the safe-mode roll from the AOCS model and to rerun SAFE-C before CDR.
 
@@ -242,22 +248,22 @@ The table yields the findings below, under the identifiers of the register in Ap
 
 Design cases are built input by input, choosing the adverse value of each for the unit being checked: hot cases combine the hot environment, the larger |β| (−31.2° for EOSAT-1's body in nadir), the highest credible dissipation, EOL absorptance and, where models disagree, the warmer modelling convention; cold cases combine the opposites, with β −20.8° for the longest eclipse. The ECSS chain widens the predicted range by the uncertainty (10 K before correlation, 5 K after) to the design range, which must lie inside the allowable range, and then by 5 K and 5 K more to the acceptance and qualification test ranges; GEVS starts instead from the allowable range. Heater-controlled minima are anchored on the thermostat and checked by duty.
 
-On EOSAT-1, the sensitivity analysis ranks internal dissipation first for the hot outputs, followed by emittance, absorptance and OLR. The deterministic stack of the parameter uncertainties sits 9 K beyond the nominal prediction and 4–6 K beyond the Monte Carlo 95th percentile, so the 10 K allowance covers the parameters but not the larger modelling choices, such as the safe-mode attitude law. The margin table is positive for the battery and OBC in every case where their heater lines are powered. It is negative for the unpowered imager in every cold case (S2-DR-02), marginal for the imager and badly negative for the FPA in continuous hot-case imaging (S2-DR-11), and negative against the battery's charge limit when heater lines are shed (S2-DR-08).
+On EOSAT-1, the sensitivity analysis ranks internal dissipation first for the hot outputs, followed by emittance, absorptance and OLR. The deterministic stack of the parameter uncertainties sits 9 K beyond the nominal prediction and 4–6 K beyond the Monte Carlo 95th percentile, so the 10 K allowance covers the parameters but not the larger modelling choices, such as the safe-mode attitude law. The margin table is positive for the battery and OBC in every case where their heater lines are powered. It is negative for the unpowered imager in every cold case (S2-DR-02), marginal for the imager and badly negative for the FPA in continuous hot-case imaging (S2-DR-11), and negative against the battery's charge limit when heater lines are shed (S2-DR-08). Worked by hand, the iodine propulsion unit has no hot margin left on the hot orbit before it fires (S2-DR-19).
 
 ## Problems
 
-1. **The battery's cold β.** Using Table 9.2, state which β is the battery's cold case in the load shed and explain why in terms of the orbit geometry. *Answer: −20.8°, duty 54.4 % against 52.1 % at −31.2°; the smaller |β| gives the longest eclipse (34.9 min against 33.3 min), during which the battery's sinks cool.*
+1. **The battery's cold β.** Using Table 9.2, state which β is the battery's cold case in the load shed and explain why in terms of the orbit geometry. *Answer: on the energy-conserving convention −20.8°, duty 40.9 % against 35.9 % at −31.2°: the smaller |β| gives the longest eclipse (34.9 min against 33.3 min), during which the battery's sinks cool. On the simulator convention the two are within 0.3 points (52.3 % and 52.6 %), so the geometry argument is decided by the convention that conserves energy.*
 
 2. **Safe mode and the cold case.** Compare the OBC minimum in SAFE-C with COLD-OP and explain the difference using the dissipation of each case. *Answer: +4.7 °C against +6.4 °C; safe mode sheds the imager's 2.4 W and the 4.2 W residual, so P_int falls from 24.5 to 17.9 W, partly offset by the +X face and the wings facing the Sun.*
 
-3. **Imager hot margin.** Compute the TriScape100's hot margin in HOT-OP with EOL and with BOL properties, and say what Δα the EOL shift would need for the margin to be exactly zero, assuming the imager maximum moves linearly with Δα. *Answer: −0.6 K (EOL) and +0.4 K (BOL); the 0.05 shift moves the maximum by 0.95 K, so zero margin corresponds to Δα ≈ 0.02.*
+3. **Imager hot margin.** Compute the TriScape100's hot margin in HOT-OP with EOL and with BOL properties, and say what Δα the EOL shift would need for the margin to be exactly zero, assuming the imager maximum moves linearly with Δα. *Answer: −0.5 K (EOL) and +0.5 K (BOL); the 0.05 shift moves the maximum by 1.03 K (+40.54 against +39.51 °C), so zero margin corresponds to Δα ≈ 0.05 × 0.49/1.03 ≈ 0.02.*
 
-4. **Stack against percentile.** For the OBC maximum in HOT-OP, give the gap between the deterministic stack and the Monte Carlo 95th percentile, and explain in one paragraph why the stack is further out. *Answer: 5.8 K; eight independent groups at their adverse ends at once is far less probable than 5 %.*
+4. **Stack against percentile.** For the OBC maximum in HOT-OP, give the gap between the deterministic stack and the Monte Carlo 95th percentile, and explain in one paragraph why the stack is further out. *Answer: 5.7 K; eight independent groups at their adverse ends at once is far less probable than 5 %.*
 
 5. **What drives the FPA.** The FPA floor follows the imager temperature at about 1 K per kelvin (Chapter 10). Using Figure 11.3, rank the top three uncertain inputs for the FPA floor in HOT-OP. *Answer: internal dissipation (±3.7 K), then OLR and IR emittance (about ±1.1 to 1.2 K each), then the imager's own mounts (+1.0 / −0.7 K).*
 
-6. **RSS estimate.** Using the tornado values for the imager maximum (P_int −3.75/+3.66, ε +1.15/−1.11, OLR −1.17/+1.16, α −0.80/+0.79, G_own +0.96/−0.67, G_rest +0.59/−0.50, albedo −0.53/+0.53, R_int +0.13/−0.12 K), estimate the Monte Carlo standard deviation with the uniform-distribution formula, and compare with Table 11.3. *Answer: 2.47 K against 2.35 K from the Monte Carlo.*
+6. **RSS estimate.** Using the tornado values for the imager maximum (P_int −3.74/+3.66, ε +1.15/−1.11, OLR −1.17/+1.16, α −0.80/+0.79, G_own +0.97/−0.67, G_rest +0.59/−0.50, albedo −0.53/+0.53, R_int +0.13/−0.13 K), estimate the Monte Carlo standard deviation with the uniform-distribution formula, and compare with Table 11.3. *Answer: 2.46 K against 2.35 K from the Monte Carlo.*
 
-7. **Monte Carlo precision.** With N = 2000 the 95 % confidence interval of the OBC's 95th percentile is about 0.25 K wide. Roughly how many runs would halve it? *Answer: about four times as many, 8000, since the width scales as 1/√N.*
+7. **Monte Carlo precision.** With N = 2000 the 95 % confidence interval of the OBC's 95th percentile is about 0.22 K wide. Roughly how many runs would halve it? *Answer: about four times as many, 8000, since the width scales as 1/√N.*
 
-8. **The CDR margin slide.** Prepare the five lines a thermal engineer would put on EOSAT-1's CDR margin slide from Table 11.4: the units with positive margin, the three negative findings with their worst numbers, and the decision requested for each. *Answer (numbers): battery and OBC positive in all powered cases (smallest +2.6 K, OBC in SURV-OFF); imager survival −15.7 K (SAFE-C), decision: survival heater or operational rule; imager hot −0.6 K and FPA −21.7 K (HOT-OP), decision: imaging-duty constraint; battery −15.4 °C with lines shed, decision: exempt the battery heater from the FDIR duty limits.*
+8. **The CDR margin slide.** Prepare the six lines a thermal engineer would put on EOSAT-1's CDR margin slide from Table 11.4 and the hand margin of the propulsion unit: the units with positive margin, the three negative findings with their worst numbers, the propulsion unit's hot margin, and the decision requested for each. *Answer (numbers): battery and OBC positive in all powered cases (smallest +2.8 K, OBC in SURV-OFF); imager survival −15.7 K (SAFE-C), decision: survival heater or operational rule; imager hot −0.5 K and FPA −21.7 K (HOT-OP), decision: imaging-duty constraint; battery −15.3 °C with lines shed, decision: exempt the battery heater from the FDIR duty limits; propulsion unit hot margin +0.0 K in HOT-OP before any arc, decision: second conductive path or hot-season arc limit (S2-DR-19).*

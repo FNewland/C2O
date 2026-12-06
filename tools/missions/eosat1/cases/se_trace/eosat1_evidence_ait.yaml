@@ -1,0 +1,14 @@
+schema: c2o.se_trace.evidence/1
+note: written from ait_kit report TR-AIT-EPS-001B-EX (AIT-EPS-001B v1.0)
+evidence:
+- id: EV-AIT-TR-AIT-EPS-001B-EX-01
+  requirement: IR-EPS-001
+  kind: test
+  test: AIT-EPS-001B v1.0
+  model: PFM
+  document: TR-AIT-EPS-001B-EX, run RUN-EXAMPLE-001, steps 1.1, 1.2, 1.3, 1.5, 7.3,
+    7.4, 7.5, 7.6, 7.7, 7.8, 7.9
+  tool: c2o-ait_kit report
+  result: pass
+  configuration_tag: eosat1-AR
+  note: as-run data marked synthetic by ait_kit

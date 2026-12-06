@@ -201,9 +201,9 @@ Les fiches rapides traitent un segment défaillant de la mémoire de masse de la
 
 Les fiches de charge utile partagent une règle : la charge utile est critique pour la mission, mais pas pour la survie. L'action de mise en sécurité par défaut consiste à mettre l'instrument en attente ou hors tension et à protéger la plateforme, puis à enquêter. **CTG-006** traite une température du plan focal hors limites ou qui monte trop vite alors que le refroidisseur fonctionne ; **CTG-015** traite les images dont la somme de contrôle échoue, et tranche entre une cause thermique, un segment mémoire (transmis à CTG-016) et un incident ponctuel.
 
-**CTG-028** traite une anomalie de propulsion : poussée faible, défaut de vanne, fuite ou pression du réservoir hors bande. Son objectif de reprise est d'isoler les ergols et de savoir exactement quel incrément de vitesse il reste, plutôt que de réparer le propulseur. Sur EOSAT-1, les ergols ont trois usages : l'évitement de collision, une compensation de traînée limitée et la poussée de retrait de fin de vie, pour laquelle au moins 38 m/s sont réservés à partir du milieu de la mission (chapitre 19). Une anomalie de propulsion est donc aussi une question de retrait.
+**CTG-028** traite une anomalie de propulsion : poussée faible, neutraliseur défaillant, court-circuit de grille ou allumage manqué, perte d'iode ou réservoir hors bande. Son objectif de reprise est de mettre le propulseur en sécurité et de savoir exactement quels incrément de vitesse et durée de poussée il reste, plutôt que de réparer le propulseur. Sur EOSAT-1, le propulseur a trois usages : l'évitement de collision, une compensation de traînée limitée et les arcs de retrait de fin de vie, pour lesquels au moins 40 m/s, 170 h de durée de poussée et 500 allumages sont réservés à partir du milieu de la mission (chapitre 19). Une anomalie de propulsion est donc aussi une question de retrait.
 
-*[Source : procedures/contingency/payload_anomaly.md, corrupted_image.md, propulsion_anomaly.md ; subsystems/prop.yaml (usages des ergols ; politique de réserve de 38 m/s)]*
+*[Source : procedures/contingency/payload_anomaly.md, corrupted_image.md, propulsion_anomaly.md ; subsystems/prop.yaml (usages du propulseur ; politique de réserve)]*
 
 {{card CTG-006 quick}}
 {{card CTG-015 quick}}

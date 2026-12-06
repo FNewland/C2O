@@ -201,9 +201,9 @@ The quick cards handle a failed segment of the payload mass memory (**CTG-016**)
 
 The payload cards share one rule: the payload is mission-critical but not survival-critical. The default make-safe action is to take the instrument to standby or off and protect the platform, then investigate. **CTG-006** handles a focal-plane temperature out of limits or rising too fast with the cooler running; **CTG-015** handles images that fail their checksums, and decides between a thermal cause, a memory segment (handed to CTG-016) and a one-off.
 
-**CTG-028** handles a propulsion anomaly: low thrust, a valve fault, a leak or a tank pressure out of band. Its recovery objective is to isolate the propellant and to know exactly how much velocity change remains, rather than to fix the thruster. On EOSAT-1 the propellant has three uses: collision avoidance, limited drag make-up and the end-of-life disposal burn, for which at least 38 m/s is reserved from mid-mission (Chapter 19). A propulsion anomaly is therefore also a disposal question.
+**CTG-028** handles a propulsion anomaly: low thrust, a failed neutraliser, a grid short or failed ignition, an iodine loss or a reservoir out of band. Its recovery objective is to make the thruster safe and to know exactly how much velocity change and firing life remain, rather than to fix the thruster. On EOSAT-1 the thruster has three uses: collision avoidance, limited drag make-up and the end-of-life disposal arcs, for which at least 40 m/s, 170 h of firing life and 500 firings are reserved from mid-mission (Chapter 19). A propulsion anomaly is therefore also a disposal question.
 
-*[Source: procedures/contingency/payload_anomaly.md, corrupted_image.md, propulsion_anomaly.md; subsystems/prop.yaml (uses of propellant; 38 m/s reserve policy)]*
+*[Source: procedures/contingency/payload_anomaly.md, corrupted_image.md, propulsion_anomaly.md; subsystems/prop.yaml (uses of the thruster; reserve policy)]*
 
 {{card CTG-006 quick}}
 {{card CTG-015 quick}}

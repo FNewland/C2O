@@ -241,9 +241,9 @@ The analysis also shows something V1-X08 did not address. With the battery out, 
 
 **Checks.** Each margin is a subtraction of two sourced numbers; the battery conclusion follows from both the datasheet route and the MCS route, as the plan required. The equivalence duration is bracketed by the closed-form Arrhenius result and the doubling rule (24.0 h and 27.4 h).
 
-**The propulsion module.** The tank temperature telemetry (`prop.tank_temp`, 0x0B04) has no limit band in `mcs/limits.yaml`; S5 owns the value. A green monopropellant module is normally baked dry, before loading, and the bake plan must state that the module is unloaded and depressurised (Chapter 6, §6.2.3).
+**The iodine thruster.** The reservoir temperature (`prop.tank_temp`, 0x0B04) now has flight limits in `mcs/limits.yaml` (red −30 °C and +110 °C). The bake limit that matters is lower: the unit's listed operating maximum is +50 °C, 20 K below the 70 °C bake and 10 K below the 60 °C alternative, and the listing gives no storage limit [SATSEARCH-NPT30] (C5.22). The propellant adds a second concern. Iodine sublimes, and the vapour-pressure fit in `prop.yaml` gives 0.56 kPa at 60 °C and 1.06 kPa at 70 °C. If the unit's feed path is open to the chamber, the open-orifice law that the simulator applies to a hot reservoir releases up to 41 mg/h at 60 °C, 0.24 g over the 6 h bake; a 45 °C bake held for the Arrhenius-equivalent 18.4 h releases 0.26 g by the same law, because the longer hold outweighs the lower rate (C5.24). The law is an upper bound, since the published unit lets iodine re-solidify in its feed path when unheated. Iodine is corrosive and condenses on the coldest surface in view: in a bake that is the TQCM and the chamber cold plate, and on the spacecraft the silver interconnects of the solar cells and the imager window. Finding V1-DR-19 records the case. Until the supplier states the unit's non-operating range and how it holds its iodine when unheated, the bake plan treats the thruster as a separate item: baked by its supplier within its own limit and fitted after the system bake through the −X face, with a witness plate at the exit plane during TVAC.
 
-**Sequence in the flow.** The bake-out follows the last operation that opens the spacecraft and precedes TVAC, so that TVAC is the first vacuum exposure of the baked spacecraft and its witness samples measure what the bake did not remove. In practice the two are run in the same chamber booking: the 144 h TVAC chamber time of Chapter 10 includes 24 h of pump-down and bake (NUMBERS H4.8 allowance). The chamber itself must be clean: a bake is preceded by an empty-chamber bake with a TQCM or witness plate to show the chamber is not the source.
+**Sequence in the flow.** The bake-out follows the last operation that opens the spacecraft and precedes TVAC, so that TVAC is the first vacuum exposure of the baked spacecraft and its witness samples measure what the bake did not remove. In practice the two are run in the same chamber booking: the 143 h TVAC chamber time of Chapter 10 includes 24 h of pump-down and bake (NUMBERS H4.8 allowance). The chamber itself must be clean: a bake is preceded by an empty-chamber bake with a TQCM or witness plate to show the chamber is not the source.
 
 ---
 
@@ -335,7 +335,7 @@ $$\mathrm{SoC}_{30} = \frac{30 - V_0}{(V_{100} - V_0)/100}$$
 
 2. **Particle fallout.** Witness plates in the EOSAT-1 room show a fallout rate of 2000 particles of 5 µm and larger per square metre per day. Estimate how many such particles settle on a 30 mm diameter aperture left uncovered for 40 days. Repeat for the case where the aperture cover is removed for only 8 hours in total. What does the comparison say about where to spend effort?
 
-3. **Bake-out with a tank limit.** A spacecraft's propellant tank is limited to 50 °C. Using the activation energy implied by the LSP time-temperature pair, find the duration at 45 °C (5 K margin) that is equivalent to 70 °C for 3 h. Compare with the doubling-per-10-K rule.
+3. **Bake-out with a thruster limit.** EOSAT-1's iodine thruster is rated to +50 °C. Using the activation energy implied by the LSP time-temperature pair, find the duration at 45 °C (5 K margin) that is equivalent to 70 °C for 3 h. Compare with the doubling-per-10-K rule.
 
 4. **Cold focal plane in TVAC.** Explain why the FPA should be the last item to cool and the first to warm in each TVAC cycle. For EOSAT-1, what is the temperature span between the default FPA set point and the decontamination target?
 
@@ -374,4 +374,5 @@ $$\mathrm{SoC}_{30} = \frac{30 - V_0}{(V_{100} - V_0)/100}$$
 10. Space Exploration Technologies Corp., *Rideshare Payload User's Guide*, Version 11, August 2026. [SPX-RPUG]
 11. GomSpace, *NanoPower BPX 100 Wh datasheet*, document 1076870 v1.1.0, 2025. [GS-BPX]
 12. Simera Sense, *TriScape100 Datasheet*, document 036760 rev. 3. [SIMERA-TS100]
-13. Further reading (closed): ISO 14644-1:2015, *Cleanrooms and associated controlled environments — Part 1: Classification of air cleanliness by particle concentration*.
+13. satsearch, *ThrustMe NPT30-I2 1U Electric Propulsion System*, product listing, read 4 December 2026. https://satsearch.co/products/thrustme-npt30-i2-1u-electric-propulsion-system [SATSEARCH-NPT30]
+14. Further reading (closed): ISO 14644-1:2015, *Cleanrooms and associated controlled environments — Part 1: Classification of air cleanliness by particle concentration*.

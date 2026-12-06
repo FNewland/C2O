@@ -32,7 +32,7 @@ A product tree lists products. A subsystem in it is the set of hardware and soft
 
 ### 8.1.1 Worked Example 8A: EOSAT-1's product tree with CI numbering
 
-**Inputs.** One branch per subsystem configuration file in `sim/configs/eosat1/subsystems/` (EPS, OBDH, AOCS, TT&C, TCS, propulsion, payload) plus the structure, which the configuration describes through `tcs.yaml`'s nodes and `eps.yaml`'s envelope; level-3 items named by the configuration (the four reaction wheels and the star tracker in `aocs.yaml`, the BPX-class battery and the two wings in `eps.yaml`, the S-band patches and UHF beacon in `ttc.yaml`, the 84.5 mm telescope and 8192-pixel focal plane in `payload.yaml`, the tank, thruster and valves in `prop.yaml`).
+**Inputs.** One branch per subsystem configuration file in `sim/configs/eosat1/subsystems/` (EPS, OBDH, AOCS, TT&C, TCS, propulsion, payload) plus the structure, which the configuration describes through `tcs.yaml`'s nodes and `eps.yaml`'s envelope; level-3 items named by the configuration (the four reaction wheels and the star tracker in `aocs.yaml`, the BPX-class battery and the two wings in `eps.yaml`, the S-band patches and UHF beacon in `ttc.yaml`, the 84.5 mm telescope and 8192-pixel focal plane in `payload.yaml`, the iodine reservoir, ion thruster with its two neutralisers and the power processing unit in `prop.yaml`).
 
 **Method.** Number the system 1000, the level-2 elements 1100 to 1800 and the level-3 items within each, so that the identifier encodes the parent. Each number is the stem of the configuration item identifier (for example `1230-PFM` for the flight battery).
 
@@ -44,7 +44,7 @@ A product tree lists products. A subsystem in it is the set of hardware and soft
 
 *[Source: `analysis/ch08_disposal_trade.py` §8A; sim/configs/eosat1/subsystems/*.yaml; `figures/scripts/fig_d2_08_1_product_tree.py`]*
 
-**Sanity check.** Every level-3 item that carries mass in Chapter 7's budget maps to a branch: the thermal-node masses sum by branch to the budget lines, and the 0.77 kg unallocated line (Chapter 6, X-01) is exactly the mass of level-3 items that appear in the tree but not in the thermal model (UHF beacon and antenna 1530, GPS receiver 1460, magnetometer 1440, thruster and catalyst bed 1720, and the fasteners and brackets under 1110). The tree therefore tells the team where to look to itemise the unallocated mass.
+**Sanity check.** Every level-3 item that carries mass in Chapter 7's budget maps to a branch: the thermal-node masses sum by branch to the budget lines, and the 1.10 kg unallocated line (Chapter 6, X-01) is the mass of level-3 items that appear in the tree but not in the thermal model (UHF beacon and antenna 1530, GPS receiver 1460, magnetometer 1440, and the fasteners and brackets under 1110), plus the 0.33 kg that the iodine thruster saved against the former module and that `prop.yaml` holds as margin. The tree therefore tells the team where to look to itemise the unallocated mass.
 
 Two choices in the tree are worth explaining. The flight software (1330) is a product under data handling, because it is delivered, versioned and verified like hardware. The FPA cooler appears twice, as the cooler itself under the payload (1830) and as its drive electronics under thermal control (1630), because two teams own them and an ICD connects them; Chapter 6's DCR-004 was a disagreement about the power of exactly this pair.
 
@@ -101,7 +101,7 @@ Sensitivity to the inputs matters as much as sensitivity to the weights. A score
 
 **Decision.** Select the means by which EOSAT-1 meets SR-EOL-001: residual orbital lifetime after the end of the mission below 5 years, assessed at solar minimum (X-04).
 
-**Inputs.** From `prop.yaml`: natural decay from 513 km, 5.0 years at mean solar activity and 14.2 years at solar minimum, with ballistic coefficient $B = m/(C_D A) = 77.9$ kg/m² (12.0 kg, $C_D$ = 2.2, $A$ = 0.07 m²); propulsive disposal by six burns totalling 34.3 m/s, lowering the perigee to 390 km and leaving 1.5 years (mean) and 4.2 years (solar minimum), using 0.211 kg of the 0.400 kg load; ΔV capability 66.9 m/s and margin +2.8 m/s with the disposal burn, +42.4 m/s without it (Chapters 6 and 7). Drag sail: deployed area 4.0 m², of the class flown on CanX-7; tumble-averaged effective area 0.38 times the deployed area, the calibration on CanX-7's re-entry that SpaceCDF's disposal model uses (`design/.../physics/disposal.py`); module mass 0.80 kg and a volume of 0.5U. The sail's area, mass and volume are plain assumptions for this trade, to be replaced by a real module's datasheet. Launch mass: 12.40 kg against 12.00 kg (R-01, score 20).
+**Inputs.** From `prop.yaml`: natural decay from 513 km, 5.0 years at mean solar activity and 14.2 years at solar minimum, with ballistic coefficient $B = m/(C_D A) = 77.9$ kg/m² (12.0 kg, $C_D$ = 2.2, $A$ = 0.07 m²); propulsive disposal by the iodine thruster, 34.32 m/s impulsive flown as about 459 arcs of 20 minutes over 30 days (35.60 m/s with the arc losses), lowering the perigee to 390 km and leaving 1.5 years (mean) and 4.2 years (solar minimum); at 213 mg per arc it uses 97.8 g of the 378 g of iodine, 10 % of the 354.3 m/s capability and 54 % of the mission's 848 starts (Chapters 6 and 7). ECR-005 chose propulsive disposal while the former monopropellant module was fitted (six burns, 0.211 kg of 0.400 kg, ΔV margin +2.8 m/s); the trade is scored here on the current design, and three scores that the change of thruster moves are marked in Table 8.2. Drag sail: deployed area 4.0 m², of the class flown on CanX-7; tumble-averaged effective area 0.38 times the deployed area, the calibration on CanX-7's re-entry that SpaceCDF's disposal model uses (`design/.../physics/disposal.py`); module mass 0.80 kg and a volume of 0.5U. The sail's area, mass and volume are plain assumptions for this trade, to be replaced by a real module's datasheet. Launch mass: 12.40 kg against 12.00 kg (R-01, score 20).
 
 **Method.** (i) Lifetimes. For a circular orbit decaying under drag, $\mathrm{d}a/\mathrm{d}t = -\rho(a)\,v\,a/B$. For a fixed atmosphere and the same starting altitude, the time to decay scales exactly with $B$, so the configured natural-decay figures can be rescaled for any other ballistic coefficient:
 
@@ -118,17 +118,17 @@ The scaling ignores the change in solar activity during the decay, so both the m
 | Criterion | Weight | Propulsive | Drag sail | Natural decay | Evidence |
 |---|---|---|---|---|---|
 | Compliance margin at solar minimum | 0.25 | 3 | 5 | 1 | 4.2 yr (16 % below the limit) vs 0.67 yr vs 14.2 yr |
-| Launch-mass impact (R-01) | 0.20 | 5 | 1 | 5 | No added mass vs +0.80 kg on a spacecraft already 0.40 kg over |
-| ΔV and propellant impact | 0.15 | 1 | 5 | 5 | Consumes 34.3 of 66.9 m/s (51 %) and leaves +2.8 m/s vs none |
-| Dependence on spacecraft health at EOL | 0.15 | 2 | 4 | 5 | Needs AOCS (180° yaw, error ≤ 2°), SoC ≥ 45 %, catalyst-bed heater, six burns vs one deployment |
-| Readiness of the added function | 0.10 | 4 | 3 | 5 | Module of a flown class already in the design (TRL 6 → 7, X-05) vs a new deployable at CDR |
-| Operations effort and risk | 0.10 | 2 | 4 | 5 | Six arming sequences with interlocks vs one command or timer |
+| Launch-mass impact (R-01) | 0.20 | 5 | 1 | 5 | No added mass vs +0.80 kg on a spacecraft already 0.378 kg over |
+| ΔV, propellant and thruster-life impact | 0.15 | 2 (was 1) | 5 | 5 | 35.60 of 354.3 m/s (10 %) and 98 g of 378 g of iodine, but 459 of 848 starts (54 %) against 109 qualified, vs none |
+| Dependence on spacecraft health at EOL | 0.15 | 2 | 4 | 5 | Needs AOCS (180° yaw, error ≤ 2°), SoC ≥ 45 %, the reservoir heater, one of two neutralisers and the grids for 459 arcs vs one deployment |
+| Readiness of the added function | 0.10 | 3 (was 4) | 3 | 5 | Thruster class flown in orbit (2020) but its cycle life not qualified for 848 starts (D2-DR-14) vs a new deployable at CDR |
+| Operations effort and risk | 0.10 | 1 (was 2) | 4 | 5 | About 459 arming sequences over 30 days with daily contact checks vs one command or timer |
 | Cost and volume | 0.05 | 5 | 2 | 5 | No new hardware vs a new module in a full 6U |
-| **Weighted score** | 1.00 | **3.05** | **3.60** | 4.00 (fails must) | |
+| **Weighted score** | 1.00 | **3.00** | **3.60** | 4.00 (fails must) | |
 
-*[Source: `analysis/ch08_disposal_trade.py` §8B; prop.yaml; X-04, X-05, X-09]*
+*[Source: `analysis/ch08_disposal_trade.py` §8B; prop.yaml; design note EOSAT1_IODINE_BASELINE.md §5, §11; X-04, X-05, X-09. "Was": the score with the former monopropellant module, 3.05 in total]*
 
-**Result.** Among the feasible candidates, the **drag sail leads the propulsive disposal by 0.55** points. No single weight changed by ±20 % reverses the ranking (Figure 8.2): the smallest lead, 0.375, occurs when the launch-mass weight is multiplied by 1.2. The launch-mass weight at which the decision flips, with the other weights scaled in proportion, is **0.297**, against 0.20 in the baseline. The sail meets the must criterion with a wide margin: even with 0.80 kg of mass, a deployed area of 0.374 m² would reach 5 years at solar minimum, so the assumed 4.0 m² is not close to a limit, and no plausible module mass makes the sail fail.
+**Result.** Among the feasible candidates, the **drag sail leads the propulsive disposal by 0.60** points (0.55 with the former module). No single weight changed by ±20 % reverses the ranking (Figure 8.2): the smallest lead, 0.423, occurs when the launch-mass weight is multiplied by 1.2. The launch-mass weight at which the decision flips, with the other weights scaled in proportion, is **0.304**, against 0.20 in the baseline (0.297 with the former module). The sail meets the must criterion with a wide margin: even with 0.80 kg of mass, a deployed area of 0.374 m² would reach 5 years at solar minimum, so the assumed 4.0 m² is not close to a limit, and no plausible module mass makes the sail fail.
 
 ![Figure 8.2](figures/out/fig_d2_08_2_tornado.png)
 
@@ -136,19 +136,19 @@ The scaling ignores the change in solar activity during the decay, so both the m
 
 *[Source: `analysis/ch08_disposal_trade.py`; `figures/scripts/fig_d2_08_2_tornado.py`]*
 
-**Sanity check.** The lifetime scaling reproduces the configured natural lifetime when $B_{sail} \to B_{nat}$, and the ballistic coefficient computed from the configuration (12.0/(2.2 × 0.07) = 77.9 kg/m²) equals the value in `prop.yaml`. The sensitivity follows the formula of §8.3.2: the launch-mass and ΔV criteria carry the largest score differences (4 points each, in opposite directions), and launch mass has the larger weight, so it moves the lead most, as the tornado shows. The scores sum correctly: for the propulsive option, 0.25 × 3 + 0.20 × 5 + 0.15 × 1 + 0.15 × 2 + 0.10 × 4 + 0.10 × 2 + 0.05 × 5 = 3.05.
+**Sanity check.** The lifetime scaling reproduces the configured natural lifetime when $B_{sail} \to B_{nat}$, and the ballistic coefficient computed from the configuration (12.0/(2.2 × 0.07) = 77.9 kg/m²) equals the value in `prop.yaml`. The sensitivity follows the formula of §8.3.2: the launch-mass criterion carries the largest score difference (4 points, against the sail) and the largest weight of the criteria that favour the propulsive option, so it moves the lead most, as the tornado shows. The scores sum correctly: for the propulsive option, 0.25 × 3 + 0.20 × 5 + 0.15 × 2 + 0.15 × 2 + 0.10 × 3 + 0.10 × 1 + 0.05 × 5 = 3.00.
 
 ### 8.3.4 Reading the trade
 
 The as-flown EOSAT-1 configuration chose propulsive disposal, and on these weights the trade prefers the sail. Three readings of that result are possible, and the trade-off report must say which applies.
 
-1. **The weights do not reflect the project's priorities.** R-01 (launch mass) is the highest-scored risk in the register, at 20. A team that took it at its register value might weight launch mass at 0.30 or above, past the threshold of 0.297, and the decision would flip. If that is the team's view, it should be written down before scoring; inferring it afterwards to rescue the chosen option is post-hoc weighting.
-2. **A must criterion is missing.** The 6U envelope already holds a 1U propulsion module, a 1.1 kg imager, the AOCS suite and the avionics. If an accommodation study finds no 0.5U for a sail module, the sail fails a must criterion ("fits the envelope without moving a unit") and the propulsive option is the only feasible one. That study has not been done.
+1. **The weights do not reflect the project's priorities.** R-01 (launch mass) is the highest-scored risk in the register, at 20. A team that took it at its register value might weight launch mass at 0.31 or above, past the threshold of 0.304, and the decision would flip. If that is the team's view, it should be written down before scoring; inferring it afterwards to rescue the chosen option is post-hoc weighting.
+2. **A must criterion is missing.** The 6U envelope already holds a 1U propulsion unit 113 mm long in a body 100 mm deep (S1-DR-11), a 1.1 kg imager, the AOCS suite and the avionics. If an accommodation study finds no 0.5U for a sail module, the sail fails a must criterion ("fits the envelope without moving a unit") and the propulsive option is the only feasible one. That study has not been done.
 3. **The trade is incomplete.** A criterion L2, *Space Sustainability*, would add is the collision exposure during decay, measured by the area-time product: at solar minimum, $0.07 \times 4.2 = 0.29$ m²·yr for the propulsive option, $1.59 \times 0.67 = 1.06$ m²·yr for the sail, and $0.07 \times 14.2 = 0.99$ m²·yr for natural decay. On that measure the sail is the worst of the three, because a large area spends less time in orbit but sweeps more of it.
 
-The propulsive option also has a cost the scores capture only in part: it takes the ΔV margin from +42.4 to +2.8 m/s, which makes the budget sensitive to drag (zero margin at 1.16 times the design case, Chapter 7).
+The propulsive option also has a cost the scores capture only in part. With the former module it took the ΔV margin from +42.4 to +2.8 m/s. With the iodine thruster it takes 459 of the 848 starts, so the start reserve rather than the ΔV margin is what high drag erodes (Chapter 7), and it ties the end of the mission to a 30-day campaign of daily operations.
 
-> **Design-review finding D2-DR-07.** *Disposal approach adopted without a recorded trade.* ECR-005 chose propulsive disposal. A trade to ECSS-E-ST-10C Annex L, with weights set before scoring, prefers a drag sail by 0.55 points, a lead that survives any single ±20 % weight change; the choice reverses if the launch-mass weight exceeds 0.297, if the sail cannot be accommodated, or if collision exposure during decay is added as a criterion (0.29 m²·yr propulsive against 1.06 m²·yr sail). **Options.** (a) Run the accommodation study and add the area-time criterion; record the propulsive choice in the DJF with the result (preferred; likely outcome given the full 6U); (b) carry a sail as a back-up disposal means if accommodation allows, which protects SR-EOL-001 against a propulsion failure at EOL at the cost of 0.80 kg and a worse mass finding; (c) reopen the weights with the stakeholders and re-score. **Owner:** system engineer, with S5 and L2.
+> **Design-review finding D2-DR-07.** *Disposal approach adopted without a recorded trade.* ECR-005 chose propulsive disposal. A trade to ECSS-E-ST-10C Annex L, with weights set before scoring, prefers a drag sail by 0.60 points on the current design (0.55 with the former module), a lead that survives any single ±20 % weight change; the choice reverses if the launch-mass weight exceeds 0.304, if the sail cannot be accommodated, or if collision exposure during decay is added as a criterion (0.29 m²·yr propulsive against 1.06 m²·yr sail). **Options.** (a) Run the accommodation study and add the area-time criterion; record the propulsive choice in the DJF with the result (preferred; likely outcome given the full 6U); (b) carry a sail as a back-up disposal means if accommodation allows, which protects SR-EOL-001 against a propulsion failure during the 30-day campaign at the cost of 0.80 kg and a worse mass finding; (c) reopen the weights with the stakeholders and re-score. **Owner:** system engineer, with S5 and L2.
 
 ---
 
@@ -171,7 +171,7 @@ For EOSAT-1 the candidates come straight from Chapter 7's budget table and from 
 |---|---|---|---|
 | Wet mass (MEV wet, kg) | SR-MASS-001 | ≤ allocation (12.00 kg pending RFD) | Over the CDS figure at every review |
 | EOL power margin (% of capability), nominal imaging, worst beta | SR-PWR-001 | GSFC ladder 20 / 15 / 10 / 5 % (A–D) | Load growth; array ageing assumptions |
-| ΔV margin (m/s), EOSAT-1 rule | SR-DV-001 | ≥ 0 | +2.8 m/s; zero at 1.16 × design drag |
+| ΔV margin (m/s), EOSAT-1 rule | SR-DV-001 | ≥ 0 | +288.6 m/s since ECR-006 (+2.8 m/s with the former module); zero at 17.5 × design drag |
 | Downlink margin at 5° (dB), HIGH rung, worst station | SR-LNK-001 | ≥ 3 dB | Possible EIRP reduction for the PFD finding |
 | Ground sample distance at nadir (m) | SR-PL-001 (≤ 40 m) | design-to value ≤ 35 m [EXTENSION] | Changed by orbit and optics decisions (ECR-001, ECR-002) |
 
@@ -185,7 +185,7 @@ Each TPM has three lines drawn against the review calendar.
 
 - The **planned profile**: the value the TPM is expected to have at each review if the design converges as planned. For a margin it is the policy floor at each phase (the GSFC ladder for power); for a performance it is the requirement threshold, possibly tightened early to leave room for growth.
 - The **threshold**: the value beyond which the TPM is non-compliant. Crossing it is a red flag and requires a recovery plan, a change or a waiver.
-- The **alarm (watch) level**: a value between the planned profile and the threshold, or a band around the profile, at which the TPM is put on watch and its owner reports a trend and a plan. EOSAT-1 uses the threshold plus 5 points for power, 5 % of the requirement (3.2 m/s) for ΔV, threshold plus 3 dB for the link, and threshold minus 2 m for GSD.
+- The **alarm (watch) level**: a value between the planned profile and the threshold, or a band around the profile, at which the TPM is put on watch and its owner reports a trend and a plan. EOSAT-1 uses the threshold plus 5 points for power, 5 % of the requirement (3.3 m/s) for ΔV, threshold plus 3 dB for the link, and threshold minus 2 m for GSD.
 
 The value of the alarm level is that it forces a conversation before the threshold is crossed. A TPM that goes straight from "comfortable" to "red" between two reviews gives the board no time to act; one that enters its watch band at PDR and stays there gives two reviews in which to decide.
 
@@ -201,11 +201,11 @@ The value of the alarm level is that it forces a conversation before the thresho
 
 | Review | MEV wet (kg) | Power margin (%) | ΔV margin (m/s) | Link at 5° (dB) | GSD (m) |
 |---|---|---|---|---|---|
-| SRR | 13.63 RED | 23.8 WATCH (alarm 25) | +10.6 OK | 26.7 OK | 9.0 OK (swath 45 km fails MR) |
-| PDR | 13.63 RED | 23.8 OK | +42.4 OK | 26.0 OK | 33.4 WATCH (alarm 33) |
-| CDR | 13.41 RED | 41.2 OK | +42.4 OK | 26.0 OK | 33.4 WATCH |
-| QR | 13.41 RED | 41.2 OK | +2.8 WATCH (alarm 3.2) | 26.0 OK | 33.4 WATCH |
-| AR | 12.41 RED | 41.2 OK | +2.8 WATCH | 26.0 OK | 33.4 WATCH |
+| SRR | 13.64 RED | 23.8 WATCH (alarm 25) | +10.6 OK | 26.7 OK | 9.0 OK (swath 45 km fails MR) |
+| PDR | 13.64 RED | 23.8 OK | +42.4 OK | 26.0 OK | 33.4 WATCH (alarm 33) |
+| CDR | 13.44 RED | 41.2 OK | +42.4 OK | 26.0 OK | 33.4 WATCH |
+| QR | 13.44 RED | 41.2 OK | +288.6 OK | 26.0 OK | 33.4 WATCH |
+| AR | 12.39 RED | 41.2 OK | +288.6 OK | 26.0 OK | 33.4 WATCH |
 
 *[Source: `analysis/ch08_disposal_trade.py` §8C, from `ch05_results.json`, `ch06_results.json` and `ch07_results.json`]*
 
@@ -215,9 +215,9 @@ The value of the alarm level is that it forces a conversation before the thresho
 
 *[Source: `analysis/ch08_disposal_trade.py`; `figures/scripts/fig_d2_08_3_tpm.py`]*
 
-**Sanity check.** The AR column equals the as-built configuration's values computed by independent scripts: 12.41 kg (NUMBERS 1.8), 41.2 % (H2), +2.8 m/s (H3), 26.0 dB (`link_budget_ladder.py`) and 33.4 m (`payload.yaml` comment and `test_sim_consistency.py`).
+**Sanity check.** The AR column equals the as-built configuration's values computed by independent scripts: 12.39 kg (NUMBERS 1.8), 41.2 % (H2), +288.6 m/s (H3), 26.0 dB (`link_budget_ladder.py`) and 33.4 m (`payload.yaml` comment and `test_sim_consistency.py`).
 
-Table 8.4 sets the review board's agenda. The mass TPM is red throughout and is handled by the deviation of Chapter 6, which should change the threshold once the allocation is known. The power TPM was on watch at SRR, with the OBC line at 15 W, and left the band when ECR-003 removed 9 W. The ΔV TPM enters its watch band at QR, after ECR-005, and stays there: this is the measure whose owner should report a drag trend at every operations review after launch. The GSD TPM has sat in its watch band since PDR, because the orbit change took it from 29.3 m to 33.4 m, within 1.6 m of the proposed threshold; any further altitude increase or optical change must be checked against it. The link TPM is the one measure that never needed attention, and its 23 dB above threshold is the room S8 and L1 have for the power flux density finding.
+Table 8.4 sets the review board's agenda. The mass TPM is red throughout and is handled by the deviation of Chapter 6, which should change the threshold once the allocation is known. The power TPM was on watch at SRR, with the OBC line at 15 W, and left the band when ECR-003 removed 9 W. With the former module the ΔV TPM would have entered its watch band after ECR-005 (+2.8 m/s against an alarm of 3.2 m/s), but ECR-006 lifted it to +288.6 m/s before QR. It no longer tracks anything at risk. Its place should go to a starts TPM, 848 starts planned against 109 qualified until the life test reports and against the 500-start disposal reserve after launch, whose owner reports a drag trend at every operations review (Chapter 7, D2-DR-02). The GSD TPM has sat in its watch band since PDR, because the orbit change took it from 29.3 m to 33.4 m, within 1.6 m of the proposed threshold; any further altitude increase or optical change must be checked against it. The link TPM is the one measure that never needed attention, and its 23 dB above threshold is the room S8 and L1 have for the power flux density finding.
 
 > **Design-review finding D2-DR-08.** *GSD measure in its watch band with an unconfirmed threshold.* The GSD has been 33.4 m since ECR-002, 1.6 m inside the proposed 35 m threshold, and the configuration leaves the field of view and hence the GSD as an owner decision after the 513 km ruling. **Options.** (a) Confirm the 35 m design-to value under SR-PL-001 and keep the measure on watch (D2's proposal); (b) re-derive the optics to restore the 240 km swath at 513 km, which also changes the GSD; (c) set the threshold from the ocean-colour product requirement once P1 states it. **Owner:** payload lead with P1.
 
@@ -235,11 +235,11 @@ Two gaps in the EOSAT-1 files are open at the end of this chapter, both recorded
 
 ## Summary
 
-The product tree is the index of the technical baseline: configuration items, budget lines, specifications, ICDs, verification levels and work packages all hang on its nodes. EOSAT-1's tree has 40 nodes (1 system, 8 elements, 31 items), and the items missing from the thermal model point to where the unallocated 0.77 kg lies. The design definition file holds the design and the design justification file holds its reasons and evidence; a DJF without trade-off reports cannot answer a board's question about alternatives.
+The product tree is the index of the technical baseline: configuration items, budget lines, specifications, ICDs, verification levels and work packages all hang on its nodes. EOSAT-1's tree has 40 nodes (1 system, 8 elements, 31 items), and the items missing from the thermal model point to where most of the unallocated 1.10 kg lies. The design definition file holds the design and the design justification file holds its reasons and evidence; a DJF without trade-off reports cannot answer a board's question about alternatives.
 
-A trade-off report to ECSS-E-ST-10C Annex L sets its candidates and must criteria first, its weights before scoring, records the evidence for each score, and tests the decision's sensitivity. The threshold weight at which a decision flips is the most useful single sensitivity number. EOSAT-1's disposal trade, with lifetimes rescaled exactly by ballistic coefficient from the configured decay figures, prefers a drag sail (3.60) over propulsive disposal (3.05) on the stated weights, and the ranking survives ±20 % changes to any one weight; the as-flown choice holds only if launch mass is weighted above 0.297, if the sail cannot be accommodated, or if collision exposure during decay is counted. The finding is recorded with its options.
+A trade-off report to ECSS-E-ST-10C Annex L sets its candidates and must criteria first, its weights before scoring, records the evidence for each score, and tests the decision's sensitivity. The threshold weight at which a decision flips is the most useful single sensitivity number. EOSAT-1's disposal trade, with lifetimes rescaled exactly by ballistic coefficient from the configured decay figures, prefers a drag sail (3.60) over propulsive disposal with the iodine thruster (3.00) on the stated weights, and the ranking survives ±20 % changes to any one weight; the as-flown choice holds only if launch mass is weighted above 0.304, if the sail cannot be accommodated, or if collision exposure during decay is counted. The finding is recorded with its options.
 
-Technical performance measures track the few parameters that are tied to requirements and at risk. EOSAT-1 tracks wet mass (red throughout, pending the deviation), EOL power margin (on watch at SRR, comfortable after ECR-003), ΔV margin (on watch from QR at +2.8 m/s), link margin (comfortable at 26.0 dB) and GSD (on watch since PDR at 33.4 m against a proposed 35 m). The planned profile, the threshold and the alarm level turn each into a decision rule for the review board.
+Technical performance measures track the few parameters that are tied to requirements and at risk. EOSAT-1 tracks wet mass (red throughout, pending the deviation), EOL power margin (on watch at SRR, comfortable after ECR-003), ΔV margin (+288.6 m/s since the iodine thruster, to be replaced by a starts measure), link margin (comfortable at 26.0 dB) and GSD (on watch since PDR at 33.4 m against a proposed 35 m). The planned profile, the threshold and the alarm level turn each into a decision rule for the review board.
 
 ---
 
@@ -263,7 +263,7 @@ Technical performance measures track the few parameters that are tied to require
 
 **8.2** Typical set: reflector surface accuracy, EOL power margin, link margin at edge of coverage, pointing accuracy, wet mass, with thresholds from the requirements and planned profiles that tighten towards AR.
 
-**8.3** Operations lead: sail 3.85, propulsive 2.65. Launch and mass lead: propulsive 3.65, sail 2.90. Regulator: sail 4.25, propulsive 2.85. Natural decay scores 4.20, 4.20 and 3.00 but fails the must criterion in every case. The ranking depends on whose weights are used, so the weights must be agreed with the stakeholders and recorded before scoring.
+**8.3** Operations lead: sail 3.85, propulsive 2.45. Launch and mass lead: propulsive 3.60, sail 2.90. Regulator: sail 4.25, propulsive 2.80. Natural decay scores 4.20, 4.20 and 3.00 but fails the must criterion in every case. The ranking depends on whose weights are used, so the weights must be agreed with the stakeholders and recorded before scoring.
 
 **8.4** First WATCH at CDR (12.5 % against an alarm of 15 %); first RED at AR (4.0 % against 5 %). At CDR the board should have asked for the burn rate since PDR (9.5 points in one phase), its cause and a recovery plan.
 

@@ -1,6 +1,6 @@
 # NUMBERS — Chapter 12 (Debris mitigation as a licence condition)
 
-Script: `analysis/ch12_debris.py` (run 2026-12-01; output `analysis/ch12_debris.json`). It reproduces NUMBERS.md H4 (asserts agreement to 0.011) before computing anything new. Inputs: orbit.yaml (513 km, i 97.39°, T-0 2026-08-20), prop.yaml (B = 77.9 kg/m², 0.400 kg, Isp 220–196 s, 0.145 kg active-phase use, 12.0 kg dry), geometry.yaml (bus 0.100 × 0.226 × 0.366 m), SpaceCDF `physics/disposal.py` and `physics/debris.py` (MIT). Labels: C calculated, E estimated, A assumed, R read.
+Script: `analysis/ch12_debris.py` (rerun 2026-12-04 on the iodine baseline; output `analysis/ch12_debris.json`). It reproduces NUMBERS.md H4 (asserts agreement to 0.011) before computing anything new. Inputs: orbit.yaml (513 km, i 97.39°, T-0 2026-08-20), prop.yaml (B = 77.9 kg/m², 0.378 kg iodine, Isp 1165 s, 0.80 mN, 20-min arcs, 12.0 kg dry; former 0.400 kg, Isp 220–196 s, 0.145 kg active-phase use held as constants for the former-example rows), geometry.yaml (bus 0.100 × 0.226 × 0.366 m), SpaceCDF `physics/disposal.py` and `physics/debris.py` (MIT). Labels: C calculated, E estimated, A assumed, R read.
 
 | Quantity | Value | Unit | Label | Inputs / method | Independent check |
 |---|---|---|---|---|---|
@@ -16,12 +16,14 @@ Script: `analysis/ch12_debris.py` (run 2026-12-01; output `analysis/ch12_debris.
 | Altitude meeting 25 yr: mean / solar min | 613.4 / 547.6 | km | C | bisection | Fig 12.1 crossing |
 | Perigee, Δv for 5.0 yr solar min | 405.8 km, 29.87 m/s | — | C | bisection | prop.yaml 405 km / 30.1 m/s (0.8 % apart) |
 | Perigee, Δv for 4.0 yr solar min (Problem 1) | 386.5 km, 35.31 m/s | — | C | bisection | Δv monotonic in perigee |
-| Propellant 390 km at Isp 205 / 196 s | 0.207 / 0.217 | kg | C | rocket eq. from 12.255 kg | prop.yaml 0.211 kg blowdown-integrated lies between |
-| Propellant 4.0-yr design at Isp 196 / 205 s | 0.223 / 0.213 | kg | C | same | — |
+| Disposal as arcs: Δv/η_apsis; arcs of 0.0776 m/s; days at one arc per orbit | 35.60 m/s; 459.1; 30.1 | — | C | η_apsis 0.964 (20-min arc, 76.2°) | S5 I-rows: 35.60 m/s, 459 arcs, 30.1 d |
+| Disposal iodine 390 km, rocket eq. at 1165 s / simulator 213 mg per arc | 38.4 / 97.8 | g | C | from 12.351 kg (12.378 less 24.64 m/s active phase) | S5 Ch 10: 38 g / about 98 g |
+| 4.0-yr design (Problem 1): arcs, iodine rocket / simulator | 36.63 m/s; 472.3 arcs; 39.5 / 100.6 g | — | C | same | 13 more arcs, 1.1 g more |
+| Iodine capability; disposal fraction | 354.3 m/s; 0.10 | — | C | 1165 s, 12.378 / 12.0 kg | S5 Ch 10 354.3 |
+| Former propellant 390 km at Isp 205 / 196 s (kept as former example) | 0.207 / 0.217 | kg | C | rocket eq. from 12.255 kg (former 12.40 − 0.145) | former prop.yaml 0.211 kg blowdown-integrated lies between |
 | Perigee sensitivity | 3.58 | km/(m/s) | C | 123 km / 34.32 | 4r/v = 3.62 km/(m/s) linear |
-| Six-burn perigee ladder | 492.3, 471.7, 451.2, 430.7, 410.3, 390.0 | km | C | equal 5.72 m/s burns | NOM-014 492/471/451/431/410/390 |
-| Reserve 1.1 × Δv | 37.75 | m/s | C | — | prop.yaml ≥ 38 |
-| Perigee and residual after 30 m/s (Problem 8) | 405.3 km; 4.97 yr | — | C | inverse vis-viva; integrator | consistent with 5.0-yr point at 29.87 m/s |
+| Reserve 1.1 × Δv flown as arcs | 39.16 | m/s | C | 1.1 × 35.60 | prop.yaml policy ≥ 40 m/s (former 1.1 × 34.32 = 37.75, ≥ 38) |
+| Perigee and residual after 30 m/s, about 401 arcs (Problem 8) | 405.3 km; 4.97 yr | — | C | inverse vis-viva; integrator | consistent with 5.0-yr point at 29.87 m/s |
 | SpaceCDF natural decay from T-0 + 2 yr, strong / nominal / weak cycle 26 | 6.95 / 8.62 / 15.03 | yr | C | NRLMSIS 2.1 global-mean table, SWPC prediction, A = 0.070 m², C_D 2.2, 12.0 kg | Second model (independent density) |
 | F10.7 at T-0 + 2 yr (nominal) | 87.4 | sfu | R | SpaceCDF `f107_at` | — |
 | SpaceCDF circular 390 km / 451.5 km from T-0 + 2 yr (nominal; weak) | 1.70 / 5.38; 1.70 / 5.78 | yr | C | as above | brackets the eccentric orbit |
@@ -36,7 +38,7 @@ Script: `analysis/ch12_debris.py` (run 2026-12-01; output `analysis/ch12_debris.
 | Product of the five non-thruster blocks | 0.8908 | — | C | — | < 0.90 so thruster alone cannot reach 0.90 |
 | P_disposal with two thrusters | 0.8894 | — | C | parallel 0.96 | — |
 | AOCS block R needed for 0.90 | 0.9998 | — | C | 0.90 × 0.95 / 0.8552 | — |
-| Casualty expectation (screening) | 3.24 × 10⁻⁵ (1 in 30 873) | — | E + A | SpaceCDF `reentry_casualty`, 14 /km², [ASSUMPTION: component list of Ch 12 §12.6] | DCA 2.3136 m² × 14e-6 = 3.239e-5; same as analysis/ch10_insurance_mpl.json |
+| Casualty expectation (screening) | 2.69 × 10⁻⁵ (1 in 37 224) | — | E + A | SpaceCDF `reentry_casualty`, 14 /km², [ASSUMPTION: component list of Ch 12 §12.6] | DCA 1.9189 m² × 14e-6 = 2.686e-5; same as analysis/ch10_insurance_mpl.json |
 | Debris casualty area | 2.31 | m² | E | 3 counted fragment groups | — |
 | Smallest dimension | 10.0 | cm | R | geometry.yaml | D9 limit 10 cm |
 | Ground-track latitude limit | 82.61 | deg | C | 180 − 97.39 | — |

@@ -10,6 +10,9 @@ vector change of any burn spread over the arc is reduced by the same sinc factor
 lowering of a disposal burn, Delta r_p = -(2 a dv / v)(1 + sinc), loses (1 - sinc)/2 ~ theta^2/48.
 Numerical route: Cowell two-body integration (DOP853, rtol 1e-12) with thrust and mass flow,
 compared with an impulse of the same total dv at the mid-point.
+Thrusters: the live iodine baseline (prop.yaml: 0.8 mN, 1165 s; Table 9.2 and the 20-min disposal
+arc) and the FORMER monopropellant module (ch09_common.FORMER_MONOPROP: the 32.2 s planner burn
+and the six blowdown disposal burns of the former-baseline worked example).
 Run: python3 -I ch09_finite_burn.py
 """
 import json
@@ -21,9 +24,10 @@ import numpy as np
 from scipy.integrate import solve_ivp
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ch09_common import MU, G0, prop_cfg, r_prop, spend, blowdown_state, dump
+from ch09_common import MU, G0, ARC_S, former_prop, iodine, r_prop, spend, blowdown_state, dump
 
-prop = prop_cfg()
+prop = former_prop()
+io = iodine()
 r0 = r_prop()
 v0 = math.sqrt(MU / r0)
 n0 = math.sqrt(MU / r0**3)
@@ -64,11 +68,12 @@ def run(F, m0, isp, dt_burn, law, sign=+1.0):
 
 
 out = {}
-m_wet = prop["sc_dry_mass_kg"] + prop["propellant_mass_kg"]
-F = prop["thrust_bol_n"]; isp = prop["isp_bol_s"]
-# Case A: the planner's 0.85 m/s burn, BOL, about 32 s
+m_wet = io["m0"]
+F = io["F"]; isp = io["isp"]
+# Case A: iodine arcs from 5 min to one hour (20 min = the baseline arc, 1290 s = the 21.5 min
+# power limit, 1800 s = the firing watchdog)
 rows = []
-for dt in [32.2, 120.0, 300.0, 480.0, 900.0, 1800.0]:
+for dt in [300.0, 600.0, 1200.0, 1290.0, 1800.0, 3600.0]:
     res = {}
     for law in ("tracking", "inertial"):
         a_f, e_f, a_i, e_i, dv = run(F, m_wet, isp, dt, law)
@@ -84,8 +89,32 @@ for dt in [32.2, 120.0, 300.0, 480.0, 900.0, 1800.0]:
                  "e_ratio_tracking": res["tracking"]["e_finite"] / res["tracking"]["e_imp"],
                  "sinc": sinc})
 out["arc_table"] = rows
+# former planner burn, 0.85 m/s in 32.2 s at 0.33 N (former baseline, for the comparison in 9.3.1)
+fm = prop["sc_dry_mass_kg"] + prop["propellant_mass_kg"]
+a_f, e_f, a_i, e_i, dv = run(prop["thrust_bol_n"], fm, prop["isp_bol_s"], 32.2, "inertial")
+th = n0 * 32.2
+out["former_planner_burn"] = {"dt_s": 32.2, "theta_deg": math.degrees(th), "dv_m_s": dv,
+                              "loss_a_inertial_num_pct": 100 * (1 - (a_f - r0) / (a_i - r0)),
+                              "loss_a_inertial_analytic_pct": 100 * (1 - math.sin(th / 2) / (th / 2))}
 
-# Case B: disposal burn, one of six 5.72 m/s parts at end-of-life thrust (retrograde, tracking)
+# Case B (iodine baseline): one 20-min retrograde disposal arc, tracking attitude, centred on the
+# point that becomes apogee; perigee-lowering and eccentricity efficiency against the impulse
+a_f, e_f, a_i, e_i, dv = run(F, m_wet, isp, ARC_S, "tracking", sign=-1.0)
+rp_f = a_f * (1 - np.linalg.norm(e_f)); rp_i = a_i * (1 - np.linalg.norm(e_i))
+theta = n0 * ARC_S; sc = math.sin(theta / 2) / (theta / 2)
+out["iodine_disposal_arc"] = {"t_s": ARC_S, "theta_deg": math.degrees(theta), "dv_m_s": dv,
+                              "drp_finite_m": rp_f - r0, "drp_impulse_m": rp_i - r0,
+                              "eta_apsis_num": (rp_f - r0) / (rp_i - r0),
+                              "eta_apsis_analytic": (1 + sc) / 2,
+                              "eta_ecc_num": float(np.linalg.norm(e_f) / np.linalg.norm(e_i)),
+                              "eta_ecc_analytic": sc,
+                              "eta_a_num": (a_f - r0) / (a_i - r0)}
+# the same retrograde arc with the thrust held inertially fixed (INERTIAL mode with yaw hold)
+a_f, e_f, a_i, e_i, dv = run(F, m_wet, isp, ARC_S, "inertial", sign=-1.0)
+rp_f = a_f * (1 - np.linalg.norm(e_f)); rp_i = a_i * (1 - np.linalg.norm(e_i))
+out["iodine_disposal_arc"]["eta_apsis_inertial_num"] = (rp_f - r0) / (rp_i - r0)
+
+# Case C (former baseline): disposal burn, one of six 5.72 m/s parts (retrograde, tracking)
 # propellant state before the disposal: active-phase use 0.145 kg (prop.yaml check) -> m_p = 0.255 kg
 m_p = prop["propellant_mass_kg"] - 0.145
 burns = []

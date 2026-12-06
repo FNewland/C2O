@@ -1,0 +1,222 @@
+[
+ {
+  "quantity": "AOCS NOMINAL omega_n_rad_s",
+  "tool_value": 0.04,
+  "unit": "",
+  "from_step": "gnc-lab-control",
+  "config_key": "subsystems/aocs.yaml:control.modes.NOMINAL.omega_n_rad_s",
+  "config_value": 0.04,
+  "agree": true,
+  "group": "read",
+  "note": "gnc_lab reads the mode values from aocs.yaml (modes_from_eosat1)"
+ },
+ {
+  "quantity": "AOCS NOMINAL zeta",
+  "tool_value": 0.7,
+  "unit": "",
+  "from_step": "gnc-lab-control",
+  "config_key": "subsystems/aocs.yaml:control.modes.NOMINAL.zeta",
+  "config_value": 0.7,
+  "agree": true,
+  "group": "read",
+  "note": "gnc_lab reads the mode values from aocs.yaml (modes_from_eosat1)"
+ },
+ {
+  "quantity": "AOCS NOMINAL pointing_sigma_deg",
+  "tool_value": 0.02,
+  "unit": "",
+  "from_step": "gnc-lab-control",
+  "config_key": "subsystems/aocs.yaml:control.modes.NOMINAL.pointing_sigma_deg",
+  "config_value": 0.02,
+  "agree": true,
+  "group": "read",
+  "note": "gnc_lab reads the mode values from aocs.yaml (modes_from_eosat1)"
+ },
+ {
+  "quantity": "AOCS FINE_POINT omega_n_rad_s",
+  "tool_value": 0.08,
+  "unit": "",
+  "from_step": "gnc-lab-control",
+  "config_key": "subsystems/aocs.yaml:control.modes.FINE_POINT.omega_n_rad_s",
+  "config_value": 0.08,
+  "agree": true,
+  "group": "read",
+  "note": "gnc_lab reads the mode values from aocs.yaml (modes_from_eosat1)"
+ },
+ {
+  "quantity": "AOCS FINE_POINT zeta",
+  "tool_value": 0.75,
+  "unit": "",
+  "from_step": "gnc-lab-control",
+  "config_key": "subsystems/aocs.yaml:control.modes.FINE_POINT.zeta",
+  "config_value": 0.75,
+  "agree": true,
+  "group": "read",
+  "note": "gnc_lab reads the mode values from aocs.yaml (modes_from_eosat1)"
+ },
+ {
+  "quantity": "AOCS FINE_POINT pointing_sigma_deg",
+  "tool_value": 0.007,
+  "unit": "",
+  "from_step": "gnc-lab-control",
+  "config_key": "subsystems/aocs.yaml:control.modes.FINE_POINT.pointing_sigma_deg",
+  "config_value": 0.007,
+  "agree": true,
+  "group": "read",
+  "note": "gnc_lab reads the mode values from aocs.yaml (modes_from_eosat1)"
+ },
+ {
+  "quantity": "Wheel momentum capacity",
+  "tool_value": 0.02995,
+  "unit": "N m s",
+  "from_step": "adcsbud-budgets",
+  "config_key": "subsystems/aocs.yaml:reaction_wheels (rotor inertia x maximum speed)",
+  "config_value": 0.02995,
+  "agree": true,
+  "group": "read",
+  "note": "adcsbud computes it from the same rotor inertia and speed"
+ },
+ {
+  "quantity": "Battery capacity",
+  "tool_value": 100.0,
+  "unit": "Wh",
+  "from_step": "powerbal-cases",
+  "config_key": "subsystems/eps.yaml:battery.capacity_wh",
+  "config_value": 100.0,
+  "agree": true,
+  "group": "read",
+  "note": "powerbal reads eps.yaml"
+ },
+ {
+  "quantity": "Propulsion line power",
+  "tool_value": 82.0,
+  "unit": "W",
+  "from_step": "pcb-pdm",
+  "config_key": "simulation.yaml:eps.line_power_w.prop",
+  "config_value": 82.0,
+  "agree": true,
+  "group": "read",
+  "note": "seeded into the pcb case from simulation.yaml"
+ },
+ {
+  "quantity": "Propulsion line trip",
+  "tool_value": 4.0,
+  "unit": "A",
+  "from_step": "harness-pfm",
+  "config_key": "simulation.yaml:eps.overcurrent.thresholds_a.prop",
+  "config_value": 4.0,
+  "agree": true,
+  "group": "read",
+  "note": "harness reads the trips from simulation.yaml"
+ },
+ {
+  "quantity": "Design density for disturbance torque",
+  "tool_value": 1.11e-12,
+  "unit": "kg/m3",
+  "from_step": "orbenv-environment",
+  "config_key": "subsystems/aocs.yaml:disturbances.rho_kgm3",
+  "config_value": 2e-12,
+  "agree": false,
+  "group": "computed",
+  "note": "the configuration carries a bounding 2.0e-12; orbenv gives 1.11e-12 at F10.7 200"
+ },
+ {
+  "quantity": "Delta-v capability, full iodine load",
+  "tool_value": 354.3,
+  "unit": "m/s",
+  "from_step": "dvbud-budget",
+  "config_key": "EOSAT1_IODINE_BASELINE 5 (354 m/s); prop.yaml thrust, Isp, load",
+  "config_value": 354.0,
+  "agree": true,
+  "group": "computed",
+  "note": ""
+ },
+ {
+  "quantity": "Delta-v required with margins",
+  "tool_value": 64.28,
+  "unit": "m/s",
+  "from_step": "dvbud-budget",
+  "config_key": "EOSAT1_IODINE_BASELINE 4 (65.76 m/s)",
+  "config_value": 65.76,
+  "agree": false,
+  "group": "computed",
+  "note": "dvbud applies the arc loss in the propellant check, so its total stays at the impulsive 64.28"
+ },
+ {
+  "quantity": "Generation, end of life, worst day",
+  "tool_value": 45.7,
+  "unit": "W",
+  "from_step": "powerbal-cases",
+  "config_key": "sim/tools/power_budget.py arc profile [SIM] (45.1 W)",
+  "config_value": 45.1,
+  "agree": false,
+  "group": "computed",
+  "note": "powerbal's year table and the simulator's power budget use different orbit models"
+ },
+ {
+  "quantity": "Generation/load ratio on the arc profile",
+  "tool_value": 1.165,
+  "unit": "",
+  "from_step": "powerbal-cases",
+  "config_key": "sim/tools/power_budget.py arc profile [SIM] (1.15)",
+  "config_value": 1.15,
+  "agree": false,
+  "group": "computed",
+  "note": ""
+ },
+ {
+  "quantity": "Thruster module peak temperature in a campaign",
+  "tool_value": 47.1,
+  "unit": "degC",
+  "from_step": "thermnet-cases",
+  "config_key": "simulator measurement [SIM] (50.6 degC); limit 50 degC",
+  "config_value": 50.6,
+  "agree": false,
+  "group": "computed",
+  "note": "thermnet gives the orbit-mean cycle (47.1 degC); the simulator integrates the 20 min arc"
+ },
+ {
+  "quantity": "Spacecraft dry mass, SpaceCDF export",
+  "tool_value": 4.648,
+  "unit": "kg",
+  "from_step": "spacecdf-study",
+  "config_key": "subsystems/prop.yaml:sc_dry_mass_kg",
+  "config_value": 12.0,
+  "agree": false,
+  "group": "computed",
+  "note": ""
+ },
+ {
+  "quantity": "Propellant load, SpaceCDF export",
+  "tool_value": 0.1,
+  "unit": "kg",
+  "from_step": "spacecdf-study",
+  "config_key": "subsystems/prop.yaml:propellant_mass_kg",
+  "config_value": 0.378,
+  "agree": false,
+  "group": "computed",
+  "note": ""
+ },
+ {
+  "quantity": "Simulator loader errors on the SpaceCDF export",
+  "tool_value": 1,
+  "unit": "",
+  "from_step": "spacecdf-study",
+  "config_key": "smo_common.config loaders (strict)",
+  "config_value": 0,
+  "agree": false,
+  "group": "computed",
+  "note": ""
+ },
+ {
+  "quantity": "Dry mass, weighed",
+  "tool_value": 12.03,
+  "unit": "kg",
+  "from_step": "mfg-asbuilt",
+  "config_key": "subsystems/prop.yaml:sc_dry_mass_kg",
+  "config_value": 12.0,
+  "agree": true,
+  "group": "teaching",
+  "note": "the weighed mass is teaching data of the as-built record"
+ }
+]

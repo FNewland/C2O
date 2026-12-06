@@ -282,20 +282,20 @@ Electronic failures are most frequent early in life, so a spacecraft that has op
 | Bench integration and safe-to-mate power-ons (15 days × 6 h) | 90.0 |
 | CPTs (4 off) | 27.5 |
 | LPTs around vibration (6 off, 2 h) | 12.0 |
-| TVAC powered (90 % of the 144 h chamber time of Chapter 10) | 129.7 |
+| TVAC powered (90 % of the 143 h chamber time of Chapter 10) | 128.4 |
 | EMC and RF self-compatibility | 16.0 |
 | Deployment, mass properties, alignment | 8.0 |
 | System validation and end-to-end tests | 48.0 |
 | Launch-site checks | 6.0 |
-| **Total** | **337** |
+| **Total** | **336** |
 
-The campaign accumulates 337 powered hours (C8.16), 0.34 of the GEVS 1000-hour baseline and 0.96 of the 350-hour failure-free window (C8.17), with vacuum hours amounting to 0.65 of the 200-hour in-vacuum share (C8.18). Adding a 500-hour elevated-temperature burn-in brings the total to 837 hours (C8.19).
+The campaign accumulates 336 powered hours (C8.16), 0.34 of the GEVS 1000-hour baseline and 0.96 of the 350-hour failure-free window (C8.17), with vacuum hours amounting to 0.64 of the 200-hour in-vacuum share (C8.18). Adding a 500-hour elevated-temperature burn-in brings the total to 836 hours (C8.19).
 
 The numbers lead to a tailoring decision, and the decision has to be recorded with its rationale, whichever way it goes.
 
-> **Design-review finding V1-DR-11.** EOSAT-1's planned campaign accumulates 337 powered hours, below the GEVS 2.3.4 baseline of 1000 hours and the 350-hour failure-free window, with 130 hours in vacuum against the 200-hour guideline. No tailoring rationale is recorded.
-> **Options.** (a) Record a class D tailoring under the Gold Rules allowance, with the rationale (protoflight approach, commercial units with supplier screening, three-year design life) and the risk accepted, and require the last 100 hours of system operation to be failure-free. (b) Add a 500-hour burn-in at elevated temperature (GEVS App. B), on the FlatSat engineering units and on the protoflight model in a thermal chamber at ambient pressure, bringing the total to 837 hours. (c) Extend the TVAC dwell to reach the 200-hour vacuum figure, at 70.3 hours (2.9 days) of extra chamber time (C8.18b).
-> **Recommendation.** (a) with a failure-free requirement on the final 100 hours, plus (b) for the units in category C of V1-X01 (imager, cooler, propulsion electronics, OBC), whose heritage is weakest. Owner of the decision: the project's product assurance (D4) at the test readiness review for the environmental campaign.
+> **Design-review finding V1-DR-11.** EOSAT-1's planned campaign accumulates 336 powered hours, below the GEVS 2.3.4 baseline of 1000 hours and the 350-hour failure-free window, with 128 hours in vacuum against the 200-hour guideline. No tailoring rationale is recorded.
+> **Options.** (a) Record a class D tailoring under the Gold Rules allowance, with the rationale (protoflight approach, commercial units with supplier screening, three-year design life) and the risk accepted, and require the last 100 hours of system operation to be failure-free. (b) Add a 500-hour burn-in at elevated temperature (GEVS App. B), on the FlatSat engineering units and on the protoflight model in a thermal chamber at ambient pressure, bringing the total to 836 hours. (c) Extend the TVAC dwell to reach the 200-hour vacuum figure, at 71.6 hours (3.0 days) of extra chamber time (C8.18b).
+> **Recommendation.** (a) with a failure-free requirement on the final 100 hours, plus (b) for the units in category C of V1-X01 (imager, cooler, OBC), whose heritage is weakest. Owner of the decision: the project's product assurance (D4) at the test readiness review for the environmental campaign.
 
 Counting hours requires a record. The check-out terminal's archive gives power-on and power-off times for every session; the as-run logs give the configuration; a failure during the failure-free window restarts the window from the repair. The record is part of the end-item data package delivered at the acceptance review (Chapter 14).
 
@@ -315,7 +315,7 @@ Counting hours requires a record. The check-out terminal's archive gives power-o
 | Functional tests | CPT/full functional, LPT/reduced functional, aliveness; commissioning cards give 112 steps: 76 bench, 28 with stimulus, 8 orbit-only; CPT about 6.9 h |
 | FDIR | Simulator for all cases, FlatSat for safe injections, protoflight only by stimulating detection; never spend flight battery life or one-shot devices |
 | Flight software | Load with NOM-006 through the flight path; record version, checksum, tables; fly what was tested |
-| Operating hours | 337 h planned against GEVS 1000/350/200 h; tailor with a recorded rationale and a burn-in for category C units (V1-DR-11) |
+| Operating hours | 336 h planned against GEVS 1000/350/200 h; tailor with a recorded rationale and a burn-in for category C units (V1-DR-11) |
 
 ---
 
@@ -341,7 +341,7 @@ Counting hours requires a record. The check-out terminal's archive gives power-o
 2. 0.260, 0.434, 0.469, 0.573 A (P8.2); step 3 band 0.516–0.630 A (P8.2b). 0.70 A (about 20 W) suggests an extra 3.7 W (P8.2c): a heater line on (check 0x0115, 0x0116 and the heater status), the AOCS in a higher-power mode than DETUMBLE (check 0x020F mode and 0x02C8 AOCS power), or the transmitter at HIGH instead of LOW (check the rate tier and 0x011A).
 3. The eight orbit-only steps listed in §8.4.2. Example: COM-006 RSSI against elevation can be partly verified by measuring receiver input against attenuator setting on the RF SCOE (sensitivity curve), leaving the antenna pattern and the real path for orbit.
 4. Open answer: battery isolated, power SCOE through the umbilical, lower the bus from 29.0 V in 0.1 V steps; expect shed stage start at 28.4 V, EPS safe at 27.7 V, AOCS safe at 26.1 V, cascade at 25.9 V; stop above any level whose action is destructive or irreversible; never discharge the flight battery or operate one-shot devices.
-5. 337 h, 34 % (P8.5). After a repair at 250 h, the failure-free count restarts: at least 100 h must follow, so the plan must schedule at least 100 h of powered operation after the last repair, which with 87 h left in the schedule needs about 13 h extra (for example a longer end-to-end test or a burn-in).
+5. 336 h, 34 % (P8.5). After a repair at 250 h, the failure-free count restarts: at least 100 h must follow, so the plan must schedule at least 100 h of powered operation after the last repair, which with 86 h left in the schedule needs about 14 h extra (for example a longer end-to-end test or a burn-in).
 6. 1.08 h (P8.6). The design should power every line, read every unit's housekeeping, exercise every data interface and the RF link at each tier, and include the isolation measurement of §8.2.
 7. 15.0 W / 24.0 V = 0.625 A; at 27.7 V, 0.542 A, margin to the 0.8 A yellow 48 %. No change needed: the cooler draws constant power with no large spin-up transient, unlike the AOCS line.
 

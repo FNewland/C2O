@@ -1,0 +1,1 @@
+{"state": "done", "tool": "mfg", "source": "case", "case": "eosat1_handover_pfm.yaml", "lang": "en", "context": {"phase": "D"}, "seeded_from": [{"tool": "eosat1", "output": "12.00 kg allocation less subsystems/prop.yaml propellant_mass_kg", "value": "11.622 kg"}], "exit_code": 0, "passed": true, "error": null, "denied": false}

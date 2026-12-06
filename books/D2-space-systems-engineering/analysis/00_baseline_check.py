@@ -8,7 +8,8 @@ then computes, each with an independent check:
   H1  mass budget through the phases (CBE -> MEV -> + system margin) against the CDS 6U
       typical maximum, and the allocation each phase would need to close;
   H2  power margin at EOL against the GSFC-STD-1000 phase thresholds and the ESA rule;
-  H3  delta-V margin under EOSAT-1's own rule and under ESA's assessment-study philosophy;
+  H3  delta-V margin under EOSAT-1's own rule and under ESA's assessment-study philosophy,
+      and the iodine thruster's life margins (impulse, firing time, starts, power per arc);
   H4  cost: D1's illustrative mass CERs vs the D2 bottom-up baseline, and a Monte Carlo
       S-curve (P50/P70/P80) with an analytic moment check;
   H5  an EVM status (CPI, SPI, EAC, TCPI) with algebraic cross-checks;
@@ -18,6 +19,9 @@ Usage:  python3 00_baseline_check.py [--json out.json]
 Stdlib + numpy + PyYAML only. Licence: CC BY 4.0 (text) / MIT (code), as the series.
 """
 import argparse
+import sys as _sys
+from pathlib import Path as _P
+_sys.path.insert(0, str(_P(__file__).resolve().parent))
 import datetime as dt
 import json
 import math
@@ -71,9 +75,15 @@ assert abs(0.5 * 900 + 0.1 * 896 - nodes["battery"]["capacitance_j_per_k"]) < 1.
 m["ttc"] = nodes["ttc"]["mass_kg"]
 m["payload"] = nodes["payload"]["mass_kg"]
 m["aocs"] = nodes["aocs"]["mass_kg"]
-# prop node capacitance = m_dry*896 + m_prop*2000 (tcs.yaml comment) -> recover m_dry
+# iodine unit (since 2026-12-04): dry = brochure wet mass 1.2 kg - prop.yaml iodine load
 m_prop = prop["propellant_mass_kg"]
-m["prop"] = (nodes["prop"]["capacitance_j_per_k"] - m_prop * 2000.0) / 896.0
+m["prop"] = ext["prop_unit_wet_mass_kg"] - m_prop
+# check: tcs.yaml body node 600 J/K = m x 896, reservoir 200 J/K = iodine x 145 + rest x 896
+m_tcs = nodes["prop"]["capacitance_j_per_k"] / 896.0 + \
+    (nodes["thruster"]["capacitance_j_per_k"] - m_prop * 145.0) / 896.0
+assert abs(m_tcs - m["prop"]) < 0.02
+print(f"  propulsion unit dry {m['prop']:.3f} kg (1.2 kg wet - {m_prop} kg iodine);"
+      f" check from tcs.yaml capacitances {m_tcs:.3f} kg")
 dry_cfg = prop["sc_dry_mass_kg"]
 assert dry_cfg == aocs["mass_properties"]["mass_kg"]
 sum_nodes = sum(m.values())
@@ -109,7 +119,7 @@ equip_allow = 100 * (mev(0) / dry_cfg - 1)
 print(f"  equipment maturity allowance over CBE (Phase A/B categories): {equip_allow:.1f} %")
 # independent check 1: limiting case - all items cat A, system 0 -> wet = 1.05*dry + prop*1.02
 lim = 1.05 * dry_cfg + m_prop * (1 + resid)
-print(f"  check: all-A, 0 % system limiting case wet = {lim:.3f} kg (hand: 1.05x12.0+0.408 = {1.05*12+0.408:.3f})")
+print(f"  check: all-A, 0 % system limiting case wet = {lim:.3f} kg (hand: 1.05x12.0+{m_prop*(1+resid):.4f} = {1.05*12+m_prop*(1+resid):.3f})")
 # independent check 2: simple wet vs CDS without any margin
 print(f"  check: bare wet mass (config) {dry_cfg + m_prop:.2f} kg exceeds {alloc:.2f} kg by "
       f"{dry_cfg + m_prop - alloc:.2f} kg before any margin")
@@ -154,10 +164,10 @@ out["H2"] = dict(gen=gen, load=load_w, margin_vs_capability_pct=m_cap, margin_ov
                  esa_required_gen=esa_req, K_bol=K_bol, K_eol=K_eol, wings_only_estimate=gen_wings)
 
 # --------------------------------------------------------------------------- H3 delta-V
-section("H3  Delta-V budget against two margin policies")
+section("H3  Delta-V budget against two margin policies, and the thruster's life margins")
 m_dry = prop["sc_dry_mass_kg"]
-isp_mean = ext["isp_mean_s"]
-cap = isp_mean * G0 * math.log((m_dry + m_prop) / m_dry)
+isp = prop["isp_s"]
+cap = isp * G0 * math.log((m_dry + m_prop) / m_dry)
 calc = sum(ext["dv_lines"]["calculated"].values())
 maint = sum(ext["dv_lines"]["orbit_maintenance"].values())
 det = calc + maint
@@ -166,17 +176,39 @@ c_marg = det * pol["phase_c_margin_pct"] / 100
 ops = (det + c_marg) * pol["ops_reserve_pct"] / 100
 req_eosat = det + c_marg + ops
 req_esa = calc * 1.05 + maint * 2.0
-print(f"  capability (mean Isp {isp_mean} s, rocket eq.) {cap:.1f} m/s")
-print(f"  deterministic {det:.1f} m/s (calculated {calc:.1f} + maintenance {maint:.1f})")
-print(f"  EOSAT-1 rule (+5 % Phase C, +10 % ops): required {req_eosat:.1f} m/s -> margin {cap-req_eosat:+.1f} m/s ({100*(cap-req_eosat)/req_eosat:+.1f} %)")
-print(f"  ESA SRE-PA rule (5 % calculated, 100 % maintenance): required {req_esa:.1f} m/s -> margin {cap-req_esa:+.1f} m/s")
-# independent checks: disposal dV from vis-viva; BOL-Isp capability vs number log 70.7
+print(f"  capability (Isp {isp} s, rocket eq.) {cap:.1f} m/s")
+print(f"  deterministic {det:.2f} m/s (calculated {calc:.2f} + maintenance {maint:.2f})")
+print(f"  EOSAT-1 rule (+5 % Phase C, +10 % ops): required {req_eosat:.2f} m/s -> margin {cap-req_eosat:+.1f} m/s ({100*(cap-req_eosat)/req_eosat:+.0f} %)")
+print(f"  ESA SRE-PA rule (5 % calculated, 100 % maintenance): required {req_esa:.2f} m/s -> margin {cap-req_esa:+.1f} m/s")
+# independent checks: disposal dV from vis-viva; prop.yaml TOTAL REQUIRED 65.76 m/s
 r1, rp = RE + 513.0, RE + 390.0
 dv_disp = 1000 * (math.sqrt(MU / r1) - math.sqrt(MU * (2 / r1 - 2 / (r1 + rp))))
-cap_bol = prop["isp_bol_s"] * G0 * math.log((m_dry + m_prop) / m_dry)
-print(f"  check: disposal dV by vis-viva {dv_disp:.1f} m/s (prop.yaml 34.3); BOL capability {cap_bol:.1f} m/s (O1 log 70.7)")
+print(f"  check: disposal dV by vis-viva {dv_disp:.2f} m/s impulsive (prop.yaml 34.32; /0.964 = {dv_disp/0.964:.2f} as arcs);"
+      f" EOSAT-1 rule total equals prop.yaml TOTAL REQUIRED 65.76 m/s: {abs(req_eosat-65.76) < 0.01}")
+assert abs(req_eosat - 65.76) < 0.01
+# life margins of the iodine thruster: total impulse, firing time, starts (note §5)
+io = ext["iodine"]
+F = prop["thrust_n"]
+m0 = m_dry + m_prop
+dv_arc = F / m0 * io["arc_s"]
+I_used = m0 * req_eosat
+t_fire_h = I_used / F / 3600
+starts = req_eosat / dv_arc
+print(f"  one {io['arc_s']} s arc: {1000*dv_arc:.2f} mm/s; budget {req_eosat:.2f} m/s -> {I_used:.0f} N s"
+      f" ({100*I_used/io['rated_impulse_ns']:.1f} % of {io['rated_impulse_ns']} N s), {t_fire_h:.0f} h"
+      f" ({100*t_fire_h/io['rated_firing_h']:.1f} % of {io['rated_firing_h']} h), {starts:.0f} starts"
+      f" ({starts/io['qualified_cycles']:.1f} x the {io['qualified_cycles']} qualified)")
+pw = io["power_arc_profile"]
+print(f"  power, one arc per orbit (note §11.1, sim): gen {pw['gen_w']} W / load {pw['load_w']} W ="
+      f" {pw['gen_w']/pw['load_w']:.2f} against {io['power_ratio_required']}")
+# check: impulse by the rocket equation's own route, m0 * (1 - exp(-dv/ve)) * ve
+ve = isp * G0
+I_chk = m0 * (1 - math.exp(-req_eosat / ve)) * ve
+print(f"  check: propellant for the budget {1000*m0*(1-math.exp(-req_eosat/ve)):.1f} g; impulse from it {I_chk:.0f} N s"
+      f" (constant-mass value {I_used:.0f} N s, {100*(I_used/I_chk-1):.2f} % higher)")
 out["H3"] = dict(capability=cap, deterministic=det, req_eosat=req_eosat, req_esa=req_esa,
-                 dv_disposal_check=dv_disp, cap_bol=cap_bol)
+                 dv_disposal_check=dv_disp, isp=isp, dv_arc=dv_arc, impulse_ns=I_used,
+                 firing_h=t_fire_h, starts=starts, power_ratio=pw["gen_w"] / pw["load_w"])
 
 # --------------------------------------------------------------------------- H4 cost
 section("H4  Cost: D1 illustrative CERs vs D2 bottom-up; Monte Carlo S-curve")

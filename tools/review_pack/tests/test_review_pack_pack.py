@@ -9,12 +9,6 @@ from c2o_review_pack import build, render, write_pack
 from c2o_review_pack.pack import PackError
 
 
-D2_PROP_PENDING = pytest.mark.xfail(
-    strict=False,
-    reason="books/D2 analysis/00_baseline_check.py reads prop.yaml isp_bol_s, removed with the iodine "
-           "baseline of 2026-12-04 (docs/compliance/EOSAT1_IODINE_BASELINE.md). Remove when D2 is revised.")
-
-
 @pytest.fixture(scope="module")
 def pdr():
     return build(EXAMPLES / "pdr" / "pack_pdr.yaml")
@@ -29,7 +23,6 @@ def _m(pk, budget, policy):
     return next(r for r in pk.sections["margins"] if r["budget"] == budget and r["policy"] == policy)
 
 
-@D2_PROP_PENDING
 def test_d6_pdr_margins_against_the_book(pdr, tmp_path):
     """Margins at PDR equal ch09_reviews.py 9A and the baseline script H1-H3 (run as a process)."""
     b = book_json("ch09_results.json")["9A_margins"]
@@ -43,7 +36,7 @@ def test_d6_pdr_margins_against_the_book(pdr, tmp_path):
     assert _m(pdr, "dv", "eosat1_prop_rule")["margin"] == pytest.approx(b["dv_margin_eosat"], rel=1e-6)
     assert _m(pdr, "dv", "esa_sre_pa_2011_097")["margin"] == pytest.approx(b["dv_margin_esa"], rel=1e-6)
     assert _m(pdr, "dv", "eosat1_prop_rule")["required"] == pytest.approx(h["H3"]["req_eosat"], rel=1e-9)
-    assert (round(mass["margin_pct"], 1), round(mass["allocation_for_zero_margin"], 2)) == (-24.6, 14.95)
+    assert (round(mass["margin_pct"], 1), round(mass["allocation_for_zero_margin"], 2)) == (-24.7, 14.96)
 
 
 def test_d6_pdr_outcome_requirements_and_risks(pdr):

@@ -9,13 +9,13 @@ with other volumes (S1 for the tank, S4 for GNSS, S8 for ranging, D3 for density
 | X1 | GNSS receiver identity and output | SkyFox Labs piNAV-NG class; 1 Hz PVT; noise as the sim | Ch 6, 7 |
 | X2 | Ground radiometric tracking | two-way S-band range only, σ = 10 m white + 5 m station bias, one sample per 10 s | Ch 6, 7 |
 | X3 | Orbit-determination accuracy requirements | definitive 20 m (1σ, 3D); 24 h prediction 1 km along-track (1σ), 5 km at 72 h; backed by the Ch 7–8 analysis with the configured B (fails with the geometric B of S5-DR-04) | Ch 7, 8, 11 |
-| X4 | Thruster model identity, minimum impulse bit, misalignment | "scaled LMP-103S thruster" (generic), minimum on-time 0.10 s, impulse bit ≥ 0.033 N s at BOL; thrust-vector misalignment 0.5° (3σ) | Ch 9, 11, 13 |
+| X4 | Thruster identity and thrust-vector misalignment | Iodine baseline (2026-12-04): NPT30-I2-class iodine gridded-ion thruster, reference unit ThrustMe NPT30-I2-1U; thrust-vector misalignment 1° (3σ) until the supplier states a value (the design note lists < 1°, not found in the brochure or the satsearch listing read 2026-12-04). Former module: "scaled LMP-103S thruster" (generic), minimum on-time 0.10 s, impulse bit ≥ 0.033 N s at BOL, misalignment 0.5° (3σ) | Ch 9, 11, 12, 13, 16 |
 | X5 | Hard-body radius for conjunction assessment | 0.6 m | Ch 11 |
-| X6 | Tank and feed pressure verification levels | Factors from ECSS-E-ST-32-02C Rev.2 Table 4-1 (tank proof 1.25 / burst 1.5 × MDP; lines < 38 mm 1.5 / 4.0; other components 1.5 / 2.5); MDP = MEOP at the hot-case tank temperature, 24.76 bar for 50 °C, pending S2 (S5-DR-11); inhibits EPS line switch, latch pair closed at launch, FCV (S5-DR-14) | Ch 13, 16 |
+| X6 | Tank and feed pressure verification levels | Iodine baseline: not applicable, the reservoir is not a pressure vessel (≤ 12.1 kPa); inhibits EPS `prop` line switch, reservoir heater, power-unit enable, independence open (S5-DR-14). Former module: factors from ECSS-E-ST-32-02C Rev.2 Table 4-1 (tank proof 1.25 / burst 1.5 × MDP; lines < 38 mm 1.5 / 4.0; other components 1.5 / 2.5); MDP = MEOP at the hot-case tank temperature, 24.76 bar for 50 °C, pending S2 (S5-DR-11); inhibits EPS line switch, latch pair closed at launch, FCV (S5-DR-14) | Ch 13, 16 |
 | X7 | What-if drag sail (teaching comparison only) | 2.0 m², 0.3U, 0.25 kg | Ch 3, 15 |
-| X8 | Propellant management device | elastomeric diaphragm, positive expulsion, no gas-side vent | Ch 13, 15 |
+| X8 | Propellant management device (former module only) | elastomeric diaphragm, positive expulsion, no gas-side vent; retired with the module on 2026-12-04, kept for the worked design of Ch 13 | Ch 13, 15 |
 
-Status after the editorial review of 3 December 2026: X1–X5 and X7 are used as first proposed; X3 is now backed by analysis (see the Chapter 7 note below); X6 is superseded by the values in the table (see the Chapters 13–16 note below); X8 is new in Chapter 13. None changes a configuration value.
+Status after the iodine-baseline revision of 4 December 2026: X4 now describes the iodine thruster class and keeps the former generic LMP-103S thruster for the worked examples; X6 and X8 apply to the former module only. Status after the editorial review of 3 December 2026: X1–X5 and X7 are used as first proposed; X3 is now backed by analysis (see the Chapter 7 note below); X6 is superseded by the values in the table (see the Chapters 13–16 note below); X8 is new in Chapter 13. None changes a configuration value.
 
 ## X1 — GNSS receiver
 

@@ -26,14 +26,14 @@ Le satellite vole sur une orbite héliosynchrone d'altitude moyenne 513 km et f
 
 | Élément | Valeur |
 |---|---|
-| Format et masse | 6U ; 12,0 kg à sec ; 0,4 kg d'ergols ; 12,4 kg en début de vie |
+| Format et masse | 6U ; 12,0 kg à sec ; 0,378 kg d'iode ; 12,378 kg en début de vie |
 | Orbite | Héliosynchrone, altitude géodésique moyenne 513 km, inclinaison 97,39°, quasi circulaire |
 | Période | 94,5 min ; 15,24 orbites par jour |
 | Heure locale du nœud ascendant | Environ 10 h 00 (10 h 01 à l'époque de référence) |
 | Éclipse | À chaque orbite, 33,2–35,2 min, toute l'année |
 | Puissance | 0,438 m² de cellules (panneaux du corps et deux ailes sur un entraînement à un axe) ; batterie lithium-ion de 100 Wh, 28,8 V nominal ; bus non régulé |
 | Attitude | Quatre roues de réaction, trois magnétocoupleurs ; deux senseurs stellaires, un magnétomètre, trois gyromètres, six senseurs solaires grossiers, récepteur GPS |
-| Propulsion | Monergol « vert », 0,33 N ; environ 71 m/s d'incrément de vitesse idéal en début de vie |
+| Propulsion | Propulseur ionique à grilles à iode, 0,80 mN ; environ 354 m/s d'incrément de vitesse idéal sur la pleine charge d'iode |
 | Gestion de bord | Paire d'ordinateurs de bord en redondance froide ; double bus de données ; mémoire de masse avec magasins de paquets ; magasin d'images de 20 000 Mo |
 | Radio | Transpondeur en bande S en redondance froide : liaison montante 2025 MHz à 4 kbit/s ; liaison descendante 2200 MHz à 1, 16 ou 128 kbit/s. Balise UHF : 437,5 MHz, 1 kbit/s, 1 W |
 | Charge utile | Imageur à balayage de type *pushbroom* à quatre bandes avec plan focal cryorefroidi ; distance d'échantillonnage au sol d'environ 33 m et fauchée de 273 km à 513 km |
@@ -216,23 +216,23 @@ Le cas du saut d'horloge montre comment les sous-systèmes sont couplés : la s
 
 ### 2.5.1 Ce qu'elle est
 
-Un module 1U à monergol « vert » (un mélange à base de dinitramide d'ammonium) contient 0,4 kg d'ergols dans un réservoir à pression décroissante de 560 cm³, dont la pression tombe de 22 bar à environ 9,3 bar à mesure qu'il se vide. La poussée est de 0,33 N en début de vie, selon +X, avec une impulsion spécifique de 220 s qui tombe à 196 s ; l'incrément de vitesse idéal est de 70,7 m/s avec la première valeur et de 63 m/s avec la seconde, sans tenir compte des résidus. Les ergols servent à l'évitement des collisions, à une compensation limitée de la traînée et au retrait de service : la décroissance naturelle depuis 513 km est trop lente pour la règle de retrait de service, si bien que la mission se termine par une poussée de 34,3 m/s qui abaisse le périgée de 513 km à 390 km, et à partir de la mi-mission au moins 38 m/s lui restent réservés (chapitres 9 et 19).
+Un propulseur ionique à grilles de la classe NPT30-I2 stocke 0,378 kg d'iode à l'état solide dans un réservoir chauffé ; rien à bord n'est sous pression. Chauffé à 80–100 °C, l'iode donne une vapeur de quelques kilopascals qu'une décharge radiofréquence ionise, et deux grilles accélèrent les ions ; l'un des deux neutraliseurs à filament empêche le satellite de se charger. La poussée est de 0,80 mN selon +X à 60 W, avec une impulsion spécifique de conception de 1165 s, et l'incrément de vitesse idéal sur la pleine charge est d'environ 354 m/s. Le propulseur sert à l'évitement des collisions, à une compensation limitée de la traînée et au retrait de service : la décroissance naturelle depuis 513 km est trop lente pour la règle de retrait de service, si bien que la mission se termine par environ 460 arcs de 20 minutes, répartis sur environ 30 jours, qui abaissent le périgée de 513 km à 390 km (35,6 m/s), et à partir de la mi-mission au moins 40 m/s, 170 h de durée de poussée et 500 allumages lui restent réservés (chapitres 9 et 19). À cette poussée, une manœuvre est un long arc, et les ressources rares sont la durée de poussée, le nombre d'allumages et la puissance disponible de jour, plus que l'iode.
 
-*[Source : journal des valeurs (Mass and propulsion) ; subsystems/prop.yaml (ergols, volume et pressions du réservoir, axe de poussée ; valeurs de retrait et de réserve dans les notes du bilan d'incrément de vitesse du fichier)]*
+*[Source : subsystems/prop.yaml (charge d'iode, poussée, impulsion spécifique, puissance de poussée, axe de poussée ; valeurs de retrait et de réserve dans les notes du bilan d'incrément de vitesse du fichier) ; docs/compliance/EOSAT1_IODINE_BASELINE.md]*
 
 ### 2.5.2 Ce que vous surveillez et commandez
 
-L'opérateur propulsion surveille la pression du réservoir (bande jaune 6–24 bar, rouge 4–26 bar), les ergols restants, les températures du lit catalytique et du réservoir, les états des vannes, l'incrément de vitesse accumulé pendant une poussée, et l'état d'armement avec sa liste d'inhibitions.
+L'opérateur propulsion surveille la température du réservoir (bande jaune −20 à 105 °C, rouge −30 à 110 °C), l'iode restant, les états des neutraliseurs, le courant de faisceau et la tension de grille pendant la poussée, l'incrément de vitesse accumulé pendant un arc, et l'état d'armement avec sa liste d'inhibitions.
 
-Une poussée est délibérément difficile à lancer. Le lit catalytique doit d'abord être chauffé à au moins 180 °C, ce qui prend de nombreuses minutes avec le réchauffeur de 12 W. La poussée est ensuite chargée (PROP_SET_BURN), le système de propulsion est armé avec un code d'armement (PROP_ARM), et alors seulement la poussée peut être exécutée. L'armement doit suivre le chargement dans un délai de 300 s, faute de quoi il est refusé et la poussée doit être rechargée. L'armement est refusé si l'un des verrouillages n'est pas satisfait : lit catalytique assez chaud, pression du réservoir entre 6 et 24 bar, au moins 5 g d'ergols, attitude en NOMINAL, FINE_POINT ou INERTIAL avec une erreur inférieure à 2°, état de charge d'au moins 45 %, phase d'exploitation courante déclarée et satellite au soleil. Une fois la poussée lancée, elle est abandonnée d'office si l'erreur d'attitude dépasse 2°, si la pression du réservoir tombe sous 4 bar, si le lit catalytique dépasse 350 °C ou si la poussée dure plus de 300 s. Une entrée en mode survie désarme toujours la propulsion.
+Un arc est délibérément difficile à lancer. Le réservoir d'iode doit d'abord être chauffé à au moins 80 °C, ce qui prend environ 12 minutes avec le réchauffeur de 20 W, puis le réchauffeur est confié à son thermostat 85/95 °C. L'arc est ensuite chargé (PROP_SET_BURN), le système de propulsion est armé avec un code d'armement (PROP_ARM), et alors seulement l'arc peut être exécuté ; un allumage de 60 s précède la poussée. L'armement doit suivre le chargement dans un délai de 300 s, faute de quoi il est refusé et l'arc doit être rechargé. L'armement est refusé si l'un des verrouillages n'est pas satisfait : réservoir entre 80 et 110 °C, au moins 19 g d'iode, un neutraliseur sain sélectionné, attitude en NOMINAL, FINE_POINT ou INERTIAL avec une erreur inférieure à 2°, état de charge d'au moins 45 %, phase d'exploitation courante déclarée et satellite au soleil. Une fois l'arc lancé, il est abandonné d'office si l'erreur d'attitude dépasse 2°, si le réservoir tombe sous 75 °C ou dépasse 110 °C, si le satellite entre en éclipse, si le neutraliseur sélectionné tombe en panne ou si l'arc dure plus de 1800 s. Une entrée en mode survie désarme toujours la propulsion.
 
 C'est la commande en deux temps telle que la norme d'opérabilité l'entend : aucune commande isolée, envoyée au mauvais moment, ne peut faire fonctionner le propulseur. Le chargement d'une poussée et l'armement sont deux des cinq commandes que la base de données d'EOSAT-1 classe critiques (chapitre 6).
 
-*[Source : subsystems/prop.yaml (verrouillages, fenêtre d'armement, limites d'abandon) ; monitoring/s19_rules.yaml (abandons de poussée et désarmement en mode survie) ; journal des valeurs (limites de prop.tank_pressure) ; commands/tc_catalog.yaml (criticité)]*
+*[Source : subsystems/prop.yaml (verrouillages, fenêtre d'armement, limites d'abandon) ; monitoring/s19_rules.yaml (abandons d'arc et désarmement en mode survie) ; mcs/limits.yaml (limites de prop.tank_temp) ; commands/tc_catalog.yaml (criticité)]*
 
 ### 2.5.3 Ce qui tombe en panne
 
-Les anomalies de propulsion (pression basse, fuite, lit catalytique trop chaud, poussée abandonnée) sont traitées par CTG-028. Le satellite réagit d'abord à bord : une pression du réservoir hors plage, un lit catalytique en surchauffe ou une grande erreur d'attitude pendant une poussée provoquent son abandon, et une fuite détectée ferme les deux branches de vannes à verrouillage. Le travail de l'opérateur est de comprendre pourquoi le satellite a agi et de décider si le module peut être réutilisé.
+Les anomalies de propulsion (perte d'iode, neutraliseur défaillant, court-circuit de grille ou allumage manqué, réservoir trop chaud, arc abandonné) sont traitées par CTG-028. Le satellite réagit d'abord à bord : un réservoir hors plage ou une grande erreur d'attitude pendant un arc provoquent son abandon, un réservoir en surchauffe coupe son réchauffeur, et une perte d'iode détectée positionne l'inhibition de la propulsion. Le travail de l'opérateur est de comprendre pourquoi le satellite a agi et de décider si le propulseur peut être réutilisé.
 
 ---
 
@@ -248,7 +248,7 @@ Le contrôle thermique d'EOSAT-1 est surtout passif : revêtements de surface, 
 |---|---|---|---|
 | Batterie | 8 W | 5 °C / 10 °C | Maintenir les éléments au-dessus de leur limite de charge, surtout en sortie d'éclipse |
 | Ordinateur de bord | 4 W | −10 °C / −5 °C | Réchauffeur de survie pour les longs délestages et les saisons froides |
-| Lit catalytique du propulseur | 12 W | 190 °C / 230 °C | Préchauffage avant une poussée |
+| Réservoir d'iode du propulseur | 20 W | 85 °C / 95 °C | Chauffe avant un arc |
 
 *[Source : journal des valeurs (Unit powers: heaters) ; subsystems/tcs.yaml]*
 
@@ -542,7 +542,7 @@ Trois choses ont « balise » dans leur histoire : la **balise UHF**, la ra
 | Le satellite | 6U, 12,0 kg à sec ; orbite héliosynchrone à 513 km, nœud ascendant vers 10 h 00 ; ordinateur, transpondeur et chaîne de puissance en redondance froide ; magnétomètre, gyromètres et propulsion sans redondance |
 | Puissance | Batterie de 100 Wh, bus non régulé de 28,8 V ; limites de tension du bus égales aux niveaux de protection de bord ; délestage dans l'ordre charge utile, refroidisseur, émetteur, roues, propulsion ; prise de vue à rapport cyclique limité uniquement |
 | Attitude | Dix modes ; amortissement des vitesses angulaires et acquisition du Soleil autonomes sur seuils de vitesse angulaire et d'erreur solaire ; pointage fin uniquement sur commande ; un grand saut d'horloge fait retomber le SCAO en SAFE_BOOT |
-| Propulsion | Monergol « vert » de 0,33 N, environ 71 m/s idéal ; chauffer, charger, armer et exécuter, avec verrouillages et abandons à bord ; au moins 38 m/s réservés au retrait de service à partir de la mi-mission |
+| Propulsion | Propulseur ionique à iode de 0,80 mN, environ 354 m/s idéal ; chauffer, charger, armer et exécuter, avec verrouillages et abandons à bord ; au moins 40 m/s, 170 h de durée de poussée et 500 allumages réservés au retrait de service à partir de la mi-mission |
 | Thermique | Passif, trois réchauffeurs à thermostat ; les équipements se refroidissent lors des délestages ; la face +Y ne voit jamais le Soleil |
 | Gestion de bord et radio | Chargeur d'amorçage puis application ; trois réinitialisations laissent l'ordinateur dans le chargeur d'amorçage ; récepteur toujours en marche, émetteur maintenu 300 s après chaque commande ; basculement sur perte de commande au bout de 24 h ; balise UHF comme bouée de sauvetage |
 | Charge utile | Imageur *pushbroom* à quatre bandes ; refroidisseur en marche dix minutes avant la prise de vue ; limites et aptitude sont deux choses distinctes |
@@ -560,7 +560,7 @@ Trois choses ont « balise » dans leur histoire : la **balise UHF**, la ra
 
 3. **Rapport cyclique de prise de vue.** À la pire saison, la production est de 45,1 W en moyenne sur une orbite et la charge nominale de 22,9 W. La prise de vue ajoute la charge utile (5,5 W au lieu de 2,4 W en attente), le refroidisseur (15 W) et le pointage fin (15 W au lieu de 9 W). En négligeant les pertes de la batterie, calculez la plus grande fraction d'une orbite qui peut être consacrée à la prise de vue avec un bilan énergétique nul, et comparez-la au point d'équilibre de 95,5 % consigné dans le journal des valeurs. Expliquez la différence.
 
-4. **Verrouillages de poussée.** Un opérateur chauffe le lit catalytique et charge une poussée, puis il est interrompu par un appel sur la boucle vocale. Sept minutes plus tard, il envoie la commande d'armement. Que se passe-t-il, et pourquoi ? Énumérez tous les autres verrouillages du §2.5.2 susceptibles de refuser l'armement, et indiquez pour chacun la télémesure que l'opérateur doit contrôler avant d'armer.
+4. **Verrouillages d'arc.** Un opérateur chauffe le réservoir d'iode et charge un arc, puis il est interrompu par un appel sur la boucle vocale. Sept minutes plus tard, il envoie la commande d'armement. Que se passe-t-il, et pourquoi ? Énumérez tous les autres verrouillages du §2.5.2 susceptibles de refuser l'armement, et indiquez pour chacun la télémesure que l'opérateur doit contrôler avant d'armer.
 
 5. **Raisonner sur les modes.** Après un redémarrage non planifié, l'en-tête de la console affiche SAFE, le mode d'attitude affiche DETUMBLE et l'horloge de bord affiche une date de l'an 2000. Expliquez chacune de ces trois lectures à partir du §2.7.1 et du §2.9, et énumérez dans l'ordre les fiches que vous vous attendriez à dérouler pour revenir à l'exploitation courante.
 

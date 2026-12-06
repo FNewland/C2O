@@ -8,27 +8,27 @@ script that produces it, its inputs, the date it was run, and the independent ch
 Labels: **C** calculated; **E** estimated (basis given); **A** assumed (`[ASSUMPTION: …]`); **X** taken from an
 `[EXTENSION]` in `EOSAT1_EXTENSIONS.md`.
 
-## Baseline pass, 2026-12-01 (script `analysis/00_baseline_check.py`)
+## Baseline pass, 2026-12-01 (script `analysis/00_baseline_check.py`; H1, H1b and H6.7 rerun 2026-12-04 on the iodine baseline)
 
 ### H1 — Mass against deployer limits
 
 | # | Quantity | Value | Unit | Label | Inputs | Independent check |
 |---|---|---|---|---|---|---|
-| H1.1 | Wet mass at BOL | 12.40 | kg | C | `subsystems/prop.yaml` `sc_dry_mass_kg` 12.0 + `propellant_mass_kg` 0.400 | Equals O1 NUMBER_LOG "Wet mass at BOL" 12.4 kg; `aocs.yaml` `mass_properties.mass_kg` = 12.0 dry agrees |
-| H1.2 | Excess over CDS Rev 14.1 6U typical maximum (12.00 kg) | 0.40 (3.3 %) | kg | C | CDS Rev 14.1 Table 1 | CDS 2.2.10.1–2 allows larger masses by dispenser agreement; checked by reading the clause (`SOURCES.md` CDS-14.1) |
-| H1.3 | Margin to EXOpod Nova 6U limit (14.0 kg) | 11.4 | % | C, X (E-01) | EXOpod Nova UM Rev 1.2 Table 1 | Hand: (14.0 − 12.4)/14.0 = 0.114 |
-| H1.4 | Margin to EXOpod Nova 6UXL limit (16.0 kg) | 22.5 | % | C, X (E-01) | Same table; EOSAT-1 Z = 0.366 m (`geometry.yaml`) matches the Nova 6UXL rail length 365.9 mm | Hand: 3.6/16.0 = 0.225 |
-| H1.5 | Sum of TCS node dry masses | 11.23 | kg | C | `subsystems/tcs.yaml` `network.nodes` (battery 0.5 + 0.1 kg and prop module 1.15 kg taken from the node comments) | Capacitance cross-check: battery 0.5×900 + 0.1×896 = 539.6 J/K vs 540 in file; prop 1.15×896 + 0.4×2000 = 1830 J/K vs 1830 in file |
-| H1.6 | Dry mass not allocated to any TCS node | 0.77 | kg | C | 12.0 − 11.23 | The `structure` node comment says it is "the 12 kg budget minus every unit below"; that rule would give 3.97 kg, so the 0.77 kg gap is real. Reported to the editor (EOSAT1_EXTENSIONS.md E-08, PLAN.md open question 5) |
+| H1.1 | Wet mass at BOL | 12.378 | kg | C | `subsystems/prop.yaml` `sc_dry_mass_kg` 12.0 + `propellant_mass_kg` 0.378 (iodine; rerun 2026-12-04, was 12.40 with 0.400) | Equals O1 NUMBER_LOG "Wet mass at BOL" 12.4 kg; `aocs.yaml` `mass_properties.mass_kg` = 12.0 dry agrees |
+| H1.2 | Excess over CDS Rev 14.1 6U typical maximum (12.00 kg) | 0.378 (3.2 %) | kg | C | CDS Rev 14.1 Table 1 | CDS 2.2.10.1–2 allows larger masses by dispenser agreement; checked by reading the clause (`SOURCES.md` CDS-14.1) |
+| H1.3 | Margin to EXOpod Nova 6U limit (14.0 kg) | 11.6 | % | C, X (E-01) | EXOpod Nova UM Rev 1.2 Table 1 | Hand: (14.0 − 12.378)/14.0 = 0.116 |
+| H1.4 | Margin to EXOpod Nova 6UXL limit (16.0 kg) | 22.6 | % | C, X (E-01) | Same table; EOSAT-1 Z = 0.366 m (`geometry.yaml`) matches the Nova 6UXL rail length 365.9 mm | Hand: 3.622/16.0 = 0.226 |
+| H1.5 | Sum of TCS node dry masses | 10.90 | kg | C | `subsystems/tcs.yaml` `network.nodes` (battery 0.5 + 0.1 kg and the iodine thruster 0.82 kg taken from the comments; 11.23 kg with the former 1.15 kg module) | Capacitance cross-check: battery 0.5×900 + 0.1×896 = 539.6 J/K vs 540 in file; prop 1.15×896 + 0.4×2000 = 1830 J/K vs 1830 in file |
+| H1.6 | Dry mass not allocated to any TCS node | 1.10 | kg | C | 12.0 − 10.90 (0.77 kg before the iodine change; the 0.33 kg saved is held as margin by `prop.yaml`) | The `structure` node comment says it is "the 12 kg budget minus every unit below"; that rule would give 3.97 kg, so the 0.77 kg gap is real. Reported to the editor (EOSAT1_EXTENSIONS.md E-08, PLAN.md open question 5) |
 
 ### H1b — Centre of gravity from the proposed unit layout
 
 | # | Quantity | Value | Unit | Label | Inputs | Independent check |
 |---|---|---|---|---|---|---|
-| H1b.1 | CG, wet, body frame (origin at geometric centre) | (0.0, −5.1, +0.4) | mm | C, X (E-10) | Layout table in E-10; masses from `tcs.yaml`, `prop.yaml`; payload position and thruster position from `geometry.yaml` | Moment balance by hand on Y: (−0.075·0.60 − 0.075·0.90 + 0.075·0.35 + 0.075·0.30)·1000/12.40 = −5.1 mm (wings and panels symmetric) |
-| H1b.2 | CG, dry | (0.0, −5.3, −1.3) | mm | C | Same, propellant removed | Shift = −m_p·z_p/(M − m_p) for z: −0.4·52/12.0 = −1.7 mm, matches the 1.72 mm computed |
+| H1b.1 | CG, wet, body frame (origin at geometric centre) | (0.0, −5.2, −1.1) | mm | C, X (E-10) | Layout table in E-10; masses from `tcs.yaml`, `prop.yaml`; payload position and thruster position from `geometry.yaml` | Moment balance by hand on Y: (−0.075·0.60 − 0.075·0.90 + 0.075·0.35 + 0.075·0.30)·1000/12.40 = −5.1 mm (wings and panels symmetric) |
+| H1b.2 | CG, dry | (0.0, −5.3, −2.7) | mm | C | Same, iodine removed | Shift = −m_p·z_p/(M − m_p) for z: −0.378·52/12.0 = −1.6 mm, matches the 1.67 mm computed |
 | H1b.3 | CDS 6U CG box mapped to EOSAT-1 axes (X, Y, Z) | ±20, ±45, ±70 | mm | C | CDS Table 2 (6U: X ±4.5, Y ±2, Z ±7 cm); CDS X (226.3 mm) = EOSAT-1 Y, CDS Y (100 mm) = EOSAT-1 X | Within: yes (largest use 11 % of the Y allowance) |
-| H1b.4 | CG offset from the thrust line (thruster on −X at y = z = 0, thrust +X) | 5.2 | mm | C | As H1b.1 | `prop.yaml` `thrust_offset_mm` = 5.0 mm; the layout reproduces the configured disturbance-torque arm within 0.2 mm |
+| H1b.4 | CG offset from the thrust line (thruster on −X at y = z = 0, thrust +X) | 5.3 | mm | C | As H1b.1 | `prop.yaml` `thrust_offset_mm` = 5.0 mm; the layout reproduces the configured disturbance-torque arm within 0.2 mm |
 
 ### H2 — Mass properties
 
@@ -78,7 +78,7 @@ Labels: **C** calculated; **E** estimated (basis given); **A** assumed (`[ASSUMP
 | H6.4 | Same for analysis-only verification (FOSY 1.25, FOSU 2.0), KM 1.2 | 1.875 / 3.000 | C | Tables 4-1, 4-3 (satellite Coef A = KQ·KP·KM in every case) | Compare GEVS analysis-only 2.0 / 2.6 (Table 2.2-2 note 1): same order |
 | H6.5 | GEVS protoflight comparison | test 1.25; FoS 1.25 / 1.4 | C | GSFC-STD-7000B Tables 2.2-2, 2.2-3 | Read from the standard |
 | H6.6 | NASA-STD-5001B protoflight comparison | test 1.2; FoS 1.25 / 1.4 | C | NASA-STD-5001B w/Change 3 Table 1 | Read from the standard |
-| H6.7 | Rail-end bearing stress at 10 g axial limit (12.40 kg on four 6.5 × 6.5 mm ends) | 7.20 MPa; MoS_y = 41 | C, A | RPUG Table 4-1 (10 g axial, E-02); CDS rail-end minimum; [ASSUMPTION: σ_y = 503 MPa, typical 7075-T6, not an allowable] | Same conclusion as D1 Ch. 12 §12.1.6 (MoS ≫ 0): QS rail stress never sizes a CubeSat |
+| H6.7 | Rail-end bearing stress at 10 g axial limit (12.378 kg on four 6.5 × 6.5 mm ends) | 7.18 MPa; MoS_y = 41 | C, A | RPUG Table 4-1 (10 g axial, E-02); CDS rail-end minimum; [ASSUMPTION: σ_y = 503 MPa, typical 7075-T6, not an allowable] | Same conclusion as D1 Ch. 12 §12.1.6 (MoS ≫ 0): QS rail stress never sizes a CubeSat |
 
 ---
 

@@ -39,9 +39,9 @@
      "1630 FPA cooler drive"
     ],
     "1700 Propulsion (prop.yaml)": [
-     "1710 Tank and propellant",
-     "1720 Thruster and catalyst bed",
-     "1730 Latch and flow-control valves"
+     "1710 Iodine reservoir and propellant",
+     "1720 Ion thruster and neutralisers",
+     "1730 Power processing unit"
     ],
     "1800 Payload (payload.yaml)": [
      "1810 Telescope (84.5 mm)",
@@ -75,7 +75,7 @@
    "min": 4.2
   },
   "must": {
-   "Propulsive (34.3 m/s burn)": true,
+   "Propulsive (459 iodine arcs)": true,
    "Drag sail": true,
    "Natural decay": false
   },
@@ -99,10 +99,10 @@
     ]
    ],
    [
-    "Delta-V / propellant impact",
+    "Delta-V, propellant and thruster-life impact",
     0.15,
     [
-     1,
+     2,
      5,
      5
     ]
@@ -120,7 +120,7 @@
     "Readiness (TRL of the added function)",
     0.1,
     [
-     4,
+     3,
      3,
      5
     ]
@@ -129,7 +129,7 @@
     "Operations effort and risk",
     0.1,
     [
-     2,
+     1,
      4,
      5
     ]
@@ -145,69 +145,72 @@
    ]
   ],
   "scores": [
-   3.05,
+   3.0,
    3.6,
    4.0
   ],
   "options": [
-   "Propulsive (34.3 m/s burn)",
+   "Propulsive (459 iodine arcs)",
    "Drag sail",
    "Natural decay"
   ],
   "win": 1,
   "run": 0,
-  "lead": 0.5500000000000003,
+  "lead": 0.6000000000000001,
   "tornado": [
    [
     "Compliance margin at solar minimum",
-    0.47368421052631593,
-    0.6190476190476186
+    0.5263157894736841,
+    0.6666666666666661
    ],
    [
     "Launch-mass impact (R-01)",
-    0.7395833333333326,
-    0.375
+    0.7916666666666661,
+    0.42307692307692335
    ],
    [
-    "Delta-V / propellant impact",
-    0.4432989690721647,
-    0.6504854368932036
+    "Delta-V, propellant and thruster-life impact",
+    0.5257731958762886,
+    0.6699029126213589
    ],
    [
     "Dependence on spacecraft health at EOL",
-    0.5051546391752577,
-    0.5922330097087376
+    0.5567010309278349,
+    0.6407766990291259
    ],
    [
     "Readiness (TRL of the added function)",
-    0.5816326530612246,
-    0.5196078431372548
+    0.6122448979591839,
+    0.5882352941176467
    ],
    [
     "Operations effort and risk",
-    0.5204081632653059,
-    0.5784313725490198
+    0.5510204081632653,
+    0.6470588235294117
    ],
    [
     "Cost and volume",
-    0.5858585858585861,
-    0.5148514851485149
+    0.6363636363636362,
+    0.5643564356435644
    ]
   ],
-  "w_flip": 0.29670329670329665,
+  "w_flip": 0.30434782608695643,
   "m_crit": 83.94866197183102,
   "A_need": 0.37398271615554224,
   "M_SAIL": 0.8,
   "A_SAIL": 4.0,
   "F_EFF": 0.38,
-  "dv_frac": 51.282718547533875
+  "dv_frac": 10.047195777349858,
+  "mp_disp": 0.09777072750000002,
+  "arcs_disp": 459.01750000000004,
+  "starts_frac": 54.14106942299458
  },
  "8C": {
   "tpm": [
    {
     "review": "SRR",
-    "mev_wet": 13.625544642857143,
-    "wet_with_margin": 16.26905357142857,
+    "mev_wet": 13.63586,
+    "wet_with_margin": 16.28592,
     "power": 23.828172512379638,
     "dv": 10.63562972531355,
     "link": 26.684964909559532,
@@ -215,8 +218,8 @@
    },
    {
     "review": "PDR",
-    "mev_wet": 13.625544642857143,
-    "wet_with_margin": 14.947299107142857,
+    "mev_wet": 13.63586,
+    "wet_with_margin": 14.96089,
     "power": 23.828172512379638,
     "dv": 42.39812972531355,
     "link": 25.968289563414594,
@@ -224,8 +227,8 @@
    },
    {
     "review": "CDR",
-    "mev_wet": 13.413066964285715,
-    "wet_with_margin": 14.0633203125,
+    "mev_wet": 13.43976,
+    "wet_with_margin": 14.09247,
     "power": 41.24168514412417,
     "dv": 42.39812972531355,
     "link": 25.968289563414594,
@@ -233,19 +236,19 @@
    },
    {
     "review": "QR",
-    "mev_wet": 13.413066964285715,
-    "wet_with_margin": 14.0633203125,
+    "mev_wet": 13.43976,
+    "wet_with_margin": 14.09247,
     "power": 41.24168514412417,
-    "dv": 2.7816297253135502,
+    "dv": 288.57357276873245,
     "link": 25.968289563414594,
     "gsd": 33.390532544378694
    },
    {
     "review": "AR",
-    "mev_wet": 12.408,
-    "wet_with_margin": 12.408,
+    "mev_wet": 12.38556,
+    "wet_with_margin": 12.38556,
     "power": 41.24168514412417,
-    "dv": 2.7816297253135502,
+    "dv": 288.57357276873245,
     "link": 25.968289563414594,
     "gsd": 33.390532544378694
    }
@@ -289,11 +292,11 @@
     "AR": 10
    },
    "dv": {
-    "SRR": 3.205,
-    "PDR": 3.205,
-    "CDR": 3.205,
-    "QR": 3.205,
-    "AR": 3.205
+    "SRR": 3.2877075000000016,
+    "PDR": 3.2877075000000016,
+    "CDR": 3.2877075000000016,
+    "QR": 3.2877075000000016,
+    "AR": 3.2877075000000016
    },
    "link": {
     "SRR": 6.0,
@@ -313,17 +316,17 @@
  },
  "problems": {
   "operations lead": [
-   2.65,
+   2.45,
    3.85,
    4.2
   ],
   "launch/mass lead": [
-   3.6500000000000004,
+   3.6,
    2.9,
    4.2
   ],
   "regulator view": [
-   2.85,
+   2.8,
    4.25,
    3.0
   ],

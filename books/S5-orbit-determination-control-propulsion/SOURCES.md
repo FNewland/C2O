@@ -206,9 +206,27 @@ Supports: current MSIS version used by prop.yaml's cross-check (Ch 5).
 URL: https://www.mdpi.com/2226-4310/4/4/58 — open — checked 2026-12-01 (fetch).
 Supports: survey of CubeSat propulsion families and flown systems (Ch 12–14).
 
-**[RAFALSKYI-2021]** Rafalskyi, D., Martínez Martínez, J., Habl, L., Zorzoli Rossi, E., Proynov, P., …, Aanesland, A., "In-orbit demonstration of an iodine electric propulsion system", *Nature* 599, 411–415, 2021 (open access).
-URL: https://www.nature.com/articles/s41586-021-04015-y — open — checked 2026-12-01 (fetch).
-Supports: iodine gridded-ion flight data on a small satellite (Ch 14).
+**[RAFALSKYI-2021]** Rafalskyi, D., Martínez Martínez, J., Habl, L., Zorzoli Rossi, E., Proynov, P., Boré, A., Baret, T., Poyet, A., Lafleur, T., Dudin, S. and Aanesland, A., "In-orbit demonstration of an iodine electric propulsion system", *Nature* 599(7885), 411–415, 2021, DOI 10.1038/s41586-021-04015-y; open access under CC BY 4.0 (PMC8599014).
+URL: https://www.nature.com/articles/s41586-021-04015-y and https://pmc.ncbi.nlm.nih.gov/articles/PMC8599014 — open — checked 2026-12-01 (fetch); re-checked 2026-12-04 (author list and issue via RePEc/IDEAS; values below read in the PMC full text).
+Supports: EOSAT-1's iodine thruster baseline (Ch 1, 9–16): nominal 0.8 mN at 55 W; thrust-locked N1 mode 0.8 mN with a 60 W limit; reduced mode 0.35 mN at 50 W; typical mass flow 0.07 mg/s; 5500 N s ≈ 1500 h; tank 80–100 °C with 2–6 kPa of iodine; about 10 min of cold-start heating; about 12 mg lost before thrust per start; 800–1300 V across the grids; divergence 10–15°; mass utilisation about 60 % (iodine) against 40 % (xenon); neutraliser life 3600 h; ground qualification 120 h over 109 on–off cycles; Beihangkongshi-1, 12U, launched 6 November 2020; firings of 80–90 min raising the orbit by 200–400 m; iodine deposits in the orifice when the system is not firing.
+
+**[THRUSTME-NPT30]** ThrustMe, *NPT30-I2: Smart Iodine Electric Propulsion System*, product brochure, © 2021 ThrustMe.
+URL: https://thrustme.fr/base/stock/ProductBannerFiles/2_thrustme-npt30-i2.pdf — open (manufacturer's brochure) — checked 2026-12-04 (fetch).
+Supports: NPT30-I2-1U and -1.5U: thrust 0.3–1.1 mN; specific impulse up to 2400 s; total impulse up to 5500 N s (1U), 9500 N s (1.5U); total power 35–65 W; input 12–28 V; wet mass 1.2 kg (1U), 1.7 kg (1.5U); 96 × 96 × 113 mm (1U), 93 × 93 × 155 mm (1.5U). The brochure does not state an operating temperature range or a thrust-vector accuracy (Ch 1, 9, 12–14, 16).
+
+**[SATSEARCH-NPT30]** satsearch, *ThrustMe NPT30-I2 1U Electric Propulsion System*, product listing.
+URL: https://satsearch.co/products/thrustme-npt30-i2-1u-electric-propulsion-system — open — checked 2026-12-04 (fetch).
+Supports: operating temperature −40 to +50 °C; radiation tolerance above 20 krad; I2C and CAN interfaces; repeats the brochure's thrust, impulse, power, mass and dimensions. No thrust-vector accuracy is listed (Ch 14, 16).
+
+**[RSC-IODINE]** Royal Society of Chemistry, *Periodic Table: Iodine* (element 53).
+URL: https://periodic-table.rsc.org/element/53/Iodine — open — checked 2026-12-04 (fetch).
+Supports: density of solid iodine 4.933 g/cm³; melting point 113.7 °C; boiling point 184.4 °C; sublimes when heated (Ch 12, 14, App. A).
+
+**[CGP-REVIEW]** *Controlled goods and export control screening of C2O*, `docs/compliance/CGP_EXPORT_REVIEW.md`, 4 December 2026 — internal engineering screening of this repository, not a legal determination — read 2026-12-04.
+Supports: the controlled-goods reading of a liquid monopropellant module, ADN and its tank, and of solid-propellant electric thrusters below USML XV(e)(11) (Ch 13, §13.7).
+
+**[EOSAT1-IODINE]** *EOSAT-1 propulsion baseline: iodine gridded-ion thruster*, `docs/compliance/EOSAT1_IODINE_BASELINE.md`, with `eosat1_iodine_sizing.py`, 4 December 2026 — internal design note — read 2026-12-04.
+Supports: the iodine baseline's design values and simulator measurements quoted as [SIM] (Ch 9–16).
 
 **[MASSE-2015]** Masse, R. K., Spores, R. A., Allen, M., Kimbrel, S. and McLean, C., "Enabling High Performance Green Propulsion for SmallSats", 29th Annual AIAA/USU Conference on Small Satellites, 2015.
 URL: https://digitalcommons.usu.edu/smallsat/2015/all2015/76/ — open — checked 2026-12-01 (fetch).

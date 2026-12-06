@@ -91,7 +91,7 @@ x_par = len(list(xt.iter(ns + "Parameter")))
 x_hdr = sum(1 for p in xt.iter(ns + "Parameter") if p.get("name", "").startswith(("ccsds_", "pus_", "hk_")))
 L.add("C7.14", "XTCE MetaCommands / catalogue commands / names in one but not the other", f"{len(x_cmd)} / {len(cat_cmd)} / {len(x_cmd ^ cat_cmd)}", "",
       "xtce/eosat1.xml; commands/tc_catalog.yaml", "set difference empty", "calculated")
-L.add("C7.15", "XTCE Parameter elements / of which packet-header fields (CCSDS, PUS, SID)", f"{x_par} / {x_hdr}", "", "xtce/eosat1.xml", f"{x_par} − {x_hdr} = {x_par-x_hdr} vs 458 in parameters.yaml", "calculated")
+L.add("C7.15", "XTCE Parameter elements / of which packet-header fields (CCSDS, PUS, SID)", f"{x_par} / {x_hdr}", "", "xtce/eosat1.xml", f"{x_par} − {x_hdr} = {x_par-x_hdr} vs {summ['param_catalog_entries']} in parameters.yaml", "calculated")
 
 # ------------------------------------------------------------------ AIT limit set (V1-X15) against TVAC plateaus (NUMBERS H3)
 bat = limit(0x0407); obc = limit(0x0406)

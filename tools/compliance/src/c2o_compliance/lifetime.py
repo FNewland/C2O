@@ -156,6 +156,35 @@ def lifetime(ha_m: float, hp_m: float, B: float, density: Density, h_stop: float
     return lifetime_eccentric(ha_m, hp_m, B, density, h_stop, **kw)
 
 
+def decay_history(ha_m: float, hp_m: float, B: float, density: Density, h_stop: float = H_STOP_DEFAULT,
+                  n: int = 120, max_years: float = 300.0, n_grid: int = 180, re: float = RE) -> list[list[float]]:
+    """[[years, perigee km, apogee km], ...] down to ``h_stop``, about ``n`` points (for plots).
+
+    The same orbit-averaged equations as ``lifetime_eccentric`` (a coarser anomaly grid; the
+    lifetimes in the results come from ``lifetime``, not from this curve)."""
+    ra, rp = re + ha_m, re + hp_m
+    a0, e0 = (ra + rp) / 2, (ra - rp) / (ra + rp)
+    eg = np.linspace(0.0, 2 * np.pi, n_grid + 1)[:-1]
+
+    def f(t, y):
+        a, e = max(y[0], re + 50e3), min(max(y[1], 0.0), 0.5)
+        da, de = _avg_rates(a, e, B, density, t / YEAR, eg, re)
+        return [da, de if e > 1e-6 else min(de, 0.0)]
+
+    def hit(t, y):
+        return y[0] * (1 - max(y[1], 0.0)) - (re + h_stop)
+    hit.terminal, hit.direction = True, -1
+    sol = solve_ivp(f, (0, max_years * YEAR), [a0, e0], events=hit, rtol=1e-6, atol=[10.0, 1e-8],
+                    max_step=30 * 86400.0, dense_output=True)
+    t_end = float(sol.t_events[0][0]) if sol.t_events[0].size else float(sol.t[-1])
+    out = []
+    for t in np.linspace(0.0, t_end, n):
+        a, e = sol.sol(t)
+        e = max(float(e), 0.0)
+        out.append([round(float(t) / YEAR, 5), round((a * (1 - e) - re) / 1e3, 3), round((a * (1 + e) - re) / 1e3, 3)])
+    return out
+
+
 def eccentricity(ha_m: float, hp_m: float, re: float = RE) -> float:
     return (ha_m - hp_m) / (2 * re + ha_m + hp_m)
 

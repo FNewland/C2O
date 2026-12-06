@@ -10,10 +10,15 @@ D2  Residual lifetime of 513 x hp orbits by orbit-averaged Gauss equations for a
         end of the active phase (2026-08-20 + 2 yr).
     Check: hp = 513 reproduces the circular-orbit lifetime of ch05 (L1).
 D3  Perigee needed for 5 years in each scenario and its dv (bisection).
-D4  Partial disposal: perigee and residual lifetime after k of 6 burns.
-D5  Disposal success probability: required per-burn success for P >= 0.90 given platform
-    reliability; and P for an assumed per-burn value.
-D6  Pressurant energy left after depletion (no vent) and the ECSS pressure-vessel thresholds.
+D4  Partial disposal: perigee and residual lifetime after each sixth of the campaign (iodine
+    baseline: 459 arcs of 20 min, so a sixth is 76.5 arcs, about 5 days; the former baseline's
+    six 5.72 m/s burns give the same perigees).
+D5  Disposal success probability. Iodine baseline: required reliability of the propulsion
+    system over the 30-day campaign for P >= 0.90 given platform reliability, and the constant
+    failure rate that allows. Former baseline: required per-burn success for six burns.
+D6  Stored energy after the disposal. Iodine baseline: no pressure vessel; residual 19 g of
+    solid iodine, vapour pressure at 50 C from the prop.yaml fit. Former baseline (values held
+    in ch09_common.FORMER_MONOPROP): pressurant energy after depletion and the ECSS thresholds.
 D7  Natural lifetime with the geometry-based B (S5-DR-31) from ch05, for the comparison.
 
 Run: python3 -I ch15_disposal.py
@@ -108,7 +113,23 @@ def main():
         hp = lo
         d3[k] = {"hp_km": hp, "dv": dv_perigee(hp)}
     out["D3"] = d3
-    # D4 partial disposal: k burns of dv/6 each
+    # iodine campaign (Ch 9): 20-min arcs, apsis efficiency, arcs and days
+    io = C.iodine()
+    tle = C.tle_elements()
+    phi = C.arc_half_angle(C.ARC_S, tle["period_s"])
+    eta = C.eta_apsis(phi)
+    dv_arc = io["accel"] * C.ARC_S
+    out["D1"]["iodine"] = {"eta_apsis": eta, "dv_arcs": dv / eta, "arcs": dv / eta / dv_arc,
+                           "days": dv / eta / dv_arc / tle["n_rev_day"],
+                           "fire_h": dv / eta / dv_arc * C.ARC_S / 3600,
+                           "iodine_g_rocket": 1e3 * io["m0"] * (1 - math.exp(-dv / eta / io["ve"])),
+                           "iodine_g_sim_213mg": dv / eta / dv_arc * 0.213,
+                           "arcs_per_sixth": dv / eta / dv_arc / 6,
+                           "days_per_sixth": dv / eta / dv_arc / 6 / tle["n_rev_day"]}
+    for k in d3:
+        d3[k]["dv_arcs"] = d3[k]["dv"] / eta
+        d3[k]["arcs"] = d3[k]["dv"] / eta / dv_arc
+    # D4 partial disposal: k sixths of the campaign (or k of the former six burns)
     v1 = math.sqrt(C.MU / r1)
     d4 = []
     for k in range(0, 7):
@@ -122,19 +143,31 @@ def main():
                    "life_exp_mean": life_ecc(hp, 513.0, B, SCEN["exp_mean"][0]),
                    "life_cycle_nominal": life_ecc(hp, 513.0, B, SCEN["msis_cycle_nominal"][0], T_EOM)})
     out["D4"] = d4
-    # D5 reliability
-    d5 = {}
+    # D5 reliability. Iodine: propulsion must survive the whole campaign (permanent failures:
+    # both neutralisers, uncleared grid short, PPU); a single aborted arc is repeated.
+    d5 = {"iodine": {}, "former": {}}
+    T_c = out["D1"]["iodine"]["days"] * 24.0       # campaign hours
     for Rp in (1.0, 0.98, 0.95, 0.92):
-        d5[f"Rp_{Rp}"] = {"p_burn_min": (0.90 / Rp) ** (1 / 6)}
+        Rprop = 0.90 / Rp
+        d5["iodine"][f"Rp_{Rp}"] = {"R_prop_campaign_min": Rprop,
+                                    "lambda_max_per_h": -math.log(Rprop) / T_c if Rprop < 1 else 0.0}
+    d5["iodine"]["campaign_h"] = T_c
+    for Rp in (1.0, 0.98, 0.95, 0.92):
+        d5["former"][f"Rp_{Rp}"] = {"p_burn_min": (0.90 / Rp) ** (1 / 6)}
     pb = 0.995   # [ASSUMPTION]
-    d5["P_with_pb0995_Rp095"] = 0.95 * pb ** 6
+    d5["former"]["P_with_pb0995_Rp095"] = 0.95 * pb ** 6
     # with partial credit: success if at least 4 burns (if 4 burns already compliant in a scenario)
     out["D5"] = d5
-    # D6 pressurant energy, thresholds
-    p = C.prop_cfg()
+    # D6 stored energy after the disposal
+    pl = C.prop_cfg()
+    vp50 = math.exp(pl["vapour_a"] - pl["vapour_b_k"] / (50.0 + 273.15))
+    out["D6"] = {"iodine": {"residual_g": pl["residual_propellant_kg"] * 1e3,
+                            "vapour_kPa_at_50C": vp50, "vapour_MPa_at_50C": vp50 / 1e3,
+                            "ecss_pv_pressure_MPa": 0.69}}
+    p = C.former_prop()
     E = p["tank_pressure_eol_bar"] * 1e5 * p["tank_volume_cm3"] * 1e-6 / 0.4
-    out["D6"] = {"E_gas_after_depletion_J": E, "ecss_pv_energy_J": 19310.0,
-                 "ecss_pv_pressure_MPa": 0.69, "p_after_depletion_MPa": p["tank_pressure_eol_bar"] / 10}
+    out["D6"]["former"] = {"E_gas_after_depletion_J": E, "ecss_pv_energy_J": 19310.0,
+                           "ecss_pv_pressure_MPa": 0.69, "p_after_depletion_MPa": p["tank_pressure_eol_bar"] / 10}
     # D7 from ch05
     j = json.loads((HERE.parent / "ch05_lifetime_out.json").read_text())
     out["D7"] = {k: j[k] for k in ("L5_exp_mean_513_Bgeo_yr", "L5_exp_min_513_Bgeo_yr",

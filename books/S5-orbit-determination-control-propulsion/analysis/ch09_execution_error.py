@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
-"""S5 Ch 9: execution errors and calibration for EOSAT-1 burns.
+"""S5 Ch 9: execution errors and calibration for EOSAT-1 firing arcs (iodine baseline).
 
-Inputs: thrust-vector misalignment 0.5 deg (3 sigma, X4 [EXTENSION/ASSUMPTION]); attitude-error abort
-threshold 2.0 deg (prop.yaml abort.att_err_max_deg); minimum on-time 0.10 s (X4); thrust offset 5 mm.
-Computes: out-of-plane dv and inclination/node errors for a 5.72 m/s disposal part and for the whole
-34.32 m/s disposal (linear worst case and RSS of six independent burns, checked by Monte Carlo);
-in-plane magnitude loss; impulse bits; thrust-scale-factor calibration accuracy from two OD solutions.
+Inputs: thrust-vector accuracy < 1 deg (NPT30-I2-1U datasheet), taken here as a 3-sigma bound
+(X4 [EXTENSION/ASSUMPTION]); attitude-error abort threshold 2.0 deg (prop.yaml abort.att_err_max_deg);
+thrust offset 5 mm (prop.yaml); one 20-min arc = 0.0776 m/s (ch09_common.iodine()); disposal flown as
+459 arcs (ch09_impulsive_out.json). The on-board model integrates the arc at sub-steps of at most 1 s
+and ends it on accumulated delta-v (dv cut-off) or on the timer.
+Computes: out-of-plane dv and inclination error for one arc and for the whole disposal (linear worst
+case for a fixed bias, RSS for independent draws, checked by Monte Carlo); in-plane loss; cut-off
+resolution; offset torque and momentum per arc; thrust-scale-factor calibration from two OD
+solutions around one arc and around the 13 arcs of the commissioning line.
+Former-baseline values (0.33 N, 0.10 s minimum on-time, 0.5 deg misalignment) are kept in
+'former' for the comparison in the text; they come from ch09_common.FORMER_MONOPROP.
 Run: python3 -I ch09_execution_error.py
 """
 import json
@@ -16,58 +22,67 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ch09_common import MU, prop_cfg, r_prop, blowdown_state, dump
+from ch09_common import MU, ARC_S, r_prop, former_prop, iodine, blowdown_state, dump
 
-prop = prop_cfg()
+HERE = Path(__file__).resolve().parent
+io = iodine()
 r = r_prop(); v = math.sqrt(MU / r)
-out = {}
-mis3 = math.radians(0.5)
-dv_part, n_parts = 5.72, 6
-dvN3 = dv_part * math.sin(mis3)
-di3 = dvN3 / v                       # worst case at the node crossing (cos u = 1)
-out["misalignment"] = {"dvN_3sigma_per_part_m_s": dvN3,
-                       "di_3sigma_per_part_deg": math.degrees(di3),
-                       "dvN_total_linear_m_s": dvN3 * n_parts,
-                       "dvN_total_rss_m_s": dvN3 * math.sqrt(n_parts),
+imp = json.loads((HERE / "ch09_impulsive_out.json").read_text())
+dv_arc = io["accel"] * ARC_S
+n_disp = imp["disposal_arcs"]["arcs"]
+dv_disp = imp["disposal_arcs"]["dv_tracked_m_s"]
+out = {"dv_arc_m_s": dv_arc}
+mis3 = math.radians(1.0)
+out["misalignment"] = {"bound_3sigma_deg": 1.0,
+                       "dvN_per_arc_mm_s": 1e3 * dv_arc * math.sin(mis3),
+                       "di_per_arc_deg": math.degrees(dv_arc * math.sin(mis3) / v),
+                       "dvN_disposal_linear_m_s": dv_disp * math.sin(mis3),
+                       "di_disposal_linear_deg": math.degrees(dv_disp * math.sin(mis3) / v),
+                       "dvN_disposal_rss_m_s": dv_arc * math.sin(mis3) * math.sqrt(n_disp),
                        "inplane_loss_fraction": 1 - math.cos(mis3),
-                       "di_total_rss_deg": math.degrees(dvN3 * math.sqrt(n_parts) / v)}
-# Monte Carlo check of the RSS: misalignment angle ~ N(0, 0.5/3 deg) per axis? Use a cone model:
-# 3-sigma half-angle 0.5 deg as a 2-D Gaussian pointing error with per-axis sigma s; the normal
-# component is one axis. Draw 200000 sets of six burns.
-rng = np.random.default_rng(20261201)
-s = mis3 / 3
-ang = rng.normal(0.0, s, size=(200000, n_parts))
-dvN_tot = np.abs((dv_part * np.sin(ang)).sum(axis=1))
-out["misalignment"]["mc_dvN_total_3sigma_m_s"] = float(np.percentile(dvN_tot, 99.73))
-out["misalignment"]["rss_check_3sigma_m_s"] = dvN3 * math.sqrt(n_parts)
-# 2 deg attitude-error abort: worst error a burn can carry without aborting
+                       "inplane_loss_disposal_mm_s": 1e3 * dv_disp * (1 - math.cos(mis3))}
+rng = np.random.default_rng(20261204)
+n_int = int(round(n_disp))
+tot = np.empty(20000)
+for k in range(tot.size):
+    ang = rng.normal(0.0, mis3 / 3, size=n_int)
+    tot[k] = abs((dv_arc * np.sin(ang)).sum())
+out["misalignment"]["mc_dvN_disposal_3sigma_m_s"] = float(np.percentile(tot, 99.73))
+out["misalignment"]["rss_3sigma_check_m_s"] = dv_arc * math.sin(mis3) * math.sqrt(n_int)
 a2 = math.radians(2.0)
 out["abort_2deg"] = {"normal_fraction": math.sin(a2), "inplane_loss_fraction": 1 - math.cos(a2),
-                     "dvN_on_5p72_m_s": dv_part * math.sin(a2),
-                     "dvN_on_0p0294_mm_s": 29.4 * math.sin(a2)}
-# impulse bit
-t_min = 0.10
-m_wet = prop["sc_dry_mass_kg"] + prop["propellant_mass_kg"]
-_, _, f_eol = blowdown_state(prop, 0.0)
-ib_bol = prop["thrust_bol_n"] * t_min
-ib_eol = f_eol * t_min
-out["impulse_bit"] = {"Ibit_bol_Ns": ib_bol, "dv_bol_mm_s": 1e3 * ib_bol / m_wet,
-                      "Ibit_eol_Ns": ib_eol, "dv_eol_mm_s": 1e3 * ib_eol / prop["sc_dry_mass_kg"]}
-# thrust offset torque at BOL
-out["offset_torque_mNm"] = prop["thrust_bol_n"] * prop["thrust_offset_mm"] * 1e-3 * 1e3
-# calibration: thrust scale factor from Delta a measured by two OD solutions
-dv_cal = 0.85
-da = 2 * r * dv_cal / v
-sig_a = 5.0     # m, 1-sigma per OD solution [ASSUMPTION; Ch 7 computes the real value]
+                     "dvN_per_arc_mm_s": 1e3 * dv_arc * math.sin(a2),
+                     "di_per_arc_deg": math.degrees(dv_arc * math.sin(a2) / v),
+                     "inplane_loss_per_arc_mm_s": 1e3 * dv_arc * (1 - math.cos(a2))}
+# cut-off resolution: one 1 s sub-step of thrust
+out["cutoff"] = {"dv_per_s_mm_s": 1e3 * io["accel"], "da_per_s_m": 2 * r / v * io["accel"]}
+# offset torque and momentum per arc
+tq = io["F"] * io["offset_m"]
+out["offset"] = {"torque_uNm": tq * 1e6, "momentum_per_arc_mNms": tq * ARC_S * 1e3,
+                 "wheel_capacity_mNms": 30.0, "fraction_of_wheel": tq * ARC_S * 1e3 / 30.0}
+# calibration from two OD solutions (5 m 1-sigma each on mean a) [ASSUMPTION]
+sig_a = 5.0
 sig_da = math.sqrt(2) * sig_a
-out["calibration"] = {"dv_m_s": dv_cal, "da_m": da, "sigma_a_m": sig_a,
-                      "sigma_da_m": sig_da, "sigma_scale_pct": 100 * sig_da / da,
-                      "sigma_dv_mm_s": 1e3 * v * sig_da / (2 * r)}
-# per-burn magnitude error if uncalibrated thrust error of 5 % [ASSUMPTION] and time cut-off
-out["uncalibrated"] = {"thrust_error_pct": 5.0, "dv_error_on_0p85_mm_s": 0.05 * 0.85 * 1e3,
-                       "da_error_m": 0.05 * da}
-out["table94"] = {"att_dvN_bound_mm_s": 1e3 * 0.85 * math.sin(a2),
-                  "att_di_bound_deg": math.degrees(0.85 * math.sin(a2) / v),
-                  "ibit_da_m": 2 * r / v * ib_bol / m_wet}
+cal = {}
+for name, n_arcs in (("one_arc", 1), ("commissioning_13_arcs", 13)):
+    dv = n_arcs * dv_arc
+    da = 2 * r * dv / v
+    cal[name] = {"arcs": n_arcs, "dv_m_s": dv, "da_m": da, "sigma_da_m": sig_da,
+                 "sigma_scale_pct": 100 * sig_da / da}
+out["calibration"] = cal
+out["uncalibrated"] = {"thrust_error_pct": 5.0, "dv_error_per_arc_mm_s": 0.05 * dv_arc * 1e3,
+                       "da_error_per_arc_m": 0.05 * 2 * r * dv_arc / v,
+                       "disposal_shortfall_m_s": 0.05 * dv_disp,
+                       "disposal_extra_arcs": 0.05 * n_disp}
+# ---- former baseline (monopropellant), kept for the comparison in the text
+fp = former_prop()
+m_wet = fp["sc_dry_mass_kg"] + fp["propellant_mass_kg"]
+_, _, f_eol = blowdown_state(fp, 0.0)
+out["former"] = {"Ibit_bol_Ns": fp["thrust_bol_n"] * 0.10,
+                 "dv_bit_bol_mm_s": 1e3 * fp["thrust_bol_n"] * 0.10 / m_wet,
+                 "dv_bit_eol_mm_s": 1e3 * f_eol * 0.10 / fp["sc_dry_mass_kg"],
+                 "offset_torque_mNm": fp["thrust_bol_n"] * fp["thrust_offset_mm"],
+                 "dvN_3sigma_per_5p72_part_m_s": 5.72 * math.sin(math.radians(0.5)),
+                 "dvN_total_linear_6_parts_m_s": 6 * 5.72 * math.sin(math.radians(0.5))}
 dump("ch09_execution_error", out)
 print(json.dumps(out, indent=1))

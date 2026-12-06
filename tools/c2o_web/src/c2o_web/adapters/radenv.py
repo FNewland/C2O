@@ -43,11 +43,21 @@ def _dose(r):
     rd = _rdm(r)
     if rd:
         verdicts.append(rd)
+    hl, say = [], "viz.re.dose_title_say"
+    tid = d.get("tid") or {}
+    if tid:
+        first = next(iter(tid.values()))
+        req, rating = num(first.get("rating_required_rad")), num(first.get("rating_rad") or first.get("rating"))
+        if req:
+            hl.append({"y": req, "label": "viz.re.rating_needed"})
+            say = K("viz.re.rating_say", d=num(first.get("dose_rad")) or 0, k=num(first.get("rdm_required")) or 0, r=req)
+        if rating:
+            hl.append({"y": rating, "label": "viz.re.part_rating"})
     return {"verdicts": verdicts,
-            "panels": [panel("line", "re-dose", "viz.re.dose_title", say="viz.re.dose_title_say",
+            "panels": [panel("line", "re-dose", "viz.re.dose_title", say=say,
                              x={"label": "viz.ax.depth", "unit": "mm Al", "scale": "log"},
                              y={"label": "viz.ax.dose", "unit": "rad", "scale": "log"}, series=lines[:6], area=False,
-                             vlines=[{"x": rep, "label": "viz.re.design_depth"}] if rep else [])] if lines else []}
+                             hlines=hl, vlines=[{"x": rep, "label": "viz.re.design_depth"}] if rep else [])] if lines else []}
 
 
 def _sector(r):

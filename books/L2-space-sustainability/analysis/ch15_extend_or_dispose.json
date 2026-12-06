@@ -86,14 +86,25 @@
     "E2_design_solmin": 0.532
   },
   "design_life_check": {
-    "required_2yr_m_s": 64.1,
-    "check_prop_yaml_64p1": 64.1,
-    "required_3yr_m_s": 72.8,
-    "capability_mean_isp_m_s": 66.9,
-    "capability_blowdown_m_s": 65.8,
-    "shortfall_3yr_m_s": 5.9,
-    "active_years_that_close_mean_isp": 2.32,
-    "check_det2": 55.5
+    "required_2yr_m_s": 65.75,
+    "check_prop_yaml_65p76": 65.76,
+    "required_3yr_m_s": 74.5,
+    "capability_m_s": 354.3,
+    "margin_3yr_m_s": 279.8,
+    "third_year_arcs": 112.5,
+    "third_year_firing_h": 37.5,
+    "starts_3yr": 961,
+    "qualified_cycles_published": 109,
+    "life_test_1p5x_3yr": 1441,
+    "check_det2": 56.93,
+    "former": {
+      "required_2yr_m_s": 64.1,
+      "required_3yr_m_s": 72.8,
+      "capability_mean_isp_m_s": 66.9,
+      "capability_blowdown_m_s": 65.8,
+      "shortfall_3yr_m_s": 5.9,
+      "active_years_that_close_mean_isp": 2.32
+    }
   },
   "fig15_2": {
     "active_end": 2.0,

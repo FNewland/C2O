@@ -7,14 +7,15 @@ This sheet collects, on one page, the structural facts about EOSAT-1 that the bo
 | Group | Item | Value | Source |
 |---|---|---|---|
 | Configuration | Envelope X × Y × Z | 100 × 226 × 366 mm | `geometry.yaml` |
-| | Dry / propellant / wet mass | 12.00 / 0.400 / 12.40 kg | `prop.yaml` |
-| | Launch | SpaceX rideshare, EXOpod Nova 6UXL slot (16.0 kg limit; margin 22.5 %) | Series baseline; E-01 |
+| | Propulsion unit envelope | 96 × 96 × 113 mm along X in a body 100 mm deep in X† | ThrustMe brochure via S5; Ch. 12; S1-DR-11 |
+| | Dry / propellant / wet mass | 12.00 / 0.378 (iodine) / 12.378 kg | `prop.yaml` |
+| | Launch | SpaceX rideshare, EXOpod Nova 6UXL slot (16.0 kg limit; margin 22.6 %) | Series baseline; E-01 |
 | Mass breakdown | Structure node (frame and rails / decks and brackets / fasteners, inserts, standoffs / harness / hinges, HDRMs, snubbers / balance and miscellany) | 3.20 kg (1.20 / 0.80 / 0.35 / 0.60 / 0.10 / 0.15) | `tcs.yaml`; E-08 |
-| | Unallocated dry mass | 0.77 kg† | NUMBERS H1.6; S1-DR-03 |
-| Mass properties | CG wet / dry | (0.00, -5.14, +0.41) / (0.00, -5.31, -1.31) mm; CDS box ±20, ±45, ±70 mm | Ch. 12 WE 12.2; E-10 |
-| | Inertia, stowed (configured / unit model) | diag(0.180, 0.150, 0.060) / diag(0.197, 0.159, 0.077) kg·m² | `aocs.yaml`; Ch. 12 |
-| | Inertia, deployed | diag(0.442, 0.153, 0.315) kg·m²† | Ch. 12; S1-DR-08 |
-| | Thrust-line offset | 5.16 (wet) to 5.47 (dry) mm; configured 5.0 mm† | Ch. 12 WE 12.3; S1-DR-09 |
+| | Unallocated dry mass | 1.10 kg† (0.77 kg + 0.33 kg saved by the iodine unit) | Ch. 12 WE 12.2; NUMBERS H1.6; S1-DR-03 |
+| Mass properties | CG wet / dry | (0.00, −5.15, −1.07) / (0.00, −5.31, −2.74) mm; CDS box ±20, ±45, ±70 mm | Ch. 12 WE 12.2; E-10 |
+| | Inertia, stowed (configured / unit model) | diag(0.180, 0.150, 0.060) / diag(0.203, 0.163, 0.079) kg·m² | `aocs.yaml`; Ch. 12 |
+| | Inertia, deployed | diag(0.448, 0.157, 0.318) kg·m²† | Ch. 12; S1-DR-08 |
+| | Thrust-line offset | 5.26 (wet) to 5.98 (dry) mm; configured 5.0 mm; 4.2 µN·m at 0.80 mN | Ch. 12 WE 12.3; S1-DR-09 (closed) |
 | Environment | Quasi-static limit loads | 10 g axial (Z), 17 g lateral | E-02; RPUG Table 4-1 |
 | | Random MPE / protoflight level | 5.57 / 8.19 g rms, 1 min per axis† | E-03; Ch. 13 WE 13.1 |
 | | Sine MPE | 1.4 g axial, 1.5 g lateral, 5–100 Hz (teaching; not tested) | E-04 |
@@ -28,10 +29,10 @@ This sheet collects, on one page, the structural facts about EOSAT-1 that the bo
 | | First mode, finite element model | 123.5 Hz | Ch. 10 |
 | | Stowed wing (twelve points) | 128.0 Hz† | Ch. 6; S1-DR-04 |
 | | Imager mount target / allocation | 300 Hz (E-13) / ≥ 384.7 Hz | Ch. 8 Table 8.3 |
-| | Propulsion module on struts | 462.5 Hz | Ch. 5 WE 5.1 |
+| | Propulsion module on struts | 462.5 Hz (former 1.55 kg module; to rerun for the 1.2 kg iodine unit) | Ch. 5 WE 5.1 |
 | | Deployed wing on latched hinges | 1.36 Hz (5 N·m/rad assumed) | Ch. 8 WE 8.4 |
 | Materials | Frame and rails / decks, brackets / fasteners / inserts / wing substrate | 7075-T7351, Type III anodise on rails / 6061-T6 / A286 M2.5, M3 / stainless helical coil / FR-4 1.6 mm | E-09; E-06; Ch. 3 |
-| Pressure | Tank MDP / proof / burst; lines burst | 26.0 / 32.5 / 39.0 bar; 104 bar† | Ch. 12 WE 12.1; E-C12-1; S1-DR-07 |
+| Pressure | Pressure vessels | None since 4 December 2026 (iodine vapour ≤ 12.1 kPa); former tank MDP / proof / burst 26.0 / 32.5 / 39.0 bar, lines 104 bar (worked example) | Ch. 12 WE 12.1; S1-DR-07 (closed) |
 | Mechanisms | Wing hinge motorisation margin (minimum, root / fold hinge line) | +0.20 / +0.16 | Ch. 11 WE 11.1 |
 | | Tie line margin (factor 2 on break) | +1.17 | Ch. 11 WE 11.2 |
 | | Burn-wire cut time at 1.5 A | 0.85 s (lumped model) | Ch. 11 WE 11.2 |

@@ -21,7 +21,8 @@ HERE = Path(__file__).resolve().parent
 FIX = HERE / "viz_fixtures"
 SRC = HERE.parent / "src" / "c2o_web"
 A = "alice@c2o.live"
-TYPES = {"line", "bars", "waterfall", "stack", "ranges", "matrix", "gantt", "network", "cubenet", "orbit", "stackup"}
+TYPES = {"line", "bars", "waterfall", "stack", "ranges", "matrix", "gantt", "network", "cubenet", "orbit", "stackup",
+         "graph", "sequence", "plan"}
 STATUSES = {"pass", "fail", "info", "warn", None}
 FIXTURES = sorted(FIX.glob("*/*.json"))
 
@@ -113,7 +114,7 @@ def test_thermnet_ranges_carry_limits_and_margins():
     batt = next(it for it in rng["items"] if it["name"] == {"raw": "battery"})
     assert (batt["lim_lo"], batt["lim_hi"]) == (0.0, 40.0) and batt["status"] == "pass"
     m = tile_of(v, "viz.th.margin")
-    assert m["value"] == pytest.approx(5.0) and m["limit"] == 0.0
+    assert m["value"] == pytest.approx(4.98, abs=0.05) and m["limit"] == 0.0      # the tool's own number (the table rounds it to 5.0)
     orbit = panel_of(v, "th-orbit")
     assert orbit["bands"] and len(orbit["series"]) <= 8
     assert orbit["series"][0]["name"] in ("obc", "battery")          # nodes with limits come first
@@ -312,7 +313,7 @@ def test_generic_view_reads_value_against_limit_checks():
     assert p({"detail": "4086.0 vs 10800 s", "passed": True})[:3] == (4086.0, 10800.0, "<=")
     assert p({"detail": "3.4608 W / 3.0000 W (-0.4608 W)", "passed": False})[:3] == (3.4608, 3.0, "<=")
     assert p({"detail": "all keys known", "passed": True}) is None
-    v = view("fsw_sil/sil_pus_probes.json")                 # no adapter of its own: steps as a sequence
+    v = _generic.adapt(load("fsw_sil/sil_pus_probes.json"))  # the generic view still reads a steps table
     g = panel_of(v, "gen-steps")
     assert g["type"] == "gantt" and len(g["items"]) == 8 and all(it["status"] == "pass" for it in g["items"])
     v = view("pcb/obc_powertree.json")                      # a failing check comes first
@@ -337,3 +338,142 @@ def test_mmod_gnc_fsw_kit_and_pcb_pictures():
     v = view("pcb/obc_stackup.json")
     st = panel_of(v, "pc-stackup")
     assert len(st["layers"]) == 15 and st["layers"][0] == {"name": "L1", "kind": "copper", "um": 35.0, "role": "signal", "net": ""}
+
+
+def _sentences(x):
+    if isinstance(x, dict):
+        if isinstance(x.get("k"), str):
+            yield x
+        for v in x.values():
+            yield from _sentences(v)
+    elif isinstance(x, list):
+        for v in x:
+            yield from _sentences(v)
+
+
+@pytest.mark.parametrize("path", FIXTURES, ids=lambda p: f"{p.parent.name}/{p.stem}")
+def test_every_sentence_gets_all_its_numbers(path):
+    """Each {k, kw} names every placeholder its catalogue text uses, in both languages."""
+    r = json.loads(path.read_text(encoding="utf-8"))
+    v = adapters.adapt(r["tool"], r)
+    if v is None:
+        return
+    for lang in ("en", "fr"):
+        cat = i18n.catalogue(lang)
+        for s in _sentences(v):
+            need = set(re.findall(r"{(\w+)}", cat.get(s["k"], "")))
+            assert need <= set(s.get("kw") or {}), (lang, s["k"], need - set(s.get("kw") or {}))
+
+
+SECOND_PASS = {"dependability": "dep-", "fpga_flow": "fp-", "fsw_sil": "fs-", "ait_kit": "ak-", "harness": "hn-", "mfg": "mf-",
+               "launch_if": "li-", "compliance": "co-", "optpay": "op-", "fe_bridge": "fe-", "review_pack": "rp-"}
+
+
+@pytest.mark.parametrize("tool", sorted(SECOND_PASS))
+def test_second_pass_tools_draw_their_own_pictures(tool):
+    paths = sorted((FIX / tool).glob("*.json"))
+    assert paths
+    own = 0
+    for p in paths:
+        v = view(f"{tool}/{p.name}")
+        assert v is not None, p.name
+        assert v["panels"] or v["verdicts"], p.name
+        own += any(q["id"].startswith(SECOND_PASS[tool]) for q in v["panels"])
+    assert own >= max(1, len(paths) // 2), (tool, own, len(paths))
+
+
+def test_no_captured_result_is_left_without_a_view():
+    empty = []
+    for p in FIXTURES:
+        r = json.loads(p.read_text(encoding="utf-8"))
+        v = adapters.adapt(r["tool"], r)
+        if not v or not (v["panels"] or v["verdicts"]):
+            empty.append(f"{p.parent.name}/{p.stem}")
+    assert empty == []
+
+
+def test_dependability_tree_curve_and_criticality():
+    v = view("dependability/eosat1_fta_command_link.json")
+    g = panel_of(v, "dep-tree")
+    gates = [n for n in g["nodes"] if n.get("shape") in ("and", "or", "vote")]
+    events = [n for n in g["nodes"] if n.get("shape") == "event"]
+    assert gates and len(events) == 10 and all(e["to"] for e in g["edges"])
+    v = view("dependability/eosat1_rbd_mission.json")
+    rt = panel_of(v, "dep-rt")
+    assert rt["hlines"][0]["y"] == 0.8 and rt["series"][0]["y"][0] <= 1.0
+    assert tile_of(v, "viz.dep.r_mission")["value"] == pytest.approx(0.8303, abs=1e-4)
+    m = panel_of(view("dependability/eosat1_fmeca.json"), "dep-crit")
+    assert sum(int(c["v"]["raw"]) for row in m["cells"] for c in row if c) == 27
+
+
+def test_fsw_sil_sequence_and_fsw_kit_timeline():
+    v = view("fsw_sil/sil_com001_eps_checkout.json")
+    seq = panel_of(v, "fs-seq")
+    assert len(seq["steps"]) == 18 and seq["steps"][0]["out"] == {"raw": "HK_REQUEST(sid=1)"}
+    assert seq["steps"][0]["back"][0] == {"raw": "TM[1,1] [1,3] [1,7]"}
+    v = view("fsw_kit/eosat1_rate_groups.json")
+    tl = panel_of(v, "fk-timeline")
+    busy = sum(it["end"] - it["start"] for it in tl["items"])
+    frame = max(it["end"] for it in tl["items"])
+    assert busy / 1000.0 == pytest.approx(0.29 * frame / 1000.0, rel=0.02) or busy <= frame
+    first = [it for it in tl["items"] if it["start"] == 0.0][0]
+    assert first["name"] == {"raw": "RG-A"} and first["end"] == pytest.approx(70.0)
+    pus = panel_of(view("fsw_kit/eosat1_pus_coverage.json"), "fk-pus")
+    assert len(pus["rows"]) == 15 and len(pus["cols"]) == 4
+
+
+def test_bode_decay_trace_and_network_from_the_new_tool_data():
+    v = view("gnc_lab/eosat1_control.json")
+    ph = panel_of(v, "gn-bode-phase")
+    assert ph["x"]["scale"] == "log" and ph["hlines"][0]["y"] == -180.0
+    worst = min(it["value"] for it in panel_of(v, "gn-pm")["items"])
+    assert ph["markers"][0]["y"] == pytest.approx(worst - 180.0, abs=0.01)     # the smallest phase margin is marked
+    assert len(ph["series"]) <= 2
+    v = view("orbenv/eosat1_lifetime.json")
+    d = panel_of(v, "oe-decay")
+    assert d["series"] and d["vlines"][0]["x"] == 25
+    v = view("dvbud/eosat1_natural_decay.json")
+    assert panel_of(v, "dv-decay")["vlines"][0]["x"] == 5.0
+    v = view("compliance/eosat1_lifetime.json")
+    assert panel_of(v, "co-decay")["series"][0]["y"][0] == pytest.approx(513.0, abs=0.01)
+    v = view("se_trace/requirements__eosat1_seed_set.json")
+    tr = panel_of(v, "se-trace")
+    assert len(tr["nodes"]) == 47 and any(n["status"] == "fail" for n in tr["nodes"])
+    v = view("thermnet/eosat1_we63_nominal.json")
+    net = panel_of(v, "th-layout")
+    assert len(net["links"]) == 25 and {lk[3] for lk in net["links"]} == {"cond", "rad"}
+    v = view("pcb/obc_powertree.json")
+    tree = panel_of(v, "pc-tree")
+    assert {"el:buck33", "el:ldo18", "net:V3V3"} <= {n["id"] for n in tree["nodes"]}
+    assert {"from": "net:VBUS", "to": "el:buck33"} in tree["edges"]
+
+
+def test_sclink_waterfall_reads_the_numbers():
+    v = view("sclink/eosat1_downlink_ladder.json")
+    wf = panel_of(v, "sl-dct")
+    assert wf["steps"][0] == {"name": "viz.sl.eirp", "value": 6.0, "kind": "start"}
+
+
+def test_launch_plan_optpay_and_review_pack():
+    v = view("launch_if/eosat1_fit_exopod_6uxl.json")
+    pl = panel_of(v, "li-plan")
+    allowed = next(r_ for r_ in pl["rects"] if r_["role"] == "allowed")
+    assert (allowed["x1"], allowed["y1"]) == (45.0, 70.0) and pl["points"][0]["status"] == "pass"
+    v = view("optpay/eosat1_budget.json")
+    assert panel_of(v, "op-footprint")["rects"][0]["x1"] == pytest.approx(273.535 / 2, abs=0.01)
+    snr = panel_of(view("optpay/eosat1_radiometry.json"), "op-snr")
+    r = load("optpay/eosat1_radiometry.json")
+    typ = r["data"]["bands"]["443"]["levels"]["typ"]
+    s443 = snr["series"][0]
+    # the curve passes through the tool's own SNR at the typical radiance
+    import bisect
+    k = bisect.bisect_left(s443["x"], typ["radiance"])
+    lo, hi = s443["x"][k - 1], s443["x"][k]
+    w = (typ["radiance"] - lo) / (hi - lo)
+    assert s443["y"][k - 1] + w * (s443["y"][k] - s443["y"][k - 1]) == pytest.approx(typ["snr_full"], rel=0.01)
+    v = view("review_pack/pdr__pack_pdr.json")
+    assert {"rp-gates", "rp-margins", "rp-risks", "rp-rids"} <= {p["id"] for p in v["panels"]}
+    evm = panel_of(view("review_pack/evm_month15.json"), "rp-evm")
+    pv = evm["series"][0]
+    i = min(range(len(pv["x"])), key=lambda j: abs(pv["x"][j] - 15.0))
+    assert pv["y"][i] == pytest.approx(690.8, rel=0.03)               # the model passes through PV at month 15

@@ -1,0 +1,1 @@
+{"state": "done", "tool": "ait_kit", "source": "case", "case": "ait_eps_001_procedure.yaml", "lang": "en", "context": {"phase": "D"}, "exit_code": 0, "passed": true, "error": null, "denied": false}

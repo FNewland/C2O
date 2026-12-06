@@ -1,4 +1,4 @@
-"""Figure 13.1: EOSAT-1 propulsion schematic (prop.yaml): tank, pressure transducer, filter, latch valves A/B in parallel, flow-control valve, catalyst-bed heater, thruster; inhibits marked. Schematic."""
+"""Figure 13.1: former EOSAT-1 propulsion schematic (LMP-103S module, baseline until 2026-12-04; values in analysis/ch09_common.py FORMER_MONOPROP): tank, pressure transducer, filter, latch valves A/B in parallel, flow-control valve, catalyst-bed heater, thruster; inhibits marked. Schematic."""
 import json, math, sys
 from pathlib import Path
 HERE = Path(__file__).resolve()

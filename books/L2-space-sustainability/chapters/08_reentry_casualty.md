@@ -2,7 +2,7 @@
 
 Every object that leaves low Earth orbit by drag comes back through the atmosphere, and most of it does not reach the ground. The heating of entry melts and vaporises aluminium structure, electronics and solar cells; what survives is a small set of compact, dense, high-melting parts that fall to the surface at their terminal speed. A requirement written in 2017 and carried into ESA's 2023 debris requirements caps the risk those survivors pose: the expected number of human casualties from one uncontrolled re-entry must stay below 1 in 10 000 [ESSBSTU004; ESSBSTU007].
 
-For a 12 kg CubeSat the answer is usually reassuring, and this chapter will show that EOSAT-1's screening finds no survivor that counts. That result is still worth deriving. The method is the same one that decides whether a 1 000 kg spacecraft needs a controlled re-entry; the margin can be lost by one design choice, and the chapter shows a titanium tank doing exactly that; and design for demise has an environmental cost in the upper atmosphere that the casualty requirement does not see.
+For a 12 kg CubeSat the answer is usually reassuring, and this chapter will show that EOSAT-1's screening finds no survivor that counts. That result is still worth deriving. The method is the same one that decides whether a 1 000 kg spacecraft needs a controlled re-entry; the margin can be lost by one design choice, and the chapter shows a titanium propellant tank, of the kind EOSAT-1's former monopropellant module carried, doing exactly that; and design for demise has an environmental cost in the upper atmosphere that the casualty requirement does not see.
 
 The physics here is taught to the depth a design engineer needs to screen a design and to read the output of the tools a licence quotes, ESA's DRAMA/SARA and NASA's DAS [ESSBHBU002; NASASTD871914C]. O3, *Space Situational Awareness Analysis*, treats re-entry prediction; Chapter 12 of this volume returns to what re-entry puts into the atmosphere.
 
@@ -40,7 +40,7 @@ This is the form derived by Sutton and Graves for arbitrary gas mixtures [Sutton
 
 In an uncontrolled re-entry the point of impact is set by the atmosphere and is uncertain by thousands of kilometres along the ground track until hours before the event. The casualty risk is therefore an expectation over every place the debris might fall, weighted by the population there.
 
-A controlled re-entry removes that uncertainty. ESA defines it as one in which the impact of surviving debris is confined to a designated area no longer than one revolution's ground track [ESSBSTU007, 3.2.9], usually in the South Pacific. It needs a final burn large enough to put the perigee deep in the atmosphere, typically below about 50 km, delivered quickly at a planned point. Chapter 6 showed that for EOSAT-1 this would cost 133.4 m/s from 513 km, twice its whole capability, and that its 0.14–0.33 N thruster could not deliver it in one pass. EOSAT-1 re-enters uncontrolled, and its compliance rests on demise.
+A controlled re-entry removes that uncertainty. ESA defines it as one in which the impact of surviving debris is confined to a designated area no longer than one revolution's ground track [ESSBSTU007, 3.2.9], usually in the South Pacific. It needs a final burn large enough to put the perigee deep in the atmosphere, typically below about 50 km, delivered quickly at a planned point. Chapter 6 showed that for EOSAT-1 this would cost 133.4 m/s from 513 km, and that its 0.80 mN thruster would need about 1 800 arcs over four months to deliver it, which leaves no control over where it re-enters. EOSAT-1 re-enters uncontrolled, and its compliance rests on demise.
 
 ESA's requirements state the preferences: design for demise first, controlled re-entry second, other practices approved by the agency third [ESSBSTU007, 5.5 b]. Large constellations face a stricter limit of 10⁻⁶ per re-entry or a controlled re-entry (5.5 d).
 
@@ -211,7 +211,6 @@ For EOSAT-1 the quantity is small. If about 4 kg of the spacecraft is aluminium 
 **Inputs.**
 
 - Break-up at 78 km [ESSBHBU003], state from the parent's decay with B = 25.5 kg/m²: 6 725.8 m/s, γ = −1.675°.
-- Propellant tank: aluminium alloy, 560 cm³ (prop.yaml), 0.18 kg (X-3, an assumption), modelled as a thin spherical shell of radius 51.1 mm and wall 2.03 mm.
 - Reaction-wheel flywheels: four steel discs of 0.10 kg (X-5); radius 32.2 mm from the configured rotor inertia $I_w = m r^2/2$ = 5.2 × 10⁻⁵ kg·m² (aocs.yaml), thickness 3.87 mm.
 - Imager optics: 0.30 kg of glass (X-4), modelled as three elements of 0.10 kg, 50 mm diameter, 20.4 mm thick [ASSUMPTION: split into three elements].
 - Magnetorquer cores: three soft-iron rods of 0.03 kg, 8 mm diameter, 75.8 mm long [EXTENSION X-11, an assumption: core mass not in the configuration].
@@ -227,7 +226,6 @@ For EOSAT-1 the quantity is small. If about 4 kg of the spacecraft is aluminium 
 
 | Component | Number | Mass each (kg) | β (kg/m²) | Heat to demise (kJ) | Verdict | Demise altitude (km) |
 |---|---|---|---|---|---|---|
-| Propellant tank (Al, X-3) | 1 | 0.18 | 21.9 | 166.1 | demises | 74.2 |
 | Reaction-wheel flywheel (steel, X-5) | 4 | 0.10 | 54.7 | 97.0 | demises | 68.7 |
 | Optical element (glass, X-4) | 3 | 0.10 | 56.1 | 100.8 | demises | 70.0 |
 | Magnetorquer core (iron) | 3 | 0.03 | 59.8 | 27.9 | demises | 75.0 |
@@ -240,7 +238,7 @@ At nominal heating, every listed part demises, and the casualty area and expecta
 
 ![Figure 8.3](figures/out/fig_l2_8_3_budget.png)
 
-**Figure 8.3** — EOSAT-1 demise screen: ratio of the heat absorbed to the heat needed for demise, by component, for heat input scaled by 0.6, 1.0 and 1.4, and for the titanium tank variant of Worked Example 8.3.
+**Figure 8.3** — EOSAT-1 demise screen: ratio of the heat absorbed to the heat needed for demise, by component, for heat input scaled by 0.6, 1.0 and 1.4, and for the titanium tank of Worked Example 8.3.
 
 **Checks.**
 
@@ -248,9 +246,11 @@ At nominal heating, every listed part demises, and the casualty area and expecta
 - *Benchmark.* The same model reproduces ESA's threshold for steel flywheels of about 1 kg (§8.2.2); EOSAT-1's are an order of magnitude lighter, so their demise is expected, and the sensitivity case shows how much margin that leaves.
 - *Order of magnitude.* A casualty expectation below 10⁻⁴ needs a casualty area below about 6 m² at the assumed population density; the worst case found, 1.65 m², is well inside.
 
-**What the screen does not cover.** Parts not listed (the star tracker's optics, the S-band patch, fasteners, the thruster's catalyst bed and nozzle, the GPS antenna), the shielding of internal parts until their housings fail, and the scatter of break-up altitude. A licence submission would rerun the screen in DRAMA/SARA or DAS with the full parts list and report the probabilistic result ESA asks for [ESSBSTU007, 5.5 c; ESSBHBU002]. The thruster deserves attention there, because catalyst beds and nozzles of monopropellant thrusters are made of high-temperature alloys.
+**What the screen does not cover.** Parts not listed (the star tracker's optics, the S-band patch, fasteners, the iodine thruster (0.82 kg dry by estimate, materials not published), the GPS antenna), the shielding of internal parts until their housings fail, and the scatter of break-up altitude. A licence submission would rerun the screen in DRAMA/SARA or DAS with the full parts list and report the probabilistic result ESA asks for [ESSBSTU007, 5.5 c; ESSBHBU002]. The thruster deserves attention there: it is the densest unit on board after the battery, and its maker publishes neither its materials nor its dry mass, so its demise cannot be screened until the supplier provides them.
 
 ### 8.6.2 Worked Example 8.3: titanium or aluminium tank
+
+EOSAT-1's iodine thruster has no propellant tank. Its former monopropellant module had a 560 cm³ spherical tank, assumed aluminium alloy of 0.18 kg (X-3), which demised in the screen at 74.2 km. The tank remains the classic design-for-demise choice, so this example keeps it.
 
 *Inputs.* The same 560 cm³ spherical tank in Ti-6Al-4V. [ASSUMPTION: 1.0 mm wall, as a manufacturing minimum gauge, giving 0.146 kg; a 2.0 mm wall, 0.291 kg, as a heavier variant.]
 
@@ -264,7 +264,7 @@ At nominal heating, every listed part demises, and the casualty area and expecta
 
 A titanium tank would not break the 10⁻⁴ requirement on its own: 7.67 × 10⁻⁶ is 7.7 % of the limit. It would change the verdict from "nothing survives" to "one known survivor". A known survivor enters every future casualty budget for a successor that adds parts. It cannot be designed away later without requalifying the propulsion module. And a spacecraft with no survivors meets the constellation limit of 10⁻⁶ that a fleet of EOSAT-1 successors would face, while one with a titanium tank exceeds it by a factor of 7.7.
 
-The trade is the familiar one between pressure-vessel mass and demise. ESA's guidelines name aluminium tanks as a high-effectiveness design-for-demise measure [ESSBHBU003]. For EOSAT-1 the choice is already made in the assumed configuration (X-3), and its value lies in keeping the casualty budget empty.
+The trade is the familiar one between pressure-vessel mass and demise. ESA's guidelines name aluminium tanks as a high-effectiveness design-for-demise measure [ESSBHBU003]. For EOSAT-1's former module the choice was made in the assumed configuration (X-3), and its value lay in keeping the casualty budget empty; the iodine baseline removed the tank altogether.
 
 ### 8.6.3 Re-entry in the operations plan
 
@@ -276,7 +276,7 @@ For a spacecraft with a non-zero casualty risk the plan grows: the operator info
 
 **L2-DR-12: EOSAT-1's demise case rests on assumed masses and materials, and its margin on the flywheels is small.**
 
-*Finding.* At nominal heating the screen finds no survivor. With 40 % less heating the four steel flywheels survive with 43.7 J each (casualty expectation 2.66 × 10⁻⁵, below the limit). The tank material and mass (X-3), the optics (X-4), the flywheel mass (X-5), the magnetorquer cores and the cell masses are assumptions.
+*Finding.* At nominal heating the screen finds no survivor. With 40 % less heating the four steel flywheels survive with 43.7 J each (casualty expectation 2.66 × 10⁻⁵, below the limit). The iodine thruster is not in the screen, because its materials and dry mass are not published. The optics (X-4), the flywheel mass (X-5), the magnetorquer cores and the cell masses are assumptions.
 
 *Options.* (1) Replace X-3 to X-5 with datasheet values for a named propulsion module, imager and wheel (S5, P1, S4) and rerun the screen. (2) Run DRAMA/SARA with the full parts list before CDR, as ESA's verification guidelines describe. (3) For the successor, specify aluminium flywheel rims, which ESA rates highly for demise.
 
@@ -296,7 +296,7 @@ For a spacecraft with a non-zero casualty risk the plan grows: the operator info
 | Casualty area | $A_c = \sum(0.6 + \sqrt{A_i})^2$; fragments counted at ≥ 15 J; small fragments carry a 0.36 m² halo each |
 | Requirement | $E_c < 10^{-4}$ per re-entry (about 6 m² of casualty area at world-mean density); 10⁻⁶ or controlled re-entry for constellations |
 | Latitude | A 97.39° orbit spends a third of its time poleward of 60°; world-average density is a reasonable screen |
-| EOSAT-1 | No survivor at nominal heating; flywheels survive at 0.6 × heating, $E_c$ = 2.66 × 10⁻⁵; titanium tank would survive, $E_c$ = 7.67 × 10⁻⁶ |
+| EOSAT-1 | No survivor at nominal heating; flywheels survive at 0.6 × heating, $E_c$ = 2.66 × 10⁻⁵; a titanium tank of the former module's size would survive, $E_c$ = 7.67 × 10⁻⁶; iodine thruster not screened |
 | Atmosphere | Demise delivers metal to the upper atmosphere; for EOSAT-1 at most about 7.6 kg of alumina |
 
 ---
@@ -323,7 +323,7 @@ For a spacecraft with a non-zero casualty risk the plan grows: the operator info
 
 1. Surface $2\pi r^2 + 2\pi r t$ = 0.0339 m²; mean projected area 0.0085 m²; casualty area $(0.6 + \sqrt{0.0085})^2$ = 0.479 m².
 2. The casualty expectation weights the casualty area by the population under the ground track; the time spent over each latitude depends on the inclination. Orbits of about 40–55° dwell over the populated mid-latitudes and would be underestimated by a world average.
-3. Tank (aluminium, demises at 74.2 km; would survive if titanium), flywheels (steel, demise at 68.7 km nominally, survive at 0.6 × heating), optics (glass, demise at 70.0 km in the screen; glass is poorly modelled by a melt criterion), magnetorquer cores (0.03 kg, far below 1.5 kg), cells (small 18650 cells, expected to demise and screened as demising), thruster catalyst bed and nozzle (not screened; flag for DRAMA/SARA).
+3. Iodine thruster (materials not published; not screened, flag for DRAMA/SARA), former propellant tank (aluminium, demised at 74.2 km; would survive if titanium), flywheels (steel, demise at 68.7 km nominally, survive at 0.6 × heating), optics (glass, demise at 70.0 km in the screen; glass is poorly modelled by a melt criterion), magnetorquer cores (0.03 kg, far below 1.5 kg), cells (small 18650 cells, expected to demise and screened as demising), star-tracker optics and GPS antenna (not screened).
 4. Open answer.
 5. When the casualty expectation of an uncontrolled re-entry exceeds 10⁻⁶ (ESA, large constellations). It adds a high-thrust final burn, propellant for it, attitude control and commanding at the end, and a re-entry notification plan.
 6. $A_c$ = 40 × (0.6 + 0.224)² = 27.13 m²; $E_c$ = 4.36 × 10⁻⁴, above 10⁻⁴: a controlled re-entry or design for demise is needed.

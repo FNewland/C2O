@@ -76,7 +76,7 @@ VALIDATES = {"V09": "thermal", "V07": "structural"}
 # protoflight, A acceptance, P pre-launch, O in-orbit), events, model used by
 # the analysis if any, configuration status (None = compliant by design).
 R = [
-    ("R01", f"Wet mass at launch <= {wet:.2f} kg", "IA", "S", "P", ["V01", "V04", "V14"], None, None),
+    ("R01", f"Wet mass at launch <= {wet:.3f} kg", "IA", "S", "P", ["V01", "V04", "V14"], None, None),
     ("R02", f"Stowed envelope within {bus[0]} x {bus[1]} x {bus[2]} mm", "IT", "S", "Q", ["V04", "V07"], None, None),
     ("R03", "CG within the CDS 6U box (+/-45, +/-20, +/-70 mm)", "AT", "S", "P", ["V01", "V04"], None, None),
     ("R04", f"Battery energy >= {eps['battery']['capacity_wh']:.0f} Wh at BOL", "RT", "E", "A", ["V02", "V05"], None, None),
@@ -109,7 +109,7 @@ R = [
     ("R27", "Three independent inhibits on RF transmission", "RTI", "S", "P", ["V01", "V13", "V14"], None, None),
     ("R28", "RBF pin and deployment switches remove all power", "IT", "S", "P", ["V04", "V13", "V14"], None, None),
     ("R29", f"All {len(proc_ids)} procedures validated against the flight database", "T", "S", "P", ["V03", "V12"], None, None),
-    ("R30", f"Propellant {prop['propellant_mass_kg']:.3f} kg loaded, module leak-tight", "TI", "S", "P", ["V14"], None, None),
+    ("R30", f"Iodine {prop['propellant_mass_kg']:.3f} kg on board as delivered, propulsion inhibits in place", "IT", "S", "P", ["V14"], None, None),
 ]
 
 RATES = {"T": 4.0, "A": 3.0, "R": 1.0, "I": 0.5}   # person-days per method instance [ASSUMPTION, Problem 2.7]

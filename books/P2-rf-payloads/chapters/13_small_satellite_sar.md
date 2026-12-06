@@ -281,7 +281,7 @@ Figure 13.1, introduced in Section 13.1.2, sets the demand of the ICEYE-class ra
 
 | Budget | Demand | EOSAT-1 provides | Verdict |
 |---|---|---|---|
-| Mass | about 85 kg spacecraft class | 12.40 kg wet | Does not fit |
+| Mass | about 85 kg spacecraft class | 12.378 kg wet | Does not fit |
 | Antenna area | 1.07 m² minimum (1.28 m² flown) | 0.0827 m² largest face | Needs a deployable of 13–15 face areas |
 | Peak DC power | 13.3 kW | 5.23 kW maximum transfer | Pulse buffer required (4.6 mF at 10 % droop) |
 | Take power, 60 s | 2050 W | 1116 W with the bus above 28.4 V | Bus sheds loads after 5 s |

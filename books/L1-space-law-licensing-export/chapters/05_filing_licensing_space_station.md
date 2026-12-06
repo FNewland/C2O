@@ -282,7 +282,7 @@ With the procedure, calendar and data sheet settled, the CPC-2-6-02 application 
 | 5.1.2 Eligibility | University as a Canadian corporation; Radiocommunication Regulations s. 9 | University legal office |
 | 5.1.3 Direction and control | Primary control facility and operations centre in Ottawa; commands originated there and relayed by five stations | E-2; Mission Manager |
 | 5.1.4 RR compliance | Art. 5 allocations and footnotes (Chapter 4); Art. 21 PFD with E-5 caps; Art. 22 cessation by telecommand | Chapter 4, Chapter 6; S8 |
-| 5.1.6 Technical plan | Orbit (Table 5.2); 6U, smallest dimension above 10 cm; collision-avoidance capability (thruster, 0.33 N); collision probabilities | Chapter 12; flight dynamics |
+| 5.1.6 Technical plan | Orbit (Table 5.2); 6U, smallest dimension above 10 cm; collision-avoidance capability (iodine ion thruster, 0.80 mN; a 0.1 m/s avoidance manoeuvre is a 26 min arc); collision probabilities | Chapter 12; flight dynamics |
 | 5.1.7 Affidavit | Notarised, signed ≤ 60 days before submission | University finance office |
 | 5.1.8 Debris plan | Disposal to 513 × 390 km, residual life 4.17 yr at solar minimum; disposal reliability; ±30 km environment assessment; conjunction procedures | Chapter 12, NUMBERS.md H4; D4 for reliability |
 
@@ -342,7 +342,7 @@ For EOSAT-1 (T-0 2026-08-20) the book recommends the standard API route and a re
 
 **5.5** Eligible on revenue while E-3 holds (no pecuniary interest, no revenue, CPC-2-6-02 §7.4); not eligible once imagery is sold, so the licence must become a regular licence (an amendment before the change, §8.2). The no-protection condition means no regulatory remedy if interference blocks the only command uplink.
 
-**5.6** Natural decay 4.95 yr (mean) and 14.15 yr (solar minimum); disposal to 513 × 390 km costs 34.32 m/s; residual life 1.46 yr (mean) and 4.17 yr (solar minimum), 0.83 yr inside the five-year limit at solar minimum. As launched (2026-08-20), the updated conditions of SMSE-009-26 do not bind EOSAT-1 (D19: launches from 2028-04-01 or 2028-06-23); CPC-2-6-02 §5.1.8 still asks for five-year disposal in the application, so the plan meets it voluntarily.
+**5.6** Natural decay 4.95 yr (mean) and 14.15 yr (solar minimum); disposal to 513 × 390 km costs 34.32 m/s impulsive, 35.60 m/s flown as 20-minute arcs (38.06 m/s with the fixed-attitude allowance); residual life 1.46 yr (mean) and 4.17 yr (solar minimum), 0.83 yr inside the five-year limit at solar minimum. As launched (2026-08-20), the updated conditions of SMSE-009-26 do not bind EOSAT-1 (D19: launches from 2028-04-01 or 2028-06-23); CPC-2-6-02 §5.1.8 still asks for five-year disposal in the application, so the plan meets it voluntarily.
 
 **5.7** New T-0 2028-02-20. ISED application by 2027-08-18, operational licence by 2027-12-22, RSSSA application by 2027-06-25. No. 11.44 deadline 2031-08-20: 3.50 years used, 3.50 years left. Not bound by D19 (41 days before 2028-04-01). Largest whole-month slip before 2028-04-01: 19 months. (A slip of 20 months, to 2028-04-20, would be bound.)
 

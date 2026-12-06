@@ -245,16 +245,20 @@ v_selected = next(v for v in std_ratings if v >= v_rated_min)
 stress_ratio = v_worst / v_selected
 
 # ---------------------------------------------------------------------------- H6
+# Former LMP-103S blowdown tank, held constants (prop.yaml at commit 300f32c). The iodine thruster
+# that replaced it on 2026-12-04 has no pressurised tank (iodine vapour <= 12.1 kPa at 113.7 C).
+FORMER_TANK = {"tank_volume_cm3": 560.0, "propellant_mass_kg": 0.400, "propellant_density_kg_m3": 1240.0,
+               "tank_pressure_bol_bar": 22.0, "tank_pressure_eol_bar": 9.33}
 E_bat_kJ = float(eps["battery"]["capacity_wh"]) * 3.6           # Wh -> kJ
-V_tank = float(prop["tank_volume_cm3"]) * 1e-6
-V_prop = float(prop["propellant_mass_kg"]) / float(prop["propellant_density_kg_m3"])
+V_tank = float(FORMER_TANK["tank_volume_cm3"]) * 1e-6
+V_prop = float(FORMER_TANK["propellant_mass_kg"]) / float(FORMER_TANK["propellant_density_kg_m3"])
 V_ull = V_tank - V_prop
-p0 = float(prop["tank_pressure_bol_bar"]) * 1e5
+p0 = float(FORMER_TANK["tank_pressure_bol_bar"]) * 1e5
 pa = 1.01325e5
 E_iso = p0 * V_ull * math.log(p0 / pa)
 gam = 1.4                                                       # [ASSUMPTION] N2 pressurant
 E_adi = p0 * V_ull / (gam - 1) * (1 - (pa / p0) ** ((gam - 1) / gam))
-p_eol_check = float(prop["tank_pressure_bol_bar"]) * V_ull / V_tank   # vs tank_pressure_eol_bar
+p_eol_check = float(FORMER_TANK["tank_pressure_bol_bar"]) * V_ull / V_tank   # vs tank_pressure_eol_bar
 
 # ---------------------------------------------------------------------------- report
 res = {
@@ -262,8 +266,8 @@ res = {
         "design_life_years": design_life_y, "T_hours": T, "wheels": n_wheels,
         "dormant_ratio": DORMANT, "fit_table": str(RATES.relative_to(ROOT)),
         "battery_wh": eps["battery"]["capacity_wh"], "v_bat_max": v_bat_max, "v_ov": v_ov,
-        "tank_cm3": prop["tank_volume_cm3"], "tank_bar_bol": prop["tank_pressure_bol_bar"],
-        "propellant_kg": prop["propellant_mass_kg"], "rho": prop["propellant_density_kg_m3"],
+        "tank_cm3_former": FORMER_TANK["tank_volume_cm3"], "tank_bar_bol_former": FORMER_TANK["tank_pressure_bol_bar"],
+        "propellant_kg": prop["propellant_mass_kg"], "propellant": prop["propellant"], "rho_former": FORMER_TANK["propellant_density_kg_m3"],
     },
     "H1": {"R_3y_redundant": R_red, "R_3y_single_string": R_ss, "R_1y_redundant": R_red_1y,
            "R_3y_MC": R_mc, "MC_1sigma": se_mc, "MC_minus_closed_in_sigma": (R_mc - R_red) / se_mc,
@@ -277,7 +281,7 @@ res = {
     "H5": {"V_worst": v_worst, "V_rated_min": v_rated_min, "V_selected": v_selected,
            "stress_ratio": stress_ratio},
     "H6": {"E_battery_kJ": E_bat_kJ, "V_ullage_cm3": V_ull * 1e6, "E_iso_J": E_iso, "E_adi_J": E_adi,
-           "p_eol_check_bar": p_eol_check, "p_eol_config_bar": prop["tank_pressure_eol_bar"]},
+           "p_eol_check_bar": p_eol_check, "p_eol_config_bar_former": FORMER_TANK["tank_pressure_eol_bar"]},
 }
 
 if "--json" in sys.argv and __name__ == "__main__":
@@ -309,4 +313,4 @@ print(f"   worst bus {v_worst} V / 0.60 = {v_rated_min:.1f} V minimum rating -> 
 print("\nH6 stored energies")
 print(f"   battery {E_bat_kJ:.0f} kJ; ullage {V_ull*1e6:.1f} cm3 at {p0/1e5:.0f} bar; pneumatic energy "
       f"{E_adi:.0f} J (adiabatic, N2) to {E_iso:.0f} J (isothermal)")
-print(f"   ullage check: depletion pressure {p_eol_check:.2f} bar vs config {prop['tank_pressure_eol_bar']} bar")
+print(f"   ullage check (former tank): depletion pressure {p_eol_check:.2f} bar vs former config {FORMER_TANK['tank_pressure_eol_bar']} bar")

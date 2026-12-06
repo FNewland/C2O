@@ -1,0 +1,28 @@
+schema: c2o.review_pack.items/1
+title: EOSAT-1 PFM campaign nonconformances and deviations at the AR
+source: 'books/D2 Chapter 9 Worked Example 9B (E9-3 NCR teaching data set); Chapter 13 VCD sample; thread v3: RFD-001
+  open (action A-07). The NCR tally is D2''s teaching data, not the thread''s records'
+kind: assumed
+basis: '[ASSUMPTION D2 E9-3] NCR counts of the PFM campaign'
+items:
+- id: RFD-001
+  type: RFD
+  severity: major
+  status: open
+  review: PDR
+  requirements:
+  - SR-MASS-001
+  title: Wet mass 12.41 kg (weighed) above 12.00 kg; mission-specific allocation of the 6UXL slot requested (X-02),
+    not yet granted
+tallies:
+- type: NCR
+  review: QR
+  raised: 27
+  major: 5
+  closed:
+    QR:
+      major: 2
+      minor: 14
+    AR:
+      major: 3
+      minor: 18

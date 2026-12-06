@@ -2,16 +2,17 @@
    C2OVizApp.result(box, run, T)       the run's verdict tiles and pictures (true when drawn)
    C2OVizApp.preview(form, tool, doc)  the input preview above the editor's form
    Comparison: any element with data-viz-mine and data-viz-example (JSON view specs) is drawn
-   with C2OViz.compare when the page loads; data-viz-labels may give {"mine": .., "example": ..}. */
+   with C2OViz.compare when the page loads; data-viz-labels may give {"mine": .., "example": ..}.
+   Worked example: any element with data-viz-run (a stored run's view spec) is drawn as a result. */
 (function () {
   "use strict";
-  function result(box, r, T) {
+  function result(box, r, T, hid) {
     if (!window.C2OViz || !r.viz || !((r.viz.panels || []).length || (r.viz.verdicts || []).length)) return false;
     const sec = document.createElement("section");
     sec.className = "viz-result";
-    sec.setAttribute("aria-labelledby", "viz-result-h");
+    sec.setAttribute("aria-labelledby", hid || "viz-result-h");
     const hd = document.createElement("h4");
-    hd.id = "viz-result-h";
+    hd.id = hid || "viz-result-h";
     hd.textContent = T("viz.results");
     sec.appendChild(hd);
     box.appendChild(sec);
@@ -36,13 +37,18 @@
   }
   async function compareOnLoad() {
     const boxes = document.querySelectorAll("[data-viz-mine][data-viz-example]");
-    if (!boxes.length || !window.C2OViz) return;
+    const runs = document.querySelectorAll("[data-viz-run]");      // a worked example's stored runs
+    if ((!boxes.length && !runs.length) || !window.C2OViz) return;
     let cat = {};
     try {
       const lang = document.body.dataset.lang || "en";
       cat = (await (await fetch("/api/i18n?lang=" + lang, { credentials: "same-origin" })).json()).t || {};
     } catch (e) { cat = {}; }
     const T = (k, kw) => { let s = cat[k] || k; for (const n in kw || {}) s = s.split("{" + n + "}").join(String(kw[n])); return s; };
+    runs.forEach((b, i) => {
+      try { result(b, { viz: JSON.parse(b.dataset.vizRun) }, T, "viz-result-h-" + i); }
+      catch (e) { if (window.console) console.error(e); }
+    });
     boxes.forEach((b) => {
       try {
         const mine = JSON.parse(b.dataset.vizMine), ex = JSON.parse(b.dataset.vizExample);

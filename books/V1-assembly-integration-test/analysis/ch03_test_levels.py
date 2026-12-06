@@ -155,7 +155,7 @@ def part_d():
         fc = math.sqrt(apf * G0 / 12.7e-3) / (2 * math.pi)
         print(f"  {nm}: PF {apf:.3f} g; disp at 5 Hz {d5*1e3:.1f} mm 0-pk; crossover for 12.7 mm {fc:.2f} Hz")
     print(f"  sine needed if f1 < {1.5*100:.0f} Hz")
-    m = 12.40
+    m = 12.378  # wet mass, prop.yaml 12.0 + 0.378 kg iodine (iodine baseline 2026-12-04; was 12.40)
     for nm, n in (("axial", 10.0), ("lateral", 17.0)):
         F = m * n * G0; print(f"  QS {nm}: limit {n} g -> {F/1e3:.2f} kN; x1.25 {n*1.25:.2f} g -> {1.25*F/1e3:.2f} kN")
 

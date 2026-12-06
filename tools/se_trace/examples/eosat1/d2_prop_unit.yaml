@@ -1,0 +1,13 @@
+schema: c2o.eosat1_extensions/1
+# The one propulsion value books/D2 needs that prop.yaml does not hold: the wet mass of the
+# iodine thruster unit, from which D2 derives its dry mass (1.2 kg - prop.yaml propellant_mass_kg
+# = 0.822 kg). Since 2026-12-04 prop.yaml carries the NPT30-I2-class iodine thruster
+# (docs/compliance/EOSAT1_IODINE_BASELINE.md §2.1, §3.3). The former values of the LMP-103S module
+# stay in d2_former_prop.yaml for the tools that still cite them; the D2 cases here no longer read them.
+volume: D2
+extensions:
+  - key: d2.prop_unit.wet_mass_kg
+    value: 1.2
+    unit: kg
+    reason: "Wet mass of the NPT30-I2-1U iodine thruster unit; D2 mass budget item 'propulsion unit dry' = 1.2 kg - prop.yaml propellant_mass_kg (D2 X-01, Chapter 6 6B, Chapter 7 7A)"
+    source: "ThrustMe NPT30-I2 product brochure (c) 2021, read 2026-12-04, via docs/compliance/EOSAT1_IODINE_BASELINE.md §2.1; books/D2 analysis/d2_extensions.yaml prop_unit_wet_mass_kg"

@@ -1,0 +1,12 @@
+| Label | Value | Unit | Kind | Tool | Version | Inputs SHA-256 | Date | Check |
+|---|---|---|---|---|---|---|---|---|
+| tracked-wing area for nominal 22.9 W, worst_beta, EOL | 0.0893356 | m2 | calculated | c2o_powerbal | 0.1.0 | 4582c2adc620 | 2026-12-05 | forward route (orbit-average generation = load + recharge loss) 0.08934 m2 |
+| tracked-wing area for nominal 22.9 W, max_eclipse, EOL | 0.0860048 | m2 | calculated | c2o_powerbal | 0.1.0 | ce5f968b8fc2 | 2026-12-05 | forward route (orbit-average generation = load + recharge loss) 0.08600 m2 |
+| tracked-wing area for nominal_imaging 26.5 W, worst_beta, EOL | 0.114273 | m2 | calculated | c2o_powerbal | 0.1.0 | 027d17d81d04 | 2026-12-05 | forward route (orbit-average generation = load + recharge loss) 0.11427 m2 |
+| tracked-wing area for nominal_imaging 26.5 W, max_eclipse, EOL | 0.109388 | m2 | calculated | c2o_powerbal | 0.1.0 | 5127f8d77744 | 2026-12-05 | forward route (orbit-average generation = load + recharge loss) 0.10939 m2 |
+| tracked-wing area for arc_campaign 39.2 W, worst_beta, EOL | 0.202247 | m2 | calculated | c2o_powerbal | 0.1.0 | 8132a85edf30 | 2026-12-05 | forward route (orbit-average generation = load + recharge loss) 0.20225 m2 |
+| tracked-wing area for arc_campaign 39.2 W, max_eclipse, EOL | 0.19188 | m2 | calculated | c2o_powerbal | 0.1.0 | 1b801410787e | 2026-12-05 | forward route (orbit-average generation = load + recharge loss) 0.19188 m2 |
+| battery nameplate energy, A_dod35 | 38.1039 | Wh | calculated | c2o_powerbal | 0.1.0 | 17ce2e01fc6d | 2026-12-05 | P t / (DoD eta (1 - fade)) = 22.90 x 0.5824 h / (0.3500 x 1 x 1) |
+| battery nameplate energy, B_cycle_life | 77.0165 | Wh | estimated | c2o_powerbal | 0.1.0 | 8ccc708adbba | 2026-12-05 | P t / (DoD eta (1 - fade)) = 22.90 x 0.5824 h / (0.1732 x 1 x 1) (D1 sect. 9.3.2 fit N = A DoD^-k to Preger et al. (2020), J. Electrochem. Soc. 167, 120532 (25 C, 0.5C/1C, cycles to 80 % capacity)) |
+| battery nameplate energy, B_cycle_life_fade20 | 96.2706 | Wh | estimated | c2o_powerbal | 0.1.0 | 83b75c0140f5 | 2026-12-05 | P t / (DoD eta (1 - fade)) = 22.90 x 0.5824 h / (0.1732 x 1 x 0.8) (D1 sect. 9.3.2 fit N = A DoD^-k to Preger et al. (2020), J. Electrochem. Soc. 167, 120532 (25 C, 0.5C/1C, cycles to 80 % capacity)) |
+| battery nameplate energy, C_safe_cold | 32.4465 | Wh | calculated | c2o_powerbal | 0.1.0 | a7ac651b1674 | 2026-12-05 | P t / (DoD eta (1 - fade)) = 19.50 x 0.5824 h / (0.3500 x 1 x 1) |

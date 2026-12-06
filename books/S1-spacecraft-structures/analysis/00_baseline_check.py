@@ -93,6 +93,7 @@ def main() -> dict:
     res: dict = {"inputs": {}, "H": {}}
 
     # ------------------------------------------------------------------ H1
+    PROP_DRY_KG = 0.82        # iodine thruster dry (tcs.yaml comment; prop.yaml estimate 1.2 - 0.378)
     m_dry = float(prop["sc_dry_mass_kg"])
     m_prop = float(prop["propellant_mass_kg"])
     m_wet = m_dry + m_prop
@@ -105,10 +106,11 @@ def main() -> dict:
         if "mass_kg" in n:
             node_mass[n["name"]] = float(n["mass_kg"])
     # Nodes given as capacitance: battery 0.5 kg BPX + 0.1 kg bracket (comment);
-    # prop module 1.15 kg dry (+0.4 kg propellant, not dry); thruster node 50 J/K
-    # (no mass stated -- carried inside the 1.15 kg module).
+    # iodine thruster 0.82 kg dry (tcs.yaml mass comment; its prop and thruster nodes are
+    # 600 and 200 J/K, both inside the 0.82 kg). Iodine baseline 2026-12-04: the former
+    # LMP-103S module was 1.15 kg dry, so the unallocated mass grows from 0.77 to 1.10 kg.
     node_mass["battery"] = 0.5 + 0.1
-    node_mass["prop_dry"] = 1.15
+    node_mass["prop_dry"] = PROP_DRY_KG
     sum_nodes = sum(node_mass.values())
     res["H"]["H1"] = {
         "m_dry_kg": m_dry, "m_prop_kg": m_prop, "m_wet_kg": m_wet,
@@ -138,7 +140,7 @@ def main() -> dict:
         "wing_py":     (1.07, (0.0, +b_ / 2 + 0.010, 0.0)),   # stowed, 10 mm stack
         "wing_my":     (1.07, (0.0, -b_ / 2 - 0.010, 0.0)),
         "payload":     (1.10, (0.0, 0.000, -0.183 + 0.176 / 2)),    # geometry.yaml payload on -Z centreline; 176 mm along Z
-        "prop_dry":    (1.15, (0.0, 0.000, +0.052)),    # 1U module above the imager; nozzle at its lower edge, z ~ 0
+        "prop_dry":    (PROP_DRY_KG, (0.0, 0.000, +0.052)),    # iodine unit above the imager (as the former 1U module)
         "propellant":  (m_prop, (0.0, 0.000, +0.052)),
         "battery":     (0.60, (0.0, -0.075, -0.090)),
         "obc":         (0.35, (0.0, +0.075, -0.090)),

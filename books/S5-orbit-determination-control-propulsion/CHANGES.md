@@ -1,5 +1,58 @@
 # S5 — Changes
 
+## 2026-12-04 — Iodine propulsion baseline (revision pass)
+
+EOSAT-1 moved from the LMP-103S (ADN) monopropellant blowdown module to an NPT30-I2-class iodine gridded-ion
+thruster (`docs/compliance/EOSAT1_IODINE_BASELINE.md`; `prop.yaml` after commit 5cc6af0). This pass brings S5 onto
+the new baseline and keeps chemical propulsion as teaching, with the former module as a labelled worked example.
+
+- **Scripts.** `analysis/ch09_common.py` now holds the former module's values explicitly (FORMER_MONOPROP, copied
+  from `prop.yaml` at 300f32c) and iodine helpers (`iodine()`, arc half-angle, arc efficiencies). Every script that
+  read a retired key (note §11.6: 00_baseline_check, ch01_baseline, ch09_common, ch09_execution_error,
+  ch09_finite_burn, ch09_impulsive, ch10_budget, ch11_cam_sizing, ch11_problems, ch12_nozzle, ch12_problems,
+  ch12_rocket_eq, ch13_blowdown, ch13_interfaces, ch15_disposal, ch16_pressure_levels, ch16_verification_matrix)
+  now runs: former values from FORMER_MONOPROP, iodine values from `prop.yaml`. Also retargeted: ch01_problems,
+  ch04_problems, ch08_problems, ch09_problems, ch10_deadband, ch10_problems, ch10_sensitivity,
+  ch11_commitment_point, ch14_ep_sizing (new block E8), ch14_problems, ch15_problems, ch16_problems,
+  review_independent_checks (new checks 19a–c). The catalyst-bed node values (50 J/K, 0.0417 W/K) are held in
+  ch13_interfaces from `tcs.yaml` at 300f32c. All rerun on 2026-12-04; former-baseline outputs reproduce the
+  3 December values exactly (ch13, ch15 lifetimes, ch12 nozzle unchanged).
+- **Figures rerun/changed:** 9.2 (iodine arcs), 9.3 (iodine activity timeline), 10.1 (low-thrust waterfall),
+  10.2 (now arcs against drag factor), 12.1, 12.2, 13.1/13.2 (labelled former), 14.1 (EOSAT-1 point), 15.1,
+  16.2 (iodine test flow); all ch9–16 figure scripts run.
+- **Chapters.** Ch 9: arcs of 20 min (0.0776 m/s, 76°), arc efficiencies 0.928/0.964 verified by integration,
+  disposal as 459 arcs over 30.1 days with the burn centre tracking the apogee (35.60 m/s), former six-burn
+  disposal kept as Worked example 9.4, execution errors per arc, block calibration, new interlocks and activity
+  timeline. Ch 10: low-thrust budget (65.76 m/s), capability 354/336.3/326.9 m/s, budget against the ratings
+  (814 N s, 283 h, 848 cycles), iodine check at 213 mg/arc, new break-even and S5-DR-04 options; former budget as
+  comparison. Ch 11: CAM as arcs, commitment-point chain with warm-up and half the arc. Ch 12: iodine exhaust
+  velocity, capability and total impulse; nozzle and pulse sections on the former module; iodine in Table 12.2.
+  Ch 13: §13.6 relabelled as the former module's worked design; trade with the NPT30-I2 and a controlled-goods
+  column; new §13.7 on why the baseline changed (pointing to L1 Chapter 8). Ch 14: new §14.8 on EOSAT-1's iodine
+  thruster (unit and export threshold, operating point and efficiency, storage and sublimation, warm-up, plume,
+  power per arc, module temperature, life, packaging); FEEP kept as §14.9 comparison. Ch 15: campaign disposal,
+  campaign reliability, iodine passivation; former tank passivation kept as a closed finding. Ch 16: reservoir
+  not a pressure vessel; former pressurised-hardware example kept; life test to 1270 cycles; inhibits, handling,
+  range safety, FDIR (S19 8001–8006), handover and a 19-row matrix generated from `prop.yaml`. Ch 1, 3, 4, 5, 7,
+  8 and front matter: baseline statements and problems. Appendices A, B (new B.5a arc efficiency), C, D (new
+  Tables D.4, D.4a, D.5), E, F.
+- **Findings.** Closed: S5-DR-08, -10, -11, -13 (kept as worked findings). Re-scoped: S5-DR-14 (inhibit
+  independence of the iodine unit), S5-DR-04 (closes on propellant, needs ~1450 cycles), S5-DR-12 (cheap fix with
+  iodine). New: S5-DR-15 (cycle reserve 500 < 505), S5-DR-16 (848 starts against 109 qualified; 1270-cycle life
+  test), S5-DR-17 (retrograde arcs need velocity tracking; INERTIAL gives 0.931), S5-DR-18 (module 50.6 °C
+  against +50 °C), S5-DR-19 (CAM commitment point: one orbit in the note, 1–11 min in this chain).
+- **Differences from the design note, for the author.** Capability after residual and start-up losses 326.9 m/s
+  (note 328: the note removes the residual from the initial mass). Sunlit arc 232° at eclipse fraction 0.356
+  (note 229°). Cycle reserve basis 505 (note and `prop.yaml` 500). S19 rule 8003 switches the heater off above
+  110 °C only (note §11.2 says it does so at the end of every arc). The paper gives 800–1300 V across the grids
+  (note 900–1300 V). The thrust-vector accuracy "< 1°" of note §2.1 is not in the brochure or the satsearch
+  listing read today; X4 takes 1° (3σ) pending the supplier. The geometric B of S5-DR-04 stays on 12.40 kg
+  (the iodine wet mass would lower it 0.2 %, inside the rounding of 21.3 kg/m²).
+- **Sources added/updated:** RAFALSKYI-2021 (full author list, issue, DOI, PMC, values), THRUSTME-NPT30,
+  SATSEARCH-NPT30, RSC-IODINE, CGP-REVIEW, EOSAT1-IODINE; all fetched 2026-12-04.
+- Not revised: REVIEW.md and `analysis/review_tools/` (records of the 3 December review, left as written);
+  `analysis/CHANGES_chNN.md`, `EXTENSIONS_chNN.md` (drafting logs).
+
 ## 2026-12-03 — Editorial review and integration (independent reviewer)
 
 - Reran all 113 analysis and figure runs from a clean shell: all pass, outputs deterministic. Two figure scripts that

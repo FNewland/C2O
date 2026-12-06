@@ -310,12 +310,12 @@ Script: `analysis/ch08_export.py` (run 2026-12-03; output `ch08_export.json`). I
 
 ### L1 — Numbers, Chapter 9 (Launch licensing and national regimes compared)
 
-Script: `analysis/ch09_regimes.py` (run 2026-12-01; output `analysis/ch09_regimes.json`). Inputs: `sim/configs/eosat1/` (geometry.yaml, prop.yaml, mission.yaml), `analysis/00_baseline_check.json` (H3, H4, H5), `analysis/ch10_insurance_mpl.json` (E_c), `analysis/ch12_debris.json` (D3 disposal variants, D8), `analysis/ch13_ops_calendar.json`. Labels: C calculated, A assumed, R read.
+Script: `analysis/ch09_regimes.py` (rerun 2026-12-04 on the iodine baseline; output `analysis/ch09_regimes.json`). Inputs: `sim/configs/eosat1/` (geometry.yaml, prop.yaml, mission.yaml), `analysis/00_baseline_check.json` (H3, H4, H5), `analysis/ch10_insurance_mpl.json` (E_c), `analysis/ch12_debris.json` (D3 disposal variants, D8), `analysis/ch13_ops_calendar.json`. Labels: C calculated, A assumed, R read.
 
 | Quantity | Value | Unit | Label | Inputs | Independent check |
 |---|---|---|---|---|---|
 | Smallest dimension | 10.0 | cm | R | geometry.yaml bus size_m [0.100, 0.226, 0.366] | equals ISED D9 / §25.122(c)(11) limit exactly (ch12 D9 also 10.0) |
-| Wet mass | 12.40 | kg | C | prop.yaml 12.0 + 0.400 | series baseline 12.40 kg |
+| Wet mass | 12.378 | kg | C | prop.yaml 12.0 + 0.378 iodine | series baseline 12.378 kg; ratio to 180 kg 0.0688 |
 | Wet mass / 180 kg | 0.0689 (6.9 %) | – | C | as above | 12.4/180 by hand |
 | Total in-orbit lifetime, 2-yr active, mean / solar min | 3.46 / 6.17 | yr | C | active 2.0 yr (prop.yaml dV budget) + H4 residual 1.46 / 4.17 | direct sum asserted in script; Ch 13 calendar gives 6.21 yr T-0→re-entry (solar min), the 0.04 yr difference = 14 days EOO→decommissioning |
 | Total in-orbit lifetime, 3-yr design life, mean / solar min | 4.46 / 7.17 | yr | C | eps.yaml design_life_years 3.0 + H4 | direct sum |
@@ -326,7 +326,7 @@ Script: `analysis/ch09_regimes.py` (run 2026-12-01; output `analysis/ch09_regime
 | Disposal for 4.0-yr residual (solar min): perigee / dV | 386.5 / 35.31 | km / m/s | R | ch12_debris.json D3 | Ch 12 owns |
 | dV increase over 34.32 m/s plan | 0.99 | m/s | C | 35.31 − 34.32 | by hand |
 | Active phase allowed with 4.0-yr residual | 2.0 | yr | C | 6 − 4.0 | by hand |
-| Casualty expectation (screening) | 3.239 × 10⁻⁵ (1 in 30 873) | – | C/A | ch10 / ch12 D8 (assumed component list) | second implementation in ch10 |
+| Casualty expectation (screening) | 2.686 × 10⁻⁵ (1 in 37 224) | – | C/A | ch10 / ch12 D8 (assumed component list) | second implementation in ch10 |
 | Surviving mass; counted pieces; 0.36 m² floor | 0.325; 6; 2.16 | kg; –; m² | C | ch10 json | DCA 2.314 m² > 2.16 m² |
 | Worst PFD excess at NOMINAL | 24.8 | dB | R | H3 | NUMBERS.md H3 |
 | UK orbital application latest (6 mo / 12 mo) | 2026-02-20 / 2025-08-20 | date | C | T-0 2026-08-20, CAP2602 | 181 days / 365 days (Feb 2026 has 28 days; no 29 Feb in interval) |
@@ -345,26 +345,26 @@ Script: `analysis/ch09_regimes.py` (run 2026-12-01; output `analysis/ch09_regime
 
 ### L1 — Numbers, Chapter 10 (Liability and insurance)
 
-Script: `analysis/ch10_insurance_mpl.py` (run 2026-12-01; output `analysis/ch10_insurance_mpl.json`). Casualty screening by SpaceCDF `reentry_casualty()` (design/packages/spacecdf-common/src/spacecdf_common/physics/debris.py) on Chapter 12's component list (`ch12_debris.json` D8, [ASSUMPTION: masses and materials partly assumed; L2 owns the final list, E-6]).
+Script: `analysis/ch10_insurance_mpl.py` (rerun 2026-12-04 on the iodine baseline; output `analysis/ch10_insurance_mpl.json`). Casualty screening by SpaceCDF `reentry_casualty()` (design/packages/spacecdf-common/src/spacecdf_common/physics/debris.py) on Chapter 12's component list (`ch12_debris.json` D8, [ASSUMPTION: masses and materials partly assumed; L2 owns the final list, E-6]).
 
 | Quantity | Value | Unit | Label | Inputs | Independent check |
 |---|---|---|---|---|---|
-| Counted fragments (pieces) | 6 | – | C | battery cans 4, lens 1, Ti thruster body 1; wheels, star-tracker optics, fasteners < 15 J | per-fragment energies listed in json |
-| Surviving mass | 0.325 | kg | C | as above | 4 × 0.025 + 0.125 + 0.100 = 0.325 |
-| Debris casualty area | 2.3136 | m² | C | (0.6 + √A_i)² summed | second implementation 2.314 m²; floor 6 × 0.36 = 2.16 m² exceeded |
+| Counted fragments (pieces) | 5 | – | C | battery cans 4, lens 1; wheels, star-tracker optics, fasteners < 15 J (iodine baseline: no thruster body; former list had a 0.10 kg Ti body, 6 pieces, 2.3136 m², 3.239 × 10⁻⁵) | per-fragment energies listed in json |
+| Surviving mass | 0.225 | kg | C | as above | 4 × 0.025 + 0.125 = 0.225 |
+| Debris casualty area | 1.9189 | m² | C | (0.6 + √A_i)² summed | second implementation 1.919 m²; floor 5 × 0.36 = 1.80 m² exceeded |
 | Population density (i = 97.39°) | 14 | people/km² | R | SpaceCDF screening table | – |
-| Casualty expectation | 3.239 × 10⁻⁵ (1 in 30 873) | – | C | DCA × density | hand: 2.3136 × 1.4 × 10⁻⁵ = 3.239 × 10⁻⁵; equals ch12 D8 |
-| Margin factor vs 1:10 000 | 3.09 | – | C | 1e-4 / E_c | by hand |
+| Casualty expectation | 2.686 × 10⁻⁵ (1 in 37 224) | – | C | DCA × density | hand: 1.9189 × 1.4 × 10⁻⁵ = 2.686 × 10⁻⁵; equals ch12 D8 |
+| Margin factor vs 1:10 000 | 3.72 | – | C | 1e-4 / E_c | by hand |
 | Value per casualty V | 10 000 000 | EUR | A | [ASSUMPTION: illustrative round figure, not sourced] | results scale linearly |
-| Expected loss E[L] | 324 | EUR | C | E_c × V | dimensional: people × EUR/person |
+| Expected loss E[L] | 269 | EUR | C | E_c × V | dimensional: people × EUR/person |
 | E[L] at 1e-4 / 1e-5 | 1 000 / 100 | EUR | C | – | by hand |
 | UK baseline / E[L] at 1e-4, 1e-5 | 60 000 / 600 000 | – | C | 60e6 / 1 000, / 100 | by hand |
-| P(N ≥ 1), Poisson / exact | 3.239 × 10⁻⁵ / 3.239 × 10⁻⁵ | – | C | Poisson(E_c); Poisson-binomial over 6 pieces | two methods agree |
-| P(N ≥ 2), Poisson / exact | 5.245 × 10⁻¹⁰ / 4.371 × 10⁻¹⁰ | – | C | as above | ratio 1.20; Poisson overstates (allows multiple hits per fragment) |
-| MPL-style casualty count (P ≥ 1e-7, 14 CFR 440.3) | 1 (both methods) | – | C | – | small-E_c limit: P(N≥2) ≈ E_c²/2 = 5.2e-10 < 1e-7 |
+| P(N ≥ 1), Poisson / exact | 2.686 × 10⁻⁵ / 2.687 × 10⁻⁵ | – | C | Poisson(E_c); Poisson-binomial over 5 pieces | two methods agree |
+| P(N ≥ 2), Poisson / exact | 3.607 × 10⁻¹⁰ / 2.886 × 10⁻¹⁰ | – | C | as above | ratio 1.25; Poisson overstates (allows multiple hits per fragment) |
+| MPL-style casualty count (P ≥ 1e-7, 14 CFR 440.3) | 1 (both methods) | – | C | – | small-E_c limit: P(N≥2) ≈ E_c²/2 = 3.6e-10 < 1e-7 |
 | E_c at which 2nd / 3rd casualty enters MPL | 4.472 × 10⁻⁴ / 8.434 × 10⁻³ | – | C | √(2e-7); (6e-7)^(1/3) | closed form; Figure 10.2 step positions |
 | MPL-style loss | 10 000 000 | EUR | C | 1 × V | – |
-| UK baseline / E[L]; / MPL-style loss | 185 242; 6.0 | – | C | 60e6 / 324; 60e6 / 1e7 | by hand |
+| UK baseline / E[L]; / MPL-style loss | 223 380; 6.0 | – | C | 60e6 / 268.6; 60e6 / 1e7 | by hand |
 | Lens fragment casualty area; E_c contribution | 0.4076; 5.707 × 10⁻⁶ | m²; – | C | A = 0.001478 m² | (0.6 + 0.0384)² by hand |
 
 ### From `analysis/NUMBERS_ch11.md` (Chapter 11)
@@ -393,7 +393,7 @@ Script: `analysis/ch11_compliance.py` (run 2026-12-01; outputs `analysis/ch11_co
 
 ### NUMBERS — Chapter 12 (Debris mitigation as a licence condition)
 
-Script: `analysis/ch12_debris.py` (run 2026-12-01; output `analysis/ch12_debris.json`). It reproduces NUMBERS.md H4 (asserts agreement to 0.011) before computing anything new. Inputs: orbit.yaml (513 km, i 97.39°, T-0 2026-08-20), prop.yaml (B = 77.9 kg/m², 0.400 kg, Isp 220–196 s, 0.145 kg active-phase use, 12.0 kg dry), geometry.yaml (bus 0.100 × 0.226 × 0.366 m), SpaceCDF `physics/disposal.py` and `physics/debris.py` (MIT). Labels: C calculated, E estimated, A assumed, R read.
+Script: `analysis/ch12_debris.py` (rerun 2026-12-04 on the iodine baseline; output `analysis/ch12_debris.json`). It reproduces NUMBERS.md H4 (asserts agreement to 0.011) before computing anything new. Inputs: orbit.yaml (513 km, i 97.39°, T-0 2026-08-20), prop.yaml (B = 77.9 kg/m², 0.378 kg iodine, Isp 1165 s, 0.80 mN, 20-min arcs, 12.0 kg dry; former 0.400 kg, Isp 220–196 s, 0.145 kg active-phase use held as constants for the former-example rows), geometry.yaml (bus 0.100 × 0.226 × 0.366 m), SpaceCDF `physics/disposal.py` and `physics/debris.py` (MIT). Labels: C calculated, E estimated, A assumed, R read.
 
 | Quantity | Value | Unit | Label | Inputs / method | Independent check |
 |---|---|---|---|---|---|
@@ -409,12 +409,14 @@ Script: `analysis/ch12_debris.py` (run 2026-12-01; output `analysis/ch12_debris.
 | Altitude meeting 25 yr: mean / solar min | 613.4 / 547.6 | km | C | bisection | Fig 12.1 crossing |
 | Perigee, Δv for 5.0 yr solar min | 405.8 km, 29.87 m/s | — | C | bisection | prop.yaml 405 km / 30.1 m/s (0.8 % apart) |
 | Perigee, Δv for 4.0 yr solar min (Problem 1) | 386.5 km, 35.31 m/s | — | C | bisection | Δv monotonic in perigee |
-| Propellant 390 km at Isp 205 / 196 s | 0.207 / 0.217 | kg | C | rocket eq. from 12.255 kg | prop.yaml 0.211 kg blowdown-integrated lies between |
-| Propellant 4.0-yr design at Isp 196 / 205 s | 0.223 / 0.213 | kg | C | same | — |
+| Disposal as arcs: Δv/η_apsis; arcs of 0.0776 m/s; days at one arc per orbit | 35.60 m/s; 459.1; 30.1 | — | C | η_apsis 0.964 (20-min arc, 76.2°) | S5 I-rows: 35.60 m/s, 459 arcs, 30.1 d |
+| Disposal iodine 390 km, rocket eq. at 1165 s / simulator 213 mg per arc | 38.4 / 97.8 | g | C | from 12.351 kg (12.378 less 24.64 m/s active phase) | S5 Ch 10: 38 g / about 98 g |
+| 4.0-yr design (Problem 1): arcs, iodine rocket / simulator | 36.63 m/s; 472.3 arcs; 39.5 / 100.6 g | — | C | same | 13 more arcs, 1.1 g more |
+| Iodine capability; disposal fraction | 354.3 m/s; 0.10 | — | C | 1165 s, 12.378 / 12.0 kg | S5 Ch 10 354.3 |
+| Former propellant 390 km at Isp 205 / 196 s (kept as former example) | 0.207 / 0.217 | kg | C | rocket eq. from 12.255 kg (former 12.40 − 0.145) | former prop.yaml 0.211 kg blowdown-integrated lies between |
 | Perigee sensitivity | 3.58 | km/(m/s) | C | 123 km / 34.32 | 4r/v = 3.62 km/(m/s) linear |
-| Six-burn perigee ladder | 492.3, 471.7, 451.2, 430.7, 410.3, 390.0 | km | C | equal 5.72 m/s burns | NOM-014 492/471/451/431/410/390 |
-| Reserve 1.1 × Δv | 37.75 | m/s | C | — | prop.yaml ≥ 38 |
-| Perigee and residual after 30 m/s (Problem 8) | 405.3 km; 4.97 yr | — | C | inverse vis-viva; integrator | consistent with 5.0-yr point at 29.87 m/s |
+| Reserve 1.1 × Δv flown as arcs | 39.16 | m/s | C | 1.1 × 35.60 | prop.yaml policy ≥ 40 m/s (former 1.1 × 34.32 = 37.75, ≥ 38) |
+| Perigee and residual after 30 m/s, about 401 arcs (Problem 8) | 405.3 km; 4.97 yr | — | C | inverse vis-viva; integrator | consistent with 5.0-yr point at 29.87 m/s |
 | SpaceCDF natural decay from T-0 + 2 yr, strong / nominal / weak cycle 26 | 6.95 / 8.62 / 15.03 | yr | C | NRLMSIS 2.1 global-mean table, SWPC prediction, A = 0.070 m², C_D 2.2, 12.0 kg | Second model (independent density) |
 | F10.7 at T-0 + 2 yr (nominal) | 87.4 | sfu | R | SpaceCDF `f107_at` | — |
 | SpaceCDF circular 390 km / 451.5 km from T-0 + 2 yr (nominal; weak) | 1.70 / 5.38; 1.70 / 5.78 | yr | C | as above | brackets the eccentric orbit |
@@ -429,7 +431,7 @@ Script: `analysis/ch12_debris.py` (run 2026-12-01; output `analysis/ch12_debris.
 | Product of the five non-thruster blocks | 0.8908 | — | C | — | < 0.90 so thruster alone cannot reach 0.90 |
 | P_disposal with two thrusters | 0.8894 | — | C | parallel 0.96 | — |
 | AOCS block R needed for 0.90 | 0.9998 | — | C | 0.90 × 0.95 / 0.8552 | — |
-| Casualty expectation (screening) | 3.24 × 10⁻⁵ (1 in 30 873) | — | E + A | SpaceCDF `reentry_casualty`, 14 /km², [ASSUMPTION: component list of Ch 12 §12.6] | DCA 2.3136 m² × 14e-6 = 3.239e-5; same as analysis/ch10_insurance_mpl.json |
+| Casualty expectation (screening) | 2.69 × 10⁻⁵ (1 in 37 224) | — | E + A | SpaceCDF `reentry_casualty`, 14 /km², [ASSUMPTION: component list of Ch 12 §12.6] | DCA 1.9189 m² × 14e-6 = 2.686e-5; same as analysis/ch10_insurance_mpl.json |
 | Debris casualty area | 2.31 | m² | E | 3 counted fragment groups | — |
 | Smallest dimension | 10.0 | cm | R | geometry.yaml | D9 limit 10 cm |
 | Ground-track latitude limit | 82.61 | deg | C | 180 − 97.39 | — |

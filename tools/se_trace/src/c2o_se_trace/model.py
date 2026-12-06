@@ -23,6 +23,9 @@ from typing import Any, Iterable
 
 import yaml
 
+from . import _core as _c2o_core_path  # noqa: F401,E402  (puts c2o_core on the path)
+from c2o_core.casefile import without_meta  # provenance keys context, seeded_from  # noqa: E402
+
 REQ_SCHEMA = "c2o.se_trace.requirements/1"
 EVIDENCE_SCHEMA = "c2o.se_trace.evidence/1"
 VCD_SCHEMA = "c2o.se_trace.vcd/1"
@@ -249,7 +252,7 @@ def _check_keys(d: dict, allowed: set[str], where: str) -> None:
 
 
 def _read(path: Path, schema: str, top: set[str]) -> dict:
-    doc = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    doc = without_meta(yaml.safe_load(Path(path).read_text(encoding="utf-8")))
     if not isinstance(doc, dict):
         raise SchemaError(f"{path}: a {schema} file is a mapping")
     if doc.get("schema") != schema:

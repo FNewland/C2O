@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 S.apply()
 d = json.load(open(S.ANALYSIS / "ch13_sar_feasibility.json"))
 rows = [
-    ("Spacecraft mass (kg)", 85.0, 12.40, "ICEYE ~85 kg", "EOSAT-1 wet 12.40 kg"),
+    ("Spacecraft mass (kg)", 85.0, 12.378, "ICEYE ~85 kg", "EOSAT-1 wet 12.378 kg"),
     ("Antenna area (m²)", d["A_ant_m2"], d["face_max_m2"], "3.2 × 0.4 m array", "largest 6U face"),
     ("Peak DC power (kW)", d["P_dc_peak_W"] / 1e3, d["P_max_transfer_start_W"] / 1e3,
      "4 kW RF at 30 %", "battery max. transfer"),

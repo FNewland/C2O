@@ -158,11 +158,11 @@ The same check applied to every PDM line gives the stress on each line switch an
 | htr_bat | 8.0 | 34.0 | 0.328 | 0.5 | 1.52 | 1.75 |
 | htr_obc | 4.0 | 34.0 | 0.164 | 0.3 | 1.83 | 2.10 |
 | aocs_wheels | 12.0 | 26.5 | 0.453 | 0.8 | 1.77 | 1.87 |
-| prop | 14.0 | 26.1 | 0.536 | 0.8 | 1.49 | 1.60 |
+| prop | 82.0 | 26.1 | 3.142 | 4.0 | 1.27 | 1.37 |
 
 *[Source: `eps.yaml` unit powers; `simulation.yaml: eps.line_power_w`, `load_shed.levels_v`, `overcurrent.thresholds_a`. Computed by `analysis/ch10_derating.py`; inrush currents excluded.]*
 
-Every trip sits above its worst-case steady current; the smallest margin is 1.49 on the propulsion line. The configuration comment describes the trips as about 150 % of nominal at 28 V, which holds for the cooler, heaters, wheels and propulsion, but the `obc`, `ttc_rx` and `payload` trips are 5.6 to 12.7 times nominal. A trip that far above normal current protects the harness against a hard short but cannot see a partial fault; Chapter 11 shows the consequence for latch-up detection on the payload line, and Chapter 13 checks each trip against the current rating of the wire it protects. Inrush is excluded here; the eFuse current-limit and soft-start settings must be chosen so that the inrush of each load does not reach the trip, and that check belongs to the PDM design analysis.
+Every trip sits above its worst-case steady current; the smallest margin is 1.27 on the propulsion line, which since 4 December 2026 carries the iodine thruster's 82 W (the former module's 14 W line had 1.49). The configuration comment describes the trips as about 150 % of nominal at 28 V, which holds for the cooler, heaters and wheels; the propulsion line is at 137 %, but the `obc`, `ttc_rx` and `payload` trips are 5.6 to 12.7 times nominal. A trip that far above normal current protects the harness against a hard short but cannot see a partial fault; Chapter 11 shows the consequence for latch-up detection on the payload line, and Chapter 13 checks each trip against the current rating of the wire it protects. Inrush is excluded here; the eFuse current-limit and soft-start settings must be chosen so that the inrush of each load does not reach the trip, and that check belongs to the PDM design analysis.
 
 ## 10.4 Worst-case analysis
 

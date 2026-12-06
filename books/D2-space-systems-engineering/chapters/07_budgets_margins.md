@@ -32,11 +32,11 @@ Every budget has the same structure, whatever the resource.
 |---|---|---|
 | Current best estimate (CBE) | The best current value for each item, without margin | Payload 1.100 kg |
 | Maturity margin | Per-item allowance for growth, by maturity category | Payload category D: +20 % |
-| Maximum expected value (MEV) | CBE plus maturity margin, per item and summed | Payload 1.320 kg; dry MEV 13.218 kg |
-| System margin | Allowance on the summed MEV, held by the system engineer, by phase | +10 % at PDR, +1.322 kg |
-| Predicted value | MEV plus system margin, plus fixed items (propellant and its residual) | Wet 14.947 kg |
+| Maximum expected value (MEV) | CBE plus maturity margin, per item and summed | Payload 1.320 kg; dry MEV 13.250 kg |
+| System margin | Allowance on the summed MEV, held by the system engineer, by phase | +10 % at PDR, +1.325 kg |
+| Predicted value | MEV plus system margin, plus fixed items (propellant and its residual) | Wet 14.961 kg |
 | Allocation | The limit the resource must fit (launcher, array capability, tank) | 12.00 kg (CDS) |
-| Margin | (allocation − predicted)/allocation | −24.6 % |
+| Margin | (allocation − predicted)/allocation | −24.7 % |
 
 *[Source: ECSS-E-ST-10C Rev.1 Annex I (budget content); ESA SRE-PA/2011.097 (maturity and system margins); D1 §8.4.2; values from `analysis/ch07_margins.py`]*
 
@@ -74,7 +74,7 @@ D1's Table 8.4, which this series uses, keeps ESA's maturity margins and sets th
 | Mass, system | 20 % | 20 % (A), 10 % (B), 5 % (C), 0 % (D) | n/a |
 | Power, system | 20 % on top of maturity | > 25 / 20 / 15 / 10 / 5 % of EOL capability (pre-A … D) | Margin ratio ≥ 1.10 in nominal operations (`power_budget.py`) |
 | ΔV | +5 % on calculated manoeuvres, +100 % on orbit maintenance | n/a | +5 % Phase C margin, then +10 % operations reserve on the total |
-| Propellant residual | 2 % | n/a | Within the blowdown model |
+| Propellant residual | 2 % | n/a | 19 g of iodine, 5 % of the load (`prop.yaml` `residual_propellant_kg`) |
 | Memory, processor | 50 % | n/a | n/a |
 | Link | n/a | n/a | ≥ 3 dB at 5° (SR-LNK-001) |
 
@@ -97,7 +97,7 @@ For the consumables and capacities other than mass and power, the policy is set 
 
 ### 7.3.1 Worked Example 7A: EOSAT-1's mass budget at SRR, PDR, CDR and AR
 
-**Inputs.** The current best estimates are the thermal-node masses of `tcs.yaml` (structure 3.20, body panels 1.49, wings 2.14, OBC 0.35, battery 0.60, TT&C 0.30, payload 1.10, AOCS 0.90, propulsion dry 1.150 kg), with the 0.77 kg unallocated line of Chapter 6 (X-01), summing to the configured dry mass of 12.0 kg; propellant 0.400 kg (`prop.yaml`). Maturity categories by phase from X-03. System margin from D1 Table 8.4. Propellant residual 2 % [ESA-MARGIN]. Allocation: the CDS 6U typical maximum, 12.00 kg [CDS-14.1].
+**Inputs.** The current best estimates are the thermal-node masses of `tcs.yaml` (structure 3.20, body panels 1.49, wings 2.14, OBC 0.35, battery 0.60, TT&C 0.30, payload 1.10, AOCS 0.90, propulsion dry 0.822 kg for the iodine thruster), with the 1.10 kg unallocated line of Chapter 6 (X-01), summing to the configured dry mass of 12.0 kg; iodine 0.378 kg (`prop.yaml`). Maturity categories by phase from X-03. System margin from D1 Table 8.4. Propellant residual 2 % [ESA-MARGIN]. Allocation: the CDS 6U typical maximum, 12.00 kg [CDS-14.1].
 
 **Method.** Apply the two-level policy at each review: MEV per item at the phase's category, summed; system margin on the sum; propellant with residual added; margin against the allocation. At AR (Phase D) the masses are measured, so the CBE is the measured value with no maturity or system margin.
 
@@ -115,9 +115,9 @@ For the consumables and capacities other than mass and power, the policy is set 
 | TT&C | 0.300 | A → A | 0.315 | 0.315 |
 | Imager | 1.100 | D → C | 1.320 | 1.210 |
 | AOCS suite | 0.900 | C → B | 0.990 | 0.945 |
-| Propulsion (dry) | 1.150 | C → B | 1.265 | 1.207 |
-| Unallocated (X-01) | 0.770 | D → D | 0.925 | 0.925 |
-| **Dry total** | **12.000** | | **13.218** | **13.005** |
+| Propulsion (dry) | 0.822 | C → B | 0.904 | 0.863 |
+| Unallocated (X-01) | 1.098 | D → D | 1.318 | 1.318 |
+| **Dry total** | **12.000** | | **13.250** | **13.054** |
 
 *[Source: `analysis/ch07_margins.py` §7A; tcs.yaml; X-01, X-03]*
 
@@ -125,10 +125,10 @@ For the consumables and capacities other than mass and power, the policy is set 
 
 | Review (phase) | Dry MEV (kg) | System margin | Dry predicted (kg) | Propellant + 2 % (kg) | Wet predicted (kg) | Margin vs 12.00 kg |
 |---|---|---|---|---|---|---|
-| SRR (A) | 13.218 | 20 %, 2.644 kg | 15.861 | 0.408 | 16.269 | −4.269 kg (−35.6 %) |
-| PDR (B) | 13.218 | 10 %, 1.322 kg | 14.539 | 0.408 | 14.947 | −2.947 kg (−24.6 %) |
-| CDR (C) | 13.005 | 5 %, 0.650 kg | 13.655 | 0.408 | 14.063 | −2.063 kg (−17.2 %) |
-| AR (D, measured) | 12.000 | 0 % | 12.000 | 0.408 | 12.408 | −0.408 kg (−3.4 %) |
+| SRR (A) | 13.250 | 20 %, 2.650 kg | 15.900 | 0.386 | 16.286 | −4.286 kg (−35.7 %) |
+| PDR (B) | 13.250 | 10 %, 1.325 kg | 14.575 | 0.386 | 14.961 | −2.961 kg (−24.7 %) |
+| CDR (C) | 13.054 | 5 %, 0.653 kg | 13.707 | 0.386 | 14.092 | −2.092 kg (−17.4 %) |
+| AR (D, measured) | 12.000 | 0 % | 12.000 | 0.386 | 12.386 | −0.386 kg (−3.2 %) |
 
 *[Source: `analysis/ch07_margins.py` §7A]*
 
@@ -138,21 +138,21 @@ For the consumables and capacities other than mass and power, the policy is set 
 
 *[Source: `analysis/ch07_margins.py`; `figures/scripts/fig_d2_07_1_mass_envelope.py`]*
 
-**Sanity check.** The four wet masses equal those computed by the volume's baseline script, `00_baseline_check.py`, which the analysis asserts. Two limiting cases bracket the SRR value: an all-category-A spacecraft would predict 15.528 kg and an all-D spacecraft 17.688 kg, and EOSAT-1's 16.269 kg lies between them, nearer the all-C value because most of its mass is in category C. The AR value can be checked by hand: $12.00 + 0.400 \times 1.02 = 12.408$ kg.
+**Sanity check.** The four wet masses equal those computed by the volume's baseline script, `00_baseline_check.py`, which the analysis asserts. Two limiting cases bracket the SRR value: an all-category-A spacecraft would predict 15.506 kg and an all-D spacecraft 17.666 kg, and EOSAT-1's 16.286 kg lies between them, nearer the all-C value because most of its mass is in category C. The AR value can be checked by hand: $12.00 + 0.378 \times 1.02 = 12.386$ kg. The ESA 2 % residual is kept as the policy; `prop.yaml` already holds 19 g of the load as unusable, so the two allowances overlap and the budget is conservative by about 11 g.
 
-EOSAT-1's mix gives a compound allowance of 32.2 % above the CBE at SRR, 21.2 % at PDR and 13.8 % at CDR. The allowance falls faster between PDR and CDR than the system margin alone would suggest because the imager, the AOCS suite and the propulsion module move to lower maturity categories as their designs are confirmed.
+EOSAT-1's mix gives a compound allowance of 32.5 % above the CBE at SRR, 21.5 % at PDR and 14.2 % at CDR. The allowance falls faster between PDR and CDR than the system margin alone would suggest because the imager, the AOCS suite and the propulsion module move to lower maturity categories as their designs are confirmed.
 
 ### 7.3.2 Reading the result
 
-The margin is negative at every review, and the reason is visible without the policy: the configured wet mass, 12.40 kg, already exceeds 12.00 kg. The policy shows how large the problem looked earlier in the project and how large an allocation the project should have asked for. For zero margin the allocation would have had to be 16.27 kg at SRR, 14.95 kg at PDR, 14.06 kg at CDR and 12.41 kg at AR; for the +10 % margin a prudent project would want at CDR, it would have had to be 15.63 kg.
+The margin is negative at every review, and the reason is visible without the policy: the configured wet mass, 12.378 kg, already exceeds 12.00 kg. The policy shows how large the problem looked earlier in the project and how large an allocation the project should have asked for. For zero margin the allocation would have had to be 16.29 kg at SRR, 14.96 kg at PDR, 14.09 kg at CDR and 12.39 kg at AR; for the +10 % margin a prudent project would want at CDR, it would have had to be 15.66 kg. The lighter propulsion unit did not lower these figures. ECR-006 moved 0.33 kg from a category-C item into the category-D unallocated line, so the predicted mass rose slightly at every review before AR.
 
 A negative margin calls for one of three responses, and the budget's job is to say which.
 
-1. **Change the design** when the excess can be removed at acceptable cost: lighter units, less propellant, a smaller structure. For EOSAT-1 this fails: the configuration offers no unit whose removal keeps every function, and propellant costs 1.64 m/s of ΔV per 10 g (Chapter 5).
+1. **Change the design** when the excess can be removed at acceptable cost: lighter units, less propellant, a smaller structure. For EOSAT-1 this fails: the configuration offers no unit whose removal keeps every function, and off-loading iodine stops at the 69 g that SR-DV-001 needs, still above 12.00 kg (Chapter 5).
 2. **Change the allocation** when the limit itself can move: a different dispenser, a mission-specific agreement. For EOSAT-1 this is the answer, through the request for deviation of Chapter 6 and the dispenser slot limit owned by V2.
 3. **Accept the departure with a waiver** when neither is possible and the risk is tolerable. For a launch mass this is not available to the project: the launch provider decides.
 
-> **Design-review finding D2-DR-04.** *Mass margin negative at every review against the controlling allocation.* EOSAT-1's predicted wet mass exceeds the CDS 6U figure at every review (−35.6 %, −24.6 %, −17.2 %, −3.4 %), and the bare wet mass exceeds it by 0.40 kg. **Options.** (a) Replace the allocation with the dispenser slot limit through the RFD and requirement change of Chapter 6 (preferred), and report margins against it; (b) carry a mass reduction plan, for which no candidate exists without losing a function; (c) re-categorise the maturity of units with evidence (this changes the predicted value but not the 0.40 kg excess). **Owner:** system engineer with V2.
+> **Design-review finding D2-DR-04.** *Mass margin negative at every review against the controlling allocation.* EOSAT-1's predicted wet mass exceeds the CDS 6U figure at every review (−35.7 %, −24.7 %, −17.4 %, −3.2 %), and the bare wet mass exceeds it by 0.378 kg. **Options.** (a) Replace the allocation with the dispenser slot limit through the RFD and requirement change of Chapter 6 (preferred), and report margins against it; (b) carry a mass reduction plan, for which no candidate exists without losing a function; (c) re-categorise the maturity of units with evidence (this changes the predicted value but not the 0.378 kg excess). **Owner:** system engineer with V2.
 
 ---
 
@@ -196,38 +196,49 @@ $$d_{max} = \frac{P_{gen}/1.10 - P_{nom}}{P_{cont} - P_{nom}} = \frac{45.1/1.10 
 
 ---
 
-## 7.5 ΔV and propellant
+## 7.5 ΔV, propellant and thruster life
 
-### 7.5.1 Worked Example 7C: two policies, two answers
+### 7.5.1 Worked Example 7C: two policies, one answer, and the budget that binds
 
-**Inputs.** From `prop.yaml`: dry mass 12.0 kg, propellant 0.400 kg, specific impulse 220 s at BOL falling to 196 s at EOL in blowdown (208 s mean); the blowdown-integrated capability quoted in the file, 65.8 m/s. ΔV lines, classified as ESA does: calculated (disposal 34.3, SMA/LTAN biasing 3.0, collision avoidance for six events 0.6, commissioning 1.0 m/s; total 38.9 m/s) and orbit maintenance (drag make-up for two years at the design density 15.1, eccentricity control 1.5 m/s; total 16.6 m/s).
+**Inputs.** From `prop.yaml`: dry mass 12.0 kg, iodine 0.378 kg of which 19 g is unusable, design specific impulse 1165 s and thrust 0.80 mN at the 60 W N1 operating point of the NPT30-I2-class gridded-ion thruster that EOSAT-1 carries since ECR-006 (Chapter 6). ΔV lines, classified as ESA does: calculated (disposal 35.60, SMA/LTAN biasing 3.00, collision avoidance for six events 0.60, commissioning 1.00 m/s; total 40.20 m/s) and orbit maintenance (drag make-up for two years at the design density 15.11, eccentricity control 1.62 m/s; total 16.73 m/s). The disposal and eccentricity lines are the impulsive values (34.32 and 1.50 m/s) divided by the efficiency of a 20-minute arc, 0.964 and 0.928, because the thruster delivers each manoeuvre as a train of arcs, one per orbit (design note §3.5; S5 Chapter 9). Life data: a rating of 5500 N·s and about 1500 h of firing, a published ground qualification of 120 h over 109 on–off cycles [design note §2.1]. Power with one arc per orbit from the simulator: 45.1 W generation against 39.2 W load at end of life and worst beta [design note §11.1].
 
 **Method.** Capability by the rocket equation,
 
 $$\Delta v = I_{sp}\,g_0 \ln\frac{m_0}{m_f}$$
 
-at the mean specific impulse. Requirement under the EOSAT-1 rule: (38.9 + 16.6) × 1.05 × 1.10. Requirement under ESA's rule: 38.9 × 1.05 + 16.6 × 2.
+Requirement under the EOSAT-1 rule: (40.20 + 16.73) × 1.05 × 1.10. Requirement under ESA's rule: 40.20 × 1.05 + 16.73 × 2. Life: one 20-minute arc at constant thrust gives $\Delta v_{arc} = F t / m_0 = 0.80\times10^{-3} \times 1200 / 12.378 = 0.0776$ m/s, so the required ΔV divided by 0.0776 m/s is the number of starts; the firing time is $m_0 \Delta v / F$ and the total impulse $m_0 \Delta v$.
 
-**Result.** The capability is **66.9 m/s** at 208 s (70.7 m/s at the BOL specific impulse, 63.0 m/s at EOL). The EOSAT-1 rule requires **64.1 m/s**, a margin of **+2.8 m/s (+4.3 %)**, or +1.7 m/s against the blowdown-integrated 65.8 m/s. ESA's rule requires 40.8 + 33.2 = **74.0 m/s**, a margin of **−7.2 m/s**.
+**Result.** The capability is **354.3 m/s**. The EOSAT-1 rule requires **65.75 m/s**, a margin of **+288.6 m/s**; `prop.yaml` prints 65.76 m/s because it sums the margins after rounding each to 0.01 m/s. ESA's rule requires 42.21 + 33.46 = **75.67 m/s**, a margin of **+278.7 m/s**. Both policies close, and the life budget of Table 7.5 carries the margins that matter.
+
+**Table 7.5** — EOSAT-1 propulsion budget against the thruster's ratings, for the 65.75 m/s required under the EOSAT-1 rule.
+
+| Quantity | Used | Rating or qualification | Use |
+|---|---|---|---|
+| ΔV | 65.75 m/s | 354.3 m/s capability (336.3 m/s above the 19 g residual) | 19 % |
+| Total impulse | 814 N·s | 5500 N·s rated | 14.8 % |
+| Firing time | 283 h | 1500 h rated; 120 h qualified | 18.8 % of rating; 2.4 × qualified |
+| Starts (one per 20-min arc) | 848 | 109 cycles qualified | 7.8 × qualified |
+| Power, one arc per orbit | 39.2 W load | 45.1 W generation; ratio ≥ 1.10 required | ratio 1.15 |
+
+*[Source: `analysis/ch07_margins.py` §7C; prop.yaml; docs/compliance/EOSAT1_IODINE_BASELINE.md §2, §5, §11; S5 Chapter 10]*
 
 ![Figure 7.3](figures/out/fig_d2_07_3_dv.png)
 
-**Figure 7.3** — EOSAT-1 ΔV requirement stack under the EOSAT-1 rule (+5 % then +10 % on the total) and under ESA SRE-PA/2011.097 (+5 % on calculated manoeuvres, +100 % on orbit maintenance), against the capability at the mean specific impulse and the blowdown-integrated capability.
+**Figure 7.3** — EOSAT-1 ΔV requirement stack under the EOSAT-1 rule (+5 % then +10 % on the total) and under ESA SRE-PA/2011.097 (+5 % on calculated manoeuvres, +100 % on orbit maintenance). The iodine thruster's capability of 354.3 m/s lies far above the scale; the dotted line is the former monopropellant module's 66.9 m/s, for comparison with the finding raised at PDR (Chapter 3).
 
 *[Source: `analysis/ch07_margins.py` §7C; prop.yaml; ESA-MARGIN; `figures/scripts/fig_d2_07_3_dv.py`]*
 
-**Sanity check.** The EOSAT-1 requirement equals the "TOTAL REQUIRED 64.1 m/s" printed in `prop.yaml`; the BOL capability, 70.7 m/s, equals O1's number log. The ESA requirement can be done by hand: 38.9 × 1.05 = 40.8 and 16.6 × 2 = 33.2. The propellant needed for 64.1 m/s at 208 s is $12.0\,[\exp(64.1/(208 \times 9.807)) - 1] = 0.383$ kg, below the 0.400 kg load.
+**Sanity check.** The EOSAT-1 requirement agrees with the "TOTAL REQUIRED 65.76 m/s" printed in `prop.yaml` to the rounding stated above. The ESA requirement can be done by hand: 40.20 × 1.05 = 42.21 and 16.73 × 2 = 33.46. The iodine needed for 65.75 m/s at 1165 s is $12.0\,[\exp(65.75/(1165 \times 9.807)) - 1] = 69.3$ g, a fifth of the load. The impulse found the second way, as the propellant used times the exhaust velocity, is 812 N·s, 0.3 % below the constant-mass figure, because the spacecraft gets lighter as it fires. Starts and firing time agree with each other: 848 arcs of 20 minutes are 283 h.
 
 ### 7.5.2 Reading the result
 
-The two policies agree on the calculated manoeuvres and disagree on the uncertain one. ESA doubles drag make-up because the density at 513 km varies by more than a factor of two over a solar cycle; EOSAT-1's rule applies 15.5 % to everything. The question for the board is how sensitive the margin is to the drag line. Two sensitivity cases answer it:
+With the former LMP-103S module the same budget closed only under EOSAT-1's own rule: 64.1 m/s required against 66.9 m/s of capability, +2.8 m/s, and −7.2 m/s under ESA's rule, with zero margin at 1.16 times the design drag. That is how D2-DR-02 was raised at PDR (Chapter 3). The iodine thruster removes the conflict. The ΔV margin under the EOSAT-1 rule now reaches zero only at 17.5 times the design drag, and with drag at 1.5 times the design case the requirement is 74.48 m/s, a margin of +279.8 m/s.
 
-- With drag 1.5 times the design case, the EOSAT-1 rule requires 72.8 m/s and the margin is −5.9 m/s.
-- The margin under the EOSAT-1 rule reaches zero when drag is **1.16 times** the design case.
+The scarce quantities are the ones no ΔV rule covers. The mission needs 848 starts, 7.8 times the published qualification. Drag make-up takes 195 of them, the other active-phase manoeuvres 78 and the disposal campaign 459. `prop.yaml` keeps a reserve from mid-mission of 40 m/s (35.60 × 1.10 = 39.2 m/s, rounded up), 170 h of firing and 500 starts. If the life test that S5 places in the verification plan demonstrates 1.5 × 848 = 1272 cycles, the 848 starts it supports are used up by the reserve and the active phase once drag runs at 1.38 times the design case, a level that is well inside the variation of a solar cycle. The disposal campaign itself needs 1.1 × 459 = 505 starts against the 500 reserved (S5-DR-15). Firing time binds later: 283 h of 1500 h. Power, at a ratio of 1.15 against the 1.10 the power tool requires, leaves 4.6 % above the criterion; a longer arc or the payload in standby during a campaign spends it (S5 Chapter 10).
 
-A 16 % excess over the design density is well inside the variation of a solar cycle; `prop.yaml` accordingly describes the budget as closing "but thinly" and sets a policy to keep at least 38 m/s (the disposal burn plus 10 %, 37.7 m/s) in reserve from mid-mission, unavailable for drag make-up. That reserve turns an uncertain margin into a decision rule for operations: if drag runs high, the project spends less on orbit maintenance and accepts a lower orbit and shorter life, but never spends the disposal propellant. Two further details tighten the picture. With ESA's 2 % residual treated as unusable, the capability falls to 65.5 m/s and the margin to +1.4 m/s. And the series baseline notes that the configured drag area (0.07 m²) is below the body ram face (0.0827 m²), so the design case itself may be optimistic; S5 owns the corrected value [EOSAT1_SERIES_BASELINE].
+The series baseline also notes that the configured drag area (0.07 m²) is below the body ram face (0.0827 m²), so the design case itself may be optimistic; S5 owns the corrected value [EOSAT1_SERIES_BASELINE]. With the iodine thruster a higher drag costs starts before it costs ΔV.
 
-> **Design-review finding D2-DR-02.** *ΔV budget closes under the project's own rule only.* Margin +2.8 m/s (+4.3 %) under the EOSAT-1 rule; −7.2 m/s under ESA SRE-PA/2011.097; zero under the EOSAT-1 rule at 1.16 times the design drag. **Options.** (a) Record in the SEP that the EOSAT-1 rule governs, with the 38 m/s disposal reserve as the protection against high drag, and accept the residual risk (R-02) at QR; (b) raise the orbit-maintenance margin to 100 % and reduce the planned drag make-up, accepting a lower operational orbit late in the mission; (c) increase the propellant load, which needs tank volume (237 cm³ of ullage at 22 bar) and makes the mass finding D2-DR-04 worse by every gram added. **Owner:** system engineer with S5 and O3.
+> **Design-review finding D2-DR-02.** *ΔV budget closed under the project's own rule only (raised at PDR on the former module; closed for ΔV by ECR-006; re-scoped to thruster life).* With the former module: margin +2.8 m/s (+4.3 %) under the EOSAT-1 rule, −7.2 m/s under ESA SRE-PA/2011.097, zero at 1.16 times the design drag. With the iodine thruster: +288.6 and +278.7 m/s, zero at 17.5 times the design drag. What remains is the life budget: 848 starts against 109 qualified, and a start reserve that the active phase reaches at 1.38 times the design drag. **Options.** (a) Add starts and firing hours to the SEP's margin policy (Chapter 3, Table 3.4) and to the budgets reported at each review, with the 1272-cycle life test as their verification (S5-DR-16), and make the 500-start reserve a monitored trigger on drag make-up; (b) lengthen arcs towards the 21.5-minute power limit to cut starts (about 790) at the cost of the power margin; (c) accept the life risk on the published in-orbit firing record. **Owner:** system engineer with S5 and O3.
 
 ---
 
@@ -251,21 +262,21 @@ The Mars Program Independent Assessment Team, chaired by Thomas Young, reviewed 
 
 ### 7.7.1 Worked Example 7D: EOSAT-1's margin history SRR → AR
 
-**Inputs.** The mass budget by review (Table 7.4); the power and ΔV states after each change of Chapter 6 (Table 6.5), assigned to reviews as the changes were approved: SRR at state S0, PDR at S2 (ECR-001 and ECR-002 approved before PDR), CDR at S4 (ECR-003 and DCR-004 closed in the CDR pack), QR and AR at S5 (ECR-005 approved after CDR).
+**Inputs.** The mass budget by review (Table 7.4); the power and ΔV states after each change of Chapter 6 (Table 6.5), assigned to reviews as the changes were approved: SRR at state S0, PDR at S2 (ECR-001 and ECR-002 approved before PDR), CDR at S4 (ECR-003 and DCR-004 closed in the CDR pack), QR and AR at S6 (ECR-005 and ECR-006 both approved between CDR and QR).
 
 **Method.** Plot each margin by review against its required floor: mass margin ≥ 0 (the system margin is already inside the predicted value); power margin above the GSFC ladder; ΔV margin ≥ 0 under the governing rule.
 
 **Result.**
 
-**Table 7.5** — EOSAT-1 margin history by review.
+**Table 7.6** — EOSAT-1 margin history by review.
 
 | Review | Mass margin vs 12.00 kg | EOL power margin | ΔV margin (EOSAT-1 rule) |
 |---|---|---|---|
-| SRR | −35.6 % | 23.8 % | +10.6 m/s (+18.9 %) |
-| PDR | −24.6 % | 23.8 % | +42.4 m/s (+173.2 %) |
-| CDR | −17.2 % | 41.2 % | +42.4 m/s (+173.2 %) |
-| QR | −17.2 % | 41.2 % | +2.8 m/s (+4.3 %) |
-| AR | −3.4 % | 41.2 % | +2.8 m/s (+4.3 %) |
+| SRR | −35.7 % | 23.8 % | +10.6 m/s (+18.9 %) |
+| PDR | −24.7 % | 23.8 % | +42.4 m/s (+173.2 %) |
+| CDR | −17.4 % | 41.2 % | +42.4 m/s (+173.2 %) |
+| QR | −17.4 % | 41.2 % | +288.6 m/s (+439 %) |
+| AR | −3.2 % | 41.2 % | +288.6 m/s (+439 %) |
 
 *[Source: `analysis/ch07_margins.py` §7D, from `ch06_results.json`]*
 
@@ -275,13 +286,13 @@ The Mars Program Independent Assessment Team, chaired by Thomas Young, reviewed 
 
 *[Source: `analysis/ch07_margins.py`; `figures/scripts/fig_d2_07_4_history.py`]*
 
-**Sanity check.** The AR column reproduces NUMBERS H1 (−3.4 %), H2 (41.2 %) and H3 (+2.8 m/s), which come from a different script.
+**Sanity check.** The AR row reproduces NUMBERS H1 (−3.2 %), H2 (41.2 %) and H3 (+288.6 m/s), which come from a different script. The ΔV columns up to CDR are those of the former module (Chapter 6).
 
 The three histories tell three different stories, and none of them follows the textbook burn-down of a margin that shrinks smoothly as the design matures.
 
-- **Mass** improves at every review only because the policy's allowances shrink; the configured mass never changes. The downward trend comes from the margin policy alone; the information the board needs is the constant 0.40 kg excess.
+- **Mass** improves at every review only because the policy's allowances shrink; the configured mass never changes. The downward trend comes from the margin policy alone; the information the board needs is the constant 0.378 kg excess.
 - **Power** jumps at CDR when the OBC line is rebalanced (ECR-003) and gives back a little when the cooler error is corrected (DCR-004). A margin that rises after a review deserves the same scrutiny as one that falls: it may mean an earlier value was wrong.
-- **ΔV** rises fourfold with the orbit change and then collapses when the disposal burn is added. Both the rise and the collapse followed from decisions about the mission taken outside the propulsion design. The PDR value of +42.4 m/s was spare only because a requirement (SR-EOL-001) had stopped being met without anyone noticing (Chapter 6, D2-DR-05).
+- **ΔV** rises fourfold with the orbit change. The disposal burn then took it to +2.8 m/s, but the replacement of the propulsion module came before the next review, so no review saw the collapse: from 28 April to 23 June 2025 the project ran on a margin of +2.8 m/s that appears in no row of the table. The rise and the collapse both followed from decisions about the mission taken outside the propulsion design, and the PDR value of +42.4 m/s was spare only because a requirement (SR-EOL-001) had stopped being met without anyone noticing (Chapter 6, D2-DR-05). After ECR-006 the ΔV column stops carrying information, and the board needs a starts column in its place (Table 7.5).
 
 The practical rule for a review board is to ask, for every margin that changed by more than a few points since the last review, which change caused it, and to check that the change's impact analysis named it.
 
@@ -291,14 +302,16 @@ The practical rule for a review board is to ask, for every margin that changed b
 
 A budget that is verified by analysis should be verified on every change, by a script that reads the controlled configuration and fails when the margin falls below its policy. EOSAT-1's simulator repository has two such scripts already. `sim/tools/power_budget.py` sweeps the beta angle over a year, ticks the production power and thermal models at end of life, and exits with a non-zero status if the worst-beta margin ratio in nominal operations falls below 1.10 or if the nominal profile sheds load; `sim/tools/link_budget_ladder.py` computes the margin per rung and station and reports "OK" only if every rung closes with at least 3 dB. D2's `analysis/ch07_margins.py` adds the mass and ΔV budgets in the same pattern and asserts its results against the volume's baseline script.
 
-**Table 7.6** — EOSAT-1 budgets, their policies and their automated checks.
+**Table 7.7** — EOSAT-1 budgets, their policies and their automated checks.
 
 | Budget | Policy (governing) | Value at AR | Status | Automated check |
 |---|---|---|---|---|
-| Mass (wet, predicted) | D1 Table 8.4; allocation 12.00 kg pending RFD | 12.408 kg, −3.4 % | Deviation required (D2-DR-04) | `analysis/ch07_margins.py` |
+| Mass (wet, predicted) | D1 Table 8.4; allocation 12.00 kg pending RFD | 12.386 kg, −3.2 % | Deviation required (D2-DR-04) | `analysis/ch07_margins.py` |
 | Power, nominal imaging, EOL | GSFC Rule 1.06; ratio ≥ 1.10 | 41.2 % of capability | Met | `sim/tools/power_budget.py` (exit status) |
 | Power, continuous imaging | Operating rule, duty ≤ 77.9 % | −2.2 % | Waiver with operating rule | Same tool, sustainable-duty table |
-| ΔV | EOSAT-1 rule; 38 m/s disposal reserve | +2.8 m/s (+4.3 %) | Met; ESA rule not met (D2-DR-02) | `analysis/ch07_margins.py` |
+| ΔV | EOSAT-1 rule; 40 m/s disposal reserve | +288.6 m/s | Met under both rules | `analysis/ch07_margins.py` |
+| Thruster starts and firing time | 500-start and 170 h disposal reserve; life test 1.5 × starts | 848 starts (7.8 × qualified); 283 h of 1500 h | Open: life test (S5-DR-16, D2-DR-02) | `analysis/ch07_margins.py` |
+| Power, one arc per orbit, EOL | ratio ≥ 1.10 | ratio 1.15 | Met | `sim/tools/power_budget.py`, `manoeuvre` profile |
 | Link, HIGH rung, 5° | ≥ 3 dB | 26.0 dB | Met | `sim/tools/link_budget_ladder.py` |
 | Data | One image per good pass | 262.1 s per image, 58 % of mean pass | Met (courseware image size) | `analysis/ch07_margins.py` |
 | Pointing | none set | 179 m (1σ) on ground | Comfortable | `analysis/ch07_margins.py` |
@@ -313,7 +326,7 @@ TOOLS.md proposes `margintrack`, a small C2O tool that would hold these budgets 
 
 A technical budget allocates a limited resource among its consumers and holds a margin against what is not yet known. ECSS-E-ST-10C Rev.1 gives the budget a DRD (Annex I) and leaves the margin policy to the SEP. The policy has two levels: a maturity margin per item (5, 10 or 20 %) and a system margin on the sum that falls by phase (D1: 20, 10, 5, 0 %; GSFC power: more than 25 to 5 % of EOL capability). ΔV, data, memory and link margins are set line by line, and ESA's rule of 100 % on orbit maintenance reflects the variability of the atmosphere.
 
-EOSAT-1's mass margin is negative at every review against the CDS figure (−24.6 % at PDR, −3.4 % at AR), because the configured wet mass already exceeds 12.00 kg; the remedy is an allocation change through a deviation. Its power margin is 41.2 % of EOL capability in nominal imaging, above every threshold, and continuous imaging (−2.2 %) is closed by an operating rule at 77.9 % duty. Its ΔV margin is +2.8 m/s under its own rule and −7.2 m/s under ESA's, reaches zero at 1.16 times the design drag, and is protected by a 38 m/s disposal reserve. The margin history shows that margins move with decisions as much as with design maturity, and MPIAT shows that under fixed cost and schedule margin is what a project spends first. Every one of these numbers comes from a script that runs on the controlled configuration.
+EOSAT-1's mass margin is negative at every review against the CDS figure (−24.7 % at PDR, −3.2 % at AR), because the configured wet mass already exceeds 12.00 kg; the remedy is an allocation change through a deviation. Its power margin is 41.2 % of EOL capability in nominal imaging, above every threshold, and continuous imaging (−2.2 %) is closed by an operating rule at 77.9 % duty. Its ΔV margin with the former monopropellant module was +2.8 m/s under its own rule and −7.2 m/s under ESA's; with the iodine thruster it is +288.6 and +278.7 m/s, and the binding budget is the thruster's life: 848 starts against 109 qualified, with a 500-start disposal reserve that drag at 1.38 times the design case would reach. The margin history shows that margins move with decisions as much as with design maturity, and MPIAT shows that under fixed cost and schedule margin is what a project spends first. Every one of these numbers comes from a script that runs on the controlled configuration.
 
 ---
 
@@ -325,9 +338,9 @@ EOSAT-1's mass margin is negative at every review against the CDS figure (−24.
 
 **7.3** Compute the EOL power margin in nominal imaging at the longest-eclipse beta angle ($\beta = -20.8°$, generation 47.0 W, load 26.4 W). Why is the worst-generation case and not the longest-eclipse case the sizing case for the margin?
 
-**7.4** Treat ESA's 2 % propellant residual as unusable. What is EOSAT-1's ΔV capability at 208 s, and its margin under the EOSAT-1 rule?
+**7.4** Treat the 19 g residual of `prop.yaml` as unusable. What is EOSAT-1's ΔV capability at 1165 s, and its margin under the EOSAT-1 rule? Why does the result change nothing in the review?
 
-**7.5** Recompute Worked Example 7C with the drag make-up at 1.5 times the design case. What is the required ΔV under the EOSAT-1 rule and the margin? At what multiple of the design drag does the margin reach zero?
+**7.5** Recompute Worked Example 7C with the drag make-up at 1.5 times the design case. What is the required ΔV under the EOSAT-1 rule and the margin? At what multiple of the design drag does the ΔV margin reach zero, and at what multiple does the active phase reach the 500-start reserve if 848 starts are qualified?
 
 **7.6** The operations team asks to downlink two images per pass. Using a mean pass of 7.5 min and a longest pass of 9.5 min, does the data budget allow it? What would have to change?
 
@@ -339,15 +352,15 @@ EOSAT-1's mass margin is negative at every review against the CDS figure (−24.
 
 ## Answers
 
-**7.1** 14.928 kg; −24.4 %. EOSAT-1's mix (14.947 kg) differs by 0.019 kg because its category-D items (imager, unallocated) outweigh its category-A items' savings by a little.
+**7.1** 14.906 kg; −24.2 %. EOSAT-1's mix (14.961 kg) differs by 0.055 kg because its category-D items (imager, unallocated) outweigh its category-A items' savings.
 
-**7.2** 15.63 kg.
+**7.2** 15.66 kg.
 
 **7.3** 43.8 %. The worst-generation beta gives the least energy per orbit for the same loads, so the margin is smallest there (41.2 %).
 
-**7.4** 65.5 m/s; margin +1.4 m/s.
+**7.4** 336.3 m/s; margin +270.5 m/s. ΔV does not bind; the life budget does.
 
-**7.5** 72.8 m/s required; margin −5.9 m/s; zero margin at 1.16 times the design drag.
+**7.5** 74.48 m/s required; margin +279.8 m/s; zero ΔV margin at 17.5 times the design drag; the start reserve is reached at (848 − 500 − 78)/195 = 1.38 times the design drag.
 
 **7.6** No: two images take 524.3 s, 117 % of a mean pass and close to the 570 s longest pass, and the HIGH rung is allowed only above 10°. It would need a higher rate, more stations or on-board compression credited in the budget.
 

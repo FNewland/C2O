@@ -4,8 +4,8 @@ title: EOSAT-1 wet mass at PDR (10 % system margin), the allocation needed for z
 method: c2o_se_trace.benchfns:eosat1_budget
 inputs: {file: eosat1_mass.yaml, review: PDR, key: allocation_for_zero_margin}
 output_unit: ""
-expected: 14.95
+expected: 14.961
 tolerance: {abs: 0.005}
-citation: "consistency with books/D2 NUMBERS.md 1.6 and 1.10 (14.95 kg)"
+citation: "consistency with books/D2 NUMBERS.md 1.6 and 1.10 (14.96 kg)"
 date_checked: 2026-12-04
 status: consistency

@@ -2,7 +2,7 @@
 
 *Annexe en ligne de* Exploitation des missions spatiales. *Produite à partir de la configuration du simulateur d'EOSAT-1 ; ne pas modifier à la main.*
 
-Configuration de référence : commit C2O 4aad6c9.
+Configuration de référence : commit C2O 2b4ff9c.
 
 Cette annexe recense, pour EOSAT-1, chaque paramètre de télémesure transmis au sol avec son unité, sa signification et ses limites sol ; chaque événement que rapporte le satellite ; chaque définition de surveillance de bord (service PUS 12) ; chaque règle d'événement-action (service 19) ; et la logique de bord de détection, isolation et reprise des pannes (FDIR), des règles de seuil jusqu'à l'échelle d'escalade. Les chapitres expliquent comment s'en servir : chapitre 6 (limites, péremption et alarmes), chapitre 17 (FDIR de bord et méthode de traitement des anomalies) et chapitre 18 (fiches de contingence). Les paramètres, les événements et les commandes sont désignés par leurs identifiants EOSAT-1 ; les identifiants numériques sont volontairement omis.
 
@@ -15,7 +15,7 @@ Cette annexe recense, pour EOSAT-1, chaque paramètre de télémesure transmis a
 
 ## B.1 Paramètres de télémesure
 
-EOSAT-1 définit 394 paramètres de télémesure du satellite, regroupés ci-dessous par sous-système. 28 autres grandeurs sont calculées au sol et figurent en B.2. Les valeurs propres au simulateur (coefficients de modèle visibles par l'instructeur, 33 au total) et 14 emplacements réservés ne sont pas de la télémesure du satellite et sont omis.
+EOSAT-1 définit 395 paramètres de télémesure du satellite, regroupés ci-dessous par sous-système. 28 autres grandeurs sont calculées au sol et figurent en B.2. Les valeurs propres au simulateur (coefficients de modèle visibles par l'instructeur, 33 au total) et 14 emplacements réservés ne sont pas de la télémesure du satellite et sont omis.
 
 ### Puissance électrique (EPS)
 
@@ -256,7 +256,7 @@ EOSAT-1 définit 394 paramètres de télémesure du satellite, regroupés ci-des
 | tcs.htr_duty_obc | % | Rapport cyclique du réchauffeur OBC | — | — | TCS | — |
 | tcs.htr_duty_thruster | % | Rapport cyclique du réchauffeur du lit catalytique du propulseur (Phase D : vrai réchauffeur de lit catalytique de 12 W) | — | — | Sur demande | — |
 | tcs.htr_obc | — | — | — | — | TCS | — |
-| tcs.htr_thruster | — | État du réchauffeur du lit catalytique du propulseur (12 W, ligne prop. de l'EPS) | — | — | Sur demande | — |
+| tcs.htr_thruster | — | État du réchauffeur du réservoir d'iode (20 W, ligne prop. de l'EPS, S8 fonction 42) | — | — | Sur demande | — |
 | tcs.htr_total_power | W | Puissance totale consommée par les réchauffeurs | 0 à 12,5 | 0 à 14 | TCS | CTG-004 |
 | tcs.setpoint_bat | °C | Consigne du réchauffeur batterie | — | — | Sur demande | — |
 | tcs.setpoint_obc | °C | Consigne du réchauffeur OBC | — | — | Sur demande | — |
@@ -278,7 +278,7 @@ EOSAT-1 définit 394 paramètres de télémesure du satellite, regroupés ci-des
 | tcs.temp_radiator_n | °C | Température radiateur nord (approximation du premier ordre à partir du panneau -Z) | — | — | Sur demande | — |
 | tcs.temp_radiator_s | °C | Température radiateur sud (approximation du premier ordre à partir du panneau -Z) | — | — | Sur demande | — |
 | tcs.temp_regulation_margin | °C | Marge minimale d'une zone régulée (batterie/OBC/FPA) par rapport à sa bande d'alarme ; négative = hors bande | — | — | Sur demande | — |
-| tcs.temp_thruster | °C | Température du lit catalytique du propulseur (verrouillage d'armement de la propulsion >= 180 C) | — | — | Sur demande | — |
+| tcs.temp_thruster | °C | Température du réservoir d'iode (verrouillage d'armement de la propulsion >= 80 C, limite 110 C) | — | — | Sur demande | — |
 | tcs.thermal_gradient | °C | Gradient thermique (écart max-min de température entre toutes les zones) | — | — | TCS | — |
 
 ### Gestion de bord (OBDH)
@@ -430,30 +430,31 @@ EOSAT-1 définit 394 paramètres de télémesure du satellite, regroupés ci-des
 
 | Paramètre | Unité | Description | Jaune | Rouge | Paquet | Fiche |
 |---|---|---|---|---|---|---|
-| prop.abort_reason | — | Dernier abandon : 0=none, 1=att_err, 2=low_P, 3=overtemp, 4=low_SoC/shed, 5=eclipse, 6=ground, 7=timeout, 8=valve | — | — | PROP | — |
-| prop.arm_inhibit_mask | — | Masque des verrouillages bloquant l'armement : b0 lit catalytique, b1 pression réservoir, b2 ergol, b3 mode AOCS, b4 erreur d'attitude, b5 SoC, b6 phase, b7 éclipse, b8 vannes, b9 inhibition verrouillée, b10 aucune poussée chargée | — | — | PROP | — |
-| prop.burn_count | — | Nombre de poussées terminées/abandonnées | — | — | PROP | — |
-| prop.burn_dv_achieved | m/s | Delta-V obtenu, dernière poussée (recoupement avec la restitution d'orbite après poussée) | — | — | PROP | — |
-| prop.burn_dv_cmd | m/s | Delta-V de poussée commandé | — | — | PROP | — |
-| prop.burn_status | — | État de la poussée : 0=inactive, 1=armée, 2=en cours, 3=terminée, 4=abandonnée | — | — | PROP | — |
-| prop.burn_time_cmd | s | Durée de poussée prévue dans l'état actuel du réservoir | — | — | PROP | — |
-| prop.burn_time_elapsed | s | Temps de poussée écoulé | — | — | PROP | — |
-| prop.catbed_temp | °C | Température du lit catalytique (copie de tcs.temp_thruster) | −20 à 300 | −30 à 350 | PROP | CTG-028 |
+| prop.abort_reason | — | Dernière interruption : 0=none, 1=att_err, 2=low_flow (réservoir froid / iode épuisé), 3=reservoir_overtemp, 4=low_SoC/shed, 5=eclipse, 6=ground, 7=timeout, 8=beam_fault (court-circuit de grilles / neutraliseur) | — | — | PROP | — |
+| prop.arm_inhibit_mask | — | Masque des verrouillages bloquant l'armement : b0 réservoir froid, b1 réservoir chaud, b2 iode, b3 mode AOCS, b4 erreur d'attitude, b5 SoC, b6 phase, b7 éclipse, b8 neutraliseur, b9 inhibition verrouillée, b10 aucune poussée chargée | — | — | PROP | — |
+| prop.beam_current | mA | Courant du faisceau d'ions (environ 12 mA en poussée N1 ; 0 sinon) | — | — | PROP | — |
+| prop.burn_count | — | Nombre de poussées terminées ou interrompues | — | — | PROP | — |
+| prop.burn_dv_achieved | m/s | Delta-V obtenu, dernier arc (recoupement avec la restitution d'orbite après poussée) | — | — | PROP | — |
+| prop.burn_dv_cmd | m/s | Delta-V commandé de l'arc | — | — | PROP | — |
+| prop.burn_status | — | État de la poussée : 0=inactif, 1=armé, 2=allumage/poussée, 3=terminé, 4=interrompu | — | — | PROP | — |
+| prop.burn_time_cmd | s | Durée de poussée prévue de l'arc chargé (hors allumage de 60 s) | — | — | PROP | — |
+| prop.burn_time_elapsed | s | Durée de poussée écoulée de l'arc en cours | — | — | PROP | — |
 | prop.dv_accum | m/s | Delta-V cumulé sur la durée de vie (NOM-013 « dv vs plan ») | — | — | PROP | — |
-| prop.dv_remaining | m/s | Delta-V restant selon Tsiolkovski avec l'ergol actuel (enveloppe utilisable de CTG-028) | 5 à 100 | 1 à 100 | PROP | CTG-028 |
-| prop.fcv_state | — | Vanne de régulation (de tir) : 0=fermée, 1=ouverte | — | — | PROP | — |
-| prop.isp_est | s | Impulsion spécifique instantanée Isp(P) (220 BOL -> 196 EOL) | — | — | PROP | — |
-| prop.latch_a_state | — | Vanne à verrouillage branche A : 0=fermée, 1=ouverte, 2=défaut | — | — | PROP | — |
-| prop.latch_b_state | — | Vanne à verrouillage branche B : 0=fermée, 1=ouverte, 2=défaut | — | — | PROP | — |
-| prop.power_draw | W | Consommation instantanée de la propulsion (vannes en armé/tir + réchauffeur du lit catalytique) — la ligne prop. de l'EPS l'impute | — | — | Sur demande | — |
-| prop.propellant_mass | g | Ergol restant (400 -> 0 g) | 20 à 401 | 5 à 401 | PROP | CTG-028 |
-| prop.propellant_pct | % | Ergol restant, en pourcentage du chargement | — | — | PROP | — |
-| prop.sc_mass | kg | Masse du satellite m_dry + m_prop (12.40 BOL -> 12.00 à sec) | — | — | PROP | — |
-| prop.state | — | État de la propulsion : 0=SAFED, 1=ARMED, 2=FIRING, 3=INHIBIT | — | — | PROP | — |
-| prop.tank_pressure | bar | Pression réservoir/alimentation (mode blowdown 22.00 -> 9,33 bar) | 6 à 24 | 4 à 26 | PROP | CTG-028 |
-| prop.tank_temp | °C | Température du réservoir | — | — | PROP | — |
-| prop.thrust_est | mN | Poussée estimée à la pression d'alimentation actuelle, dégradation comprise (330 BOL -> 140 EOL) ; poussée physique uniquement en FIRING | 100 à 400 | 50 à 450 | PROP | CTG-028 |
-| prop.total_on_time | s | Temps de fonctionnement cumulé du propulseur | — | — | PROP | — |
+| prop.dv_remaining | m/s | Delta-V restant selon Tsiolkovski sur l'iode utilisable (enveloppe utilisable de CTG-028) | 40 à 400 | 10 à 400 | PROP | CTG-028 |
+| prop.grid_voltage | V | Haute tension de la grille écran (1100 V en poussée ; 0 sinon) | — | — | PROP | — |
+| prop.isp_est | s | Impulsion spécifique au débit asservi (1165 s de dimensionnement ; baisse avec la dégradation de la poussée) | 900 à 3000 | 600 à 3000 | PROP | CTG-028 |
+| prop.neut_a_state | — | Neutraliseur A : 0=arrêt, 1=émission, 2=en panne | — | — | PROP | — |
+| prop.neut_b_state | — | Neutraliseur B : 0=arrêt, 1=émission, 2=en panne | — | — | PROP | — |
+| prop.neut_select | — | Neutraliseur sélectionné pour le prochain allumage : 0=A, 1=B | — | — | PROP | — |
+| prop.power_draw | W | Consommation instantanée de la propulsion (PPU 2 W en attente, 35 W à l'allumage, 60 W en poussée, + 20 W de réchauffeur du réservoir) — la ligne prop. de l'EPS l'impute | — | — | Sur demande | — |
+| prop.propellant_mass | g | Iode restant (378 g en début de vie ; résidu inutilisable de 19 g) | 40 à 379 | 19 à 379 | PROP | CTG-028 |
+| prop.propellant_pct | % | Iode restant, en pourcentage du chargement | — | — | PROP | — |
+| prop.reservoir_vapour | kPa | Pression de vapeur d'iode dans le réservoir, déduite de sa température (environ 2 kPa à 80 C, 6 kPa à 100 C) | — | — | PROP | — |
+| prop.sc_mass | kg | Masse du satellite m_sèche + m_iode (12,378 en début de vie -> 12,019 au résidu) | — | — | PROP | — |
+| prop.state | — | État de la propulsion : 0=SAFED, 1=ARMED, 2=FIRING, 3=INHIBIT, 4=IGNITION | — | — | PROP | — |
+| prop.tank_temp | °C | Température du réservoir d'iode (copie de tcs.temp_thruster ; armement >= 80 C, limite 110 C) | −20 à 105 | −30 à 110 | PROP | CTG-028 |
+| prop.thrust_est | mN | Poussée sur laquelle la PPU s'asservit dans le mode sélectionné, dégradation comprise (N1 0,80, LOW 0,35 mN) ; poussée physique uniquement en FIRING | — | — | PROP | — |
+| prop.total_on_time | s | Durée cumulée de faisceau (durée de vie nominale environ 1500 h) | — | — | PROP | — |
 
 ### État au niveau du satellite
 
@@ -495,7 +496,7 @@ Ces valeurs ne sont pas mesurées à bord. Le sol les calcule à partir de la t�
 | proc.progress | % | Avancement de l'exécution de la procédure | — | — |
 | proc.state | — | État de la procédure (0=inactive, 1=en cours, 2=en pause, 3=terminée, 4=abandonnée) | — | — |
 | proc.total_steps | — | Nombre total d'étapes de la procédure | — | — |
-| prop.catbed_ready_eta | s | Temps avant que la température du lit catalytique atteigne interlocks.catbed_min_c à la pente de chauffe archivée actuelle | — | — |
+| prop.reservoir_ready_eta | s | Temps restant avant que la température du réservoir d'iode atteigne interlocks.reservoir_min_c à la pente de chauffe archivée actuelle | — | — |
 | prop.sma_km | km | Demi-grand axe issu du jeu d'éléments actif (après poussée) | — | — |
 | ttc.active_gs | — | Station sol active : indice (base 1) dans la liste des stations, 0 = hors contact | — | — |
 | ttc.agc_level | dB | Niveau de commande automatique de gain (CAG) | — | — |
@@ -527,7 +528,7 @@ La télémesure de servitude périodique est regroupée dans les paquets ci-dess
 | Payload | 8 s | 29 |
 | TTC | 8 s | 25 |
 | AOCS_DETERMINATION | 4 s | 42 |
-| PROP | 8 s | 23 |
+| PROP | 8 s | 24 |
 | Beacon | 30 s | 7 |
 | GPS_NAV | 8 s | 12 |
 
@@ -673,21 +674,22 @@ Les événements sont rapportés par le service PUS 5 avec l'une de quatre gravi
 | PROP_ARMED | PROP | Moyenne | Propulsion armée (tous les verrouillages franchis) | — |
 | PROP_DISARMED | PROP | Info | Propulsion désarmée (commande sol, mise en sécurité ou ligne non alimentée) | — |
 | PROP_ARM_REJECTED | PROP | Moyenne | PROP_ARM refusée — un verrouillage a échoué (voir prop.arm_inhibit_mask) | — |
-| PROP_BURN_START | PROP | Moyenne | Poussée démarrée (PROP_EXECUTE ou étiquette temporelle S11) | — |
+| PROP_BURN_START | PROP | Moyenne | Arc lancé : l'allumage commence (PROP_EXECUTE ou étiquette temporelle S11) | — |
 | PROP_BURN_COMPLETE | PROP | Info | Poussée terminée normalement (dv obtenu en prop.burn_dv_achieved) | — |
-| PROP_BURN_ABORTED | PROP | Élevée | Poussée abandonnée (raison en prop.abort_reason) ; le dv partiel est tout de même appliqué à l'orbite | — |
-| PROP_TANK_PRESSURE_LOW | PROP | Moyenne | Pression réservoir sous le plancher de fonctionnement de 6,0 bar | — |
-| PROP_TANK_PRESSURE_HIGH | PROP | Élevée | Pression réservoir au-delà de 24,0 bar (marge du disque de rupture en baisse — escalade CTG-028) | — |
-| PROP_CATBED_UNDERTEMP | PROP | Moyenne | Lit catalytique sous le minimum en armé/tir | — |
-| PROP_CATBED_OVERTEMP | PROP | Élevée | Lit catalytique au-delà de la limite de température | — |
-| PROP_VALVE_FAULT | PROP | Élevée | Défaut de vanne à verrouillage (bloquée) — CTG-028 : isoler et borner le dv restant | — |
-| PROP_LEAK_DETECTED | PROP | Élevée | Fuite d'ergol détectée (prop.leak_rate non nul) | — |
-| PROP_UNDERPERFORMANCE | PROP | Moyenne | Poussée inférieure à la prévision (empoisonnement du lit catalytique / restriction d'alimentation) | — |
-| PROP_PROPELLANT_LOW | PROP | Moyenne | Ergol sous 20 g | — |
-| PROP_PROPELLANT_DEPLETED | PROP | Élevée | Ergol épuisé | — |
+| PROP_BURN_ABORTED | PROP | Élevée | Arc interrompu (raison dans prop.abort_reason) ; le dv partiel est tout de même appliqué à l'orbite | — |
+| PROP_RESERVOIR_COLD | PROP | Moyenne | Réservoir d'iode sous 80 C alors que le système est armé, en allumage ou en poussée | — |
+| PROP_RESERVOIR_HOT | PROP | Élevée | Réservoir d'iode au-dessus de 110 C (l'iode fond à 113,7 C) — réchauffeur coupé, CTG-028 | — |
+| PROP_IGNITION_FAILED | PROP | Moyenne | Séquence d'allumage terminée sans faisceau (raison dans le texte et dans prop.abort_reason) | — |
+| PROP_GRID_SHORT | PROP | Élevée | Disjonction de la haute tension des grilles : court-circuit écran-accélératrice (CTG-028) | — |
+| PROP_NEUTRALISER_FAULT | PROP | Élevée | Neutraliseur en panne — CTG-028 : sélectionner l'autre neutraliseur | — |
+| PROP_LEAK_DETECTED | PROP | Élevée | Perte d'iode hors poussée supérieure à celle d'un réservoir chaud (perte injectée) | — |
+| PROP_UNDERPERFORMANCE | PROP | Moyenne | Poussée inférieure à la consigne asservie (érosion des grilles / faible rendement d'utilisation) | — |
+| PROP_PROPELLANT_LOW | PROP | Moyenne | Iode sous 40 g | — |
+| PROP_PROPELLANT_DEPLETED | PROP | Élevée | Iode utilisable épuisé (au résidu de 19 g) | — |
 | PROP_ORBIT_UPDATED | PROP | Info | Delta-V de poussée appliqué à l'orbite (indique da et epoch_version) | — |
 | PROP_INHIBIT_LATCHED | PROP | Élevée | Second abandon — inhibition de la propulsion verrouillée, levée uniquement par PROP_INHIBIT_CLR | — |
 | PROP_ORBIT_FIT_FAILED | PROP | Élevée | Le réajustement des éléments après poussée n'a pas convergé — orbite inchangée, analyse par le FDS | — |
+| PROP_BEAM_ON | PROP | Info | Allumage terminé : faisceau d'ions établi, poussée délivrée | — |
 | FDIR_FAULT_DETECTED | FDIR | Moyenne | Défaut détecté par la FDIR | — |
 | FDIR_RECOVERY_STARTED | FDIR | Moyenne | Action de reprise FDIR lancée | — |
 | FDIR_RECOVERY_COMPLETE | FDIR | Info | Reprise FDIR terminée avec succès | — |
@@ -696,7 +698,7 @@ Les événements sont rapportés par le service PUS 5 avec l'une de quatre gravi
 
 ## B.5 Surveillance de bord (service PUS 12)
 
-Le logiciel de bord contrôle 41 définitions de surveillance une fois par seconde. Un contrôle *absolu* compare la valeur à une limite basse et à une limite haute ; un contrôle *delta* examine la variation depuis le contrôle précédent. La *répétition* est le nombre de contrôles consécutifs hors limites nécessaires avant que la surveillance ne le signale ; une condition de *validité* signifie que la surveillance n'est contrôlée que lorsqu'un autre paramètre indique que le contrôle a un sens (par exemple, seulement lorsque la chaîne du générateur solaire est éclairée). Un franchissement est signalé au sol par un rapport de transition de contrôle et un événement ; lorsqu'une règle de B.6 est armée sur le paramètre, le satellite agit aussi de lui-même.
+Le logiciel de bord contrôle 38 définitions de surveillance une fois par seconde. Un contrôle *absolu* compare la valeur à une limite basse et à une limite haute ; un contrôle *delta* examine la variation depuis le contrôle précédent. La *répétition* est le nombre de contrôles consécutifs hors limites nécessaires avant que la surveillance ne le signale ; une condition de *validité* signifie que la surveillance n'est contrôlée que lorsqu'un autre paramètre indique que le contrôle a un sens (par exemple, seulement lorsque la chaîne du générateur solaire est éclairée). Un franchissement est signalé au sol par un rapport de transition de contrôle et un événement ; lorsqu'une règle de B.6 est armée sur le paramètre, le satellite agit aussi de lui-même.
 
 **Tableau B.14** — Définitions de surveillance de bord
 
@@ -735,14 +737,11 @@ Le logiciel de bord contrôle 41 définitions de surveillance une fois par secon
 | 31 | Charge utile température FPA | payload.fpa_temp | Absolu | −22,5 | 13,5 | °C | Avertissement | valide seulement si tcs.fpa_limits_valid concorde | 6002 | CTG-006 |
 | 32 | Charge utile stockage plein | payload.store_used | Absolu | 0 | 95 | % | Avertissement | — | 6001 | — |
 | 33 | Charge utile erreurs de somme de contrôle | payload.checksum_errors | Absolu | 0 | 0,5 | — | Avertissement | — | 6003 | — |
-| 34 | PROP bande de pression réservoir | prop.tank_pressure | Absolu | 6 | 24 | bar | Avertissement | — | 8002 | CTG-028 |
-| 35 | PROP pression réservoir hors bande | prop.tank_pressure | Absolu | 4 | 26 | bar | Alarme | — | 8002 | CTG-028 |
-| 36 | PROP vitesse de variation de pression réservoir | prop.tank_pressure | Delta | −0,2 | 0,2 | bar | Alarme | — | 8002 | CTG-028 |
-| 37 | PROP bande de température du lit catalytique | prop.catbed_temp | Absolu | −20 | 300 | °C | Avertissement | — | — | CTG-028 |
-| 38 | PROP surchauffe du lit catalytique | prop.catbed_temp | Absolu | −30 | 350 | °C | Alarme | — | — | CTG-028 |
-| 39 | PROP ergol bas | prop.propellant_mass | Absolu | 20 | 401 | g | Avertissement | — | — | CTG-028 |
-| 40 | PROP poussée faible | prop.thrust_est | Absolu | 100 | 400 | mN | Avertissement | — | — | CTG-028 |
-| 41 | PROP enveloppe de dV basse | prop.dv_remaining | Absolu | 5 | 100 | m/s | Avertissement | — | — | CTG-028 |
+| 34 | PROP Plage de température du réservoir | prop.tank_temp | Absolu | −20 | 105 | °C | Avertissement | — | 8002 | CTG-028 |
+| 35 | PROP Surchauffe du réservoir | prop.tank_temp | Absolu | −30 | 110 | °C | Alarme | — | 8002 | CTG-028 |
+| 36 | PROP Iode bas | prop.propellant_mass | Absolu | 40 | 379 | g | Avertissement | — | — | CTG-028 |
+| 37 | PROP Isp faible | prop.isp_est | Absolu | 900 | 3000 | s | Avertissement | — | — | CTG-028 |
+| 38 | PROP Enveloppe de dV basse | prop.dv_remaining | Absolu | 40 | 400 | m/s | Avertissement | — | — | CTG-028 |
 
 ## B.6 Règles d'événement-action (service PUS 19)
 
@@ -776,12 +775,12 @@ Une règle d'événement-action relie une condition de bord à une fonction que 
 | 2006 | AOCS survitesse roue 2 → désactiver la roue 2 | Surveillance de aocs.rw2_speed | les deux | AOCS_DISABLE_WHEEL (roue 2) | TC[8,1] | Oui | — |
 | 2007 | AOCS survitesse roue 3 → désactiver la roue 3 | Surveillance de aocs.rw3_speed | les deux | AOCS_DISABLE_WHEEL (roue 3) | TC[8,1] | Oui | — |
 | 2008 | AOCS survitesse roue 4 → désactiver la roue 4 | Surveillance de aocs.rw4_speed | les deux | AOCS_DISABLE_WHEEL (roue 4) | TC[8,1] | Oui | — |
-| 8001 | Erreur d'attitude hors limites pendant la poussée → abandonner la poussée (poussée hors axe ; voir CTG-002 pour la reprise AOCS) | Surveillance de aocs.att_error | les deux | PROP_ABORT | TC[8,1] | Oui | CTG-002 |
-| 8002 | Pression réservoir hors bande → abandonner la poussée | Surveillance de prop.tank_pressure | les deux | PROP_ABORT | TC[8,1] | Oui | CTG-028 |
-| 8003 | Surchauffe du lit catalytique → abandonner la poussée | Événement PROP_CATBED_OVERTEMP | — | PROP_ABORT | TC[8,1] | Oui | — |
-| 8004 | Fuite d'ergol → isoler les deux branches de vannes à verrouillage | Événement PROP_LEAK_DETECTED | — | PROP_ISO_CLOSE (branche les deux) | TC[8,1] | Oui | — |
+| 8001 | Erreur d'attitude hors limites pendant un arc → interrompre l'arc (poussée hors axe ; voir CTG-002 pour la reprise AOCS) | Surveillance de aocs.att_error | les deux | PROP_ABORT | TC[8,1] | Oui | CTG-002 |
+| 8002 | Réservoir d'iode hors plage → interrompre l'arc | Surveillance de prop.tank_temp | les deux | PROP_ABORT | TC[8,1] | Oui | CTG-028 |
+| 8003 | Réservoir d'iode au-dessus de 110 C → réchauffeur du réservoir coupé (l'iode fond à 113,7 C) | Événement PROP_RESERVOIR_HOT | — | HEATER_THRUSTER (état arrêt) | TC[8,1] | Oui | — |
+| 8004 | Perte d'iode hors poussée → lever l'inhibition de la propulsion jusqu'à ce que le sol ait borné la perte | Événement PROP_LEAK_DETECTED | — | PROP_INHIBIT_SET (état set) | TC[8,1] | Oui | — |
 | 8005 | Passage en mode survie → désarmer la propulsion (la mise en sécurité doit toujours désarmer) | Événement SAFE_MODE_ENTRY | — | PROP_DISARM | TC[8,1] | Oui | — |
-| 8006 | SoC batterie critique → abandonner la poussée (une manœuvre est une activité consommatrice d'énergie) | Événement BATTERY_SOC_CRITICAL | — | PROP_ABORT | TC[8,1] | Oui | CTG-001 |
+| 8006 | SoC de la batterie critique → interrompre l'arc (les 60 W de poussée sont la plus grosse charge commutable) | Événement BATTERY_SOC_CRITICAL | — | PROP_ABORT | TC[8,1] | Oui | CTG-001 |
 
 La colonne *Objet* est la description propre de la règle ; la colonne *Action* est ce que la règle commande réellement. Lorsque les deux divergent, c'est l'action que le satellite exécute.
 

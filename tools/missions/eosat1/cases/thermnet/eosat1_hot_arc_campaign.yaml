@@ -1,0 +1,89 @@
+schema: c2o.thermnet.orbit/1
+title: 'EOSAT-1 hot case during a disposal campaign: one 20 min arc per orbit, orbit-average loads'
+network: eosat1
+orbit:
+  from: eosat1
+  beta: -30.44 deg
+  n_phase: 720
+environment: hot
+array: eosat1
+report_nodes:
+- structure
+- obc
+- battery
+- payload
+- aocs
+- prop
+- thruster
+- panel_mx
+- wing_py
+limits:
+  payload:
+  - -20 degC
+  - 40 degC
+  battery: &id001
+  - 0 degC
+  - 45 degC
+  obc: &id002
+  - -25 degC
+  - 85 degC
+  prop: &id003
+  - -40 degC
+  - 50 degC
+note: 'Orbit-average dissipation of one 20 min arc per 94.5 min orbit (EOSAT1_IODINE_BASELINE 6, 7): 68 % of the
+  60 W firing power in the module, 5 % in the reservoir, the 20 W reservoir heater for 12 min, PPU housekeeping
+  2 W for 45 min. thermnet takes one constant load per node, so this case gives the orbit mean and cannot show the
+  peak at the end of an arc.'
+loads:
+  obc: 3 W
+  structure: 3 W
+  ttc: 5.75 W
+  aocs: 12 W
+  payload: 2.4 W
+  prop: 9.59 W
+  thruster: 3.17 W
+heaters:
+- battery
+- obc
+uncertainty: 10 K
+context:
+  phase: B
+seeded_from:
+- tool: standard
+  output: GS-BPX charge range (V1 Table 3.5)
+  value: *id001
+  into: limits.battery
+- tool: standard
+  output: iOBC-class operating range (V1 H3.2)
+  value: *id002
+  into: limits.obc
+- tool: spacecdf
+  case: eosat1_study.yaml
+  output: payload_temp_min_c
+  value: -20.0
+  unit: degC
+  into: limits.payload[0]
+- tool: spacecdf
+  case: eosat1_study.yaml
+  output: payload_temp_max_c
+  value: 40.0
+  unit: degC
+  into: limits.payload[1]
+- tool: standard
+  output: 'NPT30-I2 brochure: operating temperature -40 to +50 degC'
+  value: *id003
+  into: limits.prop
+- tool: standard
+  output: 'S2 Ch. 11 / ECSS-E-ST-31C: Phase B uncorrelated model'
+  value: 10 K
+  into: uncertainty
+- tool: eosat1
+  output: prop.yaml firing_power_w 60 W x 0.68 x 1200/5669 s + PPU 2 W x 45/94.5 min
+  value: 9.59
+  unit: W
+  into: loads.prop
+- tool: eosat1
+  output: 60 W x 0.05 x 1200/5669 s + reservoir heater 20 W x 12/94.5 min
+  value: 3.17
+  unit: W
+  into: loads.thruster

@@ -107,7 +107,7 @@ A certification is a statement that a named person can do named things at a name
 | 2 | Predict the state of charge at eclipse exit from the entry value, the load and the eclipse length (Chapter 16 §16.3.5), and recognise a prediction error larger than a few percent |
 | 3 | Fly the power and thermal cards of commissioning (COM-001, COM-002) and of routine operations (NOM-010) without error |
 | 4 | Recognise the triggers of the under-voltage, EPS safe mode, over-current, battery and array cards, and make the first call on the loop in the standard form (Chapter 5 §5.6) |
-| 5 | Explain to the Flight Director, in one sentence, the power cost of a request from another position (a payload capture, a dump at the high rate, a catalyst-bed preheat) |
+| 5 | Explain to the Flight Director, in one sentence, the power cost of a request from another position (a payload capture, a dump at the high rate, an iodine reservoir warm-up) |
 | 6 | Hand over the console using the handover brief (Chapter 5 §5.8), including open anomalies and the next eclipse |
 
 *[Source: simulation.yaml eps.bus_protection; procedure_index.yaml]*

@@ -87,5 +87,14 @@
     "q_liq_mg_s": 4.22507837520386e-05,
     "q_liq_ml_h": 0.00012266356573172496,
     "dv_cost_of_1pct_m_s": 0.6688
+  },
+  "iodine": {
+    "P_kPa_at_reservoir_max": 10.042080241175565,
+    "P_kPa_at_melting_113p7": 12.074349973238443,
+    "P_kPa_at_50C": 0.2805579194258844,
+    "P_threshold_kPa": 690.0,
+    "P_hazard_threshold_kPa": 100.0,
+    "ratio_to_0p69MPa_at_melt": 0.017499057932229625,
+    "is_PV": false
   }
 }

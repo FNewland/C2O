@@ -537,6 +537,17 @@ DISPOSAL_KEYS = {"orbit", "spacecraft", "start_year", "stop_altitude", "target_l
                  "natural", "propulsive", "sail", "checks"}
 
 
+def _history(dec, n: int = 120) -> list[list[float]]:
+    """[[years, perigee km, apogee km], ...] of one decay, at most ~n points (for the web view)."""
+    t = list(dec.t)
+    if not t:
+        return []
+    step = max(1, len(t) // n)
+    idx = list(range(0, len(t), step)) + ([len(t) - 1] if (len(t) - 1) % step else [])
+    return [[round(float(dec.t[i]) / YEAR, 5), round(float(dec.perigee_alt[i]) / 1e3, 3),
+             round(float(dec.apogee_alt[i]) / 1e3, 3)] for i in idx]
+
+
 def _lt(alt_p, alt_a, B, model, start, stop) -> float:
     return lifetime_eccentric(alt_p, alt_a, B, model, start, stop).lifetime
 
@@ -566,8 +577,9 @@ def run_disposal(path, eosat1_root=None) -> CaseResult:
     inp = d["inputs"]
     table = []
     # natural decay
-    nat = {k: _lt(alt, alt, B, m, start, stop) / YEAR for k, m in models.items()}
-    d["natural"] = {"lifetime_yr": nat}
+    nat_dec = {k: lifetime_eccentric(alt, alt, B, m, start, stop, history=True) for k, m in models.items()}
+    nat = {k: dec.lifetime / YEAR for k, dec in nat_dec.items()}
+    d["natural"] = {"lifetime_yr": nat, "history": {k: _history(dec) for k, dec in nat_dec.items()}}
     table.append([M_("row.natural"), "0", "0"] + [f"{nat[k]:.2f}" for k in models])
     for k, v in nat.items():
         _row(res.rows, f"natural lifetime from {alt / 1e3:g} km ({k})", v, "yr", {**inp, "model": k},
@@ -580,7 +592,8 @@ def run_disposal(path, eosat1_root=None) -> CaseResult:
         hp = _q(pr["perigee"], rp_["perigee"], "length", "propulsive.perigee")
         dv = perigee_lowering(orb["r"], orb["r_body"] + hp)
         nb = int(pr.get("burns", 1))
-        life = {k: _lt(hp, alt, B, m, start, stop) / YEAR for k, m in models.items()}
+        life_dec = {k: lifetime_eccentric(hp, alt, B, m, start, stop, history=True) for k, m in models.items()}
+        life = {k: dec.lifetime / YEAR for k, dec in life_dec.items()}
         size = {}
         for k, m in models.items():
             h = perigee_for_lifetime(target, alt, B, m, start, stop)
@@ -593,7 +606,8 @@ def run_disposal(path, eosat1_root=None) -> CaseResult:
                            "dv_linear_m_s": perigee_lowering_linear(orb["r"], orb["r_body"] + hp),
                            "dv_direct_reentry_50km_m_s": perigee_lowering(orb["r"], orb["r_body"] + 50e3),
                            "residual_lifetime_yr": life, "perigee_for_target": size,
-                           "propellant_kg": prop_mass}
+                           "propellant_kg": prop_mass,
+                           "history": {k: _history(dec) for k, dec in life_dec.items()}}
         table.append([M_("row.propulsive", hp=f"{hp / 1e3:g}", n=nb), f"{dv:.2f}",
                       f"{prop_mass:.3f}" if prop_mass is not None else "-"] + [f"{life[k]:.2f}" for k in models])
         _row(res.rows, f"disposal dv {alt / 1e3:g} km -> perigee {hp / 1e3:g} km", dv, "m/s", inp,

@@ -1,0 +1,1 @@
+{"state": "done", "tool": "dvbud", "source": "case", "case": "eosat1_budget.yaml", "lang": "en", "context": {"phase": "B"}, "seeded_from": [{"tool": "orbenv", "case": "eosat1_density.yaml", "output": "points[6].rho_kg_m3", "value": 5.536e-13}], "exit_code": 0, "passed": true, "error": null, "denied": false}

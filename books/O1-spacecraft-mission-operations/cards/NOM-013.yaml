@@ -20,8 +20,8 @@ support:
 - eps_tcs
 go_authority: flight_director
 duration:
-  en: T−25 min to post-burn pass
-  fr: De T−25 min au passage après poussée
+  en: T−15 min to post-burn pass
+  fr: De T−15 min au passage après poussée
 revision:
   id: '1.0'
   date: null
@@ -30,10 +30,11 @@ revision:
     fr: null
 objective:
   en: >-
-    Preheat, arm and fire the planned burn under live monitoring, then safe the system and determine the new orbit.
+    Warm the iodine reservoir, arm and fire the planned arc under live monitoring, then safe the system and determine
+    the new orbit.
   fr: >-
-    Préchauffer, armer et exécuter la poussée prévue sous surveillance, puis mettre le système en sécurité et restituer
-    la nouvelle orbite.
+    Chauffer le réservoir d'iode, armer et exécuter l'arc prévu sous surveillance, puis mettre le système en sécurité
+    et restituer la nouvelle orbite.
 trigger: null
 entry_state:
   en: NOM-004 end state. Burn authorised; time-tagged sequence loaded or manual execution authorised.
@@ -43,28 +44,30 @@ preconditions:
   fr: NOM-004 terminée
 - en: '`aocs.mode` 4, 5 or 9 (9 for retrograde); `aocs.att_error` < 2°'
   fr: '`aocs.mode` 4, 5 ou 9 (9 en rétrograde) ; `aocs.att_error` < 2°'
-- en: '`eps.bat_soc` > 45 %; sunlit (no eclipse burn)'
-  fr: '`eps.bat_soc` > 45 % ; au soleil (pas de poussée en éclipse)'
+- en: '`eps.bat_soc` > 45 %; sunlit with ≥ 39 min of sunlight left (no firing in eclipse)'
+  fr: '`eps.bat_soc` > 45 % ; au soleil avec ≥ 39 min d''éclairement restantes (pas de poussée en éclipse)'
+- en: A neutraliser selected and healthy (`prop.neut_select`; the one in use not failed)
+  fr: Un neutraliseur sélectionné et sain (`prop.neut_select` ; celui en service non défaillant)
 - en: Propulsion HK enabled
   fr: HK propulsion activées
 telemetry:
 - parameter: tcs.temp_thruster
   label:
-    en: Catbed temperature
-    fr: Température du lit catalytique
+    en: Iodine reservoir temperature
+    fr: Température du réservoir d'iode
   expected:
-    en: ≥ 180 °C to arm
-    fr: ≥ 180 °C pour armer
+    en: ≥ 80 °C to arm; 85–95 °C on the thermostat
+    fr: ≥ 80 °C pour armer ; 85–95 °C sous thermostat
   watch_for: null
-  red_line: null
+  red_line: '> 110 °C'
   derived: false
 - parameter: prop.state
   label:
     en: Propulsion state
     fr: État propulsion
   expected:
-    en: 0 → 1 (ARMED) → 2 (FIRING) → 0
-    fr: 0 → 1 (ARMED) → 2 (FIRING) → 0
+    en: 0 → 1 (ARMED) → 4 (IGNITION, 60 s) → 2 (FIRING) → 0
+    fr: 0 → 1 (ARMED) → 4 (IGNITION, 60 s) → 2 (FIRING) → 0
   watch_for: null
   red_line: null
   derived: false
@@ -73,10 +76,10 @@ telemetry:
     en: Thrust estimate
     fr: Poussée estimée
   expected:
-    en: ≈ 330 mN (BOL)
-    fr: ≈ 330 mN (début de vie)
+    en: ≈ 0.80 mN (N1)
+    fr: ≈ 0,80 mN (N1)
   watch_for: null
-  red_line: < 50 or > 450 mN
+  red_line: < 0.48 mN (60 %)
   derived: false
 - parameter: aocs.att_error
   label:
@@ -103,34 +106,38 @@ abort:
 - kind: ABORT
   text:
     en: >-
-      Attitude error > 1° and growing, thrust < 60 % of prediction, pressure falling faster than blowdown, or any
-      AOCS mode drop: `PROP_ABORT` now (standing authority); then CTG-002.
+      Attitude error > 1° and growing, beam current < 60 % of nominal, reservoir leaving 80–110 °C, eclipse entry
+      closer than the remaining firing time, or any AOCS mode drop: `PROP_ABORT` now (standing authority); then
+      CTG-002.
     fr: >-
-      ABANDON : erreur d'attitude > 1° et croissante, poussée < 60 % de la prévision, pression en chute plus rapide
-      que la décompression, ou rétrogradation AOCS : `PROP_ABORT` immédiatement (autorité permanente) ; puis CTG-002.
+      ABANDON : erreur d'attitude > 1° et croissante, courant de faisceau < 60 % du nominal, réservoir hors de 80–110 °C,
+      entrée en éclipse plus proche que le temps de poussée restant, ou rétrogradation AOCS : `PROP_ABORT` immédiatement
+      (autorité permanente) ; puis CTG-002.
   goto:
   - CTG-002
 - kind: IF
   text:
-    en: 'Burn does not start: read `prop.arm_inhibit_mask`; see CTG-028.'
-    fr: 'SI : la poussée ne démarre pas : lire `prop.arm_inhibit_mask` ; voir CTG-028.'
+    en: 'Arc does not start (no beam after ignition, ignition or grid fault): read `prop.arm_inhibit_mask`; see CTG-028.'
+    fr: >-
+      SI : l'arc ne démarre pas (pas de faisceau après l'allumage, défaut d'allumage ou de grille) : lire
+      `prop.arm_inhibit_mask` ; voir CTG-028.
   goto:
   - CTG-028
 - kind: IF
   text:
     en: >-
-      Under-performance > 5 %: finish the post-burn OD; re-plan a trim burn (NOM-004); never extend the burn.
+      Under-performance > 5 %: finish the post-burn OD; re-plan the remaining arcs (NOM-004); never extend an arc.
     fr: >-
-      SI : sous-performance > 5 % : terminer la restitution ; replanifier une correction (NOM-004) ; ne jamais prolonger
-      la poussée.
+      SI : sous-performance > 5 % : terminer la restitution ; replanifier les arcs restants (NOM-004) ; ne jamais
+      prolonger un arc.
   goto:
   - NOM-004
 off_nominal: []
 steps:
 - n: '1'
   title:
-    en: Power and preheat (T−25 min)
-    fr: Alimentation et préchauffage (T−25 min)
+    en: Power and reservoir warm-up (T−15 min)
+    fr: Alimentation et chauffe du réservoir (T−15 min)
   who: eps_tcs
   tc:
   - pus: TC[8,1]
@@ -142,9 +149,21 @@ steps:
   - pus: TC[20,1]
     name: GET_PARAM
     args: tcs.temp_thruster
+  - pus: TC[8,1]
+    name: HEATER_AUTO_MODE
+    args: circuit=2 (thruster), once the reservoir passes 80 °C
+    args_fr: circuit=2 (propulseur), dès que le réservoir dépasse 80 °C
   expected:
-  - en: '`eps.pl_prop` = 1; catbed rising (≈ 18–20 min, 4 Wh to 180 °C)'
-    fr: '`eps.pl_prop` = 1 ; lit en chauffe (≈ 18–20 min, 4 Wh jusqu''à 180 °C)'
+  - en: '`eps.pl_prop` = 1; reservoir rising (≈ 12 min, 4 Wh to 80 °C), then held at 85–95 °C'
+    fr: '`eps.pl_prop` = 1 ; réservoir en chauffe (≈ 12 min, 4 Wh jusqu''à 80 °C), puis maintenu à 85–95 °C'
+  caution:
+  - en: >-
+      Left in manual ON, the 20 W heater takes the reservoir past the 110 °C abort limit within the arc (iodine melts
+      at 113.7 °C). A warm reservoir leaks iodine vapour: do not warm up early.
+    fr: >-
+      Laissé en marche manuelle, le réchauffeur de 20 W porte le réservoir au-delà de la limite d'abandon de 110 °C
+      pendant l'arc (l'iode fond à 113,7 °C). Un réservoir chaud laisse fuir de la vapeur d'iode : ne pas chauffer
+      trop tôt.
 - n: '2'
   title:
     en: Burn attitude
@@ -157,8 +176,8 @@ steps:
     fr: '`aocs.att_error` < 0,5°, stable'
 - n: '3'
   title:
-    en: Load the burn
-    fr: Charger la poussée
+    en: Load the arc
+    fr: Charger l'arc
   who: propulsion
   tc:
   - pus: TC[8,1]
@@ -170,8 +189,8 @@ steps:
   - en: '`prop.burn_dv_cmd` = plan; `prop.burn_time_cmd` within 10 % of FDYN'
     fr: '`prop.burn_dv_cmd` = plan ; `prop.burn_time_cmd` à 10 % près de FDYN'
   if_not:
-    en: Stop; resolve tank-state disagreement
-    fr: Arrêter ; résoudre le désaccord sur l'état du réservoir
+    en: Stop; resolve the mass or thrust-mode disagreement
+    fr: Arrêter ; résoudre le désaccord sur la masse ou le mode de poussée
 - row: hold
   text:
     en: FD gives GO to arm.
@@ -188,8 +207,8 @@ steps:
     args_fr: arm_code=<clé d'armement>
     criticality: critical
   expected:
-  - en: Catbed ≥ 180 °C; `prop.arm_inhibit_mask` = 0
-    fr: Lit ≥ 180 °C ; `prop.arm_inhibit_mask` = 0
+  - en: Reservoir 80–110 °C; `prop.arm_inhibit_mask` = 0
+    fr: Réservoir 80–110 °C ; `prop.arm_inhibit_mask` = 0
   - en: '`prop.state` = 1; armed event'
     fr: '`prop.state` = 1 ; événement d''armement'
   if_not:
@@ -205,10 +224,10 @@ steps:
     name: PROP_EXECUTE
     criticality: critical
   expected:
-  - en: '`prop.state` = 2; burn-start event'
-    fr: '`prop.state` = 2 ; événement de début de poussée'
-  - en: Thrust ≈ 330 mN; elapsed vs commanded time; error < 1°
-    fr: Poussée ≈ 330 mN ; temps écoulé / commandé ; erreur < 1°
+  - en: '`prop.state` = 4 (IGNITION), then 2 (FIRING) after ≈ 60 s; beam-on event'
+    fr: '`prop.state` = 4 (IGNITION), puis 2 (FIRING) après ≈ 60 s ; événement de faisceau établi'
+  - en: Thrust ≈ 0.80 mN; beam ≈ 12 mA; reservoir 80–110 °C; elapsed vs commanded time; error < 1°
+    fr: Poussée ≈ 0,80 mN ; faisceau ≈ 12 mA ; réservoir 80–110 °C ; temps écoulé / commandé ; erreur < 1°
   if_not:
     en: 'Abort criteria met: `PROP_ABORT`'
     fr: 'Critères d''abandon atteints : `PROP_ABORT`'
@@ -220,8 +239,10 @@ steps:
   expected:
   - en: Achieved Δv within 2 % of commanded
     fr: Δv obtenu à 2 % près du commandé
-  - en: SMA moved ≈ 1.80 km per m/s; next AOS shift ≈ 34 s/day per m/s
-    fr: Demi-grand axe déplacé ≈ 1,80 km par m/s ; décalage d'AOS ≈ 34 s/jour par m/s
+  - en: SMA moved ≈ 1.80 km per m/s (≈ 0.14 km for one 0.078 m/s arc); next AOS shift ≈ 34 s/day per m/s
+    fr: >-
+      Demi-grand axe déplacé ≈ 1,80 km par m/s (≈ 0,14 km pour un arc de 0,078 m/s) ; décalage d'AOS ≈ 34 s/jour par
+      m/s
 - n: '7'
   title:
     en: Safe and close out
@@ -241,6 +262,11 @@ steps:
     fr: '`prop.state` = 0 ; `eps.pl_prop` = 0'
   - en: '`aocs.total_momentum` < 0.018 N·m·s, else NOM-007'
     fr: '`aocs.total_momentum` < 0,018 N·m·s, sinon NOM-007'
+  caution:
+  - en: In a campaign of consecutive arcs (NOM-014) the line may stay on; the heater still goes off after every arc.
+    fr: >-
+      Dans une campagne d'arcs consécutifs (NOM-014), la ligne peut rester alimentée ; le réchauffeur est coupé après
+      chaque arc.
 end_state:
 - en: Propulsion SAFED, heater and line off; Δv budget log updated
   fr: Propulsion SAFED, réchauffeur et ligne coupés ; bilan de Δv mis à jour
@@ -264,8 +290,9 @@ notes:
     NOM-005 est la procédure livrée de configuration HK ; la fiche d'exécution est donc ici NOM-013 ; le guide comporte
     une note de la rédaction.
 - en: >-
-    C1 cut, background: Typically flown over a ground station for direct observation; the burn itself is 8-260 s
-    depending on dV and tank pressure (0.85 m/s about 32 s at beginning of life).
+    C1 cut, background: Typically flown over a ground station for direct observation; one N1 arc of 0.078 m/s fires
+    for about 20 min (0.80 mN on 12.38 kg) after a 60 s ignition; a 0.1 m/s collision-avoidance arc fires for about
+    26 min (iodine baseline, 2026-12-04).
   fr: null
 - en: >-
     C1 cut, off-nominal: **Burn does not start** → check `prop.arm_inhibit_mask` and the EPS prop line; a shed line
@@ -274,7 +301,7 @@ notes:
 position_roles:
   flight_director: GO/NO-GO at arm, standing abort authority delegated
   aocs: Hold burn attitude, monitor att_error, post-burn momentum
-  propulsion: Preheat, arm, execute, monitor thrust, post-burn OD
+  propulsion: Warm-up, arm, execute, monitor thrust, post-burn OD
   eps_tcs: Switch the propulsion power line on and off (Steps 1, 7)
 source:
   en: sim/configs/eosat1/procedures/nominal/orbit_manoeuvre_execution.md

@@ -30,41 +30,57 @@ revision:
     fr: null
 objective:
   en: >-
-    Isolate the propellant, bound the delta-V that is left for collision avoidance, and inhibit propulsion while the anomaly
-    is open.
+    Make the thruster safe, bound the delta-V and firing life left for collision avoidance and disposal, and inhibit
+    propulsion while the anomaly is open.
   fr: >-
-    Isoler le propergol, borner le delta-V restant pour l'évitement de collision, et inhiber la propulsion tant que l'anomalie
-    est ouverte.
+    Mettre le propulseur en sécurité, borner le delta-V et la durée de poussée restants pour l'évitement de collision et
+    le retrait, et inhiber la propulsion tant que l'anomalie est ouverte.
 trigger:
-- en: On-board alarm on `prop.tank_pressure` (band 4–26 bar, or rate > 0.2 bar per check)
-  fr: Alarme de bord sur `prop.tank_pressure` (plage 4–26 bar, ou variation > 0,2 bar par contrôle)
-- en: >-
-    Event PROP_LEAK_DETECTED, PROP_VALVE_FAULT, PROP_UNDERPERFORMANCE or PROP_TANK_PRESSURE_HIGH; achieved ΔV < 90 % of
-    plan
+- en: On-board alarm on `prop.tank_temp` (iodine reservoir, alarm band −30 to 110 °C) or warning on `prop.isp_est` (low Isp)
   fr: >-
-    Événement PROP_LEAK_DETECTED, PROP_VALVE_FAULT, PROP_UNDERPERFORMANCE ou PROP_TANK_PRESSURE_HIGH ; ΔV obtenu < 90 %
-    du plan
+    Alarme de bord sur `prop.tank_temp` (réservoir d'iode, plage d'alarme −30 à 110 °C) ou avertissement sur
+    `prop.isp_est` (Isp faible)
+- en: >-
+    Event PROP_LEAK_DETECTED, PROP_NEUTRALISER_FAULT, PROP_GRID_SHORT, PROP_IGNITION_FAILED, PROP_UNDERPERFORMANCE or
+    PROP_RESERVOIR_HOT; achieved ΔV < 90 % of plan
+  fr: >-
+    Événement PROP_LEAK_DETECTED, PROP_NEUTRALISER_FAULT, PROP_GRID_SHORT, PROP_IGNITION_FAILED, PROP_UNDERPERFORMANCE
+    ou PROP_RESERVOIR_HOT ; ΔV obtenu < 90 % du plan
 entry_state: null
 preconditions:
-- en: Link locked; no burn in progress (`prop.state` not FIRING)
-  fr: Liaison accrochée ; aucune poussée en cours (`prop.state` pas en FIRING)
+- en: Link locked; no arc in progress (`prop.state` not FIRING)
+  fr: Liaison accrochée ; aucun arc en cours (`prop.state` pas en FIRING)
 telemetry:
-- parameter: prop.tank_pressure
+- parameter: prop.tank_temp
   label:
-    en: Tank pressure
-    fr: Pression réservoir
+    en: Iodine reservoir temperature
+    fr: Température du réservoir d'iode
   expected:
-    en: 6–24 bar; steady after isolation
-    fr: 6–24 bar ; stable après isolement
-  red_line: < 4 or > 26 bar
+    en: falling after the heater is off
+    fr: en baisse après coupure du réchauffeur
+  watch_for: null
+  red_line: '> 110 °C'
+  derived: false
+- parameter: prop.propellant_mass
+  label:
+    en: Iodine remaining
+    fr: Iode restant
+  expected:
+    en: steady with the reservoir cold (compare with previous passes)
+    fr: stable avec le réservoir froid (comparer aux passages précédents)
+  watch_for: null
+  red_line: < 19 g
+  derived: false
 - parameter: prop.dv_remaining
   label:
     en: Delta-V remaining
     fr: Delta-V restant
   expected:
-    en: '> 5 m/s (avoidance reserve)'
-    fr: '> 5 m/s (réserve d''évitement)'
-  red_line: < 1 m/s
+    en: '≥ 40 m/s (disposal reserve)'
+    fr: '≥ 40 m/s (réserve de retrait)'
+  watch_for: null
+  red_line: < 10 m/s
+  derived: false
 - parameter: prop.arm_inhibit_mask
   label:
     en: Arm inhibit mask
@@ -72,22 +88,26 @@ telemetry:
   expected:
     en: Ground inhibit bit set
     fr: Bit d'inhibition sol positionné
+  watch_for: null
   red_line: null
+  derived: false
 background:
   en: >-
-    On EOSAT-1 the propulsion system exists FOR collision avoidance, so the recovery objective is to know exactly how much
-    CAM capability remains and keep it safe, rather than to fix the thruster.
+    On EOSAT-1 the propulsion system exists FOR collision avoidance and disposal, so the recovery objective is to know
+    exactly how much CAM and disposal capability remains and keep it safe, rather than to fix the thruster.
   fr: >-
-    Sur EOSAT-1, le système de propulsion existe POUR l'évitement de collision ; l'objectif de la reprise est donc
-    de savoir exactement quelle capacité de CAM subsiste et de la préserver, plutôt que de réparer le propulseur.
+    Sur EOSAT-1, le système de propulsion existe POUR l'évitement de collision et le retrait ; l'objectif de la reprise
+    est donc de savoir exactement quelle capacité d'évitement et de retrait subsiste et de la préserver, plutôt que de
+    réparer le propulseur.
 abort:
 - kind: ABORT
   text:
     en: >-
-      Tank pressure rising and not responding to heater safing — CTG-004, prepare EMG-001 (safe mode disarms propulsion)
+      Reservoir still rising with the heater commanded off (stuck heater; iodine melts at 113.7 °C): propulsion line
+      off, CTG-004, prepare EMG-001 (safe mode disarms propulsion)
     fr: >-
-      Pression en hausse insensible à la mise en sécurité des réchauffeurs — CTG-004, préparer EMG-001 (le mode survie désarme
-      la propulsion)
+      Réservoir toujours en hausse avec le réchauffeur commandé à l'arrêt (réchauffeur bloqué ; l'iode fond à
+      113,7 °C) : ligne de propulsion coupée, CTG-004, préparer EMG-001 (le mode survie désarme la propulsion)
   goto:
   - CTG-004
   - EMG-001
@@ -107,33 +127,54 @@ steps:
     name: PROP_GET_STATUS
   expected:
   - en: >-
-      State, pressure, propellant, catbed, latches, leak rate, abort reason recorded; SYS checks which on-board rule fired
+      State, iodine mass and trend, reservoir temperature and vapour pressure, Isp, neutraliser states, beam current,
+      abort reason recorded; SYS checks which on-board rule fired
     fr: >-
-      État, pression, propergol, lit catalytique, vannes, fuite, cause d'abandon consignés ; SYS vérifie quelle règle de
-      bord a agi
+      État, masse d'iode et tendance, température et pression de vapeur du réservoir, Isp, états des neutraliseurs,
+      courant de faisceau, cause d'abandon consignés ; SYS vérifie quelle règle de bord a agi
 - n: '2'
   title:
-    en: Isolate both branches
-    fr: Isoler les deux branches
+    en: Make safe
+    fr: Mettre en sécurité
   who: propulsion
   tc:
   - pus: TC[8,1]
-    name: PROP_ISO_CLOSE
-    args: branch=2
+    name: HEATER_THRUSTER
+    args: on=0
+  - pus: TC[8,1]
+    name: PROP_NEUT_SELECT
+    args: branch=<healthy neutraliser> (0 = A, 1 = B), only if the selected one has failed
+    args_fr: branch=<neutraliseur sain> (0 = A, 1 = B), seulement si celui sélectionné est défaillant
   expected:
   - en: >-
-      `prop.latch_a_state` = 0 and `prop.latch_b_state` = 0; pressure trend steady over this and next passes
+      Heater off; reservoir falling over the next passes; `prop.neut_select` on the healthy neutraliser (the system is
+      then single-string)
     fr: >-
-      `prop.latch_a_state` = 0 et `prop.latch_b_state` = 0 ; pression stable sur ce passage et les suivants
+      Réchauffeur coupé ; réservoir en baisse sur les passages suivants ; `prop.neut_select` sur le neutraliseur sain
+      (le système n'est alors plus redondant)
+  caution:
+  - en: >-
+      Iodine falling with a warm reservoir and no firing is vapour loss: the heater off stops it. Falling with the
+      reservoir cold is a real loss. Grid short or ignition failure: one more ignition only with FD agreement; a second
+      abort latches the inhibit.
+    fr: >-
+      Iode en baisse avec un réservoir chaud et sans poussée : perte de vapeur, que la coupure du réchauffeur arrête. En
+      baisse avec le réservoir froid : perte réelle. Court-circuit de grille ou défaut d'allumage : un seul nouvel
+      allumage, avec l'accord du DV ; un second abandon verrouille l'inhibition.
 - n: '3'
   title:
-    en: Bound the delta-V
-    fr: Borner le delta-V
+    en: Bound the delta-V and firing life
+    fr: Borner le delta-V et la durée de poussée
   who: propulsion
   action:
-  - en: Take `prop.dv_remaining`, reduce it for any leak and under-performance; brief FD and FDYN.
+  - en: >-
+      Take `prop.dv_remaining`; correct it for the failure mode (iodine loss projected to the next conjunction and to
+      disposal; low Isp scaled by the measured factor; a lost neutraliser noted); brief FD and FDYN. Below about 40 m/s
+      or 170 h of firing life the disposal is at risk.
     fr: >-
-      Prendre `prop.dv_remaining`, le réduire pour la fuite et la sous-performance ; informer le DV et la DYN.
+      Prendre `prop.dv_remaining` ; le corriger selon le mode de défaillance (perte d'iode projetée jusqu'au prochain
+      rapprochement et jusqu'au retrait ; Isp faible corrigée du facteur mesuré ; perte d'un neutraliseur notée) ;
+      informer le DV et la DYN. Sous environ 40 m/s ou 170 h de durée de poussée, le retrait est menacé.
 - n: '4'
   title:
     en: Inhibit and ticket
@@ -149,11 +190,12 @@ steps:
     fr: Bit d'inhibition sol positionné dans `prop.arm_inhibit_mask` ; ticket d'anomalie ouvert
 end_state:
 - en: >-
-    Propellant isolated (or leak bounded); remaining ΔV briefed to FD; inhibit latched until the ticket closes (PROP_INHIBIT_CLR
-    with FD GO)
+    Thruster safe (heater off, healthy neutraliser selected or loss of redundancy recorded); remaining ΔV and firing life
+    briefed to FD; inhibit latched until the ticket closes (PROP_INHIBIT_CLR with FD GO)
   fr: >-
-    Propergol isolé (ou fuite bornée) ; ΔV restant communiqué au DV ; inhibition maintenue jusqu'à clôture du ticket (PROP_INHIBIT_CLR
-    avec GO du DV)
+    Propulseur en sécurité (réchauffeur coupé, neutraliseur sain sélectionné ou perte de redondance consignée) ; ΔV et
+    durée de poussée restants communiqués au DV ; inhibition maintenue jusqu'à clôture du ticket (PROP_INHIBIT_CLR avec
+    GO du DV)
 next_card:
   id: NOM-004
   title:
@@ -178,11 +220,12 @@ notes:
     C2 (2026-11-29). The source's editorial note on the facilitator book's numbering (CTG-006 vs CTG-028, SID 5 vs PROP
     HK) is for the chapter/App A. Trigger from the source Entry Criteria, monitoring/s12_definitions.yaml and mcs/alarm_procedures.yaml
     (tank_pressure, propellant_mass, catbed_temp, thrust_est, dv_remaining → CTG-028). PROP_GET_STATUS added to step 1 to
-    read status on demand (catalogue func 118); author to confirm.
+    read status on demand (catalogue func 118); author to confirm. 2026-12-04: rewritten for the iodine thruster from
+    the simulator procedure (no latch valves or tank pressure; heater off and neutraliser selection make safe).
   fr: null
 position_roles:
   flight_director: Accept the bounded CAM reserve, authorize inhibit
-  propulsion: Isolate, bound remaining delta-V, ticket
+  propulsion: Make safe, bound remaining delta-V and firing life, ticket
   fdir_systems: Correlate S12/S19 triggers, verify autonomy actions
 source:
   en: sim/configs/eosat1/procedures/contingency/propulsion_anomaly.md
@@ -209,18 +252,18 @@ review:
   incoming_refs: 2
 quick:
   trigger:
-    en: Tank-pressure alarm (band or rate); leak, valve fault, low thrust; ΔV < 90 % of plan.
-    fr: Alarme pression (plage ou variation) ; fuite, vanne, poussée faible ; ΔV < 90 % du plan.
+    en: Reservoir alarm or low Isp; iodine loss, neutraliser fault, grid short, ignition failure; ΔV < 90 % of plan.
+    fr: Alarme réservoir ou Isp faible ; perte d'iode, défaut de neutraliseur, court-circuit de grille, défaut d'allumage ; ΔV < 90 % du plan.
   make_safe:
-    en: 'PROP_ISO_CLOSE(branch=2): both latch valves shut.'
-    fr: 'PROP_ISO_CLOSE(branch=2) : les deux vannes fermées.'
+    en: 'HEATER_THRUSTER(on=0): a cold reservoir stops the vapour; PROP_NEUT_SELECT the healthy neutraliser if one failed.'
+    fr: 'HEATER_THRUSTER(on=0) : un réservoir froid arrête la vapeur ; PROP_NEUT_SELECT vers le neutraliseur sain si l''un est défaillant.'
   diagnose:
-    en: Read state and pressure trend; which on-board rule fired?
-    fr: Lire état et tendance de pression ; quelle règle de bord a agi ?
+    en: Read state, iodine trend and reservoir temperature; which on-board rule fired?
+    fr: Lire l'état, la tendance de l'iode et la température du réservoir ; quelle règle de bord a agi ?
   recover:
-    en: Bound remaining ΔV (avoidance reserve); PROP_INHIBIT_SET(on=1); ticket.
-    fr: Borner le ΔV restant (réserve d'évitement) ; PROP_INHIBIT_SET(on=1) ; ticket.
+    en: Bound remaining ΔV and firing life (disposal reserve); PROP_INHIBIT_SET(on=1); ticket.
+    fr: Borner le ΔV et la durée de poussée restants (réserve de retrait) ; PROP_INHIBIT_SET(on=1) ; ticket.
   end_state:
-    en: 'Isolated, ΔV briefed, inhibit latched. Pressure rising: CTG-004.'
-    fr: 'Isolé, ΔV communiqué, inhibition posée. Pression en hausse : CTG-004.'
+    en: 'Safe, ΔV briefed, inhibit latched. Reservoir rising with heater off: line off, CTG-004.'
+    fr: 'En sécurité, ΔV communiqué, inhibition posée. Réservoir en hausse réchauffeur coupé : ligne coupée, CTG-004.'
   generated: false

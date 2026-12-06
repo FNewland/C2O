@@ -10,12 +10,12 @@ LAYERS = [
                 "Radio Regulations 22.1 · Registration Convention IV(3) · DQS recommendations", COLORS["accent"]),
     ("Requirements", "REL-01 · DISP-01…04 · PASS-01…05 · REN-01 · CA-01…04 · SKY-01…03 · "
                      "OPS-01…04 · ENV-01 (Table 15.1; Appendix B)", COLORS["accent_6"]),
-    ("Design", "1U LMP-103S module, 38 m/s reserve · 390 km disposal perigee · demisable parts · "
-               "GPS orbit · S-band + UHF beacon with command cut-off · no vent, no battery switch", COLORS["accent_3"]),
+    ("Design", "Iodine ion thruster, 40 m/s reserve · 390 km perigee in ~460 arcs · demisable parts · "
+               "GPS orbit · S-band + UHF beacon with command cut-off · no pressurant · no battery switch", COLORS["accent_3"]),
     ("Analysis and verification", "Lifetime 1.46 / 4.17 yr, p50 1.63 yr · Δv 34.32 m/s · P(disposal) 0.92 · "
                                   "casualty: all parts demise · brightest 6.78, night 7.44 Vmag · CAM 25.6 km in 24 h · ATP 0.242 / 0.432 m²·yr",
      COLORS["accent_5"]),
-    ("Operations", "NOM-004/013 (CAM) · end-of-life review · NOM-014 (burns, depletion) · EOL-001 (passivation) · "
+    ("Operations", "NOM-004/013 (CAM) · end-of-life review · NOM-014 (arcs, heater off) · EOL-001 (passivation) · "
                    "EOL-002 (silence) · EOL-003 (report, track to re-entry)", COLORS["accent_2"]),
     ("Reporting", "Published commitments (WE 13.2) · SDMP/SDMR (Appendix B) · final report ≤ 60 days · "
                   "removal notice and registry date · unofficial rating 0.362–0.767", COLORS["accent_4"]),

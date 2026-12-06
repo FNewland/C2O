@@ -53,7 +53,7 @@ import numpy as np
 d = jload("ch08_demise_screen.out.json")
 sens = d["heat_factor_sensitivity_demise_ratio"]
 names = list(sens["x1.0"].keys())
-short = ["Al tank (X-3)", "Steel flywheel x4 (X-5)", "Glass element x3 (X-4)", "MTQ core x3", "18650 cell x8", "Al rail"]
+short = ["Steel flywheel x4 (X-5)", "Glass element x3 (X-4)", "MTQ core x3", "18650 cell x8", "Al rail"]
 fig, ax = plt.subplots(figsize=(6.6, 3.3))
 y = np.arange(len(names) + 1)[::-1]
 w = 0.25
@@ -64,7 +64,7 @@ ti = d["WE8_3"]
 ax.barh(y[0] + 0.0, ti["Ti"]["demise_ratio"], height=w, color=C["orange"], label="Ti tank 1.0 mm (x1.0)")
 ax.barh(y[0] - w, ti["Ti_2mm"]["demise_ratio"], height=w, color=C["gold"], label="Ti tank 2.0 mm (x1.0)")
 ax.axvline(1.0, color=C["red"], lw=1.0); ax.text(1.01, y[0] + 0.45, "demises", fontsize=7.5, color=C["red"])
-ax.set_yticks(list(y[1:]) + [y[0]], short + ["Ti tank variant (WE 8.3)"], fontsize=7.5)
+ax.set_yticks(list(y[1:]) + [y[0]], short + ["Former tank, Ti (WE 8.3)"], fontsize=7.5)
 ax.set_xlim(0, 1.25); ax.set_xlabel("Absorbed heat / heat to demise (capped at 1)")
 ax.legend(fontsize=7, loc="upper center", bbox_to_anchor=(0.45, -0.17), ncol=3)
 save(fig, "fig_l2_8_3_budget")

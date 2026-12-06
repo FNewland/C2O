@@ -278,9 +278,9 @@ TC[8,1] PERFORM_FUNCTION carries a one-octet function identifier followed by the
 | 110 | `PROP_SET_BURN` | `dv_m_s` float32, `direction` uint8, `mode` uint8, `t_start_cuc` uint32 | critical |
 | 111 | `PROP_EXECUTE` | none | — |
 | 112 | `PROP_ABORT` | none | — |
-| 113 | `PROP_ISO_OPEN` | `branch` uint8 | — |
-| 114 | `PROP_ISO_CLOSE` | `branch` uint8 | — |
-| 115 | `PROP_SET_LIMITS` | `att_err_max_deg` float32, `p_min_bar` float32, `catbed_max_c` float32, `t_burn_max_s` float32 | — |
+| 113 | `PROP_NEUT_SELECT` | `branch` uint8 | — |
+| 114 | `PROP_SET_THRUST_MODE` | `mode` uint8 | — |
+| 115 | `PROP_SET_LIMITS` | `att_err_max_deg` float32, `reservoir_min_c` float32, `reservoir_max_c` float32, `t_burn_max_s` float32 | — |
 | 116 | `PROP_INHIBIT_SET` | `on` uint8 | — |
 | 117 | `PROP_INHIBIT_CLR` | `key` uint16 | — |
 | 118 | `PROP_GET_STATUS` | none | — |
@@ -322,25 +322,26 @@ Failure reports TM[1,2] (acceptance), TM[1,4] (start of execution) and TM[1,8] (
 | `0x0A20` | DETUMBLE refused: magnetometer off or failed — B-dot has no field reference (S2 device 0x0209) |
 | `0x0A21` | DETUMBLE refused: magnetorquers disabled or all rods off/failed — B-dot has no actuator |
 | `0x0A22` | FINE_POINT refused: entry preconditions unmet (decode aocs.fine_ready 0x02C5) |
-| `0x0B01` | Arm refused: catalyst bed below minimum temperature |
-| `0x0B02` | Arm refused: tank pressure outside the operating band |
-| `0x0B03` | Arm refused: insufficient propellant remaining |
+| `0x0B01` | Arm refused: iodine reservoir below the arm temperature |
+| `0x0B02` | Arm refused: iodine reservoir above its maximum temperature |
+| `0x0B03` | Arm refused: insufficient usable iodine |
 | `0x0B04` | Arm refused: AOCS not in a burn-capable mode (NOMINAL/FINE/INERTIAL) |
 | `0x0B05` | Arm refused: attitude error above the arm limit |
 | `0x0B06` | Arm refused: battery SoC below the arm limit |
 | `0x0B07` | Arm refused: spacecraft not in NOMINAL phase |
-| `0x0B08` | Arm refused: burn not permitted in eclipse |
-| `0x0B09` | Arm refused: no latch-valve branch open (PROP_ISO_OPEN first) |
+| `0x0B08` | Arm refused: firing not permitted in eclipse |
+| `0x0B09` | Arm refused: selected neutraliser failed (PROP_NEUT_SELECT the other) |
 | `0x0B0A` | Arm refused: propulsion inhibit latched (PROP_INHIBIT_CLR required) |
 | `0x0B0B` | Arm refused: no burn loaded (PROP_SET_BURN within the arm window) |
-| `0x0B0C` | Burn refused: delta-V outside (0, 20] m/s |
+| `0x0B0C` | Burn refused: delta-V outside (0, 0.5] m/s |
 | `0x0B0D` | Burn refused: delta-V exceeds the remaining envelope |
-| `0x0B0E` | Burn refused: burn in progress |
+| `0x0B0E` | Refused: firing in progress |
 | `0x0B0F` | Arm refused: bad arm code |
 | `0x0B10` | Arm refused: not in SAFED state |
 | `0x0B11` | Execute refused: not ARMED (PROP_SET_BURN + PROP_ARM first) |
-| `0x0B12` | Valve command refused: latch valve(s) stuck |
+| `0x0B12` | Neutraliser selection refused: invalid or failed neutraliser |
 | `0x0B13` | Inhibit-clear refused: bad key |
+| `0x0B14` | Thrust-mode refused: mode must be 0 (N1) or 1 (LOW) |
 | `0x0C01` | Phase change refused: target phase outside 0-6 |
 | `0x0C02` | Phase change refused: phases 0-2 are pre-separation states and are not ground-commandable |
 | `0x0C03` | Phase change refused: cannot enter an application phase while the OBC is running the bootloader (OBC_BOOT_APP first) |
@@ -359,7 +360,7 @@ Failure reports TM[1,2] (acceptance), TM[1,4] (start of execution) and TM[1,8] (
 
 ## A.6 Events
 
-The event catalogue holds 155 event types reported by service 5 (49 INFO, 11 LOW, 61 MEDIUM, 34 HIGH). Identifiers are grouped by subsystem in blocks of 0x100, the same blocks as the parameter identifiers, which is why service 19 must carry the namespace of its trigger (Chapter 8, defect #70).
+The event catalogue holds 156 event types reported by service 5 (50 INFO, 11 LOW, 61 MEDIUM, 34 HIGH). Identifiers are grouped by subsystem in blocks of 0x100, the same blocks as the parameter identifiers, which is why service 19 must carry the namespace of its trigger (Chapter 8, defect #70).
 
 **Table A.18** — Event types by subsystem.
 
@@ -372,7 +373,7 @@ The event catalogue holds 155 event types reported by service 5 (49 INFO, 11 LOW
 | tcs | 12 | `0x0400`–`0x040B` |
 | ttc | 21 | `0x0500`–`0x0514` |
 | payload | 21 | `0x0600`–`0x0614` |
-| prop | 19 | `0x0800`–`0x0812` |
+| prop | 20 | `0x0800`–`0x0813` |
 | fdir | 5 | `0x0F00`–`0x0F04` |
 
 **Table A.19** — Events of severity HIGH.
@@ -402,12 +403,12 @@ The event catalogue holds 155 event types reported by service 5 (49 INFO, 11 LOW
 | `0x0606` | `COOLER_FAILURE` | Cooler malfunction detected |
 | `0x0609` | `STORAGE_FULL` | Payload storage at 100% |
 | `0x060C` | `STORAGE_CRITICAL` | Payload storage above 95% |
-| `0x0805` | `PROP_BURN_ABORTED` | Burn aborted (reason in 0x0B14); partial dv still applied to the orbit |
-| `0x0807` | `PROP_TANK_PRESSURE_HIGH` | Tank pressure above 24.0 bar (burst-disc margin eroding — CTG-028 escalation) |
-| `0x0809` | `PROP_CATBED_OVERTEMP` | Catalyst bed over temperature limit |
-| `0x080A` | `PROP_VALVE_FAULT` | Latch valve fault (stuck) — CTG-028: isolate and bound remaining dv |
-| `0x080B` | `PROP_LEAK_DETECTED` | Propellant leak detected (0x0B16 non-zero) |
-| `0x080E` | `PROP_PROPELLANT_DEPLETED` | Propellant depleted |
+| `0x0805` | `PROP_BURN_ABORTED` | Arc aborted (reason in 0x0B14); partial dv still applied to the orbit |
+| `0x0807` | `PROP_RESERVOIR_HOT` | Iodine reservoir above 110 C (iodine melts at 113.7 C) — heater off, CTG-028 |
+| `0x0809` | `PROP_GRID_SHORT` | Grid high voltage tripped: screen-accelerator short (CTG-028) |
+| `0x080A` | `PROP_NEUTRALISER_FAULT` | Neutraliser failed — CTG-028: select the other neutraliser |
+| `0x080B` | `PROP_LEAK_DETECTED` | Iodine loss outside firing above the hot-reservoir figure (injected loss) |
+| `0x080E` | `PROP_PROPELLANT_DEPLETED` | Usable iodine depleted (at the 19 g residual) |
 | `0x0810` | `PROP_INHIBIT_LATCHED` | Second abort — propulsion inhibit latched, cleared only by PROP_INHIBIT_CLR |
 | `0x0812` | `PROP_ORBIT_FIT_FAILED` | Post-burn element re-fit did not converge — orbit unchanged, FDS to investigate |
 | `0x0F03` | `FDIR_RECOVERY_FAILED` | FDIR recovery failed, escalating to next level |

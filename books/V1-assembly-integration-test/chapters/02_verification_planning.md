@@ -192,7 +192,7 @@ As a benchmark, the same rules are first applied to the UniSat-1 matrix of D1 §
 
 | ID | Requirement | Methods | Level | Stage | Events | Status note |
 |---|---|---|---|---|---|---|
-| R01 | Wet mass at launch ≤ 12.40 kg | I, A | System | Pre-L | V01, V04, V14 |  |
+| R01 | Wet mass at launch ≤ 12.378 kg | I, A | System | Pre-L | V01, V04, V14 |  |
 | R02 | Stowed envelope within 100 × 226 × 366 mm | I, T | System | PF | V04, V07 |  |
 | R03 | CG within the CDS 6U box (± 45, ± 20, ± 70 mm) | A, T | System | Pre-L | V01, V04 |  |
 | R04 | Battery energy ≥ 100 Wh at BOL | R, T | Equipment | Acc | V02, V05 |  |
@@ -221,7 +221,7 @@ As a benchmark, the same rules are first applied to the UniSat-1 matrix of D1 §
 | R27 | Three independent inhibits on RF transmission | R, T, I | System | Pre-L | V01, V13, V14 |  |
 | R28 | RBF pin and deployment switches remove all power | I, T | System | Pre-L | V04, V13, V14 |  |
 | R29 | All 73 procedures validated against the flight database | T | System | Pre-L | V03, V12 |  |
-| R30 | Propellant 0.400 kg loaded, module leak-tight | T, I | System | Pre-L | V14 |  |
+| R30 | Iodine 0.378 kg on board as delivered, propulsion inhibits in place | I, T | System | Pre-L | V14 |  |
 
 *[Source: sim/configs/eosat1/ (values as cited in §2.5.1); CDS-14.1; LSP-317; analysis/ch02_vcd_eosat1.py]*
 

@@ -1,0 +1,54 @@
+schema: c2o.radenv.see/1
+title: EOSAT-1 OBC SDRAM upset rate and EDAC scrubbing (books/D3 Ch. 7, NUMBERS 7-4 to 7-22)
+device:
+  name: generic commercial SDRAM, 256 MB per OBC
+  source: '[ASSUMPTION, D3 PLAN Q4] per-bit Weibull parameters for teaching; X-12 proposed'
+  bits: 2147483648
+  devices: 2
+  heavy_ion:
+    sigma_sat_cm2: 1.0e-10
+    L0: 0.5
+    W: 15.0
+    s: 1.5
+  proton:
+    sigma_sat_cm2: 2.0e-15
+    E0_MeV: 5.0
+    W: 30.0
+    s: 1.2
+  sel:
+    sigma_sat_cm2: 1.0e-05
+    L0: 8.0
+    W: 30.0
+    s: 2.0
+protons:
+  model: AP8MIN
+  sector_case: eosat1_sector_obc.yaml
+  n_rays: 300
+seed: 7
+let_spectra:
+- file: eosat1_gcr_let_obc.csv
+  column: 1
+  assign: point
+  label: GCR LIS (upper bound)
+- file: eosat1_gcr_let_obc.csv
+  column: 2
+  assign: point
+  label: GCR force field 400 MV
+durations:
+- 2 yr
+compare:
+  upsets_per_day: 12.96
+  label: simulator
+  ratio_band:
+  - 0.5
+  - 4.0
+edac:
+  words: 67108864
+  scrub_periods:
+  - 1 h
+  - 24 h
+  - 7 d
+  - 30 d
+  target_per_year: 0.001
+context:
+  phase: B

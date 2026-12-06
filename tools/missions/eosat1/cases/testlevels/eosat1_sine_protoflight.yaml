@@ -1,0 +1,22 @@
+schema: c2o.testlevels.sine/1
+title: EOSAT-1 protoflight sine (books/V1 NUMBERS H2, Ch. 9 section S)
+environment: spx_rpug_v11_environment.yaml
+standard: gevs
+models:
+- protoflight
+axes:
+- axial
+- lateral
+stroke_pp: 25.4 mm
+first_mode_hz: 100
+modes:
+- axis: lateral
+  fn_hz: 100
+  q: 10
+  response_limit_g: 21.25
+- axis: lateral
+  fn_hz: 100
+  q: 25
+  response_limit_g: 21.25
+context:
+  phase: D

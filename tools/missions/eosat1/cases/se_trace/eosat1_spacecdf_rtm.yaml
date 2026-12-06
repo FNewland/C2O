@@ -1,0 +1,132 @@
+schema: c2o.se_trace.requirements/1
+title: EOSAT-1 requirements imported from the SpaceCDF RTM (11 rows)
+spec: EOSAT1-MRD-SPACECDF
+requirements:
+- id: REQ-MIS-001
+  text: The system shall image coastal waters in four bands (443, 560, 665, 865 nm) (Ground sample distance <= 10
+    m at nadir, SNR >= 100 at 443 nm)
+  level: system
+  verification_level: system
+  closes_at: PDR
+  acceptance: The system shall image coastal waters in four bands (443, 560, 665, 865 nm) (Ground sample distance
+    <= 10 m at nadir, SN (analysis), PDR
+  parent: []
+  method:
+  - A
+  status: open
+- id: REQ-MIS-002
+  text: The system shall deliver the images of a day to the ground within 24 h (>= 2 GB per day downlinked)
+  level: system
+  verification_level: system
+  closes_at: PDR
+  acceptance: The system shall deliver the images of a day to the ground within 24 h (>= 2 GB per day downlinked)
+    (analysis), PDR
+  parent: []
+  method:
+  - A
+  status: open
+- id: REQ-MIS-003
+  text: The system shall operate for 3 years (Design life 3 years with end-of-life power balance positive)
+  level: system
+  verification_level: system
+  closes_at: PDR
+  acceptance: The system shall operate for 3 years (Design life 3 years with end-of-life power balance positive)
+    (analysis), PDR
+  parent: []
+  method:
+  - A
+  status: open
+- id: REQ-MIS-004
+  text: The system shall leave orbit within 5 years of the end of the mission (Residual lifetime <= 5 years after
+    disposal)
+  level: system
+  verification_level: system
+  closes_at: PDR
+  acceptance: The system shall leave orbit within 5 years of the end of the mission (Residual lifetime <= 5 years
+    after disposal) (analysis), PDR
+  parent: []
+  method:
+  - A
+  status: open
+- id: REQ-STD-008
+  text: The communication link shall close with at least 3 dB margin at minimum elevation
+  level: system
+  verification_level: system
+  closes_at: PDR
+  acceptance: The communication link shall close with at least 3 dB margin at minimum elevation (analysis), PDR
+  parent: []
+  method:
+  - A
+  status: open
+- id: REQ-STD-009
+  text: The EPS shall provide positive power margin in all operating modes including eclipse
+  level: system
+  verification_level: system
+  closes_at: PDR
+  acceptance: The EPS shall provide positive power margin in all operating modes including eclipse (analysis), PDR
+  parent: []
+  method:
+  - A
+  status: open
+- id: REQ-STD-010
+  text: The system shall comply with space debris mitigation requirements per applicable regulations
+  level: system
+  verification_level: system
+  closes_at: PDR
+  acceptance: The system shall comply with space debris mitigation requirements per applicable regulations (analysis),
+    PDR
+  parent: []
+  method:
+  - A
+  status: open
+- id: REQ-STD-011
+  text: The system shall be capable of disposal within 25 years of end-of-mission per space debris mitigation guidelines
+  level: system
+  verification_level: system
+  closes_at: PDR
+  acceptance: The system shall be capable of disposal within 25 years of end-of-mission per space debris mitigation
+    guidelines (analysis), PDR
+  parent: []
+  method:
+  - A
+  status: open
+- id: REQ-SYS-005
+  text: The system shall have a design lifetime of at least 3.0 years
+  level: system
+  verification_level: system
+  closes_at: PDR
+  acceptance: The system shall have a design lifetime of at least 3.0 years (analysis), PDR
+  parent: []
+  method:
+  - A
+  status: open
+- id: REQ-SYS-006
+  text: The total spacecraft launch mass shall not exceed 16.0 kg
+  level: system
+  verification_level: system
+  closes_at: QR
+  acceptance: The total spacecraft launch mass shall not exceed 16.0 kg (test), QR
+  parent: []
+  method:
+  - T
+  status: open
+- id: REQ-SYS-007
+  text: The total mission cost shall not exceed 10.0 MEUR
+  level: system
+  verification_level: system
+  closes_at: PDR
+  acceptance: The total mission cost shall not exceed 10.0 MEUR (analysis), PDR
+  parent: []
+  method:
+  - A
+  status: open
+context:
+  phase: A
+  element: 0000 Mission
+  baseline: MB-1
+seeded_from:
+- tool: spacecdf
+  case: eosat1_study.yaml
+  output: export/rtm.csv
+  value: 11 requirements
+  into: requirements

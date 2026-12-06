@@ -134,7 +134,7 @@ Les tendances à long terme réduisent chaque orbite, ou chaque jour, à quelque
 | Moment cinétique accumulé entre deux désaturations | Taux par orbite | Évolution des couples perturbateurs ; performance des magnétocoupleurs |
 | Refroidisseur du détecteur : temps pour atteindre la température de prise de vue | Temps par activité de prise de vue | Dégradation du refroidisseur |
 | Dérive de l'horloge de bord par rapport à l'UTC | Écart par jour | Vieillissement de l'oscillateur (la dérive nominale d'EOSAT-1 est d'environ 12 parties par million, soit environ 1 s par jour) |
-| Pression du réservoir et estimation de l'ergol | Après chaque poussée | Fuites ; performance du propulseur |
+| Estimation de l'iode et température du réservoir | Après chaque arc | Perte d'iode ; performance du propulseur |
 | Demi-grand axe | Par jour | Traînée ; activité solaire ; besoin d'une poussée de maintien |
 | Effets d'événements singuliers (corrections EDAC, réinitialisations) | Nombre par jour et par emplacement | Environnement radiatif ; santé des mémoires |
 | Rejets de télécommandes ; retour de données par passage | Nombre et pourcentage par jour | Problèmes au sol ou de procédure |

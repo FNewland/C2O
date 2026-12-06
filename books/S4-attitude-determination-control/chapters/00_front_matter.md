@@ -30,7 +30,7 @@ Every chapter opens with a short paragraph and a list of learning objectives, de
 
 ### The flight example: EOSAT-1
 
-One spacecraft carries the book, as it carries every volume of the series. EOSAT-1 is a 6U Earth-observation CubeSat with a dry mass of 12.0 kg (12.40 kg wet), flying a Sun-synchronous orbit at a mean altitude of 513 km and an inclination of 97.39°, with a local time of ascending node of about 10:00 and a period of 94.49 minutes. Its payload is a pushbroom ocean-colour imager on the −Z face with an instantaneous field of view of 13.4″ and a ground sample distance of 33.4 m.
+One spacecraft carries the book, as it carries every volume of the series. EOSAT-1 is a 6U Earth-observation CubeSat with a dry mass of 12.0 kg (12.378 kg wet, with 0.378 kg of iodine for its electric thruster), flying a Sun-synchronous orbit at a mean altitude of 513 km and an inclination of 97.39°, with a local time of ascending node of about 10:00 and a period of 94.49 minutes. Its payload is a pushbroom ocean-colour imager on the −Z face with an instantaneous field of view of 13.4″ and a ground sample distance of 33.4 m.
 
 Its AOCS is the one flown on the author's open-source simulator: four 30 mN m s reaction wheels in a 30° pyramid, three 1.6 A m² magnetorquer rods, two nano-class star trackers on the zenith face (one looking at the zenith, one canted 45° towards the orbit normal), three single-axis gyros, one magnetometer on a short boom, six coarse sun-sensor heads and a GPS receiver. It runs ten modes, from DETUMBLE on B-dot through magnetic sun pointing to NOMINAL nadir tracking and gated FINE_POINT for imaging, with a six-state multiplicative Kalman filter and quaternion PD control. Appendix B lists every value.
 

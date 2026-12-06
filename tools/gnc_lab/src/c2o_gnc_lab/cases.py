@@ -454,7 +454,9 @@ def run_control(path, eosat1_root=None, lang: str | None = None) -> CaseResult:
         for name, mv in modes.items():
             axes = C.loop_design(I, mv["omega_n"], mv["zeta"], delay, dist, orbit_rate, cap)
             out[name] = {"omega_n": mv["omega_n"], "zeta": mv["zeta"], "source": mv["source"],
-                         "axes": [a.to_dict() for a in axes]}
+                         "axes": [a.to_dict() for a in axes],
+                         # open-loop frequency response per axis, for Bode plots (additive)
+                         "bode": {a.axis: C.open_loop_response(a.kp, a.kd, a.inertia, delay) for a in axes}}
             for a in axes:
                 rows.append([name, a.axis, f"{a.kp:.3e}", f"{a.kd:.3e}", f"{a.omega_eff:.4g}", f"{a.zeta_eff:.3f}",
                              f"{100 * a.overshoot:.1f}", f"{a.settling_2pct_s:.0f}", f"{a.crossover_rad_s:.4g}",

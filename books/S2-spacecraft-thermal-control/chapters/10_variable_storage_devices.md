@@ -55,14 +55,14 @@ Paraffins conduct heat poorly (of order 0.2 W/m·K in the solid), so a block of 
 
 **Results.** The imaging pulse adds $3.1\ \mathrm{W} \times 120\ \mathrm{s} = 372$ J, which raises the island by 0.33 K, the figure the OBC study quoted for a short capture. Absorbing it in eicosane would take 1.5 g. A 10-minute imaging pass adds 1860 J, a 1.65 K adiabatic rise, or 7.6 g of eicosane (15 g of device).
 
-The network gives the island an effective conductance of 0.181 W/K in the hot case: the island sits at +21.2 °C idle and would settle at +38.4 °C imaging continuously. Its time constant is therefore $1125/0.181 = 6220$ s, 1.73 h. Allowing for rejection, a 120 s capture raises it by 0.33 K and a 10-minute pass by 1.58 K, almost exactly the adiabatic values, because both are short against 1.73 h.
+The network gives the island an effective conductance of 0.181 W/K in the hot case: the island sits at +21.2 °C idle and would settle at +38.3 °C imaging continuously. Its time constant is therefore $1125/0.181 = 6220$ s, 1.73 h. Allowing for rejection, a 120 s capture raises it by 0.33 K and a 10-minute pass by 1.58 K, almost exactly the adiabatic values, because both are short against 1.73 h.
 
 ![Figure 10.2](figures/out/fig_S2_10_2_pcm.png)
 
-**Figure 10.2** — The EOSAT-1 imager island in continuous imaging in the hot case, starting from the idle equilibrium of +21.2 °C, with and without a 30 g eicosane capacitor. Without PCM the island reaches 37 °C after 4.4 h and settles at +38.4 °C. With PCM it holds at 37 °C and has melted 82 % of the PCM after 12 h.
+**Figure 10.2** — The EOSAT-1 imager island in continuous imaging in the hot case, starting from the idle equilibrium of +21.2 °C, with and without a 30 g eicosane capacitor. Without PCM the island reaches 37 °C after 4.4 h and settles at +38.3 °C. With PCM it holds at 37 °C and has melted 79 % of the PCM after 12 h.
 *[Source: `analysis/ch10_pcm.py`, key `fig10_2`; island conductance from the 16-node network.]*
 
-**Sanity checks.** The first-order rise over 120 s, $\Delta P/G_{\mathrm{eff}}\,(1 - e^{-120/6220}) = 0.33$ K, equals the adiabatic estimate to two figures, as it must for $t \ll \tau$. The PCM plateau is long because the heat reaching the PCM at 37 °C is only the small excess of the imaging equilibrium over the melt point: $0.181 \times (38.4 - 37) \approx 0.25$ W at most against 7.4 kJ of latent capacity.
+**Sanity checks.** The first-order rise over 120 s, $\Delta P/G_{\mathrm{eff}}\,(1 - e^{-120/6220}) = 0.33$ K, equals the adiabatic estimate to two figures, as it must for $t \ll \tau$. The PCM plateau is long because the heat reaching the PCM at 37 °C is only the small excess of the imaging equilibrium over the melt point: $0.181 \times (38.3 - 37) \approx 0.24$ W at most against 7.4 kJ of latent capacity.
 
 **Verdict.** EOSAT-1's imager does not need a PCM. Its own 1125 J/K, behind a 1.73 h time constant, already behaves as a thermal capacitor for every capture and pass the mission flies, and its hottest operating case (continuous imaging, which is an abuse case) stays below its +50 °C operating limit without one. Neither published alkane would help in nominal operations anyway: the imager runs at +11 to +16 °C (OBC_THERMAL_ANALYSIS §8.1), below both melt points, so the PCM would never melt. The only problem a PCM could address is the cooler's sink temperature in long hot-case imaging (§10.4.2), and it addresses it only by delaying the rise; the equilibrium temperature is unchanged.
 
@@ -93,10 +93,10 @@ The fourth power works against the designer: holding a band of only 20 K near ro
 | ε of white area | −Z face ε | Cold load shed: imager min (°C) | Nominal: imager mean (°C) | Nominal: FPA floor when imaging (°C) | Hot imaging: imager mean (°C) |
 |---|---|---|---|---|---|
 | 0.92 (Z-93, baseline) | 0.914 | −30.5 | +11.3 | −19.9 | +38.7 |
-| 0.70 | 0.727 | −25.9 | +15.6 | −15.9 | +45.1 |
+| 0.70 | 0.727 | −25.9 | +15.5 | −15.9 | +45.1 |
 | 0.50 | 0.557 | −20.8 | +20.5 | −11.3 | +52.6 |
 | 0.30 | 0.387 | −14.4 | +26.9 | −5.2 | +62.5 |
-| 0.15 | 0.260 | −8.4 | +33.3 | +0.8 | +72.7 |
+| 0.15 | 0.260 | −8.4 | +33.3 | +0.8 | +72.6 |
 
 **Sanity check.** Each step in emittance moves the cold minimum by roughly the amount a single-node radiator would predict: halving the face emittance from 0.914 to about 0.46 should raise a radiatively dominated node at 243 K by about $243 \times (2^{1/4} - 1) = 46$ K if it had no other paths; the network gives 13.4 K because the island also gains heat from the structure through its 0.06 W/K of mounts and absorbs Earth infrared in proportion to the same emittance. The direction and the order of magnitude agree, and the gap is explained by those two paths.
 
@@ -194,7 +194,7 @@ Chapters 8 and 11 establish two imager problems: the unpowered imager falls belo
 ### 10.5.2 The candidates
 
 1. **Operational rule only.** No hardware. The imager's survival limit is managed by never letting a load shed last long enough in the cold season, or by restoring the payload line early. The cold minimum is reached only after many hours, given the island's 1.7 h time constant, so a rule is credible, but it relies on the ground and on the power state.
-2. **Payload survival heater.** A Kapton heater on the imager's baseplate under its own thermostat, on a heater line that stays powered in load shed. The network gives the size: the imager's minimum rises 7.5 K per watt; 0.70 W brings it to −25 °C, and 1.35 W to −20 °C, 5 K above the limit (Table 10.3). A 1.5 W heater with a −22/−18 °C thermostat is the candidate.
+2. **Payload survival heater.** A Kapton heater on the imager's baseplate under its own thermostat, on a heater line that stays powered in load shed. The network gives the size: the imager's minimum rises 7.5 K per watt; 0.69 W brings it to −25 °C, and 1.35 W to −20 °C, 5 K above the limit (Table 10.3). A 1.5 W heater with a −22/−18 °C thermostat is the candidate.
 3. **Variable-emittance −Z radiator.** WE10.3: possible only with a switching temperature far below what tested passive devices offer.
 4. **PCM capacitor.** WE10.2: the alkanes available melt far above the imager's survival range, so a PCM does nothing for the cold case.
 5. **Deployable radiator.** More radiator area helps the hot case and hurts the cold case unless it can be stowed or switched; on a 6U in a dispenser it also competes with the deployable wings.

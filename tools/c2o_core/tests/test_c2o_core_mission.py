@@ -160,3 +160,53 @@ def test_content_sha_is_order_free():
     man = {"a.yaml": "1" * 64, "b.yaml": "2" * 64}
     assert mission.content_sha(man, ["a.yaml", "b.yaml"]) == mission.content_sha(man, ["b.yaml", "a.yaml"])
     assert mission.content_sha(man, ["a.yaml"]) != mission.content_sha(man, ["b.yaml"])
+
+
+ACTION = {"id": "A-01", "owner": "Thermal seat", "due": "CDR",
+          "text": {"en": "Add a survival heater.", "fr": "Ajouter un réchauffeur de survie."}}
+
+
+def test_step_notes_and_actions_load(tmp_path):
+    root = make_package(tmp_path)
+
+    def add(doc):
+        doc["thread"][0]["notes"] = {"en": "Run outside the sandbox.", "fr": "Exécuté hors du bac à sable."}
+        doc["thread"][0]["approval"]["actions"] = [dict(ACTION), dict(ACTION, id="A-02", assigned=True,
+                                                                     merges=["A-03"], text="Plain text.")]
+    _edit(root, add)
+    mission.write_manifest(root)
+    m = mission.load(root)
+    assert m.step("alpha-1").notes["fr"].startswith("Exécuté")
+    assert [a["id"] for a in m.step("alpha-1").approval["actions"]] == ["A-01", "A-02"]
+    assert m.step("beta-1").notes == {}
+
+
+@pytest.mark.parametrize("bad", [
+    {"due": "soon"},                       # not a review gate
+    {"owner": ""},
+    {"text": {"en": "only English"}},
+    {"colour": "red"},                     # unknown key
+])
+def test_bad_actions_are_refused(tmp_path, bad):
+    root = make_package(tmp_path)
+    _edit(root, lambda doc: doc["thread"][0]["approval"].__setitem__("actions", [dict(ACTION, **bad)]))
+    mission.write_manifest(root)
+    assert "approval.actions" in _codes(root)
+
+
+def test_action_ids_unique_across_the_package(tmp_path):
+    root = make_package(tmp_path)
+
+    def add(doc):
+        doc["thread"][0]["approval"]["actions"] = [dict(ACTION)]
+        doc["thread"][1]["approval"]["actions"] = [dict(ACTION)]
+    _edit(root, add)
+    mission.write_manifest(root)
+    assert "approval.actions" in _codes(root)
+
+
+def test_notes_must_be_bilingual(tmp_path):
+    root = make_package(tmp_path)
+    _edit(root, lambda doc: doc["thread"][0].__setitem__("notes", {"en": "English only"}))
+    mission.write_manifest(root)
+    assert "thread.notes" in _codes(root)

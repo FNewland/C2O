@@ -3,7 +3,7 @@
     "t0_epoch": "2026-08-20",
     "active_phase_yr": 2.0,
     "design_life_yr": 3.0,
-    "campaign_days_assumed": 10,
+    "campaign_days_assumed": 31,
     "passivation_days_assumed": 2
   },
   "lifetimes_yr": {
@@ -16,9 +16,9 @@
     "launch_assumed_t0": "2026-08-20",
     "ised_six_month_notice_due": "2028-02-18",
     "end_of_operational_life": "2028-08-19",
-    "disposal_campaign_ends": "2028-08-29",
-    "decommissioning_last_emission": "2028-08-31",
-    "ised_final_report_due_60d": "2028-10-30",
+    "disposal_campaign_ends": "2028-09-19",
+    "decommissioning_last_emission": "2028-09-21",
+    "ised_final_report_due_60d": "2028-11-20",
     "reentry_predicted_mean": "2030-02-03",
     "reentry_predicted_solmin": "2032-10-20",
     "five_year_deadline": "2033-08-19",
@@ -110,19 +110,24 @@
     "p6_period_operational_min_from_tle_n": 94.49,
     "p6_period_disposal_orbit_min": 93.62,
     "p6_check_period_circular_513_min": 94.88,
-    "long_tail_decom_to_solmin_reentry_yr": 4.14
+    "long_tail_decom_to_solmin_reentry_yr": 4.08
   },
   "controlled_reentry": {
     "dv_390_to_50km_perigee_m_s": 99.0,
     "check_linearised_m_s": 93.8,
-    "ratio_to_capability_66p9": 1.48
+    "ratio_to_capability_354p3": 0.28,
+    "former_ratio_to_capability_66p9": 1.48,
+    "iodine_arcs_impulsive_equiv": 1324.0,
+    "note": "a targeted re-entry needs one short high-thrust burn; 0.80 mN cannot place the impact"
   },
   "natural_5yr_altitude_km": {
     "solar_min": 452.8,
     "mean": 513.6
   },
   "prop_dry_share": {
-    "prop_module_dry_kg": 1.15,
-    "share_of_12kg_pct": 9.6
+    "prop_unit_dry_kg_est": 0.82,
+    "share_of_12kg_pct": 6.8,
+    "former_prop_module_dry_kg": 1.15,
+    "former_share_of_12kg_pct": 9.6
   }
 }

@@ -1,0 +1,37 @@
+schema: c2o.dvbud.disposal/1
+title: EOSAT-1 natural decay from 513 km at the orbit epoch 2026.63, no disposal (S5 Ch 5)
+orbit:
+  altitude:
+    eosat1: orbit.yaml:altitude_km
+spacecraft:
+  ballistic_coefficient_kg_m2: 77.9
+start_year: 2026.633812457221
+stop_altitude: 120 km
+target_lifetime: 5 yr
+models:
+  exp_mean_from_2026:
+    model: exponential
+    scale: mean
+  exp_min_from_2026:
+    model: exponential
+    scale: solar_minimum
+  msis_F200_from_2026:
+    model: msis
+    f107: 200
+  msis_F140_from_2026:
+    model: msis
+    f107: 140
+  msis_F70_from_2026:
+    model: msis
+    f107: 70
+  cycle_strong_from_2026:
+    model: msis
+    scenario: strong
+  cycle_nominal_from_2026:
+    model: msis
+    scenario: nominal
+  cycle_weak_from_2026:
+    model: msis
+    scenario: weak
+context:
+  phase: B

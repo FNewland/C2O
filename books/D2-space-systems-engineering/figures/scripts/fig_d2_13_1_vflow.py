@@ -21,7 +21,7 @@ cells = {
     (2, 0): "PFM: random vibration,\nthermal vacuum,\nmass properties",
     (0, 1): "Unit acceptance\ndata packages\n(suppliers)",
     (1, 1): "Subsystem functional\ntests after\nintegration",
-    (2, 1): "Functional and RF tests,\nmass 12.40 kg (RFD),\nFCA / PCA",
+    (2, 1): "Functional and RF tests,\nmass 12.38 kg (RFD),\nFCA / PCA",
     (3, 1): "MCS and stations\nagainst the\nspacecraft database",
     (2, 2): "End-to-end data flow\nthrough a station",
     (3, 2): "73 cards flown on the\nsimulator; audit;\nLEOP simulations",

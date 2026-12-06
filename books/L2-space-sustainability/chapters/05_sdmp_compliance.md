@@ -32,7 +32,7 @@ Three properties separate a useful plan from a compliance formality.
 
 *[Source: ESSBSTU007, clause 7 and Annexes A and B; ECSSUAS10C]*
 
-The plan also has a role the requirements do not spell out. It is the document in which the systems engineer argues for debris features when they cost mass, power or schedule. The 0.211 kg of propellant EOSAT-1 reserves for disposal (prop.yaml) is propellant that cannot be used to hold the orbit against drag or to extend the mission. Somebody has to defend that reserve at every review, and the defence is written in the plan.
+The plan also has a role the requirements do not spell out. It is the document in which the systems engineer argues for debris features when they cost mass, power or schedule. The 40 m/s, 170 hours of firing and 500 thruster starts that EOSAT-1 reserves for disposal (prop.yaml) cannot be used to hold the orbit against drag or to extend the mission. Somebody has to defend that reserve at every review, and the defence is written in the plan.
 
 ---
 
@@ -51,7 +51,7 @@ The first part of each document describes the mission in the terms a debris revi
 
 *[Source: ESSBSTU007, Annex A, A.2.1 b–e]*
 
-The point of this section is selection. A reviewer does not need the full design description; they need the features that decide the debris outcome. For EOSAT-1 that means the 513 km sun-synchronous orbit, the 12.0 kg dry mass and the ballistic coefficient of 77.9 kg/m², the single green-monopropellant thruster with its 0.400 kg load and blowdown tank, the 100 Wh lithium-ion battery with no disconnect switch, the four reaction wheels, the two transmitters, and the deployed wings. Each of those appears again later in the plan, attached to a measure.
+The point of this section is selection. A reviewer does not need the full design description; they need the features that decide the debris outcome. For EOSAT-1 that means the 513 km sun-synchronous orbit, the 12.0 kg dry mass and the ballistic coefficient of 77.9 kg/m², the single iodine ion thruster with its 0.378 kg of solid iodine and no pressurant, the 100 Wh lithium-ion battery with no disconnect switch, the four reaction wheels, the two transmitters, and the deployed wings. Each of those appears again later in the plan, attached to a measure.
 
 ### 5.2.2 Measures and their verification
 
@@ -166,7 +166,7 @@ The extension gate deserves its own discussion, because it is where compliant mi
 
 ESA's policy treats an extension as a change that needs fresh debris approval [ESAIPOL2023], and the requirements list it among the events that trigger an SDMR update and a reassessment of the probability of successful disposal [ESSBSTU007]. ISO 24113 added the same reassessment in its 2023 edition (O1, Chapter 19 §19.3). For EOSAT-1 the numbers are worked in Chapter 6 and summarised here, because they illustrate what the SDMR update before an extension has to contain.
 
-- **Propellant.** One more year at the design-case drag make-up of 7.56 m/s per year, with the 5 % and 10 % margins of the budget, costs 8.73 m/s. The budget's margin at the planned end of mission is 2.8 m/s at mean specific impulse. After a one-year extension the margin is −5.93 m/s: the 38 m/s disposal reserve would be eaten into.
+- **Propulsion.** One more year at the design-case drag make-up of 7.56 m/s per year, with the 5 % and 10 % margins of the budget, costs 8.73 m/s, which the iodine thruster's 288.5 m/s Δv margin covers. It also costs 8.73 / 0.0776 = 113 arcs and starts, taking the mission from 848 to about 961 starts against 109 in the published qualification; the 500 starts reserved for disposal would be eaten into first. (With the former monopropellant module the margin after one more year was −5.93 m/s.)
 - **Reliability.** With the unit reliabilities assumed in Chapter 6, the probability of successful disposal falls from 0.920 at two years to 0.883 at three years, below the 0.9 floor. The chain reaches 0.90 at 2.54 years.
 - **Lifetime.** The residual lifetime depends on the phase of the solar cycle at the end of mission (section 5.5). An extension that moves the end of mission into a solar minimum lengthens the residual lifetime.
 
@@ -270,7 +270,7 @@ Chapter 3's Worked Example 3.4 adds a second perspective. It forecasts the lifet
 *Options.*
 
 1. Keep the disposal design and state in the SDMR that compliance is claimed for the disposal orbit only; never claim the natural case, whatever the pooled median says. It costs nothing, and NOM-014 already assumes it.
-2. Lower the disposal perigee if the end of mission falls near solar minimum. Chapter 6 shows that each m/s lowers the perigee by about 3.6 km; the depletion burn already lowers it to about 368 km (Chapter 7), which cuts the dated-forecast lifetime further.
+2. Lower the disposal perigee if the end of mission falls near solar minimum. Chapter 6 shows that each m/s lowers the perigee by about 3.6 km; each extra kilometre costs about four arcs (Chapter 6).
 3. Plan the end of mission against the solar-cycle forecast, so that the disposal is flown while activity is still high.
 
 *Analysis behind it.* analysis/ch05_lifetime_compliance.py; Chapter 3 WE 3.4 (analysis/ch03_lifetime.py, L7).
@@ -296,16 +296,16 @@ This section assembles the plan. It is Worked Example 5.1, and its result is the
 | Item | EOSAT-1 content | Method | Evidence | Status | Closes at |
 |---|---|---|---|---|---|
 | Mission overview | 513 km SSO, 97.39°; 2-year active phase; 3-year design life; rideshare launch in a 6UXL dispenser slot | ROD | orbit.yaml, mission.yaml; series baseline | C | SRR |
-| System description | 12.0 kg dry, 12.40 kg wet; B = 77.9 kg/m² with the drag-area discrepancy stated (N-1); single LMP-103S-class thruster | ROD | prop.yaml, geometry.yaml, aocs.yaml | PC (area discrepancy open, owned by S5) | CDR |
+| System description | 12.0 kg dry, 12.378 kg wet; B = 77.9 kg/m² with the drag-area discrepancy stated (N-1); single iodine ion thruster (NPT30-I2 class) | ROD | prop.yaml, geometry.yaml, aocs.yaml | PC (area discrepancy open, owned by S5) | CDR |
 | 1 Mission-related objects | None released by design; antenna and wing deployment captive | ROD, I | Mechanism drawings; inspection | C | QAR/FAR |
 | 2 Small particles | No pyrotechnics or solid motors | ROD | Bill of materials | C | PDR |
-| 3 Accidental break-up | Stores: propellant, pressurant, battery, wheels (Chapter 7) | A, ROD | Stored-energy inventory; battery safety data | PC (battery safe-level case open) | CDR |
+| 3 Accidental break-up | Stores: battery, wheels; iodine stores no energy, no pressurant (Chapter 7) | A, ROD | Stored-energy inventory; battery safety data | PC (battery safe-level case open) | CDR |
 | 4 Impact break-up | Cumulative probability, objects above 1 cm, end of life to re-entry | A | Screening estimates of Chapter 2 (§2.5) and Chapter 9 (§9.5.2); MASTER/DRAMA run to follow | Open (L2-DR-01) | PDR |
 | 5 Collision risk | 0.6 m/s CAM allocation for six events; GPS ephemerides; SSA registration | A, ROD, T | prop.yaml; Chapter 9; CAM card | C | FRR |
-| 6 Disposal | 34.32 m/s in six burns to 513 × 390 km; p50 residual lifetime 1.63 yr (full cycle) and 4.6 yr (dated); P_disposal 0.920 | A, T | WE 5.2; Chapter 6; NOM-014 validated on the simulator | C, with L2-DR-02 recorded | CDR; again at end of mission |
-| 7 Passivation | Propellant to below 5 g; pressurant 9.33 bar not ventable; wheels stopped; charge path opened; battery stays connected | ROD, T | NOM-014, EOL-001; regulator switching test | PC (pressurant residue; battery safe-level) | QAR/FAR |
+| 6 Disposal | 34.32 m/s (35.60 m/s as 459 arcs over 30 days) to 513 × 390 km; p50 residual lifetime 1.63 yr (full cycle) and 4.6 yr (dated); P_disposal 0.920 | A, T | WE 5.2; Chapter 6; NOM-014 validated on the simulator | C, with L2-DR-02 recorded | CDR; again at end of mission |
+| 7 Passivation | Propulsion heater, power unit and line off, inhibit latched; iodine left solid; wheels stopped; charge path opened; battery stays connected | ROD, T | NOM-014, EOL-001; regulator switching test; inhibit test | PC (battery safe-level) | QAR/FAR |
 | 8 Re-entry | Uncontrolled; demise screen shows no survivor above 15 J; casualty expectation below 10⁻⁴ | A | Chapter 8 screen; DRAMA/SARA run to follow | C (screening), final analysis open | CDR |
-| 9 Hazardous materials | LMP-103S residue below 5 g; lithium-ion cells | ROD | Material list | C | CDR |
+| 9 Hazardous materials | Solid iodine, 19 g residual at least and up to about 0.3 kg; lithium-ion cells | ROD | Material list | C | CDR |
 | 10 Dark and quiet skies | Brightness assessment against 7.0 Vmag (ESA floor at 513 km); S-band and UHF emissions | A | Chapter 11 | Open (L2-DR-11) | CDR |
 | 11 Contingency | Propulsion lost before disposal: natural decay, passivate, report (CTG-028, EOL-001) | ROD | Cards | C | ORR |
 
@@ -317,8 +317,8 @@ This section assembles the plan. It is Worked Example 5.1, and its result is the
 
 A plan earns its keep when each commitment can be followed to the place where it is implemented. For EOSAT-1 the trace runs through three kinds of artefact.
 
-- **Configuration items.** The disposal reserve is a rule in prop.yaml ("keep `prop.dv_remaining` ≥ 38 m/s reserved from mid-mission") and a telemetry parameter (0x0B0C) that the operations team watches. The propulsion inhibit is a latching ground command and an arm-inhibit bit (0x0B15 bit 9).
-- **Operations cards.** NOM-014 carries the disposal burns, the depletion and the propulsion safing; EOL-001 the autonomy, wheels and battery; EOL-002 the end of emissions; EOL-003 the reports and the tracking owner until re-entry.
+- **Configuration items.** The disposal reserve is a rule in prop.yaml ("from mid-mission keep dv_remaining (0x0B0C) >= 40 m/s AND 170 h of firing life AND 500 cycles in reserve for disposal") and a telemetry parameter (0x0B0C) that the operations team watches. The propulsion inhibit is a latching ground command and an arm-inhibit bit (0x0B15 bit 9).
+- **Operations cards.** NOM-014 carries the disposal arcs and the propulsion safing; EOL-001 the autonomy, wheels and battery; EOL-002 the end of emissions; EOL-003 the reports and the tracking owner until re-entry.
 - **Analyses.** Each analysis number in the matrix is produced by a named script, rerun at each review and at the end of mission.
 
 The direction of the trace matters. A reviewer usually reads it forward, from requirement to evidence. A team should also read it backward: for each card step and each configuration rule that exists for debris reasons, is there a requirement that justifies it? EOSAT-1's 600 s burn watchdog in NOM-014 Step 3 and its 180° yaw are there because of the disposal; if a later change removes the requirement, those features become candidates for removal, and the plan is where the connection is recorded.
@@ -346,7 +346,7 @@ A reviewer reading a debris report looks for a small number of recurring weaknes
 | Methods | Analysis dominates (DRAMA, DAS; here open scripts as a second route); review of design, test and inspection for passivation functions, releases and materials |
 | Lifetime method | Start epochs over a full solar cycle, at least two density models, median against 5 yr (eccentricity below 0.3) |
 | EOSAT-1 result | Disposal orbit p50 1.63 yr, p90 3.49 yr: compliant. Natural decay p50 4.83 yr, model-dependent; dated forecast 8.26 yr. Finding L2-DR-02 |
-| Extension | One more year costs 8.73 m/s against a 2.8 m/s margin and lowers P_disposal from 0.920 to 0.883 |
+| Extension | One more year costs 8.73 m/s and about 113 thruster starts, and lowers P_disposal from 0.920 to 0.883 |
 
 ---
 
@@ -372,7 +372,7 @@ A reviewer reading a debris report looks for a small number of recurring weaknes
 
 1. (a) Review of design, system level, mechanism drawings and inspection of the flight model. (b) Test, system level (inhibit command and latch verified on the flight model, including after a power cycle) plus review of the flight-software specification. (c) Analysis, system level, probabilistic lifetime report (WE 5.2). (d) Analysis, system level, reliability block diagram with unit data (Chapter 6). (e) Review of design and operations: GPS commissioning and ephemeris delivery within one day, with the launch provider's deployment data; ESA does not require a demonstration of actual identification.
 2. Open answer. Conservative for the five-year rule: the 0.07 m² area (smaller than the ram face), the exclusion of tumbling, model B; not conservative: model A alone, a dated forecast that assumes a strong cycle 26.
-3. Reassess the probability of successful disposal, the lifetime with the new end-of-mission epoch, the Δv budget, passivation readiness and the casualty and collision figures. Δv margin −5.93 m/s at mean specific impulse (−7.03 m/s blowdown-integrated); P_disposal 0.883.
+3. Reassess the probability of successful disposal, the lifetime with the new end-of-mission epoch, the Δv budget, passivation readiness and the casualty and collision figures. Δv margin 279.8 m/s, but about 961 thruster starts against 109 qualified; P_disposal 0.883.
 4. A Phase 0 rough-order budget exists from the start; it is presented at SRR, where it is used to decide between controlled and uncontrolled re-entry.
 5. Density model and its version; solar-activity input (fixed value, forecast, or epoch sweep) and percentile; reference epoch (injection, end of mission, end of life); ballistic coefficient with area, mass and C_D and their justification; stop altitude and propagator settings.
 6. Open answer; expect early engagement with the approving agent, a reliability case for the disposal chain built from available data, and a passivation case for batteries that cannot be disconnected.

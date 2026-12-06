@@ -107,7 +107,7 @@ Une certification est une déclaration selon laquelle une personne nommément d�
 | 2 | Prédire l'état de charge en sortie d'éclipse à partir de la valeur d'entrée, de la charge et de la durée de l'éclipse (chapitre 16, §16.3.5), et reconnaître une erreur de prédiction supérieure à quelques pour cent |
 | 3 | Exécuter sans erreur les fiches puissance et thermique de la mise en service (COM-001, COM-002) et de l'exploitation courante (NOM-010) |
 | 4 | Reconnaître les déclencheurs des fiches de sous-tension, de mode survie de l'EPS, de surintensité, de batterie et de générateur solaire, et lancer le premier appel sur la boucle sous la forme normalisée (chapitre 5, §5.6) |
-| 5 | Expliquer au directeur de vol, en une phrase, le coût en puissance d'une demande d'un autre poste (une prise de vue, un vidage à haut débit, un préchauffage du lit catalytique) |
+| 5 | Expliquer au directeur de vol, en une phrase, le coût en puissance d'une demande d'un autre poste (une prise de vue, un vidage à haut débit, une chauffe du réservoir d'iode) |
 | 6 | Passer la console à son successeur à l'aide de la fiche de passation (chapitre 5, §5.8), anomalies ouvertes et prochaine éclipse comprises |
 
 *[Source : simulation.yaml eps.bus_protection ; procedure_index.yaml]*

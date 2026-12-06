@@ -20,6 +20,10 @@ Only stdlib + numpy + scipy + PyYAML.  Values tagged ASSUMPTION or EXTENSION
 are defined in ../EOSAT1_EXTENSIONS.md and ../NUMBERS.md.
 """
 import argparse
+import sys as _sys
+from pathlib import Path as _P
+_sys.path.insert(0, str(_P(__file__).resolve().parent))
+from _former_prop import FORMER_PROP  # noqa: E402  former tank, held constants
 import json
 import math
 from pathlib import Path
@@ -80,11 +84,11 @@ rec("H1.envelope_mm", [round(1000 * s, 1) for s in size], "mm",
     "geometry.yaml bus.size_m; Z = 366 mm = 6UXL rail class (EXOpod 365.9 mm)")
 
 # ---------------------------------------------------------------- H2 tank
-V_tank = prop["tank_volume_cm3"] * 1e-6
-rho_p = prop["propellant_density_kg_m3"]
-V_liq = m_prop / rho_p
+V_tank = FORMER_PROP["tank_volume_cm3"] * 1e-6   # former tank (worked example)
+rho_p = FORMER_PROP["propellant_density_kg_m3"]
+V_liq = FORMER_PROP["propellant_mass_kg"] / rho_p   # former 0.400 kg load in the former tank
 V_ull = V_tank - V_liq
-p_load = prop["tank_pressure_bol_bar"] * 1e5          # absolute, at load temperature
+p_load = FORMER_PROP["tank_pressure_bol_bar"] * 1e5          # absolute, at load temperature
 T_load = 273.15 + 20.0      # [ASSUMPTION A2: loaded and pressurised at 20 degC]
 T_hot = 273.15 + 50.0       # [EXTENSION X3: maximum predicted tank temperature on the pad/ascent, 50 degC]
 # Hot case, ullage gas only (liquid expansion neglected first, then bounded)

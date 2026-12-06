@@ -1,0 +1,1 @@
+{"state": "done", "tool": "mfg", "source": "case", "case": "eosat1_bom_pfm.yaml", "lang": "en", "context": {"phase": "D"}, "exit_code": 0, "passed": true, "error": null, "denied": false}

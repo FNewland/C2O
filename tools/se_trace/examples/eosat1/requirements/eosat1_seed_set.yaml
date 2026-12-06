@@ -121,7 +121,7 @@ requirements:
     owner: SYS
     config:
       - derive: "dry + mp"
-        refs: {dry: "subsystems/prop.yaml:sc_dry_mass_kg", mp: "ext:d2.former_prop.propellant_mass_kg"}
+        refs: {dry: "subsystems/prop.yaml:sc_dry_mass_kg", mp: "subsystems/prop.yaml:propellant_mass_kg"}
         compare: "<="
         threshold: "12.00 kg"
 
@@ -192,15 +192,15 @@ requirements:
   - id: SR-DV-001
     level: system
     text: >-
-      The propulsion system shall provide a delta-V capability of at least 64.1 m/s at the mean specific impulse.
+      The propulsion system shall provide a delta-V capability of at least 65.76 m/s at the design specific impulse.
     parent: [MR-002, MR-004]
     method: [A]
     owner: PROP
     config:
-      - derive: "mean(isp_bol, isp_eol) * g0 * log((dry + mp) / dry)"
-        refs: {dry: "subsystems/prop.yaml:sc_dry_mass_kg", mp: "ext:d2.former_prop.propellant_mass_kg", isp_bol: "ext:d2.former_prop.isp_bol_s", isp_eol: "ext:d2.former_prop.isp_eol_s"}
+      - derive: "isp * g0 * log((dry + mp) / dry)"
+        refs: {dry: "subsystems/prop.yaml:sc_dry_mass_kg", mp: "subsystems/prop.yaml:propellant_mass_kg", isp: "subsystems/prop.yaml:isp_s"}
         compare: ">="
-        threshold: "64.1 m/s"
+        threshold: "65.76 m/s"
 
   - id: SR-EOL-001
     level: system
@@ -395,7 +395,7 @@ requirements:
     method: [I]
     owner: PROP
     config:
-      - key: ext:d2.former_prop.propellant_mass_kg
+      - key: subsystems/prop.yaml:propellant_mass_kg
         compare: ">="
         threshold: "0.4 kg"
 
@@ -407,7 +407,7 @@ requirements:
     method: [T]
     owner: PROP
     config:
-      - key: ext:d2.former_prop.isp_eol_s
+      - key: subsystems/prop.yaml:isp_s
         compare: ">="
         threshold: "196 s"
 

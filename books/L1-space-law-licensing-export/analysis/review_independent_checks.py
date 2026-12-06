@@ -204,8 +204,11 @@ record("probability of successful disposal (Monte Carlo, 4e5 trials)", c12["D7"]
 
 # 17  Thruster threshold and total impulse
 record("150 lbf in N", 667.23, round(150 * 4.4482216152605, 2), "exact lbf definition", 0.006)
-isp_mean = 0.5 * (220 + 196)
-record("total impulse capacity (N s)", 816, round(float(prop["propellant_mass_kg"]) * isp_mean * G0), "m Isp g0 with mean Isp 208 s", 1)
+# iodine baseline (2026-12-04): total impulse of the 0.378 kg load at the design Isp (S5 Ch 12)
+record("total impulse of the iodine load (N s)", 4319, round(float(prop["propellant_mass_kg"]) * float(prop["isp_s"]) * G0),
+       "m Isp g0 at 1165 s", 1)
+# former module (0.400 kg LMP-103S, mean Isp 208 s), kept for the former-baseline example
+record("former total impulse capacity (N s)", 816, round(0.400 * 0.5 * (220 + 196) * G0), "m Isp g0 with mean Isp 208 s", 1)
 
 # 18  Ground-track maximum latitude
 record("maximum latitude of the ground track (deg)", c12["D9"]["max_latitude_ground_track_deg"],

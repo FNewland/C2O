@@ -1,0 +1,11 @@
+schema: c2o.fsw_kit.dictdiff/1
+title: 'S7 WE6.3: EOSAT-1 database (YAML) against its generated XTCE'
+a:
+  kind: eosat1
+b:
+  kind: xtce
+sections:
+- commands
+- telemetry
+context:
+  phase: C

@@ -6,7 +6,7 @@ import pytest
 
 from c2o_core import mission
 from c2o_web import compare, worked
-from c2o_web_mission_fixture import RUN, make_package
+from c2o_web_mission_fixture import CASE, RUN, make_package
 from c2o_web_testlib import wait_run, who
 
 A, B = "alice@c2o.live", "bob@c2o.live"
@@ -89,6 +89,22 @@ async def test_tool_example_view(mcfg, make_client):
         assert (await c.get(f"/api/missions/demo/files/{bad}", headers=who(A))).status == 404, bad
 
 
+async def test_example_page_draws_the_stored_graphic_view(cfg, make_client, tmp_path):
+    import json
+    root = make_package(tmp_path / "missions")
+    wr = root / "runs" / "webfake" / RUN / "web_result.json"
+    doc = json.loads(wr.read_text())
+    doc["viz"] = {"verdicts": [{"label": "y", "value": 9.0, "unit": "m", "status": "pass"}], "panels": []}
+    doc["view"] = {"charts": [{"id": "old"}]}
+    wr.write_text(json.dumps(doc))
+    mission.write_manifest(root)
+    c = await make_client(replace(cfg, missions_dir=tmp_path / "missions"))
+    html = await (await c.get("/webfake/example", headers=who(A))).text()
+    assert 'class="wx-viz-run" data-viz-run="' in html and "&quot;verdicts&quot;" in html
+    assert "/static/viz/viz_app.js" in html and 'class="wx-charts"' not in html   # the view replaces old charts
+    assert html.index("wx-viz-run") < html.index("y below 100")                    # pictures before the tables
+
+
 async def test_changed_file_is_not_served(mcfg, make_client):
     c = await make_client(mcfg)
     assert (await c.get("/webfake/example", headers=who(A))).status == 200      # checked and cached
@@ -149,6 +165,84 @@ async def test_load_and_clear_the_whole_thread(mcfg, make_client):
     assert (await c.post("/api/missions/demo/clear", json={"confirm": "webfake"}, headers=who(A))).status == 400
     r = await c.post("/api/missions/demo/clear", json={"confirm": "demo"}, headers=who(A))
     assert r.status == 200 and await _cases(c, A) == []
+
+
+# ---------------------------------------------------------------- loaded cases show the example's result
+async def _runs(c, email):
+    return (await (await c.get("/api/tools/webfake/runs", headers=who(email))).json())["runs"]
+
+
+async def test_loaded_case_shows_the_example_result_until_edited(mcfg, make_client):
+    import io
+    import zipfile
+    c = await make_client(mcfg)
+    root = mcfg.missions_dir / "demo"
+    before = _snapshot(root)
+    assert await _runs(c, A) == []
+    await c.post("/api/missions/demo/load", json={"tool": "webfake"}, headers=who(A))
+    runs = await _runs(c, A)
+    assert [(r["id"], r["case"], r["source"], r["state"], r["passed"]) for r in runs] == [
+        (RUN, "ex_square.yaml", "worked", "done", True)]
+    assert await _runs(c, B) == []                                            # Alice's link only
+    j = await (await c.get(f"/api/tools/webfake/runs/{RUN}", headers=who(A))).json()
+    assert j["status"]["source"] == "worked" and j["status"]["case"] == "ex_square.yaml"
+    assert j["checks"][0]["name"] == "y below 100" and j["numbers"]["rows"] == [["y", "9.0", "m"]]
+    assert j["figures"] == ["webfake_square.png"] and "Example square" in j["markdown_html"]
+    r = await c.get(f"/api/tools/webfake/runs/{RUN}/files/webfake_square.png", headers=who(A))
+    assert r.status == 200 and r.content_type == "image/png"
+    for bad in ("status.json", "..", "../status.json", ".hidden", "none.png"):
+        assert (await c.get(f"/api/tools/webfake/runs/{RUN}/files/{bad}", headers=who(A))).status == 404, bad
+    z = zipfile.ZipFile(io.BytesIO(await (await c.get(f"/api/tools/webfake/runs/{RUN}/download", headers=who(A))).read()))
+    assert {"case/ex_square.yaml", "results/NUMBERS.md", "results/web_result.json"} <= set(z.namelist())
+    assert (await c.get(f"/api/tools/webfake/runs/{RUN}", headers=who(B))).status == 404
+    assert (await c.get(f"/api/tools/webfake/runs/{RUN}/files/webfake_square.png", headers=who(B))).status == 404
+    # the comparison takes the linked run as mine: everything the same
+    j = await (await c.get("/api/missions/demo/compare/webfake", headers=who(A))).json()
+    assert j["mine_run"] == RUN and {o["status"] for o in j["outputs"]} == {"same"}
+    html = await (await c.get("/webfake/compare", headers=who(A))).text()
+    assert "Your case is unchanged since you loaded it" in html
+    # an edit ends the link; the same text again brings it back
+    await c.put("/api/tools/webfake/cases/ex_square.yaml", json={"yaml": "schema: c2o.webfake.square/1\nx: 5\n"},
+                headers=who(A))
+    assert await _runs(c, A) == []
+    assert (await c.get(f"/api/tools/webfake/runs/{RUN}", headers=who(A))).status == 404
+    j = await (await c.get("/api/missions/demo/compare/webfake", headers=who(A))).json()
+    assert j["mine_run"] is None and "outputs" not in j
+    await c.put("/api/tools/webfake/cases/ex_square.yaml", json={"yaml": CASE}, headers=who(A))
+    assert [r["id"] for r in await _runs(c, A)] == [RUN]
+    # my own run is listed first, the example's after it
+    rr = await c.post("/api/tools/webfake/runs", json={"source": "case", "name": "ex_square.yaml"}, headers=who(A))
+    mine = (await rr.json())["id"]
+    await wait_run(c, A, "webfake", mine)
+    assert [r["id"] for r in await _runs(c, A)] == [mine, RUN]
+    # deleting the example run forgets the link and leaves the package alone
+    assert (await (await c.delete(f"/api/tools/webfake/runs/{RUN}", headers=who(A))).json())["deleted"] is True
+    assert [r["id"] for r in await _runs(c, A)] == [mine]
+    await c.post("/api/missions/demo/load", json={"tool": "webfake"}, headers=who(A))
+    assert [r["id"] for r in await _runs(c, A)] == [mine, RUN]
+    r = await c.post("/api/missions/demo/clear", json={"tool": "webfake", "confirm": "webfake"}, headers=who(A))
+    assert (await r.json())["deleted_runs"] == 1 and await _runs(c, A) == []
+    assert not list(mcfg.data_dir.glob("ws/*/links/webfake.json"))
+    assert _snapshot(root) == before
+
+
+async def test_a_forged_link_serves_nothing(mcfg, make_client):
+    import json
+    c = await make_client(mcfg)
+    await c.put("/api/tools/webfake/cases/other.yaml", json={"yaml": CASE}, headers=who(A))
+    (ws,) = mcfg.data_dir.glob("ws/*")
+    links = ws / "links"
+    links.mkdir()
+    sha = worked._sha(CASE)
+    for doc in ({"other.yaml": {"mission": "demo", "run": RUN, "sha": sha}},           # not the run's case name
+                {"ex_square.yaml": {"mission": "demo", "run": RUN, "sha": sha}},       # no such case of mine
+                {"other.yaml": {"mission": "../demo", "run": RUN, "sha": sha}},
+                {"other.yaml": {"mission": "demo", "run": "../../runs/webfake/" + RUN, "sha": sha}},
+                ["not", "a", "mapping"]):
+        (links / "webfake.json").write_text(json.dumps(doc))
+        assert await _runs(c, A) == []
+        assert (await c.get(f"/api/tools/webfake/runs/{RUN}", headers=who(A))).status == 404
+        assert (await c.get(f"/api/tools/webfake/runs/{RUN}/files/webfake_square.png", headers=who(A))).status == 404
 
 
 # ---------------------------------------------------------------- compare
@@ -219,6 +313,8 @@ def test_quantities_and_flatten():
     assert compare.quantity("513 km") == (513.0, "km") and compare.quantity(-1.5e3) == (-1500.0, "")
     assert compare.quantity("-15 degC") == (-15.0, "degC") and compare.quantity("abc") is None
     assert compare.quantity(True) is None
+    assert compare.quantity("5566.41 1/yr") == (5566.41, "1/yr") and compare.quantity("513km") == (513.0, "km")
+    assert compare.quantity("3 4") is None and compare.quantity("1.5e3 m") == (1500.0, "m")
     f = compare.flatten({"nodes": [{"name": "battery", "mass": 1}, {"name": "obc", "mass": 2}], "l": [1, 2],
                          "e": {}, "ref": {"eosat1": "orbit.yaml:altitude_km"}})
     assert f == {"nodes[battery].name": "battery", "nodes[battery].mass": 1, "nodes[obc].name": "obc",

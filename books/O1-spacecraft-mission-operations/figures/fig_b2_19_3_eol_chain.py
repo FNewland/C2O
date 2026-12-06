@@ -12,8 +12,8 @@ for cid in ("NOM-014", "EOL-001", "EOL-002", "EOL-003"):
     if f.is_file():
         d = yaml.safe_load(f.read_text(encoding="utf-8"))
         leads[cid] = d.get("lead")
-cards = [("NOM-014", "Disposal burns:\nwatchdog, preheat,\nsix burns, orbit\nconfirmed,\ndepletion,\n"
-          "propulsion safed", "PROP", "about a day"),
+cards = [("NOM-014", "Disposal arcs:\nwatchdog, warm-up,\n~460 arcs, orbit\nconfirmed, iodine\nrecorded,\n"
+          "propulsion safed", "PROP", "about 30 days"),
          ("EOL-001", "Passivation:\nautonomy off, loads\noff, wheels stopped,\ncharge path open", "SYS",
           "1–2 passes"),
          ("EOL-002", "Last emission:\nS-band off, beacon\noff, two listening\npasses", "TT&C",

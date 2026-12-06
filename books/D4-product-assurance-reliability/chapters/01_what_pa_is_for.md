@@ -223,7 +223,7 @@ Table 1.3 lists the product tree at unit level with the information the PA plan 
 | TCS | MLI, radiator, battery heater, OBC survival heater, thermostats | Heaters single | `tcs.yaml` | No |
 | TTC | S-band transponder P/R; 2 S-band patches (burn-wire release); UHF beacon transmitter | Transponder cold pair; patch release single one-shot | `ttc.yaml`; `05_ttc.md` | Patch release (single one-shot event) |
 | Payload | Multispectral imager (4 bands), FPA cooler | Single | `payload.yaml` | Imager (single; custom unit) |
-| Propulsion | 560 cm³ blowdown tank, LMP-103S/ADN 0.400 kg at 22.0 bar BOL; catalyst-bed thruster; latch valves | Single; outside the mission-success chain | `prop.yaml` | Pressure vessel (safety); propellant (hazardous material) |
+| Propulsion | NPT30-I2-class iodine gridded-ion thruster: 0.378 kg solid iodine, reservoir heated to 80–110 °C, two neutralisers (replaced a 560 cm³ LMP-103S blowdown module on 4 December 2026) | Single; outside the mission-success chain | `prop.yaml` | Iodine (hazardous material); high voltage in the grids; no pressure vessel |
 
 *[Source: `sim/configs/eosat1/` files as listed; analysis/ch01_pa_plan.py (1B)]*
 

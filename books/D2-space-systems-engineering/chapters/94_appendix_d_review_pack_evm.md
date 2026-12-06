@@ -55,7 +55,7 @@ c2o-review_pack stale  --results results/ --eosat1 sim/configs/eosat1
 | D-3 To-complete index | as D-1 | TCPI 1.182 | as D-1 |
 | D-4 Schedule forecast | 31-month plan, SPI 0.873 | 35.5 months by T/SPI (slip 4.5 months) | as D-1 |
 | D-5 Algebraic identity | as D-1 | AC + (BAC − EV)/CPI = BAC/CPI = 1 465 kCAD | `analysis/00_baseline_check.py` (H5) |
-| D-6 PDR pack outcome | EOSAT-1 PDR margins, requirement status, risks, scorecard | mass margin −24.6 % (allocation needed 14.95 kg); power 41.2 %; ΔV +2.8 m/s (EOSAT-1 rule), −7.2 m/s (ESA rule); 1 critical and 3 high risks; outcome GO WITH ACTIONS | `analysis/ch09_reviews.py` (9A) |
+| D-6 PDR pack outcome | EOSAT-1 PDR margins, requirement status, risks, scorecard | mass margin −24.7 % (allocation needed 14.96 kg); power 41.2 %; ΔV +288.6 m/s (EOSAT-1 rule), +278.7 m/s (ESA rule) with the iodine thruster; 1 critical and 3 high risks; outcome GO WITH ACTIONS | `analysis/ch09_reviews.py` (9A) |
 | D-7 VCD page at AR | 30-line VCD of Chapter 13 | 20 due, 14 closed, 6 open, 3 in orbit | `analysis/ch13_verification.py` (13A); `analysis/ch09_reviews.py` (9B) |
 | D-8 Byte-identical rebuild | unchanged baseline | regenerated pack identical to the previous one | to be written with the tool |
 | D-9 Stale result | `power_budget.py` result hashed on one configuration, then one EPS line changed | result listed as stale with SR-PWR-001 and SR-PWR-002 | to be written with the tool |

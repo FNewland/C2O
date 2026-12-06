@@ -1,0 +1,1 @@
+{"state": "done", "tool": "fsw_kit", "source": "case", "case": "eosat1_dictdiff_xtce.yaml", "lang": "en", "context": {"phase": "C"}, "exit_code": 1, "passed": false, "error": null, "denied": false}

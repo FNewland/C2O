@@ -1,0 +1,463 @@
+schema_version: 1
+id: AIT-EPS-001
+name: EPS functional test derived from COM-001 (power system checkout)
+description: AIT-EPS-001 v1.0, derived from COM-001 (EPS Power System Checkout) by
+  c2o_ait_kit
+steps:
+- type: note
+  text: Step 1 — Baseline Bus Voltage Measurement
+  ait: step
+  ref: '1.0'
+  card_step: '1'
+  ground: G
+- type: command
+  service: 3
+  subtype: 27
+  mnemonic: HK_REQUEST
+  description: HK_REQUEST(sid=1)
+  sid: 1
+  ait: tc
+  ref: '1.1'
+  card_step: '1'
+  ground: G
+- type: tlm_check
+  parameter: eps.bus_voltage
+  condition: '>='
+  value: 28.4
+  timeout_s: 10.0
+  ait: verify
+  unit: V
+  verify_line: '1.2'
+  description: 'Verify: eps.bus_voltage >= 28.4'
+  pair: lo
+  ref: '1.2'
+  card_step: '1'
+  ground: G
+- type: tlm_check
+  parameter: eps.bus_voltage
+  condition: <=
+  value: 34.0
+  timeout_s: 10.0
+  ait: verify
+  unit: V
+  verify_line: '1.2'
+  description: 'Verify: eps.bus_voltage <= 34.0'
+  pair: hi
+  ref: '1.3'
+  card_step: '1'
+  ground: G
+- type: note
+  text: 'Action: Record bus voltage. The bus is not regulated: it follows the battery
+    up to the 33.4V cap.'
+  ait: action
+  ref: '1.4'
+  card_step: '1'
+  ground: G
+- type: go_nogo
+  label: Bus voltage regulated within specification
+  ait: card_gonogo
+  ref: '1.5'
+  card_step: '1'
+  ground: G
+- type: note
+  text: Step 2 — Battery Voltage and State of Charge
+  ait: step
+  ref: '2.0'
+  card_step: '2'
+  ground: G
+- type: command
+  service: 20
+  subtype: 1
+  mnemonic: GET_PARAM
+  description: GET_PARAM(param_id=0x0100) — battery voltage
+  param_id: 256
+  ait: tc
+  ref: '2.1'
+  card_step: '2'
+  ground: G
+- type: command
+  service: 20
+  subtype: 1
+  mnemonic: GET_PARAM
+  description: GET_PARAM(param_id=0x0101) — battery SOC
+  param_id: 257
+  ait: tc
+  ref: '2.2'
+  card_step: '2'
+  ground: G
+- type: tlm_check
+  parameter: eps.bat_voltage
+  condition: '>='
+  value: 24.0
+  timeout_s: 10.0
+  ait: verify
+  unit: V
+  verify_line: '2.3'
+  description: 'Verify: eps.bat_voltage >= 24.0'
+  pair: lo
+  ref: '2.3'
+  card_step: '2'
+  ground: G
+- type: tlm_check
+  parameter: eps.bat_voltage
+  condition: <=
+  value: 33.6
+  timeout_s: 10.0
+  ait: verify
+  unit: V
+  verify_line: '2.3'
+  description: 'Verify: eps.bat_voltage <= 33.6'
+  pair: hi
+  ref: '2.4'
+  card_step: '2'
+  ground: G
+- type: tlm_check
+  parameter: eps.bat_soc
+  condition: '>'
+  value: 70
+  timeout_s: 10.0
+  ait: verify
+  unit: '%'
+  verify_line: '2.5'
+  description: 'Verify: eps.bat_soc > 70'
+  ref: '2.5'
+  card_step: '2'
+  ground: G
+- type: note
+  text: 'Action: Record values. Li-Ion 8S battery (GomSpace BPX 8S-1P, 100 Wh, 3.5
+    Ah) voltage range is 24.0V (empty) to 33.6V (full), nominal 28.8V.'
+  ait: action
+  ref: '2.6'
+  card_step: '2'
+  ground: G
+- type: go_nogo
+  label: Battery voltage and SOC within nominal range
+  ait: card_gonogo
+  ref: '2.7'
+  card_step: '2'
+  ground: G
+- type: note
+  text: Step 3 — Solar Array Sunlit Performance
+  ait: step
+  ref: '3.0'
+  card_step: '3'
+  ground: S
+- type: note
+  text: 'Action: Perform this step during sunlit orbit phase with stable sun-pointing.'
+  ait: action
+  ref: '3.1'
+  card_step: '3'
+  ground: S
+- type: command
+  service: 3
+  subtype: 27
+  mnemonic: HK_REQUEST
+  description: HK_REQUEST(sid=1)
+  sid: 1
+  ait: tc
+  ref: '3.2'
+  card_step: '3'
+  ground: S
+- type: tlm_check
+  parameter: eps.power_gen
+  condition: '>='
+  value: 40
+  timeout_s: 10.0
+  ait: verify
+  unit: W
+  verify_line: '3.3'
+  description: 'Verify: eps.power_gen >= 40'
+  pair: lo
+  ref: '3.3'
+  card_step: '3'
+  ground: S
+- type: tlm_check
+  parameter: eps.power_gen
+  condition: <=
+  value: 90
+  timeout_s: 10.0
+  ait: verify
+  unit: W
+  verify_line: '3.3'
+  description: 'Verify: eps.power_gen <= 90'
+  pair: hi
+  ref: '3.4'
+  card_step: '3'
+  ground: S
+- type: note
+  text: 'Action: Record power generation. Expected up to ~89 W peak (beginning of
+    life) at the best sun angle with both wings deployed: 0.120 m² per wing (0.438
+    m² in total) of wing cells plus the body panels, 29.5% GaAs (subsystems/eps.yaml).
+    About 74 W at end of life. Actual value depends on current beta angle, wing deployment
+    status, and attitude accuracy.'
+  ait: action
+  ref: '3.5'
+  card_step: '3'
+  ground: S
+- type: go_nogo
+  label: Solar array power generation within expected range
+  ait: card_gonogo
+  ref: '3.6'
+  card_step: '3'
+  ground: S
+- type: note
+  text: Step 4 — Eclipse Discharge Monitoring
+  ait: step
+  ref: '4.0'
+  card_step: '4'
+  ground: S
+- type: note
+  text: 'Action: Monitor battery through a full eclipse period (33.2–35.2 minutes
+    at the mission''s ~513 km SSO).'
+  ait: action
+  ref: '4.1'
+  card_step: '4'
+  ground: S
+- type: command
+  service: 3
+  subtype: 27
+  mnemonic: HK_REQUEST
+  description: HK_REQUEST(sid=1) — at eclipse entry
+  sid: 1
+  ait: tc
+  ref: '4.2'
+  card_step: '4'
+  ground: S
+- type: tlm_check
+  parameter: eps.power_gen
+  condition: ==
+  value: 0
+  timeout_s: 30.0
+  ait: verify
+  unit: W
+  verify_line: '4.3'
+  description: 'Verify: eps.power_gen == 0'
+  ref: '4.3'
+  card_step: '4'
+  ground: S
+- type: go_nogo
+  label: 'VERIFY (operator): `eps.bat_soc` (0x0101) decreasing at < 1.5% per minute
+    within 60s'
+  ait: operator_check
+  ref: '4.4'
+  card_step: '4'
+  ground: S
+- type: command
+  service: 3
+  subtype: 27
+  mnemonic: HK_REQUEST
+  description: HK_REQUEST(sid=1) — at mid-eclipse
+  sid: 1
+  ait: tc
+  ref: '4.5'
+  card_step: '4'
+  ground: S
+- type: go_nogo
+  label: 'VERIFY (operator): `eps.bus_voltage` (0x0105) > 28.8V (battery sustaining
+    bus) within 10s'
+  ait: operator_check
+  ref: '4.6'
+  card_step: '4'
+  ground: S
+- type: go_nogo
+  label: Battery discharge rate nominal, bus voltage maintained
+  ait: card_gonogo
+  ref: '4.7'
+  card_step: '4'
+  ground: S
+- type: note
+  text: Step 5 — Eclipse Exit Charge Recovery
+  ait: step
+  ref: '5.0'
+  card_step: '5'
+  ground: S
+- type: note
+  text: 'Action: Monitor battery charge recovery after eclipse exit.'
+  ait: action
+  ref: '5.1'
+  card_step: '5'
+  ground: S
+- type: command
+  service: 3
+  subtype: 27
+  mnemonic: HK_REQUEST
+  description: HK_REQUEST(sid=1) — at eclipse exit +5 min
+  sid: 1
+  ait: tc
+  ref: '5.2'
+  card_step: '5'
+  ground: S
+- type: tlm_check
+  parameter: eps.power_gen
+  condition: '>'
+  value: 35
+  timeout_s: 60.0
+  ait: verify
+  unit: W
+  verify_line: '5.3'
+  description: 'Verify: eps.power_gen > 35'
+  ref: '5.3'
+  card_step: '5'
+  ground: S
+- type: go_nogo
+  label: 'VERIFY (operator): `eps.bat_soc` (0x0101) increasing within 120s of eclipse
+    exit'
+  ait: operator_check
+  ref: '5.4'
+  card_step: '5'
+  ground: S
+- type: note
+  text: 'Action: Record charge recovery rate. Battery should recover full charge within
+    the sunlit portion of the orbit under nominal load.'
+  ait: action
+  ref: '5.5'
+  card_step: '5'
+  ground: S
+- type: go_nogo
+  label: Charge recovery nominal after eclipse
+  ait: card_gonogo
+  ref: '5.6'
+  card_step: '5'
+  ground: S
+- type: note
+  text: Step 6 — Power Budget Verification
+  ait: step
+  ref: '6.0'
+  card_step: '6'
+  ground: S
+- type: note
+  text: 'Action: Calculate total spacecraft power consumption from telemetry. Compare
+    against power generation and battery capacity. Verify positive energy balance
+    over one complete orbit.'
+  ait: action
+  ref: '6.1'
+  card_step: '6'
+  ground: S
+- type: command
+  service: 20
+  subtype: 1
+  mnemonic: GET_PARAM
+  description: GET_PARAM(param_id=0x0108) — total load power
+  param_id: 264
+  ait: tc
+  ref: '6.2'
+  card_step: '6'
+  ground: S
+- type: go_nogo
+  label: 'VERIFY (operator): Orbit-average power generation > orbit-average power
+    consumption'
+  ait: operator_check
+  ref: '6.3'
+  card_step: '6'
+  ground: S
+- type: go_nogo
+  label: 'VERIFY (operator): End-of-eclipse SOC > 50% under nominal load'
+  ait: operator_check
+  ref: '6.4'
+  card_step: '6'
+  ground: S
+- type: note
+  text: 'Action: Document power budget with margins for commissioning and nominal
+    operations.'
+  ait: action
+  ref: '6.5'
+  card_step: '6'
+  ground: S
+- type: go_nogo
+  label: Positive orbit-average energy balance confirmed
+  ait: card_gonogo
+  ref: '6.6'
+  card_step: '6'
+  ground: S
+- type: note
+  text: Step 7 — Bus Voltage Regulation Under Load Transient
+  ait: step
+  ref: '7.0'
+  card_step: '7'
+  ground: G
+- type: note
+  text: 'Action: Test bus regulation by commanding a known load change. Do NOT use
+    the payload for this: its line is OFF until COM-009, and a mode command on a dark
+    line silently reverts. The battery-heater line (8 W, `tcs.yaml` heaters) is the
+    transient source, and it is restored to its entry state afterwards.'
+  ait: action
+  ref: '7.1'
+  card_step: '7'
+  ground: G
+- type: note
+  text: 'Action: Record the entry state of `eps.pl_htr_bat` (0x0115) first.'
+  ait: action
+  ref: '7.2'
+  card_step: '7'
+  ground: G
+- type: command
+  service: 8
+  subtype: 1
+  mnemonic: EPS_POWER_ON
+  description: EPS_POWER_ON(line_index=5) — htr_bat (brief test)
+  func_id: 19
+  params:
+  - 5
+  ait: tc
+  ref: '7.3'
+  card_step: '7'
+  ground: G
+- type: tlm_check
+  parameter: eps.bus_voltage
+  condition: '>='
+  value: 28.4
+  timeout_s: 5.0
+  ait: verify
+  unit: V
+  verify_line: '7.4'
+  description: 'Verify: eps.bus_voltage >= 28.4'
+  pair: lo
+  ref: '7.4'
+  card_step: '7'
+  ground: G
+- type: tlm_check
+  parameter: eps.bus_voltage
+  condition: <=
+  value: 34.0
+  timeout_s: 5.0
+  ait: verify
+  unit: V
+  verify_line: '7.4'
+  description: 'Verify: eps.bus_voltage <= 34.0'
+  pair: hi
+  ref: '7.5'
+  card_step: '7'
+  ground: G
+- type: command
+  service: 8
+  subtype: 1
+  mnemonic: EPS_POWER_OFF
+  description: EPS_POWER_OFF(line_index=5) — restore, ONLY if the line was off at
+    entry
+  func_id: 20
+  params:
+  - 5
+  ait: tc
+  ref: '7.6'
+  card_step: '7'
+  ground: G
+- type: go_nogo
+  label: 'VERIFY (operator): `eps.pl_htr_bat` (0x0115) back to its entry value within
+    5s'
+  ait: operator_check
+  ref: '7.7'
+  card_step: '7'
+  ground: G
+- type: go_nogo
+  label: 'VERIFY (operator): `eps.bus_voltage` (0x0105) returns to [28.8V, 34.0V]
+    within 10s'
+  ait: operator_check
+  ref: '7.8'
+  card_step: '7'
+  ground: G
+- type: go_nogo
+  label: Bus regulation stable under transient load, line state restored
+  ait: card_gonogo
+  ref: '7.9'
+  card_step: '7'
+  ground: G

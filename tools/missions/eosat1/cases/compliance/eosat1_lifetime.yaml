@@ -1,0 +1,22 @@
+schema: c2o.compliance.lifetime/1
+title: EOSAT-1 orbital lifetime, natural decay and the 513 x 390 km disposal orbit
+note: 'The configuration''s method (prop.yaml header): CIRA-72 exponential table, x0.35 at solar minimum, B = 77.9
+  kg/m^2 (prop.yaml comment; manual/07_orbit_ops.md: 12.0 kg / (2.2 x 0.07 m^2)), re-entry at 120 km. Reproduces
+  books/L2 NUMBERS.md H1a, H1b, H2 and H3a, H3b.'
+ballistic_coefficient: 77.9 kg/m^2
+orbits:
+- name: natural
+  altitude:
+    eosat1: orbit.yaml:altitude_km
+- name: disposal
+  apogee:
+    eosat1: orbit.yaml:altitude_km
+  perigee: 390 km
+reentry_altitude: 120 km
+activity:
+- name: mean
+  model: cira72
+  scale: 1.0
+- name: solar minimum
+  model: cira72
+  scale: 0.35

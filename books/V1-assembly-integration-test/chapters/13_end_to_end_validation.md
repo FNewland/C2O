@@ -239,7 +239,7 @@ Some things cannot be validated before launch, however good the test programme. 
 | Thermal behaviour over many orbits | TVAC and thermal balance cover set cases, not the orbit sequence | Thermal balance correlation (Ch. 10, S2) | COM-002; routine trending |
 | Power generation and battery behaviour over the year | Ground tests use a simulator for the array | Array I–V and illumination tests; power budget | LEOP-004 margin estimate; COM-001 |
 | Star tracker in real sky, imager first light, cooler settling in orbit | No representative sky or scene; cooler in TVAC only at plateau temperatures | Unit tests, TVAC functional tests | COM-003, COM-010, COM-012 |
-| Propulsion thrust and specific impulse | No hot firing of the integrated module | Leak and proof tests (S5); valve functional tests | First manoeuvre (NOM cards) |
+| Propulsion thrust and specific impulse | No firing of the integrated thruster, which would need an iodine-compatible vacuum facility | Supplier acceptance firing (S5); on the spacecraft, reservoir heater, power-unit housekeeping and neutraliser selection with the grids off | First arcs in commissioning (NOM-013, NOM-004) |
 | Residual magnetic dipole in orbit | Ground measurement in a quiet site, not on orbit | Dipole measurement (Ch. 11) | AOCS commissioning residuals |
 | The three LEOP-005 steps classed O | As above | SVT for the rest of the card | LEOP-005 |
 

@@ -118,7 +118,7 @@ This section walks through a CubeSat-to-dispenser ICD in the order most template
 
 ### 5.3.1 Mechanical
 
-The mechanical section fixes mass, centre of gravity, envelope, protrusions, rail properties and the loads. Mass is the value a team gets wrong most often, because it changes until the day the spacecraft is weighed. A rideshare provider asks for mass properties to ±15 % for the first mission integration inputs and to ±1 % for the final inputs when the flyaway mass is 10 kg or more (±5 % below that) [SXRPUG]. For EOSAT-1 at 12.40 kg the final tolerance is ±0.124 kg, which a single unrecorded harness bundle can exceed.
+The mechanical section fixes mass, centre of gravity, envelope, protrusions, rail properties and the loads. Mass is the value a team gets wrong most often, because it changes until the day the spacecraft is weighed. A rideshare provider asks for mass properties to ±15 % for the first mission integration inputs and to ±1 % for the final inputs when the flyaway mass is 10 kg or more (±5 % below that) [SXRPUG]. For EOSAT-1 at 12.378 kg the final tolerance is ±0.124 kg, which a single unrecorded harness bundle can exceed.
 
 Centre of gravity is given as an offset from the geometric centre in each axis, against a box set by the dispenser (Chapter 4). Envelope and protrusions are given against the dispenser's drawing; the CDS allows a maximum RBF protrusion of 6.5 mm from the rail surface when the pin is inserted [CDS14]. Loads are not defined by the spacecraft team at all: the ICD quotes the user's guide's quasi-static, random and shock levels (Chapter 3) and records the spacecraft's agreement to qualify to them.
 
@@ -200,7 +200,7 @@ The launch side has strong reasons to resist changes late in the flow. A mass ch
 
 Not every non-compliance is corrected. A **deviation** is permission, sought before the work is done, to depart from a requirement; a **waiver** accepts, after the fact, a product that does not meet a requirement. Both need a written rationale, an assessment of the risk to the other side and the signature of the requirement's owner. The rideshare guide treats safety waivers as a last resort that need considerable coordination [SXRPUG], and the CDS points out that after manifesting the launch provider's requirements supersede it, and that each deviation reduces the number of launches a CubeSat can use [CDS14].
 
-EOSAT-1 has two candidate waivers that this volume follows. Its 12.40 kg wet mass exceeds the CDS 6U limit by 0.40 kg (H1b), which the EXOpod Nova 6UXL allowance of 16.0 kg absorbs: here the ICD records compliance with the integrator's requirement, and the CDS figure becomes a note in the ICD with no waiver needed, because the integrator's specification is the governing one (Chapter 4). Its first RF emission at 31.67 minutes after separation (H4b) is 13.33 minutes earlier than the CDS 45-minute rule; this is a true non-compliance, recorded as such in the ICD, with a choice between a configuration change (extension X8) and a waiver request (Chapter 10).
+EOSAT-1 has two candidate waivers that this volume follows. Its 12.378 kg wet mass exceeds the CDS 6U limit by 0.378 kg (H1b), which the EXOpod Nova 6UXL allowance of 16.0 kg absorbs: here the ICD records compliance with the integrator's requirement, and the CDS figure becomes a note in the ICD with no waiver needed, because the integrator's specification is the governing one (Chapter 4). Its first RF emission at 31.67 minutes after separation (H4b) is 13.33 minutes earlier than the CDS 45-minute rule; this is a true non-compliance, recorded as such in the ICD, with a choice between a configuration change (extension X8) and a waiver request (Chapter 10).
 
 ### 5.5.3 Running the TBD register
 
@@ -258,7 +258,7 @@ Table 5.3 is the generated draft. It has 29 lines: 4 TBD, 6 TBC and 1 non-compli
 
 | Section | Parameter | Value | Unit | Source (config or clause) | Owner | Status |
 |---|---|---|---|---|---|---|
-| Mechanical | Launch (wet) mass | 12.40 | kg | prop.yaml sc_dry_mass_kg + propellant_mass_kg | EOSAT-1 systems | value |
+| Mechanical | Launch (wet) mass | 12.378 | kg | prop.yaml sc_dry_mass_kg + propellant_mass_kg | EOSAT-1 systems | value |
 | Mechanical | Mass allowance of slot (EXOpod Nova 6UXL) | 16.0 | kg | [EXONOVA] Table 1; X1 | Integrator | value |
 | Mechanical | Envelope X × Y × Z (stowed) | 100 × 226 × 366 | mm | geometry.yaml bus.size_m | EOSAT-1 structures | value |
 | Mechanical | Centre of gravity (stowed, wet) | TBD | mm | not in configs; S1 / measured (Ch 11) | EOSAT-1 structures | TBD |
@@ -296,7 +296,7 @@ Each generated value class was checked by an independent route.
 
 - **EIRP by a second route.** At the nominal level the RF power is 2.0 W and the antenna gain is 3.0 dBi, a linear factor of 1.995. The EIRP in watts is therefore 3.99 W, and $10\log_{10}(3.99)=6.01$ dBW, which agrees with the 6.0 dBW of the dB route to rounding.
 - **Battery voltage window per cell.** The pack is eight cells in series, so the 24.0–33.6 V range is 3.00–4.20 V per cell, the usual operating window of an 18650 lithium-ion cell. A range that did not divide into a sensible per-cell window would point to a configuration or chemistry error; the configuration's own history records one such correction [`eps.yaml` battery comment].
-- **Mass against a second source.** The 12.40 kg agrees with O1's number log, and the margin to the 6UXL allowance (+3.60 kg) agrees with H1c by hand subtraction.
+- **Mass against a second source.** The 12.378 kg is 22 g below the 12.378 kg in O1's number log, which predates the iodine thruster, and the margin to the 6UXL allowance (+3.60 kg) agrees with H1c by hand subtraction.
 
 ### 5.7.5 Reading the result
 
@@ -340,7 +340,7 @@ Table 5.4 collects the chapter's main points.
 
 ## Problems
 
-**5.1** **IRD or ICD.** Classify each statement as a requirement (IRD), a definition (IDD) or an agreement (ICD), and say who writes it: (a) "The payload shall not exceed 16.0 kg." (b) "EOSAT-1's wet mass is 12.40 kg." (c) "EOSAT-1 at 12.40 kg is within the 16.0 kg slot allowance." (d) "Payload transmitters shall observe the minimum turn-on delay." (e) "The UHF beacon EIRP is 0.0 dBW." (f) "Materials shall have TML ≤ 1.0 %." (g) "The RBF pin protrudes 5.0 mm when inserted, within the 6.5 mm limit." (h) "The integrator will deliver the separation state vector as an OPM." (i) "The spacecraft has three separation switches on the −Z rail feet." (j) "The dispenser applies 10 g axial and 17 g lateral quasi-static load."
+**5.1** **IRD or ICD.** Classify each statement as a requirement (IRD), a definition (IDD) or an agreement (ICD), and say who writes it: (a) "The payload shall not exceed 16.0 kg." (b) "EOSAT-1's wet mass is 12.378 kg." (c) "EOSAT-1 at 12.378 kg is within the 16.0 kg slot allowance." (d) "Payload transmitters shall observe the minimum turn-on delay." (e) "The UHF beacon EIRP is 0.0 dBW." (f) "Materials shall have TML ≤ 1.0 %." (g) "The RBF pin protrudes 5.0 mm when inserted, within the 6.5 mm limit." (h) "The integrator will deliver the separation state vector as an OPM." (i) "The spacecraft has three separation switches on the −Z rail feet." (j) "The dispenser applies 10 g axial and 17 g lateral quasi-static load."
 
 **5.2** **RF section for a UHF-only 1U.** A 1U CubeSat carries one UHF transceiver at 436.0 MHz with 0.5 W RF output into a 0 dBi monopole, and a software timer that enables it 45 minutes after separation. (a) What EIRP does the ICD quote? (b) Write the five RF lines of its ICD (frequency, power, gain, EIRP, first transmission) with source and owner. (c) How many independent RF inhibits must the design show, and does the timer count?
 

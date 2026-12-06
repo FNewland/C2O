@@ -50,30 +50,35 @@ passed with StrictDoc 0.32.4 and reqif 0.1.1 in a separate virtual environment.
 
 | Case | Value in D2 | Tool | Example |
 |---|---|---|---|
-| Ch. 2 seed set | 47 requirements; 97.6 / 90.5 / 97.9 %; TBD/TBC 9 / 5 / 2; 9 quality findings; 40 traced, 33 automatic, 32 pass, SR-MASS-001 fails | same | `requirements/eosat1_seed_set.yaml` |
+| Ch. 2 seed set | 47 requirements; 97.6 / 90.5 / 97.9 %; TBD/TBC 9 / 5 / 2; 9 quality findings; 40 traced, 33 automatic, 31 pass, SR-MASS-001 and SSR-PROP-001 fail (D2-DR-20) | same | `requirements/eosat1_seed_set.yaml` |
 | B-1 | 205 requirements (10/50/100/25/20) | not reproduced: the 205-requirement set exists only as counts in `ch09_reviews.py` | - |
-| B-2 | 66.9 m/s >= 64.1 m/s, pass | 66.884 m/s, +2.78 m/s | seed set, SR-DV-001 |
-| B-3 | 63.6 m/s < 64.1 m/s with 0.380 kg, exit 1 | 63.6 m/s, -0.5 m/s, exit 1 | temporary copy in the test |
+| B-2 | 354.3 m/s >= 65.76 m/s, pass | 354.33 m/s, +288.57 m/s | seed set, SR-DV-001 |
+| B-3 | 64.6 m/s < 65.76 m/s with 0.068 kg, exit 1 | 64.6 m/s, -1.2 m/s, exit 1 | temporary copy of prop.yaml in the test |
 | B-4 | 1800 s and 86 400 s | same | `timers/eosat1_ops_timers.yaml` |
 | B-5 | child passes, parent fails by 900 s | same | `timers/eosat1_ops_timers.yaml` |
 | B-6 | 20 due by AR, 14 closed (70.0 %), 1 RFD, 1 operating rule, 6 open, 3 in orbit | same | `vcd/eosat1_vcd_ar_sample.yaml` |
 | B-7 | each rule example fails exactly its rule | same (5 rules) | `tests/test_quality.py` |
 | B-8 | ReqIF round trip through SpaceCDF | round trip through this tool, the OMG schema and the `reqif` parser; the SpaceCDF HTTP import is not run (needs a running server) | `export --to reqif` |
-| C-1 to C-4 | 16.27 / 14.95 / 14.06 / 12.41 kg; -35.6 / -24.6 / -17.2 / -3.4 % | same | `budgets/eosat1_mass.yaml` |
-| C-5 | 10.1 % over CBE | 10.15 % | same file |
+| C-1 to C-4 | 16.29 / 14.96 / 14.09 / 12.39 kg; -35.7 / -24.7 / -17.4 / -3.2 % | same | `budgets/eosat1_mass.yaml` |
+| C-5 | 10.4 % over CBE | 10.42 % | same file |
 | C-6 | 41.2 % vs capability; 70.2 % over load; all GSFC phases met | same; ESA rule needs 35.0 W | `budgets/eosat1_power.yaml` |
-| C-7, C-8 | 64.1 m/s, +2.8; 74.0 m/s, -7.2 | 64.10, +2.78; 74.05, -7.16 | `budgets/eosat1_dv.yaml` |
-| 7.23 | drag factor for zero margin 1.16 | 1.159 | same file |
+| C-7, C-8 | 65.75 m/s, +288.6; 75.67 m/s, +278.7 | 65.754, +288.57; 75.67, +278.66 | `budgets/eosat1_dv.yaml` |
+| 7C | drag factor for zero ΔV margin 17.5 | 17.53 | same file |
 | C-9, C-10 | 11.7 %; 25.3 % | 11.68 %; 25.29 % | benchmarks |
-| C-11 | 45.7 m/s at ELR; reserve met to 1.51 x design drag | 45.68 m/s; 1.509 | `budgets/eosat1_dv_elr_reserve.yaml` |
+| C-11 | 333.0 m/s at ELR; 40 m/s reserve met to 20.4 x design drag | 333.00 m/s; 20.39 | `budgets/eosat1_dv_elr_reserve.yaml` |
+
+Since 2026-12-04 the D2 cases run on the iodine thruster of `prop.yaml` (D2 revised the same day); the
+values with the former LMP-103S module were B-2 66.9 m/s, B-3 63.6 m/s, C-1 to C-4 16.27 / 14.95 / 14.06 /
+12.41 kg, C-5 10.1 %, C-7/C-8 64.1 and 74.0 m/s (+2.8 / -7.2), zero-margin drag factor 1.16, C-11 45.7 m/s
+and 1.51.
 
 ## 4. Findings while reproducing D2
 
 * Appendix C, case C-10 cites D1 §8.4.2 for UniSat-1; the UniSat-1 mass budget is in D1 §8.5
   ("Returning to UniSat-1"). The value (25.3 %) is right.
-* Appendix B.2.1 writes a derivation as `rocket_equation(isp=208, dry=...)`. The tool takes an
-  arithmetic expression over named references (`derive:` + `refs:`), so the example would need
-  rewriting in that form; the result is the same (66.9 m/s).
+* Appendix B.2.1 writes a derivation as `rocket_equation(isp=subsystems/prop.yaml#isp_s, dry=...)`. The
+  tool takes an arithmetic expression over named references (`derive:` + `refs:`), so the example would
+  need rewriting in that form; the result is the same (354.3 m/s).
 * `sim/configs/eosat1/subsystems/prop.yaml` prints the margin as "+2.8 m/s (+4.4 %)"; from its own
   lines, 2.78 / 64.10 = 4.34 %, as D2 states (+4.3 %). The configuration comment rounds from
   rounded figures. No change to D2 is needed.

@@ -305,9 +305,21 @@ decided_by:
   - {person: lchen@c2o.live, seat: thermal, role: student, at: 2026-12-04T15:10:00Z}
   - {person: amartin@c2o.live, seat: team_leader, role: student, at: 2026-12-04T15:31:00Z}
 rationale: "Hot and cold cases bound the 540 km orbit; environment from NASA/TM-2001-211221."
+actions:                    # optional: open findings carried with the decision
+  - id: A-16                # unique in the space; a merged action keeps the lowest id
+    owner: Payload seat     # a seat that signed, or one the deciding seats assigned
+    assigned: true          # optional: the owner did not sign
+    due: CDR                # the review gate by which it closes
+    merges: [A-25]          # optional: ids folded into this one (never reused)
+    text: {en: "Decide on a survival heater.", fr: "Décider d'un réchauffeur de survie."}
 supersedes: null
 content_sha: 3b7d…          # digest of the approved values
 ```
+
+`decision` stays one of three values: an approval with open findings is `approved` with
+`actions`, and each action names its owner and its gate. Observations about the tools that no seat
+of the team can close are not actions; they go in the step's notes (worked example: "platform
+notes", `P-nn`). `c2o_core.mission` checks the action fields of a package.
 
 ### 3.5 How this ties to ECSS-M-ST-40 and se_trace
 

@@ -333,9 +333,9 @@ def h6_mass_magnetic():
     wet = dry + mp
     cds6u = 12.00   # CDS Rev 14.1 Table 1, typical maximum for 6U
     record("H6.wet_mass_kg", wet, "kg", "prop.yaml sc_dry_mass_kg + propellant_mass_kg",
-           "NUMBER_LOG 12.4 kg; aocs.yaml mass 12.0 dry", f"{aocs['mass_properties']['mass_kg']}",
-           abs(wet - 12.4) < 1e-9)
-    record("H6.wet_mass_over_cds_6u_kg", wet - cds6u, "kg", "12.40 - 12.00 (CDS 14.1 Table 1)",
+           "iodine baseline 12.378 kg (EOSAT1_IODINE_BASELINE §3.3); aocs.yaml mass 12.0 dry",
+           f"{aocs['mass_properties']['mass_kg']}", abs(wet - 12.378) < 1e-9)
+    record("H6.wet_mass_over_cds_6u_kg", wet - cds6u, "kg", "12.378 - 12.00 (CDS 14.1 Table 1)",
            f"{(wet-cds6u)/cds6u*100:.1f} % over the typical figure; dispenser waiver needed", None, True)
     # Thermal-network roll-up (independent mass bookkeeping)
     m = 0.0
@@ -343,8 +343,7 @@ def h6_mass_magnetic():
         if "mass_kg" in n:
             m += n["mass_kg"]
     m += 0.5 + 0.1          # battery: BPX 0.5 kg + 0.1 kg bracket (tcs.yaml comment)
-    m += 1.15               # prop module dry (tcs.yaml comment); propellant excluded
-    m += 50.0 / 900.0       # thruster node capacitance 50 J/K, ~0.06 kg [estimate]
+    m += 0.82               # iodine thruster dry (tcs.yaml comment; prop + thruster nodes); iodine excluded
     record("H6.thermal_network_dry_mass_kg", m, "kg", "tcs.yaml node masses + battery + prop dry",
            f"vs 12.0 kg budget: difference {12.0-m:+.2f} kg (unallocated in network)", None, True)
     md = aocs["disturbances"]["residual_dipole_am2"]

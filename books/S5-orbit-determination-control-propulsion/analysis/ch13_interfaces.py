@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""S5 Ch 13 -- interfaces of the EOSAT-1 propulsion module.
+"""S5 Ch 13 -- interfaces of the FORMER EOSAT-1 propulsion module (LMP-103S blowdown), kept as the
+worked design of Chapter 13 after the change to the iodine thruster on 2026-12-04. Module values from
+ch09_common.FORMER_MONOPROP; catalyst-bed node values from tcs.yaml at commit 300f32c (C = 50 J/K,
+G = 0.0417 W/K, thermostat 190/230 C), held here explicitly because the live tcs.yaml now carries the
+iodine reservoir. I6 adds the iodine thruster's offset momentum per arc for the comparison in the text,
+and I5 adds the NPT30-I2-1U to the trade.
 
 I1  Catalyst-bed preheat from the tcs.yaml network: C = 50 J/K, G = 0.0417 W/K to the module,
     12 W heater. Time to 180 C from module temperatures -10/10/25 C; energy; steady-state
@@ -40,11 +45,8 @@ def preheat(T_mod, P=12.0, Cb=50.0, G=0.0417, T_target=180.0):
 
 
 def main():
-    tcs = C.load_yaml("subsystems/tcs.yaml")
-    nodes = {n["name"]: n for n in tcs["network"]["nodes"]}
-    Cb = nodes["thruster"]["capacitance_j_per_k"]
-    G = [c for c in tcs["network"]["conductors"] if c["a"] == "thruster"][0]["g_w_per_k"]
-    p = C.prop_cfg()
+    Cb, G = 50.0, 0.0417      # former tcs.yaml catalyst-bed node and link (commit 300f32c)
+    p = C.former_prop()
     P = p["catbed_heater_w"]
     out = {"I1": {"C_J_K": Cb, "G_W_K": G, "P_W": P}}
     for Tm in (-10.0, 10.0, 25.0):
@@ -105,6 +107,7 @@ def main():
         "VACCO MiPS (R134a cold gas)": {"I": 250.0, "isp": 40.0, "F": 0.010, "P_W": None, "src": "VACCO-MIPS"},
         "Busek BGT-X5 (ASCENT)": {"I": 565.0, "isp": 222.5, "F": 0.5, "P_W": 20.0, "src": "BUSEK-BGTX5"},
         "ENPULSION NANO R3 (indium FEEP)": {"I": 5300.0, "isp": 2500.0, "F": 350e-6, "P_W": 45.0, "src": "ENPULSION-NANO"},
+        "ThrustMe NPT30-I2-1U (iodine ion), at the EOSAT-1 design Isp": {"I": 5500.0, "isp": 1165.0, "F": 0.8e-3, "P_W": 60.0, "src": "THRUSTME-NPT30"},
     }
     tr = {}
     for k, o in opts.items():
@@ -117,6 +120,13 @@ def main():
         tr[k] = {"dv_m_s": dv, "meets": dv >= req, "I_req_Ns": I_req, "units_needed": I_req / o["I"],
                  "t_5p72_s": t_disp, "P_W": o["P_W"], "src": o["src"]}
     out["I5"] = tr
+    # I6 iodine thruster offset momentum per 20-min arc and for the whole disposal
+    io = C.iodine()
+    tq = io["offset_m"] * io["F"]
+    out["I6"] = {"torque_uNm": tq * 1e6, "H_arc_mNms": tq * C.ARC_S * 1e3,
+                 "arc_over_hxy": tq * C.ARC_S / h_xy,
+                 "H_disposal_Nms": io["offset_m"] * io["m0"] * 35.60,
+                 "note": "per-arc momentum is dumped by the magnetorquers between arcs"}
     C.dump("ch13_interfaces", out)
     import json
     print(json.dumps(out, indent=1))

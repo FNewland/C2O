@@ -19,7 +19,7 @@ Status codes: **C** compliant, evidence in hand; **CA** compliant on stated assu
 
 ### B.1 Mission overview
 
-EOSAT-1 flies a Sun-synchronous orbit with a mean geodetic altitude of 513 km and an inclination of 97.39°, launched as a rideshare passenger in a 6UXL dispenser slot (series baseline). Its active phase is two years (prop.yaml Δv budget); its power system is sized for three (eps.yaml), and the difference is finding L2-DR-03. At the end of the mission it lowers its perigee to 390 km with 34.32 m/s of retrograde burns, depletes its propellant, passivates and falls silent; drag then brings it down in 1.46 years at mean solar activity and 4.17 years in the configuration's solar-minimum case.
+EOSAT-1 flies a Sun-synchronous orbit with a mean geodetic altitude of 513 km and an inclination of 97.39°, launched as a rideshare passenger in a 6UXL dispenser slot (series baseline). Its active phase is two years (prop.yaml Δv budget); its power system is sized for three (eps.yaml), and the difference is finding L2-DR-03. At the end of the mission it lowers its perigee to 390 km with 34.32 m/s (35.60 m/s flown as about 460 retrograde arcs over 30 days), switches off its propulsion, passivates and falls silent; drag then brings it down in 1.46 years at mean solar activity and 4.17 years in the configuration's solar-minimum case.
 
 *Method ROD; evidence orbit.yaml, mission.yaml, prop.yaml; status C.*
 
@@ -27,10 +27,10 @@ EOSAT-1 flies a Sun-synchronous orbit with a mean geodetic altitude of 513 km an
 
 | Item | Value | Source |
 |---|---|---|
-| Dry / wet mass | 12.0 / 12.40 kg | prop.yaml |
+| Dry / wet mass | 12.0 / 12.378 kg | prop.yaml |
 | Envelope | 0.100 × 0.226 × 0.366 m bus; two wings of two 0.209 × 0.342 m panels | geometry.yaml |
 | Ballistic coefficient | 77.9 kg/m² (C_D 2.2, 0.07 m²); the bus ram face alone is 0.0827 m² | prop.yaml; NUMBERS.md N-1; S5-DR-04 |
-| Propulsion | 1U LMP-103S blowdown module, 0.400 kg, 560 cm³ tank at 22.0 bar falling to 9.33 bar, one 0.33 N thruster; 66.9 m/s capability | prop.yaml |
+| Propulsion | NPT30-I2-class iodine gridded-ion thruster, 0.378 kg of solid iodine, 0.80 mN at 60 W, Isp 1165 s, no pressurant; 354.3 m/s capability | prop.yaml |
 | Power | 100 Wh lithium-ion battery, no disconnect; deployed solar wings | eps.yaml |
 | Attitude | Four reaction wheels, rotor inertia 5.2 × 10⁻⁵ kg·m², 1 200 rpm bias | aocs.yaml |
 | Radio | S-band transponder (2 025 / 2 200 MHz, 2 W nominal, 5 W high); UHF beacon (437.5 MHz, 1 W) | ttc.yaml |
@@ -56,7 +56,7 @@ EOSAT-1 flies a Sun-synchronous orbit with a mean geodetic altitude of 513 km an
 ### B.5 Item 3 — Accidental break-up
 
 **Requirement.** Probability of accidental break-up below the requirement for the mission and disposal phases; stored energy inventoried and controlled (ESSBSTU007 5.3.2).
-**Design.** Four stores (Chapter 7): propellant (0.400 kg at launch, below 5 g after depletion), pressurant (22.0 bar at launch, 9.33 bar at end of blowdown, up to 1 306 J), battery (100 Wh, 360 kJ when full), wheels (1.64 J for four wheels at 1 200 rpm). The tank and battery operate inside their qualified ranges; the battery's protection devices limit overcharge and short circuit.
+**Design.** Two stores of energy (Chapter 7): battery (100 Wh, 360 kJ when full) and wheels (1.64 J for four wheels at 1 200 rpm). The iodine (0.378 kg at launch, at least 19 g left) stores no chemical or pressure energy; its vapour pressure is 0.041 kPa at 25 °C. The battery operates inside its qualified range; the battery's protection devices limit overcharge and short circuit.
 **Verification.** A (stored-energy inventory, `analysis/ch07_passivation.py`); ROD of the cell supplier's safety data.
 **Status.** PC: the battery is at the 100 Wh threshold above which ESA's small-spacecraft guidance asks for a structural analysis, and cannot be disconnected (L2-DR-08).
 
@@ -77,7 +77,7 @@ EOSAT-1 flies a Sun-synchronous orbit with a mean geodetic altitude of 513 km an
 ### B.8 Item 6 — Disposal
 
 **Requirement.** Orbital lifetime after disposal below five years (ESSBSTU007 5.4.2.3 a.1; ISED D10; FCC 22-74); probability of successful disposal above 0.9 (ESSBSTU007 5.4.1.1; ISED D11); disposal capability reassessed before any mission extension (ESAIPOL2023).
-**Design.** Six retrograde burns of 5.72 m/s lower the perigee from 513 km to 390 km (34.32 m/s); a reserve of 38 m/s is kept from mid-mission; depletion of the remaining propellant lowers the perigee to about 368 km (Chapters 6 and 7).
+**Design.** About 460 retrograde arcs of 20 minutes, 0.0776 m/s each, one per orbit over 30.1 days, lower the perigee from 513 km to 390 km (34.32 m/s impulsive, 35.60 m/s as arcs); a reserve of 40 m/s, 170 hours of firing and 500 starts is kept from mid-mission (Chapter 6).
 **Analysis.**
 
 | Quantity | Value | Source |
@@ -85,7 +85,6 @@ EOSAT-1 flies a Sun-synchronous orbit with a mean geodetic altitude of 513 km an
 | Residual lifetime, configuration cases | 1.46 yr (mean), 4.17 yr (× 0.35 solar minimum) | NUMBERS.md H3 |
 | Residual lifetime, ESA full-cycle ensemble | p50 1.63 yr, p90 3.49 yr | Chapter 5 |
 | Residual lifetime, dated ensemble from a 2028 end of mission | p50 4.60 yr, p90 5.41 yr | Chapter 3 |
-| Residual lifetime after depletion to 368 km | 1.12 yr (mean), 3.19 yr (× 0.35) | Chapter 7 |
 | Probability of successful disposal | 0.92 at 2 years; 0.90 at 2.54 years; 0.883 at 3 years | Chapter 6 (unit reliabilities assumed) |
 | Natural decay without disposal | 4.95 / 14.15 yr; full-cycle p50 4.83 yr, model-dependent | NUMBERS.md H1; Chapter 5 |
 
@@ -99,28 +98,28 @@ EOSAT-1 flies a Sun-synchronous orbit with a mean geodetic altitude of 513 km an
 
 | Store | Action | Card | Residue |
 |---|---|---|---|
-| Propellant | Burn to depletion; arm interlock refuses below 5 g | NOM-014 Steps 6–7 | Below 5 g |
-| Pressurant | None possible: no vent path | — | 9.33 bar, up to 1 306 J |
-| Propulsion | Disarm; heater off; ground inhibit latched; line off | NOM-014 Step 7 | None |
+| Propellant | Left in place as a solid; reservoir heater off so the orifice closes | NOM-014 Step 9 | At least 19 g of iodine; no stored energy |
+| Pressurant | None in the design | — | None |
+| Propulsion | Disarm; reservoir heater and power unit off; ground inhibit latched; line off | NOM-014 Step 9 | None |
 | Autonomy | Schedule, on-board procedures, monitoring and radio event-actions disabled first | EOL-001 Steps 1–2 | Rules that only switch things off |
 | Wheels | Momentum management off; spin-down; attitude control and line off | EOL-001 Step 4 | None |
 | Battery | Charge regulator off | EOL-001 Step 5 | Connected; discharges through remaining loads |
 | Transmitters | S-band off, then UHF beacon | EOL-002 | Power-on state after a reset not defined |
 
 **Verification.** ROD; T (regulator switching, autonomy disabling and transmitter commands on the engineering model and the simulator).
-**Status.** PC: pressurant cannot be vented (L2-DR-07; S5-DR-13); battery cannot be disconnected (L2-DR-08); transmitters' state after a power-on reset is undefined, so the bus could resume emissions in sunlight (L2-DR-06).
+**Status.** PC: battery cannot be disconnected (L2-DR-08); transmitters' state after a power-on reset is undefined, so the bus could resume emissions in sunlight (L2-DR-06).
 
 ### B.10 Item 8 — Re-entry
 
 **Requirement.** Casualty risk below 10⁻⁴ per re-entry (ESSBSTU004; ESSBSTU007 5.5).
-**Analysis.** Uncontrolled re-entry; break-up at 78 km; demise screen of the tank (aluminium, X-3), optics (glass, X-4), flywheels (steel, X-5), magnetorquer cores, cells and structure (Chapter 8). At nominal heating no part survives with 15 J or more; with 40 % less heating the four flywheels survive with 43.7 J each and the casualty expectation is 2.66 × 10⁻⁵. A titanium tank would survive (casualty expectation 7.67 × 10⁻⁶).
+**Analysis.** Uncontrolled re-entry; break-up at 78 km; demise screen of the optics (glass, X-4), flywheels (steel, X-5), magnetorquer cores, cells and structure (Chapter 8). At nominal heating no part survives with 15 J or more; with 40 % less heating the four flywheels survive with 43.7 J each and the casualty expectation is 2.66 × 10⁻⁵. The iodine thruster is not screened, because its materials and dry mass are not published; a titanium tank like the one the former module might have carried would survive (casualty expectation 7.67 × 10⁻⁶).
 **Verification.** A (screening); a DRAMA/SARA or DAS run with the full parts list before CDR closure.
 **Status.** CA (materials and masses assumed; L2-DR-12). The licence condition's wording on controlled re-entry is recorded under Item 11.
 
 ### B.11 Item 9 — Hazardous materials
 
 **Requirement.** Identify materials that could harm people or the environment on the ground or in the atmosphere.
-**Design.** LMP-103S residue below 5 g after depletion; lithium-ion cells; no radioactive or beryllium parts in the configuration. Re-entry deposits about 7.26 kg of alumina and 4.8 kg of nitric oxide from the spacecraft by the open inventory's assumptions (Chapter 12).
+**Design.** Solid iodine, at least 19 g and up to about 0.3 kg left after disposal, which sublimes during re-entry; lithium-ion cells; no radioactive or beryllium parts in the configuration. Re-entry deposits about 7.26 kg of alumina and 4.8 kg of nitric oxide from the spacecraft by the open inventory's assumptions (Chapter 12).
 **Verification.** ROD of the materials list.
 **Status.** C.
 
@@ -157,9 +156,9 @@ EOSAT-1 flies a Sun-synchronous orbit with a mean geodetic altitude of 513 km an
 The SDMR is filed with ISED within 60 calendar days of decommissioning (EOL-003 Step 4) and kept with the mission archive. Its sections, with the data EOSAT-1's operations will supply:
 
 1. **Identification.** Mission, licence numbers, international designator, decommissioning date and time of last emission.
-2. **Disposal manoeuvres.** Burns flown (number, Δv each, total), aborts and re-plans; Δv used against 34.32 m/s planned; depletion burn.
+2. **Disposal manoeuvres.** Arcs flown (number, Δv each, total), aborts and re-plans; Δv used against 35.60 m/s planned; thruster starts and firing hours used.
 3. **Final orbit.** Apogee and perigee from the last GPS solution; residual lifetime at mean activity and in the solar-minimum case, and the dated-ensemble median and 90th percentile, with the method, density model and solar-activity forecast stated.
-4. **Passivation state.** Propellant residue (tank pressure and estimated mass), pressurant pressure, battery state of charge and charge current after EOL-001 Step 5, wheel momentum, autonomy status, transmitter state after EOL-002; residues that could not be removed.
+4. **Passivation state.** Iodine residue (estimated mass, reservoir temperature), propulsion inhibit status, battery state of charge and charge current after EOL-001 Step 5, wheel momentum, autonomy status, transmitter state after EOL-002; residues that could not be removed.
 5. **End of emissions.** Time of S-band carrier loss and of the last beacon packet; result of the two listening passes.
 6. **Re-entry.** Predicted window; casualty-risk statement with reference to the demise analysis.
 7. **Residual risks and deviations.** Every item of Part 1 not closed as planned, with its finding and disposition.

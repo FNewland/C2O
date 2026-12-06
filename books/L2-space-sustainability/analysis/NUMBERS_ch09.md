@@ -10,11 +10,11 @@ Labels: [C] configuration, [E] estimated (basis given), [A] assumption, [D] deri
 | Input | Value | Label | Source |
 |---|---|---|---|
 | Altitude | 513 km | [C] | orbit.yaml |
-| Wet / dry mass | 12.40 / 12.0 kg | [C] | prop.yaml |
-| Thrust BOL / EOL | 0.33 / 0.14 N | [C]/[D] | prop.yaml (F0 × 9.33/22.0) |
+| Wet / dry mass | 12.378 / 12.0 kg | [C] | prop.yaml |
+| Thrust (N1); former BOL / EOL | 0.80 mN; 0.33 / 0.14 N | [C]/[D] | prop.yaml; former F0 × 9.33/22.0 |
 | CAM allocation | 0.6 m/s for 6 events | [C] | prop.yaml Δv budget |
 | Contact gaps, median / max | 33 / 79 min | [C] | orbit.yaml comment (pass_gap_analysis) |
-| Catbed preheat | 20 min | [C] | prop.yaml |
+| Reservoir warm-up (former catbed preheat) | 13 min (20 min) | [C] | design note §11.7 (former prop.yaml) |
 | Hard-body radius | 0.5 m (1.0 m intact) | [EXTENSION X-2] | EOSAT1_EXTENSIONS.md |
 | Tumbling area | 0.214 m² | [EXTENSION X-1] | NUMBERS S1a |
 | Sample CDM | miss (40, 150) m; σ (50, 300) m | [A] | example values |
@@ -51,9 +51,9 @@ Labels: [C] configuration, [E] estimated (basis given), [A] assumption, [D] deri
 | C3a | Period; mean motion | 5 693.1 s; 1.1037 × 10⁻³ rad/s | — | C3 | 2π/n |
 | C3b | Δv for 500 m at 1, 2, 3 orbits | 29.3, 14.6, 9.8 | mm/s | C3.dv_for_500m_* | linear 3Δv·t identical at whole orbits; O1 §9.6.5 gives 29, 15, 10 |
 | C3c | Along-track for 0.1 m/s at 24 h / 48 h | 25.6 / 51.55 | km | C3.alongtrack_* | linear 25.92 km at 24 h |
-| C3d | Burn time 0.1 m/s BOL / EOL | 3.76 / 8.76 | s | C3.burn_time_* | m·Δv/F by hand |
-| C3e | 12 h case: lead left; displacement; Δv for 1 km | 5.85 h; 6.66 km; 15.0 mm/s | — | C3.timeline_* | 12 − 4 − 1.32 − 0.33 − 0.5 |
-| C3f | Missed-CAM t_C; expected missed | 17.65 h; 0.0277 | — | C3.missed_* | 0.277 × 0.10 |
+| C3d | Burn time 0.1 m/s (iodine); former BOL / EOL | 1547 s (25.8 min, 97.8°); 3.76 / 8.76 s | — | C3.burn_time_*, C3.former_* | m·Δv/F by hand |
+| C3e | 12 h case: lead left; displacement; Δv for 1 km | 5.75 h; 6.49 km; 15.4 mm/s (former 5.85 h) | — | C3.timeline_* | 12 − 4 − 1.32 − 0.22 − 0.21 − 0.5 |
+| C3f | Missed-CAM t_C; expected missed | 17.75 h; 0.0277 | — | C3.missed_* | 0.277 × 0.10 |
 | C3g | Along-track zero crossing | 0.32 | h | CW root of 4 sin nt = 3nt: nt = 1.275 rad → 1 155 s | analytic root; Figure 9.2 |
 | C4a | Effective >1 cm flux (6U 10 kg) | 4.15 × 10⁻⁴ | m⁻² yr⁻¹ | C4.flux_eff_nominal | DISCOS-ratio route 3.96 × 10⁻⁴ (5 % lower) |
 | C4b | Flux for 6U 8 / 12 kg | 5.19 × 10⁻⁴ / 3.46 × 10⁻⁴ | m⁻² yr⁻¹ | C4.flux_eff_per_m2_yr_by_6U_mass | ∝ 1/m |

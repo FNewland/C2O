@@ -52,9 +52,9 @@ def arrow(ax, x0, y0, x1, y1, color="#444444"):
 d = jload("ch07_passivation.out.json")
 items = [("Battery, 100 % SoC", d["battery"]["E_full_kJ"] * 1e3, C["blue"]),
          ("Battery, 70 % (EOL-001 start)", d["battery"]["E_at_70pct_kJ"] * 1e3, C["blue"]),
-         ("Propellant, 44 g after disposal\n(jet-energy lower bound)", d["propellant"]["after_disposal_44g_lower_bound_kJ"] * 1e3, C["orange"]),
-         ("Propellant residue, 5 g\n(lower bound)", d["propellant"]["residue_5g_lower_bound_kJ"] * 1e3, C["orange"]),
-         ("Pressurant 9.33 bar, 560 cm$^3$\n(isentropic bound, N$_2$)", d["pressurant"]["EOL"]["E_isentropic_vacuum_N2_J"], C["green"]),
+         ("Former module: propellant, 44 g\nafter disposal (jet-energy bound)", d["propellant"]["after_disposal_44g_lower_bound_kJ"] * 1e3, C["orange"]),
+         ("Former module: propellant\nresidue, 5 g (lower bound)", d["propellant"]["residue_5g_lower_bound_kJ"] * 1e3, C["orange"]),
+         ("Former module: pressurant 9.33 bar,\n560 cm$^3$ (isentropic bound, N$_2$)", d["pressurant"]["EOL"]["E_isentropic_vacuum_N2_J"], C["green"]),
          ("Four wheels at 5 500 rpm", d["wheels"]["total_J_5500rpm"], C["purple"]),
          ("Four wheels at 1 200 rpm bias", d["wheels"]["total_J_1200rpm"], C["purple"])]
 fig, ax = plt.subplots(figsize=(6.6, 3.3))

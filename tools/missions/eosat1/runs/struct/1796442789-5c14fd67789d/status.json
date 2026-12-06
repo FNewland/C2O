@@ -1,0 +1,1 @@
+{"state": "done", "tool": "struct", "source": "case", "case": "eosat1_loads_rail_end.yaml", "lang": "en", "context": {"phase": "B"}, "seeded_from": [{"tool": "eosat1", "output": "subsystems/prop.yaml:propellant_mass_kg", "value": 0.378}], "exit_code": 0, "passed": true, "error": null, "denied": false}

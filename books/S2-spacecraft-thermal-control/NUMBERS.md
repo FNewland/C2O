@@ -648,6 +648,7 @@ hot 0.0/+0.2/−3.6/+0.2. Six of seven within 1 K on structure and OBC. Residual
 
 Scripts: `analysis/ch10_cooler.py` (→ `ch10_cooler.json`), `analysis/ch10_pcm.py` (→ `ch10_pcm.json`),
 `analysis/ch10_vardevice.py` (→ `ch10_vardevice.json`); network from `ch09_harness.py`. Run 2026-12-01.
+Rerun 2026-12-04 on the iodine `tcs.yaml` network (prop 600 J/K on 0.4 + 1.0 W/K; reservoir 200 J/K on 0.057 W/K); the values below are that rerun's.
 Rerun in that order (`ch10_vardevice.py` imports `ch10_cooler.py`).
 
 | Quantity | Value | Unit | Inputs | Independent check |
@@ -668,16 +669,16 @@ Rerun in that order (`ch10_vardevice.py` imports `ch10_cooler.py`).
 | Capture pulse: E; ΔT; eicosane mass | 372; 0.33; 1.5 | J; K; g | 3.1 W × 120 s; L 246 kJ/kg [SSC21-P2-06 published value] | OBC study 0.3 K |
 | 10-min pass: E; ΔT adiabatic; PCM; device | 1860; 1.65; 7.6; 15 | J; K; g; g | [ASSUMPTION 50 % PCM fraction] | — |
 | Problem 1: 20 W × 10 min | 12 kJ; 48.8 g eicosane; 49.2 g octadecane | — | L 246/244 kJ/kg | — |
-| Island hot idle / imaging equilibrium; G_eff; τ | +21.2 / +38.4; 0.181; 6220 s (1.73 h) | °C; W/K | Newton steady state, hot inputs | first-order 120 s rise 0.33 K = adiabatic |
+| Island hot idle / imaging equilibrium; G_eff; τ | +21.2 / +38.3; 0.181; 6221 s (1.73 h) | °C; W/K | Newton steady state, hot inputs | first-order 120 s rise 0.33 K = adiabatic |
 | 10-min pass rise with rejection | 1.58 | K | first-order | ≈ adiabatic 1.65 |
-| Continuous hot imaging: t to 37 °C; 12 h end with/without 30 g PCM; melt fraction | 4.4 h; +37.1 / +38.3 °C; 0.82 | — | lumped island, G_pcm 2 W/K [ASSUMPTION] | PCM heat flow ≤ 0.181×1.4 ≈ 0.25 W |
+| Continuous hot imaging: t to 37 °C; 12 h end with/without 30 g PCM; melt fraction | 4.4 h; +37.1 / +38.3 °C; 0.79 | — | lumped island, G_pcm 2 W/K [ASSUMPTION] | PCM heat flow ≤ 0.181×1.3 ≈ 0.24 W |
 | −Z ε baseline (area-weighted) | 0.914 | — | 0.85×0.92 + 0.15×0.88 | THERMAL_MODEL.md 0.91 |
 | Table 10.1 rows (ε_white 0.92/0.70/0.50/0.30/0.15): cold min | −30.5/−25.9/−20.8/−14.4/−8.4 | °C | cold shed lines off, β −20.8, sim conv. | single-node estimate 46 K per halving vs network 13.4 K (paths explained) |
-| … nominal imager mean | +11.3/+15.6/+20.5/+26.9/+33.3 | °C | nominal cooler off | — |
+| … nominal imager mean | +11.3/+15.5/+20.5/+26.9/+33.3 | °C | nominal cooler off | — |
 | … nominal FPA floor imaging | −19.9/−15.9/−11.3/−5.2/+0.8 | °C | cooler model | — |
-| … hot imager mean | +38.7/+45.1/+52.6/+62.5/+72.7 | °C | hot, physical conv. | — |
+| … hot imager mean | +38.7/+45.1/+52.6/+62.5/+72.6 | °C | hot, physical conv. | — |
 | Survival heater P → imager min (0/0.5/1/1.5/2/3 W) | −30.5/−26.5/−22.6/−18.8/−15.1/−8.0 | °C | cold shed, β −20.8 | slope 7.5 K/W vs hot-island 5.5 K/W; (243/311)³ = 0.48 |
-| P for −20 °C / −25 °C min | 1.35 / 0.70 | W | interpolation | — |
+| P for −20 °C / −25 °C min | 1.35 / 0.69 | W | interpolation | — |
 | Trade totals (baseline / power-heavy) | heater 4.10/3.80; rule 3.70/4.15; VE 3.25/3.40; PCM 2.95/3.55; deployable 2.70/3.30 | — | scores [ASSUMPTION: author judgement] | weights sum 1.00 |
 | Problem 6 tie | w = 0.22, 3.94 | — | heater 3.50+2w, rule 4.60−3w | — |
 | Problem 4 louvre | εA 0.0209 / 0.0137 m²; ratio 1.52; A 0.0261 m²; ε_closed 0.53 | — | 10 W @ 30 °C, 5 W @ 10 °C | — |
@@ -690,7 +691,9 @@ Rerun in that order (`ch10_vardevice.py` imports `ch10_cooler.py`).
 
 Scripts: `analysis/ch11_cases.py` (→ `ch11_cases.json`), `analysis/ch11_margins.py` (→ `ch11_margins.json`,
 includes Monte Carlo text checks), `analysis/ch11_monte_carlo.py 2000` (→ `ch11_monte_carlo.json`, seed 20261201,
-runtime 379 s). Network: `ch09_harness.py`. Run 2026-12-01. Order: cases → monte_carlo → margins.
+runtime 379 s; 99 s on the rerun). Network: `ch09_harness.py`. Run 2026-12-01. Order: cases → monte_carlo → margins.
+Rerun 2026-12-04 on the iodine `tcs.yaml` network (prop 600 J/K on 0.4 + 1.0 W/K; reservoir 200 J/K on 0.057 W/K); the values below are that rerun's.
+The 2026-12-04 third pass ran `ch11_margins.py` before `ch11_monte_carlo.py`, so its Monte Carlo text checks were stale; `ch11_margins.py` was rerun after the Monte Carlo on 2026-12-04 (margins unchanged, text checks refreshed).
 
 #### Case definitions (Fig 11.1)
 
@@ -704,8 +707,10 @@ SURV-ON / SURV-OFF: cold, β −20.8°, tumble, OBC + RX, heater lines on / off.
 | Eclipse at β −20.8 / −31.2 (harness) | 34.9 / 33.3 | min | NUMBERS H1 34.7 / 33.4 (R_E 6371) |
 | Body absorbed heat at β −31.2 / −20.8 | 62.65 / 61.94 | W | NUMBERS H3 |
 | Table 11.1 (min/mean/max °C) | as in chapter, from `ch11_cases.json` | °C | SURV-OFF vs engine cold-season shed: structure −12.1 vs −11.4, OBC −7.4 vs −6.7, battery −12.6 vs −10.9 (≤ 1.7 K) |
+| Propulsion module (iodine body) min/mean/max: HOT-OP / COLD-OP / SAFE-C / SURV-ON / SURV-OFF | +16.7/+25.8/+40.0; −2.9/+5.4/+19.0; −5.7/+1.1/+6.6; −15.2/−9.3/−3.8; −18.9/−13.0/−7.6 | °C | former module HOT-OP +24.5/+27.3/+31.0; hot swing 23.3 K against 6.5 K |
+| Propulsion module margin by hand (AFT −40/+50 °C, satsearch listing via the iodine baseline note) | design −28.9 … +50.0 °C; cold +11.1 K, hot +0.0 K (+0.02) | K | `ch11_margins.py` does not carry the unit; arithmetic on Table 11.1 |
 | P_int per case | 41.2 / 24.5 / 17.9 / 12.0 / 7.7 | W | includes heater duty |
-| Battery duty COLD-OP / SAFE-C / SURV-ON | 17 / 18 / 54 | % | — |
+| Battery duty COLD-OP / SAFE-C / SURV-ON | 17 / 18 / 53 | % | — |
 | EOL effect: imager / OBC max | +0.9 / +0.8 | K | HOT-OP − HOT-OP-B |
 | −Z α BOL → EOL | 0.28 → 0.32 | — | 0.85×(0.17+0.05) + 0.15×0.90 |
 | FPA floor HOT-OP / HOT-OP-B | +6.7 / +5.8 | °C | ch10 cooler model |
@@ -715,36 +720,36 @@ SURV-ON / SURV-OFF: cold, β −20.8°, tumble, OBC + RX, heater lines on / off.
 
 | Case / unit | Cold margin (K) | Hot margin (K) |
 |---|---|---|
-| HOT-OP battery / OBC / imager | +9.4 / +42.8 / +38.5 | +9.7 / +14.8 / −0.6 |
-| HOT-OP-B imager | — | +0.4 |
+| HOT-OP battery / OBC / imager | +9.5 / +43.1 / +38.5 | +9.9 / +15.0 / −0.5 |
+| HOT-OP-B imager | — | +0.5 |
 | HOT-OP FPA vs −15 °C | — | −21.7 |
-| COLD-OP battery (thermostat) / OBC / imager | +5.0 / +21.4 / +6.7 | +24.8 / +37.5 / +31.7 |
-| SAFE-C battery / OBC / imager (non-op) | +5.0 / +19.7 / −15.7 | +24.9 / +38.3 / +83.8 |
-| SURV-ON battery / OBC / imager (non-op) | +5.0 / +6.7 / −13.3 | +24.9 / +53.6 / +80.6 |
-| SURV-OFF battery (non-op) / OBC / imager (non-op) | −5.4 / +2.6 / −15.5 | +59.5 / +57.7 / +82.8 |
+| COLD-OP battery (thermostat) / OBC / imager | +5.0 / +21.7 / +6.8 | +24.9 / +37.8 / +31.8 |
+| SAFE-C battery / OBC / imager (non-op) | +4.9 / +19.7 / −15.7 | +24.9 / +38.3 / +83.8 |
+| SURV-ON battery / OBC / imager (non-op) | +5.0 / +6.8 / −13.3 | +24.9 / +53.6 / +80.7 |
+| SURV-OFF battery (non-op) / OBC / imager (non-op) | −5.3 / +2.8 / −15.5 | +59.6 / +57.7 / +82.8 |
 
 Check: each margin recomputable from Table 11.1 by the two formulas (script performs only that arithmetic).
-ECSS chain: OBC pred −12.4…+40.2, design −22.4…+50.2, acceptance −27.4…+55.2, qualification −32.4…+60.2 °C;
-GEVS protoflight on AFT −35…+75 °C. Battery: design +5.0…+35.3, acceptance 0.0…+40.3, qualification −5.0…+45.3 °C.
+ECSS chain: OBC pred −12.2…+40.0, design −22.2…+50.0, acceptance −27.2…+55.0, qualification −32.2…+60.0 °C;
+GEVS protoflight on AFT −35…+75 °C. Battery: design +5.0…+35.1, acceptance 0.0…+40.1, qualification −5.0…+45.1 °C.
 Imager survival margin before uncertainty: −3.3 (SURV-ON) to −5.7 K (SAFE-C).
 
 #### Sensitivity and Monte Carlo (N = 2000 per case, 120 steps/orbit, 12 orbits)
 
 | Output | Nominal | MC mean (σ) | Percentile [95 % CI] | Stack | Stack − pct | Pct − nominal | Stack − nominal |
 |---|---|---|---|---|---|---|---|
-| OBC max HOT-OP | 39.91 | 39.96 (1.79) | P95 42.84 [42.72, 42.98] | 48.66 | 5.82 | 2.93 | 8.75 |
-| Imager max HOT-OP | 40.36 | 40.37 (2.35) | P95 44.09 [43.95, 44.22] | 49.49 | 5.40 | 3.74 | 9.13 |
-| Imager min SURV-ON | −28.55 | −28.57 (1.08) | P5 −30.38 [−30.52, −30.31] | −34.48 | 4.10 | — | — |
-| OBC min SURV-ON | −8.59 | −8.48 (1.09) | P5 −10.05 [−10.06, −10.03] | −10.04 | 0.01 | — | heater clamps |
-| Battery duty SURV-ON | 52.2 % | 53.8 % (4.8) | P95 61.7 % [61.4, 62.2] | 77.5 % | 15.8 pp | — | — |
+| OBC max HOT-OP | 39.65 | 39.70 (1.78) | P95 42.58 [42.47, 42.69] | 48.24 | 5.66 | 2.93 | 8.59 |
+| Imager max HOT-OP | 40.30 | 40.31 (2.35) | P95 44.03 [43.90, 44.16] | 49.44 | 5.40 | 3.74 | 9.14 |
+| Imager min SURV-ON | −28.55 | −28.57 (1.09) | P5 −30.39 [−30.51, −30.31] | −34.49 | 4.10 | — | — |
+| OBC min SURV-ON | −8.51 | −8.38 (1.10) | P5 −10.03 [−10.04, −10.02] | −10.01 | 0.01 | — | heater clamps |
+| Battery duty SURV-ON | 55.8 % | 53.9 % (4.7) | P95 61.9 % [61.7, 62.2] | 75.8 % | 13.9 pp | — | — |
 
 Resolution check (120 vs 360 steps at nominal inputs): −0.30 K (OBC max), −0.24 K (imager max), −0.33 (OBC min),
-−0.22 (imager min). RSS-from-tornado σ: 2.08 / 2.47 / 1.30 / 1.34 K / 5.8 pp (vs MC 1.79 / 2.35 / 1.09 / 1.08 /
-4.8): higher, as expected when group members move together. Stack lies beyond all 2000 samples for the hot outputs,
+−0.23 (imager min). RSS-from-tornado σ: 2.06 / 2.46 / 1.31 / 1.34 K / 5.9 pp (vs MC 1.78 / 2.35 / 1.10 / 1.09 /
+4.7): higher, as expected when group members move together. Stack lies beyond all 2000 samples for the hot outputs,
 imager minimum and duty. Tornado values: `ch11_monte_carlo.json` key `tornado` (e.g. P_int ±10 %: OBC max
-−2.75/+2.71 K, imager max −3.75/+3.66 K). Ranges [ASSUMPTION]: G ×0.8–1.2, α/ε ±0.02, albedo ±0.03,
+−2.75/+2.71 K, imager max −3.74/+3.66 K). Ranges [ASSUMPTION]: G ×0.8–1.2, α/ε ±0.02, albedo ±0.03,
 OLR ±12 W/m², P_int ×0.9–1.1.
-Problem 7: CI width 0.25 K at N 2000 → ~8000 runs to halve. Problem 3: Δα for zero imager margin ≈ 0.02.
+Problem 7: CI width 0.22 K at N 2000 → ~8000 runs to halve. Problem 3: imager max EOL − BOL 1.03 K (+40.54 − 39.51); Δα for zero imager margin ≈ 0.05 × 0.49/1.03 ≈ 0.02 (the former answer's 0.95 K did not match the case maxima).
 
 ### Chapter 12 (from `analysis/NUMBERS_ch12.md`)
 
@@ -753,6 +758,7 @@ Problem 7: CI width 0.25 K at N 2000 → ~8000 runs to halve. Problem 3: Δα fo
 Scripts: `analysis/ch12_obc_zone.py` (→ `ch12_obc_zone.json`), `analysis/ch12_obc_modes.py` (→ `ch12_obc_modes.json`;
 needs `00_baseline_check.json`, `ch09_harness.json`, `ch10_pcm.json`), `analysis/ch12_obc_soak.py`
 (→ `ch12_obc_soak.json`). Run 2026-12-01. Simulator values quoted from `docs/plan_2026-11/OBC_THERMAL_ANALYSIS.md`.
+Rerun 2026-12-04 on the iodine `tcs.yaml` network (prop 600 J/K on 0.4 + 1.0 W/K; reservoir 200 J/K on 0.057 W/K); the values below are that rerun's.
 
 | Quantity | Value | Unit | Inputs | Independent check |
 |---|---|---|---|---|
@@ -763,21 +769,21 @@ needs `00_baseline_check.json`, `ch09_harness.json`, `ch10_pcm.json`), `analysis
 | R1 deepest soak (zone) | −9.4 | K | battery +7.5 °C | study −9.4 K |
 | R2 heater power (zone) | 17.9 (72 % of 25 W) | W | — | study 17.9 W |
 | Single-node slope hot / nominal / cold | 0.68 / 0.81 / 0.99 | K/W | T/(4(Q+P)), NUMBERS H4 | — |
-| Network slope structure (fit; low end; high end); OBC | 0.86 (0.95; 0.79); 1.06 | K/W | nadir, nominal env, β −30.4, 8–45 W, lines off | falls with T as single-node predicts |
+| Network slope structure (fit; low end; high end); OBC | 0.86 (0.95; 0.78); 1.05 | K/W | nadir, nominal env, β −30.4, 8–45 W, lines off | falls with T as single-node predicts |
 | Engine mode-to-mode slope structure / OBC | 0.99 / 0.99 | K/W | 38.5 → 7.7 W | study "about 1 K/W" |
 | OBC offset over structure: hand / network | 4.6 / 5.2 | K | 3 W / 0.654 W/K | engine 4.5–4.6 K |
 | Harness − engine table (Table 12.2) | see NUMBERS_ch09 | K | — | — |
 | Surplus array power discarded (sim conv.): nominal / safe / shed / hot | 27.1 / 40.0 / 12.9 / 11.0 | W | MPP capability − load | — |
 | Structure, physical − sim conv. | +4.1 … +5.8 (cold/nominal), +1.6 (hot) | K | ch09_harness | — |
-| Default OBC soak: leak; zone move factor | −12 W; 1.44× | — | G 0.6 W/K × −20 K | engine "~1.4×" |
-| Soak harness vs engine (pre; off mean/min; on mean/min; duty; after) | +15.4 vs +14.9; −13.4/−19.8 vs −13.6/−20.4; −8.3/−11.9 vs −8.6/−12.8; 52 vs 55 %; +14.3 vs +12.6 | °C | 3 orbits off (4.7 h), 4 on (6.3 h) vs engine 4 h / 6 h | ≤ 0.3 K on means |
-| Soak scan (−10/−15/−20/−25/−30 K): OBC mean; min; duty | +1.2/−4.4/−8.3/−10.7/−17.9; −4.9/−10.0/−11.9/−16.8/−24.0; 0/17/50/100/100 % | °C | lines on from start | deepest recoverable −20 K |
-| Network dT/dP at OBC | 2.44 | K/W | orbit-average Newton | 4 W × 2.44 = 9.8 K recovery vs 36 K soak impact |
+| Default OBC soak: leak; zone move factor | −12 W; 1.46× | — | G 0.6 W/K × −20 K | engine "~1.4×" |
+| Soak harness vs engine (pre; off mean/min; on mean/min; duty; after) | +15.3 vs +14.9; −13.9/−19.9 vs −13.6/−20.4; −8.3/−11.6 vs −8.6/−12.8; 53 vs 55 %; +14.7 vs +12.6 | °C | 3 orbits off (4.7 h), 4 on (6.3 h) vs engine 4 h / 6 h | ≤ 0.4 K on means |
+| Soak scan (−10/−15/−20/−25/−30 K): OBC mean; min; duty | +1.1/−4.5/−8.3/−10.7/−17.9; −4.6/−10.0/−11.6/−16.5/−23.7; 0/15/50/100/100 % | °C | lines on from start | deepest recoverable −20 K |
+| Network dT/dP at OBC | 2.44 | K/W | orbit-average Newton | 4 W × 2.44 = 9.8 K recovery vs 36 K soak impact (1.46 × 25) |
 | WE12.4 power for +6.5 °C under −25 K soak (network) | 11.1 | W | — | zone model 17.9 W |
 | Power for −5 °C under −20 K soak | 3.5 | W | — | 4 W heater cycles (Table 12.3) |
-| OBC limits: red-high over AFT; proposed red/yellow high; design max; gap | 5; +60/+55; +50.2; 9.8 | K; °C | iOBC +65 °C | — |
-| Problem 3: safe +X vs −Y (cold env): OBC mean; array capability | +10.8 vs −6.5 °C; 53.5 vs 5.4 W | — | sun_x / sun_my | power-negative at −Y |
-| Problem 4: OBC on +Y: nominal mean/min; hot max | +15.4→+11.3 / +9.3→+5.5; +37.7→+30.6 | °C | conductor moved | — |
+| OBC limits: red-high over AFT; proposed red/yellow high; design max; gap | 5; +60/+55; +50.0; 10.0 | K; °C | iOBC +65 °C | — |
+| Problem 3: safe +X vs −Y (cold env): OBC mean; array capability | +10.7 vs −6.6 °C; 53.5 vs 5.4 W | — | sun_x / sun_my | power-negative at −Y |
+| Problem 4: OBC on +Y: nominal mean/min; hot max | +15.3→+11.3 / +9.6→+5.8; +37.5→+30.4 | °C | conductor moved | — |
 | Hot-season FPA: island idle; floor idle; floor end of 10-min pass; setpoint proposal | +21.2; −11.7; −9.1; −8 | °C | ch10 island + cooler model | — |
 | Continuous hot imaging until floor reaches −3 °C | 66 | min | sink 29.3 °C, τ 1.73 h | — |
 | Safe vs nominal (engine) structure; cooler effect; shed cost | 9.3; 13.2; 17–31 | K | §8.1 | — |
@@ -792,6 +798,8 @@ Run 2026-12-01. All scripts in `analysis/`; rerun in this order: `ch13_test_leve
 `ch13_stabilisation.json`; `ch13_problems.py` reads all three). Shared model: `ch13_netlib.py` (independent
 implementation of the `tcs.yaml network:` block; self-check `python3 ch13_netlib.py` reproduces the simulator's
 nominal and hot cases within 0.6 K for structure, OBC, battery and imager means, OBC_THERMAL_ANALYSIS §8.1).
+Rerun 2026-12-04 on the iodine `tcs.yaml` network (prop 600 J/K on 0.4 + 1.0 W/K; reservoir 200 J/K on 0.057 W/K); the values below are that rerun's.
+The 2026-12-04 third pass ran these scripts alphabetically, so `ch13_chamber.py` and `ch13_problems.py` read the pre-iodine `ch13_stabilisation.json` (chamber column, chamber-minus-flight errors, P13.2, P13.4 chamber value, P13.5). Both were rerun in the order above on 2026-12-04; the 3.11 K thruster error that pass recorded was that artefact.
 
 Labels: [Calc] script result; [Cfg] configuration; [Sim] simulator run (`docs/plan_2026-11/obc_thermal/network_summary.json`);
 [ASSUMPTION] stated basis.
@@ -825,47 +833,48 @@ Flight: transient, 16 orbits, last orbit. Chamber: steady, stowed wings, 100 K s
 
 | Node | Flight mean, min, max (°C) | Steady avg-input (°C) | Chamber (°C) | T⁴ effect / configuration (K) |
 |---|---|---|---|---|
-| structure | 27.73, 19.83, 33.93 | 28.47 | 29.25 | 0.73 / 0.78 |
-| panel_my | 26.58, 9.83, 36.26 | 27.48 | 28.33 | 0.90 / 0.85 |
-| panel_mz | 34.50, 33.07, 36.45 | 34.76 | 35.58 | 0.26 / 0.82 |
-| obc | 32.26, 26.05, 37.73 | 32.99 | 33.76 | 0.73 / 0.78 |
-| battery | 23.19, 20.23, 25.93 | 24.01 | 24.64 | 0.82 / 0.62 |
-| payload | 38.03, 37.08, 38.97 | 38.29 | 39.11 | 0.27 / 0.82 |
-| Max chamber − flight mean (units / panels) | 1.53 / 1.75 K | | | Check: sign of T⁴ effect positive (Jensen: convex emission), as theory requires |
+| structure | 27.67, 20.04, 33.80 | 28.37 | 29.14 | 0.70 / 0.77 |
+| panel_my | 26.53, 10.09, 35.94 | 27.40 | 28.24 | 0.87 / 0.84 |
+| panel_mz | 34.47, 33.08, 36.39 | 34.72 | 35.54 | 0.25 / 0.82 |
+| obc | 32.19, 26.29, 37.48 | 32.89 | 33.66 | 0.69 / 0.77 |
+| battery | 23.13, 20.32, 25.73 | 23.93 | 24.54 | 0.79 / 0.62 |
+| payload | 38.00, 37.09, 38.91 | 38.26 | 39.08 | 0.25 / 0.82 |
+| prop (iodine body) | 23.54, 15.00, 36.84 | 24.24 | 25.04 | 0.70 / 0.80 |
+| Max chamber − flight mean (units / panels) | 1.50 / 1.71 K | | | Check: sign of T⁴ effect positive (Jensen: convex emission), as theory requires |
 
 #### WE13.1 stabilisation (`ch13_stabilisation.py`)
 
 | Number | Value | Method / check |
 |---|---|---|
-| C all nodes (stowed wings) / body only | 10 939.2 / 9013.2 J/K | sum of tcs.yaml; body matches H4 9013 J/K |
+| C all nodes (stowed wings) / body only | 9859.2 / 7933.2 J/K | sum of tcs.yaml; H4's 9013 J/K is the pre-iodine body (former module 1830 J/K) |
 | Body εA | 0.2470 m² | matches H4 |
-| Chamber structure T | 302.4 K (29.25 °C) | steady solve |
-| G_rad = 4σεAT³ | 1.549 W/K | |
-| τ single node (all) / (body) | 7060 s (1.96 h) / 5817 s | |
-| t* single node, 5 K → 0.1 °C/h | 6.35 h | closed form τ ln(ΔT0/(τr)) |
-| Eigen τ1…τ4 | 9014, 5477, 2660, 2036 s | linearised C⁻¹J at chamber steady state |
-| t* from τ1 | 7.50 h (+4 h = 11.50 h) | closed form |
-| t* numerical, full nonlinear network | 7.95 h (+4 h = 11.95 h) | second method; within 6 % of τ1 estimate |
+| Chamber structure T | 302.3 K (29.14 °C) | steady solve |
+| G_rad = 4σεAT³ | 1.548 W/K | |
+| τ single node (all) / (body) | 6370 s (1.77 h) / 5126 s | |
+| t* single node, 5 K → 0.1 °C/h | 5.91 h (21 284 s) | closed form τ ln(ΔT0/(τr)) |
+| Eigen τ1…τ4 | 7909, 5386, 3605, 2143 s | linearised C⁻¹J at chamber steady state; mode shapes: τ1 structure, imager, wings; τ2 imager island; τ3 iodine reservoir (local 3509 s); τ4 battery |
+| t* from τ1 | 6.87 h (+4 h = 10.87 h) | closed form |
+| t* numerical, full nonlinear network | 7.26 h (+4 h = 11.26 h) | second method; within 6 % of τ1 estimate |
 | Local τ: structure, OBC, imager, battery, +X panel, −Z panel | 311, 473, 651, 1800, 180, 80 s | C_i/(−J_ii) |
 | Battery alone t* | 2.30 h | 1800 ln(100) s, closed form exact |
 
 #### WE13.2 campaign duration (`ch13_stabilisation.py`)
 
 Inputs [ASSUMPTION]: plate G 1.0 W/K, overdrive 10 K, 1 °C/min cap, tolerance 2 °C, functional test 2 h, pump-down 8 h,
-bakeout 24 h, return 6 h, 3 TB cases × 11.95 h.
+bakeout 24 h, return 6 h, 3 TB cases × 11.26 h.
 
 | Number | Value | Check |
 |---|---|---|
 | Plateaus (structure) | +45.41 / −12.78 °C | from ch13_test_levels |
-| τ at hot / cold plateau | 1.08 / 1.53 h | C/(G_plate + 4σεAT³) |
-| Transition up / down | 1.95 / 2.56 h | 58.2 K at 1 °C/min alone = 58 min (lower bound) |
-| First ramp (ambient → hot) / last (cold → ambient) | 1.18 / 1.62 h | |
-| Dwell hot / cold (tailored) | 5.15 / 5.93 h | t*(τ, 2 K) + 2 h |
-| 4 cyc tailored: TVAC / total | 63.2 / 137.0 h (5.7 d); hot dwell 20.6 h, cold 23.7 h | |
-| 12 cyc tailored | 187.9 / 261.7 h (10.9 d); hot dwell 61.8 h | |
-| 4 cyc, 24 h dwells | 210.9 / 284.7 h (11.9 d) | |
-| 12 cyc, 24 h dwells | 630.9 / 704.7 h (29.4 d) | |
-| Figure 13.1 timeline total | 143.0 h | 137.0 h + 3 × 2 h transitions into TB cases |
+| τ at hot / cold plateau | 0.97 / 1.38 h | C/(G_plate + 4σεAT³) |
+| Transition up / down | 1.76 / 2.30 h | 58.2 K at 1 °C/min alone = 58 min (lower bound) |
+| First ramp (ambient → hot) / last (cold → ambient) | 1.06 / 1.46 h | |
+| Dwell hot / cold (tailored) | 4.94 / 5.68 h | t*(τ, 2 K) + 2 h |
+| 4 cyc tailored: TVAC / total | 59.5 / 131.3 h (5.5 d); hot dwell 19.8 h, cold 22.7 h | |
+| 12 cyc tailored | 177.0 / 248.8 h (10.4 d); hot dwell 59.3 h | |
+| 4 cyc, 24 h dwells | 209.0 / 280.8 h (11.7 d) | |
+| 12 cyc, 24 h dwells | 625.5 / 697.2 h (29.1 d) | |
+| Figure 13.1 timeline total | 137.3 h | 131.3 h + 3 × 2 h transitions into TB cases |
 
 #### WE13.3 test levels (`ch13_test_levels.py`)
 
@@ -886,8 +895,8 @@ cold offsets +3.57, +5.94, −12.22 K → structure min −23.6, −30.9, **−1
 
 #### Problems (`ch13_problems.py`)
 
-P13.1 −15/+55; −30/+70; −35/+75; −35/+75; −20/+60. P13.2 1.96 h, 6.35 h, 10.35 h. P13.3 −0.5 °C (hot 41.9). P13.4 see
-above. P13.5 137.0, 261.7, 284.7, 704.7 h. P13.6 28. P13.7 0.16 g, 0.01 g. P13.8 +22.1, −6.2, −17.9 °C. P13.9 2.30 h.
+P13.1 −15/+55; −30/+70; −35/+75; −35/+75; −20/+60. P13.2 1.77 h, 5.91 h, 9.91 h. P13.3 −0.5 °C (hot 41.9). P13.4 see
+above. P13.5 131.3, 248.8, 280.8, 697.2 h. P13.6 28. P13.7 0.16 g, 0.01 g. P13.8 +22.1, −6.2, −17.9 °C. P13.9 2.30 h.
 
 ### Chapter 14 (from `analysis/NUMBERS_ch14.md`)
 
@@ -896,44 +905,45 @@ above. P13.5 137.0, 261.7, 284.7, 704.7 h. P13.6 28. P13.7 0.16 g, 0.01 g. P13.8
 Run 2026-12-01. Scripts: `ch14_simarticle.py` (loads `sim/.../models/thermal_network.py` read-only as the test
 article), `ch14_correlation.py` (seed 20261201), `ch14_inflight.py` (seed 20261202), `ch14_problems.py`.
 Rerun order: correlation, inflight, problems. Measurement noise σ = 0.25 K [ASSUMPTION: X5 ±0.5 K read as 2σ].
+Rerun 2026-12-04 on the iodine `tcs.yaml` network (prop 600 J/K on 0.4 + 1.0 W/K; reservoir 200 J/K on 0.057 W/K); the values below are that rerun's.
 
 #### WE14.1 synthetic balance correlation
 
 | Number | Value | Check |
 |---|---|---|
-| Code check at true parameters (test article vs book model) | 3.6e-12 K, 1.7e-13 W | independent codes agree to round-off: second method |
-| True battery heater duty hot / cold / survival | 0 / 9.86 / 45.47 % | |
+| Code check at true parameters (test article vs book model) | 2.8e-12 K, 2.2e-13 W | independent codes agree to round-off: second method |
+| True battery heater duty hot / cold / survival | 0 / 9.99 / 45.54 % | |
 | Start set | conductances ×1.3/×0.7 alternating, (εA)int ×1.3, ε_ext ×0.92 | |
-| Before: mean / sd / max / n>5 K / duty error | +4.85 K / 1.81 K / 9.85 K / 19 of 42 / 18.5 pts | mean dominated by ε_ext: −73 K per ln ε × ln 0.92 = +6.1 K, consistent |
-| After: mean / sd / max / duty error | −0.0005 K / 0.22 K / 0.57 K / 0.24 pts | sd ≈ injected σ 0.25 K: residual = noise |
+| Before: mean / sd / max / n>5 K / duty error | +4.89 K / 1.82 K / 9.86 K / 20 of 42 / 18.5 pts | mean dominated by ε_ext: −73 K per ln ε × ln 0.92 = +6.1 K, consistent |
+| After: mean / sd / max / duty error | −0.0006 K / 0.22 K / 0.57 K / 0.24 pts | sd ≈ injected σ 0.25 K: residual = noise |
 | nfev | 8 | |
-| Fitted multipliers (1σ ln) | pmX 1.015 (0.102); pmY 1.002 (0.079); pZ 0.933 (0.107); mZ 0.915 (0.259); obc 0.974 (0.077); bat_pY 1.010 (0.043); bat_str 0.966 (0.193); payload_mZ 1.049 (0.088); ttc 0.990 (0.037); aocs 0.957 (0.018); eA_int 1.081 (0.731); eps_ext 1.0006 (0.0011) | all within 2σ of truth (1.0) |
-| Singular values (max, min) / condition | 1559.4, 1.26 / 1236 | |
-| Top correlations | mZ–eA_int −0.991; pmX–eA_int −0.914; pmX–mZ +0.904; pmY–eA_int −0.875; pmY–mZ +0.867; obc–eA_int −0.865 | |
+| Fitted multipliers (1σ ln) | pmX 1.018 (0.104); pmY 1.003 (0.080); pZ 0.935 (0.109); mZ 0.909 (0.262); obc 0.969 (0.077); bat_pY 1.010 (0.043); bat_str 0.962 (0.195); payload_mZ 1.045 (0.088); ttc 0.987 (0.038); aocs 0.956 (0.019); eA_int 1.104 (0.718); eps_ext 1.0007 (0.0010) | 11 of 12 within 2σ of truth (1.0); aocs at 2.4σ (also 2.4σ in the pre-iodine run, where the text had said all) |
+| Singular values (max, min) / condition | 1561.0, 1.28 / 1220 | |
+| Top correlations | mZ–eA_int −0.991; pmX–eA_int −0.910; pmX–mZ +0.901; pmY–eA_int −0.873; pmX–pmY +0.871; pmY–mZ +0.865 | |
 | Sensitivity: ε_ext column | −73 K/ln (hot), −50…−56 (survival) | single node dT/dlnε = −T/4 = −75 K at 300 K (ch14_problems text) |
 | 10 % ε change in hot case | −6.96 K | −73 ln 1.1 |
 | −Z back linearised G at 300 K | 0.018 W/K | 4σ·0.003·300³ |
-| Four-case fit (extra 3 W on −Z face): 1σ mZ / eA_int; condition; corr mZ–eA | 0.166 / 0.590; 1095; −0.985 | improvement vs 0.259 / 0.731; 1236 |
+| Four-case fit (extra 3 W on −Z face): 1σ mZ / eA_int; condition; corr mZ–eA | 0.167 / 0.590; 1098; −0.985 | improvement vs 0.262 / 0.718; 1220 |
 | Flight hot-case 2σ from parameter covariance: OBC / battery / imager | 0.33 / 0.43 / 0.47 K | linearised propagation, central differences |
-| Fitted-model error vs truth (same) | −0.04 / −0.11 / −0.17 K | within 2σ |
-| Start-set error (same) | +4.28 / +5.22 / +7.55 K | |
+| Fitted-model error vs truth (same) | −0.05 / −0.12 / −0.17 K | within 2σ |
+| Start-set error (same) | +4.31 / +5.25 / +7.57 K | |
 
 #### WE14.2 / 14.3 in-orbit correlation (`ch14_inflight.py`)
 
 | Number | Value | Check |
 |---|---|---|
 | Samples per sensor (3 orbits at 60 s) | 284 | 3 × 94.49 min / 1 min |
-| Model at true parameters vs data: mean / sd / max | +0.026 / 0.253 / 0.98 K | equals noise: transient code check |
-| Before (start ±30 %): mean / sd / max | +0.17 / 1.55 / 5.04 K; RMS −Y 1.91 K, −Z 0.23 K | −Z unperturbed, consistent |
-| After: mean / sd / max | +0.02 / 0.253 / 0.96 K | |
-| Fitted pmX / pmY / pZ / obc (1σ ln) | 1.000 (0.0018) / 0.999 (0.0022) / 0.994 (0.0024) / 1.009 (0.0034) | pZ, obc 2.4σ, 2.6σ off: model-form floor ≈ 1 % |
-| Max |correlation| among the four | 0.21 | eclipse transient decorrelates |
-| nfev | 13 | |
+| Model at true parameters vs data: mean / sd / max | +0.032 / 0.260 / 1.06 K; node RMS 0.23–0.30 K | equals noise: transient code check |
+| Before (start ±30 %): mean / sd / max | +0.19 / 1.55 / 5.26 K; RMS −Y 1.94 K, −Z 0.23 K | −Z unperturbed, consistent |
+| After: mean / sd / max | +0.02 / 0.254 / 0.96 K | |
+| Fitted pmX / pmY / pZ / obc (1σ ln) | 1.000 (0.0018) / 0.995 (0.0022) / 0.994 (0.0014) / 1.011 (0.0026) | pZ, obc 4.3σ off, pmY 2.1σ: model-form floor ≈ 1 % |
+| Correlations among the four (script) | pZ–obc +1.000; others ≤ 0.15 in magnitude | the +1.000 comes from the optimiser's final finite-difference Jacobian; a Jacobian recomputed at the solution (steps 1e-3, 1e-2, 5e-2 in ln p; check run 2026-12-04, not committed) gives −0.03 to −0.06; the chapter reports neither as a result |
+| nfev | 29 | |
 
 #### Problems (`ch14_problems.py`)
 
-P14.1 mean 1.39 K, sd 2.08 K, one > 5 K. P14.2 −0.991; 0.259→0.166, 0.731→0.590. P14.3 P_h 0.789 W, G 0.250 W/K;
-0.273 W/K with +0.5 K error. P14.5 94.5 samples/orbit, 33.4 in eclipse. P14.6 factor 2.08; condition 1236.
+P14.1 mean 1.39 K, sd 2.08 K, one > 5 K. P14.2 −0.991; 0.262→0.167, 0.718→0.590. P14.3 P_h 0.799 W, G 0.250 W/K;
+0.273 W/K with +0.5 K error. P14.5 94.5 samples/orbit, 33.4 in eclipse. P14.6 factor 2.05; condition 1220.
 
 ### Chapter 15 (from `analysis/NUMBERS_ch15.md`)
 

@@ -8,14 +8,15 @@ allocation:
   value: "12.00 kg"
   source: "CubeSat Design Specification Rev 14.1 Table 1, 6U typical maximum (SR-MASS-001; D2 X-02)"
 propellant:
-  value: {eosat1: "ext:d2.former_prop.propellant_mass_kg"}
+  value: {eosat1: "subsystems/prop.yaml:propellant_mass_kg"}
   source: prop.yaml propellant_mass_kg
 note: >-
   Items are the thermal-network nodes of subsystems/tcs.yaml, the only place the configuration
   splits the 12.0 kg dry mass. Categories are D2's proposal X-03 (ESA SRE-PA/2011.097 classes),
-  one letter per phase. [ASSUMPTION D2 X-01] the 0.77 kg the nodes do not account for is an
-  explicit unallocated line, category D. The battery and propulsion-module masses are recovered
-  from their stated heat capacities (tcs.yaml comments).
+  one letter per phase. [ASSUMPTION D2 X-01] the 1.10 kg the nodes do not account for is an
+  explicit unallocated line, category D (0.77 kg before the iodine thruster saved 0.33 kg). The
+  battery mass is recovered from its stated heat capacity (tcs.yaml comment); the iodine unit's
+  dry mass is its 1.2 kg wet mass [EXTENSION d2.prop_unit.wet_mass_kg] less the iodine load.
 snapshots:
   - {review: SRR, phase: A}
   - {review: PDR, phase: B}
@@ -53,11 +54,11 @@ items:
   - name: AOCS suite
     cbe: {eosat1: "subsystems/tcs.yaml:network.nodes.aocs.mass_kg"}
     category: {A: C, B: C, C: B, D: B}
-  - name: propulsion module dry
-    cbe: {derive: "(cap - mp * 2000) / 896",
-          refs: {cap: "ext:d2.former_prop.node_capacitance",
-                 mp: "ext:d2.former_prop.propellant_mass_kg"},
-          source: "tcs.yaml prop node: 1.15 kg dry x 896 + 0.4 kg propellant x 2000 J/kg/K (comment)"}
+  - name: propulsion unit dry
+    cbe: {derive: "wet - mp",
+          refs: {wet: "ext:d2.prop_unit.wet_mass_kg",
+                 mp: "subsystems/prop.yaml:propellant_mass_kg"},
+          source: "NPT30-I2-1U wet mass 1.2 kg less prop.yaml iodine load (D2 X-01; check: tcs.yaml prop + thruster nodes give 0.832 kg)"}
     category: {A: C, B: C, C: B, D: B}
   - name: unallocated (X-01)
     cbe: {remainder_of: {eosat1: "subsystems/prop.yaml:sc_dry_mass_kg"}}

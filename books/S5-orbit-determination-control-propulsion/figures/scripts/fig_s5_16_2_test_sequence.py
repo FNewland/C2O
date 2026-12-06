@@ -1,4 +1,4 @@
-"""Figure 16.2: test sequence for the EOSAT-1 propulsion module from components to the loaded spacecraft. Schematic."""
+"""Figure 16.2: test sequence for EOSAT-1's iodine thruster from the supplier's unit tests to the spacecraft. Schematic."""
 import json, math, sys
 from pathlib import Path
 HERE = Path(__file__).resolve()
@@ -14,10 +14,10 @@ OUT = VOL / "figures" / "out"
 def J(name):
     return json.loads((VOL / "analysis" / f"{name}_out.json").read_text())
 from matplotlib.patches import FancyBboxPatch
-rows = [("Components", ["tank: proof, leak,\nNDT (every unit)", "valves: cycling,\nleak, response", "thruster: hot fire,\nIsp(P), F(P), pulses", "PT, filter:\ncalibration, flow"]),
-        ("Module (dry)", ["proof of assembly\n1.5 x MDP lines", "helium leak\nat MEOP", "functional: valves,\nheater, PT", "vibration with\nsimulant"]),
-        ("Module (after env.)", ["helium leak\nrepeat", "functional\nrepeat", "flow test\n(pressure drop)", "cleanliness,\ndry-down"]),
-        ("Spacecraft", ["inhibit check\n(each one)", "arm/abort\nsoftware tests", "mass properties,\nthrust offset", "loading at launch\nsite, final leak"])]
+rows = [("Unit (supplier)", ["firing in vacuum:\nF, Isp, P (N1, LOW)", "neutralisers:\nemission, switchover", "reservoir warm-up,\nthermostat, loss", "cycle-life test\n(qual. unit, 1270)"]),
+        ("Unit (delivered,\niodine loaded)", ["mass, CG,\nthrust axis", "functional:\nPPU, heater, TM", "electrical:\n82 W line, trip", "EMC: RF discharge,\ngrid HV"]),
+        ("Spacecraft\n(environment)", ["vibration and shock\nwith iodine loaded", "TVAC: warm-up,\nmodule temperature", "functional\nrepeat", "plume view and\ncontamination check"]),
+        ("Spacecraft\n(final)", ["inhibit check\n(each one)", "arm/abort\nsoftware tests", "mass properties,\nthrust offset", "hazardous-material\ndeclaration"])]
 fig, ax = plt.subplots(figsize=(8.6, 4.2)); ax.axis("off"); ax.grid(False)
 for j, (lab, items) in enumerate(rows):
     y = 3.3 - j * 1.0

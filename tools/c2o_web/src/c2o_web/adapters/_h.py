@@ -79,7 +79,7 @@ def thin(xs, ys_list, n=MAX_POINTS):
 
 def series(name, xs, ys, **kw) -> dict:
     x2, (y2,) = thin([num(v) for v in xs], [[num(v) for v in ys]])
-    return {"name": str(name), "x": x2, "y": y2, **kw}
+    return {"name": name if isinstance(name, dict) else str(name), "x": x2, "y": y2, **kw}
 
 
 def spans(t, flags, on=False):
@@ -139,3 +139,17 @@ def vs(c):
 
 def panel(kind, pid, title, **kw) -> dict:
     return {"type": kind, "id": pid, "title": title, **kw}
+
+
+_SUP = str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹")
+
+
+def sci(v, digits=3) -> dict:
+    """A small or large number as raw text in the page's style: 4.50×10⁻³ (plain below 4 decades)."""
+    v = num(v)
+    if v is None:
+        return {"raw": "–"}
+    if v == 0 or 1e-3 <= abs(v) < 1e5:
+        return {"raw": f"{v:.{digits}g}"}
+    m, e = f"{v:.{digits - 1}e}".split("e")
+    return {"raw": f"{m}×10{str(int(e)).translate(_SUP)}"}

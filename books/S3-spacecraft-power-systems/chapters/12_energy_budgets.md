@@ -22,7 +22,7 @@ By the end of this chapter you will be able to:
 
 A power budget has two halves. The **peak power** half lists the largest simultaneous draw in each mode and checks it against what the bus, the converters, the battery's discharge rate and the distribution can deliver (Chapters 9 and 10). The **energy** half integrates power over an orbit and checks that the battery ends each orbit where it started, with margin. On a spacecraft with a battery-clamped bus and an array sized for orbit average, the energy half sizes the array and the battery; the peak half sizes the hardware between them.
 
-EOSAT-1's peak draw, with every line at its worst-case power at once, is 80.0 W (Chapter 10, Table 10.1). No mode ever does that: the propulsion catalyst-bed heater and the imaging chain are never on together, and the cooler is on for 1300 s of an imaging orbit. The energy budget is what governs the design, and this chapter is about it.
+EOSAT-1's peak draw, with every line at its worst-case power at once, is 148.0 W (Chapter 10, Table 10.1; 80.0 W with the former 14 W propulsion line). No mode ever does that: an iodine arc and the imaging chain are never on together, and the cooler is on for 1300 s of an imaging orbit. The energy budget is what governs the design, and this chapter is about it.
 
 ### 12.1.2 Mode tables
 
@@ -110,20 +110,19 @@ Commissioning switches on and tests each unit, including the imaging chain, at t
 | FPA cooler, 1300 s per orbit at 15 W | 3.440 |
 | Battery heater off (cooler and FINE dissipation keep the battery warm) | −0.370 |
 | **Nominal + three captures** | **26.52** (simulator 26.47) |
-| Catalyst-bed heater, 1200 s at 12 W | 2.540 |
-| Valve electronics, 1232 s at 2 W | 0.435 |
-| AOCS SLEW during the 32 s burn (+3 W) | 0.017 |
+| Iodine thruster arc, 27.1 Wh per orbit (warm-up, ignition, 20 min at 60 W, standby) | 17.21 |
 | Transmitter at 35 % commanding duty | 0.340 |
 | Battery heater off | −0.370 |
-| **Manoeuvre orbit** | **25.83** (simulator 25.82) |
+| **Manoeuvre orbit, one arc** | **40.05** (simulator 39.2, S5 Chapter 10) |
+| *Former module: catbed 1200 s at 12 W, valves, 32 s burn* | *manoeuvre orbit 25.83 (simulator 25.82)* |
 
-*[Source: power_budget.py profile timelines; eps.yaml; aocs.yaml; prop.yaml; simulation.yaml]*
+*[Source: power_budget.py profile timelines; eps.yaml; aocs.yaml; prop.yaml; simulation.yaml; S5 Chapter 10 for the 27.1 Wh arc]*
 
 The cooler dominates the imaging increment: it costs six times as much as the extra pointing and the payload together. Any reduction of the imaging budget would start with the cooler's on-time. With three captures per orbit the GSFC margin is 41.9 % and the surplus 30.16 Wh per orbit.
 
 ### 12.2.5 Manoeuvres
 
-**Worked example 12.4: a drag make-up manoeuvre.** The propulsion line carries the catalyst-bed heater (12 W) and the valve electronics (2 W) (prop.yaml). A burn needs about 20 minutes of catalyst-bed preheat, then a 32 s burn (prop.yaml comment; NOM-013). Table 12.2 gives the orbit-average cost: 2.96 W above nominal, almost all of it the preheat. A manoeuvre orbit has a GSFC margin of 43.4 % and a surplus of 31.24 Wh. The simulator's manoeuvre profile, which repeats the manoeuvre every orbit, closes at a ratio of 1.75 at EOL (power_budget.py). EOSAT-1's propulsion plan is dominated by its end-of-life perigee lowering, flown as six burns (prop.yaml); even one manoeuvre per day would add only 0.19 W to the daily average (problem 12.8). Propulsion never constrains the budget; it constrains the schedule, because a preheat that overlapped an imaging orbit's cooler would raise that orbit's load to 29.48 W.
+**Worked example 12.4: a manoeuvre orbit.** Since 4 December 2026 the propulsion line carries the iodine thruster: 60 W while firing, a 20 W reservoir heater and 2 W of power-unit standby, 82 W in all (`simulation.yaml` `eps.line_power_w.prop`). One 20-minute arc per orbit, with its warm-up and ignition, costs 27.1 Wh (S5 Chapter 10), an orbit average of 27.1 × 3600 / 5669.3 = 17.21 W. Table 12.2 gives the manoeuvre orbit: 40.05 W, 17.18 W above nominal. At EOL and the worst β the generation/load ratio is 1.14, the GSFC margin 12.3 % and the surplus 8.85 Wh per orbit (`analysis/ch12_budget.py`); S5's simulator run gives 39.2 W and 1.15. The disposal campaign flies an arc on every orbit for 30 days, so this is a sustained case, not an occasional one: it is the tightest routine profile in Table 12.3 after continuous imaging, and the operations rule must keep imaging and the cooler off arc orbits (S3-DR-27; D4-DR-16). The former monopropellant module cost 2.96 W above nominal (a 20-minute catalyst-bed preheat and a 32 s burn), and propulsion then constrained only the schedule.
 
 ### 12.2.6 Safe mode
 
@@ -145,7 +144,7 @@ At end of life EOSAT-1 lowers its perigee with its propulsion and is then passiv
 | Commissioning, imaging tests (BOL) | 49.12 | 26.47 | +32.63 (+35.66) |
 | Routine, nominal (EOL) | 45.07 | 22.86 | +32.10 (+34.97) |
 | Routine, three captures (EOL) | 45.07 | 26.47 | +26.63 (+29.28) |
-| Manoeuvre orbit (EOL) | 45.07 | 25.82 | +27.62 (+30.31) |
+| Manoeuvre orbit, one iodine arc (EOL) | 45.07 | 40.05 (simulator 39.2) | +7.91 |
 | Continuous imaging (EOL) | 45.07 | 46.10 | −3.09 (−1.63) |
 | Safe, Sun-pointing survival (EOL) | 51.50 | 12.14 | +57.85 (+61.98) |
 
@@ -237,7 +236,7 @@ A budget that exists in only one form cannot be checked. EOSAT-1's has three, bu
 | Generation, worst β, BOL (W) | — | 49.78 | 49.12 | +1.3 % |
 | Nominal load (W) | 22.87 | — | 22.86 | — |
 | Imaging-orbit load (W) | 26.52 | — | 26.47 | — |
-| Manoeuvre-orbit load (W) | 25.83 | — | 25.82 | — |
+| Manoeuvre-orbit load (W) | 40.05 | — | 39.2 (S5) | — |
 | Surplus per orbit, worst β (Wh) | 35.91 (with closed-form generation) | | 34.97 | +2.7 % |
 | Sustainable imaging duty, $r$ = 1.10 | 77.3 % | | 77.9 % | −0.6 points |
 
@@ -254,7 +253,7 @@ The simulator's value is that it integrates everything together over many orbits
 ## Summary
 
 - EOSAT-1's nominal orbit-average load is 22.87 W bottom up (simulator 22.86 W). Against 45.67 W of EOL generation at the worst β, the GSFC margin is 49.9 % and the surplus 35.9 Wh per orbit; the same budget is a 99.7 % margin in the load-referenced form, so the definition must always be stated.
-- An imaging orbit with three captures costs 26.5 W and a manoeuvre orbit 25.8 W; the FPA cooler is most of the imaging increment and the catalyst-bed preheat most of the manoeuvre increment.
+- An imaging orbit with three captures costs 26.5 W and an orbit with one iodine thruster arc 40.1 W (ratio 1.14 at EOL); the FPA cooler is most of the imaging increment and the 60 W firing most of the manoeuvre increment.
 - Before wing deployment the battery loses 3.3 to 6.2 Wh per orbit, reaching the 50 % LEOP abort threshold after 10 to 19 hours, or after 3 hours with no generation; with the wings out the battery refills in one orbit.
 - The sustainable imaging duty at a 1.10 margin ratio is 77 % at the worst β and EOL, matching the planner's warning; thermal (32 %) and illumination (64 %) limits bind first.
 - The worst-generation β (−30.7°) sizes the array; the longest eclipse (−20.6°) sizes the battery. At five years the budget still closes at a ratio of 1.87.
@@ -292,7 +291,7 @@ The simulator's value is that it integrates everything together over many orbits
 12.5 92.7 %.
 12.6 15.87 W; 65.2 %.
 12.7 15 Wh.
-12.8 2.96 W on a manoeuvre orbit; 0.19 W as a daily average.
+12.8 17.18 W on a manoeuvre orbit; 1.13 W as a daily average for one arc per day (17.18 / 15.24). (Former module: 2.96 W and 0.19 W.)
 12.9 1.17 W.
 
 *[Source: analysis/ch12_problems.py; out/ch12_problems.json]*

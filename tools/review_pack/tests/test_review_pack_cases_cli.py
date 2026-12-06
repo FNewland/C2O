@@ -17,7 +17,7 @@ def test_build_pdr_example(tmp_path, capsys):
     assert rc == 1                                    # mass margin negative at PDR (D2 9A), as se_trace reports
     md = capsys.readouterr().out
     assert "**Recommended outcome: GO WITH ACTIONS**" in md
-    assert "| mass | d1_table_8_4 | 14.947 kg | 12.00 kg | -2.947 kg | -24.6 % |" in md
+    assert "| mass | d1_table_8_4 | 14.961 kg | 12.00 kg | -2.961 kg | -24.7 % |" in md
     rows = list(csv.reader(io.StringIO((out / "rid_sheet.csv").read_text(encoding="utf-8"))))
     assert rows[0][0] == "RID" and rows[1][0] == "PDR-RID-NEW-01"
     assert json.loads((out / "pack.json").read_text(encoding="utf-8"))["result"]["gates"]["outcome"] == "GO WITH ACTIONS"

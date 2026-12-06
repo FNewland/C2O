@@ -1,0 +1,25 @@
+schema: c2o.eosat1_extensions/1
+# Values EOSAT-1's configuration does not define, as P1 Optical Payloads defines them in
+# books/P1-optical-payloads/EOSAT1_EXTENSIONS.md (X-nn = EXTENSION, A-nn = ASSUMPTION).
+# This overlay only restates the book's table so that case files can reference the values
+# by key; the book stays the authority. It never overrides a config value.
+volume: P1
+extensions:
+  - {key: p1.optics.f_number, value: 2.8, reason: "X-02 working f-number (D = 30.2 mm)", source: "books/P1-optical-payloads/EOSAT1_EXTENSIONS.md X-02"}
+  - {key: p1.detector.read_noise_e, value: 25.0, reason: "X-04 read noise, e- rms", source: "EOSAT1_EXTENSIONS.md X-04"}
+  - {key: p1.detector.full_well_e, value: 40000.0, reason: "X-04 full-well capacity, e-", source: "EOSAT1_EXTENSIONS.md X-04"}
+  - {key: p1.detector.dark_e_per_s, value: 200.0, reason: "X-04 dark signal at -15 C, e-/s", source: "EOSAT1_EXTENSIONS.md X-04"}
+  - {key: p1.qe.443, value: 0.45, reason: "X-04 QE at 443 nm", source: "EOSAT1_EXTENSIONS.md X-04"}
+  - {key: p1.qe.560, value: 0.60, reason: "X-04 QE at 560 nm", source: "EOSAT1_EXTENSIONS.md X-04"}
+  - {key: p1.qe.665, value: 0.58, reason: "X-04 QE at 665 nm", source: "EOSAT1_EXTENSIONS.md X-04"}
+  - {key: p1.qe.865, value: 0.30, reason: "X-04 QE at 865 nm", source: "EOSAT1_EXTENSIONS.md X-04"}
+  - {key: p1.tau.443, value: 0.65, reason: "X-05 lens x filter in-band transmittance", source: "EOSAT1_EXTENSIONS.md X-05"}
+  - {key: p1.tau.560, value: 0.72, reason: "X-05", source: "EOSAT1_EXTENSIONS.md X-05"}
+  - {key: p1.tau.665, value: 0.72, reason: "X-05", source: "EOSAT1_EXTENSIONS.md X-05"}
+  - {key: p1.tau.865, value: 0.70, reason: "X-05", source: "EOSAT1_EXTENSIONS.md X-05"}
+  - {key: p1.width.443, value: 20.0, unit: nm, reason: "X-06 band width (manual 06 sec. 2.1)", source: "EOSAT1_EXTENSIONS.md X-06"}
+  - {key: p1.width.560, value: 35.0, unit: nm, reason: "X-06", source: "EOSAT1_EXTENSIONS.md X-06"}
+  - {key: p1.width.665, value: 30.0, unit: nm, reason: "X-06", source: "EOSAT1_EXTENSIONS.md X-06"}
+  - {key: p1.width.865, value: 40.0, unit: nm, reason: "X-06", source: "EOSAT1_EXTENSIONS.md X-06"}
+  - {key: p1.mtf.aberration_nyquist, value: 0.75, reason: "A-01 residual aberration + fabrication MTF factor at Nyquist (ASSUMPTION)", source: "EOSAT1_EXTENSIONS.md A-01"}
+  - {key: p1.pointing.jitter_px_rms, value: 0.10, reason: "A-02 high-frequency LOS jitter within one dwell, px rms (ASSUMPTION)", source: "EOSAT1_EXTENSIONS.md A-02"}

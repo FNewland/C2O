@@ -1,0 +1,1194 @@
+metadata:
+  title: EOSAT-1 PFM harness, P1 baseline
+  generator: c2o-harness
+connectors:
+  PL-J1:
+    type: micro-d
+    subtype: plug
+    pincount: 9
+    pinlabels:
+    - PWR_fpa_cooler.supply
+    - NC
+    - NC
+    - PWR_payload.return
+    - NC
+    - PWR_payload.supply
+    - KO
+    - PWR_fpa_cooler.return
+    - NC
+  PL-J2:
+    type: micro-d
+    subtype: plug
+    pincount: 9
+    pinlabels:
+    - CAN_A.H_out
+    - CAN_A.L_out
+    - CAN_B.H_out
+    - CAN_B.L_out
+    - PL_CMD.A
+    - PL_TLM.A
+    - PL_TLM.B
+    - NC
+    - PL_CMD.B
+  ST1-J1:
+    type: micro-d
+    subtype: plug
+    pincount: 9
+    pinlabels:
+    - PWR5_ST1.supply
+    - ST1_LINK.A
+    - ST1_LINK.B
+    - NC
+    - NC
+    - NC
+    - NC
+    - PWR5_ST1.return
+    - NC
+  ST2-J1:
+    type: micro-d
+    subtype: plug
+    pincount: 9
+    pinlabels:
+    - PWR5_ST2.supply
+    - ST2_LINK.A
+    - ST2_LINK.B
+    - NC
+    - NC
+    - NC
+    - NC
+    - PWR5_ST2.return
+    - NC
+  PROP-J1:
+    type: micro-d
+    subtype: plug
+    pincount: 21
+    pinlabels:
+    - PWR_prop.supply
+    - PWR_prop.supply
+    - PWR_prop.supply
+    - CAN_A.H_in
+    - CAN_A.L_in
+    - CAN_A.H_out
+    - CAN_A.L_out
+    - CAN_B.H_in
+    - CAN_B.L_in
+    - CAN_B.H_out
+    - CAN_B.L_out
+    - NC
+    - NC
+    - NC
+    - NC
+    - PWR_prop.return
+    - PWR_prop.return
+    - PWR_prop.return
+    - NC
+    - NC
+    - NC
+  ANT_Z-J1:
+    type: sma
+    subtype: plug
+    style: simple
+    pincount: 1
+    pinlabels:
+    - RF_sband_patch_zenith.core
+  ANT_N-J1:
+    type: sma
+    subtype: plug
+    style: simple
+    pincount: 1
+    pinlabels:
+    - RF_sband_patch_nadir.core
+  ANT_U-J1:
+    type: mmcx
+    subtype: plug
+    style: simple
+    pincount: 1
+    pinlabels:
+    - RF_uhf_dipole.core
+  BAT-J1:
+    type: micro-d
+    subtype: plug
+    pincount: 9
+    pinlabels:
+    - PWR_htr_bat.supply
+    - BAT_TEMP.sig
+    - BAT_TEMP.rtn
+    - NC
+    - NC
+    - NC
+    - NC
+    - PWR_htr_bat.return
+    - NC
+  PDM-J1:
+    type: micro-d
+    subtype: plug
+    pincount: 37
+    pinlabels:
+    - PWR_prop.supply
+    - PWR_prop.supply
+    - PWR_prop.supply
+    - PWR_htr_bat.supply
+    - KO
+    - PWR_aocs_wheels.return
+    - PWR_fpa_cooler.return
+    - KO
+    - PWR_payload.supply
+    - BW_PY.cmd
+    - KO
+    - PWR_payload.return
+    - PWR_htr_obc.return
+    - KO
+    - BW_MY.cmd
+    - KO
+    - PWR_ttc_rx.return
+    - PWR_ttc_tx.return
+    - PWR_obc.return
+    - PWR_aocs_wheels.supply
+    - PWR_fpa_cooler.supply
+    - PWR_ttc_tx.supply
+    - KO
+    - PWR_prop.return
+    - PWR_prop.return
+    - PWR_prop.return
+    - KO
+    - PWR_obc.supply
+    - PWR_htr_obc.supply
+    - KO
+    - BW_PY.rtn
+    - KO
+    - PWR_ttc_rx.supply
+    - NC
+    - NC
+    - BW_MY.rtn
+    - PWR_htr_bat.return
+  PDM-J2:
+    type: micro-d
+    subtype: plug
+    pincount: 15
+    pinlabels:
+    - CAN_A.H_in
+    - CAN_A.L_in
+    - CAN_A.H_out
+    - CAN_A.L_out
+    - CAN_B.H_in
+    - CAN_B.L_in
+    - CAN_B.H_out
+    - CAN_B.L_out
+    - DEP_PY.sig
+    - DEP_PY.rtn
+    - DEP_MY.sig
+    - DEP_MY.rtn
+    - NC
+    - NC
+    - NC
+  OBC-J1:
+    type: micro-d
+    subtype: plug
+    pincount: 9
+    pinlabels:
+    - PWR_obc.supply
+    - NC
+    - NC
+    - PWR_htr_obc.return
+    - NC
+    - PWR_htr_obc.supply
+    - KO
+    - PWR_obc.return
+    - NC
+  OBC-J2:
+    type: micro-d
+    subtype: plug
+    pincount: 21
+    pinlabels:
+    - CAN_A.H_in
+    - CAN_A.L_in
+    - CAN_A.H_out
+    - CAN_A.L_out
+    - CAN_B.H_in
+    - CAN_B.L_in
+    - CAN_B.H_out
+    - CAN_B.L_out
+    - PL_CMD.A
+    - PL_CMD.B
+    - PL_TLM.A
+    - BAT_TEMP.sig
+    - BAT_TEMP.rtn
+    - NC
+    - NC
+    - NC
+    - NC
+    - NC
+    - NC
+    - NC
+    - PL_TLM.B
+  TTC-J1:
+    type: micro-d
+    subtype: plug
+    pincount: 9
+    pinlabels:
+    - PWR_ttc_tx.supply
+    - CAN_A.H_in
+    - CAN_A.L_in
+    - PWR_ttc_rx.return
+    - CAN_B.H_in
+    - PWR_ttc_rx.supply
+    - KO
+    - PWR_ttc_tx.return
+    - CAN_B.L_in
+  TTC-J2:
+    type: sma
+    subtype: plug
+    style: simple
+    pincount: 1
+    pinlabels:
+    - RF_sband_patch_zenith.core
+  TTC-J3:
+    type: sma
+    subtype: plug
+    style: simple
+    pincount: 1
+    pinlabels:
+    - RF_sband_patch_nadir.core
+  TTC-J4:
+    type: mmcx
+    subtype: plug
+    style: simple
+    pincount: 1
+    pinlabels:
+    - RF_uhf_dipole.core
+  ADCS-J1:
+    type: micro-d
+    subtype: plug
+    pincount: 15
+    pinlabels:
+    - PWR_aocs_wheels.supply
+    - KO
+    - PWR5_ST2.return
+    - PWR5_GPS.return
+    - KO
+    - PWR5_GPS.supply
+    - PWR5_ST1.supply
+    - PWR5_ST2.supply
+    - NC
+    - NC
+    - PWR_aocs_wheels.return
+    - PWR5_ST1.return
+    - KO
+    - NC
+    - NC
+  ADCS-J2:
+    type: micro-d
+    subtype: plug
+    pincount: 15
+    pinlabels:
+    - CAN_A.H_in
+    - CAN_A.L_in
+    - CAN_A.H_out
+    - CAN_A.L_out
+    - CAN_B.H_in
+    - CAN_B.L_in
+    - CAN_B.H_out
+    - CAN_B.L_out
+    - ST1_LINK.A
+    - ST1_LINK.B
+    - ST2_LINK.A
+    - ST2_LINK.B
+    - NC
+    - NC
+    - NC
+  GPS-J1:
+    type: micro-d
+    subtype: plug
+    pincount: 15
+    pinlabels:
+    - PWR5_GPS.supply
+    - CAN_A.H_in
+    - CAN_A.L_in
+    - CAN_A.H_out
+    - CAN_A.L_out
+    - CAN_B.H_in
+    - CAN_B.L_in
+    - CAN_B.H_out
+    - NC
+    - NC
+    - PWR5_GPS.return
+    - NC
+    - NC
+    - NC
+    - CAN_B.L_out
+  WING_PY-J1:
+    type: micro-d
+    subtype: plug
+    pincount: 9
+    pinlabels:
+    - BW_PY.cmd
+    - DEP_PY.sig
+    - DEP_PY.rtn
+    - NC
+    - NC
+    - NC
+    - NC
+    - BW_PY.rtn
+    - NC
+  WING_MY-J1:
+    type: micro-d
+    subtype: plug
+    pincount: 9
+    pinlabels:
+    - BW_MY.cmd
+    - DEP_MY.sig
+    - DEP_MY.rtn
+    - NC
+    - NC
+    - NC
+    - NC
+    - BW_MY.rtn
+    - NC
+cables:
+  PWR_obc:
+    wirecount: 2
+    length: 0.252
+    colors:
+    - RD
+    - BK
+    wirelabels:
+    - W001 supply
+    - W002 return
+    gauge: 24 AWG
+    type: twisted pair
+  PWR_ttc_rx:
+    wirecount: 2
+    length: 0.286
+    colors:
+    - RD
+    - BK
+    wirelabels:
+    - W003 supply
+    - W004 return
+    gauge: 24 AWG
+    type: twisted pair
+  PWR_ttc_tx:
+    wirecount: 2
+    length: 0.286
+    colors:
+    - RD
+    - BK
+    wirelabels:
+    - W005 supply
+    - W006 return
+    gauge: 24 AWG
+    type: twisted pair
+  PWR_payload:
+    wirecount: 2
+    length: 0.283
+    colors:
+    - RD
+    - BK
+    wirelabels:
+    - W007 supply
+    - W008 return
+    gauge: 24 AWG
+    type: twisted pair
+  PWR_fpa_cooler:
+    wirecount: 2
+    length: 0.283
+    colors:
+    - RD
+    - BK
+    wirelabels:
+    - W009 supply
+    - W010 return
+    gauge: 24 AWG
+    type: twisted pair
+  PWR_htr_bat:
+    wirecount: 2
+    length: 0.252
+    colors:
+    - RD
+    - BK
+    wirelabels:
+    - W011 supply
+    - W012 return
+    gauge: 24 AWG
+    type: twisted pair
+  PWR_htr_obc:
+    wirecount: 2
+    length: 0.252
+    colors:
+    - RD
+    - BK
+    wirelabels:
+    - W013 supply
+    - W014 return
+    gauge: 24 AWG
+    type: twisted pair
+  PWR_aocs_wheels:
+    wirecount: 2
+    length: 0.206
+    colors:
+    - RD
+    - BK
+    wirelabels:
+    - W015 supply
+    - W016 return
+    gauge: 24 AWG
+    type: twisted pair
+  PWR_prop:
+    wirecount: 6
+    length: 0.286
+    colors:
+    - RD
+    - RD
+    - RD
+    - BK
+    - BK
+    - BK
+    wirelabels:
+    - W017 supply
+    - W018 supply
+    - W019 supply
+    - W020 return
+    - W021 return
+    - W022 return
+    gauge: 24 AWG
+    type: twisted
+  RF_sband_patch_zenith:
+    wirecount: 1
+    length: 0.251
+    colors:
+    - BN
+    category: bundle
+    type: coax
+  RF_sband_patch_nadir:
+    wirecount: 1
+    length: 0.553
+    colors:
+    - BN
+    category: bundle
+    type: coax
+  RF_uhf_dipole:
+    wirecount: 1
+    length: 0.22
+    colors:
+    - BN
+    category: bundle
+    type: coax
+  CAN_A-1:
+    wirecount: 2
+    length: 0.374
+    colors:
+    - WH
+    - BU
+    wirelabels:
+    - W026 H
+    - W027 L
+    gauge: 26 AWG
+    type: twisted pair
+    shield: true
+  CAN_A-2:
+    wirecount: 2
+    length: 0.297
+    colors:
+    - WH
+    - BU
+    wirelabels:
+    - W028 H
+    - W029 L
+    gauge: 26 AWG
+    type: twisted pair
+    shield: true
+  CAN_A-3:
+    wirecount: 2
+    length: 0.206
+    colors:
+    - WH
+    - BU
+    wirelabels:
+    - W030 H
+    - W031 L
+    gauge: 26 AWG
+    type: twisted pair
+    shield: true
+  CAN_A-4:
+    wirecount: 2
+    length: 0.275
+    colors:
+    - WH
+    - BU
+    wirelabels:
+    - W032 H
+    - W033 L
+    gauge: 26 AWG
+    type: twisted pair
+    shield: true
+  CAN_A-5:
+    wirecount: 2
+    length: 0.206
+    colors:
+    - WH
+    - BU
+    wirelabels:
+    - W034 H
+    - W035 L
+    gauge: 26 AWG
+    type: twisted pair
+    shield: true
+  CAN_A-6:
+    wirecount: 2
+    length: 0.263
+    colors:
+    - WH
+    - BU
+    wirelabels:
+    - W036 H
+    - W037 L
+    gauge: 26 AWG
+    type: twisted pair
+    shield: true
+  CAN_B-1:
+    wirecount: 2
+    length: 0.374
+    colors:
+    - WH
+    - BU
+    wirelabels:
+    - W038 H
+    - W039 L
+    gauge: 26 AWG
+    type: twisted pair
+    shield: true
+  CAN_B-2:
+    wirecount: 2
+    length: 0.297
+    colors:
+    - WH
+    - BU
+    wirelabels:
+    - W040 H
+    - W041 L
+    gauge: 26 AWG
+    type: twisted pair
+    shield: true
+  CAN_B-3:
+    wirecount: 2
+    length: 0.206
+    colors:
+    - WH
+    - BU
+    wirelabels:
+    - W042 H
+    - W043 L
+    gauge: 26 AWG
+    type: twisted pair
+    shield: true
+  CAN_B-4:
+    wirecount: 2
+    length: 0.275
+    colors:
+    - WH
+    - BU
+    wirelabels:
+    - W044 H
+    - W045 L
+    gauge: 26 AWG
+    type: twisted pair
+    shield: true
+  CAN_B-5:
+    wirecount: 2
+    length: 0.206
+    colors:
+    - WH
+    - BU
+    wirelabels:
+    - W046 H
+    - W047 L
+    gauge: 26 AWG
+    type: twisted pair
+    shield: true
+  CAN_B-6:
+    wirecount: 2
+    length: 0.263
+    colors:
+    - WH
+    - BU
+    wirelabels:
+    - W048 H
+    - W049 L
+    gauge: 26 AWG
+    type: twisted pair
+    shield: true
+  PL_CMD:
+    wirecount: 2
+    length: 0.351
+    colors:
+    - WH
+    - YE
+    wirelabels:
+    - W050 A
+    - W051 B
+    gauge: 26 AWG
+    type: twisted pair
+    shield: true
+  PL_TLM:
+    wirecount: 2
+    length: 0.351
+    colors:
+    - WH
+    - YE
+    wirelabels:
+    - W052 A
+    - W053 B
+    gauge: 26 AWG
+    type: twisted pair
+    shield: true
+  ST1_LINK:
+    wirecount: 2
+    length: 0.341
+    colors:
+    - WH
+    - YE
+    wirelabels:
+    - W054 A
+    - W055 B
+    gauge: 26 AWG
+    type: twisted pair
+    shield: true
+  ST2_LINK:
+    wirecount: 2
+    length: 0.341
+    colors:
+    - WH
+    - YE
+    wirelabels:
+    - W056 A
+    - W057 B
+    gauge: 26 AWG
+    type: twisted pair
+    shield: true
+  PWR5_ST1:
+    wirecount: 2
+    length: 0.329
+    colors:
+    - RD
+    - BK
+    wirelabels:
+    - W058 supply
+    - W059 return
+    gauge: 24 AWG
+    type: twisted pair
+  PWR5_ST2:
+    wirecount: 2
+    length: 0.329
+    colors:
+    - RD
+    - BK
+    wirelabels:
+    - W060 supply
+    - W061 return
+    gauge: 24 AWG
+    type: twisted pair
+  PWR5_GPS:
+    wirecount: 2
+    length: 0.263
+    colors:
+    - RD
+    - BK
+    wirelabels:
+    - W062 supply
+    - W063 return
+    gauge: 24 AWG
+    type: twisted pair
+  BAT_TEMP:
+    wirecount: 2
+    length: 0.297
+    colors:
+    - WH
+    - BK
+    wirelabels:
+    - W064 sig
+    - W065 rtn
+    gauge: 26 AWG
+    type: twisted pair
+  BW_PY:
+    wirecount: 2
+    length: 0.415
+    colors:
+    - OG
+    - BK
+    wirelabels:
+    - W066 cmd
+    - W067 rtn
+    gauge: 24 AWG
+    type: twisted pair
+  BW_MY:
+    wirecount: 2
+    length: 0.415
+    colors:
+    - OG
+    - BK
+    wirelabels:
+    - W068 cmd
+    - W069 rtn
+    gauge: 24 AWG
+    type: twisted pair
+  DEP_PY:
+    wirecount: 2
+    length: 0.427
+    colors:
+    - WH
+    - BK
+    wirelabels:
+    - W070 sig
+    - W071 rtn
+    gauge: 26 AWG
+    type: twisted pair
+  DEP_MY:
+    wirecount: 2
+    length: 0.427
+    colors:
+    - WH
+    - BK
+    wirelabels:
+    - W072 sig
+    - W073 rtn
+    gauge: 26 AWG
+    type: twisted pair
+connections:
+- - PDM-J1:
+    - 28
+  - PWR_obc:
+    - 1
+  - OBC-J1:
+    - 1
+- - PDM-J1:
+    - 19
+  - PWR_obc:
+    - 2
+  - OBC-J1:
+    - 8
+- - PDM-J1:
+    - 33
+  - PWR_ttc_rx:
+    - 1
+  - TTC-J1:
+    - 6
+- - PDM-J1:
+    - 17
+  - PWR_ttc_rx:
+    - 2
+  - TTC-J1:
+    - 4
+- - PDM-J1:
+    - 22
+  - PWR_ttc_tx:
+    - 1
+  - TTC-J1:
+    - 1
+- - PDM-J1:
+    - 18
+  - PWR_ttc_tx:
+    - 2
+  - TTC-J1:
+    - 8
+- - PDM-J1:
+    - 9
+  - PWR_payload:
+    - 1
+  - PL-J1:
+    - 6
+- - PDM-J1:
+    - 12
+  - PWR_payload:
+    - 2
+  - PL-J1:
+    - 4
+- - PDM-J1:
+    - 21
+  - PWR_fpa_cooler:
+    - 1
+  - PL-J1:
+    - 1
+- - PDM-J1:
+    - 7
+  - PWR_fpa_cooler:
+    - 2
+  - PL-J1:
+    - 8
+- - PDM-J1:
+    - 4
+  - PWR_htr_bat:
+    - 1
+  - BAT-J1:
+    - 1
+- - PDM-J1:
+    - 37
+  - PWR_htr_bat:
+    - 2
+  - BAT-J1:
+    - 8
+- - PDM-J1:
+    - 29
+  - PWR_htr_obc:
+    - 1
+  - OBC-J1:
+    - 6
+- - PDM-J1:
+    - 13
+  - PWR_htr_obc:
+    - 2
+  - OBC-J1:
+    - 4
+- - PDM-J1:
+    - 20
+  - PWR_aocs_wheels:
+    - 1
+  - ADCS-J1:
+    - 1
+- - PDM-J1:
+    - 6
+  - PWR_aocs_wheels:
+    - 2
+  - ADCS-J1:
+    - 11
+- - PDM-J1:
+    - 1
+  - PWR_prop:
+    - 1
+  - PROP-J1:
+    - 1
+- - PDM-J1:
+    - 2
+  - PWR_prop:
+    - 2
+  - PROP-J1:
+    - 2
+- - PDM-J1:
+    - 3
+  - PWR_prop:
+    - 3
+  - PROP-J1:
+    - 3
+- - PDM-J1:
+    - 24
+  - PWR_prop:
+    - 4
+  - PROP-J1:
+    - 16
+- - PDM-J1:
+    - 25
+  - PWR_prop:
+    - 5
+  - PROP-J1:
+    - 17
+- - PDM-J1:
+    - 26
+  - PWR_prop:
+    - 6
+  - PROP-J1:
+    - 18
+- - TTC-J2:
+    - 1
+  - RF_sband_patch_zenith:
+    - 1
+  - ANT_Z-J1:
+    - 1
+- - TTC-J3:
+    - 1
+  - RF_sband_patch_nadir:
+    - 1
+  - ANT_N-J1:
+    - 1
+- - TTC-J4:
+    - 1
+  - RF_uhf_dipole:
+    - 1
+  - ANT_U-J1:
+    - 1
+- - PL-J2:
+    - 1
+  - CAN_A-1:
+    - 1
+  - PROP-J1:
+    - 4
+- - PL-J2:
+    - 2
+  - CAN_A-1:
+    - 2
+  - PROP-J1:
+    - 5
+- - PROP-J1:
+    - 6
+  - CAN_A-2:
+    - 1
+  - PDM-J2:
+    - 1
+- - PROP-J1:
+    - 7
+  - CAN_A-2:
+    - 2
+  - PDM-J2:
+    - 2
+- - PDM-J2:
+    - 3
+  - CAN_A-3:
+    - 1
+  - ADCS-J2:
+    - 1
+- - PDM-J2:
+    - 4
+  - CAN_A-3:
+    - 2
+  - ADCS-J2:
+    - 2
+- - ADCS-J2:
+    - 3
+  - CAN_A-4:
+    - 1
+  - OBC-J2:
+    - 1
+- - ADCS-J2:
+    - 4
+  - CAN_A-4:
+    - 2
+  - OBC-J2:
+    - 2
+- - OBC-J2:
+    - 3
+  - CAN_A-5:
+    - 1
+  - GPS-J1:
+    - 2
+- - OBC-J2:
+    - 4
+  - CAN_A-5:
+    - 2
+  - GPS-J1:
+    - 3
+- - GPS-J1:
+    - 4
+  - CAN_A-6:
+    - 1
+  - TTC-J1:
+    - 2
+- - GPS-J1:
+    - 5
+  - CAN_A-6:
+    - 2
+  - TTC-J1:
+    - 3
+- - PL-J2:
+    - 3
+  - CAN_B-1:
+    - 1
+  - PROP-J1:
+    - 8
+- - PL-J2:
+    - 4
+  - CAN_B-1:
+    - 2
+  - PROP-J1:
+    - 9
+- - PROP-J1:
+    - 10
+  - CAN_B-2:
+    - 1
+  - PDM-J2:
+    - 5
+- - PROP-J1:
+    - 11
+  - CAN_B-2:
+    - 2
+  - PDM-J2:
+    - 6
+- - PDM-J2:
+    - 7
+  - CAN_B-3:
+    - 1
+  - ADCS-J2:
+    - 5
+- - PDM-J2:
+    - 8
+  - CAN_B-3:
+    - 2
+  - ADCS-J2:
+    - 6
+- - ADCS-J2:
+    - 7
+  - CAN_B-4:
+    - 1
+  - OBC-J2:
+    - 5
+- - ADCS-J2:
+    - 8
+  - CAN_B-4:
+    - 2
+  - OBC-J2:
+    - 6
+- - OBC-J2:
+    - 7
+  - CAN_B-5:
+    - 1
+  - GPS-J1:
+    - 6
+- - OBC-J2:
+    - 8
+  - CAN_B-5:
+    - 2
+  - GPS-J1:
+    - 7
+- - GPS-J1:
+    - 8
+  - CAN_B-6:
+    - 1
+  - TTC-J1:
+    - 5
+- - GPS-J1:
+    - 15
+  - CAN_B-6:
+    - 2
+  - TTC-J1:
+    - 9
+- - OBC-J2:
+    - 9
+  - PL_CMD:
+    - 1
+  - PL-J2:
+    - 5
+- - OBC-J2:
+    - 10
+  - PL_CMD:
+    - 2
+  - PL-J2:
+    - 9
+- - PL-J2:
+    - 6
+  - PL_TLM:
+    - 1
+  - OBC-J2:
+    - 11
+- - PL-J2:
+    - 7
+  - PL_TLM:
+    - 2
+  - OBC-J2:
+    - 21
+- - ADCS-J2:
+    - 9
+  - ST1_LINK:
+    - 1
+  - ST1-J1:
+    - 2
+- - ADCS-J2:
+    - 10
+  - ST1_LINK:
+    - 2
+  - ST1-J1:
+    - 3
+- - ADCS-J2:
+    - 11
+  - ST2_LINK:
+    - 1
+  - ST2-J1:
+    - 2
+- - ADCS-J2:
+    - 12
+  - ST2_LINK:
+    - 2
+  - ST2-J1:
+    - 3
+- - ADCS-J1:
+    - 7
+  - PWR5_ST1:
+    - 1
+  - ST1-J1:
+    - 1
+- - ADCS-J1:
+    - 12
+  - PWR5_ST1:
+    - 2
+  - ST1-J1:
+    - 8
+- - ADCS-J1:
+    - 8
+  - PWR5_ST2:
+    - 1
+  - ST2-J1:
+    - 1
+- - ADCS-J1:
+    - 3
+  - PWR5_ST2:
+    - 2
+  - ST2-J1:
+    - 8
+- - ADCS-J1:
+    - 6
+  - PWR5_GPS:
+    - 1
+  - GPS-J1:
+    - 1
+- - ADCS-J1:
+    - 4
+  - PWR5_GPS:
+    - 2
+  - GPS-J1:
+    - 11
+- - BAT-J1:
+    - 2
+  - BAT_TEMP:
+    - 1
+  - OBC-J2:
+    - 12
+- - BAT-J1:
+    - 3
+  - BAT_TEMP:
+    - 2
+  - OBC-J2:
+    - 13
+- - PDM-J1:
+    - 10
+  - BW_PY:
+    - 1
+  - WING_PY-J1:
+    - 1
+- - PDM-J1:
+    - 31
+  - BW_PY:
+    - 2
+  - WING_PY-J1:
+    - 8
+- - PDM-J1:
+    - 15
+  - BW_MY:
+    - 1
+  - WING_MY-J1:
+    - 1
+- - PDM-J1:
+    - 36
+  - BW_MY:
+    - 2
+  - WING_MY-J1:
+    - 8
+- - WING_PY-J1:
+    - 2
+  - DEP_PY:
+    - 1
+  - PDM-J2:
+    - 9
+- - WING_PY-J1:
+    - 3
+  - DEP_PY:
+    - 2
+  - PDM-J2:
+    - 10
+- - WING_MY-J1:
+    - 2
+  - DEP_MY:
+    - 1
+  - PDM-J2:
+    - 11
+- - WING_MY-J1:
+    - 3
+  - DEP_MY:
+    - 2
+  - PDM-J2:
+    - 12

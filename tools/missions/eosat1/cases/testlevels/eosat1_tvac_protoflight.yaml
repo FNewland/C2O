@@ -1,0 +1,109 @@
+schema: c2o.testlevels.thermal/1
+title: EOSAT-1 protoflight TVAC with the predicted ranges from the thermal cases
+route: gevs
+aft_from: predicted
+units:
+- name: battery (BPX)
+  predicted:
+  - 4.95 degC
+  - 23 degC
+  limits:
+  - 0 degC
+  - 45 degC
+- name: on-board computer
+  predicted:
+  - -8.08 degC
+  - 37.4 degC
+  limits:
+  - -25 degC
+  - 85 degC
+- name: imager
+  predicted:
+  - -28.1 degC
+  - 38.9 degC
+  limits:
+  - -20 degC
+  - 40 degC
+- name: iodine thruster module
+  predicted:
+  - -15 degC
+  - 47.1 degC
+  limits: &id001
+  - -40 degC
+  - 50 degC
+cycle:
+  rate_K_per_min: 1.0
+  dwell: 2 h
+  test: 3 h
+  n_cycles: 4
+  overhead:
+  - 24 h
+  - 8 h
+  - 24 h
+context:
+  phase: D
+seeded_from:
+- tool: thermnet
+  case: eosat1_cold_load_shed.yaml
+  output: battery.min_c
+  value: 4.95
+  unit: degC
+  into: units[0].predicted[0]
+- tool: thermnet
+  case: eosat1_hot_imaging.yaml
+  output: battery.max_c
+  value: 23.0
+  unit: degC
+  into: units[0].predicted[1]
+- tool: thermnet
+  case: eosat1_cold_load_shed.yaml
+  output: obc.min_c
+  value: -8.08
+  unit: degC
+  into: units[1].predicted[0]
+- tool: thermnet
+  case: eosat1_hot_imaging.yaml
+  output: obc.max_c
+  value: 37.4
+  unit: degC
+  into: units[1].predicted[1]
+- tool: thermnet
+  case: eosat1_cold_load_shed.yaml
+  output: payload.min_c
+  value: -28.1
+  unit: degC
+  into: units[2].predicted[0]
+- tool: thermnet
+  case: eosat1_hot_imaging.yaml
+  output: payload.max_c
+  value: 38.9
+  unit: degC
+  into: units[2].predicted[1]
+- tool: thermnet
+  case: eosat1_cold_load_shed.yaml
+  output: prop.min_c
+  value: -15.0
+  unit: degC
+  into: units[3].predicted[0]
+- tool: thermnet
+  case: eosat1_hot_arc_campaign.yaml
+  output: prop.max_c
+  value: 47.1
+  unit: degC
+  into: units[3].predicted[1]
+- tool: spacecdf
+  case: eosat1_study.yaml
+  output: payload_temp_min_c
+  value: -20.0
+  unit: degC
+  into: units[2].limits[0]
+- tool: spacecdf
+  case: eosat1_study.yaml
+  output: payload_temp_max_c
+  value: 40.0
+  unit: degC
+  into: units[2].limits[1]
+- tool: standard
+  output: 'NPT30-I2 brochure: operating temperature -40 to +50 degC'
+  value: *id001
+  into: units[3].limits

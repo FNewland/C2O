@@ -1,6 +1,6 @@
 # Chapter 13 — Chemical propulsion systems for small spacecraft
 
-Chapter 12 derived thrust, specific impulse and the rocket equation for a thruster in isolation. A thruster on its own moves nothing. It needs a tank that holds the propellant for years, a gas that pushes the propellant out, valves that keep it in until a burn is wanted, a filter that keeps particles out of a throat a third of a millimetre across, sensors that tell the ground what is happening, heaters, harness and software. This chapter designs that system. It starts with the architecture common to every small chemical propulsion module, develops the blowdown feed system that EOSAT-1 uses and the regulated alternative, and compares cold gas, warm gas and monopropellants, including the two green monopropellants that have displaced hydrazine on small spacecraft. It then defines the interfaces a monopropellant module places on the rest of the spacecraft (power, heat, attitude and software) and draws the schematic with its inhibits. The last section takes EOSAT-1's 1U module apart and puts the pieces back together with the numbers of `prop.yaml`. Two design-review findings come out of that exercise: the thrust offset puts more angular momentum into the wheels than they can store, and the tank pressure in a credible hot case exceeds both the configured 22 bar and the 24 bar arm interlock. Every number is computed by `analysis/ch13_blowdown.py`, `analysis/ch13_interfaces.py` and `analysis/ch13_problems.py` and recorded in `analysis/NUMBERS_ch13.md`.
+Chapter 12 derived thrust, specific impulse and the rocket equation for a thruster in isolation. A thruster on its own moves nothing. It needs a tank that holds the propellant for years, a gas that pushes the propellant out, valves that keep it in until a burn is wanted, a filter that keeps particles out of a throat a third of a millimetre across, sensors that tell the ground what is happening, heaters, harness and software. This chapter designs that system. It starts with the architecture common to every small chemical propulsion module, develops the blowdown feed system and the regulated alternative, and compares cold gas, warm gas and monopropellants, including the two green monopropellants that have displaced hydrazine on small spacecraft. It then defines the interfaces a monopropellant module places on the rest of the spacecraft (power, heat, attitude and software) and draws the schematic with its inhibits. Section 13.6 takes apart the 1U LMP-103S blowdown module that EOSAT-1 carried until December 2026 and puts it back together as a complete worked design; two design-review findings came out of that exercise, on the thrust-offset momentum and on the tank pressure in a hot case. Section 13.7 explains why EOSAT-1 then gave the module up: built in Canada, the module, its ADN propellant and its tank would be controlled goods, and the spacecraft now flies an iodine electric thruster (Chapter 14). Chemical propulsion stays in this book because most small missions that need a few tens of metres per second in minutes still choose it, and because the engineering of tanks, valves, catalyst beds and inhibits is the background against which any alternative is judged. Every number is computed by `analysis/ch13_blowdown.py`, `analysis/ch13_interfaces.py` and `analysis/ch13_problems.py` and recorded in `analysis/NUMBERS_ch13.md`; the former module's values are held explicitly in `analysis/ch09_common.py`.
 
 ## Learning outcomes
 
@@ -57,7 +57,7 @@ If the expansion is too fast for heat to reach the gas, the gas cools as it expa
 
 $$P_{ad} = P_1 \left( \frac{V_{u,1}}{V_{u,2}} \right)^{\gamma}, \qquad T_{ad} = T_1 \left( \frac{V_{u,1}}{V_{u,2}} \right)^{\gamma - 1}$$
 
-The real process lies between the two limits. Over a long series of short burns separated by hours, heat flows back into the gas between burns and the isothermal law is close; within a single long burn, the gas loses temperature and the pressure dips below the isothermal value, recovering afterwards. The time constant of that heat exchange decides which limit applies. In weightlessness there is no natural convection in the ullage, so heat reaches the gas mainly by conduction from the tank wall and the diaphragm. A rough estimate for a tank of EOSAT-1's size, treating the ullage as a conducting gas layer a few times thicker than its mean depth, gives a time constant of about 110 s [ASSUMPTION: conduction-limited film coefficient; order of magnitude only]. That is the same order as a disposal burn of 330–450 s (Chapter 9), so neither limit holds exactly during the longest burns, and Worked example 13.1 computes both.
+The real process lies between the two limits. Over a long series of short burns separated by hours, heat flows back into the gas between burns and the isothermal law is close; within a single long burn, the gas loses temperature and the pressure dips below the isothermal value, recovering afterwards. The time constant of that heat exchange decides which limit applies. In weightlessness there is no natural convection in the ullage, so heat reaches the gas mainly by conduction from the tank wall and the diaphragm. A rough estimate for a tank the size of EOSAT-1's former 560 cm³ tank, treating the ullage as a conducting gas layer a few times thicker than its mean depth, gives a time constant of about 110 s [ASSUMPTION: conduction-limited film coefficient; order of magnitude only]. That is the same order as one of the former module's disposal burns of 330–450 s (Chapter 9, Worked example 9.4), so neither limit holds exactly during the longest burns, and Worked example 13.1 computes both.
 
 ### 13.2.2 Regulated and pump-fed systems
 
@@ -73,7 +73,7 @@ A blowdown tank for a liquid must deliver gas-free liquid whatever the direction
 - **Metal bellows and pistons.** These give positive expulsion without elastomer compatibility issues but are heavier and suit small tanks with simple shapes.
 - **Surface-tension propellant management devices (PMDs).** Vanes, sponges and screens use the liquid's surface tension to hold liquid over the outlet. They have no moving parts and can be built into an additively manufactured tank, but their design depends on the propellant's wetting properties and on keeping the accelerations during a burn below what the device can hold against.
 
-Liquid in a partly filled tank sloshes when the spacecraft accelerates or rotates. The lowest slosh mode behaves like a pendulum of length $L$ in the effective gravity field $a$ of the burn, with frequency $f = (1/2\pi)\sqrt{a/L}$. Under thrust the acceleration is tiny, so the frequency is low and can fall inside the attitude controller's bandwidth. With EOSAT-1's BOL acceleration of 0.0266 m/s² and a pendulum length of half the radius of a sphere of the tank's volume, the estimate is 0.16 Hz (Problem 13.6) [ASSUMPTION: pendulum length 0.5 × equivalent tank radius; diaphragm stiffness ignored]. A diaphragm tank damps and stiffens the motion. `prop.yaml` lists slosh as out of scope for the simulator.
+Liquid in a partly filled tank sloshes when the spacecraft accelerates or rotates. The lowest slosh mode behaves like a pendulum of length $L$ in the effective gravity field $a$ of the burn, with frequency $f = (1/2\pi)\sqrt{a/L}$. Under thrust the acceleration is tiny, so the frequency is low and can fall inside the attitude controller's bandwidth. With the former EOSAT-1 module's BOL acceleration of 0.0266 m/s² and a pendulum length of half the radius of a sphere of the tank's volume, the estimate is 0.16 Hz (Problem 13.6) [ASSUMPTION: pendulum length 0.5 × equivalent tank radius; diaphragm stiffness ignored]. A diaphragm tank damps and stiffens the motion. A solid propellant does not slosh, so EOSAT-1's iodine thruster removes slosh from the attitude-control design.
 
 *[Source: `analysis/ch13_problems.py`]*
 
@@ -83,7 +83,7 @@ Liquid in a partly filled tank sloshes when the spacecraft accelerates or rotate
 
 A cold-gas thruster expands a stored gas through a nozzle without adding energy. Its exhaust velocity is bounded by the gas's stagnation enthalpy, $v_{e,max} = \sqrt{2\gamma R_u T_c / ((\gamma - 1) M)}$, so a light, warm gas gives the highest performance: nitrogen at room temperature reaches at most about 80 s (Chapter 14, Table 14.1), and practical units deliver less. CubeSat cold-gas systems store their propellant as a liquid at its own vapour pressure (R134a, butane, propane), which avoids a high-pressure tank and its safety burden, and draw vapour from the liquid through a plenum. The VACCO MiPS family, for example, uses R134a and delivers 10 mN at 40 s with total impulses of 44–250 N s in 0.3U–1U [VACCO-MIPS].
 
-Cold-gas systems are simple, cheap, safe to handle and tolerant of contamination, and their impulse bit can be very small. Their weakness is volume. Table 12.2 showed that EOSAT-1's 816 N s would need about 1.7 L of R134a against 0.3 L of LMP-103S, and the full requirement of 64.1 m/s on a 12.0 kg dry spacecraft would need 2.13 kg of propellant at 40 s (Problem 13.3). A cold-gas system suits attitude control, formation flying and missions needing a few metres per second.
+Cold-gas systems are simple, cheap, safe to handle and tolerant of contamination, and their impulse bit can be very small. Their weakness is volume. Table 12.2 showed that the former EOSAT-1 module's 816 N s would need about 1.7 L of R134a against 0.3 L of LMP-103S, and its full requirement of 64.1 m/s on a 12.0 kg dry spacecraft would need 2.13 kg of propellant at 40 s (Problem 13.3). A cold-gas system suits attitude control, formation flying and missions needing a few metres per second.
 
 **Warm-gas and resistojet** systems heat the gas electrically before the nozzle. Since $v_e$ grows with $\sqrt{T_c}$, raising the stagnation temperature from 300 K to 1000 K raises the ideal exhaust velocity by $\sqrt{10/3}$, a factor of 1.83, at the cost of heater power. Chapter 14 treats the resistojet as the simplest electric thruster.
 
@@ -101,7 +101,7 @@ Hydrazine has been the standard spacecraft monopropellant for decades. It decomp
 
 Two families of lower-toxicity monopropellant are in service on small spacecraft.
 
-**LMP-103S** is a blend based on ammonium dinitramide (ADN), developed in Sweden and flown in Bradford ECAPS' high-performance green propulsion (HPGP) thrusters. ECAPS publishes, for its 1 N thruster, a specific impulse of 204–231 s over an inlet range of 4.5–22 bar and a density impulse of 2480–2815 N s/L, which implies a density of 1.24 kg/L [ECAPS-1N]. Its decomposition needs a preheated catalyst bed (8–10 W for the 1 N unit, 6.3–8 W for the 100 mN unit [ECAPS-1N; ECAPS-100mN]). EOSAT-1's propellant is LMP-103S.
+**LMP-103S** is a blend based on ammonium dinitramide (ADN), developed in Sweden and flown in Bradford ECAPS' high-performance green propulsion (HPGP) thrusters. ECAPS publishes, for its 1 N thruster, a specific impulse of 204–231 s over an inlet range of 4.5–22 bar and a density impulse of 2480–2815 N s/L, which implies a density of 1.24 kg/L [ECAPS-1N]. Its decomposition needs a preheated catalyst bed (8–10 W for the 1 N unit, 6.3–8 W for the 100 mN unit [ECAPS-1N; ECAPS-100mN]). EOSAT-1's former module used LMP-103S. A liquid module of this kind, with its tank and propellant management device, its ADN or hydrazine propellant and a tank specially designed for that propellant, would each be a controlled good in Canada if built or held there [CGP-REVIEW, §3.2], which is why EOSAT-1 now flies iodine (section 13.7).
 
 **ASCENT** (formerly AF-M315E) is based on hydroxylammonium nitrate (HAN). It was developed by the US Air Force Research Laboratory and flown on NASA's Green Propellant Infusion Mission, launched on 25 June 2019 [GPIM]. The GPIM propulsion system and its qualification are described by Spores and colleagues [SPORES-2014], and small-satellite thrusters for it by Masse and colleagues [MASSE-2015]. Busek's 1U BGT-X5 module uses ASCENT and delivers 0.5 N at 220–225 s with 565 N s of total impulse, 1.5 kg at BOL and 20 W [BUSEK-BGTX5]; Busek states that ASCENT is 45 % denser than hydrazine with 10 % higher specific impulse.
 
@@ -137,23 +137,23 @@ Software can provide inhibits too (an arming code, a two-step arm-and-fire seque
 
 ---
 
-## 13.6 EOSAT-1's blowdown module
+## 13.6 Worked design: EOSAT-1's former blowdown module
 
-EOSAT-1 carries a 1U green-monopropellant blowdown module with a single thruster on the −X face, thrusting along +X. Its configuration is in `prop.yaml`; the simulator model `prop_basic` implements the isothermal blowdown, the arming sequence, the interlocks and the aborts. Figure 13.1 draws the schematic as the configuration and the model define it.
+Until 4 December 2026 EOSAT-1 carried a 1U green-monopropellant blowdown module with a single thruster on the −X face, thrusting along +X. Its configuration was in `prop.yaml`, and the simulator model `prop_basic` implemented the isothermal blowdown, the arming sequence, the interlocks and the aborts; both now describe the iodine thruster of Chapter 14. This section keeps the former module as a complete worked design of a small chemical system, labelled as the former baseline throughout, with its values held in `analysis/ch09_common.py` (FORMER_MONOPROP) and its catalyst-bed node values from the thermal network of the same date. Figure 13.1 draws the schematic as the former configuration and model defined it.
 
 ![Figure 13.1](figures/out/fig_s5_13_1_schematic.png)
 
-**Figure 13.1** — EOSAT-1 propulsion schematic: 560 cm³ tank with nitrogen ullage, fill/drain port and pressure transducer, filter, two latch-valve branches in parallel (A open at power-on, B normally closed), flow-control valve, catalyst bed with 12 W heater, and thruster on the −X face. The diaphragm is an assumption of this book [EXTENSION X8].
+**Figure 13.1** — Former EOSAT-1 propulsion schematic (baseline until December 2026): 560 cm³ tank with nitrogen ullage, fill/drain port and pressure transducer, filter, two latch-valve branches in parallel (A open at power-on, B normally closed), flow-control valve, catalyst bed with 12 W heater, and thruster on the −X face. The diaphragm is an assumption of this book [EXTENSION X8].
 
-*[Source: `figures/scripts/fig_s5_13_1_schematic.py`; data from `prop.yaml` and `prop_basic.py`]*
+*[Source: `figures/scripts/fig_s5_13_1_schematic.py`; data from the former `prop.yaml` and `prop_basic.py` (commit 300f32c)]*
 
-The configuration does not say how the propellant is kept at the outlet. This book assumes an elastomeric diaphragm, the common choice for small blowdown tanks, and records it as an extension [EXTENSION X8]; the assumption matters for passivation in Chapter 15.
+The configuration did not say how the propellant was kept at the outlet. This book assumes an elastomeric diaphragm, the common choice for small blowdown tanks, and records it as an extension [EXTENSION X8]; the assumption mattered for passivation (Chapter 15) and, as section 13.7 shows, for export control.
 
 ### 13.6.1 Tank, ullage and the 2.36 blowdown ratio
 
-`prop.yaml` loads 0.400 kg of LMP-103S at 1240 kg/m³ into a 560 cm³ tank pressurised to 22.0 bar. Table 13.1 collects the derived values.
+The former configuration loaded 0.400 kg of LMP-103S at 1240 kg/m³ into a 560 cm³ tank pressurised to 22.0 bar. Table 13.1 collects the derived values.
 
-**Table 13.1** — EOSAT-1 tank and pressurant.
+**Table 13.1** — Former EOSAT-1 module: tank and pressurant.
 
 | Quantity | Value | Basis |
 |---|---|---|
@@ -175,45 +175,45 @@ The thruster model follows Chapter 12: thrust proportional to tank pressure, $F 
 
 ![Figure 13.2](figures/out/fig_s5_13_2_blowdown.png)
 
-**Figure 13.2** — EOSAT-1 tank pressure, thrust and specific impulse against propellant used. Solid: isothermal blowdown as configured. Dashed: adiabatic limit with no heat reaching the gas.
+**Figure 13.2** — Former EOSAT-1 module: tank pressure, thrust and specific impulse against propellant used. Solid: isothermal blowdown as configured. Dashed: adiabatic limit with no heat reaching the gas.
 
-*[Source: `figures/scripts/fig_s5_13_2_blowdown.py`; data from `prop.yaml`]*
+*[Source: `figures/scripts/fig_s5_13_2_blowdown.py`; data from `analysis/ch09_common.py` (FORMER_MONOPROP)]*
 
-**Worked example 13.1 — EOSAT-1's blowdown, isothermal and adiabatic.**
+**Worked example 13.1 — The former module's blowdown, isothermal and adiabatic.**
 
-*Inputs.* `prop.yaml`: tank 560 cm³, propellant 0.400 kg at 1240 kg/m³, 22.0 bar BOL, thrust 0.33 N at BOL proportional to pressure, specific impulse 220 s to 196 s linear in pressure, dry mass 12.0 kg. Nitrogen, $\gamma$ = 1.40. Loading at 20 °C [ASSUMPTION]. For the single-burn case, the state left after the active-phase lines of the budget, 0.255 kg at 14.74 bar (`analysis/ch10_budget.py`, propellant check).
+*Inputs.* Former configuration: tank 560 cm³, propellant 0.400 kg at 1240 kg/m³, 22.0 bar BOL, thrust 0.33 N at BOL proportional to pressure, specific impulse 220 s to 196 s linear in pressure, dry mass 12.0 kg. Nitrogen, $\gamma$ = 1.40. Loading at 20 °C [ASSUMPTION]. For the single-burn case, the state left after the active-phase lines of the former budget, 0.255 kg at 14.74 bar (`analysis/ch10_budget.py`, former propellant check).
 
 *Method.* Integrate the isothermal blowdown in 0.05 s steps, accumulating velocity change $F/m\,dt$, impulse $F\,dt$ and propellant $F/(I_{sp} g_0)\,dt$ until the tank is empty. For the adiabatic limit, apply $PV^\gamma$ = constant over the whole load and over one 5.72 m/s disposal burn.
 
 *Result.* Isothermally, the full load delivers 65.79 m/s and 803 N s in 4055 s of firing, at a mean thrust of 0.198 N and a mass-averaged specific impulse of 204.6 s. If no heat reached the gas over the whole load, the end pressure would be 6.62 bar instead of 9.33 bar, the gas would cool to −65 °C, and the end thrust would be 0.099 N instead of 0.140 N. For the first disposal burn, which uses 34.8 g of propellant in 329 s, the isothermal end pressure is 13.65 bar and the adiabatic 13.24 bar, with the gas cooling to 11 °C; the thrust at the end of the burn is up to 3.0 % below the isothermal value.
 
-*Sanity check.* The integrated capability, total impulse and firing time reproduce `prop.yaml`'s 65.8 m/s and NUMBERS H2b/H2c exactly, and the mean-Isp rocket equation gives 66.88 m/s, above the integrated value by the amount Chapter 12 explained (mass-averaged specific impulse below the mean of the endpoints). The adiabatic end pressure satisfies $6.62 = 22.0 \times 0.424^{1.4}$, a hand check.
+*Sanity check.* The integrated capability, total impulse and firing time reproduce the former configuration's 65.8 m/s and NUMBERS H2b/H2c exactly, and the mean-Isp rocket equation gives 66.88 m/s, above the integrated value by the amount Chapter 12 explained (mass-averaged specific impulse below the mean of the endpoints). The adiabatic end pressure satisfies $6.62 = 22.0 \times 0.424^{1.4}$, a hand check.
 
 *[Source: `analysis/ch13_blowdown.py`]*
 
-The example bounds the error of the configured model. Over a mission of separate burns, the isothermal law holds because the gas re-equilibrates between burns. Within a long disposal burn the thrust can sag by a few per cent, which lengthens the burn slightly and leaves the velocity change unchanged, because the capability depends on specific impulse alone. The simulator's burn-time prediction (`predict_burn_time_s`) uses the isothermal law, so the six disposal burns may run a few per cent longer than predicted, which adds to the case Chapter 9 made for raising the 300 s burn watchdog with `PROP_SET_LIMITS` before each of them.
+The example bounds the error of the configured model. Over a mission of separate burns, the isothermal law holds because the gas re-equilibrates between burns. Within a long disposal burn the thrust can sag by a few per cent, which lengthens the burn slightly and leaves the velocity change unchanged, because the capability depends on specific impulse alone. The former simulator model predicted burn times with the isothermal law, so the six disposal burns could run a few per cent longer than predicted, which added to the case for raising the 300 s burn watchdog with `PROP_SET_LIMITS` before each of them (Chapter 9, Worked example 9.4).
 
 ### 13.6.3 Interfaces: catalyst-bed heater, valves, interlocks and the thrust offset
 
-The module touches four other subsystems: thermal control for the catalyst-bed heater and the tank temperature, power for the heater and valve drivers, attitude control for the burn attitude and the disturbance torque, and the on-board software for arming, interlocks and aborts.
+The module touched four other subsystems: thermal control for the catalyst-bed heater and the tank temperature, power for the heater and valve drivers, attitude control for the burn attitude and the disturbance torque, and the on-board software for arming, interlocks and aborts.
 
-**Thermal and power.** The catalyst-bed heater is 12 W on TCS circuit 2, commanded by `HEATER_THRUSTER` and billed on the EPS `prop` line (`tcs.yaml`, `prop.yaml`). The thermal network in `tcs.yaml` gives the bed a heat capacity of 50 J/K and a conductance of 0.0417 W/K to the propulsion module, which is the single-node model of section 13.4.3 with $\tau$ = 1199 s. Arming requires the bed at 180 °C or more (`prop.yaml` interlocks.catbed_min_c), and a burn aborts above 350 °C (abort.catbed_max_c).
+**Thermal and power.** The catalyst-bed heater was 12 W on TCS circuit 2, commanded by `HEATER_THRUSTER` and billed on the EPS `prop` line; the same circuit and command now drive the iodine reservoir heater. The former thermal network gave the bed a heat capacity of 50 J/K and a conductance of 0.0417 W/K to the propulsion module, which is the single-node model of section 13.4.3 with $\tau$ = 1199 s. Arming required the bed at 180 °C or more, and a burn aborted above 350 °C.
 
 **Worked example 13.2 — Catalyst-bed preheat time and energy.**
 
-*Inputs.* $C_b$ = 50 J/K, $G$ = 0.0417 W/K (`tcs.yaml` network), $P_h$ = 12 W, $T^*$ = 180 °C (`prop.yaml`); module temperatures −10, 10 and 25 °C [ASSUMPTION: cold, nominal and warm module cases, to be replaced by S2's predictions]; battery 100 Wh (`eps.yaml`).
+*Inputs.* $C_b$ = 50 J/K, $G$ = 0.0417 W/K (former `tcs.yaml` network), $P_h$ = 12 W, $T^*$ = 180 °C (former `prop.yaml`); module temperatures −10, 10 and 25 °C [ASSUMPTION: cold, nominal and warm module cases, to be replaced by S2's predictions]; battery 100 Wh (`eps.yaml`).
 
 *Method.* Closed form for $t^*$ above; independently, explicit time-stepping of the same node at 0.1 s.
 
-*Result.* From a 10 °C module the bed arms after 17.9 min and 3.57 Wh; from −10 °C after 21.6 min and 4.31 Wh; from 25 °C after 15.5 min and 3.09 Wh. The steady-state bed temperature with the heater left on is 298 °C from a 10 °C module, below the 350 °C abort limit. Holding the bed at the middle of the 190–230 °C thermostat band (`tcs.yaml` heater on/off temperatures) takes 8.3 W on average, a 70 % duty. The configured 20-minute preheat uses 4.0 Wh, 4 % of the battery; the valve drivers add 0.25 Wh in a 450 s burn.
+*Result.* From a 10 °C module the bed arms after 17.9 min and 3.57 Wh; from −10 °C after 21.6 min and 4.31 Wh; from 25 °C after 15.5 min and 3.09 Wh. The steady-state bed temperature with the heater left on is 298 °C from a 10 °C module, below the 350 °C abort limit. Holding the bed at the middle of the 190–230 °C thermostat band (former `tcs.yaml` heater on/off temperatures) takes 8.3 W on average, a 70 % duty. The configured 20-minute preheat uses 4.0 Wh, 4 % of the battery; the valve drivers add 0.25 Wh in a 450 s burn.
 
-*Sanity check.* The time-stepped solution agrees with the closed form to 0.1 s in all three cases. The 20 minutes quoted in `prop.yaml` sits between the nominal and cold cases, which is what a sizing figure should do.
+*Sanity check.* The time-stepped solution agrees with the closed form to 0.1 s in all three cases. The 20 minutes quoted in the former `prop.yaml` sits between the nominal and cold cases, which is what a sizing figure should do. The same node method sizes the iodine reservoir's warm-up in Chapter 14.
 
 *[Source: `analysis/ch13_interfaces.py`]*
 
-A preheat from a cold module takes more than the configured 20 minutes, so a timeline that allows exactly 20 minutes (the planner's `orbit_manoeuvre` activity, Chapter 9) can reach the arm step with the bed below 180 °C and have the arm refused with the catalyst-bed interlock bit set in `prop.arm_inhibit_mask`. The procedure should hold the arm step until the bed reads 180 °C. The energy is small against the battery, and six disposal burns at 4 Wh each are 24 Wh, so the spacing of burns after eclipse is set by the 45 % state-of-charge interlock, which the preheat energy alone would never reach.
+A preheat from a cold module took more than the configured 20 minutes, so a timeline that allowed exactly 20 minutes could reach the arm step with the bed below 180 °C and have the arm refused with the catalyst-bed interlock bit set in `prop.arm_inhibit_mask`. The procedure had to hold the arm step until the bed read 180 °C; the iodine procedure keeps the lesson and waits on the reservoir temperature with a threshold (Chapter 9, §9.6.3). The energy is small against the battery, and six disposal burns at 4 Wh each are 24 Wh, so the spacing of burns after eclipse is set by the 45 % state-of-charge interlock, which the preheat energy alone would never reach.
 
-**Attitude.** The thruster's axis passes 5 mm from the centre of mass (`prop.yaml` thrust_offset_mm), so every burn applies a torque $\tau = d F$ to the spacecraft: 1.65 mN m at BOL thrust and 0.70 mN m at the end of the blowdown. The reaction wheels must hold the burn attitude against it, and the momentum they absorb over a burn is
+**Attitude.** The thruster's axis passed 5 mm from the centre of mass (`prop.yaml` thrust_offset_mm, unchanged for the iodine thruster), so every burn applied a torque $\tau = d F$ to the spacecraft: 1.65 mN m at BOL thrust and 0.70 mN m at the end of the blowdown. The reaction wheels must hold the burn attitude against it, and the momentum they absorb over a burn is
 
 $$H = d \int F\,dt = d\, m\, \Delta v$$
 
@@ -221,13 +221,13 @@ which depends only on the offset, the mass and the velocity change and is indepe
 
 **Worked example 13.3 — Thrust-offset momentum against wheel storage.**
 
-*Inputs.* Offset $d$ = 5.0 mm, BOL thrust 0.33 N (`prop.yaml`); four RW-0.03-class wheels of 30 mN m s each in a pyramid at 30° elevation, giving 36.7 mN m s about the X and Y body axes and 60 mN m s about Z, and 2 mN m peak torque per wheel (`aocs.yaml`); magnetorquer torque about 4.8 × 10⁻⁵ N m (`aocs.yaml`). Burns: the 29.4 mm/s collision-avoidance burn (Chapter 11), the 0.55 m/s raise of 1 km (Chapter 9), the planner's default 0.85 m/s, one 5.72 m/s disposal burn, and the whole 34.32 m/s disposal.
+*Inputs.* Offset $d$ = 5.0 mm, BOL thrust 0.33 N (former `prop.yaml`); four RW-0.03-class wheels of 30 mN m s each in a pyramid at 30° elevation, giving 36.7 mN m s about the X and Y body axes and 60 mN m s about Z, and 2 mN m peak torque per wheel (`aocs.yaml`); magnetorquer torque about 4.8 × 10⁻⁵ N m (`aocs.yaml`). Burns: the 29.4 mm/s collision-avoidance burn (Chapter 11), the 0.55 m/s raise of 1 km (Chapter 9), the former planner default of 0.85 m/s, one 5.72 m/s disposal burn, and the whole 34.32 m/s disposal.
 
 *Method.* $H = d\,m\,\Delta v$ with the spacecraft mass at the time of each burn; compare with the axis authority. The axis of the torque depends on the direction of the offset, which the configuration does not give, so both the X/Y and the Z authorities are shown.
 
 *Result.* Table 13.2.
 
-**Table 13.2** — Momentum from the 5 mm thrust offset, against the wheel array's authority (36.7 mN m s about X or Y, 60 mN m s about Z).
+**Table 13.2** — Former module: momentum from the 5 mm thrust offset, against the wheel array's authority (36.7 mN m s about X or Y, 60 mN m s about Z).
 
 | Burn | Δv (m/s) | Mass (kg) | Momentum (mN m s) | Fraction of X/Y authority | Fraction of Z authority |
 |---|---|---|---|---|---|
@@ -241,27 +241,27 @@ which depends only on the offset, the mass and the velocity change and is indepe
 
 At BOL the wheels about X or Y saturate after 22 s of firing and at the end of the blowdown after 53 s. The magnetorquers cannot help during a burn, because the offset torque is 34 times the magnetorquer's torque. The largest burn the wheels can absorb starting from zero momentum is 0.59 m/s about X or Y and 0.97 m/s about Z; pre-biasing the wheels to their full momentum in the opposite direction before the burn doubles the X/Y figure to 1.19 m/s.
 
-*Sanity check.* Dimensions: m × kg × m/s = N m s. The torque check is satisfied (1.65 mN m is below one wheel's 2 mN m peak), which is why the problem is easy to miss: the torque is within capacity and the stored momentum is not. Figure 13.3 shows the same comparison against burn size.
+*Sanity check.* Dimensions: m × kg × m/s = N m s. The torque check is satisfied (1.65 mN m is below one wheel's 2 mN m peak), which is why the problem is easy to miss: the torque is within capacity and the stored momentum is not. Figure 13.3 shows the same comparison against burn size. The momentum formula also explains why the problem vanished with the change of thruster. The momentum per burn is $d\,m\,\Delta v$ whatever the thrust, but the iodine thruster splits every manoeuvre into 20-minute arcs of 0.0776 m/s, each storing $0.005 \times 12.378 \times 0.0776 = 4.8$ mN m s, 13 % of the X/Y authority, which the magnetorquers dump in the 74 minutes between arcs; the 2.2 N m s of the whole disposal is spread over 459 arcs.
 
 ![Figure 13.3](figures/out/fig_s5_13_3_momentum.png)
 
-**Figure 13.3** — Momentum the reaction wheels must absorb against burn size, for thrust offsets of 5, 1 and 0.5 mm, with the wheel array's authority about X or Y (solid) and with pre-biasing (dashed). EOSAT-1's burns are marked.
+**Figure 13.3** — Momentum the reaction wheels must absorb against burn size, for thrust offsets of 5, 1 and 0.5 mm, with the wheel array's authority about X or Y (solid) and with pre-biasing (dashed). The former module's burns are marked.
 
 *[Source: `figures/scripts/fig_s5_13_3_momentum.py`]*
 
-**Design-review finding S5-DR-10. The thrust offset puts more momentum into the wheels than they can store in any burn above about 0.6 m/s.**
+**Design-review finding S5-DR-10 (closed with the change of baseline; kept as a worked finding). The thrust offset put more momentum into the wheels than they could store in any burn above about 0.6 m/s.**
 
-*Observation.* `prop.yaml` sets a 5 mm offset between the thrust line and the centre of mass, giving a 1.65 mN m disturbance torque that the configuration treats as within the wheels' 2 mN m capability.
+*Observation.* The former `prop.yaml` set a 5 mm offset between the thrust line and the centre of mass, giving a 1.65 mN m disturbance torque that the configuration treats as within the wheels' 2 mN m capability.
 
-*Analysis.* Worked example 13.3: the momentum per burn, $d\,m\,\Delta v$, exceeds the 36.7 mN m s X/Y authority for any burn above 0.59 m/s, including the planner's default 0.85 m/s activity (1.43 times the authority) and each 5.72 m/s disposal burn (9.5 times). Once the wheels saturate, the attitude error grows until it reaches the 2° abort threshold and the burn stops; a second abort latches the propulsion inhibit (`prop_basic`). The whole disposal needs 2.08 N m s of momentum management, 57 times the axis authority.
+*Analysis.* Worked example 13.3: the momentum per burn, $d\,m\,\Delta v$, exceeds the 36.7 mN m s X/Y authority for any burn above 0.59 m/s, including the former planner default 0.85 m/s activity (1.43 times the authority) and each 5.72 m/s disposal burn (9.5 times). Once the wheels saturate, the attitude error grows until it reaches the 2° abort threshold and the burn stops; a second abort latches the propulsion inhibit (`prop_basic`). The whole disposal needs 2.08 N m s of momentum management, 57 times the axis authority.
 
 *Consequence.* As configured, EOSAT-1 can fly its collision-avoidance burns and small trim burns, and it cannot fly a 5.72 m/s disposal burn in one piece. Chapter 9's six-burn disposal plan is not executable without changes, and with it the 34.3 m/s disposal on which the licensing case of Chapter 15 rests.
 
-*Options.* (a) Specify and verify a smaller offset: 0.53 mm lets a 5.72 m/s burn fit within the X/Y authority without pre-bias, which needs a measured centre of mass and a thruster alignment shim (Chapter 16), and must hold as the propellant's centre of mass moves. (b) Split each disposal burn into segments of at most about 1.2 m/s with pre-biased wheels and a magnetorquer dump between segments; about 29 segments for the whole disposal, each followed by an estimated 2.9 h of dumping [ESTIMATE: scaled from the dump rate measured in `aocs.yaml`], so the disposal takes several days of operations instead of six burns. (c) Larger wheels, or a thruster gimbal or second thruster for torque balance, which are design changes beyond this module. Option (a) is the engineering fix and (b) the operational fallback; they combine, since even 1 mm of offset leaves a 5.72 m/s burn at twice the authority. *Owner:* S5 with S4, *Attitude Determination and Control*, which owns the wheel sizing; O1 for the disposal card.
+*Options.* (a) Specify and verify a smaller offset: 0.53 mm lets a 5.72 m/s burn fit within the X/Y authority without pre-bias, which needs a measured centre of mass and a thruster alignment shim (Chapter 16), and must hold as the propellant's centre of mass moves. (b) Split each disposal burn into segments of at most about 1.2 m/s with pre-biased wheels and a magnetorquer dump between segments; about 29 segments for the whole disposal, each followed by an estimated 2.9 h of dumping [ESTIMATE: scaled from the dump rate measured in `aocs.yaml`], so the disposal takes several days of operations instead of six burns. (c) Larger wheels, or a thruster gimbal or second thruster for torque balance, which are design changes beyond this module. Option (a) is the engineering fix and (b) the operational fallback; they combine, since even 1 mm of offset leaves a 5.72 m/s burn at twice the authority. *Owner:* S5 with S4, *Attitude Determination and Control*, which owns the wheel sizing; O1 for the disposal card. *Status:* closed on 4 December 2026 by the change to the iodine thruster, whose arcs store 4.8 mN m s each; S4's companion finding S4-DR-05 closes with it.
 
-**Software.** Arming is a two-step sequence: `PROP_SET_BURN` loads the burn, and `PROP_ARM` with the code 0xA5C3 within 300 s arms it (`prop.yaml` arm_code, arm_window_s). Arming is refused unless nine interlocks hold, each with its own failure code and bit in `prop.arm_inhibit_mask` (0x0B15): catalyst bed at or above 180 °C, tank pressure between 6 and 24 bar, at least 5 g of propellant, AOCS mode NOMINAL, FINE_POINT or INERTIAL, attitude error below 2°, battery state of charge at least 45 %, spacecraft phase NOMINAL or later, not in eclipse, and a latch branch open. During a burn, the on-board software aborts on attitude error above 2°, tank pressure below 4 bar, catalyst bed above 350 °C or burn time above 300 s, and the S19 event-action rules close both latch branches if a leak is detected (`monitoring/s19_rules.yaml`, `prop_isolate_on_leak`). Two aborts latch an inhibit that only the ground can clear. S7, *Flight Software*, implements this logic; Chapter 16 verifies it.
+**Software.** Arming was a two-step sequence, kept unchanged for the iodine thruster: `PROP_SET_BURN` loads the burn, and `PROP_ARM` with the code 0xA5C3 within 300 s arms it (`prop.yaml` arm_code, arm_window_s). The former module refused to arm unless nine interlocks held, each with its own failure code and bit in `prop.arm_inhibit_mask` (0x0B15): catalyst bed at or above 180 °C, tank pressure between 6 and 24 bar, at least 5 g of propellant, AOCS mode NOMINAL, FINE_POINT or INERTIAL, attitude error below 2°, battery state of charge at least 45 %, spacecraft phase NOMINAL or later, not in eclipse, and a latch branch open. During a burn, the on-board software aborted on attitude error above 2°, tank pressure below 4 bar, catalyst bed above 350 °C or burn time above 300 s, and the S19 event-action rules closed both latch branches if a leak was detected (`prop_isolate_on_leak`, now retired). Two aborts latch an inhibit that only the ground can clear. Chapter 9, Table 9.5, gives the iodine thruster's interlocks; S7, *Flight Software*, implements the logic and Chapter 16 verifies it.
 
-**Tank pressure and temperature.** The configuration's pressures are given at one temperature, which it does not state. Gas pressure rises with temperature, and the liquid expands into the ullage as it warms, which raises the pressure further.
+**Tank pressure and temperature.** The former configuration's pressures were given at one temperature, which it did not state. Gas pressure rises with temperature, and the liquid expands into the ullage as it warms, which raises the pressure further.
 
 **Worked example 13.4 — Tank pressure in hot and cold cases.**
 
@@ -271,7 +271,7 @@ At BOL the wheels about X or Y saturate after 22 s of firing and at the end of t
 
 *Result.* Table 13.3. The pressure reaches the 24 bar arm interlock at 41.9 °C and is 24.76 bar at 50 °C.
 
-**Table 13.3** — EOSAT-1 tank pressure at BOL against tank temperature.
+**Table 13.3** — Former module: tank pressure at BOL against tank temperature.
 
 | Tank temperature (°C) | −10 | 0 | 10 | 20 | 30 | 40 | 50 | 60 |
 |---|---|---|---|---|---|---|---|---|
@@ -282,72 +282,89 @@ At BOL the wheels about X or Y saturate after 22 s of firing and at the end of t
 
 *Sanity check.* The gas-only row is Charles's law, 22.0 × 323.15/293.15 = 24.25 bar at 50 °C. The liquid term adds 0.5 bar at 50 °C, about a fifth of the thermal rise, because the liquid occupies 58 % of the tank at BOL; it shrinks as the tank empties.
 
-**Design-review finding S5-DR-11. MEOP is not defined, and a credible hot case exceeds both 22 bar and the 24 bar arm interlock.**
+**Design-review finding S5-DR-11 (closed with the change of baseline; kept as a worked finding). MEOP was not defined, and a credible hot case exceeded both 22 bar and the 24 bar arm interlock.**
 
-*Observation.* `prop.yaml` gives 22.0 bar at BOL and an arm interlock at 24 bar, with no temperature for either; EOSAT1_EXTENSIONS X6 proposed MEOP = 22.0 bar and noted that it might need to be 24 bar (PLAN open question 4).
+*Observation.* The former `prop.yaml` gave 22.0 bar at BOL and an arm interlock at 24 bar, with no temperature for either; EOSAT1_EXTENSIONS X6 proposed MEOP = 22.0 bar and noted that it might need to be 24 bar (PLAN open question 4).
 
 *Analysis.* Worked example 13.4: if the tank is loaded at 20 °C and reaches 42 °C in orbit, the arm interlock refuses to arm; at 50 °C the pressure is 24.8 bar. The maximum tank temperature is S2's to predict, and the thermal network's propulsion node starts at 10 °C (`tcs.yaml`), so the hot case is not yet known.
 
 *Consequence.* Two effects. Operationally, a hot module would block every burn through the tank-pressure interlock until it cooled. For verification, MEOP sets the proof and burst pressures of Chapter 16; taking 22 bar would set the proof and burst pressures 11 % below what the hot case requires.
 
-*Options.* (a) Define MEOP as the pressure at the maximum predicted tank temperature (with S2's uncertainty margin), here 24.8 bar for a 50 °C case, and raise the arm interlock above it. (b) Load at a lower pressure, so that the hot case stays below 24 bar: loading to 21.3 bar at 20 °C keeps 50 °C at 24 bar, at the cost of about 3 % less thrust throughout. (c) Hold the tank below 40 °C by thermal design. *Owner:* S5 with S2, *Spacecraft Thermal Control*; Chapter 16 carries the verification consequence.
+*Options.* (a) Define MEOP as the pressure at the maximum predicted tank temperature (with S2's uncertainty margin), here 24.8 bar for a 50 °C case, and raise the arm interlock above it. (b) Load at a lower pressure, so that the hot case stays below 24 bar: loading to 21.3 bar at 20 °C keeps 50 °C at 24 bar, at the cost of about 3 % less thrust throughout. (c) Hold the tank below 40 °C by thermal design. *Owner:* S5 with S2, *Spacecraft Thermal Control*. *Status:* closed on 4 December 2026: the iodine thruster has no pressure vessel, and its reservoir holds iodine vapour at 2 to 6 kPa when heated [RAFALSKYI-2021]. The method stays the right one for any liquid or gas tank, and Chapter 16 keeps its verification consequence as a worked example.
 
-### 13.6.4 Trade: what else could fly EOSAT-1's 64.1 m/s?
+### 13.6.4 Trade: what else could have flown EOSAT-1's 64.1 m/s?
 
-A propulsion choice is made by trade study, against the requirement and the spacecraft's resources. EOSAT-1's requirement is 64.1 m/s within a 1U module, with the power of a 6U and no hydrazine.
+A propulsion choice is made by trade study, against the requirement and the spacecraft's resources. When EOSAT-1's baseline was set, its requirement was 64.1 m/s (impulsive) within a 1U module, with the power of a 6U and no hydrazine. Export control was not among the criteria.
 
 **Worked example 13.5 — Propulsion trade for EOSAT-1.**
 
-*Inputs.* Requirement 64.14 m/s on a 12.40 kg spacecraft (Chapter 10). Options from public datasheets: the EOSAT-1 baseline (803 N s at 204.6 s mass-averaged, Worked example 13.1); VACCO MiPS, the largest standard unit, 250 N s at 40 s and 10 mN [VACCO-MIPS]; Busek BGT-X5, 565 N s at 222.5 s, 0.5 N, 20 W [BUSEK-BGTX5]; ENPULSION NANO R3, 5300 N s at 2500 s, 350 µN, 45 W [ENPULSION-NANO].
+*Inputs.* Requirement 64.14 m/s on a 12.40 kg spacecraft (the former budget of Chapter 10). Options from public datasheets: the former baseline (803 N s at 204.6 s mass-averaged, Worked example 13.1); VACCO MiPS, the largest standard unit, 250 N s at 40 s and 10 mN [VACCO-MIPS]; Busek BGT-X5, 565 N s at 222.5 s, 0.5 N, 20 W [BUSEK-BGTX5]; ENPULSION NANO R3, 5300 N s at 2500 s, 350 µN, 45 W [ENPULSION-NANO]; ThrustMe NPT30-I2-1U, up to 5500 N s, 0.8 mN at 60 W in its thrust-locked mode, taken at EOSAT-1's design specific impulse of 1165 s [THRUSTME-NPT30; RAFALSKYI-2021].
 
 *Method.* Velocity change from each unit's total impulse by the rocket equation on 12.40 kg; impulse needed for 64.14 m/s, $I = m_0 c (1 - e^{-\Delta v/c})$; time for one 5.72 m/s burn at rated thrust.
 
-*Result.* Table 13.4.
+*Result.* Table 13.4. The last column adds the criterion section 13.7 introduced.
 
 **Table 13.4** — Propulsion options for EOSAT-1's 64.1 m/s requirement, from public datasheets.
 
-| Option | Δv from rated total impulse (m/s) | Meets 64.1 m/s | Units needed | Time for 5.72 m/s (s) | Power (W) |
-|---|---|---|---|---|---|
-| EOSAT-1 baseline, LMP-103S blowdown | 65.8 | yes, +1.6 m/s | 0.98 | 211 at BOL thrust | 12 (preheat) |
-| VACCO MiPS, R134a | 20.7 | no | 2.9 | 6978 | not stated |
-| Busek BGT-X5, ASCENT | 46.0 | no | 1.39 | 140 | 20 |
-| ENPULSION NANO R3, indium FEEP | 431 | yes | 0.15 | 199 383 (2.3 days) | 45 |
+| Option | Δv from rated total impulse (m/s) | Meets 64.1 m/s | Units needed | Time for 5.72 m/s (s) | Power (W) | Controlled good in Canada if built (screening) |
+|---|---|---|---|---|---|---|
+| Former baseline, LMP-103S blowdown | 65.8 | yes, +1.6 m/s | 0.98 | 211 at BOL thrust | 12 (preheat) | yes: module, ADN and tank |
+| VACCO MiPS, R134a | 20.7 | no | 2.9 | 6978 | not stated | uncertain (liquid storage) |
+| Busek BGT-X5, ASCENT | 46.0 | no | 1.39 | 140 | 20 | yes: module and propellant management |
+| ENPULSION NANO R3, indium FEEP | 431 | yes | 0.15 | 199 383 (2.3 days) | 45 | no, below USML XV(e)(11) |
+| ThrustMe NPT30-I2-1U, iodine ion | 452 | yes | 0.14 | 87 230 (24.2 h) | 60 | no, below USML XV(e)(11) |
 
-*[Source: `analysis/ch13_interfaces.py`; datasheet values from [VACCO-MIPS], [BUSEK-BGTX5], [ENPULSION-NANO] as checked on 2026-12-01]*
+*[Source: `analysis/ch13_interfaces.py`; datasheet values from [VACCO-MIPS], [BUSEK-BGTX5], [ENPULSION-NANO] as checked on 2026-12-01 and [THRUSTME-NPT30] as read on 2026-12-04; last column from [CGP-REVIEW] §3.2 and [EOSAT1-IODINE] §2.2]*
 
-*Sanity check.* The Δv values agree with Chapter 12's Problem 13.6, computed by the same rocket equation independently, and the baseline agrees with Worked example 13.1.
+*Sanity check.* The Δv values agree with Chapter 12's Problem 12.6, computed by the same rocket equation independently, and the former baseline agrees with Worked example 13.1.
 
-The table supports the baseline on volume and thrust. Cold gas cannot reach the requirement in 1U. A single BGT-X5 delivers 72 % of it; ASCENT's higher density would close the gap in a custom tank of EOSAT-1's size, so the choice between the two green propellants rests on heritage, preheat power and supplier. The FEEP unit has six times the needed impulse but needs 45 W while firing and 2.3 days of thrust for each 5.72 m/s of disposal; a 29.4 mm/s collision-avoidance burn would take about 17 minutes of thrust, which changes how such a burn is planned. Chapter 14 works through what EOSAT-1 would look like with it. A trade study for a flight decision would add mass, volume, cost, schedule, heritage and supplier data and weight them; Problem 13.3 and Chapter 14 extend it.
+On volume and thrust the table supported the monopropellant. Cold gas cannot reach the requirement in 1U. A single BGT-X5 delivers 72 % of it; ASCENT's higher density would close the gap in a custom tank of EOSAT-1's size, so the choice between the two green propellants rested on heritage, preheat power and supplier. The two electric units carry six to seven times the needed impulse but turn each 5.72 m/s into a day or more of thrust and need 45 to 60 W while firing. The last column reverses the ranking: every liquid option with propellant management is a controlled good, and both solid-propellant electric thrusters are outside the schedule. Chapter 14 shows what EOSAT-1 looks like with the iodine unit. A trade study for a flight decision would add mass, volume, cost, schedule, heritage and supplier data and weight them; Problem 13.3 and Chapter 14 extend it.
+
+---
+
+## 13.7 Why EOSAT-1 changed its propulsion: controlled goods
+
+A screening of the whole C2O platform against Canada's controlled-goods regime, made in December 2026, found one design choice that would cross the line if anyone built to it: EOSAT-1's monopropellant module [CGP-REVIEW]. L1, *Space Law, Licensing and Export Control*, Chapter 8, sets out the law and classifies EOSAT-1; this section gives the propulsion engineer's part of the argument.
+
+The Controlled Goods Program applies to the goods listed in the schedule to the *Defence Production Act*, which brings in parts of Canada's Export Control List. On the screening's plain reading, three items of the former module would be controlled goods [CGP-REVIEW, §§1, 3.2]:
+
+1. **The propulsion system.** Export Control List item 1-9.A.5 covers liquid rocket propulsion systems containing any of the components of 1-9.A.6, and 1-9.A.6.f covers propellant storage using capillary containment or positive expulsion. The entry has no size or thrust threshold. A blowdown tank with a diaphragm (EXTENSION X8) meets it, and a surface-tension device, the alternative of finding S5-DR-13, falls under the same entry.
+2. **The propellant.** ADN is listed in Group 6 (6-4.C.4.b.2) and is kept in the schedule; LMP-103S is a blend containing it, and the cautious reading treats the blend as covered. Hydrazine, MMH and MON, which appear in this book as comparison options, are in the same position.
+3. **The tank.** A tank specially designed for those propellants is caught by 6-3.A.8 as the schedule modifies it.
+
+Nothing physical existed, so there was no breach, but a textbook that presents such a module as its reference design invites a university laboratory or capstone team to build one without registering. The author chose to move EOSAT-1 to propulsion outside the schedule. The candidates were the two solid-propellant electric thrusters of Table 13.4, below the US Munitions List threshold for electric propulsion (more than 300 mN of thrust and more than 1500 s of specific impulse, or more than 15 kW of input power), or a drag device with no thruster. The iodine gridded-ion thruster of the NPT30-I2 class was chosen; its 1.1 mN maximum thrust is 0.37 % of the 300 mN threshold, which places it outside even though its specific impulse, up to 2400 s, is above 1500 s [EOSAT1-IODINE, §2.2]. The design note of the change lists every value that moved [EOSAT1-IODINE, §1]. HAN-based propellants such as ASCENT are excluded from the Group 6 control, but their tanks still need propellant management and fall under 1-9.A.6.f, so a BGT-X5-class module would not have avoided the problem.
+
+The screening is an engineering reading that the regulators have yet to confirm, and its questions to the Controlled Goods Program and the university's export control office remain open [CGP-REVIEW, §6]. The published text of this book, including the worked design of section 13.6, is public-domain technology and outside the schedule. An export and controlled-goods screen therefore belongs in a propulsion trade from the first iteration, as a column of Table 13.4.
 
 ---
 
 ## Verification note
 
-The blowdown results are verified by analysis and by reproduction: the integrated capability, impulse and firing time reproduce the configuration's figures, the tank sizing formula returns the configured tank volume, and the adiabatic limit is checked by hand. The preheat model is verified numerically (closed form against time-stepping), and must be correlated with a thermal-vacuum preheat test, because its two parameters are estimates in `tcs.yaml`. The momentum finding is verified dimensionally and against the wheel data in `aocs.yaml`; it would be confirmed by a simulator run of a 0.85 m/s burn with the attitude controller in the loop, and its fix by measuring the centre of mass and the thrust axis at integration (Chapter 16). The tank-pressure table depends on two assumptions, the loading temperature and the liquid expansion coefficient, which the propellant supplier's data and the loading procedure replace. Delivered thrust against inlet pressure, impulse bit and catalyst-bed life are verified by hot-fire test (Chapter 16).
+The blowdown results are verified by analysis and by reproduction: the integrated capability, impulse and firing time reproduce the former configuration's figures, the tank sizing formula returns the configured tank volume, and the adiabatic limit is checked by hand. The preheat model is verified numerically (closed form against time-stepping); for a flight module it would be correlated with a thermal-vacuum preheat test, because its two parameters were estimates in the thermal network. The momentum finding is verified dimensionally and against the wheel data in `aocs.yaml`, and the same formula shows why it closes for the iodine thruster. The tank-pressure table depends on two assumptions, the loading temperature and the liquid expansion coefficient, which a propellant supplier's data and a loading procedure would replace. Delivered thrust against inlet pressure, impulse bit and catalyst-bed life are verified by hot-fire test (Chapter 16). The controlled-goods reading of section 13.7 is a screening, verified only when the Controlled Goods Program and the university's export control office answer its questions.
 
 ## Summary
 
-A small chemical propulsion module chains storage, pressurisation, propellant management, isolation, conditioning, metering and conversion. In a blowdown system the pressurant shares the tank, and the blowdown ratio fixes how far pressure, thrust and specific impulse fall; EOSAT-1's 2.36 takes it from 22.0 to 9.33 bar and delivers 65.8 m/s, 803 N s and 4055 s of firing. The isothermal law holds over a mission of separate burns; within a long burn the gas cools and thrust can sag by about 3 %, bounded by the adiabatic limit. Regulated systems hold pressure constant at the cost of a high-pressure bottle and a regulator whose failure is a hazard. Cold gas is simple and safe but R134a needs 5.6 times the volume of LMP-103S for the same impulse. The green monopropellants LMP-103S and ASCENT replace hydrazine on small spacecraft at the price of a hot catalyst bed: EOSAT-1's bed needs 15.5–21.6 minutes and 3.1–4.3 Wh to arm, depending on the module temperature. Inhibits must be counted in series, and parallel valve branches count as one. Two findings come from the interfaces: a 5 mm thrust offset puts 9.5 times the wheels' storage into a single disposal burn (S5-DR-10), and with MEOP undefined a 42 °C tank already reaches the 24 bar arm interlock (S5-DR-11).
+A small chemical propulsion module chains storage, pressurisation, propellant management, isolation, conditioning, metering and conversion. In a blowdown system the pressurant shares the tank, and the blowdown ratio fixes how far pressure, thrust and specific impulse fall; EOSAT-1's former module, with a ratio of 2.36, went from 22.0 to 9.33 bar and delivered 65.8 m/s, 803 N s and 4055 s of firing. The isothermal law holds over a mission of separate burns; within a long burn the gas cools and thrust can sag by about 3 %, bounded by the adiabatic limit. Regulated systems hold pressure constant at the cost of a high-pressure bottle and a regulator whose failure is a hazard. Cold gas is simple and safe but R134a needs 5.6 times the volume of LMP-103S for the same impulse. The green monopropellants LMP-103S and ASCENT replace hydrazine on small spacecraft at the price of a hot catalyst bed: the former module's bed needed 15.5–21.6 minutes and 3.1–4.3 Wh to arm, depending on the module temperature. Inhibits must be counted in series, and parallel valve branches count as one. The worked design produced two findings, a thrust offset that put 9.5 times the wheels' storage into a single disposal burn (S5-DR-10) and an undefined MEOP that let a 42 °C tank reach the 24 bar arm interlock (S5-DR-11); both closed when EOSAT-1 moved to an iodine electric thruster, because a liquid module with propellant management, its ADN propellant and its tank would be controlled goods in Canada.
 
 ## Problems
 
 **13.1** *Tank sizing.* Size a blowdown tank for 0.500 kg of LMP-103S at a blowdown ratio of 3. Give the tank volume and the initial ullage.
 
-**13.2** *Adiabatic against isothermal.* Compute EOSAT-1's end-of-blowdown pressure if the whole load were expelled adiabatically, and the gas temperature at the end, starting from 22.0 bar and 20 °C. Compare with the isothermal value.
+**13.2** *Adiabatic against isothermal.* Compute the former EOSAT-1 module's end-of-blowdown pressure if the whole load were expelled adiabatically, and the gas temperature at the end, starting from 22.0 bar and 20 °C. Compare with the isothermal value.
 
-**13.3** *Cold-gas system mass.* What mass and volume of R134a (40 s, 1210 kg/m³) would give EOSAT-1, at 12.0 kg dry, its 64.14 m/s? What total impulse is that?
+**13.3** *Cold-gas system mass.* What mass and volume of R134a (40 s, 1210 kg/m³) would give EOSAT-1, at 12.0 kg dry, the former 64.14 m/s requirement? What total impulse is that?
 
-**13.4** *Preheat energy budget.* Six disposal burns each need a 20-minute preheat at 12 W. What energy is that, as a fraction of the 100 Wh battery? How long does one preheat take if the module is at −10 °C?
+**13.4** *Preheat energy budget (former module).* Six disposal burns each need a 20-minute preheat at 12 W. What energy is that, as a fraction of the 100 Wh battery? How long does one preheat take if the module is at −10 °C?
 
 **13.5** *MEOP.* Using the method of Worked example 13.4, compute the BOL tank pressure at 45 °C, with and without liquid expansion.
 
-**13.6** *Slosh frequency.* Estimate the first slosh frequency of EOSAT-1's propellant under BOL thrust with the pendulum model, taking the pendulum length as half the radius of a sphere of 560 cm³.
+**13.6** *Slosh frequency.* Estimate the first slosh frequency of the former module's propellant under BOL thrust with the pendulum model, taking the pendulum length as half the radius of a sphere of 560 cm³.
 
-**13.7** *Allowed thrust offset.* What thrust offset would let the planner's 0.85 m/s default burn fit within the 36.7 mN m s X/Y wheel authority at 12.40 kg, without pre-biasing?
+**13.7** *Allowed thrust offset.* What thrust offset would have let the former planner's 0.85 m/s default burn fit within the 36.7 mN m s X/Y wheel authority at 12.40 kg, without pre-biasing?
 
-**13.8** *Pressurant choice.* How much pressurant mass would helium save over nitrogen in EOSAT-1's tank at the same pressure, volume and temperature? Why might a designer still choose nitrogen?
+**13.8** *Pressurant choice.* How much pressurant mass would helium save over nitrogen in the former module's tank at the same pressure, volume and temperature? Why might a designer still choose nitrogen?
 
-**13.9** *Loading more propellant.* If EOSAT-1's tank were loaded so that its end-of-blowdown pressure equalled the 6 bar arm interlock, what propellant mass would it hold and what capability would that give at 208 s mean specific impulse? What would that do to the mass status of the series baseline?
+**13.9** *Loading more propellant.* If the former module's tank were loaded so that its end-of-blowdown pressure equalled the 6 bar arm interlock, what propellant mass would it hold and what capability would that give at 208 s mean specific impulse? What would that do to the mass status of the series baseline?
 
 ## Answers
 
@@ -377,14 +394,19 @@ A small chemical propulsion module chains storage, pressurisation, propellant ma
 - [CDS-14.1] Cal Poly CubeSat Program, *CubeSat Design Specification (1U–12U)*, CP-CDS-R14.1, February 2022.
 - [ECAPS-1N] Bradford ECAPS, *1N HPGP Thruster*, product page, checked 2026-12-01.
 - [ECAPS-100mN] Bradford ECAPS, *100mN HPGP Thruster*, product page, checked 2026-12-01.
+- [CGP-REVIEW] *Controlled goods and export control screening of C2O*, `docs/compliance/CGP_EXPORT_REVIEW.md`, 4 December 2026 (an engineering screening, not a legal determination).
+- [EOSAT1-IODINE] *EOSAT-1 propulsion baseline: iodine gridded-ion thruster*, design note, `docs/compliance/EOSAT1_IODINE_BASELINE.md`, 4 December 2026.
 - [ECSS-E-35] ECSS, *Propulsion general requirements*, ECSS-E-ST-35C Rev.1, 6 March 2009.
 - [ECSS-E-35-01] ECSS, *Liquid and electric propulsion for spacecraft*, ECSS-E-ST-35-01C, 15 November 2008.
 - [ECSS-E-32-02] ECSS, *Structural design and verification of pressurized hardware*, ECSS-E-ST-32-02C Rev.2, 15 October 2025.
 - [ENPULSION-NANO] ENPULSION, *NANO R3 datasheet*, DAT-00007_1.00, 2026.
 - [GPIM] NASA, *Green Propellant Infusion Mission (GPIM)*, mission page.
 - [MASSE-2015] Masse, R. K., Spores, R. A., Allen, M., Kimbrel, S. and McLean, C., "Enabling High Performance Green Propulsion for SmallSats", 29th Annual AIAA/USU Conference on Small Satellites, 2015.
+- [RAFALSKYI-2021] Rafalskyi, D. et al., "In-orbit demonstration of an iodine electric propulsion system", *Nature* 599, 411–415, 2021, DOI 10.1038/s41586-021-04015-y (open access).
 - [SPORES-2014] Spores, R. A., Masse, R., Kimbrel, S. and McLean, C., "GPIM AF-M315E Propulsion System", AIAA/ASME/SAE/ASEE Joint Propulsion Conference, 2014.
 - [SST-SOA-4] NASA Small Spacecraft Systems Virtual Institute, *State-of-the-Art of Small Spacecraft Technology*, Chapter 4 "In-Space Propulsion", 2026.
+- [THRUSTME-NPT30] ThrustMe, *NPT30-I2: Smart Iodine Electric Propulsion System*, product brochure, © 2021, read 2026-12-04.
 - [TUMMALA-2017] Tummala, A. R. and Dutta, A., "An Overview of Cube-Satellite Propulsion Technologies and Trends", *Aerospace* 4(4), 58, 2017.
 - [VACCO-MIPS] VACCO Industries, *Standard Micro-Propulsion System (MiPS)*.
-- EOSAT-1 configuration: `sim/configs/eosat1/subsystems/prop.yaml`, `tcs.yaml`, `aocs.yaml`, `eps.yaml`, `monitoring/s19_rules.yaml`; simulator model `prop_basic.py`.
+- EOSAT-1 configuration: `sim/configs/eosat1/subsystems/prop.yaml`, `tcs.yaml`, `aocs.yaml`, `eps.yaml`, `monitoring/s19_rules.yaml` and simulator model `prop_basic.py`, as of commit 300f32c for the former module (values in `analysis/ch09_common.py`) and as of 4 December 2026 for the iodine thruster.
+- L1, *Space Law, Licensing and Export Control*, Chapter 8.

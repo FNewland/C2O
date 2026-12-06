@@ -118,7 +118,7 @@ The archive (`smo_mcs/tm_archive.py`, an SQLite store) keeps raw packets and dec
 
 1. **The archive is never edited.** Corrections and annotations go in a separate log that references archive times.
 2. **Every test run has an identifier** that appears in the archive, the as-run procedure log and the test report, together with the configuration identifiers (database version, limit set, procedure revision, flight software version) in force.
-3. **Retention is planned.** The raw telemetry archive for EOSAT-1's thermal vacuum test, 144 h of chamber time (Chapter 10) at the 16 kbit/s LOW-tier rate, is 1038 MB (C7.12), and 8303 MB if the link ran at the 128 kbit/s HIGH tier throughout (C7.13). Neither is large; both must be kept, with copies, for the life of the mission, because an anomaly in orbit sends the team back to the ground test data.
+3. **Retention is planned.** The raw telemetry archive for EOSAT-1's thermal vacuum test, 143 h of chamber time (Chapter 10) at the 16 kbit/s LOW-tier rate, is 1028 MB (C7.12), and 8221 MB if the link ran at the 128 kbit/s HIGH tier throughout (C7.13). Neither is large; both must be kept, with copies, for the life of the mission, because an anomaly in orbit sends the team back to the ground test data.
 
 The `sim/tools/tm_report.py` tool already produces between-pass summaries from an archive (packet counts, event log, housekeeping trends, flags for step changes and gaps), which is most of the raw material of a test report. What it lacks is the per-step result with time stamps, operator identity and configuration identifiers in the form ECSS-E-ST-10-03 expects of a test report; this is the third request in TOOLS.md.
 
@@ -154,7 +154,7 @@ Figure 7.3 shows the resulting test procedure, AIT-EPS-001.
 
 Every parameter name and identifier pair in the card agrees with the catalogue, and every verification can be run on the ground: none is orbit-only. But more than half (8 of 14) need the SAS, because they concern array output, eclipse discharge, eclipse-exit recovery and the orbit-average energy balance. With a SAS programmed with an orbit profile, the card becomes the "power balance test" of a CubeSat AIT flow; without one, only steps 1, 2 and 7 can be run.
 
-The audit of the full set reports 73 procedures scanned and 0 findings, against a catalogue of 233 telecommand entries and 458 telemetry parameters, of which 323 are carried in housekeeping and 129 are available on demand (C7.6, C7.7).
+The audit of the full set reports 73 procedures scanned and 0 findings, against a catalogue of 233 telecommand entries and 459 telemetry parameters, of which 324 are carried in housekeeping and 129 are available on demand (C7.6, C7.7).
 
 **What the conversion exposes.** Reading the listing line by line, three problems appear that the audit did not report.
 
@@ -267,7 +267,7 @@ The EOSAT-1 MCS is used in this book because it is the operations system of the 
 | Topic | Main points |
 |---|---|
 | EGSE | Power SCOE (SAS, battery unit, current-limited supply), umbilical SCOE, RF SCOE (2025.0/2200.0 MHz, 437.5 MHz beacon), stimuli, check-out terminal |
-| One database | Catalogues, structures, events, limits and procedures shared by MCS, simulator and test; XTCE export checked against source: 220/220 commands, 458 + 13 header parameters |
+| One database | Catalogues, structures, events, limits and procedures shared by MCS, simulator and test; XTCE export checked against source: 220/220 commands, 459 + 13 header parameters |
 | MCS as EGSE | TC manager with service 1 tracking plus telemetry verification; TM processor with validity-conditioned limits; procedure runner (command, wait, tlm_check, go_nogo, note); SQLite archive |
 | Conversion example | COM-001: adapter gives 10 commands and 7 GO/NO-GO; 7 of 14 verifies convertible to 11 checks; 8 of 14 need the SAS; audit 73 procedures, 0 findings; three problems found by reading (V1-DR-08, V1-DR-09) |
 | AIT limit set | Cold plateaus 5.0 K (battery) and 2.6 K (OBC) below flight red-low; AIT red-low −10 °C and −25 °C give 5.0 K and 2.4 K margins; FPA decontamination alarm expected (+32.5 K) |

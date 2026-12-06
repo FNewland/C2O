@@ -323,6 +323,7 @@ async def tool_page(request):
         types_html.append(f'<li>{e(_t(request, "tool.no_types"))}</li>')
     types_json = json.dumps([{"schema": c.schema, "kind": c.kind, "keys": c.keys, "examples": c.examples}
                              for c in t.case_types()])
+    fields_json = json.dumps(((t.describe or {}).get("fields") or {}).get(lang) or {})
     body = f"""
 <nav class="crumbs" aria-label="{e(_t(request, "nav.crumbs"))}"><ol><li><a href="/">{e(_t(request, "nav.all_tools"))}</a></li><li aria-current="page">{e(title)}</li></ol></nav>
 <h1{"" if tl == lang else f" lang={tl}"}>{e(title)} <span class="cli">c2o-{e(key)} {e(t.version)}</span></h1>
@@ -342,6 +343,7 @@ async def tool_page(request):
 <div id="runs"><p>{e(_t(request, "tool.loading"))}</p></div>
 <div id="result"></div></section>
 <script type="application/json" id="case-types">{types_json.replace("</", "<\\/")}</script>
+<script type="application/json" id="case-fields">{fields_json.replace("</", "<\\/")}</script>
 """
     head = ('<script src="/static/chart.js?v=%s" defer></script><script src="/static/form.js?v=%s" defer></script>'
             '<script src="/static/app.js?v=%s" defer></script>') % (__version__, __version__, __version__)
@@ -447,7 +449,9 @@ async def api_example(request):
     ex = t.examples.get(request.match_info["ex"])
     if ex is None:
         return _json_error(request, 404, "err.no_example")
-    return web.json_response({"id": ex.id, "yaml": ex.path.read_text(encoding="utf-8"), "read_only": True})
+    # the text a copy starts from: declared data inputs point at the run folder's copy
+    return web.json_response({"id": ex.id, "yaml": registry.localise_inputs(t, ex.path.read_text(encoding="utf-8")),
+                              "read_only": True})
 
 
 async def api_cases(request):
@@ -547,16 +551,22 @@ async def api_run_start(request):
 async def api_runs(request):
     p = await person(request)
     t = tool_of(request)
-    return web.json_response({"runs": ws_of(request, p).list_runs(t.key),
+    ws = ws_of(request, p)
+    # own runs first (newest first), then the worked example's runs of unchanged loaded cases
+    return web.json_response({"runs": ws.list_runs(t.key) + worked.linked_runs(request.app, ws, t.key),
                               "queue": request.app["runner"].queue_state()})
 
 
 async def api_run(request):
     p = await person(request)
     t = tool_of(request)
-    d = ws_of(request, p).run_path(t.key, request.match_info["run"])
+    ws = ws_of(request, p)
+    d = ws.run_path(t.key, request.match_info["run"])
     if not d.is_dir():
-        return _json_error(request, 404, "err.not_found")
+        out = worked.linked_result(request, ws, t.key, request.match_info["run"])
+        if out is None:
+            return _json_error(request, 404, "err.not_found")
+        return web.json_response(out)
     out = await asyncio.get_running_loop().run_in_executor(None, runner_mod.read_run, d)
     if "markdown" in out:
         out["markdown_html"] = mdrender.render(out.pop("markdown"), table_label=_t(request, "res.table"))
@@ -566,8 +576,11 @@ async def api_run(request):
 async def api_run_delete(request):
     p = await person(request)
     t = tool_of(request)
-    d = ws_of(request, p).run_path(t.key, request.match_info["run"])
-    st = runner_mod.read_run(d)["status"] if d.is_dir() else {}
+    ws = ws_of(request, p)
+    d = ws.run_path(t.key, request.match_info["run"])
+    if not d.is_dir():                        # an example run: forget the link, never touch the package
+        return web.json_response({"deleted": worked.unlink_run(request.app, ws, t.key, request.match_info["run"])})
+    st = runner_mod.read_run(d)["status"]
     if st.get("state") in ("queued", "running"):
         return _json_error(request, 409, "err.run_busy")
     import shutil
@@ -592,25 +605,37 @@ _TYPES = {".png": "image/png", ".svg": "image/svg+xml", ".md": "text/markdown", 
 async def api_run_file(request):
     p = await person(request)
     t = tool_of(request)
-    d = ws_of(request, p).run_path(t.key, request.match_info["run"])
-    f = _run_file(d, request.match_info["name"])
-    if f is None:
+    ws = ws_of(request, p)
+    d = ws.run_path(t.key, request.match_info["run"])
+    if d.is_dir():
+        f = _run_file(d, request.match_info["name"])
+        hit = (f.name, f.read_bytes()) if f is not None else None
+    else:
+        hit = worked.linked_file(request, ws, t.key, request.match_info["run"], request.match_info["name"])
+    if hit is None:
         return _json_error(request, 404, "err.not_found")
-    ctype = _TYPES.get(f.suffix.lower(), "application/octet-stream")
+    fname, body = hit
+    ctype = _TYPES.get(Path(fname).suffix.lower(), "application/octet-stream")
     headers = {"Cache-Control": "private, max-age=3600"}
     if ctype not in ("image/png",):
-        headers["Content-Disposition"] = f'attachment; filename="{f.name}"'
+        headers["Content-Disposition"] = f'attachment; filename="{fname}"'
     if ctype == "image/svg+xml":
         headers["Content-Security-Policy"] = "default-src 'none'; style-src 'unsafe-inline'; sandbox"
-    return web.Response(body=f.read_bytes(), content_type=ctype, headers=headers)
+    return web.Response(body=body, content_type=ctype, headers=headers)
 
 
 async def api_run_download(request):
     p = await person(request)
     t = tool_of(request)
-    d = ws_of(request, p).run_path(t.key, request.match_info["run"])
+    ws = ws_of(request, p)
+    d = ws.run_path(t.key, request.match_info["run"])
     if not d.is_dir():
-        return _json_error(request, 404, "err.not_found")
+        body = worked.linked_zip(request, ws, t.key, request.match_info["run"],
+                                 _t(request, "res.zip_readme", tool=t.key, run=request.match_info["run"]))
+        if body is None:
+            return _json_error(request, 404, "err.not_found")
+        return web.Response(body=body, content_type="application/zip", headers={
+            "Content-Disposition": f'attachment; filename="c2o-{t.key}-{request.match_info["run"]}-example.zip"'})
     st = runner_mod.read_run(d)["status"]
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:

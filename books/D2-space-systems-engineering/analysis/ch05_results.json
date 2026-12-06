@@ -105,11 +105,11 @@
   "tc_bps": 4000
  },
  "5C": {
-  "dvdm": 164.4986451612903,
-  "wet": 12.4,
+  "dvdm": 922.9881442882532,
+  "wet": 12.378,
   "cds": 12.0,
-  "excess": 0.40000000000000036,
-  "pct": 3.333333333333336
+  "excess": 0.3780000000000001,
+  "pct": 3.150000000000001
  },
  "N2": {
   "REG": [
@@ -166,8 +166,8 @@
     "EPS",
     "PROP",
     "E",
-    "prop line: catbed 12 W, valves 2 W",
-    "prop.yaml"
+    "prop line: firing 60 W + reservoir heater 20 W + PPU 2 W; rating 82 W, trip 4.0 A",
+    "prop.yaml; simulation.yaml"
    ],
    [
     "IF-OBC-EPS-01",
@@ -246,7 +246,7 @@
     "PROP",
     "AOCS",
     "M",
-    "thrust offset 5 mm -> 1.65 mN m torque",
+    "thrust offset 5 mm -> 4.0 uN m torque",
     "prop.yaml"
    ],
    [
@@ -278,7 +278,7 @@
     "TCS",
     "PROP",
     "T",
-    "catbed >= 180 C before arm",
+    "iodine reservoir 80-110 C to arm",
     "prop.yaml interlocks"
    ],
    [
@@ -360,7 +360,7 @@
     "S/C",
     "Dispenser",
     "M",
-    "wet mass 12.40 kg vs 12.00 kg CDS figure",
+    "wet mass 12.378 kg vs 12.00 kg CDS figure",
     "prop.yaml; CDS"
    ],
    [
@@ -448,17 +448,17 @@
    "margin": 31.537710040588244
   },
   "P4": {
-   "excess": 0.40000000000000036,
-   "pct": 3.333333333333336,
+   "excess": 0.3780000000000001,
+   "pct": 3.150000000000001,
    "alloc_pdr": 14.95
   },
   "P5": 9.925,
   "P6": {
-   "J": 10.56,
-   "J_lbf": 2.373982439132943,
-   "err": 8.186017560867057,
-   "dv_true": 0.8516129032258065,
-   "dv_read": 0.1914501967042696
+   "J": 0.9600000000000001,
+   "J_lbf": 0.2158165853757221,
+   "err": 0.744183414624278,
+   "dv_true": 0.07755695588948135,
+   "dv_read": 0.017435497283545168
   }
  }
 }

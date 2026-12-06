@@ -199,14 +199,18 @@ def mass_prop():
     a = y("subsystems/aocs.yaml")
     dry = row("Mass and propulsion", "Dry mass (incl. propulsion dry)", p["sc_dry_mass_kg"], "kg",
               "subsystems/prop.yaml", "sc_dry_mass_kg", f"aocs.yaml mass_properties.mass_kg = {a['mass_properties']['mass_kg']}")
-    prop = row("Mass and propulsion", "Propellant at BOL", p["propellant_mass_kg"], "kg", "subsystems/prop.yaml", "propellant_mass_kg")
-    row("Mass and propulsion", "Wet mass at BOL", round(dry + prop, 2), "kg", "derived", "dry + propellant")
-    row("Mass and propulsion", "Thrust (BOL)", p["thrust_bol_n"], "N", "subsystems/prop.yaml", "thrust_bol_n")
-    row("Mass and propulsion", "Isp BOL / EOL", f"{p['isp_bol_s']} / {p['isp_eol_s']}", "s", "subsystems/prop.yaml", "isp_bol_s, isp_eol_s")
-    for lbl, isp in (("BOL Isp", p["isp_bol_s"]), ("EOL Isp", p["isp_eol_s"])):
-        dv = isp * G0 * math.log((dry + prop) / dry)
-        row("Mass and propulsion", f"Total delta-V capacity ({lbl})", round(dv, 1), "m/s", "derived",
-            "Isp g0 ln(m_wet/m_dry)", "ideal rocket equation; no residuals or margins")
+    prop = row("Mass and propulsion", "Iodine at BOL", p["propellant_mass_kg"], "kg", "subsystems/prop.yaml", "propellant_mass_kg",
+               "iodine gridded-ion thruster since 2026-12-04 (docs/compliance/EOSAT1_IODINE_BASELINE.md)")
+    row("Mass and propulsion", "Wet mass at BOL", round(dry + prop, 3), "kg", "derived", "dry + iodine")
+    row("Mass and propulsion", "Unusable iodine residual", p["residual_propellant_kg"], "kg", "subsystems/prop.yaml", "residual_propellant_kg")
+    row("Mass and propulsion", "Thrust (N1 / LOW)", f"{p['thrust_n']*1e3:.2f} / {p['thrust_low_n']*1e3:.2f}", "mN", "subsystems/prop.yaml", "thrust_n, thrust_low_n")
+    row("Mass and propulsion", "Design Isp", p["isp_s"], "s", "subsystems/prop.yaml", "isp_s")
+    row("Mass and propulsion", "Firing power (N1 / LOW)", f"{p['firing_power_w']} / {p['firing_power_low_w']}", "W", "subsystems/prop.yaml", "firing_power_w, firing_power_low_w")
+    dv = p["isp_s"] * G0 * math.log((dry + prop) / dry)
+    row("Mass and propulsion", "Total delta-V capacity (full load)", round(dv, 1), "m/s", "derived",
+        "Isp g0 ln(m_wet/m_dry)", "ideal rocket equation; no residuals or start-up losses")
+    row("Mass and propulsion", "Firing time per 1 m/s (N1, BOL mass)", round((dry + prop) / p["thrust_n"]), "s", "derived",
+        "m_wet / F")
 
 
 def power_units():
@@ -251,7 +255,9 @@ def power_units():
     tt = y("subsystems/ttc.yaml")
     row(G, "UHF beacon transmitter (DC)", tt["beacon"]["dc_power_w"], "W", "subsystems/ttc.yaml", "beacon.dc_power_w")
     p = y("subsystems/prop.yaml")
-    row(G, "Propulsion valve", p["valve_power_w"], "W", "subsystems/prop.yaml", "valve_power_w")
+    row(G, "Propulsion power unit, idle", p["ppu_standby_power_w"], "W", "subsystems/prop.yaml", "ppu_standby_power_w")
+    row(G, "Iodine reservoir heater", p["reservoir_heater_w"], "W", "subsystems/prop.yaml", "reservoir_heater_w")
+    row(G, "Thruster ignition / firing (N1)", f"{p['ignition_power_w']} / {p['firing_power_w']}", "W", "subsystems/prop.yaml", "ignition_power_w, firing_power_w")
     ar = e["solar_panels"]
     tot = sum(v for k, v in ar.items() if k.endswith("_area_m2"))
     row(G, "Solar cell area, body + wings", round(tot, 3), "m^2", "subsystems/eps.yaml", "solar_panels.*_area_m2 (sum)",
@@ -336,7 +342,7 @@ def limits():
     want = ["eps.bat_voltage", "eps.bat_soc", "eps.bat_temp", "eps.bus_voltage", "eps.bat_dod",
             "aocs.att_error", "aocs.rw1_temp", "aocs.rw1_speed", "obdh.temp", "obdh.cpu_load",
             "tcs.temp_battery", "tcs.temp_obc", "tcs.temp_fpa", "ttc.link_margin", "ttc.rssi", "ttc.pa_temp",
-            "payload.fpa_temp", "prop.tank_pressure"]
+            "payload.fpa_temp", "prop.tank_temp"]
     byname = {params[l["param_id"]]["name"]: l for l in lim if l["param_id"] in params}
     for i, n in enumerate(want):
         if n not in byname:

@@ -14,6 +14,10 @@
 Usage: python3 ch12_readiness.py [--json ch12_results.json]
 """
 import argparse
+import sys as _sys
+from pathlib import Path as _P
+_sys.path.insert(0, str(_P(__file__).resolve().parent))
+from _former_prop import overlay as _former_overlay  # noqa: E402
 import datetime as dt
 import json
 import pathlib
@@ -26,7 +30,10 @@ sys.path.insert(0, str(HERE))
 from ch11_cpm import cpm, eosat_network, week_to_date  # noqa: E402
 
 ROOT = HERE.parents[2]
-prop = yaml.safe_load(open(ROOT / "sim/configs/eosat1/subsystems/prop.yaml", encoding="utf-8"))
+live = yaml.safe_load(open(ROOT / "sim/configs/eosat1/subsystems/prop.yaml", encoding="utf-8"))
+# 12B first repeats the TRA as made at PDR on the former LMP-103S module (_former_prop.py), then
+# assesses the iodine thruster that ECR-006 brought in (prop.yaml live).
+prop = _former_overlay(live)
 G0 = 9.80665
 out = {"date": dt.date.today().isoformat()}
 
@@ -76,7 +83,7 @@ out["12A_sched"] = dict(base={m: base[m]["EF"] for m in ("PDR", "CDR", "QR", "AR
                         delta_pdr_date=str(week_to_date(dpdr)))
 
 # ---------------------------------------------------------------- 12B propulsion TRA
-sec("12B  TRA of the propulsion module")
+sec("12B  TRA of the propulsion module (former module, as at PDR)")
 mp = prop["propellant_mass_kg"]
 isp_m = (prop["isp_bol_s"] + prop["isp_eol_s"]) / 2
 I_tot = mp * isp_m * G0
@@ -100,6 +107,25 @@ out["12B"] = dict(I_tot=I_tot, isp_mean=isp_m, wet=wet, soa=[dict(name=s[0], pro
                   wet=s[4], env=s[5], pmi=s[6]) for s in soa],
                   ratio_to_flight=I_tot / 1000 / flight[0][2],
                   ns_per_kg=dict(eosat=I_tot / wet, c1k=400 / 1.2, bgt=570 / 1.5, mps=1100 / 1.7))
+
+# ---------------------------------------------------------------- 12C iodine thruster TRA
+sec("12C  TRA of the iodine thruster after ECR-006")
+ext = yaml.safe_load(open(HERE / "d2_extensions.yaml", encoding="utf-8"))
+b3 = json.load(open(HERE / "baseline_results.json", encoding="utf-8"))["H3"]
+io = ext["iodine"]
+wet_i = ext["prop_unit_wet_mass_kg"]
+I_use, starts, hours = b3["impulse_ns"], b3["starts"], b3["firing_h"]
+I_rated = io["rated_impulse_ns"]
+# evidence: ground qualification 120 h over 109 on-off cycles (RAFALSKYI-2021)
+ev = {"ground qualification (Rafalskyi et al. 2021)": (io["qualified_h"], io["qualified_cycles"])}
+print(f"  impulse used {I_use:.0f} N s of {I_rated} N s rated ({100*I_use/I_rated:.1f} %);"
+      f" per wet kg used {I_use/wet_i:.0f} N s/kg, rated {I_rated/wet_i:.0f} N s/kg")
+for k, (h, c) in ev.items():
+    print(f"  {k}: {h} h, {c} cycles -> EOSAT-1 needs {hours/h:.1f} x the hours and {starts/c:.1f} x the cycles")
+print(f"  life test 1.5 x {starts:.0f} = {1.5*starts:.0f} cycles; rated firing life {io['rated_firing_h']} h, used {100*hours/io['rated_firing_h']:.1f} %")
+out["12C"] = dict(I_use=I_use, I_rated=I_rated, wet=wet_i, ns_per_kg_used=I_use / wet_i, ns_per_kg_rated=I_rated / wet_i,
+                  starts=starts, hours=hours, life_test=1.5 * starts,
+                  evidence={k: dict(h=h, cycles=c, x_h=hours / h, x_cycles=starts / c) for k, (h, c) in ev.items()})
 
 # ---------------------------------------------------------------- problem answers
 sec("Problem answers")

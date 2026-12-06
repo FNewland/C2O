@@ -181,7 +181,7 @@ The countermeasures are the ones this chapter has built. On-board parameter tabl
 
 ## 6.6 EOSAT-1's configuration history
 
-### 6.6.1 Worked Example 6A: the five rulings as change requests
+### 6.6.1 Worked Example 6A: the six rulings as change requests
 
 The EOSAT-1 configuration files record real design changes, each in a comment next to the key it changed, with the reason and the ruling. D2 dates them inside the project schedule (X-07) as change requests (Table 6.4; the dating is a D2 extension, EOSAT1_EXTENSIONS.md). The SRR state is reconstructed from the values the comments say were replaced.
 
@@ -194,16 +194,17 @@ The EOSAT-1 configuration files record real design changes, each in a comment ne
 | ECR-003 | OBC line 15 W → 6 W (OBC 3 W + PDU/EPS housekeeping 3 W) (`eps.yaml`) | PDR RID, 2024-07-15 | 2024-09-09 | Major (budget, interface) |
 | DCR-004 | FPA cooler line restored 10 W → 15 W in `eps.yaml` after a consistency check found it differed from `payload.yaml`, `tcs.yaml` and the manual | CDR pack check, 2025-02-17 | 2025-02-24 | Documentation correction through an NCR |
 | ECR-005 | "No deorbit capability" reversed: a 34.3 m/s disposal burn added to the ΔV budget (`prop.yaml`, ruling of 2026-10-30 in the as-flown history) | CDR RID, 2025-03-17 | 2025-04-28 | Major (requirements, budgets, operations) |
+| ECR-006 | LMP-103S monopropellant module (a controlled good in Canada) replaced by an NPT30-I2-class iodine gridded-ion thruster: 0.378 kg of solid iodine, 0.80 mN, 1165 s, about 0.82 kg dry against 1.15 kg (`prop.yaml`, `tcs.yaml`, ruling of 2026-12-04 in the as-flown history) | Export-control review, 2025-05-19 | 2025-06-23 | Major (requirements, budgets, interfaces, operations) |
 
-*[Source: comments in sim/configs/eosat1/subsystems/payload.yaml, eps.yaml, prop.yaml, mission.yaml; dates: D2 extension (EOSAT1_EXTENSIONS.md)]*
+*[Source: comments in sim/configs/eosat1/subsystems/payload.yaml, eps.yaml, prop.yaml, tcs.yaml, mission.yaml; docs/compliance/EOSAT1_IODINE_BASELINE.md; dates: D2 extension (EOSAT1_EXTENSIONS.md)]*
 
-**Inputs.** From `prop.yaml`: dry mass 12.0 kg, propellant 0.400 kg, mean specific impulse 208 s; ΔV lines (disposal 34.3, SMA/LTAN biasing 3.0, collision avoidance 0.6, commissioning 1.0, eccentricity control 1.5, drag make-up 15.1 m/s for two years at 513 km and 42.6 m/s at 450 km); the project's rule of +5 % Phase C margin followed by +10 % operations reserve; natural decay 1.7 yr (mean) and 4.8 yr (solar minimum) from 450 km, 5.0 and 14.2 yr from 513 km, 1.5 and 4.2 yr after the disposal burn. From O1's number log: EOL generation 45.1 W at the worst beta angle and the nominal-imaging load of 26.5 W. From `power_budget.py`: in the nominal-imaging profile the cooler runs from 300 s to 1600 s of each orbit. From `payload.yaml`: the old imager (5000 pixels of 20 µrad) and the new optics.
+**Inputs.** For states S0 to S5, the former module as `prop.yaml` described it before ECR-006 (`analysis/_former_prop.py`): dry mass 12.0 kg, propellant 0.400 kg, mean specific impulse 208 s; impulsive ΔV lines (disposal 34.3, SMA/LTAN biasing 3.0, collision avoidance 0.6, commissioning 1.0, eccentricity control 1.5, drag make-up 15.1 m/s for two years at 513 km and 42.6 m/s at 450 km); the project's rule of +5 % Phase C margin followed by +10 % operations reserve; natural decay 1.7 yr (mean) and 4.8 yr (solar minimum) from 450 km, 5.0 and 14.2 yr from 513 km, 1.5 and 4.2 yr after the disposal burn. For S6, the iodine thruster of the current `prop.yaml`: 0.378 kg of iodine at 1165 s and the low-thrust ΔV lines, in which eccentricity control (1.62 m/s) and disposal (35.60 m/s) carry the losses of flying them as 20-minute arcs. From O1's number log: EOL generation 45.1 W at the worst beta angle and the nominal-imaging load of 26.5 W. From `power_budget.py`: in the nominal-imaging profile the cooler runs from 300 s to 1600 s of each orbit. From `payload.yaml`: the old imager (5000 pixels of 20 µrad) and the new optics.
 
-**Method.** Recompute every budget for six states: S0 at SRR and S1 to S5 after each change, holding everything else at its value in that state. The ΔV required is
+**Method.** Recompute every budget for seven states: S0 at SRR and S1 to S6 after each change, holding everything else at its value in that state. The ΔV required is
 
 $$\Delta v_{req} = 1.05 \times 1.10 \times \sum \Delta v_i$$
 
-the capability is $I_{sp} g_0 \ln(m_{wet}/m_{dry}) = 66.9$ m/s, and the power margin is $(P_{gen} - P_{load})/P_{gen}$. A line that is always on changes the orbit-average load by its full value; the cooler changes it by its power times its duty, $1300/5669 = 0.2293$ of an orbit.
+the capability is $I_{sp} g_0 \ln(m_{wet}/m_{dry})$, 66.9 m/s for S0 to S5 and 354.3 m/s for S6, and the power margin is $(P_{gen} - P_{load})/P_{gen}$. A line that is always on changes the orbit-average load by its full value; the cooler changes it by its power times its duty, $1300/5669 = 0.2293$ of an orbit.
 
 **Result.** Table 6.5 and Figure 6.2.
 
@@ -217,12 +218,13 @@ the capability is $I_{sp} g_0 \ln(m_{wet}/m_{dry}) = 66.9$ m/s, and the power ma
 | S3 ECR-003 | 24.5 | +42.4 | 25.35 | 43.8 | 33.4 | 273.5 | 262.1 | 5.0 / 14.2 | **not met** |
 | S4 DCR-004 | 24.5 | +42.4 | 26.50 | 41.2 | 33.4 | 273.5 | 262.1 | 5.0 / 14.2 | **not met** |
 | S5 ECR-005 | 64.1 | +2.8 | 26.50 | 41.2 | 33.4 | 273.5 | 262.1 | 1.5 / 4.2 | met |
+| S6 ECR-006 | 65.75 | +288.6 | 26.50 | 41.2 | 33.4 | 273.5 | 262.1 | 1.5 / 4.2 | met |
 
 *[Source: `analysis/ch06_change_impact.py`]*
 
 ![Figure 6.2](figures/out/fig_d2_06_2_change_timeline.png)
 
-**Figure 6.2** — EOSAT-1 change history against the reviews: ΔV margin (top) and EOL power margin (bottom) after each change. The orbit change multiplies the ΔV margin by four; the disposal change takes it to +2.8 m/s. The OBC rebalance adds 20 points of power margin; the cooler correction gives back 2.5.
+**Figure 6.2** — EOSAT-1 change history against the reviews: ΔV margin (top) and EOL power margin (bottom) after each change. The orbit change multiplies the ΔV margin by four; the disposal change takes it to +2.8 m/s and the propulsion change to +288.6 m/s, drawn at the top of the scale. The OBC rebalance adds 20 points of power margin; the cooler correction gives back 2.5.
 
 *[Source: `analysis/ch06_change_impact.py`; `figures/scripts/fig_d2_06_2_change_timeline.py`]*
 
@@ -232,42 +234,43 @@ Reading the table change by change:
 - **ECR-002** removed 27.5 m/s of drag make-up (42.6 to 15.1 m/s), which raised the ΔV margin from +10.6 to +42.4 m/s, and moved the GSD to 33.4 m. It also raised the natural lifetime at solar minimum from 4.8 to 14.2 years, so the evidence for SR-EOL-001 disappeared. The impact analysis did not see this.
 - **ECR-003** removed 9 W from an always-on line. The power margin rose by exactly $9/45.1 = 20.0$ points, a check that the script asserts.
 - **DCR-004** corrects a record and leaves the design as it was: the cooler had always drawn 15 W, and `eps.yaml` alone billed it at 10 W. The budget had been 1.15 W optimistic on orbit average for as long as the error stood (5 W × 0.2293).
-- **ECR-005** restored compliance with SR-EOL-001 (4.2 years at solar minimum after the burn) at the cost of 39.6 m/s of required ΔV, leaving +2.8 m/s (+4.3 %). The disposal burns use 0.211 kg of the 0.400 kg load, after 0.145 kg for the active phase, leaving 0.044 kg.
+- **ECR-005** restored compliance with SR-EOL-001 (4.2 years at solar minimum after the burn) at the cost of 39.6 m/s of required ΔV, leaving +2.8 m/s (+4.3 %). The disposal burns used 0.211 kg of the 0.400 kg load, after 0.145 kg for the active phase, leaving 0.044 kg.
+- **ECR-006** replaced the propulsion module. The required ΔV rose by 1.65 m/s, to 65.75 m/s, because two lines are now flown as arcs that lose part of their effect (arc efficiencies 0.928 for eccentricity and 0.964 for disposal), and the capability rose from 66.9 to 354.3 m/s. The propellant record changed in kind. At 213 mg of iodine per arc, the simulator's figure with start-up and cool-down losses (design note §11), the active phase takes 58.6 g in 275 arcs and disposal 97.8 g in 459 arcs; with the 19 g residual, 202.6 g of the 378 g remain. ΔV stopped being the quantity to watch. The impact analysis had to cover the 848 thruster starts against the 109 of the published qualification, the 82 W propulsion line and its harness, the module temperature in an arc and the 113 mm unit in a 100 mm body (Chapter 7; findings S5-DR-16, S2-DR-19, S3-DR-27, S1-DR-11). It changed SR-DV-001 and missed the two child requirements written for the former module (D2-DR-20, Chapter 2), the same kind of gap as D2-DR-05 below.
 
-**Sanity check.** State S5 reproduces the baseline numbers computed independently by `00_baseline_check.py` (ΔV required 64.1 m/s, margin +2.8 m/s; power margin 41.2 %), and the script asserts both. The 513 km drag line was re-derived from the inputs in `prop.yaml`: $a_D = \rho v^2/(2B) = 6.45\times10^{-13} \times 7605^2 / (2 \times 77.9) = 2.394\times10^{-7}$ m/s², which over two years gives 15.1 m/s. The disposal line was re-derived by vis-viva for a perigee lowered from 513 km to 390 km (34.32 m/s), and the ballistic coefficient as $12.0/(2.2\times0.07) = 77.9$ kg/m².
+**Sanity check.** State S5 reproduces the former module's budget (ΔV required 64.1 m/s, margin +2.8 m/s), and S6 reproduces the numbers computed independently on the current configuration by `00_baseline_check.py` (65.75 m/s required, +288.6 m/s; power margin 41.2 %); the script asserts all three. The 513 km drag line was re-derived from the inputs in `prop.yaml`: $a_D = \rho v^2/(2B) = 6.45\times10^{-13} \times 7605^2 / (2 \times 77.9) = 2.394\times10^{-7}$ m/s², which over two years gives 15.1 m/s. The disposal line was re-derived by vis-viva for a perigee lowered from 513 km to 390 km (34.32 m/s), and the ballistic coefficient as $12.0/(2.2\times0.07) = 77.9$ kg/m².
 
 > **Design-review finding D2-DR-05.** *Impact analysis of ECR-002 did not re-run the disposal analysis.* The orbit change moved the natural lifetime at solar minimum from 4.8 to 14.2 years, invalidating the evidence for SR-EOL-001 and for the "no deorbit capability" decision, and the gap stood for nine months until a CDR RID found it (in the as-flown configuration history it was found only after launch, by the ruling of 2026-10-30). It also missed the imager line rate (D2-DR-03, Chapter 5). **Options.** (a) Make every analysis script declare its configuration inputs and have continuous integration flag every analysis whose inputs a merge request touches (preferred; implemented in D2's `analysis/` scripts by reading the configuration directly); (b) add a mandatory "analyses re-run" section to the change proposal template; (c) both. **Owner:** system engineer.
 
-### 6.6.2 Worked Example 6B: the status-accounting audit finds 0.77 kg
+### 6.6.2 Worked Example 6B: the status-accounting audit finds 1.10 kg
 
-**Inputs.** `prop.yaml` and `aocs.yaml` give the dry mass as 12.0 kg. `tcs.yaml` splits it into thermal nodes and states in a comment that the structure node is the 12 kg budget minus every unit listed. Two nodes are given as heat capacities, from which the masses are recovered: the battery as 0.5 kg of cells at 900 J/(kg·K) plus 0.1 kg of aluminium at 896 J/(kg·K) (539.6 J/K against the configured 540), and the propulsion module as its dry mass at 896 J/(kg·K) plus 0.400 kg of propellant at 2000 J/(kg·K) (1830 J/K, so 1.150 kg dry).
+**Inputs.** `prop.yaml` and `aocs.yaml` give the dry mass as 12.0 kg. `tcs.yaml` splits it into thermal nodes and states in a comment that the structure node is the 12 kg budget minus every unit listed. The battery node is given as a heat capacity, from which its mass is recovered: 0.5 kg of cells at 900 J/(kg·K) plus 0.1 kg of aluminium at 896 J/(kg·K) (539.6 J/K against the configured 540). The iodine propulsion unit is taken as its brochure wet mass, 1.2 kg, less the 0.378 kg of iodine in `prop.yaml`, 0.822 kg dry. `tcs.yaml` gives it two nodes, a 600 J/K body and a 200 J/K reservoir holding the iodine at 145 J/(kg·K), which give (600 + 200 − 0.378 × 145)/896 = 0.832 kg as a check.
 
 **Method.** Sum the nodes and compare the sum with the configured total.
 
-**Result.** Structure 3.20, body panels 1.49, wings 2.14, OBC 0.35, battery 0.60, TT&C 0.30, payload 1.10, AOCS 0.90 and propulsion 1.150 kg sum to **11.23 kg**. The configured dry mass is 12.0 kg, so **0.77 kg (6.4 %)** is not assigned to any item. If the structure node were really the remainder, as its comment says, it would be 3.97 kg.
+**Result.** Structure 3.20, body panels 1.49, wings 2.14, OBC 0.35, battery 0.60, TT&C 0.30, payload 1.10, AOCS 0.90 and propulsion 0.822 kg sum to **10.90 kg**. The configured dry mass is 12.0 kg, so **1.10 kg (9.1 %)** is not assigned to any item. Of this, 0.77 kg is the gap the nodes already had with the former 1.150 kg module, and 0.33 kg is the mass the iodine unit saves, which `prop.yaml` holds as unallocated margin so that the 12.0 kg dry allocation, the ballistic coefficient and every decay figure stay as they were. If the structure node were really the remainder, as its comment says, it would be 4.30 kg.
 
-**Sanity check.** The recovered propulsion dry mass (1.150 kg) agrees with the 1.15 kg quoted in the comment of `prop.yaml`, and the recovered battery mass agrees with the 500 g BPX figure quoted in `eps.yaml`, so the gap lies in what the nodes omit (UHF beacon and antenna, GPS receiver, magnetometer, thruster and catalyst bed, fasteners, balance mass).
+**Sanity check.** The two routes to the propulsion dry mass agree within 0.01 kg (0.822 and 0.832 kg; the 200 J/K reservoir node is a rounded value), and the recovered battery mass agrees with the 500 g BPX figure quoted in `eps.yaml`. Apart from the 0.33 kg saving, the gap lies in what the nodes omit (UHF beacon and antenna, GPS receiver, magnetometer, fasteners, balance mass).
 
-D2 carries the 0.77 kg as an explicit "unallocated" line at maturity category D (X-01), so the budget sums to its total and the line is visible at every review until it is itemised. The series baseline adopts the same reading and teaches it as a mass-accounting finding [EOSAT1_SERIES_BASELINE].
+D2 carries the 1.10 kg as an explicit "unallocated" line at maturity category D (X-01), so the budget sums to its total and the line is visible at every review until it is itemised. The series baseline adopts the same reading and teaches it as a mass-accounting finding [EOSAT1_SERIES_BASELINE].
 
-> **Design-review finding D2-DR-06.** *Mass budget items do not sum to the configured dry mass.* The thermal-node masses sum to 11.23 kg against 12.0 kg; the comment that the structure is the remainder is false by 0.77 kg. **Options.** (a) Carry an unallocated line of 0.77 kg at category D and itemise it by CDR (D2's choice, X-01); (b) raise the structure node to 3.97 kg, which hides the unknown items inside the structure and changes the thermal model's capacitance; (c) itemise now from the unit datasheets. **Owner:** system engineer, with S1 and S2 for the thermal-model consequence.
+> **Design-review finding D2-DR-06.** *Mass budget items do not sum to the configured dry mass.* The thermal-node masses sum to 10.90 kg against 12.0 kg; the comment that the structure is the remainder is false by 1.10 kg (0.77 kg before ECR-006). **Options.** (a) Carry an unallocated line of 1.10 kg at category D and itemise it by CDR (D2's choice, X-01), keeping the 0.33 kg propulsion saving visible as its own sub-line; (b) raise the structure node to 4.30 kg, which hides the unknown items inside the structure and changes the thermal model's capacitance; (c) itemise now from the unit datasheets. **Owner:** system engineer, with S1 and S2 for the thermal-model consequence.
 
-*[Source: `analysis/ch06_change_impact.py` §6B; tcs.yaml, prop.yaml, aocs.yaml, eps.yaml]*
+*[Source: `analysis/ch06_change_impact.py` §6B; tcs.yaml, prop.yaml, aocs.yaml, eps.yaml; ThrustMe NPT30-I2-1U brochure via the design note EOSAT1_IODINE_BASELINE.md §2.1]*
 
 ### 6.6.3 Worked Example 6C: request for deviation on SR-MASS-001
 
-**Inputs.** SR-MASS-001: wet mass ≤ 12.00 kg, the CDS 6U typical maximum, placed in the functional baseline at SRR. Predicted wet mass 12.40 kg; CDS Rev 14.1 §2.2.10.1 allows a mission-specific evaluation of larger masses by the launch provider [CDS-14.1]; the series baseline's dispenser slot limit is above the CDS figure (V2 owns the value).
+**Inputs.** SR-MASS-001: wet mass ≤ 12.00 kg, the CDS 6U typical maximum, placed in the functional baseline at SRR. Predicted wet mass 12.378 kg; CDS Rev 14.1 §2.2.10.1 allows a mission-specific evaluation of larger masses by the launch provider [CDS-14.1]; the series baseline's dispenser slot limit is above the CDS figure (V2 owns the value).
 
 **Method and result.** The RFD, raised at PDR, contains:
 
 1. **Requirement and item**: SR-MASS-001; the EOSAT-1 PFM; the whole mission.
-2. **Departure**: wet mass 12.40 kg, exceeding the requirement by 0.40 kg (3.3 %); with the PDR system margin the predicted mass is 14.95 kg (Chapter 7).
-3. **Reason**: the propulsion module and the custom imager added in Phase B; no dry mass can be removed without losing a function; propellant cannot be off-loaded without losing ΔV margin at 1.64 m/s per 10 g (Chapter 5).
+2. **Departure**: wet mass 12.378 kg, exceeding the requirement by 0.378 kg (3.2 %); with the PDR system margin the predicted mass is 14.96 kg (Chapter 7).
+3. **Reason**: the propulsion module and the custom imager added in Phase B; no dry mass can be removed without losing a function; iodine can be off-loaded only down to the 69 g that SR-DV-001 needs, which still leaves the wet mass above 12.00 kg (Chapter 5).
 4. **Risk**: R-01 in the register (likelihood 5, consequence 4, score 20, X-09); effect on the launch environment and the dispenser's mass-properties box, to be confirmed by the launch provider.
 5. **Compensating measures**: request a mission-specific allocation from the provider; measure mass and centre of mass on the PFM; hold a mass reserve against the allocation once known.
 6. **Disposition sought**: accept the departure pending the launch-service agreement; then change SR-MASS-001 to the agreed allocation, closing the RFD.
 
-**Sanity check.** The excess, 0.40 kg, follows from the configuration alone; the RFD does not depend on the margin policy, which only sets how large an allocation the project must ask for.
+**Sanity check.** The excess, 0.378 kg, follows from the configuration alone; the RFD does not depend on the margin policy, which only sets how large an allocation the project must ask for.
 
 The last step is the important one. A deviation is the right instrument at PDR, while the allocation is unknown. Once the launch-service agreement fixes a value, the requirement itself changes through ECR, and the RFD closes. Leaving SR-MASS-001 at 12.00 kg with a permanent deviation would make every later mass report show a violation that everyone has agreed to ignore.
 
@@ -277,7 +280,7 @@ The last step is the important one. A deviation is the right instrument at PDR, 
 
 **Method.** Compute the SHA-256 digest of each file and a combined digest over the sorted list of names and file digests; record it, with the date, in the status record. Any change to any byte of any controlled file changes the combined digest.
 
-**Result.** On the date of this pass (2026-12-01) the 12 controlled files give the combined digest beginning `6cf555907ed3`. The whole configuration tree contains 101 YAML files; the 12 controlled files contain 26 occurrences of the word "ruling", each next to a value that a decision changed. In a Git repository the commit hash plays the same role for the whole tree, and the tag `eosat1-CDR` names the commit approved at CDR; the manifest is useful where the files leave the repository (a review pack, a delivery to a supplier), because it lets a recipient confirm that the files are the baselined ones.
+**Result.** On the date of this pass (2026-12-04) the 12 controlled files give the combined digest beginning `ed672bcb669c`. The whole configuration tree contains 101 YAML files; the 12 controlled files contain 25 occurrences of the word "ruling", each next to a value that a decision changed. In a Git repository the commit hash plays the same role for the whole tree, and the tag `eosat1-CDR` names the commit approved at CDR; the manifest is useful where the files leave the repository (a review pack, a delivery to a supplier), because it lets a recipient confirm that the files are the baselined ones.
 
 **Sanity check.** The digest is reproducible: rerunning `analysis/ch06_change_impact.py` on an unchanged tree gives the same value, and editing any controlled file changes it.
 
@@ -293,7 +296,7 @@ Configuration management keeps the description of a spacecraft consistent with t
 
 Git supplies the mechanics: tags for baselines, branches and merge requests for change proposals, protected branches for board approval, continuous integration for the checks, generated number logs for status accounting. Hitomi shows what happens when a configuration item in flight is changed without any of these.
 
-EOSAT-1's five real rulings, replayed as change requests, show every kind of effect: a function restored (ECR-001), a margin multiplied by four and a compliance lost without anyone noticing (ECR-002), 20 points of power margin from one line (ECR-003), a copy that drifted from its source (DCR-004), and a ΔV margin reduced from +42.4 to +2.8 m/s to restore disposal compliance (ECR-005). The status-accounting audit finds 0.77 kg missing from the mass budget, and the launch mass needs a deviation that should end in a changed requirement.
+EOSAT-1's six real rulings, replayed as change requests, show every kind of effect: a function restored (ECR-001), a margin multiplied by four and a compliance lost without anyone noticing (ECR-002), 20 points of power margin from one line (ECR-003), a copy that drifted from its source (DCR-004), a ΔV margin reduced from +42.4 to +2.8 m/s to restore disposal compliance (ECR-005), and a propulsion change that raised it to +288.6 m/s and moved the binding limit to the thruster's starts (ECR-006). The status-accounting audit finds 1.10 kg unassigned in the mass budget, and the launch mass needs a deviation that should end in a changed requirement.
 
 ---
 
@@ -311,7 +314,7 @@ EOSAT-1's five real rulings, replayed as change requests, show every kind of eff
 
 **6.6** Propose a Git branching and approval policy for a student team of eight, including baseline tags, the protection of the main branch and the checks that must pass before a merge.
 
-**6.7** After AR weighing, the EOSAT-1 items are measured as: structure 3.31, panels 1.52, wings 2.12, OBC 0.36, battery 0.59, TT&C 0.31, payload 1.14, AOCS 0.93, propulsion dry 1.16 and the itemised former unallocated items 0.52 kg. The spacecraft dry mass is weighed at 12.06 kg. Reconcile the record: what is the sum of the items, what is unexplained, and what do you do about it?
+**6.7** After AR weighing, the EOSAT-1 items are measured as: structure 3.31, panels 1.52, wings 2.12, OBC 0.36, battery 0.59, TT&C 0.31, payload 1.14, AOCS 0.93, propulsion dry 0.84 and the itemised former unallocated items 0.52 kg. The spacecraft dry mass is weighed at 11.74 kg. Reconcile the record: what is the sum of the items, what is unexplained, and what do you do about it?
 
 **6.8** Write a parameter-change control procedure for EOSAT-1's on-board parameter tables that answers each of the configuration management failures in the Hitomi report.
 
@@ -319,7 +322,7 @@ EOSAT-1's five real rulings, replayed as change requests, show every kind of eff
 
 **6.1** (a) change request to the ICD and mass budget (CCB); (b) nonconformance (review board: rework or repair); (c) nonconformance leading to a waiver (review board, then CCB); (d) change request (CCB); (e) nonconformance leading to a waiver; (f) minor change (configuration manager); (g) change request to the mission requirement (CCB, with the launch provider's document governing); (h) deviation, or better a change to the requirement if it applies for the whole mission; (i) change request to an interface (flight software and operations owners); (j) nonconformance (review board), then a drawing update or rework.
 
-**6.2** Wet mass +0.231 kg, to 14.294 kg; margin −19.1 % against 12.00 kg (was −17.2 %). Also: centre of mass, inertia and AOCS sizing, structural model, thermal model, the RFD on SR-MASS-001, the payload ICD mass line.
+**6.2** Wet mass +0.231 kg, to 14.323 kg; margin −19.4 % against 12.00 kg (was −17.4 %). Also: centre of mass, inertia and AOCS sizing, structural model, thermal model, the RFD on SR-MASS-001, the payload ICD mass line.
 
 **6.3** The minute records the ΔV required rising from 24.5 to 64.1 m/s, the margin falling from +42.4 to +2.8 m/s, the lifetime at solar minimum falling from 14.2 to 4.2 years, approval with a condition to hold a disposal reserve of at least 38 m/s from mid-mission, and a new allocated baseline issue.
 
@@ -329,7 +332,7 @@ EOSAT-1's five real rulings, replayed as change requests, show every kind of eff
 
 **6.6** Protected main branch; branches `ecr-nnn-*`; merge with approvals from every affected owner and the system engineer; consistency tests, budget closures and number-log regeneration in continuous integration; tags at each review.
 
-**6.7** Sum 11.96 kg; unexplained 0.10 kg. Find it before AR closes: weigh the harness and fasteners as installed, check scale calibration, and update the CIDL; if it cannot be found, carry it as a measured unallocated line and note it in the PCA.
+**6.7** Sum 11.64 kg; unexplained 0.10 kg. Find it before AR closes: weigh the harness and fasteners as installed, check scale calibration, and update the CIDL; if it cannot be found, carry it as a measured unallocated line and note it in the PCA.
 
 **6.8** The procedure includes: the parameter table as an operational-baseline CI; a change request for every update, including those that follow a planned event; generation by a controlled, documented tool; independent review of values and sign conventions; simulator test of the mode that uses the table; approval by the flight director and the system engineer; upload verification by dump and compare; status-accounting record.
 

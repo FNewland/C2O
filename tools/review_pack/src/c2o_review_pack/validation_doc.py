@@ -80,10 +80,10 @@ def _eosat1_rows() -> list[tuple[str, str, str, str]]:
     m = {(r["budget"], r["policy"]): r for r in pdr.sections["margins"]}
     g, rk, c = pdr.sections["gates"], pdr.sections["risks"], pdr.sections["rid_closure"]
     rows += [("D-6 mass margin; allocation for zero margin", f"{m[('mass', 'd1_table_8_4')]['margin_pct']:.1f} %; "
-              f"{m[('mass', 'd1_table_8_4')]['allocation_for_zero_margin']:.2f} kg", "-24.6 %; 14.95 kg", "ch09 9A"),
+              f"{m[('mass', 'd1_table_8_4')]['allocation_for_zero_margin']:.2f} kg", "-24.7 %; 14.96 kg", "ch09 9A"),
              ("D-6 power (C - D)/C", f"{m[('power', 'gsfc_std_1000_rev_i')]['margin_vs_capability_pct']:.1f} %", "41.2 %", "ch09 9A"),
              ("D-6 dV margin EOSAT-1 rule / ESA rule", f"{m[('dv', 'eosat1_prop_rule')]['margin']:+.1f} / "
-              f"{m[('dv', 'esa_sre_pa_2011_097')]['margin']:+.1f} m/s", "+2.8 / -7.2 m/s", "ch09 9A"),
+              f"{m[('dv', 'esa_sre_pa_2011_097')]['margin']:+.1f} m/s", "+288.6 / +278.7 m/s", "ch09 9A"),
              ("D-6 critical / high risks", f"{rk['counts']['critical']} / {rk['counts']['high']}", "1 / 3", "ch09 9A"),
              ("D-6 outcome", g["outcome"], "GO WITH ACTIONS", "ch09 9A"),
              ("RID actions open at CDR; t90; P(major open)", f"{c['expected_open']:.2f}; {c['t90']:.1f} wk; "

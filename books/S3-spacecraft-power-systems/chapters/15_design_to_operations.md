@@ -195,7 +195,7 @@ A trend that ignores them confuses season with ageing. Fitting a straight line t
 The mission planner needs simple rules derived from the budget, each of which it can check against a plan before uplink. For EOSAT-1 the design supplies:
 
 - **imaging duty**: the fraction of an orbit the imaging chain may run at a margin ratio of 1.10, 77 % at EOL and the worst β (Chapter 12), with the thermal limit of 30 minutes per orbit (32 %) binding first;
-- **manoeuvre scheduling**: no catalyst-bed preheat in the same orbit as the FPA cooler, which would raise that orbit's load to 29.5 W (Chapter 12);
+- **manoeuvre scheduling**: no iodine arc in the same orbit as the FPA cooler, which would raise that orbit's load from 40.05 W to 40.05 + 15 × 1300/5669.3 = 43.49 W, a ratio of 1.04 against the 1.10 required (Chapter 12);
 - **transmitter duty**: commanding sessions raise the transmitter's orbit average by about 1.2 W when the outside-pass duty goes from 25 to 60 % (Chapter 12, problem 12.9);
 - **an end-of-eclipse state-of-charge floor**, derived in §15.4.2, which turns any plan into a single check on a predicted number.
 
@@ -243,7 +243,7 @@ Chapter 12 raised the first two as a design-review finding (S3-DR-22); this chap
 
 ### 15.5.2 Disposal constraints
 
-EOSAT-1's disposal is by perigee lowering with its own propulsion, flown as six burns before passivation (Chapter 12, §12.2.5; prop.yaml). For the EPS, disposal is a short sequence of manoeuvre orbits, each costing 2.96 W of orbit-average load above nominal for the catalyst-bed preheat, at end of life and possibly after other failures. The EPS constraints are that each burn orbit closes its energy balance with the end-of-life generation, that the propulsion line is last in the load-shed order so that an under-voltage event during a burn sheds the payload chain first, and that the passivation of §15.5.1 follows the last burn while the battery still holds enough charge for the card's 70 % entry condition. L2 and S5 own the disposal requirement and the orbit lifetime analysis; the EPS supplies the energy for both.
+EOSAT-1's disposal is by perigee lowering with its own iodine thruster, flown as about 459 arcs of 20 minutes, one per orbit over 30 days, before passivation (Chapter 12, §12.2.5; prop.yaml). For the EPS, disposal is 30 days of manoeuvre orbits, each 17.18 W of orbit-average load above nominal, at end of life and possibly after other failures. The EPS constraints are that each arc orbit closes its energy balance with the end-of-life generation (ratio 1.14, Chapter 12), that the propulsion line is last in the load-shed order so that an under-voltage event during an arc sheds the payload chain first, and that the passivation of §15.5.1 follows the last arc while the battery still holds enough charge for the card's 70 % entry condition. L2 and S5 own the disposal requirement and the orbit lifetime analysis; the EPS supplies the energy for both.
 
 ---
 

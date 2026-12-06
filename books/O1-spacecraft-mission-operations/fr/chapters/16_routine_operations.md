@@ -161,15 +161,15 @@ La même relation dimensionne une petite poussée de phasage. Un incrément de v
 
 **Tableau 16.3** — Incrément de vitesse pour un déplacement de 500 m le long de la trace, selon le préavis.
 
-| Préavis | $\Delta v$ | Durée de poussée à 0,33 N (12,4 kg) |
+| Préavis | $\Delta v$ | Durée de poussée à 0,80 mN (12,378 kg) |
 |---|---|---|
-| 1 orbite (94,5 min) | 29,4 mm/s | 1,1 s |
-| 2 orbites | 14,7 mm/s | 0,55 s |
-| 3 orbites | 9,8 mm/s | 0,37 s |
+| 1 orbite (94,5 min) | 29,4 mm/s | 7,6 min |
+| 2 orbites | 14,7 mm/s | 3,8 min |
+| 3 orbites | 9,8 mm/s | 2,5 min |
 
-*[Source : scripts/D4_calc.py §D ; subsystems/prop.yaml thrust_bol_n ; journal des valeurs, masse humide]*
+*[Source : scripts/D4_calc.py §D ; subsystems/prop.yaml thrust_n ; journal des valeurs, masse humide]*
 
-Plus la poussée est précoce, plus elle est petite : trois orbites de préavis coûtent le tiers de l'incrément de vitesse d'une seule, et la réponse aux conjonctions repose sur ce calcul (chapitre 9, §9.6). Pour les poussées de maintien de routine, chaque mètre par seconde coûte environ 38 s de poussée à la poussée de début de vie.
+Plus la poussée est précoce, plus elle est petite : trois orbites de préavis coûtent le tiers de l'incrément de vitesse d'une seule, et la réponse aux conjonctions repose sur ce calcul (chapitre 9, §9.6). Pour le maintien de routine, chaque mètre par seconde coûte environ 4,3 h de poussée, exécutées en arcs de 20 minutes de 0,078 m/s, un par orbite.
 
 ### 16.3.5 État de charge en sortie d'éclipse
 
@@ -373,7 +373,7 @@ Le palier haut se mérite. À bord, il exige l'antenne déployée (opération fa
 
 Les manœuvres sont planifiées sur une fiche et exécutées sur une autre, parce qu'elles relèvent d'autorités et d'échelles de temps différentes. NOM-004 en est la moitié planification : la dynamique du vol conçoit la poussée (incrément de vitesse, direction, époque, orbite prévue et décalages des passages, §16.3.4) ; l'ingénieur propulsion confirme la santé du système ; le directeur de vol autorise ; la poussée est chargée à bord sous forme de télécommandes datées.
 
-La protection principale de la fiche est un plancher. Le budget d'incrément de vitesse restant doit dépasser la poussée prévue plus une réserve gardée pour l'évitement de collision, et la réserve de retrait est protégée pendant toute la mission (chapitre 9, §9.5.1). Une poussée de routine qui entamerait l'une ou l'autre est refusée. L'état de charge doit aussi permettre le préchauffage du lit catalytique, qui coûte environ 4 Wh, et respecter la limite d'état de charge propre au verrouillage d'armement. Tout indicateur de santé de la propulsion qui n'est pas nominal renvoie d'abord l'équipe vers la fiche d'anomalie de propulsion.
+La protection principale de la fiche est un plancher. Le budget d'incrément de vitesse restant doit dépasser la poussée prévue plus une réserve gardée pour l'évitement de collision, et la réserve de retrait est protégée pendant toute la mission (chapitre 9, §9.5.1). Une poussée de routine qui entamerait l'une ou l'autre est refusée. L'état de charge doit aussi permettre la chauffe du réservoir, qui coûte environ 4 Wh, la part de batterie d'un arc de 60 W au soleil (environ 6 Wh), et respecter la limite d'état de charge propre au verrouillage d'armement. Tout indicateur de santé de la propulsion qui n'est pas nominal renvoie d'abord l'équipe vers la fiche d'anomalie de propulsion.
 
 {{card NOM-004}}
 
@@ -441,17 +441,17 @@ La fiche de passation de consignes est une fiche rapide de cinq étapes qui tran
 
 ### 16.4.13 Exécution de manœuvre (NOM-013)
 
-La moitié exécution d'une manœuvre transforme le plan autorisé en poussée. Elle alimente la ligne de propulsion et préchauffe le lit catalytique (environ 20 minutes pour atteindre la température d'armement de 180 °C, si bien que l'activité commence quelque 25 minutes avant la poussée) ; place le contrôle d'attitude dans un mode et une attitude compatibles avec la poussée ; charge, arme et exécute ; suit la poussée par rapport à des critères d'abandon permanents qui n'exigent aucune décision du directeur de vol ; détermine la nouvelle orbite ; et met le système en sécurité.
+La moitié exécution d'une manœuvre transforme le plan autorisé en poussée. Elle alimente la ligne de propulsion et chauffe le réservoir d'iode (environ 12 minutes pour atteindre la température d'armement de 80 °C, puis le thermostat maintient 85–95 °C, si bien que l'activité commence quelque 15 minutes avant l'arc) ; place le contrôle d'attitude dans un mode et une attitude compatibles avec la poussée ; charge, arme et exécute, avec un allumage de 60 s avant le faisceau ; suit la poussée par rapport à des critères d'abandon permanents qui n'exigent aucune décision du directeur de vol ; détermine la nouvelle orbite ; et met le système en sécurité.
 
-Les verrouillages d'armement du chapitre 9, §9.5.3, sont la liste de contrôle du satellite lui-même : température du lit catalytique, pression du réservoir, ergols, mode et erreur d'attitude, état de charge, phase de mission et éclairement. Les règles propres de la fiche en ajoutent deux venant de l'équipe. Une poussée insuffisante est suivie d'une détermination d'orbite et d'une poussée de correction replanifiée, jamais d'une prolongation improvisée. Et la détermination d'orbite après la poussée est obligatoire même après un abandon, car une poussée partielle a tout de même modifié l'orbite, et chaque prévision de passage faite avant elle est désormais fausse de la quantité calculée au §16.3.4.
+Les verrouillages d'armement du chapitre 9, §9.5.3, sont la liste de contrôle du satellite lui-même : température du réservoir, iode, neutraliseur, mode et erreur d'attitude, état de charge, phase de mission et éclairement. Les règles propres de la fiche en ajoutent deux venant de l'équipe. Une poussée insuffisante est suivie d'une détermination d'orbite et d'une poussée de correction replanifiée, jamais d'une prolongation improvisée. Et la détermination d'orbite après la poussée est obligatoire même après un abandon, car une poussée partielle a tout de même modifié l'orbite, et chaque prévision de passage faite avant elle est désormais fausse de la quantité calculée au §16.3.4.
 
 {{card NOM-013}}
 
 ### 16.4.14 Poussées de retrait en fin de vie (NOM-014)
 
-La fiche de retrait est une fiche nominale parce qu'elle est planifiée dès le premier jour, mais elle n'est exécutée qu'une fois, et elle compte pour l'exploitation courante bien avant ce moment. Sa condition préalable réserve au moins 38 m/s d'incrément de vitesse (les poussées de retrait plus une marge de dispersion), soit plus de la moitié de la capacité d'EOSAT-1 en début de vie. Pour préserver cette réserve, la fiche de planification de manœuvre (NOM-004) protège un plancher de retrait à chaque poussée de routine. La fiche elle-même, les poussées qu'elle exécute et les fiches de passivation qui la suivent figurent au chapitre 19, §19.9.
+La fiche de retrait est une fiche nominale parce qu'elle est planifiée dès le premier jour, mais elle n'est exécutée qu'une fois, et elle compte pour l'exploitation courante bien avant ce moment. Sa condition préalable réserve au moins 40 m/s d'incrément de vitesse (les 35,6 m/s des arcs de retrait plus une marge de dispersion), 170 h de durée de poussée et 500 allumages ; l'incrément de vitesse représente environ un neuvième des 354 m/s de capacité d'EOSAT-1, et ce sont la durée de poussée et les allumages qui limitent. Pour préserver cette réserve, la fiche de planification de manœuvre (NOM-004) protège un plancher de retrait à chaque poussée de routine. La fiche elle-même, les arcs qu'elle exécute et les fiches de passivation qui la suivent figurent au chapitre 19, §19.9.
 
-*[Source : procédure NOM-014 (incrément de vitesse de retrait, réserve) ; journal des valeurs (capacité d'incrément de vitesse de 70,7 m/s à l'impulsion spécifique de début de vie)]*
+*[Source : procédure NOM-014 (incrément de vitesse de retrait, réserve) ; subsystems/prop.yaml (politique de réserve) ; journal des valeurs (capacité d'incrément de vitesse de 354,3 m/s sur la pleine charge)]*
 
 ---
 
@@ -494,7 +494,7 @@ Une mission qui exécute la même journée pendant des années doit rendre cette
 
 3. **Calage d'une poussée.** Une poussée prograde de compensation de traînée de 0,85 m/s est exécutée à 10:00 UTC. Un vidage daté avait été programmé d'après l'ancienne prévision pour un passage 30 heures plus tard, 60 s après l'AOS. Le vidage commencera-t-il avant ou après la nouvelle AOS, et de combien ? Faut-il recaler le vidage ? Montrez vos calculs et précisez la convention de signe.
 
-4. **Phasage.** Une conjonction est prévue dans 2,5 orbites. La dynamique du vol veut 400 m de séparation le long de la trace. Estimez l'incrément de vitesse, la durée de poussée et la masse d'ergols consommée (Isp 220 s, masse humide 12,4 kg). Que coûterait la même séparation si la poussée attendait une orbite de plus ?
+4. **Phasage.** Une conjonction est prévue dans 2,5 orbites. La dynamique du vol veut 400 m de séparation le long de la trace. Estimez l'incrément de vitesse, la durée de poussée et la masse d'iode consommée (poussée 0,80 mN, Isp 1165 s, masse humide 12,378 kg). Que coûterait la même séparation si la poussée attendait une orbite de plus ?
 
 5. **Éclipse.** Le satellite entre dans une éclipse de 35 minutes avec un état de charge de 68 %, le refroidisseur en marche pour une séance de prise de vue prévue juste après la sortie d'éclipse. Estimez l'état de charge et la tension à vide en sortie, et dites si un seuil de protection est menacé. Que conseilleriez-vous au directeur de vol ?
 

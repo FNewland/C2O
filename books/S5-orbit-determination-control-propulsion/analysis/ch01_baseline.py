@@ -72,23 +72,31 @@ def main():
     out["mean_r_minus_a_kepler_km"] = out["r_mean_km"] - a_k
     out["mean_r_minus_a_brouwer_km"] = out["r_mean_km"] - a_b
     out["RE_minus_6371_km"] = A.RE - A.R_SPHERE_SIM
-    # propulsion
+    # propulsion: iodine baseline (prop.yaml since 2026-12-04)
     prop = cfg["prop"]
-    cap = bc.h2_capability(prop)
+    cap = bc.h2_iodine(prop)
     m0 = prop["sc_dry_mass_kg"] + prop["propellant_mass_kg"]
     out.update({
         "m_dry_kg": prop["sc_dry_mass_kg"], "m_p_kg": prop["propellant_mass_kg"], "m_wet_kg": m0,
         "mass_ratio": m0 / prop["sc_dry_mass_kg"], "ln_mass_ratio": math.log(m0 / prop["sc_dry_mass_kg"]),
-        "isp_bol_s": prop["isp_bol_s"], "isp_eol_s": prop["isp_eol_s"],
-        "dv_bol_m_s": cap["dv_bol_isp_m_s"], "dv_eol_m_s": cap["dv_eol_isp_m_s"],
-        "dv_mean_m_s": cap["dv_mean_isp_m_s"], "dv_blowdown_m_s": cap["dv_blowdown_integrated_m_s"],
-        "total_impulse_n_s": cap["total_impulse_mean_isp_n_s"], "burn_time_total_s": cap["total_burn_time_s"],
-        "p_end_bar": cap["p_end_bar"],
-        "accel_bol_mm_s2": prop["thrust_bol_n"] / m0 * 1e3,
-        "thrust_eol_n": prop["thrust_bol_n"] * prop["tank_pressure_eol_bar"] / prop["tank_pressure_bol_bar"],
-        "ullage_bol_cm3": prop["tank_volume_cm3"] - prop["propellant_mass_kg"] / prop["propellant_density_kg_m3"] * 1e6,
-        "dv_linear_check_m_s": cap["dv_mean_isp_m_s"] and 208 * 9.80665 * prop["propellant_mass_kg"] / (m0 - prop["propellant_mass_kg"] / 2),
+        "isp_s": prop["isp_s"], "thrust_n": prop["thrust_n"], "firing_power_w": prop["firing_power_w"],
+        "dv_full_m_s": cap["dv_rocket_eq_m_s"], "dv_integrated_m_s": cap["dv_integrated_m_s"],
+        "dv_above_residual_m_s": cap["dv_above_residual_m_s"],
+        "total_impulse_n_s": cap["total_impulse_n_s"], "firing_time_load_h": cap["total_firing_time_h"],
+        "accel_um_s2": prop["thrust_n"] / m0 * 1e6,
+        "dv_per_20min_arc_m_s": prop["thrust_n"] / m0 * 1200.0,
+        "dv_linear_check_m_s": prop["isp_s"] * 9.80665 * prop["propellant_mass_kg"] / (m0 - prop["propellant_mass_kg"] / 2),
+        "t_1m_s_min": m0 * 1.0 / prop["thrust_n"] / 60,
     })
+    # former baseline (LMP-103S blowdown), values from ch09_common.FORMER_MONOPROP
+    fp = bc._C.former_prop()
+    fcap = bc.h2_capability(fp)
+    fm0 = fp["sc_dry_mass_kg"] + fp["propellant_mass_kg"]
+    out["former"] = {"dv_bol_m_s": fcap["dv_bol_isp_m_s"], "dv_eol_m_s": fcap["dv_eol_isp_m_s"],
+                     "dv_mean_m_s": fcap["dv_mean_isp_m_s"], "dv_blowdown_m_s": fcap["dv_blowdown_integrated_m_s"],
+                     "total_impulse_n_s": fcap["total_impulse_mean_isp_n_s"], "burn_time_total_s": fcap["total_burn_time_s"],
+                     "t_1m_s_bol_s": fm0 * 1.0 / fp["thrust_bol_n"],
+                     "t_1m_s_eol_s": fp["sc_dry_mass_kg"] * 1.0 / (fp["thrust_bol_n"] * fp["tank_pressure_eol_bar"] / fp["tank_pressure_bol_bar"])}
     # sensitivity of v to the 19 km convention difference
     out["v_rel_change_pct_19km"] = (math.sqrt(A.MU / a_k) / math.sqrt(A.MU / (A.RE + 513)) - 1) * 100
     # WGS-84 geocentric radius of the surface at the equator and at the track's

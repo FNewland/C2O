@@ -187,5 +187,26 @@
   "rel_diff": -0.0004858191538801233,
   "pass": true,
   "route": "first-order J2 short-period amplitude 3/2 J2 R^2/a sin^2 i"
+ },
+ "19a_iodine_capability": {
+  "independent": 354.3277227687203,
+  "book": 354.3,
+  "rel_diff": 7.82465953155784e-05,
+  "pass": true,
+  "route": "ODE of m and v at constant F and Isp (book: rocket equation)"
+ },
+ "19b_arc_eta_ecc": {
+  "independent": 0.9279147359763457,
+  "book": 0.928,
+  "rel_diff": -9.18793358344672e-05,
+  "pass": true,
+  "route": "trapezoidal average of cos over the arc (book: sin phi / phi)"
+ },
+ "19c_arc_eta_apsis": {
+  "independent": 0.9639573679881728,
+  "book": 0.964,
+  "rel_diff": -4.422407865891368e-05,
+  "pass": true,
+  "route": "(1 + eta_e)/2"
  }
 }

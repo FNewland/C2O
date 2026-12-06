@@ -17,6 +17,6 @@ reference model; PyYAML; xml.etree). Output: `analysis/ch06_pus_core.json`.
 | 6-10 | Request id example TM[1,1] / TM[1,3] | 0x0000402A / 0x002A | — | C | seq 42, APID 1 | (1≪14)|42 = 0x402A (S7-DR-63) |
 | 6-11 | SID 2: params, octets now → new, saved | 76; 134→115 param, 153→134 packet; 19 octets, 38.0 bit/s, 2.16 % of HK | | C, A (sub-mode <16) | `hk_structures.yaml`, `parameters.yaml`, 10 AOCS modes | TMBuilder builds 153 octets |
 | 6-12 | Gyro-bias S12 limits vs SID 2 range | ±0.5 vs −0.32768…+0.32767 | deg/s | C | int16, scale 100 000 | Range = 32767/1e5 (S7-DR-64) |
-| 6-13 | XTCE: parameters 471 vs 458; HK containers for SIDs 1–6, 12; missing 7, 8, 9, 11 | — | — | C | `xtce/eosat1.xml` | All 458 YAML params present (S7-DR-65) |
+| 6-13 | XTCE: parameters 472 vs 459; HK containers for SIDs 1–6, 12; missing 7, 8, 9, 11 | — | — | C | `xtce/eosat1.xml` | All 459 YAML params present (S7-DR-65) |
 | 6-14 | Problem 6.3: 64-octet beacon params; booleans | 45; 280 | octets; — | C | 19-octet overhead; SID 11 present 10 octets | |
 | 6-15 | Problem 6.8 octets; SAFE time | 229; 1.83 s | | C | 21+19+71+118 | |

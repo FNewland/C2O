@@ -1,0 +1,1 @@
+{"state": "done", "tool": "dvbud", "source": "case", "case": "eosat1_natural_decay.yaml", "lang": "en", "context": {"phase": "B"}, "exit_code": 0, "passed": true, "error": null, "denied": false}

@@ -14,6 +14,9 @@ from typing import Any
 
 import yaml
 
+from . import _core as _c2o_core_path  # noqa: F401,E402  (puts c2o_core on the path)
+from c2o_core.casefile import without_meta  # provenance keys context, seeded_from  # noqa: E402
+
 
 class SchemaError(ValueError):
     pass
@@ -28,7 +31,7 @@ class Ref:
 def read(path: str | Path) -> dict:
     p = Path(path)
     try:
-        doc = yaml.safe_load(p.read_text(encoding="utf-8"))
+        doc = without_meta(yaml.safe_load(p.read_text(encoding="utf-8")))
     except FileNotFoundError as e:
         raise SchemaError(f"{p}: file not found") from e
     if not isinstance(doc, dict):

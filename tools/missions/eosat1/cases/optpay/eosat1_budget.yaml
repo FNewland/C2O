@@ -1,0 +1,37 @@
+schema: c2o.optpay.budget/1
+title: EOSAT-1 optical payload budget (all four budgets, with the REQ-MIS-001 ground sample distance)
+instrument: eosat1_instrument.yaml
+geometry:
+  altitudes:
+  - 503 km
+  - 513 km
+  - 530 km
+  swath_ruling:
+    swath: 240 km
+    altitude: 450 km
+  checks:
+    swath_min: 240 km
+    gsd_max: 10 m
+radiometry:
+  levels:
+  - typ
+  checks:
+    snr_spec: true
+mtf:
+  checks:
+    along_min: 0.2
+datavol:
+  frames_per_day: 2
+  checks:
+    downlink_closes: true
+context:
+  phase: B
+seeded_from:
+- tool: spacecdf
+  output: 'REQ-MIS-001: ground sample distance <= 10 m at nadir (SpaceCDF RTM)'
+  value: 10 m
+  into: geometry.checks.gsd_max
+- tool: eosat1
+  output: 'planning/standard_plans.yaml nominal_ops_day: two daylight imaging acquisitions per 24 h'
+  value: 2
+  into: datavol.frames_per_day

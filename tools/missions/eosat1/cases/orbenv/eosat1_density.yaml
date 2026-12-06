@@ -1,0 +1,52 @@
+schema: c2o.orbenv.density/1
+title: EOSAT-1 neutral density at the operating altitude for three solar-activity cases
+note: 'NRLMSIS 2.1 global mean, Ap 15 [ASSUMPTION, D3 X-5]. 505.8 km is the mean WGS-84 geodetic height of the TLE
+  track (D3 H1); 513 km is the configured label (orbit.yaml altitude_km).
+
+  '
+model: table
+altitudes:
+- 400 km
+- 505.8 km
+- 513 km
+- 700 km
+f107: &id001
+- 70
+- 140
+- 200
+compare:
+- spacecdf
+- cira72
+track:
+  orbit: eosat1
+  hours: 24
+  step: 30 s
+  source: file
+  file: eosat1_msis_track.csv
+checks:
+- altitude: 513 km
+  f107: 140
+  rho_kg_m3: 5.536e-13
+  tol_pct: 0.1
+- altitude: 505.8 km
+  f107: 70
+  rho_kg_m3: 9.902e-14
+  tol_pct: 0.1
+- altitude: 505.8 km
+  f107: 200
+  rho_kg_m3: 1.532e-12
+  tol_pct: 0.1
+context:
+  phase: B
+seeded_from:
+- tool: spacecdf
+  case: eosat1_study.yaml
+  output: orbit_altitude_km
+  value: 513.0
+  unit: km
+  into: altitudes[2]
+- tool: standard
+  output: 'EOSAT1_SERIES_BASELINE: solar activity cases (D3)'
+  value: *id001
+  unit: sfu
+  into: f107

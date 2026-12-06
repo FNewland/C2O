@@ -9,13 +9,16 @@ chapter quotes, each with an independent check, and writes ch05_results.json.
       input current envelope, imager line-rate drift after the altitude change
   5B  space-ground ICD: link margin at 5 deg (HIGH rung, worst station) by a hand-coded
       budget, checked against sim/tools/link_budget_ladder.py (26.0 dB); image dump time
-  5C  launch ICD mass line: 12.40 kg vs CDS 12.00 kg
+  5C  launch ICD mass line: 12.378 kg vs CDS 12.00 kg
   N2  EOSAT-1 interface register: counts by type and by pair
   MCO unit factor lbf.s -> N.s
 
 Usage: python3 ch05_interfaces.py     (stdlib + PyYAML)
 """
 import json
+import sys as _sys
+from pathlib import Path as _P
+_sys.path.insert(0, str(_P(__file__).resolve().parent))
 import math
 import pathlib
 
@@ -183,8 +186,8 @@ wet = dry + mp
 cds = 12.00
 print(f"  wet {wet:.2f} kg vs CDS Rev 14.1 6U typical maximum {cds:.2f} kg: excess {wet-cds:.2f} kg"
       f" ({100*(wet-cds)/cds:.1f} % of the CDS figure)")
-dvdm = 208.0 * 9.80665 / wet
-print(f"  d(dV)/d(mp) at 208 s, 12.4 kg: {dvdm:.1f} m/s per kg = {dvdm*0.010:.2f} m/s per 10 g")
+dvdm = prop["isp_s"] * 9.80665 / wet
+print(f"  d(dV)/d(mp) at {prop['isp_s']:.0f} s, {wet:.3f} kg: {dvdm:.1f} m/s per kg = {dvdm*0.010:.2f} m/s per 10 g")
 print(f"  HIGH-rung margin after a 10 dB power reduction: {lb['m']-10:.1f} dB")
 out["5C"] = dict(dvdm=dvdm, wet=wet, cds=cds, excess=wet - cds, pct=100 * (wet - cds) / cds)
 
@@ -198,7 +201,7 @@ REG = [
     ("IF-EPS-PL-02", "EPS", "PL", "E", "fpa_cooler line 15.0 W", "eps.yaml, payload.yaml"),
     ("IF-EPS-AOCS-01", "EPS", "AOCS", "E", "aocs_wheels line, 4-15 W by mode", "simulation.yaml, aocs.yaml"),
     ("IF-EPS-TCS-01", "EPS", "TCS", "E", "htr_bat 8 W, htr_obc 4 W", "tcs.yaml, simulation.yaml"),
-    ("IF-EPS-PROP-01", "EPS", "PROP", "E", "prop line: catbed 12 W, valves 2 W", "prop.yaml"),
+    ("IF-EPS-PROP-01", "EPS", "PROP", "E", f"prop line: firing {prop['firing_power_w']:.0f} W + reservoir heater {prop['reservoir_heater_w']:.0f} W + PPU {prop['ppu_standby_power_w']:.0f} W; rating 82 W, trip 4.0 A", "prop.yaml; simulation.yaml"),
     ("IF-OBC-EPS-01", "OBDH", "EPS", "D", "line switching TCs; HK 0x0100-0x010A", "eps.yaml param_ids"),
     ("IF-OBC-AOCS-01", "OBDH", "AOCS", "D", "mode TCs; HK 0x02xx", "aocs.yaml"),
     ("IF-OBC-TTC-01", "OBDH", "TT&C", "D", "TC frames 4 kbit/s in, TM 1/16/128 kbit/s out", "ttc.yaml"),
@@ -208,11 +211,11 @@ REG = [
     ("IF-AOCS-EPS-01", "AOCS", "EPS", "D", "Sun vector for SADA tracking (0x02B3-B5)", "eps.yaml, aocs"),
     ("IF-AOCS-PL-01", "AOCS", "PL", "D", "FINE_POINT required for capture", "power_budget.py profile"),
     ("IF-AOCS-PROP-01", "AOCS", "PROP", "D", "arm interlock modes 4/5/9, att. error <= 2 deg", "prop.yaml interlocks"),
-    ("IF-PROP-AOCS-01", "PROP", "AOCS", "M", "thrust offset 5 mm -> 1.65 mN m torque", "prop.yaml"),
+    ("IF-PROP-AOCS-01", "PROP", "AOCS", "M", f"thrust offset {prop['thrust_offset_mm']:.0f} mm -> {prop['thrust_n']*prop['thrust_offset_mm']*1e3:.1f} uN m torque", "prop.yaml"),
     ("IF-TCS-PL-01", "TCS", "PL", "T", "FPA target -15 C; payload-panel_mz 1.5 W/K", "payload.yaml, tcs.yaml"),
     ("IF-TCS-EPS-01", "TCS", "EPS", "T", "battery-panel_py 0.25 W/K; 0-45 C red limits", "tcs.yaml, limits.yaml"),
     ("IF-TCS-OBC-01", "TCS", "OBDH", "T", "obc-structure 0.6 W/K", "tcs.yaml"),
-    ("IF-TCS-PROP-01", "TCS", "PROP", "T", "catbed >= 180 C before arm", "prop.yaml interlocks"),
+    ("IF-TCS-PROP-01", "TCS", "PROP", "T", f"iodine reservoir {prop['interlocks']['reservoir_min_c']:.0f}-{prop['interlocks']['reservoir_max_c']:.0f} C to arm", "prop.yaml interlocks"),
     ("IF-STR-EPS-01", "STR", "EPS", "M", "wings on +/-Y, 1.07 kg each, hinge 0.05 W/K", "eps.yaml, tcs.yaml"),
     ("IF-STR-PL-01", "STR", "PL", "M", "-Z face aperture, no cells on -Z", "eps.yaml, tcs.yaml"),
     ("IF-STR-PROP-01", "STR", "PROP", "M", "thruster on -X, thrust +X body", "prop.yaml"),
@@ -224,7 +227,7 @@ REG = [
     ("IF-TTC-OBC-01", "TT&C", "OBDH", "D", "decoded TCs; 24 h command-loss switch", "ttc.yaml"),
 ]
 EXT = [
-    ("IF-SC-LV-01", "S/C", "Dispenser", "M", "wet mass 12.40 kg vs 12.00 kg CDS figure", "prop.yaml; CDS"),
+    ("IF-SC-LV-01", "S/C", "Dispenser", "M", f"wet mass {wet:.3f} kg vs 12.00 kg CDS figure", "prop.yaml; CDS"),
     ("IF-SC-LV-02", "S/C", "Dispenser", "M", "envelope 100 x 226 x 366 mm (6U)", "eps.yaml comment; CDS"),
     ("IF-SC-LV-03", "S/C", "Dispenser", "E", "separation switch; quiet period 1800 s", "simulation.yaml"),
     ("IF-SC-GS-01", "S/C", "Ground", "R", "2025.0 MHz up / 2200.0 MHz down", "ttc.yaml"),
@@ -269,12 +272,12 @@ pa["P4"] = dict(excess=wet - cds, pct=100 * (wet - cds) / cds, alloc_pdr=14.95)
 print(f"  P4 excess {wet-cds:.2f} kg ({100*(wet-cds)/cds:.1f} %); allocation for zero margin at PDR 14.95 kg (NUMBERS 1.10)")
 pa["P5"] = 1588 / tiers["LOW"]["bps"] * 100
 print(f"  P5 real-time HK 1588 bit/s of channel on the LOW rung: {pa['P5']:.1f} % duty")
-F, tb, m_wet = prop["thrust_bol_n"], 32.0, wet
+F, tb, m_wet = prop["thrust_n"], 1200.0, wet      # one 20-min arc at N1
 J = F * tb
 J_lbf = J / LBF
 pa["P6"] = dict(J=J, J_lbf=J_lbf, err=J - J_lbf, dv_true=J / m_wet, dv_read=J_lbf / m_wet)
-print(f"  P6 impulse {J:.2f} N s; written in lbf s as {J_lbf:.3f}; read as N s -> error {J-J_lbf:.2f} N s;"
-      f" dv true {J/m_wet*1000:.0f} mm/s vs modelled {J_lbf/m_wet*1000:.0f} mm/s")
+print(f"  P6 impulse {J:.3f} N s; written in lbf s as {J_lbf:.4f}; read as N s -> error {J-J_lbf:.3f} N s;"
+      f" dv true {J/m_wet*1000:.1f} mm/s vs modelled {J_lbf/m_wet*1000:.1f} mm/s")
 out["problems"] = pa
 
 with open(HERE / "ch05_results.json", "w", encoding="utf-8") as f:

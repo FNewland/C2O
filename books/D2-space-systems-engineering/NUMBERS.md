@@ -1,30 +1,35 @@
 # D2 number log — Space Systems Engineering Through the Lifecycle
 
 Every computed or assumed number the volume rests on. Produced by `analysis/00_baseline_check.py`
-(run 2026-12-01, `python3 00_baseline_check.py --json baseline_results.json`) from the EOSAT-1
+(run 2026-12-01, rerun 2026-12-04 on the iodine propulsion baseline, `python3 00_baseline_check.py --json baseline_results.json`) from the EOSAT-1
 configuration at O1 number-log commit **2373ae0** (`books/O1-spacecraft-mission-operations/numbers.json`)
 and the proposed extensions in `analysis/d2_extensions.yaml` (argued in `EOSAT1_EXTENSIONS.md`).
 Labels: **C** calculated, **E** estimated (basis given), **A** `[ASSUMPTION: …]`, **K** read from config.
 
 ## H1 — Mass budget through the lifecycle
 
+Rerun 2026-12-04 on the iodine propulsion baseline (`prop.yaml` after commit 5cc6af0). The former values (LMP-103S
+module) are given in brackets where they moved.
+
 | # | Quantity | Value | Unit | Label | Inputs | Independent check |
 |---|---|---|---|---|---|---|
 | 1.1 | Dry mass (prop.yaml `sc_dry_mass_kg` = aocs.yaml `mass_properties.mass_kg`) | 12.00 | kg | K | config | asserted equal in script |
-| 1.2 | Sum of the tcs.yaml network node masses (structure 3.20, panels 1.49, wings 2.14, OBC 0.35, battery 0.60, TT&C 0.30, payload 1.10, AOCS 0.90, prop dry 1.150) | 11.23 | kg | C | tcs.yaml `network.nodes`; battery and prop dry recovered from their capacitances | battery 0.5×900+0.1×896 = 539.6 J/K vs 540 in config; prop (1830−0.4×2000)/896 = 1.150 kg vs prop.yaml comment 1.15 kg |
-| 1.3 | Unallocated dry mass (1.1 − 1.2) | 0.77 (6.4 %) | kg | C | — | tcs.yaml comment claims structure is the remainder; it is not (config finding, X-01) |
-| 1.4 | Equipment maturity allowance over CBE, Phase A/B categories | 10.1 | % | C | categories in d2_extensions.yaml [ASSUMPTION: unit categories per X-03]; 5/10/20 % ESA SRE-PA/2011.097 | bounded by all-A (5 %) and all-D (20 %) limiting cases |
-| 1.5 | Phase A wet mass incl. 20 % system margin and 2 % propellant residual | 16.27 | kg | C | D1 Table 8.4; SRE-PA residual 2 % | — |
-| 1.6 | Phase B (PDR) wet mass, 10 % system margin | 14.95 | kg | C | as 1.5 | — |
-| 1.7 | Phase C (CDR) wet mass, 5 % system margin, payload/AOCS/prop matured | 14.06 | kg | C | as 1.5 | — |
-| 1.8 | Phase D wet mass (measured, 0 % system margin, 2 % residual) | 12.41 | kg | C | — | hand: 12.00 + 0.40×1.02 = 12.408 kg |
-| 1.9 | Margin against CDS Rev 14.1 6U typical maximum 12.00 kg, Phases A/B/C/D | −35.6 / −24.6 / −17.2 / −3.4 | % | C | CDS Rev 14.1 Table 1 | bare wet mass 12.40 kg already exceeds 12.00 kg by 0.40 kg before any margin; all-A 0 %-system limiting case gives 13.008 kg = 1.05×12.0+0.408 by hand |
-| 1.10 | Allocation needed for zero margin at PDR | 14.95 | kg | C | = 1.6 | the allocation is a dispenser/launcher figure owned by V2 (X-02) |
+| 1.2 | Sum of the tcs.yaml network node masses (structure 3.20, panels 1.49, wings 2.14, OBC 0.35, battery 0.60, TT&C 0.30, payload 1.10, AOCS 0.90, propulsion unit dry 0.822) | 10.90 [11.23] | kg | C | tcs.yaml `network.nodes`; battery from its capacitance; propulsion unit = brochure wet 1.2 kg − 0.378 kg iodine (THRUSTME-NPT30, d2_extensions.yaml `prop_unit_wet_mass_kg`) | battery 0.5×900+0.1×896 = 539.6 J/K vs 540; propulsion from tcs.yaml capacitances (600 + 200 − 0.378×145)/896 = 0.832 kg, within 0.01 kg |
+| 1.3 | Unallocated dry mass (1.1 − 1.2) | 1.10 (9.1 %) [0.77] | kg | C | — | 0.77 kg node gap + 0.33 kg saved by the iodine unit (1.15 → 0.82 kg), which prop.yaml holds as margin (series baseline) |
+| 1.4 | Equipment maturity allowance over CBE, Phase A/B categories | 10.4 [10.1] | % | C | categories in d2_extensions.yaml [ASSUMPTION: unit categories per X-03]; 5/10/20 % ESA SRE-PA/2011.097 | bounded by all-A (5 %) and all-D (20 %) limiting cases |
+| 1.5 | Phase A wet mass incl. 20 % system margin and 2 % propellant residual | 16.29 [16.27] | kg | C | D1 Table 8.4; SRE-PA residual 2 % | — |
+| 1.6 | Phase B (PDR) wet mass, 10 % system margin | 14.96 [14.95] | kg | C | as 1.5 | — |
+| 1.7 | Phase C (CDR) wet mass, 5 % system margin, payload/AOCS/prop matured | 14.09 [14.06] | kg | C | as 1.5 | — |
+| 1.8 | Phase D wet mass (measured, 0 % system margin, 2 % residual) | 12.39 [12.41] | kg | C | — | hand: 12.00 + 0.378×1.02 = 12.386 kg |
+| 1.9 | Margin against CDS Rev 14.1 6U typical maximum 12.00 kg, Phases A/B/C/D | −35.7 / −24.7 / −17.4 / −3.2 [−35.6 / −24.6 / −17.2 / −3.4] | % | C | CDS Rev 14.1 Table 1 | bare wet mass 12.378 kg exceeds 12.00 kg by 0.378 kg before any margin; all-A 0 %-system limiting case 12.986 kg = 1.05×12.0+0.3856 by hand |
+| 1.10 | Allocation needed for zero margin at PDR | 14.96 [14.95] | kg | C | = 1.6 | the allocation is a dispenser/launcher figure owned by V2 (X-02) |
 
-**Reading.** As configured, EOSAT-1 (12.40 kg wet) does not fit the CDS 6U "typical maximum" of 12.00 kg,
+**Reading.** As configured, EOSAT-1 (12.378 kg wet) does not fit the CDS 6U "typical maximum" of 12.00 kg,
 which CDS §2.2.10.1 allows to be exceeded only by mission-specific agreement. Under the D1 margin schedule the
 allocation would have had to be about 15 kg at PDR. D2 uses this as its configuration-control and waiver case
-(Chapters 6, 8 and 10), and asks the editor to rule on the allocation (open question Q1).
+(Chapters 6, 8 and 10), and asks the editor to rule on the allocation (open question Q1). The lighter iodine unit
+raises the predicted masses slightly, because its saving moves from a category-C item to the category-D
+unallocated line.
 
 ## H2 — Power margin at end of life
 
@@ -38,24 +43,31 @@ allocation would have had to be about 15 kg at PDR. D2 uses this as its configur
 | 2.6 | Continuous imaging, worst beta: margin against capability | −2.2 | % | C | tool: gen 45.1 / load 46.1 W | tool reports 12 load-shed events; the operating rule (duty ≤ 77.9 %) is the verification closure |
 | 2.7 | Array constant K, BOL / EOL (3 yr linear ageing 0.9175) | 291.2 / 267.2 | W/m² | C | eps.yaml loss stack | eps.yaml comment quotes 292 / 267.9 (rounding of ageing and temperature factors) |
 
-## H3 — Delta-V budget under two margin philosophies
+## H3 — Delta-V budget under two margin philosophies, and the thruster's life budget
+
+Iodine thruster (prop.yaml since 2026-12-04): 0.378 kg iodine, Isp 1165 s, 0.80 mN; ΔV lines as flown in 20-min
+arcs (eccentricity 1.50/0.928 = 1.62, disposal 34.32/0.964 = 35.60 m/s). Former values in brackets.
 
 | # | Quantity | Value | Unit | Label | Inputs | Independent check |
 |---|---|---|---|---|---|---|
-| 3.1 | Capability, mean Isp 208 s, rocket equation | 66.9 | m/s | C | prop.yaml masses; Isp mean (comment) | BOL Isp 220 s gives 70.7 m/s = O1 log |
-| 3.2 | Deterministic requirement (calculated 38.9 + maintenance 16.6) | 55.5 | m/s | K | prop.yaml dV budget comment | disposal line 34.3 m/s re-derived by vis-viva (513 → 390 km perigee): 34.3 m/s |
-| 3.3 | Required, EOSAT-1 rule (+5 % Phase C, +10 % operations reserve) | 64.1 | m/s | C | prop.yaml | equals prop.yaml TOTAL REQUIRED 64.1 m/s |
-| 3.4 | Margin under EOSAT-1 rule | +2.8 (+4.3 %) | m/s | C | — | prop.yaml quotes +2.8 m/s (+4.4 %, rounding) |
-| 3.5 | Required, ESA SRE-PA rule (5 % on calculated, 100 % on orbit maintenance) | 74.0 | m/s | C | SRE-PA/2011.097 | 38.9×1.05 + 16.6×2 = 40.8 + 33.2 by hand |
-| 3.6 | Margin under ESA rule | −7.2 | m/s | C | — | sign check: maintenance line doubled exceeds remaining margin |
+| 3.1 | Capability, rocket equation, Isp 1165 s | 354.3 [66.9 at 208 s] | m/s | C | prop.yaml `isp_s`, masses | series expansion agrees to 0.01 m/s (ch13); numerical integration 354.3 (review_independent_checks) |
+| 3.2 | Deterministic requirement (calculated 40.20 + maintenance 16.73) | 56.93 [55.5] | m/s | K | prop.yaml dV budget comment | disposal 34.32 m/s re-derived by vis-viva; /0.964 = 35.60 |
+| 3.3 | Required, EOSAT-1 rule (+5 % Phase C, +10 % operations reserve) | 65.75 [64.1] | m/s | C | prop.yaml | prop.yaml TOTAL REQUIRED 65.76 sums the rounded margins (56.93 + 2.85 + 5.98) |
+| 3.4 | Margin under EOSAT-1 rule | +288.6 (+439 %) [+2.8] | m/s | C | — | — |
+| 3.5 | Required, ESA SRE-PA rule (5 % on calculated, 100 % on orbit maintenance) | 75.67 [74.0] | m/s | C | SRE-PA/2011.097 | 40.20×1.05 + 16.73×2 = 42.21 + 33.46 by hand |
+| 3.6 | Margin under ESA rule | +278.7 [−7.2] | m/s | C | — | — |
+| 3.7 | ΔV per 20-min arc at N1 | 0.0776 | m/s | C | 0.80 mN × 1200 s / 12.378 kg | design note §3.4 |
+| 3.8 | Starts for 65.75 m/s (one per arc) | 848 (7.8 × the 109 qualified) | — | C | 3.3 / 3.7; RAFALSKYI-2021 (109 cycles) | variable-mass arc simulation gives 848 ± 3 (review_independent_checks) |
+| 3.9 | Firing time; total impulse | 283 h (18.8 % of 1500 h); 814 N·s (14.8 % of 5500 N·s) | h; N·s | C | m0 × Δv / F; m0 × Δv | impulse from propellant used × ve: 812 N·s (0.3 % lower, mass decreases) |
+| 3.10 | Power ratio, one arc per orbit, EOL worst β | 1.15 (45.1 / 39.2 W) against 1.10 | — | K (sim) | design note §11.1 (`sim/tools/power_budget.py`, manoeuvre profile) | — |
 
 ## H4 — Cost
 
 | # | Quantity | Value | Unit | Label | Inputs | Independent check |
 |---|---|---|---|---|---|---|
-| 4.1 | D1 illustrative mass-CER hardware total at EOSAT-1 masses (7 subsystems) | 6 672 | kCAD | C | D1 §16.1.3 coefficients (not fitted to data, per D1) | — |
+| 4.1 | D1 illustrative mass-CER hardware total at EOSAT-1 masses (7 subsystems) | 6 573 [6 672] | kCAD | C | D1 §16.1.3 coefficients (not fitted to data, per D1) | — |
 | 4.2 | D2 bottom-up for the same 7 lines | 924 | kCAD | A | [ASSUMPTION: scaled from D1 §16.1.6 lines; X-06] | — |
-| 4.3 | CER / bottom-up ratio | 7.2 | — | C | — | same order as D1 §16.1.5 ratios 6–37 at 3U masses |
+| 4.3 | CER / bottom-up ratio | 7.1 [7.2] | — | C | — | same order as D1 §16.1.5 ratios 6–37 at 3U masses |
 | 4.4 | Bottom-up hardware / total incl. launch, ground and 2-yr operations | 944 / 2 108 | kCAD | A | X-06 | line sum checked in script |
 | 4.5 | Monte Carlo P50 / P70 / P80 (200 000 draws, independent elements, D1 §16.4.1 distributions) | 2 126 / 2 209 / 2 261 | kCAD | C | seed 20261201 | moment method (normal approx.): mean 2 132, σ 158 → P80 ≈ 2 265 kCAD, within 0.2 % |
 | 4.6 | Point estimate percentile; P80/P50 | P45; 1.064 | — | C | — | D1 found P47 and 1.06 for EOSat-3U, same structure |
@@ -80,6 +92,55 @@ allocation would have had to be about 15 kg at PDR. D2 uses this as its configur
 | 6.3 | T0 to ELR | 2.00 | years | C | ELR at end of prop.yaml 2-year active phase | EPS sized for 3 yr (eps.yaml) — 1 yr design-life margin (X-08) |
 
 ---
+
+# Iodine propulsion revision, 2026-12-04
+
+All scripts rerun on 2026-12-04 after `prop.yaml` moved to the iodine thruster. The table lists every chapter
+number that moved, with its script; where a row of the chapter logs below disagrees with this table, this table
+holds. Numbers that describe the former module on purpose (Chapters 1, 3, 6 history; Chapter 12 §12.6.2) keep
+their former values, computed from `analysis/_former_prop.py`.
+
+| Ch | Quantity | Former | Now | Script |
+|---|---|---|---|---|
+| 1 | Disposal line on the iodine baseline: with margins; share of margin; starts | — | 41.1 m/s; 12.5 % of 329.7 m/s; 459 of 848 (54 %) | ch01_schedule.py 1B |
+| 2 | Traces: pass / fail | 32 / SR-MASS-001 | 31 / SR-MASS-001, SSR-PROP-001 (D2-DR-20) | ch02_requirements_metrics.py |
+| 2 | Volatility Phase D; Phases B–D | 4 events, 8.5 %; 12, 25.5 % | 5 events, 10.6 %; 13, 27.7 % | ch02_requirements_metrics.py 2D |
+| 2 | Propellant at which SR-DV-001 just fails (P2.8) | 0.3831 kg | 0.0693 kg | ch02_requirements_metrics.py |
+| 3 | Equipment allowance × system margin at PDR | 21.1 % | 21.5 % | 00_baseline_check.py |
+| 3 | D2-DR-02 on the iodine baseline: EOSAT-1 / ESA rule; break-even maintenance margin | +2.8 / −7.2 m/s; 57 % | +288.6 / +278.7 m/s; 1766 % | ch03_tailoring.py dr22() |
+| 4 | SysML roll-up: wet mass; unallocated part; prop part | 12.40; 0.77; 1.15 kg | 12.38; 1.10; 0.82 kg | ch04_sysml_rollup.py |
+| 5 | Wet mass excess over CDS; ∂Δv/∂mp | 0.40 kg (3.3 %); 164.5 m/s per kg | 0.378 kg (3.2 %); 923.0 m/s per kg | ch05_interfaces.py 5C |
+| 5 | P5.6 impulse of one firing; lbf·s; true/modelled Δv | 10.56 N·s; 2.374; 852/191 mm/s (0.33 N, 32 s) | 0.960 N·s; 0.2158; 77.6/17.4 mm/s (0.80 mN, 1200 s) | ch05_interfaces.py |
+| 5 | ICD rows IF-EPS-PROP-01, IF-PROP-AOCS-01, IF-TCS-PROP-01 | catbed 12 W, valves 2 W; 1.65 mN m; catbed ≥ 180 °C | 60 + 20 + 2 W, 82 W rating, 4.0 A trip; 4.0 µN m; reservoir 80–110 °C | ch05_interfaces.py N2 |
+| 6 | State S6 (ECR-006): ΔV required, margin | — | 65.75 m/s, +288.6 m/s | ch06_change_impact.py |
+| 6 | Iodine split at 213 mg/arc: active, disposal, residual, left | — | 58.6 g (275 arcs), 97.8 g (459), 19 g, 202.6 g | ch06_change_impact.py |
+| 6 | 6B node sum; unallocated; structure if remainder | 11.23; 0.77; 3.97 kg | 10.90; 1.10; 4.30 kg | ch06_change_impact.py 6B |
+| 6 | Configuration digest; "ruling" count | 6cf555907ed3; 26 | ed672bcb669c; 25 | ch06_change_impact.py 6D |
+| 6 | P6.2 wet after +0.2 kg imager at CDR; P6.7 sum, weighed | 14.294 kg, −19.1 %; 11.96, 12.06 kg | 14.323 kg, −19.4 %; 11.64, 11.74 kg [ASSUMPTION: problem data] | ch06_change_impact.py |
+| 7 | Table 7.3/7.4 rows; compound allowance A/B/C; all-A/all-D; +10 % allocation at CDR | see H1 | 32.5/21.5/14.2 %; 15.506/17.666 kg; 15.66 kg | ch07_margins.py 7A |
+| 7 | Capability with the 19 g residual unusable; iodine for 65.75 m/s | 65.5 m/s (2 %) | 336.3 m/s; 69.3 g | ch07_margins.py 7C |
+| 7 | Drag 1.5 ×: required, margin; zero-margin drag factor | 72.8, −5.9 m/s; 1.16 | 74.48, +279.8 m/s; 17.5 | ch07_margins.py 7C |
+| 7 | Starts per line (drag/ecc/biasing/CAM/commissioning/disposal) | — | 195/21/39/6/13/459 | ch07_margins.py 7C |
+| 7 | Start reserve reached at drag factor; reserve 1.1 × 459 | — | 1.38; 505 against 500 | ch07_margins.py 7C |
+| 7 | Margin history QR/AR (ΔV) | +2.8 m/s | +288.6 m/s (S6) | ch07_margins.py 7D |
+| 8 | Disposal trade scores (propulsive / sail); lead; smallest lead; flip weight | 3.05 / 3.60; 0.55; 0.375; 0.297 | 3.00 / 3.60; 0.60; 0.423; 0.304 | ch08_disposal_trade.py 8B |
+| 8 | P8.3 propulsive scores (operations / launch / regulator) | 2.65 / 3.65 / 2.85 | 2.45 / 3.60 / 2.80 | ch08_disposal_trade.py |
+| 8 | TPM MEV wet SRR/PDR, CDR/QR, AR; ΔV TPM QR/AR; ΔV alarm | 13.63, 13.41, 12.41; +2.8 WATCH; 3.2 | 13.64, 13.44, 12.39; +288.6 OK; 3.3 | ch08_disposal_trade.py 8C |
+| 9 | PDR pack: mass, ΔV margins | −24.6 %, +2.8/−7.2 m/s | −24.7 %, +288.6/+278.7 m/s | ch09_reviews.py 9A |
+| 9 | P9.5 CDR margin; P9.8 ELR margins | 5.9 %; +3, +6.7 m/s | 5.7 %; +220 m/s, +58 starts over reserve, +99 over the campaign | ch09_reviews.py |
+| 10 | R-02 margins design / ram-face / 1.5 × drag (ΔV) | +2.78 / −0.38 / −5.94 m/s | +288.57 / +285.41 / +279.85 m/s | ch10_risk_reserve.py |
+| 10 | R-02 spare starts design / ram-face / 1.5 × | — | +75 / +39 / −23; reserve reached at 1.38 × | ch10_risk_reserve.py |
+| 10 | P10.2 trigger | 8.75 m/s/yr (1.16 ×) | 10.4 m/s/yr (1.38 ×) | ch10_risk_reserve.py |
+| 10 | Table 10.5 ΔV margins A1/A2/A3; wet masses; P10.5 wet | +2.8/+42.4/+42.4; 12.40/12.70/12.40; 12.90 | +288.6/+329.7/+329.7; 12.38/12.68/12.38; 12.88 kg | ch10_risk_reserve.py 10C |
+| 11 | CER propulsion line; total; ratio | 1.15 kg, 444 kCAD, 2.2; 6 672; 7.2 | 0.82 kg, 345 kCAD, 1.7; 6 573; 7.1 | ch11_cpm.py |
+| 12 | Iodine TRA: impulse used/rated; per wet kg; starts and hours against qualification | — | 814/5500 N·s; 678/4583 N·s/kg; 7.8 × cycles, 2.4 × hours | ch12_readiness.py 12C |
+| 13 | SR-DV-001 closure; limiting case | 66.9 vs 64.1 m/s; EOL 63.0 | 354.3 vs 65.76 m/s; 336.3 above residual | ch13_verification.py 13E |
+| 14 | ELR: ΔV remaining; hours; starts; margin over reserve; break points ΔV/h/starts | 45.7 m/s; —; —; 7.7 m/s; 1.51 (1.44) | 333.0 m/s; 1408 h; 575; +75 starts; 20.4 / 20.1 / 1.38 | ch14_operations_eol.py 14B |
+| 14 | Starts at ELR at 1.5 × drag; reserve over disposal (ΔV / starts) | 38.1 m/s; 10.8 % | 477; 12.4 % / 8.9 % | ch14_operations_eol.py 14B |
+| 14 | Iodine left: rocket equation; with simulator losses | 67 g (44 g blowdown) | 316 g; 203 g | ch14_operations_eol.py 14C |
+| 14 | Decommissioning; notice; notice before ELR; report due; MCR before report | 2028-09-18; 2028-03-18; 156 d; 2028-11-17; 32 d | 2028-09-25 [ASSUMPTION: ELR + 35 d]; 2028-03-25; 149 d; 2028-11-24; 39 d | ch14_operations_eol.py 14A |
+| 14 | P14.3; P14.4; P14.8 | 37.9 m/s, 5.9 m/s; 1.0 yr; 30.1 m/s, 492.3 km | 613 starts, 113 spare; 0.77 yr; 30.1, 31.2 m/s, 492.3 km | ch14_operations_eol.py |
+| 16 | Unit audit: total, ids, non-id, unit, unknown | 614, 156, 458, 300, 57 | 623, 157, 466, 307, 58 | ch16_lessons.py |
 
 # Chapter number logs (merged 2026-12-01)
 

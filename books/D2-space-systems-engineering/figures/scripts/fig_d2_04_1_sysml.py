@@ -31,10 +31,11 @@ ax.annotate("", (x2, 3.35), (x1, 3.35), arrowprops=dict(arrowstyle="-|>", color=
 ax.text((x1 + x2) / 2, 2.5, "interface imagerSupply : RegulatedSupply\n(pcdu.rail5V 5.0 V, 5.5 W  to  payload.supply)",
         ha="center", fontsize=7.4, color=COLORS["accent_3"])
 dry = sum(m for _, m, _ in parts); load = sum(p for _, _, p in parts)
-ax.text(2.6, 1.55, f"dryMass = sum of parts = {dry:.2f} kg\nwetMass = dryMass + 0.400 kg = {dry + 0.4:.2f} kg\n"
+mprop = float(re.search(r":>>\s*propellant\s*=\s*([\d.]+)\s*\[kg\]", src).group(1))
+ax.text(2.6, 1.55, f"dryMass = sum of parts = {dry:.2f} kg\nwetMass = dryMass + {mprop:.3f} kg = {dry + mprop:.2f} kg\n"
         f"load = sum of parts = {load:.2f} W;  generation = 45.1 W", ha="center", fontsize=8.5,
         bbox=dict(boxstyle="round,pad=0.45", fc="white", ec=COLORS["grey_light"]))
-ok_m = dry + 0.4 <= 12.0; ok_p = 45.1 >= 1.10 * load
+ok_m = dry + mprop <= 12.0; ok_p = 45.1 >= 1.10 * load
 ax.text(7.5, 1.55, f"satisfy SR-MASS-001: wetMass <= 12.00 kg   {'TRUE' if ok_m else 'FALSE'}\n"
         f"satisfy SR-PWR-001: generation >= 1.10 load   {'TRUE' if ok_p else 'FALSE'}", ha="center", fontsize=8.5,
         bbox=dict(boxstyle="round,pad=0.45", fc="white", ec=COLORS["accent_2"]))

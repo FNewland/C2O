@@ -1,5 +1,5 @@
 {
-  "run_utc": "2026-12-04T03:18:23+00:00",
+  "run_utc": "2026-12-05T01:39:51+00:00",
   "H1_orbit": {
     "mean_motion_rev_day": 15.24,
     "a_kepler_km": 6871.926883215788,
@@ -13,6 +13,16 @@
     "ltan_drift_sgp4_min_per_year": -0.15360634545208218
   },
   "H2_capability": {
+    "isp_s": 1165.0,
+    "thrust_n": 0.0008,
+    "dv_rocket_eq_m_s": 354.3277227687325,
+    "dv_integrated_m_s": 354.3277227631902,
+    "total_impulse_n_s": 4318.5544605,
+    "total_firing_time_h": 1499.498076540534,
+    "dv_above_residual_m_s": 336.2528451279574,
+    "wet_mass_kg": 12.378
+  },
+  "H2_former": {
     "isp_mean_s": 208.0,
     "dv_mean_isp_m_s": 66.88412972531356,
     "dv_bol_isp_m_s": 70.74282951715855,
@@ -60,15 +70,27 @@
     },
     "deterministic_m_s": 55.5341501288299,
     "with_5pc_margin_and_10pc_reserve_m_s": 64.14194339879855,
-    "margin_vs_mean_isp_m_s": 2.742186326515011,
-    "margin_vs_blowdown_m_s": 1.6447388934271743,
-    "prop_yaml_total_m_s": 64.1
+    "lines_as_arcs_m_s": {
+      "drag make-up 2 yr": 15.113780678904005,
+      "SMA/LTAN biasing": 3.0,
+      "CAM (6 events)": 0.6,
+      "commissioning/cal": 1.0,
+      "eccentricity control": 1.6165278352530723,
+      "disposal 513->390 km": 35.60361752871636
+    },
+    "total_as_arcs_m_s": 65.75868457951883,
+    "margin_iodine_full_load_m_s": 288.56903818921364,
+    "prop_yaml_total_m_s": 65.76,
+    "former_margin_vs_mean_isp_m_s": 2.742186326515011,
+    "former_margin_vs_blowdown_m_s": 1.6447388934271743,
+    "former_prop_yaml_total_m_s": 64.1
   },
   "H6_cam": {
     "period_s": 5669.291338582672,
     "dv_for_500m_one_orbit_mm_s": 29.398148148148174,
     "separation_numerical_m": 500.00771992929936,
-    "burn_time_at_bol_thrust_s": 1.1046576879910224
+    "firing_time_iodine_s": 454.8628472222226,
+    "burn_time_former_bol_thrust_s": 1.1046576879910224
   },
   "gps_noise_model": {
     "sigma_pos_m_at_pdop_1p8": 9.0,

@@ -41,3 +41,7 @@ Assumptions: `[ASSUMPTION: 5 % uncalibrated thrust error]`; `[ASSUMPTION: σ_a =
 `[ASSUMPTION: misalignment modelled as 2-D Gaussian, per-axis σ = 0.5°/3]`. Problem answers: `ch09_problems_out.json`.
 Text values (Table 9.1 sensitivities, 132.7 m/s per degree, 118 min/yr, 4.0 W h preheat, 0.18 m/s disposal arc loss): `ch09_impulsive_out.json` → `text_checks`.
 
+
+## Iodine baseline revision (2026-12-04)
+
+The values above are those of the former LMP-103S module unless they are orbit-only. The scripts of this chapter were retargeted on 2026-12-04: the former values are now read from `analysis/ch09_common.py` (FORMER_MONOPROP) and reproduce the table above; the iodine-baseline values the chapter quotes are listed in `NUMBERS.md`, section "Iodine baseline numbers (4 December 2026)", rows I1 to I42.

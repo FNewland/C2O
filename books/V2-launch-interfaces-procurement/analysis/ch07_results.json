@@ -44,6 +44,16 @@
     "unit": "faults",
     "note": "min cut 3; severity catastrophic needs 2; meets"
   },
+  "B.FT[Inadvertent iodine heating, vapour release (X4 counting)]": {
+    "value": 1,
+    "unit": "faults",
+    "note": "min cut 2; severity critical needs 1; meets"
+  },
+  "B.FT[Inadvertent thruster firing (X4 counting)]": {
+    "value": 2,
+    "unit": "faults",
+    "note": "min cut 3; severity critical needs 1; meets"
+  },
   "B.FT_after_separation_TX": {
     "value": 0,
     "unit": "faults",
@@ -137,13 +147,13 @@
         "design (cell screening, protection)"
       ],
       [
-        "Pressure vessel burst",
-        "catastrophic",
-        "design (burst 2.0 x MEOP)"
+        "Iodine heating / vapour release",
+        "critical",
+        1
       ],
       [
-        "Propellant release",
-        "catastrophic",
+        "Inadvertent thruster firing",
+        "critical",
         2
       ],
       [
@@ -162,9 +172,9 @@
         "design (2.1.1 retention)"
       ],
       [
-        "Toxic propellant exposure (ground)",
+        "Iodine exposure (ground handling)",
         "critical",
-        "procedure (fuelling)"
+        "procedure (handling)"
       ]
     ],
     "unit": "-",

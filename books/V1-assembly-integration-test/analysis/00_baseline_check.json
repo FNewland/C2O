@@ -147,7 +147,7 @@
   "ok": true
  },
  "H4.spacecraft_heat_capacity_J_per_K": {
-  "value": 10939.2,
+  "value": 9859.2,
   "unit": "J/K",
   "inputs": "sum of tcs.yaml network nodes",
   "check": "order check: 12 kg x ~900 J/kg/K",
@@ -171,7 +171,7 @@
   "ok": true
  },
  "H4.radiative_time_constant_h": {
-  "value": 2.152644357826726,
+  "value": 1.9401191360140833,
   "unit": "h",
   "inputs": "C/(4 sigma eps A T^3), T=293.15 K, shroud-only coupling",
   "check": "nonlinear ODE settling (below)",
@@ -179,11 +179,11 @@
   "ok": true
  },
  "H4.time_to_within_1K_of_10K_step_h": {
-  "value": 4.570145664195565,
+  "value": 4.118946552987099,
   "unit": "h",
   "inputs": "nonlinear radiative ODE, shroud at plateau",
   "check": "linear estimate tau ln(10) at mean T",
-  "check_value": "4.71 h",
+  "check_value": "4.25 h",
   "ok": true
  },
  "H4.tvac_span_C": {
@@ -235,26 +235,26 @@
   "ok": true
  },
  "H6.wet_mass_kg": {
-  "value": 12.4,
+  "value": 12.378,
   "unit": "kg",
   "inputs": "prop.yaml sc_dry_mass_kg + propellant_mass_kg",
-  "check": "NUMBER_LOG 12.4 kg; aocs.yaml mass 12.0 dry",
+  "check": "iodine baseline 12.378 kg (EOSAT1_IODINE_BASELINE \u00a73.3); aocs.yaml mass 12.0 dry",
   "check_value": "12.0",
   "ok": true
  },
  "H6.wet_mass_over_cds_6u_kg": {
-  "value": 0.40000000000000036,
+  "value": 0.3780000000000001,
   "unit": "kg",
-  "inputs": "12.40 - 12.00 (CDS 14.1 Table 1)",
-  "check": "3.3 % over the typical figure; dispenser waiver needed",
+  "inputs": "12.378 - 12.00 (CDS 14.1 Table 1)",
+  "check": "3.2 % over the typical figure; dispenser waiver needed",
   "check_value": null,
   "ok": true
  },
  "H6.thermal_network_dry_mass_kg": {
-  "value": 11.285555555555558,
+  "value": 10.900000000000002,
   "unit": "kg",
   "inputs": "tcs.yaml node masses + battery + prop dry",
-  "check": "vs 12.0 kg budget: difference +0.71 kg (unallocated in network)",
+  "check": "vs 12.0 kg budget: difference +1.10 kg (unallocated in network)",
   "check_value": null,
   "ok": true
  },

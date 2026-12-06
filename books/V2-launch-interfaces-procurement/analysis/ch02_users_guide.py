@@ -14,6 +14,10 @@ the chapter quotes:
 Run: python3 ch02_users_guide.py   (stdlib + PyYAML)
 """
 import json
+import sys as _sys
+from pathlib import Path as _P
+_sys.path.insert(0, str(_P(__file__).resolve().parent))
+from _former_prop import FORMER_PROP  # noqa: E402  former tank, held constants
 import math
 from pathlib import Path
 
@@ -97,12 +101,12 @@ span1 = by + 2 * 1 * w["panel_size_m"][0]
 rec("prob.hard_body_one_panel", round(math.hypot(span1 / 2, xz) * 1000), "mm", "226 + 2 x 209 span")
 rec("prob.max_carrier_HIGH_clear", round(2206.0 - occ_bw_khz / 2 / 1000, 3), "MHz", "")
 # --- pressure (H2 numbers)
-V_tank = prop["tank_volume_cm3"]
-V_liq = prop["propellant_mass_kg"] / prop["propellant_density_kg_m3"] * 1e6
+V_tank = FORMER_PROP["tank_volume_cm3"]   # former tank (worked example)
+V_liq = FORMER_PROP["propellant_mass_kg"] / FORMER_PROP["propellant_density_kg_m3"] * 1e6
 V_ull = V_tank - V_liq
 T_load, T_hot, beta = 293.15, 323.15, 6e-4
 V_ull_hot = V_tank - V_liq * (1 + beta * 30)
-meop = prop["tank_pressure_bol_bar"] * V_ull / V_ull_hot * T_hot / T_load
+meop = FORMER_PROP["tank_pressure_bol_bar"] * V_ull / V_ull_hot * T_hot / T_load
 rec("p.MEOP", round(meop, 2), "bar abs", "H2c")
 rec("p.MEOP_barD", round(meop - 1.01325, 2), "bar diff", "against 6.9 barD (100 psid)")
 rec("p.proof", round(1.5 * meop, 1), "bar", "Table 5-6")

@@ -29,7 +29,7 @@ Four rules set the order of the hardware.
 1. **Power first.** Every unit needs power to be tested, so the power core (battery, power distribution, on-board computer) is integrated first and verified on its own before any other unit is connected to it.
 2. **Riskiest interfaces early.** Interfaces with the most uncertainty, a new harness, a modified unit, a data bus shared by several units, are closed early, while there is time to rework them.
 3. **Inaccessible before accessible.** Units that will be buried by later assemblies are integrated, tested and photographed before they are covered. An interface that cannot be reached after closure is verified at the moment it is closed, or not at all [ECSS-E-ST-10-24].
-4. **Deployables and hazards last.** Wings, antennas and the propulsion module are integrated late, so that they are exposed to handling for the shortest time and the hazards they bring (stored spring energy, pressurised systems, burn-wire circuits) are introduced once the spacecraft is otherwise stable.
+4. **Deployables and hazards last.** Wings, antennas and the thruster are integrated late, so that they are exposed to handling for the shortest time and the hazards they bring (stored spring energy, the thruster's high-voltage grid supply and its iodine, burn-wire circuits) are introduced once the spacecraft is otherwise stable.
 
 Each integration step ends with a check of the interfaces just closed: continuity and isolation before a connector is mated (safe-to-mate, Chapter 8), then power-on and a functional check of the unit through the spacecraft's own data path.
 
@@ -46,7 +46,7 @@ Figure 4.1 is EOSAT-1's integration tree, with five stages.
 - **S0, structure and harness.** The 6U frame, rails and decks are assembled; the harness, already checked on the bench for continuity and isolation, is routed and tied.
 - **S1, power core.** The battery pack, the power distribution electronics and the on-board computer pair. The first power-on of the spacecraft happens here, from a bench supply through the umbilical, then from the battery.
 - **S2, avionics and RF.** The S-band transceivers and their patches, the UHF beacon, the four reaction wheels, three magnetorquers, two star trackers, gyros, magnetometer, Sun sensors and GPS receiver. Each unit is checked through the on-board computer as it is added, so that a fault can be attributed to the last unit integrated.
-- **S3, payload and propulsion.** The imager and its focal-plane cooler, and the propulsion module, integrated dry. The propulsion module brings a leak test and a pressure-system safety plan into the room (S5 owns its test rules); propellant is loaded at the launch site (Chapter 15).
+- **S3, payload and propulsion.** The imager and its focal-plane cooler, and the iodine thruster. The thruster arrives from its supplier with its 0.378 kg of iodine loaded as a solid, so nothing is loaded or pressurised at any stage (Chapters 6 and 15). It brings an iodine-handling plan into the room and a rule that its reservoir heater, neutraliser filaments and grid supply are energised only in vacuum (S5 owns its test rules).
 - **S4, closure.** Body panels and the two wings, stowed; the remove-before-flight pin and deployment switches set. The stage ends with the initial comprehensive performance test, the first deployment test and the mass-properties measurement.
 
 The tree makes two dependencies visible. The S2 stage needs the flight software to be able to talk to every unit, so it depends on the software work on the FlatSat as much as on the hardware of S1. The S4 closure needs the mass of every unit (Chapter 1, V1-DR-01) to predict the centre of gravity before the mass-properties measurement.
@@ -98,7 +98,7 @@ An electrodynamic shaker drives a moving element, the armature, with a coil in a
 
 Vertical testing uses the armature directly, through a head expander that spreads the drive over the fixture. Lateral testing uses a **slip table**, a plate on an oil film driven horizontally by the shaker turned on its side. The **fixture** joins the test article to the head expander or slip table and must be stiff enough that its own resonances are well above the band of interest, or at least known and outside the control loop.
 
-A CubeSat is tested in its flight dispenser or in a flight-identical **test pod**, which reproduces the dispenser's rails, spring and door [GEVS App. B; SPX-RPUG]. The moving mass is then the spacecraft, the pod, the adapter plate, the head expander or slip table and the fixture. For EOSAT-1 it is taken as 25 kg: 12.40 kg of spacecraft and 12.6 kg of test pod, adapter and expander `[ASSUMPTION V1-X14: to be replaced by the facility's and dispenser provider's figures]`.
+A CubeSat is tested in its flight dispenser or in a flight-identical **test pod**, which reproduces the dispenser's rails, spring and door [GEVS App. B; SPX-RPUG]. The moving mass is then the spacecraft, the pod, the adapter plate, the head expander or slip table and the fixture. For EOSAT-1 it is taken as 25 kg: 12.38 kg of spacecraft and about 12.6 kg of test pod, adapter and expander `[ASSUMPTION V1-X14: to be replaced by the facility's and dispenser provider's figures]`.
 
 **Worked example 4.1 — Sizing the shaker for the EOSAT-1 protoflight vibration test.**
 
@@ -136,9 +136,9 @@ Displacement governs the sine test, if one is needed. The random test needs only
 
 ### 4.3.3 Thermal vacuum chambers
 
-A thermal-vacuum chamber for a CubeSat needs a vacuum of 1 × 10⁻⁵ hPa or better, a shroud cooled by liquid nitrogen or a mechanical refrigerator and heated by heaters or a gaseous loop, and a temperature-controlled baseplate on which the article sits (V1-X14). The shroud sets the radiative environment; the baseplate gives a conductive path that speeds the article's temperature changes, which matters because a stowed 6U in a radiative environment alone has a time constant of about 2.15 h (Chapter 10). The chamber also needs feedthroughs for the umbilical, the thermocouples and an RF link (cable or a window and antenna), and a contamination monitor if it is used for the bake-out.
+A thermal-vacuum chamber for a CubeSat needs a vacuum of 1 × 10⁻⁵ hPa or better, a shroud cooled by liquid nitrogen or a mechanical refrigerator and heated by heaters or a gaseous loop, and a temperature-controlled baseplate on which the article sits (V1-X14). The shroud sets the radiative environment; the baseplate gives a conductive path that speeds the article's temperature changes, which matters because a stowed 6U in a radiative environment alone has a time constant of about 1.94 h (Chapter 10). The chamber also needs feedthroughs for the umbilical, the thermocouples and an RF link (cable or a window and antenna), and a contamination monitor if it is used for the bake-out.
 
-The chamber's capabilities to specify are: the usable volume and door size for the spacecraft in its test fixture; the shroud and baseplate temperature ranges, which must reach beyond the protoflight plateaus of Chapter 10 (−25.0 to +48.0 °C for EOSAT-1's governing unit, the on-board computer) to drive the article to them in reasonable time; the achievable ramp rate (EOSAT-1 plans 1 °C/min, the GEVS suggested maximum); the number of thermocouple channels (at least one beside each of the ten published thermistors, plus the chamber references, V1-X07); the vacuum level and the pump-down time; and continuous operation for the 144 h of the campaign, including nights and weekends.
+The chamber's capabilities to specify are: the usable volume and door size for the spacecraft in its test fixture; the shroud and baseplate temperature ranges, which must reach beyond the protoflight plateaus of Chapter 10 (−25.0 to +48.0 °C for EOSAT-1's governing unit, the on-board computer) to drive the article to them in reasonable time; the achievable ramp rate (EOSAT-1 plans 1 °C/min, the GEVS suggested maximum); the number of thermocouple channels (at least one beside each of the ten published thermistors, plus the chamber references, V1-X07); the vacuum level and the pump-down time; and continuous operation for the 143 h of the campaign, including nights and weekends.
 
 ### 4.3.4 RF, EMC and magnetic facilities
 
@@ -154,7 +154,7 @@ Few university teams own a shaker and a thermal-vacuum chamber of the right size
 - **certification and calibration**: calibration certificates for the control and response accelerometers, the thermocouples and the vacuum gauges, current at the test date;
 - **quality system**: how the centre controls procedures, records and nonconformances, and how it reports an anomaly in its own equipment;
 - **cleanliness and ESD**: whether the vibration and chamber areas meet the project's cleanliness class or need a local tent, and whether ESD controls are in place;
-- **safety**: the centre's rules for lithium-ion batteries, pressurised systems and RF emission, which must be agreed before the spacecraft arrives;
+- **safety**: the centre's rules for lithium-ion batteries, iodine and high-voltage equipment, and RF emission, which must be agreed before the spacecraft arrives;
 - **availability**: dates, the centre's policy on slips (which side pays when the centre's facility fails), and whether nights and weekends are staffed;
 - **logistics**: distance and transport, which add handling risk and two transport legs per facility to the schedule (Chapter 6).
 
@@ -180,7 +180,7 @@ A test is run by a small team with defined roles. The roles below follow common 
 
 The test conductor speaks for the test and the quality representative speaks for the evidence; the two roles are held by different people. A procedure step that the quality representative did not witness, where the procedure requires a witness, has to be repeated or its absence recorded as a deviation.
 
-Long tests need shifts. The EOSAT-1 thermal-vacuum campaign runs continuously for 144 h (Chapter 10), which is 19 eight-hour shifts once the part shift at the end is counted. With at least two people on each shift, a conductor and an operator, the campaign needs 38 person-shifts; a team of six works 6.3 shifts each over six days. Shift handovers follow a written checklist (spacecraft state, chamber state, open anomalies, next steps), and the critical steps (transitions, the functional tests at the plateaus, anything involving the battery) are scheduled in shifts where the test director and quality are present. O1 describes the same discipline for operations shifts and voice loops [O1 Ch. 5]; AIT is often where a team first practises it.
+Long tests need shifts. The EOSAT-1 thermal-vacuum campaign runs continuously for 143 h (Chapter 10), which is 18 eight-hour shifts once the part shift at the end is counted. With at least two people on each shift, a conductor and an operator, the campaign needs 36 person-shifts; a team of six works 6.0 shifts each over six days. Shift handovers follow a written checklist (spacecraft state, chamber state, open anomalies, next steps), and the critical steps (transitions, the functional tests at the plateaus, anything involving the battery) are scheduled in shifts where the test director and quality are present. O1 describes the same discipline for operations shifts and voice loops [O1 Ch. 5]; AIT is often where a team first practises it.
 
 ---
 
@@ -192,7 +192,7 @@ Long tests need shifts. The EOSAT-1 thermal-vacuum campaign runs continuously fo
 
 *Purpose.* Compute the duration of the EOSAT-1 AIT campaign from unit delivery to shipment, find the critical path, and test the schedule against a facility slip.
 
-*Inputs.* Twenty-one activities with durations in working days and their predecessors (Table 4.3). The durations are planning assumptions for a small, experienced team, stated so that a reader can change them; the thermal-vacuum activity is the 144 h chamber time of Chapter 10 (6.0 days of continuous operation, set-up included) plus break-down, taken as 7 working days. The campaign starts when the flight units are delivered and the FlatSat units are available.
+*Inputs.* Twenty-one activities with durations in working days and their predecessors (Table 4.3). The durations are planning assumptions for a small, experienced team, stated so that a reader can change them; the thermal-vacuum activity is the 143 h chamber time of Chapter 10 (5.9 days of continuous operation, set-up included) plus break-down, taken as 7 working days. The campaign starts when the flight units are delivered and the FlatSat units are available.
 
 **Table 4.3** — EOSAT-1 AIT activities, durations (working days), predecessors, and results of the critical-path calculation: early start (ES), early finish (EF) and total float (TF).
 
@@ -267,7 +267,7 @@ A schedule calculated this way is a model, and like the thermal model of Chapter
 | Test sequence | Functional tests bracket every environmental test; deployment and mass properties before vibration; vibration before thermal vacuum so thermal cycling screens vibration-induced defects; RF and system validation tests on the final configuration; final deployment test and inhibit check last |
 | Facilities | ISO 8 cleanroom with ESD control; shaker by force, stroke, velocity and frequency; TVAC by vacuum, shroud and baseplate range, ramp rate, channels and continuous running; shielded or anechoic RF room; magnetically quiet site; test centre to ECSS-Q-ST-20-07 |
 | Shaker sizing | 25 kg moving mass at 8.19 grms: 2.01 kN rms, 6.02 kN at 3σ (random governs force); sine at 5 Hz needs 37.3 mm peak to peak, so a 25.4 mm stroke is displacement-limited below 6.06 Hz |
-| Roles | Test director, test conductor, operators, independent quality, witnesses, safety officer, facility engineer; TVAC needs 14 eight-hour shifts |
+| Roles | Test director, test conductor, operators, independent quality, witnesses, safety officer, facility engineer; TVAC needs 18 eight-hour shifts |
 | Schedule | 85 working days (17.0 weeks); critical path through FlatSat and software, then the rigid environmental chain (22 days, all critical); 20 % margin gives 102 days; a 10-day TVAC slip costs 10 days, 4 after re-planning |
 
 ---
@@ -288,7 +288,7 @@ A schedule calculated this way is a model, and like the thermal model of Chapter
 
 7. **Float.** Using Table 4.3, explain why activities A01, A04 and A05 have 11 days of float, and compute the float of A05 if the FlatSat work (A02) took 10 days instead of 15.
 
-8. **Shifts.** The TVAC campaign is extended to six cycles. Using the cycle duration of Chapter 10 (22.0 h) and its 56 h of fixed allowances, compute the new chamber time and the number of eight-hour shifts, and the person-shifts at two people per shift.
+8. **Shifts.** The TVAC campaign is extended to six cycles. Using the cycle duration of Chapter 10 (21.7 h) and its 56 h of fixed allowances, compute the new chamber time and the number of eight-hour shifts, and the person-shifts at two people per shift.
 
 ### Answers to numerical problems
 
@@ -296,13 +296,13 @@ A schedule calculated this way is a model, and like the thermal model of Chapter
 3. 95 working days (+10); with the re-plan, 89 days (+4).
 6. Facilities 98 000 CAD; travel 50 400 CAD; total 148 400 CAD.
 7. With A02 at 10 days, A03 ends at day 20 and A06 starts at day 20; A05 ends at day 14 and its float is 20 − 14 = 6 days.
-8. Six cycles: 6 × 22.0 + 56 = 188.2 h; 24 eight-hour shifts; 48 person-shifts.
+8. Six cycles: 6 × 21.7 + 56 = 186.1 h; 24 eight-hour shifts; 48 person-shifts.
 
 **Answer outlines for the discussion problems.**
 
 1. Initial CPT first (baseline, and proof the spacecraft works before stress); mass properties early, because the launch provider needs them and vibration will not change them; deployment test (ambient) before environmental tests, to prove the mechanism; random vibration before thermal vacuum, so that thermal vacuum, with its functional tests at the plateaus, finds the workmanship defects vibration has started; a deployment test and final CPT after both environments; then shipping. Moving thermal vacuum after vibration exposes cracked joints, loosened connectors and harness damage that only show when cold; repeating the deployment test after the environments protects the evidence that the mechanism still works.
 4. Test conductor: owns the procedure and the go/no-go at each step, controls who speaks to the facility operator, stops the test on any abort criterion; checklist: TRR actions closed, procedure version and configuration recorded, instrumentation and abort lines checked at low level, inhibits verified, run-up approved, each axis signed, post-test signature compared, anomalies logged. Quality witness: independent of the test team; checklist: calibration certificates, as-run deviations signed, configuration of the article against the as-built list, witness of the critical steps, NCRs raised for any anomaly, sign-off of the as-run record.
-5. Vibration: electrodynamic shaker rated for at least 2.0 kN rms random (6.0 kN 3σ) with a 25 kg moving mass (the sine needs only 0.46 kN), stroke at least 25.4 mm p-p (37.3 mm for the full 5 Hz sine), slip table, control to 2000 Hz with notching and at least 8 response channels, abort at ±6 dB. Thermal vacuum: shroud and baseplate reaching beyond −45 °C and +50 °C, two controllable zones (Chapter 10), 1 °C/min ramp, ≤ 1 × 10⁻⁵ hPa, at least 30 thermocouple channels, TQCM, continuous operation for 144 h, ISO class 8 or better for access, EGSE space beside the chamber.
+5. Vibration: electrodynamic shaker rated for at least 2.0 kN rms random (6.0 kN 3σ) with a 25 kg moving mass (the sine needs only 0.46 kN), stroke at least 25.4 mm p-p (37.3 mm for the full 5 Hz sine), slip table, control to 2000 Hz with notching and at least 8 response channels, abort at ±6 dB. Thermal vacuum: shroud and baseplate reaching beyond −45 °C and +50 °C, two controllable zones (Chapter 10), 1 °C/min ramp, ≤ 1 × 10⁻⁵ hPa, at least 30 thermocouple channels, TQCM, continuous operation for 143 h, ISO class 8 or better for access, EGSE space beside the chamber.
 
 
 ---

@@ -41,3 +41,7 @@ Assumptions: `[ASSUMPTION: C_D = 2.2]`; `[ASSUMPTION: constant density inside a 
 `[ASSUMPTION: lifetime ∝ B for a fixed density profile — exact for circular orbit-averaged decay]`;
 `[ASSUMPTION: tumbling area ignores self-shadowing]`. Problem answers and text values: `ch10_problems_out.json`.
 
+
+## Iodine baseline revision (2026-12-04)
+
+The values above are those of the former LMP-103S module unless they are orbit-only. The scripts of this chapter were retargeted on 2026-12-04: the former values are now read from `analysis/ch09_common.py` (FORMER_MONOPROP) and reproduce the table above; the iodine-baseline values the chapter quotes are listed in `NUMBERS.md`, section "Iodine baseline numbers (4 December 2026)", rows I1 to I42.

@@ -1,0 +1,60 @@
+schema: c2o.dvbud.disposal/1
+title: EOSAT-1 disposal options from 513 km at the end of the 2-year routine phase (S5 Ch 15)
+note: Start 2028.63 (orbit.yaml epoch + 2 yr). Exponential = the configuration's CIRA-72 method (mean, 0.35 x for
+  solar minimum); msis = SpaceCDF's NRLMSIS 2.1 global-mean table, constant F10.7 or along the NOAA cycle-25 prediction
+  with a cycle-26 scenario. Sail = what-if extension X7 (2.0 m2, 0.25 kg), not part of EOSAT-1.
+orbit:
+  altitude:
+    eosat1: orbit.yaml:altitude_km
+spacecraft:
+  mass:
+    eosat1: subsystems/prop.yaml:sc_dry_mass_kg
+  ballistic_coefficient_kg_m2: 77.9
+start_year: 2028.633812457221
+stop_altitude: 120 km
+target_lifetime: 5 yr
+models:
+  exp_mean:
+    model: exponential
+    scale: mean
+  exp_min:
+    model: exponential
+    scale: solar_minimum
+  msis_F140:
+    model: msis
+    f107: 140
+  msis_F70:
+    model: msis
+    f107: 70
+  cycle_nominal:
+    model: msis
+    scenario: nominal
+  cycle_weak:
+    model: msis
+    scenario: weak
+propulsive:
+  perigee: 390 km
+  burns: 460
+  isp_s: 1165
+  partial: true
+sail:
+  area: 2.0 m2
+  mass: 0.25 kg
+  factor:
+  - 0.38
+  - 0.5
+  - 1.0
+  body_area: 0.070 m2
+  cd: 2.2
+  stop_altitude: 150 km
+  size_for:
+  - cycle_weak
+  - msis_F70
+  - exp_min
+  size_factor: 0.5
+checks:
+  rule_lifetime: 5 yr
+  model: cycle_weak
+  option: propulsive
+context:
+  phase: B

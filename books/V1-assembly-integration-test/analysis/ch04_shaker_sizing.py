@@ -20,7 +20,7 @@ import numpy as np
 
 from ch03_test_levels import envelope, grms_fn, asd_at, GEVS_WM, G0
 
-M_MOVING = 25.0         # kg: spacecraft 12.40 + test pod, adapter, head expander [ASSUMPTION V1-X14]
+M_MOVING = 25.0         # kg: spacecraft 12.378 + test pod, adapter, head expander [ASSUMPTION V1-X14]
 STROKE_PP = 25.4e-3     # m peak-to-peak [ASSUMPTION]
 A_SINE = 1.25 * 1.5     # g, protoflight lateral
 

@@ -1,0 +1,1 @@
+{"state": "done", "tool": "adcsbud", "source": "case", "case": "eosat1_actuators.yaml", "lang": "en", "context": {"phase": "B"}, "exit_code": 0, "passed": true, "error": null, "denied": false}

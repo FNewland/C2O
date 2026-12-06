@@ -184,7 +184,9 @@ def main():
     ir090 = expected_atp(0.90, L["res_mean"], L["nat_mean"]) / atp(L["nat_mean"])
     out["problems"] = {
         "p1_dv_513_to_300km_perigee_m_s": round(dv300, 2),
-        "p1_dv_excess_over_capability_m_s": round(dv300 - 66.9, 1),
+        "p1_dv_share_of_capability_pct": round(100 * dv300 / 0.964 / 354.3, 1),
+        "p1_arcs": round(dv300 / (0.0776 * 0.964), 0),
+        "p1_former_dv_excess_over_capability_m_s": round(dv300 - 66.9, 1),
         "p3_compliant_minimal_DS_earned": eM, "p3_compliant_minimal_CA": round(CA_min, 3),
         "p3_compliant_minimal_total": round(tot_min, 3),
         "p6_Sa_ihat_1e-3": round(s_abs(1e-3), 3), "p6_Sa_ihat_1e-2": round(s_abs(1e-2), 3),

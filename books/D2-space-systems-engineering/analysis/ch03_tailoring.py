@@ -10,6 +10,10 @@ position (the PDF text layout), and typed in below. The Appendix H process requi
 Usage: python3 ch03_tailoring.py [--json out.json]
 """
 import argparse
+import sys as _sys
+from pathlib import Path as _P
+_sys.path.insert(0, str(_P(__file__).resolve().parent))
+from _former_prop import overlay as _former_overlay, FORMER_ISP_MEAN_S, FORMER_DV_LINES  # noqa: E402
 import json
 import pathlib
 from collections import Counter
@@ -170,14 +174,16 @@ eos_docs = sorted(set(EOSAT_DOC[d] for d in at_pdr))
 
 
 def dr22():
-    """D2-DR-02: the SEP's delta-V margin rule decides whether the budget closes."""
+    """D2-DR-02: the SEP's delta-V margin rule decided whether the budget closed (former module, at PDR);
+    on the iodine baseline both rules close."""
     import math
-    prop = yaml.safe_load(open(HERE.parents[2] / "sim/configs/eosat1/subsystems/prop.yaml", encoding="utf-8"))
+    live = yaml.safe_load(open(HERE.parents[2] / "sim/configs/eosat1/subsystems/prop.yaml", encoding="utf-8"))
+    prop = _former_overlay(live)   # the finding as raised at PDR, on the former LMP-103S module (_former_prop.py)
     g0 = 9.80665
-    md, mp, isp = prop["sc_dry_mass_kg"], prop["propellant_mass_kg"], ext["isp_mean_s"]
+    md, mp, isp = prop["sc_dry_mass_kg"], prop["propellant_mass_kg"], FORMER_ISP_MEAN_S
     rho = prop["propellant_density_kg_m3"]; tank = prop["tank_volume_cm3"]
     cap = isp * g0 * math.log((md + mp) / md)
-    calc = sum(ext["dv_lines"]["calculated"].values()); maint = sum(ext["dv_lines"]["orbit_maintenance"].values())
+    calc = sum(FORMER_DV_LINES["calculated"].values()); maint = sum(FORMER_DV_LINES["orbit_maintenance"].values())
     pol = ext["eosat_policy"]
     eos = (calc + maint) * (1 + pol["phase_c_margin_pct"] / 100) * (1 + pol["ops_reserve_pct"] / 100)
     esa = calc * 1.05 + maint * 2.0
@@ -191,7 +197,7 @@ def dr22():
     ull = tank - 1e6 * mp_esa / rho
     print(f"           ullage {ull:.0f} cm3 -> end-of-blowdown pressure {prop['tank_pressure_bol_bar'] * ull / tank:.2f} bar"
           f" (now {prop['tank_pressure_eol_bar']} bar); arm interlock floor {prop['interlocks']['tank_p_min_bar']} bar")
-    calc3 = calc - ext["dv_lines"]["calculated"]["disposal_513_to_390"] + 30.1   # 405 km perigee, prop.yaml comment
+    calc3 = calc - FORMER_DV_LINES["calculated"]["disposal_513_to_390"] + 30.1   # 405 km perigee, prop.yaml comment
     esa3 = calc3 * 1.05 + maint * 2.0
     print(f"  option 3: disposal to 405 km (30.1 m/s, 5.0 yr at solar minimum) -> ESA rule requires {esa3:.1f} m/s"
           f" (margin {cap - esa3:+.1f})")
@@ -199,6 +205,16 @@ def dr22():
     k = (cap - calc * 1.05) / maint - 1
     print(f"  break-even margin on orbit-maintenance lines with 5 % on calculated lines: {100 * k:.0f} %")
     print(f"  check: ESA by hand {calc:.1f} x 1.05 + {maint:.1f} x 2 = {calc * 1.05:.2f} + {maint * 2:.1f} = {esa:.1f}")
+    # after ECR-006: the iodine thruster (prop.yaml live)
+    mpi, ispi = live["propellant_mass_kg"], live["isp_s"]
+    capi = ispi * g0 * math.log((md + mpi) / md)
+    ci = sum(ext["dv_lines"]["calculated"].values()); mi = sum(ext["dv_lines"]["orbit_maintenance"].values())
+    eosi = (ci + mi) * (1 + pol["phase_c_margin_pct"] / 100) * (1 + pol["ops_reserve_pct"] / 100)
+    esai = ci * 1.05 + mi * 2.0
+    ki = (capi - ci * 1.05) / mi - 1
+    print(f"  iodine baseline: capability {capi:.1f} m/s; EOSAT-1 rule {eosi:.2f} (margin {capi - eosi:+.1f});"
+          f" ESA rule {ci:.2f} x 1.05 + {mi:.2f} x 2 = {esai:.2f} (margin {capi - esai:+.1f}) m/s;"
+          f" break-even maintenance margin {100 * ki:.0f} %")
 
 
 def main():

@@ -419,8 +419,16 @@ def main():
 
     print("\n" + "=" * 72 + "\nThrust misalignment (design-review finding)\n" + "=" * 72)
     d_off = PROP["thrust_offset_mm"] * 1e-3
-    F_bol, F_eol = PROP["thrust_bol_n"], 0.14
-    m_disp = PROP["sc_dry_mass_kg"] + 0.044 + 0.211      # prop.yaml: start of disposal
+    # Iodine baseline (prop.yaml since 2026-12-04): 0.80 mN in 20-min arcs.
+    F_io, T_arc = PROP["thrust_n"], 1200.0
+    H_arc = F_io * d_off * T_arc
+    print(f"IODINE: torque {F_io*d_off*1e6:.2f} uN m; per 20-min arc {H_arc*1e3:.2f} mN m s about Y = "
+          f"{H_arc/env_y*100:.1f} % of the Y envelope ({env_y*1e3:.1f} mN m s); arcs to saturate from zero {env_y/H_arc:.1f}")
+    print(f"IODINE: rods max {1.6*2*Beq*1e6:.0f} uN m = {1.6*2*Beq/(F_io*d_off):.1f} x the thrust torque")
+    # FORMER LMP-103S module, held constants (prop.yaml at commit 300f32c): kept as worked example
+    F_bol, F_eol = 0.33, 0.14
+    m_disp = PROP["sc_dry_mass_kg"] + 0.044 + 0.211      # former prop.yaml: start of disposal
+    print("FORMER MODULE (worked example):")
     dv_burn = 5.72
     J = m_disp * dv_burn
     Hb = d_off * J

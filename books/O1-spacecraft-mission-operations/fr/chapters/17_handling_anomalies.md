@@ -213,8 +213,9 @@ Le service événement-action (service 19 de la PUS) associe une condition de bo
 | Radio | Surchauffe de l'amplificateur de puissance | Amplificateur de puissance éteint |
 | Ordinateur | Redémarrage ; redémarrages répétés ; erreurs mémoire ; surcharge de l'ordinateur | Rapport de diagnostic de l'ordinateur ; basculement sur le bus de données redondant ; nettoyage de la mémoire ; ordinateur en mode survie |
 | Données charge utile | Mémoire pleine ; erreurs de somme de contrôle | Ligne de la charge utile coupée, ce qui arrête la prise de vue ; rapport du catalogue d'images pour que les produits puissent être vérifiés |
-| Propulsion | Erreur d'attitude, pression du réservoir ou température du lit catalytique hors limites pendant une poussée ; batterie critique | Interrompre la poussée |
-| Propulsion | Fuite détectée | Isoler les deux branches des vannes à verrouillage |
+| Propulsion | Erreur d'attitude ou température du réservoir hors limites pendant un arc ; batterie critique | Interrompre l'arc |
+| Propulsion | Réservoir au-delà de 110 °C | Couper le réchauffeur du réservoir |
+| Propulsion | Perte d'iode détectée | Positionner l'inhibition de la propulsion |
 | Propulsion | Entrée en mode survie | Désarmer la propulsion |
 
 *[Source : sim/configs/eosat1/monitoring/s19_rules.yaml (30 règles, indicateurs d'activation, déclencheurs, fonctions d'action) ; subsystems/ttc.yaml (minuterie de perte de commande 24 h ; fenêtre de coupure de la liaison montante 60 s)]*

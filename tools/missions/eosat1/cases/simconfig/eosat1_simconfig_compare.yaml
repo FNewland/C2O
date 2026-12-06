@@ -1,0 +1,170 @@
+schema: c2o.simconfig.compare/1
+title: EOSAT-1 tool outputs against the simulator configuration
+configuration: sim/configs/eosat1
+rel_tol: 0.01
+compare:
+- quantity: AOCS NOMINAL omega_n_rad_s
+  step: gnc-lab-control
+  config_key: subsystems/aocs.yaml:control.modes.NOMINAL.omega_n_rad_s
+  group: read
+- quantity: AOCS NOMINAL zeta
+  step: gnc-lab-control
+  config_key: subsystems/aocs.yaml:control.modes.NOMINAL.zeta
+  group: read
+- quantity: AOCS NOMINAL pointing_sigma_deg
+  step: gnc-lab-control
+  config_key: subsystems/aocs.yaml:control.modes.NOMINAL.pointing_sigma_deg
+  group: read
+- quantity: AOCS FINE_POINT omega_n_rad_s
+  step: gnc-lab-control
+  config_key: subsystems/aocs.yaml:control.modes.FINE_POINT.omega_n_rad_s
+  group: read
+- quantity: AOCS FINE_POINT zeta
+  step: gnc-lab-control
+  config_key: subsystems/aocs.yaml:control.modes.FINE_POINT.zeta
+  group: read
+- quantity: AOCS FINE_POINT pointing_sigma_deg
+  step: gnc-lab-control
+  config_key: subsystems/aocs.yaml:control.modes.FINE_POINT.pointing_sigma_deg
+  group: read
+- quantity: Wheel momentum capacity
+  step: adcsbud-budgets
+  config_key: subsystems/aocs.yaml:reaction_wheels (rotor inertia x maximum speed)
+  group: read
+- quantity: Battery capacity
+  step: powerbal-cases
+  config_key: subsystems/eps.yaml:battery.capacity_wh
+  group: read
+- quantity: Propulsion line power
+  step: pcb-pdm
+  config_key: simulation.yaml:eps.line_power_w.prop
+  group: read
+- quantity: Propulsion line trip
+  step: harness-pfm
+  config_key: simulation.yaml:eps.overcurrent.thresholds_a.prop
+  group: read
+- quantity: Design density for disturbance torque
+  step: orbenv-environment
+  config_key: subsystems/aocs.yaml:disturbances.rho_kgm3
+  group: computed
+- quantity: Delta-v capability, full iodine load
+  step: dvbud-budget
+  config_key: EOSAT1_IODINE_BASELINE 5 (354 m/s); prop.yaml thrust, Isp, load
+  group: computed
+- quantity: Delta-v required with margins
+  step: dvbud-budget
+  config_key: EOSAT1_IODINE_BASELINE 4 (65.76 m/s)
+  group: computed
+- quantity: Generation, end of life, worst day
+  step: powerbal-cases
+  config_key: sim/tools/power_budget.py arc profile [SIM] (45.1 W)
+  group: computed
+- quantity: Generation/load ratio on the arc profile
+  step: powerbal-cases
+  config_key: sim/tools/power_budget.py arc profile [SIM] (1.15)
+  group: computed
+- quantity: Thruster module peak temperature in a campaign
+  step: thermnet-cases
+  config_key: simulator measurement [SIM] (50.6 degC); limit 50 degC
+  group: computed
+- quantity: Spacecraft dry mass, SpaceCDF export
+  step: spacecdf-study
+  config_key: subsystems/prop.yaml:sc_dry_mass_kg
+  group: computed
+- quantity: Propellant load, SpaceCDF export
+  step: spacecdf-study
+  config_key: subsystems/prop.yaml:propellant_mass_kg
+  group: computed
+- quantity: Simulator loader errors on the SpaceCDF export
+  step: spacecdf-study
+  config_key: smo_common.config loaders (strict)
+  group: computed
+- quantity: Dry mass, weighed
+  step: mfg-asbuilt
+  config_key: subsystems/prop.yaml:sc_dry_mass_kg
+  group: teaching
+context:
+  phase: E
+  element: 1000 Space segment
+  baseline: OB-1
+seeded_from:
+- tool: gnc-lab-control
+  output: AOCS NOMINAL omega_n_rad_s
+  value: 0.04
+  into: subsystems/aocs.yaml:control.modes.NOMINAL.omega_n_rad_s
+- tool: gnc-lab-control
+  output: AOCS NOMINAL zeta
+  value: 0.7
+  into: subsystems/aocs.yaml:control.modes.NOMINAL.zeta
+- tool: gnc-lab-control
+  output: AOCS NOMINAL pointing_sigma_deg
+  value: 0.02
+  into: subsystems/aocs.yaml:control.modes.NOMINAL.pointing_sigma_deg
+- tool: gnc-lab-control
+  output: AOCS FINE_POINT omega_n_rad_s
+  value: 0.08
+  into: subsystems/aocs.yaml:control.modes.FINE_POINT.omega_n_rad_s
+- tool: gnc-lab-control
+  output: AOCS FINE_POINT zeta
+  value: 0.75
+  into: subsystems/aocs.yaml:control.modes.FINE_POINT.zeta
+- tool: gnc-lab-control
+  output: AOCS FINE_POINT pointing_sigma_deg
+  value: 0.007
+  into: subsystems/aocs.yaml:control.modes.FINE_POINT.pointing_sigma_deg
+- tool: adcsbud-budgets
+  output: Wheel momentum capacity
+  value: 0.02995
+  into: subsystems/aocs.yaml:reaction_wheels (rotor inertia x maximum speed)
+- tool: powerbal-cases
+  output: Battery capacity
+  value: 100.0
+  into: subsystems/eps.yaml:battery.capacity_wh
+- tool: pcb-pdm
+  output: Propulsion line power
+  value: 82.0
+  into: simulation.yaml:eps.line_power_w.prop
+- tool: harness-pfm
+  output: Propulsion line trip
+  value: 4.0
+  into: simulation.yaml:eps.overcurrent.thresholds_a.prop
+- tool: orbenv-environment
+  output: Design density for disturbance torque
+  value: 1.11e-12
+  into: subsystems/aocs.yaml:disturbances.rho_kgm3
+- tool: dvbud-budget
+  output: Delta-v capability, full iodine load
+  value: 354.3
+  into: EOSAT1_IODINE_BASELINE 5 (354 m/s); prop.yaml thrust, Isp, load
+- tool: dvbud-budget
+  output: Delta-v required with margins
+  value: 64.28
+  into: EOSAT1_IODINE_BASELINE 4 (65.76 m/s)
+- tool: powerbal-cases
+  output: Generation, end of life, worst day
+  value: 45.7
+  into: sim/tools/power_budget.py arc profile [SIM] (45.1 W)
+- tool: powerbal-cases
+  output: Generation/load ratio on the arc profile
+  value: 1.165
+  into: sim/tools/power_budget.py arc profile [SIM] (1.15)
+- tool: thermnet-cases
+  output: Thruster module peak temperature in a campaign
+  value: 47.1
+  into: simulator measurement [SIM] (50.6 degC); limit 50 degC
+- tool: spacecdf-study
+  output: Spacecraft dry mass, SpaceCDF export
+  value: 4.648
+  into: subsystems/prop.yaml:sc_dry_mass_kg
+- tool: spacecdf-study
+  output: Propellant load, SpaceCDF export
+  value: 0.1
+  into: subsystems/prop.yaml:propellant_mass_kg
+- tool: spacecdf-study
+  output: Simulator loader errors on the SpaceCDF export
+  value: 1
+  into: smo_common.config loaders (strict)
+- tool: mfg-asbuilt
+  output: Dry mass, weighed
+  value: 12.03
+  into: subsystems/prop.yaml:sc_dry_mass_kg

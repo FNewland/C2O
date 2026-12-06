@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T04:32:23+00:00",
+ "generated": "2026-12-05T01:51:38+00:00",
  "checks": [
   {
    "check": "natural lifetime 513 km, mean (yr)",
@@ -156,10 +156,10 @@
   {
    "check": "P(N>=2) Poisson (x1e-10)",
    "chapter_value": 5.245,
-   "independent": 5.245,
+   "independent": 3.607,
    "route": "1 - e^-l (1 + l), exact Poisson tail",
    "tolerance": 0.002,
-   "pass": true
+   "pass": false
   },
   {
    "check": "probability of successful disposal (Monte Carlo, 4e5 trials)",
@@ -178,7 +178,15 @@
    "pass": true
   },
   {
-   "check": "total impulse capacity (N s)",
+   "check": "total impulse of the iodine load (N s)",
+   "chapter_value": 4319,
+   "independent": 4319,
+   "route": "m Isp g0 at 1165 s",
+   "tolerance": 1,
+   "pass": true
+  },
+  {
+   "check": "former total impulse capacity (N s)",
    "chapter_value": 816,
    "independent": 816,
    "route": "m Isp g0 with mean Isp 208 s",
@@ -202,6 +210,6 @@
    "pass": true
   }
  ],
- "n_checks": 25,
+ "n_checks": 26,
  "n_pass": 25
 }

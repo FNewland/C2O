@@ -10,6 +10,10 @@ analysis/baseline_results.json (00_baseline_check.py).
 Usage: python3 ch07_margins.py   (run ch06_change_impact.py first)
 """
 import json
+import sys as _sys
+from pathlib import Path as _P
+_sys.path.insert(0, str(_P(__file__).resolve().parent))
+from _former_prop import FORMER_PROP, FORMER_ISP_MEAN_S, FORMER_DV_LINES, FORMER_CAP_BLOWDOWN  # noqa: E402
 import math
 import pathlib
 
@@ -59,7 +63,7 @@ cbe = {
     "ttc": nodes["ttc"]["mass_kg"],
     "payload": nodes["payload"]["mass_kg"],
     "aocs": nodes["aocs"]["mass_kg"],
-    "prop": (nodes["prop"]["capacitance_j_per_k"] - prop["propellant_mass_kg"] * 2000) / 896,
+    "prop": ext["prop_unit_wet_mass_kg"] - prop["propellant_mass_kg"],   # iodine unit, 1.2 kg wet
 }
 dry = prop["sc_dry_mass_kg"]
 mp = prop["propellant_mass_kg"]
@@ -169,46 +173,80 @@ out["7B"] = dict(body_area=body_area, gen=gen, load=ld, m_cap=m_cap, m_load=m_lo
                  K_eol=K_eol, gw=gw, gsfc=gsfc)
 
 # ----------------------------------------------------------------- 7C delta-V
-hdr("7C  Delta-V under two policies")
-isp_m = ext["isp_mean_s"]
+hdr("7C  Delta-V under two policies, and the life budget of the iodine thruster")
+isp_m = prop["isp_s"]
 cap = isp_m * G0 * math.log((dry + mp) / dry)
-cap_bol = prop["isp_bol_s"] * G0 * math.log((dry + mp) / dry)
-cap_eol = prop["isp_eol_s"] * G0 * math.log((dry + mp) / dry)
-cap_blow = 65.8                                 # prop.yaml: blowdown-integrated capability
 calc = sum(ext["dv_lines"]["calculated"].values())
 maint = sum(ext["dv_lines"]["orbit_maintenance"].values())
 det = calc + maint
 pol = ext["eosat_policy"]
-req_e = det * (1 + pol["phase_c_margin_pct"] / 100) * (1 + pol["ops_reserve_pct"] / 100)
+fac = (1 + pol["phase_c_margin_pct"] / 100) * (1 + pol["ops_reserve_pct"] / 100)
+req_e = det * fac
 req_esa = calc * 1.05 + maint * 2.0
-print(f"  capability: mean Isp {cap:.1f} m/s (BOL {cap_bol:.1f}, EOL {cap_eol:.1f}, blowdown {cap_blow})")
-print(f"  lines: calculated {calc:.1f} + maintenance {maint:.1f} = {det:.1f} m/s")
-print(f"  EOSAT-1 rule: {req_e:.1f} m/s -> margin {cap-req_e:+.1f} m/s ({100*(cap-req_e)/req_e:+.1f} %);"
-      f" blowdown {cap_blow-req_e:+.1f}")
-print(f"  ESA SRE-PA rule: {calc:.1f}x1.05 + {maint:.1f}x2 = {calc*1.05:.1f} + {maint*2:.1f} = {req_esa:.1f}"
+print(f"  capability: {cap:.1f} m/s (Isp {isp_m:.0f} s, {mp*1000:.0f} g iodine)")
+print(f"  lines: calculated {calc:.2f} + maintenance {maint:.2f} = {det:.2f} m/s")
+print(f"  EOSAT-1 rule: {req_e:.2f} m/s -> margin {cap-req_e:+.1f} m/s ({100*(cap-req_e)/req_e:+.0f} %)")
+print(f"  ESA SRE-PA rule: {calc:.2f}x1.05 + {maint:.2f}x2 = {calc*1.05:.2f} + {maint*2:.2f} = {req_esa:.2f}"
       f" m/s -> margin {cap-req_esa:+.1f} m/s")
-# ESA residual: 2 % of propellant unusable
-mp_use = mp * (1 - resid)
-cap_res = isp_m * G0 * math.log((dry + mp) / (dry + mp - mp_use))
-print(f"  with 2 % residual unusable ({mp*resid*1000:.0f} g): capability {cap_res:.1f} m/s")
-# propellant needed for 64.1 m/s
+# residual: prop.yaml carries 19 g unusable (5 %), more than ESA's 2 %
+res_kg = prop["residual_propellant_kg"]
+cap_res = isp_m * G0 * math.log((dry + mp) / (dry + res_kg))
+print(f"  with the prop.yaml residual of {res_kg*1000:.0f} g unusable ({100*res_kg/mp:.0f} % of the load): capability {cap_res:.1f} m/s")
 mp_need = dry * (math.exp(req_e / (isp_m * G0)) - 1)
-print(f"  propellant needed for {req_e:.1f} m/s at {isp_m} s: {mp_need*1000:.0f} g (load {mp*1000:.0f} g)")
-# drag 1.5x design case
+print(f"  propellant needed for {req_e:.2f} m/s at {isp_m:.0f} s: {mp_need*1000:.1f} g (load {mp*1000:.0f} g)")
 drag = ext["dv_lines"]["orbit_maintenance"]["drag_makeup_2yr"]
 det15 = det + 0.5 * drag
-req15 = det15 * 1.05 * 1.10
-print(f"  drag at 1.5x design: deterministic {det15:.2f}, required {req15:.1f} -> margin {cap-req15:+.1f} m/s")
-# drag factor at which EOSAT-1 rule margin is zero
-f0 = 1 + (cap / 1.155 - det) / drag
-print(f"  drag factor for zero margin (EOSAT-1 rule): {f0:.2f} x design case")
-# reserve policy: keep >= 38 m/s from mid-mission
-res = 34.3 * 1.10
-print(f"  disposal reserve policy: 34.3 x 1.10 = {res:.1f} m/s (prop.yaml: >= 38 m/s)")
-out["7C"] = dict(cap=cap, cap_bol=cap_bol, cap_eol=cap_eol, cap_blow=cap_blow, calc=calc, maint=maint,
-                 det=det, req_e=req_e, req_esa=req_esa, cap_res=cap_res, mp_need=mp_need,
-                 req15=req15, f0=f0, res=res)
-assert abs(round(cap, 1) - 66.9) < 1e-9 and abs(round(req_esa, 1) - 74.0) < 1e-9
+req15 = det15 * fac
+print(f"  drag at 1.5x design: deterministic {det15:.2f}, required {req15:.2f} -> margin {cap-req15:+.1f} m/s")
+f0 = 1 + (cap / fac - det) / drag
+print(f"  drag factor for zero dV margin (EOSAT-1 rule): {f0:.1f} x design case")
+# life budget (design note 5): one start per 20-min arc, constant thrust
+io = ext["iodine"]
+F = prop["thrust_n"]
+m0 = dry + mp
+dv_arc = F / m0 * io["arc_s"]
+starts = req_e / dv_arc
+hours = m0 * req_e / F / 3600
+imp = m0 * req_e
+L = dict(ext["dv_lines"]["calculated"]); L.update(ext["dv_lines"]["orbit_maintenance"])
+st_line = {k: (io["cam_events"] if k == "cam_6_events" else v / dv_arc) for k, v in L.items()}
+h_line = {k: m0 * v / F / 3600 for k, v in L.items()}
+for k in L:
+    print(f"    {k:22s} {L[k]:6.2f} m/s  {st_line[k]:6.1f} starts  {h_line[k]:6.1f} h")
+print(f"  starts for the budget {starts:.0f} = {starts/io['qualified_cycles']:.1f} x the {io['qualified_cycles']} qualified;"
+      f" life test 1.5 x = {1.5*starts:.0f} cycles")
+print(f"  firing time {hours:.0f} h = {100*hours/io['rated_firing_h']:.1f} % of {io['rated_firing_h']} h"
+      f" ({hours/io['qualified_h']:.1f} x the {io['qualified_h']} h qualified); impulse {imp:.0f} N s ="
+      f" {100*imp/io['rated_impulse_ns']:.1f} % of {io['rated_impulse_ns']} N s")
+pw = io["power_arc_profile"]
+print(f"  power with one arc per orbit (simulator, note 11.1): {pw['gen_w']} / {pw['load_w']} W = {pw['gen_w']/pw['load_w']:.2f}"
+      f" against {io['power_ratio_required']}; margin over the criterion {100*(pw['gen_w']/pw['load_w']/io['power_ratio_required']-1):.1f} %")
+# drag factor at which the starts budget, with the 500-start disposal reserve, reaches the life-test-backed 848
+st_other = sum(v for k, v in st_line.items() if k not in ("drag_makeup_2yr", "disposal_513_to_390"))
+k_starts = (starts - io["reserve"]["starts"] - st_other) / st_line["drag_makeup_2yr"]
+print(f"  starts: {st_line['drag_makeup_2yr']:.0f} drag make-up + {st_other:.0f} other active + {io['reserve']['starts']} reserve"
+      f" against {starts:.0f} -> drag factor {k_starts:.2f} x design before the reserve is touched")
+# disposal reserve policy (prop.yaml): 35.60 x 1.10 rounded up to 40 m/s, 170 h and 500 starts
+res = L["disposal_513_to_390"] * 1.10
+print(f"  disposal reserve policy: {L['disposal_513_to_390']} x 1.10 = {res:.1f} m/s -> 40 m/s;"
+      f" disposal arcs {st_line['disposal_513_to_390']:.0f} x 1.1 = {1.1*st_line['disposal_513_to_390']:.0f} starts against the 500 reserved (S5-DR-15)")
+# former module, for comparison (Chapter 3, D2-DR-02 as raised at PDR)
+mpf = FORMER_PROP["propellant_mass_kg"]
+capf = FORMER_ISP_MEAN_S * G0 * math.log((dry + mpf) / dry)
+cf = sum(FORMER_DV_LINES["calculated"].values()); mf = sum(FORMER_DV_LINES["orbit_maintenance"].values())
+reqf, reqf_esa = (cf + mf) * fac, cf * 1.05 + mf * 2.0
+cap_bol = FORMER_PROP["isp_bol_s"] * G0 * math.log((dry + mpf) / dry)
+cap_eol = FORMER_PROP["isp_eol_s"] * G0 * math.log((dry + mpf) / dry)
+f0f = 1 + (capf / fac - (cf + mf)) / FORMER_DV_LINES["orbit_maintenance"]["drag_makeup_2yr"]
+print(f"  former module: capability {capf:.1f} m/s (BOL {cap_bol:.1f}, EOL {cap_eol:.1f}, blowdown {FORMER_CAP_BLOWDOWN});"
+      f" EOSAT-1 rule {reqf:.1f} -> {capf-reqf:+.1f}; ESA {reqf_esa:.1f} -> {capf-reqf_esa:+.1f} m/s; zero margin at {f0f:.2f} x drag")
+assert abs(round(capf, 1) - 66.9) < 1e-9 and abs(round(reqf_esa, 1) - 74.0) < 1e-9
+out["7C"] = dict(cap=cap, calc=calc, maint=maint, det=det, req_e=req_e, req_esa=req_esa, cap_res=cap_res,
+                 mp_need=mp_need, req15=req15, f0=f0, res=res, dv_arc=dv_arc, starts=starts, hours=hours,
+                 impulse=imp, starts_line=st_line, hours_line=h_line, k_starts=k_starts,
+                 power_ratio=pw["gen_w"] / pw["load_w"],
+                 former=dict(cap=capf, req_e=reqf, req_esa=reqf_esa, cap_bol=cap_bol, cap_eol=cap_eol,
+                             cap_blow=FORMER_CAP_BLOWDOWN, f0=f0f))
 
 # ----------------------------------------------------------------- 7.6 data, link, pointing
 hdr("7.6  Data, link and pointing in brief")
@@ -236,8 +274,9 @@ out["7.6"] = dict(t1=t1, mean_pass=mean_pass, cap_img=cap_img, link5=link5, disp
 hdr("7D  Margin history SRR -> AR")
 st = {s["name"].split()[0]: s for s in ch06["states"]}
 # review snapshots: SRR = S0, PDR = S2 (ECR-001/002 approved before PDR), CDR = S4 (ECR-003 and
-# DCR-004 closed in the CDR pack; ECR-005 raised at CDR), QR/AR = S5
-snap = [("SRR", "S0", 0), ("PDR", "S2", 1), ("CDR", "S4", 2), ("QR", "S5", 2), ("AR", "S5", 3)]
+# DCR-004 closed in the CDR pack; ECR-005 raised at CDR), QR/AR = S6 (ECR-005 and ECR-006 both
+# approved between CDR and QR, so S5 is never the state at a review)
+snap = [("SRR", "S0", 0), ("PDR", "S2", 1), ("CDR", "S4", 2), ("QR", "S6", 2), ("AR", "S6", 3)]
 hist = []
 for rev, sid, mi in snap:
     s = st[sid]
@@ -246,6 +285,7 @@ for rev, sid, mi in snap:
                      dv_margin_pct=s["dv_margin_pct"]))
     print(f"  {rev:3s} ({sid}): mass {rows[mi]['margin_pct']:+6.1f} % vs 12.00 kg | power {s['p_margin']:5.1f} %"
           f" | dV {s['dv_margin']:+5.1f} m/s ({s['dv_margin_pct']:+6.1f} %)")
+print(f"  between CDR and QR: S5 (ECR-005) {st['S5']['dv_margin']:+.1f} m/s from {st['S5']['date']} to {st['S6']['date']}")
 out["7D"] = dict(hist=hist)
 
 # ----------------------------------------------------------------- problems

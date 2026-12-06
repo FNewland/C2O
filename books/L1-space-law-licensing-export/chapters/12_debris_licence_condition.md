@@ -80,7 +80,7 @@ Table 12.2 restates each decision as an engineering requirement with its verific
 | D13 | MEO and HEO keep the 25-year rule | — | — | Not applicable |
 | D14 | Satellites deployed above crewed-mission altitudes demonstrate collision-avoidance capability | Application | Analysis; demonstration | Has propulsion |
 | D15 | Apogee above 600 km: propulsion for avoidance and de-orbit | Application | Inspection | Apogee 530 km: not required |
-| D16 | Redundant propulsion not required | — | — | Single thruster, two feed branches |
+| D16 | Redundant propulsion not required | — | — | Single thruster, two neutraliser filaments |
 | D17 | Foreign-licensed applicants attest that they have a debris plan | Application | Attestation | Not applicable |
 | D18 | New application requirements apply from publication | Application | — | Would apply to a new application |
 | D19 | Updated conditions apply to existing and new licences, but only to satellites launched two years after publication | Applicability | — | Not bound (§12.2.4) |
@@ -93,7 +93,7 @@ Three decisions need more than a line.
 
 **D11 and the meaning of "probability of successful disposal".** The decision asks for a number per satellite. It is the probability that, at the end of operational life, the spacecraft can still carry out its disposal: it must be alive, commandable, powered, attitude-controlled and able to fire its thruster for the whole campaign. It is a reliability number, computed with the methods of D4, *Product Assurance and Reliability*, and §12.4.4 shows why it is harder to demonstrate than the lifetime.
 
-**D16 and how a decision moves from its consultation.** The consultation SMSE-013-24 proposed redundant propulsion for satellites above 400 km [ISED-SMSE-013-24]. The decision dropped it (D16). For EOSAT-1, which has one thruster behind two latch-valve branches (prop.yaml), the consultation text would have been a design problem and the decision text is not. Chapter 1 used this pair to show why the decision, never the consultation, is the instrument to cite.
+**D16 and how a decision moves from its consultation.** The consultation SMSE-013-24 proposed redundant propulsion for satellites above 400 km [ISED-SMSE-013-24]. The decision dropped it (D16). For EOSAT-1, which has one iodine electric thruster whose only internal redundancy is a pair of neutraliser filaments (prop.yaml), the consultation text would have been a design problem and the decision text is not. Chapter 1 used this pair to show why the decision, never the consultation, is the instrument to cite.
 
 ### 12.2.3 The end of operational life
 
@@ -117,12 +117,12 @@ An Earth-observation satellite operated from Canada needs a second licence, unde
 
 | Para. | The application must give | Evidence for EOSAT-1 | Method owner |
 |---|---|---|---|
-| (a) | Proposed disposal method and its reliability | Perigee-lowering burns, NOM-014; reliability per §12.4.4 | S5, D4 |
-| (b) | Estimated duration of the disposal operation | Six burns, then decay: 1.46 yr (mean), 4.17 yr (solar minimum) | S5, this chapter |
+| (a) | Proposed disposal method and its reliability | Perigee-lowering thrust arcs, NOM-014; reliability per §12.4.4 | S5, D4 |
+| (b) | Estimated duration of the disposal operation | About 460 arcs over about 30 days, then decay: 1.46 yr (mean), 4.17 yr (solar minimum) | S5, this chapter |
 | (c) | Probability of loss of human life and how it was calculated | Casualty expectation (§12.6) | L2 |
 | (d) | Debris expected to reach the surface, impact area (m²) and method | Surviving fragments and debris casualty area (§12.6) | L2 |
 | (e) | Boundaries of the likely re-entry impact area, confidence level, method | Uncontrolled re-entry: the ground track between ±97.39° latitude limits | L2 |
-| (f) | Hazardous materials and dangerous goods on board at end of mission, and the amount reaching the surface | Propellant residue below 5 g (NOM-014 interlock), LMP-103S/ADN class; lithium-ion cells | S5, S3 |
+| (f) | Hazardous materials and dangerous goods on board at end of mission, and the amount reaching the surface | Iodine residue of about 19 g (`prop_min_g` interlock), solid at spacecraft temperature and sublimed during re-entry; lithium-ion cells | S5, S3 |
 | (g) | Orbital elements and epochs of the proposed disposal orbits | 513 × 390 km, i = 97.39°, epoch per the disposal plan | S5 |
 | (h) | Debris released in normal operations (explosions, intentional break-ups, collisions) and measures to limit it | No release by design; passivation (O1 Table 19.4); collision probability (§12.5) | S5, S3, L2 |
 
@@ -194,9 +194,9 @@ so each metre per second lowers the perigee by about $4r_1/v_1$, which is 3.6 km
 
 **Worked example 12.1 — The EOSAT-1 debris plan.**
 
-*Inputs.* Altitude 513 km (orbit.yaml), μ = 398 600.4418 km³/s² and $R_E$ = 6 378.137 km (the values of prop.yaml's derivation); $B$ = 77.9 kg/m², disposal perigee 390 km, propellant 0.400 kg, Isp 220 s at beginning of life falling to 196 s at the end of blowdown, active-phase propellant use 0.145 kg (prop.yaml); dry mass 12.0 kg; the solar-activity cases of §12.4.1. The planned end of operational life is two years after launch, the active phase of prop.yaml's velocity-change budget and D2's review schedule.
+*Inputs.* Altitude 513 km (orbit.yaml), μ = 398 600.4418 km³/s² and $R_E$ = 6 378.137 km (the values of prop.yaml's derivation); $B$ = 77.9 kg/m², disposal perigee 390 km, iodine 0.378 kg, Isp 1165 s, thrust 0.80 mN in 20-minute arcs of 0.0776 m/s each, one arc per orbit (prop.yaml; S5 Chapter 10); dry mass 12.0 kg; active-phase use 24.64 m/s (S5 Chapter 10); the solar-activity cases of §12.4.1. The planned end of operational life is two years after launch, the active phase of prop.yaml's velocity-change budget and D2's review schedule.
 
-*Method.* (1) Lifetime of the 513 km circular orbit at mean activity and at solar minimum, by the orbit-averaged integrator. (2) Velocity change for 513 × 390 km by vis-viva. (3) Residual lifetime of the disposal orbit, both cases. (4) Propellant from the rocket equation, $m_p = m_0(1 - e^{-\Delta v/(I_{sp} g_0)})$, from $m_0$ = 12.40 − 0.145 = 12.255 kg, bracketed by the end-of-life Isp range 196–205 s. (5) The perigee, and its velocity change, that would give exactly 5.0 and 4.0 years at solar minimum, by bisection.
+*Method.* (1) Lifetime of the 513 km circular orbit at mean activity and at solar minimum, by the orbit-averaged integrator. (2) Velocity change for 513 × 390 km by vis-viva. (3) Residual lifetime of the disposal orbit, both cases. (4) The arcs and the iodine. A 20-minute arc centred on apogee spreads the thrust over 76.2° of the orbit, so only the fraction $\eta = (1 + \sin\varphi/\varphi)/2$ = 0.964 of its velocity change lowers the perigee, with $\varphi$ the half-angle of the arc (S5 Chapter 10). The arcs fly $\Delta v/\eta$, and the iodine follows from the rocket equation, $m_p = m_0(1 - e^{-\Delta v/(I_{sp} g_0)})$, from $m_0 = 12.378\,e^{-24.64/(1165 \times 9.80665)}$ = 12.351 kg. The simulator's consumption of 213 mg per arc, which includes the start and cool-down losses, gives the upper estimate. (5) The perigee, and its velocity change, that would give exactly 5.0 and 4.0 years at solar minimum, by bisection.
 
 *Results.* Table 12.4.
 
@@ -211,9 +211,10 @@ so each metre per second lowers the perigee by about $4r_1/v_1$, which is 3.6 km
 | Residual lifetime of the disposal orbit, solar minimum | 4.17 yr | 4.2 yr |
 | Margin to the five-year limit at solar minimum | 0.83 yr (17 %) | — |
 | Perigee sensitivity | 3.58 km per m/s | — |
-| Six equal burns of 5.72 m/s: perigee after each | 513 → 492.3 → 471.7 → 451.2 → 430.7 → 410.3 → 390.0 km | NOM-014: 492, 471, 451, 431, 410, 390 km |
-| Disposal propellant at Isp 205 / 196 s | 0.207 / 0.217 kg | 0.211 kg (blowdown-integrated) |
-| Reserve policy, 1.1 × Δv | 37.75 m/s | ≥ 38 m/s |
+| Velocity change flown as arcs, 34.32 / 0.964 | 35.60 m/s | — |
+| Arcs of 0.0776 m/s, one per orbit | 459.1 arcs, 30.1 days | NOM-014: about 460 arcs |
+| Disposal iodine, rocket equation at 1165 s / simulator 213 mg per arc | 38.4 g / 97.8 g | — |
+| Reserve policy, 1.1 × Δv flown as arcs | 39.16 m/s | ≥ 40 m/s |
 | Perigee and Δv for exactly 5.0 yr at solar minimum | 405.8 km, 29.87 m/s | 405 km, 30.1 m/s |
 | Perigee and Δv for 4.0 yr at solar minimum | 386.5 km, 35.31 m/s | — |
 
@@ -221,7 +222,7 @@ so each metre per second lowers the perigee by about $4r_1/v_1$, which is 3.6 km
 
 *Sanity checks.* (i) The linearised velocity change is 33.94 m/s, 1.1 % below the exact value; a first-order expansion of a concave function must fall below it, and it does. (ii) A third route through angular momentum, $v_a = h/r_a$ with $h = \sqrt{\mu a_2(1 - e_2^2)}$, gives 34.32 m/s. (iii) The ratio of solar-minimum to mean lifetime for natural decay is 2.857. With a density scaled by a constant $k$ the decay equation simply runs $1/k$ times slower, so the ratio must be exactly 1/0.35 = 2.857, and the adaptive Runge–Kutta integrator returns it to four figures. The same check exposed the error of an earlier fixed-step Euler version of the script, which gave 2.836 and lifetimes about 1.3 % long (5.01 years instead of 4.95); the corrected values agree with the quadrature in L2, *Space Sustainability*, to the second decimal. (iv) The eccentric disposal orbit's 1.46 years lies between the circular lifetimes at its perigee (0.54 years) and at its mean altitude (1.71 years), nearer the upper bound because drag at perigee circularises the orbit before it decays. (v) The integrator reproduces every value in prop.yaml to the rounding the configuration gives.
 
-*Reading.* Natural decay meets the IADC guideline but not the five-year rule. One disposal campaign of 34.32 m/s, a little over half of the 66.9 m/s capability, brings the residual lifetime to 4.17 years at solar minimum. The margin is 0.83 years, and Figure 12.2 shows it is smaller than the spread between reasonable models; §12.8 records that as finding L1-DR-15. The propellant is affordable only if it is protected: the reserve rule of prop.yaml, at least 38 m/s held from mid-mission and not available for drag make-up, is the operational form of the licence condition.
+*Reading.* Natural decay meets the IADC guideline but not the five-year rule. One disposal campaign of 34.32 m/s impulsive, flown as 35.60 m/s in 459 arcs over about 30 days, brings the residual lifetime to 4.17 years at solar minimum. It uses about a tenth of the thruster's 354.3 m/s capability (35.60 / 354.3 = 0.10). The margin is 0.83 years, and Figure 12.2 shows it is smaller than the spread between reasonable models; §12.8 records that as finding L1-DR-15. Iodine is plentiful; what the campaign needs to protect is time and thruster starts. The reserve rule of prop.yaml, at least 40 m/s held from mid-mission and not available for drag make-up, is the operational form of the licence condition, and S5 Chapter 10 shows that the starts the thruster has left (finding S5-DR-16) limit the campaign before the iodine does.
 
 ![Figure 12.3](figures/out/fig_L1_12_3_disposal_decay.png)
 
@@ -229,11 +230,11 @@ so each metre per second lowers the perigee by about $4r_1/v_1$, which is 3.6 km
 
 *[Source: analysis/ch12_debris.py D4; figures/scripts/fig_L1_12_3_disposal_decay.py]*
 
-The campaign must also tolerate an early stop. If the burns end after 30 m/s, the perigee reaches 405.3 km and the residual lifetime at solar minimum is 4.97 years, only 0.03 years inside the limit; one burn fewer (28.6 m/s) would leave it outside. The disposal plan should state the minimum velocity change that still meets the condition (29.87 m/s under the compliance case) as the success criterion of the campaign, so the operations team knows, after each burn, whether the spacecraft is already compliant.
+The campaign must also tolerate an early stop. If the arcs end after 30 m/s, about 401 of the 459, the perigee reaches 405.3 km and the residual lifetime at solar minimum is 4.97 years, only 0.03 years inside the limit; stopping two arcs earlier, at 29.85 m/s, would leave it just outside. The disposal plan should state the minimum velocity change that still meets the condition (29.87 m/s under the compliance case) as the success criterion of the campaign, so the operations team knows, after each day of arcs, whether the spacecraft is already compliant.
 
 ### 12.4.4 Disposal reliability
 
-D11 asks for at least a 90 % probability of successful disposal, per satellite. The number is the probability that every function the disposal needs works when it is needed. A reliability block diagram makes the structure visible. EOSAT-1's disposal needs: a telecommand path (two receivers, either of which works), the on-board computer and its command chain, enough power for the catalyst-bed preheat and six burns, an attitude-control system that holds a retrograde attitude within 2°, the propulsion feed (two latch-valve branches in parallel) and the single thruster with its flow-control valve and catalyst bed. Blocks in series multiply:
+D11 asks for at least a 90 % probability of successful disposal, per satellite. The number is the probability that every function the disposal needs works when it is needed. A reliability block diagram makes the structure visible. EOSAT-1's disposal needs: a telecommand path (two receivers, either of which works), the on-board computer and its command chain, enough power for the reservoir warm-up and about 460 arcs, an attitude-control system that holds the thrust attitude within 2° through each arc for a month, the two neutraliser filaments (either of which works) and the single thruster with its power unit and grids. Blocks in series multiply:
 
 $$P_\mathrm{disposal} = \prod_i R_i, \qquad R_\mathrm{parallel} = 1 - (1 - R)^n.$$
 
@@ -247,13 +248,13 @@ EOSAT-1's configuration gives no reliability data. To show the method, Table 12.
 | On-board computer and command chain | series | 0.97 | 0.97 |
 | Power at end of life | series | 0.97 | 0.97 |
 | Attitude control (retrograde hold < 2°) | series | 0.95 | 0.95 |
-| Propulsion feed | 2 latch-valve branches in parallel | 0.97 | 0.9991 |
-| Thruster, valve, catalyst bed | series | 0.96 | 0.96 |
+| Neutralisers | 2 filaments in parallel | 0.97 | 0.9991 |
+| Thruster, power unit and grids | series | 0.96 | 0.96 |
 | **Probability of successful disposal** | | | **0.8552** |
 
-*[Source: analysis/ch12_debris.py D7; block structure from prop.yaml (two latch-valve branches, one thruster) and ttc.yaml; unit values are assumptions]*
+*[Source: analysis/ch12_debris.py D7; block structure from prop.yaml (one thruster, two neutraliser filaments) and ttc.yaml; unit values are assumptions]*
 
-With these values the probability is 0.8552, below the 0.90 the decision asks for. The other five blocks alone multiply to 0.8908, so no improvement of the thruster alone can reach 0.90; a second thruster in parallel raises the total only to 0.8894. The weak blocks are the series elements that every spacecraft function shares: the computer, the power system and attitude control. A disposal probability is therefore a whole-spacecraft number, and a team that offers the thruster's datasheet reliability as its D11 evidence has not answered the question. In practice D11 is met by combining a reliable bus with a passive fallback: a spacecraft whose natural decay already meets the limit, or that carries a drag device on an independent timer, adds a parallel path around the whole active chain. For EOSAT-1 at 513 km, natural decay does not meet five years at solar minimum, so there is no passive path; §12.8 records the reliability case as finding L1-DR-16.
+With these values the probability is 0.8552, below the 0.90 the decision asks for. The unit values are the ones this table carried for the former monopropellant module, kept so that the structure can be compared. They need a new basis for the iodine design: the thruster block now has to survive about 460 starts in one campaign, and the attitude and power blocks have to work for 30 days of arcs, where the former plan needed six burns. The other five blocks alone multiply to 0.8908, so no improvement of the thruster alone can reach 0.90; a second thruster in parallel raises the total only to 0.8894. The weak blocks are the series elements that every spacecraft function shares: the computer, the power system and attitude control. A disposal probability is therefore a whole-spacecraft number, and a team that offers the thruster's datasheet reliability as its D11 evidence has not answered the question. In practice D11 is met by combining a reliable bus with a passive fallback: a spacecraft whose natural decay already meets the limit, or that carries a drag device on an independent timer, adds a parallel path around the whole active chain. For EOSAT-1 at 513 km, natural decay does not meet five years at solar minimum, so there is no passive path; §12.8 records the reliability case as finding L1-DR-16.
 
 *Check.* The product computed by summing logarithms gives the same 0.8552. Limiting cases: with every unit at 1.0 the probability is 1.0; with one series block at zero it is zero.
 
@@ -280,7 +281,7 @@ Even with the tumbling-average cross-section of 0.214 m² that L2 computes for t
 
 ### 12.5.2 Conjunction assessment and avoidance (D8)
 
-D8 asks for a description of how the operator will assess conjunctions and carry out avoidance during operations and de-orbit, with action thresholds, coordination and capabilities. EOSAT-1's evidence exists in the configuration. The propulsion budget carries 0.6 m/s for six collision-avoidance manoeuvres (prop.yaml), and the simulator flies a scripted avoidance scenario (O1 Chapter 17). What an application must add is the decision rule: the probability threshold at which a manoeuvre is planned, the lead time needed to plan, arm and fire it (the catalyst bed alone needs about 20 minutes of preheat, prop.yaml), and what the operator does in the de-orbit phase, when the spacecraft is still manoeuvrable during the burns but not afterwards. After passivation EOSAT-1 cannot avoid anything; D8's alternative-measures clause is the place to say so and to describe the coordination that remains, which is ephemeris sharing and a contact point. NASA's conjunction-assessment handbook is the open reference for thresholds and practice [NASA-CA-HB]; O3, *Space Situational Awareness Analysis*, covers the analysis.
+D8 asks for a description of how the operator will assess conjunctions and carry out avoidance during operations and de-orbit, with action thresholds, coordination and capabilities. EOSAT-1's evidence exists in the configuration. The propulsion budget carries 0.6 m/s for six collision-avoidance manoeuvres (prop.yaml), and the simulator flies a scripted avoidance scenario (O1 Chapter 17). What an application must add is the decision rule: the probability threshold at which a manoeuvre is planned, the lead time needed to plan, arm and fire it (the reservoir needs about 13 minutes to warm up, and a 0.1 m/s manoeuvre is a 26-minute arc at 0.80 mN, so the decision to act has to be taken about an orbit earlier than for a chemical thruster; S5 Chapter 11 and finding S5-DR-19), and what the operator does in the de-orbit phase, when the spacecraft is still manoeuvrable during the burns but not afterwards. After passivation EOSAT-1 cannot avoid anything; D8's alternative-measures clause is the place to say so and to describe the coordination that remains, which is ephemeris sharing and a contact point. NASA's conjunction-assessment handbook is the open reference for thresholds and practice [NASA-CA-HB]; O3, *Space Situational Awareness Analysis*, covers the analysis.
 
 ### 12.5.3 SSA registration (D4–D5)
 
@@ -298,11 +299,11 @@ $$E_c = \rho_\mathrm{pop}\sum_i \left(\sqrt{A_h} + \sqrt{A_i}\right)^2,$$
 
 where the sum is the debris casualty area of the surviving fragments, each of area $A_i$, $A_h$ = 0.36 m² is the area attributed to a person, and $\rho_\mathrm{pop}$ is the population density averaged under the ground track. Fragments that arrive with less than 15 J of kinetic energy are not counted. NASA-STD-8719.14 sets a limit of 1 in 10 000 [NASA-STD-8719.14]; the same number appears as Transport Canada's public collective risk limit for launches [TC-LAUNCH-REQ], and RSSSR Schedule 1 item 12(c) asks for the probability of loss of human life and the method.
 
-L2, *Space Sustainability*, owns EOSAT-1's re-entry survivability analysis (EOSAT1_EXTENSIONS E-6). Until it exists, a screening estimate shows the shape of the answer. SpaceCDF's `reentry_casualty()` applies material survival rules to a component list. With an assumed list (four reaction-wheel rotors of 0.13 kg, a 0.50 kg battery pack, a 0.25 kg lens and filter assembly, two 0.05 kg star-tracker optics, a 0.10 kg titanium thruster body and 0.15 kg of fasteners), it counts six fragments in three groups (battery cans, the lens assembly, the titanium body) above 15 J, a debris casualty area of 2.31 m² and, at 14 people per km² for a near-polar orbit, $E_c$ = 3.24 × 10⁻⁵, or 1 in 30 873. That is below 1 in 10 000 by a factor of three. Chapter 10 uses the same estimate for the expected third-party loss. The number depends entirely on the component list, which is an assumption here; the register carries R29 as open until L2's analysis replaces it.
+L2, *Space Sustainability*, owns EOSAT-1's re-entry survivability analysis (EOSAT1_EXTENSIONS E-6). Until it exists, a screening estimate shows the shape of the answer. SpaceCDF's `reentry_casualty()` applies material survival rules to a component list. With an assumed list (four reaction-wheel rotors of 0.13 kg, a 0.50 kg battery pack, a 0.25 kg lens and filter assembly, two 0.05 kg star-tracker optics and 0.15 kg of fasteners), it counts five fragments in two groups (battery cans and the lens assembly) above 15 J, a debris casualty area of 1.92 m² and, at 14 people per km² for a near-polar orbit, $E_c$ = 2.69 × 10⁻⁵, or 1 in 37 224. That is below 1 in 10 000 by a factor of 3.7. The list no longer contains a thruster body: the iodine unit has no titanium chamber or pressurised part, and the former list's 0.10 kg titanium body was the third group. Chapter 10 uses the same estimate for the expected third-party loss. The number depends entirely on the component list, which is an assumption here; the register carries R29 as open until L2's analysis replaces it.
 
 *[Source: analysis/ch12_debris.py D8; SpaceCDF debris.py `reentry_casualty`; NASA-STD-8719.14; analysis/ch10_insurance_mpl.json]*
 
-*Check.* The product of the casualty area and the population density, 2.31 m² × 14 × 10⁻⁶ per m², gives the same 3.24 × 10⁻⁵. Order of magnitude: a single compact fragment contributes about (0.6 + 0.04)² ≈ 0.4 m², so three groups of a few fragments giving 2.3 m² is consistent.
+*Check.* The product of the casualty area and the population density, 1.919 m² × 14 × 10⁻⁶ per m², gives the same 2.69 × 10⁻⁵. Order of magnitude: a single compact fragment contributes about (0.6 + 0.04)² ≈ 0.4 m², so two groups of a few fragments giving 1.9 m² is consistent.
 
 ---
 
@@ -352,7 +353,7 @@ Table 12.7 lists, for each debris requirement, the verification method, the evid
 | Requirement | Method | Evidence | Gate |
 |---|---|---|---|
 | Residual lifetime ≤ 5 yr after end of operational life (D10) | Analysis, two models, stated solar case | Lifetime report (Table 12.4, Figure 12.2) | CDR; re-done at the end-of-life review |
-| Disposal velocity change available | Analysis; telemetry | Δv budget; `prop.dv_remaining` ≥ 38 m/s | CDR; monitored in Phase E |
+| Disposal velocity change available | Analysis; telemetry | Δv budget; `prop.dv_remaining` ≥ 40 m/s, with 170 h of firing life and 500 starts held (prop.yaml policy) | CDR; monitored in Phase E |
 | Disposal probability ≥ 0.90 (D11) | Analysis (reliability) | Block model with sourced data | CDR |
 | Collision probability (D6, D7) | Analysis with a recognised tool | DAS or DRAMA report | CDR |
 | Environment assessment within 30 km (D1) | Analysis | Tool report against the catalogue at application | Application |
@@ -374,14 +375,14 @@ Table 12.7 lists, for each debris requirement, the verification method, the evid
 | EOSAT-1 lifetime | 4.95 / 14.15 yr natural (mean / solar minimum); 34.32 m/s to 513 × 390 km; 1.46 / 4.17 yr residual; 0.83 yr margin |
 | Model spread | SpaceCDF (NRLMSIS 2.1, SWPC prediction) estimates 4.59–4.93 yr for the disposal orbit; NRLMSIS at sustained F10.7 = 70 gives 7.2 yr; state the model and the case |
 | Reliability | Illustrative block model gives 0.8552 < 0.90; the shared series blocks dominate |
-| Collision and casualty | Screening P_c 7.25 × 10⁻⁷ (> 10 cm) and 3.63 × 10⁻⁵ (< 10 cm); screening E_c 3.24 × 10⁻⁵ (1 in 30 873) on an assumed list; tool runs and L2's analysis still needed |
+| Collision and casualty | Screening P_c 7.25 × 10⁻⁷ (> 10 cm) and 3.63 × 10⁻⁵ (< 10 cm); screening E_c 2.69 × 10⁻⁵ (1 in 37 224) on an assumed list; tool runs and L2's analysis still needed |
 | Findings | L1-DR-15 margin vs model spread; L1-DR-16 disposal probability; L1-DR-17 "controlled re-entry" wording; L1-DR-18 minimum dimension at the limit |
 
 ---
 
 ## Problems
 
-1. **Disposal to a 4.0-year residual life.** Using the method of Worked example 12.1, find the perigee and velocity change that give a residual lifetime of 4.0 years at solar minimum. How much more propellant does it use than the 390 km design at Isp 196 s, and does the budget's margin cover it?
+1. **Disposal to a 4.0-year residual life.** Using the method of Worked example 12.1, find the perigee and velocity change that give a residual lifetime of 4.0 years at solar minimum. How much more iodine does it use than the 390 km design, how many more arcs does it need, and what limits the option?
 
 2. **Which decisions apply?** EOSAT-1 slips and launches on 15 March 2029. Using D18 and D19, state which of the updated licensing requirements and which conditions now apply, and list the three analyses that must be added to the application compared with a 2026 launch.
 
@@ -395,18 +396,18 @@ Table 12.7 lists, for each debris requirement, the verification method, the evid
 
 7. **Collision probability for a tumbling spacecraft.** Repeat the large-object screening of §12.5.1 with L2's tumbling-average cross-section of 0.214 m² over the two-year operational life. By what factor does the area change the answer, and does the conclusion change?
 
-8. **A short campaign.** The disposal campaign ends after 30 m/s because the catalyst-bed heater fails. Find the perigee reached and the residual lifetime at solar minimum. Is the satellite compliant, and what does the final debris-mitigation report to ISED say?
+8. **A short campaign.** The disposal campaign ends after 30 m/s, about 401 arcs, because both neutraliser filaments fail. Find the perigee reached and the residual lifetime at solar minimum. Is the satellite compliant, and what does the final debris-mitigation report to ISED say?
 
 ## Answers
 
-1. Perigee 386.5 km, Δv 35.31 m/s; propellant 0.223 kg against 0.217 kg at Isp 196 s, 6 g more. The extra 0.99 m/s fits within the budget's 2.8 m/s margin only if the active phase stays within its allocation.
+1. Perigee 386.5 km, Δv 35.31 m/s impulsive, 36.63 m/s as arcs (35.31 / 0.964). That is 472.3 arcs against 459.1, 13 more, and 39.5 g of iodine against 38.4 g by the rocket equation at 1165 s, about 1.1 g more (100.6 g against 97.8 g at the simulator's 213 mg per arc). There is iodine to spare; the limits are the thruster's starts and the extra day of campaign.
 2. A launch on 2029-03-15 is after both candidate D19 dates (2028-04-01 and 2028-06-23), so the updated conditions apply, as do the new application requirements (D18). Added analyses: the 30 km environment assessment (D1), the per-satellite collision assessment with a recognised tool (D6–D7) and the disposal-probability demonstration (D11); in addition, SSA registration becomes a condition.
-3. Key steps: register before L-60 days; upload ephemerides within one pass of each orbit determination and before and after each burn; respond to any alert above the stated threshold within the planning lead time (catalyst-bed preheat about 20 min plus arming); notify the service at end of operations (EOL-003 Step 3). Records: registration confirmation, upload log, alert log, end notice.
-4. 0.8894 with two thrusters. For 0.90 with one thruster, the attitude-control block needs R = 0.90 × 0.95 / 0.8552 = 0.9998, which is not credible for a single string: the design needs a passive path or better shared blocks.
+3. Key steps: register before L-60 days; upload ephemerides within one pass of each orbit determination and before and after each day of disposal arcs; respond to any alert above the stated threshold within the planning lead time (reservoir warm-up of about 13 min, then a 26 min arc for 0.1 m/s, plus arming); notify the service at end of operations (EOL-003 Step 3). Records: registration confirmation, upload log, alert log, end notice.
+4. 0.8894 with two thrusters (two "thruster, power unit and grids" blocks in parallel). For 0.90 with one thruster, the attitude-control block needs R = 0.90 × 0.95 / 0.8552 = 0.9998, which is not credible for a single string: the design needs a passive path or better shared blocks.
 5. FCC: end of mission, the time the spacecraft can no longer perform collision avoidance, which for a satellite without attitude control is the failure; ISED: end of operational life, which by para. 99 includes the unrecoverable anomaly. Both start at the failure, six months after launch. EOSAT-1 then decays naturally: 4.95 years at mean activity and 14.15 at solar minimum, so it does not comply under a solar-minimum assessment in either regime.
 6. 1.82 years by the closed form against 1.67 years integrated; the closed form is longer because the scale height decreases below 450 km.
 7. 2.22 × 10⁻⁶, about three times the 7.25 × 10⁻⁷ for 0.070 m²; still more than two orders of magnitude below 10⁻³.
-8. Perigee 405.3 km, residual lifetime 4.97 years at solar minimum: compliant under the compliance case, but by 0.03 years, well inside the spread between models (§12.4.2); compliant at mean activity by a wide margin. The report states the velocity change achieved, the orbit, both lifetimes with the method, the cause of the stop, and that the five-year condition is met under the solar-minimum case with almost no margin.
+8. Perigee 405.3 km after about 401 arcs, residual lifetime 4.97 years at solar minimum: compliant under the compliance case, but by 0.03 years, well inside the spread between models (§12.4.2); compliant at mean activity by a wide margin. The report states the velocity change achieved, the orbit, both lifetimes with the method, the cause of the stop, and that the five-year condition is met under the solar-minimum case with almost no margin.
 
 ---
 

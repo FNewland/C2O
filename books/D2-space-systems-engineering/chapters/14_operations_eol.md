@@ -11,7 +11,7 @@ By the end of this chapter, you will be able to:
 1. Specify the systems engineering content of the ORR, FRR, LRR, CRR, ELR and MCR, and of NASA's ORR, FRR, PLAR, DR and DRR.
 2. Write operations requirements and plan their verification before launch.
 3. Run in-flight change control for on-board software and parameters, and design the procedure that would have stopped the Hitomi loss.
-4. Plan and evidence disposal compliance, including the propellant reserve and its sensitivity, and close the project out.
+4. Plan and evidence disposal compliance, including the propulsion reserves and their sensitivity, and close the project out.
 
 ---
 
@@ -189,79 +189,82 @@ Software uploads follow the same procedure with two additions that O1's software
 
 EOSAT-1's disposal requirement is SR-EOL-001: residual orbital lifetime after disposal under five years at solar minimum. Its parents are external. O1 Chapter 19 sets out the obligations a Canadian-licensed spacecraft like EOSAT-1 would face: ISED's decision SMSE-009-26 requires de-orbit as soon as practicable and within five years of the end of operational life, with at least 90 % probability of successful disposal, for satellites launched from about April 2028; the standard conditions of licence require notice to ISED at least six months before decommissioning and a final debris-mitigation report within 60 days after it; the IADC guidelines set the 25-year ceiling and the passivation rules; and the Radio Regulations require that emissions can be stopped by telecommand [O1]. EOSAT-1, launched in 2026, may fall outside the updated ISED conditions; it is planned against the five-year limit all the same, as O1 explains, and L2 (*Space Sustainability*) owns the compliance analysis in depth.
 
-The disposal design that answers SR-EOL-001 is recorded in `prop.yaml`: lower the perigee from 513 km to 390 km with retrograde burns at one point of the orbit, for a velocity change of 34.3 m/s, flown as six burns of 5.72 m/s, leaving a residual lifetime of 1.5 years at mean solar activity and 4.2 years at solar minimum. From mid-mission the propulsion budget keeps at least 38 m/s in reserve for the burn, and that reserve may not be spent on drag make-up.
+The disposal design that answers SR-EOL-001 is recorded in `prop.yaml`: lower the perigee from 513 km to 390 km with retrograde thrust centred on the apogee, an impulsive velocity change of 34.32 m/s. EOSAT-1's iodine thruster delivers it as about 459 arcs of 20 minutes, one per orbit over 30.1 days, which costs 35.60 m/s because each arc spreads the thrust over 76° of the orbit (arc efficiency 0.964; S5 Chapter 9). The orbit reached is the same and leaves a residual lifetime of 1.5 years at mean solar activity and 4.2 years at solar minimum. From mid-mission the propulsion budget keeps in reserve 40 m/s, 170 h of rated firing time and 500 starts, none of which may be spent on drag make-up. With the former monopropellant module the same orbit took six burns of 5.72 m/s and a 38 m/s reserve.
 
-### 14.5.2 Worked example 14B: the end-of-life review and the ΔV reserve
+### 14.5.2 Worked example 14B: the end-of-life review and the disposal reserves
 
-**Inputs.** From `prop.yaml`: dry mass 12.0 kg, propellant 0.400 kg, mean specific impulse 208 s, blowdown-integrated capability 65.8 m/s; the active-phase ΔV lines (drag make-up 15.1 m/s over two years at the design density, eccentricity control 1.5, SMA/LTAN biasing 3.0, collision avoidance 0.6, commissioning and calibration 1.0 m/s); the disposal line 34.3 m/s; the reserve rule 38 m/s. Orbit: circular at 513 km, $\mu$ = 398 600.4418 km³/s², $R_E$ = 6378.137 km. Timing of consumption over the two years [ASSUMPTION: calibration in month 1, biasing in month 2, drag and eccentricity control linear, collision avoidance evenly spread].
+**Inputs.** From `prop.yaml`: dry mass 12.0 kg, iodine 0.378 kg (19 g unusable), specific impulse 1165 s, thrust 0.80 mN; the active-phase ΔV lines as flown in arcs (drag make-up 15.11 m/s over two years at the design density, eccentricity control 1.62, SMA/LTAN biasing 3.00, collision avoidance 0.60 in six events, commissioning and calibration 1.00 m/s); the disposal line 35.60 m/s; the reserve rule of 40 m/s, 170 h and 500 starts. Life: 1500 h rated, and 848 starts, the count a life test of 1272 cycles would qualify at a factor of 1.5 (S5-DR-16). Orbit: circular at 513 km, 15.24 revolutions per day, $\mu$ = 398 600.4418 km³/s², $R_E$ = 6378.137 km. Timing of consumption over the two years [ASSUMPTION: calibration in month 1, biasing in month 2, drag and eccentricity control linear, collision avoidance evenly spread].
 
 **Method.** First, re-derive the disposal velocity change by the vis-viva equation. A retrograde impulse $\Delta V$ applied on a circular orbit of radius $r_1$ leaves the spacecraft at the apogee of an ellipse with perigee radius $r_p$:
 
 $$\Delta V = \sqrt{\frac{\mu}{r_1}} - \sqrt{\mu\left(\frac{2}{r_1} - \frac{2}{r_1 + r_p}\right)}$$
 
-Second, find the perigee after each of the six burns by inverting the same relation: after a cumulative impulse $k\,\Delta V_b$ the speed at $r_1$ is $v = \sqrt{\mu/r_1} - k\,\Delta V_b$, the semi-major axis follows from the energy equation $a = (2/r_1 - v^2/\mu)^{-1}$, and the perigee radius is $r_p = 2a - r_1$. Third, integrate the consumption over the active phase from the mean-Isp capability, compare the remainder with the 38 m/s reserve at the ELR, and solve for the drag multiplier $k_d$ at which the reserve rule is just met:
+Second, find the perigee after each sixth of the campaign (about five days, 5.72 m/s of impulsive-equivalent ΔV) by inverting the same relation: after a cumulative impulse $k\,\Delta V_b$ the speed at $r_1$ is $v = \sqrt{\mu/r_1} - k\,\Delta V_b$, the semi-major axis follows from the energy equation $a = (2/r_1 - v^2/\mu)^{-1}$, and the perigee radius is $r_p = 2a - r_1$. Third, count the consumption of each reserve over the active phase. One arc gives $\Delta v_{arc} = F t/m_0 = 0.0776$ m/s, so starts are ΔV divided by 0.0776 m/s (collision avoidance counts one start per event), and firing hours are $m_0 \Delta V / F$. Then solve, for each reserve $R$, for the drag multiplier $k_d$ at which it is just met at the ELR:
 
-$$\Delta V_{cap} - \left(\Delta V_{active} + (k_d - 1)\,\Delta V_{drag}\right) = 38\ \mathrm{m/s}$$
+$$C_R - \left(U_{R,active} + (k_d - 1)\,U_{R,drag}\right) = R$$
+
+where $C_R$ is the capability (354.3 m/s, 1500 h or 848 starts) and $U_R$ the use.
 
 **Result.** Table 14.4.
 
-**Table 14.4** — EOSAT-1's ΔV at the end-of-life review.
+**Table 14.4** — EOSAT-1's reserves at the end-of-life review.
 
 | Quantity | Value |
 |---|---|
-| Disposal ΔV, vis-viva, 513 km circular to 513 × 390 km | 34.32 m/s |
-| Perigee after burns 1 to 6 (5.72 m/s each) | 492.3, 471.7, 451.2, 430.7, 410.3, 390.0 km |
+| Disposal ΔV, vis-viva, 513 km circular to 513 × 390 km | 34.32 m/s impulsive; 35.60 m/s as arcs |
+| Disposal campaign | 459 arcs over 30.1 days |
+| Perigee after each sixth of the campaign | 492.3, 471.7, 451.2, 430.7, 410.3, 390.0 km |
 | Perigee sensitivity, 123 km over the disposal ΔV | 3.58 km per m/s |
-| Capability, mean-Isp rocket equation / blowdown-integrated | 66.9 / 65.8 m/s |
-| Active-phase lines (two years, design drag) | 21.2 m/s |
-| Remaining at month 12 | 54.3 m/s |
-| Remaining at the ELR, mean-Isp / blowdown capability | 45.7 / 44.6 m/s |
-| Margin over the 38 m/s reserve at the ELR (mean Isp) | 7.7 m/s |
-| Remaining after the disposal burn, mean-Isp / blowdown | 11.4 / 10.3 m/s |
-| Remaining at the ELR with drag at 1.5 × design | 38.1 m/s |
-| Drag multiplier at which the reserve rule is just met, mean-Isp / blowdown | 1.51 / 1.44 |
-| Reserve over the disposal ΔV | 10.8 % |
-| Propellant left after every deterministic line, mean Isp (prop.yaml blowdown figure) | 67 g (44 g) |
+| ΔV: capability; remaining at the ELR; margin over 40 m/s | 354.3; 333.0; +293.0 m/s |
+| Firing time: rating; remaining at the ELR; reserve | 1500; 1408; 170 h |
+| Starts: available; used by the active phase; remaining at the ELR | 848; 273; 575 |
+| Starts: margin over the 500-start reserve at the ELR | +75 |
+| Starts remaining at the ELR with drag at 1.5 × design | 477 |
+| Drag multiplier at which each reserve is just met (ΔV / hours / starts) | 20.4 / 20.1 / 1.38 |
+| Reserve over the disposal campaign, ΔV / starts | 12.4 % / 8.9 % |
+| Iodine left after every deterministic line: rocket equation; with the simulator's losses and the residual | 316 g; 203 g |
 
 *[Source: analysis/ch14_operations_eol.py (14B, 14C); NUMBERS.md]*
 
 ![Figure 14.2](figures/out/fig_d2_14_2_dv_reserve.png)
 
-**Figure 14.2** — EOSAT-1's ΔV remaining over the two-year active phase against the 38 m/s disposal reserve, for the design drag case with the mean-Isp and blowdown capabilities, and for drag at 1.5 times the design case.
+**Figure 14.2** — EOSAT-1's thruster starts remaining over the two-year active phase against the 500-start disposal reserve and the 459 arcs of the campaign, for the design drag and for drag at 1.5 times the design case.
 
 *[Source: analysis/ch14_results.json; figures/scripts/fig_d2_14_2_dv_reserve.py]*
 
-**Check.** The vis-viva result, 34.32 m/s, reproduces the 34.3 m/s of `prop.yaml`. The burn plan reproduces the perigees of O1 Table 19.3 (492, 471, 451, 431, 410, 390 km) within 1 km; the 471.7 km of the second burn is printed as 471 there. As an independent check on the perigee sensitivity, for a small retrograde impulse on a circular orbit the perigee falls by approximately $\Delta r_p \approx 4 r_1 \Delta V / v_1$, which gives 3.62 km per m/s at 513 km against the finite-difference 3.58 km per m/s, the difference being the curvature of the exact relation over a 34 m/s change. The capability at mean Isp is checked against its series expansion in Chapter 13 (13E).
+**Check.** The vis-viva result, 34.32 m/s, reproduces the impulsive disposal line of `prop.yaml`, and divided by the arc efficiency it gives the 35.60 m/s of the budget. The perigees after each sixth equal those of the former module's six-burn plan in O1 Table 19.3 (492, 471, 451, 431, 410, 390 km) within 1 km, as they must, since the impulsive-equivalent steps are the same. As an independent check on the perigee sensitivity, for a small retrograde impulse on a circular orbit the perigee falls by approximately $\Delta r_p \approx 4 r_1 \Delta V / v_1$, which gives 3.62 km per m/s at 513 km against the finite-difference 3.58 km per m/s. The campaign length follows from the arc count at one arc per orbit: 459/15.24 = 30.1 days. The start count of the active phase can be done by hand: 195 for drag make-up, 21 for eccentricity, 39 for biasing, 13 for commissioning and 6 for collision avoidance, 273 in all.
 
-**Reading the result.** At the design drag, EOSAT-1 reaches its ELR with 45.7 m/s, 7.7 m/s above the reserve, and the reserve rule holds. The ELR has to read the result in the ways below.
+**Reading the result.** At the design drag, EOSAT-1 reaches its ELR with 575 starts, 75 above the reserve, and every reserve rule holds. The ELR has to read the result in the ways below.
 
-First, the margin over the reserve is consumed by drag above the design case. This break point differs from the one Chapter 7 reports for the ΔV budget as a whole, where the margin under EOSAT-1's own rule vanishes at 1.16 times design drag (finding D2-DR-02): the budget carries its 5 % and 10 % allowances as lines that drag may consume, while the reserve rule protects only the burn and its 10 % dispersion margin. Both numbers are correct and answer different questions; the ELR asks the second. The design case is F10.7 ≈ 150 (1.136 times the CIRA-72 mean density), and drag make-up is the only line that scales with solar activity. If the atmosphere over the two years averages 1.51 times the design density, the ELR arrives with exactly 38 m/s; with the blowdown-integrated capability that `prop.yaml` itself calls conservative, the break point is 1.44. The design case is a reasonable planning average, and nothing in the analysis bounds the real average from above. The drag area in the analysis is an open finding (Chapter 13, SR-DRAG-001): the ram face is 0.0827 m², 18 % larger than the 0.07 m² used, which on its own raises the drag make-up by the same proportion if the larger area applies; Chapter 10 finds that with the ram-face area the budget margin under EOSAT-1's rule becomes slightly negative (finding D2-DR-11).
+First, of the three reserves only the starts can be broken by plausible drag. ΔV and firing time survive twenty times the design drag; the start reserve is reached at 1.38 times. Drag make-up is the only line that scales with solar activity, and the design case is F10.7 ≈ 150 (1.136 times the CIRA-72 mean density); nothing in the analysis bounds the real two-year average from above. The drag area is an open finding as well (Chapter 13, SR-DRAG-001): the ram face is 0.0827 m², 18 % larger than the 0.07 m² used, and with it the spare starts fall from 75 to 39 (Chapter 10, D2-DR-11). With the former module the binding reserve was ΔV, met at the ELR up to 1.51 times design drag (1.44 with the blowdown-integrated capability).
 
-Second, the reserve rule as written protects the burn and nothing after it. Of the 38 m/s, 34.3 m/s is the burn and 3.7 m/s (10.8 %) is dispersion margin. If the burn plan has to be repeated after an aborted burn, or the perigee target has to be lowered to restore the lifetime margin, the reserve does not cover it.
+Second, the start reserve as written does not cover the campaign with its own dispersion margin: 500 starts against 459 arcs is 8.9 %, below the 10 % the ΔV reserve carries, and 1.1 × 459 = 505 (S5-DR-15). If an arc aborts and must be repeated, or the perigee target has to be lowered to restore the lifetime margin, the reserve has 41 starts to give.
+
+Third, iodine does not limit the ELR. The rocket equation leaves 316 g after every deterministic line; the simulator's model, which loses iodine on every start and while the reservoir cools (213 mg per arc in all), leaves 203 g beyond the 19 g residual (S5 Chapter 10).
 
 D2 records the first point as finding **D2-DR-16** (Appendix G):
 
-- **Finding.** The 38 m/s disposal reserve is met at the ELR only while the two-year average drag stays below 1.51 times the design case (1.44 times with the blowdown capability). The ΔV budget's own note ("closes, but thinly: drag make-up above the design case erodes it first") is the qualitative form; the break point had not been computed.
-- **Options.** (a) Make the reserve rule a monitored trigger: when `prop.dv_remaining` minus the remaining planned use falls below 38 m/s, drag make-up stops and the orbit is allowed to decay towards the disposal altitude, with the payload mission shortened; (b) raise the reserve and accept a shorter active phase, for example by ending drag make-up after month 18; (c) lower the disposal target ΔV, accepting a residual lifetime closer to five years (30.1 m/s gives 5.0 years at solar minimum, from `prop.yaml`); (d) accept the risk as R-02 with the trigger of (a). D2 recommends (a), which costs no hardware and turns the qualitative note into an operations rule with a number; L2 and S5 own the lifetime and drag values behind it.
+- **Finding.** The 500-start disposal reserve is met at the ELR only while the two-year average drag stays below 1.38 times the design case, and the 848 starts it is counted against rest on a life test not yet run (S5-DR-16). With the former module the finding read: the 38 m/s ΔV reserve is met only below 1.51 times design drag (1.44 with the blowdown capability).
+- **Options.** (a) Make the start reserve a monitored trigger: when the starts counted in telemetry (`prop.burn_count`, 0x0B12) plus the planned use reach 848 − 500, drag make-up stops and the orbit is allowed to decay towards the disposal altitude, with the payload mission shortened; (b) cut starts per metre per second by flying longer arcs, up to the 21.5-minute power limit, at the cost of the power margin; (c) raise the qualified count with a longer life test; (d) accept the risk as R-02 with the trigger of (a). D2 recommends (a), which costs no hardware and turns the start budget into an operations rule with a number; S5 owns the start and life values behind it.
 
 ### 14.5.3 Is the disposal compliant?
 
-SR-EOL-001 closed at CDR on the decay analysis (Chapter 13 §13.6.3). The ELR reopens it with flight data: the measured decay rate over two years fixes the ballistic coefficient and the effective density far better than any pre-launch model, and flight dynamics recomputes the post-disposal lifetime with it. Three numbers frame the decision. The residual lifetime of 4.2 years at solar minimum is 16 % below the five-year limit. The NRLMSIS 2.1 cross-check from the 390 km perigee with a sustained F10.7 of 70 gives 7.2 years, 2.2 years over the limit, an upper bound because no solar minimum lasts that long. And lower perigee targets that would meet five years even under that bound (360 km, 42.8 m/s) do not fit in the propellant [O1]. The disposal report must state the method and the solar-activity assumption behind the lifetime it claims, which O1's EOL-003 card asks flight dynamics to provide. Chapter 13 carried the lifetime risk as R-03; at the ELR its likelihood is reassessed against the observed solar activity, and the risk is either retired or accepted by the board in writing.
+SR-EOL-001 closed at CDR on the decay analysis (Chapter 13 §13.6.3). The ELR reopens it with flight data: the measured decay rate over two years fixes the ballistic coefficient and the effective density far better than any pre-launch model, and flight dynamics recomputes the post-disposal lifetime with it. Three numbers frame the decision. The residual lifetime of 4.2 years at solar minimum is 16 % below the five-year limit. The NRLMSIS 2.1 cross-check from the 390 km perigee with a sustained F10.7 of 70 gives 7.2 years, 2.2 years over the limit, an upper bound because no solar minimum lasts that long. A lower perigee target meets five years even under that bound: 360 km, 42.81 m/s impulsive or 44.41 m/s as arcs, 2.90 years at solar minimum [EOSAT1-IODINE §4]. With the former module it did not fit in the propellant [O1]; with the iodine thruster it fits, at the price of about 113 more arcs and 7.5 more days of campaign, which the start reserve of 500 does not cover. The disposal report must state the method and the solar-activity assumption behind the lifetime it claims, which O1's EOL-003 card asks flight dynamics to provide. Chapter 13 carried the lifetime risk as R-03; at the ELR its likelihood is reassessed against the observed solar activity, and the risk is either retired or accepted by the board in writing.
 
 ### 14.5.4 Passivation and the end of emissions
 
-O1 Chapter 19 lists EOSAT-1's stores of energy and how each is made safe: propellant burned to depletion (below 5 g the arming interlock refuses, so a few grams remain), no venting path for the pressurant (about 9–10 bar remains), propulsion disarmed and inhibited, on-board automation and autonomy disabled, wheels spun down, battery charge regulator opened so the battery discharges and stays discharged, and the transmitters switched off in an order that lets each step be verified [O1]. From the systems engineering side each line of that table is a requirement verified twice: by review of design and demonstration before launch (the cards NOM-014, EOL-001 and EOL-002 are flown on the simulator, as every card is), and by telemetry in orbit as the steps are executed. The residues are design facts, and the place to record them is the disposal plan and the final report, with the design lesson (a battery disconnect, a pressurant vent) sent to the next project's requirement set.
+O1 Chapter 19 lists EOSAT-1's stores of energy and how each is made safe: propellant burned to depletion and no venting path for the pressurant, for the former monopropellant module; with the iodine thruster, the reservoir heater and the power processing unit switched off and the remaining iodine left solid in its matrix (no pressure vessel and no pressurant; the arming interlock refuses below the 19 g residual), propulsion disarmed and inhibited, on-board automation and autonomy disabled, wheels spun down, battery charge regulator opened so the battery discharges and stays discharged, and the transmitters switched off in an order that lets each step be verified [O1]. From the systems engineering side each line of that table is a requirement verified twice: by review of design and demonstration before launch (the cards NOM-014, EOL-001 and EOL-002 are flown on the simulator, as every card is), and by telemetry in orbit as the steps are executed. The residues are design facts, and the place to record them is the disposal plan and the final report, with the design lesson (a battery disconnect) sent to the next project's requirement set.
 
 ### 14.5.5 The end-of-life review and the notice to the regulator
 
-The ELR decides whether the useful mission is over and whether disposal may begin. For EOSAT-1 the review is placed at 21 August 2028, the end of the two-year active phase [EXTENSION X-07]. If decommissioning (the last emission) follows four weeks later, on 18 September 2028 [ASSUMPTION: six burns and passivation within 28 days], the standard condition of licence that requires notice to ISED at least six months before decommissioning sets the latest notice date at 18 March 2028, 156 days before the ELR. The final debris-mitigation report is then due within 60 days, by 17 November 2028, and the mission close-out review on 16 October 2028 falls 32 days before that deadline, so the report must be filed in time for the MCR to see it.
+The ELR decides whether the useful mission is over and whether disposal may begin. For EOSAT-1 the review is placed at 21 August 2028, the end of the two-year active phase [EXTENSION X-07]. If decommissioning (the last emission) follows four weeks later, on 18 September 2028 [ASSUMPTION: the 30.1-day campaign and passivation within 35 days], the standard condition of licence that requires notice to ISED at least six months before decommissioning sets the latest notice date at 25 March 2028, 149 days before the ELR. The final debris-mitigation report is then due within 60 days, by 24 November 2028, and the mission close-out review on 16 October 2028 falls 39 days before that deadline, so the report must be filed in time for the MCR to see it.
 
 *[Source: analysis/ch14_operations_eol.py (14A); notice and report periods as summarised in O1 Chapter 19, Table 19.2]*
 
 The notice therefore commits the project to its disposal date five months before the review that is supposed to decide it. O1's table already places the notice as a precondition of the first end-of-life card; the schedule of X-07 does not reflect it. D2 records this as finding **D2-DR-17** (Appendix G):
 
-- **Finding.** In the X-07 schedule the ELR (2028-08-21) falls 156 days after the latest date for the six-month ISED notice of decommissioning (2028-03-18), so the regulator is notified of a decision the project has not yet reviewed.
-- **Options.** (a) Split the end-of-life review in two, after NASA's pattern of a decommissioning review followed by a disposal readiness review [NPR-7123]: an ELR (decision to end the mission and send the notice) by early March 2028, and a short disposal readiness review in August 2028 that confirms the ΔV, battery and cards before NOM-014; (b) keep one ELR in August and send the notice in March as a planned intent, accepting that a later decision to extend the mission would need a revised notice; (c) move the whole ELR to March and shorten the active phase to about 19 months. D2 recommends (a); it costs one extra meeting and keeps the decision and the notice in the right order.
+- **Finding.** In the X-07 schedule the ELR (2028-08-21) falls 149 days after the latest date for the six-month ISED notice of decommissioning (2028-03-25), so the regulator is notified of a decision the project has not yet reviewed.
+- **Options.** (a) Split the end-of-life review in two, after NASA's pattern of a decommissioning review followed by a disposal readiness review [NPR-7123]: an ELR (decision to end the mission and send the notice) by early March 2028, and a short disposal readiness review in August 2028 that confirms the start count, the neutralisers, the battery and the cards before NOM-014; (b) keep one ELR in August and send the notice in March as a planned intent, accepting that a later decision to extend the mission would need a revised notice; (c) move the whole ELR to March and shorten the active phase to about 19 months. D2 recommends (a); it costs one extra meeting and keeps the decision and the notice in the right order.
 
 ### 14.5.6 Mission close-out
 
@@ -281,12 +284,12 @@ Table 14.5 collects EOSAT-1's late-lifecycle reviews with the systems engineerin
 | FRR | 2026-07-27 | Flight and ground ready for launch | Changes since ORR with CCB decisions; ORR items closed | — |
 | LRR | 2026-08-18 | Launch may proceed | Configuration unchanged since FRR | — |
 | CRR | 2026-09-17 | Routine operations may start | In-orbit VCD lines closed; commissioning baselines; anomalies dispositioned; risk register | SR-DRAG-001 reassessed from measured decay |
-| ELR (split as D2-DR-17 option a) | by 2028-03 and 2028-08 | End the mission; send the notice; then go for disposal | ΔV remaining against 38 m/s; lifetime from flight data; battery health; end-of-life cards validated | D2-DR-16 (reserve against drag) |
+| ELR (split as D2-DR-17 option a) | by 2028-03 and 2028-08 | End the mission; send the notice; then go for disposal | Starts, firing hours and ΔV remaining against 500 starts, 170 h and 40 m/s; lifetime from flight data; battery and neutraliser health; end-of-life cards validated | D2-DR-16 (start reserve against drag) |
 | MCR | 2028-10-16 | Project closed | Disposal report; final VCD and risk status; archive; owner of the long tail | Notice of re-entry owner |
 
 *[Source: this chapter; dates X-07]*
 
-The table is short because most of the work is done before the review dates. Each review takes a decision on records that already exist: the ORR on validation records, the CRR on the commissioning report, the ELR on flight data and a ΔV figure that the spacecraft reports in its own telemetry, the MCR on a filed report. Where a record was missing, this chapter has turned it into a finding.
+The table is short because most of the work is done before the review dates. Each review takes a decision on records that already exist: the ORR on validation records, the CRR on the commissioning report, the ELR on flight data and the start count and ΔV figure that the spacecraft reports in its own telemetry, the MCR on a filed report. Where a record was missing, this chapter has turned it into a finding.
 
 ---
 
@@ -296,8 +299,8 @@ The table is short because most of the work is done before the review dates. Eac
 - Operations requirements close by demonstration on the FlatSat and the simulator. EOSAT-1's three seed requirements pass; OR-001 meets its own 1800 s and leaves the CDS 45-minute parent open (V2, V1).
 - The ORR evidence package for EOSAT-1 answers O1's ten checklist lines with records and adds three from the SE side: operating constraints, Phase E risk owners and a parameter change procedure. Launch follows the ORR by 59 days and the ELR follows launch by 2.00 years.
 - EOSAT-1's command database leaves the six parameter- and memory-writing commands unclassed (D2-DR-18), the Hitomi pattern; a nine-step in-flight change procedure answers each Hitomi finding.
-- At the ELR, EOSAT-1 holds 45.7 m/s at design drag, 7.7 m/s over its 38 m/s reserve; the reserve is just met at 1.51 times design drag, 1.44 with the blowdown capability (D2-DR-16). The vis-viva disposal ΔV is 34.32 m/s and the six-burn plan reaches 390.0 km.
-- The six-month ISED notice falls 156 days before the scheduled ELR (D2-DR-17); splitting the review, as NASA splits its decommissioning and disposal readiness reviews, restores the order of decision and notice.
+- At the ELR, EOSAT-1 holds 575 thruster starts at design drag, 75 over its 500-start reserve; that reserve is just met at 1.38 times design drag, while ΔV and firing time hold beyond 20 times (D2-DR-16). The vis-viva disposal ΔV is 34.32 m/s, flown as 459 arcs over 30.1 days to a 390.0 km perigee.
+- The six-month ISED notice falls 149 days before the scheduled ELR (D2-DR-17); splitting the review, as NASA splits its decommissioning and disposal readiness reviews, restores the order of decision and notice.
 
 ---
 
@@ -307,17 +310,17 @@ The table is short because most of the work is done before the review dates. Eac
 
 **14.2** Write an operations requirement for EOSAT-1's safe mode that a demonstration on the simulator can close: what the spacecraft must do, within what time, and what the ground must see. *(Answer: open; it must name the trigger, the time to reach Sun-safe attitude, the power-positive condition and the telemetry that confirms it.)*
 
-**14.3** At month 18, flight dynamics reports that EOSAT-1 has used 23.0 m/s since launch and expects to use 6.0 m/s more before the ELR. With the mean-Isp capability of 66.9 m/s, does the 38 m/s reserve hold at the ELR? What drag make-up could still be spent if the reserve is to be kept exactly? *(Answer: remaining at ELR 37.9 m/s, so the rule fails by 0.1 m/s; 5.9 m/s of the planned 6.0 m/s may be spent.)*
+**14.3** At month 18, flight dynamics reports that EOSAT-1 has used 200 thruster starts since launch and expects to use 35 more before the ELR. Against 848 available starts, does the 500-start reserve hold at the ELR? How many starts could still be spent on drag make-up if the reserve is to be kept exactly? *(Answer: 848 − 200 − 35 = 613 at the ELR, so the rule holds with 113 to spare; all 35 planned starts may be spent and 113 more, about 8.8 m/s of drag make-up at 0.0776 m/s per arc.)*
 
-**14.4** At the ELR one of the three star trackers has failed and the payload is degraded but working. Write the ELR decision record: the options (continue, end), the evidence for each, and the effect of continuing on the ΔV reserve if drag make-up continues at 7.55 m/s per year. How long could the mission continue at design drag before the reserve is reached? *(Answer: 7.7 m/s over the reserve at 7.55 m/s per year gives 1.0 year.)*
+**14.4** At the ELR one of the three star trackers has failed and the payload is degraded but working. Write the ELR decision record: the options (continue, end), the evidence for each, and the effect of continuing on the start reserve if drag make-up continues at 7.56 m/s per year (97 starts per year). How long could the mission continue at design drag before the reserve is reached? *(Answer: 75 starts over the reserve at 97 starts per year gives 0.77 years.)*
 
 **14.5** Write a nine-step in-flight software change checklist for a new on-board software image, using Table 14.3 as a model, and state the extra steps a software image needs that a parameter change does not. *(Answer: open; the extra steps include the boot-loader fallback, the mission-phase and clock re-establishment after reboot, and regression tests of every card that the image affects.)*
 
-**14.6** Outline the MCR report for EOSAT-1, with one line of evidence for each section. Who owns the re-entry notice, and when should the decay prediction be reviewed? *(Answer: open; at least yearly until re-entry, 1.5 to 4.2 years after the burns.)*
+**14.6** Outline the MCR report for EOSAT-1, with one line of evidence for each section. Who owns the re-entry notice, and when should the decay prediction be reviewed? *(Answer: open; at least yearly until re-entry, 1.5 to 4.2 years after the disposal campaign.)*
 
 **14.7** Build an ISED/IADC compliance matrix for EOSAT-1's disposal: obligation, source, evidence, verification method and EOSAT-1 status, using O1 Table 19.2. Where does the matrix show a dependency on the solar-activity assumption? *(Answer: the five-year de-orbit line; 4.2 years at solar minimum by the exponential model, 7.2 years under the sustained F10.7 = 70 bound.)*
 
-**14.8** Using the vis-viva relation, find the retrograde ΔV that lowers the perigee from 513 km to 405 km, and the perigee after a single 5.72 m/s burn. *(Answer: 30.1 m/s; 492.3 km.)*
+**14.8** Using the vis-viva relation, find the retrograde ΔV that lowers the perigee from 513 km to 405 km, the ΔV to budget if it is flown as 20-minute arcs with an efficiency of 0.964, and the perigee after the first sixth of the 390 km campaign (5.72 m/s impulsive-equivalent). *(Answer: 30.1 m/s; 31.2 m/s; 492.3 km.)*
 
 ---
 

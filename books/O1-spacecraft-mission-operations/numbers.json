@@ -1,10 +1,10 @@
 {
  "meta": {
-  "commit": "2373ae0b05295d9d7286e9eaace005d939622346",
-  "commit_short": "2373ae0",
+  "commit": "2b4ff9c4c2fadcbf862117bda361596cf6d1af8d",
+  "commit_short": "2b4ff9c",
   "branch": "oer-book-design",
   "dirty": "",
-  "when": "2026-11-29 05:42 UTC"
+  "when": "2026-12-05 03:59 UTC"
  },
  "rows": [
   {
@@ -351,57 +351,75 @@
   },
   {
    "group": "Mass and propulsion",
-   "name": "Propellant at BOL",
-   "value": 0.4,
+   "name": "Iodine at BOL",
+   "value": 0.378,
    "unit": "kg",
    "source": "subsystems/prop.yaml",
    "key": "propellant_mass_kg",
-   "note": ""
+   "note": "iodine gridded-ion thruster since 2026-12-04 (docs/compliance/EOSAT1_IODINE_BASELINE.md)"
   },
   {
    "group": "Mass and propulsion",
    "name": "Wet mass at BOL",
-   "value": 12.4,
+   "value": 12.378,
    "unit": "kg",
    "source": "derived",
-   "key": "dry + propellant",
+   "key": "dry + iodine",
    "note": ""
   },
   {
    "group": "Mass and propulsion",
-   "name": "Thrust (BOL)",
-   "value": 0.33,
-   "unit": "N",
+   "name": "Unusable iodine residual",
+   "value": 0.019,
+   "unit": "kg",
    "source": "subsystems/prop.yaml",
-   "key": "thrust_bol_n",
+   "key": "residual_propellant_kg",
    "note": ""
   },
   {
    "group": "Mass and propulsion",
-   "name": "Isp BOL / EOL",
-   "value": "220.0 / 196.0",
+   "name": "Thrust (N1 / LOW)",
+   "value": "0.80 / 0.35",
+   "unit": "mN",
+   "source": "subsystems/prop.yaml",
+   "key": "thrust_n, thrust_low_n",
+   "note": ""
+  },
+  {
+   "group": "Mass and propulsion",
+   "name": "Design Isp",
+   "value": 1165.0,
    "unit": "s",
    "source": "subsystems/prop.yaml",
-   "key": "isp_bol_s, isp_eol_s",
+   "key": "isp_s",
    "note": ""
   },
   {
    "group": "Mass and propulsion",
-   "name": "Total delta-V capacity (BOL Isp)",
-   "value": 70.7,
-   "unit": "m/s",
-   "source": "derived",
-   "key": "Isp g0 ln(m_wet/m_dry)",
-   "note": "ideal rocket equation; no residuals or margins"
+   "name": "Firing power (N1 / LOW)",
+   "value": "60.0 / 50.0",
+   "unit": "W",
+   "source": "subsystems/prop.yaml",
+   "key": "firing_power_w, firing_power_low_w",
+   "note": ""
   },
   {
    "group": "Mass and propulsion",
-   "name": "Total delta-V capacity (EOL Isp)",
-   "value": 63.0,
+   "name": "Total delta-V capacity (full load)",
+   "value": 354.3,
    "unit": "m/s",
    "source": "derived",
    "key": "Isp g0 ln(m_wet/m_dry)",
-   "note": "ideal rocket equation; no residuals or margins"
+   "note": "ideal rocket equation; no residuals or start-up losses"
+  },
+  {
+   "group": "Mass and propulsion",
+   "name": "Firing time per 1 m/s (N1, BOL mass)",
+   "value": 15472,
+   "unit": "s",
+   "source": "derived",
+   "key": "m_wet / F",
+   "note": ""
   },
   {
    "group": "Battery and bus",
@@ -586,11 +604,11 @@
   {
    "group": "Unit powers",
    "name": "Heater: thruster",
-   "value": 12.0,
+   "value": 20.0,
    "unit": "W",
    "source": "subsystems/tcs.yaml",
    "key": "heaters[2].power_w",
-   "note": "thermostat on 190.0 / off 230.0 degC"
+   "note": "thermostat on 85.0 / off 95.0 degC"
   },
   {
    "group": "Unit powers",
@@ -693,11 +711,29 @@
   },
   {
    "group": "Unit powers",
-   "name": "Propulsion valve",
+   "name": "Propulsion power unit, idle",
    "value": 2.0,
    "unit": "W",
    "source": "subsystems/prop.yaml",
-   "key": "valve_power_w",
+   "key": "ppu_standby_power_w",
+   "note": ""
+  },
+  {
+   "group": "Unit powers",
+   "name": "Iodine reservoir heater",
+   "value": 20.0,
+   "unit": "W",
+   "source": "subsystems/prop.yaml",
+   "key": "reservoir_heater_w",
+   "note": ""
+  },
+  {
+   "group": "Unit powers",
+   "name": "Thruster ignition / firing (N1)",
+   "value": "35.0 / 60.0",
+   "unit": "W",
+   "source": "subsystems/prop.yaml",
+   "key": "ignition_power_w, firing_power_w",
    "note": ""
   },
   {
@@ -716,16 +752,16 @@
    "unit": "W orbit-average",
    "source": "derived",
    "key": "sim/tools/power_budget.py --profile all --report json (EOL sizing case)",
-   "note": "min SoC 88.0 %, margin ratio 2.27, load-shed events 0"
+   "note": "min SoC 88.0 %, margin ratio 2.28, load-shed events 0"
   },
   {
    "group": "Power profiles",
    "name": "nominal \u2014 worst-beta (day 345, \u03b2=-31.2\u00b0)",
-   "value": "gen 45.1 / load 22.9 / margin +22.2",
+   "value": "gen 45.1 / load 22.8 / margin +22.3",
    "unit": "W orbit-average",
    "source": "derived",
    "key": "sim/tools/power_budget.py --profile all --report json (EOL sizing case)",
-   "note": "min SoC 86.9 %, margin ratio 1.97, load-shed events 0"
+   "note": "min SoC 86.6 %, margin ratio 1.98, load-shed events 0"
   },
   {
    "group": "Power profiles",
@@ -748,11 +784,11 @@
   {
    "group": "Power profiles",
    "name": "manoeuvre \u2014 worst-beta (day 345, \u03b2=-31.2\u00b0)",
-   "value": "gen 45.1 / load 25.8 / margin +19.2",
+   "value": "gen 45.1 / load 39.6 / margin +5.5",
    "unit": "W orbit-average",
    "source": "derived",
    "key": "sim/tools/power_budget.py --profile all --report json (EOL sizing case)",
-   "note": "min SoC 86.3 %, margin ratio 1.75, load-shed events 0"
+   "note": "min SoC 84.7 %, margin ratio 1.14, load-shed events 0"
   },
   {
    "group": "Power profiles",
@@ -770,7 +806,7 @@
    "unit": "W orbit-average",
    "source": "derived",
    "key": "sim/tools/power_budget.py --profile all --report json (EOL sizing case)",
-   "note": "min SoC 86.7 %, margin ratio 2.36, load-shed events 0"
+   "note": "min SoC 86.8 %, margin ratio 2.37, load-shed events 0"
   },
   {
    "group": "Power profiles",
@@ -779,7 +815,7 @@
    "unit": "W orbit-average",
    "source": "derived",
    "key": "sim/tools/power_budget.py --profile all --report json (EOL sizing case)",
-   "note": "min SoC 85.3 %, margin ratio 2.05, load-shed events 0"
+   "note": "min SoC 85.4 %, margin ratio 2.05, load-shed events 0"
   },
   {
    "group": "Power profiles",
@@ -802,11 +838,11 @@
   {
    "group": "Power profiles",
    "name": "manoeuvre \u2014 max-eclipse (day 95, \u03b2=-20.8\u00b0)",
-   "value": "gen 47.0 / load 25.8 / margin +21.2",
+   "value": "gen 47.0 / load 39.0 / margin +8.0",
    "unit": "W orbit-average",
    "source": "derived",
    "key": "sim/tools/power_budget.py --profile all --report json (EOL sizing case)",
-   "note": "min SoC 85.3 %, margin ratio 1.82, load-shed events 0"
+   "note": "min SoC 83.6 %, margin ratio 1.20, load-shed events 0"
   },
   {
    "group": "Power profiles",
@@ -820,7 +856,7 @@
   {
    "group": "Power profiles",
    "name": "Sustainable imaging duty \u2014 worst-beta (day 345, \u03b2=-31.2\u00b0)",
-   "value": 77.9,
+   "value": 78.0,
    "unit": "% (at 1.10 margin)",
    "source": "derived",
    "key": "sim/tools/power_budget.py --profile all --report json (EOL sizing case)",
@@ -1161,17 +1197,17 @@
   },
   {
    "group": "Key limits (MCS)",
-   "name": "prop.tank_pressure (Tank/feed pressure (blowdown 22.00 -> 9.33 bar))",
-   "value": "yellow 6.0..24.0; red 4.0..26.0",
-   "unit": "bar",
+   "name": "prop.tank_temp (Iodine reservoir temperature (mirror of tcs.temp_thruster 0x0409; arm >= 80 C, limit 110 C))",
+   "value": "yellow -20.0..105.0; red -30.0..110.0",
+   "unit": "C",
    "source": "mcs/limits.yaml",
-   "key": "limits[param prop.tank_pressure]",
+   "key": "limits[param prop.tank_temp]",
    "note": ""
   },
   {
    "group": "Key limits (MCS)",
    "name": "Limit entries defined",
-   "value": 49,
+   "value": 48,
    "unit": "",
    "source": "mcs/limits.yaml",
    "key": "limits",

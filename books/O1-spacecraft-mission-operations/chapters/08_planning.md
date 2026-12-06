@@ -101,7 +101,7 @@ Each activity type records, at minimum:
 | Housekeeping collection | 60 s | No | No | — | — | NOM-009 |
 | Software upload | 1200 s (600–2400 s) | Yes | No | Battery state of charge above 60 % | Imaging, dump | NOM-006 |
 | Momentum desaturation | 1800 s (1200–3600 s) | No | No | Not in fine pointing; not while imaging | Imaging, dump | NOM-007 |
-| Orbit manoeuvre | 2100 s (1500–3000 s) | Yes | Yes, for the burn | Catalyst-bed preheat of 1200 s before the burn; no burn in eclipse | Imaging, dump, desaturation, calibration | NOM-004 / NOM-013 |
+| Orbit manoeuvre | 2700 s (2400–3600 s) | Yes | Yes, for the arc | Reservoir warm-up of about 12 min, then a 20 min arc; no firing in eclipse | Imaging, dump, desaturation, calibration | NOM-004 / NOM-013 |
 
 The durations in Table 8.3 cover the whole sequence, which is much longer than its "interesting" part. The imaging acquisition, for example, captures for about 2 minutes, but the activity is booked at 660 s because the sequence first switches on the detector cooler and waits 480 s for the focal plane to reach its imaging temperature, then waits for the attitude control to settle in fine pointing, and only then opens the shutter and captures. EOSAT-1's planning configuration once booked 120 s for the same activity; the conflict checker could not see the overlaps that caused, and planned acquisitions failed on board. The booked duration must cover the whole sequence.
 
@@ -122,10 +122,10 @@ The power model asks whether the battery stays above its floor through the plan.
 | Quiescent (no payload) | 19.8 | +25.3 | 19.9 | +27.1 |
 | Nominal operations | 22.9 | +22.2 | 22.9 | +24.1 |
 | Nominal day with imaging | 26.5 | +18.6 | 26.4 | +20.6 |
-| Manoeuvre day | 25.8 | +19.2 | 25.8 | +21.2 |
+| Manoeuvre day (one 20 min arc per orbit) | 39.6 | +5.5 | 39.0 | +8.0 |
 | Imaging continuously | 46.1 | −1.0 | 46.6 | +0.4 |
 
-EOSAT-1's routine operations are comfortably power-positive: a nominal day with two imaging acquisitions leaves a margin of more than 18 W at the worst point of the year. Continuous imaging, on the other hand, cannot be sustained. The detector cooler and the fine-pointing wheel load roughly double the bus load. At the worst-generation epoch the battery breaks even only if imaging fills no more than about 95 % of each orbit, and the sustainable limit that keeps a 10 % design margin is about 78 %. In practice a tighter limit binds first (§8.3.5).
+EOSAT-1's routine operations are comfortably power-positive: a nominal day with two imaging acquisitions leaves a margin of more than 18 W at the worst point of the year. A manoeuvre day with one 60 W arc on every orbit, the pattern of the disposal campaign, leaves 5.5 W, and the planner already refuses imaging during the arc itself. Continuous imaging, on the other hand, cannot be sustained. The detector cooler and the fine-pointing wheel load roughly double the bus load. At the worst-generation epoch the battery breaks even only if imaging fills no more than about 95 % of each orbit, and the sustainable limit that keeps a 10 % design margin is about 78 %. In practice a tighter limit binds first (§8.3.5).
 
 The planning model is an approximation. A planner's power model is usually simpler than the engineering model: it may use a fixed base load, a fixed array output scaled by the cosine of the beta angle, and an activity power added on top. EOSAT-1's planning tool is deliberately conservative in this way, and its absolute state of charge is lower than the one the engineering closure predicts. The team uses it for what it is good at: the order of constraints, trends across a day, and warnings. The closure claim belongs to the engineering analysis. The same split exists in every mission, and the operator's job is to know which number to trust for which question.
 
@@ -151,7 +151,7 @@ Thermal constraints usually enter the plan as duty limits rather than as a full 
 
 Activities that need a particular attitude compete for it. On EOSAT-1, imaging needs fine pointing, a momentum desaturation cannot run in fine pointing, and the orbit manoeuvre needs a burn-capable mode with the attitude error held below 2°. The planner treats these as conflicts and as required gaps: a desaturation of up to 30 minutes followed by the time to re-acquire fine pointing must clear before an imaging acquisition can start.
 
-Propellant enters at the long-term horizon. EOSAT-1 carries 0.4 kg of green monopropellant, enough for about 67 m/s of velocity change over the mission. Chapter 9 explains how that budget is divided, and why most of it is a reserve the plan must never touch.
+Propellant enters at the long-term horizon. EOSAT-1 carries 0.378 kg of iodine for its electric thruster, enough for about 354 m/s of velocity change; the firing hours, the number of firings and the daylight power each arc needs run out before the iodine does. Chapter 9 explains how that budget is divided, and why most of it is a reserve the plan must never touch.
 
 ### 8.3.7 Visualising the resources
 

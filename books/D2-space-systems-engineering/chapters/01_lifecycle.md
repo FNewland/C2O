@@ -208,7 +208,7 @@ The data argue for a specific allocation of systems engineering effort. Requirem
 >
 > *Situation.* EOSAT-1's configuration history records a real ruling: the earlier decision that the spacecraft would have no deorbit capability was reversed on 30 October 2026, adding a 34.3 m/s disposal burn that lowers the perigee from 513 km to 390 km (prop.yaml). In this book's project history the change is re-dated into the development phases [EXTENSION X-10]; Chapter 6 treats it as a review item raised at CDR and approved in April 2025, early in Phase D. How much would it cost to make in Phase B, in Phase D, and in Phase E?
 >
-> *Inputs.* Stecklein cost factors (above). The effort to add the disposal requirement and close it at SRR: 3 person-weeks of mission analysis, propulsion sizing and budget update `[ASSUMPTION]`. ΔV capability 66.9 m/s (208 s mean Isp, 12.0 kg dry, 0.400 kg propellant; NUMBERS.md 3.1); deterministic ΔV lines and EOSAT-1's margin rule (5 % Phase C margin and 10 % operations reserve) from prop.yaml.
+> *Inputs.* Stecklein cost factors (above). The effort to add the disposal requirement and close it at SRR: 3 person-weeks of mission analysis, propulsion sizing and budget update `[ASSUMPTION]`. The change was decided while EOSAT-1 carried an LMP-103S monopropellant blowdown module, so the ΔV figures are those of that former module: capability 66.9 m/s (208 s mean Isp, 12.0 kg dry, 0.400 kg propellant), impulsive ΔV lines and EOSAT-1's margin rule (5 % Phase C margin and 10 % operations reserve) as prop.yaml printed them on 30 October 2026 (held in `analysis/_former_prop.py`).
 >
 > *Method.* Multiply the base effort by the factor range of each phase. Then compute the ΔV budget with and without the disposal line, to see what the change consumed.
 >
@@ -216,9 +216,11 @@ The data argue for a specific allocation of systems engineering effort. Requirem
 >
 > *Sanity check.* The difference between the two margins, 42.4 − 2.8 = 39.6 m/s, equals the disposal line multiplied by the margin factors, 34.3 × 1.05 × 1.10 = 39.6 m/s (the script asserts the identity). The propellant needed for 64.1 m/s at 208 s from 12.0 kg dry is 0.383 kg, below the 0.400 kg loaded, so the change fits without new hardware.
 >
-> *Reading.* The factors describe average errors that need rework of hardware or software. EOSAT-1's change needed neither, because the propulsion module had been sized with a large ΔV margin, and the change was paid for out of that margin. The Phase A sizing had left 42.4 m/s; after the change 2.8 m/s remain for every later change. After this change the ΔV budget "closes, but thinly", in the words of the configuration file, and drag above the design case becomes the first threat to it (Chapter 7).
+> *Reading.* The factors describe average errors that need rework of hardware or software. EOSAT-1's change needed neither, because the propulsion module had been sized with a large ΔV margin, and the change was paid for out of that margin. The Phase A sizing had left 42.4 m/s; after the change 2.8 m/s remained for every later change, and the budget closed only thinly.
+>
+> EOSAT-1 has since replaced the module with an iodine gridded-ion thruster (Chapter 6, ECR-006). Run on that baseline, the same disposal line is 35.60 m/s, because it is flown as low-thrust arcs, and with its margins it takes 41.1 m/s, 12.5 % of the 329.7 m/s margin it finds (capability 354.3 m/s against 24.64 m/s required without it). It also takes 459 of the mission's 848 thruster starts, 54 % of them. A change of the same size would now be paid for in starts and firing hours, the quantities the thruster's qualification covers least (Chapter 7).
 
-*[Source: analysis/ch01_schedule.py; prop.yaml dV budget; STECKLEIN-2004]*
+*[Source: analysis/ch01_schedule.py; prop.yaml dV budget, former and current; STECKLEIN-2004]*
 
 ---
 

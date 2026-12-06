@@ -53,14 +53,17 @@ def clamped_plate_edge_moment_coeff(n: int) -> tuple[float, float]:
 def main():
     prop = load("subsystems/prop.yaml")
     s12 = load("monitoring/s12_definitions.yaml")
-    V_tank = prop["tank_volume_cm3"] * 1e-6
-    p_bol = prop["tank_pressure_bol_bar"] * 1e5
-    m_p = prop["propellant_mass_kg"]
-    rho_p = prop["propellant_density_kg_m3"]
+    # The iodine baseline (2026-12-04) has no pressurised tank. This worked example designs the FORMER
+    # module's 560 cm3 blowdown tank, with its values held as constants (prop.yaml at commit 300f32c).
+    FORMER = {"tank_volume_cm3": 560.0, "tank_pressure_bol_bar": 22.0, "propellant_mass_kg": 0.400,
+              "propellant_density_kg_m3": 1240.0}
+    V_tank = FORMER["tank_volume_cm3"] * 1e-6
+    p_bol = FORMER["tank_pressure_bol_bar"] * 1e5
+    m_p = FORMER["propellant_mass_kg"]
+    rho_p = FORMER["propellant_density_kg_m3"]
     V_liq = m_p / rho_p
     V_ull = V_tank - V_liq
-    alarm_hi = max(d["high_limit"] for d in s12["s12_definitions"] if isinstance(d, dict) and d.get("param_id") == 0x0B01
-                   and d.get("check_type") == 0)
+    alarm_hi = 26.0   # former S12 high limit on 0x0B01 tank pressure (retired with the module) [held]
 
     # ---- MDP: blowdown, no regulator -> highest pressure is the loaded tank at its hottest
     T_load = 293.15                                 # ASSUMPTION: loaded and pressurised at 20 C

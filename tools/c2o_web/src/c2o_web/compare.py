@@ -22,7 +22,9 @@ from __future__ import annotations
 import math
 import re
 
-_QTY = re.compile(r"^\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)\s*([^\d\s].*)?\s*$")
+# the number never stops inside its digits ("5566.41 1/yr" is 5566.41 in 1/yr, not 5566 in ".41 1/yr")
+_QTY = re.compile(r"^\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)(?![\d.])\s*(\S.*?)?\s*$")
+_NOT_UNIT = re.compile(r"^[-+\d\s.,eE]+$")         # "3 4", "1.5 2": two numbers, not a quantity
 
 
 def quantity(v) -> tuple[float, str] | None:
@@ -33,7 +35,7 @@ def quantity(v) -> tuple[float, str] | None:
         return (float(v), "") if math.isfinite(float(v)) else None
     if isinstance(v, str):
         m = _QTY.match(v)
-        if m:
+        if m and not (m.group(2) and _NOT_UNIT.match(m.group(2))):
             try:
                 return float(m.group(1)), (m.group(2) or "").strip()
             except ValueError:

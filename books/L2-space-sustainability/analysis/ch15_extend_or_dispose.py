@@ -137,21 +137,33 @@ def main():
     }
     out["expected_atp_m2yr"] = {k: round(x, 3) for k, x in fp.items()}
 
-    # ---- Three-year design life: dV budget at the design case (prop.yaml structure)
-    other, disp = 6.1, 34.3
+    # ---- Three-year design life: dV budget at the design case (prop.yaml structure, iodine
+    # baseline: deterministic 56.93 m/s for two years, of which 15.11 m/s drag make-up)
+    import sys as _s
+    _s.path.insert(0, str(HERE))
+    from _prop_baselines import SUBTOTAL_2YR_DV, MISSION_STARTS, QUAL_CYCLES, live
+    other = SUBTOTAL_2YR_DV - 15.11
     def required(years):
-        det = (15.1 / 2.0) * years + other + disp     # prop.yaml line: 15.1 m/s per 2 yr
+        det = (15.11 / 2.0) * years + other
         return det * 1.05 * 1.10, det
     req2, det2 = required(2.0)
     req3, det3 = required(3.0)
-    cap_mean, cap_blow = 66.9, 65.8
-    yrs_close = brentq(lambda y: required(y)[0] - cap_mean, 0.5, 5)
+    Lp = live(base.load("subsystems/prop.yaml"))
+    cap = round(Lp["capability"], 1)
+    extra_arcs = (req3 - req2) / Lp["dv_arc"]
     out["design_life_check"] = {
-        "required_2yr_m_s": round(req2, 1), "check_prop_yaml_64p1": 64.1,
-        "required_3yr_m_s": round(req3, 1), "capability_mean_isp_m_s": cap_mean,
-        "capability_blowdown_m_s": cap_blow, "shortfall_3yr_m_s": round(req3 - cap_mean, 1),
-        "active_years_that_close_mean_isp": round(yrs_close, 2),
-        "check_det2": round(det2, 2)}
+        "required_2yr_m_s": round(req2, 2), "check_prop_yaml_65p76": 65.76,
+        "required_3yr_m_s": round(req3, 1), "capability_m_s": cap,
+        "margin_3yr_m_s": round(cap - req3, 1),
+        "third_year_arcs": round(extra_arcs, 1),
+        "third_year_firing_h": round(extra_arcs * 1200 / 3600, 1),
+        "starts_3yr": round(MISSION_STARTS + extra_arcs),
+        "qualified_cycles_published": QUAL_CYCLES,
+        "life_test_1p5x_3yr": round(1.5 * (MISSION_STARTS + extra_arcs)),
+        "check_det2": round(det2, 2),
+        "former": {"required_2yr_m_s": 64.1, "required_3yr_m_s": 72.8, "capability_mean_isp_m_s": 66.9,
+                   "capability_blowdown_m_s": 65.8, "shortfall_3yr_m_s": 5.9,
+                   "active_years_that_close_mean_isp": 2.32}}
 
     # ---- Figure 15.2 timeline (years from launch)
     out["fig15_2"] = {"active_end": 2.0, "res_mean": round(life(H0, HP, 1.0), 2),

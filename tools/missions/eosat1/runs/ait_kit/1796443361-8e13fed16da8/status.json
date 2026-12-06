@@ -1,0 +1,1 @@
+{"state": "done", "tool": "ait_kit", "source": "case", "case": "cpt_commissioning_coverage.yaml", "lang": "en", "context": {"phase": "E"}, "exit_code": 0, "passed": true, "error": null, "denied": false}

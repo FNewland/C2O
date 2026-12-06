@@ -362,7 +362,7 @@ The Sun-synchronous inclination follows from setting the $J_2$ node rate equal t
 
 **4.6** What is the no-eclipse limit $\beta^*$ at EOSAT-1's altitude? For a dawn-dusk orbit (LTAN 06:00) at the same altitude and inclination, what is the β range over the year and the longest eclipse?
 
-**4.7** What Δv would correct a 0.05° inclination error by a plane change, and what fraction of EOSAT-1's 66.9 m/s capability is that? Why can EOSAT-1 not make the correction as configured?
+**4.7** What Δv would correct a 0.05° inclination error by a plane change, and what fraction of EOSAT-1's 354 m/s iodine capability is that? Why can EOSAT-1 not make the correction as configured?
 
 **4.8** Estimate the mean revisit interval for a point at 45° latitude imaged by EOSAT-1 with (a) a 20 km swath and (b) the 273 km swath, counting only the daylit ascending passes.
 
@@ -380,7 +380,7 @@ The Sun-synchronous inclination follows from setting the $J_2$ node rate equal t
 
 **4.6** $\beta^*$ = 68.1°. Dawn-dusk: β from −89.8° to −59.2°; eclipses only around the December solstice, up to 22.4 min.
 
-**4.7** 6.65 m/s, 9.9 % of the capability. The thruster is fixed along +X; a plane change needs thrust along the orbit normal at a node, and the configuration's operations concept and the simulator support only prograde and retrograde burns (`prop.yaml`, out of scope).
+**4.7** 6.65 m/s, 1.9 % of the capability (it would have been 9.9 % of the former monopropellant's 66.9 m/s). The thruster is fixed along +X; a plane change needs thrust along the orbit normal at the nodes, held for about 86 arcs of 20 minutes, and the configuration's operations concept and the simulator support only prograde and retrograde arcs (`prop.yaml`, thrust-vector steering out of scope).
 
 **4.8** (a) 92.9 days; (b) 6.8 days.
 

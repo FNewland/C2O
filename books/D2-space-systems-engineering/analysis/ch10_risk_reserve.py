@@ -25,6 +25,8 @@ import yaml
 
 HERE = pathlib.Path(__file__).resolve().parent
 ext = yaml.safe_load(open(HERE / "d2_extensions.yaml", encoding="utf-8"))
+_pr = yaml.safe_load(open(HERE.parents[2] / "sim/configs/eosat1/subsystems/prop.yaml", encoding="utf-8"))
+prop_wet = _pr["sc_dry_mass_kg"] + _pr["propellant_mass_kg"]
 out = {"date": dt.date.today().isoformat()}
 tmp = HERE / "_ch10_baseline.json"
 subprocess.run([sys.executable, str(HERE / "00_baseline_check.py"), "--json", str(tmp)],
@@ -145,7 +147,19 @@ for name, f in (("design", 1.0), ("ram_face_area", 0.0827 / 0.07), ("drag_1p5x",
     req = d2 * fac
     res[name] = dict(factor=f, det=d2, req=req, margin=cap - req)
     print(f"  {name:<14} drag x{f:.3f}: deterministic {d2:.2f}, required {req:.2f}, margin {cap-req:+.2f} m/s")
+# iodine thruster (ECR-006): drag erodes the start reserve first. Starts available 848 (the count the
+# 1272-cycle life test qualifies at 1.5x), disposal reserve 500, other active manoeuvres 78.
+c07 = json.load(open(HERE / "ch07_results.json", encoding="utf-8"))["7C"]
+st_avail, st_res = c07["starts"], ext["iodine"]["reserve"]["starts"]
+st_drag = c07["starts_line"]["drag_makeup_2yr"]
+st_other = sum(v for k, v in c07["starts_line"].items() if k not in ("drag_makeup_2yr", "disposal_513_to_390"))
+for name, r in res.items():
+    r["starts_margin"] = st_avail - st_res - st_other - st_drag * r["factor"]
+    print(f"  {name:<14} start margin over the 500-start reserve: {r['starts_margin']:+.0f}")
+k_st = (st_avail - st_res - st_other) / st_drag
+print(f"  start reserve reached at drag x{k_st:.2f}")
 out["R02"] = res
+out["R02_k_starts"] = k_st
 
 # ---------------------------------------------------------------- 10C RIDM disposal
 sec("10C  RIDM: disposal alternatives")
@@ -172,7 +186,7 @@ print(f"  A3 natural: life {nat_mean}/{nat_min}/{nat_f70} yr; dV margin {m_a2:+.
 print(f"  check: lifetime ratio A2/A3 = {a2['min']/nat_min:.3f} = B ratio {B_t/B0:.3f}")
 out["10C"] = dict(A0=A0, B_target=B_t, A_total=A_t, dev_area=dev_area, dev_mass=dev_mass,
                   A1=dict(mean=burn_mean, min=burn_min, f70=burn_f70, dv_margin=m_a1),
-                  A2=dict(**a2, dv_margin=m_a2, wet=12.4 + dev_mass),
+                  A2=dict(**a2, dv_margin=m_a2, wet=prop_wet + dev_mass),
                   A3=dict(mean=nat_mean, min=nat_min, f70=nat_f70, dv_margin=m_a2))
 # ram-face area effect on disposal lifetime (helps)
 f = 0.07 / 0.0827
@@ -195,6 +209,7 @@ pa["P2_rate_design"] = rate0
 pa["P2_extra_dv"] = extra
 pa["P2_rate_trigger"] = rate0 + extra / 2.0
 pa["P2_ratio"] = pa["P2_rate_trigger"] / rate0
+pa["P2_rate_trigger_starts"] = rate0 * k_st          # drag make-up rate at which the start reserve is reached
 pa["P3_impact"] = 60 + 3 * 50
 pa["P3_emv"] = P_MID[3] * pa["P3_impact"]
 pa["P4_emv_r08"] = P_MID[2] * 40
@@ -203,7 +218,7 @@ pa["P4_pct"] = pa["P4_total"] / reserve * 100
 At5 = (m0 + 0.5) / (cd * B_t)
 pa["P5_area"] = At5
 pa["P5_dev_area"] = At5 - A0
-pa["P5_wet"] = 12.4 + 0.5
+pa["P5_wet"] = prop_wet + 0.5
 for k, v in pa.items():
     print(f"  {k}: {v}")
 out["problems"] = pa

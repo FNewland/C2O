@@ -49,10 +49,15 @@ prop = base.load("subsystems/prop.yaml")
 geom = base.load("geometry.yaml")
 H0 = float(orbit["altitude_km"]) * 1e3          # 513 km [C]
 M_DRY = float(prop["sc_dry_mass_kg"])           # 12.0 kg [C]
-M_WET = M_DRY + float(prop["propellant_mass_kg"])  # 12.40 kg [C]
-F_BOL = float(prop["thrust_bol_n"])             # 0.33 N [C]
-P_BOL, P_EOL = float(prop["tank_pressure_bol_bar"]), float(prop["tank_pressure_eol_bar"])
-F_EOL = F_BOL * P_EOL / P_BOL                   # blowdown F = F0 P/P0 (prop.yaml) -> 0.14 N
+M_WET = M_DRY + float(prop["propellant_mass_kg"])  # 12.378 kg [C]
+F_N1 = float(prop["thrust_n"])                  # 0.80 mN iodine thruster, N1 mode [C]
+# Former blowdown module, held for the comparison row (_prop_baselines.FORMER_MONOPROP)
+import sys  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _prop_baselines import FORMER_MONOPROP as FM  # noqa: E402
+F_BOL = FM["thrust_bol_n"]                      # 0.33 N former [C]
+F_EOL = F_BOL * FM["tank_pressure_eol_bar"] / FM["tank_pressure_bol_bar"]   # 0.14 N former
+M_WET_FORMER = FM["sc_dry_mass_kg"] + FM["propellant_mass_kg"]             # 12.40 kg former
 B = 77.9                                        # kg/m2 [C]
 A_TUMBLE = 0.214                                # m2 [X-1], NUMBERS S1a
 HBR = 0.5                                       # m [X-2]
@@ -60,7 +65,8 @@ HBR_INTACT = 1.0                                # m [X-2]
 CAM_ALLOC = 0.6                                 # m/s for 6 events (prop.yaml dV budget)
 N_CAM_ALLOC = 6
 GAP_MAX_MIN, GAP_MED_MIN = 79.0, 33.0          # orbit.yaml pass_gap_analysis comment [C]
-PREHEAT_MIN = 20.0                              # prop.yaml catbed preheat ~20 min [C]
+WARMUP_MIN = 13.0                               # reservoir warm-up, design note 11.7 [C]
+PREHEAT_MIN_FORMER = 20.0                       # former catbed preheat ~20 min [C]
 
 # Catalogued spatial density, O3 Ch 5 worked example (Orrery snapshot 13 Nov 2026):
 S_BANDS = [  # (h_lo km, h_hi km, density km^-3, label)
@@ -204,18 +210,25 @@ def c3():
         t = lead_h * 3600
         out[f"alongtrack_km_dv0p1_lead{int(lead_h)}h"] = round(abs(float(cw_alongtrack(dv_unit, t, n))) / 1e3, 2)
     out["radial_amplitude_dv0p1_m"] = round(4 * dv_unit / n, 1)   # max of 2dv/n (1-cos)
-    out["burn_time_dv0p1_BOL_s"] = round(M_WET * dv_unit / F_BOL, 2)
-    out["burn_time_dv0p1_EOL_s"] = round((M_WET - 0.145) * dv_unit / F_EOL, 2)
-    out["thrust_EOL_N"] = round(F_EOL, 3)
-    # ESSB 5.3.3.3j: warning 12 h before TCA; assessment within 4 h
-    t_assess, t_wait, t_heat, t_margin = 4.0, GAP_MAX_MIN / 60, PREHEAT_MIN / 60, 0.5
-    lead = 12.0 - (t_assess + t_wait + t_heat + t_margin)
+    t_burn = M_WET * dv_unit / F_N1                   # iodine: 0.1 m/s at 0.80 mN
+    out["burn_time_dv0p1_iodine_s"] = round(t_burn, 0)
+    out["burn_time_dv0p1_iodine_min"] = round(t_burn / 60, 1)
+    out["burn_arc_dv0p1_iodine_deg"] = round(360 * t_burn / T, 1)
+    out["former_burn_time_dv0p1_BOL_s"] = round(M_WET_FORMER * dv_unit / F_BOL, 2)
+    out["former_burn_time_dv0p1_EOL_s"] = round((M_WET_FORMER - 0.145) * dv_unit / F_EOL, 2)
+    out["former_thrust_EOL_N"] = round(F_EOL, 3)
+    # ESSB 5.3.3.3j: warning 12 h before TCA; assessment within 4 h. The impulse acts, on
+    # average, half-way through the arc, so half the burn time is counted.
+    t_assess, t_wait, t_heat, t_margin = 4.0, GAP_MAX_MIN / 60, WARMUP_MIN / 60, 0.5
+    lead = 12.0 - (t_assess + t_wait + t_heat + t_burn / 2 / 3600 + t_margin)
+    lead_former = 12.0 - (t_assess + t_wait + PREHEAT_MIN_FORMER / 60 + t_margin)
+    out["former_timeline_12h_lead_left_h"] = round(lead_former, 2)
     out["timeline_12h_lead_left_h"] = round(lead, 2)
     out["timeline_12h_alongtrack_km_dv0p1"] = round(abs(float(cw_alongtrack(dv_unit, lead * 3600, n))) / 1e3, 2)
     # dv to reach 1 km along track with that lead
     out["timeline_12h_dv_for_1km_mm_s"] = round(1e3 * 1000.0 / abs(float(cw_alongtrack(1.0, lead * 3600, n))), 1)
     # ESA missed-CAM estimate (slide 37): N_missed = N_alerts * P(tC)
-    tC = 12.0 + t_assess + t_wait + t_heat     # unstaffed half-day + reaction chain [A]
+    tC = 12.0 + t_assess + t_wait + t_heat + t_burn / 2 / 3600   # unstaffed half-day + chain [A]
     out["missed_cam_tC_h"] = round(tC, 2)
     out["missed_cam_P_fraction_ESA_example"] = 0.10
     return out

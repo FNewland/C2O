@@ -1,0 +1,1 @@
+{"state": "done", "tool": "se_trace", "source": "case", "case": "eosat1_mass.yaml", "lang": "en", "context": {"phase": "B", "element": "1000 Space segment", "baseline": "AB-1"}, "seeded_from": [{"tool": "eosat1", "output": "EOSAT1_IODINE_BASELINE.md 3.3: unit dry mass", "value": "0.82 kg"}], "exit_code": 1, "passed": false, "error": null, "denied": false}

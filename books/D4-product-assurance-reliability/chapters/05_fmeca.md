@@ -198,7 +198,7 @@ The RPN has two weaknesses for flight hardware. Its factors are ordinal scores, 
 
 The EOSAT-1 worksheet makes the comparison concrete. The script scores each row a second time on SpaceCDF-style 1–5 scales, with severity mapped from the ECSS category (5, 4, 3, 1 for categories 1 to 4), occurrence from the probability number (1, 2, 3, 5 for PN 1 to 4), and detection scored 1 for an on-board automatic detection, 3 for a ground-only observation and 5 for none. The mapping is this chapter's assumption. Over the 27 rows the two rankings agree well overall (Spearman rank correlation 0.90), and they disagree exactly where the theory says they should:
 
-- The propellant tank rupture (PROP-02) is catastrophic and therefore critical under ECSS, with $CN = 4 \times 1 = 4$. Its RPN of 5 puts it in the bottom third of the RPN ranking, below an open circuit in the battery heater (RPN 9).
+- The reservoir heater stuck on (PROP-02), which melts the iodine and can release hot vapour and liquid, is catastrophic and therefore critical under ECSS, with $CN = 4 \times 1 = 4$. Its RPN of 5 puts it in the bottom third of the RPN ranking, below an open circuit in the battery heater (RPN 9).
 - The magnetometer boom deployment (AOCS-02), a major-severity row with only ground detection, rises to fifth place by RPN because its detection score is poor, while ECSS places it with the other $CN = 6$ rows.
 
 Neither ranking is wrong as arithmetic. The ECSS scheme is the one that keeps a low-probability catastrophic hazard on the critical-item list, which is the purpose of the list.
@@ -249,8 +249,8 @@ Table 5.5 gives the full set of 27 rows in summary form; the script holds the co
 | AOCS-06 | CSS head (one of six): open | 4 | 1.31e-3 | 3 | 1 | 3 | | |
 | PLD-01 | Imager detector chain: no valid data | 2 | 1.31e-2 | 3 | 3 | 9 | C | SPF |
 | PLD-02 | FPA cooler: fails on, FPA overheats | 3 | 5.25e-3 | 3 | 2 | 6 | C | |
-| PROP-01 | Latch valves: external leak | 3 | 1.31e-2 | 3 | 2 | 6 | C | |
-| PROP-02 | Propellant tank: rupture | 1 | 1.0e-6 | 1 | 4 | 4 | C | |
+| PROP-01 | Iodine reservoir: loss outside firing | 3 | 1.31e-2 | 3 | 2 | 6 | C | |
+| PROP-02 | Reservoir heater stuck on: iodine above its melting point | 1 | 1.0e-6 | 1 | 4 | 4 | C | |
 
 *[Source: rates `design/configs/reliability_rates.yaml` (X2); architecture from the flight manual and configs; mode fractions, the TTC-03 and OBDH-02 probabilities and the PROP-02 probability are assumptions listed in `analysis/ch05_fmeca.py`, which produces every number]*
 
@@ -310,7 +310,7 @@ The 17 critical items group into five control families, which is how they would 
 2. **Single-string avionics** (EPS-05, AOCS-01, AOCS-04, PLD-01): extended powered burn-in (Chapter 7), parts grade per X5 (Chapter 9); acceptance of the residual risk by the project manager with the rationale recorded.
 3. **One-shot mechanisms** (EPS-08, TTC-04, AOCS-02): deployment tests on the engineering model and the flight model; the number of trials needed to demonstrate a release reliability is the subject of Chapter 7.
 4. **Power distribution propagation** (EPS-07): design change per D4-DR-04.
-5. **Propulsion** (PROP-01, PROP-02, PLD-02 by association with the thermal chain): proof and leak tests, design for minimum risk, and the hazard reports of Chapter 8.
+5. **Propulsion** (PROP-01, PROP-02, PLD-02 by association with the thermal chain): iodine-loss measurement and heater-off tests, design for minimum risk, and the hazard reports of Chapter 8. Since 4 December 2026 these rows describe the iodine thruster; the former module's rows (latch-valve leak, tank rupture) carried the same scores.
 
 Each family also enters the risk register (Chapter 1) as a risk with likelihood and consequence, so that the project manager sees the same items the PA engineer controls.
 

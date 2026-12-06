@@ -5,12 +5,12 @@ computes it, its inputs and the independent check. Rerun with:
 
     python3 books/V1-assembly-integration-test/analysis/00_baseline_check.py
 
-The script also writes `analysis/00_baseline_check.json`. All checks passed on 2026-12-01 (35 results, 0 failed).
+The script also writes `analysis/00_baseline_check.json`. All checks passed on 2026-12-01 (35 results, 0 failed), and again on 2026-12-04 after the iodine baseline (H4 and H6 values updated).
 
 ## Baseline
 
 - C2O commit 77a9368 (2026-11-30), `sim/configs/eosat1/` unmodified in the working tree.
-- EOSAT-1 values read by the script: `subsystems/prop.yaml` (dry 12.0 kg, propellant 0.400 kg), `subsystems/aocs.yaml`
+- EOSAT-1 values read by the script: `subsystems/prop.yaml` (dry 12.0 kg, iodine 0.378 kg since 2026-12-04; 0.400 kg propellant before), `subsystems/aocs.yaml`
   (mass 12.0 kg, residual dipole [0.008, −0.005, 0.006] A·m²), `subsystems/tcs.yaml` (thermal network nodes, surfaces,
   heater set points), `mcs/limits.yaml` and `telemetry/parameters.yaml` (battery and OBC limit bands).
 - External values: GSFC-STD-7000B Tables 2.2-2, 2.4-3, 2.4-4, 2.6-1 and Appendix B [GEVS]; SpaceX Rideshare Payload
@@ -58,11 +58,11 @@ cites. They are inputs to the test derivation until S2 publishes its correlated 
 
 | ID | Quantity | Value | Unit | Inputs | Independent check | Label |
 |---|---|---|---|---|---|---|
-| H4.1 | Spacecraft heat capacity | 10 940 | J/K | sum of `tcs.yaml` network nodes | 12 kg × 900 J/(kg K) = 10 800 J/K | calculated |
+| H4.1 | Spacecraft heat capacity | 9 859 | J/K | sum of `tcs.yaml` network nodes | 12 kg × 900 J/(kg K) = 10 800 J/K | calculated |
 | H4.2 | External area, wings stowed | 0.2838 | m² | `tcs.yaml` body surfaces | 2 × (0.0827 + 0.0366 + 0.0226) m² | calculated |
 | H4.3 | Area-weighted IR emissivity | 0.871 | – | `tcs.yaml` coatings | between 0.85 (cells) and 0.92 (Z-93) | calculated |
-| H4.4 | Radiative time constant to a cold shroud | 2.15 | h | C/(4σεAT³), T = 293 K | see H4.5 | calculated |
-| H4.5 | Time to settle within 1 K after a 10 K plateau step, radiation only | 4.57 | h | nonlinear ODE, shroud at plateau | linear estimate τ ln 10 at mean temperature 4.71 h (3 % apart) | calculated |
+| H4.4 | Radiative time constant to a cold shroud | 1.94 | h | C/(4σεAT³), T = 293 K | see H4.5 | calculated |
+| H4.5 | Time to settle within 1 K after a 10 K plateau step, radiation only | 4.12 | h | nonlinear ODE, shroud at plateau | linear estimate τ ln 10 at mean temperature 4.25 h (3 % apart) | calculated |
 | H4.6 | TVAC test span (governing units) | 65.6 | K | −22.6 °C (OBC) to +43.0 °C (OBC) | – | calculated |
 | H4.7 | Duration of one TVAC cycle | 12.2 | h | `[ASSUMPTION: 1 °C/min ramp (GEVS Table 2.6-1 maximum), 2 h dwell after stabilisation, 3 h comprehensive test per plateau]` | D1 Ch. 14 cycle formula | calculated **Superseded by Chapter 10 (T.cycle_h, 22.0 h, full-network transient); kept as the linear first estimate taught in Chapter 3.** |
 | H4.8 | TVAC campaign chamber time, 4 cycles | 104.7 h (4.4 d) | h | H4.7; `[ASSUMPTION: 24 h pump-down and bake, 8 h set-up, 24 h thermal balance]` | – | calculated **Superseded by Chapter 10 (T.campaign_4cyc_h, 144 h = 6.0 d), which Chapters 4, 5, 7 and 8 now use.** |
@@ -78,9 +78,9 @@ cites. They are inputs to the test derivation until S2 publishes its correlated 
 
 | ID | Quantity | Value | Unit | Inputs | Independent check | Label |
 |---|---|---|---|---|---|---|
-| H6.1 | Wet mass at BOL | 12.40 | kg | `prop.yaml` 12.0 + 0.400 | NUMBER_LOG 12.4 kg | calculated |
-| H6.2 | Wet mass above the CDS 6U typical maximum | 0.40 (3.3 %) | kg | CDS-14.1 Table 1: 12.00 kg | dispenser provider must accept it (CDS 2.2.10.1) | calculated |
-| H6.3 | Dry mass rolled up from the thermal network | 11.29 | kg | `tcs.yaml` node masses + 0.6 kg battery + 1.15 kg prop dry + ~0.06 kg catbed | 0.71 kg short of the 12.0 kg budget: unallocated mass for the mass-properties chapter to reconcile with S1 | calculated **The series baseline and Chapters 1 and 12 use 11.23 kg / 0.77 kg, excluding the ~0.06 kg catbed estimate (C1.3, C1.6).** |
+| H6.1 | Wet mass at BOL | 12.378 | kg | `prop.yaml` 12.0 + 0.378 iodine | iodine baseline note §3.3 12.378 kg (12.40 kg before 2026-12-04) | calculated |
+| H6.2 | Wet mass above the CDS 6U typical maximum | 0.378 (3.2 %) | kg | CDS-14.1 Table 1: 12.00 kg | dispenser provider must accept it (CDS 2.2.10.1) | calculated |
+| H6.3 | Dry mass rolled up from the thermal network | 10.90 | kg | `tcs.yaml` node masses + 0.6 kg battery + 0.82 kg iodine thruster dry (11.29 kg with the former 1.15 kg module and a catbed estimate) | 1.10 kg short of the 12.0 kg budget: unallocated mass for the mass-properties chapter to reconcile with S1 | calculated **The series baseline and Chapters 1 and 12 use 11.23 kg / 0.77 kg, excluding the ~0.06 kg catbed estimate (C1.3, C1.6).** |
 | H6.4 | Residual magnetic dipole | 0.0112 | A·m² | `aocs.yaml` disturbances.residual_dipole_am2 | config comment ~0.011 | calculated |
 | H6.5 | Field of the dipole at 1 m on axis | 2.24 | nT | μ₀m/(2πr³) | equatorial value half, 1.12 nT | calculated |
 | H6.6 | Dipole torque at 30 µT | 3.4 × 10⁻⁷ | N·m | m·B | `aocs.yaml` quotes ~5 × 10⁻⁷ N·m at its own field | calculated |
@@ -100,20 +100,20 @@ Rerun: `python3 books/V1-assembly-integration-test/analysis/ch01_equipment_inven
 |---|---|---|---|---|---|---|
 | C1.1 | Inventory rows (Table 1.3) | 11 | – | eps, payload, aocs, ttc, prop, tcs YAML | – | read |
 | C1.2 | Sum of thermal-network `mass_kg` nodes | 9.48 | kg | `tcs.yaml` network.nodes | hand sum 3.2 + 1.49 + 2.14 + 0.35 + 0.30 + 1.1 + 0.9 | calculated |
-| C1.3 | Dry mass, route A (nodes + battery 0.6 + prop dry 1.15) | 11.23 | kg | C1.2; `tcs.yaml` comments | equals inventory sum; equals series baseline 11.23 kg | calculated |
+| C1.3 | Dry mass, route A (nodes + battery 0.6 + iodine thruster dry 0.82) | 10.90 | kg | C1.2; `tcs.yaml` comments | equals inventory sum; former 1.15 kg module gave the series baseline 11.23 kg | calculated |
 | C1.4 | Dry mass, route B | 12.00 | kg | `prop.yaml` sc_dry_mass_kg; `aocs.yaml` mass_kg | two files agree | read |
-| C1.5 | Unallocated dry mass (V1-DR-01) | 0.77 (6.4 %) | kg | C1.4 − C1.3 | series baseline 0.77 kg; with 0.056 kg catbed estimate 0.71 kg (NUMBERS H6.3) | calculated |
-| C1.6 | Route A with catbed estimate | 11.29 | kg | C1.3 + 50 J/K ÷ 900 J/(kg K) | NUMBERS H6.3 | calculated (estimate) |
-| C1.7 | Wet mass; excess over CDS 6U 12.00 kg | 12.40; 0.40 (3.3 %) | kg | prop.yaml | NUMBERS H6.1, H6.2 | calculated |
+| C1.5 | Unallocated dry mass (V1-DR-01) | 1.10 (9.2 %) | kg | C1.4 − C1.3 | 0.77 kg (former baseline) + 0.33 kg saved by the iodine unit, held as margin by `prop.yaml` | calculated |
+| C1.6 | Route A with the former 1.15 kg module (comparison) | 11.23 | kg | C1.3 + 0.33 | former series baseline | calculated |
+| C1.7 | Wet mass; excess over CDS 6U 12.00 kg | 12.378; 0.378 (3.2 %) | kg | prop.yaml | NUMBERS H6.1, H6.2 | calculated |
 | C1.8 | Largest contributors: structure, wings, panels | 3.20 (26.7 %), 2.14 (17.8 %), 1.49 (12.4 %) | kg | tcs.yaml | sum within C1.3 | calculated |
 | C1.9 | Four RW-0.03 wheels; remainder of AOCS node | 0.74; 0.16 | kg | `aocs.yaml` comment ~185 g/wheel; tcs.yaml aocs 0.9 kg | 4 × 0.185 | calculated |
 | C1.10 | Power lines; on at power-up | 9; 2 (obc, ttc_rx) | – | `eps.yaml` power_lines | – | read |
 | C1.11 | Total cell area | 0.438 | m² | `eps.yaml` solar_panels | O1 Table 2.1 0.438 m² | calculated |
 | C1.12 | Separation timer | 1800 s = 30 min | s | `simulation.yaml` | O1 Table 12.1 | read |
-| C1.13 | Heritage tally: category B items / mass; C items / mass | 7 / 8.63 kg (77 %); 4 / 2.60 kg (23 %) | – | Table 1.3 categories (V1-X01, V1-X17) | 8.63 + 2.60 = 11.23 | calculated |
+| C1.13 | Heritage tally: category B items / mass; C items / mass | 8 / 9.45 kg (87 %); 3 / 1.45 kg (13 %) | – | Table 1.3 categories (V1-X01, V1-X17; iodine thruster B) | 9.45 + 1.45 = 10.90 | calculated |
 | C1.14 | AIT campaign duration; environmental block share | 85 d; 22 d (26 %) | working days | `ch04_ait_schedule.py` | see NUMBERS_ch04 | calculated |
-| C1.15 | Problem 1.6: CG shift from unallocated mass along Z | ± 11.4 (16 % of ± 70 mm) | mm | 0.77 kg × 183 mm ÷ 12.40 kg `[ASSUMPTION: rest of spacecraft CG at centre]` | dimensional: kg·mm/kg | calculated |
-| C1.16 | Problem 1.7: second transponder share of gap | 0.25 kg = 32 %; 0.52 kg (68 %) remains | kg | `eps.yaml` comment 246 g, rounded 0.25 kg | – | calculated |
+| C1.15 | Problem 1.6: CG shift from unallocated mass along Z | ± 16.3 (23 % of ± 70 mm) | mm | 1.10 kg × 183 mm ÷ 12.378 kg `[ASSUMPTION: rest of spacecraft CG at centre]` | dimensional: kg·mm/kg | calculated |
+| C1.16 | Problem 1.7: second transponder share of gap | 0.25 kg = 23 %; 0.85 kg (77 %) remains | kg | `eps.yaml` comment 246 g, rounded 0.25 kg | – | calculated |
 
 ## V1 Chapter 2 — number log
 
@@ -161,7 +161,7 @@ Script: `analysis/ch03_test_levels.py` (run 2026-12-01). Reproduces NUMBERS H1�
 | C3.16 | Minutes at MPE equivalent to 1 min at +3 dB, b = 4, 6, 8 | 4, 8, 16 | min | 2^(b/2) | – | calculated |
 | C3.17 | Sine sweep 5–100 Hz: octaves; at 4 and 2 oct/min | 4.322; 1.08; 2.16 | oct; min | log2(20) | NUMBERS H2.1 | calculated |
 | C3.18 | PF sine lateral/axial; disp at 5 Hz; crossover for 12.7 mm | 1.875/1.750 g; 18.6/17.4 mm; 6.06/5.85 Hz | – | SPX-RPUG Table 4-2 × 1.25 | v/ω route (NUMBERS H2.2) | calculated |
-| C3.19 | Quasi-static on 12.40 kg: limit; ×1.25 | 1.22/2.07 kN; 1.52/2.58 kN (12.5/21.25 g) | kN | series baseline 10/17 g | F = m n g0 | calculated |
+| C3.19 | Quasi-static on 12.378 kg: limit; ×1.25 | 1.21/2.06 kN; 1.52/2.58 kN (12.5/21.25 g) | kN | series baseline 10/17 g | F = m n g0 | calculated |
 | C3.20 | TVAC battery: acceptance; PF; margins to rating | 0.0…+27.0; −5.0…+32.0 °C; −5.0 / +13.0 K | °C, K | V1-X06 predicted | GEVS ±10 = ECSS 5 + 5 | calculated |
 | C3.21 | TVAC OBC: acceptance; PF; margins to rating; to MCS red | −17.6…+38.0; −22.6…+43.0 °C; +2.4/+22.0 K; −2.6/+27.0 K | °C, K | V1-X06; `mcs/limits.yaml`; OBC allowable −25…+65 °C (S2 X1; review 2026-12-03, was +85 °C assumed) | as above | calculated |
 | C3.22 | If simulator ranges are "calculated" (+10 K uncertainty): PF ranges (V1-DR-04) | battery −15…+42 °C; OBC −32.6…+53.0 °C (7.6 K below −25 °C rating) | °C | ECSS-E-ST-31 uncertainty ≥ 10 K | – | calculated |
@@ -183,17 +183,17 @@ Scripts: `analysis/ch04_shaker_sizing.py`, `analysis/ch04_ait_schedule.py` (run 
 | C4.6 | Crossover for 25.4 mm p-p stroke | 6.06 | Hz | `[ASSUMPTION: stroke]` | d(f_c) = 12.7 mm | calculated |
 | C4.7 | Sensitivity: 3σ force at 20 / 25 / 30 kg | 4.82 / 6.02 / 7.23 | kN | – | linear in m | calculated |
 | C4.8 | Problem 4.2: 39 kg moving mass: rms; 3σ; sine | 3.13; 9.40; 0.72 | kN | 24 + 9 + 6 kg `[ASSUMPTION: 6 kg fixture]` | – | calculated |
-| C4.9 | AIT campaign duration | 85 working days (17.0 weeks) | d | Table 4.3 `[ASSUMPTION: durations]`; TVAC 7 d from 144 h (Ch. 10) | enumerated longest path 85 d, same activities | calculated |
+| C4.9 | AIT campaign duration | 85 working days (17.0 weeks) | d | Table 4.3 `[ASSUMPTION: durations]`; TVAC 7 d from 143 h (Ch. 10) | enumerated longest path 85 d, same activities | calculated |
 | C4.10 | Critical path | A02 A03 A06–A17 A19 A20 A21 (17 activities) | – | CPM | all zero-float, connected chain | calculated |
 | C4.11 | Float: A01, A04, A05; A18 | 11; 6 | d | CPM | LS − ES | calculated |
 | C4.12 | Facility days: cleanroom / lab / transport / shaker / TVAC / RF | 57 / 25 / 4 / 5 / 7 / 4 | d | Table 4.3 | sum = 102 activity-days | calculated |
 | C4.13 | Environmental block A11–A16 | 22 d (26 %) | d | – | – | calculated |
 | C4.14 | Schedule with 20 % / 25 % margin | 102 d (20.4 wk) / 107 d (21.4 wk) | d | `[ASSUMPTION: margin policy]` | – | calculated |
 | C4.15 | TVAC slip 10 d; with re-plan | 95 d (+10); 89 d (+4) | d | CPM with availability constraint | slip on zero-float path passes through in full | calculated |
-| C4.16 | TVAC shifts | 19 eight-hour shifts; 38 person-shifts; 6.3 per person for 6 people | – | 144.1 h (ch10_tvac.json; review 2026-12-03, was 104.7 h) | ceil(144.1/8) | calculated |
+| C4.16 | TVAC shifts | 18 eight-hour shifts; 36 person-shifts; 6.0 per person for 6 people | – | 142.7 h (ch10_tvac.json, rerun 2026-12-04 on the iodine network; was 144.1 h) | ceil(142.7/8) | calculated |
 | C4.17 | Problem 4.6: external campaign cost | 98 000 + 50 400 = 148 400 | CAD | `[ASSUMPTION: day rates in problem]` | hand sum | calculated |
 | C4.18 | Problem 4.7: A02 = 10 d | duration 80 d; TF(A05) 6 d | d | CPM | – | calculated |
-| C4.19 | Problem 4.8: six cycles | 188.2 h; 24 shifts; 48 person-shifts | – | 6 × 22.04 + 56 h (Ch. 10 cycle; review 2026-12-03) | – | calculated |
+| C4.19 | Problem 4.8: six cycles | 186.1 h; 24 shifts; 48 person-shifts | – | 6 × 21.68 + 56 h (Ch. 10 cycle; review 2026-12-03) | – | calculated |
 
 ## NUMBERS — Chapter 5: Cleanliness, contamination control and ESD
 
@@ -232,10 +232,17 @@ Assumptions are marked in the Inputs column. The molecular-deposit values are a 
 | C5.19 | Battery SoC above which the unregulated bus exceeds 30 V | 62.5 | % | eps.yaml linear OCV 24.0-33.6 V | V(62.5 %) = 24.0 + 0.096 x 62.5 = 30.0 V | calculated |
 | C5.20 | Bus voltage at the 90 % separation SoC | 32.64 | V | simulation.yaml eps.initial.soc_pct | below the 33.4 V cap | calculated |
 | C5.21 | Bus voltage range (empty battery to cap) | 24.0 – 33.4 | V | eps.yaml, BUS_CAP_V | read | read |
+| C5.22 | Iodine thruster operating maximum minus 70 / 60 °C bake | -20 / -10 | K | satsearch NPT30-I2-1U listing: -40 to +50 °C operating; no storage limit listed | subtraction | calculated |
+| C5.23 | Nominal iodine flow at N1 | 0.070 | mg/s | prop.yaml thrust_n / (isp_s g0) | paper: typical 0.07 mg/s | calculated |
+| C5.24.70 | Iodine at 70.0 °C: vapour pressure / release rate / release over 3.0 h (LSP 70 °C bake) | 1.063 kPa / 77.2 mg/h / 232 mg |  | prop.yaml vapour fit; open-orifice law [ASSUMPTION, upper bound] | fit gives 1.95 kPa at 80 °C (note §7) | calculated |
+| C5.24.60 | Iodine at 60.0 °C: vapour pressure / release rate / release over 6.0 h (LSP 60 °C bake (option a)) | 0.557 kPa / 40.5 mg/h / 243 mg |  | prop.yaml vapour fit; open-orifice law [ASSUMPTION, upper bound] | fit gives 1.95 kPa at 80 °C (note §7) | calculated |
+| C5.24.45 | Iodine at 45.0 °C: vapour pressure / release rate / release over 18.4 h (45 °C bake, Arrhenius-equivalent duration) | 0.196 kPa / 14.2 mg/h / 262 mg |  | prop.yaml vapour fit; open-orifice law [ASSUMPTION, upper bound] | fit gives 1.95 kPa at 80 °C (note §7) | calculated |
+| C5.24.tvac | Iodine at 42.0 °C: vapour pressure / release rate / release over 1.0 h (TVAC two-zone hot plateau, reservoir node (Ch. 10)) | 0.157 kPa / 11.4 mg/h / 11 mg |  | prop.yaml vapour fit; open-orifice law [ASSUMPTION, upper bound] | fit gives 1.95 kPa at 80 °C (note §7) | calculated |
+| C5.25 | Check: fit at 80 °C | 1.95 | kPa | prop.yaml vapour_a, vapour_b_k | note §7 1.95 kPa | calculated |
 | P5.1 | Material screening against TML ≤ 1.0 %, CVCM ≤ 0.1 % | A:accept, B:reject, C:reject, D:accept, E:accept |  | problem data | – | calculated |
 | P5.2 | Particles ≥ 5 µm settling on a 30 mm aperture in 40 days at 2000 /m²/day | 57 | particles | problem data | rate x area x time | calculated |
 | P5.2b | Same with the aperture cover on except for 8 h of access | 0.5 | particles | problem data | scales with exposed time | calculated |
-| P5.3 | Bake at 45 °C equivalent to 70 °C/3 h (tank limited to 50 °C) | 18.4 | h | C5.2 | x2 per 10 K: 3 x 2^2.5 = 17.0 h | calculated |
+| P5.3 | Bake at 45 °C equivalent to 70 °C/3 h (unit limited to 50 °C) | 18.4 | h | C5.2 | x2 per 10 K: 3 x 2^2.5 = 17.0 h | calculated |
 | P5.4 | FPA set point to decontamination target span | 65 | K | C5.15, C5.16 | – | calculated |
 | P5.7 | After-bake deposit and loss with F = 0.05 | 20 µg/cm² / 3.92 % |  | C5.9 with F 0.05 | scales with F | calculated |
 | P5.8 | HBM energy at 8 kV relative to 2 kV | 16 | – | E ∝ V² | (8/2)² = 16 | calculated |
@@ -248,11 +255,11 @@ Assumptions are marked in the Inputs column. ECSS-E-ST-32-10 factors apply to th
 
 | ID | Quantity | Value | Unit | Inputs | Independent check | Label |
 |---|---|---|---|---|---|---|
-| C6.1 | Lifted mass, EOSAT-1 wet in handling fixture | 16.40 | kg | 12.40 kg wet + 4.0 kg fixture [ASSUMPTION] | – | calculated |
-| C6.2 | Weight of lifted assembly | 160.8 | N | m g0 | 16.40 x 9.807 | calculated |
-| C6.3 | Static tension per sling, two legs at 60° from horizontal | 92.9 | N | W/(2 sin 60°) | 90° limit gives W/2 = 80.4 N | calculated |
-| C6.4 | Hoisting test load per sling attachment (KQ = 2) | 185.7 | N | ECSS-E-ST-32-10 Table 4-2 KQ 2 | – | calculated |
-| C6.5 | Peak tension in remaining sling after loss of one leg (swing from 30°) | 203.9 | N | T = W(3 − 2 cos θ0), θ0 = 30° [point-mass pendulum] | numerical pendulum integration 203.9 N; limit θ0 → 0 gives W | calculated |
+| C6.1 | Lifted mass, EOSAT-1 wet in handling fixture | 16.38 | kg | 12.378 kg wet + 4.0 kg fixture [ASSUMPTION] | – | calculated |
+| C6.2 | Weight of lifted assembly | 160.6 | N | m g0 | 16.378 x 9.807 | calculated |
+| C6.3 | Static tension per sling, two legs at 60° from horizontal | 92.7 | N | W/(2 sin 60°) | 90° limit gives W/2 = 80.3 N | calculated |
+| C6.4 | Hoisting test load per sling attachment (KQ = 2) | 185.5 | N | ECSS-E-ST-32-10 Table 4-2 KQ 2 | – | calculated |
+| C6.5 | Peak tension in remaining sling after loss of one leg (swing from 30°) | 203.6 | N | T = W(3 − 2 cos θ0), θ0 = 30° [point-mass pendulum] | numerical pendulum integration 203.6 N; limit θ0 → 0 gives W | calculated |
 | C6.6 | Fail-safe test load (KQ = 1) relative to nominal hoisting test load | 1.10 | – | C6.5 / C6.4 | > 1 means the sling-loss case governs | calculated |
 | C6.7b | Load per lug screw, sling-loss case shared by two screws | 102 | N | C6.5 / 2 | – | calculated |
 | C6.7 | Yield load of one M6 A4-70 screw | 9.04 | kN | As 20.1 mm², Rp0.2 450 MPa | σ·A | calculated |
@@ -292,9 +299,9 @@ The procedure audit ran on the configuration at the time of writing; rerunning a
 | C7.4 | tlm_check steps generated (a range gives two checks) | 11 |  | C7.3 | – | calculated |
 | C7.5 | COM-001 verifications on the bench as is / with a solar array simulator / orbit only | 6 / 8 / 0 |  | step classification in this script | sum = C7.2 | calculated |
 | C7.6 | Procedures scanned / audit findings | 73 / 0 |  | sim/tools/procedure_audit.py (output redirected) | procedure_index lists 73 | calculated |
-| C7.7 | TC catalogue entries / TM parameters / in HK / on demand | 233 / 458 / 323 / 129 |  | audit summary | HK + on-demand ≤ catalogue | calculated |
+| C7.7 | TC catalogue entries / TM parameters / in HK / on demand | 233 / 459 / 324 / 129 |  | audit summary | HK + on-demand ≤ catalogue | calculated |
 | C7.14 | XTCE MetaCommands / catalogue commands / names in one but not the other | 220 / 220 / 0 |  | xtce/eosat1.xml; commands/tc_catalog.yaml | set difference empty | calculated |
-| C7.15 | XTCE Parameter elements / of which packet-header fields (CCSDS, PUS, SID) | 471 / 13 |  | xtce/eosat1.xml | 471 − 13 = 458 vs 458 in parameters.yaml | calculated |
+| C7.15 | XTCE Parameter elements / of which packet-header fields (CCSDS, PUS, SID) | 472 / 13 |  | xtce/eosat1.xml | 472 − 13 = 459 vs 459 in parameters.yaml | calculated |
 | C7.8b | BATTERY cold plateau minus flight red-low / yellow-low | -5.0 / -7.0 | K | plateau -5.0 °C (H3); limits.yaml | negative = alarm in flight limit set | calculated |
 | C7.9b | BATTERY cold plateau margin to AIT red-low | +5.0 | K | AIT red-low -10.0 °C (V1-X15) | must exceed chamber tolerance 2.0 K | calculated |
 | C7.10b | BATTERY hot plateau margin to flight yellow-high | +8.0 | K | plateau 32.0 °C | positive = no hot alarm | calculated |
@@ -302,8 +309,8 @@ The procedure audit ran on the configuration at the time of writing; rerunning a
 | C7.9o | OBC cold plateau margin to AIT red-low | +2.4 | K | AIT red-low -25.0 °C (V1-X15) | must exceed chamber tolerance 2.0 K | calculated |
 | C7.10o | OBC hot plateau margin to flight yellow-high | +17.0 | K | plateau 43.0 °C | positive = no hot alarm | calculated |
 | C7.11 | FPA decontamination (+50 °C) above FPA red-high, expected alarm in TVAC bake | 32.5 | K | tc_catalog; limits 0x0408 | same as C5.15 | calculated |
-| C7.12 | Raw TM archive for 144 h of TVAC at 16 kbit/s | 1038 | MB | ttc.yaml LOW; ch10_tvac.json | 16 000/8 B/s × 518937 s | calculated |
-| C7.13 | Same with HIGH tier 128 kbit/s throughout (upper bound) | 8303 | MB | ×8 | – | calculated |
+| C7.12 | Raw TM archive for 143 h of TVAC at 16 kbit/s | 1028 | MB | ttc.yaml LOW; ch10_tvac.json | 16 000/8 B/s × 513791 s | calculated |
+| C7.13 | Same with HIGH tier 128 kbit/s throughout (upper bound) | 8221 | MB | ×8 | – | calculated |
 | P7.6 | Archive for a 14-day campaign at 16 kbit/s, 3 copies | 7.3 | GB | problem data | – | calculated |
 
 ## NUMBERS — Chapter 8: Electrical integration and functional tests
@@ -348,25 +355,25 @@ Assumptions are marked in the Inputs column. Power values are configuration valu
 | C8.15.1 | Bench integration and safe-to-mate power-ons | 90.0 | h | [ASSUMPTION: campaign schedule] | – | calculated |
 | C8.15.2 | CPTs (4 off) | 27.5 | h | [ASSUMPTION: campaign schedule] | – | calculated |
 | C8.15.3 | LPTs around vibration (6 off, 2 h) | 12.0 | h | [ASSUMPTION: campaign schedule] | – | calculated |
-| C8.15.4 | TVAC powered (90 % of 144 h) | 129.7 | h | [ASSUMPTION: campaign schedule] | – | calculated |
+| C8.15.4 | TVAC powered (90 % of 143 h) | 128.4 | h | [ASSUMPTION: campaign schedule] | – | calculated |
 | C8.15.5 | EMC and RF self-compatibility | 16.0 | h | [ASSUMPTION: campaign schedule] | – | calculated |
 | C8.15.6 | Deployment, mass properties, alignment | 8.0 | h | [ASSUMPTION: campaign schedule] | – | calculated |
 | C8.15.7 | System validation and end-to-end tests | 48.0 | h | [ASSUMPTION: campaign schedule] | – | calculated |
 | C8.15.8 | Launch-site checks | 6.0 | h | [ASSUMPTION: campaign schedule] | – | calculated |
-| C8.16 | Powered hours accumulated in the campaign | 337 | h | sum C8.15 | GEVS 2.3.4 baseline 1000 h | calculated |
+| C8.16 | Powered hours accumulated in the campaign | 336 | h | sum C8.15 | GEVS 2.3.4 baseline 1000 h | calculated |
 | C8.17 | Fraction of GEVS 1000 h baseline / 350 h failure-free window | 0.34 / 0.96 | – | C8.16 | – | calculated |
-| C8.18 | Hours in vacuum relative to GEVS 200 h in-vacuum share | 0.65 | – | C8.15.4 | – | calculated |
-| C8.19 | Total with a 500 h elevated-temperature burn-in (GEVS App. B 2.3.4 option) | 837 | h | C8.16 + 500 | – | calculated |
+| C8.18 | Hours in vacuum relative to GEVS 200 h in-vacuum share | 0.64 | – | C8.15.4 | – | calculated |
+| C8.19 | Total with a 500 h elevated-temperature burn-in (GEVS App. B 2.3.4 option) | 836 | h | C8.16 + 500 | – | calculated |
 | C8.7b | Resistance of 0.5 m of AWG 24 | 42 | mΩ | C8.7 | – | calculated |
 | C8.14b | CPT duration increase if each verification takes 1 min | 2.3 | h | C8.13 | – | calculated |
-| C8.18b | Extra vacuum hours to reach the GEVS 200 h share | 70.3 | h | C8.15.4 | = 2.9 days | calculated |
+| C8.18b | Extra vacuum hours to reach the GEVS 200 h share | 71.6 | h | C8.15.4 | = 3.0 days | calculated |
 | P8.2 | Bus current after steps 0–3 at 28.8 V | 0.260 / 0.434 / 0.469 / 0.573 | A | C8.1 | – | calculated |
 | P8.2b | Step-3 pass band at ±10 % | 0.516 – 0.630 | A | C8.1.3 | – | calculated |
 | P8.2c | Extra load implied by a 0.70 A reading at step 3 | 3.7 | W | 0.70 A × 28.8 V − 16.5 W | – | calculated |
 | P8.1 | TX LOW / RX line currents at 28.8 V | 0.174 / 0.052 | A | eps.yaml | – | calculated |
-| P8.5b | Hours after a repair at 250 h within the campaign plan / extra needed for 100 h failure-free | 87 / 13 | h | C8.16 | – | calculated |
+| P8.5b | Hours after a repair at 250 h within the campaign plan / extra needed for 100 h failure-free | 86 / 14 | h | C8.16 | – | calculated |
 | P8.7 | FPA cooler current at 27.7 V / margin to 0.8 A yellow | 0.542 A / +48% |  | limits 0x011C | – | calculated |
-| P8.5 | Campaign hours without burn-in vs 1000 h | 337 h (34%) |  | C8.16 | – | calculated |
+| P8.5 | Campaign hours without burn-in vs 1000 h | 336 h (34%) |  | C8.16 | – | calculated |
 | P8.6 | LPT with 20 TCs and 30 verifications, 30 min setup | 1.08 | h | unit times of C8.14 | < 2 h | calculated |
 
 ## V1 Chapter 9 — number log
@@ -476,7 +483,7 @@ Generated by `analysis/ch10_tvac.py` (rerun to refresh). Inputs: `tcs.yaml` netw
 | C.cold_op_power_W | 11.5 | W | OBC 6, RX 1.5, AOCS 4 (COARSE_SUN) | heaters on thermostat in addition | calculated |
 | C.sz_hot_tc_need_obc | +32.1 | C | chamber at which obc reaches its target +48.0 C | single zone | calculated |
 | C.sz_hot_tc_need_battery | +26.8 | C | chamber at which battery reaches its target +37.0 C | single zone | calculated |
-| C.sz_hot_tc_limit_battery | +35.1 | C | chamber at which battery reaches its limit +45 C | single zone | calculated |
+| C.sz_hot_tc_limit_battery | +35.2 | C | chamber at which battery reaches its limit +45 C | single zone | calculated |
 | C.sz_hot_tc_limit_obc | +49.8 | C | chamber at which obc reaches its limit +65 C | single zone | calculated |
 | C.sz_hot_tc_limit_payload | +16.6 | C | chamber at which payload reaches its limit +50 C | single zone | calculated |
 | C.sz_hot_governing | payload | - | first unit to reach a limit |  | calculated |
@@ -500,7 +507,7 @@ Generated by `analysis/ch10_tvac.py` (rerun to refresh). Inputs: `tcs.yaml` netw
 | C.tz_cold_obc_heater_W | 4.00 | W | OBC heater at cold op plateau | duty 100 % | calculated |
 | C.nonop_tc_c | -10.0 | C | cold non-op soak, everything off | spacecraft equilibrates to the chamber | calculated |
 | C.T_panel_px | +26.3 / +41.1 / -22.1 / -37.1 | C | 0x0400: hot 1-zone / hot 2-zone / cold 1-zone / cold 2-zone |  | calculated |
-| C.T_panel_mx | +26.5 / +41.3 / -22.0 / -37.0 | C | 0x0401: hot 1-zone / hot 2-zone / cold 1-zone / cold 2-zone |  | calculated |
+| C.T_panel_mx | +26.6 / +41.4 / -22.0 / -37.0 | C | 0x0401: hot 1-zone / hot 2-zone / cold 1-zone / cold 2-zone |  | calculated |
 | C.T_panel_py | +27.0 / +41.8 / -16.8 / -31.1 | C | 0x0402: hot 1-zone / hot 2-zone / cold 1-zone / cold 2-zone |  | calculated |
 | C.T_panel_my | +26.9 / +41.7 / -21.8 / -36.8 | C | 0x0403: hot 1-zone / hot 2-zone / cold 1-zone / cold 2-zone |  | calculated |
 | C.T_panel_pz | +26.9 / +41.7 / -21.8 / -36.8 | C | 0x0404: hot 1-zone / hot 2-zone / cold 1-zone / cold 2-zone |  | calculated |
@@ -508,41 +515,41 @@ Generated by `analysis/ch10_tvac.py` (rerun to refresh). Inputs: `tcs.yaml` netw
 | C.T_obc | +33.2 / +48.0 / -10.1 / -25.0 | C | 0x0406: hot 1-zone / hot 2-zone / cold 1-zone / cold 2-zone |  | calculated |
 | C.T_battery | +27.3 / +42.1 / +6.3 / -5.3 | C | 0x0407: hot 1-zone / hot 2-zone / cold 1-zone / cold 2-zone |  | calculated |
 | C.T_payload | +50.0 / +50.0 / -25.0 / -25.0 | C | 0x0603 imager body: hot 1-zone / hot 2-zone / cold 1-zone / cold 2-zone |  | calculated |
-| C.T_thruster | +27.7 / +42.6 / -21.4 / -36.5 | C | 0x0409: hot 1-zone / hot 2-zone / cold 1-zone / cold 2-zone |  | calculated |
+| C.T_thruster | +27.2 / +42.0 / -21.7 / -36.7 | C | 0x0409: hot 1-zone / hot 2-zone / cold 1-zone / cold 2-zone |  | calculated |
 | C.T_structure | +28.7 / +43.5 / -21.0 / -36.1 | C | -: hot 1-zone / hot 2-zone / cold 1-zone / cold 2-zone |  | calculated |
 | C.T_ttc | +35.9 / +50.7 / -19.1 / -34.2 | C | -: hot 1-zone / hot 2-zone / cold 1-zone / cold 2-zone |  | calculated |
 | C.T_aocs | +37.7 / +52.5 / -17.0 / -32.1 | C | -: hot 1-zone / hot 2-zone / cold 1-zone / cold 2-zone |  | calculated |
-| C.T_prop | +27.7 / +42.6 / -21.4 / -36.5 | C | -: hot 1-zone / hot 2-zone / cold 1-zone / cold 2-zone |  | calculated |
-| C.hot_balance_residual_W | -7.1e-15 | W | sum P - radiation - baseplate (2-zone hot) | should be ~0 | calculated |
+| C.T_prop | +27.2 / +42.0 / -21.7 / -36.7 | C | -: hot 1-zone / hot 2-zone / cold 1-zone / cold 2-zone |  | calculated |
+| C.hot_balance_residual_W | -6.8e-14 | W | sum P - radiation - baseplate (2-zone hot) | should be ~0 | calculated |
 | C.hand_one_node_c | +28.6 | C | one-node balance at the single-zone hot plateau | area-weighted network skin +28.3 C | calculated |
-| C.sz_hot_rad_share_pct | 41 | % | radiated / dissipated, single zone hot | baseplate 59 % | calculated |
-| T.C_total_JK | 10939 | J/K | sum of node capacitances | H4.1 10 940 | calculated |
+| C.sz_hot_rad_share_pct | 42 | % | radiated / dissipated, single zone hot | baseplate 58 % | calculated |
+| T.C_total_JK | 9859 | J/K | sum of node capacitances | H4.1 9 859 | calculated |
 | T.G_rad_WK | 1.41 | W/K | 4 sigma epsA T^3, 293 K |  | calculated |
-| T.tau_rad_h | 2.15 | h | C/G_rad | H4.4 2.15 h | calculated |
-| T.tau_bp_h | 0.89 | h | C/(G_rad + 2.0 W/K) | baseplate shortens tau | calculated |
-| T.t_1K_rad_h | 4.96 | h | tau ln(10 K / 1 K), linear |  | calculated |
-| T.t_0p1Kph_rad_h | 8.3 | h | tau ln(dT0/(0.1 K/h x tau)) | GEVS system criterion < 0.1 C/h | calculated |
-| T.t_1K_bp_h | 2.05 | h | tau ln(10 K / 1 K), linear |  | calculated |
-| T.t_0p1Kph_bp_h | 4.2 | h | tau ln(dT0/(0.1 K/h x tau)) | GEVS system criterion < 0.1 C/h | calculated |
+| T.tau_rad_h | 1.94 | h | C/G_rad | H4.4 1.94 h | calculated |
+| T.tau_bp_h | 0.80 | h | C/(G_rad + 2.0 W/K) | baseplate shortens tau | calculated |
+| T.t_1K_rad_h | 4.47 | h | tau ln(10 K / 1 K), linear |  | calculated |
+| T.t_0p1Kph_rad_h | 7.6 | h | tau ln(dT0/(0.1 K/h x tau)) | GEVS system criterion < 0.1 C/h | calculated |
+| T.t_1K_bp_h | 1.85 | h | tau ln(10 K / 1 K), linear |  | calculated |
+| T.t_0p1Kph_bp_h | 3.9 | h | tau ln(dT0/(0.1 K/h x tau)) | GEVS system criterion < 0.1 C/h | calculated |
 | T.ramp_h | 1.29 | h | largest zone change at 1 C/min | chamber transition | calculated |
-| T.to_hot_stable_h | 6.8 | h | full network: start of ramp to all units within 2 C of hot steady state | GEVS system criterion (98 % within 2 C) | calculated |
-| T.to_cold_stable_h | 9.2 | h | same, hot to cold (heaters on thermostat) |  | calculated |
+| T.to_hot_stable_h | 6.6 | h | full network: start of ramp to all units within 2 C of hot steady state | GEVS system criterion (98 % within 2 C) | calculated |
+| T.to_cold_stable_h | 9.0 | h | same, hot to cold (heaters on thermostat) |  | calculated |
 | T.cycle_linear_formula_h | 12.6 | h | 2 dT/rate + 2(2 h dwell + 3 h CPT), H4.7 formula with these plateaus | first-order lag ignored | calculated |
-| T.cycle_h | 22.0 | h | network transitions to stability + 2 x 3 h CPT |  | calculated |
+| T.cycle_h | 21.7 | h | network transitions to stability + 2 x 3 h CPT |  | calculated |
 | T.hot_cpt_hours_4cyc | 12 | h | 4 x 3 h CPT at the hot plateau | GEVS App. B suggests 100 h hot and 100 h cold failure-free | calculated |
-| T.campaign_4cyc_h | 144 | h | 4 cycles + 24 h pump/bake + 8 h set-up + 24 h balance (H4.8 assumptions) | 6.0 days | calculated |
-| T.campaign_4cyc_d | 6.0 | d |  |  | calculated |
+| T.campaign_4cyc_h | 143 | h | 4 cycles + 24 h pump/bake + 8 h set-up + 24 h balance (H4.8 assumptions) | 5.9 days | calculated |
+| T.campaign_4cyc_d | 5.9 | d |  |  | calculated |
 | T.hot_cpt_hours_12cyc | 36 | h | 12 x 3 h CPT at the hot plateau | GEVS App. B suggests 100 h hot and 100 h cold failure-free | calculated |
-| T.campaign_12cyc_h | 320 | h | 12 cycles + 24 h pump/bake + 8 h set-up + 24 h balance (H4.8 assumptions) | 13.4 days | calculated |
-| T.campaign_12cyc_d | 13.4 | d |  |  | calculated |
-| B.rate_3pct_hot_Kph | 0.41 | K/h | 0.03 x 41.2 W / 10939 J/K | compare with 0.1 C/h overall criterion | calculated |
-| B.t_to_3pct_hot_h | 5.2 | h | tau_rad ln(10 K/(rate x tau)) | first-order estimate | calculated |
-| B.rate_3pct_cold_Kph | 0.11 | K/h | 0.03 x 11.5 W / 10939 J/K | compare with 0.1 C/h overall criterion | calculated |
-| B.t_to_3pct_cold_h | 8.0 | h | tau_rad ln(10 K/(rate x tau)) | first-order estimate | calculated |
+| T.campaign_12cyc_h | 316 | h | 12 cycles + 24 h pump/bake + 8 h set-up + 24 h balance (H4.8 assumptions) | 13.2 days | calculated |
+| T.campaign_12cyc_d | 13.2 | d |  |  | calculated |
+| B.rate_3pct_hot_Kph | 0.45 | K/h | 0.03 x 41.2 W / 9859 J/K | compare with 0.1 C/h overall criterion | calculated |
+| B.t_to_3pct_hot_h | 4.7 | h | tau_rad ln(10 K/(rate x tau)) | first-order estimate | calculated |
+| B.rate_3pct_cold_Kph | 0.13 | K/h | 0.03 x 11.5 W / 9859 J/K | compare with 0.1 C/h overall criterion | calculated |
+| B.t_to_3pct_cold_h | 7.2 | h | tau_rad ln(10 K/(rate x tau)) | first-order estimate | calculated |
 | P.bat_hot_to_charge_2zone_K | 2.9 | K | 45 C minus battery at two-zone hot plateau |  | calculated |
 | P.imager_cold_below_opmin_K | 15 | K | -10 minus -25 | imager not switched on at the cold plateau | calculated |
 | P.bake_over_imager_survival_K | 5 | K | LSP 70 C minus TriScape100 +65 C survival |  | calculated |
-| P.prop_propellant_C_JK | 800 | J/K | 0.400 kg x 2000 J/(kg K) (tcs.yaml comment) | of the module's 1830 J/K | calculated |
+| P.prop_propellant_C_JK | 55 | J/K | 0.378 kg iodine x 145 J/(kg K) (tcs.yaml comment) | of the reservoir node's 200 J/K | calculated |
 | P.p1_imager_targets | -10 .. +45 | C | hypothetical +5..+30 +/- 15 | within -10..+50 operating | calculated (hypothetical input) |
 | P.p2_ramp_1cpm_h | 1.29 | h | 77.7 K at 1 C/min |  | calculated |
 | P.p2_ramp_3cpm_h | 0.43 | h | 77.7 K at 3 C/min |  | calculated |
@@ -637,22 +644,22 @@ Generated by `analysis/ch12_mass_deploy_align.py` (rerun to refresh). Inputs: `p
 
 | ID | Value | Unit | Inputs | Independent check | Label |
 |---|---|---|---|---|---|
-| W.wet_kg | 12.40 | kg | prop.yaml 12.0 + 0.400 | H6.1 | calculated |
-| W.over_cds_kg | 0.40 | kg | CDS-14.1 Table 1 6U 12.00 kg | 3.3 % | calculated |
-| W.over_cds_pct | 3.3 | % |  |  | calculated |
+| W.wet_kg | 12.378 | kg | prop.yaml 12.0 + 0.378 iodine | H6.1 | calculated |
+| W.over_cds_kg | 0.378 | kg | CDS-14.1 Table 1 6U 12.00 kg | 3.2 % | calculated |
+| W.over_cds_pct | 3.2 | % |  |  | calculated |
 | W.node_masses_kg | 9.48 | kg | tcs.yaml nodes with mass_kg |  | calculated |
-| W.rollup_dry_kg | 11.23 | kg | + battery 0.5 + bracket 0.1 + prop module dry 1.15 (tcs.yaml comments) | EOSAT1_SERIES_BASELINE 11.23 kg | calculated |
-| W.unallocated_kg | 0.77 | kg | 12.0 - roll-up | series baseline 0.77 kg | calculated |
-| W.catbed_est_kg | 0.06 | kg | 50 J/K / 900 J/(kg K) | explains H6.3 11.29 vs 11.23 | estimated |
-| W.imager_delta_kg | 0.16 | kg | TriScape100 product page 1.26 vs configured 1.10 (S1 E-14) | 21 % of the unallocated mass | calculated |
+| W.rollup_dry_kg | 10.90 | kg | + battery 0.5 + bracket 0.1 + iodine thruster dry 0.82 (tcs.yaml comments) | former module 1.15 kg gave 11.23 kg | calculated |
+| W.unallocated_kg | 1.10 | kg | 12.0 - roll-up | 0.77 kg + 0.33 kg saved against the former module (prop.yaml) | calculated |
+| W.former_rollup_dry_kg | 11.23 | kg | same with the former 1.15 kg monopropellant module (tcs.yaml at 300f32c) | comparison only | calculated |
+| W.imager_delta_kg | 0.16 | kg | TriScape100 product page 1.26 vs configured 1.10 (S1 E-14) | 15 % of the unallocated mass | calculated |
 | W.gevs_tol_g | 24.8 | g | GEVS 1.13 weight +/-0.2 % | V1-X12 asks +/-5 g | calculated |
-| G.layout_dry_kg | 12.00 | kg | S1 E-10 items incl. 0.77 kg unallocated at centre | = 12.00 kg | calculated |
-| G.cg_wet_mm | (0.0, -5.1, 0.4) | mm | body axes, origin geometric centre | S1 E-10 (0.0, -5.1, +0.4) | calculated |
-| G.cg_dry_mm | (0.0, -5.3, -1.3) | mm | body axes | S1 E-10 (0.0, -5.3, -1.3) | calculated |
-| G.margin_cds_X_mm | 39.9 | mm | CDS X (body Y): limit +/-45 mm | used 11 % of the half-width | calculated |
+| G.layout_dry_kg | 12.00 | kg | S1 E-10 items incl. 1.10 kg unallocated at centre | = 12.00 kg | calculated |
+| G.cg_wet_mm | (0.0, -5.2, -1.1) | mm | body axes, origin geometric centre | S1 ch12_mass_properties (0, -5.15, -1.07) | calculated |
+| G.cg_dry_mm | (0.0, -5.3, -2.7) | mm | body axes | S1 ch12_mass_properties (0, -5.31, -2.74) | calculated |
+| G.margin_cds_X_mm | 39.8 | mm | CDS X (body Y): limit +/-45 mm | used 11 % of the half-width | calculated |
 | G.margin_cds_Y_mm | 20.0 | mm | CDS Y (body X): limit +/-20 mm | used 0 % of the half-width | calculated |
-| G.margin_cds_Z_mm | 69.6 | mm | CDS Z (body Z): limit +/-70 mm | used 1 % of the half-width | calculated |
-| G.prop_shift_x_mm | -1.29 | mm | 0.400 kg moved 40 mm towards -X | CDS Y limit +/-20 mm | calculated |
+| G.margin_cds_Z_mm | 68.9 | mm | CDS Z (body Z): limit +/-70 mm | used 2 % of the half-width | calculated |
+| G.prop_shift_x_mm | -1.22 | mm | 0.378 kg iodine moved 40 mm towards -X | CDS Y limit +/-20 mm | calculated |
 | G.loadcell_err_mm | 0.025 | mm | sqrt(sum x_i^2) dF / W, 3 cells at 0.25 m, dF 0.01 N | negligible against fixture datum error | calculated |
 | G.cg_budget_mm | 0.77 | mm | RSS: datum transfer 0.5, table axis 0.3, fixture tare 0.5 mm [ASSUMPTIONS] | V1-X12 +/-1 mm; GEVS 1.13 +/-1.5 mm | calculated |
 | I.stowed_diag | 0.180, 0.150, 0.060 | kg m2 | aocs.yaml tensor (stowed per S1 E-15 / S4 E1) | uniform 12 kg box 0.185, 0.144, 0.061 (S1) | calculated |
@@ -661,7 +668,7 @@ Generated by `analysis/ch12_mass_deploy_align.py` (rerun to refresh). Inputs: `p
 | I.err_timing_pct | 0.005 | % | 20 periods timed to 1 ms |  | calculated |
 | I.err_total_pct | 0.50 | % | RSS timing + 0.5 % stiffness calibration | GEVS 1.13 +/-1.5 %; V1-X12 +/-5 % | calculated |
 | I.axis_offset_1mm_pct | 0.021 | % | m d^2 / I_zz for d = 1 mm | rotation axis must pass through the CG | calculated |
-| I.axis_offset_5mm_pct | 0.517 | % | m d^2 / I_zz for d = 5 mm | rotation axis must pass through the CG | calculated |
+| I.axis_offset_5mm_pct | 0.516 | % | m d^2 / I_zz for d = 5 mm | rotation axis must pass through the CG | calculated |
 | I.deployed_diag | 0.40, 0.15, 0.28 | kg m2 | stowed - stowed wings + deployed wings (thin plates) | S4 E1 0.43, 0.14, 0.30 | calculated |
 | I.deployed_vs_S4_pct | -7, +7, -6 | % | difference from S4 E1 | S4 owns the value | calculated |
 | D.gravity_torque_Nm | 0.548 | N m | 0.535 kg panel x g x 0.105 m (hinge axis horizontal) | S1 H4.2 panel mass | calculated |
@@ -695,17 +702,17 @@ Generated by `analysis/ch12_mass_deploy_align.py` (rerun to refresh). Inputs: `p
 | P.p2_friction_mu002_mNm | 11.0 | mN m | mu 0.02 |  | calculated |
 | P.p2_friction_mu002_pct | 18 | % | of 60 mN m |  | calculated |
 | P.tvar_cold_mNm | 21.6 | mN m | 12 x 1.8 |  | calculated |
-| P.unalloc_pct_wet | 6.2 | % | 0.77 / 12.40 |  | calculated |
-| P.unalloc_cg_shift_mm | 2.8 | mm | 0.77 kg at 45 mm |  | calculated |
-| P.p1_pct_halfwidth | 6.5 | % | 1.29 / 20 mm |  | calculated |
+| P.unalloc_pct_wet | 8.9 | % | 1.10 / 12.378 |  | calculated |
+| P.unalloc_cg_shift_mm | 4.0 | mm | 1.10 kg at 45 mm |  | calculated |
+| P.p1_pct_halfwidth | 6.1 | % | 1.22 / 20 mm |  | calculated |
 | P.budget_no_shift_arcsec | 15.8 | arcsec | RSS without the 15 arcsec shift |  | calculated |
 | P.threshold_arcsec | 7.3 | arcsec | a third of the budget |  | calculated |
 | P.p3_third_sigma_arcsec | 24 | arcsec | 72 / 3 |  | calculated |
 | P.p6_timing_10ms_pct | 0.05 | % | 10 ms over 20 periods |  | calculated |
-| P.p7_unalloc_left_kg | 0.61 | kg | 0.77 - 0.16 |  | calculated |
+| P.p7_unalloc_left_kg | 0.94 | kg | 1.10 - 0.16 |  | calculated |
 | P.p7_dry_kg | 12.16 | kg | 12.0 + 0.16 |  | calculated |
-| P.p7_wet_kg | 12.56 | kg | + 0.400 propellant |  | calculated |
-| P.p7_over_cds_pct | 4.7 | % |  |  | calculated |
+| P.p7_wet_kg | 12.538 | kg | + 0.378 iodine |  | calculated |
+| P.p7_over_cds_pct | 4.5 | % |  |  | calculated |
 
 ## V1 Chapter 13 — Number log
 
@@ -778,7 +785,7 @@ Each writes a JSON file of the same name beside it. All values below were produc
 Script: `python3 books/V1-assembly-integration-test/analysis/ch14_retest_cycles.py` (writes `ch14_retest_cycles.json`).
 Run 2026-12-01 against the volume baseline.
 
-Inputs: system cycle 22.04 h read from `ch10_tvac.json` (`T.cycle_h`, Chapter 10 full-network transient with a
+Inputs: system cycle 21.68 h (rerun 2026-12-04; 22.04 h before the iodine network) read from `ch10_tvac.json` (`T.cycle_h`, Chapter 10 full-network transient with a
 3 h CPT per plateau); OBC targets −25.0 to +48.0 °C (Chapter 10, V1-DR-04), ΔT = 73.0 K for the unit cycle; transition
 1 °C/min; 24 h pump-down/bake + 8 h set-up per chamber entry (NUMBERS H4.8 assumptions);
 `[ASSUMPTION: unit cycle with 1 h dwell + 1 h functional test per plateau; 8 h unit-chamber overhead]`;
@@ -787,19 +794,19 @@ system cycles; failure in cycle 2 (teaching case).
 
 | ID | Quantity | Value | Unit | Independent check | Label |
 |---|---|---|---|---|---|
-| C14.1 | System TVAC cycle duration (Chapter 10 network) | 22.04 | h | linear formula with the V1-X06 span gives 12.19 h = NUMBERS H4.7 (formula check) | read from Ch. 10 |
+| C14.1 | System TVAC cycle duration (Chapter 10 network) | 21.68 | h | linear formula with the V1-X06 span gives 12.19 h = NUMBERS H4.7 (formula check) | read from Ch. 10 |
 | C14.2 | Unit TVAC cycle duration | 6.43 | h | 2 × 73.0/60 + 2 × (1 + 1) | calculated |
 | C14.3 | GEVS minimum after system-level failure, testing remaining | 6 unit + 2 system | cycles | rule function reproduces the other GEVS §2.6.2.2.2 branches: unit-level failure → repeat all; subsystem → 4 + 2 (8 if none); system, none remaining → 10 | read/applied |
 | C14.4 | OBC cycles before the failure (failed cycle excluded) | 9 | cycles | 8 assumed + 1 system | calculated |
-| C14.5 | Option A (6 + 2): after rework, OBC total, rest of spacecraft, unit/system chamber, delta vs plan | 8 (short 4); 17; 3 (short of plan); 46.6 h / 76.1 h; 56.6 h (2.4 d) | – | – | calculated |
-| C14.6 | Option B (6 + 3) | 9 (short 3); 18; 4; 46.6 h / 98.1 h; 78.6 h (3.3 d) | – | – | calculated |
-| C14.7 | Option C (9 + 3), recommended | 12; 21; 4; 65.9 h / 98.1 h; 97.9 h (4.1 d); 0.8 d more than B | – | – | calculated |
-| C14.8 | Option D (6 + 6) | 12; 21; 7; 46.6 h / 164.2 h; 144.7 h (6.0 d) | – | – | calculated |
+| C14.5 | Option A (6 + 2): after rework, OBC total, rest of spacecraft, unit/system chamber, delta vs plan | 8 (short 4); 17; 3 (short of plan); 46.6 h / 75.4 h; 56.9 h (2.4 d) | – | – | calculated |
+| C14.6 | Option B (6 + 3) | 9 (short 3); 18; 4; 46.6 h / 97.0 h; 78.6 h (3.3 d) | – | – | calculated |
+| C14.7 | Option C (9 + 3), recommended | 12; 21; 4; 65.9 h / 97.0 h; 97.9 h (4.1 d); 0.8 d more than B | – | – | calculated |
+| C14.8 | Option D (6 + 6) | 12; 21; 7; 46.6 h / 162.1 h; 143.6 h (6.0 d) | – | – | calculated |
 | C14.9 | Vibration retest after rework | single axis, 6.8 grms, 1 min | – | GEVS §2.4.2.8, Table 2.4-4, Table 2.2-2 (NUMBERS H1.1: 6.79 grms) | read |
 | C14.10 | Variant: failure on last cycle, no system retest | 10 unit cycles, 72.3 h unit chamber, 10 after rework (short 2) | – | – | calculated |
-| C14.11 | Variant: 2 h test per plateau | cycle 20.04 h; delta A/B/C/D 58.6 / 78.6 / 97.9 / 138.7 h | – | B and C unchanged (run exactly the remaining plan) | calculated |
+| C14.11 | Variant: 2 h test per plateau | cycle 19.68 h; delta A/B/C/D 58.9 / 78.6 / 97.9 / 137.6 h | – | B and C unchanged (run exactly the remaining plan) | calculated |
 | C14.12 | OBC cold plateau below flight red-low; margin to the V1-X15 AIT red-low | −5.0; 0 | K | −25.0 − (−20); −25.0 − (−25) (Chapter 7 had 2.4 K at −22.6 °C) | calculated |
-| C14.13 | TVAC chamber time, four cycles | 144 (6.0 d) | h | Chapter 10 Table 10.4 (quoted); supersedes NUMBERS H4.8 104.7 h | read |
+| C14.13 | TVAC chamber time, four cycles | 143 (5.9 d) | h | Chapter 10 Table 10.4 (quoted); supersedes NUMBERS H4.8 104.7 h | read |
 | C14.14 | ECSS-E-ST-10-03 TRR topics | 14 (topic 1 with sub-items a–h) | – | §4.3.2.2b, read from the standard | read |
 
 ## V1 Chapter 15 — Number log
@@ -891,7 +898,7 @@ Spacecraft inputs read from `00_baseline_check.json`. Run 2026-12-01.
 | D.2 | +3 dB | ASD × 1.995, grms × 1.4125 | convention ×2 → √2 = 1.4142 | 0.1 % |
 | D.3 | Miles, f_n 150 Hz, Q 10, 0.04 g²/Hz | 9.708 grms; 3σ 29.1 g; z_rms 0.107 mm | numerical SDOF 9.715 (20–2000 Hz), 9.757 (unbounded); z_rms 0.107 mm | 0.5 % (numerator term) |
 | D.4 | Sine displacement 1.875 g at 5 Hz; crossover 12.7 mm | 18.63 mm; 6.056 Hz | velocity route 18.63 mm; back-substitution 12.70 mm | exact |
-| D.5 | Radiative τ; settle 1 K of 10 K | 2.15 h; linear τ ln 10 = 4.71 h | nonlinear ODE 4.57 h | 3 %; reproduces H4.4, H4.5 |
+| D.5 | Radiative τ; settle 1 K of 10 K | 1.94 h; linear τ ln 10 = 4.25 h | nonlinear ODE 4.12 h | 3 %; reproduces H4.4, H4.5 |
 | D.6 | Dipole field 0.01118 A·m² at 1 m; torque at 30 µT | 2.236 nT axial, 1.118 nT equatorial; 3.35 × 10⁻⁷ N·m | finite-difference gradient 2.236 nT | exact; reproduces H6.4–H6.6 |
 | D.7 | Doppler-rate at TCA, overhead pass, 513 km | ρ̈ = 104.459 m/s²; 766.6 Hz/s at 2200 MHz | central difference of ρ(t) 104.459 m/s² | exact to 5 figures |
 | D.8 | Zero-error bits for 10⁻⁵ at 95 % | 2.9957 × 10⁵ (Poisson) | exact binomial 2.9957 × 10⁵ | fifth figure |

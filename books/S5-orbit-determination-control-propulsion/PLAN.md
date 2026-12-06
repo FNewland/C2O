@@ -1,5 +1,7 @@
 # S5 — Orbit Determination, Orbit Control and Propulsion: chapter plan
 
+> **Iodine baseline (2026-12-04).** EOSAT-1's propulsion is now an NPT30-I2-class iodine gridded-ion thruster; the chapters were revised on that date (see CHANGES.md). Where this plan describes EOSAT-1's monopropellant module, read it as the former baseline that Chapters 9–16 keep as a worked example. Open question 3 (re-anchoring the generic LMP-103S thruster on the ECAPS 1 N unit) has lapsed.
+
 Plan dated 2026-12-01; updated in the editorial review of 2026-12-03 to match the chapters as written (see "As written" below, which takes precedence over the per-chapter plans where they differ). Source keys refer to `SOURCES.md`, numbers H1–H6 to `NUMBERS.md`, extensions
 X1–X7 to `EOSAT1_EXTENSIONS.md`, tools to `TOOLS.md`.
 

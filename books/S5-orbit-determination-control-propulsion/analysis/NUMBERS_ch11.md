@@ -30,3 +30,7 @@ Assumptions: the CDM of Table 11.1 is synthetic; `[ASSUMPTION: secondary HBR 0.4
 covariance held fixed through the manoeuvre (execution error shown to add ≤ 35 m along-track, `text_uncal_alongtrack_1orbit_m`).
 CARA SDK test cases not run in this pass (planned for Appendix C). Problem answers and text values: `ch11_problems_out.json`.
 
+
+## Iodine baseline revision (2026-12-04)
+
+The values above are those of the former LMP-103S module unless they are orbit-only. The scripts of this chapter were retargeted on 2026-12-04: the former values are now read from `analysis/ch09_common.py` (FORMER_MONOPROP) and reproduce the table above; the iodine-baseline values the chapter quotes are listed in `NUMBERS.md`, section "Iodine baseline numbers (4 December 2026)", rows I1 to I42.

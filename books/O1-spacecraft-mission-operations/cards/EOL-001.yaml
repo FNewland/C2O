@@ -46,11 +46,11 @@ objective:
 trigger: null
 entry_state:
   en: >-
-    NOM-014 end state (propellant depleted, propulsion inhibited, line off), or propulsion unusable and the non-compliance
-    recorded.
+    NOM-014 end state (iodine left on board recorded, propulsion inhibited, heater and line off), or propulsion unusable
+    and the non-compliance recorded.
   fr: >-
-    État final de NOM-014 (propergol épuisé, propulsion inhibée, ligne coupée), ou propulsion inutilisable et non-conformité
-    consignée.
+    État final de NOM-014 (iode restant à bord consigné, propulsion inhibée, réchauffeur et ligne coupés), ou propulsion
+    inutilisable et non-conformité consignée.
 preconditions:
 - en: End-of-life review passed; end of mission declared; advance notices sent (Chapter 19 §19.4)
   fr: Revue de fin de vie passée ; fin de mission déclarée ; préavis envoyés (chapitre 19, § 19.4)
@@ -304,7 +304,7 @@ notes:
 - en: >-
     Step 2 disables the two event-actions whose action is on the radio (S19 rules 4001 and 4003 in monitoring/s19_rules.yaml);
     MON_DISABLE also disarms every rule triggered by a monitor. Event-triggered rules that remain (SoC critical, safe-mode
-    entry, catalyst-bed and leak aborts) only switch things off or disarm.
+    entry, reservoir-hot heater-off and iodine-loss inhibit) only switch things off or disarm.
   fr: null
 - en: >-
     AOCS_RW_RAMP_DOWN wheel_idx=255 means all wheels (as in NOM-014 Step 10). EPS line indices: 3 payload, 4 FPA cooler,

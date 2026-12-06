@@ -39,7 +39,7 @@ This appendix is the verification control document (VCD) of EOSAT-1 as it stands
 
 | ID | Requirement | Methods | Level | Stage | Events | Status at AR | Note |
 |---|---|---|---|---|---|---|---|
-| R01 | Wet mass at launch <= 12.40 kg | I, A | System | Pre-launch | V01, V04, V14 | Open, launch site | Measured mass closed at AR; final weighing at the launch site (V14); CDS 6U 12.00 kg exceedance carried as a waiver by V2 |
+| R01 | Wet mass at launch <= 12.378 kg | I, A | System | Pre-launch | V01, V04, V14 | Open, launch site | Measured mass closed at AR; final weighing at the launch site (V14); CDS 6U 12.00 kg exceedance carried as a waiver by V2 |
 | R02 | Stowed envelope within 100 x 226 x 366 mm | I, T | System | Qualification/PF | V04, V07 | Closed |  |
 | R03 | CG within the CDS 6U box (+/-45, +/-20, +/-70 mm) | A, T | System | Pre-launch | V01, V04 | Closed |  |
 | R04 | Battery energy >= 100 Wh at BOL | R, T | Equipment | Acceptance | V02, V05 | Closed |  |
@@ -68,14 +68,14 @@ This appendix is the verification control document (VCD) of EOSAT-1 as it stands
 | R27 | Three independent inhibits on RF transmission | R, T, I | System | Pre-launch | V01, V13, V14 | Finding | Open: UHF beacon has two physical RF inhibits unless the deployment switches count as three (V1-DR-18) |
 | R28 | RBF pin and deployment switches remove all power | I, T | System | Pre-launch | V04, V13, V14 | Open, launch site | Ground events complete except launch-site check (V14) |
 | R29 | All 73 procedures validated against the flight database | T | System | Pre-launch | V03, V12 | Closed |  |
-| R30 | Propellant 0.400 kg loaded, module leak-tight | T, I | System | Pre-launch | V14 | Open, launch site | Ground events complete except launch-site check (V14) |
+| R30 | Iodine 0.378 kg on board as delivered, propulsion inhibits in place | I, T | System | Pre-launch | V14 | Open, launch site | Ground events complete except launch-site check (V14) |
 | R31 | Thermal model correlated to balance test data | T | System | Qualification/PF | V09 | Closed |  |
 
 *[Source: analysis/ch92_vcd_status.py; analysis/ch02_vcd_eosat1.py; Appendix F]*
 
 ## B.3 Status summary
 
-Of the 31 requirements, 18 are closed at the AR, 3 remain open for launch-site checks (final mass, the RBF pin and deployment switches in the dispenser configuration, and the propulsion module's leak status), 4 close in orbit (the 128 kbit/s rung at 10° elevation with COM-006, the pointing accuracy with COM-005, detumbling with LEOP-005 and the wing deployment with LEOP-004), and 6 carry a design-review finding. The six are the reason the AR is a decision and not a formality.
+Of the 31 requirements, 18 are closed at the AR, 3 remain open for launch-site checks (final mass, the RBF pin and deployment switches in the dispenser configuration, and the propulsion inhibits), 4 close in orbit (the 128 kbit/s rung at 10° elevation with COM-006, the pointing accuracy with COM-005, detumbling with LEOP-005 and the wing deployment with LEOP-004), and 6 carry a design-review finding. The six are the reason the AR is a decision and not a formality.
 
 - **R17 and R18, timers.** The 30-minute deployable rule is met with zero margin by the 1800 s separation timer for any automatically released deployable (V1-DR-07); the 45-minute RF rule is not met by the UHF beacon at about 31 minutes (V1-DR-02). Either the configuration changes and the inhibit test of Chapter 12 is repeated on it, or the launch provider's waiver is in the acceptance data package.
 - **R22, first mode.** With S1's stowed first-mode goal at 100 Hz, the 150 Hz requirement may not be met; the requirement as written is really the condition for deleting the sine test, and V1-DR-12 restores the sine test until the measured signature shows otherwise.

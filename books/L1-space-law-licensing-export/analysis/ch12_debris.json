@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T04:30:26+00:00",
+ "generated": "2026-12-05T01:49:23+00:00",
  "D1": {
   "natural_mean_yr": 4.951,
   "natural_solmin_yr": 14.145,
@@ -76,20 +76,47 @@
   "target_5.0yr_solmin": {
    "perigee_km": 405.8,
    "dv_mps": 29.87,
-   "prop_kg_isp196": 0.189,
-   "prop_kg_isp205": 0.181
+   "iodine": {
+    "dv_arcs_mps": 30.98,
+    "arcs": 399.5,
+    "iodine_g_rocket": 33.4,
+    "iodine_g_sim": 85.1,
+    "days": 26.2
+   },
+   "former_prop_kg_isp196": 0.189,
+   "former_prop_kg_isp205": 0.181
   },
   "target_4.0yr_solmin": {
    "perigee_km": 386.5,
    "dv_mps": 35.31,
-   "prop_kg_isp196": 0.223,
-   "prop_kg_isp205": 0.213
+   "iodine": {
+    "dv_arcs_mps": 36.63,
+    "arcs": 472.3,
+    "iodine_g_rocket": 39.5,
+    "iodine_g_sim": 100.6,
+    "days": 31.0
+   },
+   "former_prop_kg_isp196": 0.223,
+   "former_prop_kg_isp205": 0.213
   },
   "sensitivity_km_per_mps": 3.58,
-  "prop_390_kg_isp196": 0.217,
-  "prop_390_kg_isp205": 0.207,
-  "reserve_1p1_dv_mps": 37.75,
+  "iodine_390": {
+   "dv_arcs_mps": 35.6,
+   "arcs": 459.1,
+   "iodine_g_rocket": 38.4,
+   "iodine_g_sim": 97.8,
+   "days": 30.1
+  },
+  "eta_apsis": 0.964,
+  "dv_per_arc_mps": 0.0776,
+  "former_prop_390_kg_isp196": 0.217,
+  "former_prop_390_kg_isp205": 0.207,
+  "reserve_1p1_dv_mps": 39.16,
+  "former_reserve_1p1_dv_mps": 37.75,
+  "capability_iodine_mps": 354.3,
+  "disposal_fraction_of_capability": 0.1,
   "perigee_after_30mps_km": 405.3,
+  "arcs_for_30mps": 401.0,
   "residual_solmin_after_30mps_yr": 4.97,
   "six_burn_perigees_km": [
    513.0,
@@ -816,14 +843,14 @@
     "block_R": 0.95
    },
    {
-    "block": "Propulsion feed (two latch-valve branches)",
+    "block": "Neutralisers (two filaments, either works)",
     "kind": "parallel",
     "unit_R": 0.97,
     "n": 2,
     "block_R": 0.9991
    },
    {
-    "block": "Thruster, flow-control valve and catalyst bed",
+    "block": "Thruster, power unit and grids",
     "kind": "series",
     "unit_R": 0.96,
     "n": 1,
@@ -862,25 +889,20 @@
     "quantity": 2
    },
    {
-    "name": "titanium thruster and valve body",
-    "mass_kg": 0.1,
-    "quantity": 1
-   },
-   {
     "name": "fasteners",
     "mass_kg": 0.15,
     "quantity": 1
    }
   ],
-  "dca_m2": 2.3136,
+  "dca_m2": 1.9189,
   "population_density_km2": 14.0,
-  "casualty_expectation": 3.239e-05,
-  "one_in": 30873,
+  "casualty_expectation": 2.686e-05,
+  "one_in": 37224,
   "limit": 0.0001,
   "compliant": true,
-  "surviving_mass_kg": 0.325,
-  "fragments_counted": 3,
-  "check_dca_x_density": 3.239e-05,
+  "surviving_mass_kg": 0.225,
+  "fragments_counted": 2,
+  "check_dca_x_density": 2.686e-05,
   "method": "DAS-like screening: material survival rules, 15 J energy threshold, DCA with the 0.36 m^2 human area, orbit-averaged population density by inclination (2030)"
  },
  "D9": {

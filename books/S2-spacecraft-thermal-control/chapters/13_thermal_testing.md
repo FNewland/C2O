@@ -130,7 +130,7 @@ The hot-operational body total of 67.15 W sits beside the 62.65 W that Chapter 2
 
 A balance test holds each heater constant, but in orbit a panel's absorbed heat swings with the orbit: the −Y face in the hot case receives between 2.18 and 21.49 W. Two errors follow from replacing the swing by its average.
 
-The first is the swing itself. Panels with time constants of a few minutes (Chapter 5) follow the orbit. In flight the −Y panel runs from +9.8 to +36.3 °C in the hot case; in the chamber it sits at +28.3 °C. The balance test cannot show the panel's extremes, so the model's transient behaviour is checked against flight data instead (Section 14.5).
+The first is the swing itself. Panels with time constants of a few minutes (Chapter 5) follow the orbit. In flight the −Y panel runs from +10.1 to +35.9 °C in the hot case; in the chamber it sits at +28.2 °C. The balance test cannot show the panel's extremes, so the model's transient behaviour is checked against flight data instead (Section 14.5).
 
 The second is subtler. Radiation goes as T⁴, which is convex, so a node whose temperature swings radiates more on average than a node held at its mean temperature. A spacecraft absorbing the orbit's average heat at constant temperature therefore settles warmer than the orbit-average of the swinging one. Table 13.4 separates this effect from the configuration change (stowed wings, shroud at 100 K).
 
@@ -138,18 +138,21 @@ The second is subtler. Radiation goes as T⁴, which is convex, so a node whose 
 
 | Node | Flight mean (°C) | Flight min … max (°C) | Steady, flight network, average inputs (°C) | Chamber (stowed wings, 100 K shroud) (°C) | T⁴ effect (K) | Configuration effect (K) |
 |---|---|---|---|---|---|---|
-| Structure | +27.73 | +19.83 … +33.93 | +28.47 | +29.25 | 0.73 | 0.78 |
-| −Y panel | +26.58 | +9.83 … +36.26 | +27.48 | +28.33 | 0.90 | 0.85 |
-| −Z panel | +34.50 | +33.07 … +36.45 | +34.76 | +35.58 | 0.26 | 0.82 |
-| OBC | +32.26 | +26.05 … +37.73 | +32.99 | +33.76 | 0.73 | 0.78 |
-| Battery | +23.19 | +20.23 … +25.93 | +24.01 | +24.64 | 0.82 | 0.62 |
-| Imager | +38.03 | +37.08 … +38.97 | +38.29 | +39.11 | 0.27 | 0.82 |
+| Structure | +27.67 | +20.04 … +33.80 | +28.37 | +29.14 | 0.70 | 0.77 |
+| −Y panel | +26.53 | +10.09 … +35.94 | +27.40 | +28.24 | 0.87 | 0.84 |
+| −Z panel | +34.47 | +33.08 … +36.39 | +34.72 | +35.54 | 0.25 | 0.82 |
+| OBC | +32.19 | +26.29 … +37.48 | +32.89 | +33.66 | 0.69 | 0.77 |
+| Battery | +23.13 | +20.32 … +25.73 | +23.93 | +24.54 | 0.79 | 0.62 |
+| Imager | +38.00 | +37.09 … +38.91 | +38.26 | +39.08 | 0.25 | 0.82 |
+| Propulsion module | +23.54 | +15.00 … +36.84 | +24.24 | +25.04 | 0.70 | 0.80 |
 
 *[Source: `analysis/ch13_chamber.py`, network of `analysis/ch13_netlib.py`.]*
 
 The network calculations of Chapters 13 to 15 use `analysis/ch13_netlib.py`, a compact explicit implementation of the same node equations as the book's main solver of Chapter 6, written separately so that the two can check each other. It agrees with the simulator's own solver to 4 × 10⁻¹² K in steady state and to the 0.03 K level in transient (Worked examples 14.1 and 14.3). Its load convention differs from Chapter 6's in one place: the AOCS line carries the 12 W configured in `simulation.yaml` instead of the 9 W default of the bare test harness, and in the hot case 8.6 W so that the total matches the simulator's measured 41.6 W.
 
-The chamber reads 1.1 to 1.8 K above the flight mean for every node. About half of that comes from holding the heat constant, and half from stowing the wings, whose 1.0 W/K stowed contact (`tcs.yaml stowed_wing_contact_w_per_k`) and missing radiating area change the ±Y panels' balance. None of this is an error in the test. It means the model must be correlated in the test configuration, with the test's heater powers and shroud, and only then flown in the flight configuration (Section 14.4). Comparing balance temperatures directly with flight predictions would mistake 1.5 K of test configuration for model error, almost a third of the GEVS 5 °C post-correlation uncertainty.
+The chamber reads 1.1 to 1.7 K above the flight mean for every node. About half of that comes from holding the heat constant, and half from stowing the wings, whose 1.0 W/K stowed contact (`tcs.yaml stowed_wing_contact_w_per_k`) and missing radiating area change the ±Y panels' balance. None of this is an error in the test. It means the model must be correlated in the test configuration, with the test's heater powers and shroud, and only then flown in the flight configuration (Section 14.4). Comparing balance temperatures directly with flight predictions would mistake 1.5 K of test configuration for model error, almost a third of the GEVS 5 °C post-correlation uncertainty.
+
+The propulsion module shows the first of these errors at its sharpest. On its 1.0 W/K doubler to the −X panel it swings by 21.8 K over the hot orbit, from +15.0 to +36.8 °C, while the balance case holds it at +25.0 °C. Its hot margin is zero before any firing (Chapter 11, S2-DR-19), so its orbital maximum has to be correlated from transient data, either a transient balance phase that steps the −X heater through the orbit or flight data, and its firing peak from a hot-firing or simulated-arc case.
 
 ### 13.3.4 Interfaces and zero-Q guard heaters
 
@@ -191,27 +194,27 @@ The time constant that matters is that of the whole spacecraft. A unit's local t
 
 *Inputs.* The network of `tcs.yaml` in the chamber configuration: wings stowed, body faces radiating to a 100 K shroud, absorbed-flux heaters at the hot-case powers of Table 13.3, hot-case dissipation (41.55 W, the loads that reproduce the simulator's measured 41.6 W; NUMBERS_ch13). Starting offset ΔT₀ = 5 K on every node; criterion r* = 0.1 °C/h (GEVS §2.6.4.2.5).
 
-*Method 1, single node.* The capacitance of all sixteen nodes is 10 939 J/K (with the stowed wings, which are now tied to the body). The body faces' εA is 0.2470 m². At the chamber-steady structure temperature of 302.4 K the linearised radiative conductance to the shroud is
+*Method 1, single node.* The capacitance of all sixteen nodes is 9859 J/K (with the stowed wings, which are now tied to the body). The body faces' εA is 0.2470 m². At the chamber-steady structure temperature of 302.3 K the linearised radiative conductance to the shroud is
 
-$$G_{rad} = 4\sigma\, \varepsilon A\, T^3 = 1.549\ \mathrm{W/K}$$
+$$G_{rad} = 4\sigma\, \varepsilon A\, T^3 = 1.548\ \mathrm{W/K}$$
 
-so τ = 10 939 / 1.549 = 7060 s (1.96 h). The initial rate is 5 K / 7060 s = 2.55 °C/h, and
+so τ = 9859 / 1.548 = 6370 s (1.77 h). The initial rate is 5 K / 6370 s = 2.83 °C/h, and
 
-$$t^* = 7060 \ln\!\left(\frac{5}{7060 \times 2.78\times10^{-5}}\right) = 22\,864\ \mathrm{s} = 6.35\ \mathrm{h}$$
+$$t^* = 6370 \ln\!\left(\frac{5}{6370 \times 2.78\times10^{-5}}\right) = 21\,284\ \mathrm{s} = 5.91\ \mathrm{h}$$
 
-*Method 2, network eigenmodes.* Linearising the network about its chamber steady state gives the matrix $\mathbf{C}^{-1}\mathbf{J}$ (Chapter 6). Its slowest time constant is τ₁ = 9014 s (2.50 h), followed by 5477, 2660 and 2036 s. The slowest mode is slower than the single-node estimate because the imager and its −Z radiator form an island on 0.06 W/K of mounts (Chapter 8), and the propulsion module's 1830 J/K sits on 0.7 W/K: both lag the structure. With τ₁, t* = 26 990 s = 7.50 h.
+*Method 2, network eigenmodes.* Linearising the network about its chamber steady state gives the matrix $\mathbf{C}^{-1}\mathbf{J}$ (Chapter 6). Its slowest time constant is τ₁ = 7909 s (2.20 h), followed by 5386, 3605 and 2143 s. The slowest mode is slower than the single-node estimate because the imager and its −Z radiator form an island on 0.06 W/K of mounts (Chapter 8) that lags the structure; the island also has a mode of its own, the 5386 s one. The 3605 s mode is the iodine reservoir, 200 J/K behind 0.057 W/K (a local time constant of 3509 s). The iodine module body, 600 J/K on 1.4 W/K, follows the structure closely. The former monopropellant module, 1830 J/K on 0.7 W/K, lagged as well and made τ₁ 9014 s. With τ₁, t* = 24 714 s = 6.87 h.
 
-*Method 3, numerical.* Integrating the full nonlinear network from its steady state plus 5 K, the largest rate among 13 sensor nodes falls below 0.1 °C/h after 7.95 h (Figure 13.3).
+*Method 3, numerical.* Integrating the full nonlinear network from its steady state plus 5 K, the largest rate among 13 sensor nodes falls below 0.1 °C/h after 7.26 h (Figure 13.3).
 
-*Result.* The balance criterion is met about 8 h after a 5 K disturbance, and the case lasts about 12 h with the 4 h hold.
+*Result.* The balance criterion is met about 7.3 h after a 5 K disturbance, and the case lasts about 11.3 h with the 4 h hold.
 
-*Sanity check.* The single-node method is fastest because it ignores the slow islands; the eigenmode estimate is within 6 % of the numerical result, the remainder being the faster modes' contribution early on. Local time constants confirm that no unit on its own is the bottleneck: structure 311 s, OBC 473 s, imager 651 s, battery 1800 s. A battery left to itself would meet the criterion in 2.30 h; it is the spacecraft-wide mode that takes 8 h.
+*Sanity check.* The single-node method is fastest because it ignores the slow islands; the eigenmode estimate is within 6 % of the numerical result, the remainder being the faster modes' contribution early on. Local time constants confirm that no unit on its own is the bottleneck: structure 311 s, OBC 473 s, imager 651 s, battery 1800 s. A battery left to itself would meet the criterion in 2.30 h; it is the spacecraft-wide mode that takes 7.3 h.
 
 *[Source: `analysis/ch13_stabilisation.py`; NUMBERS_ch13.]*
 
 ![Figure 13.3](figures/out/fig_S2_13_3_stability.png)
 
-**Figure 13.3** — Approach to the GEVS balance criterion from a 5 K step: the largest rate among the sensor nodes of the full network, and the decay of the slowest eigenmode alone (τ₁ = 2.50 h). The shaded band is the 4 h hold.
+**Figure 13.3** — Approach to the GEVS balance criterion from a 5 K step: the largest rate among the sensor nodes of the full network, and the decay of the slowest eigenmode alone (τ₁ = 2.20 h). The shaded band is the 4 h hold.
 
 Stabilisation time grows with capacitance and falls with the conductance to the sink, and it is the conductance that the test engineer can change. A colder shroud does not help much, because the spacecraft's own emission dominates. What helps is starting each case close to its end state: running the model beforehand to pick the starting temperatures, and overdriving the heaters for the first hour, can halve the wait. GEVS also offers an energy criterion, in which a zone is stable when its stored-energy change is about 3 % of its dissipation [GEVS §2.6.4.2.5]; for thermostat-controlled heaters, the duty must repeat within 5 % over three cycles.
 
@@ -223,9 +226,9 @@ A thermal-vacuum cycle has four parts: a transition to the hot plateau, a hot dw
 
 **Worked example 13.2 — Chamber time for EOSAT-1's thermal campaign**
 
-*Inputs.* System plateaus on the structure from Section 13.7: hot +45.4 °C, cold −12.8 °C. Article modelled as one node, C = 10 939 J/K, coupled to a controlled plate through its rails by 1.0 W/K [ASSUMPTION: four hard-anodised rails clamped to the plate] and to a shroud that tracks the plate. The plate is driven 10 K beyond the target until the article is within 2 °C of it (GEVS's plateau tolerance), and the article's rate is capped at 1 °C/min. Dwell, tailored per GEVS Appendix B: time to 0.1 °C/h from the 2 °C end point plus a 2 h functional test [ASSUMPTION]; or the GEVS system default of 24 h. Fixed blocks [ASSUMPTION]: pump-down 8 h, bakeout 24 h, return to ambient 6 h, three balance cases of 11.95 h each (Worked example 13.1).
+*Inputs.* System plateaus on the structure from Section 13.7: hot +45.4 °C, cold −12.8 °C. Article modelled as one node, C = 9859 J/K, coupled to a controlled plate through its rails by 1.0 W/K [ASSUMPTION: four hard-anodised rails clamped to the plate] and to a shroud that tracks the plate. The plate is driven 10 K beyond the target until the article is within 2 °C of it (GEVS's plateau tolerance), and the article's rate is capped at 1 °C/min. Dwell, tailored per GEVS Appendix B: time to 0.1 °C/h from the 2 °C end point plus a 2 h functional test [ASSUMPTION]; or the GEVS system default of 24 h. Fixed blocks [ASSUMPTION]: pump-down 8 h, bakeout 24 h, return to ambient 6 h, three balance cases of 11.26 h each (Worked example 13.1).
 
-*Method.* Integrate each transition numerically; time constants at the plateaus are C/(G_plate + 4σεAT³): 1.08 h hot, 1.53 h cold. Add dwells and fixed blocks.
+*Method.* Integrate each transition numerically; time constants at the plateaus are C/(G_plate + 4σεAT³): 0.97 h hot, 1.38 h cold. Add dwells and fixed blocks.
 
 *Result.*
 
@@ -233,24 +236,24 @@ A thermal-vacuum cycle has four parts: a transition to the hot plateau, a hot dw
 
 | Option | TVAC (h) | Total chamber (h) | Total (days) | Hot dwell (h) | Cold dwell (h) |
 |---|---|---|---|---|---|
-| 4 cycles, tailored dwells (X7) | 63.2 | 137.0 | 5.7 | 20.6 | 23.7 |
-| 12 cycles, tailored dwells | 187.9 | 261.7 | 10.9 | 61.8 | 71.2 |
-| 4 cycles, 24 h dwells | 210.9 | 284.7 | 11.9 | 96.0 | 96.0 |
-| 12 cycles, 24 h dwells | 630.9 | 704.7 | 29.4 | 288.0 | 288.0 |
+| 4 cycles, tailored dwells (X7) | 59.5 | 131.3 | 5.5 | 19.8 | 22.7 |
+| 12 cycles, tailored dwells | 177.0 | 248.8 | 10.4 | 59.3 | 68.2 |
+| 4 cycles, 24 h dwells | 209.0 | 280.8 | 11.7 | 96.0 | 96.0 |
+| 12 cycles, 24 h dwells | 625.5 | 697.2 | 29.1 | 288.0 | 288.0 |
 
 *[Source: `analysis/ch13_stabilisation.py`.]*
 
-One transition up takes 1.95 h and one down 2.56 h; each tailored dwell is 5.15 h hot and 5.93 h cold.
+One transition up takes 1.76 h and one down 2.30 h; each tailored dwell is 4.94 h hot and 5.68 h cold.
 
-*Sanity check.* A transition of 58 K at the 1 °C/min cap alone would take 58 min; the computed 1.95 h is longer because the rate falls as the article approaches the plate, as a first-order system must. The tailored 4-cycle option lands at 5.7 days, consistent with the one-week CubeSat TVAC slots that university facilities commonly offer.
+*Sanity check.* A transition of 58 K at the 1 °C/min cap alone would take 58 min; the computed 1.76 h is longer because the rate falls as the article approaches the plate, as a first-order system must. The tailored 4-cycle option lands at 5.5 days, consistent with the one-week CubeSat TVAC slots that university facilities commonly offer.
 
-The table frames the tailoring decision. Twelve cycles with tailored dwells cost five more chamber days than four, and give 62 hot-dwell hours against 21. Neither tailored option reaches the 100 hours hot and cold that GEVS Appendix B associates with a low risk of missing a temperature-dependent fault; 24 h dwells do, at 12 or 29 days. A project that chooses four cycles accepts that risk and should say so in its verification plan, or recover some of it by a long hot burn-in at unit level, which Appendix B offers as an alternative to extra cycles.
+The table frames the tailoring decision. Twelve cycles with tailored dwells cost five more chamber days than four, and give 59 hot-dwell hours against 20. Neither tailored option reaches the 100 hours hot and cold that GEVS Appendix B associates with a low risk of missing a temperature-dependent fault; 24 h dwells do, at 12 or 29 days. A project that chooses four cycles accepts that risk and should say so in its verification plan, or recover some of it by a long hot burn-in at unit level, which Appendix B offers as an alternative to extra cycles.
 
 Figure 13.1 lays the tailored option out as a timeline.
 
 ![Figure 13.1](figures/out/fig_S2_13_1_profiles.png)
 
-**Figure 13.1** — Notional EOSAT-1 protoflight thermal campaign (tailored, four cycles): pump-down, bakeout at an assumed level, the three balance cases at their measured structure temperatures, four TVAC cycles between the system plateaus, return to ambient. The transitions into the balance cases (2 h each) bring the total in the figure to 143 h against 137.0 h in Table 13.5.
+**Figure 13.1** — Notional EOSAT-1 protoflight thermal campaign (tailored, four cycles): pump-down, bakeout at an assumed level, the three balance cases at their measured structure temperatures, four TVAC cycles between the system plateaus, return to ambient. The transitions into the balance cases (2 h each) bring the total in the figure to 137.3 h against 131.3 h in Table 13.5.
 
 ### 13.5.4 Turn-on, functional tests and failure criteria
 
@@ -262,7 +265,7 @@ Failure criteria are written before the test: any unit outside its performance s
 
 In vacuum, adhesives, potting, cable insulation and paints release volatile material. Some of it condenses on cold surfaces, such as the imager's optics and the FPA (held at −15 °C), and the radiator. The CubeSat Design Specification limits materials to a total mass loss (TML) of at most 1.0 % and collected volatile condensable material (CVCM) of at most 0.1 %, the screening values of the standard outgassing test, and leaves the TVAC bakeout requirements to the launch provider [CDS-14.1 §2.1.7, §3.2]. GEVS adds that contamination must be measured during the test, at minimum with a temperature-controlled quartz crystal microbalance (TQCM) for the accretion rate and a cold finger to identify the contaminants, though Appendix B waives the TQCM when the CubeSat meets the bakeout time-at-temperature requirement [GEVS §2.6.5; App. B §2.6.2].
 
-For EOSAT-1 the bakeout is constrained by the lowest non-operating maximum among its units, the BPX battery's +60 °C (X1), and by the launch provider's requirement. The campaign of Figure 13.1 places a 24 h bakeout before the balance cases. The imager carries its own decontamination heater (`tcs.yaml` parameter 0x0418 `decontamination_active`), used to drive condensed material off the cold FPA in flight; its first use is a commissioning activity (Chapter 15).
+For EOSAT-1 the bakeout was set by the lowest non-operating maximum among its units, the BPX battery's +60 °C (X1), and by the launch provider's requirement. The iodine thruster lowers that ceiling. Its published range is an operating range of −40 to +50 °C, with no separate non-operating maximum, and its propellant is a solid that sublimes faster as it warms (vapour pressure 0.28 kPa at 50 °C, against 0.03 kPa at 20 °C, in the iodine baseline note's fit). Baking the assembled spacecraft above +50 °C would take the unit outside its published range and lose iodine; V1 records this for its own bake-out levels as V1-DR-19 and recommends baking the bus without the thruster until the supplier gives a non-operating limit. The campaign of Figure 13.1 places a 24 h bakeout before the balance cases. The imager carries its own decontamination heater (`tcs.yaml` parameter 0x0418 `decontamination_active`), used to drive condensed material off the cold FPA in flight; its first use is a commissioning activity (Chapter 15).
 
 ## 13.7 EOSAT-1's thermal test campaign
 
@@ -321,12 +324,12 @@ The answer follows the usual practice for a system with one narrow unit: run the
 The campaign that results, consistent with X7 and with the series model philosophy of a protoflight model plus engineering models for the avionics [EOSAT1_SERIES_BASELINE]:
 
 1. **Pre-test prediction.** The model is run in the chamber configuration (stowed wings, shroud, heater powers of Table 13.3, flight dissipation) for every case and every plateau; predicted temperatures and heater powers go into the test procedure as expected values with tolerances. GEVS asks that any difference between pre-test prediction and test above 3 °C be assessed [GEVS §2.6.4.5].
-2. **Bakeout** at the highest level the battery's +60 °C non-operating maximum and the launch provider allow, with a cold finger, before any cold plateau.
-3. **Thermal balance**: hot operational, cold operational and survival (unpowered or minimal, per GEVS Appendix B), each to < 0.1 °C/h for 4 h, about 12 h each. A fourth, designed case is recommended by Chapter 14 to separate poorly identifiable parameters.
+2. **Bakeout** at the highest level the battery's +60 °C non-operating maximum and the launch provider allow, with a cold finger, before any cold plateau, and with the iodine thruster removed unless its supplier qualifies it above +50 °C (§13.6).
+3. **Thermal balance**: hot operational, cold operational and survival (unpowered or minimal, per GEVS Appendix B), each to < 0.1 °C/h for 4 h, about 11 h each. A fourth, designed case is recommended by Chapter 14 to separate poorly identifiable parameters.
 4. **Thermal vacuum**: four cycles between +45.4 and −12.8 °C on the structure, tailored dwells with functional tests and hot and cold turn-on, ±2 °C tolerance, ≤ 1 °C/min. The deviation from GEVS's 12 cycles and 100-hour failure-free goal is argued in the verification plan.
 5. **Post-test**: correlation (Chapter 14), flight predictions with 5 K uncertainty, and the verification close-out.
 
-Total chamber time for this plan is 137.0 h, about six days.
+Total chamber time for this plan is 131.3 h, about five and a half days.
 
 ### 13.7.4 Design-review finding
 
@@ -334,13 +337,13 @@ Total chamber time for this plan is 137.0 h, about six days.
 
 ## Summary
 
-A thermal-balance test measures the temperatures of a spacecraft under known heat inputs so that its model can be corrected; a thermal-vacuum test takes powered hardware past its flight extremes to find faults and show performance. In a chamber, a black LN₂ shroud stands in for space and per-face heaters or plates deliver the orbit-average absorbed heat; for EOSAT-1 these range from 2.56 W on the never-sunlit +Y face to 19.80 W on ±X. Holding the heat constant and stowing the wings make the chamber read about 1.5 K warmer than the flight orbit-average, so the model is correlated in the test configuration. Stabilisation is governed by the spacecraft's slowest eigenmode (2.50 h for EOSAT-1), which makes each balance case about 12 h long. A tailored campaign of three balance cases and four TVAC cycles needs about six chamber days; GEVS's full prescription would need up to 29. The imager, isolated on its radiator, sets both system plateaus at +45.4 and −12.8 °C, and the datasheet-based allowables of X1 put protoflight levels outside the units' ratings (S2-DR-13).
+A thermal-balance test measures the temperatures of a spacecraft under known heat inputs so that its model can be corrected; a thermal-vacuum test takes powered hardware past its flight extremes to find faults and show performance. In a chamber, a black LN₂ shroud stands in for space and per-face heaters or plates deliver the orbit-average absorbed heat; for EOSAT-1 these range from 2.56 W on the never-sunlit +Y face to 19.80 W on ±X. Holding the heat constant and stowing the wings make the chamber read about 1.5 K warmer than the flight orbit-average, so the model is correlated in the test configuration. Stabilisation is governed by the spacecraft's slowest eigenmode (2.20 h for EOSAT-1), which makes each balance case about 11 h long. A tailored campaign of three balance cases and four TVAC cycles needs about five and a half chamber days; GEVS's full prescription would need up to 29. The imager, isolated on its radiator, sets both system plateaus at +45.4 and −12.8 °C, and the datasheet-based allowables of X1 put protoflight levels outside the units' ratings (S2-DR-13).
 
 ## Problems
 
 **13.1** For the iOBC-class OBC (−25 … +65 °C), give (a) the band its pre-correlation prediction must lie in under Chapter 1's ECSS reading, (b) the ECSS acceptance and qualification ranges, (c) the GEVS protoflight test range and the band its prediction must lie in after the 5 °C uncertainty margin.
 
-**13.2** Treat the whole of EOSAT-1 in the chamber as one node, C = 10 939 J/K, radiating εA = 0.2470 m² to a black shroud at 302.4 K mean temperature. How long does it take to meet 0.1 °C/h from a 5 K offset, and how long is the balance case with its 4 h hold?
+**13.2** Treat the whole of EOSAT-1 in the chamber as one node, C = 9859 J/K, radiating εA = 0.2470 m² to a black shroud at 302.3 K mean temperature. How long does it take to meet 0.1 °C/h from a 5 K offset, and how long is the balance case with its 4 h hold?
 
 **13.3** The battery is held by a fixed-setpoint thermostat at ON +5 °C with ±0.5 K sensors. Using GEVS's 5 °C cold margin for fixed-setpoint heaters, what is its cold protoflight test level, and how should the test plan handle the fact that this lies below the 0 °C charge limit?
 
@@ -359,14 +362,14 @@ A thermal-balance test measures the temperatures of a spacecraft under known hea
 ### Answers
 
 **13.1** (a) −15 … +55 °C; (b) acceptance −30 … +70 °C, qualification −35 … +75 °C; (c) protoflight −35 … +75 °C, prediction within −20 … +60 °C.
-**13.2** τ = 1.96 h; t* = 6.35 h; 10.35 h with the hold.
+**13.2** τ = 1.77 h; t* = 5.91 h; 9.91 h with the hold.
 **13.3** −0.5 °C. Test the cold plateau with charging inhibited, against the −20 °C discharge limit; demonstrate charging only at or above 0 °C.
-**13.4** Average 13.61 W, range 2.18–21.49 W; flight panel +9.8 … +36.3 °C; chamber +28.3 °C constant. The test cannot show the panel's 26 K orbital swing.
-**13.5** 137.0 h (4, tailored), 261.7 h (12, tailored), 284.7 h (4, 24 h dwells), 704.7 h (12, 24 h dwells).
+**13.4** Average 13.61 W, range 2.18–21.49 W; flight panel +10.1 … +35.9 °C; chamber +28.2 °C constant. The test cannot show the panel's 26 K orbital swing.
+**13.5** 131.3 h (4, tailored), 248.8 h (12, tailored), 280.8 h (4, 24 h dwells), 697.2 h (12, 24 h dwells).
 **13.6** One possible answer: 14 on network nodes, 6 extra on faces, 6 on heaters (pairs on three), 2 on harness guards: 28.
 **13.7** 0.16 g lost; at most 0.01 g condensable; yes (TML ≤ 1.0 %, CVCM ≤ 0.1 %).
 **13.8** +22.1 °C, −6.2 °C, −17.9 °C. Tumbling shares the Sun among all faces, so −Y loses its permanent sunlight while +Y gains some.
-**13.9** τ = 1800 s; 2.30 h. In the spacecraft the mounts drift with the slowest whole-body mode (τ₁ = 2.50 h).
+**13.9** τ = 1800 s; 2.30 h. In the spacecraft the mounts drift with the slowest whole-body mode (τ₁ = 2.20 h).
 
 ## References
 

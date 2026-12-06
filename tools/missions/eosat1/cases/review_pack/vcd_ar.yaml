@@ -1,0 +1,246 @@
+schema: c2o.se_trace.vcd/1
+title: EOSAT-1 verification control document at the acceptance review, with tool evidence
+source: books/D2-space-systems-engineering/analysis/ch13_verification.py (VCD); D2
+  extensions X-04, X-07
+note: '[ASSUMPTION D2 X-04, X-07] The planned stage of each line is D2''s verification
+  plan; the status is the state at the AR. IOV lines close by in-orbit verification
+  at the CRR. Statuses: closed, closed-rfd (deviation), closed-ops (operating constraint),
+  open-iov, open-ncr. tests/test_eosat1.py checks this file against the book''s list
+  line by line.'
+stages:
+- SRR
+- PDR
+- CDR
+- QR
+- AR
+- ORR
+- CRR
+at: AR
+lines:
+- id: MR-001
+  level: mission
+  method:
+  - T
+  - D
+  closes_at: IOV
+  status: open-iov
+  evidence: EM band test at QR; first light and calibration COM-011/012
+- id: MR-002
+  level: mission
+  method:
+  - A
+  closes_at: CDR
+  status: closed
+  evidence: orbit.yaml, mission.yaml; launch-provider orbit
+- id: MR-003
+  level: mission
+  method:
+  - A
+  - R
+  closes_at: CDR
+  status: closed
+  evidence: prop.yaml 2-yr dV budget; eps.yaml 3-yr EOL case
+- id: SR-MASS-001
+  level: system
+  method:
+  - I
+  closes_at: AR
+  status: open-ncr
+  evidence: EV-MFG-0001
+- id: SR-PWR-001
+  level: system
+  method:
+  - A
+  - T
+  closes_at: AR
+  status: closed
+  evidence: power_budget.py worst beta; array illumination test at AR
+- id: SR-PWR-002
+  level: system
+  method:
+  - A
+  - R
+  closes_at: CDR
+  status: closed-ops
+  evidence: imaging duty <= 77.9 % rule in the flight operations manual
+- id: SR-LNK-001
+  level: system
+  method:
+  - A
+  - T
+  closes_at: AR
+  status: closed
+  evidence: link_budget_ladder.py; RF compatibility test with a station
+- id: SR-DAT-001
+  level: system
+  method:
+  - A
+  - D
+  closes_at: ORR
+  status: closed
+  evidence: end-to-end data-flow test, image dump at 128 kbit/s
+- id: SR-DV-001
+  level: system
+  method:
+  - A
+  closes_at: CDR
+  status: closed
+  evidence: rocket equation, capability 354.3 vs 65.76 m/s
+- id: SR-EOL-001
+  level: system
+  method:
+  - A
+  closes_at: CDR
+  status: open-ncr
+  evidence: 'dvbud disposal: 5.19 yr'
+- id: SR-RED-001
+  level: system
+  method:
+  - R
+  - I
+  closes_at: AR
+  status: closed
+  evidence: EV-MFG-0002
+- id: SR-AOCS-001
+  level: system
+  method:
+  - A
+  - T
+  closes_at: IOV
+  status: open-iov
+  evidence: AOCS simulation (CDR); sensor tests (QR); COM-003/005 in orbit
+- id: SR-PL-001
+  level: system
+  method:
+  - A
+  - T
+  closes_at: IOV
+  status: open-iov
+  evidence: payload.yaml geometry 33.4 m; EM optical test; first light
+- id: SR-THM-001
+  level: system
+  method:
+  - A
+  - T
+  closes_at: AR
+  status: open-ncr
+  evidence: tcs.yaml network; PFM thermal-vacuum; S2 findings open
+- id: SR-LCH-001
+  level: system
+  method:
+  - T
+  closes_at: AR
+  status: closed
+  evidence: PFM random vibration at protoflight level 8.19 grms (V1)
+- id: SR-RAD-001
+  level: system
+  method:
+  - A
+  closes_at: CDR
+  status: closed
+  evidence: dose-depth analysis with 2.5 mm Al (D3)
+- id: SR-WDG-001
+  level: subsystem
+  method:
+  - I
+  - T
+  closes_at: AR
+  status: open-ncr
+  evidence: obdh.yaml 30 s; manual states 10 s (S6/S7)
+- id: SR-CLK-001
+  level: subsystem
+  method:
+  - A
+  - T
+  closes_at: AR
+  status: open-ncr
+  evidence: obdh.yaml 12 ppm; manual states < 1 ms/day (S6/S7)
+- id: SR-FDIR-001
+  level: system
+  method:
+  - T
+  - D
+  closes_at: ORR
+  status: closed
+  evidence: 17 protection rules exercised on FlatSat and simulator
+- id: SR-ITU-001
+  level: system
+  method:
+  - A
+  closes_at: CDR
+  status: open-ncr
+  evidence: S-band PFD vs ITU RR Article 21 (L1, S8 finding)
+- id: SR-CDS-001
+  level: system
+  method:
+  - I
+  - T
+  closes_at: AR
+  status: open-ncr
+  evidence: first transmission vs CDS 45-min rule (V2, V1 finding)
+- id: SR-DRAG-001
+  level: system
+  method:
+  - A
+  closes_at: CDR
+  status: open-ncr
+  evidence: drag area 0.07 m2 below 0.0827 m2 ram face (S5 finding)
+- id: SR-PROP-001
+  level: subsystem
+  method:
+  - T
+  - D
+  closes_at: ORR
+  status: closed
+  evidence: 'arm interlocks: PFM functional test; simulator demonstration'
+- id: IR-EPS-001
+  level: interface
+  method:
+  - T
+  closes_at: QR
+  status: closed
+  evidence: EV-AIT-TR-AIT-EPS-001B-EX-01
+- id: IR-PL-001
+  level: interface
+  method:
+  - T
+  closes_at: QR
+  status: closed
+  evidence: 'EM imager on FlatSat: 5.0 V rail, 5.5 / 2.4 W'
+- id: IR-TTC-001
+  level: interface
+  method:
+  - T
+  closes_at: AR
+  status: closed
+  evidence: PFM RF test, 2025.0 / 2200.0 MHz
+- id: IR-GS-001
+  level: interface
+  method:
+  - A
+  closes_at: ORR
+  status: closed
+  evidence: station acceptance data, G/T 18.5-22.0 dB/K
+- id: OR-001
+  level: operations
+  method:
+  - T
+  - D
+  closes_at: ORR
+  status: closed
+  evidence: separation-timer test (AR); LEOP simulation (ORR)
+- id: OR-002
+  level: operations
+  method:
+  - T
+  - D
+  closes_at: ORR
+  status: closed
+  evidence: 'command-loss switch: FlatSat test; simulator run 24 h'
+- id: OR-003
+  level: operations
+  method:
+  - D
+  closes_at: ORR
+  status: closed
+  evidence: 73 cards flown on the simulator; static audit, 0 findings

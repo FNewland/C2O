@@ -1,0 +1,46 @@
+schema: c2o.ait_kit.evidence/1
+report: TR-AIT-EPS-001B-EX
+run_id: RUN-EXAMPLE-001
+procedure: AIT-EPS-001B v1.0
+synthetic: true
+items:
+- requirement: R-EPS-BUS
+  text: Bus voltage within the console band in all tested states
+  method: T
+  card_steps:
+  - '1'
+  - '7'
+  steps_checked: 11
+  verdict: verified
+  evidence:
+    procedure: AIT-EPS-001B v1.0
+    run_id: RUN-EXAMPLE-001
+    steps:
+    - '1.1'
+    - '1.2'
+    - '1.3'
+    - '1.5'
+    - '7.3'
+    - '7.4'
+    - '7.5'
+    - '7.6'
+    - '7.7'
+    - '7.8'
+    - '7.9'
+- requirement: R-EPS-BAT
+  text: Battery voltage and SoC telemetry within range
+  method: T
+  card_steps:
+  - '2'
+  steps_checked: 6
+  verdict: verified
+  evidence:
+    procedure: AIT-EPS-001B v1.0
+    run_id: RUN-EXAMPLE-001
+    steps:
+    - '2.1'
+    - '2.2'
+    - '2.3'
+    - '2.4'
+    - '2.5'
+    - '2.7'

@@ -1,43 +1,63 @@
 {
+  "dv_arc_m_s": 0.07755695588948133,
   "misalignment": {
-    "dvN_3sigma_per_part_m_s": 0.0499157830506989,
-    "di_3sigma_per_part_deg": 0.00037604262446412726,
-    "dvN_total_linear_m_s": 0.2994946983041934,
-    "dvN_total_rss_m_s": 0.12226819858567736,
-    "inplane_loss_fraction": 3.807693582869032e-05,
-    "di_total_rss_deg": 0.0009211125514741463,
-    "mc_dvN_total_3sigma_m_s": 0.12211533450764615,
-    "rss_check_3sigma_m_s": 0.12226819858567736
+    "bound_3sigma_deg": 1.0,
+    "dvN_per_arc_mm_s": 1.3535555162216972,
+    "di_per_arc_deg": 1.0197066690527996e-05,
+    "dvN_disposal_linear_m_s": 0.6213688037487541,
+    "di_disposal_linear_deg": 0.00468110768661066,
+    "dvN_disposal_rss_m_s": 0.0290009857060446,
+    "inplane_loss_fraction": 0.00015230484360873042,
+    "inplane_loss_disposal_mm_s": 5.422603399616239,
+    "mc_dvN_disposal_3sigma_m_s": 0.02897352979904776,
+    "rss_3sigma_check_m_s": 0.028998959529469865
   },
   "abort_2deg": {
     "normal_fraction": 0.03489949670250097,
     "inplane_loss_fraction": 0.0006091729809042379,
-    "dvN_on_5p72_m_s": 0.19962512113830552,
-    "dvN_on_0p0294_mm_s": 1.0260452030535285
+    "dvN_per_arc_mm_s": 2.7066987263209668,
+    "di_per_arc_deg": 2.0391027255760855e-05,
+    "inplane_loss_per_arc_mm_s": 0.04724560200905383
   },
-  "impulse_bit": {
-    "Ibit_bol_Ns": 0.033,
-    "dv_bol_mm_s": 2.661290322580645,
-    "Ibit_eol_Ns": 0.01399078341013825,
-    "dv_eol_mm_s": 1.1658986175115207
+  "cutoff": {
+    "dv_per_s_mm_s": 0.06463079657456777,
+    "da_per_s_m": 0.11712158539290032
   },
-  "offset_torque_mNm": 1.6500000000000001,
+  "offset": {
+    "torque_uNm": 4.000000000000001,
+    "momentum_per_arc_mNms": 4.800000000000001,
+    "wheel_capacity_mNms": 30.0,
+    "fraction_of_wheel": 0.16000000000000003
+  },
   "calibration": {
-    "dv_m_s": 0.85,
-    "da_m": 1540.3391704929027,
-    "sigma_a_m": 5.0,
-    "sigma_da_m": 7.0710678118654755,
-    "sigma_scale_pct": 0.45905914407167614,
-    "sigma_dv_mm_s": 3.9020027246092472
+    "one_arc": {
+      "arcs": 1,
+      "dv_m_s": 0.07755695588948133,
+      "da_m": 140.5459024714804,
+      "sigma_da_m": 7.0710678118654755,
+      "sigma_scale_pct": 5.031144763043048
+    },
+    "commissioning_13_arcs": {
+      "arcs": 13,
+      "dv_m_s": 1.0082404265632574,
+      "da_m": 1827.096732129245,
+      "sigma_da_m": 7.0710678118654755,
+      "sigma_scale_pct": 0.387011135618696
+    }
   },
   "uncalibrated": {
     "thrust_error_pct": 5.0,
-    "dv_error_on_0p85_mm_s": 42.5,
-    "da_error_m": 77.01695852464513
+    "dv_error_per_arc_mm_s": 3.8778477944740666,
+    "da_error_per_arc_m": 7.027295123574019,
+    "disposal_shortfall_m_s": 1.7801808764358313,
+    "disposal_extra_arcs": 22.9532071755445
   },
-  "table94": {
-    "att_dvN_bound_mm_s": 29.664572197125825,
-    "att_di_bound_deg": 0.00022347928652712153,
-    "ibit_da_m": 4.822693797558425
+  "former": {
+    "Ibit_bol_Ns": 0.033,
+    "dv_bit_bol_mm_s": 2.661290322580645,
+    "dv_bit_eol_mm_s": 1.1658986175115207,
+    "offset_torque_mNm": 1.6500000000000001,
+    "dvN_3sigma_per_5p72_part_m_s": 0.0499157830506989,
+    "dvN_total_linear_6_parts_m_s": 0.29949469830419345
   }
 }

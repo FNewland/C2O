@@ -1,0 +1,1 @@
+{"state": "done", "tool": "ait_kit", "source": "case", "case": "ncr_log_tvac.yaml", "lang": "en", "context": {"phase": "D"}, "exit_code": 1, "passed": false, "error": null, "denied": false}

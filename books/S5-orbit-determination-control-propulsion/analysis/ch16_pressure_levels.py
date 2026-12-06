@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""S5 Ch 16 -- pressure verification levels, leak budget and leak detection for EOSAT-1.
+"""S5 Ch 16 (iodine baseline: reservoir classification in key 'iodine'; P1-P5 are the FORMER
+monopropellant module's pressure levels, leak budget and leak detection, from
+ch09_common.FORMER_MONOPROP, kept as the worked examples of sections 16.2 and 16.5).
+ -- pressure verification levels, leak budget and leak detection for EOSAT-1.
 
 P1  Pressure-vessel classification by ECSS-E-ST-32-02C Rev.2 cl. 3.2.36 (stored energy
     >= 19 310 J, or pressure >= 0.69 MPa): stored energy of the BOL ullage gas.
@@ -36,7 +39,16 @@ P_RES_BAR = 0.05         # [ASSUMPTION] transducer resolution / noise floor (1 s
 
 
 def main():
-    p = C.prop_cfg()
+    # Iodine baseline: classification of the reservoir (prop.yaml vapour fit)
+    pl = C.prop_cfg()
+    vp = lambda tc: math.exp(pl["vapour_a"] - pl["vapour_b_k"] / (tc + 273.15))
+    iodine = {"P_kPa_at_reservoir_max": vp(pl["interlocks"]["reservoir_max_c"]),
+              "P_kPa_at_melting_113p7": vp(113.7), "P_kPa_at_50C": vp(50.0),
+              "P_threshold_kPa": 690.0, "P_hazard_threshold_kPa": 100.0,
+              "ratio_to_0p69MPa_at_melt": vp(113.7) / 690.0,
+              "is_PV": vp(113.7) >= 690.0}
+    # Former baseline (LMP-103S blowdown): the worked example of section 16.2
+    p = C.former_prop()
     v_ull = p["tank_volume_cm3"] - p["propellant_mass_kg"] / p["propellant_density_kg_m3"] * 1e6
     E = p["tank_pressure_bol_bar"] * 1e5 * v_ull * 1e-6 / 0.4
     out = {"P1": {"E_J": E, "E_threshold_J": 19310.0, "P_MPa": p["tank_pressure_bol_bar"] / 10,
@@ -62,7 +74,7 @@ def main():
     rho = p["propellant_density_kg_m3"]
     leak = 2.0e-6    # kg/s (2 mg/s, simulator default injection)
     res = {}
-    for label, mp in (("BOL", p["propellant_mass_kg"]), ("after active phase", 0.400 - 0.14515)):
+    for label, mp in (("BOL", p["propellant_mass_kg"]), ("after active phase", p['propellant_mass_kg'] - 0.14515)):
         vu = p["tank_volume_cm3"] - mp / rho * 1e6
         P = p["tank_pressure_bol_bar"] * v_ull / vu
         dPdt = P / vu * (leak / rho * 1e6)          # bar/s
@@ -74,6 +86,7 @@ def main():
     q_liq = 0.01 * p["propellant_mass_kg"] / LIFE_S
     out["P5"] = {"q_liq_mg_s": q_liq * 1e6, "q_liq_ml_h": q_liq / rho * 1e6 * 3600,
                  "dv_cost_of_1pct_m_s": 66.88 * 0.01 / 1.0}
+    out["iodine"] = iodine
     C.dump("ch16_pressure_levels", out)
     print(json.dumps(out, indent=1))
 

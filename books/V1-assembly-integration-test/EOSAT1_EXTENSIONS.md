@@ -35,7 +35,7 @@ S-band radio, Simera TriScape100 envelope, Rocket Lab RW-0.03 class wheels), so 
 | Imager (TriScape100 envelope, custom optics per `payload.yaml`) | C | optics and focal plane differ from the datasheet product |
 | Focal-plane cooler (`tcs.yaml`, miniature Stirling class) | C | integration with custom FPA |
 | Reaction wheels, RW-0.03 class (`aocs.yaml`) | B | off-the-shelf |
-| Green monopropellant module (`prop.yaml`) | C | pressurised system; leak and proof re-verified |
+| Iodine gridded-ion thruster, NPT30-I2 class (`prop.yaml`) | B | unmodified commercial unit with flight heritage; delta qualification is the firing-cycle life test (848 starts against 109 qualified, S5); revised 2026-12-04 from the former monopropellant module (C) |
 | OBC and flight software | C | project software on commercial board |
 | Structure (6U frame) | B | commercial 6U structure assumed `[ASSUMPTION]` |
 
@@ -139,7 +139,9 @@ criterion `[ASSUMPTION: battery bake temperature 5 K below the BPX 45 °C charge
 10 K above the BPX discharge maximum of 60 °C (H5.1, H5.2); the LSP alternative (60 °C, 6 h) is still 15 K above
 the red limit. GEVS App. B §2.6.2 says a TQCM is not needed if the time-at-temperature bake is met, which suggests the
 reverse for a part baked colder: a TQCM gives the end criterion. The propulsion module's tank temperature limit
-(`prop.tank_temp`, 0x0B04) has no limit band in `mcs/limits.yaml`; S5 to supply.
+(`prop.tank_temp`, 0x0B04) has no limit band in `mcs/limits.yaml`; S5 to supply. *2026-12-04: the iodine reservoir now has
+flight limits (red −30/+110 °C); the bake limit is the unit's listed +50 °C operating maximum, and iodine release during
+the bake is finding V1-DR-19.*
 
 **Consistency.** This is an existing conflict in the configuration: the battery limits are incompatible with a whole-spacecraft
 bake at LSP levels. Open question Q4.
@@ -182,9 +184,10 @@ PFM in launch configuration, and compare with the CDS limits: 6U CG within ± 4.
 CDS Y, body Z (366 mm) → CDS Z (`geometry.yaml` bus dimensions).
 
 **Findings to carry.**
-- Wet mass 12.40 kg is 0.40 kg (3.3 %) above the CDS 6U typical 12.00 kg (H6.2). CDS 2.2.10.1 allows a mission
+- Wet mass 12.378 kg is 0.378 kg (3.2 %) above the CDS 6U typical 12.00 kg (H6.2; 12.40 kg before the iodine change). CDS 2.2.10.1 allows a mission
   case with the dispenser provider; V2 must confirm the dispenser rating.
-- The thermal-network node masses sum to 11.29 kg dry against the 12.0 kg budget (H6.3); the 0.71 kg difference is
+- The thermal-network node masses sum to 10.90 kg dry against the 12.0 kg budget (H6.3, iodine baseline; 11.29 kg with
+  the former module and a catbed estimate); the 1.10 kg difference is
   unallocated in `tcs.yaml` and needs a mass-properties reconciliation with S1 before CG can be predicted.
 - `aocs.yaml` inertia is for wings deployed; launch configuration (stowed) inertia is needed for the mass-properties
   test comparison `[S1/S4 to supply]`.

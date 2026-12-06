@@ -63,12 +63,22 @@ def cum(fname):
 
 
 ob4, ob2 = cum("04_orbit_manoeuvre.yaml"), cum("02_safe_mode_entry.yaml")
-burn_dv = struct.unpack(">f", bytes.fromhex(ob4[2]["data"][:8]))[0]
+# Iodine OBCP 4 (2026-12): steps located by function id, not by position (110 SET_BURN, 108 ARM,
+# 111 EXECUTE, 109 DISARM). Arc duration = ignition + dv / (F / m_wet) from prop.yaml.
+ix = {s["func"]: i for i, s in enumerate(ob4)}
+i_set, i_arm, i_exe, i_dis = ix[110], ix[108], ix[111], ix[109]
+burn_dv = struct.unpack(">f", bytes.fromhex(ob4[i_set]["data"][:8]))[0]
+prop = load("subsystems/prop.yaml")
+m_wet = prop["sc_dry_mass_kg"] + prop["propellant_mass_kg"]
+fire_s = burn_dv * m_wet / prop["thrust_n"]
+arc_s = prop["ignition_time_s"] + fire_s
 R["we82_closed"] = {"obcp4": ob4, "obcp4_total_s": ob4[-1]["t_s"], "obcp2": ob2,
-                    "obcp2_total_s": ob2[-1]["t_s"], "set_to_arm_s": ob4[3]["t_s"] - ob4[2]["t_s"],
-                    "execute_to_disarm_s": ob4[5]["t_s"] - ob4[4]["t_s"],
-                    "arm_window_s": 300, "burn_duration_comment_s": 32,
-                    "disarm_margin_s": ob4[5]["t_s"] - ob4[4]["t_s"] - 32,
+                    "obcp2_total_s": ob2[-1]["t_s"], "set_to_arm_s": ob4[i_arm]["t_s"] - ob4[i_set]["t_s"],
+                    "execute_to_disarm_s": ob4[i_dis]["t_s"] - ob4[i_exe]["t_s"],
+                    "arm_window_s": 300, "firing_s": round(fire_s, 1), "ignition_s": prop["ignition_time_s"],
+                    "burn_duration_s": round(arc_s, 1),
+                    "disarm_margin_s": round(ob4[i_dis]["t_s"] - ob4[i_exe]["t_s"] - arc_s, 1),
+                    "warmup_to_set_s": ob4[i_set]["t_s"] - ob4[1]["t_s"],
                     "burn_dv_m_s": round(burn_dv, 3)}
 
 # =============================================================== engine helpers
@@ -163,7 +173,7 @@ e = new_engine()
 e._tick_once(1.0)
 log, clock = tap(e)
 e._obcp_manager.start(4)
-for k in range(1, 1360):
+for k in range(1, int(R["we82_closed"]["obcp4_total_s"]) + 40):
     clock["tick"] = k
     e._tick_once(1.0)
 R["we82_obcp4"] = {"log": [x for x in log if x[0] == "s1" or

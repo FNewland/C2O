@@ -213,8 +213,9 @@ The event-action service (PUS service 19) links an on-board condition, an event 
 | Radio | Power-amplifier over-temperature | Power amplifier off |
 | Computer | Reboot; repeated reboots; memory errors; computer overload | Computer diagnostic report; switch to the redundant data bus; scrub memory; computer to safe mode |
 | Payload data | Storage full; checksum errors | Payload line off, which stops imaging; an image-catalogue report so that the products can be verified |
-| Propulsion | Attitude error, tank pressure or catalyst-bed temperature out of limits during a burn; battery critical | Abort the burn |
-| Propulsion | Leak detected | Isolate both latch-valve branches |
+| Propulsion | Attitude error or reservoir temperature out of limits during an arc; battery critical | Abort the arc |
+| Propulsion | Reservoir over 110 °C | Reservoir heater off |
+| Propulsion | Iodine loss detected | Set the propulsion inhibit |
 | Propulsion | Safe-mode entry | Disarm propulsion |
 
 *[Source: sim/configs/eosat1/monitoring/s19_rules.yaml (30 rules, enabled flags, triggers, action functions); subsystems/ttc.yaml (command-loss timer 24 h; uplink-dropout window 60 s)]*

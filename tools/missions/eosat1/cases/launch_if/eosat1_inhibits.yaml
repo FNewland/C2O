@@ -1,0 +1,92 @@
+schema: c2o.launch_if.inhibits/1
+title: EOSAT-1 hazard paths with the iodine thruster (V2 Ch. 7 H-03, H-03a; X2/X4 RF architecture)
+note: 'Events are failures or out-of-sequence actions. SWA, SWB, SWC: separation switch fails closed; LIGHT: body
+  cells illuminated; PA_SW: beacon PA enable; BW_ANT: antenna burn-wire FET. Iodine thruster (no valves, no pressure
+  vessel; EOSAT1_IODINE_BASELINE 8.3, 9.1): PROP_LINE, the PCDU propulsion line switch, held off by the three separation
+  switches and default OFF in software, counted as one inhibit as extension X4 counts it; HTR_CMD, the reservoir
+  heater command; PPU_EN, the power-unit enable; ARM_CMD, the two-step PROP_ARM within 300 s before PROP_EXECUTE.
+  Without heat the iodine stays solid (H-03); a firing also needs the power unit and the arm (H-03a). V2 Chapter
+  10 is not yet revised for the iodine unit, so the trees are built from V2 Chapter 7 (revised) and the configuration.
+  Software-commanded switches are not credited as RF inhibits (CDS 2.3.7 as read in V2).'
+rules_from:
+- cds-14.1
+paths:
+  rf_as_written:
+    hazard: inadvertent RF emission
+    gates:
+      bus:
+        or:
+        - and:
+          - SWA
+          - SWB
+          - SWC
+        - LIGHT
+    top:
+      and:
+      - bus
+      - PA_SW
+    not_credited:
+    - PA_SW
+    required:
+      rule: rf_inhibits_min
+    stages: 3
+  rf_corrected:
+    hazard: inadvertent RF emission (switch placement of V2-DR-12, proposed)
+    gates:
+      bus:
+        or:
+        - and:
+          - SWA
+          - SWB
+          - SWC
+        - and:
+          - LIGHT
+          - SWA
+          - SWB
+          - SWC
+    top:
+      and:
+      - bus
+      - PA_SW
+    not_credited:
+    - PA_SW
+    required:
+      rule: rf_inhibits_min
+    stages: 3
+  deploy_corrected:
+    hazard: early deployment (UHF antenna burn wire)
+    gates:
+      bus:
+        or:
+        - and:
+          - SWA
+          - SWB
+          - SWC
+        - and:
+          - LIGHT
+          - SWA
+          - SWB
+          - SWC
+    top:
+      and:
+      - bus
+      - BW_ANT
+    not_credited:
+    - BW_ANT
+  iodine_heating:
+    hazard: inadvertent iodine heating and vapour release in the dispenser (H-03, critical)
+    top:
+      and:
+      - PROP_LINE
+      - HTR_CMD
+    stages: 2
+  thruster_firing:
+    hazard: inadvertent thruster firing in the dispenser (H-03a)
+    top:
+      and:
+      - PROP_LINE
+      - PPU_EN
+      - ARM_CMD
+    required:
+      rule: propulsion_inhibits_min
+    stages: 3

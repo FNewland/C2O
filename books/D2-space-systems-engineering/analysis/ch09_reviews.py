@@ -223,7 +223,10 @@ pa["P3_open"] = 34 * math.exp(-44 / 5) + 6 * math.exp(-44 / 12)
 pa["P3_pmaj"] = 1 - (1 - math.exp(-44 / 12)) ** 6
 pa["P5_margin_pct"] = (14.95 - B["H1"]["phases"][2]["wet"]) / 14.95 * 100
 pa["P7_hours"] = 3 * 300 * 6 / 60
-pa["P8"] = (41 - 38, 41 - 34.3)
+# P8 (iodine baseline): ELR with 260 m/s and 290 of the 848 life-test-backed starts used [problem data];
+# reserve 40 m/s / 500 starts (prop.yaml); disposal 35.60 m/s as 459 arcs
+pa["P8"] = dict(dv_over_policy=260 - 40, dv_over_burn=round(260 - 35.60, 2), starts_left=848 - 290,
+                starts_over_reserve=848 - 290 - 500, starts_over_burn=848 - 290 - 459)
 for k, v in pa.items():
     print(f"  {k}: {v}")
 out["problems"] = pa

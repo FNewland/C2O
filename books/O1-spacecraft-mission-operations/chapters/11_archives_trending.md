@@ -134,7 +134,7 @@ Long-term trending reduces each orbit, or each day, to a few statistics and plot
 | Momentum accumulated between desaturations | Rate per orbit | Changing disturbance torques; magnetorquer performance |
 | Detector cooler: time to reach imaging temperature | Time per imaging activity | Cooler degradation |
 | On-board clock drift against UTC | Offset per day | Oscillator ageing (EOSAT-1's nominal drift is about 12 parts per million, roughly 1 s per day) |
-| Tank pressure and propellant estimate | After each burn | Leaks; thruster performance |
+| Iodine estimate and reservoir temperature | After each arc | Iodine loss; thruster performance |
 | Semi-major axis | Per day | Drag; solar activity; need for a maintenance burn |
 | Single-event effects (EDAC corrections, resets) | Count per day and by location | Radiation environment; memory health |
 | Telecommand rejections; data return per pass | Count and percentage per day | Ground or procedure problems |

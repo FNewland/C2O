@@ -87,7 +87,7 @@ A mission's ground segment is a continuous consumer of energy: antennas and thei
 The levers available to a mission engineer act on different phases:
 
 - **Launch.** Ride-sharing divides a launcher's emissions among many payloads; a dedicated small launcher puts all of them on one. Lower mass and smaller volume reduce the allocated share under either allocation rule. The mission rarely chooses the launcher's propellant; where alternatives exist, black carbon and alumina-and-chlorine profiles differ sharply (Table 12.1).
-- **On-board propellant.** A green monopropellant such as EOSAT-1's LMP-103S avoids the handling hazards and toxicity of hydrazine on the ground; the propellant mass is small against the launch, so the difference lies mainly in the production and handling categories (Problem 6).
+- **On-board propellant.** EOSAT-1 carries 0.378 kg of iodine for an electric thruster, which is loaded before delivery, needs no loading at the launch site and goes into the safety data package as a declared hazardous material (S5 Chapter 16). Its former LMP-103S monopropellant, like other green monopropellants, avoided the handling hazards and toxicity of hydrazine. Either way the propellant mass is small against the launch, so the differences lie mainly in the production and handling categories (Problem 6).
 - **Materials.** Aluminium dominates re-entry alumina. Composite structures change both the demise behaviour and the products; titanium and steel parts survive and move the burden to the ground (Chapter 8).
 - **Operations.** Fewer, better-scheduled passes, shared stations, and stations powered from low-carbon grids. The ground segment is the one phase whose emissions continue for the whole mission.
 - **Lifetime and disposal.** A longer mission spreads the launch and manufacturing burdens over more data; prompt disposal reduces the orbital footprint (Chapter 10). The two pull in opposite directions when an extension is considered (Chapter 15).
@@ -116,12 +116,12 @@ Each lever trades against something else, which is why the interpretation phase 
 
 - Reference launch: a SpaceX Transporter-class rideshare on Falcon 9 [EOSAT1_SERIES_BASELINE]. Falcon 9 stage propellant masses of 414 850 kg and 109 500 kg (524 350 kg in total), kerosene and liquid oxygen, from the inventory's rocket-attribute data [Barker2024 dataset].
 - Payload mass carried on five Transporter missions, summed from the open General Catalog of Artificial Space Objects: Transporter-4 (2022-033) 1 629 kg in 38 payloads; Transporter-5 (2022-057) 1 698 kg in 51; Transporter-6 (2023-001) 2 762 kg in 104; Transporter-7 (2023-054) 2 167 kg in 48; Transporter-8 (2023-084) 3 269 kg in 72 [GCAT2026].
-- EOSAT-1 at 12.40 kg wet [C, prop.yaml] plus a 6U dispenser share of 5 kg [ASSUMPTION; 0 and 10 kg as sensitivities].
+- EOSAT-1 at 12.378 kg wet [C, prop.yaml] plus a 6U dispenser share of 5 kg [ASSUMPTION; 0 and 10 kg as sensitivities].
 - Kerosene primary emission indices of Table 12.1.
 
-**Method.** Mass allocation: share = (12.40 + 5)/payload mass; emissions = share × propellant × emission index (`analysis/ch12_lca_screen.py`, L1). The denominator counts payloads only and leaves out other customers' dispensers, so the share is an upper estimate.
+**Method.** Mass allocation: share = (12.378 + 5)/payload mass; emissions = share × propellant × emission index (`analysis/ch12_lca_screen.py`, L1). The denominator counts payloads only and leaves out other customers' dispensers, so the share is an upper estimate.
 
-**Results.** EOSAT-1's mass share is between 0.532 % (Transporter-8) and 1.068 % (Transporter-4), which allocates 2 791 to 5 601 kg of propellant. With the primary indices this is 1 778 to 3 568 kg of CO₂, 888 to 1 781 kg of CO, 949 to 1 904 kg of water and 61.4 to 123.2 kg of black carbon. Including the dispenser sensitivity (0 to 10 kg), the share ranges from 0.379 % to 1.38 % and the propellant from 1 989 to 7 210 kg.
+**Results.** EOSAT-1's mass share is between 0.532 % (Transporter-8) and 1.067 % (Transporter-4), which allocates 2 787 to 5 594 kg of propellant. With the primary indices this is 1 776 to 3 563 kg of CO₂, 886 to 1 779 kg of CO, 948 to 1 902 kg of water and 61.3 to 123.1 kg of black carbon. Including the dispenser sensitivity (0 to 10 kg), the share ranges from 0.379 % to 1.37 % and the propellant from 1 985 to 7 203 kg.
 
 Per-payload allocation gives a very different answer: one-thirty-eighth to one-hundred-and-fourth of the launch, 5 042 to 13 799 kg of propellant, 1.53 to 2.61 times the mass-allocated value. A dedicated Electron launch, whose three stages burn 11 595 kg of propellant (11 350 kg of it kerosene) [Barker2024 dataset], would place 2.1 to 4.2 times the mass-allocated rideshare propellant on EOSAT-1 alone, and about 7 230 kg of CO₂ from the kerosene stages.
 
@@ -129,15 +129,15 @@ Per-payload allocation gives a very different answer: one-thirty-eighth to one-h
 
 | Mission | Payloads | Payload mass (kg) | EOSAT-1 share (%) | Propellant (kg) | CO₂ (kg) | Black carbon (kg) | Per-payload propellant (kg) |
 |---|---|---|---|---|---|---|---|
-| Transporter-4 | 38 | 1 629 | 1.068 | 5 601 | 3 568 | 123.2 | 13 799 |
-| Transporter-5 | 51 | 1 698 | 1.025 | 5 373 | 3 423 | 118.2 | 10 281 |
-| Transporter-6 | 104 | 2 762 | 0.630 | 3 303 | 2 104 | 72.7 | 5 042 |
-| Transporter-7 | 48 | 2 167 | 0.803 | 4 210 | 2 682 | 92.6 | 10 924 |
-| Transporter-8 | 72 | 3 269 | 0.532 | 2 791 | 1 778 | 61.4 | 7 283 |
+| Transporter-4 | 38 | 1 629 | 1.067 | 5 594 | 3 563 | 123.1 | 13 799 |
+| Transporter-5 | 51 | 1 698 | 1.023 | 5 366 | 3 418 | 118.1 | 10 281 |
+| Transporter-6 | 104 | 2 762 | 0.629 | 3 299 | 2 102 | 72.6 | 5 042 |
+| Transporter-7 | 48 | 2 167 | 0.802 | 4 205 | 2 679 | 92.5 | 10 924 |
+| Transporter-8 | 72 | 3 269 | 0.532 | 2 787 | 1 776 | 61.3 | 7 283 |
 
 *[Source: analysis/ch12_lca_screen.py (L1); Barker2024 dataset; GCAT2026]*
 
-**Check.** By hand for Transporter-6: 17.40/2 762 = 0.630 %; 0.630 % × 524 350 = 3 303 kg; × 0.637 = 2 104 kg CO₂. Allocation by mass and allocation per payload differ by the ratio of EOSAT-1's mass to the mean payload mass, which is what the factor of 1.53 to 2.61 expresses.
+**Check.** By hand for Transporter-6: 17.378/2 762 = 0.6292 %; 0.6292 % × 524 350 = 3 299 kg; × 0.637 = 2 102 kg CO₂. Allocation by mass and allocation per payload differ by the ratio of EOSAT-1's mass to the mean payload mass, which is what the factor of 1.53 to 2.61 expresses.
 
 **Reading the result.** The launch share of EOSAT-1 is a few tonnes of propellant and some 60 to 120 kg of black carbon, and its range is set less by physics than by two choices: which launch it flies on (a factor of two between Transporter missions) and how the launch is allocated (up to another factor of 2.6). A screening study must report both. Afterburning would lower the black carbon and carbon monoxide and raise the carbon dioxide for the first-stage share; the inventory's altitude-resolved factors would be needed to do better [Barker2024]. Two further burdens are not counted: the production of the reusable first stage and of the expended second stage, and the production of the propellants. Published small-satellite LCAs reviewed by Gainska and colleagues find that launcher manufacturing tends to dominate several impact categories [Gainska2026], so the uncounted part is not small.
 
@@ -147,7 +147,7 @@ Per-payload allocation gives a very different answer: one-thirty-eighth to one-h
 
 **Method.** Alumina = ablated mass × aluminium fraction × 101.96/(2 × 26.98) = × 1.889 (stoichiometry of Al₂O₃); nitric oxide = 0.40 × mass (`analysis/ch12_lca_screen.py`, L2).
 
-**Results.** EOSAT-1 ablates 9.6 kg, of which 3.84 kg is aluminium, producing at most 7.26 kg of alumina and about 4.8 kg of nitric oxide; 2.4 kg survives or is not ablated, which is the population Chapter 8's casualty analysis deals with. Its share of the upper stage (22.6 to 45.4 kg) contributes 19.4 to 39.0 kg of alumina and 9.0 to 18.2 kg of nitric oxide. The upper-stage share therefore produces 2.7 to 5.4 times EOSAT-1's own re-entry alumina.
+**Results.** EOSAT-1 ablates 9.6 kg, of which 3.84 kg is aluminium, producing at most 7.26 kg of alumina and about 4.8 kg of nitric oxide; 2.4 kg survives or is not ablated, which is the population Chapter 8's casualty analysis deals with. Its share of the upper stage (22.6 to 45.3 kg) contributes 19.4 to 39.0 kg of alumina and 9.0 to 18.2 kg of nitric oxide. The upper-stage share therefore produces 2.7 to 5.4 times EOSAT-1's own re-entry alumina.
 
 **Check.** The alumina upper bound cannot exceed 1.889 × the aluminium mass (3.84 kg → 7.26 kg), and the surviving mass (20 % of 12.0 kg) is consistent in size with the components that Chapter 8's demise screen finds to survive.
 
@@ -174,13 +174,13 @@ Figure 12.2 and Table 12.3 assemble the screening.
 | Phase | Quantity | Value | Quality of data |
 |---|---|---|---|
 | Manufacture and test | all categories | not quantified | no open inventory |
-| Launch share | propellant | 2 791–5 601 kg | open inventory, allocation-dependent |
-| Launch share | CO₂ (primary) | 1 778–3 568 kg | primary emission index; afterburning not applied |
-| Launch share | black carbon | 61.4–123.2 kg | primary emission index (upper bound) |
+| Launch share | propellant | 2 787–5 594 kg | open inventory, allocation-dependent |
+| Launch share | CO₂ (primary) | 1 776–3 563 kg | primary emission index; afterburning not applied |
+| Launch share | black carbon | 61.3–123.1 kg | primary emission index (upper bound) |
 | Operations, 2 yr | energy | 8 131–36 030 kWh | assumed power shares |
 | Operations, 2 yr | CO₂e | 244–18 015 kg | assumed grid bracket |
 | Re-entry, EOSAT-1 | Al₂O₃ / NO | 7.26 kg / 4.8 kg | inventory assumptions, upper bound for Al₂O₃ |
-| Re-entry, upper-stage share | Al₂O₃ / NO | 19.4–39.0 kg / 9.0–18.2 kg | inventory assumptions, allocation-dependent |
+| Re-entry, upper-stage share | Al₂O₃ / NO | 19.4–39.0 kg / 9.0–18.1 kg | inventory assumptions, allocation-dependent |
 
 *[Source: analysis/ch12_lca_screen.py (L1–L3)]*
 
@@ -193,24 +193,24 @@ A claim such as "EOSAT-1 is a low-impact mission" is not supported by this study
 - Life-cycle assessment has four iterative phases: goal and scope, inventory, impact assessment, interpretation. ESA's handbook applies them to space with the EU Environmental Footprint categories, but no open inventory database for space hardware exists.
 - The functional unit, the boundary and the allocation rule drive the result as much as any physical datum. For EOSAT-1, per-payload allocation of the launch gives 1.53 to 2.61 times the mass-allocated share, and the choice of Transporter mission another factor of two.
 - Launch emissions are set by propellant type; kerosene emits black carbon whose forcing per unit mass in the stratosphere is about 500 times that of surface sources. Re-entry deposits nitrogen oxides and alumina; design for demise trades ground casualty risk for atmospheric deposition.
-- EOSAT-1's screening: launch share 2 791 to 5 601 kg of propellant, 1 778 to 3 568 kg of CO₂ and 61.4 to 123.2 kg of black carbon; ground segment 244 to 18 015 kg CO₂e over two years; re-entry 7.26 kg of alumina and 4.8 kg of nitric oxide from the spacecraft and 19.4 to 39.0 kg of alumina from its upper-stage share; manufacture not quantified.
+- EOSAT-1's screening: launch share 2 787 to 5 594 kg of propellant, 1 776 to 3 563 kg of CO₂ and 61.3 to 123.1 kg of black carbon; ground segment 244 to 18 015 kg CO₂e over two years; re-entry 7.26 kg of alumina and 4.8 kg of nitric oxide from the spacecraft and 19.4 to 39.0 kg of alumina from its upper-stage share; manufacture not quantified.
 - An environmental claim must be stated as a verifiable requirement with its method, data and ranges.
 
 ## Problems
 
 1. **Functional unit.** Propose and defend a functional unit for an Earth-observation mission that will be compared with a larger mission delivering five times as much data from a higher orbit. *Answer: qualitative; a data-based unit (terabytes of calibrated products, or area imaged at a stated resolution) for the comparison, with the mission-based unit retained for reporting.*
 
-2. **Mass or volume.** EOSAT-1 occupies a 6U slot in a dispenser on a rideshare that carries 2 762 kg of payloads. If the rideshare's usable payload volume were filled to the same fraction as its mass capacity, and EOSAT-1's slot took 0.25 % of that volume [ASSUMPTION], compare its volume-allocated propellant with the mass-allocated 3 303 kg. *Answer: 0.25 % × 524 350 = 1 311 kg, 0.40 of the mass-allocated value; a dense small satellite is favoured by volume allocation.*
+2. **Mass or volume.** EOSAT-1 occupies a 6U slot in a dispenser on a rideshare that carries 2 762 kg of payloads. If the rideshare's usable payload volume were filled to the same fraction as its mass capacity, and EOSAT-1's slot took 0.25 % of that volume [ASSUMPTION], compare its volume-allocated propellant with the mass-allocated 3 299 kg. *Answer: 0.25 % × 524 350 = 1 311 kg, 0.40 of the mass-allocated value; a dense small satellite is favoured by volume allocation.*
 
 3. **Demise and the atmosphere.** Explain why re-entry of a fully demisable spacecraft adds to atmospheric loading, and estimate the alumina from a demisable 100 kg aluminium-rich satellite with the Barker2024 assumptions for constellation payloads (100 % ablated, 40 % aluminium). *Answer: complete ablation converts the aluminium to Al₂O₃; 100 × 1.00 × 0.40 × 1.889 = 75.6 kg of alumina (upper bound) [Ferreira2024 for the context].*
 
 4. **Uncertain data.** Rank the inventory entries of Table 12.3 by uncertainty and propose how to display it in a report. *Answer: qualitative; operations (factor 74, set by assumptions), launch allocation (factor 2.6 between rules, 2 between launches), re-entry factors (inventory assumptions), emission indices (1 % to 100 % relative standard deviation per Barker2024); show ranges in place of points, and a tornado chart of the assumptions.*
 
-5. **Greenwashing.** Rewrite the claim "EOSAT-1 is a green satellite because it uses green propellant and burns up completely" as one or more verifiable requirements, and identify what in the original is misleading. *Answer: qualitative; the claim counts the 0.400 kg on-board propellant and ignores the 2.8 to 5.6 t of launch propellant allocated to the mission, and presents complete demise as a benefit while it deposits about 7.3 kg of alumina; verifiable forms state quantities, method and boundary.*
+5. **Greenwashing.** Rewrite the claim "EOSAT-1 is a green satellite because it uses a clean propellant and burns up completely" as one or more verifiable requirements, and identify what in the original is misleading. *Answer: qualitative; the claim counts the 0.378 kg on-board propellant and ignores the 2.8 to 5.6 t of launch propellant allocated to the mission, and presents complete demise as a benefit while it deposits about 7.3 kg of alumina; verifiable forms state quantities, method and boundary.*
 
-6. **LMP-103S and hydrazine.** Discuss, without numbers you cannot source, how an LCA would compare LMP-103S with hydrazine for EOSAT-1: which life-cycle stages and impact categories differ, and why the comparison hardly changes the mission total. *Answer: qualitative; production, handling and toxicity categories and ground safety measures differ; the 0.400 kg on board is three to four orders of magnitude below the allocated launch propellant, so the mission total is insensitive, while worker exposure and ground handling are not.*
+6. **Iodine, LMP-103S and hydrazine.** Discuss, without numbers you cannot source, how an LCA would compare EOSAT-1's iodine with the LMP-103S it replaced and with hydrazine: which life-cycle stages and impact categories differ, and why the comparison hardly changes the mission total. *Answer: qualitative; production, handling and toxicity categories and ground safety measures differ; the 0.378 kg on board is three to four orders of magnitude below the allocated launch propellant, so the mission total is insensitive, while worker exposure and ground handling are not.*
 
-7. **Dedicated launch.** Compute the ratio of a dedicated Electron launch's propellant to EOSAT-1's mass-allocated share of each of the five Transporter launches, and comment. *Answer: 11 595 kg against 2 791 to 5 601 kg: 2.1 to 4.2 times; per kilogram delivered, a dedicated small launcher carries a much larger burden for a 12 kg satellite.*
+7. **Dedicated launch.** Compute the ratio of a dedicated Electron launch's propellant to EOSAT-1's mass-allocated share of each of the five Transporter launches, and comment. *Answer: 11 595 kg against 2 787 to 5 594 kg: 2.1 to 4.2 times; per kilogram delivered, a dedicated small launcher carries a much larger burden for a 12 kg satellite.*
 
 8. **Ground segment levers.** With the mid-case station power (2 kW while tracking) and control-centre share (0.5 kW), compute the two-year energy, and the CO₂e at 0.03 and 0.5 kg/kWh. Which lever is larger: halving the passes used, or moving the control centre to a low-carbon grid? *Answer: 18 015 kWh; 540 and 9 008 kg CO₂e; tracking accounts for 9 248 kWh and the control centre for 8 766 kWh, so halving passes saves 4 624 kWh, while the grid choice changes the result by a factor of 16.7.*
 

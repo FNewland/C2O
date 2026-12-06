@@ -67,13 +67,22 @@ def main():
         "Battery heater off (cooler heat)": -0.37,
     }
     imaging = nominal + sum(imaging_adds.values())
+    # Iodine baseline (2026-12-04): one 20-min arc per orbit costs 27.1 Wh on the prop line
+    # (warm-up, ignition, 60 W firing, PPU standby; S5 Chapter 10, ch10_power.py).
+    ARC_WH = 27.1
     man_adds = {
+        "Iodine arc, 27.1 Wh per orbit (S5 Ch 10)": ARC_WH * 3600.0 / T,
+        "TX at 35 % commanding duty (+0.34 W)": 3.94 - 3.60,
+        "Battery heater off": -0.37,
+    }
+    former_man_adds = {   # former LMP-103S module, kept for comparison
         "Catbed heater 1200 s (12 W)": 12.0 * PREHEAT_S / T,
         "Valve electronics 1232 s (2 W)": 2.0 * (PREHEAT_S + BURN_S) / T,
         "AOCS SLEW during burn (+3 W)": 3.0 * BURN_S / T,
         "TX at 35 % commanding duty (+0.34 W)": 3.94 - 3.60,
         "Battery heater off": -0.37,
     }
+    res["former_manoeuvre_W"] = nominal + sum(former_man_adds.values())
     manoeuvre = nominal + sum(man_adds.values())
     res["nominal_W"] = nominal
     res["imaging_adds"] = imaging_adds

@@ -307,3 +307,11 @@ Copied from `analysis/CHANGES_chNN.md`, which remain in place. Finding numbers i
 - PLAN Problem 15.1 is reversed by ruling Q16 (see CHANGES_ch15).
 - The back matter keeps O1's Peters (2023) AIA reference, which is not in S4's SOURCES.md; merge it from O1's sources.
 - No new external references; no new EOSAT-1 extensions; no files outside the volume edited; no git commit.
+
+
+## 2026-12-04 — Iodine propulsion baseline
+
+- `analysis/ch04_disturbances.py` no longer reads `thrust_bol_n`: it computes the iodine thruster's misalignment torque from `prop.yaml` (0.80 mN × 5 mm = 4.0 µN m; 4.8 mN m s per 20-minute arc, 6.5 % of the 73.4 mN m s Y envelope; 15 arcs to saturate; rods 19.8 times the torque) and keeps the former 0.33 N module's analysis with its values held as constants. Rerun; the former-module outputs are unchanged.
+- S4-DR-05 closed (Chapter 4 §4.6.1 status paragraph, Appendix register); the former analysis is kept as a worked finding. S4-DR-25 re-scoped: Worked Example 13.5 was run with the former module and must be rerun on the current configuration (not done here; it is a simulator run).
+- Second pass (2026-12-04): Table 4.x thrust-misalignment row (4.0 µN m, 4.8 mN m s per arc; former values kept), problem and answer 4.6 (former module labelled; 10.7 arcs to the 70 % trigger), §6.4 momentum per millimetre (70.1 mN m s per former burn, 0.96 mN m s per iodine arc), §9 momentum-management paragraph (iodine thruster, dump within the orbit), register introduction (S4-DR-05 closed, S4-DR-25 closes on the WE 13.5 rerun), NUMBERS one-wing-failed torque (23.0 µN m). No 12.40 kg mass-property passage remained in the chapters. Draft PDF rebuilt 2026-12-04.
+- **To rerun** (marked in Chapter 13): Worked Example 13.5 in the simulator on the iodine configuration.

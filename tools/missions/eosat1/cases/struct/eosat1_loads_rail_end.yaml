@@ -1,0 +1,53 @@
+schema: c2o.struct.loads/1
+title: EOSAT-1 rail-end bearing under the axial limit load at the iodine wet mass
+note: Four 6.5 x 6.5 mm rail ends share the axial load (CDS minimum rail end). Typical material values, not allowables.
+extensions:
+- s1_extensions.yaml
+mass:
+- eosat1: prop.sc_dry_mass_kg
+- 0.378 kg
+load_cases:
+- name: axial limit
+  axial_g:
+    eosat1: s1.e02.qs_axial_load_factor
+  lateral_g: 0
+factor_sets:
+- standard: ecss
+  verification: test
+  km: early
+  label: ECSS Phase B
+- standard: ecss
+  verification: test
+  km: correlated
+  label: ECSS correlated
+- standard: ecss
+  verification: analysis_only
+  km: early
+  label: ECSS analysis only
+- standard: gevs
+  verification: test
+  label: GEVS protoflight
+- standard: nasa-std-5001
+  model: protoflight
+  label: NASA-STD-5001B protoflight
+elements:
+- name: rail end 7075-T7351
+  material: Al7075-T7351
+  area: 42.25 mm2
+  share: 0.25
+  directions:
+  - axial
+- name: rail end 7075-T6
+  material: Al7075-T6
+  area: 42.25 mm2
+  share: 0.25
+  directions:
+  - axial
+context:
+  phase: B
+seeded_from:
+- tool: eosat1
+  output: subsystems/prop.yaml:propellant_mass_kg
+  value: 0.378
+  unit: kg
+  into: mass[1]

@@ -1,0 +1,24 @@
+| Label | Value | Unit | Kind | Tool | Version | Inputs SHA-256 | Date | Check |
+|---|---|---|---|---|---|---|---|---|
+| Expected perforation events, 0.5 mm wall | 1.65449 | - | estimated | c2o_mmod | 0.1.0 | f1500428e313 | 2026-12-05 | sum of faces; debris share 0.612 (NASA-90 screening model: engineering estimate, not for closing a requirement) |
+| P_NP, 0.5 mm wall | 0.191189 | - | estimated | c2o_mmod | 0.1.0 | f1500428e313 | 2026-12-05 | exp(-1.654) (NASA-90 screening model: engineering estimate, not for closing a requirement) |
+| Expected perforation events, 1 mm wall | 0.276901 | - | estimated | c2o_mmod | 0.1.0 | a6c895b5a0c5 | 2026-12-05 | sum of faces; debris share 0.709 (NASA-90 screening model: engineering estimate, not for closing a requirement) |
+| P_NP, 1 mm wall | 0.75813 | - | estimated | c2o_mmod | 0.1.0 | a6c895b5a0c5 | 2026-12-05 | exp(-0.2769) (NASA-90 screening model: engineering estimate, not for closing a requirement) |
+| Expected perforation events, 1.5 mm wall | 0.0966648 | - | estimated | c2o_mmod | 0.1.0 | 731007e9a766 | 2026-12-05 | sum of faces; debris share 0.777 (NASA-90 screening model: engineering estimate, not for closing a requirement) |
+| P_NP, 1.5 mm wall | 0.90786 | - | estimated | c2o_mmod | 0.1.0 | 731007e9a766 | 2026-12-05 | exp(-0.09666) (NASA-90 screening model: engineering estimate, not for closing a requirement) |
+| Expected perforation events, 1.88 mm wall | 0.0540643 | - | estimated | c2o_mmod | 0.1.0 | 0bbf0ac889d2 | 2026-12-05 | sum of faces; debris share 0.814 (NASA-90 screening model: engineering estimate, not for closing a requirement) |
+| P_NP, 1.88 mm wall | 0.947371 | - | estimated | c2o_mmod | 0.1.0 | 0bbf0ac889d2 | 2026-12-05 | exp(-0.05406) (NASA-90 screening model: engineering estimate, not for closing a requirement) |
+| Expected perforation events, 2 mm wall | 0.0461482 | - | estimated | c2o_mmod | 0.1.0 | 4f8c33541968 | 2026-12-05 | sum of faces; debris share 0.824 (NASA-90 screening model: engineering estimate, not for closing a requirement) |
+| P_NP, 2 mm wall | 0.9549 | - | estimated | c2o_mmod | 0.1.0 | 4f8c33541968 | 2026-12-05 | exp(-0.04615) (NASA-90 screening model: engineering estimate, not for closing a requirement) |
+| Expected perforation events, 2.5 mm wall | 0.0261687 | - | estimated | c2o_mmod | 0.1.0 | 060b27aeebfa | 2026-12-05 | sum of faces; debris share 0.856 (NASA-90 screening model: engineering estimate, not for closing a requirement) |
+| P_NP, 2.5 mm wall | 0.974171 | - | estimated | c2o_mmod | 0.1.0 | 060b27aeebfa | 2026-12-05 | exp(-0.02617) (NASA-90 screening model: engineering estimate, not for closing a requirement) |
+| Expected perforation events, 3 mm wall | 0.016535 | - | estimated | c2o_mmod | 0.1.0 | f4bc8381df13 | 2026-12-05 | sum of faces; debris share 0.880 (NASA-90 screening model: engineering estimate, not for closing a requirement) |
+| P_NP, 3 mm wall | 0.983601 | - | estimated | c2o_mmod | 0.1.0 | f4bc8381df13 | 2026-12-05 | exp(-0.01654) (NASA-90 screening model: engineering estimate, not for closing a requirement) |
+| Expected perforation events, 4 mm wall | 0.0080786 | - | estimated | c2o_mmod | 0.1.0 | 53a829232a6e | 2026-12-05 | sum of faces; debris share 0.912 (NASA-90 screening model: engineering estimate, not for closing a requirement) |
+| P_NP, 4 mm wall | 0.991954 | - | estimated | c2o_mmod | 0.1.0 | 53a829232a6e | 2026-12-05 | exp(-0.008079) (NASA-90 screening model: engineering estimate, not for closing a requirement) |
+| Wall thickness for P_NP 0.99 | 3.66256 | mm | estimated | c2o_mmod | 0.1.0 | bfcc779ef16d | 2026-12-05 | P_NP at that thickness 0.990000 (NASA-90 screening model: engineering estimate, not for closing a requirement) |
+| Wing impacts d ≥ 0.1 mm (both wings, both sides) | 14.7564 | - | estimated | c2o_mmod | 0.1.0 | fe18d51f7d5d | 2026-12-05 | debris 4.354 + meteoroid 10.4 (NASA-90 screening model: engineering estimate, not for closing a requirement) |
+| Wing impacts d ≥ 1 mm (both wings, both sides) | 0.0167867 | - | estimated | c2o_mmod | 0.1.0 | 3f26da5269f4 | 2026-12-05 | debris 0.01378 + meteoroid 0.003008 (NASA-90 screening model: engineering estimate, not for closing a requirement) |
+| P(debris impact d ≥ 1 mm) over the exposure | 0.0225519 | - | estimated | c2o_mmod | 0.1.0 | 3aeda52ff292 | 2026-12-05 | 1 - exp(-F A_eff T), A_eff 0.1918 m2 (NASA-90 screening model: engineering estimate, not for closing a requirement) |
+| P(debris impact d ≥ 10 mm) over the exposure | 9.84401e-05 | - | estimated | c2o_mmod | 0.1.0 | e72fa315558d | 2026-12-05 | 1 - exp(-F A_eff T), A_eff 0.1918 m2 (NASA-90 screening model: engineering estimate, not for closing a requirement) |
+| P(debris impact d ≥ 100 mm) over the exposure | 1.10018e-05 | - | estimated | c2o_mmod | 0.1.0 | 608c86faa52c | 2026-12-05 | 1 - exp(-F A_eff T), A_eff 0.1918 m2 (NASA-90 screening model: engineering estimate, not for closing a requirement) |

@@ -1,0 +1,3415 @@
+schema: c2o.mission/1
+id: eosat1
+version: 3
+title:
+  en: EOSAT-1 worked example
+  fr: Exemple traité EOSAT-1
+description:
+  en: EOSAT-1, a 6U Earth-observation CubeSat with an iodine ion thruster, taken once from the SpaceCDF
+    study through every engineering tool to the simulator configuration. Each step's case is built from
+    the approved outputs of earlier steps; open findings stay visible in the approvals.
+  fr: EOSAT-1, un CubeSat 6U d'observation de la Terre à propulseur ionique à iode, suivi une fois de
+    l'étude SpaceCDF à la configuration du simulateur en passant par chaque outil d'ingénierie. Le cas
+    de chaque étape est construit à partir des résultats approuvés des étapes précédentes ; les constats
+    ouverts restent visibles dans les approbations.
+spacecraft: EOSAT-1
+built: '2026-12-05'
+compare:
+  rel_tol: 0.01
+  abs_tol: 1.0e-09
+thread:
+- id: spacecdf-study
+  tool: spacecdf
+  stage: design
+  phase: A
+  title:
+    en: 'Concept study: need, requirements, budgets, baseline design'
+    fr: 'Étude de concept : besoin, exigences, bilans, conception de référence'
+  cases:
+  - cases/spacecdf/eosat1_study.yaml
+  seeded_from:
+  - source: spacecdf
+    output: 'template 6u_eo_cubesat: orbit.altitude_km'
+    value: 513.0
+    unit: km
+    into: requirements.orbit.altitude_km
+  - source: author
+    output: 'mission need and four objectives (sim/configs/eosat1/mission.yaml: ocean current monitoring,
+      bands 443/560/665/865 nm)'
+    into: mission_need
+  - source: spacecdf
+    output: knowledge base parts (12 units incl. thr-thrustme-npt30-1u)
+    into: product_tree
+  - source: eosat1
+    output: TM/TC database (CDR import, 1036 rows)
+    into: cdr_database
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0001
+    ci: 0000-MISSION-STUDY
+    version: 1
+    baseline: MB-1
+    phase: A
+    element: '0000'
+    decision: approved
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Team lead
+      at: '2026-12-05T04:06:05Z'
+    actions:
+    - id: A-01
+      owner: Systems engineer
+      due: SRR
+      text:
+        en: 'SpaceCDF dry mass 4.65 kg (best estimate from knowledge-base parts) against the 12.0 kg dry
+          allocation of the configuration: the product tree lacks the imager structure, panels, wings
+          and secondary structure. Complete the tree and reconcile the two budgets (7.35 kg apart) before
+          SRR; until then the SpaceCDF export cannot replace the configuration.'
+        fr: 'Masse sèche SpaceCDF de 4.65 kg (meilleure estimation à partir des pièces de la base de connaissances)
+          face à l''allocation sèche de 12,0 kg de la configuration : l''arborescence produit ne contient
+          ni la structure de l''imageur, ni les panneaux, ni les ailes, ni la structure secondaire. Compléter
+          l''arborescence et réconcilier les deux bilans (7,35 kg d''écart) avant la SRR ; d''ici là,
+          l''export SpaceCDF ne peut pas remplacer la configuration.'
+      merges:
+      - A-08
+      - A-44
+    - id: A-02
+      owner: Propulsion seat
+      due: SRR
+      text:
+        en: The study's propulsion entry exports 0.1 kg of propellant and the retired keys thrust_bol_n
+          and isp_bol_s, so the exported prop.yaml fails the simulator loader. Enter the iodine unit (0.378
+          kg, 1165 s) in the study and keep the configuration's prop.yaml until the export loads.
+        fr: L'entrée de propulsion de l'étude exporte 0,1 kg d'ergol et les clés retirées thrust_bol_n
+          et isp_bol_s, de sorte que le prop.yaml exporté échoue au chargeur du simulateur. Saisir l'unité
+          à iode (0,378 kg, 1165 s) dans l'étude et garder le prop.yaml de la configuration jusqu'à ce
+          que l'export se charge.
+      assigned: true
+    - id: A-03
+      owner: Systems engineer
+      due: SRR
+      text:
+        en: REQ-STD-011 (disposal within 25 years) contradicts REQ-MIS-004 (5 years); keep 5 years.
+        fr: REQ-STD-011 (retrait en 25 ans) contredit REQ-MIS-004 (5 ans) ; garder 5 ans.
+    rationale: 'Mission need, four objectives, 11 requirements and the product tree are accepted as the
+      Phase A starting point. The roll-up does not reproduce the EOSAT-1 baseline and the differences
+      are kept as actions; the detailed-design tools therefore read sim/configs/eosat1 (the approved configuration)
+      by reference, and this study supplies the requirements and the Phase A mass budget. Approved with
+      actions: [A-01] SpaceCDF dry mass 4.65 kg (best estimate from knowledge-base parts) against the
+      12.0 kg dry allocation of the configuration: the product tree lacks the imager structure, panels,
+      wings and secondary structure. Complete the tree and reconcile the two budgets (7.35 kg apart) before
+      SRR; until then the SpaceCDF export cannot replace the configuration. (owner: Systems engineer;
+      due SRR) [A-02] The study''s propulsion entry exports 0.1 kg of propellant and the retired keys
+      thrust_bol_n and isp_bol_s, so the exported prop.yaml fails the simulator loader. Enter the iodine
+      unit (0.378 kg, 1165 s) in the study and keep the configuration''s prop.yaml until the export loads.
+      (owner: Propulsion seat, assigned; due SRR) [A-03] REQ-STD-011 (disposal within 25 years) contradicts
+      REQ-MIS-004 (5 years); keep 5 years. (owner: Systems engineer; due SRR)'
+    evidence:
+    - tool: spacecdf
+      run: 1796442774-8f35b8584e53
+    content_sha: 3274f5e01b12226b554ead2f11ae9f2e919dcef6c6c3f0976af94ec2fe1ce1dd
+  runs:
+  - id: 1796442774-8f35b8584e53
+    case: cases/spacecdf/eosat1_study.yaml
+    dir: runs/spacecdf/1796442774-8f35b8584e53
+  notes:
+    en: 'Platform notes: [P-01] No orbit-average power in the SpaceCDF roll-up until operating modes and
+      duty cycles are entered; the power sizing case takes its loads from eps.yaml instead (was A-04).'
+    fr: 'Notes de plateforme : [P-01] Pas de puissance moyenne sur l''orbite dans la synthèse SpaceCDF
+      tant que les modes et les taux d''utilisation ne sont pas saisis ; le cas de dimensionnement de
+      puissance prend ses charges dans eps.yaml (ancienne A-04).'
+- id: se-requirements
+  tool: se_trace
+  stage: requirements
+  phase: B
+  title:
+    en: 'Requirement baseline: SpaceCDF import and the traced system set'
+    fr: 'Référentiel d''exigences : import SpaceCDF et jeu système tracé'
+  cases:
+  - cases/se_trace/eosat1_spacecdf_rtm.yaml
+  - cases/se_trace/eosat1_requirements.yaml
+  seeded_from:
+  - step: spacecdf-study
+    output: export/rtm.csv
+    value: 11 requirements
+    into: 'eosat1_spacecdf_rtm.yaml: requirements'
+  - source: standard
+    output: D2 extension X-04 seed set as revised for iodine (47 requirements)
+    into: 'eosat1_requirements.yaml: requirements'
+  - source: author
+    output: SSR-PROP-001/002 on the iodine unit (EOSAT1_IODINE_BASELINE 1, 3.2) and nine requirements
+      behind D2 VCD lines
+    into: 'eosat1_requirements.yaml: requirements'
+  - source: eosat1
+    output: configuration keys by reference (thresholds traced to sim/configs/eosat1)
+    into: 'eosat1_requirements.yaml: requirements[].config'
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0002
+    ci: 0000-REQ-SET
+    version: 1
+    baseline: FB-1
+    phase: B
+    element: '0000'
+    decision: approved
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:29Z'
+    - role: student
+      seat: Team lead
+      at: '2026-12-05T04:06:29Z'
+    actions:
+    - id: A-06
+      owner: Systems engineer
+      due: SRR
+      text:
+        en: REQ-MIS-002 asks for 2 GB per day (the SpaceCDF template figure). The routine plan stores
+          about 94 MB per day and the five-station network carries 240 MB per day (the best single station,
+          Svalbard, 69 MB). Restate the requirement from the mission need before SRR.
+        fr: REQ-MIS-002 demande 2 Go par jour (valeur du gabarit SpaceCDF). Le plan de routine stocke
+          environ 94 Mo par jour et le réseau de cinq stations écoule 240 Mo par jour (la meilleure station
+          seule, Svalbard, 69 Mo). Reformuler l'exigence à partir du besoin de mission avant la SRR.
+      merges:
+      - A-25
+    - id: A-56
+      owner: Systems engineer
+      due: SRR
+      text:
+        en: REQ-SYS-006 (SpaceCDF template) allows a 16.0 kg launch mass, while SR-MASS-001 and every
+          mass check of the thread use 12.00 kg. Align REQ-SYS-006 with the CDS 6U figure or with the
+          mission-specific allocation of action A-07.
+        fr: REQ-SYS-006 (gabarit SpaceCDF) admet une masse au lancement de 16,0 kg, alors que SR-MASS-001
+          et toutes les vérifications de masse du fil utilisent 12,00 kg. Aligner REQ-SYS-006 sur la valeur
+          du CDS 6U ou sur l'allocation propre à la mission de l'action A-07.
+    rationale: 'The 11 requirements imported from the SpaceCDF RTM and the 56-requirement system set pass
+      the structure check: unique identifiers, parents present, no cycles. The system set is D2''s X-04
+      seed set as revised for iodine, with SSR-PROP-001/002 stated for the iodine unit and nine requirements
+      added behind lines of the D2 VCD sample. It keeps D2''s deliberate defects (one orphan, one requirement
+      without a method) for the review exercise. Approved with actions: [A-06] REQ-MIS-002 asks for 2
+      GB per day (the SpaceCDF template figure). The routine plan stores about 94 MB per day and the five-station
+      network carries 240 MB per day (the best single station, Svalbard, 69 MB). Restate the requirement
+      from the mission need before SRR. (owner: Systems engineer; due SRR) [A-56] REQ-SYS-006 (SpaceCDF
+      template) allows a 16.0 kg launch mass, while SR-MASS-001 and every mass check of the thread use
+      12.00 kg. Align REQ-SYS-006 with the CDS 6U figure or with the mission-specific allocation of action
+      A-07. (owner: Systems engineer; due SRR)'
+    evidence:
+    - tool: se_trace
+      run: 1796442774-ec44b48c296f
+    - tool: se_trace
+      run: 1796442774-e51d96d47df2
+    content_sha: 3195ab9d09dcd0d6cd7bef2eeb54cc38ce0aedd3fa85f81344b74efb9d3d91c6
+  runs:
+  - id: 1796442774-ec44b48c296f
+    case: cases/se_trace/eosat1_spacecdf_rtm.yaml
+    dir: runs/se_trace/1796442774-ec44b48c296f
+  - id: 1796442774-e51d96d47df2
+    case: cases/se_trace/eosat1_requirements.yaml
+    dir: runs/se_trace/1796442774-e51d96d47df2
+  notes:
+    en: 'The system set is D2''s X-04 seed set as revised for the iodine thruster (D2 commit of 2026-12-04,
+      22:10). Two requirements D2 keeps in the former wording on purpose (finding D2-DR-20) are restated
+      for the iodine unit, and nine requirements behind lines of the D2 VCD sample are added from the
+      VCD evidence and the series findings. The tools host runs the structure check only; the trace of
+      thresholds against the configuration runs on the command line (c2o-se_trace trace). Platform notes:
+      [P-02] The tools host runs only the structure check of a requirement file; the trace of thresholds
+      against the configuration runs on the command line (was A-05).'
+    fr: 'Le jeu système est le jeu d''amorçage X-04 de D2, révisé pour le propulseur à iode (révision
+      de D2 du 4 décembre 2026, 22 h 10). Deux exigences que D2 garde volontairement dans leur ancienne
+      rédaction (constat D2-DR-20) sont reformulées pour l''unité à iode, et neuf exigences correspondant
+      à des lignes de l''exemple de DCV de D2 sont ajoutées à partir des preuves du DCV et des constats
+      de la collection. Le serveur d''outils n''exécute que la vérification de structure ; la trace des
+      seuils face à la configuration s''exécute en ligne de commande (c2o-se_trace trace). Notes de plateforme
+      : [P-02] Le serveur d''outils n''exécute que la vérification de structure d''un fichier d''exigences
+      ; la trace des seuils face à la configuration s''exécute en ligne de commande (ancienne A-05).'
+- id: se-mass-budget
+  tool: se_trace
+  stage: requirements
+  phase: B
+  title:
+    en: 'Mass budget: SpaceCDF roll-up against the configured spacecraft'
+    fr: 'Bilan de masse : synthèse SpaceCDF face au satellite configuré'
+  cases:
+  - cases/se_trace/eosat1_mass_spacecdf.yaml
+  - cases/se_trace/eosat1_mass.yaml
+  seeded_from:
+  - source: eosat1
+    output: 'EOSAT1_IODINE_BASELINE.md 3.3: unit dry mass'
+    value: 0.82 kg
+    into: items[name=propulsion unit dry].cbe
+  - step: spacecdf-study
+    output: rollup.mass.units (13 units)
+    value: 4.648
+    unit: kg
+    into: 'eosat1_mass_spacecdf.yaml: items[].cbe'
+  - step: spacecdf-study
+    output: rollup.mass.limit_kg
+    value: 12.0
+    unit: kg
+    into: 'eosat1_mass_spacecdf.yaml: allocation.value'
+  - source: eosat1
+    output: 'subsystems/tcs.yaml: network.nodes.*.mass_kg (by reference)'
+    into: 'eosat1_mass.yaml: items[].cbe'
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0003
+    ci: 1000-MASS-BUDGET
+    version: 1
+    baseline: AB-1
+    phase: B
+    element: '1000'
+    decision: approved
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Structures seat
+      at: '2026-12-05T04:06:05Z'
+    actions:
+    - id: A-07
+      owner: Systems engineer
+      due: AR
+      text:
+        en: Launch mass 12.38 kg configured, 12.41 kg with the weighed dry mass, against the CDS 6U 12.00
+          kg figure. Obtain the mission-specific allocation of the 6UXL slot (series baseline, mass status);
+          deviation RFD-001 stays open until it is granted.
+        fr: Masse au lancement de 12,38 kg configurée, 12,41 kg avec la masse sèche pesée, face aux 12,00
+          kg du CDS 6U. Obtenir l'allocation propre à la mission pour l'emplacement 6UXL (référence de
+          la collection, état de masse) ; la dérogation RFD-001 reste ouverte jusqu'à son octroi.
+      merges:
+      - A-39
+    rationale: 'Two budgets are kept side by side. The SpaceCDF roll-up (4.65 kg best estimate, 12 units
+      and harness) shows +5.34 kg (+44.5 %) against 12.00 kg. The configured spacecraft (thermal-network
+      node masses, 0.82 kg iodine unit, 1.10 kg unallocated, 0.378 kg iodine) shows a negative margin
+      at every review under the D1 Table 8.4 policy, -0.39 kg (-3.2 %) at the acceptance review with measured
+      masses. Checks that did not pass: eosat1_mass.yaml: mass at SRR under d1_table_8_4: margin not negative;
+      eosat1_mass.yaml: mass at PDR under d1_table_8_4: margin not negative; eosat1_mass.yaml: mass at
+      CDR under d1_table_8_4: margin not negative; eosat1_mass.yaml: mass at AR under d1_table_8_4: margin
+      not negative. Approved with actions: [A-07] Launch mass 12.38 kg configured, 12.41 kg with the weighed
+      dry mass, against the CDS 6U 12.00 kg figure. Obtain the mission-specific allocation of the 6UXL
+      slot (series baseline, mass status); deviation RFD-001 stays open until it is granted. (owner: Systems
+      engineer; due AR)'
+    evidence:
+    - tool: se_trace
+      run: 1796442775-b24c9c7fe00b
+    - tool: se_trace
+      run: 1796442775-769e134c80ec
+    content_sha: ad8f9889c40bf99fccfd4f01946103068fdaf6366905b4fb13995fcd92f5afae
+  runs:
+  - id: 1796442775-b24c9c7fe00b
+    case: cases/se_trace/eosat1_mass_spacecdf.yaml
+    dir: runs/se_trace/1796442775-b24c9c7fe00b
+  - id: 1796442775-769e134c80ec
+    case: cases/se_trace/eosat1_mass.yaml
+    dir: runs/se_trace/1796442775-769e134c80ec
+- id: orbenv-environment
+  tool: orbenv
+  stage: environment
+  phase: B
+  title:
+    en: 'Orbit environment: density, decay lifetime, atomic oxygen'
+    fr: 'Environnement orbital : densité, durée de vie, oxygène atomique'
+  cases:
+  - cases/orbenv/eosat1_density.yaml
+  - cases/orbenv/eosat1_lifetime.yaml
+  - cases/orbenv/eosat1_ao.yaml
+  seeded_from:
+  - step: spacecdf-study
+    output: orbit_altitude_km
+    value: 513.0
+    unit: km
+    into: altitudes[2]
+  - source: standard
+    output: 'EOSAT1_SERIES_BASELINE: solar activity cases (D3)'
+    value:
+    - 70
+    - 140
+    - 200
+    unit: sfu
+    into: f107
+  - source: eosat1
+    output: 'subsystems/prop.yaml: sc_dry_mass_kg + propellant_mass_kg'
+    value: 12.378
+    unit: kg
+    into: spacecdf.mass
+  - source: eosat1
+    output: 'subsystems/prop.yaml: ballistic coefficient (decay-method comment)'
+    value: 77.9
+    unit: kg/m2
+    into: ballistic_coefficients_kg_m2[0]
+  - source: eosat1
+    output: 'subsystems/eps.yaml: array_losses.design_life_years (3-year design life, the exposure baseline)'
+    value: 3 yr
+    into: duration
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0004
+    ci: 0000-ENV-ORBIT
+    version: 1
+    baseline: FB-1
+    phase: B
+    element: '0000'
+    decision: approved
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: Mission analysis seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:05Z'
+    actions:
+    - id: A-10
+      owner: Thermal seat
+      due: CDR
+      text:
+        en: 'Kapton on the ram face erodes by 34.9 um over the 3-year design life at F10.7 = 140, more
+          than the 25 um layer: choose a thicker or coated outer layer.'
+        fr: 'Le Kapton de la face au vent s''érode de 34.9 µm sur les 3 ans de durée de vie de conception
+          à F10.7 = 140, plus que la couche de 25 µm : choisir une couche externe plus épaisse ou revêtue.'
+      assigned: true
+    rationale: 'Density at 513 km is 5.54e-13 kg/m3 for F10.7 = 140 (9.9e-14 and 1.53e-12 for 70 and 200
+      at 505.8 km). Natural decay from 513 km takes 9.8 to 11.2 years on the three forecast cycles and
+      27.8 years at a sustained F10.7 = 70; constant high activity gives 2.4 to 5.3 years. The 5-year
+      objective is not met on the forecast, so the disposal manoeuvre is required (sized in the dvbud
+      step). The lifetime case''s 25-year line is the ISO 24113 rule; the thread''s requirement is 5 years
+      (A-03). Atomic oxygen over the 3-year design life erodes 34.9 um of Kapton on the ram face, more
+      than the 25 um layer. Checks that did not pass: eosat1_ao.yaml: Kapton H recession on +X (ram) at
+      F10.7 140 within the limit. Approved with actions: [A-10] Kapton on the ram face erodes by 34.9
+      um over the 3-year design life at F10.7 = 140, more than the 25 um layer: choose a thicker or coated
+      outer layer. (owner: Thermal seat, assigned; due CDR)'
+    evidence:
+    - tool: orbenv
+      run: 1796442775-b757e4f0b5b3
+    - tool: orbenv
+      run: 1796442776-c7504a2ccde2
+    - tool: orbenv
+      run: 1796442782-b1a365cdc1c5
+    content_sha: 6e5d88f0952875826489635ddae7767cd5a521608690add6e357143153a96d54
+  runs:
+  - id: 1796442775-b757e4f0b5b3
+    case: cases/orbenv/eosat1_density.yaml
+    dir: runs/orbenv/1796442775-b757e4f0b5b3
+  - id: 1796442776-c7504a2ccde2
+    case: cases/orbenv/eosat1_lifetime.yaml
+    dir: runs/orbenv/1796442776-c7504a2ccde2
+  - id: 1796442782-b1a365cdc1c5
+    case: cases/orbenv/eosat1_ao.yaml
+    dir: runs/orbenv/1796442782-b1a365cdc1c5
+  notes:
+    en: The density case needs eosat1_msis_track.csv, a data file of the orbenv examples that the tools
+      host supplies with the tool; the package holds YAML cases only. Atomic-oxygen exposure uses the
+      3-year design life, the thread's exposure baseline.
+    fr: Le cas de densité lit eosat1_msis_track.csv, un fichier de données des exemples d'orbenv que le
+      serveur d'outils fournit avec l'outil ; le paquet ne contient que des cas YAML. L'exposition à l'oxygène
+      atomique porte sur la durée de vie de conception de 3 ans, la référence du fil pour les expositions.
+- id: radenv-environment
+  tool: radenv
+  stage: environment
+  phase: B
+  title:
+    en: 'Radiation environment: dose behind shielding, cell damage, memory upsets'
+    fr: 'Environnement radiatif : dose sous blindage, dégradation des cellules, basculements mémoire'
+  cases:
+  - cases/radenv/eosat1_dose_sphere.yaml
+  - cases/radenv/eosat1_ddd_cell.yaml
+  - cases/radenv/eosat1_see_sdram.yaml
+  - cases/radenv/eosat1_sector_obc.yaml
+  seeded_from:
+  - source: standard
+    output: 'EOSAT1_SERIES_BASELINE: 2.5 mm Al-equivalent shielding (D3 X-1)'
+    value: 2.5 mm Al
+    into: report_depth
+  - source: standard
+    output: ECSS-E-ST-10-12C 5.2 radiation design margin
+    value: 2
+    into: tid.rdm_required
+  - source: eosat1
+    output: 'subsystems/eps.yaml: array_losses.design_life_years (3 yr), annual_degradation'
+    into: (case references)
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0005
+    ci: 0000-ENV-RAD
+    version: 1
+    baseline: FB-1
+    phase: B
+    element: '0000'
+    decision: approved
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: Mission analysis seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: OBDH seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:05Z'
+    actions:
+    - id: A-11
+      owner: Power seat
+      due: PDR
+      text:
+        en: eps.yaml carries 2.75 % per year of array degradation (0.9175 after 3 years); the displacement-damage
+          result is 0.996. Keep the configured value as the sizing case and record what else it covers
+          (UV, contamination, thermal cycling).
+        fr: eps.yaml retient une dégradation des panneaux de 2,75 % par an (0,9175 après 3 ans) ; le résultat
+          des dommages de déplacement est 0,996. Garder la valeur configurée comme cas de dimensionnement
+          et noter ce qu'elle couvre d'autre (UV, contamination, cyclage thermique).
+      assigned: true
+    rationale: 'Total dose behind 2.5 mm of aluminium over 3 years at 95 % confidence is 6.8 krad, so
+      parts need 13.6 krad with the design margin of 2. The solar-cell remaining factor from displacement
+      damage is 0.996 after 3 years. The SDRAM upset rate is 10.7 per day with the upper-bound GCR spectrum
+      and 3.7 per day from trapped protons. Approved with actions: [A-11] eps.yaml carries 2.75 % per
+      year of array degradation (0.9175 after 3 years); the displacement-damage result is 0.996. Keep
+      the configured value as the sizing case and record what else it covers (UV, contamination, thermal
+      cycling). (owner: Power seat, assigned; due PDR)'
+    evidence:
+    - tool: radenv
+      run: 1796442784-0f99ee6e8416
+    - tool: radenv
+      run: 1796442785-11a3a7e5131c
+    - tool: radenv
+      run: 1796442786-22d627050e40
+    content_sha: 61964cbf252d34abf56cf1f58ca76bdb9c183890efd23106e39e259cc2b0292a
+  runs:
+  - id: 1796442784-0f99ee6e8416
+    case: cases/radenv/eosat1_dose_sphere.yaml
+    dir: runs/radenv/1796442784-0f99ee6e8416
+  - id: 1796442785-11a3a7e5131c
+    case: cases/radenv/eosat1_ddd_cell.yaml
+    dir: runs/radenv/1796442785-11a3a7e5131c
+  - id: 1796442786-22d627050e40
+    case: cases/radenv/eosat1_see_sdram.yaml
+    dir: runs/radenv/1796442786-22d627050e40
+  notes:
+    en: The upset case needs eosat1_gcr_let_obc.csv, a data file of the radenv examples that the tools
+      host supplies with the tool. The sector-shielding file beside the cases (not run in this step) carries
+      the 1.20 kg iodine unit in place of the former 1.55 kg wet module.
+    fr: Le cas de basculements lit eosat1_gcr_let_obc.csv, un fichier de données des exemples de radenv
+      que le serveur d'outils fournit avec l'outil. Le fichier de blindage par secteurs placé à côté des
+      cas (non exécuté dans cette étape) porte l'unité à iode de 1,20 kg à la place de l'ancien module
+      de 1,55 kg avec ergols.
+- id: mmod-environment
+  tool: mmod
+  stage: environment
+  phase: B
+  title:
+    en: 'Meteoroids and debris: flux and probability of no penetration'
+    fr: 'Météoroïdes et débris : flux et probabilité de non-perforation'
+  cases:
+  - cases/mmod/eosat1_flux.yaml
+  - cases/mmod/eosat1_risk.yaml
+  seeded_from:
+  - source: eosat1
+    output: 'subsystems/eps.yaml: array_losses.design_life_years (3-year design life, the exposure baseline)'
+    value: 3 yr
+    into: exposure
+  - source: author
+    output: 'struct-loads case eosat1_modal_x.yaml: beam.box.wall_t (box wall of the stick model)'
+    value: 1 mm
+    into: checks.pnp_min.thickness
+  - source: eosat1
+    output: 'orbit.yaml: inclination_deg; geometry.yaml (faces, NOMINAL attitude)'
+    into: (case references)
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0006
+    ci: 0000-ENV-MMOD
+    version: 1
+    baseline: FB-1
+    phase: B
+    element: '0000'
+    decision: approved
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: Mission analysis seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Structures seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:05Z'
+    actions:
+    - id: A-54
+      owner: Structures seat
+      due: CDR
+      text:
+        en: Probability of no penetration 0.758 over 3 years for the 1.0 mm wall against the 0.90 target.
+          Choose a 1.5 mm wall or local shielding of the critical units, or justify a lower target, and
+          keep the struct and mmod wall thicknesses equal.
+        fr: Probabilité de non-perforation de 0.758 sur 3 ans pour la paroi de 1,0 mm face à l'objectif
+          de 0,90. Choisir une paroi de 1,5 mm ou un blindage local des équipements critiques, ou justifier
+          un objectif plus bas, et garder les mêmes épaisseurs de paroi dans struct et mmod.
+    rationale: 'Over the 3-year design life the probability of no penetration is 0.758 for the 1.0 mm
+      aluminium box wall of the struct model, below the 0.90 target; a 1.5 mm wall gives 0.908. The particle-in-a-box
+      check agrees with the debris model within a factor of 1.74. Checks that did not pass: eosat1_risk.yaml:
+      P_NP at 1 mm ≥ 0.9. Approved with actions: [A-54] Probability of no penetration 0.758 over 3 years
+      for the 1.0 mm wall against the 0.90 target. Choose a 1.5 mm wall or local shielding of the critical
+      units, or justify a lower target, and keep the struct and mmod wall thicknesses equal. (owner: Structures
+      seat; due CDR)'
+    evidence:
+    - tool: mmod
+      run: 1796442787-9585e951acb1
+    - tool: mmod
+      run: 1796442788-bcc30cc5bbf6
+    content_sha: 622363c733e44181bcbec485d9ee43001898ca8258247467dde6e342cf9b13bf
+  runs:
+  - id: 1796442787-9585e951acb1
+    case: cases/mmod/eosat1_flux.yaml
+    dir: runs/mmod/1796442787-9585e951acb1
+  - id: 1796442788-bcc30cc5bbf6
+    case: cases/mmod/eosat1_risk.yaml
+    dir: runs/mmod/1796442788-bcc30cc5bbf6
+- id: struct-loads
+  tool: struct
+  stage: subsystems
+  phase: B
+  title:
+    en: 'Structure: launch loads, first modes, random response'
+    fr: 'Structure : charges de lancement, premiers modes, réponse aléatoire'
+  cases:
+  - cases/struct/eosat1_loads_rail_end.yaml
+  - cases/struct/eosat1_modal_x.yaml
+  - cases/struct/eosat1_random_imager.yaml
+  - cases/struct/eosat1_sine.yaml
+  - cases/struct/s1_extensions.yaml
+  seeded_from:
+  - source: eosat1
+    output: subsystems/prop.yaml:propellant_mass_kg
+    value: 0.378
+    unit: kg
+    into: mass[1]
+  - source: eosat1
+    output: 'EOSAT1_IODINE_BASELINE 3.3: module dry mass and iodine load'
+    value:
+    - 0.82 kg
+    - 0.378 kg
+    into: oscillators[name=propulsion module (wet)].mass
+  - source: eosat1
+    output: 'EOSAT1_IODINE_BASELINE 3.3: unallocated margin 0.77 -> 1.10 kg'
+    value: 1.10 kg
+    into: masses[name=unallocated (E-08)].mass
+  - source: eosat1
+    output: subsystems/tcs.yaml node masses, geometry.yaml bus size, prop.yaml sc_dry_mass_kg
+    into: (case references)
+  - source: standard
+    output: SpaceX RPUG v11 Table 4-6 MPE +3 dB; GSFC-STD-7000B Table 2.4-4; S1 extension E-02 quasi-static
+      factors (10 g axial, 17 g lateral)
+    into: load_cases, spectra
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0007
+    ci: 1100-STR-LOADS
+    version: 1
+    baseline: AB-1
+    phase: B
+    element: '1100'
+    decision: approved
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: Structures seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:05Z'
+    actions:
+    - id: A-12
+      owner: Structures seat
+      due: CDR
+      text:
+        en: The thruster unit's local frequency (462.5 Hz) and its position are the former module's values
+          (S1 extension E-10); recompute them for the 1.2 kg iodine unit.
+        fr: La fréquence locale de l'unité de propulsion (462,5 Hz) et sa position sont celles de l'ancien
+          module (extension S1 E-10) ; les recalculer pour l'unité à iode de 1,2 kg.
+    - id: A-13
+      owner: Structures seat
+      due: CDR
+      text:
+        en: 'The unit is 113 mm long on its thrust axis in a bus 100 mm deep in X, and the CDS fit fails
+          on that axis: place the thruster in the dispenser''s extra volume or request an envelope waiver
+          (iodine note 11.3 item 3).'
+        fr: 'L''unité mesure 113 mm selon son axe de poussée dans une plate-forme de 100 mm en X, et la
+          vérification CDS échoue sur cet axe : loger le propulseur dans le volume supplémentaire du distributeur
+          ou demander une dérogation d''enveloppe (note iode 11.3, point 3).'
+      merges:
+      - A-42
+    rationale: 'Rail-end margins of safety are positive under the five factor sets at the 12.378 kg wet
+      mass. The first stowed mode in X is 122.5 Hz, above the 100 Hz goal (case check first_mode_min,
+      S1 E-07). That mode is the wings'' local frequency, entered as 127.97 Hz from S1 and pulled down
+      4 % by coupling, so the result rests on that input. Approved with actions: [A-12] The thruster unit''s
+      local frequency (462.5 Hz) and its position are the former module''s values (S1 extension E-10);
+      recompute them for the 1.2 kg iodine unit. (owner: Structures seat; due CDR) [A-13] The unit is
+      113 mm long on its thrust axis in a bus 100 mm deep in X, and the CDS fit fails on that axis: place
+      the thruster in the dispenser''s extra volume or request an envelope waiver (iodine note 11.3 item
+      3). (owner: Structures seat; due CDR)'
+    evidence:
+    - tool: struct
+      run: 1796442789-5c14fd67789d
+    - tool: struct
+      run: 1796442790-c756f50fcc4e
+    - tool: struct
+      run: 1796442791-d07f90466385
+    - tool: struct
+      run: 1796442792-8d691e04b664
+    content_sha: 449bb09a38138baf8cb9bfd1e6cd705e7f9115534df8dfda2fad672b5e918a86
+  runs:
+  - id: 1796442789-5c14fd67789d
+    case: cases/struct/eosat1_loads_rail_end.yaml
+    dir: runs/struct/1796442789-5c14fd67789d
+  - id: 1796442790-c756f50fcc4e
+    case: cases/struct/eosat1_modal_x.yaml
+    dir: runs/struct/1796442790-c756f50fcc4e
+  - id: 1796442791-d07f90466385
+    case: cases/struct/eosat1_random_imager.yaml
+    dir: runs/struct/1796442791-d07f90466385
+  - id: 1796442792-8d691e04b664
+    case: cases/struct/eosat1_sine.yaml
+    dir: runs/struct/1796442792-8d691e04b664
+- id: fe-bridge-frame
+  tool: fe_bridge
+  stage: subsystems
+  phase: C
+  title:
+    en: 'Finite elements: the frame model against the hand calculation'
+    fr: 'Éléments finis : le modèle du châssis face au calcul manuel'
+  cases:
+  - cases/fe_bridge/eosat1_frame_fe.yaml
+  - cases/fe_bridge/struct_modal_x.yaml
+  - cases/fe_bridge/struct_s1_extensions.yaml
+  - cases/fe_bridge/fe_s1_extensions.yaml
+  seeded_from:
+  - source: eosat1
+    output: 'subsystems/prop.yaml: sc_dry_mass_kg + propellant_mass_kg (12.0 + 0.378 kg)'
+    value: 12.378 kg
+    into: requirements.mass
+  - source: eosat1
+    output: geometry.yaml bus size; S1 extension frame section (fe_s1_extensions.yaml)
+    into: (case references)
+  - step: struct-loads
+    output: the approved struct stick model (eosat1_modal_x.yaml), copied beside this case as struct_modal_x.yaml
+    into: 'eosat1_frame_fe.yaml: compare.struct_case'
+  - source: eosat1
+    output: 'EOSAT1_IODINE_BASELINE 3.3: unit dry mass 0.82 kg, iodine 0.378 kg, unallocated 1.10 kg'
+    into: fe_s1_extensions.yaml, masses[name=prop]
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0008
+    ci: 1100-STR-FE
+    version: 1
+    baseline: AB-1
+    phase: C
+    element: '1100'
+    decision: approved
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: Structures seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:05Z'
+    rationale: The shell model of the stowed frame, with the iodine unit and the 1.10 kg unallocated mass
+      (model mass 12.378 kg), agrees with the stick model of the struct step within the 3 % tolerance
+      of the comparison. The case ran outside the tools-host sandbox because it starts Gmsh and CalculiX.
+    evidence:
+    - tool: fe_bridge
+      run: 1796442844-e950f9c1cf2e
+    content_sha: 2958bf7b0053d52f08622dc4acefbbb8ce761c6dc2a2dce5c800e488c371b88f
+  runs:
+  - id: 1796442844-e950f9c1cf2e
+    case: cases/fe_bridge/eosat1_frame_fe.yaml
+    dir: runs/fe_bridge/1796442844-e950f9c1cf2e
+  notes:
+    en: 'Run outside the tools-host sandbox: the case starts Gmsh and CalculiX, which the sandbox does
+      not allow (fe_bridge declares no [tool.c2o_web] exceptions). The approved struct case and its S1
+      extension file are copied beside this case because the example names them by a path outside the
+      run folder. The thread''s copy of fe_s1_extensions.yaml carries the iodine unit (0.82 kg dry, 0.378
+      kg iodine) and the 1.10 kg unallocated mass; S1 itself is not yet revised.'
+    fr: 'Exécuté hors du bac à sable du serveur d''outils : le cas lance Gmsh et CalculiX, ce que le bac
+      à sable n''autorise pas (fe_bridge ne déclare aucune exception [tool.c2o_web]). Le cas struct approuvé
+      et son fichier d''extension S1 sont copiés à côté de ce cas, car l''exemple les désigne par un chemin
+      hors du dossier d''exécution. La copie de fe_s1_extensions.yaml du fil porte l''unité à iode (0,82
+      kg à sec, 0,378 kg d''iode) et la masse non allouée de 1,10 kg ; S1 lui-même n''est pas encore révisé.'
+- id: thermnet-cases
+  tool: thermnet
+  stage: subsystems
+  phase: B
+  title:
+    en: 'Thermal: hot, cold and firing-campaign cases against unit limits'
+    fr: 'Thermique : cas chaud, froid et campagne de poussée face aux limites des équipements'
+  cases:
+  - cases/thermnet/eosat1_hot_imaging.yaml
+  - cases/thermnet/eosat1_cold_load_shed.yaml
+  - cases/thermnet/eosat1_hot_arc_campaign.yaml
+  seeded_from:
+  - source: standard
+    output: GS-BPX charge range (V1 Table 3.5)
+    value:
+    - 0 degC
+    - 45 degC
+    into: limits.battery
+  - source: standard
+    output: iOBC-class operating range (V1 H3.2)
+    value:
+    - -25 degC
+    - 85 degC
+    into: limits.obc
+  - step: spacecdf-study
+    output: payload_temp_min_c
+    value: -20.0
+    unit: degC
+    into: limits.payload[0]
+  - step: spacecdf-study
+    output: payload_temp_max_c
+    value: 40.0
+    unit: degC
+    into: limits.payload[1]
+  - source: standard
+    output: 'NPT30-I2 brochure: operating temperature -40 to +50 degC'
+    value:
+    - -40 degC
+    - 50 degC
+    into: limits.prop
+  - source: standard
+    output: 'S2 Ch. 11 / ECSS-E-ST-31C: Phase B uncorrelated model'
+    value: 10 K
+    into: uncertainty
+  - source: eosat1
+    output: prop.yaml firing_power_w 60 W x 0.68 x 1200/5669 s + PPU 2 W x 45/94.5 min
+    value: 9.59
+    unit: W
+    into: loads.prop
+  - source: eosat1
+    output: 60 W x 0.05 x 1200/5669 s + reservoir heater 20 W x 12/94.5 min
+    value: 3.17
+    unit: W
+    into: loads.thruster
+  - source: eosat1
+    output: 'subsystems/tcs.yaml: network (16 nodes, live file with the iodine thruster and the -X doubler)'
+    into: (case references)
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0009
+    ci: 1600-TH-CASES
+    version: 1
+    baseline: AB-1
+    phase: B
+    element: '1600'
+    decision: approved
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: Thermal seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:05Z'
+    actions:
+    - id: A-15
+      owner: Thermal seat
+      due: CDR
+      text:
+        en: 'Thruster module: the orbit-mean cycle peaks at 47.1 degC and the simulator measures 50.6
+          degC at the end of a 20 min arc against the 50 degC limit. Fly 18 min arcs in the hot season
+          or add a second conductive path (iodine note 11.3 item 2).'
+        fr: 'Module du propulseur : le cycle moyen sur l''orbite culmine à 47,1 °C et le simulateur mesure
+          50,6 °C à la fin d''un arc de 20 min face à la limite de 50 °C. Voler des arcs de 18 min en
+          saison chaude ou ajouter un second chemin conductif (note iode 11.3, point 2).'
+    - id: A-16
+      owner: Payload seat
+      due: CDR
+      text:
+        en: 'Imager at -28.1 degC in the cold load-shed case, below its -20 degC limit (S2 finding): decide
+          on a survival heater or a wider non-operating limit.'
+        fr: 'Imageur à -28,1 °C dans le cas froid avec délestage, sous sa limite de -20 °C (constat S2)
+          : décider d''un réchauffeur de survie ou d''une limite hors fonctionnement plus large.'
+      assigned: true
+    - id: A-17
+      owner: Thermal seat
+      due: CDR
+      text:
+        en: Imager hot margin is +1.1 K before uncertainty; with 10 K it is -8.9 K. Reduce the uncertainty
+          by correlation or lower the cooler rejection into the structure.
+        fr: La marge chaude de l'imageur est de +1,1 K avant incertitude ; avec 10 K elle est de -8,9
+          K. Réduire l'incertitude par corrélation ou abaisser le rejet du refroidisseur dans la structure.
+    - id: A-55
+      owner: Thermal seat
+      due: CDR
+      text:
+        en: 'Battery cold margin is -5.0 K with the 10 K uncertainty in the cold load-shed case (5.0 degC
+          on its heater against the 0 degC charge limit): raise the heater set point or power, or reduce
+          the uncertainty by correlation.'
+        fr: 'La marge froide de la batterie est de -5,0 K avec l''incertitude de 10 K dans le cas froid
+          avec délestage (5,0 °C sur son réchauffeur face à la limite de charge de 0 °C) : relever la
+          consigne ou la puissance du réchauffeur, ou réduire l''incertitude par corrélation.'
+    rationale: 'Three cases on the live 16-node network with 10 K of uncertainty (uncorrelated model).
+      Hot imaging: battery 17.6 to 23.0 degC, imager 38.9 degC against 40 degC. Cold load shed: battery
+      5.0 degC on its heater, imager -28.1 degC against -20 degC. Arc campaign (orbit-average loads):
+      thruster module 47.1 degC against 50 degC. Checks that did not pass: eosat1_hot_imaging.yaml: payload
+      within limits with 10 K uncertainty; eosat1_cold_load_shed.yaml: payload within limits with 10 K
+      uncertainty; eosat1_cold_load_shed.yaml: battery within limits with 10 K uncertainty; eosat1_hot_arc_campaign.yaml:
+      prop within limits with 10 K uncertainty. Approved with actions: [A-15] Thruster module: the orbit-mean
+      cycle peaks at 47.1 degC and the simulator measures 50.6 degC at the end of a 20 min arc against
+      the 50 degC limit. Fly 18 min arcs in the hot season or add a second conductive path (iodine note
+      11.3 item 2). (owner: Thermal seat; due CDR) [A-16] Imager at -28.1 degC in the cold load-shed case,
+      below its -20 degC limit (S2 finding): decide on a survival heater or a wider non-operating limit.
+      (owner: Payload seat, assigned; due CDR) [A-17] Imager hot margin is +1.1 K before uncertainty;
+      with 10 K it is -8.9 K. Reduce the uncertainty by correlation or lower the cooler rejection into
+      the structure. (owner: Thermal seat; due CDR) [A-55] Battery cold margin is -5.0 K with the 10 K
+      uncertainty in the cold load-shed case (5.0 degC on its heater against the 0 degC charge limit):
+      raise the heater set point or power, or reduce the uncertainty by correlation. (owner: Thermal seat;
+      due CDR)'
+    evidence:
+    - tool: thermnet
+      run: 1796443007-7616f4f2fc35
+    - tool: thermnet
+      run: 1796443014-bbeee1ac1209
+    - tool: thermnet
+      run: 1796443028-91e8fc9fe6ca
+    content_sha: 060ea9ce11a73744e0943ea0103027d15a84a98abffcc8e5870c6a3f4131b56d
+  runs:
+  - id: 1796443007-7616f4f2fc35
+    case: cases/thermnet/eosat1_hot_imaging.yaml
+    dir: runs/thermnet/1796443007-7616f4f2fc35
+  - id: 1796443014-bbeee1ac1209
+    case: cases/thermnet/eosat1_cold_load_shed.yaml
+    dir: runs/thermnet/1796443014-bbeee1ac1209
+  - id: 1796443028-91e8fc9fe6ca
+    case: cases/thermnet/eosat1_hot_arc_campaign.yaml
+    dir: runs/thermnet/1796443028-91e8fc9fe6ca
+  notes:
+    en: 'Platform notes: [P-03] thermnet takes one constant load per node, so it cannot show the peak
+      of a 20 min arc; a load profile over the orbit is needed for this case (was A-18).'
+    fr: 'Notes de plateforme : [P-03] thermnet prend une charge constante par nœud et ne peut donc pas
+      montrer le pic d''un arc de 20 min ; il faut un profil de charge sur l''orbite pour ce cas (ancienne
+      A-18).'
+- id: powerbal-cases
+  tool: powerbal
+  stage: subsystems
+  phase: B
+  title:
+    en: 'Power: array and battery sizing, radiation loss, energy balance with firing arcs'
+    fr: 'Énergie : dimensionnement panneaux et batterie, pertes par rayonnement, bilan avec arcs de poussée'
+  cases:
+  - cases/powerbal/eosat1_radiation.yaml
+  - cases/powerbal/eosat1_sizing.yaml
+  - cases/powerbal/eosat1_balance.yaml
+  - cases/powerbal/eosat1_balance_arc_campaign.yaml
+  - cases/powerbal/eosat1_arc_orbit_battery.yaml
+  seeded_from:
+  - step: radenv-environment
+    output: '["3yr_0.95"].cell.phi_1MeV_eq_cm2'
+    value: 5254000000000.0
+    unit: 1/cm2
+    into: fluence.pmax
+  - step: radenv-environment
+    output: '["3yr_0.95"].cell.phi_1MeV_eq_cm2'
+    value: 5254000000000.0
+    unit: 1/cm2
+    into: fluence.voc
+  - step: radenv-environment
+    output: '["3yr_0.95"].cell.phi_1MeV_eq_cm2'
+    value: 5254000000000.0
+    unit: 1/cm2
+    into: fluence.isc
+  - source: eosat1
+    output: 'EOSAT1_IODINE_BASELINE 11.1: orbit-average load on the arc profile [SIM]'
+    value: 39.2
+    unit: W
+    into: wing.loads.arc_campaign
+  - source: eosat1
+    output: 'EOSAT1_IODINE_BASELINE 11.1: orbit-average load on the arc profile [SIM]'
+    value: 39.2
+    unit: W
+    into: loads.orbit_average
+  - source: eosat1
+    output: 'EOSAT1_IODINE_BASELINE 6: battery supplies 87.8 W load less 70 W daylight generation'
+    value: -17.8 W
+    into: profile.segments[0].power
+  - source: eosat1
+    output: 'subsystems/eps.yaml (array loss stack, battery 100 Wh), orbit.yaml TLE (source: eosat1)'
+    into: (case references)
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0010
+    ci: 1300-EPS-BALANCE
+    version: 1
+    baseline: AB-1
+    phase: B
+    element: '1300'
+    decision: approved
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: Power seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Propulsion seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:05Z'
+    actions:
+    - id: A-19
+      owner: Power seat
+      due: PDR
+      text:
+        en: 'The cycle-life check gives 0.59 because the tool applies the campaign depth of discharge
+          to all 3 years. The campaign lasts about 30 days (460 orbits of about 16 700): redo the count
+          weighted by phase (about 0.70 of life used).'
+        fr: 'La vérification de durée de vie en cycles donne 0,59 parce que l''outil applique la profondeur
+          de décharge de la campagne aux 3 années. La campagne dure environ 30 jours (460 orbites sur
+          environ 16 700) : refaire le décompte pondéré par phase (environ 0,70 de la durée de vie consommée).'
+    rationale: 'Configured wing area is 1.19 times the required area with the arc-campaign load of 39.2
+      W. Nominal operations: generation over load at least 1.99, depth of discharge 13.3 %. Arc campaign:
+      ratio 1.165 against 1.10, depth of discharge 22.8 %, minimum bus voltage 31.2 V. Checks that did
+      not pass: eosat1_balance_arc_campaign.yaml: NMC cycle life against the mission. Approved with actions:
+      [A-19] The cycle-life check gives 0.59 because the tool applies the campaign depth of discharge
+      to all 3 years. The campaign lasts about 30 days (460 orbits of about 16 700): redo the count weighted
+      by phase (about 0.70 of life used). (owner: Power seat; due PDR)'
+    evidence:
+    - tool: powerbal
+      run: 1796443036-9e7a1a4f6ba7
+    - tool: powerbal
+      run: 1796443037-eac2661a981b
+    - tool: powerbal
+      run: 1796443037-09333cc612e1
+    - tool: powerbal
+      run: 1796443038-ee6eabe2b26a
+    - tool: powerbal
+      run: 1796443039-0a91e75f3479
+    content_sha: 093eca822050d720c2ca1528c5c33670e4138a9e35df6fd64c0561b4ce27952b
+  runs:
+  - id: 1796443036-9e7a1a4f6ba7
+    case: cases/powerbal/eosat1_radiation.yaml
+    dir: runs/powerbal/1796443036-9e7a1a4f6ba7
+  - id: 1796443037-eac2661a981b
+    case: cases/powerbal/eosat1_sizing.yaml
+    dir: runs/powerbal/1796443037-eac2661a981b
+  - id: 1796443037-09333cc612e1
+    case: cases/powerbal/eosat1_balance.yaml
+    dir: runs/powerbal/1796443037-09333cc612e1
+  - id: 1796443038-ee6eabe2b26a
+    case: cases/powerbal/eosat1_balance_arc_campaign.yaml
+    dir: runs/powerbal/1796443038-ee6eabe2b26a
+  - id: 1796443039-0a91e75f3479
+    case: cases/powerbal/eosat1_arc_orbit_battery.yaml
+    dir: runs/powerbal/1796443039-0a91e75f3479
+  notes:
+    en: 'Platform notes: [P-04] The radenv equivalent fluence (5.25e12 per cm2) was entered for Pmax,
+      Voc and Isc alike; radenv gives one damage-equivalent value and powerbal expects three (was A-20).'
+    fr: 'Notes de plateforme : [P-04] La fluence équivalente de radenv (5,25e12 par cm2) a été saisie
+      pour Pmax, Voc et Isc ; radenv donne une seule valeur équivalente et powerbal en attend trois (ancienne
+      A-20).'
+- id: adcsbud-budgets
+  tool: adcsbud
+  stage: subsystems
+  phase: B
+  title:
+    en: 'Attitude budgets: disturbances, wheels and magnetorquers, pointing'
+    fr: 'Bilans d''attitude : perturbations, roues et magnétocoupleurs, pointage'
+  cases:
+  - cases/adcsbud/eosat1_disturbances.yaml
+  - cases/adcsbud/eosat1_actuators.yaml
+  - cases/adcsbud/eosat1_momentum_worst.yaml
+  - cases/adcsbud/eosat1_pointing.yaml
+  seeded_from:
+  - step: orbenv-environment
+    output: track.F70.rho
+    value: 7.623e-14
+    unit: kg/m3
+    into: aero.density_cases[0].rho
+  - step: orbenv-environment
+    output: track.F140.rho
+    value: 4.689e-13
+    unit: kg/m3
+    into: aero.density_cases[1].rho
+  - step: orbenv-environment
+    output: track.F200.rho
+    value: 1.114e-12
+    unit: kg/m3
+    into: aero.density_cases[2].rho
+  - step: spacecdf-study
+    output: payload_pointing_accuracy_deg
+    value: 0.1
+    unit: deg
+    into: budgets[0].requirements.APE
+  - source: eosat1
+    output: subsystems/aocs.yaml (inertia, wheels, magnetorquers, sensors, disturbances)
+    into: (case references)
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0011
+    ci: 1400-AOCS-BUDGETS
+    version: 1
+    baseline: AB-1
+    phase: B
+    element: '1400'
+    decision: approved
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: AOCS seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:05Z'
+    rationale: 'Worst-case disturbance torque is 6.48e-7 N m (RSS) with the configured bounding density
+      2.0e-12 kg/m3 (aocs.yaml); with the orbenv track-mean density at F10.7 = 200 it is 6.2e-7 N m, and
+      the orbenv densities fill the side table only. Wheels need unloading every 5.1 orbits on the RSS
+      bound; a 20 min arc stores 4.8 mN m s of 51.4 mN m s. Fine pointing: APE 122 arcsec against 360
+      arcsec, AKE 96 arcsec against 180 arcsec.'
+    evidence:
+    - tool: adcsbud
+      run: 1796443039-f3e1485757e8
+    - tool: adcsbud
+      run: 1796443040-1f1f656ae25f
+    - tool: adcsbud
+      run: 1796443041-6da716f1085d
+    - tool: adcsbud
+      run: 1796443043-04d9d1417b0d
+    content_sha: 12ab63a269c3538d040df85c23bf3837796eb97f2141475e9b2e17a3fd014584
+  runs:
+  - id: 1796443039-f3e1485757e8
+    case: cases/adcsbud/eosat1_disturbances.yaml
+    dir: runs/adcsbud/1796443039-f3e1485757e8
+  - id: 1796443040-1f1f656ae25f
+    case: cases/adcsbud/eosat1_actuators.yaml
+    dir: runs/adcsbud/1796443040-1f1f656ae25f
+  - id: 1796443041-6da716f1085d
+    case: cases/adcsbud/eosat1_momentum_worst.yaml
+    dir: runs/adcsbud/1796443041-6da716f1085d
+  - id: 1796443043-04d9d1417b0d
+    case: cases/adcsbud/eosat1_pointing.yaml
+    dir: runs/adcsbud/1796443043-04d9d1417b0d
+- id: gnc-lab-control
+  tool: gnc_lab
+  stage: subsystems
+  phase: C
+  title:
+    en: 'GNC: controller design and the AOCS export for the simulator'
+    fr: 'GNC : conception du contrôleur et export AOCS pour le simulateur'
+  cases:
+  - cases/gnc_lab/eosat1_control.yaml
+  - cases/gnc_lab/eosat1_export.yaml
+  seeded_from:
+  - step: adcsbud-budgets
+    output: rss
+    value: 6.48e-07
+    unit: N m
+    into: disturbance
+  - source: eosat1
+    output: subsystems/aocs.yaml (inertia, control modes, magnetorquers, sensors)
+    into: (case references)
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0012
+    ci: 1400-AOCS-CONTROL
+    version: 1
+    baseline: AB-1
+    phase: C
+    element: '1400'
+    decision: approved
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: AOCS seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: OBDH seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:05Z'
+    actions:
+    - id: A-21
+      owner: AOCS seat
+      due: CDR
+      text:
+        en: 'The attitude simulations do not hold the yaw-flipped firing attitude for a 20 min arc with
+          the 4.0 uN m offset torque (iodine note 11.4): add that case before CDR.'
+        fr: 'Les simulations d''attitude ne tiennent pas l''attitude de poussée retournée en lacet pendant
+          un arc de 20 min avec le couple de décalage de 4,0 µN m (note iode 11.4) : ajouter ce cas avant
+          la CDR.'
+    rationale: 'The controller design passes its 14 checks with the adcsbud disturbance torque, and the
+      exported overlay equals the values of aocs.yaml for NOMINAL and FINE_POINT (it reads them from aocs.yaml).
+      Approved with actions: [A-21] The attitude simulations do not hold the yaw-flipped firing attitude
+      for a 20 min arc with the 4.0 uN m offset torque (iodine note 11.4): add that case before CDR. (owner:
+      AOCS seat; due CDR)'
+    evidence:
+    - tool: gnc_lab
+      run: 1796443044-e737ad134e65
+    - tool: gnc_lab
+      run: 1796443047-315e921ccda8
+    content_sha: 67aea927be7a8c55b2ab2f5011083f28c5a80a2abd3d2580ddce582b9271e4fa
+  runs:
+  - id: 1796443044-e737ad134e65
+    case: cases/gnc_lab/eosat1_control.yaml
+    dir: runs/gnc_lab/1796443044-e737ad134e65
+  - id: 1796443047-315e921ccda8
+    case: cases/gnc_lab/eosat1_export.yaml
+    dir: runs/gnc_lab/1796443047-315e921ccda8
+  notes:
+    en: 'Platform notes: [P-05] The export''s software-in-the-loop block was left out: it copies the whole
+      configuration and the tools-host sandbox refuses it (was A-22).'
+    fr: 'Notes de plateforme : [P-05] Le bloc logiciel dans la boucle de l''export a été omis : il copie
+      toute la configuration et le bac à sable du serveur d''outils le refuse (ancienne A-22).'
+- id: dvbud-budget
+  tool: dvbud
+  stage: subsystems
+  phase: B
+  title:
+    en: Delta-v and propellant budget, disposal options, natural decay
+    fr: Bilan de delta-v et d'ergols, options de retrait, décroissance naturelle
+  cases:
+  - cases/dvbud/eosat1_budget.yaml
+  - cases/dvbud/eosat1_disposal.yaml
+  - cases/dvbud/eosat1_natural_decay.yaml
+  seeded_from:
+  - step: orbenv-environment
+    output: points[6].rho_kg_m3
+    value: 5.536e-13
+    unit: kg/m3
+    into: drag.rho
+  - source: eosat1
+    output: subsystems/prop.yaml (thrust 0.8 mN, Isp 1165 s, 0.378 kg iodine, floor 19 g), orbit.yaml
+    into: (case references)
+  - source: standard
+    output: 'S5-DR-12 and L2-DR-02: the disposal is judged on the cycle-25/26 forecast (cycle_weak, the
+      upper end of S5''s 4.94 to 5.20 years)'
+    into: 'eosat1_disposal.yaml: checks.model'
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0013
+    ci: 1700-PROP-DV
+    version: 1
+    baseline: AB-1
+    phase: B
+    element: '1700'
+    decision: approved_with_changes
+    changes:
+    - key: drag.rho
+      proposed: 5.536e-13 kg/m3 (orbenv, 513 km, F10.7 = 140)
+      approved: 6.45e-13 kg/m3 (prop.yaml design case, F10.7 about 150)
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: Propulsion seat
+      at: '2026-12-05T04:06:29Z'
+    - role: student
+      seat: Mission analysis seat
+      at: '2026-12-05T04:06:29Z'
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:29Z'
+    actions:
+    - id: A-23
+      owner: Propulsion seat
+      due: CDR
+      text:
+        en: '848 firing cycles against 109 in the published ground qualification: put a 1272-cycle life
+          test (1.5 x 848) in the verification plan and ask the supplier for life data (iodine note 5).'
+        fr: '848 cycles d''allumage face aux 109 de la qualification au sol publiée : inscrire un essai
+          de durée de vie de 1272 cycles (1,5 x 848) au plan de vérification et demander les données de
+          durée de vie au fournisseur (note iode 5).'
+    - id: A-24
+      owner: Operations seat
+      due: ORR
+      text:
+        en: 'A 0.1 m/s avoidance manoeuvre is a 26 min arc: move the commit point one orbit earlier in
+          the collision-avoidance procedure (iodine note 11.3 item 5).'
+        fr: 'Une manœuvre d''évitement de 0,1 m/s est un arc de 26 min : avancer le point de décision
+          d''une orbite dans la procédure d''évitement de collision (note iode 11.3, point 5).'
+      assigned: true
+    - id: A-51
+      owner: Mission analysis seat
+      due: CDR
+      text:
+        en: 'Residual lifetime after disposal is 5.19 years on the weak cycle-25/26 forecast, over the
+          5-year limit (S5-DR-12; L2-DR-02: p50 4.60, p90 5.41 years). With the Propulsion seat, lower
+          the disposal perigee to 385 km and raise the disposal reserve, as S5-DR-12 recommends, and report
+          both the p50 and the p90 lifetime.'
+        fr: 'La durée de vie résiduelle après retrait est de 5.19 ans avec la prévision faible des cycles
+          25/26, au-delà de la limite de 5 ans (S5-DR-12 ; L2-DR-02 : p50 4,60 ans, p90 5,41 ans). Avec
+          le poste Propulsion, abaisser le périgée de retrait à 385 km et relever la réserve de retrait,
+          comme le recommande S5-DR-12, et donner la durée de vie au p50 et au p90.'
+    rationale: 'Required delta-v with margins is 64.3 m/s in dvbud, which applies the arc losses in its
+      propellant check; the baseline budget with the arc losses in the lines is 65.76 m/s (iodine note
+      4, S5, D2). Capability is 354 m/s on the full load. The rocket equation alone uses 69.4 g of iodine
+      and leaves 309 g; with 848 start-up losses of 12 mg and the simulator''s 213 mg per arc in total
+      the mission needs about 200 g with the 19 g residual, and about 178 g remain. The drag line uses
+      the design density of prop.yaml in place of the seeded F10.7 = 140 value, which keeps the 2-year
+      make-up at 15.1 m/s. Disposal to a 390 km perigee: 5.19 years on the weak cycle-25/26 forecast and
+      4.93 years on the nominal one (S5-DR-12: at or over the 5-year limit), 6.58 years at a sustained
+      F10.7 = 70; the configuration''s CIRA-72 x 0.35 case gives 4.17 years and is not the worst case.
+      Checks that did not pass: eosat1_disposal.yaml: propulsive disposal: re-entry within 5 yr (cycle_weak).
+      Approved with actions: [A-23] 848 firing cycles against 109 in the published ground qualification:
+      put a 1272-cycle life test (1.5 x 848) in the verification plan and ask the supplier for life data
+      (iodine note 5). (owner: Propulsion seat; due CDR) [A-24] A 0.1 m/s avoidance manoeuvre is a 26
+      min arc: move the commit point one orbit earlier in the collision-avoidance procedure (iodine note
+      11.3 item 5). (owner: Operations seat, assigned; due ORR) [A-51] Residual lifetime after disposal
+      is 5.19 years on the weak cycle-25/26 forecast, over the 5-year limit (S5-DR-12; L2-DR-02: p50 4.60,
+      p90 5.41 years). With the Propulsion seat, lower the disposal perigee to 385 km and raise the disposal
+      reserve, as S5-DR-12 recommends, and report both the p50 and the p90 lifetime. (owner: Mission analysis
+      seat; due CDR)'
+    evidence:
+    - tool: dvbud
+      run: 1796443047-7b7bc40bc7bc
+    - tool: dvbud
+      run: 1796443049-c315888a582b
+    - tool: dvbud
+      run: 1796443320-116a0fb5c70d
+    content_sha: cfcf40107722ab6cf92f8a752c2e17ef27df4910d105ea6b597098e80f72aadf
+  runs:
+  - id: 1796443047-7b7bc40bc7bc
+    case: cases/dvbud/eosat1_budget.yaml
+    dir: runs/dvbud/1796443047-7b7bc40bc7bc
+  - id: 1796443049-c315888a582b
+    case: cases/dvbud/eosat1_disposal.yaml
+    dir: runs/dvbud/1796443049-c315888a582b
+  - id: 1796443320-116a0fb5c70d
+    case: cases/dvbud/eosat1_natural_decay.yaml
+    dir: runs/dvbud/1796443320-116a0fb5c70d
+  notes:
+    en: 'Two epochs: the disposal case starts at 2028.63, the end of the 2-year routine phase; the natural-decay
+      case starts at the orbit epoch 2026.63 and its model names carry _from_2026. The drag make-up line
+      covers the 2-year routine phase only; the exposure cases of the thread use the 3-year design life.
+      Platform note: the stored result calls the electric thruster''s capability "blow-down quadrature",
+      a label of the tool''s former monopropellant path. Platform notes: [P-11] The stored result labels
+      the electric thruster''s capability "blow-down quadrature", a name from the tool''s monopropellant
+      path.'
+    fr: 'Deux époques : le cas de retrait commence en 2028,63, à la fin de la phase de routine de 2 ans
+      ; le cas de décroissance naturelle commence à l''époque de l''orbite, 2026,63, et ses noms de modèles
+      portent _from_2026. La ligne de compensation de la traînée ne couvre que la phase de routine de
+      2 ans ; les cas d''exposition du fil utilisent la durée de vie de conception de 3 ans. Note de plateforme
+      : le résultat enregistré appelle la capacité du propulseur électrique « blow-down quadrature »,
+      une étiquette de l''ancienne branche monoergol de l''outil. Notes de plateforme : [P-11] Le résultat
+      enregistré nomme la capacité du propulseur électrique « blow-down quadrature », un nom issu de la
+      branche monoergol de l''outil.'
+- id: sclink-budget
+  tool: sclink
+  stage: subsystems
+  phase: B
+  title:
+    en: 'Link budget: downlink rate ladder, uplink, daily data volume'
+    fr: 'Bilan de liaison : paliers de débit descendant, liaison montante, volume quotidien'
+  cases:
+  - cases/sclink/eosat1_downlink_ladder.yaml
+  - cases/sclink/eosat1_uplink.yaml
+  - cases/sclink/eosat1_data_volume.yaml
+  seeded_from:
+  - step: spacecdf-study
+    output: link_margin_min_db
+    value: 3.0
+    unit: dB
+    into: checks.min_margin_db
+  - source: eosat1
+    output: subsystems/ttc.yaml (rate tiers, PA level), orbit.yaml ground stations and TLE
+    into: (case references)
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0014
+    ci: 1500-TTC-LINK
+    version: 1
+    baseline: AB-1
+    phase: B
+    element: '1500'
+    decision: approved
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: Communications seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:05Z'
+    rationale: Every rung of the S-band ladder closes with at least 3 dB at 5 degrees at the five stations,
+      and the uplink closes. Over 48 h the five-station network carries 1.92 Gbit per day (240 MB, overlaps
+      removed); the best single station, Svalbard, carries 69 MB per day. Requirement REQ-MIS-002 (2 GB
+      per day) is not met by the link; action A-06 restates the requirement.
+    evidence:
+    - tool: sclink
+      run: 1796443321-e0b51ea0c4e9
+    - tool: sclink
+      run: 1796443324-30bd4b17de6a
+    - tool: sclink
+      run: 1796443325-e32b46a64420
+    content_sha: 56b5344466295182666b419effcf240a7fca70f8ec7949eac103e6e912441bc8
+  runs:
+  - id: 1796443321-e0b51ea0c4e9
+    case: cases/sclink/eosat1_downlink_ladder.yaml
+    dir: runs/sclink/1796443321-e0b51ea0c4e9
+  - id: 1796443324-30bd4b17de6a
+    case: cases/sclink/eosat1_uplink.yaml
+    dir: runs/sclink/1796443324-30bd4b17de6a
+  - id: 1796443325-e32b46a64420
+    case: cases/sclink/eosat1_data_volume.yaml
+    dir: runs/sclink/1796443325-e32b46a64420
+  notes:
+    en: 'Platform notes: [P-12] The tool''s volume_bits_per_day_best_station is the best visible station
+      at each time step, the five-station network with overlaps removed; its label says "best station".'
+    fr: 'Notes de plateforme : [P-12] volume_bits_per_day_best_station de l''outil est la meilleure station
+      visible à chaque pas de temps, soit le réseau de cinq stations sans recouvrements ; son libellé
+      dit « meilleure station ».'
+- id: optpay-budget
+  tool: optpay
+  stage: subsystems
+  phase: B
+  title:
+    en: 'Optical payload: geometry, radiometry, MTF and data volume'
+    fr: 'Charge utile optique : géométrie, radiométrie, FTM et volume de données'
+  cases:
+  - cases/optpay/eosat1_budget.yaml
+  - cases/optpay/eosat1_datavol.yaml
+  - cases/optpay/eosat1_instrument.yaml
+  - cases/optpay/p1_extensions.yaml
+  seeded_from:
+  - source: spacecdf
+    output: 'REQ-MIS-001: ground sample distance <= 10 m at nadir (SpaceCDF RTM)'
+    value: 10 m
+    into: geometry.checks.gsd_max
+  - source: eosat1
+    output: 'planning/standard_plans.yaml nominal_ops_day: two daylight imaging acquisitions per 24 h'
+    value: 2
+    into: datavol.frames_per_day
+  - source: eosat1
+    output: 'planning/standard_plans.yaml nominal_ops_day: two daylight imaging acquisitions per 24 h'
+    value: 2
+    into: frames_per_day
+  - source: eosat1
+    output: subsystems/payload.yaml (bands, focal plane, store), ttc.yaml rate tiers
+    into: (case references)
+  - step: spacecdf-study
+    output: 'REQ-MIS-001: ground sample distance <= 10 m, SNR >= 100 at 443 nm'
+    into: 'eosat1_budget.yaml: geometry.checks.gsd_max'
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0015
+    ci: 1800-PL-BUDGET
+    version: 1
+    baseline: AB-1
+    phase: B
+    element: '1800'
+    decision: approved
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: Payload seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: AOCS seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:05Z'
+    actions:
+    - id: A-53
+      owner: Systems engineer
+      due: SRR
+      text:
+        en: REQ-MIS-001 asks for a 10 m ground sample distance; the configured imager gives 33.4 m from
+          513 km and SR-PL-001 allows 40 m. Restate REQ-MIS-001 from the ocean-colour need, or change
+          the optics.
+        fr: REQ-MIS-001 demande une distance d'échantillonnage au sol de 10 m ; l'imageur configuré donne
+          33.4 m depuis 513 km et SR-PL-001 admet 40 m. Reformuler REQ-MIS-001 à partir du besoin en couleur
+          de l'océan, ou modifier l'optique.
+    rationale: 'Swath, signal-to-noise at typical radiance, MTF along track and the downlink of the daily
+      volume pass. The ground sample distance at nadir is 33.4 m against the 10 m of REQ-MIS-001 (the
+      SpaceCDF template figure); the system set''s SR-PL-001 allows 40 m. At the two acquisitions per
+      day of the routine plan the imager stores about 94 MB per day against a 258 MB downlink. One image
+      is 4 MiB (4.19 MB). Checks that did not pass: eosat1_budget.yaml: GSD at nadir within the maximum.
+      Approved with actions: [A-53] REQ-MIS-001 asks for a 10 m ground sample distance; the configured
+      imager gives 33.4 m from 513 km and SR-PL-001 allows 40 m. Restate REQ-MIS-001 from the ocean-colour
+      need, or change the optics. (owner: Systems engineer; due SRR)'
+    evidence:
+    - tool: optpay
+      run: 1796443326-db09ae551e3a
+    - tool: optpay
+      run: 1796443326-1068a6c833da
+    content_sha: 50d47dd46078cf4f3bdd81c0d79b6078496be521fc15dfef5a360beaf51f943b
+  runs:
+  - id: 1796443326-db09ae551e3a
+    case: cases/optpay/eosat1_budget.yaml
+    dir: runs/optpay/1796443326-db09ae551e3a
+  - id: 1796443326-1068a6c833da
+    case: cases/optpay/eosat1_datavol.yaml
+    dir: runs/optpay/1796443326-1068a6c833da
+  notes:
+    en: 'Platform notes: [P-06] payload.yaml image_size_mb is in MiB (4 MiB = 4.19 MB); its comment should
+      say so (was A-26).'
+    fr: 'Notes de plateforme : [P-06] image_size_mb de payload.yaml est en Mio (4 Mio = 4,19 Mo) ; son
+      commentaire devrait le préciser (ancienne A-26).'
+- id: dependability-analysis
+  tool: dependability
+  stage: requirements
+  phase: C
+  title:
+    en: 'Dependability: FMECA, mission reliability, part derating'
+    fr: 'Sûreté de fonctionnement : AMDEC, fiabilité de mission, déclassement des composants'
+  cases:
+  - cases/dependability/eosat1_fmeca.yaml
+  - cases/dependability/eosat1_rbd_mission.yaml
+  - cases/dependability/eosat1_derating.yaml
+  seeded_from:
+  - source: spacecdf
+    output: 'design/configs/reliability_rates.yaml (a declared input: the tools host copies it beside
+      the case)'
+    value: reliability_rates.yaml
+    into: rates
+  - source: author
+    output: 'D4 Ch. 3: mission reliability requirement 0.80 at 3 yr'
+    value: 0.8
+    into: requirement.R_min
+  - source: eosat1
+    output: fdir/, scenarios/ failure catalogue; eps.yaml bus voltages; tcs.yaml alarm thresholds
+    into: (case references)
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0016
+    ci: 0000-PA-DEPEND
+    version: 1
+    baseline: AB-1
+    phase: C
+    element: '0000'
+    decision: approved
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: Product assurance seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Power seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:05Z'
+    actions:
+    - id: A-27
+      owner: Power seat
+      due: CDR
+      text:
+        en: 'INA226-Q1 current monitor: applied bus voltage above its derated limit (D4 Chapter 10); choose
+          the 80 V monitor or a divider.'
+        fr: 'Moniteur de courant INA226-Q1 : tension de bus appliquée au-dessus de sa limite déclassée
+          (D4, chapitre 10) ; choisir le moniteur 80 V ou un diviseur.'
+    rationale: 'The FMECA worksheet is complete with the two propulsion rows for the reservoir, neutralisers
+      and grids. Mission reliability meets 0.80 at 3 years. Six of seven part-stress checks pass. Checks
+      that did not pass: eosat1_derating.yaml: INA226-Q1 voltage within its derating limit. Approved with
+      actions: [A-27] INA226-Q1 current monitor: applied bus voltage above its derated limit (D4 Chapter
+      10); choose the 80 V monitor or a divider. (owner: Power seat; due CDR)'
+    evidence:
+    - tool: dependability
+      run: 1796443327-4c41989fb864
+    - tool: dependability
+      run: 1796443328-da7189f64fa9
+    - tool: dependability
+      run: 1796443329-2923dec3075e
+    content_sha: f3c8769d9e945fc1b8826e187ef3f7dab3e5a5e70c1294ebcd0c6398244aea5c
+  runs:
+  - id: 1796443327-4c41989fb864
+    case: cases/dependability/eosat1_fmeca.yaml
+    dir: runs/dependability/1796443327-4c41989fb864
+  - id: 1796443328-da7189f64fa9
+    case: cases/dependability/eosat1_rbd_mission.yaml
+    dir: runs/dependability/1796443328-da7189f64fa9
+  - id: 1796443329-2923dec3075e
+    case: cases/dependability/eosat1_derating.yaml
+    dir: runs/dependability/1796443329-2923dec3075e
+- id: se-margins
+  tool: se_trace
+  stage: requirements
+  phase: C
+  title:
+    en: 'Margins: power and delta-v budgets from the analysis results'
+    fr: 'Marges : bilans de puissance et de delta-v issus des résultats d''analyse'
+  cases:
+  - cases/se_trace/eosat1_power_arc.yaml
+  - cases/se_trace/eosat1_dv_iodine.yaml
+  seeded_from:
+  - step: powerbal-cases
+    output: year_table[343].gen_W
+    value: 45.67
+    unit: W
+    into: capability.value
+  - source: eosat1
+    output: 'EOSAT1_IODINE_BASELINE 11.1: orbit-average load on the arc profile [SIM] (the load of the
+      powerbal arc-campaign case)'
+    value: 39.2
+    unit: W
+    into: items[0].value
+  - step: dvbud-budget
+    output: lines (6 lines) and capability
+    value: 64.28
+    unit: m/s
+    into: 'eosat1_dv_iodine.yaml: items[].value'
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0017
+    ci: 1000-MARGINS
+    version: 1
+    baseline: AB-1
+    phase: C
+    element: '1000'
+    decision: approved
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Power seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Propulsion seat
+      at: '2026-12-05T04:06:05Z'
+    actions:
+    - id: A-28
+      owner: Systems engineer
+      due: PDR
+      text:
+        en: The arc campaign does not meet the margin policies written for the sizing mode. Either treat
+          it as a manoeuvre mode with its own rule (ratio at least 1.10, as the power tool applies) or
+          shed the payload standby load during campaigns; record the choice in the margin policy.
+        fr: La campagne d'arcs ne respecte pas les règles de marge écrites pour le mode de dimensionnement.
+          La traiter comme un mode de manœuvre avec sa propre règle (rapport d'au moins 1,10, comme l'applique
+          l'outil de puissance) ou délester la charge utile en veille pendant les campagnes ; consigner
+          le choix dans la règle de marge.
+    rationale: 'Delta-v: both policies pass with the dvbud lines. Power on the arc-campaign load: (45.7
+      - 39.2) / 45.7 = 14 %, above the GSFC thresholds at CDR and AR, and negative once ESA''s 20 % system
+      margin is added to the load (51.7 W required against 45.7 W). The snapshots follow the step''s phase
+      (CDR, and AR for the review pack); at PDR the same 14 % would miss the GSFC threshold. Checks that
+      did not pass: eosat1_power_arc.yaml: power at CDR under esa_sre_pa_2011_097: margin not negative;
+      eosat1_power_arc.yaml: power at AR under esa_sre_pa_2011_097: margin not negative. Approved with
+      actions: [A-28] The arc campaign does not meet the margin policies written for the sizing mode.
+      Either treat it as a manoeuvre mode with its own rule (ratio at least 1.10, as the power tool applies)
+      or shed the payload standby load during campaigns; record the choice in the margin policy. (owner:
+      Systems engineer; due PDR)'
+    evidence:
+    - tool: se_trace
+      run: 1796443330-8beb4d5b32ed
+    - tool: se_trace
+      run: 1796443330-705a665cf53e
+    content_sha: a629ea259583e7f74793a0d4ef5b1f6e3d0971b58d03af8ebe25fe118c12d9a9
+  runs:
+  - id: 1796443330-8beb4d5b32ed
+    case: cases/se_trace/eosat1_power_arc.yaml
+    dir: runs/se_trace/1796443330-8beb4d5b32ed
+  - id: 1796443330-705a665cf53e
+    case: cases/se_trace/eosat1_dv_iodine.yaml
+    dir: runs/se_trace/1796443330-705a665cf53e
+- id: pcb-pdm
+  tool: pcb
+  stage: electronics
+  phase: C
+  title:
+    en: 'Power distribution board: power tree and part stress'
+    fr: 'Carte de distribution : arbre d''alimentation et contraintes des composants'
+  cases:
+  - cases/pcb/pdm_powertree.yaml
+  - cases/pcb/pdm_derating.yaml
+  seeded_from:
+  - source: eosat1
+    output: simulation.yaml:eps.line_power_w.prop
+    value: 82.0
+    unit: W
+    into: elements[name=prop].power
+  - source: eosat1
+    output: simulation.yaml:eps.overcurrent.thresholds_a.prop
+    value: 4.0
+    unit: A
+    into: elements[name=prop].trip
+  - source: eosat1
+    output: eps.yaml line powers, simulation.yaml trips, shed levels and bus protection
+    into: (case references)
+  - step: dependability-analysis
+    output: derating rule set EEE-INST-002 (same policy)
+    into: 'pdm_derating.yaml: policy'
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0018
+    ci: 1300-PDM-BOARD
+    version: 1
+    baseline: PB-1
+    phase: C
+    element: '1300'
+    decision: approved
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: Power seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Product assurance seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:05Z'
+    actions:
+    - id: A-29
+      owner: Power seat
+      due: CDR
+      text:
+        en: PDM input connector J1 over its derated current. Close with a flight rule that excludes imaging
+          and the high-rate transmitter during arcs, or a larger input connector (iodine note 11.3 item
+          4).
+        fr: Connecteur d'entrée J1 du PDM au-dessus de son courant déclassé. Fermer par une règle de vol
+          qui exclut l'imagerie et l'émetteur à haut débit pendant les arcs, ou par un connecteur d'entrée
+          plus gros (note iode 11.3, point 4).
+    rationale: 'With the 82 W thruster line the power tree gives every line a trip at least 25 % above
+      its steady current, and the part-stress analysis passes. The input connector does not: all lines
+      on draw 5.95 A, 1.19 of the J1 rating against the 0.75 limit. Checks that did not pass: pdm_powertree.yaml:
+      J1 within its current rating. Approved with actions: [A-29] PDM input connector J1 over its derated
+      current. Close with a flight rule that excludes imaging and the high-rate transmitter during arcs,
+      or a larger input connector (iodine note 11.3 item 4). (owner: Power seat; due CDR)'
+    evidence:
+    - tool: pcb
+      run: 1796443330-95cb4f4a4ccf
+    - tool: pcb
+      run: 1796443331-4dd0ce748a13
+    content_sha: 3c2d9715d1155fd202205fd0ad84bf6e8aabe410ec2691e8bccb9b43fa809d28
+  runs:
+  - id: 1796443330-95cb4f4a4ccf
+    case: cases/pcb/pdm_powertree.yaml
+    dir: runs/pcb/1796443330-95cb4f4a4ccf
+  - id: 1796443331-4dd0ce748a13
+    case: cases/pcb/pdm_derating.yaml
+    dir: runs/pcb/1796443331-4dd0ce748a13
+- id: harness-pfm
+  tool: harness
+  stage: electronics
+  phase: C
+  title:
+    en: 'Harness: lines, wire gauges, voltage drop and protection coordination'
+    fr: 'Harnais : lignes, sections de fil, chute de tension et coordination des protections'
+  cases:
+  - cases/harness/eosat1_harness.yaml
+  seeded_from:
+  - step: pcb-pdm
+    output: nine PDM lines with their design currents and trips (same configuration keys)
+    into: eosat1.power_lines
+  - source: eosat1
+    output: simulation.yaml line powers and trips, geometry.yaml unit positions
+    into: (case references)
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0019
+    ci: 1900-HARNESS
+    version: 1
+    baseline: PB-1
+    phase: C
+    element: '1900'
+    decision: approved
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: Power seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: AIT seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:05Z'
+    actions:
+    - id: A-30
+      owner: Power seat
+      due: CDR
+      text:
+        en: 'The payload and OBC trips are not coordinated with their wires (D4-DR-13): raise the wire
+          gauge or lower the trips.'
+        fr: 'Les seuils de déclenchement de la charge utile et de l''OBC ne sont pas coordonnés avec leurs
+          fils (D4-DR-13) : augmenter la section des fils ou abaisser les seuils.'
+    - id: A-31
+      owner: Communications seat
+      due: CDR
+      text:
+        en: 'S-band nadir patch feed loss 0.75 dB against the 0.50 dB allocation: shorten the cable or
+          raise the allocation in the link budget.'
+        fr: 'Perte de la ligne d''alimentation du patch nadir en bande S de 0,75 dB face à l''allocation
+          de 0,50 dB : raccourcir le câble ou relever l''allocation dans le bilan de liaison.'
+      assigned: true
+    rationale: 'The 82 W line runs on three paralleled 24 AWG pairs and passes its drop and derating checks.
+      Checks that did not pass: eosat1_harness.yaml: PWR_obc: trip 2 A coordinated with the wire; eosat1_harness.yaml:
+      PWR_payload: trip 2.5 A coordinated with the wire; eosat1_harness.yaml: RF_sband_patch_nadir: feed
+      loss within the allocation. Approved with actions: [A-30] The payload and OBC trips are not coordinated
+      with their wires (D4-DR-13): raise the wire gauge or lower the trips. (owner: Power seat; due CDR)
+      [A-31] S-band nadir patch feed loss 0.75 dB against the 0.50 dB allocation: shorten the cable or
+      raise the allocation in the link budget. (owner: Communications seat, assigned; due CDR)'
+    evidence:
+    - tool: harness
+      run: 1796443331-5bc14c811e50
+    content_sha: c10c13017abd933fa78c4acc1382200b78062f0d9c4adefb4414ce076c07a3af
+  runs:
+  - id: 1796443331-5bc14c811e50
+    case: cases/harness/eosat1_harness.yaml
+    dir: runs/harness/1796443331-5bc14c811e50
+- id: fpga-seu
+  tool: fpga_flow
+  stage: electronics
+  phase: C
+  title:
+    en: 'FPGA: upset budget, scrubbing and memory protection'
+    fr: 'FPGA : bilan des basculements, rafraîchissement et protection mémoire'
+  cases:
+  - cases/fpga_flow/eosat1_seu.yaml
+  - cases/fpga_flow/eosat1_edac.yaml
+  seeded_from:
+  - step: radenv-environment
+    output: heavy_ion["GCR LIS (upper bound)"].rate_per_bit_day
+    value: 3.2549e-09
+    unit: per bit per day
+    into: upset_rates.ch7_sdram
+  - step: radenv-environment
+    output: heavy_ion["GCR LIS (upper bound)"].total_per_bit_day
+    value: 5.0219e-09
+    unit: per bit per day
+    into: upset_rates.radenv_total
+  - source: eosat1
+    output: eps.yaml design life (3 yr), orbit period
+    into: (case references)
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0020
+    ci: 1200-FPGA-SEU
+    version: 1
+    baseline: PB-1
+    phase: C
+    element: '1200'
+    decision: approved
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: OBDH seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:05Z'
+    actions:
+    - id: A-52
+      owner: OBDH seat
+      due: CDR
+      text:
+        en: 'Scrub period: 1.74e-05 unavailability at 60 s against the 1e-5 target with the radenv rate.
+          Scrub every 30 s, or relax the target with a reason, before choosing the SRAM alternative.'
+        fr: 'Période de rafraîchissement : indisponibilité de 1.74e-05 à 60 s face à l''objectif de 1e-5
+          avec le taux de radenv. Rafraîchir toutes les 30 s, ou assouplir l''objectif avec une justification,
+          avant de retenir la variante SRAM.'
+    rationale: 'With the radenv upset rate including trapped protons (5.02e-09 per bit per day, the case''s
+      central rate) a 60 s scrub period gives an unavailability of 1.74e-05 for the SRAM alternative,
+      above the 1e-5 target. The memory protection meets its target. The flight payload FPGA is flash
+      based and needs no configuration scrubbing. Checks that did not pass: eosat1_seu.yaml: simplex unavailability
+      within the limit. Approved with actions: [A-52] Scrub period: 1.74e-05 unavailability at 60 s against
+      the 1e-5 target with the radenv rate. Scrub every 30 s, or relax the target with a reason, before
+      choosing the SRAM alternative. (owner: OBDH seat; due CDR)'
+    evidence:
+    - tool: fpga_flow
+      run: 1796443332-f24cfe635249
+    - tool: fpga_flow
+      run: 1796443333-2f479eb5ea9e
+    content_sha: 73c101d5969b66ec498465b57ef06cde49dd24be4930ec11d5af9898e264963d
+  runs:
+  - id: 1796443332-f24cfe635249
+    case: cases/fpga_flow/eosat1_seu.yaml
+    dir: runs/fpga_flow/1796443332-f24cfe635249
+  - id: 1796443333-2f479eb5ea9e
+    case: cases/fpga_flow/eosat1_edac.yaml
+    dir: runs/fpga_flow/1796443333-2f479eb5ea9e
+- id: fsw-kit-checks
+  tool: fsw_kit
+  stage: electronics
+  phase: C
+  title:
+    en: 'Flight software: task timing, dictionary and PUS coverage'
+    fr: 'Logiciel de vol : ordonnancement, dictionnaire et couverture PUS'
+  cases:
+  - cases/fsw_kit/eosat1_rate_groups.yaml
+  - cases/fsw_kit/eosat1_pus_coverage.yaml
+  - cases/fsw_kit/eosat1_dictdiff_xtce.yaml
+  - cases/fsw_kit/s7_extensions.yaml
+  seeded_from:
+  - source: eosat1
+    output: telemetry/, commands/ catalogues, xtce/, aocs.yaml integration step, obdh.yaml watchdog
+    into: (case references)
+  - step: gnc-lab-control
+    output: controller rates (control loop period = RG-A period)
+    into: tasks[name=RG-A].period (by reference)
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0021
+    ci: 1200-FSW-TIMING
+    version: 1
+    baseline: PB-1
+    phase: C
+    element: '1200'
+    decision: approved
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: Software seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: OBDH seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:05Z'
+    actions:
+    - id: A-32
+      owner: Software seat
+      due: CDR
+      text:
+        en: The XTCE export and the telemetry and command catalogues differ; resolve each difference listed
+          in the dictionary comparison before the database is frozen.
+        fr: L'export XTCE et les catalogues de télémesure et de télécommande diffèrent ; résoudre chaque
+          écart de la comparaison des dictionnaires avant le gel de la base de données.
+    rationale: 'The rate groups are schedulable with the watchdog margin kept, and the PUS service coverage
+      table is complete. Checks that did not pass: eosat1_dictdiff_xtce.yaml: dictionaries agree. Approved
+      with actions: [A-32] The XTCE export and the telemetry and command catalogues differ; resolve each
+      difference listed in the dictionary comparison before the database is frozen. (owner: Software seat;
+      due CDR)'
+    evidence:
+    - tool: fsw_kit
+      run: 1796443334-672028e1a9f5
+    - tool: fsw_kit
+      run: 1796443334-c3b2aefd4993
+    - tool: fsw_kit
+      run: 1796443335-a9f624a480cb
+    content_sha: 8ff68be3c95b70037cdae4e4d915001e2f3790e9cda271b0909036201c41531c
+  runs:
+  - id: 1796443334-672028e1a9f5
+    case: cases/fsw_kit/eosat1_rate_groups.yaml
+    dir: runs/fsw_kit/1796443334-672028e1a9f5
+  - id: 1796443334-c3b2aefd4993
+    case: cases/fsw_kit/eosat1_pus_coverage.yaml
+    dir: runs/fsw_kit/1796443334-c3b2aefd4993
+  - id: 1796443335-a9f624a480cb
+    case: cases/fsw_kit/eosat1_dictdiff_xtce.yaml
+    dir: runs/fsw_kit/1796443335-a9f624a480cb
+- id: mfg-asbuilt
+  tool: mfg
+  stage: manufacture
+  phase: D
+  title:
+    en: 'Manufacturing: bill of materials, as-built record, hand-over evidence'
+    fr: 'Fabrication : nomenclature, dossier tel que construit, preuves de remise'
+  cases:
+  - cases/mfg/eosat1_bom_pfm.yaml
+  - cases/mfg/eosat1_asbuilt_pfm.yaml
+  - cases/mfg/eosat1_handover_pfm.yaml
+  - cases/mfg/eosat1_parts.yaml
+  - cases/mfg/eosat1_switch_board_parts.yaml
+  - cases/mfg/eosat1_harness_wirelist.yaml
+  - cases/mfg/eosat1_traveller_harness.yaml
+  - cases/mfg/eosat1_traveller_switch_board.yaml
+  seeded_from:
+  - source: eosat1
+    output: 12.00 kg allocation less subsystems/prop.yaml propellant_mass_kg
+    value: 11.622 kg
+    into: evidence[0].limit.max
+  - step: se-mass-budget
+    output: 'mass allocation 12.00 kg (same source: CDS Rev 14.1)'
+    into: 'eosat1_bom_pfm.yaml: allocation.mass'
+  - step: harness-pfm
+    output: wiring list (73 wires) and 22 connectors
+    into: eosat1_harness_wirelist.yaml
+  - source: eosat1
+    output: 'EOSAT1_IODINE_BASELINE 1, 3.3: iodine unit 0.82 kg dry, 0.378 kg iodine, unallocated 1.10
+      kg'
+    into: eosat1_parts.yaml
+  - source: author
+    output: 'serial numbers, lots, measured masses, NCRs: teaching data [ASSUMPTION]'
+    into: eosat1_asbuilt_pfm.yaml
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0022
+    ci: 1000-ASBUILT
+    version: 1
+    baseline: ABL-1
+    phase: D
+    element: '1000'
+    decision: approved
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: AIT seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Product assurance seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:05Z'
+    actions:
+    - id: A-33
+      owner: AIT seat
+      due: AR
+      text:
+        en: 'The cost basis of the propulsion lines (EO1-1700, EO1-1710-001) is still the former 1U monopropellant
+          module''s (D2 X-06): replace it with the iodine unit''s price and lead time when D2 X-06 is
+          revised.'
+        fr: 'La base de coût des lignes de propulsion (EO1-1700, EO1-1710-001) reste celle de l''ancien
+          module monoergol 1U (D2 X-06) : la remplacer par le prix et le délai de l''unité à iode lors
+          de la révision de D2 X-06.'
+    rationale: 'The as-designed roll-up is 12.000 kg with the iodine unit (0.82 kg) and 1.10 kg unallocated,
+      and the as-built record 12.025 kg against the weighed 12.03 kg. The harness in the BOM is the wire
+      list of the harness-pfm step. The hand-over evidence for SR-MASS-001 fails: 12.03 kg weighed dry
+      against the 11.622 kg dry limit (12.00 kg less the 0.378 kg iodine load). Serial numbers, lots and
+      measured masses are teaching data. These files are ahead of V1 and D2, which are not yet revised
+      for the iodine unit. Approved with actions: [A-33] The cost basis of the propulsion lines (EO1-1700,
+      EO1-1710-001) is still the former 1U monopropellant module''s (D2 X-06): replace it with the iodine
+      unit''s price and lead time when D2 X-06 is revised. (owner: AIT seat; due AR)'
+    evidence:
+    - tool: mfg
+      run: 1796443336-2a71384aa1c1
+    - tool: mfg
+      run: 1796443337-970ff242cd7c
+    - tool: mfg
+      run: 1796443338-0ea24f96b89a
+    content_sha: 115494f76c22687ccda8af681e4a5d57d1e0cb64de362530c39f4960f750aeaa
+  runs:
+  - id: 1796443336-2a71384aa1c1
+    case: cases/mfg/eosat1_bom_pfm.yaml
+    dir: runs/mfg/1796443336-2a71384aa1c1
+  - id: 1796443337-970ff242cd7c
+    case: cases/mfg/eosat1_asbuilt_pfm.yaml
+    dir: runs/mfg/1796443337-970ff242cd7c
+  - id: 1796443338-0ea24f96b89a
+    case: cases/mfg/eosat1_handover_pfm.yaml
+    dir: runs/mfg/1796443338-0ea24f96b89a
+  notes:
+    en: No revised V1 or D2 source exists yet for the BOM, parts list and hand-over of the iodine spacecraft,
+      so the thread's own files carry the iodine values of EOSAT1_IODINE_BASELINE (unit 0.82 kg dry, 1.10
+      kg unallocated, 0.378 kg iodine loaded by the maker, dry limit 11.622 kg). The harness in the BOM
+      is the wire list of the harness-pfm step; the separation-switch board's KiCad CSV is written as
+      a YAML parts file. The cost basis of the propulsion lines is still the former module's (action A-33).
+    fr: Aucune source révisée de V1 ou de D2 n'existe encore pour la nomenclature, la liste de pièces
+      et la remise du satellite à iode ; les fichiers propres au fil portent donc les valeurs iode d'EOSAT1_IODINE_BASELINE
+      (unité de 0,82 kg à sec, 1,10 kg non alloués, 0,378 kg d'iode chargés par le fabricant, limite à
+      sec de 11.622 kg). Le harnais de la nomenclature est la liste de fils de l'étape harness-pfm ; le
+      CSV KiCad de la carte des interrupteurs de séparation est écrit comme fichier de pièces YAML. La
+      base de coût des lignes de propulsion reste celle de l'ancien module (action A-33).
+- id: fsw-sil-tests
+  tool: fsw_sil
+  stage: test
+  phase: D
+  title:
+    en: 'Software in the loop: EPS checkout card against the simulated spacecraft'
+    fr: 'Logiciel dans la boucle : fiche de recette EPS face au satellite simulé'
+  cases:
+  - cases/fsw_sil/compat_eosat1_pus.yaml
+  - cases/fsw_sil/budget_eps_hk.yaml
+  - cases/fsw_sil/sil_com001_eps_checkout.yaml
+  - cases/fsw_sil/obsw_eps.yaml
+  seeded_from:
+  - step: fsw-kit-checks
+    output: PUS service coverage and TM/TC dictionary (same catalogues)
+    into: compat_eosat1_pus.yaml
+  - source: eosat1
+    output: procedures/commissioning/eps_checkout.md (COM-001), telemetry and command catalogues
+    into: (case references)
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0023
+    ci: 1200-FSW-SIL
+    version: 1
+    baseline: ABL-1
+    phase: D
+    element: '1200'
+    decision: approved
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: Software seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Operations seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:05Z'
+    rationale: PUS compatibility, the EPS housekeeping budget and the COM-001 checkout card pass against
+      the simulated spacecraft (41 checks). The cases ran in the tools-host sandbox with the loopback
+      and child-process exceptions fsw_sil declares.
+    evidence:
+    - tool: fsw_sil
+      run: 1796443339-b6bbade03f3f
+    - tool: fsw_sil
+      run: 1796443339-388507cb6a68
+    - tool: fsw_sil
+      run: 1796443340-2111afd70b0a
+    content_sha: 27368db9a88020c0b09c14ab93311e19b6de8633e0031a313192ebc0d2fc97a9
+  runs:
+  - id: 1796443339-b6bbade03f3f
+    case: cases/fsw_sil/compat_eosat1_pus.yaml
+    dir: runs/fsw_sil/1796443339-b6bbade03f3f
+  - id: 1796443339-388507cb6a68
+    case: cases/fsw_sil/budget_eps_hk.yaml
+    dir: runs/fsw_sil/1796443339-388507cb6a68
+  - id: 1796443340-2111afd70b0a
+    case: cases/fsw_sil/sil_com001_eps_checkout.yaml
+    dir: runs/fsw_sil/1796443340-2111afd70b0a
+  notes:
+    en: 'Run in the tools-host sandbox with the exceptions fsw_sil declares ([tool.c2o_web] in its pyproject.toml):
+      loopback sockets only, the simulator and the external OBSW as declared child modules, sim/packages
+      read only.'
+    fr: 'Exécuté dans le bac à sable du serveur d''outils avec les exceptions que fsw_sil déclare ([tool.c2o_web]
+      dans son pyproject.toml) : sockets de bouclage seulement, le simulateur et l''OBSW externe comme
+      modules enfants déclarés, sim/packages en lecture seule.'
+- id: testlevels-environment
+  tool: testlevels
+  stage: test
+  phase: D
+  title:
+    en: 'Test levels: random, sine, shock and thermal vacuum with margins'
+    fr: 'Niveaux d''essai : aléatoire, sinus, choc et vide thermique avec leurs marges'
+  cases:
+  - cases/testlevels/eosat1_random_protoflight.yaml
+  - cases/testlevels/eosat1_sine_protoflight.yaml
+  - cases/testlevels/eosat1_shock.yaml
+  - cases/testlevels/eosat1_tvac_protoflight.yaml
+  - cases/testlevels/spx_rpug_v11_environment.yaml
+  seeded_from:
+  - step: struct-loads
+    output: modes[0].f_hz
+    value: 122.5
+    unit: Hz
+    into: responses[0].fn_hz
+  - step: thermnet-cases
+    output: battery.min_c
+    value: 4.95
+    unit: degC
+    into: units[0].predicted[0]
+  - step: thermnet-cases
+    output: battery.max_c
+    value: 23.0
+    unit: degC
+    into: units[0].predicted[1]
+  - step: thermnet-cases
+    output: obc.min_c
+    value: -8.08
+    unit: degC
+    into: units[1].predicted[0]
+  - step: thermnet-cases
+    output: obc.max_c
+    value: 37.4
+    unit: degC
+    into: units[1].predicted[1]
+  - step: thermnet-cases
+    output: payload.min_c
+    value: -28.1
+    unit: degC
+    into: units[2].predicted[0]
+  - step: thermnet-cases
+    output: payload.max_c
+    value: 38.9
+    unit: degC
+    into: units[2].predicted[1]
+  - step: thermnet-cases
+    output: prop.min_c
+    value: -15.0
+    unit: degC
+    into: units[3].predicted[0]
+  - step: thermnet-cases
+    output: prop.max_c
+    value: 47.1
+    unit: degC
+    into: units[3].predicted[1]
+  - step: spacecdf-study
+    output: payload_temp_min_c
+    value: -20.0
+    unit: degC
+    into: units[2].limits[0]
+  - step: spacecdf-study
+    output: payload_temp_max_c
+    value: 40.0
+    unit: degC
+    into: units[2].limits[1]
+  - source: standard
+    output: 'NPT30-I2 brochure: operating temperature -40 to +50 degC'
+    value:
+    - -40 degC
+    - 50 degC
+    into: units[3].limits
+  - source: standard
+    output: SpaceX RPUG v11 environment; GSFC-STD-7000B (GEVS) protoflight factors
+    into: environment, standard
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0024
+    ci: 1000-TEST-LEVELS
+    version: 1
+    baseline: ABL-1
+    phase: D
+    element: '1000'
+    decision: approved
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: AIT seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Thermal seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Structures seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:05Z'
+    actions:
+    - id: A-34
+      owner: Thermal seat
+      due: QR
+      text:
+        en: 'Battery, imager and thruster module: the protoflight range (predicted range with the GEVS
+          margins) leaves the unit limits, so the TVAC plateaus cannot be set until A-55 (battery), A-16
+          and A-17 (imager) and A-15 (thruster module) close.'
+        fr: 'Batterie, imageur et module du propulseur : la plage de protovol (plage prévue avec les marges
+          GEVS) sort des limites des équipements, de sorte que les paliers de vide thermique ne peuvent
+          pas être fixés avant la clôture de A-55 (batterie), A-16 et A-17 (imageur) et A-15 (module du
+          propulseur).'
+    rationale: 'Protoflight random (8.19 g rms), sine and shock levels follow the launch environment with
+      the GEVS factors; the 122.5 Hz first mode is one of the response points. The TVAC ranges come from
+      the thermal cases. Checks that did not pass: eosat1_tvac_protoflight.yaml: battery (BPX) (gevs):
+      protoflight range inside limits; eosat1_tvac_protoflight.yaml: imager (gevs): protoflight range
+      inside limits; eosat1_tvac_protoflight.yaml: iodine thruster module (gevs): protoflight range inside
+      limits. Approved with actions: [A-34] Battery, imager and thruster module: the protoflight range
+      (predicted range with the GEVS margins) leaves the unit limits, so the TVAC plateaus cannot be set
+      until A-55 (battery), A-16 and A-17 (imager) and A-15 (thruster module) close. (owner: Thermal seat;
+      due QR)'
+    evidence:
+    - tool: testlevels
+      run: 1796443356-e23d1ef60395
+    - tool: testlevels
+      run: 1796443356-4eaad1e51cb6
+    - tool: testlevels
+      run: 1796443357-08a513f861b1
+    - tool: testlevels
+      run: 1796443357-f2a9ee9d07ac
+    content_sha: 76beaf58bcf95ebd985a7b67f24240fe3c4223046c7cead500211bfa2e66303a
+  runs:
+  - id: 1796443356-e23d1ef60395
+    case: cases/testlevels/eosat1_random_protoflight.yaml
+    dir: runs/testlevels/1796443356-e23d1ef60395
+  - id: 1796443356-4eaad1e51cb6
+    case: cases/testlevels/eosat1_sine_protoflight.yaml
+    dir: runs/testlevels/1796443356-4eaad1e51cb6
+  - id: 1796443357-08a513f861b1
+    case: cases/testlevels/eosat1_shock.yaml
+    dir: runs/testlevels/1796443357-08a513f861b1
+  - id: 1796443357-f2a9ee9d07ac
+    case: cases/testlevels/eosat1_tvac_protoflight.yaml
+    dir: runs/testlevels/1796443357-f2a9ee9d07ac
+- id: ait-kit-eps
+  tool: ait_kit
+  stage: test
+  phase: D
+  title:
+    en: 'AIT: EPS functional test procedure, report and non-conformances'
+    fr: 'AIT : procédure d''essai fonctionnel EPS, rapport et non-conformités'
+  cases:
+  - cases/ait_kit/ait_eps_001_procedure.yaml
+  - cases/ait_kit/ait_eps_001b_report.yaml
+  - cases/ait_kit/ncr_log_tvac.yaml
+  - cases/ait_kit/ait_eps_001b_bench.yaml
+  - cases/ait_kit/ait_eps_001b_asrun.yaml
+  seeded_from:
+  - source: eosat1
+    output: procedures/commissioning/eps_checkout.md (card COM-001), mcs/limits.yaml, TM/TC catalogues
+    into: (case references)
+  - step: fsw-sil-tests
+    output: the same card run in software first (SIL-COM-001)
+    into: 'ait_eps_001_procedure.yaml: card'
+  - step: testlevels-environment
+    output: TVAC plateaus and cycles (no ait_kit procedure type reads them yet)
+    into: 'ncr_log_tvac.yaml: context only'
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0025
+    ci: 1300-AIT-EPS
+    version: 1
+    baseline: ABL-1
+    phase: D
+    element: '1300'
+    decision: approved
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: AIT seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Power seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:05Z'
+    actions:
+    - id: A-35
+      owner: AIT seat
+      due: AR
+      text:
+        en: NCR-017 in the TVAC non-conformance log lacks fields its status requires; complete it before
+          the review.
+        fr: La NC-017 du registre des non-conformités du vide thermique n'a pas tous les champs que son
+          statut exige ; la compléter avant la revue.
+    - id: A-36
+      owner: AIT seat
+      due: AR
+      text:
+        en: Steps 3 to 6 of the procedure need the solar-array simulator and stay open; the report uses
+          synthetic as-run values. Run them on the bench before the review.
+        fr: Les étapes 3 à 6 de la procédure demandent le simulateur de panneaux solaires et restent ouvertes
+          ; le rapport utilise des valeurs d'exécution synthétiques. Les exécuter au banc avant la revue.
+    rationale: 'Procedure AIT-EPS-001 is generated from operations card COM-001 and passes its 11 checks;
+      the bench report passes on as-run data marked illustrative. Checks that did not pass: ncr_log_tvac.yaml:
+      NCR-017 complete for its status. Approved with actions: [A-35] NCR-017 in the TVAC non-conformance
+      log lacks fields its status requires; complete it before the review. (owner: AIT seat; due AR) [A-36]
+      Steps 3 to 6 of the procedure need the solar-array simulator and stay open; the report uses synthetic
+      as-run values. Run them on the bench before the review. (owner: AIT seat; due AR)'
+    evidence:
+    - tool: ait_kit
+      run: 1796443358-3aa4847084df
+    - tool: ait_kit
+      run: 1796443358-ae7232eb422d
+    - tool: ait_kit
+      run: 1796443359-082ffd671b29
+    content_sha: 5dbbb6a6f6a39a82ba38fc685a8c3a0bc7d4261f3f4699e69cc8e4945b3eb159
+  runs:
+  - id: 1796443358-3aa4847084df
+    case: cases/ait_kit/ait_eps_001_procedure.yaml
+    dir: runs/ait_kit/1796443358-3aa4847084df
+  - id: 1796443358-ae7232eb422d
+    case: cases/ait_kit/ait_eps_001b_report.yaml
+    dir: runs/ait_kit/1796443358-ae7232eb422d
+  - id: 1796443359-082ffd671b29
+    case: cases/ait_kit/ncr_log_tvac.yaml
+    dir: runs/ait_kit/1796443359-082ffd671b29
+- id: se-vcd
+  tool: se_trace
+  stage: requirements
+  phase: D
+  title:
+    en: Verification control document with the test and build evidence
+    fr: Dossier de contrôle de la vérification avec les preuves d'essai et de fabrication
+  cases:
+  - cases/se_trace/eosat1_vcd_ar.yaml
+  - cases/se_trace/eosat1_evidence_ait.yaml
+  - cases/se_trace/eosat1_evidence_mfg.yaml
+  seeded_from:
+  - step: mfg-asbuilt
+    output: evidence EV-MFG-0001 (fail)
+    value: open-ncr
+    into: lines[id=SR-MASS-001].status
+  - step: mfg-asbuilt
+    output: evidence EV-MFG-0002 (pass)
+    value: closed
+    into: lines[id=SR-RED-001].status
+  - step: ait-kit-eps
+    output: evidence EV-AIT-TR-AIT-EPS-001B-EX-01 (pass)
+    value: closed
+    into: lines[id=IR-EPS-001].status
+  - step: dvbud-budget
+    output: disposal lifetime check (cycle-25/26 forecast, weak)
+    value: open-ncr
+    into: lines[id=SR-EOL-001].status
+  - step: se-requirements
+    output: requirement ids of the system set (VCD lines)
+    into: lines[].id
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0026
+    ci: 0000-VCD
+    version: 1
+    baseline: ABL-1
+    phase: D
+    element: '0000'
+    decision: approved
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: AIT seat
+      at: '2026-12-05T04:06:05Z'
+    actions:
+    - id: A-37
+      owner: Systems engineer
+      due: AR
+      text:
+        en: AIT requirement R-EPS-BUS was mapped by hand to IR-EPS-001; give the procedure the requirement
+          set's identifiers.
+        fr: L'exigence AIT R-EPS-BUS a été associée à la main à IR-EPS-001 ; donner à la procédure les
+          identifiants du jeu d'exigences.
+    rationale: 'The 30-line VCD at the acceptance review takes four results from tool evidence: IR-EPS-001
+      closed by the AIT bench report, SR-RED-001 closed by the as-built audit, SR-MASS-001 open with a
+      non-conformance (12.03 kg weighed against the 11.622 kg dry limit of the hand-over), and SR-EOL-001
+      open with a non-conformance (the dvbud disposal check on the cycle-25/26 forecast). Every line has
+      a requirement in the thread''s system set. The other lines keep D2''s stated status. Approved with
+      actions: [A-37] AIT requirement R-EPS-BUS was mapped by hand to IR-EPS-001; give the procedure the
+      requirement set''s identifiers. (owner: Systems engineer; due AR)'
+    evidence:
+    - tool: se_trace
+      run: 1796443359-ae1d29676b79
+    content_sha: 4d107f095ec609640afef9782f452ef6c521a1575701bffd2e2bc9eb2febb537
+  runs:
+  - id: 1796443359-ae1d29676b79
+    case: cases/se_trace/eosat1_vcd_ar.yaml
+    dir: runs/se_trace/1796443359-ae1d29676b79
+  notes:
+    en: 'Platform notes: [P-07] On the tools host a VCD run does not read evidence files (the --evidence
+      option exists only on the command line); the statuses were set by the thread job from the evidence
+      results (was A-38).'
+    fr: 'Notes de plateforme : [P-07] Sur le serveur d''outils, une exécution de DCV ne lit pas les fichiers
+      de preuves (l''option --evidence n''existe qu''en ligne de commande) ; les statuts ont été fixés
+      par la tâche du fil à partir des résultats des preuves (ancienne A-38).'
+- id: launch-if-fit
+  tool: launch_if
+  stage: manufacture
+  phase: D
+  title:
+    en: 'Launch interface: dispenser fit, mass properties, inhibits and timers'
+    fr: 'Interface lanceur : compatibilité avec le distributeur, propriétés de masse, inhibitions et minuteries'
+  cases:
+  - cases/launch_if/eosat1_massprops.yaml
+  - cases/launch_if/eosat1_fit_cds_6u.yaml
+  - cases/launch_if/eosat1_fit_lsp.yaml
+  - cases/launch_if/eosat1_inhibits.yaml
+  - cases/launch_if/eosat1_timeline.yaml
+  - cases/launch_if/v2_extensions.yaml
+  seeded_from:
+  - step: mfg-asbuilt
+    output: measured_mass_kg
+    value: 12.03
+    unit: kg
+    into: mass
+  - step: mfg-asbuilt
+    output: measured_mass_kg
+    value: 12.03
+    unit: kg
+    into: spacecraft.mass
+  - source: eosat1
+    output: 'subsystems/prop.yaml: solid iodine, no tank pressure (EOSAT1_IODINE_BASELINE 1)'
+    value: false
+    into: spacecraft.pressure_vessel
+  - step: testlevels-environment
+    output: launch environment file the test levels were derived from
+    into: test_levels.environment
+  - step: struct-loads
+    output: first mode 122.5 Hz (stowed, X)
+    into: 'fit: stiffness line (by hand)'
+  - source: eosat1
+    output: 'EOSAT1_IODINE_BASELINE 2.1, 11.3: unit 96 x 96 x 113 mm in a bus 100 mm deep in X (13 mm
+      beyond the -X face)'
+    into: 'eosat1_fit_cds_6u.yaml: spacecraft.envelope[0]'
+  - source: eosat1
+    output: prop.yaml masses, geometry.yaml envelope, aocs.yaml inertia
+    into: (case references)
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0027
+    ci: 3100-LAUNCH-IF
+    version: 1
+    baseline: ABL-1
+    phase: D
+    element: '3100'
+    decision: approved
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: Launch interface seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Propulsion seat
+      at: '2026-12-05T04:06:05Z'
+    actions:
+    - id: A-41
+      owner: Communications seat
+      due: AR
+      text:
+        en: 'One independent RF inhibit against the three CDS 2.3.7 asks for, and first RF at 31.7 min
+          against the 45 min rule (V2 findings): adopt the switch placement of V2-DR-12 and a transmitter-enable
+          timer (X8), or agree a lower count with the launch provider.'
+        fr: 'Une seule inhibition RF indépendante face aux trois que demande le CDS 2.3.7, et première
+          émission RF à 31,7 min face à la règle de 45 min (constats V2) : adopter l''emplacement des
+          interrupteurs de V2-DR-12 et une minuterie d''autorisation d''émission (X8), ou convenir d''un
+          nombre plus bas avec le fournisseur de lancement.'
+      assigned: true
+    rationale: 'Every fit uses the weighed 12.03 kg plus 0.378 kg of iodine (12.41 kg). CDS 6U: mass -0.41
+      kg (-3.4 %) and the 113 mm thruster on the 100 mm axis fail. LSP-REQ-317.01, configured design:
+      propulsion is prohibited, first RF is at 31.7 min against 45 min and the switch placement gives
+      one independent RF inhibit against three; this provider''s rule set does not fit EOSAT-1 and is
+      shown as a comparison. The iodine inhibit trees give two inhibits to heating (H-03, critical) and
+      three to firing (H-03a). The spacecraft is declared without a pressure vessel. Checks that did not
+      pass: eosat1_inhibits.yaml: rf_as_written: inhibit count meets the requirement; eosat1_timeline.yaml:
+      configured: deployables and first RF meet the delays. Approved with actions: [A-41] One independent
+      RF inhibit against the three CDS 2.3.7 asks for, and first RF at 31.7 min against the 45 min rule
+      (V2 findings): adopt the switch placement of V2-DR-12 and a transmitter-enable timer (X8), or agree
+      a lower count with the launch provider. (owner: Communications seat, assigned; due AR)'
+    evidence:
+    - tool: launch_if
+      run: 1796443359-f110a4635a6d
+    - tool: launch_if
+      run: 1796443359-726a3006504f
+    - tool: launch_if
+      run: 1796443360-a7df7199dd4f
+    - tool: launch_if
+      run: 1796443360-633bc8ecf82f
+    - tool: launch_if
+      run: 1796443361-791d6c7b6741
+    content_sha: 757faa523c6b753ae3e9799c7df2e6b8fbe6e91dfeb8adde18553fcb8f543dc2
+  runs:
+  - id: 1796443359-f110a4635a6d
+    case: cases/launch_if/eosat1_massprops.yaml
+    dir: runs/launch_if/1796443359-f110a4635a6d
+  - id: 1796443359-726a3006504f
+    case: cases/launch_if/eosat1_fit_cds_6u.yaml
+    dir: runs/launch_if/1796443359-726a3006504f
+  - id: 1796443360-a7df7199dd4f
+    case: cases/launch_if/eosat1_fit_lsp.yaml
+    dir: runs/launch_if/1796443360-a7df7199dd4f
+  - id: 1796443360-633bc8ecf82f
+    case: cases/launch_if/eosat1_inhibits.yaml
+    dir: runs/launch_if/1796443360-633bc8ecf82f
+  - id: 1796443361-791d6c7b6741
+    case: cases/launch_if/eosat1_timeline.yaml
+    dir: runs/launch_if/1796443361-791d6c7b6741
+  notes:
+    en: 'The inhibit trees are the thread''s own: V2 Chapter 10 still counts the former valves, so the
+      propulsion paths are built from V2 Chapter 7 as revised (H-03 iodine heating, H-03a firing) and
+      the simulator configuration. Every fit uses the weighed dry mass of the as-built record plus the
+      iodine load. The centre-of-gravity rows still use V2''s S1 E-10 positions of the former module (v2_extensions.yaml).'
+    fr: 'Les arbres d''inhibitions sont propres au fil : le chapitre 10 de V2 compte encore les anciennes
+      vannes, donc les chemins de propulsion sont construits à partir du chapitre 7 de V2 révisé (H-03
+      chauffage de l''iode, H-03a allumage) et de la configuration du simulateur. Chaque vérification
+      de compatibilité utilise la masse sèche pesée du dossier tel que construit plus la charge d''iode.
+      Les lignes de centre de gravité utilisent encore les positions S1 E-10 de l''ancien module retenues
+      par V2 (v2_extensions.yaml).'
+- id: sim-configuration
+  tool: simconfig
+  stage: compliance
+  phase: E
+  title:
+    en: 'The design in the simulator configuration: which outputs match which values'
+    fr: 'La conception dans la configuration du simulateur : quels résultats correspondent à quelles valeurs'
+  cases:
+  - cases/simconfig/eosat1_simconfig_compare.yaml
+  seeded_from:
+  - step: gnc-lab-control
+    output: AOCS NOMINAL omega_n_rad_s
+    value: 0.04
+    into: subsystems/aocs.yaml:control.modes.NOMINAL.omega_n_rad_s
+  - step: gnc-lab-control
+    output: AOCS NOMINAL zeta
+    value: 0.7
+    into: subsystems/aocs.yaml:control.modes.NOMINAL.zeta
+  - step: gnc-lab-control
+    output: AOCS NOMINAL pointing_sigma_deg
+    value: 0.02
+    into: subsystems/aocs.yaml:control.modes.NOMINAL.pointing_sigma_deg
+  - step: gnc-lab-control
+    output: AOCS FINE_POINT omega_n_rad_s
+    value: 0.08
+    into: subsystems/aocs.yaml:control.modes.FINE_POINT.omega_n_rad_s
+  - step: gnc-lab-control
+    output: AOCS FINE_POINT zeta
+    value: 0.75
+    into: subsystems/aocs.yaml:control.modes.FINE_POINT.zeta
+  - step: gnc-lab-control
+    output: AOCS FINE_POINT pointing_sigma_deg
+    value: 0.007
+    into: subsystems/aocs.yaml:control.modes.FINE_POINT.pointing_sigma_deg
+  - step: adcsbud-budgets
+    output: Wheel momentum capacity
+    value: 0.02995
+    unit: N m s
+    into: subsystems/aocs.yaml:reaction_wheels (rotor inertia x maximum speed)
+  - step: powerbal-cases
+    output: Battery capacity
+    value: 100.0
+    unit: Wh
+    into: subsystems/eps.yaml:battery.capacity_wh
+  - step: pcb-pdm
+    output: Propulsion line power
+    value: 82.0
+    unit: W
+    into: simulation.yaml:eps.line_power_w.prop
+  - step: harness-pfm
+    output: Propulsion line trip
+    value: 4.0
+    unit: A
+    into: simulation.yaml:eps.overcurrent.thresholds_a.prop
+  - step: orbenv-environment
+    output: Design density for disturbance torque
+    value: 1.11e-12
+    unit: kg/m3
+    into: subsystems/aocs.yaml:disturbances.rho_kgm3
+  - step: dvbud-budget
+    output: Delta-v capability, full iodine load
+    value: 354.3
+    unit: m/s
+    into: EOSAT1_IODINE_BASELINE 5 (354 m/s); prop.yaml thrust, Isp, load
+  - step: dvbud-budget
+    output: Delta-v required with margins
+    value: 64.28
+    unit: m/s
+    into: EOSAT1_IODINE_BASELINE 4 (65.76 m/s)
+  - step: powerbal-cases
+    output: Generation, end of life, worst day
+    value: 45.7
+    unit: W
+    into: sim/tools/power_budget.py arc profile [SIM] (45.1 W)
+  - step: powerbal-cases
+    output: Generation/load ratio on the arc profile
+    value: 1.165
+    into: sim/tools/power_budget.py arc profile [SIM] (1.15)
+  - step: thermnet-cases
+    output: Thruster module peak temperature in a campaign
+    value: 47.1
+    unit: degC
+    into: simulator measurement [SIM] (50.6 degC); limit 50 degC
+  - step: spacecdf-study
+    output: Spacecraft dry mass, SpaceCDF export
+    value: 4.648
+    unit: kg
+    into: subsystems/prop.yaml:sc_dry_mass_kg
+  - step: spacecdf-study
+    output: Propellant load, SpaceCDF export
+    value: 0.1
+    unit: kg
+    into: subsystems/prop.yaml:propellant_mass_kg
+  - step: spacecdf-study
+    output: Simulator loader errors on the SpaceCDF export
+    value: 1
+    into: smo_common.config loaders (strict)
+  - step: mfg-asbuilt
+    output: Dry mass, weighed
+    value: 12.03
+    unit: kg
+    into: subsystems/prop.yaml:sc_dry_mass_kg
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0028
+    ci: 0000-SIM-CONFIG
+    version: 1
+    baseline: OB-1
+    phase: E
+    element: '0000'
+    decision: approved
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Flight director
+      at: '2026-12-05T04:06:05Z'
+    - role: instructor
+      seat: Instructor
+      at: '2026-12-05T04:06:05Z'
+    rationale: The configuration flown is sim/configs/eosat1. With one tolerance of 1 %, 1 of the 9 values
+      the tools computed agree with it; 10 more values were read by the tools from the configuration itself
+      and are not counted. The others are listed with their reasons in the result.
+    evidence:
+    - tool: simconfig
+      run: 1796443361-3914122ae5ff
+    content_sha: f13c15521ed5a33bd71b182e5f4775c31a4554005ba178fd818325a2cea7d2a1
+  runs:
+  - id: 1796443361-3914122ae5ff
+    case: cases/simconfig/eosat1_simconfig_compare.yaml
+    dir: runs/simconfig/1796443361-3914122ae5ff
+  notes:
+    en: 'Recorded by the thread job (no tool command line). One tolerance, 1 %, for every row. Values
+      a tool read from sim/configs/eosat1 itself (six AOCS mode values, wheel capacity, battery capacity,
+      propulsion line power and trip) are shown apart and not counted; the image size row of version 2
+      was a unit conversion (4 MiB written as 4.19 MB) and is dropped. Platform notes: [P-08] No step
+      writes approved tool outputs into the configuration: only gnc_lab produces an overlay in the configuration''s
+      file format, and nothing merges or approves overlays (WORKFLOW edge 26; was A-43).'
+    fr: 'Enregistré par la tâche du fil (pas de ligne de commande d''outil). Une seule tolérance, 1 %,
+      pour chaque ligne. Les valeurs qu''un outil a lues dans sim/configs/eosat1 elle-même (six valeurs
+      des modes SCAO, capacité des roues, capacité de la batterie, puissance et seuil de la ligne de propulsion)
+      sont présentées à part et ne sont pas comptées ; la ligne de taille d''image de la version 2 était
+      une conversion d''unités (4 Mio écrits 4,19 Mo) et est retirée. Notes de plateforme : [P-08] Aucune
+      étape n''écrit de résultats d''outils approuvés dans la configuration : seul gnc_lab produit une
+      surcouche au format de la configuration, et rien ne fusionne ni n''approuve les surcouches (WORKFLOW,
+      arête 26 ; ancienne A-43).'
+- id: ops-readiness
+  tool: ait_kit
+  stage: compliance
+  phase: E
+  title:
+    en: 'Operations readiness: LEOP and commissioning cards covered by tests before launch'
+    fr: 'Aptitude aux opérations : fiches LEOP et de recette couvertes par des essais avant le lancement'
+  cases:
+  - cases/ait_kit/leop_svt_coverage.yaml
+  - cases/ait_kit/cpt_commissioning_coverage.yaml
+  seeded_from:
+  - step: sim-configuration
+    output: the configuration the cards run against (sim/configs/eosat1)
+    into: cards[].card
+  - step: ait-kit-eps
+    output: AIT-EPS-001 procedure (card COM-001 already run as a test)
+    into: cards[card=commissioning/eps_checkout.md]
+  - source: eosat1
+    output: procedures/leop/*.md, procedures/commissioning/*.md (operations cards)
+    into: (case references)
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0029
+    ci: 2200-OPS-READINESS
+    version: 1
+    baseline: OB-1
+    phase: E
+    element: '2200'
+    decision: approved
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: Flight director
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Operations seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: AIT seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:05Z'
+    actions:
+    - id: A-45
+      owner: Operations seat
+      due: ORR
+      text:
+        en: 'The coverage tables were written before the iodine thruster: add the reservoir warm-up, arc
+          execution and disposal-campaign cards (NOM-013, NOM-004, NOM-014) once O1 is revised.'
+        fr: 'Les tableaux de couverture ont été écrits avant le propulseur à iode : ajouter les fiches
+          de préchauffage du réservoir, d''exécution d''arc et de campagne de retrait (NOM-013, NOM-004,
+          NOM-014) une fois O1 révisé.'
+    rationale: 'The system validation test covers the LEOP cards in flight order and the commissioning
+      cards are covered by the comprehensive performance test, with every step classed as tested on the
+      ground, simulated, or first done in orbit. The iodine cards are not yet in the tables (action A-45).
+      Approved with actions: [A-45] The coverage tables were written before the iodine thruster: add the
+      reservoir warm-up, arc execution and disposal-campaign cards (NOM-013, NOM-004, NOM-014) once O1
+      is revised. (owner: Operations seat; due ORR)'
+    evidence:
+    - tool: ait_kit
+      run: 1796443361-86e5b40c1e8d
+    - tool: ait_kit
+      run: 1796443361-8e13fed16da8
+    content_sha: 5430d2ffc390c910a414955a9dcbda211b3467ddb73e2a12692e03962a079566
+  runs:
+  - id: 1796443361-86e5b40c1e8d
+    case: cases/ait_kit/leop_svt_coverage.yaml
+    dir: runs/ait_kit/1796443361-86e5b40c1e8d
+  - id: 1796443361-8e13fed16da8
+    case: cases/ait_kit/cpt_commissioning_coverage.yaml
+    dir: runs/ait_kit/1796443361-8e13fed16da8
+- id: review-pack-ar
+  tool: review_pack
+  stage: requirements
+  phase: D
+  title:
+    en: Acceptance review data pack assembled from the thread's results
+    fr: Dossier de revue d'acceptation assemblé à partir des résultats du fil
+  cases:
+  - cases/review_pack/pack_ar.yaml
+  - cases/review_pack/gates_ar.yaml
+  - cases/review_pack/items_ar.yaml
+  - cases/review_pack/risks_x09.yaml
+  - cases/review_pack/vcd_ar.yaml
+  - cases/review_pack/evidence_ait.yaml
+  - cases/review_pack/evidence_mfg.yaml
+  - cases/review_pack/budget_mass.yaml
+  - cases/review_pack/budget_power_arc.yaml
+  seeded_from:
+  - step: se-vcd
+    output: VCD at the acceptance review and its evidence files
+    into: vcd, evidence
+  - step: se-mass-budget
+    output: mass budget on the iodine configuration
+    into: budgets[0]
+  - step: se-margins
+    output: power budget on the arc-campaign load
+    into: budgets[1]
+  - source: standard
+    output: D2 extension X-09 risk seed; ECSS-M-ST-10C AR gate criteria (gates_ar.yaml)
+    into: risks, gates
+  - source: standard
+    output: D2 Worked Example 9B NCR tally (teaching data, not the thread's records)
+    into: 'items_ar.yaml: tallies'
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0030
+    ci: 0000-REVIEW-AR
+    version: 1
+    baseline: ABL-1
+    phase: D
+    element: '0000'
+    decision: approved
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: Team lead
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:05Z'
+    - role: instructor
+      seat: Instructor
+      at: '2026-12-05T04:06:05Z'
+    actions:
+    - id: A-46
+      owner: Team lead
+      due: AR
+      text:
+        en: Close or waive the two major NCRs of criterion AR-03, close the VCD lines due by the AR (AR-04)
+          and assess AR-05 before the review is held again.
+        fr: Clore ou faire accepter par dérogation les deux non-conformités majeures du critère AR-03,
+          clore les lignes du DCV dues à l'AR (AR-04) et évaluer AR-05 avant de tenir de nouveau la revue.
+    rationale: 'The data pack is assembled from the thread''s VCD, evidence and budgets. Its board outcome
+      is NO GO: must-pass criterion AR-03 fails on two major NCRs open (the NCR tally is D2 Worked Example
+      9B teaching data, not the thread''s records), AR-04 is partly met and AR-05 is not assessed. The
+      mass budget is AR-06, a ''should'' criterion. RFD-001 (mass) is open, as A-07 asks. Checks that
+      did not pass: pack_ar.yaml: board outcome. Approved with actions: [A-46] Close or waive the two
+      major NCRs of criterion AR-03, close the VCD lines due by the AR (AR-04) and assess AR-05 before
+      the review is held again. (owner: Team lead; due AR)'
+    evidence:
+    - tool: review_pack
+      run: 1796443362-a3758d4c0306
+    content_sha: c555d5dcd03f51c0b07c2161e95a9bb5065c10ea53f1c91fe654538bf4df54c2
+  runs:
+  - id: 1796443362-a3758d4c0306
+    case: cases/review_pack/pack_ar.yaml
+    dir: runs/review_pack/1796443362-a3758d4c0306
+  notes:
+    en: 'The NCR tally of the pack (27 raised, two major open at the review) is D2 Worked Example 9B teaching
+      data, not the thread''s records: the as-built and AIT logs of this thread show no open NCR, and
+      the mass non-conformance appears as the open SR-MASS-001 line of the VCD. RFD-001 (mass) is open,
+      as action A-07 asks. Platform notes: [P-09] The pack has no results register: the stale-result check
+      needs each run registered with its inputs hash, which the tools host does not do (was A-47).'
+    fr: 'Le décompte des non-conformités du dossier (27 ouvertes, deux majeures ouvertes à la revue) est
+      une donnée pédagogique de l''exemple traité 9B de D2, pas un enregistrement du fil : les registres
+      tel que construit et AIT de ce fil ne montrent aucune non-conformité ouverte, et la non-conformité
+      de masse apparaît comme la ligne SR-MASS-001 ouverte du DCV. La RFD-001 (masse) est ouverte, comme
+      le demande l''action A-07. Notes de plateforme : [P-09] Le dossier n''a pas de registre des résultats
+      : la vérification des résultats périmés demande que chaque exécution soit enregistrée avec l''empreinte
+      de ses entrées, ce que le serveur d''outils ne fait pas (ancienne A-47).'
+- id: compliance-debris
+  tool: compliance
+  stage: compliance
+  phase: F
+  title:
+    en: 'Debris-mitigation compliance: lifetime, casualty risk, collision exposure'
+    fr: 'Conformité à la réduction des débris : durée de vie, risque au sol, exposition aux collisions'
+  cases:
+  - cases/compliance/eosat1_report.yaml
+  - cases/compliance/eosat1_lifetime_solar_cycle.yaml
+  - cases/compliance/eosat1_casualty.yaml
+  - cases/compliance/eosat1_collision.yaml
+  - cases/compliance/eosat1_lifetime.yaml
+  seeded_from:
+  - source: author
+    output: disposal perigee of the dvbud budget line (513 x 390 km)
+    value: 390 km
+    into: orbits[name=disposal].perigee
+  - step: dvbud-budget
+    output: disposal to a 513 x 390 km orbit (budget line)
+    into: 'eosat1_lifetime_solar_cycle.yaml: orbits[name=disposal]'
+  - step: orbenv-environment
+    output: natural decay lifetimes (compliance recomputes them with its own model)
+    into: comparison only
+  - step: mmod-environment
+    output: debris flux at 10 cm (compliance takes a spatial density by hand)
+    into: 'eosat1_collision.yaml: phases[].spatial_density_per_km3 (not wired)'
+  - step: dependability-analysis
+    output: mission reliability at 3 yr (the declared disposal probability 0.92 is an L2 extension, pending
+      the FMECA)
+    into: 'eosat1_report.yaml: declared.disposal_probability (not wired)'
+  approval:
+    schema: c2o.context.approval/1
+    id: APR-0031
+    ci: 0000-DEBRIS
+    version: 1
+    baseline: OB-1
+    phase: F
+    element: '0000'
+    decision: approved
+    proposed_by: c2o-seed
+    decided_by:
+    - role: student
+      seat: Systems engineer
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Mission analysis seat
+      at: '2026-12-05T04:06:05Z'
+    - role: student
+      seat: Propulsion seat
+      at: '2026-12-05T04:06:05Z'
+    actions:
+    - id: A-48
+      owner: Product assurance seat
+      due: ORR
+      text:
+        en: The probability of successful passivation and disposal is declared (0.92, an L2 extension);
+          derive it from the dependability analysis (mission reliability 0.830 at 3 years) before ORR.
+        fr: La probabilité de réussite de la passivation et du retrait est déclarée (0,92, une extension
+          L2) ; la déduire de l'analyse de sûreté de fonctionnement (fiabilité de mission de 0,830 à 3
+          ans) avant l'ORR.
+      assigned: true
+    rationale: 'Lifetime after disposal to 513 x 390 km: the deterministic cases now include the cycle-25/26
+      forecast, so the rows judged on the worst case see 5.19 years against 5 years; ESA''s row is judged
+      on the solar-cycle ensemble p50 of 1.63 years. L2-DR-02 reports a dated ensemble of p50 4.60 and
+      p90 5.41 years (74.4 % within five years). The disposal is at or over the limit (action A-51). The
+      casualty case carries no propellant tank. Checks that did not pass: eosat1_report.yaml: ISED-D10:
+      lifetime_post_mission <= 5 yr; eosat1_report.yaml: FCC-25.283e: lifetime_post_mission <= 5 yr. Approved
+      with actions: [A-48] The probability of successful passivation and disposal is declared (0.92, an
+      L2 extension); derive it from the dependability analysis (mission reliability 0.830 at 3 years)
+      before ORR. (owner: Product assurance seat, assigned; due ORR)'
+    evidence:
+    - tool: compliance
+      run: 1796443402-77b2a1aee12b
+    - tool: compliance
+      run: 1796443482-6223eba85b95
+    - tool: compliance
+      run: 1796443559-33e678cebc4f
+    - tool: compliance
+      run: 1796443559-f8c3cd49fa24
+    content_sha: fc4b590aed829dd59398ce2636ae6d4fce1a7a5f2e617fd53a7abf5439af1536
+  runs:
+  - id: 1796443402-77b2a1aee12b
+    case: cases/compliance/eosat1_report.yaml
+    dir: runs/compliance/1796443402-77b2a1aee12b
+  - id: 1796443482-6223eba85b95
+    case: cases/compliance/eosat1_lifetime_solar_cycle.yaml
+    dir: runs/compliance/1796443482-6223eba85b95
+  - id: 1796443559-33e678cebc4f
+    case: cases/compliance/eosat1_casualty.yaml
+    dir: runs/compliance/1796443559-33e678cebc4f
+  - id: 1796443559-f8c3cd49fa24
+    case: cases/compliance/eosat1_collision.yaml
+    dir: runs/compliance/1796443559-f8c3cd49fa24
+  notes:
+    en: 'The collision case reads its lifetimes from eosat1_lifetime.yaml, the configuration''s CIRA-72
+      lifetime case, kept beside the cases. Platform note: compliance recomputes lifetime, flux and reliability
+      with its own models; it does not read the orbenv, mmod or dependability results. Platform notes:
+      [P-10] Lifetime, flux and reliability are recomputed or entered by hand here; the orbenv, mmod and
+      dependability results are not read (was A-50).'
+    fr: 'Le cas de collision lit ses durées de vie dans eosat1_lifetime.yaml, le cas de durée de vie CIRA-72
+      de la configuration, placé à côté des cas. Note de plateforme : compliance recalcule la durée de
+      vie, le flux et la fiabilité avec ses propres modèles ; il ne lit pas les résultats d''orbenv, de
+      mmod ni de dependability. Notes de plateforme : [P-10] La durée de vie, le flux et la fiabilité
+      sont recalculés ou saisis à la main ici ; les résultats d''orbenv, de mmod et de dependability ne
+      sont pas lus (ancienne A-50).'
+manifest:
+  cases/adcsbud/eosat1_actuators.yaml: 0861fcff8bf5055c8257b331eac7659343ce57b58b14c916931ddadc514a8813
+  cases/adcsbud/eosat1_disturbances.yaml: 73d1ce1df64fc9fe9b65ccff91a84038ed3f958e24913983a31d294a37d5cd82
+  cases/adcsbud/eosat1_momentum_worst.yaml: b8b389f13c811f1c734fd2b9edb37973a9fc755203593e64d88b3682759ab451
+  cases/adcsbud/eosat1_pointing.yaml: 402fcd915f22fb3012b9574e8d24d585e49727cb050a272efb4e11dc956ea19f
+  cases/ait_kit/ait_eps_001_procedure.yaml: 2fc02305651afc9258c439c6199c9b0e12a88dd5dc631a2a92e1efe01d461c9f
+  cases/ait_kit/ait_eps_001b_asrun.yaml: 59640ba92c02bc7518994f3054bd6f70df68dfcb8ce7b28d3e748bf9e1ccab9a
+  cases/ait_kit/ait_eps_001b_bench.yaml: a065b598c1771f92db32044dedebfb006e0be4e6755f1137f2f25196adec7403
+  cases/ait_kit/ait_eps_001b_report.yaml: 061d484a931d0ccb7ce813e82fedffecff91ffd33086996821980863cd058fc7
+  cases/ait_kit/cpt_commissioning_coverage.yaml: b5823d1e1c4c18d1c04c7f89c1b6273101f226710bf57ddcbf0aa55e731723d2
+  cases/ait_kit/leop_svt_coverage.yaml: 8eda1f17980df3722c2d3f097687adade512322780e2dc1df1ab3aeeda848e43
+  cases/ait_kit/ncr_log_tvac.yaml: 9f6399764a24310db9c05bec31d5047e5e1ace697a85efa37e94ef49d5e9d80c
+  cases/compliance/eosat1_casualty.yaml: 40d3927bbd2fcf16d62035e831c6ebe611ceda5f049932941e49b7643942a742
+  cases/compliance/eosat1_collision.yaml: df2d05067958336f3fe4d42b7213e491005a1f41168f2fdef884f5b217b49bb5
+  cases/compliance/eosat1_lifetime.yaml: 18cb834757135591c426e0bf431ee933699dae27bdd8009e69a8e561aa35b22e
+  cases/compliance/eosat1_lifetime_solar_cycle.yaml: 65c0db7eb6622052940efe1f82994b08279975f49cb814d6d7b34b80ff1f1386
+  cases/compliance/eosat1_report.yaml: 4b22f04d4252e017478c39c92ee99c16ec0970a7ba1bbf6d29fad4b6ec42ccf3
+  cases/dependability/eosat1_derating.yaml: 0d3f065c756b7fab516fa079ece6eb9e5baf09da8a02aa5d2e157edf3a073e05
+  cases/dependability/eosat1_fmeca.yaml: 0aae6fde0d363e638128cac2126bed1e28c6febcb24d10e94036962697c5bdba
+  cases/dependability/eosat1_rbd_mission.yaml: d2bb1669288a8aca38c5188fb95a99f37461649ff76c22cf16c1374ceab1125a
+  cases/dvbud/eosat1_budget.yaml: 5de9647a52e2e4d0ec043ecff09f9273a1bc55f1b90d103a868758f2885c20e9
+  cases/dvbud/eosat1_disposal.yaml: b2fee60e25a8fd2a4fafe9b39ab21eb3254d201ed14664fe2ece360153226a1c
+  cases/dvbud/eosat1_natural_decay.yaml: 1f047646e739dd170c8593a63183220e87651607c8ef73bac35060f7aed0b53d
+  cases/fe_bridge/eosat1_frame_fe.yaml: 6b5ee53220f336a30c4cc965116d92003a749376c410f1f517bed3de63e27fcd
+  cases/fe_bridge/fe_s1_extensions.yaml: c956cff31547293b3271af728478964a004f99d82617026026c17be93867f02d
+  cases/fe_bridge/struct_modal_x.yaml: c77ee78193986bd65456789210b06a363d1ec68c7464acac828d9280ee154b49
+  cases/fe_bridge/struct_s1_extensions.yaml: ea50458270df702280383880675dd1de5188eb21fdecd596975a6b9596c27d6b
+  cases/fpga_flow/eosat1_edac.yaml: 6eb1472a250347e40b736b1c8030747276d6b7552a6f3cbc1563d8faca0d7169
+  cases/fpga_flow/eosat1_seu.yaml: e3d1ae44361fe08882bc04a4b7dd5fb534054ac6d4dfe819de95ff6760d65866
+  cases/fsw_kit/eosat1_dictdiff_xtce.yaml: 40a22b096e45910f0c53191d519bd3135b89e810d56960e323ea29d46c454fac
+  cases/fsw_kit/eosat1_pus_coverage.yaml: b0b8c7fca9cd5c362e9007aba8200112d963ba44f68fadc67aaca3020529358b
+  cases/fsw_kit/eosat1_rate_groups.yaml: c16fb1b28b1085dc163e5269143fa0ac4c7230bf734039c3511f7133dabeaf83
+  cases/fsw_kit/s7_extensions.yaml: 0580b2de09d07c2a69b3d2a4f538c36815f428d918c533c2bcb9479d961a4d3b
+  cases/fsw_sil/budget_eps_hk.yaml: c2a0e30dbe7da4833a2d2022601e7b6619d05f8ae7f837ac140972b8224d4ea0
+  cases/fsw_sil/compat_eosat1_pus.yaml: 2d87d2e2063c8d305acbc3a97712c0cdd7b91efcdad931ee766458fa8692b50f
+  cases/fsw_sil/obsw_eps.yaml: 76b7fca4a7347685ae115d53fa38cb873a19326d7bfa4a849cfe4f7876718061
+  cases/fsw_sil/sil_com001_eps_checkout.yaml: f2a84690a6194d0c66645d3d2d496931cd207237141101053d9557412b5bd153
+  cases/gnc_lab/eosat1_control.yaml: 8e50e6ee76e1d347c10c871ae38ce6318216013896960d59af1c59cceb072ee8
+  cases/gnc_lab/eosat1_export.yaml: 94df7510563bffe8fa0978296e635144d2ee3df0ad5beb09223792f5bd3deb21
+  cases/harness/eosat1_harness.yaml: 62aa384d39063c5aed3e44e813ac1feb83df7d035ec3139cf72272e386b2f62e
+  cases/launch_if/eosat1_fit_cds_6u.yaml: d59084e29670a3fd80ca506e15fff9d380719ca59b096285f704ab26a362be51
+  cases/launch_if/eosat1_fit_lsp.yaml: 5f761cf35eee4689f2d3e0e8966d34e71ff7b569041b126ef8c905f11de342c4
+  cases/launch_if/eosat1_inhibits.yaml: 531940131fb08c35f06ca6548af8dd7d2bf76d4e23aa93b66c4b5e3548d5177c
+  cases/launch_if/eosat1_massprops.yaml: b74e03eed8332f4d93cc79a23160c8036033013d7d84ff5e254dd5f16439b1f3
+  cases/launch_if/eosat1_timeline.yaml: 4ea9d9b50be575fd14f838119bcb192eac6b5ebe64519edbee52677ac237b667
+  cases/launch_if/v2_extensions.yaml: dedb61c4ccf1d1a757c7f2def89f7179ae21329c1c5144f6ab8eeb573af3e9bd
+  cases/mfg/eosat1_asbuilt_pfm.yaml: a203a3db47cb452a0438f053e526d1905b4c8db7ae3ee5e347924e73506d18b3
+  cases/mfg/eosat1_bom_pfm.yaml: 673160778c6c0acea16b35f1973cc4e487c8698781a6497b5f20e8bc09d0fefb
+  cases/mfg/eosat1_handover_pfm.yaml: f2d95a5f91a62ceb8d52a0f7cc69038388e97fef5ff49331faa838673ba3485f
+  cases/mfg/eosat1_harness_wirelist.yaml: b706fa807bb9e4b1ec903d53eebd05da9b5b6eb5ac673c2eaf3a93f3e18dc558
+  cases/mfg/eosat1_parts.yaml: 3a91119c402542a6db24e0cace491e563b6bc5bc7573c31d4482bbf494dcceac
+  cases/mfg/eosat1_switch_board_parts.yaml: c9f933e4d02eb99e63f770f42b3a9adb17b4bf53602ecbf683da19057d5f9f57
+  cases/mfg/eosat1_traveller_harness.yaml: 829c86900632458e796688b2942260c59e796d56afffcd02644ffc80cb36483d
+  cases/mfg/eosat1_traveller_switch_board.yaml: d50b1c6b58c97a62ea6b4be2253ebd8c71383c891da9b64396a869486922d380
+  cases/mmod/eosat1_flux.yaml: 7d40444c67a9cadfd9cf1716c81f08a1119c9ee55deb694feb18c520bdbcb236
+  cases/mmod/eosat1_risk.yaml: 041d2e12632c1a5ed0deaecf20778c54e3ec7ad785a2657f338db189e878781f
+  cases/optpay/eosat1_budget.yaml: 733261d14da2f77d3d499250c627804ec8c8abf5ecfa04e8541d6c499931ec2e
+  cases/optpay/eosat1_datavol.yaml: 8201646a64b9d92cfac26e362cca009f0f7cfdf4a4d5c5b524feb7171f6956ab
+  cases/optpay/eosat1_instrument.yaml: 89d1a854d75392984d8a29b2a73387ee7361f867e5f265101595d4163b0b56f4
+  cases/optpay/p1_extensions.yaml: 5a5c26edd96ea99bb6360310d91aaa5548e7ae904110f8f507816043a91f4e32
+  cases/orbenv/eosat1_ao.yaml: 3f93de926c25068214dbae35a86e5c6bbc19c3a20d2f884b67540979e491be7f
+  cases/orbenv/eosat1_density.yaml: ddabfe12ac70284c84a2596205b8d300ef5ea16394c9a262df5fde7555e59d9e
+  cases/orbenv/eosat1_lifetime.yaml: a3c69db2a53de9658c855de9d58d514c5171610d65fe86abbb99077d08302e8f
+  cases/pcb/pdm_derating.yaml: 72dca5da5bf4b415746f9c1b20428c0b8d0fc8c232ebfba93d2b3403907de565
+  cases/pcb/pdm_powertree.yaml: cb71a66b4d32157b3ed301920628e94fa8933c8b42da764172a3e5de54a37790
+  cases/powerbal/eosat1_arc_orbit_battery.yaml: 8c112cdcb5b16d1f3d42fbe7f545baff8c5f887e73a4c2055ce5429104678afa
+  cases/powerbal/eosat1_balance.yaml: 896580d772ff710bfa05b050b2c8cd25ccd47f25a5f9a806c437196727c4e42d
+  cases/powerbal/eosat1_balance_arc_campaign.yaml: db24206641de9b850eb21224ad638fc5faa6d75760f573ca7d8c01be24589d74
+  cases/powerbal/eosat1_radiation.yaml: 421de770d6b1a4ec2cf0d3cbf15666ebdba8cd9e477174a5145af9a85a35faad
+  cases/powerbal/eosat1_sizing.yaml: 9692c7a7d617f6ae72c80e790390d5b9a287a2bf57baccaad5b14e5dfc73b58b
+  cases/radenv/eosat1_ddd_cell.yaml: c3a3cb7a51810619f404db8bddcf63159ad394510c0d044bbd1a5e85208b7b00
+  cases/radenv/eosat1_dose_sphere.yaml: db26315b49103763c88f92318cf9756193397cc4a66c656e9adf67245a686c22
+  cases/radenv/eosat1_sector_obc.yaml: 75dd53b78884521ee53b658f0b0b43fccee7a6488b5b3cb81df97484aef00b19
+  cases/radenv/eosat1_see_sdram.yaml: 537fe086fc09656a5f3b4b728b5e270709c2681959f85074c85fb4d36f86e509
+  cases/review_pack/budget_mass.yaml: 5c138f3a1fe92a520c5f0650a1871c68b44736890ec07a31c939a0bb57427643
+  cases/review_pack/budget_power_arc.yaml: 462e63fcb408d4500c7867fb6e7990a3d377d7b17246d437efe31ac8a97f8fe7
+  cases/review_pack/evidence_ait.yaml: 64d14e54b9eb3e36acd107e794bce23e5d0bbb095e2b4a823a8d9b4da3e730f1
+  cases/review_pack/evidence_mfg.yaml: 9d6dbcf8a7ed1e5f86b5e3ab419119d154108a55d79e3f96f7c646c1fcce05e9
+  cases/review_pack/gates_ar.yaml: 7528daa1791519f3a4cbff8938005f70723fc819c84404e0ad0e3a71b9b49a15
+  cases/review_pack/items_ar.yaml: 54769b9c1a23d7f2051403158b83b4dc5b2753a4ca8f4188088bccd8e4c79538
+  cases/review_pack/pack_ar.yaml: 8334060bc572b01c53a729a0505423b0c30a02336c005ae78fe26a835980b833
+  cases/review_pack/risks_x09.yaml: d35dab6c50bce7d264f6006db9080c1cb2f34e431e21730ed924dee45dbbf75a
+  cases/review_pack/vcd_ar.yaml: 07bce621f9178ed0a78c81d1246d4b5c3038e93d5abd6bfe4d4da3630a58fbc4
+  cases/sclink/eosat1_data_volume.yaml: efdf62b9584c39033f9b3c0e33f38b8bc99cc3772c473294d6ac4fe4e3f678d8
+  cases/sclink/eosat1_downlink_ladder.yaml: fb3350271347f5b1838ffc8302bfcf037365945b71cce73d519041b79e985f33
+  cases/sclink/eosat1_uplink.yaml: 476171849b6584217333fbd20e17a0bf3d0206d100bc377ca1752df7eecdd03e
+  cases/se_trace/eosat1_dv_iodine.yaml: 4f29d32a7891d85c82a997b2e8d8383edae3733932c9ab8650a894e808a91eaf
+  cases/se_trace/eosat1_evidence_ait.yaml: 64d14e54b9eb3e36acd107e794bce23e5d0bbb095e2b4a823a8d9b4da3e730f1
+  cases/se_trace/eosat1_evidence_mfg.yaml: 9d6dbcf8a7ed1e5f86b5e3ab419119d154108a55d79e3f96f7c646c1fcce05e9
+  cases/se_trace/eosat1_mass.yaml: 39632078e6996abc08fe9457872d34d9db1e20f1a97a166ccca19c4e333da055
+  cases/se_trace/eosat1_mass_spacecdf.yaml: fca45e202b2bd4737629f46250816b5194403e3613baf1a640c28adc21376ac5
+  cases/se_trace/eosat1_power_arc.yaml: 84213415d1a8ab2945f61b349f18661bec9375ed35d8f77433d5838fba9d278d
+  cases/se_trace/eosat1_requirements.yaml: d1db377dcdbf6d3f94edcbd8657ffe34c9ca5a114ac561d794a5bc621a48e553
+  cases/se_trace/eosat1_spacecdf_rtm.yaml: 9efe58f58cef0fb283ad6e23367361088bcc9b901da6025fd5407692b3097f76
+  cases/se_trace/eosat1_vcd_ar.yaml: 4064c4a23adca836748b9a3dbd1e6c6c85c7fddf3a04819c57c650127a79cb33
+  cases/simconfig/eosat1_simconfig_compare.yaml: 58475b544ba6a6c67d129f944d78aa22a8f95feec66555e06cf417d343740a39
+  cases/spacecdf/eosat1_study.yaml: 9c1a62757e9398790a0740b0fe31e90b2b0bc19edb5ea98e1821b86fb6c03475
+  cases/struct/eosat1_loads_rail_end.yaml: 041fcca10dbb9ab8ef152d49149f22f2ab4c760a4bfacafc919cb8d479674707
+  cases/struct/eosat1_modal_x.yaml: 2432af1a509e90ceb42eb8c22703d01d7f36a09a8e3da8baf8aa40891901ab13
+  cases/struct/eosat1_random_imager.yaml: d99d979d17a38b02a565721785a08eff524602aafd8bd22eb692ded06ee6b073
+  cases/struct/eosat1_sine.yaml: c496f92b8e51df7260a4fb9e3bed652c533a17d71546418194e8633b86d05011
+  cases/struct/s1_extensions.yaml: ea50458270df702280383880675dd1de5188eb21fdecd596975a6b9596c27d6b
+  cases/testlevels/eosat1_random_protoflight.yaml: cd592a015aab4f4c2fbe327836eabcefa8301027801821c17130cddac8fe8be3
+  cases/testlevels/eosat1_shock.yaml: 1b0509b624669d679ccbe34d7a8e433b40e11e19f228814e7a5f372184a6c152
+  cases/testlevels/eosat1_sine_protoflight.yaml: 9d41fa0ab1c3c05c637982efd333cc88754eb753a1bad061d685d7b17476c875
+  cases/testlevels/eosat1_tvac_protoflight.yaml: d0e8e375efbf8a7ae0bbf739258c5b567cb3fc93c75c8282a89a6c91f750bcfe
+  cases/testlevels/spx_rpug_v11_environment.yaml: a20b3bae585d882e34d862296e3b794c8cd8c14272dd9b467e94c3c6f39befe6
+  cases/thermnet/eosat1_cold_load_shed.yaml: f0adb449e210db838a03a41a50ca7354eaad8df3ff990369f4a4a05e9e8e4ba5
+  cases/thermnet/eosat1_hot_arc_campaign.yaml: 947123833feb700f0393ff8d9d853a25ab7ca521246e922422aef180afc9615f
+  cases/thermnet/eosat1_hot_imaging.yaml: cc8c60dc49c715edf0621b0d8d5e327e40ba56d26eaaa80ed641f0a3a89c4d3d
+  runs/adcsbud/1796443039-f3e1485757e8/out/NUMBERS.md: 938af8abfd3267e14001da23f5e064845c620142d3dc15ec09a2394e101bcd6e
+  runs/adcsbud/1796443039-f3e1485757e8/out/adcsbud_disturbances.png: 723fcef265d3f16a8958843eb88645c38ecc004d5ff747f8ae96c3f7ee30465c
+  runs/adcsbud/1796443039-f3e1485757e8/out/disturbances_result.md: ca63368313d9e06d70dc230924ca4fc73b6a245e709656872c57651b2117357f
+  runs/adcsbud/1796443039-f3e1485757e8/status.json: a82bb5520de85c9b8dbf06c9e54ad2474328ffef5561f432a27c7f0818047185
+  runs/adcsbud/1796443039-f3e1485757e8/web_result.json: 2cee2dd59d296c6c75e8a02185dff00fe3f22c585d976d929de03476a7e9acec
+  runs/adcsbud/1796443040-1f1f656ae25f/out/NUMBERS.md: c3a754a71253c6ff5e5d67f1762be8744e2084dc97574c115d131da3e3667ac4
+  runs/adcsbud/1796443040-1f1f656ae25f/out/actuators_result.md: 892431a69271ea018c00be3c0077395ae127c9bbfbc0b2c1c4f55c55137c5a96
+  runs/adcsbud/1796443040-1f1f656ae25f/status.json: 50d83e907bb79b36b3c32d04bc05184890af2b54d7215281c7188c1c658f12b8
+  runs/adcsbud/1796443040-1f1f656ae25f/web_result.json: 96c91246c487c8999cd712c6c1b397c3f6ee100ee25588074cc3841b132dccd0
+  runs/adcsbud/1796443041-6da716f1085d/out/NUMBERS.md: 2e78024d56fdf26017e26f72632aed5c8bc5c23ffdcb1601c0746f9de66ee9df
+  runs/adcsbud/1796443041-6da716f1085d/out/adcsbud_momentum.png: f7ffcaac3a796a08902aad938fd21864191adaf49f5f45dda9bc8b65e2e4a2b8
+  runs/adcsbud/1796443041-6da716f1085d/out/momentum_result.md: 1b0f7fc2d3080c2dfbb2b2ca8d9a28ed853a3bf458b69ae64155c54e814a2ca6
+  runs/adcsbud/1796443041-6da716f1085d/status.json: f035d94a79aa0a83c3354496aa0a0e6e745f14d3f7546333fe55f8b2e3a0e271
+  runs/adcsbud/1796443041-6da716f1085d/web_result.json: f7332f52699d3c58e3eff9cc85cc600358977691d002fd46d5ad5bf040d9ba1b
+  runs/adcsbud/1796443043-04d9d1417b0d/out/NUMBERS.md: c8e0dffa6284cace68ff9e1e2425f2d32aadd3a297e31d928b2f1c232108f8b0
+  runs/adcsbud/1796443043-04d9d1417b0d/out/pointing_result.md: c427c8cb5412db828879b59b71e9b04db435304a9c1525d578f2d6d5950aacb4
+  runs/adcsbud/1796443043-04d9d1417b0d/status.json: 352ae5649548a1f4d5d81c449695616a7da172726e59c9647575157b0c56706e
+  runs/adcsbud/1796443043-04d9d1417b0d/web_result.json: bb0f0c66701d68916ef406f9c2355ab1d295e65c65f407e9c2626aa9622b413b
+  runs/ait_kit/1796443358-3aa4847084df/out/AIT-EPS-001.md: 4bd7410aa59b83c4b4d7441323e73c451fc9e20b714b60c842e44b5dc78343af
+  runs/ait_kit/1796443358-3aa4847084df/out/AIT-EPS-001.yaml: ce19031991362c57fe8f9204ca027aa69621d817b55b5adbe8ac8aad259eef02
+  runs/ait_kit/1796443358-3aa4847084df/out/NUMBERS.md: 0bda13195e8233f7e51124ae0c8011c6402bd509099d9c5e62f495b85d3ecec9
+  runs/ait_kit/1796443358-3aa4847084df/out/procedure_result.md: f09277621d477b9386d191454549e6160eec317c8604ec8e28f557e0265b9b2b
+  runs/ait_kit/1796443358-3aa4847084df/status.json: 2dfbc5c4dd2e5d3afc312044275d0fb1047f2ef3b5fcf963b3ba58ed1cc8c861
+  runs/ait_kit/1796443358-3aa4847084df/web_result.json: 936d3576eb99a6f55429738a76abbe2d599fed4c72cc3c813291761e7d880da4
+  runs/ait_kit/1796443358-ae7232eb422d/out/NUMBERS.md: 750e9604ad8ddbc8c962482732bc9cbc74041fdec2acedd58606947dad9b72c7
+  runs/ait_kit/1796443358-ae7232eb422d/out/TR-AIT-EPS-001B-EX.md: 23bb1e177523f7400ce991779fbf1237142a807271fe74cae81ec7e67d145734
+  runs/ait_kit/1796443358-ae7232eb422d/out/TR-AIT-EPS-001B-EX_vcd_evidence.yaml: 32afe61afb62193ad752a7189601017cf3fe40e46f982d48d3d77fc6aaeab0fc
+  runs/ait_kit/1796443358-ae7232eb422d/out/report_result.md: b4b2ea2182e7ad1aa42c13c133bd6d7e6601cb1053826e544dfa10d9aa12ade3
+  runs/ait_kit/1796443358-ae7232eb422d/status.json: 4ef6f4b81c52a4f66b8f78e095d9ea0716687421eb73d5cf6b48995e297f1d8a
+  runs/ait_kit/1796443358-ae7232eb422d/web_result.json: 1273be422b3d12671e4c19436865dae8a1cd2e8f2923d60c24e8117cca1807fa
+  runs/ait_kit/1796443359-082ffd671b29/out/NUMBERS.md: 799c5bee43309e1dd1be280a6a8ec012818fe6c2e16ad5c4dc22fa89d9c71fa0
+  runs/ait_kit/1796443359-082ffd671b29/out/ncr_result.md: 3011f63b41e50a41ca300d52eced66d36fb9b6350f368d8d4b49e539adc6b28d
+  runs/ait_kit/1796443359-082ffd671b29/status.json: 69201f946b6594352b8cf00a6ee35a5d17557c3fe0c14f8b58eca4fe2332d996
+  runs/ait_kit/1796443359-082ffd671b29/web_result.json: bb9f1b2e32095f2842e5453ef04b1e0775db5a0cbc3bcc404a5c6ab4e416828b
+  runs/ait_kit/1796443361-86e5b40c1e8d/out/NUMBERS.md: 55bcc27c2d43ea98bca394b73f70db9f775f9fa668d4ee258a3303f5ddf753d1
+  runs/ait_kit/1796443361-86e5b40c1e8d/out/coverage_result.md: a286b92ef9cb53e81724af4e28b45d3ab0a0f7e6045775e2dc52d0fcbc4caa93
+  runs/ait_kit/1796443361-86e5b40c1e8d/status.json: 007696a551208810151cde550c5fb6bc62e758b349505ec083b324dafc30962f
+  runs/ait_kit/1796443361-86e5b40c1e8d/web_result.json: 0a9c766707ff4eea34216477933ad52c11bc3ea5b42c18f2ab24e87c3a7aba27
+  runs/ait_kit/1796443361-8e13fed16da8/out/NUMBERS.md: 5eafecaf3843547f819a0e3fc6d17d920820e9cc22f75e3c193a283d05b865c7
+  runs/ait_kit/1796443361-8e13fed16da8/out/coverage_result.md: cac0d57eb07b9837c635df770762e5d37b23288048cf513d61a00989a58478a5
+  runs/ait_kit/1796443361-8e13fed16da8/status.json: 5cb3d8401a6dc09159c77914b3622f37bf9baed751ec7bc8921fa62e29e925b5
+  runs/ait_kit/1796443361-8e13fed16da8/web_result.json: 45c4466300e0c1deb0efea11ebe95195608ddf8e9ed5f96cffe961b4d48615bb
+  runs/compliance/1796443402-77b2a1aee12b/out/NUMBERS.md: 8754b1bdcea98190a7d9cb9a960f66ab52c7dbcee0ca9e4775a1f2b61a1382f6
+  runs/compliance/1796443402-77b2a1aee12b/out/report_result.md: 80cc5e51b408bc6bccf0f9e0c144f553d587206ff06ca39793c10fce9cfed447
+  runs/compliance/1796443402-77b2a1aee12b/status.json: 48db085540f9d4d44cbe696214953f8d92139d97a74fe7a52a444024ead75002
+  runs/compliance/1796443402-77b2a1aee12b/web_result.json: 8554505c7b9300d126ea6f7e04ab26638641cbc8187a6ee3ed27778f866a089d
+  runs/compliance/1796443482-6223eba85b95/out/NUMBERS.md: c0a050a7d6779cd4db0751934b67dfa287cc08c5196eacf3cc6aae29e3a3563a
+  runs/compliance/1796443482-6223eba85b95/out/compliance_lifetime.png: cfcc61a1cbdd9bbda6b04bd2cec2befb1f1ef2a74d3870f81567f278444444a6
+  runs/compliance/1796443482-6223eba85b95/out/lifetime_result.md: 3ee4105f34eca0ed2bac9276a448e38c02283e88397be8690fa76589827193c8
+  runs/compliance/1796443482-6223eba85b95/status.json: 8ca4197947efd6e859865555326179c48852d11b2e5af2f8ccf42577354e2491
+  runs/compliance/1796443482-6223eba85b95/web_result.json: f6b2eecf9016013b31c6da14c5e45f0fae1fcfee3bfc7b63e4e1eecedde15cb6
+  runs/compliance/1796443559-33e678cebc4f/out/NUMBERS.md: 58ae07a4847b17a89d40d8c60a6116dfe22149c94703e349a4617fe53cf2626c
+  runs/compliance/1796443559-33e678cebc4f/out/casualty_result.md: f781667bd5a570083153ad475cfd2ff7f23212a46ae472e2f72ce94c9fb8173e
+  runs/compliance/1796443559-33e678cebc4f/status.json: a25ee580444b3645b294c8679d25f609a057450a9905ae61b8bc9627f4f76922
+  runs/compliance/1796443559-33e678cebc4f/web_result.json: 14552757e3608e62ffb26b93aafa384ab3f6bacd2d8779d950183dde46d76311
+  runs/compliance/1796443559-f8c3cd49fa24/out/NUMBERS.md: 0ce140a45bdaa7cd7374fb871fb17b162c54a2ad4bf50c76352f0756a9bf9017
+  runs/compliance/1796443559-f8c3cd49fa24/out/collision_result.md: 905ecd4d979bb5f2f4abc71c108f3e90e4faa7914f669058682cdfe6a0baa207
+  runs/compliance/1796443559-f8c3cd49fa24/out/compliance_collision.png: 0660bd598c8cb273dc47dbabf35662d3d417f5fc5862118ea7bf509ef867a511
+  runs/compliance/1796443559-f8c3cd49fa24/status.json: d3fb00573290ec86b8d03a2c8309626a4e859acc94cc095ec17706e77246a662
+  runs/compliance/1796443559-f8c3cd49fa24/web_result.json: 8d02bb3731da6d43aa5ac1393d574208b72e5e44ae7eca56e653924b6d711fb1
+  runs/dependability/1796443327-4c41989fb864/out/NUMBERS.md: 9c1a1c223f448b49c6d6c27cfbf52d1e8d1467b798529bd1db460cdc85ed7982
+  runs/dependability/1796443327-4c41989fb864/out/dependability_fmeca_matrix.png: 40030bbe876140daa1b481bc0f10320c876b5a703b8d5c9409f47eb3a8fd68d4
+  runs/dependability/1796443327-4c41989fb864/out/fmeca_result.md: 7316883d4602fa06e5be7bd7ab77276c06981df3fc75873b9b381e9b9dc2a59c
+  runs/dependability/1796443327-4c41989fb864/status.json: 69d176b3999165f3900193945219fdf258a95acfc4b5f5036d6516f4350817bd
+  runs/dependability/1796443327-4c41989fb864/web_result.json: 6b3451c0d536ecd664993467d1daf151c15a581856599e5a4c2fc70268dcd5f1
+  runs/dependability/1796443328-da7189f64fa9/out/NUMBERS.md: 691faf9567cd03a725918e0075b1746a7460d5fd03e346314392b713724a45b0
+  runs/dependability/1796443328-da7189f64fa9/out/dependability_rbd.png: b0186d2842a6981a6ff5252dff7fb3686412b143d690e6ee10192f6db17d75f4
+  runs/dependability/1796443328-da7189f64fa9/out/rbd_result.md: a9d46187e6ab46698cf880158cfe90f3a3d844aaf552248c357e4036eb4a9a86
+  runs/dependability/1796443328-da7189f64fa9/status.json: a0f606e6410f9d2106df39d017ab9371a8989eedbdf817013f2feffca5161aac
+  runs/dependability/1796443328-da7189f64fa9/web_result.json: dba74f4ede6cbbfd76a7bcb9e5526936e3bf89ecf331e4ac7556da529ccb97d6
+  runs/dependability/1796443329-2923dec3075e/out/NUMBERS.md: 19df2aa2627e403c0fdb4fd1a14fbd26c2e363e867a6964ca7f5b14e27fb15d3
+  runs/dependability/1796443329-2923dec3075e/out/derate_result.md: 517c9d4edad8cef350471e52001f28a55a38c701ebc2e5932dadeb8d895e0364
+  runs/dependability/1796443329-2923dec3075e/status.json: ac2bf15173e8983a27ea6c698e0d6ec3be20bc8fbc44e057367bf04a517a9dab
+  runs/dependability/1796443329-2923dec3075e/web_result.json: 436edef08d055e53dad605e80b363ff15f15f3ad8ec826be7c48693bcae42804
+  runs/dvbud/1796443047-7b7bc40bc7bc/out/NUMBERS.md: c84662412fa268ead6204e06df023bb4c35d7e4e694a9c57d6bc9cb5c41d1567
+  runs/dvbud/1796443047-7b7bc40bc7bc/out/budget_result.md: 10ef27d586d1230c67104d3b063c5db21c35643e1ebf547921717691af1693b7
+  runs/dvbud/1796443047-7b7bc40bc7bc/out/dvbud_budget.png: 638e8a541d3d4181b3e1032ecc9d2838fdfa533d86adfc4aee6c870080c1af5f
+  runs/dvbud/1796443047-7b7bc40bc7bc/status.json: fa53c7e2a46a69d1a153c2ae61be4dc14205e143ee31f653818af09157713a99
+  runs/dvbud/1796443047-7b7bc40bc7bc/web_result.json: c2828e35c4f04a8efd04ed980ef4aa6dcdc3a07133034661c5125549a9172ebf
+  runs/dvbud/1796443049-c315888a582b/out/NUMBERS.md: e33107c99e47cc63ff4eee21c8cfada6a1d02295040838b6f7ce9419886d512a
+  runs/dvbud/1796443049-c315888a582b/out/disposal_result.md: ff2f37ec8d455b0f8d1fd2efafac12f344574179c691b8f0146b5334dd273f19
+  runs/dvbud/1796443049-c315888a582b/out/dvbud_disposal.png: 36c38aa2441986d2fc000b4d4e351a5bc94092da8809bc9c6de99e4d4a57e894
+  runs/dvbud/1796443049-c315888a582b/status.json: 4e8f61cb8fa2b3ca8cb8e76f392d04881eadcb96bfb8b70e6c4a93dc89b84577
+  runs/dvbud/1796443049-c315888a582b/web_result.json: 36bdf39f0da465c97b42c6cf2d26c5281fd21bfbb1042e65737e3853f6b60264
+  runs/dvbud/1796443320-116a0fb5c70d/out/NUMBERS.md: 4b4a884d376750a5f4cc7ef686860227627d4e7ecd53aa28d474bf0140fd2d19
+  runs/dvbud/1796443320-116a0fb5c70d/out/disposal_result.md: 5cb8c91344c508a66fa8acec5ff5ed2eaad6e4ad4ccf92bb297747547ff4f60a
+  runs/dvbud/1796443320-116a0fb5c70d/status.json: 767e1acab750d240083736c676c58ecfe24ebb4beea9635c578c9938972f0d72
+  runs/dvbud/1796443320-116a0fb5c70d/web_result.json: ed3007cac25fd1e2677fdb4bdef634c182ac770e4b3ce0bd2ef2a8a6920533a6
+  runs/fe_bridge/1796442844-e950f9c1cf2e/out/NUMBERS.md: 8fba59c9033349dc70055c6be775928cb1c723f4e0d78b63c4001a04b14c90f2
+  runs/fe_bridge/1796442844-e950f9c1cf2e/out/fe_bridge_frame6u.png: 849e00237e16fdd923f3073315c745e928af5c5e2cc7fff2d663193c916a3e40
+  runs/fe_bridge/1796442844-e950f9c1cf2e/out/frame6u_result.json: aaac6c282cf079ef332fc505347ec88fa284bdb53d8254cd5f5b5a4f8ac4547e
+  runs/fe_bridge/1796442844-e950f9c1cf2e/out/frame6u_result.md: decc9501199f400a6a32fd494830f8c5317f36be421b1c4a375ba865616b4074
+  runs/fe_bridge/1796442844-e950f9c1cf2e/out/work/frame_ff_nx10.dat: 2d91cb92a45f42009b57ad5d2bc3afd71f92cb541a32fd61fdf9e521835bdc09
+  runs/fe_bridge/1796442844-e950f9c1cf2e/out/work/frame_ff_nx10.inp: 04d6e64a8863e8df14b7b864c7bcc0efea8d600d3aeff42aafb734b4adca46bf
+  runs/fe_bridge/1796442844-e950f9c1cf2e/out/work/frame_nx10_o2_A.dat: d4d92bc8db46ef3d2096e3685f5a0cfe98a0226aa7217caba878f78be8c5703a
+  runs/fe_bridge/1796442844-e950f9c1cf2e/out/work/frame_nx10_o2_A.inp: 341c87c01cc7ae19ae6d1c876d76c269d27016990d0e84b96632730ad585ff6e
+  runs/fe_bridge/1796442844-e950f9c1cf2e/out/work/frame_nx10_o2_B.dat: c8bb99260fff7f170c4e97d014fe30897d98f054e12e65be245b9cf4b71ecfac
+  runs/fe_bridge/1796442844-e950f9c1cf2e/out/work/frame_nx10_o2_B.inp: 15018ee64d12b1f2398596dc461665154f6a3f44875eb0a57f2a9d0f4c2b1aa5
+  runs/fe_bridge/1796442844-e950f9c1cf2e/out/work/frame_rb_nx10.dat: b18c7e074eaaf79c7d4837dfca0b791acfe267b19db0c2060589b2e0296565e8
+  runs/fe_bridge/1796442844-e950f9c1cf2e/out/work/frame_rb_nx10.inp: c3a5f3157ad7d499b8f2b9a940caf4814a7c0adc078e4fa2f2938701d972caac
+  runs/fe_bridge/1796442844-e950f9c1cf2e/status.json: 600bea94c7cd5e5eae0259cdc18ad23dd573c62668663d37521986b862313a7f
+  runs/fe_bridge/1796442844-e950f9c1cf2e/web_result.json: 23e485e2ee84bb639aae7b4e1012d3de274dd64671070f85348442859d2b7e82
+  runs/fpga_flow/1796443332-f24cfe635249/out/NUMBERS.md: 0ba154da289c49874a48c01ee0bbd3b55b90ef64f1046848e6b8cb9ac7ddcb86
+  runs/fpga_flow/1796443332-f24cfe635249/out/fpga_flow_seu_scrub.png: cc1f086a534d64f5b05326038cdc2aebca24343fa8be58476edef0d2e2779d48
+  runs/fpga_flow/1796443332-f24cfe635249/out/seu_result.md: ed96530610445597009f2a50d804b127132f2f8f0d926714d902f5fae423414e
+  runs/fpga_flow/1796443332-f24cfe635249/status.json: 62aeb1e8744d82f382365554786f4fbcbc06994ebaff4281e38c8031a7017c9e
+  runs/fpga_flow/1796443332-f24cfe635249/web_result.json: b73b1a6bea7bcee5e88e7e6c010a41a0164548e1d26618c92e9bbbe4da7bc422
+  runs/fpga_flow/1796443333-2f479eb5ea9e/out/NUMBERS.md: 66221f04d6925ff2b4bdc17d394ada58847d17850278d25384589241b80c0331
+  runs/fpga_flow/1796443333-2f479eb5ea9e/out/edac_result.md: 3b06174373abf1dd15d0e70a58a8e1eda8749783a4e6f8550f8a1e92ec5d7e5b
+  runs/fpga_flow/1796443333-2f479eb5ea9e/status.json: 6ba07a109f91d25debfbc63870b658eb76c8fb70684cb88c4c1682f63598b5e3
+  runs/fpga_flow/1796443333-2f479eb5ea9e/web_result.json: c938414f2307cd0fc23663fdd22dc53ca27bfba6d3f8663ca2761ef9ad11eb4e
+  runs/fsw_kit/1796443334-672028e1a9f5/out/NUMBERS.md: 6e4ddd088581bd10693b677a36625df1fdc084bfcbf4ccf966c91d10506667f4
+  runs/fsw_kit/1796443334-672028e1a9f5/out/fsw_kit_schedule.png: 984fe9ee0fc988eb5a64572ae87f3399178fdd585be9538350133b6e364615fe
+  runs/fsw_kit/1796443334-672028e1a9f5/out/sched_result.md: 42e733d1a3a89fe3d21c0520bcce48e5ed095a692dfb42e95eaf51702f55ea8f
+  runs/fsw_kit/1796443334-672028e1a9f5/status.json: 7f5a9f911fafa8380c48faa4e1ffa4de3750b0c8e4300db11557873f8c6a61a7
+  runs/fsw_kit/1796443334-672028e1a9f5/web_result.json: 98b52c5aa6e6af32ee6dafcabff3c753c18e63bfa6f7434700dc4101e4da76a9
+  runs/fsw_kit/1796443334-c3b2aefd4993/out/NUMBERS.md: ab8c6e62d4dc284f56d4357c14ded8526ed35c1a2d42a0d5d9bf4f8e636838a0
+  runs/fsw_kit/1796443334-c3b2aefd4993/out/pus_result.md: 9026e7d35aae3dd79c11f6e16883f88e1bab7829bd71663cd06af222d6b96e21
+  runs/fsw_kit/1796443334-c3b2aefd4993/status.json: bf5a28688dd667dd7180fb7978a90c1082b16daef5eadeaa94af77d4f55c4843
+  runs/fsw_kit/1796443334-c3b2aefd4993/web_result.json: 9ee791e3f29ad033bb5a60ea8b9da8f57d4375996a09d0a311aecc34fbeb2470
+  runs/fsw_kit/1796443335-a9f624a480cb/out/NUMBERS.md: 40236d4c40c8ec68e002e1f4f0e03915da8d4ed2245c0b9f5eb3271ffca4f142
+  runs/fsw_kit/1796443335-a9f624a480cb/out/dictdiff_result.md: 7251ba460d2a5d4039486c5a199a82671195af3376e8c2af8fa03e9d025e9560
+  runs/fsw_kit/1796443335-a9f624a480cb/status.json: 2d6020b0327dbb163bb87d5772b2ee906c46e4a9e9f5a51544f451fa0481d399
+  runs/fsw_kit/1796443335-a9f624a480cb/web_result.json: 06415c2c140cf0881442bf79d363fa085bb5903852b8da2ad8a706d933370249
+  runs/fsw_sil/1796443339-388507cb6a68/out/NUMBERS.md: 94233806087b80388de86696e093548525e0dd5e538e50268e4b535ef140223a
+  runs/fsw_sil/1796443339-388507cb6a68/out/budget_result.md: 5b1c6a332451aac6341348d2d7365953953b1a9a70b9aa5a1207ab021d9ada89
+  runs/fsw_sil/1796443339-388507cb6a68/status.json: 572d456b66976d17ed511213f3eb8bcdb5f71411a2b2f0452ec054e0c49235d2
+  runs/fsw_sil/1796443339-388507cb6a68/web_result.json: 7e35d2fb1b92ae2be1c825f8de944ef889867d268aa95c2d5292f7fcec850b3a
+  runs/fsw_sil/1796443339-b6bbade03f3f/out/NUMBERS.md: 9db1f189cef6efe0a37defb687cfe8917f87e61732adbbb82baf56c024a6e9fb
+  runs/fsw_sil/1796443339-b6bbade03f3f/out/compat_result.md: 933999e0c8e058f8bfe914ec09329548a8f1a7950f4d6862a7c37fdfe26c364b
+  runs/fsw_sil/1796443339-b6bbade03f3f/status.json: 388212c8e9c5b9609edd8847156c3511aa33477302c324b1ba326fac2204c3ef
+  runs/fsw_sil/1796443339-b6bbade03f3f/web_result.json: 8ebccf8a0f1580ee2f041dd48eeefa26bdb81a5dcee3663bb66bd66662f6a33f
+  runs/fsw_sil/1796443340-2111afd70b0a/out/NUMBERS.md: 4c348f2f4506024ae72338f1a0760e9c84ed59ae16f21b4db43b1a5863ac01a8
+  runs/fsw_sil/1796443340-2111afd70b0a/out/sil_result.md: 2b4890d3c163790b4fa1acba2a7fdf1e01e8930d115a5685fbec00f86530d2b2
+  runs/fsw_sil/1796443340-2111afd70b0a/status.json: f10e647d3e1c75a7ccbe00c89b535564f53f4edf53087a2aff2e3c61ec9d76aa
+  runs/fsw_sil/1796443340-2111afd70b0a/web_result.json: 4bd1e03975f2f58f81d8f3d3bde6f601621ddc4baa0bd724609fe1d3c885a154
+  runs/gnc_lab/1796443044-e737ad134e65/out/NUMBERS.md: 3d0a12dc9516c2c636272b57461e64048b3eb0406eca109b313b48661fd46950
+  runs/gnc_lab/1796443044-e737ad134e65/out/control_result.md: 4fe184d2340d83d162ddcd954adc8dc63167617eb9cffcdb77dcf3fee2e34ced
+  runs/gnc_lab/1796443044-e737ad134e65/out/gnc_lab_bdot.png: a60c50ac0ccee3eef2c52c1a9352597512c1ebbad6ade115939fbfc1977b9275
+  runs/gnc_lab/1796443044-e737ad134e65/status.json: bcfe4557dfd0f1d4032d356a77be4e49d4f2f21ebb4edce00c466c87ed797357
+  runs/gnc_lab/1796443044-e737ad134e65/web_result.json: 4c9d2534382e37c4339256807e0055728ae8e7255823aa9a8a1dcf6ed4f5bd91
+  runs/gnc_lab/1796443047-315e921ccda8/out/aocs.yaml: 68f2bd07fbfbc52a33e5cf2014847f353e8b1f4d55a73af325fad4979d7d7d48
+  runs/gnc_lab/1796443047-315e921ccda8/out/aocs_overlay.yaml: 971baf00d830b25ac30581b062cd9102b655889d792a25e5859d3611ab634842
+  runs/gnc_lab/1796443047-315e921ccda8/out/export_result.md: 1fa36ec94c5c96ad229c9e71d0de8000401a78aaf4d35c46c61a828f4c8a4fa8
+  runs/gnc_lab/1796443047-315e921ccda8/status.json: adb395a81bb0453e4a0d1ea3028eef1b3b6eab17897f9b3797ff093f5d5613ef
+  runs/gnc_lab/1796443047-315e921ccda8/web_result.json: 9b6b10bf5e0db18ac685cb23d5b4d7f2ee54254237071f2bb01383c2a41e37a3
+  runs/harness/1796443331-5bc14c811e50/out/NUMBERS.md: 151cc819c47a66b80622e2e728fbc5bd929c9f673668e06f35a740ce52e1f085
+  runs/harness/1796443331-5bc14c811e50/out/ait_tests.md: 27dfb1ae1a623bd658cafe411f1925fb4e9ed79510006ad26de134f136eb16b2
+  runs/harness/1796443331-5bc14c811e50/out/ait_tests.yaml: 0ef185e81d22fe8716a564149b6bf45f2d5e81e7cc46e24ced90fb7ab03bbee6
+  runs/harness/1796443331-5bc14c811e50/out/harness.yml: 11cf3e7a0108343689d872f93cfd134ebdb55dd60d38ea01e333a80665a2da02
+  runs/harness/1796443331-5bc14c811e50/out/harness_result.md: 2b7ef3a1a3c69eb1ee3b9df5ff0f1ee9f5d79433a372cd4e0f583294e22c5cdd
+  runs/harness/1796443331-5bc14c811e50/out/harness_routing.png: e5baf34d50b46207ae1d31150ecdade79d1e86301dd842528dadc8f1a7d6bb4d
+  runs/harness/1796443331-5bc14c811e50/out/icd.md: c5be0bfacf4b80822752b80c005a415d4fa95d68cd893f34071b3ed605b9198a
+  runs/harness/1796443331-5bc14c811e50/out/wiring_list.md: a2ccb74eb25b4ee1f051ba3899514ba063a8be213de86ef094bbe0d5454b1f37
+  runs/harness/1796443331-5bc14c811e50/status.json: f06cb5a7c809e432c8fc3b42a41c1d6fb5e44a2036d81b6e93af47582a9c6e18
+  runs/harness/1796443331-5bc14c811e50/web_result.json: 1d9b98233da96a948bdde11f521d127373550669e142f4f166f68824819c8adf
+  runs/launch_if/1796443359-726a3006504f/out/NUMBERS.md: f4bdb562739f1de452036cf5ae329dca5d0c143e2cab27ef9a469de2a15b3ede
+  runs/launch_if/1796443359-726a3006504f/out/fit_result.md: 90341bd900860d34fade50f684cfb983abe16cdc945f71de3503782325c09710
+  runs/launch_if/1796443359-726a3006504f/out/launch_if_fit_use.png: e948b32946c7a1cc3af84cf596d6d27ddc160c8dee89e17a23ccaa202925edc4
+  runs/launch_if/1796443359-726a3006504f/status.json: 46b5deaf452af14d3c37928f3bcd4b53d13056212e50d7230466051a7e28db13
+  runs/launch_if/1796443359-726a3006504f/web_result.json: 08689b6c54a3a5d4bcbba6e4128b4c51233291ac293b3fbee43e6baca04a5d18
+  runs/launch_if/1796443359-f110a4635a6d/out/NUMBERS.md: 5ba1b00f74fd83f45cd8ca43699f4040292cadc40cc3054d312554d7f5a7b591
+  runs/launch_if/1796443359-f110a4635a6d/out/massprops_result.md: 0e69f7d622672feb8e56efa095ce13ae6cb412402f87330eca3d9f47926f3e1c
+  runs/launch_if/1796443359-f110a4635a6d/status.json: 451965b5261e61234727109dc9733533dbc27304a5448ec7218d26dac05d0f04
+  runs/launch_if/1796443359-f110a4635a6d/web_result.json: 1846fe7acc2a788064c5b48eabe2ab3b800f7fd03ca55559ad09a5a8e0240b0e
+  runs/launch_if/1796443360-633bc8ecf82f/out/NUMBERS.md: 2845eca0af866431c26cf435b02b2792b226e8ad338685c7937b6e8585d99788
+  runs/launch_if/1796443360-633bc8ecf82f/out/inhibits_result.md: fc84ac695b1d9c7fb3fef9b48d489079d21240640a0e8e7692168b927793be08
+  runs/launch_if/1796443360-633bc8ecf82f/status.json: 161dd47eb173f578133d3acfbe2f3353bb4704646d4e8891fe85c00290ddff8e
+  runs/launch_if/1796443360-633bc8ecf82f/web_result.json: 6d9f56e913b62e56dbede125985288e04b914c36a284c090caf85712a65a7278
+  runs/launch_if/1796443360-a7df7199dd4f/out/NUMBERS.md: 06519e5602bf03625ea0489056a9d59202cce335a617798b7985136ace71a40b
+  runs/launch_if/1796443360-a7df7199dd4f/out/fit_result.md: a16d528cb5d63001f70b18818d65b105c96b74d5588ec60d79e4386ec19909cd
+  runs/launch_if/1796443360-a7df7199dd4f/out/launch_if_fit_use.png: 91fc5ae1b7073baf04b281c5f157bdf42324415312494a57d9f10a3894bdc236
+  runs/launch_if/1796443360-a7df7199dd4f/status.json: 395a33a38637de2e456171d8194501d6a88ebac8db99fbee83551819521af7a7
+  runs/launch_if/1796443360-a7df7199dd4f/web_result.json: ec70ee014792285b29e504e1e6d47d1f07e83b7af1a2fd9791bca0bb5af6b87f
+  runs/launch_if/1796443361-791d6c7b6741/out/NUMBERS.md: a9fa7c95f6e9f838e38f38b04d9e456abf5cadc28cf4171761ea36156ba96acd
+  runs/launch_if/1796443361-791d6c7b6741/out/timeline_result.md: 852e27f2286117f6ab67e5c8dbe53216632d7798646e7b17df55f71319fe718c
+  runs/launch_if/1796443361-791d6c7b6741/status.json: b49410768ea76de1d04e004fb5cc064691bf3308e5fc2c65fba7a94e215694d3
+  runs/launch_if/1796443361-791d6c7b6741/web_result.json: 6ac46f8f6e418da0e51d07813cb8ee9dd9d4c3fb6cb276583ed7f009f137dec0
+  runs/mfg/1796443336-2a71384aa1c1/out/NUMBERS.md: 5cd32e797f0d1f23bb38a9ba4091a9fb516f26ba3199df636285d0aa716483d9
+  runs/mfg/1796443336-2a71384aa1c1/out/bom_result.md: bbdf29c8a836aa17a4324d4f19bd6eba4f82983b7cf21cbbfbc980f8402496c6
+  runs/mfg/1796443336-2a71384aa1c1/status.json: 336420602bb6b09609c19eaf5564fd37968b2be432879c225f33f6ce09658b78
+  runs/mfg/1796443336-2a71384aa1c1/web_result.json: 542f9a72ced4e44fff83c6666f43dafb3082517ac47810535fcf968538f11bf4
+  runs/mfg/1796443337-970ff242cd7c/out/NUMBERS.md: 245d5a6542e60c8ca0f6aad96bcb232e08b7c78ae57311b3f5002fe1443efe19
+  runs/mfg/1796443337-970ff242cd7c/out/asbuilt_result.md: 1498c52e2fc69e48d13a7e1f77d3538f7aa2b8280e8be98d63eaec553e0e370c
+  runs/mfg/1796443337-970ff242cd7c/status.json: 646841f37af8eb0da4969c4dababe34548e9d67d91e5085e19974078727b2dc4
+  runs/mfg/1796443337-970ff242cd7c/web_result.json: 60c3aac2decb4b1b8c8f75aa7c80e4dcca8f58c8f67879f9115c7d2c862fcde7
+  runs/mfg/1796443338-0ea24f96b89a/out/ait_integration_status.yaml: b0b9d8a05689f5ac5b7a32a7859270e35a0a13631d86009e0269228d95cdc2b4
+  runs/mfg/1796443338-0ea24f96b89a/out/cyclonedx.json: c5eac668893b795c3e46a03f966bd46d676f20105ea3e7264ddd34099985d934
+  runs/mfg/1796443338-0ea24f96b89a/out/handover_result.md: 65acbd76955f6ebe6c0e5bfbd19a3891a304225861bf1fb21a9a48970fbfaa08
+  runs/mfg/1796443338-0ea24f96b89a/out/se_trace_evidence.yaml: 9d6dbcf8a7ed1e5f86b5e3ab419119d154108a55d79e3f96f7c646c1fcce05e9
+  runs/mfg/1796443338-0ea24f96b89a/status.json: 1efedef869881817d78385d8b75bb27a300fe0a4252b4007f11df3b801fd7aa8
+  runs/mfg/1796443338-0ea24f96b89a/web_result.json: bd4b401e9a78c5e3ecaf03288208a217b384c899d0d02dacf01a509f581b1afb
+  runs/mmod/1796442787-9585e951acb1/out/NUMBERS.md: 45cfa9534dc2b2b391828a84c3c22bcaba048afe2d05da470374a6928afae75b
+  runs/mmod/1796442787-9585e951acb1/out/flux_result.md: 29280a712b801a09160722ff5f221ef3f647bc3cf5b40f870da0787b67f5f322
+  runs/mmod/1796442787-9585e951acb1/out/mmod_flux.png: 6cb5cb33103335b98dd2510ab5bac1a63abdf78c590d1d6ede0456987b64d1c0
+  runs/mmod/1796442787-9585e951acb1/status.json: c7c5b28ff8310cd7d286d152f8398ffdb1db96c1e38f6889c7b257b99eadbcef
+  runs/mmod/1796442787-9585e951acb1/web_result.json: 4561c7187617264c4d4c387c28e5ccc0c7b90bf148ad10987b05f88fb3a94c61
+  runs/mmod/1796442788-bcc30cc5bbf6/out/NUMBERS.md: 3bd1f3de058a5402fa7b7e952705762649eae86821f4e3fdfa6b7698a8d943dd
+  runs/mmod/1796442788-bcc30cc5bbf6/out/mmod_risk.png: 0c1094e0c1563b6faf8324f82913c5d6124116e97ffd15b1cd575a4bf05ad243
+  runs/mmod/1796442788-bcc30cc5bbf6/out/risk_result.md: 889c5b5760d213df7a8599fcd7070484da1530bc70a8a4cab42e8735084732d4
+  runs/mmod/1796442788-bcc30cc5bbf6/status.json: 4d24f9dc9e3ffb3d0121de23f02bd67fefbdbc253ad51061af458a0915f85640
+  runs/mmod/1796442788-bcc30cc5bbf6/web_result.json: c7726e9f239c5beb770ef89a77e1467d50ff5f6af65e13b03ff2cd912e2ece8d
+  runs/optpay/1796443326-1068a6c833da/out/NUMBERS.md: df407bd51bb8f1e7c4b9a9abc2694e736f9ba1527c96f6c21629c2df2ac07491
+  runs/optpay/1796443326-1068a6c833da/out/datavol_result.md: 9f6f1f0a6c7c4c9924f2ef59666f2cbb2539db6b3fe50c5d5e0ec839aa9725e0
+  runs/optpay/1796443326-1068a6c833da/status.json: 6484bf9f1ce8918663c49720a99d6635d5b03b25427834d62a4238248bda1188
+  runs/optpay/1796443326-1068a6c833da/web_result.json: 2861b4fe9b941cb102b46245cd5d4492629751397b38a7d8758adf754fed85be
+  runs/optpay/1796443326-db09ae551e3a/out/NUMBERS.md: 84e097dd112f7ad88d373d80a4bcf73f857597a381cddcad1eeaa5d5da00a1cc
+  runs/optpay/1796443326-db09ae551e3a/out/budget_result.md: 38d3902a7656e48cc3069a68696ef0d3be2ce0c68425b14bc51626c32350a11b
+  runs/optpay/1796443326-db09ae551e3a/status.json: 7729974f9d7fdb84edde4b055df26753988d265d622ddd4842af33fa3e5e76e1
+  runs/optpay/1796443326-db09ae551e3a/web_result.json: 1f8ac1c4be0e3b7aa9e01f5a5a7f5242381d450576fb7964ff50eb5e768906f0
+  runs/orbenv/1796442775-b757e4f0b5b3/out/NUMBERS.md: 87a8aacf25a9bb5d4fa334130ea988265590c09b7a6d588659aa3da8d5f1c9de
+  runs/orbenv/1796442775-b757e4f0b5b3/out/density_result.md: 4c15dbe5e196c5778b406c7a2a0cd3d6468534f66efa7f9371069d9525e4495d
+  runs/orbenv/1796442775-b757e4f0b5b3/out/orbenv_density.png: 29092d4a9ab979e4dfb843652915a02f30656f3d5f4b57dca3c78a782801f514
+  runs/orbenv/1796442775-b757e4f0b5b3/status.json: 7c189425056ffd872f7f4e30dd44aa8d07a863dff65cea0d94a7a7f0b6d7045b
+  runs/orbenv/1796442775-b757e4f0b5b3/web_result.json: b5d519d5a5f8d95e06e420155c7813001edff5b2f1af6dd86286487e7a8ea771
+  runs/orbenv/1796442776-c7504a2ccde2/out/NUMBERS.md: f706ca36b00b32b5da8ce8191ab3a9d7554ad8b7c2af581b850788bc58b742fd
+  runs/orbenv/1796442776-c7504a2ccde2/out/lifetime_result.md: 97ac28db59dbdab65ffa7067bae81e52e9a180243eb7b265e66b4303ff45c6ca
+  runs/orbenv/1796442776-c7504a2ccde2/out/orbenv_lifetime.png: ac086e865587a298c1dd5c793289c1336ed6457193ebdefaf9494a1b04223348
+  runs/orbenv/1796442776-c7504a2ccde2/status.json: c55ff125c1cc430c278f2d65b45b2711acba98297c08299d6443acce12fe76ec
+  runs/orbenv/1796442776-c7504a2ccde2/web_result.json: 8c2a8d6abee35eee83e5b7a4519ed1e8f3c8ca5d838f19372e2beea87b5abc84
+  runs/orbenv/1796442782-b1a365cdc1c5/out/NUMBERS.md: 9e30e7095feaf605a8e28e2de7e95ad4612438a5caef523fc458294883108d3f
+  runs/orbenv/1796442782-b1a365cdc1c5/out/ao_result.md: 335165c67eeca67615c1cefdc8c4c4090a3d029c933efd8b1d7ccd32aa1ac593
+  runs/orbenv/1796442782-b1a365cdc1c5/out/orbenv_ao.png: 309caa2a31c077aa0cc7029547ba954f19c286d1d8b2363444a247cee0acd31b
+  runs/orbenv/1796442782-b1a365cdc1c5/status.json: 55e304c8255edd7e0966beb030446fbf5de30fd8af61fab588c8c38c232e2705
+  runs/orbenv/1796442782-b1a365cdc1c5/web_result.json: a2e2fd22dd15e3af98682a301b51634c2ca873c3e52f0ad8bdfb352a2e0c3c1a
+  runs/pcb/1796443330-95cb4f4a4ccf/out/NUMBERS.md: bf634d57aadb41d0b544bb40bf49467f9b3e4e8f9d18646a84d8585f7db67f16
+  runs/pcb/1796443330-95cb4f4a4ccf/out/powertree_result.md: 4a2144a1fc92fa22d06a979ee0afe82949526fd6f5da6cd8a519db3d573bff8b
+  runs/pcb/1796443330-95cb4f4a4ccf/status.json: 160003fd3ebd68ca88e24cd1c23ad7e716b002ecd5339cdc9e46208867ed9059
+  runs/pcb/1796443330-95cb4f4a4ccf/web_result.json: fe091b10eff2591ec317fd479aa656e483719a3d361b7fc09a56387201c47406
+  runs/pcb/1796443331-4dd0ce748a13/out/NUMBERS.md: b28b82abfb42750ff0515d752d9e06be1efecebd74ca05a34575667737c42e56
+  runs/pcb/1796443331-4dd0ce748a13/out/derating_result.md: a0bea20ced43e9ef99e17debf01d80423abbf4e14ec0efa58b72bbd45e59f850
+  runs/pcb/1796443331-4dd0ce748a13/status.json: f605842b3588550af5529e9be75a8851680fc631724307670e9234b884de4f05
+  runs/pcb/1796443331-4dd0ce748a13/web_result.json: 57fd375cc0b7f5d3a3861ffb630ea4bb448082d69644fb7ded7ac455d4b24bdb
+  runs/powerbal/1796443036-9e7a1a4f6ba7/out/NUMBERS.md: 5cac5839c0d8d33dbf88cb2b1c2851527dd8e7fdab87371f4be0a50ebd8a04d1
+  runs/powerbal/1796443036-9e7a1a4f6ba7/out/radiation_result.md: 40fd4e9cced3f430e40a1803233c1e71044c6eb29f57d055daf1fccc90ecbcd6
+  runs/powerbal/1796443036-9e7a1a4f6ba7/status.json: e676e9f2dd3e2c81ffa629ce78e4352fb4a934646ad0733bebb3786880d256e3
+  runs/powerbal/1796443036-9e7a1a4f6ba7/web_result.json: f1e380a1b81403202b51d53b3cce6cd8f81ea6e7f3470e03dd64eafb4ddf8714
+  runs/powerbal/1796443037-09333cc612e1/out/NUMBERS.md: f6557c5f203a37880e75f63d4f277acb2c08b8e4febbdffc499a97e43bcb1d9a
+  runs/powerbal/1796443037-09333cc612e1/out/balance_result.md: 452f2b2a1ae9a54c29644f6ccf49cbb58a54ed6cc866e125fb90321667abb1c9
+  runs/powerbal/1796443037-09333cc612e1/out/powerbal_balance.png: 02a88a72ac05d6c35b6f419197f2165dcd948fb2d76b51c006b99b8b05395313
+  runs/powerbal/1796443037-09333cc612e1/status.json: 0972508e994f5b10dfc0124681d7b3f7339d3425b63f5dcc8e8832b6b462fb2c
+  runs/powerbal/1796443037-09333cc612e1/web_result.json: f24a294433d8dd7a1d0df7b62e79cc85db312c91ceeaa338c588a0ca4f08d744
+  runs/powerbal/1796443037-eac2661a981b/out/NUMBERS.md: 69650911158904305ac8b19530c08861f425f7afecc243ba693186a34e680ae1
+  runs/powerbal/1796443037-eac2661a981b/out/sizing_result.md: 43fee2377d6b7e5cd2a1c52ddefa735ab1807872170f7e48d32d08f4bdbe8f83
+  runs/powerbal/1796443037-eac2661a981b/status.json: 5dc8d6e1a3010b57c773f61d1d18b4c970542c8a580d58abf7c5a7e5a2abe916
+  runs/powerbal/1796443037-eac2661a981b/web_result.json: fb1214b43abcbf66ef35a122211651296c11c78e1871d5e8cada876320267ebe
+  runs/powerbal/1796443038-ee6eabe2b26a/out/NUMBERS.md: ea4a8b3b337bb55269f8e4d3faa36df097bd088778fc4f069fce769e58ba3a8d
+  runs/powerbal/1796443038-ee6eabe2b26a/out/balance_result.md: 17a0f9b7723ed17b45a37b62fc84f7f22284fbeb98cc09edff884c559c2f1d82
+  runs/powerbal/1796443038-ee6eabe2b26a/out/powerbal_balance.png: 6d4a7a062720f7fd10af618b4907c3ad317fd6c9580d06e6b907105c3d4b840c
+  runs/powerbal/1796443038-ee6eabe2b26a/status.json: 0f9ecd75b95ea98816484a1fb8293e8eda1f75c986faab9446f5e5288269cfc8
+  runs/powerbal/1796443038-ee6eabe2b26a/web_result.json: d75cc6cda5a2e888b7905f7b672eae6d337499623d289c5d4d9171aec6befbbe
+  runs/powerbal/1796443039-0a91e75f3479/out/NUMBERS.md: 703ea171f7ba0302e4c8ffed35cd2dce37fa63237a6b6e02bee23945cdc0261f
+  runs/powerbal/1796443039-0a91e75f3479/out/battery_result.md: 181b1a162483dbb7fd0972d48d85a41405e38b32bde9cf3cc7efd125573e7a9f
+  runs/powerbal/1796443039-0a91e75f3479/out/powerbal_soc.png: 7349c84851b64b170ddb459ba717ec8d80fc70d2bd867c6a5ed74780c5744863
+  runs/powerbal/1796443039-0a91e75f3479/status.json: 29545bcb3f61fa95c0324adc744033466533be1e2ef84ac6081bd0ac34241a34
+  runs/powerbal/1796443039-0a91e75f3479/web_result.json: e5e60865614bd6b8f5206362dd4f54cd522dd1489689321b5333536a0b118e83
+  runs/radenv/1796442784-0f99ee6e8416/out/NUMBERS.md: 015deb12f65b552a6e8433c36d38127d37cd01cb51c80a330d6d492beb0b6276
+  runs/radenv/1796442784-0f99ee6e8416/out/dose_result.md: e04b22e606644ba0ba57a701a3d2bb5e0ccd4eed43fbea5d565e8fab1cfa8c62
+  runs/radenv/1796442784-0f99ee6e8416/out/radenv_dose.png: a450bddca7481b547af8ec9edeceb88df935290c4fa0ad9af2f0a44add51d147
+  runs/radenv/1796442784-0f99ee6e8416/status.json: 0daf9c9fa85754d3ebab4b3d97ddb0599095ce85ef7f38ac6fa817f87171a6be
+  runs/radenv/1796442784-0f99ee6e8416/web_result.json: 754635d0dd23688a819812339532a04fa7290d923f98e588ca395a0286c9b1bb
+  runs/radenv/1796442785-11a3a7e5131c/out/NUMBERS.md: 9ea7870cee0ffd09d1330e07c50bf6cc0dd9665835aa2b0eee023572ede4ff13
+  runs/radenv/1796442785-11a3a7e5131c/out/ddd_result.md: 5c613ad997995970fe80815984cb364dee2a419db7c90eb1fc62507edb5c2da3
+  runs/radenv/1796442785-11a3a7e5131c/status.json: 6cbcc398a6d1666da6b79008507715c497c73bc2d13ed8cf78ae3f6d2dac6d5b
+  runs/radenv/1796442785-11a3a7e5131c/web_result.json: 2b2e298aaa5849223f2ba8ca189db22ff0111c17991382fa5b7be10a7f997c2d
+  runs/radenv/1796442786-22d627050e40/out/NUMBERS.md: 64e920791bb375d48f573281730e1414e3495969c7423593d610ceba58d7ef61
+  runs/radenv/1796442786-22d627050e40/out/see_result.md: b974ca508bcf2268fa5f62bac241c8d160731c4f87cf421f3e9ea47d62c398f3
+  runs/radenv/1796442786-22d627050e40/status.json: 78db749c937d9be29abfd21c465fdb5c902a6e350e943baa6209754e58ffa925
+  runs/radenv/1796442786-22d627050e40/web_result.json: 00092e4b2e107ad268c3e2f61758811ecc1ca6662234086bc696935c4550ef3c
+  runs/review_pack/1796443362-a3758d4c0306/out/NUMBERS.md: 94f094c00e712ef1589571e26d311a293da45319e1db5dbbe2ae2109ebeadd35
+  runs/review_pack/1796443362-a3758d4c0306/out/pack.html: 0981d3e94d36066fc9477a948d8d7dacff6f165d59b95561996dbff2e7058528
+  runs/review_pack/1796443362-a3758d4c0306/out/pack.json: ceb44b4e55ae7b38ba0427812197f35e7be55fb9c59e03ca4324306aa395b97b
+  runs/review_pack/1796443362-a3758d4c0306/out/pack.md: e529c1e2ea5c3d1d541111a3be92862b5c936422471e157f212ff59f96cf9c0c
+  runs/review_pack/1796443362-a3758d4c0306/out/rid_sheet.csv: e1657320695cc3b7c62614db7924a1955d2d8b59b8147437f70a5b471b79ae1a
+  runs/review_pack/1796443362-a3758d4c0306/status.json: bd0e2d6876bd0f8f2a440d6a5bd7552b208333cdaa14d2410ded90c8cd13808f
+  runs/review_pack/1796443362-a3758d4c0306/web_result.json: 627d7137e1ffcba37219bc0ae4d51a4339953c2e96f85a1d2a130d615b11baf8
+  runs/sclink/1796443321-e0b51ea0c4e9/out/NUMBERS.md: 103b18b1873cacb09b8df997b6e105ceb49afd12389b2b1a82ec8c6314b796b0
+  runs/sclink/1796443321-e0b51ea0c4e9/out/budget_result.md: a90bff2530f526eef8c629d173ab8b3516e1dea4cfe013987efdc909031be7de
+  runs/sclink/1796443321-e0b51ea0c4e9/out/sclink_budget.png: bf754f6ac077326cf658990580dfa63afda90ef23e78c5333b0f753864acc397
+  runs/sclink/1796443321-e0b51ea0c4e9/status.json: 6d5e4561308b2a34e8d1b415f452853a89812b09f625c00f647be5c9ec781be0
+  runs/sclink/1796443321-e0b51ea0c4e9/web_result.json: 4e712f5fc287cf861861b7e0e5571944652e33332b59f7b631b333fc8fdd57d6
+  runs/sclink/1796443324-30bd4b17de6a/out/NUMBERS.md: b2023e1d9724e8522dc1080ac70456f1b647e609cfeebb16a630fd5e1aff68bd
+  runs/sclink/1796443324-30bd4b17de6a/out/budget_result.md: 4430f2e8e2a66559edd34873233f8d48568eb860278a6d8263f82c3b16f59cf2
+  runs/sclink/1796443324-30bd4b17de6a/out/sclink_budget.png: 2c45e7b8101dc672c484845deb105a5ef32b7e41792af52f36ad7d76febb86af
+  runs/sclink/1796443324-30bd4b17de6a/status.json: 7082b0e2c5ce384081d2155f9f639e5c4a9398e36f00676ac548f0fe4f4f90bd
+  runs/sclink/1796443324-30bd4b17de6a/web_result.json: 559e3ddd2b18c017eb7caae29a1954af2d9a1d7a2d4a42c122a13c70d69d4eba
+  runs/sclink/1796443325-e32b46a64420/out/NUMBERS.md: 1669a514d5fab1c3355a4631795d1708b5eeecccc9181d2f64d2c109c5f7f9ae
+  runs/sclink/1796443325-e32b46a64420/out/volume_result.md: 5f611f9b9d8b6b43dbcf45aede06cddbbd5abc22c25da7fb981b9432390bcdab
+  runs/sclink/1796443325-e32b46a64420/status.json: 4b80098fb1ea10d2321c25ed2f77cb88a43102ea45c1abd443a60795f6428f1e
+  runs/sclink/1796443325-e32b46a64420/web_result.json: 184ac3d13acc7a5d5d9ef1294fb26e30ebb7be67bfffb710a696f00608df7967
+  runs/se_trace/1796442774-e51d96d47df2/out/NUMBERS.md: ce7203ee0d7f84ac8889ecfcb86341acc55e92c5b13bf6f39e13826ba9d64703
+  runs/se_trace/1796442774-e51d96d47df2/out/check_result.md: 7bfbbaec2b4ab1646ed2fc834df15b1e4cbaeea69e66ff3ddce957f87ba83389
+  runs/se_trace/1796442774-e51d96d47df2/status.json: 32ce009b5e036f316c5d36f08ad7e29bd8fda4477abab873a1bf3bbdd9304456
+  runs/se_trace/1796442774-e51d96d47df2/web_result.json: 3eb6c7e730ed182614f52250f1f82da6c2e38c4a5809e8da83c99f6e4501bca8
+  runs/se_trace/1796442774-ec44b48c296f/out/NUMBERS.md: 1c4b4a783b9008bc5cea17457e6a7c973fa34195823d05d1908f6a398b278f15
+  runs/se_trace/1796442774-ec44b48c296f/out/check_result.md: 38b9eed7535d640b2577c37ed08cedd1aab8dcfbce6d49963dbce1cab6e481fd
+  runs/se_trace/1796442774-ec44b48c296f/status.json: 38a5bf38424ca2a41b2fb1b475eb6c4677311fd2e3c7cad1a59ce528f8427f80
+  runs/se_trace/1796442774-ec44b48c296f/web_result.json: e97bd818ac26a603525d7a1fceab590b16d0e84deeeb11d0cb4ee42dbe432ec5
+  runs/se_trace/1796442775-769e134c80ec/out/NUMBERS.md: a98562dfcf1fb6177f0b6c3612c35efeef223986573db0905fd262be3a13f33c
+  runs/se_trace/1796442775-769e134c80ec/out/margins_result.md: c20d491b75b22a72235ebb8e94c7c8e05f6d18c23d6ae91383502c16d9debfa0
+  runs/se_trace/1796442775-769e134c80ec/status.json: 3d3b21afe34f98d8d08a246c6276f19d0c9051246bc96a80d26a1a3c5d99ebce
+  runs/se_trace/1796442775-769e134c80ec/web_result.json: d6505452ece2fd80ab952e6236dd34e132741100dd9cb9e36e5080defcc24db3
+  runs/se_trace/1796442775-b24c9c7fe00b/out/NUMBERS.md: 44b2c1c7aa72b00c02b1831c75e2ec498e8f768077ba4b3a28529c750bd4791e
+  runs/se_trace/1796442775-b24c9c7fe00b/out/margins_result.md: 2c95cfdd50fd15bb06edc8b2e403f1f097e5e66217110df8388fba77e6c2a0bf
+  runs/se_trace/1796442775-b24c9c7fe00b/status.json: fc7cc4c5bf308a1f46cc52f472d33bfb9246a86acacbf49716099218d2ecdffa
+  runs/se_trace/1796442775-b24c9c7fe00b/web_result.json: bed00de0d0594d78019210e747e27ca8dcc0640d51acccbd86bc613007163f16
+  runs/se_trace/1796443330-705a665cf53e/out/NUMBERS.md: 583ca77268dc5ea4768a675e8c6dec273141844223e9153e31c5611c4b73a9ff
+  runs/se_trace/1796443330-705a665cf53e/out/margins_result.md: 38b73c996281c8c0da67d99d1026764449cf7c532e6119cf4b16b9d7f6ccf8b0
+  runs/se_trace/1796443330-705a665cf53e/status.json: 3df4aaa95fd7acb45881ef14917484938687c593b03350dddeee9c458fc0060e
+  runs/se_trace/1796443330-705a665cf53e/web_result.json: 70228acfcfd668cac41e0adb74ee3681f95e271060c9da854ee256bc41cb614d
+  runs/se_trace/1796443330-8beb4d5b32ed/out/NUMBERS.md: 3f8e046695bb691ed30266c4386538412fedecb6afec6789124d2dd15763f8e8
+  runs/se_trace/1796443330-8beb4d5b32ed/out/margins_result.md: 9c88c8cc0ecf857a4525c2dbe9de905beabe591a3503821725a47fb18821946e
+  runs/se_trace/1796443330-8beb4d5b32ed/status.json: f8e4706bf7c12479a0963da3f85750ba0ba8945cdc2d26d81600d75321f33113
+  runs/se_trace/1796443330-8beb4d5b32ed/web_result.json: 9847223b1b305e8bf9ae662c09a5c298f42b8cf450118fef0a2837c9d38c17ed
+  runs/se_trace/1796443359-ae1d29676b79/out/NUMBERS.md: a11a8b657532581da737a0a98b814f8f4c5c23f73fc34dda06e0a5d4e5491de6
+  runs/se_trace/1796443359-ae1d29676b79/out/vcd_result.md: 79b87509fb4345269cb15f38ef784c811aa12689f488751f16e2cfe7af4ff307
+  runs/se_trace/1796443359-ae1d29676b79/status.json: 101b107515c517327978f9b7eb23093fc626211799bbb5bb254eb23ceb60302e
+  runs/se_trace/1796443359-ae1d29676b79/web_result.json: ec8b761f285b6708ebf8606dc91c4d1e5e528719a548ea8e9ac0d1a2842630e3
+  runs/simconfig/1796443361-3914122ae5ff/out/NUMBERS.md: ee7badf631e8b9678461aa65352733d8dde9155ea445a82d7309168b3fd1c79b
+  runs/simconfig/1796443361-3914122ae5ff/out/comparison.json: 7fee58dfcdfff51f0dda3cebf1c58efa85ec7a7a1d695cac4122dd68b8ffc8c1
+  runs/simconfig/1796443361-3914122ae5ff/out/simconfig_result.md: ccf966a826f8a48c3202f4a871f7101b7ca72dc1cb2f136c1cb7f330819d9b2f
+  runs/simconfig/1796443361-3914122ae5ff/status.json: 2097c99117174075072e5a87638c837c13740512b72faa9244057a8b46144f63
+  runs/simconfig/1796443361-3914122ae5ff/web_result.json: 7a5e19bc5362e7e4a9cf95722237b63502e509e37cf947eb955ca67540ff7d6d
+  runs/spacecdf/1796442774-8f35b8584e53/out/NUMBERS.md: d96555ffa1df6ae7db050650e14297fe503645975ca7723e88ef6f96d7e8b0a3
+  runs/spacecdf/1796442774-8f35b8584e53/out/readiness.json: e8eb74c68b60f7b10b8b7da0b0838556e7265046d9a553a8e6d6485fce37a62c
+  runs/spacecdf/1796442774-8f35b8584e53/out/requirements.json: 6a1a1bf31bf4b41bb0f1dc6f93629b171bdd29e89af8257490dca83a09469c1f
+  runs/spacecdf/1796442774-8f35b8584e53/out/rollup.json: 8c6dfb4d43301378c0c3c2b691c30aff2cd5526ef58995dbe06d29e9e62fe06a
+  runs/spacecdf/1796442774-8f35b8584e53/out/rtm.csv: 16b9c885260489386822f76d63056d838adcead5334eccc268bbacd29b051be1
+  runs/spacecdf/1796442774-8f35b8584e53/out/sim_config_mission.yaml: cca0f8de82ad31e7c138fcd822263669b722b1997d49be24f5f8e6dcd02517d8
+  runs/spacecdf/1796442774-8f35b8584e53/out/sim_config_orbit.yaml: 304421a76beb331ef7419eeb18ad5fbd0537fc37b2f6298cb28f62194c0190dc
+  runs/spacecdf/1796442774-8f35b8584e53/out/sim_config_subsystems_eps.yaml: 625ac83e198a7bff9dd618ac8165289f12e28fb28f4fd92c707ff03a1dcc1f12
+  runs/spacecdf/1796442774-8f35b8584e53/out/sim_config_subsystems_prop.yaml: 9080454c589c83180c2ac81ffd385e5f1059e3b9b90e9b6dfa7cb37d6a578e86
+  runs/spacecdf/1796442774-8f35b8584e53/out/spacecdf_result.md: fe14ef36c6f3103e3fc7721f1310be4d3f6ef1522d49a4f989f58314c2a57ab3
+  runs/spacecdf/1796442774-8f35b8584e53/status.json: 85bdab3efb60ab2020a6f2a22cff8425bf892901155ce76c750b592c47306e8a
+  runs/spacecdf/1796442774-8f35b8584e53/web_result.json: 8c3dbc19aa185d08748b588e3691a4d42d7de99769e7677d1719549273ae0abb
+  runs/struct/1796442789-5c14fd67789d/out/NUMBERS.md: e3052b6e6f2099250f58959c2c8b39963797553b48f4dffce982ae44a5d9c36b
+  runs/struct/1796442789-5c14fd67789d/out/loads_result.md: dacc2b9e2fbce5873b6c11b6787e0e3a1ec8c3fb9a7d8cf13b1d84f124208d50
+  runs/struct/1796442789-5c14fd67789d/status.json: 5c87c73fcd65b6f3f51b4f69c25b8186c2da12122accfa733a8318c046a9f73d
+  runs/struct/1796442789-5c14fd67789d/web_result.json: 728d5316f59c62a36ea0e75735b1221843716216b129046fc4dea7a0bbf5cbbb
+  runs/struct/1796442790-c756f50fcc4e/out/NUMBERS.md: b28f18ca0d7d3433baa1f7f0e1be94301d7436f0697d7b2f1d726312bea06b01
+  runs/struct/1796442790-c756f50fcc4e/out/modal_result.md: cc8973306a82e4d5cd045cacbd6de951fd0ab0db5ee7e5bdff5d1965a81ea8c5
+  runs/struct/1796442790-c756f50fcc4e/status.json: 1a7591c884ea142946dac0181c50035c71b599d3c3274da55fc2dc08786580b4
+  runs/struct/1796442790-c756f50fcc4e/web_result.json: 3b05e18f08445de200f6d5ff78dc5e47404b76f7bbef62ef945a44ee1a097898
+  runs/struct/1796442791-d07f90466385/out/NUMBERS.md: 82bb86cc5926beca9a8b2f566b53d27fb227121e810b3827e4289dc857a6e1fc
+  runs/struct/1796442791-d07f90466385/out/random_result.md: 140184c0ac2e2608e1c28d87fdaa3d96e6b79e745281b479e279cec6124ea0c9
+  runs/struct/1796442791-d07f90466385/out/struct_random.png: 079af2b18e77b774d4d66598c7cfc6f8eda460a604d0e4273f2a5317dcfbac3c
+  runs/struct/1796442791-d07f90466385/status.json: e50716bc4e742ed8fc1878419db2bc0b83a1303338e37c4f20686dc23c675812
+  runs/struct/1796442791-d07f90466385/web_result.json: 9d4e9d728624bf4b8e397e2a878fea23a48b36726b9746e70d9a7a8cede4cccf
+  runs/struct/1796442792-8d691e04b664/out/NUMBERS.md: 48faa8b2f7ac9bd99c870273e11634048c7174af872969237deac7c9a55893f8
+  runs/struct/1796442792-8d691e04b664/out/sine_result.md: 2df056dc1b30f893b13c488cd645c9e1e10de2d841cc27764a9cf3102805239b
+  runs/struct/1796442792-8d691e04b664/out/struct_sine.png: bfca286d62f0e0301412b0a67df2f8f52e65f878b48f382b1b874c964c149d39
+  runs/struct/1796442792-8d691e04b664/status.json: 5e4896886b2b45f3efb55b6d4f7e9804a8e0f6688a5ddfb78e74f7fe727ee410
+  runs/struct/1796442792-8d691e04b664/web_result.json: 5a7126e379215506e92ca6ff2a4c532d48150bd5ae4683dbac4018975ebf92f4
+  runs/testlevels/1796443356-4eaad1e51cb6/out/NUMBERS.md: 0c674ad740f0790cb685cbf0c9b7b0cec83d2e82e6bfdcee617bb0db00083680
+  runs/testlevels/1796443356-4eaad1e51cb6/out/sine_result.md: 62329f05d8fa62c9c79ac3f9f97931149971d8c9b56f284a72b13128261049cd
+  runs/testlevels/1796443356-4eaad1e51cb6/status.json: 535a7d4df8f9433b10c0dee4411972a53256918d7fa34c5aa4e5fcce67e8b2d3
+  runs/testlevels/1796443356-4eaad1e51cb6/web_result.json: ad9163b9e30c9e5e86048fb110f5311e0c54fd03490554c78aa2496dea184003
+  runs/testlevels/1796443356-e23d1ef60395/out/NUMBERS.md: a1e063a3f059ffc6bcc660a682ae3251b1eb89e319e68e323772b3beb86d0207
+  runs/testlevels/1796443356-e23d1ef60395/out/random_result.md: 1923796537977b49ba75f0009f7d1c88c6f126227d39dfb72c81377b13312a22
+  runs/testlevels/1796443356-e23d1ef60395/out/testlevels_random.png: 22e6d58cc522c712b78290229c9ccd1dc8dfd53be9e336541ec2d5f5e9208dd3
+  runs/testlevels/1796443356-e23d1ef60395/status.json: 61388f29f20617bc7601a206eac5de34f197122a9e51098f33425b20d3e3a7b5
+  runs/testlevels/1796443356-e23d1ef60395/web_result.json: bac0e50000220dc58764c1bf8e853804b6a2f4c7f30aaeccd3f61a41ca7681f6
+  runs/testlevels/1796443357-08a513f861b1/out/NUMBERS.md: 8754b1bdcea98190a7d9cb9a960f66ab52c7dbcee0ca9e4775a1f2b61a1382f6
+  runs/testlevels/1796443357-08a513f861b1/out/shock_result.md: 2a674befd6ae7cfd6b8c9800a1d21ec8fbe2ac62bf97eff7e11e50b9ce4e4984
+  runs/testlevels/1796443357-08a513f861b1/out/testlevels_shock.png: a83cd39c4e15b1f363cf478469072dc4f12cbf39377e943913813df5bdefab70
+  runs/testlevels/1796443357-08a513f861b1/status.json: 845bf9c79def810ca158af1ce1aacbf312970fb295af3945bf87b479068a1e04
+  runs/testlevels/1796443357-08a513f861b1/web_result.json: f501b26d9188f945393c6535c932f1e620fa07bd89169267740b22828ba0cfd2
+  runs/testlevels/1796443357-f2a9ee9d07ac/out/NUMBERS.md: 7f060c1a34c7f12a44ea76901792200a4cacd01dd10b0a1169c0ec504b5fc398
+  runs/testlevels/1796443357-f2a9ee9d07ac/out/thermal_result.md: 0f7d0a20c0a3e513bf9ac0fcafb8173e7377abe40c1d0ca36ecfe35cb10a142d
+  runs/testlevels/1796443357-f2a9ee9d07ac/status.json: b5050872ba9500bac9d56c795097372e72da2c68d6bd87999820032f4e941180
+  runs/testlevels/1796443357-f2a9ee9d07ac/web_result.json: 3e5ab42ab7d1b1e6cb09fd54f3c67b68a06d152610e682889d8ab9c8863703ef
+  runs/thermnet/1796443007-7616f4f2fc35/out/NUMBERS.md: df74e1ed72c9f9ffa5e640195073a1dffd7b336d41324cf5552c96caab2476b3
+  runs/thermnet/1796443007-7616f4f2fc35/out/orbit_result.md: 9e4c1811697ce7df58656ff3cc88e325fa3a8f3e806738eaa7ed1f4712ca4c52
+  runs/thermnet/1796443007-7616f4f2fc35/out/thermnet_orbit.png: f6fcb1dc51c0ba7fd8537b679e2be73702dee95963d7ccbd80155de72f7a5e01
+  runs/thermnet/1796443007-7616f4f2fc35/status.json: 3cf13096c30b7c6544db5ccd0c28e22dc5185e8b69a7ffa50ddbf13dba3238f5
+  runs/thermnet/1796443007-7616f4f2fc35/web_result.json: d45437355ec82e04a08c3e9b4797439e386ff411f7e488421e601b811cf2fe92
+  runs/thermnet/1796443014-bbeee1ac1209/out/NUMBERS.md: bf66f700f3f77f5ea2942ecb7d94bb0288ef7afcf0a7ed5e3fb6e773e470902f
+  runs/thermnet/1796443014-bbeee1ac1209/out/orbit_result.md: abb5b3847dc6f32878a6ef4db1e379d1e51b2a08ef43bcb4d10cc9470241090d
+  runs/thermnet/1796443014-bbeee1ac1209/out/thermnet_orbit.png: cb01ce29b909ab971f0d540483474997e4c5c0dd9a6962f804e9c0d31736d31e
+  runs/thermnet/1796443014-bbeee1ac1209/status.json: 8e0babe5648da46986748f4d6a539d2359e5a4e68765745b8ae62428ecd4943f
+  runs/thermnet/1796443014-bbeee1ac1209/web_result.json: 9f7abea4dcb7f081293a9f3b0bc8106e64851b1edcc3891c2f970276d7de3eb2
+  runs/thermnet/1796443028-91e8fc9fe6ca/out/NUMBERS.md: 6649ca99f17bfaf73e7209db9267e6d2e70bc6ac85208fcb2770c0182fa0b4e5
+  runs/thermnet/1796443028-91e8fc9fe6ca/out/orbit_result.md: ec1cfff94c0d95c84172961d9370f684bfc0bcc70f2e4d4293060899dfca43ae
+  runs/thermnet/1796443028-91e8fc9fe6ca/out/thermnet_orbit.png: b9d1a32a5124b1dd46aac52151474cc6553d510acfcc9252bcbf7a84332b5b2c
+  runs/thermnet/1796443028-91e8fc9fe6ca/status.json: 2f7c110cc8e3b1e5e8ecaf2f1b5392153863b3b77584d18c0af4cc82b7b77cc1
+  runs/thermnet/1796443028-91e8fc9fe6ca/web_result.json: c3a722c6a07bd089c19ca834cb6d9664493b4e7c6c889d58e13474ed6513cb9f

@@ -16,6 +16,7 @@ Script: `ch04_rules_matrix.py` (run 2026-12-03; output `ch04_rules_matrix.out.js
 | 16.6 / 8.0 | % | R3.margin_* | 4.17 and 4.60 yr vs 5 | hand |
 | 2.83; 43.4 % | —; % | R3.natural_solmin_* | 14.15 yr | hand |
 | 6.92; 6.65; 7.26 | Vmag | R4.* | 7.0 + 2.5 log₁₀(h/550) at 513/400/700 km | 7.00 at 550 km |
-| 64.1 / 2.8 | m/s | R5.total_2yr / margin_2yr | prop.yaml budget structure | reproduces prop.yaml 64.1 and +2.8 |
-| 63.06 / 72.8 / −5.9 (−7.0) | m/s | R5.*_3yr | + 7.56 m/s (H5); 5 % then 10 % | hand: 63.06 × 1.05 × 1.10 = 72.8 |
-| 57.9; 2.4 | m/s | R5.max_* | 66.9/(1.05 × 1.10) | hand |
+| 65.75 / 288.5 | m/s | R5.total_2yr / margin_2yr | prop.yaml budget structure | reproduces prop.yaml 65.76 to rounding |
+| 64.49 / 74.5 / 279.8 | m/s | R5.*_3yr | + 7.56 m/s (H5); 5 % then 10 % | hand: 64.49 × 1.05 × 1.10 = 74.5 (former 63.06 / 72.8 / −5.9) |
+| 112.5 arcs; 37.5 h; 961 starts | — | R5.third_year_*, starts_3yr | (74.5 − 65.76)/0.0776 | against 109 qualified (S5-DR-16) |
+| 57.9; 2.4 (former module only) | m/s | R5.former | 66.9/(1.05 × 1.10) | hand |

@@ -144,7 +144,7 @@ GEVS allows the test to be limited to the most emissive modes when they can be d
 | Downlink at HIGH rate | Transmitter 11 W DC, QPSK at 128 kbit/s | Power amplifier and its supply; modulator clocks |
 | AOCS FINE_POINT | Reaction wheels (15 W mode power), star trackers at 4 Hz | Wheel motor commutation; tracker image readout |
 | Detumble and desaturation | Magnetorquers up to 1.6 A·m² each | Pulse-width-modulated coil drives, magnetic and conducted |
-| Propulsion preheat and burn | Catbed heater 12 W, valve drivers 2 W | Heater switching; valve solenoids |
+| Propulsion warm-up and firing | Reservoir heater 20 W, power unit 2 W idle, 60 W firing | Heater switching; RF discharge and its kilovolt grid supply (firing in vacuum only, so the system test sees the heater and the idle power unit) |
 | Software upload and memory dump | OBC at full load, mass memory writes | Processor and memory bus activity |
 
 *[Source: eps.yaml line powers; aocs.yaml mode powers; payload.yaml data rate; prop.yaml]*

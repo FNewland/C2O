@@ -216,8 +216,8 @@ viz.sl.pattern_say: The antenna's gain toward the station changes with elevation
 viz.sl.with_pattern: Margin with the pattern
 viz.sl.passes: Passes per day
 viz.sl.passes_say: "{n} complete passes, {s} s each on average."
-viz.sl.volume: Downlink volume, best station
-viz.sl.volume_say: Data the best single station can bring down in a day.
+viz.sl.volume: Downlink volume, five-station network
+viz.sl.volume_say: "Data the station network can bring down in a day, taking the best visible station at each moment; the bars give each station alone."
 viz.sl.vol_title: Downlink volume per station
 viz.sl.vol_say: Stations near the poles see the spacecraft on more orbits.
 viz.sl.volume_axis: Volume
@@ -438,3 +438,680 @@ viz.pc.kind: Kind
 viz.pc.thickness: Thickness
 viz.pc.role: Role
 viz.preview_orbit_say_ref: This case takes its altitude from EOSAT-1 (513 km is drawn); the beta angle follows the form.
+
+# second pass (2026-12-05): dependability, fpga_flow, fsw_sil, fsw_kit, ait_kit, harness, pcb, mfg,
+# launch_if, compliance, optpay, fe_bridge, review_pack, Bode, decay curves, trace graph, library parts
+viz.desc.graph: Diagram of {n} items and {m} links; the table below lists each item with what feeds it.
+viz.desc.sequence: Message sequence of {n} steps between {a} and {b}.
+viz.desc.plan: Plan view to scale, {x} across and {y} up.
+viz.gate.and: AND gate
+viz.gate.or: OR gate
+viz.gate.vote: Voting gate
+viz.from: Fed by
+viz.detail: Detail
+viz.seq.ground: Ground
+viz.seq.space: Spacecraft
+viz.plan.allowed: Allowed
+viz.plan.body: Outline
+viz.plan.swath: Swath
+viz.plan.keep: Keep-out
+viz.plan.point: Point
+viz.th.conductive: Conductive link
+viz.th.radiative: Radiative link
+viz.th.links: Links
+viz.th.from: From
+viz.th.to: To
+viz.th.kind: Kind
+viz.th.value: Value
+viz.yes: 'Yes'
+viz.no: 'No'
+viz.dep.top: Top event probability
+viz.dep.top_say: The top event has a probability of {q} over the mission, from {n} minimal cut sets.
+viz.dep.vote: '{k} of {n}'
+viz.dep.q: q = {q}
+viz.dep.prob: Probability
+viz.dep.tree_title: Fault tree of {top}
+viz.dep.tree_say: Gates on top, basic events with their probability below; the top event comes to {q} from {n} basic events.
+viz.dep.event_or_gate: Gate or event
+viz.dep.above: Gate above
+viz.dep.fv_title: Share of the top-event probability per basic event
+viz.dep.fv_say: '{e} takes the largest share, {v} % (Fussell-Vesely importance).'
+viz.dep.fv: Fussell-Vesely importance
+viz.dep.r_mission: Reliability at the end of the mission
+viz.dep.r_say: R = {r} after {y} years against a target of {req}, margin {m}.
+viz.dep.r_say_nolim: R = {r} after {y} years; the case sets no target.
+viz.dep.system: System
+viz.dep.single_string: Single string (no spares)
+viz.dep.target: Target
+viz.dep.mission_end: End of mission
+viz.dep.rt_title: Reliability over time against the target
+viz.dep.rt_say: 'Read the curve where it crosses the end of the mission: R = {r} at {y} years; the dashed line is the target.'
+viz.dep.reliability: Reliability
+viz.dep.blocks_title: Unreliability of each block at the end of the mission
+viz.dep.blocks_say: '{b} is the weakest block, {v} % unreliability after {y} years.'
+viz.dep.unrel: Unreliability 1 − R
+viz.dep.n_critical: Critical items
+viz.dep.crit_say: '{c} of {n} failure modes are critical; {s} are single-point failures.'
+viz.dep.crit_title: Criticality matrix, severity against probability
+viz.dep.crit_matrix_say: Each cell counts the failure modes at that severity and probability number; {c} critical modes sit in cells marked ✗.
+viz.dep.sev_pn: Severity \ probability number
+viz.dep.pn: PN {p}
+viz.dep.key_critical: holds a critical mode
+viz.dep.key_not_critical: no critical mode
+viz.dep.cn_title: Criticality number per failure mode
+viz.dep.cn_say: The highest criticality numbers first; ✗ marks the modes the scheme calls critical.
+viz.dep.cn: Criticality number
+viz.dep.stress_worst: Highest stress against its allowed ratio
+viz.dep.stress_say: '{p} runs at {v} % of its rating, allowed {a} %, margin {m} points.'
+viz.dep.tj: Junction temperature, {p}
+viz.dep.tj_say: Tj {t} °C against a limit of {l} °C, margin {m} K.
+viz.dep.stress_title: Stress ratio against the allowed ratio per part
+viz.dep.stress_bars_say: Each bar is the applied stress in percent of the rating; the tick is the derating limit. Bars past the tick fail.
+viz.dep.stress: Stress, % of rating
+viz.dep.allowed: Allowed
+viz.dep.parts_say: Parts count gives {f} FIT, a mean time between failures of {m} h.
+viz.dep.fit_title: Failure rate per part
+viz.dep.fit_say: '{p} contributes most, {f} FIT.'
+viz.dep.fit: Failure rate
+viz.fp.lc: logic cells
+viz.fp.bram: block RAM
+viz.fp.dsp: DSP
+viz.fp.spram: SPRAM
+viz.fp.io: I/O
+viz.fp.res_of: '{d} · {r}'
+viz.fp.used_of: '{u} used of {a}'
+viz.fp.util_worst: Highest use of a device resource
+viz.fp.util_say: '{d} uses {u} of {a} {r} on the {dev}.'
+viz.fp.util_title: Resource use against the {dev} capacity
+viz.fp.util_bars_say: Each bar is the share of the device used by one design; the tick at 100 % is the device.
+viz.fp.util: Share of the device
+viz.fp.device: Device capacity
+viz.fp.fmax: Fmax {f} MHz
+viz.fp.slack_min: Smallest timing slack
+viz.fp.slack_say: '{d} has {s} ns of slack at {f} MHz.'
+viz.fp.slack_title: Timing slack per design at {f} MHz
+viz.fp.slack_bars_say: Slack is the clock period minus the critical-path delay; every bar must stay right of zero.
+viz.fp.slack: Slack
+viz.fp.zero_slack: Zero slack
+viz.fp.ratios_title: Cost of triplication against the simplex design
+viz.fp.ratios_say: Ratios above 1 mean the triplicated design is larger or slower than the simplex one.
+viz.fp.ratio: Ratio
+viz.fp.formal_title: Formal proofs
+viz.fp.formal_say: Each property proved or refuted by the solver.
+viz.fp.proof: Proof
+viz.fp.ratio_say: '{v} against a limit of {l}, {p} % of the limit.'
+viz.fp.scrub_title: Unavailability against the scrub period
+viz.fp.scrub_say: Shorter scrubbing lowers the unavailability; the tick is the limit.
+viz.fp.unavail: Simplex unavailability
+viz.fp.limit: Limit
+viz.fp.between_title: Mean days between functional interrupts
+viz.fp.between_say: The line is the mission life, {l} days; rates left of it give interrupts during the mission.
+viz.fp.days_between: Days between interrupts
+viz.fp.edac_title: Uncorrectable words per year
+viz.fp.edac_say: Per upset-rate case and scrub period; the tick is the limit.
+viz.fp.ue: Uncorrectable words
+viz.fp.scrub_max: Longest scrub period that meets the limit
+viz.fp.scrub_max_say: Scrub at least every {m} min in the worst week.
+viz.fp.simplex: Simplex
+viz.fp.tmr: TMR
+viz.fp.tmr_voter: TMR with voter
+viz.fp.beta: TMR, common cause β = {b}
+viz.fp.tmr_title: Reliability of simplex and triplicated logic
+viz.fp.tmr_say: Triplication helps until the crossover at {c} years.
+viz.fp.part_title: Partitioned TMR, reliability against the number of modules
+viz.fp.part_say: '{n} modules give the best reliability, {r}; at least {m} modules beat the simplex line.'
+viz.fp.modules: Modules
+viz.fp.tmr_part: Partitioned TMR
+viz.fp.tmr_gain: Unreliability ratio, simplex to TMR
+viz.fp.tmr_gain_say: R falls from {t} with TMR and voter to {s} in simplex.
+viz.fp.zf: zero failures at {p} %
+viz.fp.zf_title: Tests needed to show a failure probability with zero failures
+viz.fp.zf_say: Ten times smaller a probability takes ten times more tests.
+viz.fp.tests: Tests
+viz.fp.beam_days: Beam time for the design fluence
+viz.fp.beam_say: '{f} particles/cm² at {x} particles/(cm²·s).'
+viz.fp.exhaustive: Exhaustive fault injection
+viz.fp.exhaustive_say: Time to flip every configuration bit once.
+viz.fs.event: event {e}
+viz.fs.instructor: instructor command
+viz.fs.ground: Ground (MCS)
+viz.fs.obsw: External OBSW
+viz.fs.sim: Simulator
+viz.fs.steps_passed: Steps passed
+viz.fs.of_n: of {n}
+viz.fs.steps_say: '{p} of {n} steps passed in {m} mode.'
+viz.fs.seq_title: Test steps as sent and answered, {m} mode
+viz.fs.seq_say: Each row is one step, with the telecommand going up, the verification and telemetry coming back, and the verdict.
+viz.fs.lat_title: Time from telecommand to completion report TM[1,7]
+viz.fs.lat_say: Per step, in milliseconds of wall time at the simulator speed.
+viz.fs.latency: Latency
+viz.fs.cmp_title: External OBSW against the simulator's own on-board model
+viz.fs.cmp_say: Same means the two produced identical packets for the step.
+viz.fs.same: Same
+viz.fs.differs: Differs
+viz.fs.vs_sim: Against the simulator
+viz.fs.vectors_title: Packet test vectors
+viz.fs.vectors_say: Each vector is encoded and compared octet by octet with the reference.
+viz.fs.vector: Vector
+viz.fs.profile: Profile
+viz.fs.findings_title: Differences from PUS-C
+viz.fs.findings_say: '{n} findings, each classed as a deviation or a note.'
+viz.fs.finding: Finding
+viz.fs.class: Class
+viz.fs.overhead_title: Header octets per packet
+viz.fs.overhead_say: TM and TC header sizes under each profile.
+viz.fs.tm_hdr: TM header
+viz.fs.tc_hdr: TC header
+viz.fs.octets: Octets
+viz.fs.hk_share: Housekeeping share of the link tier
+viz.fs.hk_say: '{p} uses {v} % of {tier}, margin {m} points.'
+viz.fs.hk_title: Housekeeping rate against {tier}
+viz.fs.hk_bars_say: Each bar must stay left of the 100 % tick.
+viz.fs.share: Share of the tier
+viz.fs.tier: Tier rate
+viz.fs.sids_title: Housekeeping rate by SID
+viz.fs.sids_say: Bits per second of each housekeeping structure under each profile.
+viz.fs.rate: Rate
+viz.fs.mon_title: On-board monitors
+viz.fs.mon_say: Each monitored parameter with its limits and the event it raises.
+viz.fs.parameter: Parameter
+viz.fs.low: Low
+viz.fs.high: High
+viz.fs.event_col: Event
+viz.fs.own_title: Services the external OBSW owns
+viz.fs.own_say: The rest is forwarded to the simulator's own model.
+viz.fs.service: Service
+viz.fs.owned: Owned
+viz.fs.notes: Notes
+viz.fk.util_say2: U = {u} % for {n} tasks against the Liu-Layland bound of {b} %, margin {m} points.
+viz.fk.tl_title: Task timeline over one major frame of {f} ms
+viz.fk.tl_say: Fixed-priority preemptive schedule from a common release at zero, the worst case for response times.
+viz.fk.inv_title: Priority inversion, protocol {p}
+viz.fk.inv_say: The high-priority job responds in {r} ms, {b} ms of it blocked.
+viz.fk.holds_lock: holds the lock
+viz.fk.runs: runs
+viz.fk.service: S{n} {l}
+viz.fk.service_col: Service
+viz.fk.none_defined: none in the standard
+viz.fk.tc_types: Standard TC types used
+viz.fk.tm_types: Standard TM types used
+viz.fk.n_tc: Telecommands
+viz.fk.configured: Configured
+viz.fk.key_used: used of defined in ECSS-E-ST-70-41C
+viz.fk.tcs: Telecommands
+viz.fk.tcs_say: '{n} telecommands in {s} services use {u} of the {d} standard TC types those services define.'
+viz.fk.pus_title: PUS service coverage
+viz.fk.pus_say: Used over defined message types per service; a full cell uses every standard type.
+viz.fk.share_title: Share of the standard TC types used per service
+viz.fk.share_say: 100 % means every telecommand subtype the standard defines for the service is in the database.
+viz.fk.share: Share used
+viz.fk.dict_title: Dictionary comparison
+viz.fk.dict_say: Entries matched, found only on one side, or present on both with different content.
+viz.fk.matched: Matched
+viz.fk.only_a: Only in A
+viz.fk.only_b: Only in B
+viz.fk.mismatch: Different
+viz.fk.entries: Entries
+viz.ak.class_g: Ground (G)
+viz.ak.class_s: Spacecraft (S)
+viz.ak.class_o: Operator (O)
+viz.ak.steps: Steps passed
+viz.ak.of_n: of {n}
+viz.ak.steps_say: '{p} passed, {d} done without a check, {f} failed, of {n} required.'
+viz.ak.min_margin: Smallest telemetry margin
+viz.ak.min_margin_say: '{m} % of the band; {n} reading close to a limit, assessed in the report.'
+viz.ak.steps_title: Test steps in order with their result
+viz.ak.steps_seq_say: Each bar is one recorded step; colour and icon give its status.
+viz.ak.done: Done
+viz.ak.skipped: Skipped
+viz.ak.margins_title: Telemetry margin per check
+viz.ak.margins_say: Distance of each reading from its band edge, in percent of the band; smallest first.
+viz.ak.margin: Margin
+viz.ak.band_edge: Band edge
+viz.ak.reqs_title: Requirements verified by this test
+viz.ak.reqs_say: Each requirement with its method, the steps checked and the verdict.
+viz.ak.requirement: Requirement
+viz.ak.method: Method
+viz.ak.steps_checked: Steps checked
+viz.ak.verdict: Verdict
+viz.ak.verify_total: Verification lines
+viz.ak.cov_say: '{v} lines on {c} cards, {g} % checked on the ground, {s} % on the spacecraft and {o} % by the operator.'
+viz.ak.duration: Estimated duration
+viz.ak.duration_say: '{b}.'
+viz.ak.cov_title: Verification lines per card by class
+viz.ak.cov_bars_say: Where each card's checks are evaluated.
+viz.ak.verify_lines: Verification lines
+viz.ak.steps_word: Card steps
+viz.ak.convertible: Checks the runner can evaluate
+viz.ak.convertible_say: '{a} automatic, {o} left to the operator; {t} telemetry checks in all.'
+viz.ak.errors: Procedure errors
+viz.ak.errors_say: '{e} errors and {w} warnings from the conversion.'
+viz.ak.classes_title: Steps and checks by class
+viz.ak.classes_say: G runs on the ground equipment, S on the spacecraft, O needs the operator.
+viz.ak.count: Count
+viz.ak.verify_title: Verification lines and whether the runner can evaluate them
+viz.ak.verify_say: Lines marked No need an operator's judgement.
+viz.ak.ref: Ref.
+viz.ak.class: Class
+viz.ak.automatic: Automatic
+viz.ak.ncr_open: Open nonconformances
+viz.ak.ncr_say: '{n} NCRs, {o} open and {c} closed; {i} with an incomplete record.'
+viz.ak.ncrs: NCRs
+viz.ak.open: Open
+viz.ak.closed: Closed
+viz.ak.ncr_title: Nonconformances by status
+viz.ak.ncr_bars_say: Open and closed reports in the log.
+viz.ak.problems_title: Record problems
+viz.ak.problems_say: What each report still lacks.
+viz.ak.ncr: NCR
+viz.ak.problem: Problem
+viz.hn.wiring_title: Wiring diagram between units
+viz.hn.wiring_say: "{u} units joined by {n} nets, drawn outward from {h}; the number on each link is how many nets it carries."
+viz.hn.unit: Unit
+viz.hn.fed_from: Wired from
+viz.hn.drop_worst: Largest voltage drop against its allocation
+viz.hn.drop_say: '{n} drops {d} mV of its {a} mV allocation.'
+viz.hn.drop_title: Voltage drop per net against the allocation
+viz.hn.drop_bars_say: Highest share of the allocation first; every bar must stay left of its tick.
+viz.hn.drop: Voltage drop
+viz.hn.alloc: Allocation
+viz.hn.derate_title: Wire current against the derated rating
+viz.hn.derate_say: '{n} carries {i} A against a derated {r} A in its bundle.'
+viz.hn.current: Current
+viz.hn.derated: Derated rating
+viz.hn.contacts: Contacts used
+viz.hn.of_n: of {n}
+viz.hn.contacts_say: '{u} of {t} contacts on {c} connectors.'
+viz.hn.contacts_title: Contacts per connector
+viz.hn.contacts_bars_say: Used, kept out and spare contacts on each connector.
+viz.hn.used: Used
+viz.hn.keepout: Kept out
+viz.hn.spare: Spare
+viz.hn.n_contacts: Contacts
+viz.hn.pins_title: Pin map
+viz.hn.pins_say: One row per connector, one column per pin; the letter is the pin's role.
+viz.hn.connector_pin: Connector \ pin
+viz.hn.role_supply: supply
+viz.hn.role_return: return
+viz.hn.role_signal: signal or data
+viz.hn.role_shield: shield
+viz.hn.mass: Harness mass
+viz.hn.mass_say: '{l} m of wire; {k}.'
+viz.hn.line_drop_title: Voltage drop per line with {g} wire
+viz.hn.line_drop_say: Drop at the worst-case current over each line's length.
+viz.hn.trip_title: Protection trip current over the worst-case current
+viz.hn.trip_say: A ratio above 1 means the protection does not trip in normal use.
+viz.hn.trip_ratio: Trip over worst-case current
+viz.hn.trip_one: Ratio 1
+viz.hn.bundle_say: 'Lines that would trip above the derated current: {t}.'
+viz.pc.p_in: Board input power
+viz.pc.p_in_say: '{p} W in against an allocation of {a} W, margin {m} W; efficiency {e} %.'
+viz.pc.eff: Power-tree efficiency
+viz.pc.eff_say: '{p} W in for {l} W delivered to the loads.'
+viz.pc.net_i: '{i} A'
+viz.pc.el_ratio: '{t}, {r} % of rating'
+viz.pc.load_i: load, {i} mA
+viz.pc.i_out: Output current (A)
+viz.pc.current: Current (A)
+viz.pc.loss: Loss (W)
+viz.pc.rating: Rating
+viz.pc.tree_title: Power tree
+viz.pc.tree_say: Rails (rounded) feed regulators and loads (square); ✗ marks an element over its current rating.
+viz.pc.node: Rail or element
+viz.pc.fed_from: Fed from
+viz.pc.key_net: Rail
+viz.pc.key_element: Regulator, switch or load
+viz.pc.i_of: '{i} A of {r} A'
+viz.pc.rating_title: Current against rating per element
+viz.pc.rating_say: '{e} runs at {v} % of its current rating.'
+viz.pc.of_rating: Share of rating
+viz.pc.trip_title: Load protection trip over the worst-case current
+viz.pc.trip_say: A ratio above 1 means the protection holds at the worst-case current.
+viz.pc.trip_ratio: Trip over worst-case current
+viz.pc.trip_one: Ratio 1
+viz.pc.trace_note: '{i} A in {w} mm ({g})'
+viz.pc.rise_worst: Highest trace temperature rise
+viz.pc.rise_say: '{n} rises {r} K against the {l} K allowed.'
+viz.pc.rise_title: Trace temperature rise against the allowed rise
+viz.pc.rise_bars_say: At the chosen width and the design current, every bar must stay left of its tick.
+viz.pc.rise: Temperature rise
+viz.pc.rise_lim: Allowed rise
+viz.pc.width_title: Trace width against the width needed
+viz.pc.width_say: The tick is the widest of the current, drop and minimum-width rules.
+viz.pc.width: Width
+viz.pc.width_needed: Width needed
+viz.pc.drop_title: Voltage drop along each trace
+viz.pc.drop_say: Drop at the design current over the trace length.
+viz.pc.drop: Voltage drop
+viz.pc.tj: Junction temperature
+viz.pc.tj_say: '{p} reaches {t} °C against a limit of {l} °C, margin {m} K.'
+viz.pc.tj_title: Junction temperature per part
+viz.pc.tj_bars_say: With the board edge held at {e} °C.
+viz.pc.tj_axis: Junction temperature
+viz.pc.tj_limit: Limit
+viz.pc.derate_title: Stress against the allowed ratio per part
+viz.pc.derate_say: Applied stress in percent of the rating; the tick is the stricter of the derating policies.
+viz.li.envelope: Dispenser envelope
+viz.li.cg_box: Allowed CoG box
+viz.li.cg: Centre of gravity
+viz.li.cg_say: CoG at y {y} mm, z {z} mm; it must stay inside ±{by} mm by ±{bz} mm.
+viz.li.y: Spacecraft y
+viz.li.z: Spacecraft z
+viz.li.mass: Launch mass
+viz.li.mass_say: '{m} kg against the {d} limit of {l} kg, margin {r} kg ({p} %).'
+viz.li.rules_failed: Interface rules not met
+viz.li.rules_say: '{p} met, {f} not met, {o} open.'
+viz.li.plan_title: Envelope and centre of gravity, {d} {s}
+viz.li.mass_title: Launch mass against each dispenser's limit
+viz.li.mass_bars_say: The same mass against every slot; a bar past its tick does not fit.
+viz.li.mass_axis: Mass
+viz.li.slot_limit: Slot limit
+viz.li.matrix_title: Launch interface rules
+viz.li.matrix_say: Each rule with the value, the limit, the margin and the verdict.
+viz.li.rule: Rule
+viz.li.value: Value
+viz.li.limit: Limit
+viz.li.margin: Margin
+viz.li.cg_title: Centre of gravity against the allowed box ({s})
+viz.li.massprops_say: The CoG uses {y} % of the allowed offset in y and {z} % in z.
+viz.li.tipoff: Tip-off rate without guidance
+viz.li.tipoff_say: From a CoG offset of {o} mm from the push axis.
+viz.li.cg_use_title: Share of the allowed CoG offset used per axis
+viz.li.cg_use_say: Each bar must stay left of 100 %.
+viz.li.cg_use: Share of the allowed offset
+viz.li.box_edge: Box edge
+viz.li.icd_open: Open ICD values
+viz.li.icd_say: '{n} rows, {d} TBD and {c} TBC, {x} not compliant; closing about {r} a month.'
+viz.li.icd_title: ICD rows by section and status
+viz.li.icd_bars_say: Where the open values sit.
+viz.li.rows: Rows
+viz.li.inhibits_title: Independent inhibits per hazard path
+viz.li.inhibits_say: Counted inhibits against the number the rules require.
+viz.li.inhibit_count: Inhibits
+viz.li.required: Required
+viz.li.timers_title: Deployment and first transmission after separation
+viz.li.timers_say: First RF must come after the 45 min line; deployables wait at least 30 min.
+viz.li.deploy_of: '{d}, wait before deployment'
+viz.li.rf_of: '{d}, silence before first RF'
+viz.li.after_sep: Time after separation
+viz.li.rf_rule: No RF before 45 min
+viz.li.meets: Meets the rule
+viz.li.too_early: Too early
+viz.mf.float: float {f} d
+viz.mf.duration: AIT duration
+viz.mf.wd: wd
+viz.mf.duration_say: '{d} working days from {s} to {f}, {m} working days before {a}.'
+viz.mf.anchor: '{a}'
+viz.mf.gantt_title: AIT schedule with the critical path
+viz.mf.gantt_say: '{n} activities on the critical path have no float; the dashed line is the review the schedule must meet.'
+viz.mf.working_days: Working days from the start
+viz.mf.critical: Critical path
+viz.mf.has_float: Has float
+viz.mf.float_min: Smallest procurement float
+viz.mf.float_say: '{p} has {f} days between its order date and today''s plan.'
+viz.mf.float_title: Procurement float per part
+viz.mf.float_bars_say: Days of float at the 80 % lead time; bars left of zero are late.
+viz.mf.float_axis: Float
+viz.mf.need_date: Need date
+viz.mf.closed: Steps closed
+viz.mf.of_n: of {n}
+viz.mf.trav_say: '{m} MIP and {k} KIP inspections; {h} h of work; {n} NCR raised.'
+viz.mf.trav_title: Traveller steps, {i}
+viz.mf.trav_gantt_say: Steps end to end in hours of work, with the inspection result of each.
+viz.mf.hours: Hours of work
+viz.mf.mass: Mass from the parts list
+viz.mf.mass_say: '{m} kg against an allocation of {a} kg, margin {r} kg; {n} items have no mass yet.'
+viz.mf.mass_title: Mass by assembly
+viz.mf.mass_bars_say: Heaviest assembly first.
+viz.mf.mass_axis: Mass
+viz.mf.cost_title: Cost by assembly ({c})
+viz.mf.cost_bars_say: Most expensive assembly first.
+viz.mf.cost_axis: Cost
+viz.mf.p70: Cost at 70 % confidence
+viz.mf.p70_say: The point estimate {p} sits at the {q}th percentile; P50 {m}, P80 {e}.
+viz.mf.var_title: Share of the cost variance per line
+viz.mf.var_say: '{l} carries {v} % of the variance.'
+viz.mf.var_share: Variance share
+viz.mf.pct_title: Cost percentiles ({c})
+viz.mf.pct_say: The point estimate against the Monte Carlo percentiles.
+viz.mf.point: Point estimate
+viz.mf.ready: Ready for hand-over
+viz.mf.ready_say: '{m} of {n} EIDP items missing.'
+viz.mf.eidp_title: EIDP items
+viz.mf.eidp_say: Each item of the end-item data package with its status.
+viz.mf.eidp_item: Item
+viz.mf.evidence_title: Verification evidence
+viz.mf.evidence_say: Each record with its requirement and result.
+viz.mf.evidence: Evidence
+viz.mf.note: Note
+viz.mf.mass_err: As-built mass against the measurement
+viz.mf.mass_err_say: As built {b} kg, measured {m} kg; {n} open NCRs, {x} discrepancies.
+viz.mf.masses_title: Predicted, as-built and measured mass
+viz.mf.masses_say: The three should agree within the weighing uncertainty.
+viz.mf.predicted: Predicted
+viz.mf.as_built: As built
+viz.mf.measured: Measured
+viz.mf.disc_title: Configuration discrepancies
+viz.mf.disc_say: Each discrepancy and whether a document covers it.
+viz.mf.part: Part
+viz.mf.kind: Kind
+viz.mf.covered: Covered
+viz.co.rules_pass: Debris-mitigation rules met
+viz.co.of_n: of {n}
+viz.co.rules_say: '{p} met, {f} not met, {o} open, {n} not applicable.'
+viz.co.rules_title: Rules by rule set
+viz.co.rules_matrix_say: Each rule with its limit, the value found and the verdict.
+viz.co.rule: Rule
+viz.co.scen_title: Lifetime per solar-activity scenario
+viz.co.scen_say: SpaceCDF's screening runs against the 25-year line.
+viz.co.lifetime: Orbital lifetime
+viz.co.limit_25: 25-year line
+viz.co.disposal_life: Disposal orbit lifetime, worst case
+viz.co.disposal_say: '{t} years against a limit of {l} years, margin {m} years.'
+viz.co.natural_life: Natural decay, worst case
+viz.co.natural_say: '{t} years from the operational orbit without a manoeuvre.'
+viz.co.decay_title: Perigee altitude against time to re-entry
+viz.co.decay_say: Each curve must reach re-entry left of the {l}-year line.
+viz.co.perigee: Perigee altitude
+viz.co.rule_yr: '{l}-year rule'
+viz.co.spread_title: Lifetime spread over the solar cycle
+viz.co.spread_say: Bar from the shortest to the longest member, mark at the median; the track ends at {l} years.
+viz.co.over_cycle: Over the cycle
+viz.co.p_text: P50 {a} yr · P90 {b} yr · {s} % over
+viz.co.casualty: Casualty expectation
+viz.co.casualty_say: '{e} (1 in {n}) from a casualty area of {a} m².'
+viz.co.frag_title: Impact energy of each surviving fragment
+viz.co.frag_say: Fragments above {t} J count towards the casualty area.
+viz.co.frag_note: '{n} pieces of {m} kg'
+viz.co.energy: Impact energy
+viz.co.ke_threshold: Threshold
+viz.co.coll_title: Collision probability per mission phase
+viz.co.coll_say: Logarithmic scale; each phase uses its own flux, area and duration.
+viz.co.probability: Probability
+viz.dv.decay_title: Perigee altitude against time, natural decay and after lowering
+viz.dv.decay_say: Each curve must reach re-entry before the {t}-year line.
+viz.dv.natural_of: Natural, {m}
+viz.dv.lowered_of: Perigee lowered to {p} km, {m}
+viz.oe.decay_title: Altitude against time to re-entry
+viz.oe.decay_say: The longest run takes {w} years; the line is the {t}-year rule.
+viz.oe.altitude: Altitude
+viz.gn.bode_gain: Open-loop gain
+viz.gn.bode_phase: Open-loop phase
+viz.gn.gain_say: The gain crosses 0 dB at {w} rad/s, the crossover.
+viz.gn.phase_say: At crossover the {m} phase sits {p}° above −180°, against {r}° required, margin {d}°.
+viz.gn.phase_say0: Phase margin is the distance of the phase above −180° at crossover.
+viz.gn.freq: Frequency
+viz.gn.gain: Gain
+viz.gn.phase: Phase
+viz.gn.zero_db: Unity gain
+viz.gn.minus180: Stability limit
+viz.gn.pm_req_line: Required margin
+viz.gn.pm_mark: '{m} PM {p}°'
+viz.gn.wc_mark: Crossover, {m}
+viz.gn.gains_title: Gains written to the simulator
+viz.gn.gains_say: Proportional and derivative gains per mode in the overlay.
+viz.gn.mode: Mode
+viz.op.swath: Swath width
+viz.op.swath_say: '{s} km against {l} km required, margin {m} km; GSD {g} m from {h} km.'
+viz.op.swath_lbl: Swath {s} km
+viz.op.req_lbl: Required {l} km
+viz.op.required: Required swath
+viz.op.ground_track: Ground track
+viz.op.fp_title: Ground footprint to scale
+viz.op.fp_say: '{s} km across track, a {t} km strip along track at {v} km/s ground speed.'
+viz.op.cross: Across track
+viz.op.along: Along track
+viz.op.gsd_title: Ground sample distance against altitude
+viz.op.gsd_say: The dot is this case's altitude.
+viz.op.altitude: Altitude
+viz.op.gsd: Ground sample distance
+viz.op.at_case: '{g} m'
+viz.op.mtf_title: System MTF along track against spatial frequency
+viz.op.mtf_say: Read each band at Nyquist (0.5 cy/px), where it must stay above {r}.
+viz.op.freq: Spatial frequency
+viz.op.mtf: MTF
+viz.op.mtf_req: Minimum at Nyquist
+viz.op.nyquist: Nyquist
+viz.op.snr_title: Signal-to-noise ratio against radiance, full resolution
+viz.op.snr_say: From the tool's noise terms (shot, dark, read, quantisation) at the case's integration time; aggregation raises it further.
+viz.op.radiance: Radiance
+viz.op.snr_full: SNR
+viz.op.vol_share: Data generated against the downlink
+viz.op.vol_say: '{g} MB/day generated against {d} MB/day of downlink.'
+viz.re.rating_needed: Rating needed
+viz.re.part_rating: Part rating
+viz.re.rating_say: At the design depth the dose is {d} rad; with an RDM of {k} a part must be rated for {r} rad.
+viz.rp.priority: Priority
+viz.rp.evidence: Evidence
+viz.rp.criterion: Criterion
+viz.rp.gates_title: '{r} gate criteria'
+viz.rp.gates_say: 'Outcome {o}, with {m} must criteria: {f} failed, {p} partly met and {x} open.'
+viz.rp.key_p: passed
+viz.rp.key_pa: partly met
+viz.rp.key_f: failed
+viz.rp.key_o: open
+viz.rp.risk_title: Risk matrix, likelihood against consequence
+viz.rp.risk_say: '{c} critical, {h} high and {m} medium risks; {u} not acceptable without action.'
+viz.rp.l_c: Likelihood \ consequence
+viz.rp.l: L{n}
+viz.rp.c: C{n}
+viz.rp.margins_title: Budget margins against policy
+viz.rp.margins_say: Margin in percent of the allocation; the tick is the margin the policy asks at this review.
+viz.rp.margin: Margin
+viz.rp.policy: Policy
+viz.rp.outcome: Review outcome
+viz.rp.outcome_say: '{r} has {m} must criteria, {x} open and {f} failed.'
+viz.rp.t90: Time to close 90 % of the actions
+viz.rp.weeks: weeks
+viz.rp.t90_say: '{n} actions; 90 % closed after {t} weeks; {p} % chance a major one is still open at {h} weeks.'
+viz.rp.minor_open: Minor actions open
+viz.rp.major_open: Major actions open
+viz.rp.rid_title: Review actions expected open after the review
+viz.rp.rid_say: Closure modelled with time constants of {a} weeks (minor) and {b} weeks (major).
+viz.rp.after_review: Time after the review
+viz.rp.open_actions: Open actions
+viz.rp.t90_line: 90 % closed
+viz.rp.unacceptable: Risks not acceptable
+viz.rp.unacc_say: '{n} risks, score total {s}.'
+viz.rp.cpi: Cost performance index
+viz.rp.cpi_say: CPI {c}, a cost variance of {v} {u} on the work done (requirement 1 or more).
+viz.rp.spi: Schedule performance index
+viz.rp.spi_say: SPI {s}; at this rate the end slips by {m} months.
+viz.rp.eac: Estimate at completion
+viz.rp.eac_say: '{e} {u} at the present CPI against a budget of {b} {u}.'
+viz.rp.evm_title: Earned value at the status month
+viz.rp.evm_say: At month {m}, planned {p} {u}, earned {e} {u} and spent {a} {u}; earned below planned is late, spent above earned is over cost.
+viz.rp.month: Month
+viz.rp.cost: Cumulative cost
+viz.rp.pv: Planned value (PV)
+viz.rp.ev_pt: EV {v}
+viz.rp.ac_pt: AC {v}
+viz.rp.bac: Budget at completion
+viz.rp.status_month: Status month
+viz.rp.bac_title: Budget per work package ({u})
+viz.rp.bac_say: Largest work package first.
+viz.rp.budget: Budget
+viz.rp.tally_title: Review item disposition
+viz.rp.tally_say: How the raised items were closed or passed on.
+viz.rp.closed_col: Closed at the colloquium
+viz.rp.with_action: With an action
+viz.rp.to_board: To the board
+viz.rp.rejected: Withdrawn or rejected
+viz.rp.rids: Items
+viz.rp.open_of: Open {t}
+viz.rp.open_say: '{l} listed, {m} of the open ones major.'
+viz.rp.stale_title: Results and whether their inputs changed
+viz.rp.stale_say: A stale result rests on inputs that changed after it was produced.
+viz.rp.result: Result
+viz.rp.changed: Changed inputs
+viz.rp.reqs: Requirements resting on it
+viz.se.trace_title: Requirements trace, parent to child
+viz.se.trace_say: "{n} requirements and {e} links, one column per level; red marks the {o} without a parent, amber the {w} without children or without a method."
+viz.se.parent: Parent
+viz.se.level: Level
+viz.se.key_ok: Traced
+viz.se.key_orphan: Orphan (no parent)
+viz.se.key_widow: No child or no method
+viz.sl.dct_what: '{s}, {t}, {e}° elevation'
+viz.sl.eirp: EIRP
+viz.sl.fspl: Free-space loss
+viz.sl.atm: Atmospheric loss
+viz.sl.pol: Polarisation loss
+viz.sl.point: Pointing loss
+viz.sl.impl: Implementation loss
+viz.sl.other: Other losses
+viz.sl.gt: Receiver G/T
+viz.sl.k: Boltzmann constant
+viz.sl.cn0: C/N0
+viz.sl.rate: Data rate
+viz.sl.ebn0: Eb/N0
+viz.sl.req: Required Eb/N0
+viz.sl.margin: Margin
+viz.fe.first_ax: Support {s}, first {a} mode
+viz.fe.meff: mode {n}, effective mass {m} kg
+viz.fe.f1: Lowest first mode
+viz.fe.f1_say: '{w} at {f} Hz against the {r} Hz minimum, margin {m} Hz.'
+viz.fe.modes_title: First mode per axis against the launcher minimum
+viz.fe.modes_say: Every bar must reach the {r} Hz tick.
+viz.fe.freq: Frequency
+viz.fe.min_freq: Minimum frequency
+viz.fe.mode_at: Mode {n}, {f} Hz
+viz.fe.total_mass: Model mass
+viz.fe.meff_title: Effective mass per mode and axis, support A
+viz.fe.meff_say: Modes that move a large share of the mass are the ones the launcher excites.
+viz.fe.meff_axis: Effective mass
+viz.fe.yield: yield
+viz.fe.ultimate: ultimate
+viz.fe.part_mos: '{p}, {k}'
+viz.fe.mos_title: Margins of safety from the FE stresses
+viz.fe.mos_say: The smallest margin is {m}; every bar must stay right of zero.
+viz.fe.mos: Margin of safety
+viz.fe.zero: Zero margin
+viz.fe.err_f1: first frequency
+viz.fe.err_defl: tip deflection
+viz.fe.run_of: '{e}, {q}'
+viz.fe.signed: signed error {v} %
+viz.fe.err_title: Element error against the closed-form beam
+viz.fe.err_say: Closed form gives f1 {f} Hz and a tip deflection of {t} mm; each bar is the size of the FE error, the tick its tolerance.
+viz.fe.err: Error
+viz.fe.tol: Tolerance
+viz.dep.rt_title_nolim: Reliability over time
+viz.dep.rt_say_nolim: "R = {r} at the end of the mission, {y} years; the case sets no target."
+viz.hn.n_nets: "{n} nets"
+viz.hn.linked_to: Wired to
+viz.links_of: "Links of {t}"
+viz.preview_stackup: Stack-up as entered
+viz.preview_stackup_say: "{n} copper layers, {t} mm in all, drawn to scale."
+viz.preview_limits: Node limits as entered
+viz.preview_limits_say: "{n} nodes with limits; the run draws each node's predicted range inside these tracks."
+viz.preview_link: Slant range against elevation
+viz.preview_link_say: "From {h} km the station sees the spacecraft at {r0} km at the lowest elevation you entered, {e0}°."
+viz.preview_elev: Elevation
+viz.preview_range: Slant range
+viz.preview_connectors: Connectors as entered
+viz.preview_connectors_say: "{n} connectors on {u} units, each with its family and the classes of nets it may carry."
+viz.preview_family: Family
+viz.preview_classes: Net classes
+viz.compare_first3: "The first three of {n} series, each beside the same series of the EOSAT-1 example in grey dashes."
+viz.hn.one_net: 1 net
+viz.scroll_hint: "The drawing is wider than the page: scroll sideways to see all of it."

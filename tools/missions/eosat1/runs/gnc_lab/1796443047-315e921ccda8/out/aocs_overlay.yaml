@@ -1,0 +1,29 @@
+# aocs.yaml overlay written by c2o_gnc_lab 0.1.0 (2026-12-05).
+# Merge it into sim/configs/eosat1/subsystems/aocs.yaml (or use the merged copy
+# next to it). Keys follow the simulator schema (smo_common.config.schemas).
+control:
+  modes:
+    NOMINAL:
+      omega_n_rad_s: 0.04
+      zeta: 0.7
+      pointing_sigma_deg: 0.02
+    FINE_POINT:
+      omega_n_rad_s: 0.08
+      zeta: 0.75
+      pointing_sigma_deg: 0.007
+  transitions:
+    detumble_exit_rate_dps: 0.5
+    detumble_exit_hold_s: 30.0
+magnetorquers:
+  bdot_gain_am2_per_tps: 500000.0
+  desaturation:
+    gain_per_s: 0.002
+    deadband_nms: 0.0005
+sensors:
+  gyro:
+    arw_dps_rtsec: 0.001
+    bias_tau_s: 1800.0
+    bias_ss_dps: 2.8e-05
+  star_tracker:
+    nea_cross_arcsec: 6.0
+    nea_roll_arcsec: 40.0

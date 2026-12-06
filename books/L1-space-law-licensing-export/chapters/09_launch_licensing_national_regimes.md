@@ -259,14 +259,14 @@ The launch provider holds the launch licence and carries the risk that a payload
 
 | Item | Content | Answers | Held by EOSAT-1 on 1 December 2026 (the book's scenario) |
 |---|---|---|---|
-| Payload description | Name, function, dimensions (0.100 × 0.226 × 0.366 m), wet mass 12.40 kg, composition, hazardous materials (LMP-103S/ADN propellant, Li-ion battery), pressure vessel (22.0 bar tank) | 14 CFR §450.43(i); TC-LAUNCH-REQ §3.4 | Configuration data, `geometry.yaml`, `prop.yaml` |
+| Payload description | Name, function, dimensions (0.100 × 0.226 × 0.366 m), wet mass 12.378 kg, composition, hazardous materials (0.378 kg of solid iodine in the electric thruster, Li-ion battery); no pressure vessel (the iodine reservoir stays below 12 kPa even at the melting point, S5 Chapter 16) | 14 CFR §450.43(i); TC-LAUNCH-REQ §3.4 | Configuration data, `geometry.yaml`, `prop.yaml` |
 | Owner, operator and foreign ownership | Canadian university (E-2) | §450.43(i)(1)(iii)–(iv) | E-2 |
 | Spectrum authorisation | ISED space station licence; ITU filing reference | §450.43(a)(1) "all required licences" | Chapter 5; Article 21 finding open (E-5) |
 | Remote sensing authorisation | RSSSA operating licence | §450.43(a)(1) | Chapter 7 |
 | Export authorisation | Permit or exemption record for shipment to the US launch site | Provider's contract; CA-EIPA | Chapter 8 |
 | Orbit, lifetime and disposal | Delivery orbit, disposal plan, lifetime 4.95 yr natural (mean), 4.17 yr after disposal (solar minimum) | §450.43(i); TC §3.4 | NUMBERS.md H4; Chapter 12 |
 | RF inhibits and timers | No transmission before the deployment timer expires; inhibits | CDS-14.1; provider's guide | O1 and V2; first-transmission finding owned by V2 (series baseline) |
-| Casualty expectation | Uncontrolled re-entry, 3.239 × 10⁻⁵ screening value | RSSSA Schedule 1 item 12; provider's guide | Chapter 12 screening; L2 owns the final value (E-6) |
+| Casualty expectation | Uncontrolled re-entry, 2.686 × 10⁻⁵ screening value | RSSSA Schedule 1 item 12; provider's guide | Chapter 12 screening; L2 owns the final value (E-6) |
 
 *[Source: US-14CFR450 §450.43; TC-LAUNCH-REQ; CDS-14.1; EOSAT-1 configs; NUMBERS.md H4; analysis/ch10_insurance_mpl.json]*
 
@@ -281,12 +281,12 @@ The launch provider does not judge whether EOSAT-1's licences are adequate; it a
 EOSAT-1 is licensed in Canada (E-2). This example asks what would change if the same spacecraft, unchanged, were licensed in the US or the UK. The inputs and their sources are:
 
 - dimensions 0.100 × 0.226 × 0.366 m (`geometry.yaml` bus `size_m`), so a smallest dimension of 10.0 cm;
-- wet mass 12.40 kg (`prop.yaml`: 12.0 kg dry plus 0.400 kg propellant);
-- altitude 513 km (`mission.yaml`), single-thruster propulsion with 66.9 m/s capability (`prop.yaml`);
+- wet mass 12.378 kg (`prop.yaml`: 12.0 kg dry allocation plus 0.378 kg of iodine);
+- altitude 513 km (`mission.yaml`), a single iodine electric thruster with two neutralisers and 336.6 m/s usable above its residual (`prop.yaml`; S5 Chapter 10);
 - lifetimes from NUMBERS.md H4: natural decay 4.95 yr (mean activity) and 14.15 yr (solar minimum); residual life after the disposal burn 1.46 yr and 4.17 yr;
 - active phase 2 years (`prop.yaml` Δv budget) and design life 3 years (`eps.yaml design_life_years`; series baseline);
 - worst Article 21 excess at NOMINAL power, 24.8 dB on the SAFE rung (NUMBERS.md H3);
-- casualty expectation from Chapter 12's screening run of SpaceCDF's `reentry_casualty()`, 3.239 × 10⁻⁵ (one in 30 873), on an assumed component list (L2 owns the final value, E-6);
+- casualty expectation from Chapter 12's screening run of SpaceCDF's `reentry_casualty()`, 2.686 × 10⁻⁵ (one in 37 224), on an assumed component list (L2 owns the final value, E-6);
 - the data class: four VNIR bands, 33.39 m GSD (H1), released openly (E-3).
 
 ### 9.7.2 Method
@@ -314,11 +314,11 @@ Table 9.5 sets each numerical certification beside EOSAT-1's value.
 | (c)(2) failed disposal, natural decay, solar minimum | 14.15 yr | ≤ 6 yr | fails |
 | (c)(3) altitude, or propulsion for avoidance and de-orbit | 513 km; propulsion fitted | ≤ 600 km, or propulsion | meets on both |
 | (c)(7) collision probability, objects ≥ 10 cm | not yet computed | ≤ 0.001 | evidence missing |
-| (c)(8) casualty probability | 3.239 × 10⁻⁵ | 0 | **fails** |
+| (c)(8) casualty probability | 2.686 × 10⁻⁵ | 0 | **fails** |
 | (c)(9) compatibility with existing operations | PFD 24.8 dB above Table 21-4 at NOMINAL | compliant | **fails until E-5 is ruled** |
 | (c)(10) cease transmissions on command | `TTC_PA_OFF`, `TTC_BEACON_TX_OFF` | required | meets (Chapter 6) |
 | (c)(11) smallest dimension | 10.0 cm | ≥ 10 cm | meets, with zero margin |
-| (c)(12) mass including propellant | 12.40 kg | ≤ 180 kg | meets (6.9 % of the limit) |
+| (c)(12) mass including propellant | 12.378 kg | ≤ 180 kg | meets (6.9 % of the limit) |
 | (c)(13) disabling small-debris collision | not yet computed | ≤ 0.01 | evidence missing |
 
 *[Source: US-47CFR25 §25.122; inputs as listed in §9.7.1; `analysis/ch09_regimes.json`]*
@@ -341,17 +341,17 @@ EOSAT-1 would therefore be licensed by the FCC through the standard Part 25 proc
 
 - **Limiting case.** If the disposal burn were not performed, the total lifetime would be the natural decay time; the table shows 14.15 yr at solar minimum, which must exceed the disposal case (6.17 yr), and does.
 - **Second route.** The lifetime sum is checked by direct addition in the script (2.0 + 4.17 = 6.17 yr) and against Chapter 13's operations calendar, which places re-entry at solar minimum on 2032-11-04, 6.21 yr after T-0 when its decommissioning date (2028-09-03) is used as the start of the residual life. The 0.04 yr difference is the 14 days between end of operations and decommissioning in that calendar.
-- **Mass and dimension.** The 12.40 kg wet mass is 6.9 % of the 180 kg limit (ratio 0.0689); the 10.0 cm smallest dimension equals the 10 cm limit exactly, so a drawing tolerance or a protrusion convention could matter, and the application would cite the CubeSat envelope dimension.
-- **Casualty value.** Chapter 10 recomputes the casualty area by a second implementation (2.314 m² against SpaceCDF's 2.3136 m²) and checks that it exceeds the 0.36 m² human-area floor times the number of counted fragments (6 counted pieces × 0.36 m² = 2.16 m²).
+- **Mass and dimension.** The 12.378 kg wet mass is 6.9 % of the 180 kg limit (ratio 0.0688); the 10.0 cm smallest dimension equals the 10 cm limit exactly, so a drawing tolerance or a protrusion convention could matter, and the application would cite the CubeSat envelope dimension.
+- **Casualty value.** Chapter 10 recomputes the casualty area by a second implementation (1.919 m² against SpaceCDF's 1.9189 m²) and checks that it exceeds the 0.36 m² human-area floor times the number of counted fragments (5 counted pieces × 0.36 m² = 1.80 m²).
 
 ### 9.7.5 Design-review finding L1-DR-12
 
-**Finding.** With the configured disposal plan (one manoeuvre to a 513 × 390 km orbit at end of mission), EOSAT-1's total in-orbit lifetime at solar minimum is 6.17 yr with the two-year active phase and 7.17 yr with the three-year design life, and its screening casualty expectation is 3.239 × 10⁻⁵, non-zero. It would not qualify for the FCC streamlined process (§25.122(c)(2), (c)(8)) and would not meet a six-year total-lifetime condition in any regime that adopts one. It meets every rule that binds it as a Canadian-licensed satellite.
+**Finding.** With the configured disposal plan (one manoeuvre to a 513 × 390 km orbit at end of mission), EOSAT-1's total in-orbit lifetime at solar minimum is 6.17 yr with the two-year active phase and 7.17 yr with the three-year design life, and its screening casualty expectation is 2.686 × 10⁻⁵, non-zero. It would not qualify for the FCC streamlined process (§25.122(c)(2), (c)(8)) and would not meet a six-year total-lifetime condition in any regime that adopts one. It meets every rule that binds it as a Canadian-licensed satellite.
 
 **Options.**
 
 1. Accept: EOSAT-1 is licensed in Canada, where neither criterion applies. Record the finding so that a change of operator or a US partner's involvement re-opens it. No cost.
-2. Dispose earlier or lower: a disposal perigee of 386.5 km gives a 4.0-year residual life at solar minimum for 35.31 m/s (Chapter 12), which would allow a 2.0-year active phase within six years. The 0.99 m/s increase over the 34.32 m/s plan comes out of a propellant margin that Chapter 12 shows is already thin.
+2. Dispose earlier or lower: a disposal perigee of 386.5 km gives a 4.0-year residual life at solar minimum for 35.31 m/s impulsive (Chapter 12), which would allow a 2.0-year active phase within six years. The 0.99 m/s increase over the 34.32 m/s plan is 13 more 20-minute arcs and about 1.1 g of iodine for thrust; the iodine thruster carries it easily, so capability is no longer the constraint on this option, while the thruster's start cycles and the month-long campaign are (S5, Chapters 10 and 16). The campaign itself, about 30 days, adds 0.08 yr to the total in-orbit lifetime that these figures do not yet include.
 3. Design for demise: replace the surviving items (steel wheel rotors, battery cans, glass optics) with demisable alternatives where they exist; the casualty value is L2's to recompute (E-6).
 
 **Recommendation for the author.** Option 1, with the finding kept open in the compliance register (Chapter 11, item C-15) until L2's casualty analysis is available.
@@ -375,7 +375,7 @@ A small satellite meets a launch regime through its launch provider and a satell
 
 In the US, the FAA reviews payloads under §450.43 while leaving FCC and Commerce matters to those agencies; the FCC's streamlined process (§25.122) asks for fourteen certifications including a total in-orbit lifetime of six years or less and a zero casualty probability, and its five-year post-mission disposal rule (§25.283(e)) binds satellites launched after 29 September 2024; NOAA assigns remote-sensing systems to tiers by whether the same data are already available elsewhere. In the UK, the CAA licenses under the SIA for activities in the UK and the OSA for UK persons abroad, with a 6-month minimum assessment for orbital licences (12 months if novel), a £6 500 fee, a €60 million insurance and indemnity baseline under the OSA and, since February 2026, a mandatory liability limit in every SIA licence. The EU's proposed Space Act (June 2025) would apply from 2030.
 
-Tested against the US streamlined criteria, EOSAT-1 fails three (total lifetime at solar minimum, 6.17 yr; non-zero casualty probability, 3.239 × 10⁻⁵; the Article 21 excess) and lacks evidence for two, while meeting every rule that binds it in Canada. A documented trade ranks Canada first for EOSAT-1 (3.95 against 2.70 and 2.65), and still first if operator eligibility is given no weight.
+Tested against the US streamlined criteria, EOSAT-1 fails three (total lifetime at solar minimum, 6.17 yr; non-zero casualty probability, 2.686 × 10⁻⁵; the Article 21 excess) and lacks evidence for two, while meeting every rule that binds it in Canada. A documented trade ranks Canada first for EOSAT-1 (3.95 against 2.70 and 2.65), and still first if operator eligibility is given no weight.
 
 ---
 
@@ -399,7 +399,7 @@ Tested against the US streamlined criteria, EOSAT-1 fails three (total lifetime 
 
 ### Answers
 
-**9.1** Fails: (c)(2) 6.17 yr (2-yr active) and 7.17 yr (3-yr design life) against 6 yr at solar minimum; (c)(8) 3.239 × 10⁻⁵ against zero; (c)(9) PFD excess of 24.8 dB at NOMINAL. Evidence missing: (c)(7) collision probability (≤0.001) and (c)(13) disabling small-debris collision (≤0.01), plus the (d)(9) disposal-probability demonstration is not required because natural decay (14.15 yr) is under 25 years. Meets: (b), (c)(1), (c)(3), (c)(4) (with its telemetry identifier), (c)(10), (c)(11) at 10.0 cm, (c)(12) at 12.40 kg.
+**9.1** Fails: (c)(2) 6.17 yr (2-yr active) and 7.17 yr (3-yr design life) against 6 yr at solar minimum; (c)(8) 2.686 × 10⁻⁵ against zero; (c)(9) PFD excess of 24.8 dB at NOMINAL. Evidence missing: (c)(7) collision probability (≤0.001) and (c)(13) disabling small-debris collision (≤0.01), plus the (d)(9) disposal-probability demonstration is not required because natural decay (14.15 yr) is under 25 years. Meets: (b), (c)(1), (c)(3), (c)(4) (with its telemetry identifier), (c)(10), (c)(11) at 10.0 cm, (c)(12) at 12.40 kg.
 
 **9.2** (a) £13 000 (one orbital licence for the operator, one for the procurer, £6 500 each). (b) £19 500 (two operator licences and one procurer licence).
 

@@ -79,7 +79,9 @@ cfgm = {
     "battery": 0.60, "pcdu": 0.0,
     "obc": nodes["obc"]["mass_kg"], "ttc": nodes["ttc"]["mass_kg"], "payload": nodes["payload"]["mass_kg"],
     "aocs": nodes["aocs"]["mass_kg"],
-    "prop": (nodes["prop"]["capacitance_j_per_k"] - prop["propellant_mass_kg"] * 2000.0) / 896.0,
+    # iodine unit since 2026-12-04: brochure wet mass 1.2 kg less the iodine (d2_extensions.yaml)
+    "prop": yaml.safe_load(open(HERE / "d2_extensions.yaml", encoding="utf-8"))["prop_unit_wet_mass_kg"]
+            - prop["propellant_mass_kg"],
 }
 cfgm["unallocated"] = prop["sc_dry_mass_kg"] - sum(cfgm.values())
 worst = max(abs(parts[k][0] - cfgm[k]) for k in cfgm)

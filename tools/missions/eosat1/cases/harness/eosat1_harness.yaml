@@ -1,0 +1,504 @@
+schema: c2o.harness.case/1
+title: EOSAT-1 PFM harness, P1 baseline
+note: 'The nine PDM lines, their powers, trips and load-shed levels, the bus voltages and the RF feeds come from
+  sim/configs/eosat1 (read as data). Positions of the payload, star trackers, antennas and thruster come from geometry.yaml.
+  Everything else (positions of the avionics, connectors, trunk, data buses, secondary power, burn wires) is a proposed
+  extension, labelled per unit and net (docs: tools/specs/T22_harness.md, extensions H-01 to H-05). The run exits
+  1 on purpose: the payload trip is not coordinated with its wire (books/D4 D4-DR-13).
+
+  '
+source: sim/configs/eosat1 + extensions H-01 to H-05 (tools/specs/T22_harness.md)
+eosat1:
+  power_lines: true
+  pdm_unit: PDM
+  current_model: d4
+  aocs_power: max_mode
+  line_units:
+    obc: OBC
+    ttc_rx: TTC
+    ttc_tx: TTC
+    payload: PL
+    fpa_cooler: PL
+    htr_bat: BAT
+    htr_obc: OBC
+    aocs_wheels: ADCS
+    prop: PROP
+  rf:
+    sband_unit: TTC
+    uhf_unit: TTC
+    loss_allocation: 0.5 dB
+units:
+- id: PL
+  name: Imager (TriScape100 class)
+  geometry: payload
+  connectors:
+  - id: J1
+    family: micro-d
+    classes:
+    - power
+    offset_m:
+    - 0.0
+    - 0.0
+    - 0.17
+  - id: J2
+    family: micro-d
+    classes:
+    - signal
+    offset_m:
+    - 0.0
+    - 0.02
+    - 0.17
+- id: ST1
+  name: Star tracker 1
+  geometry: st1
+  connectors:
+  - id: J1
+    family: micro-d
+    classes:
+    - power
+    - signal
+    offset_m:
+    - 0.0
+    - 0.0
+    - -0.03
+- id: ST2
+  name: Star tracker 2
+  geometry: st2
+  connectors:
+  - id: J1
+    family: micro-d
+    classes:
+    - power
+    - signal
+    offset_m:
+    - 0.0
+    - 0.0
+    - -0.03
+- id: PROP
+  name: Propulsion module
+  geometry: thr1
+  source: '[EXTENSION H-01] connector offset'
+  connectors:
+  - id: J1
+    family: micro-d
+    classes:
+    - power
+    - signal
+    offset_m:
+    - 0.03
+    - 0.06
+    - 0.05
+- id: ANT_Z
+  name: S-band patch zenith
+  geometry: sband_patch_zenith
+  antenna: sband_patch_zenith
+  connectors:
+  - id: J1
+    family: sma
+    classes:
+    - rf
+- id: ANT_N
+  name: S-band patch nadir
+  geometry: sband_patch_nadir
+  antenna: sband_patch_nadir
+  connectors:
+  - id: J1
+    family: sma
+    classes:
+    - rf
+- id: ANT_U
+  name: UHF dipole board
+  geometry: uhf_dipole
+  antenna: uhf_dipole
+  connectors:
+  - id: J1
+    family: mmcx
+    classes:
+    - rf
+- id: BAT
+  name: Battery (BPX 8S-1P) with heater and thermistor
+  position_m:
+  - 0.0
+  - -0.06
+  - 0.03
+  source: '[EXTENSION H-01]'
+  connectors:
+  - id: J1
+    family: micro-d
+    classes:
+    - power
+    - signal
+    offset_m:
+    - 0.03
+    - 0.0
+    - 0.0
+- id: PDM
+  name: EPS power distribution module (PDM-A)
+  position_m:
+  - 0.0
+  - -0.06
+  - 0.06
+  source: '[EXTENSION H-01]'
+  ground_tie: true
+  connectors:
+  - id: J1
+    family: micro-d
+    classes:
+    - power
+    offset_m:
+    - 0.03
+    - 0.0
+    - 0.0
+  - id: J2
+    family: micro-d
+    classes:
+    - signal
+    offset_m:
+    - 0.03
+    - 0.0
+    - 0.01
+- id: OBC
+  name: On-board computer (GR712RC class)
+  position_m:
+  - 0.0
+  - -0.06
+  - 0.09
+  source: '[EXTENSION H-01]'
+  connectors:
+  - id: J1
+    family: micro-d
+    classes:
+    - power
+    offset_m:
+    - 0.03
+    - 0.0
+    - 0.0
+  - id: J2
+    family: micro-d
+    classes:
+    - signal
+    offset_m:
+    - 0.03
+    - 0.0
+    - 0.01
+- id: TTC
+  name: S-band transceiver with UHF beacon
+  position_m:
+  - 0.0
+  - -0.06
+  - 0.12
+  source: '[EXTENSION H-01]'
+  connectors:
+  - id: J1
+    family: micro-d
+    classes:
+    - power
+    - signal
+    offset_m:
+    - 0.03
+    - 0.0
+    - 0.0
+  - id: J2
+    family: sma
+    classes:
+    - rf
+    offset_m:
+    - 0.03
+    - 0.02
+    - 0.0
+  - id: J3
+    family: sma
+    classes:
+    - rf
+    offset_m:
+    - 0.03
+    - 0.03
+    - 0.0
+  - id: J4
+    family: mmcx
+    classes:
+    - rf
+    offset_m:
+    - 0.03
+    - 0.04
+    - 0.0
+- id: ADCS
+  name: ADCS module (wheels, MTQ, IMU, electronics)
+  position_m:
+  - 0.0
+  - 0.06
+  - 0.06
+  source: '[EXTENSION H-01]'
+  connectors:
+  - id: J1
+    family: micro-d
+    classes:
+    - power
+    offset_m:
+    - 0.03
+    - 0.0
+    - 0.0
+  - id: J2
+    family: micro-d
+    classes:
+    - signal
+    offset_m:
+    - 0.03
+    - 0.0
+    - 0.01
+- id: GPS
+  name: GPS receiver
+  position_m:
+  - 0.0
+  - 0.06
+  - 0.1
+  source: '[EXTENSION H-01]'
+  connectors:
+  - id: J1
+    family: micro-d
+    classes:
+    - power
+    - signal
+    offset_m:
+    - 0.03
+    - 0.0
+    - 0.0
+- id: WING_PY
+  name: +Y wing root (hinge, burn wire, deploy switch)
+  position_m:
+  - 0.0
+  - 0.113
+  - 0.0
+  source: '[EXTENSION H-01] wing root at the face centre (books/S8 assumption)'
+  connectors:
+  - id: J1
+    family: micro-d
+    classes:
+    - power
+    - signal
+    offset_m:
+    - 0.0
+    - -0.01
+    - 0.0
+- id: WING_MY
+  name: -Y wing root (hinge, burn wire, deploy switch)
+  position_m:
+  - 0.0
+  - -0.113
+  - 0.0
+  source: '[EXTENSION H-01] wing root at the face centre (books/S8 assumption)'
+  connectors:
+  - id: J1
+    family: micro-d
+    classes:
+    - power
+    - signal
+    offset_m:
+    - 0.0
+    - 0.01
+    - 0.0
+nets:
+- id: CAN_A
+  type: can
+  bus:
+  - PL
+  - PROP
+  - PDM
+  - ADCS
+  - OBC
+  - GPS
+  - TTC
+  max_length: 20 m
+  source: books/S6 E6 (20 m at 1 Mbit/s from the bit timing); node list books/S6 Ch. 2 (TCS hosted by the OBC)
+- id: CAN_B
+  type: can
+  bus:
+  - PL
+  - PROP
+  - PDM
+  - ADCS
+  - OBC
+  - GPS
+  - TTC
+  max_length: 20 m
+  source: books/S6 E6
+- id: PL_CMD
+  type: rs422
+  from: OBC
+  to: PL
+  source: books/S6 E6 (RS-422, 2 Mbit/s)
+- id: PL_TLM
+  type: rs422
+  from: PL
+  to: OBC
+  source: books/S6 E6
+- id: ST1_LINK
+  type: rs422
+  from: ADCS
+  to: ST1
+  source: '[EXTENSION H-03] star tracker on RS-422 to the ADCS'
+- id: ST2_LINK
+  type: rs422
+  from: ADCS
+  to: ST2
+  source: '[EXTENSION H-03]'
+- id: PWR5_ST1
+  type: power
+  from: ADCS
+  to: ST1
+  power: 0.8 W
+  voltage:
+    min: 4.75 V
+    nom: 5.0 V
+    max: 5.25 V
+  drop_allocation: 2 %
+  source: '[EXTENSION H-04] half of the 1.6 W star tracker share (simulation.yaml comment)'
+- id: PWR5_ST2
+  type: power
+  from: ADCS
+  to: ST2
+  power: 0.8 W
+  voltage:
+    min: 4.75 V
+    nom: 5.0 V
+    max: 5.25 V
+  drop_allocation: 2 %
+  source: '[EXTENSION H-04]'
+- id: PWR5_GPS
+  type: power
+  from: ADCS
+  to: GPS
+  power: 1.0 W
+  voltage:
+    min: 4.75 V
+    nom: 5.0 V
+    max: 5.25 V
+  drop_allocation: 2 %
+  source: '[EXTENSION H-04] GPS 1.0 W (simulation.yaml comment)'
+- id: BAT_TEMP
+  type: tsm
+  from: BAT
+  to: OBC
+  source: '[EXTENSION H-05] battery thermistor (eps.bat_temp 0x0102)'
+- id: BW_PY
+  type: hpc
+  from: PDM
+  to: WING_PY
+  current: 1.0 A
+  voltage:
+    min: 24 V
+    max: 34 V
+  source: '[EXTENSION H-05] burn-wire release (books/D4 X8); current [ASSUMPTION]'
+- id: BW_MY
+  type: hpc
+  from: PDM
+  to: WING_MY
+  current: 1.0 A
+  voltage:
+    min: 24 V
+    max: 34 V
+  source: '[EXTENSION H-05]'
+- id: DEP_PY
+  type: bsm
+  from: WING_PY
+  to: PDM
+  source: '[EXTENSION H-05] deploy switch, eps.wing_status bit 0 (0x0144)'
+- id: DEP_MY
+  type: bsm
+  from: WING_MY
+  to: PDM
+  source: '[EXTENSION H-05] eps.wing_status bit 1'
+routing:
+  service_loop: 0.03 m
+  growth: 10 %
+  nodes:
+    TN:
+    - 0.035
+    - 0.0
+    - -0.17
+    T0:
+    - 0.035
+    - 0.0
+    - -0.02
+    T1:
+    - 0.035
+    - 0.0
+    - 0.03
+    T2:
+    - 0.035
+    - 0.0
+    - 0.06
+    T3:
+    - 0.035
+    - 0.0
+    - 0.09
+    T4:
+    - 0.035
+    - 0.0
+    - 0.12
+    T5:
+    - 0.035
+    - 0.0
+    - 0.15
+    T6:
+    - 0.035
+    - 0.0
+    - 0.17
+    TP:
+    - -0.02
+    - 0.0
+    - 0.06
+  edges:
+  - - TN
+    - T0
+  - - T0
+    - T1
+  - - T1
+    - T2
+  - - T2
+    - T3
+  - - T3
+    - T4
+  - - T4
+    - T5
+  - - T5
+    - T6
+  - - T2
+    - TP
+rules:
+  standard: msfc
+  wire_rating_c: 150
+  max_awg:
+    power: 24
+    signal: 26
+  awg_candidates:
+  - 28
+  - 26
+  - 24
+  - 22
+  - 20
+  harness_temp: 60 degC
+  lab_temp: 20 degC
+  drop_allocation: 1 %
+  spare_fraction: 10 %
+  contact_standard: ecss
+  shield_termination: single_end
+  dwv_mode: dc
+checks:
+  trip_coordination: fail
+expected:
+  PWR_fpa_cooler.worst_wire_A:
+    value: 0.54
+    tol: 0.0005
+    source: books/D4 Table 13.4 (15 W at the 27.8 V shed level)
+  PWR_htr_bat.worst_wire_A:
+    value: 0.328
+    tol: 0.0005
+    source: books/D4 Table 13.4 (resistive at 34.0 V)
+  PWR_prop.worst_wire_A:
+    value: 1.047
+    tol: 0.0005
+    source: simulation.yaml line_power_w.prop (82 W iodine EP at 26.1 V) on three paralleled 24 AWG wires; D4 Table
+      13.4 prints the former 14 W line
+context:
+  phase: C

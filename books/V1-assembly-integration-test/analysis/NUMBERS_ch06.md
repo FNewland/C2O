@@ -6,11 +6,11 @@ Assumptions are marked in the Inputs column. ECSS-E-ST-32-10 factors apply to th
 
 | ID | Quantity | Value | Unit | Inputs | Independent check | Label |
 |---|---|---|---|---|---|---|
-| C6.1 | Lifted mass, EOSAT-1 wet in handling fixture | 16.40 | kg | 12.40 kg wet + 4.0 kg fixture [ASSUMPTION] | – | calculated |
-| C6.2 | Weight of lifted assembly | 160.8 | N | m g0 | 16.40 x 9.807 | calculated |
-| C6.3 | Static tension per sling, two legs at 60° from horizontal | 92.9 | N | W/(2 sin 60°) | 90° limit gives W/2 = 80.4 N | calculated |
-| C6.4 | Hoisting test load per sling attachment (KQ = 2) | 185.7 | N | ECSS-E-ST-32-10 Table 4-2 KQ 2 | – | calculated |
-| C6.5 | Peak tension in remaining sling after loss of one leg (swing from 30°) | 203.9 | N | T = W(3 − 2 cos θ0), θ0 = 30° [point-mass pendulum] | numerical pendulum integration 203.9 N; limit θ0 → 0 gives W | calculated |
+| C6.1 | Lifted mass, EOSAT-1 wet in handling fixture | 16.38 | kg | 12.378 kg wet + 4.0 kg fixture [ASSUMPTION] | – | calculated |
+| C6.2 | Weight of lifted assembly | 160.6 | N | m g0 | 16.378 x 9.807 | calculated |
+| C6.3 | Static tension per sling, two legs at 60° from horizontal | 92.7 | N | W/(2 sin 60°) | 90° limit gives W/2 = 80.3 N | calculated |
+| C6.4 | Hoisting test load per sling attachment (KQ = 2) | 185.5 | N | ECSS-E-ST-32-10 Table 4-2 KQ 2 | – | calculated |
+| C6.5 | Peak tension in remaining sling after loss of one leg (swing from 30°) | 203.6 | N | T = W(3 − 2 cos θ0), θ0 = 30° [point-mass pendulum] | numerical pendulum integration 203.6 N; limit θ0 → 0 gives W | calculated |
 | C6.6 | Fail-safe test load (KQ = 1) relative to nominal hoisting test load | 1.10 | – | C6.5 / C6.4 | > 1 means the sling-loss case governs | calculated |
 | C6.7b | Load per lug screw, sling-loss case shared by two screws | 102 | N | C6.5 / 2 | – | calculated |
 | C6.7 | Yield load of one M6 A4-70 screw | 9.04 | kN | As 20.1 mm², Rp0.2 450 MPa | σ·A | calculated |

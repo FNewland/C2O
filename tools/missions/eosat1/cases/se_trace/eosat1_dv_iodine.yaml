@@ -1,0 +1,80 @@
+schema: c2o.se_trace.budget/1
+title: EOSAT-1 delta-v budget from the dvbud lines, iodine thruster
+budget: dv
+kind: capability
+unit: m/s
+policy:
+- eosat1_prop_rule
+- esa_sre_pa_2011_097
+capability:
+  value: 354.3 m/s
+  source: 'c2o-dvbud budget: rocket equation on 0.378 kg iodine at 1165 s, 12.378 kg wet'
+snapshots:
+- review: CDR
+  phase: C
+items:
+- name: Drag make-up, 2 years
+  value: 15.11 m/s
+  class: maintenance
+- name: SMA/LTAN biasing
+  value: 3 m/s
+  class: calculated
+- name: Collision avoidance (6 events)
+  value: 0.6 m/s
+  class: calculated
+- name: Commissioning and calibration
+  value: 1 m/s
+  class: calculated
+- name: Eccentricity control (1.5 / 0.928 arc efficiency)
+  value: 1.617 m/s
+  class: maintenance
+- name: End-of-life disposal 513 -> 390 km perigee
+  value: 34.32 m/s
+  class: calculated
+context:
+  phase: C
+  element: 1700 Propulsion
+  baseline: AB-1
+seeded_from:
+- tool: dvbud
+  case: eosat1_budget.yaml
+  output: lines[Drag make-up, 2 years].dv_m_s
+  value: 15.11
+  unit: m/s
+  into: items[name=Drag make-up, 2 years].value
+- tool: dvbud
+  case: eosat1_budget.yaml
+  output: lines[SMA/LTAN biasing].dv_m_s
+  value: 3.0
+  unit: m/s
+  into: items[name=SMA/LTAN biasing].value
+- tool: dvbud
+  case: eosat1_budget.yaml
+  output: lines[Collision avoidance (6 events)].dv_m_s
+  value: 0.6
+  unit: m/s
+  into: items[name=Collision avoidance (6 events)].value
+- tool: dvbud
+  case: eosat1_budget.yaml
+  output: lines[Commissioning and calibration].dv_m_s
+  value: 1.0
+  unit: m/s
+  into: items[name=Commissioning and calibration].value
+- tool: dvbud
+  case: eosat1_budget.yaml
+  output: lines[Eccentricity control (1.5 / 0.928 arc efficiency)].dv_m_s
+  value: 1.617
+  unit: m/s
+  into: items[name=Eccentricity control (1.5 / 0.928 arc efficiency)].value
+- tool: dvbud
+  case: eosat1_budget.yaml
+  output: lines[End-of-life disposal 513 -> 390 km perigee].dv_m_s
+  value: 34.32
+  unit: m/s
+  into: items[name=End-of-life disposal 513 -> 390 km perigee].value
+- tool: dvbud
+  case: eosat1_budget.yaml
+  output: capability
+  value: 354.3
+  unit: m/s
+  into: capability.value

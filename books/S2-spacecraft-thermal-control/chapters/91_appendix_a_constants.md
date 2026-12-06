@@ -82,7 +82,7 @@ Area-weighted face values (Chapter 3, Table 3.1): ±X 0.71/0.87, ±Y 0.78/0.86, 
 | OBC, ISIS iOBC class | −25 … +65 | operating range | [iOBC] |
 | Imager, Simera TriScape100 | −10 … +50 | −25 … +65 | [TriScape100] |
 | S-band transceiver, AOCS units, wings | not yet sourced | | X1 |
-| Catalyst bed | hold +190 … +230 | | `tcs.yaml` |
+| Iodine reservoir | hold +85 … +95; arm ≥ +80; limit +110 (melts +113.7) | | `tcs.yaml`, `prop.yaml` |
 
 Chapter 13 (finding S2-DR-13 in Appendix F) discusses why taking the datasheet ranges as allowables puts protoflight test levels outside the units' ratings.
 

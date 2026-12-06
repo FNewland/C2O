@@ -491,6 +491,17 @@ but the file itself was not opened.
     200 organisations and more than 20 countries as signatories (page as checked). Chapter 13. Closes the
     "Zero Debris Charter text" item of SOURCES.md's still-to-verify list.*
 
+## K. Added with the iodine propulsion baseline (2026-12-04)
+
+69. **RAFALSKYI2021** — Rafalskyi, D., Martínez Martínez, J., Habl, L., Zorzoli Rossi, E.,
+    Proynov, P., Boré, A., Baret, T., Poyet, A., Lafleur, T., Dudin, S. and Aanesland, A.,
+    "In-orbit demonstration of an iodine electric propulsion system", *Nature* 599(7885),
+    411–415, 2021. DOI 10.1038/s41586-021-04015-y. Open (CC BY 4.0, PMC8599014). 2026-12-04 [V].
+    *Iodine stored as a solid and heated to 80–100 °C before firing; iodine deposits in the orifice
+    when the unit is off; 0.8 mN thrust-locked mode at ≤ 60 W; 109 ignition cycles in ground
+    qualification. Chapters 6, 7. The thruster values used in this volume come from the series
+    configuration (prop.yaml) and S5, which cites this paper and the ThrustMe NPT30-I2 brochure.*
+
 ## I. Series volumes (internal)
 
 66. **D1** — Newland, F., *Concurrent Spacecraft Design*, open textbook (CC BY 4.0), 2027;
@@ -515,5 +526,5 @@ Conjunction Data Message; the Outer Space Treaty and Liability Convention pages 
 Outer Space Treaty page returned an error); US Government ODMSP 2019 PDF; 18th/19th Space
 Defense Squadron spaceflight safety handbook; IAU CPS; ITU-R RA.769-2 recommendation text;
 ISO 14040/14044 records (closed; further reading); Wilson and Vasile's space LCA papers;
-public datasheets of a 1U ADN/LMP-103S propulsion module and of the drag sails in SSTSOA2026;
+public datasheets of the drag sails in SSTSOA2026 (the LMP-103S module item lapsed with the change of propulsion on 2026-12-04);
 ESSB-ST-U-007 Issue 1 Rev. 1 change log; the Zero Debris Charter text.

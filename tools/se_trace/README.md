@@ -121,15 +121,13 @@ example through the command line with the exit status its content implies.
 
 ### Propulsion values of the D2 cases
 
-books/D2 was computed with the LMP-103S blow-down module (0.400 kg, Isp 220 to 196 s, 66.9 m/s
-mean-Isp capability). `prop.yaml` carries the iodine electric thruster since 2026-12-04
-(0.378 kg, 0.80 mN, Isp 1165 s; `docs/compliance/EOSAT1_IODINE_BASELINE.md`) and has no
-`isp_bol_s` or `isp_eol_s` key. The D2 cases read the three former values and the former node
-capacitance from `examples/eosat1/d2_former_prop.yaml`, an extension overlay the tool loads
-with the configuration (`ext:d2.former_prop.*`, tagged `[EXTENSION]` in every source line).
-Five tests in `tests/test_book.py` run D2 analysis scripts that still read the removed keys;
-they are marked expected-to-fail until D2 is revised. A trace on the live thruster uses
-`subsystems/prop.yaml:isp_s` in place of the two former keys.
+`prop.yaml` carries the iodine electric thruster since 2026-12-04 (0.378 kg, 0.80 mN, Isp 1165 s;
+`docs/compliance/EOSAT1_IODINE_BASELINE.md`), and books/D2 was revised to it on the same day. The D2
+cases read `subsystems/prop.yaml:propellant_mass_kg` and `isp_s` directly; the only extension they need
+is the unit's 1.2 kg wet mass (`ext:d2.prop_unit.wet_mass_kg` in `examples/eosat1/d2_prop_unit.yaml`,
+tagged `[EXTENSION]`), from which the mass budget derives the 0.822 kg dry unit. The former LMP-103S
+values stay in `examples/eosat1/d2_former_prop.yaml` (`ext:d2.former_prop.*`), loaded by default for
+the tools outside this package that still cite them; no case of this package reads them.
 
 ## How D2, V1 and D4 call it
 

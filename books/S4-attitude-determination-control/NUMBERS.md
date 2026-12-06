@@ -368,7 +368,7 @@ Checks: W aero pitch after 3 orbits 3.9014 vs T × 3P 3.8958 (0.14 %); test torq
 | Dump of 51.4 mN m s | 65 to 122 min | scaled from aocs.yaml measured 1521–2857 s for 20 mN m s [ASSUMPTION: linear scaling] | — |
 | Pre-biased wheels (−70 % to +70 %) | 20.5 N s = 1.68 m s⁻¹ per burn; 21 burns | | |
 | P4.6 1 mm offset | 70.1 mN m s = 96 % of Y envelope | | |
-| One wing failed: torque about Z at BOL | 9.47 mN m | 0.33 N × 28.7 mm | — |
+| One wing failed: torque about Z at BOL | 9.47 mN m (former module); 23.0 µN m with the 0.80 mN iodine thruster | 0.33 N × 28.7 mm; 0.80 mN × 28.7 mm | — |
 
 ### Problems
 

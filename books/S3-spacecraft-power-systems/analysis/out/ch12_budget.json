@@ -1,4 +1,5 @@
 {
+ "former_manoeuvre_W": 25.831561538678635,
  "nominal_W": 22.87,
  "imaging_adds": {
   "AOCS FINE during captures (+6 W)": 0.38100076200152405,
@@ -8,13 +9,11 @@
  },
  "nominal_imaging_W": 26.51744136821607,
  "manoeuvre_adds": {
-  "Catbed heater 1200 s (12 W)": 2.54000508001016,
-  "Valve electronics 1232 s (2 W)": 0.43462309146840516,
-  "AOCS SLEW during burn (+3 W)": 0.016933367200067734,
+  "Iodine arc, 27.1 Wh per orbit (S5 Ch 10)": 17.208534417068837,
   "TX at 35 % commanding duty (+0.34 W)": 0.33999999999999986,
   "Battery heater off": -0.37
  },
- "manoeuvre_W": 25.831561538678635,
+ "manoeuvre_W": 40.048534417068836,
  "capture_fraction": 0.06350012700025401,
  "sim_worst_beta": {
   "quiescent": {
@@ -58,10 +57,10 @@
    "sim_load_W": 26.474700444816825
   },
   "manoeuvre": {
-   "load_W": 25.831561538678635,
-   "gsfc_margin": 0.43438665341189764,
-   "ratio": 1.7679922265487698,
-   "Wh_per_orbit": 31.24157288888889,
+   "load_W": 40.048534417068836,
+   "gsfc_margin": 0.12308880190346322,
+   "ratio": 1.140366324629729,
+   "Wh_per_orbit": 8.852683999999998,
    "sim_load_W": 25.82295819944646
   }
  },

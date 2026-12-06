@@ -8,7 +8,7 @@ The last weeks of AIT happen far from the integration room, in someone else's bu
 
 By the end of this chapter, you will be able to:
 
-1. Plan the shipment of a CubeSat with a lithium-ion battery and a propulsion module, and state what the pre-shipment review must confirm.
+1. Plan the shipment of a CubeSat with a lithium-ion battery and an iodine-loaded electric thruster, and state what the pre-shipment review must confirm.
 2. Compute a battery state-of-charge budget from the last charge to separation and to the LEOP thresholds, and use it to set the latest date of the last charge.
 3. Integrate a CubeSat into its dispenser and run the final checks: RBF pin, deployment switches, state of charge, inhibits and timers.
 4. Write a launch-site timeline, identify its hazardous operations and hold points, and check each against a procedure and a safe state.
@@ -28,7 +28,7 @@ The pre-shipment review (PSR) decides that the spacecraft may leave the integrat
 | 2 | Is the spacecraft in its shipping configuration: RBF pin in, deployment switches held, battery at storage state of charge, propulsion line off and module valves unpowered, covers on? | Signed configuration checklist with photographs (Chapter 6 §6.2) |
 | 3 | Is the as-built list current, including every change since the last test? | As-built configuration list (Chapter 14 §14.4) |
 | 4 | Are the container, its purge and its logger ready, and was the logger started at packing? | Container certificate; logger start record |
-| 5 | Are the dangerous-goods documents for the lithium-ion battery and the propellant complete, and the export documents in place? | Shipping documents (V2, L1) |
+| 5 | Are the dangerous-goods documents for the lithium-ion battery and the iodine complete, and the export documents in place? | Shipping documents (V2, L1) |
 | 6 | Is the launch-site support equipment packed and checked: EGSE, charger, break-out box, umbilical harness, handling fixture, spares, consumables? | GSE packing list, calibration certificates |
 | 7 | Are the launch-site procedures approved and the hazardous ones submitted to the launch provider? | Procedure list; submission record (72 h notice for each hazardous operation, [SPX-RPUG §9.5.2]) |
 | 8 | Is the team booked: who travels, who is qualified for which operation, who holds the authority to stop? | Travel and certification list |
@@ -43,7 +43,7 @@ The PSR is also where the CDS inhibit and timer findings must be closed or carri
 Chapter 6 covers transport in detail: the container, its purge and monitoring, the comparison of transport loads with the test levels, and the regulation of lithium-ion batteries as dangerous goods. ECSS-Q-ST-20-08 asks for the transport conditions to be monitored and recorded (temperature, humidity, pressure and shock as applicable) and for the records to travel with the hardware [ECSS-Q-ST-20-08]. For the trip to the launch site the following points are specific.
 
 - **The state of charge travels low.** The battery ships at the storage state of charge of Chapter 6 (50 %, an assumption pending S3), which also suits the air-transport rules for equipment with installed lithium-ion cells, and is charged to its flight value at the launch site. The SoC budget of §15.3.2 decides when.
-- **The propulsion module travels as delivered.** Chapter 6 adopts the common practice for green monopropellant CubeSat modules: the module arrives from its supplier loaded with its 0.400 kg of propellant and sealed, with its pressure and leak status certified (`prop.yaml`; Chapter 6 §6.2.3). The spacecraft is shipped with the propulsion power line off and the module's mechanical inhibits in place, and the shipment carries the dangerous-goods classification of the loaded module. If the author's answer to the plan's open question on propellant loading moves loading to the launch site, §15.3.4 becomes a hazardous loading operation with its own procedure and range approval.
+- **The thruster travels as delivered.** The iodine thruster arrives from its supplier with its 0.378 kg of iodine loaded as a solid (`prop.yaml`; Chapter 6 §6.2.3), and nothing about it is pressurised. The spacecraft is shipped with the propulsion power line off, the reservoir heater off and the exit-plane cover fitted, and the shipping documents declare the iodine on board as a hazardous material (V2 owns the declaration). There is no loading operation at any stage of the campaign, so the launch site has none either.
 - **The logger is read before anything else.** On arrival, the container's temperature, humidity and shock records are downloaded and compared with the limits in the transport specification before the container is opened. A shock above the specification is an anomaly, raised before the spacecraft is unpacked (Chapter 14).
 
 ## 15.3 Launch-site operations
@@ -104,9 +104,9 @@ Where the dispenser provider integrates at its own facility and runs the dispens
 
 The deployment switches are actuated by the dispenser rails once the CubeSat is inside, and the RBF pin is either removed before integration (dispenser without access ports) or reached through an access port later [CDS-14.1 §2.3.4–2.3.5]. In either case the moment the switches are actuated and the RBF pin is out, the inhibits of §15.4 are the only things keeping the spacecraft off, and that moment is a hold point signed by the team's quality representative and by the dispenser provider.
 
-### 15.3.4 Propellant and pressurant
+### 15.3.4 Propellant
 
-With the propulsion module delivered loaded and sealed (§15.2), there is no propellant operation at the launch site. The module's pressure is read through its telemetry during the post-shipment functional test (`prop.tank_pressure`, 0x0B01) and compared with the value recorded before shipment, after correcting for temperature, and the module's mechanical inhibits are inspected in the last look. If loading were moved to the launch site, the rideshare guide offers payload fuelling only as an optional service, treats it as a hazardous operation with its procedures submitted in advance, and applies its pressure-system verification requirements to the loaded module [SPX-RPUG §9.5.3, §6.8]; ECSS-E-ST-35 sets the general requirements for propulsion AIT, including leak testing and loading [ECSS-E-ST-35].
+With the thruster delivered loaded (§15.2), there is no propellant operation at the launch site and no fuelling slot to book with the launch provider. The post-shipment functional test reads the reservoir temperature (`prop.tank_temp`, 0x0B04), which should sit at the room temperature with the heater off, and the arm-inhibit mask (`prop.arm_inhibit_mask`, 0x0B15), and compares both with the values recorded before shipment; the last look inspects the exit-plane cover and removes it under a hold point. ECSS-E-ST-35 sets the general requirements for propulsion AIT [ECSS-E-ST-35].
 
 **Worked example 15.2: the EOSAT-1 launch-site timeline**
 
@@ -143,7 +143,7 @@ The last look is the final inspection of the spacecraft before it disappears int
 - Deployment switches: each actuates, and each, when actuated, breaks the power path, shown by measurement at the umbilical with the break-out box.
 - Battery voltage and temperature; battery enable line inactive, shown by the standby current measured at the umbilical (Worked example 15.1).
 - Separation timer and deployment counters at their launch values; mission-phase counter at its launch value.
-- Propulsion line off; module mechanical inhibits in place; tank pressure as recorded.
+- Propulsion line off; reservoir heater off; arm-inhibit mask as recorded; exit-plane cover removed and logged.
 - Solar wing and UHF antenna restraints intact, burn wires as installed after the last ground deployment.
 - No foreign objects, no loose fasteners, workmanship photographs taken of every face.
 
@@ -188,7 +188,7 @@ The package closes the AIT phase. With the acceptance review closed, the certifi
 | Topic | Key points |
 |---|---|
 | Pre-shipment review | AR closed, shipping configuration signed, as-built current, container and logger, dangerous-goods documents, GSE, procedures submitted, team, hand-over items; open inhibit findings closed or waived |
-| Shipping | Battery at storage SoC; propulsion module loaded and sealed by its supplier; logger read before unpacking |
+| Shipping | Battery at storage SoC; thruster loaded with solid iodine by its supplier, heater off, exit cover fitted; logger read before unpacking |
 | Launch site | Receiving inspection, post-shipment LPT, no open-air RF, charge in the PPF, final configuration, dispenser integration by the provider |
 | SoC budget | 0.083 %/day standby at the BPX maximum; 86.6 % at launch after 90 days; last charge no more than 55.1–67.3 days before launch for 90 % at separation; 3.55 h to 60 % from 86.6 % with no generation; tumbling body cells about 1.55 W positive |
 | Configuration error | Enable line left active empties the battery in 18.1–28.9 days, inside the 45 days without access |

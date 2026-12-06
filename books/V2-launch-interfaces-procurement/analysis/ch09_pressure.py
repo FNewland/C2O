@@ -21,6 +21,10 @@ Tables 6-9/6-10 leak test at MEOP +5 %, 1e-4 sccs.
 Run: python3 ch09_pressure.py [--json out.json]
 """
 import argparse
+import sys as _sys
+from pathlib import Path as _P
+_sys.path.insert(0, str(_P(__file__).resolve().parent))
+from _former_prop import FORMER_PROP  # noqa: E402  former tank, held constants
 import json
 import math
 from pathlib import Path
@@ -46,10 +50,10 @@ R_U = 8.314462618
 G0 = 9.80665
 M_N2, M_HE = 0.0280134, 0.0040026
 
-V_T = prop["tank_volume_cm3"] * 1e-6
-M_P = prop["propellant_mass_kg"]
-RHO = prop["propellant_density_kg_m3"]
-P0 = prop["tank_pressure_bol_bar"] * 1e5
+V_T = FORMER_PROP["tank_volume_cm3"] * 1e-6
+M_P = FORMER_PROP["propellant_mass_kg"]
+RHO = FORMER_PROP["propellant_density_kg_m3"]
+P0 = FORMER_PROP["tank_pressure_bol_bar"] * 1e5
 T0 = 293.15            # A2
 BETA = 6e-4            # A3
 T_X3 = 323.15          # X3
@@ -60,7 +64,7 @@ lim = [x for x in limits.get("limits", limits.get("parameters", []))
 if lim:
     assert lim[0]["yellow_high"] == 24.0 and lim[0]["red_high"] == 26.0
 YEL, RED = 24.0, 26.0
-ARM_MAX = prop["interlocks"]["tank_p_max_bar"]
+ARM_MAX = FORMER_PROP["interlocks"]["tank_p_max_bar"]
 
 
 def v_liq(T, m=M_P, beta=BETA):
@@ -146,7 +150,7 @@ p20k = brentq(lambda p: e_isentropic(p, VU_h, 1.40) - 20000.0, 2e5, 1e9)
 rec("p_for_20kJ_N2", round(p20k / 1e5, 0), "bar abs", "same 231.6 cm3 ullage")
 rec("p_100psid_abs", round((100 * PSI + P_ATM) / 1e5, 3), "bar abs", "threshold as absolute")
 # chemical energy lower bound: exhaust kinetic energy at mean Isp
-isp_m = 0.5 * (prop["isp_bol_s"] + prop["isp_eol_s"])
+isp_m = 0.5 * (FORMER_PROP["isp_bol_s"] + FORMER_PROP["isp_eol_s"])
 E_jet = 0.5 * M_P * (G0 * isp_m) ** 2
 rec("E_chem_lower_bound", round(E_jet / 1e6, 3), "MJ", "1/2 m (g0 Isp)^2 at mean Isp 208 s; chemical energy is larger")
 rec("E_chem_over_threshold", round(E_jet / 20000.0, 0), "x", "ratio to 20 000 J")
@@ -180,8 +184,8 @@ ratio = p_meop / P0
 p_load_100 = (100 * PSI + P_ATM) / ratio
 rec("load_p_for_100psid", round(p_load_100 / 1e5, 2), "bar abs", "load pressure at 20 degC giving MEOP = 100 psid")
 rec("eol_p_100psid_design", round(p_load_100 * VU0 / V_T / 1e5, 2), "bar", "blowdown end")
-rec("thrust_bol_100psid_design", round(prop["thrust_bol_n"] * p_load_100 / P0, 3), "N", "F proportional to p")
-rec("interlock_min_bar", prop["interlocks"]["tank_p_min_bar"], "bar", "tank_p_min_bar")
+rec("thrust_bol_100psid_design", round(FORMER_PROP["thrust_bol_n"] * p_load_100 / P0, 3), "N", "F proportional to p")
+rec("interlock_min_bar", FORMER_PROP["interlocks"]["tank_p_min_bar"], "bar", "tank_p_min_bar")
 
 # ------------------------------------------------------------- problem answers
 # P9.1 cold-gas tank 0.50 L, loaded 50 bar abs at 20 C, all gas -> MEOP at 60 C
