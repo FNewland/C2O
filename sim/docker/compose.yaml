@@ -428,11 +428,16 @@ services:
     # person): the ground workspace is mounted for workspace/logbook only.
     # SpaceCDF's uid (10002) joins the smo group (10001) to write there.
     group_add: ["10001"]
+    # The EOSAT-1 reference configuration is outside the design image's build
+    # context; mount it read-only so the simulator export and the EOSAT-1
+    # examples find it.
     environment:
       <<: *logbook-env
+      SPACECDF_SIM_CONFIG_DIR: /opt/eosat1-config
     volumes:
       - spacecdf-data:/data
       - ground-workspace:/opt/smo/workspace
+      - ../configs/eosat1:/opt/eosat1-config:ro
     ports:
       - "${SMO_PUBLISH_ADDR:-127.0.0.1}:8000:8000"
 
