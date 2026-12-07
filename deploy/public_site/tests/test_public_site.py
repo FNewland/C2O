@@ -68,8 +68,8 @@ def test_withheld_and_excluded_files_are_absent(site):
             assert hashlib.sha256(src.read_bytes()).hexdigest() not in shas, x["source"]
     # the syllabi carry a second e-mail address: withheld by the content rule
     assert {"on-syllabus-en", "on-syllabus-fr"} <= {w[0] for w in rep["docs_withheld"]}
-    # O1-O3 e-books stay excluded (downloads.yaml); D1 is downloadable
-    assert rep["ebooks"]["D1"] and not rep["ebooks"]["O1"] and not rep["ebooks"]["O2"] and not rep["ebooks"]["O3"]
+    # D1 and O1 are released and downloadable; O2 and O3 e-books stay excluded (downloads.yaml)
+    assert rep["ebooks"]["D1"] and rep["ebooks"]["O1"] and not rep["ebooks"]["O2"] and not rep["ebooks"]["O3"]
     assert rep["books_shown"] == ["D1", "O1", "O2", "O3"]
     assert not any(p.match("*DRAFT*") for p in out.rglob("*"))
     for r in build.INTERNAL_REPORTS:

@@ -330,7 +330,7 @@ cmd_check() {
         if [ "$code" = 404 ]; then verdict OK "a missing page is 404"; else verdict FAIL "a missing page answered $code"; fi
         probe GET "https://$DOMAIN/drafts"
         case "$code:$loc" in
-            30[12]:https://"$HOST_APP"/drafts*) verdict OK "$DOMAIN/drafts goes to $HOST_APP (sign-in there)" ;;
+            30[12]:https://"$HOST_APP"/drafts*|30[12]:https://"$HOST_APP":443/drafts*) verdict OK "$DOMAIN/drafts goes to $HOST_APP (sign-in there)" ;;
             *) verdict FAIL "$DOMAIN/drafts answered $code${loc:+ -> $loc}" ;;
         esac
         probe GET "http://$DOMAIN/"

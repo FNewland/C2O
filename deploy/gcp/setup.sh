@@ -554,8 +554,11 @@ if [ "$PUBLIC_SITE" = yes ]; then
     done < "$SITE_DIR/headers.txt"
     cdn_flag=--no-enable-cdn; [ "$SITE_CDN" = yes ] && cdn_flag=--enable-cdn
     if ! exists compute backend-buckets describe "$BE_SITE"; then
+        # No --load-balancing-scheme: a global backend bucket with the field unset
+        # serves global external Application Load Balancers; the API refuses
+        # EXTERNAL_MANAGED at global scope.
         gcloud compute backend-buckets create "$BE_SITE" --gcs-bucket-name="$SITE_BUCKET" \
-            --load-balancing-scheme=EXTERNAL_MANAGED "$cdn_flag" "${hdr_args[@]}" \
+            "$cdn_flag" "${hdr_args[@]}" \
             --description="C2O public site (no sign-in)"
     fi
     gcloud compute backend-buckets update "$BE_SITE" --gcs-bucket-name="$SITE_BUCKET" "$cdn_flag" \

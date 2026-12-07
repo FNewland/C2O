@@ -47,6 +47,24 @@ documents:
     size: 25746033
     pair: oer-textbook-en
     licence: CC BY 4.0
+  - id: ops-textbook-en
+    title: {en: "Spacecraft Mission Operations — an open textbook", fr: "Exploitation des missions spatiales — manuel ouvert"}
+    lang: en
+    audience: student
+    category: textbook
+    source: design/docs/pdf/Spacecraft_Mission_Operations.pdf
+    size: 26360282
+    pair: ops-textbook-fr
+    licence: CC BY 4.0
+  - id: ops-textbook-fr
+    title: {en: "Spacecraft Mission Operations — an open textbook", fr: "Exploitation des missions spatiales — manuel ouvert"}
+    lang: fr
+    audience: student
+    category: textbook
+    source: design/docs/pdf/Spacecraft_Mission_Operations_FR.pdf
+    size: 27673793
+    pair: ops-textbook-en
+    licence: CC BY 4.0
   - id: spacecdf-textbook-en
     title: {en: "SpaceCDF course textbook", fr: "Manuel du cours SpaceCDF"}
     lang: en
@@ -557,8 +575,6 @@ excluded:
   - {source: design/docs/pdf/Space_Situational_Awareness_Analysis.pdf, reason: "e-book not yet released to students (list it here when it is)"}
   - {source: design/docs/pdf/Space_Situational_Awareness_Analysis_cover_mixam_hardcover_13.71x9.21_wrap0.8.pdf, reason: "hardback case wrap (print production file)"}
   - {source: design/docs/pdf/Space_Situational_Awareness_Analysis_print.pdf, reason: "hardback interior (print production file)"}
-  - {source: design/docs/pdf/Spacecraft_Mission_Operations.pdf, reason: "e-book not yet released to students (list it here when it is)"}
-  - {source: design/docs/pdf/Spacecraft_Mission_Operations_FR.pdf, reason: "e-book not yet released to students (list it here when it is)"}
   - {source: design/docs/pdf/Spacecraft_Mission_Operations_FR_cover_mixam_hardcover_14.80x9.21_wrap0.8.pdf, reason: "hardback case wrap (print production file)"}
   - {source: design/docs/pdf/Spacecraft_Mission_Operations_FR_print.pdf, reason: "hardback interior (print production file)"}
   - {source: design/docs/pdf/Spacecraft_Mission_Operations_cover_mixam_hardcover_14.61x9.21_wrap0.8.pdf, reason: "hardback case wrap (print production file)"}
