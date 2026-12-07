@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """portal.py: the C2O welcome page (port 8090).
 
-https://c2o.live (the apex) shows this page. C2O is "from Concept to
+https://app.c2o.live shows this page (since 2026-12-06; the apex c2o.live is the
+public site, deploy/public_site, open without sign-in). C2O is "from Concept to
 Orbit": the page follows a mission through its lifecycle (Design ->
 Detailed design -> Build -> Test -> Launch -> Operate -> Review) and lists
 each stage's tools as cards with a one-line purpose, an icon and a live
@@ -86,6 +87,8 @@ CONNECT_TIMEOUT_S = 1.0
 TOTAL_TIMEOUT_S = 2.0
 DEFAULT_SIM_HOST_CLOUD = "10.20.0.11"
 IAP_USER_HEADER = "X-Goog-Authenticated-User-Email"
+#: Who to ask for access (the owner's decision of 2026-12-06); SMO_CONTACT_EMAIL overrides it.
+CONTACT_EMAIL = os.environ.get("SMO_CONTACT_EMAIL", "").strip() or "franz.newland@gmail.com"
 #: TM obdh.mode (0x0300) enumeration; same table as ui/state.js SC_MODES.
 SC_MODES = ["NOMINAL", "SAFE", "EMERGENCY", "SCIENCE"]
 #: MCS ages are SIM seconds; older than this the mode is shown as stale.
@@ -96,6 +99,19 @@ def T(s: str) -> str:
     """Marks an English UI string for the tools catalog (the page translates
     it in the browser through data-i18n; the server always writes English)."""
     return s
+
+
+#: The contact line wherever an account meets something it has no role for.
+CONTACT_TEXT = T("To use the tools, the design tool or the simulator, contact Franz Newland at")
+
+
+def contact_line() -> str:
+    e = html.escape
+    return (f'<p class="pt-contact"><span {_DYN_I18N_ATTR}>{e(CONTACT_TEXT)}</span> '
+            f'<a href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a>.</p>')
+
+
+_DYN_I18N_ATTR = "data-i18n"
 
 
 # ── The screens ───────────────────────────────────────────────────────
@@ -598,6 +614,7 @@ a.pt-tile.is-primary[href]:hover{ background:var(--accent-wash); border-color:va
 .pt-lock .pt-ic{ color:var(--tx3); }
 .pt-lock h2{ font-size:var(--fs-value); font-weight:600; color:var(--tx2); white-space:nowrap; }
 
+.pt-contact{ font-size:var(--fs-body); color:var(--tx2); max-width:80ch; margin-top:var(--sp-3); }
 .pt-foot{ font-size:var(--fs-label); color:var(--tx3); max-width:80ch; margin-top:var(--sp-4); }
 .pt-user{ font-size:var(--fs-label); color:var(--tx2); white-space:nowrap; }
 .pt-user b{ font-weight:500; color:var(--tx); font-family:var(--mono); }
@@ -796,7 +813,7 @@ def build_page(cfg: Config, *, request_host: str | None, user: str | None,
             f'<div class="pt-lock is-locked">{use("lock")}'
             '<h2 id="h-instructor" data-i18n>Instructor screens</h2>'
             '<p data-i18n>For the instructor running the session. Ask them if you need something '
-            'changed in the simulation.</p></div></section>')
+            'changed in the simulation.</p></div>' + contact_line() + '</section>')
 
     if user:
         who = (f'<span class="pt-user"><span data-i18n>Signed in as</span> <b>{e(user)}</b>'

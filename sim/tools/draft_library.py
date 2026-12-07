@@ -319,7 +319,9 @@ def register(app: web.Application, *, is_instructor, user_of) -> None:
 
     def _need_reviewer(request) -> None:
         if not is_reviewer(request, is_instructor, user_of):
-            raise web.HTTPForbidden(text="The drafts are for the author and the reviewers.")
+            raise web.HTTPForbidden(text="The drafts are for the author and the reviewers. To use the "
+                                           "tools, the design tool or the simulator, contact Franz Newland "
+                                           "at franz.newland@gmail.com.")
 
     def _vol(request) -> dict:
         v = find(request.match_info["vid"])

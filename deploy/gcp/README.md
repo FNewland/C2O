@@ -4,12 +4,15 @@ This runbook puts the SMO ground segment (MCS, planner and the instructor consol
 gateway) on the web at `c2o.live`. It sits behind Google sign-in with mandatory 2-step verification. The
 simulator runs either on **your laptop** or on a **cloud simulator VM**.
 
-`https://c2o.live` itself is the **welcome page**: every screen (mission control, planner, SpaceCDF,
-the tool pages, and the instructor screens marked "instructors only") with its address and a live
-status (available / not running / waiting for a simulator), plus a mission strip (simulator link,
-spacecraft mode from telemetry, next pass) and the signed-in account. Every screen keeps its own
-address (`ops.c2o.live` and so on); the welcome page only links to them. It is `sim/tools/portal.py`
-on port 8090 of the ground VM.
+`https://c2o.live` itself is the **public site** (since 2026-12-06, [Public site](#public-site)): static
+pages in a Cloud Storage bucket, open without sign-in: what C2O is, the tool guide, the EOSAT-1 worked
+example read only, the documentation cleared for students and the released books, with the contact line
+for everything else. The signed-in **welcome page** is `https://app.c2o.live`: every screen (mission
+control, planner, SpaceCDF, the tool pages, and the instructor screens marked "instructors only") with
+its address and a live status (available / not running / waiting for a simulator), plus a mission strip
+(simulator link, spacecraft mode from telemetry, next pass) and the signed-in account. Every screen
+keeps its own address (`ops.c2o.live` and so on); the welcome page only links to them. It is
+`sim/tools/portal.py` on port 8090 of the ground VM.
 
 Written 2026-10-30. **Nothing here has been run against a real Google Cloud project yet.** See
 [What was checked offline](#what-was-checked-offline-and-what-was-not); every **[verify]** marks a point
@@ -18,7 +21,8 @@ only a real run can settle.
 ```
                   ┌──────────── Google global external Application Load Balancer (IP: c2o-lb-ip) ───────────┐
 browser ─HTTPS──► │ managed cert · TLS 1.2+ · Cloud Armor rate limits · http→https redirect                 │
-                  │  c2o.live (welcome)     ─ IAP (students+instructors) ─► ground VM :8090 portal        │
+                  │  c2o.live (public site) ─ IAP OFF, static files     ─► bucket <PROJECT>-site (Toronto)│
+                  │  app.c2o.live (welcome) ─ IAP (students+instructors) ─► ground VM :8090 portal        │
                   │  ops.c2o.live           ─ IAP (students+instructors) ─► ground VM :9090 MCS           │
                   │  plan.c2o.live          ─ IAP (students+instructors) ─► ground VM :9091 planner       │
                   │  sim.c2o.live           ─ IAP (instructors only)     ─► ground VM :8080 GSG proxy     │
@@ -34,16 +38,18 @@ VPC c2o-vpc 10.20.0.0/24 (Toronto) · no external IPs on VMs · outbound via Clo
 ```
 
 **Who can reach what.** IAP admits only `@c2o.live` accounts, because the Google-managed OAuth client
-serves internal users only. Students and instructors reach the welcome page (`c2o.live`), ops, plan,
+serves internal users only. Students and instructors reach the welcome page (`app.c2o.live`), ops, plan,
 design and the tool pages (tm, orbit, radio, docs, tools); only instructors reach sim, scenarios and adcs. The
-welcome page lists the instructor screens to everyone, labelled "instructors only"; a student who
-follows one gets IAP's "You don't have access". The
+welcome page shows a student only that instructor screens exist, with the contact line; a student who
+opens one anyway is refused by IAP, which sends them to the public site's accounts page
+(`c2o.live/access/`, with the contact line). The
 `/link` path is the one way in without IAP: the agent proves the link session secret (HMAC upgrade header,
 then a mutual challenge, then a MAC on every frame). The VPC firewall lets in only Google's load-balancer
 ranges (and the sim VM on port 9100), plus IAP on port 22. One private rule lets the ground VM reach
 the sim VM's tool ports 8096-8097, so the welcome page can say whether they are up.
 
-**Without sign-in, read-only.** Besides `/link`, three things are open to anyone: the VR streams
+**Without sign-in, read-only.** Besides `/link` and the public site at `c2o.live` (static files only,
+[Public site](#public-site)), three things are open to anyone: the VR streams
 (`ops.c2o.live/vr`, `/vr/power`, `/vr2`, `/vr2/power`), the VR request socket (`/vr/requests`,
 proposals the Flight Director must accept), and the **wall display** at `wall.c2o.live`: the
 planner's `/wide` wall screen for room screens and VR headsets. `wall.c2o.live` is served by
@@ -54,10 +60,11 @@ planner), answers are cached a few seconds and shared, and every planner route t
 anything answers 404. Cloud Armor's per-address limits apply as everywhere.
 
 Any address the load balancer does not know (a typo, or a name whose rule is missing) is
-redirected to the welcome page, never to a screen. **After every `setup.sh` and every
+redirected to the public site, never to a screen. **After every `setup.sh` and every
 `c2o update`, run `c2o check`**: it visits every address with no sign-in, the way a stranger
 would, and fails if any screen answers without the sign-in, if `wall.c2o.live` shows anything
-but the wall page, or if a write gets through. Check by hand in a private window too: a browser
+but the wall page, if the public site lacks its headers or shows anything signed-in, or if a write
+gets through. Check by hand in a private window too: a browser
 already signed in to c2o.live is let through without a prompt, so your own browser cannot tell
 you what is public.
 
@@ -294,15 +301,17 @@ gcloud compute addresses describe c2o-lb-ip --global --format='value(address)'
 ```
 
 At <https://account.squarespace.com/domains> → **c2o.live → DNS**, first **delete** any existing records
-on these names that point elsewhere. Look for the A, AAAA and CNAME records on `@`, `ops`, `plan`, `sim`
-and `link`. A domain moved from Google Domains or set up by Squarespace may carry preset records
+on these names that point elsewhere. Look for the A, AAAA and CNAME records on `@`, `app`, `ops`, `plan`,
+`sim` and `link`. A domain moved from Google Domains or set up by Squarespace may carry preset records
 (*Squarespace Defaults*, parked-page A records, a `www` CNAME). `www` itself may stay. Also turn off any
-domain forwarding on the bare domain. Then **Add record** for each name below (fourteen in all; the
-last nine are the tool pages, the wall display, SpaceCDF and the engineering tools):
+domain forwarding on the bare domain. Then **Add record** for each name below (fifteen in all; `app` is
+the welcome page, the last nine are the tool pages, the wall display, SpaceCDF and the engineering
+tools; add `www` too only with `SITE_WWW=yes`, after deleting the Squarespace `www` CNAME):
 
 | Name (host) | Type | Data | TTL |
 |---|---|---|---|
 | `@` | A | *LB IP* | 1 hour (3600) or less |
+| `app` | A | *LB IP* | same |
 | `ops` | A | *LB IP* | same |
 | `plan` | A | *LB IP* | same |
 | `sim` | A | *LB IP* | same |
@@ -321,7 +330,7 @@ address rather than the LB IP: see [Voice loops](#voice-loops). `setup.sh` print
 Check from Cloud Shell; every name must print the LB IP:
 
 ```bash
-for h in c2o.live ops plan sim link tm orbit radio docs design tools scenarios adcs; do
+for h in c2o.live app ops plan sim link tm orbit radio docs design tools scenarios adcs; do
   case $h in *.*) n=$h ;; *) n=$h.c2o.live ;; esac; echo "$n $(dig +short "$n" A)"; done
 ```
 
@@ -332,8 +341,9 @@ gcloud compute ssl-certificates describe c2o-cert --global --format='yaml(manage
 gcloud compute ssl-certificates list --global --filter='name ~ ^c2o-cert-tools' --format='yaml(name,managed)'
 ```
 
-`c2o-cert` covers the five main names; `c2o-cert-tools-<hash>` covers the tool pages and SpaceCDF. They
-provision independently, so the main site can be up while the tool pages are still waiting. The hash
+`c2o-cert` covers the five main names; `c2o-cert-tools-<hash>` covers the tool pages and SpaceCDF;
+`c2o-cert-app` covers `app.c2o.live` (and `c2o-cert-www` covers `www` with `SITE_WWW=yes`). They
+provision independently, so the main site can be up while the others are still waiting. The hash
 follows the list of tool names: if that list changes, `setup.sh` makes a new certificate, swaps it in
 and deletes the old one, and the tool pages are briefly on the old one until the new one is ACTIVE.
 
@@ -494,7 +504,8 @@ Use a private browser window for each identity.
 | 5 | Browser, a personal Gmail account → ops.c2o.live | Refused by Google (not an internal user) |
 | 6 | Browser, `test.student@c2o.live` → ops.c2o.live | Password, then 2SV enrolment or prompt, then the **MCS** |
 | 7 | Same student → plan.c2o.live | Planner |
-| 7b | Same student → https://c2o.live | The welcome page: "Signed in as test.student@c2o.live", every screen with its status; the simulator link reads "No simulator connected" until one binds |
+| 7b | Same student → https://app.c2o.live | The welcome page: "Signed in as test.student@c2o.live", every screen with its status; the simulator link reads "No simulator connected" until one binds |
+| 7c | Private window, no sign-in → https://c2o.live | The public site; "Sign in" leads to app.c2o.live |
 | 8 | Same student → sim.c2o.live | IAP "You don't have access" |
 | 9 | Instructor → sim.c2o.live | Instructor console (through the link) |
 | 10 | Instructor → sim.c2o.live/link-status | JSON, `"state": "UP"` |
@@ -549,7 +560,7 @@ schedule does not recreate it after `c2o down --all`. Between terms: `c2o schedu
 | `c2o users suspend jdoe` / `unsuspend` | Block or allow sign-in; the account still uses a seat |
 | `c2o users remove jdoe` | Delete the account and free a seat. Permanent for the person; administrators are refused (use the Admin console for them) |
 
-They sign in at <https://c2o.live> (the welcome page), change their password and enrol 2SV within
+They sign in at <https://app.c2o.live> (the welcome page), change their password and enrol 2SV within
 the enrolment period. At the end of term, `suspend` or `remove` accounts; removing frees a place
 under the 50-user cap. Passwords and the access token never appear on a command line (`ps`): they
 travel in temporary files readable only by you, deleted at once.
@@ -873,10 +884,119 @@ snapshots (`--storage-location`), and the secrets (user-managed replication in `
 The load balancer is Google's global front end: visitors connect at Google's nearest edge, which
 forwards to the Toronto VMs; it stores nothing.
 
+## Public site
+
+Decided by Franz Newland on 2026-12-06: what needs little computing is open to everyone without signing
+in, and everything else says to contact him at franz.newland@gmail.com. `https://c2o.live` is that open
+part; the signed-in welcome page moved to `https://app.c2o.live`. The tools, SpaceCDF, the simulator and
+every other screen keep their addresses and their sign-in.
+
+**What is public.** Static pages in English and French (language switch, light and dark, no cookies,
+no tracking, no request to any other site), generated by `deploy/public_site/build.py`:
+
+| Address | What |
+|---|---|
+| `/` | What C2O is, the seven lifecycle stages with the tools in each, what is open here and what needs an account, the contact line |
+| `/tools/<tool>/` | Tool guide, one page per tool and per operations screen: what it does, where it sits, what it needs and produces, pictures from the worked example |
+| `/example/` and `/example/<step>/` | The EOSAT-1 worked example (`tools/missions/eosat1`), read only: every step's cases, seeds, approval, actions and notes, and the stored results with charts (the tools host's own chart library) and tables. Checked against the package manifest (SHA-256) at build time |
+| `/docs/` | The PDFs `smo_common/downloads.yaml` lists for students, minus any that fail the content rules (the four ORBIT NORTH syllabi carry a second e-mail address and are left out); course videos only when built with `--videos` |
+| `/books/` | The volumes of `books/series.yaml` that are not drafts (D1, O1, O2, O3); the e-book only where `downloads.yaml` lists it for students (D1 in English and French; O1 to O3 are excluded there until released) |
+| `/access/` | Accounts and sign-in; also IAP's refusal page for a signed-in account without the role |
+
+**What is not.** Running anything (tools, SpaceCDF, simulator, mission control), loading or comparing
+the worked example, logbooks, workspaces, the draft books (`/drafts` on the apex redirects to
+`app.c2o.live`), instructor documents, anything `downloads.yaml` excludes, anything matching GNG1103,
+the worked example's internal reports (`LEARNER_JOURNEY.md`, `INDEPENDENT_CHECK.md`, `CORRECTIONS_V3.md`).
+The build's audit fails (and leaves nothing to push) on any of these, on a secret, an `.env` file, an
+e-mail address other than the contact address, a person's name in an approval, an absolute build path,
+a file from `deploy/` other than the site's own assets, a repository file git does not track, an
+external URL other than the contact mailto and the `app`/`tools`/screen hosts, an inline script or
+style (the Content-Security-Policy forbids them) or a restrictive marking (EXPORT_CHECK_SPEC MK-03/04).
+
+**How it is served.** Bucket `SITE_BUCKET` (default `<PROJECT>-site`) in `REGION`, uniform bucket-level
+access, readable by `allUsers`, no versioning, no soft delete, no usage logs; main page `index.html`,
+error page `404.html`. The load balancer reaches it through the backend bucket `c2o-be-site` (Cloud CDN
+off unless `SITE_CDN=yes`), which adds the headers of `deploy/public_site/headers.txt`:
+Strict-Transport-Security, X-Content-Type-Options, Referrer-Policy (no-referrer), X-Frame-Options and a
+Content-Security-Policy that allows only the site's own scripts, styles, images, fonts and media. The
+only logs are the load balancer's request logs, already in `c2o-logs` in Toronto; no IAP, so no account
+names in them. `setup.sh` creates all of it (`PUBLIC_SITE=yes`, the default).
+
+**Publish** (on the laptop or in Cloud Shell, from the repository root; python3 with pyyaml and
+`pdftotext` from poppler):
+
+```bash
+git push                      # the audit requires every published file to be in the repository
+c2o site build                # -> deploy/public_site/out, audited; prints what it left out and why
+python3 deploy/public_site/serve.py deploy/public_site/out     # optional: look at http://127.0.0.1:8085
+c2o site push                 # copies only changed files; deletes files no longer in the build
+c2o check                     # the public site answers, app.c2o.live and every screen ask for sign-in
+```
+
+`c2o site build --videos` adds the course videos published by `video/` (`sim/workspace/videos`; MP4,
+captions, poster and transcript only, never the narration review); `--noindex` asks search engines not
+to index the site. Accessibility and screenshots: `python3 deploy/public_site/check_site.py` (Playwright
+with Chromium and axe-core, installed locally). Tests: `python3 -m pytest deploy/public_site/tests`.
+
+**Take it down quickly:** `c2o site down` removes the public read permission; visitors get 403 within
+about a minute and the files stay in the bucket (`c2o site up` reverses it). By hand:
+`gcloud storage buckets remove-iam-policy-binding gs://c2o-live-prod-site --member=allUsers --role=roles/storage.objectViewer`.
+
+**Org policies.** New organisations come with "secure by default" policies, and two of them stop a
+public bucket:
+
+1. `iam.allowedPolicyMemberDomains` (domain-restricted sharing) refuses `allUsers`. `setup.sh` warns
+   "could not be made public" and carries on. The narrowest fix is an exception for resources carrying
+   a tag, put on the bucket only. As `admin@c2o.live`, with `ORG` the organisation ID and `CUST` the
+   directory customer ID (`gcloud organizations list` shows both) **[verify]**:
+   ```bash
+   gcloud resource-manager tags keys create c2o-public --parent=organizations/$ORG
+   gcloud resource-manager tags values create yes --parent=$ORG/c2o-public
+   gcloud resource-manager tags bindings create --tag-value=$ORG/c2o-public/yes \
+       --parent=//storage.googleapis.com/projects/_/buckets/c2o-live-prod-site --location=northamerica-northeast2
+   cat > /tmp/drs.yaml <<EOF
+   name: projects/c2o-live-prod/policies/iam.allowedPolicyMemberDomains
+   spec:
+     rules:
+     - condition: {expression: "resource.matchTag('$ORG/c2o-public', 'yes')"}
+       allowAll: true
+     - values: {allowedValues: ["$CUST"]}
+   EOF
+   gcloud org-policies set-policy /tmp/drs.yaml
+   ```
+   The rest of the project keeps refusing outside accounts. (Coarser: `allowAll: true` with no
+   condition on the project; that also lets an owner add a Gmail account to the project's IAM.)
+2. `storage.publicAccessPrevention` keeps every bucket private. Same tag, a project policy with
+   `- condition: {expression: "resource.matchTag('$ORG/c2o-public', 'yes')"}` / `enforce: false` then
+   `- enforce: true`, set with `gcloud org-policies set-policy`. Then rerun `setup.sh`.
+3. `gcp.resourceLocations` (`in:canada-locations`, set by `setup.sh`) is met: the bucket is in
+   `REGION`; the backend bucket and certificates are global resources outside its scope.
+
+Setting these needs the Organization Policy Administrator and Tag Administrator roles on the
+organisation. If the owner does not want to relax them, use the fallback below.
+
+**Fallback without a public bucket (designed, not built).** Serve the same `out/` tree from the ground
+VM: a compose service `site` (`nginx:alpine`, read-only root, the tree mounted read-only from
+`/opt/c2o/deploy/public_site/out`, the headers of `headers.txt` in its config, GET and HEAD only) on
+port 8089 of the internal address; firewall `c2o-allow-lb` gains `tcp:8089`; a named port
+`site:8089`, a health check `/`, a backend service `c2o-be-site-vm` with Cloud Armor and IAP
+**disabled**, and the apex host rule pointing at it instead of the backend bucket. `c2o site push`
+would copy the tree with `gcloud compute scp` like `c2o drafts push`. The cost is the catch: the public
+site is down whenever the ground VM is stopped (`c2o down`, the class schedule), and it puts a
+public, unauthenticated path on the VM that runs mission control.
+
+**Cost** (list prices, Toronto, December 2026, **[verify]**): storage of about 90 MB, under CAD 0.01 a
+month; requests, a few cents per hundred thousand; the load balancer is already paid for (same
+forwarding rules, no new hourly charge); what grows with visitors is internet egress at about
+USD 0.12/GiB plus load-balancer data processing at USD 0.008/GiB. The textbook PDFs are the large
+files (about 25 MB each): a hundred downloads a month is about 2.5 GB, roughly CAD 0.45. Cloud CDN
+(`SITE_CDN=yes`) lowers egress per GiB for popular files but adds its own cache fill charges.
+
 ## Draft books for review
 
 The first drafts of the open space book series (the 17 volumes with `status: draft` in
-`books/series.yaml`) can be read and annotated at **`https://c2o.live/drafts`**. Only the instructors
+`books/series.yaml`) can be read and annotated at **`https://app.c2o.live/drafts`** (the old address
+`c2o.live/drafts` redirects there). Only the instructors
 and the accounts in `DRAFT_REVIEWERS` see the link on the welcome page; everyone else, students
 included, gets 403 on every drafts page and file. Each volume page shows the PDF beside a notes panel:
 a reviewer gives the printed page number, a kind (correction, question, needs a ruling, style,
@@ -896,8 +1016,9 @@ CSV from `/drafts`. Notes are kept on the ground VM in `workspace/draft-review/`
    python3 books/kit/publish_drafts.py      # -> sim/workspace/drafts (e-book PDF, cover, REVIEW.md per volume)
    c2o drafts push                          # about 230 MB; replaces the drafts on the ground VM
    ```
-3. **Check** in a private window signed in as a student: `c2o.live` shows no "Drafts for review"
-   link and `c2o.live/drafts` answers 403.
+3. **Check** in a private window signed in as a student: `app.c2o.live` shows no "Drafts for review"
+   link and `app.c2o.live/drafts` answers 403. The public site never lists or links a draft volume
+   (its build fails if it does).
 
 The zone in step 1 is `ZONE` from `c2o.env`. The files are served by the welcome
 page itself (`sim/tools/draft_library.py`), never as a static folder, so a file the catalogue does
@@ -923,6 +1044,7 @@ your billing account is in CAD, Google bills its own CAD prices. Month = 730 h. 
 | Internet egress, premium tier (~30 / 10 GiB) | $0.12/GiB after 1 GiB free | $3.48 | $1.08 |
 | LB IP address | free while attached to a forwarding rule | $0 | $0 |
 | IAP, Cloud Identity Free, Secret Manager (<6 versions), Logging (<50 GiB) | free tier | $0 | $0 |
+| Public site: bucket storage, requests, egress (~2 GiB) | see [Public site](#public-site) | ≈ $0.30 | ≈ $0.30 |
 | **Total USD** | | **≈ $153** | **≈ $44** |
 | **Total CAD (×1.39)** | | **≈ CAD 212** | **≈ CAD 61** |
 
@@ -951,8 +1073,9 @@ it is idle or saturated (`gcloud compute instances set-machine-type`, VM stopped
    billing link and Cloud Identity remain.
    *Or*, if the project holds nothing else: `gcloud projects delete c2o-live-prod`. Google keeps it
    recoverable for 30 days, and billing stops at once.
-3. Delete the A records at Squarespace (fourteen, including the tool pages, SpaceCDF and the
-   engineering tools, plus `voice` and `voice-turn`).
+3. Delete the A records at Squarespace (fifteen, including `app`, the tool pages, SpaceCDF and the
+   engineering tools, plus `voice` and `voice-turn`, and `www` if you added it). `teardown.sh` also
+   deletes the public site's bucket and every file in it.
 4. Cloud Identity Free costs nothing, so keep it for next term. To close it, delete the users, then
    remove the subscription in the Admin console under *Billing*.
 
@@ -1051,6 +1174,15 @@ ShellCheck 0.11.0, **without any Google Cloud credentials**:
   `voice-bootstrap.sh` rendered its config against stub metadata and Secret
   Manager, and that `livekit.yaml` was loaded by the same server binary. Not checked: Caddy's
   certificates and TURN/TLS on the real VM, and a class-sized load **[verify]**.
+
+- **Public site (2026-12-06):** `deploy/public_site/tests` build the real site (68 pages per language,
+  about 90 MB) and check the audit, the exclusions, the manifest, both languages, every link and the
+  bucket-like local server; `check_site.py` ran axe-core 4.14 on home, a tool page, the mission page
+  and a step page (and docs, books, accounts) in light and dark, EN and FR, 1280 and 375 px: no
+  violations, no console or CSP errors, nothing wider than 375 px. `setup.sh`, `teardown.sh` and
+  `c2o site push|down` ran against a stub gcloud (`test_deploy_site.py`). Not checked: the bucket, the
+  org-policy exception, the backend bucket's headers and IAP's access-denied page in a real project
+  **[verify]**.
 
 **Not checked (needs a real project):** anything that calls Google: API enablement, resource creation,
 IAP with the Google-managed client, WebSockets through IAP and the 3600 s reconnect, health-check

@@ -997,8 +997,14 @@ FAKE_CURL = r"""#!/bin/bash
 # fake curl: decide by URL
 out=""; hdr=""; m=GET; url=""
 while [ $# -gt 0 ]; do case "$1" in -o) out="$2"; shift;; -D) hdr="$2"; shift;; -X) m="$2"; shift;; -w|--max-time|-d|--resolve) shift;; -*) ;; *) url="$1";; esac; shift; done
-code=302; loc="https://accounts.google.com/o/oauth2"; body=""
+code=302; loc="https://accounts.google.com/o/oauth2"; body=""; extra=""
+SITE_HDRS=$'Content-Security-Policy: default-src \'none\'\r\nStrict-Transport-Security: max-age=31536000\r\nX-Content-Type-Options: nosniff\r\n'
 case "$m:$url" in
+  GET:https://c2o.live/) code=200; loc=""; body="${SITE_BODY:-<link rel=\"canonical\" href=\"https://c2o.live/\">}"; extra="${SITE_HEADERS-$SITE_HDRS}";;
+  GET:https://c2o.live/fr/) code=200; loc=""; extra="$SITE_HDRS";;
+  GET:https://c2o.live/drafts) code=302; loc="https://app.c2o.live/drafts";;
+  GET:https://c2o.live/*) code=404; loc=""; extra="$SITE_HDRS";;
+  GET:http://c2o.live/) code=301; loc="https://c2o.live/";;
   GET:https://wall.*/) code=200; loc=""; body="${WALL_BODY:-<script src=/static/modern/wide.js>}";;
   POST:https://wall.*) code=405; loc="";;
   GET:http://wall.*) code=301; loc="https://wall.c2o.live/";;
@@ -1006,7 +1012,7 @@ case "$m:$url" in
   GET:https://ops.*/vr*) code=400; loc="";;
   GET:https://c2o-check-unknown*) code=302; loc="https://c2o.live/";;
 esac
-printf '%s' "$body" > "$out"; { echo "HTTP/1.1 $code"; [ -n "$loc" ] && printf 'Location: %s\r\n' "$loc"; } > "$hdr"
+printf '%s' "$body" > "$out"; { echo "HTTP/1.1 $code"; [ -n "$loc" ] && printf 'Location: %s\r\n' "$loc"; printf '%s' "$extra"; } > "$hdr"
 printf '%s' "$code"
 """
 
@@ -1028,7 +1034,16 @@ def test_check_passes_on_a_correct_site(tmp_path):
     assert "RESULT: PASS" in r.stdout and "FAIL" not in r.stdout
     for host in ("ops.", "plan.", "sim.", "design.", "scenarios."):
         assert f"PASS  {host}" in r.stdout
-    assert "wall page" in r.stdout and "redirected to the welcome page" in r.stdout
+    assert "wall page" in r.stdout and "never to a screen" in r.stdout
+    # the public site at the apex, the welcome page at app.
+    assert "PASS  c2o.live shows the public site" in r.stdout and "PASS  app.c2o.live asks for sign-in" in r.stdout
+    assert "PASS  c2o.live sends its security headers" in r.stdout and "goes to app.c2o.live" in r.stdout
+
+
+def test_check_fails_when_the_public_site_shows_signed_in_content_or_lacks_headers(tmp_path):
+    r = _check(tmp_path, SITE_BODY='<link rel="canonical" href="https://c2o.live/"> Signed in as x', SITE_HEADERS="")
+    assert r.returncode == 1
+    assert "shows signed-in content" in r.stdout and "lacks a security header" in r.stdout
 
 
 def test_check_fails_when_the_wall_shows_mission_control(tmp_path):

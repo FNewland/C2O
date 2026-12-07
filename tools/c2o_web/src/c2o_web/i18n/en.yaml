@@ -160,6 +160,7 @@ view.axis.momentum_mnms: momentum (mN·m·s)
 view.eclipse: Eclipse
 
 admin.title: Tool usage
+contact.line: "To use the tools, the design tool or the simulator, contact Franz Newland at"
 admin.only: This page is for instructors.
 admin.privacy: "Counts only. Nobody, instructors included, can read another person's cases or results here; students download them to hand them in."
 admin.workspaces: Workspaces
@@ -176,7 +177,7 @@ admin.by_tool: By tool
 admin.tool: Tool
 
 auth.title: Sign-in needed
-auth.no_token: "This page is only reached through the C2O sign-in. Open it from https://c2o.live."
+auth.no_token: "This page is only reached through the C2O sign-in. Open it from https://app.c2o.live."
 auth.bad_token: Your sign-in could not be verified. Reload the page; if it persists, sign out and in again.
 auth.bad_identity: Your sign-in did not give a usable account name.
 auth.audience_unset: "The server is not yet set up to verify sign-ins (C2O_WEB_IAP_AUDIENCES is empty). An administrator must rerun deploy/gcp/setup.sh, then refresh the ground VM."

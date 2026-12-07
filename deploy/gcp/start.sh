@@ -69,8 +69,9 @@ if [ "$wait" = yes ]; then
 fi
 
 log "Ready"
-if [ "$INCLUDE_APEX" = yes ]; then
-    printf '    %-17s https://%-14s (students + instructors; links to every screen below)\n' "Welcome page" "$DOMAIN"
+printf '    %-17s https://%-14s (students + instructors; links to every screen below)\n' "Welcome page" "$HOST_APP"
+if [ "$INCLUDE_APEX" = yes ] && [ "$PUBLIC_SITE" = yes ]; then
+    printf '    %-17s https://%-14s (everyone, no sign-in; c2o site push)\n' "Public site" "$DOMAIN"
 fi
 cat <<EOF
     MCS               https://$HOST_OPS       (students + instructors)

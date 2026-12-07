@@ -97,6 +97,16 @@ async def body_json(request) -> dict:
     return data
 
 
+#: Who to ask for access (the owner's decision of 2026-12-06); C2O_CONTACT_EMAIL overrides it.
+CONTACT_EMAIL = os.environ.get("C2O_CONTACT_EMAIL", "franz.newland@gmail.com").strip() or "franz.newland@gmail.com"
+
+
+def contact_html(request) -> str:
+    """The contact line, on every page that refuses an account (no role, no sign-in)."""
+    mail = f'<a href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a>'
+    return f'<p class="contact">{e(_t(request, "contact.line"))} {mail}.</p>'
+
+
 # ---------------------------------------------------------------------- middleware
 @web.middleware
 async def mw(request, handler):
@@ -117,8 +127,8 @@ async def mw(request, handler):
             resp = web.json_response({"error": exc.key, "message": _t(request, exc.key)}, status=401)
         else:
             resp = web.Response(text=page(request, _t(request, "auth.title"),
-                                          f'<h1>{e(_t(request, "auth.title"))}</h1><p>{e(_t(request, exc.key))}</p>',
-                                          who=None), content_type="text/html", status=401)
+                                          f'<h1>{e(_t(request, "auth.title"))}</h1><p>{e(_t(request, exc.key))}</p>'
+                                          + contact_html(request), who=None), content_type="text/html", status=401)
     except ws_mod.WorkspaceError as exc:
         kw = dict(exc.kw)
         status = 429 if exc.key in ("err.queue_full", "err.one_at_a_time") else (
@@ -355,7 +365,8 @@ async def admin(request):
     p = await person(request)
     if not p.instructor:
         return web.Response(text=page(request, _t(request, "admin.title"),
-                                      f'<h1>{e(_t(request, "admin.title"))}</h1><p>{e(_t(request, "admin.only"))}</p>', p),
+                                      f'<h1>{e(_t(request, "admin.title"))}</h1><p>{e(_t(request, "admin.only"))}</p>'
+                                      + contact_html(request), p),
                             content_type="text/html", status=403)
     cfg = request.app["cfg"]
     u = await asyncio.get_running_loop().run_in_executor(None, ws_mod.usage, cfg.data_dir)

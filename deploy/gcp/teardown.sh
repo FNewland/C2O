@@ -32,6 +32,9 @@ del compute target-http-proxies describe "$T_HTTP" --global -- compute target-ht
 del compute url-maps describe "$URLMAP" --global -- compute url-maps delete "$URLMAP" --global
 del compute url-maps describe "$REDIRECT_MAP" --global -- compute url-maps delete "$REDIRECT_MAP" --global
 del compute ssl-certificates describe "$CERT" --global -- compute ssl-certificates delete "$CERT" --global
+for c in "$CERT_APP" "$CERT_WWW"; do
+    del compute ssl-certificates describe "$c" --global -- compute ssl-certificates delete "$c" --global
+done
 for c in $(gcloud compute ssl-certificates list --global --filter="name ~ ^$CERT_TOOLS_PREFIX" --format='value(name)' 2>/dev/null); do
     del compute ssl-certificates describe "$c" --global -- compute ssl-certificates delete "$c" --global
 done
@@ -49,6 +52,12 @@ for h in "$HC_PORTAL" "$HC_OPS" "$HC_PLAN" "$HC_SIM" "$HC_LINK" $(printf "$PREFI
     del compute health-checks describe "$h" --global -- compute health-checks delete "$h" --global
 done
 del compute security-policies describe "$ARMOR" -- compute security-policies delete "$ARMOR"
+# The public site: its backend bucket, then the bucket and every file in it.
+del compute backend-buckets describe "$BE_SITE" -- compute backend-buckets delete "$BE_SITE"
+if gcloud storage buckets describe "gs://$SITE_BUCKET" --format='value(name)' >/dev/null 2>&1; then
+    info "deleting: gs://$SITE_BUCKET and its files (the public site; rebuild with c2o site build)"
+    gcloud storage rm --recursive "gs://$SITE_BUCKET" --quiet || warn "could not delete gs://$SITE_BUCKET; delete it by hand"
+fi
 for g in "$IG" "$IG_SIM"; do
     del compute instance-groups unmanaged describe "$g" --zone="$ZONE" -- compute instance-groups unmanaged delete "$g" --zone="$ZONE"
 done

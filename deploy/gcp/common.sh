@@ -47,6 +47,12 @@ VOICE_INSTRUCTORS="${VOICE_INSTRUCTORS:-}"   # emails with the instructor role o
 VIDEO_REVIEWERS="${VIDEO_REVIEWERS:-}"       # emails who may review course-video narration
 DRAFT_REVIEWERS="${DRAFT_REVIEWERS:-}"       # emails who may read and annotate the draft books (/drafts)
 VOICE_ACME_EMAIL="${VOICE_ACME_EMAIL:-}"     # Let's Encrypt contact (optional)
+# Public site (README "Public site"): https://$DOMAIN/ is a static site in a Cloud Storage
+# bucket, open without sign-in; the signed-in welcome page is at https://app.$DOMAIN/.
+PUBLIC_SITE="${PUBLIC_SITE:-yes}"            # no: the apex shows the welcome page, as before
+SITE_BUCKET="${SITE_BUCKET:-$PROJECT-site}"  # bucket names are global: the project id makes it unique
+SITE_WWW="${SITE_WWW:-no}"                   # yes: www.$DOMAIN redirects to $DOMAIN (needs its A record first)
+SITE_CDN="${SITE_CDN:-no}"                   # yes: Cloud CDN on the bucket (cache at Google's edge)
 
 # Every gcloud call goes to this project, whatever the Cloud Shell default is.
 export CLOUDSDK_CORE_PROJECT="$PROJECT"
@@ -122,6 +128,7 @@ BE_SIM="$PREFIX-be-sim"
 BE_LINK="$PREFIX-be-link"
 BE_PORTAL="$PREFIX-be-portal"
 BE_VR="$PREFIX-be-vr"          # ops.$DOMAIN/vr*: the VR headset streams and requests, no sign-in
+BE_SITE="$PREFIX-be-site"      # $DOMAIN (and www): the public site's bucket, no sign-in
 ARMOR="$PREFIX-armor"
 URLMAP="$PREFIX-urlmap"
 REDIRECT_MAP="$PREFIX-http-redirect"
@@ -149,6 +156,9 @@ HOST_OPS="ops.$DOMAIN"
 HOST_PLAN="plan.$DOMAIN"
 HOST_SIM="sim.$DOMAIN"
 HOST_LINK="link.$DOMAIN"
+HOST_APP="app.$DOMAIN"                # the signed-in welcome page (portal.py)
+HOST_WWW="www.$DOMAIN"
+SITE_DIR="$REPO_ROOT/deploy/public_site"
 HOST_VOICE="voice.$DOMAIN"            # A record -> the voice VM's own IP (not the LB)
 HOST_VOICE_TURN="voice-turn.$DOMAIN"  # same IP; TURN/TLS needs its own name and certificate
 CERT_DOMAINS="$HOST_OPS,$HOST_PLAN,$HOST_SIM,$HOST_LINK"
@@ -180,6 +190,9 @@ adcs      adcs       8097 sim    instructors ADCS failure viewer
 # it in and delete the old one.
 TOOL_HOSTS="$(awk 'NF{printf "%s%s.'"$DOMAIN"'", (n++?",":""), $2}' <<<"$TOOLS")"
 CERT_TOOLS_PREFIX="$PREFIX-cert-tools"
+# app. and www. get certificates of their own for the same reason: the main one never changes.
+CERT_APP="$PREFIX-cert-app"
+CERT_WWW="$PREFIX-cert-www"
 
 # ── Helpers ─────────────────────────────────────────────────────────────
 # exists <gcloud args...>: true if `gcloud <args> --format=value(name)` succeeds.

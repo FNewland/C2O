@@ -160,6 +160,7 @@ view.axis.momentum_mnms: moment cinétique (mN·m·s)
 view.eclipse: Éclipse
 
 admin.title: Utilisation des outils
+contact.line: "Pour utiliser les outils, l'outil de conception ou le simulateur, écrivez à Franz Newland à l'adresse"
 admin.only: Cette page est réservée au personnel enseignant.
 admin.privacy: "Des totaux seulement. Personne, pas même le personnel enseignant, ne peut lire ici les cas ou résultats d'une autre personne ; les étudiants les téléchargent pour les remettre."
 admin.workspaces: Espaces de travail
@@ -176,7 +177,7 @@ admin.by_tool: Par outil
 admin.tool: Outil
 
 auth.title: Connexion requise
-auth.no_token: "Cette page n'est accessible qu'au travers de la connexion C2O. Ouvrez-la depuis https://c2o.live."
+auth.no_token: "Cette page n'est accessible qu'au travers de la connexion C2O. Ouvrez-la depuis https://app.c2o.live."
 auth.bad_token: Votre connexion n'a pas pu être vérifiée. Rechargez la page ; si le problème persiste, déconnectez-vous puis reconnectez-vous.
 auth.bad_identity: Votre connexion n'a pas fourni de nom de compte utilisable.
 auth.audience_unset: "Le serveur n'est pas encore configuré pour vérifier les connexions (C2O_WEB_IAP_AUDIENCES est vide). Un administrateur doit relancer deploy/gcp/setup.sh, puis rafraîchir la VM sol."

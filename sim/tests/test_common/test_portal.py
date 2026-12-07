@@ -583,3 +583,34 @@ def test_gcp_routes_the_apex_to_the_portal():
     env = (GCP / "env" / "ground.env.example").read_text()
     assert "SMO_PORTAL_DOMAIN=@DOMAIN@" in env
     assert "Welcome page" in (GCP / "start.sh").read_text()
+
+
+def test_gcp_routes_app_to_the_portal_and_the_apex_to_the_public_site():
+    """Since 2026-12-06 the welcome page is app.<domain>; the apex is the public site
+    (deploy/public_site, a bucket without IAP) unless PUBLIC_SITE=no."""
+    if not GCP.exists():
+        pytest.skip("deploy/gcp not in this checkout")
+    common = (GCP / "common.sh").read_text()
+    setup = (GCP / "setup.sh").read_text()
+    assert 'HOST_APP="app.$DOMAIN"' in common and 'PUBLIC_SITE="${PUBLIC_SITE:-yes}"' in common
+    assert "    - $HOST_APP\n    pathMatcher: portal" in setup
+    assert "pathMatcher: site" in setup and '$(bb "$BE_SITE")' in setup
+    assert 'gcloud compute ssl-certificates create "$CERT_APP" --global --domains="$HOST_APP"' in setup
+    assert "accessDeniedPageUri: https://$DOMAIN/access/" in setup
+
+
+async def test_students_get_the_contact_line(monkeypatch):
+    monkeypatch.setenv("SMO_INSTRUCTORS", "prof@c2o.live")
+    cfg = pt.Config.from_env({"SMO_PORTAL_DOMAIN": "c2o.live"})
+    c = await _client(pt.create_app(cfg, FakeProber(cfg, {})))
+    h = lambda u: {pt.IAP_USER_HEADER: f"accounts.google.com:{u}"}
+    try:
+        stu = await (await c.get("/", headers=h("student@c2o.live"))).text()
+        prof = await (await c.get("/", headers=h("prof@c2o.live"))).text()
+    finally:
+        await c.close()
+    line = 'href="mailto:franz.newland@gmail.com"'
+    assert line in _between(stu, 'id="instructor"', "</section>")
+    assert line not in prof
+    fr = json.loads(CATALOG.read_text(encoding="utf-8"))
+    assert fr[pt.CONTACT_TEXT].startswith("Pour utiliser les outils")
