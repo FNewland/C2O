@@ -32,7 +32,10 @@ import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-for cand in (HERE, HERE.parents[2] / "sim" / "tools"):
+# Deployed, this file sits at /workspace/main.py with c2o_registry/ beside it: HERE has too few
+# parents for the repository layout, so that candidate is only tried when it exists.
+_repo_tools = [HERE.parents[2] / "sim" / "tools"] if len(HERE.parents) > 2 else []
+for cand in (HERE, *_repo_tools):
     if (cand / "c2o_registry").is_dir() and str(cand) not in sys.path:
         sys.path.insert(0, str(cand))
         break

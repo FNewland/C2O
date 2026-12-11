@@ -1245,13 +1245,13 @@ cmd_site() {
             require_gcloud_login
             log "Taking the public site offline: removing public read on $B"
             gcloud storage buckets remove-iam-policy-binding "$B" --member=allUsers \
-                --role=roles/storage.objectViewer >/dev/null || die "could not remove the public read permission"
+                --role=roles/storage.objectViewer --condition=None >/dev/null || die "could not remove the public read permission"
             info "Visitors get 403 within about a minute. The files stay in the bucket; c2o site up puts it back."
             ;;
         up)
             require_gcloud_login
             gcloud storage buckets add-iam-policy-binding "$B" --member=allUsers \
-                --role=roles/storage.objectViewer >/dev/null \
+                --role=roles/storage.objectViewer --condition=None >/dev/null \
                 || die "refused: usually the org policy iam.allowedPolicyMemberDomains (README \"Public site\")"
             log "The public site is readable again: https://$DOMAIN/"
             ;;

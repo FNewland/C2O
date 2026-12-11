@@ -537,7 +537,7 @@ if [ "$PUBLIC_SITE" = yes ]; then
     fi
     site_err="$(mktemp)"
     if gcloud storage buckets add-iam-policy-binding "gs://$SITE_BUCKET" --member=allUsers \
-            --role=roles/storage.objectViewer >/dev/null 2>"$site_err"; then
+            --role=roles/storage.objectViewer --condition=None >/dev/null 2>"$site_err"; then
         site_public=yes
         info "gs://$SITE_BUCKET is readable by anyone (allUsers: Storage Object Viewer)"
     else
@@ -628,6 +628,12 @@ if [ "$CONTROLLER" = yes ]; then
     fi
     gcloud compute instances add-metadata "$VM_GROUND" --zone="$ZONE" \
         --metadata="c2o-control-bucket=$CONTROL_BUCKET" >/dev/null
+    # The function is built by Cloud Build as the project's default compute service account.
+    # In a new organisation that account starts with no roles, and the build fails with
+    # "missing permission on the build service account". Give it the builder role only.
+    ctl_build_sa="$(gcloud projects describe "$PROJECT" --format='value(projectNumber)')-compute@developer.gserviceaccount.com"
+    retry gcloud projects add-iam-policy-binding "$PROJECT" --member="serviceAccount:$ctl_build_sa" \
+        --role=roles/cloudbuild.builds.builder --condition=None --quiet >/dev/null
     deploy_controller
     retry gcloud functions add-invoker-policy-binding "$CTL_FN" --region="$REGION" \
         --member="serviceAccount:$SA_CTL_EMAIL" >/dev/null
