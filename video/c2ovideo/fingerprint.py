@@ -134,9 +134,14 @@ def status(sb, langs: list[str]) -> tuple[bool, str]:
         return True, "never built here"
     if not set(langs) <= set(rec.get("langs") or []):
         return True, "a language is missing"
+    from .h5p import check_package
     for lang in langs:
-        if not (ROOT / "out" / sb.slug / f"{sb.slug}.{lang}.h5p").exists():
+        pkg = ROOT / "out" / sb.slug / f"{sb.slug}.{lang}.h5p"
+        if not pkg.exists():
             return True, f"{lang} package missing"
+        problem = check_package(pkg, lang)
+        if problem:
+            return True, f"{lang} package unusable: {problem}"
     fp = compute(sb)
     if fp != rec.get("fingerprint"):
         # a record from before the lexicon was fingerprinted by spoken text:

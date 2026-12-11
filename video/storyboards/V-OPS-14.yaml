@@ -1,0 +1,177 @@
+# Winter 2027 (WP3), NEW-OPS-INTRO. Opens the second half of the course: EOSAT-1 and how it relates
+# to the class design, the mission phases, what a pass is, why operators follow procedure cards,
+# and weeks 7 to 11. Homework of week 6 (opens with the week 6 notice, 22 February). Animated
+# page video/explainers/opsintro.html: renders now, without the simulator.
+id: V-OPS-14
+new_id: NEW-OPS-INTRO
+week: 7
+length_min: 6
+audience: all
+waits_on: []
+title:
+  en: "Introduction to operations: from the design to the control room"
+  fr: "Introduction à l’exploitation : de la conception à la salle de contrôle"
+summary:
+  en: "EOSAT-1, the spacecraft the class will fly, and how it relates to the class design; the mission phases; what a pass is; why operators follow procedure cards; and what weeks 7 to 11 ask of you."
+  fr: "EOSAT-1, le satellite que la classe va exploiter, et son lien avec la conception de la classe ; les phases de la mission ; ce qu’est un passage ; pourquoi les opérateurs suivent des fiches de procédure ; et ce que les semaines 7 à 11 vous demandent."
+outcome:
+  en: "After this video you can name the mission phases of EOSAT-1, explain why operations are planned around passes, and read the parts of a procedure card."
+  fr: "Après cette vidéo, vous savez nommer les phases de la mission EOSAT-1, expliquer pourquoi l’exploitation s’organise autour des passages, et lire les parties d’une fiche de procédure."
+apps:
+  viz: default
+fresh_stack: viz
+ties: {}
+sources:
+  - sim/configs/eosat1/mission.yaml
+  - sim/configs/eosat1/planning/ground_stations.yaml
+  - sim/configs/eosat1/procedures/procedure_index.yaml
+  - design/docs/orbit_north/winter2027/templates/ops_roles.en.md
+  - video/explainers/briefing.js
+
+setup:
+  - {goto: {app: viz, path: '/video/explainers/opsintro.html?lang={lang}', settle: 1.5}}
+
+steps:
+  - id: eosat
+    title: {en: "EOSAT-1 and your design", fr: "EOSAT-1 et votre conception"}
+    capture: >-
+      opsintro.html scene eosat: three facts cards, then the design role to console
+      position table.
+    say:
+      en: >-
+        From week 7 the class flies EOSAT-1. It is a six-unit CubeSat carrying a
+        multispectral imager with four bands for ocean colour, in a Sun-synchronous
+        orbit at about 513 kilometres, about fifteen orbits a day, with four ground
+        stations: Iqaluit, Inuvik, Svalbard and Troll. The class designed its own
+        mission in weeks 2 to 6. EOSAT-1 is a mission of the same kind with a full
+        simulator behind it, so the subsystems you sized are the ones you now operate.
+        Each design role has a console position that flies the same subsystems.
+      fr: >-
+        À partir de la semaine 7, la classe exploite EOSAT-1. C’est un CubeSat de six
+        unités qui porte un imageur multispectral à quatre bandes pour la couleur de
+        l’océan, sur une orbite héliosynchrone à environ 513 kilomètres, environ quinze
+        orbites par jour, avec quatre stations sol : Iqaluit, Inuvik, Svalbard et Troll.
+        La classe a conçu sa propre mission pendant les semaines 2 à 6. EOSAT-1 est une
+        mission du même type, avec un simulateur complet ; les sous-systèmes que vous
+        avez dimensionnés sont donc ceux que vous exploitez maintenant. Chaque rôle de
+        conception a un poste en salle de contrôle qui exploite les mêmes sous-systèmes.
+    do:
+      - {js: 'EX.play(''eosat'', ${say})'}
+
+  - id: phases
+    title: {en: "Mission phases", fr: "Les phases de la mission"}
+    capture: >-
+      opsintro.html scene phases.
+    say:
+      en: >-
+        A mission goes through phases. The launch and early orbit phase, or LEOP, takes
+        the spacecraft from a silent box after separation to a stable, powered satellite
+        in contact with the ground. Commissioning then checks out every subsystem in
+        turn, up to the first image. Routine operations follow: imaging, downlink and
+        daily health checks, until the end of life. Each phase ends in a state the next
+        one starts from. The procedure cards are numbered by phase, LEOP-001 to
+        LEOP-007, then the commissioning procedures COM-001 to COM-013, and each card
+        names the one that follows. Contingency and emergency cards can be needed in any
+        phase.
+      fr: >-
+        Une mission passe par des phases. La phase de lancement et de début d’orbite, la
+        LEOP, mène le satellite d’une boîte silencieuse après la séparation à un
+        satellite stable, alimenté et en contact avec le sol. La mise en service vérifie
+        ensuite chaque sous-système l’un après l’autre, jusqu’à la première image. Vient
+        l’exploitation courante : imagerie, transmission et contrôles de santé
+        quotidiens, jusqu’à la fin de vie. Chaque phase se termine dans un état d’où
+        part la suivante. Les fiches de procédure sont numérotées par phase, de LEOP-001
+        à LEOP-007, puis les procédures de mise en service, de COM-001 à COM-013, et
+        chaque fiche nomme celle qui la suit. Les fiches de contingence et d’urgence
+        peuvent servir dans toutes les phases.
+    do:
+      - {js: 'EX.play(''phases'', ${say})'}
+    question:
+      type: multichoice
+      text:
+        en: "Which phase checks out every subsystem in turn, up to the first image?"
+        fr: "Quelle phase vérifie chaque sous-système l’un après l’autre, jusqu’à la première image ?"
+      options:
+        - text: {en: "Commissioning.", fr: "La mise en service."}
+          correct: true
+        - text: {en: "LEOP.", fr: "La LEOP."}
+          why: {en: "LEOP brings the spacecraft from separation to a stable, powered state in contact with the ground.", fr: "La LEOP mène le satellite de la séparation à un état stable, alimenté et en contact avec le sol."}
+        - text: {en: "Routine operations.", fr: "L’exploitation courante."}
+
+  - id: pass
+    title: {en: "What a pass is", fr: "Ce qu’est un passage"}
+    capture: >-
+      opsintro.html scene pass.
+    say:
+      en: >-
+        A pass is the time the spacecraft is above a ground station's horizon. It begins
+        at acquisition of signal, AOS, and ends at loss of signal, LOS, about eight to
+        ten minutes later for EOSAT-1. Only during a pass can the team see telemetry,
+        send commands and bring data down. Between passes the spacecraft is on its own,
+        so whatever must happen then is loaded on board in advance. The team plans
+        around the passes: a pass plan for each one, a go poll before acquisition, and
+        the commands ready to send.
+      fr: >-
+        Un passage est le temps pendant lequel le satellite est au-dessus de l’horizon
+        d’une station sol. Il commence à l’acquisition du signal, l’AOS, et finit à la
+        perte du signal, la LOS, environ huit à dix minutes plus tard pour EOSAT-1.
+        C’est seulement pendant un passage que l’équipe voit la télémesure, envoie des
+        commandes et fait descendre des données. Entre deux passages, le satellite est
+        seul : ce qui doit se faire alors est chargé à bord à l’avance. L’équipe
+        s’organise autour des passages : un plan pour chacun, un scrutin go avant
+        l’acquisition, et les commandes prêtes à partir.
+    do:
+      - {js: 'EX.play(''pass'', ${say})'}
+    question:
+      type: truefalse
+      text:
+        en: "Between two passes, the team can still send urgent commands to EOSAT-1."
+        fr: "Entre deux passages, l’équipe peut encore envoyer des commandes urgentes à EOSAT-1."
+      answer: false
+
+  - id: cards
+    title: {en: "Why operators follow procedure cards", fr: "Pourquoi les opérateurs suivent des fiches de procédure"}
+    capture: >-
+      opsintro.html scene cards. Optional later: a still of LEOP-004 opened in the mission
+      control Procedures tab.
+    say:
+      en: >-
+        A procedure card starts from an entry state, the state the spacecraft must be
+        in. Each step gives the command to send and the value to verify, with a go or
+        no-go poll before the team goes on. The card ends in an exit state and names the
+        next card. Operators follow the card because the sequence was tested, and
+        because the whole team then knows where it is. When a step has to be done
+        differently, the operator records what was done and why.
+      fr: >-
+        Une fiche de procédure part d’un état d’entrée, l’état dans lequel doit se
+        trouver le satellite. Chaque étape donne la commande à envoyer et la valeur à
+        vérifier, avec un scrutin go ou no-go avant de continuer. La fiche se termine
+        dans un état de sortie et nomme la fiche suivante. Les opérateurs suivent la
+        fiche parce que la séquence a été éprouvée, et parce que toute l’équipe sait
+        alors où elle en est. Quand une étape doit se faire autrement, l’opérateur
+        consigne ce qui a été fait et pourquoi.
+    do:
+      - {js: 'EX.play(''cards'', ${say})'}
+
+  - id: weeks
+    title: {en: "What weeks 7 to 11 ask of you", fr: "Ce que vous demandent les semaines 7 à 11"}
+    capture: >-
+      opsintro.html scene weeks.
+    say:
+      en: >-
+        In week 7 you meet the tools, receive your team and your position, and walk
+        through the first pass together. In weeks 8 and 9 both teams walk through LEOP
+        and then commissioning, with some known contingencies. In weeks 10 and 11 one
+        team is on console for the whole evening while the other observes, and then the
+        teams swap; the instructor injects failures. The simulator runs only in these
+        timetabled sessions, and the welcome page of c2o.live shows your next one.
+      fr: >-
+        En semaine 7, vous découvrez les outils, recevez votre équipe et votre poste, et
+        parcourez ensemble le premier passage. En semaines 8 et 9, les deux équipes
+        parcourent la LEOP puis la mise en service, avec quelques contingences connues.
+        En semaines 10 et 11, une équipe est aux consoles toute la soirée pendant que
+        l’autre observe, puis les équipes échangent ; l’enseignant injecte des pannes.
+        Le simulateur ne fonctionne que pendant ces séances prévues, et la page
+        d’accueil de c2o.live affiche la prochaine.
+    do:
+      - {js: 'EX.play(''weeks'', ${say})'}

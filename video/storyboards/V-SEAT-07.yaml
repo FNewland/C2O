@@ -1,0 +1,187 @@
+# Winter 2027 (WP3), NEW-SEAT-COM. Introduces the Communications and on-board data handling role (SpaceCDF seat `comms_engineer`) before the
+# subteam weeks. Homework of week 2 for the people who hold the role; everyone by week 4.
+#
+# CAPTURE AFTER WP6 AND WP7 LAND: the role model (several people per role) and the guided task
+# list with the always-open logbook are being built now. Each step's ``capture`` says what must be
+# on screen; the ``do`` actions are placeholders until then. When both have landed: write the
+# actions against the real screens, run ``python -m c2ovideo validate V-SEAT-07``, a silent take
+# (``build V-SEAT-07 --tts silence --lang en``), and remove ``hold``.
+id: V-SEAT-07
+new_id: NEW-SEAT-COM
+week: 3
+length_min: 5
+audience: all
+waits_on: [WP6, WP7]
+hold: "capture after WP6 (roles in the room, several people per role) and WP7 (guided task list, logbook) land"
+title:
+  en: "Your subteam: Communications and on-board data handling"
+  fr: "Votre sous-équipe : Communications et gestion de bord"
+summary:
+  en: "The Communications and on-board data handling role in SpaceCDF: the link budget, band and licence; downlink volume against contact time; housekeeping telemetry as a design decision; the first tasks of week 3."
+  fr: "Le rôle Communications et gestion de bord dans SpaceCDF : bilan de liaison, bande et licence ; volume descendu face au temps de contact ; la télémesure de servitude comme décision de conception ; les premières tâches de la semaine 3."
+outcome:
+  en: "After this video you know what the Communications and on-board data handling role owns, who it works with, and your first three tasks in week 3."
+  fr: "Après cette vidéo, vous savez ce que possède le rôle Communications et gestion de bord, avec qui il travaille, et quelles sont vos trois premières tâches de la semaine 3."
+apps:
+  spacecdf: default
+ties:
+  decisions: [D-3.3-BAND, D-3.3-LINK, D-3.3-DATA]
+sources:
+  - design/configs/seats.yaml
+  - design/frontend/src/guide/tasks.ts
+  - design/frontend/src/guide/content.ts
+  - design/docs/orbit_north/winter2027/templates/design_roles.en.md
+
+setup:
+  - {goto: {app: spacecdf, path: '/?lang={lang}'}}
+
+steps:
+  - id: owns
+    title: {en: "What the role owns", fr: "Ce que possède le rôle"}
+    capture: >-
+      AFTER WP6/WP7: SpaceCDF on the class mission, signed in as an invented student who
+      holds the Communications and on-board data handling role (several people share it),
+      guided task list for week 3 open, logbook open beside the work. Open on the
+      spacecraft view, TT&C and OBC blocks; ring Analyses › link budget and the Licensing
+      tab.
+    say:
+      en: >-
+        This role owns the links between the spacecraft and the ground, the on-board
+        computer, and data storage: the communications and on-board data handling. In
+        SpaceCDF it opens on the spacecraft view with the analyses: the link budget, the
+        data budget, the radio band and licensing.
+      fr: >-
+        Ce rôle possède les liaisons entre le satellite et le sol, l’ordinateur de bord
+        et le stockage des données : les communications et la gestion de bord. Dans
+        SpaceCDF, il s’ouvre sur la vue du satellite avec les analyses : le bilan de
+        liaison, le bilan de données, la bande radio et les licences.
+    do:
+      - {wait: 1.0}
+
+  - id: link
+    title: {en: "The link budget, the band and the licence", fr: "Le bilan de liaison, la bande et la licence"}
+    capture: >-
+      Analyses › link budget at the lowest elevation, then the Licensing tab with the
+      band's filing.
+    say:
+      en: >-
+        The link budget adds up gains and losses from the transmitter to the receiver
+        and gives the margin left at the lowest elevation of a pass. The band you choose
+        fixes the antennas, the data rate you can reach, and the licence the mission
+        needs. A band needs a licence from the radio regulator before launch, and that
+        can take months, so the choice is made early.
+      fr: >-
+        Le bilan de liaison additionne les gains et les pertes de l’émetteur au
+        récepteur et donne la marge restante à l’élévation la plus basse d’un passage.
+        La bande choisie fixe les antennes, le débit atteignable et la licence dont la
+        mission a besoin. Une bande demande une licence de l’organisme de réglementation
+        radio avant le lancement, ce qui peut prendre des mois : le choix se fait donc
+        tôt.
+    do:
+      - {wait: 1.0}
+    question:
+      type: truefalse
+      text:
+        en: "The link margin is checked at the lowest elevation of the pass."
+        fr: "La marge de liaison se vérifie à l’élévation la plus basse du passage."
+      answer: true
+
+  - id: volume
+    title: {en: "Downlink volume against contact time", fr: "Le volume descendu face au temps de contact"}
+    capture: >-
+      Analyses › ground segment: returned against generated per day; the on-board storage
+      fill over a week.
+    say:
+      en: >-
+        The data the spacecraft can return each day is the data rate times the contact
+        minutes, less the overheads. Compare it with what Payload produces plus the
+        housekeeping telemetry. If the returned volume is smaller, data piles up on
+        board until storage is full. The fix is a choice between a higher rate, more
+        stations, or less data.
+      fr: >-
+        Les données que le satellite peut rapatrier chaque jour valent le débit
+        multiplié par les minutes de contact, moins les pertes de protocole.
+        Comparez-les à ce que produit la charge utile, plus la télémesure de servitude.
+        Si le volume rapatrié est plus petit, les données s’accumulent à bord jusqu’à
+        remplir la mémoire. La solution est un choix entre un débit plus élevé, plus de
+        stations, ou moins de données.
+    do:
+      - {wait: 1.0}
+
+  - id: hk
+    title: {en: "Housekeeping telemetry is a design decision", fr: "La télémesure de servitude est une décision de conception"}
+    capture: >-
+      TM/TC tab: housekeeping packets with their parameters and intervals; the resulting
+      bit rate.
+    say:
+      en: >-
+        Housekeeping telemetry, the HK, tells operators how the spacecraft is doing.
+        Which parameters are sent, grouped in which packets, and how often, is decided
+        now. Temperatures once a minute may be enough, while attitude control during a
+        manoeuvre needs more. Every parameter you add costs downlink every day of the
+        mission, and every one you leave out is one operators cannot see.
+      fr: >-
+        La télémesure de servitude, la HK, dit aux opérateurs comment se porte le
+        satellite. Quels paramètres sont envoyés, regroupés dans quels paquets, et à
+        quelle fréquence, se décide maintenant. Les températures une fois par minute
+        peuvent suffire, alors que le contrôle d’attitude pendant une manœuvre demande
+        plus. Chaque paramètre ajouté coûte de la liaison descendante chaque jour de la
+        mission, et chaque paramètre omis est un paramètre que les opérateurs ne verront
+        pas.
+    do:
+      - {wait: 1.0}
+    question:
+      type: multichoice
+      text:
+        en: "Why is housekeeping telemetry decided during design?"
+        fr: "Pourquoi la télémesure de servitude se décide-t-elle pendant la conception ?"
+      options:
+        - text: {en: "Each parameter costs downlink every day, and anything left out cannot be seen in operations.", fr: "Chaque paramètre coûte de la liaison chaque jour, et ce qui est omis ne se voit pas en exploitation."}
+          correct: true
+        - text: {en: "It cannot be changed at all after launch.", fr: "Elle ne peut plus du tout changer après le lancement."}
+          why: {en: "Rates can often be changed in orbit, but the parameters that exist and the link are fixed by the design.", fr: "Les fréquences peuvent souvent changer en orbite, mais les paramètres disponibles et la liaison sont fixés par la conception."}
+        - text: {en: "The regulator sets it.", fr: "L’organisme de réglementation la fixe."}
+
+  - id: tasks
+    title: {en: "Your first three tasks in week 3", fr: "Vos trois premières tâches de la semaine 3"}
+    capture: >-
+      The task list with the first three week 3 tasks highlighted in turn (Read what your
+      subsystem must do; Put your own numbers in; Choose the architecture of your
+      subsystem), pressing each one to show the tab it opens (Requirements at subsystem
+      level; Budget; Decide › Trade studies).
+    say:
+      en: >-
+        Your first three tasks in week 3 are at the top of your task list, in order, and
+        each one opens the place in the tool where it is done. First, read what your
+        subsystem must do: the requirements Systems flowed down to you, at the subsystem
+        level. Second, put your own numbers in: in the budget, your subsystem's mass and
+        average power, replacing the starting values. Third, choose the architecture of
+        your subsystem as a trade in Decide, with at least two candidates and the reason
+        the runner-up lost. Sizing, with a second option to compare, comes next.
+      fr: >-
+        Vos trois premières tâches de la semaine 3 sont en tête de votre liste de
+        tâches, dans l’ordre, et chacune ouvre l’endroit de l’outil où elle se fait.
+        D’abord, lisez ce que votre sous-système doit faire : les exigences que
+        l’ingénierie système vous a attribuées, au niveau du sous-système. Ensuite,
+        saisissez vos propres valeurs : dans le bilan, la masse et la puissance moyenne
+        de votre sous-système, à la place des valeurs de départ. Enfin, choisissez
+        l’architecture de votre sous-système par un compromis dans Décider, avec au
+        moins deux candidates et la raison du rejet de la suivante. Le dimensionnement,
+        avec une deuxième option à comparer, vient ensuite.
+    do:
+      - {wait: 1.0}
+
+  - id: people
+    title: {en: "Who to talk to in the first hour", fr: "À qui parler pendant la première heure"}
+    capture: >-
+      Role list of the room; ring Payload, Mission analysis, Power.
+    say:
+      en: >-
+        In the first hour, talk to Payload about the data, to Mission analysis about the
+        passes and the stations, and to Power about the transmitter's power.
+      fr: >-
+        Pendant la première heure, parlez à Charge utile des données, à l’analyse de
+        mission des passages et des stations, et à Puissance de la puissance de
+        l’émetteur.
+    do:
+      - {wait: 1.0}

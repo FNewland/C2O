@@ -1,0 +1,187 @@
+# Winter 2027 (WP3), NEW-CONSOLE-FDIR. The FDIR / Systems console (position `fdir_systems`) in use during LEOP and
+# commissioning. Homework of week 8 for its operators and observers in both teams.
+# Cards confirmed against sim/configs/eosat1/procedures/procedure_index.yaml (required_positions,
+# position_roles) on 11 December 2026.
+# CAPTURE AFTER WP5 LANDS: mission control is gaining several operators per position, the Garnet
+# and Grey teams, the observer view with timed comments, and timetable gating. Each step's
+# ``capture`` says what must be on screen; the ``do`` actions are placeholders. When WP5 has
+# landed: write the actions (the setup already loads the breakpoint and opens the position),
+# validate, take a silent capture (``build V-CNSL-06 --tts silence --lang en``) and remove ``hold``.
+id: V-CNSL-06
+new_id: NEW-CONSOLE-FDIR
+week: 9
+length_min: 6
+audience: [fdir_systems]
+waits_on: [WP5]
+hold: "capture after WP5 lands: several operators per position, Garnet and Grey teams, observer view, timetable gating"
+title:
+  en: "At the console: FDIR / Systems"
+  fr: "À la console : FDIR / Systèmes"
+summary:
+  en: "The FDIR / Systems console: the displays to keep open, events, the on-board computer, time and telecommand verification, the cards where it does most, from alarm to anomaly ticket, the loop, and what the observer watches."
+  fr: "La console FDIR / Systèmes : les affichages à garder ouverts, événements, ordinateur de bord, heure et vérification des télécommandes, les fiches où elle agit le plus, de l’alarme au ticket d’anomalie, la boucle, et ce que surveille l’observateur."
+outcome:
+  en: "After this video you can keep the right displays open at the FDIR / Systems console, know the cards where it does most, and make its calls on the loop."
+  fr: "Après cette vidéo, vous savez garder les bons affichages ouverts à la console FDIR / Systèmes, connaissez les fiches où elle agit le plus, et savez faire ses annonces sur la boucle."
+apps:
+  mcs: default
+fresh_stack: sim
+ties:
+  cards: [LEOP-001, LEOP-002, COM-007, COM-008, CTG-030]
+sources:
+  - sim/configs/eosat1/mcs/positions.yaml
+  - sim/configs/eosat1/procedures/procedure_index.yaml
+  - design/docs/orbit_north/winter2027/templates/ops_roles.en.md
+  - sim/configs/eosat1/procedures/leop/initial_health_check.md
+  - sim/configs/eosat1/procedures/contingency/tc_rejection.md
+
+setup:
+  - {api: {app: instructor, json: {name: card-LEOP-002, type: load_breakpoint}, method: POST, path: /api/command}}
+  - {wait: 2}
+  - {goto: {app: mcs, path: '/?lang={lang}&position=fdir_systems', settle: 4}}
+
+steps:
+  - id: displays
+    title: {en: "The displays to keep open", fr: "Les affichages à garder ouverts"}
+    capture: >-
+      AFTER WP5: MCS at position fdir_systems, team Garnet, invented operator, breakpoint
+      card-LEOP-002. Ring the OBDH tab, the event list, then the PUS tab's command
+      verification view.
+    say:
+      en: >-
+        FDIR stands for fault detection, isolation and recovery. This position looks
+        after the on-board computer, the OBC, the on-board protections, and the
+        verification of every command. Its console shows the overview, the on-board data
+        handling tab, commanding, the packet services tab, procedures, trends and the
+        manual. Keep the events list and the command verification open.
+      fr: >-
+        FDIR signifie détection, isolation et reprise des pannes. Ce poste s’occupe de
+        l’ordinateur de bord, l’OBC, des protections de bord et de la vérification de
+        chaque commande. Sa console montre la vue d’ensemble, l’onglet de gestion de
+        bord, la commande, l’onglet des services de paquets, les procédures, les
+        tendances et le manuel. Gardez ouverts la liste des événements et la
+        vérification des commandes.
+    do:
+      - {wait: 1.0}
+
+  - id: verify
+    title: {en: "Events, the computer, time and command verification", fr: "Événements, ordinateur, heure et vérification des commandes"}
+    capture: >-
+      AFTER WP5: MCS at position fdir_systems, team Garnet, invented operator, breakpoint
+      card-LEOP-002. Command verification list: one command accepted and completed, one
+      rejected with its code.
+    say:
+      en: >-
+        Every command the team sends comes back with reports: accepted, started,
+        completed, or failed with a code. This position reads them for the whole team
+        and calls out any failure. It also watches the computer's state and software
+        image, the events the spacecraft raises, and the on-board time, which must be
+        set and kept true for everything that is scheduled.
+      fr: >-
+        Chaque commande envoyée par l’équipe revient avec des rapports : acceptée,
+        démarrée, terminée, ou échouée avec un code. Ce poste les lit pour toute
+        l’équipe et signale tout échec. Il surveille aussi l’état de l’ordinateur et son
+        image logicielle, les événements émis par le satellite, et l’heure de bord, qui
+        doit être réglée et tenue juste pour tout ce qui est programmé.
+    do:
+      - {wait: 1.0}
+    question:
+      type: truefalse
+      text:
+        en: "FDIR / Systems reads the verification reports of every position's commands."
+        fr: "FDIR / Systèmes lit les rapports de vérification des commandes de tous les postes."
+      answer: true
+
+  - id: cards
+    title: {en: "The cards where FDIR / Systems does most", fr: "Les fiches où FDIR / Systèmes agit le plus"}
+    capture: >-
+      AFTER WP5: MCS at position fdir_systems, team Garnet, invented operator, breakpoint
+      card-LEOP-002. Procedures tab with the listed cards; open COM-008.
+    say:
+      en: >-
+        In the launch and early orbit phase, LEOP, this position issues the command that
+        boots the application software in LEOP-001, verifies the computer and
+        housekeeping in the initial health check, LEOP-002, and watches the computer's
+        health through the sequential power-on, LEOP-007. In commissioning it leads the
+        on-board data handling checkout, commissioning procedure COM-007, and the
+        configuration of the protection functions, COM-008. Its contingency procedures
+        include the telecommand rejection card, CTG-030, the watchdog recovery, CTG-010,
+        and the computer switchover, CTG-011.
+      fr: >-
+        Pendant la phase de lancement et de début d’orbite, la LEOP, ce poste envoie la
+        commande qui démarre le logiciel d’application dans LEOP-001, vérifie
+        l’ordinateur et la télémesure de servitude lors du contrôle de santé initial,
+        LEOP-002, et surveille la santé de l’ordinateur pendant la mise sous tension
+        séquentielle, LEOP-007. En mise en service, il mène la vérification de la
+        gestion de bord, COM-007, et la configuration des fonctions de protection,
+        COM-008. Ses contingences comprennent la fiche de rejet de télécommande, la
+        procédure de contingence CTG-030, la reprise sur chien de garde, CTG-010, et le
+        basculement d’ordinateur, CTG-011.
+    do:
+      - {wait: 1.0}
+
+  - id: ticket
+    title: {en: "From alarm to anomaly ticket", fr: "De l’alarme au ticket d’anomalie"}
+    capture: >-
+      AFTER WP5: MCS at position fdir_systems, team Garnet, invented operator, breakpoint
+      card-LEOP-002. Alarm journal; File an anomaly ticket from this alarm; the ticket
+      form filled in.
+    say:
+      en: >-
+        When an alarm or an unexpected event appears, read what raised it and when,
+        acknowledge it, and check whether the card you are on expects it. If it does
+        not, file an anomaly ticket from the alarm: what was seen, when, the values, and
+        what the team did. Then tell Flight. The ticket keeps the evidence for the
+        investigation that follows.
+      fr: >-
+        Quand une alarme ou un événement inattendu apparaît, lisez ce qui l’a déclenché
+        et quand, acquittez-la, et vérifiez si la fiche en cours la prévoit. Sinon,
+        ouvrez un ticket d’anomalie à partir de l’alarme : ce qui a été vu, quand, les
+        valeurs, et ce que l’équipe a fait. Prévenez ensuite le directeur de vol. Le
+        ticket garde les preuves pour l’analyse qui suivra.
+    do:
+      - {wait: 1.0}
+    question:
+      type: multichoice
+      text:
+        en: "An alarm appears that the current card does not expect. What comes before telling Flight?"
+        fr: "Une alarme apparaît que la fiche en cours ne prévoit pas. Que faites-vous avant de prévenir le directeur de vol ?"
+      options:
+        - text: {en: "Read it, acknowledge it, and file an anomaly ticket with what was seen and when.", fr: "La lire, l’acquitter, et ouvrir un ticket d’anomalie avec ce qui a été vu et quand."}
+          correct: true
+        - text: {en: "Clear it so the console is clean.", fr: "L’effacer pour que la console soit propre."}
+          why: {en: "The ticket keeps the evidence.", fr: "Le ticket garde les preuves."}
+        - text: {en: "Reboot the computer.", fr: "Redémarrer l’ordinateur."}
+
+  - id: loop
+    title: {en: "What to say on the loop, and when", fr: "Que dire sur la boucle, et quand"}
+    capture: >-
+      AFTER WP5: MCS at position fdir_systems, team Garnet, invented operator, breakpoint
+      card-LEOP-002. Voice loops panel.
+    say:
+      en: >-
+        Call Flight on every command failure with its code, on each unexpected event,
+        and on any change of the computer's state or time. Confirm the outcome of each
+        command step: accepted, execution complete.
+      fr: >-
+        Appelez le directeur de vol à chaque échec de commande avec son code, à chaque
+        événement inattendu, et à tout changement d’état ou d’heure de l’ordinateur.
+        Confirmez l’issue de chaque étape de commande : acceptée, exécution terminée.
+    do:
+      - {wait: 1.0}
+
+  - id: observer
+    title: {en: "What the observer of this position watches", fr: "Ce que surveille l’observateur de ce poste"}
+    capture: >-
+      AFTER WP5: observer view of fdir_systems with one comment tagged A.
+    say:
+      en: >-
+        The observer of FDIR / Systems watches whether every command was verified before
+        the next one, whether unexpected events became tickets, and whether a failure
+        code was reported with its meaning.
+      fr: >-
+        L’observateur de FDIR / Systèmes vérifie que chaque commande est vérifiée avant
+        la suivante, que les événements inattendus deviennent des tickets, et qu’un code
+        d’échec est annoncé avec sa signification.
+    do:
+      - {wait: 1.0}

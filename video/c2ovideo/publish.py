@@ -54,18 +54,54 @@ def entry(sb: Storyboard, media: Path) -> dict:
             "published": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
 
 
+def built_langs(sb: Storyboard, folder: Path) -> list[str]:
+    """Languages of ``sb`` with a complete, usable build in ``folder`` (metadata and a package
+    that passes ``h5p.check_package``)."""
+    out = []
+    for lang in LANGS:
+        pkg = folder / f"{sb.slug}.{lang}.h5p"
+        if (folder / f"{sb.slug}.{lang}.json").exists() and pkg.exists() and not h5p.check_package(pkg, lang):
+            out.append(lang)
+    return out
+
+
+def _lang_files(sb: Storyboard, folder: Path, lang: str) -> list[Path]:
+    return [p for p in folder.glob(f"{sb.slug}.{lang}.*")] + [p for p in [folder / "h5p" / lang] if p.exists()]
+
+
 def publish(sb: Storyboard, media: Path, dest: Path | None = None) -> Path:
+    """Copy ``media`` (out/<slug>) into the video folder and update the catalogue.
+
+    A language that ``media`` lacks but the published copy has is kept as published: a
+    one-language build (``--lang en``, ``LANG_ONLY=en``) used to replace the folder and drop the
+    French video, its package and its catalogue entry."""
     dest = dest or video_dir()
     dest.mkdir(parents=True, exist_ok=True)
     h5p.export_libraries(dest / "h5p-libraries")
     target = dest / sb.slug
+    fresh = dest / f".{sb.slug}.new"
+    shutil.rmtree(fresh, ignore_errors=True)
+    shutil.copytree(media, fresh, symlinks=True,
+                    ignore=shutil.ignore_patterns("*.json.tmp", "take-*", "frames", "*.ffconcat", "*.h5p.part", "review.keep"))
     if target.exists():
+        have = built_langs(sb, fresh)
+        for lang in built_langs(sb, target):
+            if lang in have:
+                continue
+            for p in _lang_files(sb, fresh, lang):          # stale leftovers of that language
+                shutil.rmtree(p) if p.is_dir() and not p.is_symlink() else p.unlink()
+            for p in _lang_files(sb, target, lang):
+                dst = fresh / p.relative_to(target)
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                if p.is_dir() and not p.is_symlink():
+                    shutil.copytree(p, dst, symlinks=True)
+                else:
+                    shutil.copy2(p, dst, follow_symlinks=False)
         shutil.rmtree(target)
-    shutil.copytree(media, target, symlinks=True,
-                    ignore=shutil.ignore_patterns("*.json.tmp", "take-*", "frames", "*.ffconcat"))
+    fresh.rename(target)
     cat_f = dest / "catalog.json"
     cat = json.loads(cat_f.read_text(encoding="utf-8")) if cat_f.exists() else {"videos": []}
-    cat["videos"] = [v for v in cat["videos"] if v["id"] != sb.id] + [entry(sb, media)]
+    cat["videos"] = [v for v in cat["videos"] if v["id"] != sb.id] + [entry(sb, target)]
     order.sort_catalog(cat)
     write_catalog(cat_f, cat)
     return target

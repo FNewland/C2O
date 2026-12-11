@@ -1,0 +1,186 @@
+# Winter 2027 (WP3), NEW-SEAT-PL. Introduces the Payload role (SpaceCDF seat `payload_lead`) before the
+# subteam weeks. Homework of week 2 for the people who hold the role; everyone by week 4.
+#
+# CAPTURE AFTER WP6 AND WP7 LAND: the role model (several people per role) and the guided task
+# list with the always-open logbook are being built now. Each step's ``capture`` says what must be
+# on screen; the ``do`` actions are placeholders until then. When both have landed: write the
+# actions against the real screens, run ``python -m c2ovideo validate V-SEAT-04``, a silent take
+# (``build V-SEAT-04 --tts silence --lang en``), and remove ``hold``.
+id: V-SEAT-04
+new_id: NEW-SEAT-PL
+week: 3
+length_min: 5
+audience: all
+waits_on: [WP6, WP7]
+hold: "capture after WP6 (roles in the room, several people per role) and WP7 (guided task list, logbook) land"
+title:
+  en: "Your subteam: Payload"
+  fr: "Votre sous-équipe : Charge utile"
+summary:
+  en: "The Payload role in SpaceCDF: from a need to a payload requirement with a number, data volume per day, what Payload asks of the other roles, and the first tasks of week 3."
+  fr: "Le rôle Charge utile dans SpaceCDF : du besoin à une exigence chiffrée, le volume de données par jour, ce que la charge utile demande aux autres rôles, et les premières tâches de la semaine 3."
+outcome:
+  en: "After this video you know what the Payload role owns, who it works with, and your first three tasks in week 3."
+  fr: "Après cette vidéo, vous savez ce que possède le rôle Charge utile, avec qui il travaille, et quelles sont vos trois premières tâches de la semaine 3."
+apps:
+  spacecdf: default
+ties:
+  decisions: [D-1.4-PAYLOAD, D-2.3-PAYLOAD]
+sources:
+  - design/configs/seats.yaml
+  - design/frontend/src/guide/tasks.ts
+  - design/frontend/src/guide/content.ts
+  - design/docs/orbit_north/winter2027/templates/design_roles.en.md
+
+setup:
+  - {goto: {app: spacecdf, path: '/?lang={lang}'}}
+
+steps:
+  - id: owns
+    title: {en: "What the role owns", fr: "Ce que possède le rôle"}
+    capture: >-
+      AFTER WP6/WP7: SpaceCDF on the class mission, signed in as an invented student who
+      holds the Payload role (several people share it), guided task list for week 3 open,
+      logbook open beside the work. Open on the spacecraft view, Payload block selected;
+      ring Analyses › payload sizing and the imager catalogue.
+    say:
+      en: >-
+        Payload owns the instrument and its data: what it measures, how well, and how
+        much data it produces. In SpaceCDF the role opens on the spacecraft view with
+        the analyses: payload sizing, the imager catalogue and the data rate.
+      fr: >-
+        La charge utile possède l’instrument et ses données : ce qu’il mesure, avec
+        quelle qualité, et quelle quantité de données il produit. Dans SpaceCDF, le rôle
+        s’ouvre sur la vue du satellite avec les analyses : dimensionnement de la charge
+        utile, catalogue d’imageurs et débit de données.
+    do:
+      - {wait: 1.0}
+
+  - id: need
+    title: {en: "From a customer need to a payload requirement", fr: "Du besoin du client à une exigence de charge utile"}
+    capture: >-
+      Requirements › trace view: one customer need linked to two payload requirements,
+      each with its number and verification method.
+    say:
+      en: >-
+        The customer states a need in their own terms, for example seeing changes a few
+        tens of metres across within a day. You turn it into numbers the instrument must
+        meet: the ground sample distance, the spectral bands, the swath width, the
+        signal-to-noise ratio. Each payload requirement traces back to a need and states
+        how it will be verified.
+      fr: >-
+        Le client exprime un besoin dans ses propres termes, par exemple voir des
+        changements de quelques dizaines de mètres en moins d’une journée. Vous le
+        traduisez en nombres que l’instrument doit tenir : la distance d’échantillonnage
+        au sol, les bandes spectrales, la largeur de fauchée, le rapport signal sur
+        bruit. Chaque exigence de charge utile remonte à un besoin et indique comment
+        elle sera vérifiée.
+    do:
+      - {wait: 1.0}
+    question:
+      type: multichoice
+      text:
+        en: "Which is a payload requirement written with a number?"
+        fr: "Laquelle est une exigence de charge utile chiffrée ?"
+      options:
+        - text: {en: "The imager shall have a ground sample distance of 30 m or less at nadir.", fr: "L’imageur doit avoir une distance d’échantillonnage au sol de 30 m ou moins au nadir."}
+          correct: true
+        - text: {en: "Users need to see fires early.", fr: "Les utilisateurs doivent voir les feux tôt."}
+          why: {en: "That is the need; the requirement turns it into a number the instrument must meet.", fr: "C’est le besoin ; l’exigence le traduit en un nombre que l’instrument doit tenir."}
+        - text: {en: "The camera should be good enough.", fr: "La caméra doit être assez bonne."}
+          why: {en: "Nobody could verify it.", fr: "Personne ne pourrait la vérifier."}
+
+  - id: data
+    title: {en: "Data volume per day", fr: "Le volume de données par jour"}
+    capture: >-
+      Analyses › ground segment: data generated per day against data returned per day,
+      with the shortfall shown.
+    say:
+      en: >-
+        Image size times the number of images per day gives the volume your payload
+        produces. Compression and selection on board reduce it. What remains must go
+        down the links that Comms sizes, in the contact time that Mission analysis
+        computes. If it does not fit, one of three things changes: fewer images, more
+        compression, or more contact with the ground.
+      fr: >-
+        La taille d’une image multipliée par le nombre d’images par jour donne le volume
+        produit par votre charge utile. La compression et la sélection à bord le
+        réduisent. Ce qui reste doit descendre par les liaisons que Communications
+        dimensionne, dans le temps de contact que calcule l’analyse de mission. Si cela
+        ne tient pas, l’une de trois choses change : moins d’images, plus de
+        compression, ou plus de contact avec le sol.
+    do:
+      - {wait: 1.0}
+    question:
+      type: truefalse
+      text:
+        en: "If the daily data does not fit in the contact time, the only fix is a faster radio."
+        fr: "Si les données du jour ne tiennent pas dans le temps de contact, la seule solution est une radio plus rapide."
+      answer: false
+
+  - id: asks
+    title: {en: "What Payload asks of the others", fr: "Ce que la charge utile demande aux autres"}
+    capture: >-
+      Decide › proposals (WP6): a proposal from Payload to AOCS for pointing stability,
+      shown as sent and waiting.
+    say:
+      en: >-
+        Payload asks attitude and orbit control, the AOCS, for the pointing accuracy and
+        stability during an image, Power for the instrument's power in imaging mode,
+        Thermal for the detector's temperature range, and Comms for the volume to bring
+        down. Send those as proposals in the tool early in week 3, since the other roles
+        cannot size without them.
+      fr: >-
+        La charge utile demande au système de contrôle d’attitude et d’orbite, le SCAO,
+        la précision et la stabilité de pointage pendant une prise de vue, à Puissance
+        la puissance de l’instrument en mode imagerie, à Thermique la plage de
+        température du détecteur, et à Communications le volume à faire descendre.
+        Envoyez-les comme propositions dans l’outil tôt en semaine 3, car les autres
+        rôles ne peuvent pas dimensionner sans elles.
+    do:
+      - {wait: 1.0}
+
+  - id: tasks
+    title: {en: "Your first three tasks in week 3", fr: "Vos trois premières tâches de la semaine 3"}
+    capture: >-
+      The task list with the first three week 3 tasks highlighted in turn (Read what your
+      subsystem must do; Put your own numbers in; Choose the architecture of your
+      subsystem), pressing each one to show the tab it opens (Requirements at subsystem
+      level; Budget; Decide › Trade studies).
+    say:
+      en: >-
+        Your first three tasks in week 3 are at the top of your task list, in order, and
+        each one opens the place in the tool where it is done. First, read what your
+        subsystem must do: the requirements Systems flowed down to you, at the subsystem
+        level. Second, put your own numbers in: in the budget, your subsystem's mass and
+        average power, replacing the starting values. Third, choose the architecture of
+        your subsystem as a trade in Decide, with at least two candidates and the reason
+        the runner-up lost. Sizing, with a second option to compare, comes next.
+      fr: >-
+        Vos trois premières tâches de la semaine 3 sont en tête de votre liste de
+        tâches, dans l’ordre, et chacune ouvre l’endroit de l’outil où elle se fait.
+        D’abord, lisez ce que votre sous-système doit faire : les exigences que
+        l’ingénierie système vous a attribuées, au niveau du sous-système. Ensuite,
+        saisissez vos propres valeurs : dans le bilan, la masse et la puissance moyenne
+        de votre sous-système, à la place des valeurs de départ. Enfin, choisissez
+        l’architecture de votre sous-système par un compromis dans Décider, avec au
+        moins deux candidates et la raison du rejet de la suivante. Le dimensionnement,
+        avec une deuxième option à comparer, vient ensuite.
+    do:
+      - {wait: 1.0}
+
+  - id: people
+    title: {en: "Who to talk to in the first hour", fr: "À qui parler pendant la première heure"}
+    capture: >-
+      Role list of the room; ring Customer, AOCS, Comms, Mission analysis.
+    say:
+      en: >-
+        In the first hour, talk to the Customer if a need is unclear, to AOCS about
+        pointing, to Comms about the data, and to Mission analysis about when the target
+        is in view and in daylight.
+      fr: >-
+        Pendant la première heure, parlez au Client si un besoin n’est pas clair, au
+        SCAO du pointage, à Communications des données, et à l’analyse de mission du
+        moment où la cible est visible et éclairée.
+    do:
+      - {wait: 1.0}

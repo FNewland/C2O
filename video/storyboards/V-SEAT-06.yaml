@@ -1,0 +1,184 @@
+# Winter 2027 (WP3), NEW-SEAT-AOCS. Introduces the Attitude and orbit control role (SpaceCDF seat `aocs_engineer`) before the
+# subteam weeks. Homework of week 2 for the people who hold the role; everyone by week 4.
+#
+# CAPTURE AFTER WP6 AND WP7 LAND: the role model (several people per role) and the guided task
+# list with the always-open logbook are being built now. Each step's ``capture`` says what must be
+# on screen; the ``do`` actions are placeholders until then. When both have landed: write the
+# actions against the real screens, run ``python -m c2ovideo validate V-SEAT-06``, a silent take
+# (``build V-SEAT-06 --tts silence --lang en``), and remove ``hold``.
+id: V-SEAT-06
+new_id: NEW-SEAT-AOCS
+week: 3
+length_min: 5
+audience: all
+waits_on: [WP6, WP7]
+hold: "capture after WP6 (roles in the room, several people per role) and WP7 (guided task list, logbook) land"
+title:
+  en: "Your subteam: Attitude and orbit control"
+  fr: "Votre sous-équipe : Contrôle d’attitude et d’orbite"
+summary:
+  en: "The attitude and orbit control role in SpaceCDF: sensors, actuators and modes; the pointing budget; detumble, Sun pointing and fine pointing as design cases; what it needs from Structures and Power; the first tasks of week 3."
+  fr: "Le rôle de contrôle d’attitude et d’orbite dans SpaceCDF : capteurs, actionneurs et modes ; le bilan de pointage ; détumbling, pointage solaire et pointage fin comme cas de conception ; ce qu’il attend de Structures et de Puissance ; les premières tâches de la semaine 3."
+outcome:
+  en: "After this video you know what the Attitude and orbit control role owns, who it works with, and your first three tasks in week 3."
+  fr: "Après cette vidéo, vous savez ce que possède le rôle Contrôle d’attitude et d’orbite, avec qui il travaille, et quelles sont vos trois premières tâches de la semaine 3."
+apps:
+  spacecdf: default
+ties:
+  decisions: [D-3.2-AOCS, D-3.2-WHEELS, D-3.2-POINTING]
+sources:
+  - design/configs/seats.yaml
+  - design/frontend/src/guide/tasks.ts
+  - design/frontend/src/guide/content.ts
+  - design/docs/orbit_north/winter2027/templates/design_roles.en.md
+
+setup:
+  - {goto: {app: spacecdf, path: '/?lang={lang}'}}
+
+steps:
+  - id: owns
+    title: {en: "What the role owns", fr: "Ce que possède le rôle"}
+    capture: >-
+      AFTER WP6/WP7: SpaceCDF on the class mission, signed in as an invented student who
+      holds the Attitude and orbit control role (several people share it), guided task
+      list for week 3 open, logbook open beside the work. Open on the spacecraft view,
+      AOCS block selected; ring the AOCS tab and Analyses › pointing budget.
+    say:
+      en: >-
+        The attitude and orbit control system, the AOCS, keeps the spacecraft pointing
+        where it must. The role owns the sensors that measure attitude, the actuators
+        that change it, and the modes that use them. In SpaceCDF the role opens on the
+        spacecraft view with the analyses: the pointing budget, actuator sizing and the
+        disturbance torques.
+      fr: >-
+        Le système de contrôle d’attitude et d’orbite, le SCAO, maintient le satellite
+        pointé là où il doit l’être. Le rôle possède les capteurs qui mesurent
+        l’attitude, les actionneurs qui la modifient, et les modes qui les utilisent.
+        Dans SpaceCDF, le rôle s’ouvre sur la vue du satellite avec les analyses : le
+        bilan de pointage, le dimensionnement des actionneurs et les couples
+        perturbateurs.
+    do:
+      - {wait: 1.0}
+
+  - id: pointing
+    title: {en: "Pointing needs turned into a budget", fr: "Des besoins de pointage traduits en bilan"}
+    capture: >-
+      Analyses › pointing budget: the error contributions table and the total against the
+      requirement.
+    say:
+      en: >-
+        Payload states how accurately and how steadily it must point during an image,
+        and Comms states what its antenna needs. You turn those into a pointing budget:
+        each source of error, from sensor noise to wheel jitter, gets a share of the
+        total, and the sum must stay inside the requirement with margin.
+      fr: >-
+        La charge utile indique avec quelle précision et quelle stabilité elle doit
+        pointer pendant une prise de vue, et Communications ce dont son antenne a
+        besoin. Vous traduisez ces besoins en bilan de pointage : chaque source
+        d’erreur, du bruit des capteurs aux vibrations des roues, reçoit une part du
+        total, et la somme doit rester dans l’exigence avec une marge.
+    do:
+      - {wait: 1.0}
+
+  - id: cases
+    title: {en: "Detumble, Sun pointing and fine pointing", fr: "Détumbling, pointage solaire et pointage fin"}
+    capture: >-
+      AOCS tab: the modes list (DETUMBLE, SUN_POINT, FINE_POINT as the tool names them)
+      with sensors and actuators per mode.
+    say:
+      en: >-
+        Three design cases size the system. After separation the spacecraft tumbles, and
+        detumbling with magnetorquers must slow it down. Sun pointing keeps the arrays
+        lit and is the safe attitude to fall back on. Fine pointing, for imaging, sets
+        the accuracy and usually the choice of reaction wheels and a star tracker. Each
+        case has its own sensors, actuators and power.
+      fr: >-
+        Trois cas de conception dimensionnent le système. Après la séparation, le
+        satellite tourne sur lui-même, et le détumbling par magnétocoupleurs doit le
+        ralentir. Le pointage solaire garde les panneaux éclairés ; c’est l’attitude
+        sûre de repli. Le pointage fin, pour l’imagerie, fixe la précision et en général
+        le choix des roues de réaction et d’un viseur d’étoiles. Chaque cas a ses
+        capteurs, ses actionneurs et sa puissance.
+    do:
+      - {wait: 1.0}
+    question:
+      type: multichoice
+      text:
+        en: "Which design case usually decides whether you need reaction wheels and a star tracker?"
+        fr: "Quel cas de conception décide en général s’il faut des roues de réaction et un viseur d’étoiles ?"
+      options:
+        - text: {en: "Fine pointing for imaging.", fr: "Le pointage fin pour l’imagerie."}
+          correct: true
+        - text: {en: "Detumbling after separation.", fr: "Le détumbling après la séparation."}
+          why: {en: "Magnetorquers usually handle detumbling.", fr: "Les magnétocoupleurs assurent en général le détumbling."}
+        - text: {en: "Sun pointing in safe mode.", fr: "Le pointage solaire en mode sûr."}
+          why: {en: "Sun pointing needs only coarse accuracy.", fr: "Le pointage solaire ne demande qu’une précision grossière."}
+
+  - id: needs
+    title: {en: "What AOCS needs from Structures and Power", fr: "Ce dont le SCAO a besoin de Structures et de Puissance"}
+    capture: >-
+      Analyses › disturbance torques with the inertia input shown as owned by Structures
+      and waiting.
+    say:
+      en: >-
+        Wheel size depends on the spacecraft's inertia, which comes from Structures, and
+        on the disturbance torques at your altitude, which come from the orbit. Power
+        gives the energy each mode can draw. Until the inertia arrives, size with a
+        stated assumption and replace it when Structures sends the number.
+      fr: >-
+        La taille des roues dépend de l’inertie du satellite, fournie par Structures, et
+        des couples perturbateurs à votre altitude, qui viennent de l’orbite. Puissance
+        indique l’énergie que chaque mode peut consommer. Tant que l’inertie n’est pas
+        arrivée, dimensionnez avec une hypothèse déclarée, et remplacez-la quand
+        Structures envoie la valeur.
+    do:
+      - {wait: 1.0}
+    question:
+      type: truefalse
+      text:
+        en: "You should wait for Structures' inertia before any wheel sizing."
+        fr: "Il faut attendre l’inertie de Structures avant tout dimensionnement des roues."
+      answer: false
+
+  - id: tasks
+    title: {en: "Your first three tasks in week 3", fr: "Vos trois premières tâches de la semaine 3"}
+    capture: >-
+      The task list with the first three week 3 tasks highlighted in turn (Read what your
+      subsystem must do; Put your own numbers in; Choose the architecture of your
+      subsystem), pressing each one to show the tab it opens (Requirements at subsystem
+      level; Budget; Decide › Trade studies).
+    say:
+      en: >-
+        Your first three tasks in week 3 are at the top of your task list, in order, and
+        each one opens the place in the tool where it is done. First, read what your
+        subsystem must do: the requirements Systems flowed down to you, at the subsystem
+        level. Second, put your own numbers in: in the budget, your subsystem's mass and
+        average power, replacing the starting values. Third, choose the architecture of
+        your subsystem as a trade in Decide, with at least two candidates and the reason
+        the runner-up lost. Sizing, with a second option to compare, comes next.
+      fr: >-
+        Vos trois premières tâches de la semaine 3 sont en tête de votre liste de
+        tâches, dans l’ordre, et chacune ouvre l’endroit de l’outil où elle se fait.
+        D’abord, lisez ce que votre sous-système doit faire : les exigences que
+        l’ingénierie système vous a attribuées, au niveau du sous-système. Ensuite,
+        saisissez vos propres valeurs : dans le bilan, la masse et la puissance moyenne
+        de votre sous-système, à la place des valeurs de départ. Enfin, choisissez
+        l’architecture de votre sous-système par un compromis dans Décider, avec au
+        moins deux candidates et la raison du rejet de la suivante. Le dimensionnement,
+        avec une deuxième option à comparer, vient ensuite.
+    do:
+      - {wait: 1.0}
+
+  - id: people
+    title: {en: "Who to talk to in the first hour", fr: "À qui parler pendant la première heure"}
+    capture: >-
+      Role list of the room; ring Payload, Structures, Power.
+    say:
+      en: >-
+        In the first hour, talk to Payload about pointing, to Structures about inertia,
+        and to Power about the energy of each mode.
+      fr: >-
+        Pendant la première heure, parlez à Charge utile du pointage, à Structures de
+        l’inertie, et à Puissance de l’énergie de chaque mode.
+    do:
+      - {wait: 1.0}

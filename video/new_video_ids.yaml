@@ -1,0 +1,46 @@
+# Winter 2027 (SYS 5186 / GNG 3100, ORBIT NORTH): the pipeline ids of the 28 new videos.
+#
+# WP1 planned the new videos under working ids (NEW-…) in
+# design/docs/orbit_north/winter2027/tools/new_videos.py, schedule.yaml and videos_needed.md.
+# The pipeline names videos V-<GROUP>-NN (storyboard file, out/ folder, H5P idnumber, catalogue).
+# This file is the one place that maps the two; until WP1's schedule.yaml uses the pipeline ids,
+# readers of the schedule translate through it:
+#   - video/c2ovideo/order.py (tests: course_order.yaml must equal WP1's course_order_winter2027.yaml
+#     with these ids substituted);
+#   - design/scripts/build_guide_videos.py (WP7) reads the ``new_ids`` key.
+#
+# Groups: V-CRS course briefings (explainer pages, renderable now); V-SEAT the design-role
+# introductions (SpaceCDF); V-SCDF SpaceCDF walkthroughs; V-OPS operations; V-CNSL the
+# console videos (mission control).
+#
+# waits_on: the work packages whose screens the video films. A video with an entry is held
+# (``hold:`` in its storyboard) until those packages land and its capture is checked.
+new_ids:
+  NEW-ONBOARD:      {id: V-CRS-01,  week: 1,  min: 4, waits_on: []}
+  NEW-MCR:          {id: V-CRS-02,  week: 2,  min: 5, waits_on: []}
+  NEW-EXPORT-01:    {id: V-SCDF-25, week: 2,  min: 3, waits_on: [WP6]}
+  NEW-SEAT-TL:      {id: V-SEAT-01, week: 3,  min: 5, waits_on: [WP6, WP7]}
+  NEW-SEAT-SYS:     {id: V-SEAT-02, week: 3,  min: 5, waits_on: [WP6, WP7]}
+  NEW-SEAT-MA:      {id: V-SEAT-03, week: 3,  min: 5, waits_on: [WP6, WP7]}
+  NEW-SEAT-PL:      {id: V-SEAT-04, week: 3,  min: 5, waits_on: [WP6, WP7]}
+  NEW-SEAT-PWR:     {id: V-SEAT-05, week: 3,  min: 5, waits_on: [WP6, WP7]}
+  NEW-SEAT-AOCS:    {id: V-SEAT-06, week: 3,  min: 5, waits_on: [WP6, WP7]}
+  NEW-SEAT-COM:     {id: V-SEAT-07, week: 3,  min: 5, waits_on: [WP6, WP7]}
+  NEW-SEAT-TH:      {id: V-SEAT-08, week: 3,  min: 5, waits_on: [WP6, WP7]}
+  NEW-SEAT-STR:     {id: V-SEAT-09, week: 3,  min: 5, waits_on: [WP6, WP7]}
+  NEW-SEAT-PROP:    {id: V-SEAT-10, week: 3,  min: 5, waits_on: [WP6, WP7]}
+  NEW-SEAT-COST:    {id: V-SEAT-11, week: 3,  min: 5, waits_on: [WP6, WP7]}
+  NEW-PDR:          {id: V-CRS-03,  week: 4,  min: 6, waits_on: []}
+  NEW-EXPORT-02:    {id: V-SCDF-26, week: 5,  min: 5, waits_on: [WP6]}
+  NEW-OPS-INTRO:    {id: V-OPS-14,  week: 7,  min: 6, waits_on: []}
+  NEW-OPS-TOOLS:    {id: V-OPS-15,  week: 7,  min: 7, waits_on: [WP5]}
+  NEW-OPS-TEAMS:    {id: V-OPS-16,  week: 8,  min: 5, waits_on: [WP5]}
+  NEW-CONSOLE-FD:   {id: V-CNSL-01, week: 9,  min: 6, waits_on: [WP5]}
+  NEW-CONSOLE-EPS:  {id: V-CNSL-02, week: 9,  min: 6, waits_on: [WP5]}
+  NEW-CONSOLE-FDYN: {id: V-CNSL-03, week: 9,  min: 6, waits_on: [WP5]}
+  NEW-CONSOLE-TTC:  {id: V-CNSL-04, week: 9,  min: 6, waits_on: [WP5]}
+  NEW-CONSOLE-PAY:  {id: V-CNSL-05, week: 9,  min: 6, waits_on: [WP5]}
+  NEW-CONSOLE-FDIR: {id: V-CNSL-06, week: 9,  min: 6, waits_on: [WP5]}
+  NEW-CONSOLE-PROP: {id: V-CNSL-07, week: 9,  min: 6, waits_on: [WP5]}
+  NEW-SIM-BRIEF:    {id: V-CRS-04,  week: 10, min: 5, waits_on: []}
+  NEW-PORTFOLIO:    {id: V-CRS-05,  week: 12, min: 5, waits_on: []}

@@ -53,6 +53,12 @@ PUBLIC_SITE="${PUBLIC_SITE:-yes}"            # no: the apex shows the welcome pa
 SITE_BUCKET="${SITE_BUCKET:-$PROJECT-site}"  # bucket names are global: the project id makes it unique
 SITE_WWW="${SITE_WWW:-no}"                   # yes: www.$DOMAIN redirects to $DOMAIN (needs its A record first)
 SITE_CDN="${SITE_CDN:-no}"                   # yes: Cloud CDN on the bucket (cache at Google's edge)
+# Class registry and timetable controller (README "Class registry and accounts", "Timetable
+# controller"): the VMs follow the timetable kept on the admin page.
+CONTROLLER="${CONTROLLER:-yes}"              # no: start and stop by hand (c2o up / c2o down)
+CONTROL_BUCKET="${CONTROL_BUCKET:-$PROJECT-control}"
+STUDENTS_OU="${STUDENTS_OU:-}"               # e.g. /Students: where c2o users import puts student accounts
+CONTACT_EMAIL="${CONTACT_EMAIL:-franz.newland@gmail.com}"   # on the "asleep" page
 
 # Every gcloud call goes to this project, whatever the Cloud Shell default is.
 export CLOUDSDK_CORE_PROJECT="$PROJECT"
@@ -147,6 +153,12 @@ SA_VOICE_EMAIL="$SA_VOICE@$PROJECT.iam.gserviceaccount.com"
 ADDR_VOICE="$PREFIX-voice-ip"
 FW_VOICE="$PREFIX-allow-voice"
 SECRET_VOICE="$PREFIX-livekit-keys"
+SECRET_BATCH="$PREFIX-registry-batch-key"   # signs the admin page's account batches
+SA_CTL="$PREFIX-controller"
+SA_CTL_EMAIL="$SA_CTL@$PROJECT.iam.gserviceaccount.com"
+CTL_FN="$PREFIX-controller"                  # Cloud Run function (2nd gen), in REGION
+CTL_JOB="$PREFIX-controller-tick"            # Cloud Scheduler job, every 5 minutes, in REGION
+CTL_ROLE="c2oController"                     # custom role: get, list, start, stop VMs; nothing else
 # LiveKit's documented single-VM ports: 443 (WSS signalling + TURN/TLS, split
 # by SNI in Caddy), 80 (Let's Encrypt), 7881/tcp (ICE over TCP), 3478/udp
 # (TURN/UDP), 50000-60000/udp (ICE over UDP).
@@ -255,4 +267,28 @@ ensure_forwarding_rules() {
 
 ssh_vm() {  # ssh_vm VM 'command'   (IAP tunnel; the VMs have no external IP)
     gcloud compute ssh "$1" --zone="$ZONE" --tunnel-through-iap --command="$2"
+}
+
+# deploy_controller: (re)deploy the timetable controller's function from this checkout
+# (deploy/gcp/controller/main.py plus sim/tools/c2o_registry's controller, timetable, tz and
+# catalog modules, copied into a temporary folder). setup.sh and `c2o schedule deploy` call it.
+deploy_controller() {
+    local stage
+    stage="$(mktemp -d "${TMPDIR:-/tmp}/c2o-ctl.XXXXXX")"
+    mkdir -p "$stage/c2o_registry"
+    cp "$GCP_DIR/controller/main.py" "$GCP_DIR/controller/requirements.txt" "$stage/"
+    [ -f "$GCP_DIR/controller/.gcloudignore" ] && cp "$GCP_DIR/controller/.gcloudignore" "$stage/"
+    for m in __init__ controller timetable tz catalog; do
+        cp "$REPO_ROOT/sim/tools/c2o_registry/$m.py" "$stage/c2o_registry/"
+    done
+    local envs="C2O_PROJECT=$PROJECT,C2O_ZONE=$ZONE,C2O_VM_GROUND=$VM_GROUND,C2O_VM_SIM=$VM_SIM,C2O_VM_VOICE=$VM_VOICE"
+    envs="$envs,C2O_CONTROL_BUCKET=$CONTROL_BUCKET,C2O_SIM_MODE=$SIM_MODE,C2O_DOMAIN=$DOMAIN,C2O_CONTACT=$CONTACT_EMAIL"
+    envs="$envs,C2O_VOICE=$CREATE_VOICE_VM"
+    [ "$PUBLIC_SITE" = yes ] && envs="$envs,C2O_SITE_BUCKET=$SITE_BUCKET"
+    info "deploying the function $CTL_FN in $REGION (a minute or two)"
+    gcloud functions deploy "$CTL_FN" --gen2 --region="$REGION" --runtime=python312 \
+        --source="$stage" --entry-point=tick --trigger-http --no-allow-unauthenticated \
+        --run-service-account="$SA_CTL_EMAIL" \
+        --memory=256Mi --timeout=120s --max-instances=1 --set-env-vars="$envs" --quiet >/dev/null
+    rm -rf "$stage"
 }

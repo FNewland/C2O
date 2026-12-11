@@ -1,0 +1,169 @@
+# Winter 2027 (WP3), NEW-SEAT-COST. Introduces the Cost and risk role (SpaceCDF seat `cost_engineer`) before the
+# subteam weeks. Homework of week 2 for the people who hold the role; everyone by week 4.
+#
+# CAPTURE AFTER WP6 AND WP7 LAND: the role model (several people per role) and the guided task
+# list with the always-open logbook are being built now. Each step's ``capture`` says what must be
+# on screen; the ``do`` actions are placeholders until then. When both have landed: write the
+# actions against the real screens, run ``python -m c2ovideo validate V-SEAT-11``, a silent take
+# (``build V-SEAT-11 --tts silence --lang en``), and remove ``hold``.
+id: V-SEAT-11
+new_id: NEW-SEAT-COST
+week: 3
+length_min: 5
+audience: all
+waits_on: [WP6, WP7]
+hold: "capture after WP6 (roles in the room, several people per role) and WP7 (guided task list, logbook) land"
+title:
+  en: "Your subteam: Cost and risk"
+  fr: "Votre sous-équipe : Coûts et risques"
+summary:
+  en: "The Cost and risk role in SpaceCDF: the cost model and the risk register; writing a risk someone can act on; rating with the owning role; what the PDR asks; the first tasks of week 3."
+  fr: "Le rôle Coûts et risques dans SpaceCDF : le modèle de coûts et le registre des risques ; rédiger un risque sur lequel on peut agir ; l’évaluer avec le rôle responsable ; ce que demande la PDR ; les premières tâches de la semaine 3."
+outcome:
+  en: "After this video you know what the Cost and risk role owns, who it works with, and your first three tasks in week 3."
+  fr: "Après cette vidéo, vous savez ce que possède le rôle Coûts et risques, avec qui il travaille, et quelles sont vos trois premières tâches de la semaine 3."
+apps:
+  spacecdf: default
+ties:
+  decisions: [D-4.4-COST, D-4.3-RISKS]
+sources:
+  - design/configs/seats.yaml
+  - design/frontend/src/guide/tasks.ts
+  - design/frontend/src/guide/content.ts
+  - design/docs/orbit_north/winter2027/templates/design_roles.en.md
+
+setup:
+  - {goto: {app: spacecdf, path: '/?lang={lang}'}}
+
+steps:
+  - id: owns
+    title: {en: "What the role owns", fr: "Ce que possède le rôle"}
+    capture: >-
+      AFTER WP6/WP7: SpaceCDF on the class mission, signed in as an invented student who
+      holds the Cost and risk role (several people share it), guided task list for week 3
+      open, logbook open beside the work. Open on Budget › Cost; ring the cost model, then
+      the risk register.
+    say:
+      en: >-
+        Cost and risk owns the cost model of the mission and its risk register. In
+        SpaceCDF the role opens on the budget, in its cost view, next to the failure
+        modes analysis.
+      fr: >-
+        Coûts et risques possède le modèle de coûts de la mission et son registre des
+        risques. Dans SpaceCDF, le rôle s’ouvre sur le bilan, dans sa vue des coûts, à
+        côté de l’analyse des modes de défaillance.
+    do:
+      - {wait: 1.0}
+
+  - id: write
+    title: {en: "Writing a risk someone can act on", fr: "Rédiger un risque sur lequel on peut agir"}
+    capture: >-
+      Risk register: one risk entered with cause, event and effect in their fields.
+    say:
+      en: >-
+        A useful risk names a cause, the event it could lead to, and the effect on the
+        mission. For example: because the detector is a new part, its delivery may slip
+        by two months, which would delay integration and the launch slot. A risk written
+        as one word, such as schedule, gives nobody anything to do.
+      fr: >-
+        Un risque utile nomme une cause, l’événement auquel elle peut mener, et l’effet
+        sur la mission. Par exemple : comme le détecteur est une pièce nouvelle, sa
+        livraison peut glisser de deux mois, ce qui retarderait l’intégration et le
+        créneau de lancement. Un risque écrit en un mot, comme calendrier, ne donne rien
+        à faire à personne.
+    do:
+      - {wait: 1.0}
+    question:
+      type: multichoice
+      text:
+        en: "Which is a risk someone can act on?"
+        fr: "Lequel est un risque sur lequel on peut agir ?"
+      options:
+        - text: {en: "Because the detector is a new part, its delivery may slip two months, delaying integration and the launch slot.", fr: "Comme le détecteur est une pièce nouvelle, sa livraison peut glisser de deux mois, retardant l’intégration et le créneau de lancement."}
+          correct: true
+        - text: {en: "Schedule.", fr: "Calendrier."}
+          why: {en: "No cause, no event, no effect.", fr: "Ni cause, ni événement, ni effet."}
+        - text: {en: "The payload might not work.", fr: "La charge utile pourrait ne pas fonctionner."}
+          why: {en: "It names no cause, so nobody knows what to do about it.", fr: "Il ne nomme aucune cause : personne ne sait quoi faire."}
+
+  - id: rate
+    title: {en: "Severity and likelihood, with the owner", fr: "Gravité et probabilité, avec le responsable"}
+    capture: >-
+      Risk register: the 5 × 5 matrix with the risk placed; the owner and mitigation
+      fields.
+    say:
+      en: >-
+        Each risk gets a likelihood and a severity, each on a five-point scale, and
+        their position on the risk matrix. Rate them with the role that owns the risk,
+        since that role knows the part and the numbers. Then agree a mitigation, an
+        owner and a date. You keep the register up to date; you do not carry every risk
+        yourself.
+      fr: >-
+        Chaque risque reçoit une probabilité et une gravité, chacune sur une échelle de
+        cinq, et sa place dans la matrice des risques. Évaluez-les avec le rôle
+        responsable du risque, qui connaît la pièce et les nombres. Convenez ensuite
+        d’une atténuation, d’un responsable et d’une date. Vous tenez le registre à jour
+        ; vous ne portez pas vous-même chaque risque.
+    do:
+      - {wait: 1.0}
+    question:
+      type: truefalse
+      text:
+        en: "Cost and risk rates every risk alone and then owns its mitigation."
+        fr: "Coûts et risques évalue seul chaque risque et en porte ensuite l’atténuation."
+      answer: false
+
+  - id: pdr
+    title: {en: "What the PDR asks about cost and risk", fr: "Ce que la PDR demande sur les coûts et les risques"}
+    capture: >-
+      Budget › Cost with the confidence levels (P50, P70, P80) and the top five risks.
+    say:
+      en: >-
+        At the preliminary design review the board asks for the cost estimate with its
+        confidence, not only the most likely value, and for the top five risks, each
+        with its owner and mitigation. Expect the question: what is your top risk, and
+        what are you doing about it?
+      fr: >-
+        À la revue de conception préliminaire, le comité demande l’estimation de coût
+        avec son niveau de confiance, et pas seulement la valeur la plus probable, ainsi
+        que les cinq principaux risques, chacun avec son responsable et son atténuation.
+        Attendez-vous à la question : quel est votre premier risque, et que faites-vous
+        à son sujet ?
+    do:
+      - {wait: 1.0}
+
+  - id: tasks
+    title: {en: "Your first three tasks in week 3", fr: "Vos trois premières tâches de la semaine 3"}
+    capture: >-
+      Task list: Estimate the cost and its confidence (Budget › Cost); the risk register;
+      the answers task.
+    say:
+      en: >-
+        Your first three tasks are at the top of your task list. First, estimate the
+        cost and its confidence: open the cost view, read the model with each subteam's
+        equipment, and record the estimate you will defend. Second, walk the tables with
+        the team leader and enter each subteam's top risks with its owner. Third, answer
+        what other roles sent you.
+      fr: >-
+        Vos trois premières tâches sont en tête de votre liste. D’abord, estimez le coût
+        et son niveau de confiance : ouvrez la vue des coûts, lisez le modèle avec les
+        équipements de chaque sous-équipe, et consignez l’estimation que vous défendrez.
+        Ensuite, faites le tour des tables avec le chef d’équipe et saisissez les
+        principaux risques de chaque sous-équipe avec leur responsable. Enfin, répondez
+        à ce que les autres rôles vous ont envoyé.
+    do:
+      - {wait: 1.0}
+
+  - id: people
+    title: {en: "Who to talk to in the first hour", fr: "À qui parler pendant la première heure"}
+    capture: >-
+      Role list of the room; ring the team leader.
+    say:
+      en: >-
+        In the first hour, talk to the team leader about the risks already known, then
+        to each subteam for its top risk and its most expensive unit.
+      fr: >-
+        Pendant la première heure, parlez au chef d’équipe des risques déjà connus, puis
+        à chaque sous-équipe de son premier risque et de son équipement le plus coûteux.
+    do:
+      - {wait: 1.0}

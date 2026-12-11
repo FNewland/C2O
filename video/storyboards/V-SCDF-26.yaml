@@ -1,0 +1,181 @@
+# Winter 2027 (WP3), NEW-EXPORT-02. Every export the PDR deck and report draw on, what each contains,
+# what the tool does not export, and where each goes in the report template. Homework of week 4
+# (opens with the week 4 notice, 1 February). V-SCDF-15 goes deeper into the review package.
+#
+# CAPTURE AFTER WP6 LANDS: the decision-log export (person, date range) and the review-package
+# export are being reworked; WP7's task "Export what the PDR needs" points at Export › Design
+# reviews › PDR review data pack (ZIP). The ``do`` actions are placeholders; each step's ``capture``
+# says what must be on screen. Then validate, a silent take, and remove ``hold``.
+id: V-SCDF-26
+new_id: NEW-EXPORT-02
+week: 5
+length_min: 5
+audience: all
+waits_on: [WP6]
+hold: "capture after WP6 lands: review-package and decision-log exports"
+title:
+  en: "Exporting content from SpaceCDF for the PDR"
+  fr: "Exporter depuis SpaceCDF pour la PDR"
+summary:
+  en: "The exports the PDR deck and report are built from: the review data pack, budgets, the requirement tree, block diagrams and trade tables, the decision records; what the tool does not export; and where each goes in the report."
+  fr: "Les exports à partir desquels se construisent le diaporama et le rapport de la PDR : le dossier de revue, les bilans, l’arborescence des exigences, les diagrammes de blocs et les tableaux de compromis, les fiches de décision ; ce que l’outil n’exporte pas ; et la place de chacun dans le rapport."
+outcome:
+  en: "After this video you can export what your subteam's PDR slides and report section need, and say which parts you must write yourselves."
+  fr: "Après cette vidéo, vous savez exporter ce dont ont besoin les diapositives et la section du rapport de votre sous-équipe pour la PDR, et dire quelles parties vous devez rédiger vous-mêmes."
+apps:
+  spacecdf: default
+ties: {}
+sources:
+  - design/docs/orbit_north/winter2027/templates/pdr_brief.en.md
+  - design/frontend/src/guide/content.ts
+  - design/frontend/src/components/ExportsPanel.tsx
+
+setup:
+  - {goto: {app: spacecdf, path: '/?lang={lang}'}}
+
+steps:
+  - id: pack
+    title: {en: "The PDR review data pack", fr: "Le dossier de revue de la PDR"}
+    capture: >-
+      AFTER WP6: SpaceCDF on the class mission at the end of week 5, signed in as an
+      invented student in the Systems role. Export panel › Design reviews › PDR review
+      data pack; the downloaded archive opened, its index file shown with one item marked
+      missing.
+    say:
+      en: >-
+        The slides and the report are built from the tool's exports, so the numbers you
+        present are the numbers the team agreed. Start with the review data pack: in
+        Export, under Design reviews, choose the PDR review data pack. It downloads as
+        one archive. Open its index first. It lists what the pack contains and what is
+        still missing, which is a checklist for your last week before the review.
+      fr: >-
+        Les diapositives et le rapport se construisent à partir des exports de l’outil :
+        les nombres que vous présentez sont ainsi ceux que l’équipe a convenus.
+        Commencez par le dossier de revue : dans Exporter, sous Revues de conception,
+        choisissez le dossier de revue de la PDR. Il se télécharge en une seule archive.
+        Ouvrez d’abord son index. Il énumère ce que contient le dossier et ce qui manque
+        encore, ce qui vous fait une liste de contrôle pour la dernière semaine avant la
+        revue.
+    do:
+      - {wait: 1.0}
+    question:
+      type: multichoice
+      text:
+        en: "What should you read first in the PDR review data pack?"
+        fr: "Que faut-il lire d’abord dans le dossier de revue de la PDR ?"
+      options:
+        - text: {en: "Its index, which lists the contents and what is still missing.", fr: "Son index, qui énumère le contenu et ce qui manque encore."}
+          correct: true
+        - text: {en: "The cover page.", fr: "La page de garde."}
+        - text: {en: "Nothing: it goes straight into the annex.", fr: "Rien : il va directement dans l’annexe."}
+          why: {en: "The index shows what is missing while there is still time to fix it.", fr: "L’index montre ce qui manque pendant qu’il est encore temps d’y remédier."}
+
+  - id: figures
+    title: {en: "Budgets, requirements, diagrams and trades", fr: "Bilans, exigences, diagrammes et compromis"}
+    capture: >-
+      AFTER WP6: SpaceCDF on the class mission at the end of week 5, signed in as an
+      invented student in the Systems role. In turn: Budget view export, Requirements tree
+      export, Blocks diagram export, one trade table export; each file opened briefly.
+    say:
+      en: >-
+        Inside the pack and from each view you can export the tables and figures your
+        section needs: the mass, power, data and link budgets with their margins; the
+        requirement tree with the verification method of each requirement; the block
+        diagrams of the segments and of your subsystem; and the trade tables with their
+        criteria and scores. Use these exported tables in the report. A screenshot of
+        the tool is hard to read and goes out of date the moment a number changes.
+      fr: >-
+        Dans le dossier, et depuis chaque vue, vous pouvez exporter les tableaux et
+        figures dont votre section a besoin : les bilans de masse, de puissance, de
+        données et de liaison avec leurs marges ; l’arborescence des exigences avec la
+        méthode de vérification de chacune ; les diagrammes de blocs des segments et de
+        votre sous-système ; et les tableaux de compromis avec leurs critères et leurs
+        notes. Utilisez ces tableaux exportés dans le rapport. Une capture d’écran de
+        l’outil se lit mal et devient fausse dès qu’un nombre change.
+    do:
+      - {wait: 1.0}
+    question:
+      type: truefalse
+      text:
+        en: "Screenshots of the tool are the preferred way to put budgets in the report."
+        fr: "Les captures d’écran de l’outil sont la façon privilégiée de mettre les bilans dans le rapport."
+      answer: false
+
+  - id: decisions
+    title: {en: "Decision records with their reasons", fr: "Les fiches de décision et leurs raisons"}
+    capture: >-
+      AFTER WP6: SpaceCDF on the class mission at the end of week 5, signed in as an
+      invented student in the Systems role. The pack's decision list by review and role;
+      then the logbook export of one person (the WP6 per-person export).
+    say:
+      en: >-
+        The decision records carry the reasons behind your design: the question, the
+        options, the criteria, the choice and why. The pack lists the team's records by
+        review and by role. Your own records come from your logbook, exported as you do
+        every week. When the report says why you chose an option, quote the record, so
+        the reason on paper is the one you gave at the time.
+      fr: >-
+        Les fiches de décision portent les raisons de votre conception : la question,
+        les options, les critères, le choix et sa raison. Le dossier énumère les fiches
+        de l’équipe par revue et par rôle. Les vôtres viennent de votre journal de bord,
+        exporté comme chaque semaine. Quand le rapport explique pourquoi vous avez
+        choisi une option, citez la fiche : la raison écrite est alors celle que vous
+        avez donnée sur le moment.
+    do:
+      - {wait: 1.0}
+
+  - id: write
+    title: {en: "What the tool does not export", fr: "Ce que l’outil n’exporte pas"}
+    capture: >-
+      The PDR report template (WP1, build/en/pdr_brief.pdf) shown as a still, with the
+      written-by-the-subteam parts highlighted (js overlay or a still image).
+    say:
+      en: >-
+        Some parts of the report only your subteam can write: the argument that links
+        the numbers together, why the rejected alternative lost, the story of an
+        interface you negotiated, the open points in your own words, your answers to the
+        board's two actions after the review, and the note on the use of AI. Plan who
+        writes each part before the review, not after it.
+      fr: >-
+        Certaines parties du rapport, seule votre sous-équipe peut les rédiger : le
+        raisonnement qui relie les nombres entre eux, la raison du rejet de la variante
+        écartée, l’histoire d’une interface négociée, les points ouverts dans vos
+        propres mots, vos réponses aux deux actions du comité après la revue, et la note
+        sur l’usage de l’IA. Prévoyez qui rédige chaque partie avant la revue, et non
+        après.
+    do:
+      - {wait: 1.0}
+    question:
+      type: multichoice
+      text:
+        en: "Which part of your report section does the tool not export?"
+        fr: "Quelle partie de votre section du rapport l’outil n’exporte-t-il pas ?"
+      options:
+        - text: {en: "Your answers to the board's two actions.", fr: "Vos réponses aux deux actions du comité."}
+          correct: true
+        - text: {en: "The mass budget with its margins.", fr: "Le bilan de masse avec ses marges."}
+        - text: {en: "The requirement tree.", fr: "L’arborescence des exigences."}
+
+  - id: where
+    title: {en: "Where each export goes", fr: "La place de chaque export"}
+    capture: >-
+      Report template sections 2.3, 2.4, 2.5 and 11 with the matching export file beside
+      each (a still or an overlay).
+    say:
+      en: >-
+        Each export has a place in the report template. Your subsystem's budget lines
+        and their assumptions go in section 2.3, the interfaces in 2.4, the open points
+        and risks in 2.5. The full review data pack is the annex. Save the exports where
+        your subteam can reach them, with the subsystem in the file name, and give your
+        slides to the team leader in time for the merged deck, which is due at noon on
+        the day of the review.
+      fr: >-
+        Chaque export a sa place dans le gabarit du rapport. Les lignes de bilan de
+        votre sous-système et leurs hypothèses vont en section 2.3, les interfaces en
+        2.4, les points ouverts et les risques en 2.5. Le dossier de revue complet
+        constitue l’annexe. Enregistrez les exports là où votre sous-équipe peut les
+        trouver, avec le sous-système dans le nom du fichier, et remettez vos
+        diapositives au chef d’équipe à temps pour le diaporama commun, dû à midi le
+        jour de la revue.
+    do:
+      - {wait: 1.0}

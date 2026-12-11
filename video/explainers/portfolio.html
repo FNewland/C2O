@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The individual reflective portfolio</title>
+<link rel="stylesheet" href="explainer.css">
+<link rel="stylesheet" href="briefing.css">
+</head>
+<body>
+<div class="ex-frame">
+  <div class="ex-head"><span class="ex-kicker" data-t="kicker"></span><span class="ex-title" data-t="title"></span></div>
+  <div class="ex-stage">
+<svg viewBox="0 0 1280 620" id="stage" aria-labelledby="stage-title">
+  <title id="stage-title">The two portfolio briefs, evidence tied to a rubric row, and how to submit</title>
+  <g id="note" class="ex-hidden">
+    <rect x="40" y="530" width="1200" height="74" rx="8" fill="#1f2b33" stroke="#5fb4dc"/>
+    <text x="58" y="560" id="note-a"></text>
+    <text x="58" y="588" class="small muted" id="note-b"></text>
+  </g>
+</svg>
+  </div>
+  <div class="ex-foot" data-t="foot"></div>
+</div>
+<script src="explainer.js"></script>
+<script src="briefing.js"></script>
+<script>
+EX.labels({
+  en: {
+    kicker: "Course", title: "The individual reflective portfolio",
+    u_cap: "GNG 3100: a review of all the decisions you submitted · 1500 to 2000 words, plus your logs", u_h1: "Part", u_h2: "What it asks",
+    u1: "1 At a glance", u1a: "every decision in a table: trivial, judgement or collaborative; count each kind",
+    u2: "2 Five decisions", u2a: "options, choice, result, what you would do now (two from design, two from operations)",
+    u3: "3 What changed", u3a: "your logs of weeks 1 to 3 against weeks 8 to 11",
+    u4: "4 Design meets operations", u4a: "a design decision whose consequences you met at the console",
+    u5: "5 Where knowledge ran out", u5a: "two moments, what you did, what you would do next time",
+    u6: "6 Next · 7 AI use", u6a: "one outcome row to work on, and where",
+    g_cap: "SYS 5186: a critical, literature-informed review · 2500 to 3000 words", g_h1: "Part", g_h2: "What it asks",
+    g1: "1 Your question", g1a: "one question your review answers",
+    g2: "2 The evidence", g2a: "your logs, the PDR report, board actions, observation logs, critique, cited by week and item",
+    g3: "3 The literature", g3a: "at least five sources: the two textbooks count; standards; two peer-reviewed papers",
+    g4: "4 The review", g4a: "design and operations, and the link between them, against recognised practice",
+    g5: "5 One improvement", g5a: "argued from evidence and sources, with how you would know it worked",
+    g6: "6 Your practice · 7 AI use", g6a: "what you led, where knowledge ran out, the row to work on",
+    e_cap: "Evidence tied to a rubric row", e1: "Week 4 decision log", e1a: "battery: 77 Wh or 115 Wh", e2: "What it shows", e2a: "a trade with numbers and a cost to Structures",
+    e3: "Rubric row", e3a: "3.2 Trade study execution", e4: "Level", e4a: "the level the entry supports, and why",
+    d_cap: "Due Thursday 22 April, 23:59, in Brightspace", d1: "Folder W12 Portfolio", d2: "ON27_PORT_Familyname_Givenname.pdf",
+    d3: "AI-use note: section 7 of the portfolio", d4: "Annex: the logs as submitted, or the extracts you cite",
+    lv: "GNG 3100: level 3 is the target for an A · SYS 5186: level 3 is the baseline; an A shows a good deal of level 4",
+    n1a: "Read all your logs again, in order, before writing.",
+    n1b: "Weight: 10 % (GNG 3100), 20 % (SYS 5186).",
+    n2a: "Critical: weigh evidence for and against your own position; say where sources disagree.",
+    n2b: "Concurrent Spacecraft Design and Spacecraft Mission Operations count as literature.",
+    n3a: "Name the row, the level, and the entry that shows it.",
+    n3b: "The week 12 self-review against the outcomes gives you the rows.",
+    n4a: "Briefs and rubrics: portfolio brief GNG 3100 and portfolio brief SYS 5186, on the course site.",
+    n4b: "Nothing is submitted on the course site.",
+    foot: "ORBIT NORTH · SYS 5186 / GNG 3100 · winter 2027 · portfolio briefs",
+  },
+  fr: {
+    kicker: "Cours", title: "Le portfolio réflexif individuel",
+    u_cap: "GNG 3100 : un retour sur toutes les décisions que vous avez remises · 1500 à 2000 mots, plus vos journaux", u_h1: "Partie", u_h2: "Ce qu’elle demande",
+    u1: "1 Vue d’ensemble", u1a: "chaque décision dans un tableau : triviale, de jugement ou collective ; comptez chaque type",
+    u2: "2 Cinq décisions", u2a: "options, choix, résultat, ce que vous feriez maintenant (deux de conception, deux d’exploitation)",
+    u3: "3 Ce qui a changé", u3a: "vos journaux des semaines 1 à 3 face à ceux des semaines 8 à 11",
+    u4: "4 La conception face à l’exploitation", u4a: "une décision de conception dont vous avez vu les effets aux consoles",
+    u5: "5 Les limites de vos connaissances", u5a: "deux moments, ce que vous avez fait, ce que vous feriez la prochaine fois",
+    u6: "6 La suite · 7 Usage de l’IA", u6a: "une ligne de la grille à travailler, et où",
+    g_cap: "SYS 5186 : un examen critique appuyé sur la littérature · 2500 à 3000 mots", g_h1: "Partie", g_h2: "Ce qu’elle demande",
+    g1: "1 Votre question", g1a: "une question à laquelle répond votre examen",
+    g2: "2 Les preuves", g2a: "vos journaux, le rapport de PDR, les actions du comité, les journaux d’observation, le rapport critique, cités par semaine et élément",
+    g3: "3 La littérature", g3a: "au moins cinq sources : les deux manuels comptent ; normes ; deux articles évalués par les pairs",
+    g4: "4 L’examen", g4a: "conception et exploitation, et le lien entre elles, face aux pratiques reconnues",
+    g5: "5 Une amélioration", g5a: "argumentée par les preuves et les sources, avec la façon de vérifier qu’elle fonctionne",
+    g6: "6 Votre pratique · 7 Usage de l’IA", g6a: "ce que vous avez dirigé, vos limites, la ligne à travailler",
+    e_cap: "Une preuve liée à une ligne de la grille", e1: "Journal de la semaine 4", e1a: "batterie : 77 Wh ou 115 Wh", e2: "Ce qu’il montre", e2a: "un compromis chiffré, coût pour Structures",
+    e3: "Ligne de la grille", e3a: "3.2 Réalisation d’études de compromis", e4: "Niveau", e4a: "le niveau que l’entrée appuie, et pourquoi",
+    d_cap: "À remettre le jeudi 22 avril, 23 h 59, dans Brightspace", d1: "Dossier « W12 Portfolio »", d2: "ON27_PORT_Familyname_Givenname.pdf",
+    d3: "Note sur l’usage de l’IA : section 7 du portfolio", d4: "Annexe : les journaux tels que remis, ou les extraits cités",
+    lv: "GNG 3100 : le niveau 3 vise un A · SYS 5186 : le niveau 3 est la base ; un A montre une bonne part du niveau 4",
+    n1a: "Relisez tous vos journaux, dans l’ordre, avant d’écrire.",
+    n1b: "Pondération : 10 % (GNG 3100), 20 % (SYS 5186).",
+    n2a: "Critique : pesez les preuves pour et contre votre position ; dites où les sources divergent.",
+    n2b: "Conception concourante d’engins spatiaux et Exploitation des missions spatiales comptent comme littérature.",
+    n3a: "Nommez la ligne, le niveau, et l’entrée qui le montre.",
+    n3b: "Le bilan de la semaine 12 face aux résultats d’apprentissage vous donne les lignes.",
+    n4a: "Consignes et grilles : fiches du portfolio GNG 3100 et SYS 5186, sur le site du cours.",
+    n4b: "Rien n’est remis sur le site du cours.",
+    foot: "ORBIT NORTH · SYS 5186 / GNG 3100 · hiver 2027 · consignes du portfolio",
+  },
+});
+BR.build({
+  ug: [
+    {kind: "rows", y: 100, h: 50, caption: "u_cap", head: ["u_h1", "u_h2"], cols: [40, 390], items: [
+      {k: "u1", cells: ["u1a"]}, {k: "u2", cells: ["u2a"], cls: "on"}, {k: "u3", cells: ["u3a"]}, {k: "u4", cells: ["u4a"]}, {k: "u5", cells: ["u5a"]}, {k: "u6", cells: ["u6a"]}]},
+    {kind: "note", a: "n1a", b: "n1b"},
+  ],
+  grad: [
+    {kind: "rows", y: 100, h: 50, caption: "g_cap", head: ["g_h1", "g_h2"], cols: [40, 330], items: [
+      {k: "g1", cells: ["g1a"], cls: "on"}, {k: "g2", cells: ["g2a"]}, {k: "g3", cells: ["g3a"]}, {k: "g4", cells: ["g4a"]}, {k: "g5", cells: ["g5a"]}, {k: "g6", cells: ["g6a"]}]},
+    {kind: "note", a: "n2a", b: "n2b"},
+  ],
+  evidence: [
+    {kind: "flow", y: 110, h: 120, caption: "e_cap", items: [
+      {k: "e1", s: "e1a"}, {k: "e2", s: "e2a"}, {k: "e3", s: "e3a", cls: "on"}, {k: "e4", s: "e4a", cls: "ok"}]},
+    {kind: "lines", y: 300, items: ["lv"], cls: "small"},
+    {kind: "note", a: "n3a", b: "n3b"},
+  ],
+  submit: [
+    {kind: "lines", y: 90, items: ["d_cap", "d1", "=ON27_PORT_Familyname_Givenname.pdf", "d3", "d4"], step: 52},
+    {kind: "note", a: "n4a", b: "n4b"},
+  ],
+});
+</script>
+</body>
+</html>

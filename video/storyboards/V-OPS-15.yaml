@@ -1,0 +1,193 @@
+# Winter 2027 (WP3), NEW-OPS-TOOLS. A tour of the operations tools, so that week 7's walkthrough
+# starts from recognition. Homework of week 6.
+# CAPTURE AFTER WP5 LANDS: mission control is gaining several operators per position, the Garnet
+# and Grey teams, the observer view with timed comments, and timetable gating. Each step's
+# ``capture`` says what must be on screen; the ``do`` actions are placeholders. When WP5 has
+# landed: write the actions (the setup already loads the breakpoint and opens the position),
+# validate, take a silent capture (``build <ID> --tts silence --lang en``) and remove ``hold``.
+id: V-OPS-15
+new_id: NEW-OPS-TOOLS
+week: 7
+length_min: 7
+audience: all
+waits_on: [WP5]
+hold: "capture after WP5 lands: several operators per position, Garnet and Grey teams, observer view, timetable gating"
+title:
+  en: "A tour of the operations tools"
+  fr: "Visite des outils d’exploitation"
+summary:
+  en: "The mission control system (displays, alarms, commanding, procedures), the mission planner and the pass plan, the wall display and the voice loops, the operations logbook and its export, and where to see your next timetabled session."
+  fr: "Le système de contrôle de mission (affichages, alarmes, commande, procédures), le planificateur de mission et le plan de passage, l’affichage mural et les boucles vocales, le journal d’exploitation et son export, et où voir votre prochaine séance prévue."
+outcome:
+  en: "After this video you can find, in each operations tool, the screen you will need in week 7."
+  fr: "Après cette vidéo, vous savez trouver, dans chaque outil d’exploitation, l’écran dont vous aurez besoin en semaine 7."
+apps:
+  mcs: default
+  planner: default
+fresh_stack: sim
+ties:
+  cards: [NOM-001]
+sources:
+  - sim/configs/eosat1/mcs/positions.yaml
+  - sim/configs/eosat1/voice/voice_loops.yaml
+  - design/docs/orbit_north/winter2027/templates/ops_roles.en.md
+
+setup:
+  - {api: {app: instructor, json: {name: card-LEOP-001, type: load_breakpoint}, method: POST, path: /api/command}}
+  - {wait: 2}
+  - {goto: {app: mcs, path: '/?lang={lang}&position=flight_director', settle: 4}}
+
+steps:
+  - id: mcs
+    title: {en: "The mission control system", fr: "Le système de contrôle de mission"}
+    capture: >-
+      AFTER WP5: MCS at the Flight Director position of team Garnet (invented operator),
+      breakpoint card-LEOP-001 during a pass. Ring the tab bar, the overview, then open
+      Procedures › LEOP-001 beside the telemetry.
+    say:
+      en: >-
+        This is the mission control system, the MCS. Each position sees its own tabs: an
+        overview, the tabs of its subsystems, commanding, procedures, trends and the
+        manual. The overview shows the values that matter most, with grey for normal and
+        colour only when a value needs attention. In the procedures tab, a card opens
+        beside the telemetry, so you compare the expected value on the card with the
+        live one.
+      fr: >-
+        Voici le système de contrôle de mission, le MCS. Chaque poste voit ses propres
+        onglets : une vue d’ensemble, les onglets de ses sous-systèmes, la commande, les
+        procédures, les tendances et le manuel. La vue d’ensemble montre les valeurs qui
+        comptent le plus, en gris quand tout est normal, en couleur seulement quand une
+        valeur demande de l’attention. Dans l’onglet des procédures, une fiche s’ouvre à
+        côté de la télémesure : vous comparez la valeur attendue sur la fiche à la
+        valeur en direct.
+    do:
+      - {wait: 1.0}
+    question:
+      type: multichoice
+      text:
+        en: "Where do you compare a card's expected value with the live value?"
+        fr: "Où comparez-vous la valeur attendue d’une fiche à la valeur en direct ?"
+      options:
+        - text: {en: "In the procedures tab, where the card opens beside the telemetry.", fr: "Dans l’onglet des procédures, où la fiche s’ouvre à côté de la télémesure."}
+          correct: true
+        - text: {en: "In the mission planner.", fr: "Dans le planificateur de mission."}
+        - text: {en: "On the wall display.", fr: "Sur l’affichage mural."}
+          why: {en: "The wall shows the whole spacecraft, read-only; cards are worked at the console.", fr: "Le mur montre tout le satellite, en lecture seule ; les fiches se travaillent à la console."}
+
+  - id: alarms
+    title: {en: "Alarms and commanding", fr: "Alarmes et commande"}
+    capture: >-
+      AFTER WP5: the alarm journal with one alarm; acknowledge; File an anomaly ticket
+      from this alarm; then the commanding tab with one command showing accepted and
+      complete.
+    say:
+      en: >-
+        An alarm appears in the alarm journal with the parameter or event that raised
+        it. Acknowledge it, read it, and if it is not explained by the card you are on,
+        file an anomaly ticket from it. Commands are sent from the commanding tab. Your
+        position can send only the commands of its subsystems, and each command shows
+        when the spacecraft accepts it and when it completes.
+      fr: >-
+        Une alarme apparaît dans le journal des alarmes avec le paramètre ou l’événement
+        qui l’a déclenchée. Acquittez-la, lisez-la, et si la fiche en cours ne
+        l’explique pas, ouvrez un ticket d’anomalie à partir d’elle. Les commandes
+        partent de l’onglet de commande. Votre poste ne peut envoyer que les commandes
+        de ses sous-systèmes, et chaque commande indique quand le satellite l’accepte et
+        quand elle s’achève.
+    do:
+      - {wait: 1.0}
+
+  - id: planner
+    title: {en: "The mission planner and the pass plan", fr: "Le planificateur de mission et le plan de passage"}
+    capture: >-
+      AFTER WP5: planner timeline (passes, eclipses, predicted state of charge), then the
+      next pass's plan.
+    say:
+      en: >-
+        The mission planner shows the next twenty-four hours: the passes over each
+        station, the eclipses, and the predicted battery charge. The pass plan lists
+        what the team will do in the next pass, in order, against the minutes available
+        between acquisition and loss of signal. The Flight Director reads it out at the
+        briefing.
+      fr: >-
+        Le planificateur de mission montre les vingt-quatre heures à venir : les
+        passages au-dessus de chaque station, les éclipses et la charge prévue de la
+        batterie. Le plan de passage énumère ce que l’équipe fera au prochain passage,
+        dans l’ordre, au regard des minutes disponibles entre l’acquisition et la perte
+        du signal. Le directeur de vol le lit au briefing.
+    do:
+      - {wait: 1.0}
+
+  - id: wall
+    title: {en: "The wall display and the voice loops", fr: "L’affichage mural et les boucles vocales"}
+    capture: >-
+      AFTER WP5: the wall view on the room screen; then the voice loops panel with the
+      Flight Director loop selected.
+    say:
+      en: >-
+        The wall display shows the whole spacecraft at once, read-only, so everyone in
+        the room sees the same state. The voice loops carry the calls between positions.
+        Say who you are calling, then who you are, give values with their units, and
+        keep the loop clear for the call that matters.
+      fr: >-
+        L’affichage mural montre tout le satellite d’un coup, en lecture seule, pour que
+        toute la salle voie le même état. Les boucles vocales portent les appels entre
+        postes. Dites qui vous appelez, puis qui vous êtes, donnez les valeurs avec
+        leurs unités, et laissez la boucle libre pour l’appel qui compte.
+    do:
+      - {wait: 1.0}
+    question:
+      type: truefalse
+      text:
+        en: "On the voice loop you say who you are calling first, then who you are."
+        fr: "Sur la boucle vocale, vous dites d’abord qui vous appelez, puis qui vous êtes."
+      answer: true
+
+  - id: logbook
+    title: {en: "The operations logbook and its export", fr: "Le journal d’exploitation et son export"}
+    capture: >-
+      AFTER WP5: the logbook drawer with console log entries and one decision; the export
+      control (per WP5's export of logbook and console log).
+    say:
+      en: >-
+        Each operator has an operations logbook. The console log fills itself with the
+        commands sent, their results, and the go and no-go answers; you add marks, notes
+        and decisions. At the end of a session, export your logbook and the console log
+        for your decision log.
+      fr: >-
+        Chaque opérateur a un journal d’exploitation. Le journal de console se remplit
+        seul avec les commandes envoyées, leurs résultats, et les réponses go et no-go ;
+        vous y ajoutez des repères, des notes et des décisions. En fin de séance,
+        exportez votre journal et le journal de console pour votre journal de décisions.
+    do:
+      - {wait: 1.0}
+
+  - id: slots
+    title: {en: "Timetabled sessions", fr: "Les séances prévues"}
+    capture: >-
+      AFTER WP4/WP5: c2o.live welcome page outside a slot, showing the next slot (registry
+      /now).
+    say:
+      en: >-
+        The simulator and mission control run only during timetabled sessions, to save
+        cost. Outside them, the welcome page of c2o.live says when your next session is
+        and what it will load. Arrive a few minutes early so you can sign in and claim
+        your position before the session starts.
+      fr: >-
+        Le simulateur et le contrôle de mission ne fonctionnent que pendant les séances
+        prévues, pour limiter les coûts. En dehors, la page d’accueil de c2o.live
+        indique votre prochaine séance et ce qu’elle chargera. Arrivez quelques minutes
+        en avance pour vous connecter et prendre votre poste avant le début.
+    do:
+      - {wait: 1.0}
+    question:
+      type: multichoice
+      text:
+        en: "You open mission control on a Wednesday evening and it is not running. What do you do?"
+        fr: "Vous ouvrez le contrôle de mission un mercredi soir et il ne fonctionne pas. Que faites-vous ?"
+      options:
+        - text: {en: "Check the welcome page for your next timetabled session.", fr: "Consulter la page d’accueil pour votre prochaine séance prévue."}
+          correct: true
+        - text: {en: "Report a fault to the instructor.", fr: "Signaler une panne à l’enseignant."}
+          why: {en: "Outside the timetable the simulator is off by design.", fr: "Hors horaire, le simulateur est arrêté volontairement."}
+        - text: {en: "Try again every hour.", fr: "Réessayer toutes les heures."}

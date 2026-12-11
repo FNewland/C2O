@@ -1,0 +1,171 @@
+# Winter 2027 (WP3), NEW-OPS-TEAMS. How Garnet and Grey work, what sharing a position means, and
+# what an observer does. Homework of week 7.
+# CAPTURE AFTER WP5 LANDS: mission control is gaining several operators per position, the Garnet
+# and Grey teams, the observer view with timed comments, and timetable gating. Each step's
+# ``capture`` says what must be on screen; the ``do`` actions are placeholders. When WP5 has
+# landed: write the actions (the setup already loads the breakpoint and opens the position),
+# validate, take a silent capture (``build <ID> --tts silence --lang en``) and remove ``hold``.
+id: V-OPS-16
+new_id: NEW-OPS-TEAMS
+week: 8
+length_min: 5
+audience: all
+waits_on: [WP5]
+hold: "capture after WP5 lands: several operators per position, Garnet and Grey teams, observer view, timetable gating"
+title:
+  en: "Seven positions, two teams, and the observer"
+  fr: "Sept postes, deux équipes, et l’observateur"
+summary:
+  en: "The seven positions and what each watches, several operators on one position, the observer who sees what the operator sees and attaches timed comments, what a useful observation looks like, and the observation log export."
+  fr: "Les sept postes et ce que chacun surveille, plusieurs opérateurs à un même poste, l’observateur qui voit ce que voit l’opérateur et attache des commentaires horodatés, ce qu’est une observation utile, et l’export du journal d’observation."
+outcome:
+  en: "After this video you can share a position with other operators, and observe a position and write comments others can use."
+  fr: "Après cette vidéo, vous savez partager un poste avec d’autres opérateurs, observer un poste et rédiger des commentaires utiles aux autres."
+apps:
+  mcs: default
+fresh_stack: sim
+ties: {}
+sources:
+  - design/docs/orbit_north/winter2027/templates/ops_roles.en.md
+  - design/docs/orbit_north/winter2027/templates/observation_log.en.md
+  - sim/configs/eosat1/mcs/positions.yaml
+
+setup:
+  - {api: {app: instructor, json: {name: card-LEOP-002, type: load_breakpoint}, method: POST, path: /api/command}}
+  - {wait: 2}
+  - {goto: {app: mcs, path: '/?lang={lang}&position=eps_tcs', settle: 4}}
+
+steps:
+  - id: positions
+    title: {en: "Seven positions", fr: "Sept postes"}
+    capture: >-
+      AFTER WP5: the class's operations assignment view (registry ops: team › position ›
+      operators, observers) with invented names; then each position's overview in turn,
+      one second each.
+    say:
+      en: >-
+        Each team, Garnet and Grey, staffs the seven positions of the EOSAT-1 control
+        room. The Flight Director watches the pass plan, the clock and the whole team.
+        Power and Thermal watches bus voltage, the battery, the array currents and the
+        temperatures. Flight Dynamics watches rates, attitude mode, sensors, wheels and
+        the orbit. TT&C watches the ground station, lock, link margin and data rate.
+        Payload Operations watches the instrument and its images. FDIR and Systems, for
+        fault detection, isolation and recovery, watches events, the on-board computer,
+        time and command verification. Propulsion watches the thruster, its reservoir
+        and the conditions for a firing.
+      fr: >-
+        Chaque équipe, Grenat et Gris, occupe les sept postes de la salle de contrôle
+        d’EOSAT-1. Le directeur de vol surveille le plan de passage, l’horloge et toute
+        l’équipe. Puissance et thermique surveille la tension du bus, la batterie, les
+        courants des panneaux et les températures. La dynamique de vol surveille les
+        vitesses angulaires, le mode d’attitude, les capteurs, les roues et l’orbite. Le
+        poste TT&C surveille la station sol, le verrouillage, la marge de liaison et le
+        débit. Les opérations de la charge utile surveillent l’instrument et ses images.
+        FDIR et systèmes, pour la détection, l’isolation et la reprise des pannes,
+        surveille les événements, l’ordinateur de bord, l’heure et la vérification des
+        commandes. La propulsion surveille le propulseur, son réservoir et les
+        conditions de tir.
+    do:
+      - {wait: 1.0}
+
+  - id: sharing
+    title: {en: "Several operators on one position", fr: "Plusieurs opérateurs à un même poste"}
+    capture: >-
+      AFTER WP5: two invented operators signed in on Power and Thermal; the console log
+      shows two commands, each with its operator's name.
+    say:
+      en: >-
+        A position may have two or three operators. Before each pass, agree who
+        commands, who reads the telemetry aloud, and who keeps the log, and swap between
+        passes. Everyone at the position sees the same screens, and the console log
+        records each action under the name of the person who took it.
+      fr: >-
+        Un poste peut avoir deux ou trois opérateurs. Avant chaque passage, convenez de
+        qui commande, qui lit la télémesure à voix haute et qui tient le journal, et
+        changez entre les passages. Toutes les personnes du poste voient les mêmes
+        écrans, et le journal de console enregistre chaque action au nom de la personne
+        qui l’a faite.
+    do:
+      - {wait: 1.0}
+    question:
+      type: truefalse
+      text:
+        en: "When two operators share a position, the console log records which of them sent each command."
+        fr: "Quand deux opérateurs partagent un poste, le journal de console indique lequel a envoyé chaque commande."
+      answer: true
+
+  - id: observer
+    title: {en: "The observer", fr: "L’observateur"}
+    capture: >-
+      AFTER WP5: the observer view of Power and Thermal (team Grey observer): same
+      displays, commanding disabled, the comment box with its time stamp.
+    say:
+      en: >-
+        Each position also has observers, normally from the other team. An observer sees
+        what the operator sees and cannot command. The observer's job is to attach timed
+        comments to what happens. Observers do not speak on the voice loop and do not
+        prompt the operators, even when they see a mistake coming.
+      fr: >-
+        Chaque poste a aussi des observateurs, en général de l’autre équipe. Un
+        observateur voit ce que voit l’opérateur et ne peut pas commander. Son travail
+        consiste à attacher des commentaires horodatés à ce qui se passe. Les
+        observateurs ne parlent pas sur la boucle vocale et ne soufflent rien aux
+        opérateurs, même quand ils voient venir une erreur.
+    do:
+      - {wait: 1.0}
+    question:
+      type: multichoice
+      text:
+        en: "As an observer you see the operator about to send a command too early. What do you do?"
+        fr: "Comme observateur, vous voyez l’opérateur sur le point d’envoyer une commande trop tôt. Que faites-vous ?"
+      options:
+        - text: {en: "Attach a timed comment saying what happened and its effect.", fr: "Attacher un commentaire horodaté qui dit ce qui s’est passé et son effet."}
+          correct: true
+        - text: {en: "Warn the operator on the voice loop.", fr: "Prévenir l’opérateur sur la boucle vocale."}
+          why: {en: "Observers do not speak on the loop or prompt the operators.", fr: "Les observateurs ne parlent pas sur la boucle et ne soufflent rien."}
+        - text: {en: "Tell the Flight Director at the break.", fr: "Le dire au directeur de vol pendant la pause."}
+
+  - id: useful
+    title: {en: "A useful observation", fr: "Une observation utile"}
+    capture: >-
+      AFTER WP5: one comment typed in the observer view with its tag (C) and card and step
+      filled in.
+    say:
+      en: >-
+        A useful comment has a time. It says what happened before it says what you think
+        of it, what the operator did or said, and the effect. The poll was skipped is an
+        observation. The poll was skipped, and Power's no-go was heard only after the
+        command was sent, is a useful one. Tag each comment: P for procedure, C for
+        communication, D for a decision, T for teamwork across positions, A for an
+        anomaly. Comment on what was done, never on the person.
+      fr: >-
+        Un commentaire utile a une heure. Il dit ce qui s’est passé avant de dire ce que
+        vous en pensez, ce que l’opérateur a fait ou dit, et l’effet. « Le scrutin a été
+        sauté » est une observation. « Le scrutin a été sauté, et le no-go de Puissance
+        n’a été entendu qu’après l’envoi de la commande » est une observation utile.
+        Étiquetez chaque commentaire : P pour procédure, C pour communication, D pour
+        décision, T pour travail d’équipe entre postes, A pour anomalie. Commentez ce
+        qui a été fait, jamais la personne.
+    do:
+      - {wait: 1.0}
+
+  - id: export
+    title: {en: "The observation log", fr: "Le journal d’observation"}
+    capture: >-
+      AFTER WP5: the observer's export of own comments as a print-ready page (columns of
+      observation_log.en.md).
+    say:
+      en: >-
+        Your comments go into your observation log. At the end of the session, export
+        them as a print-ready page and save it as PDF. In weeks 8 and 9 the log is
+        submitted in Brightspace on Thursday, in the observation log folder of the week.
+        In the simulation week in which you observe, it is attached to your critique
+        report.
+      fr: >-
+        Vos commentaires alimentent votre journal d’observation. En fin de séance,
+        exportez-les en page imprimable et enregistrez-la en PDF. En semaines 8 et 9, le
+        journal se remet dans Brightspace le jeudi, dans le dossier du journal
+        d’observation de la semaine. Pendant la semaine de simulation où vous observez,
+        il est joint à votre rapport critique.
+    do:
+      - {wait: 1.0}

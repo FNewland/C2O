@@ -3,14 +3,28 @@
 Writes manifest.json for build_course.php. Every visible string is a
 multilang pair: <span lang="en" class="multilang">…</span><span lang="fr" …>…</span>.
 No assignment, quiz or other submission activity is created: the site is
-outside the university firewall and holds no graded student work.
+outside the university firewall and holds no graded student work, and the
+H5P videos carry no grade item (attempts are tracked for the anonymous
+statistics only).
+
+The 12-week term (the default layout) reads WP1's winter 2027 schedule
+(schedule.py): sections, release dates, videos per week, handouts, homework
+and the after-class notices. The three-week intensive keeps the older
+day-by-day plan below (C2O_COURSE_LAYOUT=intensive).
+
+    python3 manifest.py                     # strict: every video, handout and notice must exist
+    python3 manifest.py --allow-missing     # list what is missing and leave it out (add it later
+                                            # with another build: build_course.php is idempotent)
+    python3 manifest.py --bundle DIR [--allow-missing]
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import os
 import sys
+import zipfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
@@ -20,7 +34,7 @@ from tools.i18n.typo import fix as fr_fix  # noqa: E402
 from c2ovideo import storyboard  # noqa: E402
 from c2ovideo.storyboard import tr  # noqa: E402
 
-VIDEOS = REPO / "video/out"
+VIDEOS = Path(os.environ.get("C2O_VIDEO_OUT", REPO / "video/out"))   # same default and override as c2ovideo
 DECKS = REPO / "design/moodle/decks/out"
 DECK_SRC = REPO / "design/moodle/decks/src"
 PDF = Path(os.environ.get("C2O_PDF_DIR", REPO / "design/docs/pdf"))   # rebuild with docs/build_course_books.py first
@@ -92,27 +106,88 @@ def p(t: str) -> str:
 
 SB = {sb.id: sb for sb in storyboard.all_storyboards()}
 
-PRACTICE = ("Questions in the video are for practice. Your answers are kept on this site only to unlock the next "
-            "item and for anonymous course statistics; they are never graded. Watch to the end and press Submit to "
-            "finish the video.",
-            "Les questions de la vidéo servent à s'exercer. Vos réponses ne sont conservées sur ce site que pour "
-            "débloquer l'élément suivant et pour des statistiques anonymes du cours ; elles ne sont jamais notées. "
-            "Regardez jusqu'à la fin et appuyez sur Soumettre pour terminer la vidéo.")
+PRACTICE = ("Questions in the video are for practice. Your answers are kept on this site only for anonymous course "
+            "statistics; they are never graded.",
+            "Les questions de la vidéo servent à s'exercer. Vos réponses ne sont conservées sur ce site que pour des "
+            "statistiques anonymes du cours ; elles ne sont jamais notées.")
 LANG_NAME = {"en": ("English", "anglais"), "fr": ("French", "français")}
 
+ALLOW_MISSING = bool(os.environ.get("C2O_MANIFEST_DRY"))   # set by --allow-missing too
+MISSING: list[str] = []                                      # what the build left out, and why
 
-def video_items(vid: str) -> list[dict]:
-    """One tracked H5P activity per language (mod_h5pactivity): attempts and answers are recorded,
-    which is what unlocks the next item and feeds the instructor dashboard (aggregates only)."""
-    sb = SB[vid]
+
+def missing(what: str) -> None:
+    if not ALLOW_MISSING:
+        raise SystemExit(f"missing: {what}\n(run with --allow-missing to build without it and list it)")
+    MISSING.append(what)
+    print(f"MISSING: {what}", file=sys.stderr)
+
+
+def sha1(path: Path) -> str:
+    h = hashlib.sha1()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+_PKG_CACHE: dict = {}
+
+
+def check_package(pkg: Path, lang: str) -> dict:
+    key = (str(pkg), lang, pkg.stat().st_mtime_ns if pkg.exists() else None)
+    if key not in _PKG_CACHE:
+        try:
+            _PKG_CACHE[key] = _check_package(pkg, lang)
+        except ValueError as e:
+            _PKG_CACHE[key] = e
+    r = _PKG_CACHE[key]
+    if isinstance(r, ValueError):
+        raise r
+    return dict(r)
+
+
+def _check_package(pkg: Path, lang: str) -> dict:
+    """An H5P package is usable when it is a zip whose h5p.json names the expected language and
+    whose content carries a non-empty video. Returns what build_course.php and the verify script
+    check again on the server: sha1 (Moodle's contenthash), size, language, video file."""
+    if not pkg.exists():
+        raise ValueError("not built")
+    if pkg.stat().st_size == 0:
+        raise ValueError("empty file")
+    try:
+        with zipfile.ZipFile(pkg) as z:
+            hj = json.loads(z.read("h5p.json"))
+            cj = json.loads(z.read("content/content.json"))
+            files = (((cj.get("interactiveVideo") or {}).get("video") or {}).get("files") or [{}])
+            vpath = "content/" + str(files[0].get("path", ""))
+            vsize = z.getinfo(vpath).file_size if vpath in z.namelist() else 0
+    except (zipfile.BadZipFile, KeyError, ValueError) as e:
+        raise ValueError(f"not a readable H5P package ({e})")
+    if hj.get("language") != lang:
+        raise ValueError(f"h5p.json says language {hj.get('language')!r}, expected {lang!r}")
+    if vsize <= 0:
+        raise ValueError(f"no video inside ({vpath})")
+    return {"sha1": sha1(pkg), "size": pkg.stat().st_size, "lang": lang, "video": vpath}
+
+
+def video_items(vid: str, schedule_title: dict | None = None) -> list[dict]:
+    """One tracked H5P activity per language (mod_h5pactivity), idnumbers <VIDEO>-EN and <VIDEO>-FR.
+    Attempts are recorded for the anonymous statistics; there is no grade item. A video whose
+    storyboard or package is missing is listed in MISSING and left out (with --allow-missing)."""
+    sb = SB.get(vid)
+    if sb is None:
+        missing(f"video {vid}: no storyboard in video/storyboards (both languages left out)")
+        return []
     slug = sb.slug
     out = []
     for lang in ("en", "fr"):
         pkg = VIDEOS / slug / f"{slug}.{lang}.h5p"
-        if not pkg.exists() and os.environ.get("C2O_MANIFEST_DRY"):
-            pass
-        else:
-            assert pkg.exists(), pkg
+        try:
+            info = check_package(pkg, lang)
+        except ValueError as e:
+            missing(f"video {vid}-{lang.upper()}: {pkg} {e}")
+            continue
         summ_en = tr(sb.raw.get("summary") or {}, "en") or ""
         summ_fr = fr(tr(sb.raw.get("summary") or {}, "fr") or "")
         intro = mlh(p(esc(summ_en)) + f'<p class="small text-muted">{esc(PRACTICE[0])}</p>',
@@ -120,10 +195,9 @@ def video_items(vid: str) -> list[dict]:
         ln_en, ln_fr = LANG_NAME[lang]
         name = ml(f"Video · {tr(sb.title, 'en')} · {ln_en}", f"Vidéo · {tr(sb.title, 'fr')} · {ln_fr}")
         out.append({"type": "h5pactivity", "name": name, "intro": intro, "lang": lang, "video": vid,
-                    # a video with questions is complete when its answers are recorded; a walkthrough
-                    # without questions sends no score, so opening it is what counts
-                    "graded": any(st.question for st in sb.steps),
-                    "file": {"name": pkg.name, "path": str(pkg)}, "idnumber": f"{vid}-{lang.upper()}"})
+                    "graded": False,          # no grade item; completion = the video was opened
+                    "file": {"name": pkg.name, "path": str(pkg)}, "package": info,
+                    "idnumber": f"{vid}-{lang.upper()}"})
     return out
 
 
@@ -158,7 +232,9 @@ def doc_list_item(name_en, name_fr, intro_en, intro_fr, docs, idnumber) -> dict:
     for le, lf, pe, pf in docs:
         for lang, path, label in (("en", pe, le), ("fr", pf, lf)):
             path = Path(path)
-            assert path.exists(), path
+            if not path.exists():
+                missing(f"{idnumber}: {path}")
+                continue
             if all(f["name"] != path.name for f in files):   # one file may serve both languages (Book 2 fallback)
                 files.append({"name": path.name, "path": str(path)})
             b = path.stat().st_size
@@ -167,6 +243,8 @@ def doc_list_item(name_en, name_fr, intro_en, intro_fr, docs, idnumber) -> dict:
             lab = label if lang == "en" else fr(label)
             li[lang].append(f'<li><a href="@@PLUGINFILE@@/{path.name}">{esc(lab)}</a> '
                             f'&nbsp;<span class="text-muted">(PDF, {size})</span></li>')
+    if not files:
+        return None
     content = mlh(p(esc(intro_en)) + "<ul>" + "".join(li["en"]) + "</ul>",
                   p(esc(fr(intro_fr))) + "<ul>" + "".join(li["fr"]) + "</ul>")
     return {"type": "page", "name": ml(name_en, name_fr), "content": content, "files": files,
@@ -409,92 +487,11 @@ SECTIONS = [
 ]
 
 
-# ── The 12-week term (design/docs/orbit_north/syllabus_12week_en.md) ─────────────────
-# The intensive's twelve days map one to one onto the term's twelve weeks: introduction
-# weeks 1-2 (the CDF opens in the week 2 studio), design to the PDR in week 7, operations
-# training weeks 8-9, simulations weeks 10-11, the review of the whole mission in week 12.
-# Same items, same order (video/course_order.yaml); the agenda reads lecture and studio.
-LAYOUT = os.environ.get("C2O_COURSE_LAYOUT", "term")      # "term" (12 weeks) or "intensive" (3 weeks)
+# ── Layout ───────────────────────────────────────────────────────────────────────────────
+# "term": the 12-week winter 2027 offering, built from WP1's schedule.yaml (term_sections below).
+# "intensive": the three-week summer course, day by day (SECTIONS above).
+LAYOUT = os.environ.get("C2O_COURSE_LAYOUT", "term")
 
-
-def _lec(en, fr_):
-    return ("Lecture and seminar: " + en, "Cours et séminaire : " + fr_)
-
-
-def _stu(en, fr_):
-    return ("Studio: " + en, "Atelier : " + fr_)
-
-
-TERM = [
-    ("Week 1 — Introduction: Canada in space and the concurrent design method",
-     "Semaine 1 — Introduction : le Canada dans l'espace et la méthode de conception concourante",
-     [_lec("L01 Canada in space and course onboarding; teams and roles",
-           "L01 Le Canada dans l'espace et accueil du cours ; équipes et rôles"),
-      _stu("L02 the concurrent design method; SpaceCDF accounts and tour; teams open a mission file and draft a problem statement",
-           "L02 la méthode de conception concourante ; comptes et visite de SpaceCDF ; les équipes ouvrent un dossier de mission et rédigent un énoncé du problème")]),
-    ("Week 2 — From need to concept: the CDF opens, and the informal MCR",
-     "Semaine 2 — Du besoin au concept : le CDF s'ouvre, et la MCR informelle",
-     [_lec("L03 from need to concept: problem statements, stakeholders, measures, trade studies, ConOps",
-           "L03 du besoin au concept : énoncés de problème, parties prenantes, mesures, études de compromis, ConOps"),
-      _stu("the CDF opens: mission alternatives trade; ConOps v0; first parametric budgets; risk register; informal MCR in the last hour",
-           "le CDF s'ouvre : étude des options de mission ; ConOps v0 ; premiers bilans paramétriques ; registre des risques ; MCR informelle pendant la dernière heure")]),
-    ("Week 3 — Locking the concept, and the Canadian regulatory landscape",
-     "Semaine 3 — Figer le concept, et le paysage réglementaire canadien",
-     [_lec("L04 closing the MCR and locking the concept; L05 the Canadian regulatory landscape",
-           "L04 clore la MCR et figer le concept ; L05 le paysage réglementaire canadien"),
-      _stu("MCR actions closed; concept v1; top-level requirements; regulatory brief and draft ISED application (due at the end of week 4)",
-           "actions de la MCR closes ; concept v1 ; exigences de haut niveau ; note réglementaire et ébauche de demande à ISDE (dues à la fin de la semaine 4)")]),
-    ("Week 4 — CDF 1: the System-V, requirements and first budgets",
-     "Semaine 4 — CDF 1 : le cycle en V, les exigences et les premiers bilans",
-     [_lec("L06 the System-V, requirements and first budgets", "L06 le cycle en V, les exigences et les premiers bilans"),
-      _stu("CDF 1: requirements baseline; function tree; first mass, power, data and link budgets",
-           "CDF 1 : référentiel d'exigences ; arbre fonctionnel ; premiers bilans de masse, d'énergie, de données et de liaison")]),
-    ("Week 5 — CDF 2: orbit, power, attitude and thermal",
-     "Semaine 5 — CDF 2 : orbite, énergie, attitude et thermique",
-     [_lec("L07 orbit, power, attitude and thermal", "L07 orbite, énergie, attitude et thermique"),
-      _stu("CDF 2: orbit selection; power, AOCS and thermal decisions logged",
-           "CDF 2 : choix d'orbite ; décisions d'énergie, de SCAO et de thermique consignées")]),
-    ("Week 6 — CDF 3: communications, structure, propulsion and the formal trades",
-     "Semaine 6 — CDF 3 : télécommunications, structure, propulsion et compromis formels",
-     [_lec("L08 communications, structure, propulsion and the formal trades",
-           "L08 télécommunications, structure, propulsion et compromis formels"),
-      _stu("CDF 3: link budget and ground-station plan; link-band and propulsion trade studies; equipment selection",
-           "CDF 3 : bilan de liaison et plan des stations sol ; compromis de bande et de propulsion ; sélection d'équipement"),
-      ("The reading break follows this week.", "La semaine de lecture suit cette semaine.")]),
-    ("Week 7 — CDF 4: integration, verification, cost and risk, and the PDR",
-     "Semaine 7 — CDF 4 : intégration, vérification, coûts et risques, et la PDR",
-     [_lec("L09 integration, verification, cost and risk", "L09 intégration, vérification, coûts et risques"),
-      _stu("CDF 4: interface closure; V&V matrix; test plan; cost and bill of materials; risk closure; ECSS documents; then the PDR-style review",
-           "CDF 4 : fermeture des interfaces ; matrice V et V ; plan d'essais ; coûts et nomenclature ; clôture des risques ; documents ECSS ; puis la revue de type PDR")]),
-    ("Week 8 — Operations training 1: from design to operations",
-     "Semaine 8 — Formation à l'exploitation 1 : de la conception à l'exploitation",
-     [_lec("L10 from design to operations: EOSAT-1, passes, PUS services, a telecommand's life, the mission planner",
-           "L10 de la conception à l'exploitation : EOSAT-1, passages, services PUS, la vie d'une télécommande, le planificateur de mission"),
-      _stu("MCS familiarisation by position; telemetry, alarms and procedures; pass planning",
-           "prise en main du MCS par poste ; télémesure, alarmes et procédures ; planification de passage")]),
-    ("Week 9 — Operations training 2: the control room",
-     "Semaine 9 — Formation à l'exploitation 2 : la salle de contrôle",
-     [_lec("L11 the control room: positions, the voice loop, anomaly response, shift handover",
-           "L11 la salle de contrôle : postes, boucle vocale, réponse aux anomalies, passation de quart"),
-      _stu("voice-loop drills; dry runs of LEOP, nominal and contingency passes; operations training quiz",
-           "exercices de boucle vocale ; répétitions de passages LEOP, nominaux et de contingence ; quiz de formation à l'exploitation")]),
-    ("Week 10 — Simulation 1: LEOP and commissioning",
-     "Semaine 10 — Simulation 1 : LEOP et mise en service",
-     [("L12 briefing, then a 6-hour simulated LEOP and commissioning shift: one team operates, the other observes",
-       "Briefing L12, puis un quart simulé de 6 heures de LEOP et de mise en service : une équipe exploite, l'autre observe"),
-      ("Post-simulation debrief", "Débriefing après la simulation")]),
-    ("Week 11 — Simulation 2: nominal operations and contingency",
-     "Semaine 11 — Simulation 2 : exploitation nominale et contingence",
-     [("L13 briefing, then a 6-hour simulated shift of nominal and contingency operations; the teams swap roles",
-       "Briefing L13, puis un quart simulé de 6 heures d'exploitation nominale et de contingence ; les équipes échangent les rôles"),
-      ("Post-simulation debrief", "Débriefing après la simulation")]),
-    ("Week 12 — Review of the whole mission",
-     "Semaine 12 — Revue de toute la mission",
-     [_lec("L14 debrief led by the student Flight Directors; lessons learned; pathways into the sector",
-           "L14 débriefing mené par les directeurs de vol étudiants ; leçons apprises ; parcours dans le secteur"),
-      _stu("from the need to the last pass: the design decisions against what operations showed; observer presentations; final mission review",
-           "du besoin au dernier passage : les décisions de conception face à ce que l'exploitation a montré ; présentations des observateurs ; revue finale de mission")]),
-]
 
 W3DOCS = {
     "tools": ("Week 3 handout · Student tool reference", "Document de la semaine 3 · Référence des outils",
@@ -542,13 +539,25 @@ WELCOME_FR = """<p><strong>ORBIT NORTH</strong> est un cours de trois semaines e
 <p>Ce site rassemble le matériel du cours : diapositives, courtes vidéos avec questions d'entraînement, documents et deux manuels libres (conception, et exploitation des missions), organisés jour par jour. Passez de l'anglais au français avec le menu de langue en haut de la page ; tout le contenu existe dans les deux langues.</p>
 <p><strong>Rien sur ce site n'est noté, et aucun travail n'y est remis.</strong> Les livrables notés passent par les systèmes de l'université. L'espace d'équipe, à la fin du cours, sert à préparer ce que votre équipe choisit de partager publiquement.</p>"""
 
-WELCOME_TERM_EN = """<p><strong>ORBIT NORTH</strong> is a 12-week course in space mission design and operations: a week and a half of introduction, then designing a CubeSat mission concurrently until the preliminary design review in week 7, two weeks of operations training, two weeks flying one, EOSAT-1, in a simulated mission control room, and a final week reviewing the whole mission.</p>
-<p>This site holds the course material: lecture slides, short videos with practice questions, handouts and two open textbooks (design, and mission operations), organised week by week. Switch between English and French with the language menu at the top of the page; everything here exists in both languages.</p>
-<p><strong>Nothing on this site is graded, and there is nowhere to submit work.</strong> Graded deliverables go through the university's own systems. The team workspace at the end of the course is for preparing material your team chooses to share publicly.</p>"""
+WELCOME_TERM_EN = """<p><strong>ORBIT NORTH</strong> is a 12-week course in space mission design and operations. In weeks 1 to 5 the class designs a small spacecraft mission together in SpaceCDF, from the mission need to the subsystems; week 6 is the Preliminary Design Review. Weeks 7 to 9 are operations training on EOSAT-1 in a simulated mission control room, weeks 10 and 11 are full simulations with failures, and week 12 reviews the whole mission.</p>
+<p>This site holds the course material: short videos with practice questions, handouts and templates, the assignment pages and two open textbooks. Each week's section opens on its own, at 20:45 on the evening of the previous class, together with that evening's notice. Switch between English and French with the language menu at the top of the page; everything here exists in both languages.</p>
+<p><strong>Nothing on this site is graded, and nothing is submitted here.</strong> Graded work goes to Brightspace; each assignment page ends with the Brightspace folder and file name to use.</p>"""
 
-WELCOME_TERM_FR = """<p><strong>ORBIT NORTH</strong> est un cours de 12 semaines en conception et exploitation de missions spatiales : une semaine et demie d'introduction, puis la conception concourante d'une mission CubeSat jusqu'à la revue de conception préliminaire en semaine 7, deux semaines de formation à l'exploitation, deux semaines à en piloter une, EOSAT-1, dans une salle de contrôle de mission simulée, et une dernière semaine de revue de toute la mission.</p>
-<p>Ce site rassemble le matériel du cours : diapositives, courtes vidéos avec questions d'entraînement, documents et deux manuels libres (conception, et exploitation des missions), organisés semaine par semaine. Passez de l'anglais au français avec le menu de langue en haut de la page ; tout le contenu existe dans les deux langues.</p>
-<p><strong>Rien sur ce site n'est noté, et aucun travail n'y est remis.</strong> Les livrables notés passent par les systèmes de l'université. L'espace d'équipe, à la fin du cours, sert à préparer ce que votre équipe choisit de partager publiquement.</p>"""
+WELCOME_TERM_FR = """<p><strong>ORBIT NORTH</strong> est un cours de 12 semaines en conception et exploitation de missions spatiales. Des semaines 1 à 5, la classe conçoit ensemble une petite mission spatiale dans SpaceCDF, du besoin de mission aux sous-systèmes ; la semaine 6 est la revue de conception préliminaire. Les semaines 7 à 9 sont consacrées à la formation à l'exploitation d'EOSAT-1 dans une salle de contrôle de mission simulée, les semaines 10 et 11 à des simulations complètes avec pannes, et la semaine 12 à la revue de toute la mission.</p>
+<p>Ce site rassemble le matériel du cours : courtes vidéos avec questions d'entraînement, documents et gabarits, pages des travaux et deux manuels libres. La section de chaque semaine s'ouvre d'elle-même, à 20 h 45 le soir du cours précédent, en même temps que l'avis de ce soir-là. Passez de l'anglais au français avec le menu de langue en haut de la page ; tout le contenu existe dans les deux langues.</p>
+<p><strong>Rien sur ce site n'est noté, et rien n'y est remis.</strong> Les travaux notés vont dans Brightspace ; chaque page de travail se termine par le dossier Brightspace et le nom de fichier à utiliser.</p>"""
+
+VIDEO_HELP_TERM_EN = """<p>Each video comes in English and in French: open either one. The video pauses at a few questions: answer them to check your understanding, then carry on. Your answers are kept on this site only for anonymous course statistics; they are never graded.</p>
+<p>The videos of a week open with that week's section. The week's page lists which ones to watch before class and which are homework; within a week you can watch them in any order.</p>
+<ul><li>Captions are on by default; use the CC button to turn them off.</li>
+<li>Chapters (the bookmark button) jump to each step.</li>
+<li>A check mark appears next to a video once you have opened it.</li></ul>"""
+
+VIDEO_HELP_TERM_FR = """<p>Chaque vidéo existe en anglais et en français : ouvrez l'une ou l'autre. La vidéo s'arrête sur quelques questions : répondez pour vérifier votre compréhension, puis continuez. Vos réponses ne sont conservées sur ce site que pour des statistiques anonymes du cours ; elles ne sont jamais notées.</p>
+<p>Les vidéos d'une semaine s'ouvrent avec la section de cette semaine. La page de la semaine indique lesquelles regarder avant le cours et lesquelles sont à faire en devoir ; dans une même semaine, vous pouvez les regarder dans l'ordre de votre choix.</p>
+<ul><li>Les sous-titres sont activés par défaut ; le bouton CC permet de les désactiver.</li>
+<li>Les chapitres (bouton signet) mènent à chaque étape.</li>
+<li>Une coche apparaît à côté d'une vidéo dès que vous l'avez ouverte.</li></ul>"""
 
 VIDEO_HELP_EN = """<p>Each video comes in English and in French: open either one. The video pauses at a few questions: answer them to check your understanding, then carry on. At the end, press <strong>Submit</strong>: that marks the video as done and unlocks the next video or handout. Your answers are kept on this site only for that and for anonymous course statistics; they are never graded.</p>
 <p>All videos are listed from the start so you can see what is coming. They open one after the other, in the order of the course; you can go at your own pace.</p>
@@ -637,7 +646,7 @@ HANDOUT_LABEL = {"W3DOCS-tools": ("Student tool reference", "Référence des out
 
 
 def assessment_items() -> list[dict]:
-    spec = _yaml(Path(__file__).with_name("assessments.yaml"))
+    spec = _yaml(Path(__file__).with_name("assessments_intensive_2026.yaml"))
     oc = _yaml(OUTCOMES / "orbit_north_outcomes.yaml")
     rub = _yaml(OUTCOMES / "mse_clo_rubrics.yaml")
     T = {"en": {"week": "Week", "who": "Who", "weight": "Weight", "purpose": "Why", "produce": "What you produce",
@@ -777,6 +786,434 @@ def project_items() -> list[dict]:
     ]
 
 
+# ── The winter 2027 term, built from WP1's schedule (c2o_schedule.py) ─────────────────────
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import c2o_schedule as CS  # noqa: E402
+
+ALLOWED_TYPES = {"page", "h5pactivity", "data", "forum", "wiki"}    # nothing that takes a grade or a submission
+
+
+def front_matter(text: str) -> dict:
+    import yaml
+    if text.startswith("---\n"):
+        end = text.find("\n---", 4)
+        if end > 0:
+            return yaml.safe_load(text[4:end]) or {}
+    return {}
+
+
+def md_html(text: str, anchor: str | None = None) -> str:
+    """Markdown from WP1 to HTML. With an anchor, only that heading's section."""
+    import re
+    import markdown
+    if text.startswith("---\n"):
+        end = text.find("\n---", 4)
+        if end > 0:
+            text = text[end + 4:]
+    if anchor:
+        lines, keep, level = text.splitlines(), [], None
+        for ln in lines:
+            m = re.match(r"^(#+)\s+(.*?)\s*(\{#([\w-]+)\})?\s*$", ln)
+            if m:
+                slug = m.group(4) or re.sub(r"[^a-z0-9]+", "-", m.group(2).lower()).strip("-")
+                if level is not None and len(m.group(1)) <= level:
+                    break
+                if level is None and slug == anchor:
+                    level = len(m.group(1))
+            if level is not None:
+                keep.append(ln)
+        if not keep:
+            raise ValueError(f"no heading #{anchor}")
+        text = "\n".join(keep)
+    return markdown.markdown(text, extensions=["tables", "sane_lists", "attr_list"])
+
+
+def _vtitle(S, vid: str, lang: str) -> str:
+    sb = SB.get(vid)
+    if sb is not None:
+        t = tr(sb.title, lang)
+        return t if lang == "en" else fr(t)
+    t = S.video_title(vid) or {}
+    return t.get(lang) or t.get("en") or vid
+
+
+def video_ready(vid: str, lang: str) -> bool:
+    sb = SB.get(vid)
+    if sb is None:
+        return False
+    try:
+        check_package(VIDEOS / sb.slug / f"{sb.slug}.{lang}.h5p", lang)
+        return True
+    except ValueError:
+        return False
+
+
+def _vlink(S, vid: str, lang: str) -> str:
+    t = esc(_vtitle(S, vid, lang))
+    if not video_ready(vid, lang):
+        soon = " (in preparation)" if lang == "en" else " (en préparation)"
+        return t + soon
+    return f'<a href="@@CM:{vid}-{lang.upper()}@@">{t}</a>'
+
+
+DOWNLOADS = {
+    ".pdf": ("PDF", "le PDF",
+             "Save the file to your computer and open it in a PDF reader that fills forms (Adobe Acrobat Reader, "
+             "or Preview on a Mac). Fill it in, save it, then upload it to Brightspace.",
+             "Enregistrez le fichier sur votre ordinateur et ouvrez-le dans un lecteur PDF qui remplit les formulaires "
+             "(Adobe Acrobat Reader, ou Aperçu sur Mac). Remplissez-le, enregistrez-le, puis déposez-le dans Brightspace."),
+    ".pptx": ("slide template", "le gabarit de diapositives",
+              "Open it in PowerPoint, Keynote or LibreOffice Impress, replace the guidance on each slide with your own "
+              "content, then export to PDF for Brightspace.",
+              "Ouvrez-le dans PowerPoint, Keynote ou LibreOffice Impress, remplacez les indications de chaque "
+              "diapositive par votre contenu, puis exportez en PDF pour Brightspace."),
+    ".docx": ("template", "le gabarit",
+              "Open it in a word processor, fill it in, then export to PDF for Brightspace.",
+              "Ouvrez-le dans un traitement de texte, remplissez-le, puis exportez en PDF pour Brightspace."),
+}
+
+
+def material_item(S, m: dict, sec_open: int) -> dict | None:
+    mid, title, f = m["id"], m["title"], str(m.get("file") or "")
+    idn = f"MAT-{mid}"
+    item = {"type": "page", "name": ml(title["en"], title["fr"]), "files": [], "idnumber": idn,
+            "material": mid}
+    rel = CS.epoch(m["release_at"]) if m.get("release_at") else sec_open
+    if rel > sec_open:
+        item["available_from"] = rel
+    if not f or " " in f.split("#")[0].strip():                 # a pointer, e.g. to Book 2 chapters
+        where = f[f.find("(") + 1:f.rfind(")")] if "(" in f else ""
+        en = p(esc(f"{title['en']}. Use the cards in Book 2, Spacecraft Mission Operations"
+                   + (f" ({where})" if where else "") + ", in the Textbooks section."))
+        where_fr = where.replace("Book 2", "Livre 2").replace("chapter", "chapitre")
+        fr_ = p(esc(f"{title['fr']}. Utilisez les fiches du livre 2, Exploitation des missions spatiales"
+                    + (f" ({where_fr})" if where_fr else "") + ", dans la section Manuels."))
+        item["content"] = mlh(en, fr_)
+        return item
+    ext = Path(f.split("#")[0]).suffix.lower()
+    if ext in DOWNLOADS:                                          # a file to download (fillable PDF, slide template)
+        paths = {lang: S.material_paths(m, lang) for lang in ("en", "fr")}
+        for lang, pth in paths.items():
+            if pth is None:
+                missing(f"{idn} ({lang}): {S.dir / f.replace('{lang}', lang)} not written yet")
+        if not all(paths.values()):
+            return None
+        stem = Path(f.split("#")[0]).name.split(".")[0]
+        for lang, pth in paths.items():
+            item["files"].append({"name": f"ON27_{stem}_{lang.upper()}{ext}", "path": str(pth)})
+        kind_en, kind_fr, note_en, note_fr = DOWNLOADS[ext]
+        a_en = f'<a href="@@PLUGINFILE@@/{item["files"][0]["name"]}">{esc(f"Download the {kind_en} (English)")}</a>'
+        a_fr = f'<a href="@@PLUGINFILE@@/{item["files"][1]["name"]}">{esc(f"Télécharger {kind_fr} (français)")}</a>'
+        item["content"] = mlh(p(a_en) + p(esc(note_en)), p(a_fr) + p(esc(fr(note_fr))))
+        return item
+    anchor = f.split("#")[1] if "#" in f else None
+    levels = [("ug", "GNG 3100", "GNG 3100"), ("grad", "SYS 5186", "SYS 5186")] if "{level}" in f else [(None, "", "")]
+    html_ = {"en": "", "fr": ""}
+    for lv, head_en, head_fr in levels:
+        for lang in ("en", "fr"):
+            built = (m.get("built") or {}).get("md")
+            pth = S.dir / built.replace("{lang}", lang) if built and not lv else None
+            if pth is None or not pth.exists():              # WP1's built Markdown has the dates filled in
+                pth = S.material_paths(m, lang, lv)
+            if pth is None:
+                missing(f"{idn} ({lang}{', ' + lv if lv else ''}): "
+                        f"{S.dir / f.split('#')[0].replace('{lang}', lang).replace('{level}', lv or '')} not written yet")
+                return None
+            try:
+                body = md_html(pth.read_text(encoding="utf-8"), anchor)
+            except ValueError as e:
+                missing(f"{idn} ({lang}): {pth} {e}")
+                return None
+            if lv:
+                body = f"<h3>{esc(head_en if lang == 'en' else head_fr)}</h3>" + body
+            html_[lang] += body
+    for kind, label_en, label_fr in (("pdf", "PDF", "PDF"), ("docx", "Word", "Word")):
+        rel = (m.get("built") or {}).get(kind)
+        if not rel:
+            continue
+        for lang in ("en", "fr"):
+            src = S.dir / rel.replace("{lang}", lang)
+            if not src.exists():
+                missing(f"{idn} ({lang}): {src} not built yet (WP1 build)")
+                continue
+            name = f"ON27_{src.stem}_{lang.upper()}.{kind}"
+            item["files"].append({"name": name, "path": str(src)})
+            lab = (f"Download as {label_en}" if lang == "en" else f"Télécharger en {label_fr}")
+            html_[lang] = f'<p><a href="@@PLUGINFILE@@/{name}">{esc(lab)}</a></p>' + html_[lang]
+    item["content"] = mlr(html_["en"], html_["fr"])
+    return item
+
+
+def _due_line(h: dict, lang: str) -> str:
+    return CS.fmt_when(h["due"], lang)
+
+
+def week_summary(S, wk) -> str:
+    def block(lang):
+        L = lang
+        d = wk.class_start.date()
+        t0, t1 = CS.fmt_time(wk.class_start, L), CS.fmt_time(wk.class_end, L)
+        if L == "en":
+            head = f"Class on {CS.fmt_day(d, 'en')}, {t0} to {t1}."
+        else:
+            head = f"Cours le {CS.fmt_day(d, 'fr')}, de {t0} à {t1}."
+        out = p(f"<strong>{esc(head)}</strong>") + p(esc(wk.theme[L]))
+        v = wk.raw.get("videos") or {}
+        before = [x for x in S.expand(list(v.get("before_class") or [])) if x in wk.videos or S.placement.get(x)]
+        inclass = S.expand(list(v.get("in_class") or []))
+        if before:
+            out += p(esc("Watch before class:" if L == "en" else fr("À regarder avant le cours :")))
+            out += "<ul>" + "".join(f"<li>{_vlink(S, x, L)}</li>" for x in before) + "</ul>"
+        if inclass:
+            out += p(esc("Used in class:" if L == "en" else fr("Utilisées en classe :")))
+            out += "<ul>" + "".join(f"<li>{_vlink(S, x, L)}</li>" for x in inclass) + "</ul>"
+        if wk.homework:
+            out += p(esc("Homework after this class (Brightspace, unless it says nothing to upload):" if L == "en"
+                         else fr("Devoirs après ce cours (Brightspace, sauf mention « rien à déposer ») :")))
+            lis = []
+            for h in wk.homework:
+                t = esc(h["title"][L])
+                page = ASSESS_PAGE_OF_HW.get(h["id"])
+                if page:
+                    t = f'<a href="@@CM:ASSESS-{page}@@">{t}</a>'
+                due = ("due " if L == "en" else fr("échéance : ")) + esc(_due_line(h, L))
+                lis.append(f"<li>{t}, {due}</li>")
+            out += "<ul>" + "".join(lis) + "</ul>"
+        nc = wk.notice.get("no_class_next_monday")
+        if nc:
+            dd = CS.fmt_day(CS.date.fromisoformat(str(nc["date"])), L)
+            out += p(esc((f"No class on {dd}: {nc['reason']['en']}." if L == "en"
+                          else f"Pas de cours le {dd} : {nc['reason']['fr']}.")))
+        for r in wk.reading:
+            out += p(esc(("Reading: " if L == "en" else "Lecture : ") + r[L]))
+        return out
+    return mlh(block("en"), block("fr"))
+
+
+def notice_record(S, wk, nxt) -> dict:
+    n = wk.n
+    paths = {lang: S.notice_path(wk, lang) for lang in ("en", "fr")}
+    standin = not all(pth.exists() for pth in paths.values())
+    if standin:
+        missing(f"notice week {n}: {', '.join(str(x) for x in paths.values() if not x.exists())} not written yet "
+                "(a stand-in made from schedule.yaml is used)")
+        body = {lang: standin_notice(S, wk, nxt, lang) for lang in ("en", "fr")}
+        subject = f"ORBIT NORTH · Week {n} notice · Avis de la semaine {n}"
+    else:
+        body, subj = {}, {}
+        for lang, pth in paths.items():
+            text = pth.read_text(encoding="utf-8")
+            fm = front_matter(text)
+            if fm.get("send_at") and CS.epoch(fm["send_at"]) != CS.epoch(wk.notice["send_at"]):
+                raise SystemExit(f"{pth}: send_at {fm['send_at']} differs from schedule.yaml ({wk.notice['send_at']})")
+            subj[lang] = fm.get("subject") or ""
+            body[lang] = md_html(text)
+        subject = (" / ".join(x for x in (subj["en"], subj["fr"]) if x)
+                   or f"ORBIT NORTH · Week {n} notice · Avis de la semaine {n}")
+    message = (f'<div lang="en">{body["en"]}</div><hr>'
+               f'<div lang="fr">{body["fr"]}</div>')
+    return {"key": f"week{n:02d}", "week": n, "send_at": CS.epoch(wk.notice["send_at"]),
+            "send_at_local": wk.notice_at.isoformat(timespec="minutes"),
+            "subject": subject[:255],
+            "message": message, "standin": standin,
+            "sha1": hashlib.sha1(message.encode("utf-8")).hexdigest(),
+            "source": {lang: str(pth.relative_to(REPO)) for lang, pth in paths.items()}}
+
+
+def standin_notice(S, wk, nxt, L) -> str:
+    """Made from schedule.yaml when WP1's notice file is missing: today's theme, the homework with
+    its deadline, and what happens next. Marked as a stand-in; notices.php refuses it by default."""
+    tag = ("[Stand-in made from the schedule: replace with the written notice.]" if L == "en"
+           else "[Texte provisoire tiré du calendrier : à remplacer par l'avis rédigé.]")
+    out = p(f"<em>{esc(tag)}</em>")
+    out += p(f"<strong>{esc('Today in class' if L == 'en' else 'Aujourd’hui en classe')}</strong>") + p(esc(wk.theme[L]))
+    out += p(f"<strong>{esc('Homework' if L == 'en' else 'Devoirs')}</strong>")
+    lis = []
+    for h in wk.homework:
+        sub = h.get("submit") or {}
+        line = f"{h['title'][L]}, " + ("due " if L == "en" else "échéance : ") + _due_line(h, L)
+        if sub.get("folder"):
+            line += (f" (Brightspace folder “{sub['folder']}”, file {sub['filename']})" if L == "en"
+                     else f" (dossier Brightspace « {sub['folder']} », fichier {sub['filename']})")
+        lis.append(f"<li>{esc(line)}</li>")
+    out += "<ul>" + "".join(lis) + "</ul>" if lis else ""
+    out += p(f"<strong>{esc('Next' if L == 'en' else 'Ensuite')}</strong>")
+    nc = wk.notice.get("no_class_next_monday")
+    if nc:
+        dd = CS.fmt_day(CS.date.fromisoformat(str(nc["date"])), L)
+        out += p(esc(f"No class on {dd} ({nc['reason'][L]})." if L == "en" else f"Pas de cours le {dd} ({nc['reason'][L]})."))
+    if nxt is not None:
+        dd = CS.fmt_day(nxt.class_start.date(), L)
+        out += p(esc((f"Next class, {dd}: " if L == "en" else f"Prochain cours, {dd} : ") + nxt.theme[L]))
+    else:
+        due = S.raw.get("portfolio_due")
+        if due:
+            out += p(esc(("The portfolio is due " if L == "en" else "Le portfolio est dû le ") + CS.fmt_when(due, L) + "."))
+    return out
+
+
+def calendar_page(S) -> dict:
+    def table(L):
+        h = (("Week", "Class", "What happens", "Homework due") if L == "en"
+             else ("Semaine", "Cours", "Au programme", "Devoirs à rendre"))
+        rows = []
+        for wk in S.weeks:
+            due = sorted({_due_line(x, L) for x in wk.homework})
+            rows.append(f"<tr><td>{wk.n}</td><td>{esc(CS.fmt_day(wk.class_start.date(), L))}</td>"
+                        f"<td>{esc(wk.theme[L])}</td><td>{'<br>'.join(esc(x) for x in due)}</td></tr>")
+            nc = wk.notice.get("no_class_next_monday")
+            if nc:
+                rows.append(f"<tr><td></td><td>{esc(CS.fmt_day(CS.date.fromisoformat(str(nc['date'])), L))}</td>"
+                            f"<td colspan=\"2\"><em>{esc(nc['reason'][L])}</em></td></tr>")
+        intro = ("Classes are on Mondays, 17:30 to 20:30 (Ottawa time). Homework is due in Brightspace on the "
+                 "Thursday after each class at 23:59 unless the assignment page says otherwise. Each week's "
+                 "section opens at 20:45 on the evening of the previous class, with that evening's notice.") if L == "en" else \
+            ("Les cours ont lieu le lundi, de 17 h 30 à 20 h 30 (heure d'Ottawa). Les devoirs sont à déposer dans "
+             "Brightspace le jeudi suivant chaque cours à 23 h 59, sauf indication contraire sur la page du travail. "
+             "La section de chaque semaine s'ouvre à 20 h 45 le soir du cours précédent, avec l'avis de ce soir-là.")
+        return (p(esc(intro)) + '<div style="overflow-x:auto"><table class="table table-bordered small"><thead><tr>'
+                + "".join(f"<th>{esc(x)}</th>" for x in h) + "</tr></thead><tbody>" + "".join(rows)
+                + "</tbody></table></div>")
+    return {"type": "page", "name": ml("Course calendar, winter 2027", "Calendrier du cours, hiver 2027"),
+            "content": mlr(table("en"), table("fr")), "files": [], "idnumber": "CALENDAR"}
+
+
+ASSESS_PAGE_OF_HW: dict[str, str] = {}
+
+
+def _fr_tree(x):
+    """French typography (non-breaking spaces before : ; ? !, quotes) on every "fr" string of a yaml tree."""
+    if isinstance(x, dict):
+        return {k: (fr(v) if k == "fr" and isinstance(v, str) and not v.startswith("<") else _fr_tree(v)) for k, v in x.items()}
+    if isinstance(x, list):
+        return [_fr_tree(v) for v in x]
+    return x
+
+
+def assessment_items_2027(S) -> list[dict]:
+    spec = _yaml(Path(__file__).with_name("assessments.yaml"))
+    old = spec                                                          # the AI declaration text
+    oc = _yaml(OUTCOMES / "orbit_north_outcomes.yaml")
+    rub = _yaml(OUTCOMES / "mse_clo_rubrics.yaml")
+    hw = {h["id"]: (wk, h) for wk in S.weeks for h in wk.homework}
+    mats = {m["id"]: m for wk in S.weeks for m in wk.materials}
+    weights = S.raw.get("assessments") or {}
+    for pg in spec["pages"]:
+        for hid in pg["homework"]:
+            if hid not in hw:
+                raise SystemExit(f"assessments.yaml page {pg['id']}: homework {hid} is not in schedule.yaml")
+            ASSESS_PAGE_OF_HW.setdefault(hid, pg["id"])
+    T = {"en": {"meta": "Assessment", "weight": "Weight", "purpose": "Why", "produce": "What you produce",
+                "steps": "How to do it", "help": "Templates and videos", "rubric": "How it is marked",
+                "rubric_small": "Marked by the instructors against the brief (no program rubric).",
+                "ai": "AI use", "plo": "Program outcomes this assessment gives evidence for",
+                "submit": "Where and when to submit", "cols": ("Deliverable", "Brightspace folder", "File name", "Due"),
+                "nothing": "nothing to upload"},
+         "fr": {"meta": "Évaluation", "weight": "Pondération", "purpose": "Pourquoi", "produce": "Ce que vous produisez",
+                "steps": "Comment faire", "help": "Gabarits et vidéos", "rubric": "Comment c'est évalué",
+                "rubric_small": "Évalué par l'équipe pédagogique selon les consignes (sans grille du programme).",
+                "ai": "Utilisation de l'IA", "plo": "Résultats du programme dont cette évaluation fournit la preuve",
+                "submit": "Où et quand remettre", "cols": ("Livrable", "Dossier Brightspace", "Nom du fichier", "Échéance"),
+                "nothing": "rien à déposer"}}
+    items = [{"type": "page", "name": ml("Using generative AI: how to declare it", "Utiliser l'IA générative : comment le déclarer"),
+              "content": mlr(old["ai_declaration"]["en"]
+                             + "<p>Declare AI use in every deliverable, in your decision logs when AI shaped a decision, "
+                               "and in the AI use field of every entry in the team documents library.</p>",
+                             fr(old["ai_declaration"]["fr"])
+                             + "<p>Déclarez l'utilisation de l'IA dans chaque livrable, dans vos journaux des décisions "
+                               "quand l'IA a influencé une décision, et dans le champ Utilisation de l'IA de chaque entrée "
+                               "de la bibliothèque des documents d'équipe.</p>"),
+              "files": [], "idnumber": "AI-USE"}]
+
+    def map_table(L):
+        h = (("Assessment", "GNG 3100", "SYS 5186", "Pages") if L == "en" else ("Évaluation", "GNG 3100", "SYS 5186", "Pages"))
+        rows = []
+        for code, a in weights.items():
+            if not isinstance(a, dict) or "title" not in a:
+                continue
+            links = ", ".join(f'<a href="@@CM:ASSESS-{pg["id"]}@@">{esc((pg.get("title") or a["title"])[L])}</a>'
+                              for pg in spec["pages"] if pg["assessment"] == code)
+            rows.append(f"<tr><td>{code} {esc(a['title'][L])}</td><td>{a['weight']['GNG3100']} %</td>"
+                        f"<td>{a['weight']['SYS5186']} %</td><td>{links}</td></tr>")
+        intro = ("Every assessment and its weight in each course. The large ones are marked on the rubric of the "
+                 "Master of Systems Engineering program, shown on their pages.") if L == "en" else \
+            ("Chaque évaluation et sa pondération dans chaque cours. Les grandes évaluations sont notées selon la grille "
+             "du programme de maîtrise en ingénierie des systèmes, présentée sur leurs pages.")
+        return (p(esc(intro)) + '<div style="overflow-x:auto"><table class="table table-bordered small"><thead><tr>'
+                + "".join(f"<th>{esc(x)}</th>" for x in h) + "</tr></thead><tbody>" + "".join(rows) + "</tbody></table></div>")
+    items.append({"type": "page", "name": ml("Assessments and weights", "Évaluations et pondérations"),
+                  "content": mlr(map_table("en"), map_table("fr")), "files": [], "idnumber": "RUBRIC-MAP"})
+
+    for pg in spec["pages"]:
+        code = pg["assessment"]
+        a = weights[code]
+        title = pg.get("title") or a["title"]
+        oca = oc["assessments"].get(code) or {}
+
+        def page(L, pg=pg, code=code, a=a, oca=oca):
+            t = T[L] if L == "en" else {k: (fr(v) if isinstance(v, str) else tuple(fr(x) for x in v)) for k, v in T[L].items()}
+            pg = pg if L == "en" else _fr_tree(pg)
+            body = (f'<p><strong>{t["meta"]}</strong> {code} · <strong>{t["weight"]}</strong> '
+                    f'GNG 3100 {a["weight"]["GNG3100"]} %, SYS 5186 {a["weight"]["SYS5186"]} %</p>')
+            body += f"<h4>{t['purpose']}</h4>" + p(esc(pg["purpose"][L]))
+            body += f"<h4>{t['produce']}</h4>" + p(esc(pg["produce"][L]))
+            body += f"<h4>{t['steps']}</h4><ol>" + "".join(f"<li>{esc(s_[L])}</li>" for s_ in pg["steps"]) + "</ol>"
+            links = []
+            for mid in pg.get("templates") or []:
+                if mid not in mats:
+                    raise SystemExit(f"assessments.yaml page {pg['id']}: material {mid} is not in schedule.yaml")
+                links.append(f'<li><a href="@@CM:MAT-{mid}@@">{esc(mats[mid]["title"][L])}</a></li>')
+            for vid in pg.get("videos") or []:
+                links.append(f"<li>{_vlink(S, vid, L)}</li>")
+            if links:
+                body += f"<h4>{t['help']}</h4><ul>" + "".join(links) + "</ul>"
+            body += f"<h4>{t['rubric']}</h4>"
+            if oca.get("large"):
+                plo = sorted({rub["clos"][c]["plo"] for c in oca["rubrics"]})
+                body += p(f"<strong>{t['plo']}</strong>: " + esc(", ".join(plo))) + rubric_table(oca["rubrics"], L)
+            else:
+                body += p(esc(t["rubric_small"]))
+            body += f"<h4>{t['ai']}</h4>" + (old["ai_declaration"][L] if L == "en" else fr(old["ai_declaration"][L]))
+            rows, uploads = [], 0
+            for hid in pg["homework"]:
+                _, h = hw[hid]
+                sub = h.get("submit") or {}
+                folder, fname = sub.get("folder"), sub.get("filename")
+                uploads += bool(folder)
+                rows.append(f"<tr><td>{esc(h['title'][L])}</td><td>{esc(folder or t['nothing'])}</td>"
+                            f"<td><code>{esc(fname or '')}</code></td><td>{esc(_due_line(h, L))}</td></tr>")
+            body += (f"<h4>{t['submit']}</h4>" + '<div style="overflow-x:auto"><table class="table table-bordered small">'
+                     "<thead><tr>" + "".join(f"<th>{esc(x)}</th>" for x in t["cols"]) + "</tr></thead><tbody>"
+                     + "".join(rows) + "</tbody></table></div>")
+            body += spec["submit"][L] if uploads else spec["no_upload"][L]
+            return body
+        items.append({"type": "page", "name": ml(f"{code} · {title['en']}", f"{code} · {title['fr']}"),
+                      "content": mlr(page("en"), page("fr")), "files": [], "idnumber": f"ASSESS-{pg['id']}"})
+    return items
+
+
+def term_sections(S) -> tuple[list[dict], list[dict]]:
+    """The week sections (with their release dates) and the notices."""
+    sections, notices = [], []
+    for i, wk in enumerate(S.weeks):
+        opens = CS.epoch(wk.raw["release"]["opens_at"])
+        items: list[dict] = []
+        for m in wk.materials:
+            it = material_item(S, m, opens)
+            if it:
+                items.append(it)
+        for vid in wk.videos:
+            items += video_items(vid)
+        d = wk.class_start.date()
+        sections.append({
+            "name": ml(f"Week {wk.n} · {CS.fmt_day(d, 'en', weekday=False)[:-5]}",
+                       f"Semaine {wk.n} · {CS.fmt_day(d, 'fr', weekday=False)[:-5]}"),
+            "summary": week_summary(S, wk), "items": items, "week": wk.n,
+            "available_from": opens, "available_from_local": wk.opens_at.isoformat(timespec="minutes")})
+        notices.append(notice_record(S, wk, S.weeks[i + 1] if i + 1 < len(S.weeks) else None))
+    return sections, notices
+
+
 def apply_unlock_chain(sections: list[dict]) -> None:
     """Videos and handouts open one after the other in course order: each needs the previous
     video finished, in either language. Slides, assignments and references are always open."""
@@ -794,89 +1231,146 @@ def apply_unlock_chain(sections: list[dict]) -> None:
                 it["after_any"] = list(prev)
 
 
-def build() -> dict:
+def _references(term: bool) -> list[dict]:
+    unit_en, unit_fr = ("week", "semaine") if term else ("day", "journée")
+    items = [
+        doc_list_item("Book 1 · Concurrent Spacecraft Design", "Livre 1 · Conception concourante d'engins spatiaux",
+                      "Open textbook (CC BY 4.0) for the design part of the course: the method, the subsystems, "
+                      "integration and reviews.",
+                      "Manuel libre (CC BY 4.0) pour la partie conception du cours : la méthode, les sous-systèmes, "
+                      "l'intégration et les revues.",
+                      [("Concurrent Spacecraft Design (English)", "Conception concourante d'engins spatiaux (français)",
+                        PDF / "Concurrent_Spacecraft_Design_OER.pdf", PDF / "Concurrent_Spacecraft_Design_OER_FR.pdf")],
+                      "OER"),
+        doc_list_item("Book 2 · Spacecraft Mission Operations", "Livre 2 · Exploitation des missions spatiales",
+                      "Open textbook (CC BY 4.0) for the operations part of the course: the operations centre, "
+                      "voice loops, the mission control system, planning, and every EOSAT-1 card you fly "
+                      "(LEOP, commissioning, nominal, contingency, emergency).",
+                      "Manuel libre (CC BY 4.0) pour la partie exploitation du cours : le centre d'opérations, "
+                      "les boucles vocales, le système de contrôle de mission, la planification, et toutes les "
+                      "fiches d'EOSAT-1 que vous exécutez (LEOP, mise en service, nominal, contingence, urgence).",
+                      book2_docs(), "OPS-BOOK"),
+        doc_list_item("Course workbook", "Cahier d'exercices du cours",
+                      "Worked exercises and worksheets for the design and operations parts of the course. Use them to practise; they are not submitted here.",
+                      "Exercices et feuilles de travail pour les parties conception et exploitation du cours. Utilisez-les pour vous exercer ; ils ne sont pas remis ici.",
+                      [("SpaceCDF course workbook", "Cahier d'exercices SpaceCDF",
+                        PDF / "en/SpaceCDF_Workbook.pdf", PDF / "fr/SpaceCDF_Workbook_FR.pdf")], "WORKBOOK"),
+    ]
+    return [x for x in items if x]
+
+
+PROJECT_SECTION = lambda: {
+    "name": ml("Project space", "Espace projet"),
+    "summary": mlh(p(esc("Shared by every team: documents, decisions and drafts for the public site. Nothing here is graded.")),
+                   p(esc(fr("Commun à toutes les équipes : documents, décisions et ébauches pour le site public. Rien ici n'est noté.")))),
+    "items": project_items()}
+
+ASSIGN_SUMMARY = lambda: mlh(
+    p(esc("What each assessment asks for, how to do it, the program rubric it is marked on, the Brightspace folder, "
+          "file name and deadline, and how to declare AI use. Everything is submitted on Brightspace, not here.")),
+    p(esc(fr("Ce que demande chaque évaluation, comment la faire, la grille du programme qui sert à la noter, le dossier "
+             "Brightspace, le nom du fichier et l'échéance, et comment déclarer l'utilisation de l'IA. Tout se remet "
+             "dans Brightspace, pas ici."))))
+
+
+def build_term() -> dict:
+    """The 12-week winter 2027 course from WP1's schedule.yaml."""
+    S = CS.load()
+    assess = assessment_items_2027(S)            # fills ASSESS_PAGE_OF_HW for the week summaries
+    weeks, notices = term_sections(S)
     general = [
-        {"type": "page", "name": ml("Welcome", "Bienvenue"),
-         "content": (mlh(WELCOME_TERM_EN, fr(WELCOME_TERM_FR)) if LAYOUT == "term"
-                     else mlh(WELCOME_EN, fr(WELCOME_FR))), "files": [], "idnumber": "WELCOME"},
+        {"type": "page", "name": ml("Welcome", "Bienvenue"), "content": mlh(WELCOME_TERM_EN, WELCOME_TERM_FR),
+         "files": [], "idnumber": "WELCOME"},
+        calendar_page(S),
+        {"type": "page", "name": ml("How the videos work", "Fonctionnement des vidéos"),
+         "content": mlh(VIDEO_HELP_TERM_EN, VIDEO_HELP_TERM_FR), "files": [], "idnumber": "VIDEO-HELP"},
+    ]
+    sections = ([{"name": None, "summary": "", "items": general},
+                 {"name": ml("Assignments, rubrics and AI use", "Travaux, grilles et utilisation de l'IA"),
+                  "summary": ASSIGN_SUMMARY(), "items": assess}]
+                + weeks + [PROJECT_SECTION(),
+                           {"name": ml("Textbooks, workbook and references", "Manuels, cahier et références"),
+                            "summary": "", "items": _references(True)}])
+    start = CS.when(S.weeks[0].raw["release"]["opens_at"]).replace(hour=0, minute=0)
+    end_src = S.raw.get("portfolio_due") or S.weeks[-1].raw["class"]["end"]
+    end = CS.when(end_src).replace(hour=23, minute=59)
+    videos = S.all_videos()
+    return {
+        "layout": "term",
+        "schedule": {"file": str(S.path.relative_to(REPO)), "version": str(S.raw.get("version")),
+                     "timezone": "America/Toronto"},
+        "course": {"fullname": ml("ORBIT NORTH — Space mission design and operations (winter 2027)",
+                                  "ORBIT NORTH — Conception et exploitation de missions spatiales (hiver 2027)"),
+                   "shortname": "ORBIT-NORTH-W27",
+                   "startdate": int(start.timestamp()), "enddate": int(end.timestamp()),
+                   "summary": mlh(p(esc("Design a small spacecraft mission as a class, review it at a PDR, then operate one in a simulated mission control room. Bilingual, open material; nothing on this site is graded.")),
+                                  p(esc(fr("Concevez en classe une petite mission spatiale, présentez-la à une PDR, puis exploitez-en une dans une salle de contrôle de mission simulée. Matériel bilingue et ouvert ; rien sur ce site n'est noté."))))},
+        "sections": sections,
+        "notices": notices,
+        "videos": videos,
+        "missing": list(MISSING),
+    }
+
+
+def build() -> dict:
+    if LAYOUT == "term":
+        m = build_term()
+    else:
+        m = build_intensive()
+    for s in m["sections"]:
+        s["items"] = [it for it in s["items"] if it]
+        for it in s["items"]:
+            if it["type"] not in ALLOWED_TYPES:
+                raise SystemExit(f"{it.get('idnumber')}: type {it['type']} is not allowed on this site")
+    ids = [it["idnumber"] for s in m["sections"] for it in s["items"]]
+    dup = {x for x in ids if ids.count(x) > 1}
+    if dup:
+        raise SystemExit(f"duplicate idnumbers: {sorted(dup)}")
+    return m
+
+
+def build_intensive() -> dict:
+    """The three-week summer intensive, day by day (the older plan, kept as it was)."""
+    general = [
+        {"type": "page", "name": ml("Welcome", "Bienvenue"), "content": mlh(WELCOME_EN, fr(WELCOME_FR)),
+         "files": [], "idnumber": "WELCOME"},
         {"type": "page", "name": ml("How the videos work", "Fonctionnement des vidéos"),
          "content": mlh(VIDEO_HELP_EN, fr(VIDEO_HELP_FR)), "files": [], "idnumber": "VIDEO-HELP"},
         doc_list_item("Syllabus", "Plan de cours",
                       "The course outline: outcomes, calendar and approach.",
                       "Le plan du cours : résultats d'apprentissage, calendrier et approche.",
                       [("ORBIT NORTH syllabus", "Plan de cours ORBIT NORTH",
-                        PDF / ("ORBIT_NORTH_Syllabus_12wk_EN.pdf" if LAYOUT == "term" else "ORBIT_NORTH_Syllabus_EN.pdf"),
-                        PDF / ("ORBIT_NORTH_Syllabus_12wk_FR.pdf" if LAYOUT == "term" else "ORBIT_NORTH_Syllabus_FR.pdf"))],
-                      "SYLLABUS"),
+                        PDF / "ORBIT_NORTH_Syllabus_EN.pdf", PDF / "ORBIT_NORTH_Syllabus_FR.pdf")], "SYLLABUS"),
     ]
     sections = [{"name": None, "summary": "", "items": general},
                 {"name": ml("Assignments, rubrics and AI use", "Travaux, grilles et utilisation de l'IA"),
-                 "summary": mlh(p(esc("What each assessment asks for, how to do it, the program rubric it is marked on, "
-                                      "and how to declare AI use. Everything is submitted on Brightspace, not here.")),
-                                p(esc(fr("Ce que demande chaque évaluation, comment la faire, la grille du programme qui sert "
-                                         "à la noter, et comment déclarer l'utilisation de l'IA. Tout se remet dans "
-                                         "Brightspace, pas ici.")))),
-                 "items": assessment_items()}]
-    for i, s in enumerate(SECTIONS):
-        if LAYOUT == "term":
-            name_en, name_fr, lines = TERM[i]
-            sections.append({"name": ml(name_en, name_fr), "summary": s["summary"].render(lines),
-                             "items": [x for t in s["items"] for x in expand_all(t)]})
-        else:
-            sections.append({"name": s["name"], "summary": s["summary"].render(),
-                             "items": [x for t in s["items"] for x in expand_all(t)]})
-    sections.append({
-        "name": ml("Project space", "Espace projet"),
-        "summary": mlh(p(esc("Shared by every team: documents, decisions and drafts for the public site. Nothing here is graded.")),
-                       p(esc(fr("Commun à toutes les équipes : documents, décisions et ébauches pour le site public. Rien ici n'est noté.")))),
-        "items": project_items(),
-    })
-    sections.append({
-        "name": ml("Textbooks, workbook and references", "Manuels, cahier et références"),
-        "summary": "",
-        "items": [
-            doc_list_item("Book 1 · Concurrent Spacecraft Design", "Livre 1 · Conception concourante d'engins spatiaux",
-                          "Open textbook (CC BY 4.0) for the design part of the course: the method, the subsystems, "
-                          "integration and reviews. Each " + ("week" if LAYOUT == "term" else "day")
-                          + " lists the chapters to read.",
-                          "Manuel libre (CC BY 4.0) pour la partie conception du cours : la méthode, les sous-systèmes, "
-                          "l'intégration et les revues. Chaque " + ("semaine" if LAYOUT == "term" else "journée")
-                          + " indique les chapitres à lire.",
-                          [("Concurrent Spacecraft Design (English)", "Conception concourante d'engins spatiaux (français)",
-                            PDF / "Concurrent_Spacecraft_Design_OER.pdf", PDF / "Concurrent_Spacecraft_Design_OER_FR.pdf")],
-                          "OER"),
-            doc_list_item("Book 2 · Spacecraft Mission Operations", "Livre 2 · Exploitation des missions spatiales",
-                          "Open textbook (CC BY 4.0) for the operations part of the course: the operations centre, "
-                          "voice loops, the mission control system, planning, and every EOSAT-1 card you fly "
-                          "(LEOP, commissioning, nominal, contingency, emergency). Each operations "
-                          + ("week" if LAYOUT == "term" else "day") + " lists the chapters to read.",
-                          "Manuel libre (CC BY 4.0) pour la partie exploitation du cours : le centre d'opérations, "
-                          "les boucles vocales, le système de contrôle de mission, la planification, et toutes les "
-                          "fiches d'EOSAT-1 que vous exécutez (LEOP, mise en service, nominal, contingence, urgence). "
-                          "Chaque " + ("semaine" if LAYOUT == "term" else "journée")
-                          + " d'exploitation indique les chapitres à lire.",
-                          book2_docs(), "OPS-BOOK"),
-            doc_list_item("Course workbook", "Cahier d'exercices du cours",
-                          "Worked exercises and worksheets for the design and operations parts of the course. Use them to practise; they are not submitted here.",
-                          "Exercices et feuilles de travail pour les parties conception et exploitation du cours. Utilisez-les pour vous exercer ; ils ne sont pas remis ici.",
-                          [("SpaceCDF course workbook", "Cahier d'exercices SpaceCDF",
-                            PDF / "en/SpaceCDF_Workbook.pdf", PDF / "fr/SpaceCDF_Workbook_FR.pdf")], "WORKBOOK"),
-        ],
-    })
+                 "summary": ASSIGN_SUMMARY(), "items": assessment_items()}]
+    for s in SECTIONS:
+        sections.append({"name": s["name"], "summary": s["summary"].render(),
+                         "items": [x for t in s["items"] for x in expand_all(t)]})
+    sections.append(PROJECT_SECTION())
+    sections.append({"name": ml("Textbooks, workbook and references", "Manuels, cahier et références"),
+                     "summary": "", "items": _references(False)})
+    sections = [dict(s, items=[x for x in s["items"] if x]) for s in sections]
     apply_unlock_chain(sections)
     return {
+        "layout": "intensive",
         "course": {"fullname": ml("ORBIT NORTH — Space mission design and operations",
                                   "ORBIT NORTH — Conception et exploitation de missions spatiales"),
                    "shortname": "ORBIT-NORTH",
                    "summary": mlh(p(esc("Design a CubeSat mission in a concurrent design facility, then fly one in a simulated mission control room. Bilingual, open material; nothing on this site is graded.")),
                                   p(esc(fr("Concevez une mission CubeSat dans une installation de conception concurrente, puis pilotez-en une dans une salle de contrôle de mission simulée. Matériel bilingue et ouvert ; rien sur ce site n'est noté."))))},
-        "sections": sections,
+        "sections": sections, "notices": [], "videos": [], "missing": list(MISSING),
     }
 
 
+SERVER_SCRIPTS = ("build_course.php", "notices.php", "verify_course.php", "c2o_moodle_lib.php")
+
+
 def bundle(m: dict, dest: Path) -> Path:
-    """Everything the build needs in one folder to copy to the Moodle server: manifest.json,
-    build_course.php and files/ (paths in the manifest relative to the folder)."""
+    """Everything the server needs in one folder: manifest.json, the PHP scripts and files/
+    (paths in the manifest relative to the folder). Files are compared by content, so a rebuilt
+    package of the same size is still copied."""
     import shutil
     files = dest / "files"
     files.mkdir(parents=True, exist_ok=True)
@@ -888,31 +1382,48 @@ def bundle(m: dict, dest: Path) -> Path:
                 if seen.setdefault(f["name"], str(src)) != str(src):
                     raise SystemExit(f"two different files named {f['name']}")
                 tgt = files / f["name"]
-                if not tgt.exists() or tgt.stat().st_size != src.stat().st_size:
+                if not tgt.exists() or tgt.stat().st_size != src.stat().st_size or sha1(tgt) != sha1(src):
                     shutil.copy2(src, tgt)
                 f["path"] = f"files/{f['name']}"
     for old in files.iterdir():                       # drop files a previous bundle needed
         if old.name not in seen:
             old.unlink()
-    shutil.copy2(Path(__file__).with_name("build_course.php"), dest / "build_course.php")
+    for name in SERVER_SCRIPTS:
+        shutil.copy2(Path(__file__).with_name(name), dest / name)
     out = dest / "manifest.json"
-    out.write_text(json.dumps(m, ensure_ascii=False, indent=1))
+    out.write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding="utf-8")
+    return out
+
+
+def summary_text(m: dict) -> str:
+    n = sum(len(s["items"]) for s in m["sections"])
+    size = sum(Path(f["path"]).stat().st_size for s in m["sections"] for it in s["items"]
+               for f in it.get("files", []) + ([it["file"]] if it.get("file") else []) if Path(f["path"]).exists())
+    h5p_ = [it for s in m["sections"] for it in s["items"] if it["type"] == "h5pactivity"]
+    out = (f"{len(m['sections'])} sections, {n} items ({len(h5p_)} H5P: "
+           f"{sum(1 for x in h5p_ if x['lang'] == 'en')} EN, {sum(1 for x in h5p_ if x['lang'] == 'fr')} FR), "
+           f"{len(m.get('notices', []))} notices, {size / 1e6:.0f} MB of files")
+    if m.get("missing"):
+        out += f"\n{len(m['missing'])} missing (left out; see manifest['missing'])"
     return out
 
 
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser(description="Write the course manifest (and optionally a bundle for the server).")
-    ap.add_argument("--bundle", help="folder to gather manifest.json, build_course.php and every file into")
+    ap.add_argument("--bundle", help="folder to gather manifest.json, the PHP scripts and every file into")
+    ap.add_argument("--allow-missing", action="store_true",
+                    help="leave out (and list) videos, handouts and notices that are not built yet")
+    ap.add_argument("--out", help="where to write manifest.json (default: next to this script, or $C2O_MANIFEST)")
     a = ap.parse_args()
+    if a.allow_missing:
+        ALLOW_MISSING = True
     m = build()
+    print(summary_text(m))
     if a.bundle:
-        size = sum(Path(f["path"]).stat().st_size for s in m["sections"] for it in s["items"] for f in it.get("files", []))
         out = bundle(m, Path(a.bundle).expanduser().resolve())
-        print(f"bundle {out.parent} ({size / 1e6:.0f} MB): copy it to the Moodle server and run build_course.php there")
+        print(f"bundle {out.parent}: copy it to the Moodle server and run build_course.php there")
         sys.exit(0)
-    out = Path(os.environ.get("C2O_MANIFEST", Path(__file__).with_name("manifest.json")))
-    out.write_text(json.dumps(m, ensure_ascii=False, indent=1))
-    n = sum(len(s["items"]) for s in m["sections"])
-    size = sum(Path(f["path"]).stat().st_size for s in m["sections"] for it in s["items"] for f in it.get("files", []))
-    print(f"{len(m['sections'])} sections, {n} items, {size / 1e6:.0f} MB of files -> {out}")
+    out = Path(a.out or os.environ.get("C2O_MANIFEST", Path(__file__).with_name("manifest.json")))
+    out.write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"-> {out}")

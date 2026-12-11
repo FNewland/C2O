@@ -1,0 +1,185 @@
+# Winter 2027 (WP3), NEW-SEAT-MA. Introduces the Mission analysis and operations role (SpaceCDF seat `mission_analyst`) before the
+# subteam weeks. Homework of week 2 for the people who hold the role; everyone by week 4.
+#
+# CAPTURE AFTER WP6 AND WP7 LAND: the role model (several people per role) and the guided task
+# list with the always-open logbook are being built now. Each step's ``capture`` says what must be
+# on screen; the ``do`` actions are placeholders until then. When both have landed: write the
+# actions against the real screens, run ``python -m c2ovideo validate V-SEAT-03``, a silent take
+# (``build V-SEAT-03 --tts silence --lang en``), and remove ``hold``.
+id: V-SEAT-03
+new_id: NEW-SEAT-MA
+week: 3
+length_min: 5
+audience: all
+waits_on: [WP6, WP7]
+hold: "capture after WP6 (roles in the room, several people per role) and WP7 (guided task list, logbook) land"
+title:
+  en: "Your subteam: Mission analysis and operations"
+  fr: "Votre sous-équipe : Analyse de mission et opérations"
+summary:
+  en: "The Mission analysis and operations role in SpaceCDF: the orbit trade on a chosen subset of A to H, contact time, what the role hands to the others, and the first tasks of week 3."
+  fr: "Le rôle d’analyse de mission et opérations dans SpaceCDF : le compromis d’orbite sur une sélection parmi A à H, le temps de contact, ce que le rôle transmet aux autres, et les premières tâches de la semaine 3."
+outcome:
+  en: "After this video you know what the Mission analysis and operations role owns, who it works with, and your first three tasks in week 3."
+  fr: "Après cette vidéo, vous savez ce que possède le rôle Analyse de mission et opérations, avec qui il travaille, et quelles sont vos trois premières tâches de la semaine 3."
+apps:
+  spacecdf: default
+ties:
+  decisions: [D-2.3-ORBIT, D-5.2-MODES]
+sources:
+  - design/configs/seats.yaml
+  - design/frontend/src/guide/tasks.ts
+  - design/frontend/src/guide/content.ts
+  - design/docs/orbit_north/winter2027/templates/design_roles.en.md
+
+setup:
+  - {goto: {app: spacecdf, path: '/?lang={lang}'}}
+
+steps:
+  - id: owns
+    title: {en: "What the role owns", fr: "Ce que possède le rôle"}
+    capture: >-
+      AFTER WP6/WP7: SpaceCDF on the class mission, signed in as an invented student who
+      holds the Mission analysis and operations role (several people share it), guided
+      task list for week 3 open, logbook open beside the work. Open on Decide with the
+      orbit trade section; ring it, then Modes.
+    say:
+      en: >-
+        Mission analysis and operations owns the orbit, the ground segment and the
+        concept of operations: the modes the spacecraft goes through and what the team
+        does in each. In SpaceCDF the role opens on Decide, with the orbit trade,
+        eclipses and visibility, the concept of operations, and debris.
+      fr: >-
+        L’analyse de mission et opérations possède l’orbite, le segment sol et le
+        concept d’opérations : les modes par lesquels passe le satellite et ce que fait
+        l’équipe dans chacun. Dans SpaceCDF, le rôle s’ouvre sur Décider, avec le
+        compromis d’orbite, les éclipses et la visibilité, le concept d’opérations et
+        les débris.
+    do:
+      - {wait: 1.0}
+
+  - id: orbit
+    title: {en: "The orbit trade", fr: "Le compromis d’orbite"}
+    capture: >-
+      Decide › orbit trade (WP7: choose a subset of A to H): tick four candidates, then
+      the trade table with the agreed criteria.
+    say:
+      en: >-
+        The orbit tool offers eight candidate orbits, labelled A to H. You do not have
+        to compare all eight. Choose the ones the need makes plausible, usually three to
+        five, and record why the others are out: an altitude that decays too fast, an
+        inclination that never passes over the area of interest. Then compare the
+        remaining ones on the criteria the team agreed, such as revisit time, coverage,
+        lifetime and launch availability. Almost every other role takes the chosen orbit
+        as an input.
+      fr: >-
+        L’outil d’orbite propose huit orbites candidates, notées de A à H. Il n’est pas
+        nécessaire de comparer les huit. Retenez celles que le besoin rend plausibles,
+        en général trois à cinq, et consignez pourquoi les autres sont écartées : une
+        altitude qui décroît trop vite, une inclinaison qui ne survole jamais la zone
+        d’intérêt. Comparez ensuite les candidates restantes sur les critères convenus
+        par l’équipe, comme le délai de revisite, la couverture, la durée de vie et la
+        disponibilité des lancements. Presque tous les autres rôles prennent l’orbite
+        choisie comme entrée.
+    do:
+      - {wait: 1.0}
+    question:
+      type: multichoice
+      text:
+        en: "The orbit tool offers orbits A to H. What should your trade compare?"
+        fr: "L’outil d’orbite propose les orbites A à H. Que doit comparer votre compromis ?"
+      options:
+        - text: {en: "The candidates the need makes plausible, with a recorded reason for each one left out.", fr: "Les candidates que le besoin rend plausibles, avec une raison consignée pour chaque orbite écartée."}
+          correct: true
+        - text: {en: "All eight, always, to be complete.", fr: "Les huit, toujours, pour être complet."}
+          why: {en: "Comparing orbits the need rules out adds work and no information.", fr: "Comparer des orbites que le besoin exclut ajoute du travail sans information."}
+        - text: {en: "Only the one the team leader prefers.", fr: "Seulement celle que préfère le chef d’équipe."}
+          why: {en: "A trade needs at least two candidates and the reason the runner-up lost.", fr: "Un compromis demande au moins deux candidates et la raison du rejet de la suivante."}
+
+  - id: contact
+    title: {en: "Contact time", fr: "Le temps de contact"}
+    capture: >-
+      Analyses › ground segment: contacts per day and minutes per day for two station
+      choices, side by side.
+    say:
+      en: >-
+        The orbit and the ground stations decide how many minutes a day the spacecraft
+        can talk to the ground. That number sets the data budget: Payload's data has to
+        fit in the contact time at the data rate Comms can close. It also shapes
+        operations. A few short passes a day mean commands planned in advance and more
+        autonomy on board.
+      fr: >-
+        L’orbite et les stations sol déterminent combien de minutes par jour le
+        satellite peut communiquer avec le sol. Ce nombre fixe le bilan de données : les
+        données de la charge utile doivent tenir dans le temps de contact, au débit que
+        les communications peuvent assurer. Il façonne aussi l’exploitation. Quelques
+        passages courts par jour signifient des commandes préparées d’avance et
+        davantage d’autonomie à bord.
+    do:
+      - {wait: 1.0}
+    question:
+      type: truefalse
+      text:
+        en: "A few short passes a day usually mean more commands planned in advance and more autonomy on board."
+        fr: "Quelques passages courts par jour signifient en général plus de commandes préparées d’avance et plus d’autonomie à bord."
+      answer: true
+
+  - id: handover
+    title: {en: "What the role hands to others", fr: "Ce que le rôle transmet aux autres"}
+    capture: >-
+      The orbit's outputs panel (eclipse, beta angle, passes); ring each output as the
+      narration names the role that uses it.
+    say:
+      en: >-
+        Power gets the eclipse durations and sun angles, and Thermal the same numbers
+        for its hot and cold cases. Comms gets the pass geometry: elevation, range and
+        duration. Propulsion gets the altitude and the lifetime, for the velocity budget
+        and the disposal. Payload gets the revisit time and the lighting at the target.
+      fr: >-
+        Puissance reçoit les durées d’éclipse et les angles solaires, et Thermique les
+        mêmes nombres pour ses cas chaud et froid. Communications reçoit la géométrie
+        des passages : élévation, distance et durée. Propulsion reçoit l’altitude et la
+        durée de vie, pour le bilan de vitesse et le retrait de service. Charge utile
+        reçoit le délai de revisite et l’éclairement sur la cible.
+    do:
+      - {wait: 1.0}
+
+  - id: tasks
+    title: {en: "Your first three tasks in week 3", fr: "Vos trois premières tâches de la semaine 3"}
+    capture: >-
+      Task list: Fly the modes through a day (Modes › energy, then Analyses › mission
+      simulation with a second option).
+    say:
+      en: >-
+        Your first three tasks are at the top of your task list. First, fly the modes
+        through a day: check the power in each mode with Power and Thermal, run the
+        mission simulation, then make a second option with a different mix of modes and
+        compare the two. Second, answer what other roles sent you. Third, early in week
+        4, check the contact time and the first days in orbit with Comms and the team
+        leader.
+      fr: >-
+        Vos trois premières tâches sont en tête de votre liste. D’abord, déroulez les
+        modes sur une journée : vérifiez la puissance de chaque mode avec Puissance et
+        Thermique, lancez la simulation de mission, puis créez une deuxième option avec
+        une autre répartition des modes et comparez les deux. Ensuite, répondez à ce que
+        les autres rôles vous ont envoyé. Enfin, au début de la semaine 4, vérifiez le
+        temps de contact et les premiers jours en orbite avec Communications et le chef
+        d’équipe.
+    do:
+      - {wait: 1.0}
+
+  - id: people
+    title: {en: "Who to talk to in the first hour", fr: "À qui parler pendant la première heure"}
+    capture: >-
+      Role list of the room; ring Power, Thermal, Payload, Comms.
+    say:
+      en: >-
+        In the first hour, talk to Power and Thermal about the modes and the eclipses,
+        to Payload about when and where it images, and to Comms about the ground
+        stations.
+      fr: >-
+        Pendant la première heure, parlez à Puissance et à Thermique des modes et des
+        éclipses, à Charge utile du moment et du lieu de ses prises de vue, et à
+        Communications des stations sol.
+    do:
+      - {wait: 1.0}

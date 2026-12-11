@@ -1,185 +1,264 @@
-# ORBIT NORTH assessments as students see them on the open Moodle site: what to produce, how,
-# which videos and handouts help, the rubric rows it is marked on (large assessments), the AI
-# declaration, and the last step: upload to Brightspace. NOTHING is submitted on this site.
+# ORBIT NORTH, winter 2027 (the term layout): one page per assignment in the "Assignments, rubrics and AI use" section.
 #
-# Weights, rubric CLOs and learning outcomes come from design/configs/outcomes/
-# orbit_north_outcomes.yaml (A1-A9); rubric wording from mse_clo_rubrics.yaml. Weeks follow the
-# 12-week calendar (design/docs/orbit_north/syllabus_12week_en.md). `videos` and `handouts` are
-# course item ids; manifest.py turns them into links to the activity in the reader's language.
-# `reading` points to the open textbooks: Book 1 Concurrent Spacecraft Design, Book 2 Spacecraft
-# Mission Operations (chapter and section numbers checked against books/O1-spacecraft-mission-operations/chapters/).
-# Edit freely: manifest.py rebuilds the pages from this file.
+# manifest.py builds each page from this file and from WP1's schedule.yaml:
+#   - title and weight: schedule.yaml `assessments.<code>`;
+#   - the Brightspace table (deliverable, folder, file name, due date): the schedule homework listed
+#     under `homework` (ids such as HW01-READY), so a date changed in the schedule changes here;
+#   - templates: schedule materials (ids such as H-READINESS), linked to the item in its week;
+#   - videos: storyboard ids, linked to the video in the reader's language;
+#   - rubric rows: design/configs/outcomes/orbit_north_outcomes.yaml for the large assessments.
+# Every page ends with the Brightspace step (`submit` below). Nothing is submitted on Moodle.
+#
+# The November scheme for the three-week intensive is kept in assessments_intensive_2026.yaml.
+# House writing rules apply to both languages (plain wording, no "not A but B", no slogans).
 
 ai_declaration:
-  en: |
-    <p>Generative AI is allowed, and encouraged in some activities, under the AIG (Assisted by Generative AI) transparency framework. Using it is fine; using it without saying so is an academic-integrity violation.</p>
-    <p>If you used generative AI for this deliverable, add the <strong>AIG badge</strong> to it and an <strong>AI use</strong> note with:</p>
-    <ol><li><strong>Tools</strong>: which tools and versions (for example a chatbot, a coding assistant, the SpaceCDF AI coach, a translator).</li>
-    <li><strong>For what</strong>: ideas, outline, drafting, analysis, code, figures, translation or editing, and which parts of the deliverable.</li>
-    <li><strong>How you checked it</strong>: what you verified against sources, calculations or the tools, and what you changed or rejected.</li>
-    <li><strong>What stayed yours</strong>: the decisions and judgements you made yourselves.</li></ol>
-    <p>If you used none, write "No generative AI was used." For team deliverables one note covers the team; say who used what.</p>
-    <p>Attribution framework: Peters (2023), Logos IA, CC BY-NC-SA 4.0 — <a href="https://mpeters.uqo.ca/en/logos-ia-en-peters-2023/">mpeters.uqo.ca</a>.</p>
-  fr: |
-    <p>L'IA générative est permise, et encouragée dans certaines activités, selon le cadre de transparence GIA (généré avec l'IA). L'utiliser est correct ; l'utiliser sans le dire constitue une infraction à l'intégrité académique.</p>
-    <p>Si vous avez utilisé l'IA générative pour ce livrable, ajoutez-y le <strong>badge GIA</strong> et une note <strong>Utilisation de l'IA</strong> qui précise :</p>
-    <ol><li><strong>Outils</strong> : lesquels et quelles versions (par exemple un agent conversationnel, un assistant de programmation, le coach IA de SpaceCDF, un traducteur).</li>
-    <li><strong>Pour quoi</strong> : idées, plan, rédaction, analyse, code, figures, traduction ou révision, et quelles parties du livrable.</li>
-    <li><strong>Comment vous avez vérifié</strong> : ce que vous avez contrôlé à partir de sources, de calculs ou des outils, et ce que vous avez modifié ou rejeté.</li>
-    <li><strong>Ce qui reste à vous</strong> : les décisions et les jugements que vous avez pris vous-mêmes.</li></ol>
-    <p>Si vous n'en avez pas utilisé, écrivez « Aucune IA générative n'a été utilisée. » Pour un livrable d'équipe, une seule note suffit ; indiquez qui a utilisé quoi.</p>
-    <p>Cadre d'attribution : Peters (2023), Logos IA, CC BY-NC-SA 4.0 — <a href="https://mpeters.uqo.ca/en/logos-ia-en-peters-2023/">mpeters.uqo.ca</a>.</p>
+  en: "<p>Generative AI is allowed, and encouraged in some activities, under the AIG (Assisted by Generative AI) transparency framework. Using it is fine; using it without saying so is an academic-integrity violation.</p>\n<p>If you used generative AI for this deliverable, add the <strong>AIG badge</strong> to it and an <strong>AI use</strong> note with:</p>\n<ol><li><strong>Tools</strong>: which tools and versions (for example a chatbot, a coding assistant, the SpaceCDF AI coach, a translator).</li>\n<li><strong>For what</strong>: ideas, outline, drafting, analysis, code, figures, translation or editing, and which parts of the deliverable.</li>\n<li><strong>How you checked it</strong>: what you verified against sources, calculations or the tools, and what you changed or rejected.</li>\n<li><strong>What stayed yours</strong>: the decisions and judgements you made yourselves.</li></ol>\n<p>If you used none, write \"No generative AI was used.\" For team deliverables one note covers the team; say who used what.</p>\n<p>Attribution framework: Peters (2023), Logos IA, CC BY-NC-SA 4.0 — <a href=\"https://mpeters.uqo.ca/en/logos-ia-en-peters-2023/\">mpeters.uqo.ca</a>.</p>\n"
+  fr: "<p>L'IA générative est permise, et encouragée dans certaines activités, selon le cadre de transparence GIA (généré avec l'IA). L'utiliser est correct ; l'utiliser sans le dire constitue une infraction à l'intégrité académique.</p>\n<p>Si vous avez utilisé l'IA générative pour ce livrable, ajoutez-y le <strong>badge GIA</strong> et une note <strong>Utilisation de l'IA</strong> qui précise :</p>\n<ol><li><strong>Outils</strong> : lesquels et quelles versions (par exemple un agent conversationnel, un assistant de programmation, le coach IA de SpaceCDF, un traducteur).</li>\n<li><strong>Pour quoi</strong> : idées, plan, rédaction, analyse, code, figures, traduction ou révision, et quelles parties du livrable.</li>\n<li><strong>Comment vous avez vérifié</strong> : ce que vous avez contrôlé à partir de sources, de calculs ou des outils, et ce que vous avez modifié ou rejeté.</li>\n<li><strong>Ce qui reste à vous</strong> : les décisions et les jugements que vous avez pris vous-mêmes.</li></ol>\n<p>Si vous n'en avez pas utilisé, écrivez « Aucune IA générative n'a été utilisée. » Pour un livrable d'équipe, une seule note suffit ; indiquez qui a utilisé quoi.</p>\n<p>Cadre d'attribution : Peters (2023), Logos IA, CC BY-NC-SA 4.0 — <a href=\"https://mpeters.uqo.ca/en/logos-ia-en-peters-2023/\">mpeters.uqo.ca</a>.</p>\n"
 
 submit:
-  en: "<p><strong>Last step: upload to Brightspace for grading and feedback.</strong> This site is outside the university network, so nothing is submitted here. Upload your deliverable, with its AI use note, to the matching assignment in the course's Brightspace site before the deadline.</p>"
-  fr: "<p><strong>Dernière étape : déposez votre travail dans Brightspace pour l'évaluation et la rétroaction.</strong> Ce site est hors du réseau de l'université : rien n'y est remis. Déposez votre livrable, avec sa note sur l'utilisation de l'IA, dans le travail correspondant du site Brightspace du cours avant l'échéance.</p>"
+  en: "<p><strong>Last step: upload to Brightspace.</strong> This site is outside the university network, so nothing is submitted or graded here. Upload your file, named as shown above and with its AI use note, to the matching Brightspace folder before the deadline. Grades and feedback come back in Brightspace.</p>"
+  fr: "<p><strong>Dernière étape : déposez votre travail dans Brightspace.</strong> Ce site est hors du réseau de l'université, donc rien n'y est remis ni noté. Déposez votre fichier, nommé comme indiqué ci-dessus et accompagné de sa note sur l'utilisation de l'IA, dans le dossier Brightspace correspondant avant l'échéance. Les notes et la rétroaction vous parviennent dans Brightspace.</p>"
 
-assessments:
-  A1:
-    week: 1
-    who: {en: Individual, fr: Individuel}
+no_upload:
+  en: "<p><strong>Nothing to upload for this part.</strong> What you do in class is assessed in class; the written parts go to Brightspace as listed on the other assignment pages.</p>"
+  fr: "<p><strong>Rien à déposer pour cette partie.</strong> Ce que vous faites en classe est évalué en classe ; les parties écrites vont dans Brightspace comme l'indiquent les autres pages de travaux.</p>"
+
+pages:
+  - id: READY
+    assessment: A1
+    homework: [HW01-READY]
+    templates: [H-READINESS]
+    videos: [NEW-ONBOARD]
     purpose:
-      en: Check where you are starting from, so your team and the course team know what to build on.
-      fr: Faire le point sur vos acquis de départ, pour que votre équipe et l'équipe pédagogique sachent sur quoi bâtir.
+      en: "The form tells the instructors what you want from the course, the area you lean towards (mechanical, electrical, software, science or another) and what you already know. Design roles in week 2 are assigned from these forms."
+      fr: "Le formulaire indique à l'équipe pédagogique ce que vous attendez du cours, le domaine qui vous attire (mécanique, électrique, logiciel, sciences ou autre) et ce que vous savez déjà. Les rôles de conception de la semaine 2 sont attribués à partir de ces formulaires."
     produce:
-      en: A short online quiz on Brightspace (about 20 minutes) on the Canadian space sector, the systems-engineering process and the tools.
-      fr: Un court quiz en ligne dans Brightspace (environ 20 minutes) sur le secteur spatial canadien, le processus d'ingénierie système et les outils.
+      en: "The readiness form, filled in and saved as PDF. You may send it before the course starts."
+      fr: "Le formulaire de préparation, rempli et enregistré en PDF. Vous pouvez le remettre avant le début du cours."
     steps:
-      - {en: "Watch the week 1 videos and answer their practice questions.", fr: "Regardez les vidéos de la semaine 1 et répondez à leurs questions d'entraînement."}
-      - {en: "Open SpaceCDF and the C2O welcome page once, so you know where things are.", fr: "Ouvrez une fois SpaceCDF et la page d'accueil C2O pour savoir où se trouvent les choses."}
-      - {en: "Take the quiz on Brightspace before the end of week 1.", fr: "Faites le quiz dans Brightspace avant la fin de la semaine 1."}
-    videos: [V-DES-01, V-DES-02, V-SCDF-01, V-SCDF-14]
-  A2:
-    week: 2
-    who: {en: "Team, with an individual part", fr: "Équipe, avec une part individuelle"}
+      - en: "Download the form in your language (link below). Open it in a PDF reader that fills forms, such as Adobe Acrobat Reader or Preview on a Mac. A browser preview may not save the fields."
+        fr: "Téléchargez le formulaire dans votre langue (lien ci-dessous). Ouvrez-le dans un lecteur PDF qui remplit les formulaires, comme Adobe Acrobat Reader ou Aperçu sur Mac. L'aperçu d'un navigateur risque de ne pas enregistrer les champs."
+      - en: "Fill in every field, save, and check by reopening the file that your answers are still there."
+        fr: "Remplissez tous les champs, enregistrez, puis rouvrez le fichier pour vérifier que vos réponses y sont."
+      - en: "Rename the file as shown below and upload it to Brightspace."
+        fr: "Renommez le fichier comme indiqué ci-dessous et déposez-le dans Brightspace."
+
+  - id: MCR
+    assessment: A2
+    homework: [HW01-MCR]
+    templates: [H-MCR, H-MCR-PPTX]
+    videos: [NEW-MCR]
     purpose:
-      en: Show that your team understands the problem it is solving and has a credible first concept, before any detailed design.
-      fr: Montrer que votre équipe comprend le problème qu'elle résout et dispose d'un premier concept crédible, avant toute conception détaillée.
+      en: "The Mission Concept Review in week 2 checks that everyone understands the mission the class chose in week 1. Each person presents their own understanding, so the class starts the mission-level design from a shared picture."
+      fr: "La revue de concept de mission de la semaine 2 vérifie que chacun comprend la mission choisie par la classe en semaine 1. Chaque personne présente sa propre compréhension, et la classe commence la conception au niveau mission à partir d'une vision commune."
     produce:
-      en: "A 10-minute informal Mission Concept Review in the last hour of the week 2 studio: problem statement, stakeholders and their measures of effectiveness, the mission alternatives you weighed, concept v0 and ConOps v0, and your top risks. Then upload the slides and the SpaceCDF concept export."
-      fr: "Une revue de concept de mission informelle de 10 minutes pendant la dernière heure de l'atelier de la semaine 2 : énoncé du problème, parties prenantes et leurs mesures d'efficacité, options de mission étudiées, concept v0 et ConOps v0, principaux risques. Déposez ensuite les diapositives et l'export du concept de SpaceCDF."
+      en: "Five slides, 16:9, presented in one minute: the purpose of the mission; who needs it; the key needs; the key stakeholders; how it might be put together (a very high-level architecture)."
+      fr: "Cinq diapositives, 16:9, présentées en une minute : la raison d'être de la mission ; qui en a besoin ; les besoins principaux ; les principales parties prenantes ; comment elle pourrait être construite (une architecture de très haut niveau)."
     steps:
-      - {en: "Write the problem statement and map the stakeholders in SpaceCDF (Mission tab).", fr: "Rédigez l'énoncé du problème et cartographiez les parties prenantes dans SpaceCDF (onglet Mission)."}
-      - {en: "Weigh at least three mission alternatives and record the decision with its reasons.", fr: "Comparez au moins trois options de mission et consignez la décision avec ses raisons."}
-      - {en: "Draft ConOps v0 and open the risk register with your top three risks.", fr: "Rédigez la ConOps v0 et ouvrez le registre des risques avec vos trois principaux risques."}
-      - {en: "Use the review gate view to check what an MCR asks for, then present.", fr: "Utilisez la vue des jalons de revue pour vérifier ce que demande une MCR, puis présentez."}
-      - {en: "Individual part: one paragraph each on the stakeholder you analysed and what you learned.", fr: "Part individuelle : un paragraphe chacun sur la partie prenante que vous avez analysée et ce que vous en avez appris."}
-    videos: [V-DES-03, V-SCDF-08, V-SCDF-17, V-SCDF-06, V-SCDF-07]
-  A3:
-    week: "3–7"
-    who: {en: Individual, fr: Individuel}
+      - en: "Watch the MCR video and read the brief and template."
+        fr: "Regardez la vidéo sur la MCR et lisez les consignes et le gabarit."
+      - en: "Start from your week 1 decision log: the need, the alternatives and the three choices made at \"Create mission\"."
+        fr: "Partez de votre journal des décisions de la semaine 1 : le besoin, les options et les trois choix faits à « Créer la mission »."
+      - en: "Make one slide per question, then rehearse with a timer. One minute goes quickly; keep one idea per slide."
+        fr: "Faites une diapositive par question, puis répétez avec un chronomètre. Une minute passe vite ; gardez une idée par diapositive."
+      - en: "Export to PDF and upload. Your slides go into the merged class deck shown at the start of week 2."
+        fr: "Exportez en PDF et déposez. Vos diapositives entrent dans le diaporama commun présenté au début de la semaine 2."
+
+  - id: DLOG
+    assessment: A3
+    homework: [HW01-DL, HW02-DL, HW03-DL, HW04-DL, HW05-DL, HW08-DL, HW09-DL, HW10-DL, HW11-DL]
+    templates: [H-DLOG]
+    videos: [NEW-EXPORT-01]
     purpose:
-      en: Keep your discipline's analysis moving between studios, and show your part in the team's concurrent design.
-      fr: Faire avancer l'analyse de votre discipline entre les ateliers et montrer votre part dans la conception concourante de l'équipe.
+      en: "The decision log records each decision you took part in, the options you looked at and the reasons for the choice. It is the evidence for your portfolio at the end of the course."
+      fr: "Le journal des décisions consigne chaque décision à laquelle vous avez participé, les options examinées et les raisons du choix. Il sert de preuve pour votre portfolio en fin de cours."
     produce:
-      en: The CDF worksheet of each design week (in the course workbook), filled from your work in SpaceCDF, and your participation in the studios.
-      fr: La feuille CDF de chaque semaine de conception (dans le cahier du cours), remplie à partir de votre travail dans SpaceCDF, et votre participation aux ateliers.
+      en: "Each week with a log due, a PDF exported from the logbook of the tool you used that week (SpaceCDF in the design weeks, the operations logbook in the operations weeks)."
+      fr: "Chaque semaine où un journal est dû, un PDF exporté du carnet de bord de l'outil utilisé cette semaine-là (SpaceCDF pendant les semaines de conception, le carnet d'exploitation pendant les semaines d'exploitation)."
     steps:
-      - {en: "Before each studio, watch that week's videos and do the worksheet's preparation part.", fr: "Avant chaque atelier, regardez les vidéos de la semaine et faites la partie préparation de la feuille."}
-      - {en: "In the studio, work your discipline seat in SpaceCDF and record the decisions you take in your logbook.", fr: "En atelier, tenez votre poste disciplinaire dans SpaceCDF et consignez vos décisions dans votre carnet de bord."}
-      - {en: "After the studio, finish the worksheet with the numbers SpaceCDF shows (budgets, margins, trade scores).", fr: "Après l'atelier, terminez la feuille avec les chiffres affichés par SpaceCDF (bilans, marges, notes des compromis)."}
-      - {en: "Upload each week's worksheet to Brightspace by the next studio.", fr: "Déposez la feuille de chaque semaine dans Brightspace avant l'atelier suivant."}
-    videos: [V-SCDF-04, V-SCDF-12, V-SCDF-02, V-SCDF-18, V-SCDF-19, V-SCDF-03, V-SCDF-09, V-SCDF-10, V-SCDF-13, V-SCDF-05, V-SCDF-20]
-  A4:
-    week: 7
-    who: {en: "Team, with an individual part", fr: "Équipe, avec une part individuelle"}
+      - en: "Record decisions in the logbook during class, as they are taken."
+        fr: "Consignez les décisions dans le carnet de bord pendant le cours, au moment où elles sont prises."
+      - en: "After class, complete each entry: the options, the choice, the reason, who was involved and any AI use."
+        fr: "Après le cours, complétez chaque entrée : les options, le choix, la raison, qui y a participé et toute utilisation de l'IA."
+      - en: "Export the week's log to PDF (the export video shows how), name it as shown below and upload it."
+        fr: "Exportez le journal de la semaine en PDF (la vidéo sur l'export montre comment), nommez-le comme indiqué ci-dessous et déposez-le."
+
+  - id: PDR
+    assessment: A4
+    homework: [HW06-PDRDECK, HW06-PDRREP]
+    templates: [H-PDR, H-PDR-BOARD]
+    videos: [NEW-PDR, NEW-EXPORT-02]
     purpose:
-      en: Show that your preliminary design closes — requirements, budgets with margins, trades, interfaces, verification, cost and risk — and defend it to a review board.
-      fr: Montrer que votre conception préliminaire se tient — exigences, bilans avec marges, compromis, interfaces, vérification, coûts et risques — et la défendre devant un comité de revue.
+      en: "The Preliminary Design Review in week 6 is the whole class presenting its design at the top level and for each subsystem. The board checks that the design meets the requirements with margin, that the interfaces are agreed and that the open risks have owners."
+      fr: "La revue de conception préliminaire de la semaine 6 est la présentation de la conception par toute la classe, au niveau global puis pour chaque sous-système. Le comité vérifie que la conception satisfait les exigences avec marge, que les interfaces sont convenues et que chaque risque ouvert a un responsable."
     produce:
-      en: "The PDR data pack exported from SpaceCDF (requirements, budgets, ICDs, V&V matrix, risk register, cost and bill of materials, decision records), a 20-minute review presentation, and your answers to the board's actions. Individual part: your discipline's section of the pack."
-      fr: "Le dossier de revue PDR exporté de SpaceCDF (exigences, bilans, DCI, matrice V et V, registre des risques, coûts et nomenclature, fiches de décision), une présentation de revue de 20 minutes et vos réponses aux actions du comité. Part individuelle : la section de votre discipline dans le dossier."
+      en: "A merged presentation deck (one per class, due before the class on the PDR day) and the PDR report (due the Thursday of week 6). The individual reflection is on its own page."
+      fr: "Un diaporama commun (un pour la classe, dû avant le cours le jour de la PDR) et le rapport de PDR (dû le jeudi de la semaine 6). La réflexion individuelle a sa propre page."
     steps:
-      - {en: "Run the PDR gate in SpaceCDF and close every must-pass criterion it shows.", fr: "Lancez le jalon PDR dans SpaceCDF et fermez chaque critère obligatoire qu'il affiche."}
-      - {en: "Issue the interface documents and have both owning seats sign them.", fr: "Émettez les documents d'interface et faites-les signer par les deux postes responsables."}
-      - {en: "Where you disagree with a trade score, check the logic and record why you chose as you did.", fr: "Quand vous êtes en désaccord avec la note d'un compromis, vérifiez la logique et consignez pourquoi vous avez choisi ainsi."}
-      - {en: "Export the review package and build the presentation from it.", fr: "Exportez le dossier de revue et construisez la présentation à partir de lui."}
-      - {en: "Present in the week 7 studio; then answer the board's actions in writing.", fr: "Présentez à l'atelier de la semaine 7, puis répondez par écrit aux actions du comité."}
-    videos: [V-SCDF-22, V-SCDF-23, V-SCDF-24, V-SCDF-15, V-DES-11, V-DES-12, V-DES-13]
-  A5:
-    week: 9
-    who: {en: Individual, fr: Individuel}
-    purpose:
-      en: Check you are ready to sit at a console before the simulations.
-      fr: Vérifier que vous êtes prêts à prendre une console avant les simulations.
-    produce:
-      en: A short quiz on Brightspace on your position, the procedures, telecommands and telemetry, and anomaly response.
-      fr: Un court quiz dans Brightspace sur votre poste, les procédures, les télécommandes et la télémesure, et la réponse aux anomalies.
-    steps:
-      - {en: "Watch the week 8 and 9 videos and answer their practice questions.", fr: "Regardez les vidéos des semaines 8 et 9 et répondez à leurs questions d'entraînement."}
-      - {en: "Work through your position's procedure cards in the MCS during the training studios.", fr: "Parcourez les fiches de procédure de votre poste dans le MCS pendant les ateliers de formation."}
-      - {en: "Take the quiz on Brightspace before the end of week 9.", fr: "Faites le quiz dans Brightspace avant la fin de la semaine 9."}
-    videos: [V-CON-05, V-CON-06, V-PLN-01, V-OPS-01, V-OPS-03, V-CON-04, V-OPS-02]
-    handouts: [W3DOCS-tools, W3DOCS-training]
-    reading:
-      en: "Book 2, Spacecraft Mission Operations: chapters 3 to 7 (packets and services, the operations centre, voice loops, the mission control system, procedures), then the cards your position leads in chapters 14 to 18."
-      fr: "Livre 2, Exploitation des missions spatiales : chapitres 3 à 7 (paquets et services, centre d'opérations, boucles vocales, système de contrôle de mission, procédures), puis les fiches dont votre poste est responsable aux chapitres 14 à 18."
-  A6:
-    week: "10–11"
-    who: {en: Team, fr: Équipe}
-    purpose:
-      en: Fly EOSAT-1 through a real shift as a team, and show how you decide under pressure when things go wrong.
-      fr: Piloter EOSAT-1 en équipe pendant un vrai quart et montrer comment vous décidez sous pression quand les choses tournent mal.
-    produce:
-      en: "Your operator shift in one of the two simulations, assessed live, plus the shift's records: the pass plans, the procedure log, the anomaly tickets and the handover notes."
-      fr: "Votre quart d'opérateurs dans l'une des deux simulations, évalué en direct, plus les traces du quart : plans de passage, journal des procédures, fiches d'anomalie et notes de passation."
-    steps:
-      - {en: "Plan your passes in the mission planner before the shift.", fr: "Planifiez vos passages dans le planificateur de mission avant le quart."}
-      - {en: "Run the shift: procedures, voice loop, go/no-go polls, anomaly response.", fr: "Menez le quart : procédures, boucle vocale, scrutins go/no-go, réponse aux anomalies."}
-      - {en: "Write an anomaly ticket for every anomaly, with its cause and what you did.", fr: "Rédigez une fiche pour chaque anomalie, avec sa cause et ce que vous avez fait."}
-      - {en: "Download the logbooks and the console log at the end of the shift and upload them to Brightspace.", fr: "Téléchargez les carnets de bord et le journal de console à la fin du quart et déposez-les dans Brightspace."}
-    videos: [V-OPS-04, V-OPS-05, V-OPS-06, V-OPS-07, V-OPS-08, V-OPS-09, V-OPS-12, V-OPS-13, V-OPS-10, V-OPS-11]
-    handouts: [W3DOCS-sim]
-    reading:
-      en: "Book 2, Spacecraft Mission Operations: chapter 8 (planning and the pass plan), §11.5–11.6 (the operations log and anomaly tickets) and chapter 17 (handling anomalies)."
-      fr: "Livre 2, Exploitation des missions spatiales : chapitre 8 (planification et plan de passage), §11.5 à 11.6 (journal d'exploitation et fiches d'anomalie) et chapitre 17 (traitement des anomalies)."
-  A7:
-    week: "10–11 (report due week 12)"
-    who: {en: "Team, with an individual part", fr: "Équipe, avec une part individuelle"}
-    purpose:
-      en: Learn from watching another team fly, and give them feedback they can use.
-      fr: Apprendre en observant une autre équipe en vol, et lui donner une rétroaction utile.
-    produce:
-      en: "A critique report (4–6 pages) on the shift you observed, built from the peer-review worksheets, presented to the operators in week 12. Individual part: your own observations and one recommendation."
-      fr: "Un rapport de critique (4 à 6 pages) sur le quart observé, construit à partir des feuilles d'évaluation par les pairs, présenté aux opérateurs en semaine 12. Part individuelle : vos propres observations et une recommandation."
-    steps:
-      - {en: "During the shift, fill the peer-review worksheets with times, what happened and what the team did.", fr: "Pendant le quart, remplissez les feuilles d'évaluation avec les heures, ce qui s'est passé et ce que l'équipe a fait."}
-      - {en: "After the shift, compare notes as a team and pick the three most useful findings.", fr: "Après le quart, comparez vos notes en équipe et retenez les trois constats les plus utiles."}
-      - {en: "Write the report: what went well, what did not and why, and what you recommend.", fr: "Rédigez le rapport : ce qui a bien marché, ce qui n'a pas marché et pourquoi, et ce que vous recommandez."}
-      - {en: "Present it to the operators in week 12.", fr: "Présentez-le aux opérateurs en semaine 12."}
-    videos: [V-OPS-03, V-OPS-10, V-OPS-11]
-    handouts: [W3DOCS-sim]
-    reading:
-      en: "Book 2, Spacecraft Mission Operations: §13.4 (simulation campaigns; §13.4.5 on debriefs and turning findings into changes) and §5.4–5.6 (loop discipline, polls and anomaly call-outs, to judge what you hear)."
-      fr: "Livre 2, Exploitation des missions spatiales : §13.4 (campagnes de simulation ; §13.4.5 sur le débriefing et la transformation des constats en changements) et §5.4 à 5.6 (discipline de boucle, scrutins et annonces d'anomalie, pour juger ce que vous entendez)."
-  A8:
-    week: 12
-    who: {en: Team, fr: Équipe}
-    purpose:
-      en: Look back over the whole mission, from the need to the last pass, and show what your design decisions meant once you flew.
-      fr: Revenir sur toute la mission, du besoin au dernier passage, et montrer ce que vos décisions de conception ont donné en vol.
-    produce:
-      en: "A 15-minute final mission review: the need and the concept, the key design decisions, what operations showed about them, and what you would change. Upload the slides and the decision records you discuss."
-      fr: "Une revue finale de mission de 15 minutes : le besoin et le concept, les décisions de conception clés, ce que l'exploitation en a montré, et ce que vous changeriez. Déposez les diapositives et les fiches de décision dont vous parlez."
-    steps:
-      - {en: "Pick three design decisions from your team documents and find what operations showed about each.", fr: "Choisissez trois décisions de conception dans vos documents d'équipe et retrouvez ce que l'exploitation a montré de chacune."}
-      - {en: "Check your verification matrix against what you actually saw in the simulations.", fr: "Confrontez votre matrice de vérification à ce que vous avez réellement observé en simulation."}
-      - {en: "Build and give the review in week 12.", fr: "Construisez la revue et présentez-la en semaine 12."}
-    videos: [V-SCDF-15, V-SCDF-24]
-    reading:
-      en: "Book 2, Spacecraft Mission Operations: chapter 1 (from design to operations), especially §1.4 (operability: what operations needs from design) and §1.6 (from EOSat-3U to EOSAT-1)."
-      fr: "Livre 2, Exploitation des missions spatiales : chapitre 1 (de la conception à l'exploitation), en particulier §1.4 (l'opérabilité : ce que l'exploitation attend de la conception) et §1.6 (d'EOSat-3U à EOSAT-1)."
-  A9:
-    week: "1 week after week 12"
-    who: {en: Individual, fr: Individuel}
-    purpose:
-      en: Make sense of what you learned, where your knowledge ran out, and what you will do next.
-      fr: Donner un sens à ce que vous avez appris, voir où vos connaissances ont atteint leurs limites, et ce que vous ferez ensuite.
-    produce:
-      en: "A reflective portfolio. GNG 3100: a structured reflection with evidence from your logbook and team documents. SYS 5186: a critical, literature-informed analysis of 2500–3000 words."
-      fr: "Un portfolio réflexif. GNG 3100 : une réflexion structurée appuyée sur votre carnet de bord et les documents d'équipe. SYS 5186 : une analyse critique appuyée sur la littérature, de 2 500 à 3 000 mots."
-    steps:
-      - {en: "Download your logbooks from SpaceCDF and the MCS as you go: they are purged 48 hours after your last entry.", fr: "Téléchargez vos carnets de bord de SpaceCDF et du MCS au fur et à mesure : ils sont effacés 48 heures après votre dernière entrée."}
-      - {en: "Choose the pieces of evidence that best show your learning, and link each to a rubric criterion.", fr: "Choisissez les preuves qui montrent le mieux vos apprentissages et reliez chacune à un critère de la grille."}
-      - {en: "Write where your knowledge ran out, what you did about it, and what you would do differently.", fr: "Écrivez où vos connaissances ont atteint leurs limites, ce que vous avez fait, et ce que vous feriez autrement."}
+      - en: "Read the PDR brief and watch the PDR video in week 3, so each subteam knows what it must show."
+        fr: "Lisez les consignes de la PDR et regardez la vidéo sur la PDR en semaine 3, pour que chaque sous-équipe sache ce qu'elle doit montrer."
+      - en: "In week 5, resolve the conflicts between subsystems and freeze the numbers you will present."
+        fr: "En semaine 5, réglez les conflits entre sous-systèmes et figez les chiffres que vous présenterez."
+      - en: "Export the budgets, requirements and decisions from SpaceCDF (see the export video) and build your subteam's slides into the merged deck."
+        fr: "Exportez les bilans, les exigences et les décisions de SpaceCDF (voir la vidéo sur l'export) et intégrez les diapositives de votre sous-équipe au diaporama commun."
+      - en: "After the review, write up the report with the board's actions and upload it."
+        fr: "Après la revue, rédigez le rapport avec les actions du comité et déposez-le."
+
+  - id: REFLECT
+    assessment: A4
+    homework: [HW06-REFLECT]
+    templates: [H-REFLECT]
     videos: []
+    purpose:
+      en: "A short individual look back at the design phase: what you did, what you learned, what you would change, and your feedback on the design tool and on the course so far. The feedback shapes the operations weeks."
+      fr: "Un court retour individuel sur la phase de conception : ce que vous avez fait, ce que vous avez appris, ce que vous changeriez, et vos commentaires sur l'outil de conception et sur le cours jusqu'ici. Ces commentaires orientent les semaines d'exploitation."
+    produce:
+      en: "The reflection, written in the week 6 template, as PDF."
+      fr: "La réflexion, rédigée dans le gabarit de la semaine 6, en PDF."
+    steps:
+      - en: "Open the template and answer each heading. Point to entries in your decision logs where you can."
+        fr: "Ouvrez le gabarit et répondez à chaque rubrique. Renvoyez à des entrées de vos journaux des décisions quand c'est possible."
+      - en: "Fill in the feedback part on SpaceCDF and on the course. Be specific: a task, a screen, a moment in class."
+        fr: "Remplissez la partie sur SpaceCDF et sur le cours. Soyez précis : une tâche, un écran, un moment du cours."
+      - en: "Save as PDF, name it as shown below and upload it."
+        fr: "Enregistrez en PDF, nommez le fichier comme indiqué ci-dessous et déposez-le."
+
+  - id: FPL
+    assessment: A5
+    homework: [HW07-FPL]
+    templates: [H-FIRSTPASS, H-OPS-ROLES]
+    videos: [NEW-OPS-INTRO, NEW-OPS-TOOLS]
+    purpose:
+      en: "In week 7 the class walks through the first pass of EOSAT-1 together. The first-pass log shows that you can follow a pass from your position: what you saw, what was commanded, what was checked."
+      fr: "En semaine 7, la classe parcourt ensemble le premier passage d'EOSAT-1. Le journal du premier passage montre que vous savez suivre un passage depuis votre poste : ce que vous avez vu, ce qui a été commandé, ce qui a été vérifié."
+    produce:
+      en: "The first-pass log in the template, as PDF."
+      fr: "Le journal du premier passage dans le gabarit, en PDF."
+    steps:
+      - en: "Watch the introduction to operations and the tour of the tools before class."
+        fr: "Regardez l'introduction à l'exploitation et la visite des outils avant le cours."
+      - en: "During the walkthrough, note times, telemetry values and the calls on the loop for your position."
+        fr: "Pendant le parcours, notez les heures, les valeurs de télémesure et les annonces sur la boucle pour votre poste."
+      - en: "Complete the template after class, save as PDF and upload."
+        fr: "Complétez le gabarit après le cours, enregistrez en PDF et déposez."
+
+  - id: OBS
+    assessment: A5
+    homework: [HW08-OBS, HW09-OBS]
+    templates: [H-OBSLOG]
+    videos: [NEW-OPS-TEAMS]
+    purpose:
+      en: "In weeks 8 and 9 each team spends part of the LEOP and commissioning walkthroughs observing the other team's positions. The observation log trains you to watch a console closely and to write comments an operator can use."
+      fr: "En semaines 8 et 9, chaque équipe passe une partie des parcours de LEOP et de mise en service à observer les postes de l'autre équipe. Le journal d'observation vous entraîne à suivre une console de près et à écrire des commentaires utiles à l'opérateur."
+    produce:
+      en: "Each week, the observation log exported from mission control (your timed comments), with the short summary the template asks for, as PDF."
+      fr: "Chaque semaine, le journal d'observation exporté du contrôle de mission (vos commentaires horodatés), avec le court résumé demandé par le gabarit, en PDF."
+    steps:
+      - en: "While observing, add timed comments in mission control: what happened, what the operator did, what you would check."
+        fr: "Pendant l'observation, ajoutez des commentaires horodatés dans le contrôle de mission : ce qui s'est passé, ce qu'a fait l'opérateur, ce que vous vérifieriez."
+      - en: "After class, export the log, add the summary and upload it."
+        fr: "Après le cours, exportez le journal, ajoutez le résumé et déposez-le."
+
+  - id: SIM
+    assessment: A6
+    homework: [HW10-DL, HW11-DL]
+    templates: [H-SIMRULES]
+    videos: [NEW-SIM-BRIEF]
+    purpose:
+      en: "In weeks 10 and 11 one team runs EOSAT-1 on console for the whole session while the other team observes, then the teams swap. The instructor injects failures. Your work at the console is assessed in class."
+      fr: "En semaines 10 et 11, une équipe exploite EOSAT-1 aux consoles pendant toute la séance pendant que l'autre observe, puis les équipes échangent. L'instructeur injecte des pannes. Votre travail à la console est évalué en classe."
+    produce:
+      en: "Your work at the console, and the decision log of the session you operated (uploaded as in the weekly decision logs)."
+      fr: "Votre travail à la console, et le journal des décisions de la séance que vous avez exploitée (déposé comme les journaux hebdomadaires)."
+    steps:
+      - en: "Read the simulation brief and watch the simulation-day video before week 10."
+        fr: "Lisez les consignes de la simulation et regardez la vidéo sur le jour de simulation avant la semaine 10."
+      - en: "Know the cards your position leads in LEOP and commissioning, and your call sign on the loop."
+        fr: "Connaissez les fiches que votre poste dirige en LEOP et en mise en service, et votre indicatif sur la boucle."
+      - en: "On the day, log decisions as you take them. Export the log after the session and upload it."
+        fr: "Le jour venu, consignez les décisions au moment où vous les prenez. Exportez le journal après la séance et déposez-le."
+
+  - id: CRIT
+    assessment: A7
+    homework: [HW10-CRIT, HW11-CRIT]
+    templates: [H-CRITIQUE]
+    videos: []
+    purpose:
+      en: "The week you observe, you write a critique of the operating team: what they did well, where they lost time or information, and what you would change. You hand it in the week you observe (week 10 or week 11)."
+      fr: "La semaine où vous observez, vous rédigez une critique de l'équipe aux consoles : ce qu'elle a bien fait, où elle a perdu du temps ou de l'information, et ce que vous changeriez. Vous la remettez la semaine où vous observez (semaine 10 ou semaine 11)."
+    produce:
+      en: "The observer critique report in the template, built on your timed comments, as PDF."
+      fr: "Le rapport de critique de l'observateur dans le gabarit, appuyé sur vos commentaires horodatés, en PDF."
+    steps:
+      - en: "During the session, keep timed comments for the position you observe."
+        fr: "Pendant la séance, gardez des commentaires horodatés sur le poste que vous observez."
+      - en: "Pick the three to five moments that mattered most and write them up with times and evidence from the log."
+        fr: "Choisissez les trois à cinq moments les plus importants et rédigez-les avec les heures et les traces du journal."
+      - en: "Save as PDF, name it as shown below and upload it."
+        fr: "Enregistrez en PDF, nommez le fichier comme indiqué ci-dessous et déposez-le."
+
+  - id: REVIEW
+    assessment: A8
+    homework: [HW11-REVIEW]
+    templates: [H-REVIEW]
+    videos: []
+    purpose:
+      en: "In week 12 each team gives a 15-minute review of the mission simulation it ran: what happened, how the team worked, what went well and badly, and what it would do differently."
+      fr: "En semaine 12, chaque équipe présente en 15 minutes une revue de la simulation de mission qu'elle a menée : ce qui s'est passé, comment l'équipe a travaillé, ce qui a bien ou mal fonctionné et ce qu'elle ferait autrement."
+    produce:
+      en: "One slide deck per team (Garnet, Grey), uploaded before the week 12 class."
+      fr: "Un diaporama par équipe (Grenat, Gris), déposé avant le cours de la semaine 12."
+    steps:
+      - en: "Collect the team's decision logs, the observer critiques you received and the pass timelines."
+        fr: "Rassemblez les journaux des décisions de l'équipe, les critiques des observateurs reçues et les chronologies des passages."
+      - en: "Agree the story of the session and who presents each part; rehearse to 15 minutes."
+        fr: "Mettez-vous d'accord sur le déroulé de la séance et sur qui présente chaque partie ; répétez pour tenir 15 minutes."
+      - en: "Upload the slides as PDF by the time shown below, so the instructor can load them before class."
+        fr: "Déposez les diapositives en PDF avant l'heure indiquée ci-dessous, pour que l'instructeur puisse les charger avant le cours."
+
+  - id: PORT-UG
+    assessment: A9
+    homework: [HW12-PORT]
+    templates: [H-PORTFOLIO-UG, H-SKILLS]
+    videos: [NEW-PORTFOLIO]
+    level: ug
+    title:
+      en: "Individual reflective portfolio (GNG 3100)"
+      fr: "Portfolio réflexif individuel (GNG 3100)"
+    purpose:
+      en: "The portfolio closes the course. For GNG 3100 it is a review of all the decisions you submitted over the term: which held up, which changed, and what you learned from them about designing and operating a spacecraft as a team."
+      fr: "Le portfolio clôt le cours. Pour GNG 3100, c'est un bilan de toutes les décisions que vous avez remises pendant la session : celles qui ont tenu, celles qui ont changé, et ce qu'elles vous ont appris sur la conception et l'exploitation d'un engin spatial en équipe."
+    produce:
+      en: "The portfolio as one PDF, following the GNG 3100 brief."
+      fr: "Le portfolio en un seul PDF, selon les consignes de GNG 3100."
+    steps:
+      - en: "Gather your decision logs (weeks 1 to 5 and 8 to 11), your week 6 reflection and your observation logs."
+        fr: "Rassemblez vos journaux des décisions (semaines 1 à 5 et 8 à 11), votre réflexion de la semaine 6 et vos journaux d'observation."
+      - en: "Use the skills self-review from week 12 to choose the decisions you discuss."
+        fr: "Servez-vous de l'autoévaluation des compétences de la semaine 12 pour choisir les décisions que vous analysez."
+      - en: "Write the portfolio following the brief, save as PDF and upload it."
+        fr: "Rédigez le portfolio selon les consignes, enregistrez en PDF et déposez-le."
+
+  - id: PORT-GRAD
+    assessment: A9
+    homework: [HW12-PORT]
+    templates: [H-PORTFOLIO-GRAD, H-SKILLS]
+    videos: [NEW-PORTFOLIO]
+    level: grad
+    title:
+      en: "Individual reflective portfolio (SYS 5186)"
+      fr: "Portfolio réflexif individuel (SYS 5186)"
+    purpose:
+      en: "For SYS 5186 the portfolio is a critical review, informed by the literature (the course textbooks count), of the mission design and the operations training from a systems engineering perspective."
+      fr: "Pour SYS 5186, le portfolio est un examen critique, appuyé sur la littérature (les manuels du cours comptent), de la conception de la mission et de la formation à l'exploitation du point de vue de l'ingénierie des systèmes."
+    produce:
+      en: "The portfolio as one PDF, following the SYS 5186 brief, with references."
+      fr: "Le portfolio en un seul PDF, selon les consignes de SYS 5186, avec les références."
+    steps:
+      - en: "Gather your decision logs, your week 6 reflection, your observation logs and the observer critiques."
+        fr: "Rassemblez vos journaux des décisions, votre réflexion de la semaine 6, vos journaux d'observation et les critiques des observateurs."
+      - en: "Choose the systems engineering questions you will examine and the sources you will use; Books 1 and 2 are a starting point."
+        fr: "Choisissez les questions d'ingénierie des systèmes que vous examinerez et les sources que vous utiliserez ; les livres 1 et 2 sont un point de départ."
+      - en: "Write the review following the brief, save as PDF and upload it."
+        fr: "Rédigez l'examen selon les consignes, enregistrez en PDF et déposez-le."

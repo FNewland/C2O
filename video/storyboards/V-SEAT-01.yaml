@@ -1,0 +1,192 @@
+# Winter 2027 (WP3), NEW-SEAT-TL. Introduces the Team leader role (SpaceCDF seat `team_leader`) before the
+# subteam weeks. Homework of week 2 for the people who hold the role; everyone by week 4.
+#
+# CAPTURE AFTER WP6 AND WP7 LAND: the role model (several people per role) and the guided task
+# list with the always-open logbook are being built now. Each step's ``capture`` says what must be
+# on screen; the ``do`` actions are placeholders until then. When both have landed: write the
+# actions against the real screens, run ``python -m c2ovideo validate V-SEAT-01``, a silent take
+# (``build V-SEAT-01 --tts silence --lang en``), and remove ``hold``.
+id: V-SEAT-01
+new_id: NEW-SEAT-TL
+week: 3
+length_min: 5
+audience: all
+waits_on: [WP6, WP7]
+hold: "capture after WP6 (roles in the room, several people per role) and WP7 (guided task list, logbook) land"
+title:
+  en: "Your subteam: Team leader"
+  fr: "Votre sous-équipe : Chef d’équipe"
+summary:
+  en: "The Team leader role in SpaceCDF: what it owns, the ten-minute stand-up, when to call a conflict to the whole team, the PDR, and the first tasks of week 3."
+  fr: "Le rôle de chef d’équipe dans SpaceCDF : ce qu’il possède, le point de dix minutes, quand porter un conflit devant toute l’équipe, la PDR, et les premières tâches de la semaine 3."
+outcome:
+  en: "After this video you know what the Team leader role owns, who it works with, and your first three tasks in week 3."
+  fr: "Après cette vidéo, vous savez ce que possède le rôle Chef d’équipe, avec qui il travaille, et quelles sont vos trois premières tâches de la semaine 3."
+apps:
+  spacecdf: default
+ties:
+  decisions: [D-4.3-RISKS]
+sources:
+  - design/configs/seats.yaml
+  - design/frontend/src/guide/tasks.ts
+  - design/frontend/src/guide/content.ts
+  - design/docs/orbit_north/winter2027/templates/design_roles.en.md
+
+setup:
+  - {goto: {app: spacecdf, path: '/?lang={lang}'}}
+
+steps:
+  - id: owns
+    title: {en: "What the role owns", fr: "Ce que possède le rôle"}
+    capture: >-
+      AFTER WP6/WP7: SpaceCDF on the class mission, signed in as an invented student who
+      holds the Team leader role (several people share it), guided task list for week 3
+      open, logbook open beside the work. Open on the V&V view: the gate checklist, the
+      next action per role and the open proposals; ring each in turn.
+    say:
+      en: >-
+        The team leader owns the mission as a whole: the top of the model, the checklist
+        for the next review, and the next action for every role. In SpaceCDF the role
+        opens on the gate checklist, with the next action per role and the proposals
+        still open. Several people may share the role. They work as one seat, with the
+        same permissions, and the tool records each action under the name of the person
+        who took it.
+      fr: >-
+        Le chef d’équipe possède la mission dans son ensemble : le sommet du modèle, la
+        liste de contrôle de la prochaine revue, et la prochaine action de chaque rôle.
+        Dans SpaceCDF, le rôle s’ouvre sur la liste de contrôle du jalon, avec la
+        prochaine action par rôle et les propositions encore ouvertes. Plusieurs
+        personnes peuvent partager le rôle. Elles travaillent comme un seul poste, avec
+        les mêmes droits, et l’outil enregistre chaque action au nom de la personne qui
+        l’a faite.
+    do:
+      - {wait: 1.0}
+
+  - id: standup
+    title: {en: "A ten-minute stand-up", fr: "Un point de dix minutes"}
+    capture: >-
+      The next-action-per-role panel of the team leader, with two roles shown as waiting
+      on a value from another role.
+    say:
+      en: >-
+        At the start of each class, and again after the break, gather one person from
+        each subteam for ten minutes. Each says three things: what they decided since
+        last time, which number they are waiting for and from whom, and what they will
+        decide next. You write the waits down. A wait that comes up twice is the first
+        thing you chase.
+      fr: >-
+        Au début de chaque cours, et de nouveau après la pause, réunissez une personne
+        de chaque sous-équipe pendant dix minutes. Chacune dit trois choses : ce qu’elle
+        a décidé depuis la dernière fois, quel nombre elle attend et de qui, et ce
+        qu’elle décidera ensuite. Vous notez les attentes. Une attente qui revient deux
+        fois est la première chose à relancer.
+    do:
+      - {wait: 1.0}
+    question:
+      type: truefalse
+      text:
+        en: "At the stand-up, each subteam lists every task it did since the last class."
+        fr: "Au point, chaque sous-équipe énumère toutes les tâches faites depuis le dernier cours."
+      answer: false
+
+  - id: conflict
+    title: {en: "When to call a conflict to the table", fr: "Quand porter un conflit devant toute l’équipe"}
+    capture: >-
+      Decide › the proposals list (WP6: propose, accept, reject, counter-propose),
+      filtered to one open proposal between Power and Thermal.
+    say:
+      en: >-
+        Two roles that disagree on a shared number, such as Power and Thermal on a
+        heater, first try to settle it between them, with a proposal in the tool that
+        the owner accepts, rejects or answers with a counter-proposal. Call it to the
+        whole table when it touches a third role, when it would use system margin, or
+        when it has stayed open since the last stand-up. The decision is then recorded
+        with its reason and the roles that agreed.
+      fr: >-
+        Deux rôles en désaccord sur un nombre partagé, comme Puissance et Thermique sur
+        un réchauffeur, essaient d’abord de le régler entre eux, par une proposition
+        dans l’outil que le responsable accepte, rejette ou à laquelle il répond par une
+        contre-proposition. Portez-le devant toute l’équipe quand il touche un troisième
+        rôle, quand il consommerait de la marge système, ou quand il reste ouvert depuis
+        le dernier point. La décision est alors consignée avec sa raison et les rôles
+        qui l’ont acceptée.
+    do:
+      - {wait: 1.0}
+    question:
+      type: multichoice
+      text:
+        en: "Power and Thermal disagree on a heater, and settling it would use system margin. What do you do?"
+        fr: "Puissance et Thermique sont en désaccord sur un réchauffeur, et le régler consommerait de la marge système. Que faites-vous ?"
+      options:
+        - text: {en: "Call it to the whole table, and record the decision with its reason.", fr: "Le porter devant toute l’équipe, et consigner la décision avec sa raison."}
+          correct: true
+        - text: {en: "Let the two roles settle it between them.", fr: "Laisser les deux rôles le régler entre eux."}
+          why: {en: "System margin belongs to the whole team, so the decision does too.", fr: "La marge système appartient à toute l’équipe, la décision aussi."}
+        - text: {en: "Wait for the PDR board to decide.", fr: "Attendre que le comité de la PDR décide."}
+          why: {en: "The board reviews decisions; it does not make the design's decisions for the team.", fr: "Le comité examine les décisions ; il ne prend pas celles de la conception à la place de l’équipe."}
+
+  - id: pdr
+    title: {en: "What the team leader shows at the PDR", fr: "Ce que montre le chef d’équipe à la PDR"}
+    capture: >-
+      The gate checklist for the PDR, scrolled once, with two items green and one red.
+    say:
+      en: >-
+        At the preliminary design review, the PDR, on 22 February, the team leader and
+        Systems present the top level for fifteen minutes: the need, the concept, the
+        requirements, the budgets with margins, the top risks, the licences the mission
+        needs, and the conflicts the team resolved. The team leader also uploads the
+        class's merged deck. The board may ask which decision you would least like to
+        defend, so choose it in advance.
+      fr: >-
+        À la revue de conception préliminaire, la PDR, le 22 février, le chef d’équipe
+        et l’ingénierie système présentent le niveau supérieur pendant quinze minutes :
+        le besoin, le concept, les exigences, les bilans avec marges, les principaux
+        risques, les licences nécessaires à la mission et les conflits que l’équipe a
+        réglés. Le chef d’équipe dépose aussi le diaporama commun de la classe. Le
+        comité peut demander quelle décision vous auriez le moins envie de défendre :
+        choisissez-la d’avance.
+    do:
+      - {wait: 1.0}
+
+  - id: tasks
+    title: {en: "Your first three tasks in week 3", fr: "Vos trois premières tâches de la semaine 3"}
+    capture: >-
+      The task list with w3.tl.plan (Plan who decides what, and by when), then the answers
+      task, each pressed to show where it opens.
+    say:
+      en: >-
+        Your first three tasks in week 3 are at the top of your task list. First, plan
+        who decides what, and by when: open the decision list by review and by role, and
+        mark the decisions that need several roles in the room. Second, walk the tables
+        and record the top risks, each with the role that owns it. Third, answer what
+        other roles sent you: a proposal waiting on you blocks someone else's sizing.
+      fr: >-
+        Vos trois premières tâches de la semaine 3 sont en tête de votre liste. D’abord,
+        planifiez qui décide quoi, et pour quand : ouvrez la liste des décisions par
+        revue et par rôle, et marquez celles qui demandent plusieurs rôles dans la
+        salle. Ensuite, faites le tour des tables et consignez les principaux risques,
+        chacun avec le rôle qui en est responsable. Enfin, répondez à ce que les autres
+        rôles vous ont envoyé : une proposition en attente chez vous bloque le
+        dimensionnement de quelqu’un d’autre.
+    do:
+      - {wait: 1.0}
+
+  - id: people
+    title: {en: "Who to talk to in the first hour", fr: "À qui parler pendant la première heure"}
+    capture: >-
+      The room's role list (WP6) with the people in each role; ring Systems, then Cost and
+      risk.
+    say:
+      en: >-
+        In the first hour, talk to Systems first: the two roles share the top level and
+        the budget view. Then spend two minutes with each subteam to agree when its
+        first numbers will be in. Cost and risk needs your list of risks, and the
+        Customer needs to know which needs the subteams have questions about.
+      fr: >-
+        Pendant la première heure, parlez d’abord à l’ingénierie système : les deux
+        rôles partagent le niveau supérieur et la vue des bilans. Passez ensuite deux
+        minutes avec chaque sous-équipe pour convenir du moment où ses premières valeurs
+        seront saisies. Coûts et risques a besoin de votre liste de risques, et le
+        Client doit savoir sur quels besoins les sous-équipes ont des questions.
+    do:
+      - {wait: 1.0}

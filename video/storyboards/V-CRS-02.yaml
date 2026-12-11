@@ -1,0 +1,215 @@
+# Winter 2027 (WP3), NEW-MCR. What this course's Mission Concept Review asks of each person:
+# five slides, one minute, the mission the class chose in week 1. Homework of week 1; opens with
+# the week 1 notice (11 January, 20:45). Animated page video/explainers/mcr.html; no tool screens,
+# so it can be rendered now.
+id: V-CRS-02
+new_id: NEW-MCR
+week: 2
+length_min: 5
+audience: all
+waits_on: []
+title:
+  en: "Our Mission Concept Review: five slides, one minute"
+  fr: "Notre revue de concept de mission : cinq diapositives, une minute"
+summary:
+  en: "What a Mission Concept Review decides in a space programme, and what this course's light version asks of you: your own understanding of the mission the class chose, in five slides and one minute."
+  fr: "Ce que décide une revue de concept de mission dans un programme spatial, et ce que la version allégée de ce cours vous demande : votre propre compréhension de la mission choisie par la classe, en cinq diapositives et une minute."
+outcome:
+  en: "After this video you can build your five MCR slides, keep them to one minute, and submit them in Brightspace by Thursday 14 January."
+  fr: "Après cette vidéo, vous savez préparer vos cinq diapositives de MCR, tenir la minute et les remettre dans Brightspace avant le jeudi 14 janvier."
+apps:
+  viz: default
+fresh_stack: viz
+ties: {}
+sources:
+  - design/docs/orbit_north/winter2027/templates/mcr_brief.en.md
+  - design/docs/orbit_north/winter2027/templates/mcr_brief.fr.md
+  - docs/plan_2027-01/BRIEF_2026-12-11.md
+
+setup:
+  - goto: {app: viz, path: "/video/explainers/mcr.html?lang={lang}", settle: 1.5}
+
+steps:
+  - id: gate
+    title: {en: "What a Mission Concept Review decides", fr: "Ce que décide une revue de concept de mission"}
+    capture: "mcr.html scene gate: need, concept, MCR, requirements, PDR as a row of boxes; the two board questions appear under MCR."
+    say:
+      en: >-
+        Before a space programme spends money on design, it holds a mission concept review, or
+        MCR. A review board asks two questions. Is the need understood: who has it, and how would
+        they know it was met? And is the proposed concept a credible way to meet it? If the
+        answers hold, the project moves on to requirements and design. This course uses the NASA
+        meaning of the term. The European Cooperation for Space Standardization, ECSS, uses the
+        same three letters for a review near the end of a mission, so check which one a document
+        means.
+      fr: >-
+        Avant qu’un programme spatial n’engage de l’argent dans la conception, il tient une revue
+        de concept de mission, la MCR. Un comité de revue pose deux questions. Le besoin est-il
+        compris : qui l’a, et comment saurait-on qu’il est satisfait ? Et le concept proposé
+        est-il une façon crédible d’y répondre ? Si les réponses tiennent, le projet passe aux
+        exigences et à la conception. Ce cours suit l’usage de la NASA. La Coopération
+        européenne pour la normalisation spatiale, l’ECSS, emploie les mêmes trois lettres pour
+        une revue proche de la fin d’une mission ; vérifiez donc de laquelle parle un document.
+    do:
+      - js: "EX.play('gate', ${say})"
+
+  - id: ours
+    title: {en: "Our version", fr: "Notre version"}
+    capture: "mcr.html scene ours: the class mission in the centre, six people around it with different first concerns; the week 2 Customer line."
+    say:
+      en: >-
+        Our review is lighter, and it has one purpose. Each of you presents your own understanding
+        of the mission the class chose in week 1. Everyone presents the same mission. Thirty
+        people will describe it in thirty slightly different ways: other users, another need at
+        the top of the list, another idea of who could stop it. We use those differences. Straight
+        after the presentations, everyone takes the Customer role in SpaceCDF and writes the needs
+        together, and the notes you took during the review are the first input.
+      fr: >-
+        Notre revue est plus légère, et elle a un seul but. Chacune et chacun présente sa propre
+        compréhension de la mission que la classe a choisie en semaine 1. Tout le monde présente
+        la même mission. Trente personnes la décriront de trente façons un peu différentes :
+        d’autres utilisateurs, un autre besoin en tête de liste, une autre idée de qui pourrait
+        l’arrêter. Nous nous servons de ces différences. Juste après les présentations, tout le
+        monde prend le rôle de Client dans SpaceCDF et rédige les besoins ensemble, et les notes
+        prises pendant la revue en sont la première source.
+    do:
+      - js: "EX.play('ours', ${say})"
+    question:
+      type: truefalse
+      text:
+        en: "Each person chooses a different mission to present at the MCR."
+        fr: "Chaque personne choisit une mission différente à présenter à la MCR."
+      answer: false
+
+  - id: slides
+    title: {en: "The five slides", fr: "Les cinq diapositives"}
+    capture: "mcr.html scene slides: five slide thumbnails appear in turn, each with its question and what goes on it."
+    say:
+      en: >-
+        You have five slides, and each answers one question. Slide one: what is the purpose of the
+        mission? One sentence, with one image or number that makes it concrete. Slide two: who
+        needs it? Name the people or organisations who would notice if the mission did not exist.
+        Slide three: what are the key needs? Three at most, each with a measure, such as a revisit
+        time or the size of the smallest detail. Slide four: who are the key stakeholders? Include
+        one who pays and one who could stop the mission. Slide five: how might it be put together?
+        A very high-level picture of the space segment, the ground segment, the launch and the
+        users. Boxes and arrows are enough.
+      fr: >-
+        Vous avez cinq diapositives, et chacune répond à une question. Diapositive un : à quoi sert
+        la mission ? Une phrase, avec une image ou un chiffre qui la rend concrète. Diapositive
+        deux : qui en a besoin ? Nommez les personnes ou les organismes qui remarqueraient son
+        absence. Diapositive trois : quels sont les besoins clés ? Trois au plus, chacun avec une
+        mesure, par exemple un délai de revisite ou la taille du plus petit détail visible.
+        Diapositive quatre : qui sont les parties prenantes clés ? Incluez-en une qui paie et une
+        qui pourrait arrêter la mission. Diapositive cinq : comment pourrait-elle être assemblée ?
+        Une vue de très haut niveau du segment spatial, du segment sol, du lancement et des
+        utilisateurs. Des boîtes et des flèches suffisent.
+    do:
+      - js: "EX.play('slides', ${say})"
+
+  - id: example
+    title: {en: "An invented example", fr: "Un exemple inventé"}
+    capture: "mcr.html scene example: the five slides filled in for an invented lake-monitoring mission (not the class mission); a two-box sketch for slide five."
+    say:
+      en: >-
+        Here is an invented example, unrelated to our mission, to show the level of detail.
+        Purpose: warn water managers of toxic algae blooms on a large lake within a day. Who needs
+        it: the water utility, the public health unit, and the people who fish there. Key needs: a
+        new image every two days, ten-metre detail at the shore, and data within six hours of the
+        pass. Stakeholders: the province, which pays, and the radio regulator, which must licence
+        the downlink and so could stop the mission. Architecture: one small satellite, one ground
+        station, a shared launch, and a web map for the users. Each of those slides can be read in
+        twelve seconds.
+      fr: >-
+        Voici un exemple inventé, sans lien avec notre mission, pour montrer le niveau de détail.
+        But : alerter les gestionnaires de l’eau des efflorescences d’algues toxiques sur un grand
+        lac en moins d’une journée. Qui en a besoin : le service des eaux, la santé publique et
+        les personnes qui y pêchent. Besoins clés : une nouvelle image tous les deux jours, des
+        détails de dix mètres sur la rive, et les données moins de six heures après le passage.
+        Parties prenantes : la province, qui paie, et l’organisme de réglementation radio, qui
+        doit autoriser la liaison descendante et pourrait donc arrêter la mission. Architecture :
+        un petit satellite, une station sol, un lancement partagé et une carte web pour les
+        utilisateurs. Chacune de ces diapositives se lit en douze secondes.
+    do:
+      - js: "EX.play('example', ${say})"
+    question:
+      type: multichoice
+      text:
+        en: "Which entry belongs on slide three, the key needs?"
+        fr: "Quelle entrée a sa place sur la diapositive trois, les besoins clés ?"
+      options:
+        - text: {en: "A new image of each lake at least every two days, delivered within six hours of the pass.", fr: "Une nouvelle image de chaque lac au moins tous les deux jours, livrée moins de six heures après le passage."}
+          correct: true
+          why: {en: "It says what is needed and gives measures someone could check.", fr: "Elle dit ce qui est nécessaire et donne des mesures vérifiables."}
+        - text: {en: "A 3U CubeSat with a multispectral camera.", fr: "Un CubeSat 3U avec une caméra multispectrale."}
+          why: {en: "That is a solution: it belongs in the picture on slide five.", fr: "C’est une solution : elle va dans le schéma de la diapositive cinq."}
+        - text: {en: "Better monitoring of lakes.", fr: "Une meilleure surveillance des lacs."}
+          why: {en: "There is no measure, so nobody could tell whether it was met.", fr: "Il n’y a pas de mesure : personne ne pourrait dire si le besoin est satisfait."}
+
+  - id: timer
+    title: {en: "One minute, one class deck", fr: "Une minute, un diaporama commun"}
+    capture: "mcr.html scene timer: five 12-second segments fill in turn; the three rules for the deck appear below."
+    say:
+      en: >-
+        The presentations open the class on Monday 18 January. Your five slides go into one merged
+        class deck, so upload a PDF in wide format, five pages, by the deadline. A late file cannot
+        be merged. The deck advances by itself every twelve seconds, which gives you sixty seconds
+        in total. The running order is posted on the course site by Sunday evening, and the next
+        speaker waits at the front. There are no questions between speakers. While the others
+        present, note the needs you also had and the needs you did not have. You may present in
+        English or in French.
+      fr: >-
+        Les présentations ouvrent le cours du lundi 18 janvier. Vos cinq diapositives entrent dans
+        un seul diaporama commun : déposez donc un PDF au format large, de cinq pages, avant
+        l’échéance. Un fichier en retard ne peut pas être intégré. Le diaporama avance tout seul
+        toutes les douze secondes, ce qui vous donne soixante secondes en tout. L’ordre de passage
+        est affiché sur le site du cours d’ici dimanche soir, et la personne suivante attend à
+        l’avant. Il n’y a pas de questions entre les présentations. Pendant que les autres
+        présentent, notez les besoins que vous aviez aussi et ceux que vous n’aviez pas. Vous
+        pouvez présenter en français ou en anglais.
+    do:
+      - js: "EX.play('timer', ${say})"
+    question:
+      type: truefalse
+      text:
+        en: "If you need more time, the deck waits on your last slide until you finish."
+        fr: "Si vous avez besoin de plus de temps, le diaporama attend sur votre dernière diapositive."
+      answer: false
+
+  - id: submit
+    title: {en: "How it is marked, and how to submit", fr: "Notation et remise"}
+    capture: "mcr.html scene submit: the four marking rows with the key-needs row expanded; the Brightspace folder, file name, deadline and AI-use note."
+    say:
+      en: >-
+        The presentation is marked on four rows, each at one of three levels: purpose and need,
+        key needs, stakeholders, and the architecture within the minute. For the top level on key
+        needs, give up to three, measured and ranked, with the reason for the first. Submit the
+        PDF in Brightspace, in the folder W01 MCR slides, by Thursday 14 January at 23:59, Toronto
+        time. The file name is on the screen and in the brief. Nothing is submitted on the course
+        site. Put your note on the use of AI in the comment box of the submission, since the slides
+        have no room for it. The brief and the slide template, in English and in French, are on the
+        course site beside this video.
+      fr: >-
+        La présentation est notée sur quatre lignes, chacune à l’un de trois niveaux : le but et le
+        besoin, les besoins clés, les parties prenantes, et l’architecture dans la minute. Pour le
+        niveau le plus haut sur les besoins clés, donnez-en trois au plus, mesurés et classés, avec
+        la raison du premier. Remettez le PDF dans Brightspace, dans le dossier W01 MCR slides,
+        avant le jeudi 14 janvier à 23 h 59, heure de Toronto. Le nom du fichier est à l’écran et
+        dans les consignes. Rien n’est remis sur le site du cours. Mettez votre note sur l’usage de
+        l’IA dans la zone de commentaire de la remise, puisque les diapositives n’ont pas la place.
+        Les consignes et le gabarit des diapositives, en français et en anglais, sont sur le site
+        du cours, à côté de cette vidéo.
+    do:
+      - js: "EX.play('submit', ${say})"
+    question:
+      type: multichoice
+      text:
+        en: "Where does your note on the use of AI go for the MCR?"
+        fr: "Où va votre note sur l’usage de l’IA pour la MCR ?"
+      options:
+        - text: {en: "In the comment box of the Brightspace submission.", fr: "Dans la zone de commentaire de la remise Brightspace."}
+          correct: true
+        - text: {en: "On slide five.", fr: "Sur la diapositive cinq."}
+          why: {en: "Slide five is the architecture picture; the slides have no room for the note.", fr: "La diapositive cinq est le schéma d’architecture ; les diapositives n’ont pas la place pour la note."}
+        - text: {en: "On the course site.", fr: "Sur le site du cours."}
+          why: {en: "Nothing is submitted on the course site.", fr: "Rien n’est remis sur le site du cours."}

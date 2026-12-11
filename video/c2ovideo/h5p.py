@@ -273,16 +273,28 @@ def build(sb: Storyboard, lang: str, media: Path, meta: dict) -> dict:
     c = content(sb, lang, meta, vid, vtt, poster)
     hj = h5p_json(sb, lang, libs)
     pkg = media / f"{stem}.h5p"
-    with zipfile.ZipFile(pkg, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("h5p.json", json.dumps(hj, ensure_ascii=False))
-        z.writestr("content/content.json", json.dumps(c, ensure_ascii=False))
-        z.write(media / f"{stem}.mp4", f"content/{vid}", compress_type=zipfile.ZIP_STORED)
-        z.write(media / f"{stem}.vtt", f"content/{vtt}")
-        z.write(media / f"{stem}.poster.jpg", f"content/{poster}", compress_type=zipfile.ZIP_STORED)
-        for d in libs:
-            for f in sorted((LIBDIR / d).rglob("*")):
-                if f.is_file():
-                    z.write(f, f"{d}/{f.relative_to(LIBDIR / d).as_posix()}")
+    # Write next to the package and swap it in only when complete: a failed or interrupted build
+    # (full disk, a missing file) used to leave a truncated <slug>.fr.h5p in place of the good one.
+    tmp = media / f"{stem}.h5p.part"
+    try:
+        with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as z:
+            z.writestr("h5p.json", json.dumps(hj, ensure_ascii=False))
+            z.writestr("content/content.json", json.dumps(c, ensure_ascii=False))
+            z.write(media / f"{stem}.mp4", f"content/{vid}", compress_type=zipfile.ZIP_STORED)
+            z.write(media / f"{stem}.vtt", f"content/{vtt}")
+            z.write(media / f"{stem}.poster.jpg", f"content/{poster}", compress_type=zipfile.ZIP_STORED)
+            for d in libs:
+                for f in sorted((LIBDIR / d).rglob("*")):
+                    if f.is_file():
+                        z.write(f, f"{d}/{f.relative_to(LIBDIR / d).as_posix()}")
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
+    problem = check_package(tmp, lang)
+    if problem:
+        tmp.unlink()
+        raise RuntimeError(f"{pkg.name}: {problem}")
+    tmp.replace(pkg)
     # unpacked copy for the in-tool player (media shared by relative symlink)
     up = media / "h5p" / lang
     if up.exists():
@@ -296,6 +308,24 @@ def build(sb: Storyboard, lang: str, media: Path, meta: dict) -> dict:
         depth = len(Path(rel).parts) + 2               # content/<dir>/file -> ../../../
         dst.symlink_to(Path(*([".."] * depth)) / src)
     return {"package": pkg.name, "libraries": licences(libs)}
+
+
+def check_package(pkg: Path, lang: str) -> str:
+    """'' when ``pkg`` is a complete package in ``lang`` (h5p.json language, content, a non-empty
+    video inside); otherwise what is wrong. Moodle shows nothing for a package that fails this."""
+    try:
+        with zipfile.ZipFile(pkg) as z:
+            hj = json.loads(z.read("h5p.json"))
+            cj = json.loads(z.read("content/content.json"))
+            files = ((cj.get("interactiveVideo") or {}).get("video") or {}).get("files") or [{}]
+            vpath = "content/" + str(files[0].get("path", ""))
+            if vpath not in z.namelist() or z.getinfo(vpath).file_size == 0:
+                return f"no video inside ({vpath})"
+    except (OSError, zipfile.BadZipFile, KeyError, ValueError) as e:
+        return f"not a readable H5P package ({e})"
+    if hj.get("language") != lang:
+        return f"h5p.json language is {hj.get('language')!r}, expected {lang!r}"
+    return ""
 
 
 def repack(pkg: Path) -> list[str]:

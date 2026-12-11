@@ -17,10 +17,12 @@ DS = REPO / "sim/packages/smo-common/src/smo_common/ui/design-system.css"
 L = {
     "en": {"week": "Week {n}", "next": "Now, in your workbook", "course": "ORBIT NORTH · SYS5186 / GNG3100",
            "licence": "C2O course video · CC0 1.0 (public domain) · narration: synthetic voice",
-           "where": "Open it in the tool from the worksheet's “Where” links."},
+           "where": "Open it in the tool from the worksheet's “Where” links.",
+           "can": "What you can do now"},
     "fr": {"week": "Semaine {n}", "next": "Maintenant, dans votre cahier de travail", "course": "ORBIT NORTH · SYS5186 / GNG3100",
            "licence": "Vidéo de cours C2O · CC0 1.0 (domaine public) · narration : voix de synthèse",
-           "where": "Ouvrez-la dans l’outil à partir des liens « Où » de la fiche."},
+           "where": "Ouvrez-la dans l’outil à partir des liens « Où » de la fiche.",
+           "can": "Ce que vous savez faire maintenant"},
 }
 
 CSS = """
@@ -54,6 +56,11 @@ def title_html(sb: Storyboard, lang: str) -> str:
 
 def end_html(sb: Storyboard, lang: str, ties: list[tuple[str, str]]) -> str:
     l = L[lang]
+    outcome = tr(sb.raw.get("outcome") or "", lang)
+    if not ties and outcome:          # no workbook tie: close on what the viewer can now do
+        return (f"<div class=card><div class=k>{html.escape(sb.id)}</div><h1>{l['can']}</h1>"
+                f"<p>{html.escape(outcome)}</p>"
+                f"<div class=foot><span>{l['course']}</span><span>{l['licence']}</span></div></div>")
     items = "".join(f"<li><code>{html.escape(i)}</code>{html.escape(t)}</li>" for i, t in ties) or ""
     return (f"<div class=card><div class=k>{html.escape(sb.id)}</div><h1>{l['next']}</h1>"
             f"<ul>{items}</ul><p style='margin-top:28px'>{l['where']}</p>"

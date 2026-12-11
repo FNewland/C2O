@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Our Mission Concept Review</title>
+<link rel="stylesheet" href="explainer.css">
+<style>
+  .blk rect { fill: var(--panel); stroke: var(--line); stroke-width: 1.5; transition: stroke .4s, fill .4s; }
+  .blk.on rect { stroke: var(--accent); stroke-width: 2.5; fill: #1f3442; }
+  .blk.ok rect { stroke: var(--ok); stroke-width: 2.5; fill: #1d2f22; }
+  .blk.warn rect { stroke: var(--warn); stroke-width: 2.5; fill: #2d2618; }
+  .slide rect.sl { fill: #f4f6f8; stroke: var(--line); stroke-width: 1.5; }
+  .slide text { fill: #15191e; }
+  .slide text.n { fill: var(--accent); font-weight: 700; }
+  .slide text.q { font-weight: 600; font-size: 17px; }
+  .slide text.d { font-size: 14px; fill: #3a434e; }
+  .slide text.x { font-size: 14px; fill: #1d5f80; }
+  .seg { fill: var(--panel-2); stroke: var(--line); stroke-width: 1.5; }
+  .seg.on { fill: var(--accent); fill-opacity: .55; stroke: var(--accent); }
+</style>
+</head>
+<body>
+<div class="ex-frame">
+  <div class="ex-head"><span class="ex-kicker" data-t="kicker"></span><span class="ex-title" data-t="title"></span></div>
+  <div class="ex-stage">
+<svg viewBox="0 0 1280 620" id="stage" aria-labelledby="stage-title">
+  <title id="stage-title">The Mission Concept Review: where it sits, our version, the five slides, an example, the one-minute timing, marking and submission</title>
+  <g id="gate" class="ex-hidden"></g>
+  <g id="ours" class="ex-hidden"></g>
+  <g id="slides" class="ex-hidden"></g>
+  <g id="timer" class="ex-hidden"></g>
+  <g id="submit" class="ex-hidden"></g>
+  <g id="note" class="ex-hidden">
+    <rect x="40" y="530" width="1200" height="74" rx="8" fill="#1f2b33" stroke="#5fb4dc"/>
+    <text x="58" y="560" id="note-a"></text>
+    <text x="58" y="588" class="small muted" id="note-b"></text>
+  </g>
+</svg>
+  </div>
+  <div class="ex-foot" data-t="foot"></div>
+</div>
+<script src="explainer.js"></script>
+<script>
+EX.labels({
+  en: {
+    kicker: "Course", title: "Our Mission Concept Review: five slides, one minute",
+    g1: "Need", g1_s: "who has it, how they would know it is met", g2: "Concept", g2_s: "one credible way to meet it",
+    g3: "MCR", g3_s: "review board", g4: "Requirements", g4_s: "and design", g5: "PDR", g5_s: "week 6",
+    g_q1: "Is the need understood?", g_q2: "Is the concept a credible way to meet it?",
+    o_mission: "The mission the class chose in week 1", o_p: "you",
+    o_1: "users first", o_2: "revisit first", o_3: "cost first", o_4: "who could stop it?", o_5: "a different user", o_6: "a different measure",
+    o_next: "Week 2: everyone is Customer in SpaceCDF and writes the needs together",
+    s1_q: "Purpose", s1_d: "one sentence", s1_d2: "one image or number",
+    s2_q: "Who needs it", s2_d: "who would notice", s2_d2: "if it did not exist",
+    s3_q: "Key needs", s3_d: "three at most", s3_d2: "each with a measure",
+    s4_q: "Key stakeholders", s4_d: "one who pays", s4_d2: "one who could stop it",
+    s5_q: "Architecture", s5_d: "how might it be put together?", s5_d2: "space, ground, launch, users", s5_d3: "boxes and arrows are enough",
+    x_tag: "Invented example (not our mission): algae blooms on a large lake",
+    x1a: "Warn water managers of", x1b: "toxic blooms within a day",
+    x2a: "The water utility, public", x2b: "health, people who fish",
+    x3a: "Image every 2 days · 10 m", x3b: "at the shore · data < 6 h",
+    x4a: "The province (pays)", x4b: "The radio regulator", x4c: "(could stop the mission)",
+    x5a: "1 small satellite · 1 station", x5b: "shared launch · web map",
+    t_cap: "Monday 18 January, start of class: one merged class deck", t_s: "s",
+    t_1: "PDF · 16:9 · five pages · uploaded by the deadline (a late file cannot be merged)",
+    t_2: "The deck advances every 12 s: 60 s in all · no questions between speakers",
+    t_3: "Running order on the course site by Sunday evening · English or French",
+    m_cap: "Marked during the presentation", m0: "Not yet (0)", m1: "Sound (1)", m2: "Strong (2)",
+    r1: "Purpose and need", r2: "Key needs", r3: "Stakeholders", r4: "Architecture, within the minute",
+    r2_0: "a list, no measures", r2_1: "up to three, measured", r2_2: "measured, ranked, reason for the first",
+    sub_cap: "Submit in Brightspace by Thursday 14 January, 23:59 (Toronto time)",
+    sub_f: "Folder: W01 MCR slides", sub_n: "ON27_W01_MCR_Familyname_Givenname.pdf",
+    sub_ai: "AI-use note: in the comment box of the submission", sub_site: "Nothing is submitted on the course site",
+    n1a: "The first formal review of a mission: the need, and a credible concept.",
+    n1b: "NASA meaning. ECSS uses the letters MCR for a review near the end of a mission.",
+    n2a: "Everyone presents the same mission, each with their own understanding.",
+    n2b: "The differences between you are the first input to the needs in week 2.",
+    n3a: "One question per slide. Each slide readable in 12 seconds.",
+    n3b: "Template: mcr_template.en.pptx or .fr.pptx, beside this video on the course site.",
+    n4a: "A need says who needs what, by how much: a measure someone could check.",
+    n4b: "The satellite itself belongs on slide 5, as one box of the picture.",
+    n5a: "Note the needs you also had, and the needs you did not have.",
+    n5b: "Those notes are what you bring to the Customer role.",
+    n6a: "Four rows, three levels each: 8 marks, 8 % of the course grade.",
+    n6b: "Brief and marking guide: MCR brief, on the course site.",
+    foot: "ORBIT NORTH · SYS 5186 / GNG 3100 · winter 2027 · MCR brief",
+  },
+  fr: {
+    kicker: "Cours", title: "Notre revue de concept de mission : cinq diapositives, une minute",
+    g1: "Besoin", g1_s: "qui l’a, comment savoir qu’il est satisfait", g2: "Concept", g2_s: "une façon crédible d’y répondre",
+    g3: "MCR", g3_s: "comité de revue", g4: "Exigences", g4_s: "et conception", g5: "PDR", g5_s: "semaine 6",
+    g_q1: "Le besoin est-il compris ?", g_q2: "Le concept est-il une façon crédible d’y répondre ?",
+    o_mission: "La mission choisie par la classe en semaine 1", o_p: "vous",
+    o_1: "les utilisateurs d’abord", o_2: "la revisite d’abord", o_3: "le coût d’abord", o_4: "qui pourrait l’arrêter ?", o_5: "un autre utilisateur", o_6: "une autre mesure",
+    o_next: "Semaine 2 : tout le monde est Client dans SpaceCDF et rédige les besoins ensemble",
+    s1_q: "But", s1_d: "une phrase", s1_d2: "une image ou un chiffre",
+    s2_q: "Qui en a besoin", s2_d: "qui remarquerait", s2_d2: "son absence",
+    s3_q: "Besoins clés", s3_d: "trois au plus", s3_d2: "chacun avec une mesure",
+    s4_q: "Parties prenantes clés", s4_d: "une qui paie", s4_d2: "une qui pourrait l’arrêter",
+    s5_q: "Architecture", s5_d: "comment l’assembler :", s5_d2: "espace, sol, lancement, usagers", s5_d3: "des boîtes et des flèches",
+    x_tag: "Exemple inventé (pas notre mission) : les efflorescences d’algues sur un grand lac",
+    x1a: "Alerter les gestionnaires de", x1b: "l’eau en moins d’une journée",
+    x2a: "Le service des eaux, la santé", x2b: "publique, les pêcheurs",
+    x3a: "Image tous les 2 jours · 10 m", x3b: "sur la rive · données < 6 h",
+    x4a: "La province (paie)", x4b: "Le régulateur radio", x4c: "(pourrait arrêter la mission)",
+    x5a: "1 petit satellite · 1 station", x5b: "lancement partagé · carte web",
+    t_cap: "Lundi 18 janvier, début du cours : un seul diaporama commun", t_s: "s",
+    t_1: "PDF · 16:9 · cinq pages · déposé avant l’échéance (un fichier en retard ne peut pas être intégré)",
+    t_2: "Le diaporama avance toutes les 12 s : 60 s en tout · pas de questions entre les présentations",
+    t_3: "Ordre de passage sur le site du cours d’ici dimanche soir · en français ou en anglais",
+    m_cap: "Notation pendant la présentation", m0: "Pas encore (0)", m1: "Solide (1)", m2: "Fort (2)",
+    r1: "But et besoin", r2: "Besoins clés", r3: "Parties prenantes", r4: "Architecture, dans la minute",
+    r2_0: "une liste, sans mesures", r2_1: "trois au plus, mesurés", r2_2: "mesurés, classés, raison du premier",
+    sub_cap: "Remise dans Brightspace avant le jeudi 14 janvier, 23 h 59 (heure de Toronto)",
+    sub_f: "Dossier : « W01 MCR slides »", sub_n: "ON27_W01_MCR_Familyname_Givenname.pdf",
+    sub_ai: "Note sur l’usage de l’IA : dans la zone de commentaire de la remise", sub_site: "Rien n’est remis sur le site du cours",
+    n1a: "La première revue formelle d’une mission : le besoin, et un concept crédible.",
+    n1b: "Sens de la NASA. L’ECSS emploie le sigle MCR pour une revue proche de la fin d’une mission.",
+    n2a: "Tout le monde présente la même mission, chacun selon sa propre compréhension.",
+    n2b: "Les différences entre vous sont la première source des besoins en semaine 2.",
+    n3a: "Une question par diapositive. Chaque diapositive se lit en 12 secondes.",
+    n3b: "Gabarit : mcr_template.fr.pptx ou .en.pptx, à côté de cette vidéo sur le site du cours.",
+    n4a: "Un besoin dit qui a besoin de quoi, et combien : une mesure que l’on peut vérifier.",
+    n4b: "Le satellite lui-même va sur la diapositive 5, comme une boîte du schéma.",
+    n5a: "Notez les besoins que vous aviez aussi, et ceux que vous n’aviez pas.",
+    n5b: "Ces notes, vous les apportez au rôle de Client.",
+    n6a: "Quatre lignes, trois niveaux chacune : 8 points, 8 % de la note du cours.",
+    n6b: "Consignes et guide de notation : la fiche MCR, sur le site du cours.",
+    foot: "ORBIT NORTH · SYS 5186 / GNG 3100 · hiver 2027 · consignes de la MCR",
+  },
+});
+function box(parent, id, x, y, w, h, cls) {
+  const g = EX.el("g", { id, class: "blk ex-hidden" + (cls ? " " + cls : "") }, parent);
+  EX.el("rect", { x, y, width: w, height: h, rx: 8 }, g);
+  return g;
+}
+function only(...ids) { ["gate", "ours", "slides", "timer", "submit", "note"].forEach((g) => { if (ids.includes(g)) EX.show(g); else EX.hide(g, 200); }); }
+function note(a, b) { EX.text("note-a", a); EX.text("note-b", b); EX.show("note"); }
+
+// 1. where the MCR sits
+[["g1", 40], ["g2", 290], ["g3", 540], ["g4", 790], ["g5", 1040]].forEach(([k, x], i) => {
+  const g = box("gate", "gt-" + i, x, 120, 200, 110, k === "g3" ? "on" : "");
+  EX.el("text", { x: x + 18, y: 165, class: k === "g3" ? "huge" : "big", label: k }, g);
+  EX.el("text", { x: x + 18, y: 200, class: "small muted", label: k + "_s" }, g);
+  if (i < 4) EX.el("path", { d: `M ${x + 205} 175 L ${x + 245} 175`, class: "wire-acc", "marker-end": "" }, g);
+});
+EX.el("text", { id: "gq1", x: 540, y: 290, class: "big ex-hidden", style: "fill:var(--accent)", label: "g_q1" }, "gate");
+EX.el("text", { id: "gq2", x: 540, y: 330, class: "big ex-hidden", style: "fill:var(--accent)", label: "g_q2" }, "gate");
+
+// 2. one mission, many understandings
+const om = box("ours", "om", 470, 220, 340, 90, "on");
+EX.el("text", { x: 640, y: 272, class: "small", "text-anchor": "middle", label: "o_mission" }, om);
+const PEOPLE = [[120, 80], [560, 50], [1000, 80], [120, 380], [560, 410], [1000, 380]];
+PEOPLE.forEach(([x, y], i) => {
+  const g = EX.el("g", { id: "op-" + i, class: "ex-hidden" }, "ours");
+  EX.el("circle", { cx: x, cy: y + 28, r: 22, class: "box2" }, g);
+  EX.el("text", { x, y: y + 33, class: "small muted", "text-anchor": "middle", label: "o_p" }, g);
+  EX.el("rect", { x: x + 30, y: y + 6, width: 210, height: 44, rx: 8, class: "box" }, g);
+  EX.el("text", { x: x + 44, y: y + 34, class: "small", label: "o_" + (i + 1) }, g);
+});
+EX.el("text", { id: "o-next", x: 640, y: 500, class: "big ex-hidden", "text-anchor": "middle", style: "fill:var(--ok)", label: "o_next" }, "ours");
+
+// 3. the five slides (and the example, written into them)
+EX.el("text", { id: "x-tag", x: 40, y: 40, class: "small ex-hidden", style: "fill:var(--warn)", label: "x_tag" }, "slides");
+for (let i = 1; i <= 5; i++) {
+  const x = 40 + (i - 1) * 244, y = 70;
+  const g = EX.el("g", { id: "sl-" + i, class: "slide ex-hidden" }, "slides");
+  EX.el("rect", { x, y, width: 228, height: 128, rx: 4, class: "sl" }, g);
+  EX.el("text", { x: x + 12, y: y + 26, class: "n", text: String(i) }, g);
+  EX.el("text", { x: x + 32, y: y + 26, class: "q", label: "s" + i + "_q" }, g);
+  EX.el("text", { x: x + 12, y: y + 62, class: "d", label: "s" + i + "_d" }, g);
+  EX.el("text", { x: x + 12, y: y + 84, class: "d", label: "s" + i + "_d2" }, g);
+  if (i === 5) EX.el("text", { x: x + 12, y: y + 106, class: "d", label: "s5_d3" }, g);
+  const ex = EX.el("g", { id: "sx-" + i, class: "slide ex-hidden" }, "slides");
+  EX.el("rect", { x, y: 230, width: 228, height: 128, rx: 4, class: "sl" }, ex);
+  EX.el("text", { x: x + 12, y: 256, class: "n", text: String(i) }, ex);
+  EX.el("text", { x: x + 12, y: 292, class: "x", label: "x" + i + "a" }, ex);
+  EX.el("text", { x: x + 12, y: 314, class: "x", label: "x" + i + "b" }, ex);
+  if (i === 4) EX.el("text", { x: x + 12, y: 336, class: "x", label: "x4c" }, ex);
+}
+EX.el("path", { id: "x-arch", class: "ex-hidden", d: "M 1032 326 l 28 0 l 0 22 l -28 0 z M 1100 326 l 28 0 l 0 22 l -28 0 z M 1168 326 l 28 0 l 0 22 l -28 0 z M 1060 337 l 40 0 M 1128 337 l 40 0", fill: "none", stroke: "var(--accent)", "stroke-width": 2 }, "slides");
+
+// 4. one minute
+EX.el("text", { x: 40, y: 50, class: "big", label: "t_cap" }, "timer");
+for (let i = 0; i < 5; i++) {
+  const g = EX.el("g", { id: "tm-" + i }, "timer");
+  EX.el("rect", { id: "tms-" + i, x: 40 + i * 240, y: 90, width: 232, height: 70, rx: 6, class: "seg" }, g);
+  EX.el("text", { x: 56 + i * 240, y: 134, class: "big mono", text: String(i + 1) }, g);
+  EX.el("text", { x: 260 + i * 240, y: 134, class: "small mono muted", "text-anchor": "end", text: (i + 1) * 12 + " s" }, g);
+}
+["t_1", "t_2", "t_3"].forEach((k, i) => EX.el("text", { id: "tl-" + i, x: 40, y: 230 + i * 48, class: "ex-hidden", label: k }, "timer"));
+
+// 5. marking and submission
+EX.el("text", { x: 40, y: 40, class: "small muted", label: "m_cap" }, "submit");
+["m0", "m1", "m2"].forEach((k, i) => EX.el("text", { x: 430 + i * 270, y: 40, class: "small", style: "fill:var(--accent)", label: k }, "submit"));
+["r1", "r2", "r3", "r4"].forEach((k, i) => {
+  const g = box("submit", "mr-" + i, 40, 56 + i * 52, 1200, 44, k === "r2" ? "on" : "");
+  EX.el("text", { x: 58, y: 84 + i * 52, label: k }, g);
+  if (k === "r2") ["r2_0", "r2_1", "r2_2"].forEach((c, j) => EX.el("text", { x: 430 + j * 270, y: 84 + i * 52, class: "small", label: c }, g));
+});
+const sb = box("submit", "sub", 40, 280, 1200, 220, "ok");
+EX.el("text", { x: 60, y: 318, class: "big", label: "sub_cap" }, sb);
+EX.el("text", { x: 60, y: 360, label: "sub_f" }, sb);
+EX.el("text", { x: 60, y: 400, class: "mono", style: "fill:var(--ok)", label: "sub_n" }, sb);
+EX.el("text", { x: 60, y: 440, label: "sub_ai" }, sb);
+EX.el("text", { x: 60, y: 478, class: "small muted", label: "sub_site" }, sb);
+
+EX.scene("gate", (beat) => {
+  only("gate");
+  [0, 1, 2, 3, 4].forEach((i) => beat(0.03 + i * 0.06, () => EX.show("gt-" + i)));
+  beat(0.35, () => { EX.show("gq1"); EX.mark("gt-2", "ex-glow"); });
+  beat(0.45, () => EX.show("gq2"));
+  beat(0.72, () => note("n1a", "n1b"));
+});
+EX.scene("ours", (beat) => {
+  only("ours");
+  beat(0.03, () => EX.show("om"));
+  PEOPLE.forEach((_, i) => beat(0.2 + i * 0.07, () => EX.show("op-" + i)));
+  beat(0.68, () => EX.show("o-next"));
+  beat(0.8, () => note("n2a", "n2b"));
+});
+EX.scene("slides", (beat) => {
+  only("slides");
+  [1, 2, 3, 4, 5].forEach((i) => beat(0.04 + (i - 1) * 0.16, () => { EX.show("sl-" + i); EX.pulse("sl-" + i, 1); }));
+  beat(0.86, () => note("n3a", "n3b"));
+});
+EX.scene("example", (beat) => {
+  only("slides");
+  [1, 2, 3, 4, 5].forEach((i) => EX.show("sl-" + i, 0));
+  beat(0.02, () => EX.show("x-tag"));
+  [1, 2, 3, 4, 5].forEach((i) => beat(0.1 + (i - 1) * 0.15, () => EX.show("sx-" + i)));
+  beat(0.82, () => { EX.show("x-arch"); note("n4a", "n4b"); });
+});
+EX.scene("timer", (beat, s) => {
+  only("timer");
+  for (let i = 0; i < 5; i++) beat(0.08 + i * 0.1, () => EX.mark("tms-" + i, "on"));
+  [0, 1, 2].forEach((i) => beat(0.2 + i * 0.18, () => EX.show("tl-" + i)));
+  beat(0.8, () => note("n5a", "n5b"));
+});
+EX.scene("submit", (beat) => {
+  only("submit");
+  [0, 1, 2, 3].forEach((i) => beat(0.03 + i * 0.06, () => EX.show("mr-" + i)));
+  beat(0.42, () => EX.show("sub"));
+  beat(0.8, () => note("n6a", "n6b"));
+});
+</script>
+</body>
+</html>

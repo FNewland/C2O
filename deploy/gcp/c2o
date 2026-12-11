@@ -36,7 +36,7 @@ VOICE_IP_USD_H=0.005         # its static IPv4 while the VM runs
 VOICE_IP_IDLE_USD_H=0.01     # ... and while it is stopped (reserved, unused)
 
 ADMIN_API=https://admin.googleapis.com/admin/directory/v1
-ADMIN_SCOPES=https://www.googleapis.com/auth/admin.directory.user,https://www.googleapis.com/auth/admin.directory.group.member,https://www.googleapis.com/auth/cloud-platform
+ADMIN_SCOPES=https://www.googleapis.com/auth/admin.directory.user,https://www.googleapis.com/auth/admin.directory.group.member,https://www.googleapis.com/auth/cloud-identity.policies.readonly,https://www.googleapis.com/auth/cloud-platform
 
 # ── Help texts (shown without c2o.env) ────────────────────────────────────
 help_main() {
@@ -48,13 +48,14 @@ Everyday
   c2o up [--sim=cloud|laptop]    class on: the VMs (or ground only + your laptop)
   c2o down [--all]               class off: stop the VMs; --all also takes the site offline
   c2o check                      probe every address as a stranger: only the public site, wall, VR
-  c2o schedule set "Mon-Fri 08:00-18:00"   start/stop the VMs automatically
-  c2o schedule show | clear
+  c2o schedule show              what the timetable controller plans, and the cost
+  c2o schedule sync | pause | resume | deploy   (the timetable is kept on app.DOMAIN/admin)
 
 Users (accounts name@c2o.live; run `c2o users login` once first)
   c2o users list | seats
   c2o users add jdoe --name "Jane Doe" [--role student|instructor]
-  c2o users import class.csv [--apply]       email,first,last,role per line
+  c2o users import class.csv|c2o-b-…json [--apply]   a CSV, or a batch from the admin page
+  c2o class sync                 send account states and 2SV enrolment to the admin page
   c2o users remove | suspend | unsuspend | reset  jdoe
   c2o users role jdoe instructor
 
@@ -139,23 +140,27 @@ EOF
 
 help_up() {
     cat <<'EOF'
-c2o up [--sim=cloud|laptop] [--no-wait]
+c2o up [--sim=cloud|laptop] [--no-wait] [--for 3h]
 
 Class on. Runs start.sh: recreates the load balancer rules if `c2o down --all`
 removed them, starts the ground VM, the voice loops VM and (--sim=cloud) the
 simulator VM, and
 waits until every screen is healthy (3-5 min). --sim=laptop stops the cloud
 simulator: only one simulator may be connected. Default: SIM_MODE in c2o.env.
+With the timetable controller (CONTROLLER=yes) it also tells the controller to keep
+them on for --for (default 3h; e.g. 90m), so it does not stop them at its next run.
 EOF
 }
 
 help_down() {
     cat <<'EOF'
-c2o down [--all] [--sim]
+c2o down [--all] [--sim] [--for 2h]
 
 Class off. Stops the VMs (stop.sh), the voice loops VM included: you then pay
 only for their disks and the voice VM's reserved IP; data, addresses,
-certificates and sign-in settings all stay.
+certificates and sign-in settings all stay. With the timetable controller it
+also keeps them off until the current timetabled run would have ended (or for
+--for), so the controller does not start them again; the next slot starts as planned.
   --sim   stop only the cloud simulator VM
   --all   ALSO delete the two load-balancer forwarding rules (saves about
           CAD 0.50/day). The site is unreachable until `c2o up`, which takes a
@@ -165,8 +170,22 @@ EOF
 
 help_schedule() {
     cat <<'EOF'
+The timetable controller (CONTROLLER=yes, README "Timetable controller"): the VMs follow
+the timetable kept on https://app.DOMAIN/admin/timetable. Cloud Scheduler calls a small
+function in Toronto every 5 minutes; it starts what a slot needs 15 minutes before it and
+stops it 10 minutes after the last slot of a run.
+
+c2o schedule show        the plan: what should run now, the next runs, overrides, the
+                         controller's last report and warnings, the cost of the timetable
+c2o schedule sync        copy the timetable from the ground VM to the controller now
+                         (the welcome page does it by itself within a minute of a change)
+c2o schedule pause       the controller starts and stops nothing until resume
+c2o schedule resume
+c2o schedule deploy      redeploy the controller's code (after a c2o update)
+c2o schedule tick        run the controller once now, from here, as a dry run
+
+The older single-window instance schedule (before the timetable controller):
 c2o schedule set "DAYS HH:MM-HH:MM" [--ground-only|--with-sim]
-c2o schedule show
 c2o schedule clear [--yes]
 
 Starts and stops the VMs automatically (a Compute Engine instance schedule,
@@ -216,6 +235,8 @@ c2o users list                                    name, email, role, 2SV, suspen
 c2o users seats                                   accounts used vs the Cloud Identity Free cap
 c2o users add EMAIL --name "First Last" [--role student|instructor]
 c2o users import FILE.csv [--apply] [--out FILE]  class list: email,first,last[,role]
+c2o users import BATCH.json [--apply]             a batch from the admin page (Accounts)
+c2o users policy                                  2-step verification settings as Google reports them
 c2o users remove EMAIL [--yes]                    delete the account (frees a seat)
 c2o users suspend EMAIL | unsuspend EMAIL         block / unblock sign-in (still uses a seat)
 c2o users reset EMAIL                             new temporary password
@@ -227,6 +248,10 @@ first sign-in. Send them to the person's university address. The person must
 then enrol in 2-step verification within the enrolment period.
 import is a dry run unless --apply; --out FILE also writes email,password to
 FILE (readable only by you; delete it once the passwords are sent).
+A batch (.json) from the admin page is checked against its signature, creates only
+student accounts, never changes an existing account, prints no password on the
+screen: it opens a sheet of slips to print (one per student, in their language) and
+deletes it when you press Enter, then sends the account states to the admin page.
 EOF
 }
 
@@ -520,9 +545,14 @@ cmd_status() {
     fi
 
     log "Automatic schedule"
+    if [ "$CONTROLLER" = yes ]; then
+        local js
+        js="$(gcloud scheduler jobs describe "$CTL_JOB" --location="$REGION" --format='value(state)' 2>/dev/null || true)"
+        info "timetable controller: ${js:-not set up (rerun setup.sh)}; details: c2o schedule show"
+    fi
     local sched
     sched="$(schedule_summary)"
-    info "$sched"
+    info "instance schedule: $sched"
 
     log "Cost right now (rough, CAD per day; README §12)"
     local disks lbc armor nat snapgb snapc total vip=0
@@ -560,16 +590,60 @@ cmd_status() {
 }
 
 # ── up / down ─────────────────────────────────────────────────────────────
-cmd_up() { exec bash "$C2O_DIR/start.sh" "$@"; }
+# ── timetable controller: its bucket (README "Timetable controller") ─────
+ctl_on() { [ "$CONTROLLER" = yes ] && gcloud storage buckets describe "gs://$CONTROL_BUCKET" --format='value(name)' >/dev/null 2>&1; }
+ctl_get() { gcloud storage cat "gs://$CONTROL_BUCKET/$1" 2>/dev/null || printf '{}'; }
+ctl_put() { gcloud storage cp "$1" "gs://$CONTROL_BUCKET/$2" --quiet >/dev/null; }
+ctl_override() {  # ctl_override up|down|pause|resume [--for 3h] [--sim] [--vms sim]: rewrite override.json
+    local what="$1"; shift
+    new_tmp
+    ctl_get override.json > "$C2O_TMP/ovr.cur"
+    ctl_get timetable.json > "$C2O_TMP/tt.json"
+    C2O_BY=c2o-cli python3 "$C2O_DIR/registry_cli.py" override "$what" "$C2O_TMP/ovr.cur" "$C2O_TMP/tt.json" "$@" \
+        > "$C2O_TMP/ovr.new" || die "could not work out the override"
+    ctl_put "$C2O_TMP/ovr.new" override.json || die "could not write gs://$CONTROL_BUCKET/override.json"
+    python3 -c 'import json,sys
+d=json.load(open(sys.argv[1]))
+for k in ("up","down"):
+    if d.get(k): print("    timetable controller: %s until %s UTC%s" % ("on" if k=="up" else "off", d[k]["until"].replace("T"," ").rstrip("Z"), " (" + ",".join(d[k]["vms"]) + ")" if d[k].get("vms") else ""))
+if d.get("paused"): print("    timetable controller: PAUSED")' "$C2O_TMP/ovr.new"
+}
+
+cmd_up() {
+    local pass=() dur="" sim="$SIM_MODE" a
+    while [ "$#" -gt 0 ]; do
+        case "$1" in
+            --for) [ "$#" -ge 2 ] || die "--for needs a duration, e.g. 3h"; dur="$2"; shift ;;
+            --for=*) dur="${1#--for=}" ;;
+            --sim=*) sim="${1#--sim=}"; pass+=("$1") ;;
+            *) pass+=("$1") ;;
+        esac
+        shift
+    done
+    if [ "$CONTROLLER" = yes ]; then
+        require_gcloud_login
+        if ctl_on; then
+            a=""; [ "$sim" = cloud ] && a="--sim"
+            ctl_override up --for "${dur:-3h}" $a
+        else
+            warn "The timetable controller's bucket gs://$CONTROL_BUCKET is missing (setup.sh not rerun?): starting by hand only."
+        fi
+    fi
+    exec bash "$C2O_DIR/start.sh" ${pass[@]+"${pass[@]}"}
+}
 
 cmd_down() {
-    local all=no pass=() a
-    for a in "$@"; do
+    local all=no pass=() a dur="" only_sim=no
+    while [ "$#" -gt 0 ]; do
+        a="$1"
         case "$a" in
             --all) all=yes ;;
-            --sim) pass+=(--sim) ;;
+            --sim) pass+=(--sim); only_sim=yes ;;
+            --for) [ "$#" -ge 2 ] || die "--for needs a duration, e.g. 2h"; dur="$2"; shift ;;
+            --for=*) dur="${a#--for=}" ;;
             *) die "down: unknown option $a (see c2o down --help)" ;;
         esac
+        shift
     done
     if [ "$all" = yes ]; then
         cat <<EOF
@@ -583,6 +657,15 @@ Address, certificates, sign-in and data are all kept.
 EOF
         confirm "Take the site offline?"
         pass+=(--lb)
+    fi
+    if [ "$CONTROLLER" = yes ]; then
+        require_gcloud_login
+        if ctl_on; then
+            local o=()
+            [ -n "$dur" ] && o+=(--for "$dur")
+            [ "$only_sim" = yes ] && o+=(--vms sim)
+            ctl_override down ${o[@]+"${o[@]}"}
+        fi
     fi
     exec bash "$C2O_DIR/stop.sh" ${pass[@]+"${pass[@]}"}
 }
@@ -698,6 +781,71 @@ grant_schedule_agent() {
 cmd_schedule() {
     local sub="${1:-show}"; [ "$#" -gt 0 ] && shift
     case "$sub" in
+        show|plan)
+            require_gcloud_login
+            if [ "$CONTROLLER" = yes ]; then
+                log "Timetable controller (times in America/Toronto)"
+                if ctl_on; then
+                    new_tmp
+                    local f
+                    for f in timetable status override control; do ctl_get "$f.json" > "$C2O_TMP/$f.json"; done
+                    python3 "$C2O_DIR/registry_cli.py" show "$C2O_TMP/timetable.json" "$C2O_TMP/status.json" \
+                        "$C2O_TMP/override.json" "$C2O_TMP/control.json" --sim-mode "$SIM_MODE" --voice "$CREATE_VOICE_VM"
+                    info "Scheduler job $CTL_JOB: $(gcloud scheduler jobs describe "$CTL_JOB" --location="$REGION" --format='value(state)' 2>/dev/null || echo 'not found (rerun setup.sh)')"
+                else
+                    info "not set up: gs://$CONTROL_BUCKET is missing. Rerun setup.sh."
+                fi
+            fi
+            if exists compute resource-policies describe "$SCHED" --region="$REGION"; then
+                log "Instance schedule (older, one window for all days)"
+                info "$(schedule_summary)"
+                gcloud compute resource-policies describe "$SCHED" --region="$REGION" \
+                    --format='value(instanceSchedulePolicy.vmStartSchedule.schedule,instanceSchedulePolicy.vmStopSchedule.schedule,instanceSchedulePolicy.timeZone)' \
+                    | while IFS="$(printf '\t')" read -r a b c; do info "start cron: $a    stop cron: $b    time zone: $c"; done
+                [ "$CONTROLLER" = yes ] && warn "Both the timetable controller and the instance schedule start and stop the VMs. Remove the old one: c2o schedule clear"
+            fi
+            ;;
+        sync)
+            require_gcloud_login
+            ctl_on || die "The timetable controller is not set up (gs://$CONTROL_BUCKET missing): rerun setup.sh."
+            [ "$(vm_status "$VM_GROUND")" = RUNNING ] || die "$VM_GROUND is not running, so its timetable cannot be read. The welcome page copies the timetable to the controller whenever it changes; to start the ground VM now: c2o up"
+            new_tmp
+            local what
+            for what in timetable control; do
+                run_bootstrap "$VM_GROUND" registry-export "$what" > "$C2O_TMP/$what.json" 2>"$C2O_TMP/err" \
+                    || die "could not read the $what from the ground VM: $(head -c 300 "$C2O_TMP/err")"
+                python3 -c 'import json,sys; json.load(open(sys.argv[1]))' "$C2O_TMP/$what.json" \
+                    || die "the ground VM's $what is not JSON"
+                ctl_put "$C2O_TMP/$what.json" "$what.json"
+                info "$what.json copied to gs://$CONTROL_BUCKET"
+            done
+            log "Done. The controller uses it at its next run (within 5 minutes): c2o schedule show"
+            ;;
+        pause|resume)
+            require_gcloud_login
+            ctl_on || die "The timetable controller is not set up: rerun setup.sh."
+            [ "$sub" = pause ] && confirm "Pause the timetable controller? It then starts and stops nothing (VMs stay as they are)."
+            ctl_override "$sub"
+            ;;
+        deploy)
+            require_gcloud_login
+            [ "$CONTROLLER" = yes ] || die "CONTROLLER is not yes in c2o.env"
+            deploy_controller
+            log "Controller redeployed. Check at its next run: c2o schedule show"
+            ;;
+        tick)
+            require_gcloud_login
+            ctl_on || die "The timetable controller is not set up: rerun setup.sh."
+            new_tmp
+            local f
+            for f in timetable override control; do ctl_get "$f.json" > "$C2O_TMP/$f.json"; done
+            log "One controller run from here, as a dry run (nothing is started or stopped)"
+            C2O_PROJECT="$PROJECT" C2O_ZONE="$ZONE" C2O_VM_GROUND="$VM_GROUND" C2O_VM_SIM="$VM_SIM" C2O_VM_VOICE="$VM_VOICE" \
+            C2O_SIM_MODE="$SIM_MODE" C2O_VOICE="$CREATE_VOICE_VM" \
+                python3 "$C2O_DIR/controller/main.py" --dry-run --timetable "$C2O_TMP/timetable.json" \
+                    --control "$C2O_TMP/control.json" --override "$C2O_TMP/override.json" \
+                    --actual "ground=$(vm_status "$VM_GROUND"),sim=$(vm_status "$VM_SIM"),voice=$(vm_status "$VM_VOICE")"
+            ;;
         set)
             local spec="" who="" a parsed start stop text targets vm
             for a in "$@"; do
@@ -725,6 +873,7 @@ cmd_schedule() {
                 if vm_exists "$VM_SIM"; then targets="$targets $VM_SIM"
                 else warn "$VM_SIM does not exist: scheduling the ground VM only"; fi
             fi
+            [ "$CONTROLLER" = yes ] && warn "The timetable controller already starts and stops the VMs from the timetable; this older schedule would fight it. Set CONTROLLER=no in c2o.env first if you really want it."
             log "Schedule: $text ($SCHEDULE_TZ) for$(printf ' %s' $targets)"
             info "start cron: $start    stop cron: $stop"
             info "letting the Compute Engine service agent start and stop VMs"
@@ -755,7 +904,7 @@ EOF
                 warn "SIM_MODE is laptop but the cloud simulator is scheduled too: two simulators knock each other off the link."
             fi
             ;;
-        show)
+        instance-show)
             require_gcloud_login
             log "Automatic schedule"
             info "$(schedule_summary)"
@@ -777,7 +926,7 @@ EOF
             gcloud compute resource-policies delete "$SCHED" --region="$REGION" --quiet
             log "Schedule removed. Start and stop by hand: c2o up / c2o down."
             ;;
-        *) die "schedule: use set, show or clear (see c2o schedule --help)" ;;
+        *) die "schedule: use show, sync, pause, resume, deploy, tick (or the older set and clear); see c2o schedule --help" ;;
     esac
 }
 
@@ -1080,7 +1229,7 @@ cmd_site() {
             fi
             # 2. the pages (deleting pages that are gone)
             gcloud storage rsync "$out" "$B" --recursive --checksums-only --delete-unmatched-destination-objects \
-                --exclude='^(assets|files|data)/' --cache-control="public, max-age=300"
+                --exclude='^(assets|files|data|asleep)/' --cache-control="public, max-age=300"
             # 3. then the old assets and files the new pages no longer use
             for d in assets files data; do
                 if [ -d "$out/$d" ]; then
@@ -1316,7 +1465,7 @@ PY
 }
 
 user_body_py() {  # user_body_py OUT_FILE MODE(new|reset|suspend|unsuspend): body to OUT_FILE; prints the password (new/reset)
-    C2O_FIRST="${C2O_FIRST:-}" C2O_LAST="${C2O_LAST:-}" C2O_EMAIL="${C2O_EMAIL:-}" \
+    C2O_FIRST="${C2O_FIRST:-}" C2O_LAST="${C2O_LAST:-}" C2O_EMAIL="${C2O_EMAIL:-}" C2O_OU="${C2O_OU:-}" \
     python3 - "$1" "$2" <<'PY'
 import json, os, secrets, string, sys
 out, mode = sys.argv[1], sys.argv[2]
@@ -1333,6 +1482,8 @@ if mode in ("new", "reset"):
 if mode == "new":
     body.update({"primaryEmail": os.environ["C2O_EMAIL"],
                  "name": {"givenName": os.environ["C2O_FIRST"], "familyName": os.environ["C2O_LAST"]}})
+    if os.environ.get("C2O_OU", "").startswith("/"):
+        body["orgUnitPath"] = os.environ["C2O_OU"]
 if mode in ("suspend", "unsuspend"):
     body = {"suspended": mode == "suspend"}
 fd = os.open(out, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
@@ -1366,7 +1517,9 @@ group_del() {  # group_del EMAIL ROLE
 # user_create EMAIL FIRST LAST ROLE -> prints the password line; appends to PW_OUT if set
 user_create() {
     local pw
-    pw="$(C2O_EMAIL="$1" C2O_FIRST="$2" C2O_LAST="$3" user_body_py "$C2O_TMP/user.json" new)"
+    local ou=""
+    [ "$4" = student ] && ou="$STUDENTS_OU"
+    pw="$(C2O_EMAIL="$1" C2O_FIRST="$2" C2O_LAST="$3" C2O_OU="$ou" user_body_py "$C2O_TMP/user.json" new)"
     api POST "$ADMIN_API/users" "$C2O_TMP/user.json"
     rm -f "$C2O_TMP/user.json"
     case "$API_CODE" in
@@ -1377,7 +1530,12 @@ user_create() {
     info "created $1 ($2 $3)"
     # A brand-new account can take a few seconds before groups accept it.
     group_add "$1" "$4" || { sleep 5; group_add "$1" "$4"; } || warn "add $1 to $(group_for "$4") later: c2o users role $1 $4"
-    printf '    %-34s temporary password: %s\n' "$1" "$pw"
+    if [ -n "${SHEET_TSV:-}" ]; then
+        # batch: the password goes only to the hand-out sheet, never to the screen
+        printf '%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$pw" >> "$SHEET_TSV"
+    else
+        printf '    %-34s temporary password: %s\n' "$1" "$pw"
+    fi
     if [ -n "${PW_OUT:-}" ]; then printf '%s,%s\n' "$1" "$pw" >> "$PW_OUT"; fi
     pw=""
 }
@@ -1452,10 +1610,12 @@ cmd_users() {
 EOF
             ;;
         import)
-            local file="" apply=no kind e f l r out=""
+            local file="" apply=no kind e f l r out="" batch=no unsigned="" over_cap=no binfo=""
             while [ "$#" -gt 0 ]; do
                 case "$1" in
                     --apply) apply=yes ;;
+                    --unsigned) unsigned=--unsigned ;;
+                    --over-cap) over_cap=yes ;;
                     --out) [ "$#" -ge 2 ] || die "--out needs a file name"; out="$2"; shift ;;
                     --out=*) out="${1#--out=}" ;;
                     -*) die "users import: unknown option $1" ;;
@@ -1465,14 +1625,28 @@ EOF
             done
             [ -n "$file" ] || die "usage: c2o users import class.csv [--apply]   (lines: email,first,last[,role])"
             [ -f "$file" ] || die "$file not found"
-            new_tmp; load_directory
+            new_tmp
+            case "$file" in
+                *.json)
+                    # A batch from the admin page (README "Class registry and accounts").
+                    batch=yes
+                    ( umask 077; gcloud secrets versions access latest --secret="$SECRET_BATCH" \
+                        > "$C2O_TMP/bkey" 2>/dev/null || : > "$C2O_TMP/bkey" )
+                    binfo="$(python3 "$C2O_DIR/registry_cli.py" batch-to-csv "$file" "$C2O_TMP/bkey" "$DOMAIN" \
+                        "$C2O_TMP/batch.csv" "$C2O_TMP/batch.langs" $unsigned)" || exit 1
+                    rm -f "$C2O_TMP/bkey"
+                    log "Batch $(printf '%s' "$binfo" | cut -f1) for class $(printf '%s' "$binfo" | cut -f2): $(printf '%s' "$binfo" | cut -f3) account(s), signature checked"
+                    file="$C2O_TMP/batch.csv" ;;
+            esac
+            load_directory
             directory_py plan "$file" > "$C2O_TMP/plan"
             local ncreate=0 nmove=0 nbad=0 nok=0 used=0 add=0 cap="$USER_CAP"
             log "Import plan for $file"
             while IFS="$(printf '\t')" read -r kind e f l r; do
                 case "$kind" in
                     create) ncreate=$((ncreate + 1)); info "create   $e  ($f $l, $r)" ;;
-                    move)   nmove=$((nmove + 1));     info "role     $e  -> $f" ;;
+                    move)   if [ "$batch" = yes ]; then nok=$((nok + 1)); info "exists   $e  (not changed: a batch never changes an existing account)"
+                            else nmove=$((nmove + 1)); info "role     $e  -> $f"; fi ;;
                     ok)     nok=$((nok + 1));         info "exists   $e  ($f, nothing to do)" ;;
                     bad)    nbad=$((nbad + 1));       info "SKIP     $e: $f" ;;
                     seats)  used="$e"; add="$f"; cap="$l" ;;
@@ -1482,13 +1656,21 @@ EOF
             info "$ncreate to create, $nmove role change(s), $nok already fine, $nbad skipped; seats: $used used + $add new of $cap."
             if [ $((used + add)) -gt "$cap" ]; then
                 warn "That exceeds the $cap-account cap: Google will refuse the extra accounts. Remove old accounts first (c2o users remove)."
+                [ "$batch" = yes ] && [ "$apply" = yes ] && [ "$over_cap" != yes ] && die "Nothing done. Free places first, or add --over-cap if Google has raised your limit (then set USER_CAP in c2o.env)."
+            elif [ $((used + add)) -ge $((cap - 5)) ]; then
+                warn "After this, $((used + add)) of $cap accounts are used."
             fi
+            [ "$batch" = yes ] && nmove=0
             if [ "$apply" != yes ]; then
                 log "Dry run: nothing changed. To do it:  c2o users import $file --apply"
                 return 0
             fi
             [ $((ncreate + nmove)) -gt 0 ] || { log "Nothing to do."; return 0; }
             confirm "Create $ncreate account(s) and change $nmove role(s)?"
+            if [ "$batch" = yes ]; then
+                [ -z "$out" ] || die "--out is not used with a batch: the passwords go only to the printable sheet"
+                ( umask 077; : > "$C2O_TMP/sheet.tsv" ); SHEET_TSV="$C2O_TMP/sheet.tsv"
+            fi
             if [ -n "$out" ]; then
                 ( umask 077; : > "$out" ) || die "cannot write $out"
                 chmod 600 "$out"; printf 'email,password\n' > "$out"; PW_OUT="$out"
@@ -1498,9 +1680,16 @@ EOF
             while IFS="$(printf '\t')" read -r kind e f l r <&3; do
                 case "$kind" in
                     create) user_create "$e" "$f" "$l" "$r" || failed=$((failed + 1)) ;;
-                    move) user_set_role "$e" "$f" || failed=$((failed + 1)) ;;
+                    move) [ "$batch" = yes ] || user_set_role "$e" "$f" || failed=$((failed + 1)) ;;
                 esac
             done 3< "$C2O_TMP/plan"
+            if [ "$batch" = yes ]; then
+                batch_sheet
+                log "Sending the account states to the admin page"
+                class_sync || warn "Not sent (is the ground VM running?). Later: c2o class sync"
+                log "Done$([ "$failed" -eq 0 ] || printf ' with %s failure(s) (see above; their slips are missing)' "$failed")."
+                return 0
+            fi
             log "Done$([ "$failed" -eq 0 ] || printf ' with %s failure(s) (see above)' "$failed"). The passwords above are not shown again."
             [ -z "$out" ] || info "Also written to $out (only you can read it). Delete it once the passwords are sent."
             ;;
@@ -1559,6 +1748,9 @@ EOF
             esac
             pw=""
             ;;
+        policy)
+            users_policy
+            ;;
         role)
             [ "$#" -eq 2 ] || die "usage: c2o users role jdoe student|instructor"
             local email
@@ -1569,6 +1761,87 @@ EOF
             ;;
         *) die "users: unknown command $sub (see c2o users --help)" ;;
     esac
+}
+
+# batch_sheet: the printable slips (one per new account, in the student's language), opened
+# for printing and deleted when the owner presses Enter. Passwords exist only in it.
+batch_sheet() {
+    local n html="$C2O_TMP/c2o-account-slips.html" a=""
+    if [ ! -s "$SHEET_TSV" ]; then info "No new account: no sheet to print."; return 0; fi
+    n="$(python3 "$C2O_DIR/registry_cli.py" sheet "$SHEET_TSV" "$C2O_TMP/batch.langs" "$HOST_APP" "$html")"
+    rm -f "$SHEET_TSV"
+    log "$n slip(s) to print: $html"
+    if command -v open >/dev/null 2>&1 && [ "$(uname -s)" = Darwin ]; then open "$html"
+    elif command -v xdg-open >/dev/null 2>&1 && [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then xdg-open "$html" >/dev/null 2>&1
+    elif command -v cloudshell >/dev/null 2>&1; then cloudshell download "$html"
+    else info "Open that file in a browser to print it."; fi
+    info "Print it (or save it as a PDF only on a device you control). Each slip holds a first password."
+    printf '\n    Press Enter when it is printed; the sheet is then deleted. '
+    read -r a || a=""
+    rm -f "$html"
+    info "Sheet deleted."
+}
+
+# class_sync: the directory's account states (suspended, 2SV enrolled, last sign-in; no names)
+# to the registry on the ground VM, for the admin page.
+class_sync() {
+    new_tmp
+    load_directory                       # fresh: right after an import it has the new accounts
+    python3 "$C2O_DIR/registry_cli.py" snapshot "$C2O_TMP" "$USER_CAP" "$DOMAIN" "$C2O_TMP/accounts.json" > "$C2O_TMP/snap.counts"
+    info "$(awk -F'\t' '{printf "%s accounts, %s with 2-step verification, %s suspended", $1, $2, $3}' "$C2O_TMP/snap.counts")"
+    [ "$(vm_status "$VM_GROUND")" = RUNNING ] || { warn "$VM_GROUND is not running: run c2o class sync when it is (during a slot, or after c2o up)."; return 1; }
+    gcloud compute scp "$C2O_TMP/accounts.json" "$VM_GROUND:/tmp/c2o-accounts.json" --zone="$ZONE" --tunnel-through-iap --quiet
+    run_bootstrap "$VM_GROUND" registry /tmp/c2o-accounts.json accounts
+}
+
+cmd_class() {
+    local sub="${1:-}"; [ "$#" -gt 0 ] && shift
+    case "$sub" in
+        sync)
+            require_gcloud_login
+            log "Account states to the admin page (https://$HOST_APP/admin/accounts)"
+            class_sync && log "Done."
+            ;;
+        *) die "usage: c2o class sync   (classes, class lists, roles and the timetable are on https://$HOST_APP/admin)" ;;
+    esac
+}
+
+# users_policy: the 2-step verification settings Google reports (Cloud Identity Policy API,
+# read only), compared with the recommendation (README §2).
+users_policy() {
+    new_tmp
+    local q
+    q="$(urlenc "setting.type.matches('security.two_step_verification.*')")"
+    api GET "https://cloudidentity.googleapis.com/v1/policies?filter=$q&pageSize=100"
+    case "$API_CODE" in
+        200) ;;
+        *) die "Google did not give the policies (HTTP $API_CODE): $(api_error). Sign in again with the new scope: c2o users login. Or check by hand: Admin console, Security, Authentication, 2-step verification." ;;
+    esac
+    python3 - "$C2O_TMP/resp" <<'PY'
+import json, sys, datetime
+d = json.load(open(sys.argv[1]))
+pol = d.get("policies") or []
+if not pol:
+    print("    Google reports no 2-step verification settings: enforcement is OFF everywhere.")
+    print("    Set it as in README section 2 (Admin console, Security, Authentication, 2-step verification).")
+    sys.exit(0)
+rows = []
+for p in pol:
+    st = p.get("setting") or {}
+    t = st.get("type", "").split("security.two_step_verification_")[-1]
+    ou = (p.get("policyQuery") or {}).get("orgUnit", "?")
+    grp = (p.get("policyQuery") or {}).get("group")
+    rows.append((ou + (" group " + grp if grp else ""), t, json.dumps(st.get("value") or {}, sort_keys=True)))
+for r in sorted(rows):
+    print("    %-34s %-18s %s" % r)
+enf = [p for p in pol if (p.get("setting") or {}).get("type", "").endswith("two_step_verification_enforcement")]
+now = datetime.datetime.now(datetime.timezone.utc).isoformat()
+on = [p for p in enf if ((p.get("setting") or {}).get("value") or {}).get("enforcedFrom", "9999") <= now]
+print()
+print("    Enforcement: " + ("ON for %d unit(s) or group(s) (see above)" % len(on) if on else "OFF (no unit has an enforcement date in the past)"))
+print("    Recommended: enforced for the whole domain, new-user enrolment period 2 weeks,")
+print("    methods 'Any except verification codes via text, phone call' (README section 2).")
+PY
 }
 
 user_set_role() {  # user_set_role EMAIL ROLE: in ROLE's group, out of the other one
@@ -1602,7 +1875,7 @@ main() {
         return 0
     fi
     case "$cmd" in
-        status|up|down|schedule|data|users|videos|drafts|update|check|site) ;;
+        status|up|down|schedule|data|users|class|videos|drafts|update|check|site) ;;
         *) printf 'c2o: unknown command "%s"\n\n' "$cmd" >&2; help_main >&2; return 2 ;;
     esac
     # up/down hand over to start.sh / stop.sh, which load the settings themselves.
@@ -1618,6 +1891,7 @@ main() {
         schedule) cmd_schedule ${args[@]+"${args[@]}"} ;;
         data)     cmd_data ${args[@]+"${args[@]}"} ;;
         users)    cmd_users ${args[@]+"${args[@]}"} ;;
+        class)    cmd_class ${args[@]+"${args[@]}"} ;;
         videos)   cmd_videos ${args[@]+"${args[@]}"} ;;
         drafts)   cmd_drafts ${args[@]+"${args[@]}"} ;;
         update)   cmd_update ${args[@]+"${args[@]}"} ;;

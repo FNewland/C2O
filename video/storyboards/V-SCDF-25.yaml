@@ -1,0 +1,149 @@
+# Winter 2027 (WP3), NEW-EXPORT-01. The weekly decision-log export, once, slowly. Homework of
+# week 1 (opens 11 January, 20:45); the log is submitted every design and operations week.
+#
+# WP6 LANDED ON 11 DECEMBER (commit 059e3e4): the export is Seats (Roles in a multi-person room)
+# › Decision log: Whose decisions (Mine), From and To (Monday of this week to today), Download
+# PDF, which arrives named ON27_Wnn_DL_Familyname_Givenname.pdf; each record has a field for the
+# use of AI. The script below follows that screen (docs/plan_2027-01/spacecdf_wp6/05_decision_log.png).
+# The ``do`` actions are written against it but not yet run: the setup needs a seeded study with
+# three or four decision records of an invented student. Check with a silent take
+#   python -m c2ovideo build V-SCDF-25 --tts silence --lang en
+# then remove ``hold`` and render French first (RENDER_AND_PUBLISH_2027.md).
+id: V-SCDF-25
+new_id: NEW-EXPORT-01
+week: 2
+length_min: 3
+audience: all
+waits_on: [WP6]
+hold: "check the capture once with a silent take: WP6's decision-log export (Seats › Decision log) landed on 11 December"
+title:
+  en: "Exporting your decision log"
+  fr: "Exporter votre journal de décisions"
+summary:
+  en: "The decision log is submitted every week. This video shows the export once, slowly: this week's decisions as a PDF, the checks to make, the file name and the Brightspace folder."
+  fr: "Le journal de décisions se remet chaque semaine. Cette vidéo montre l’export une fois, lentement : les décisions de la semaine en PDF, les vérifications à faire, le nom du fichier et le dossier Brightspace."
+outcome:
+  en: "After this video you can export this week's decision records from SpaceCDF as a PDF, check it, name it and upload it to Brightspace."
+  fr: "Après cette vidéo, vous savez exporter en PDF les fiches de décision de la semaine depuis SpaceCDF, les vérifier, nommer le fichier et le déposer dans Brightspace."
+apps:
+  spacecdf: default
+ties:
+  decisions: [D-1.4-PROBLEM]
+sources:
+  - design/docs/orbit_north/winter2027/templates/decision_log_guide.en.md
+  - design/docs/orbit_north/winter2027/templates/decision_log_guide.fr.md
+  - design/frontend/src/seats/DecisionLogTab.tsx
+
+setup:
+  - goto: {app: spacecdf, path: "/?lang={lang}"}
+  - fill: {target: "input", text: {en: "Ava (Customer)", fr: "Ava (cliente)"}}
+  - click: {target: {role: button, name: Join, exact: true}, instant: true}
+  - wait_for: {role: button, name: Create New Mission}
+
+steps:
+  - id: yours
+    title: {en: "Your logbook, your record", fr: "Votre journal de bord, votre trace"}
+    capture: >-
+      The class mission open at the mission level, signed in as an invented student holding the
+      Customer role, with the logbook beside the work and three or four decision records from
+      class 1 in it (need statement, alternative chosen, spacecraft type). Ring the logbook.
+    say:
+      en: >-
+        The logbook in SpaceCDF is yours. It records what you decided, in which role, and why. You
+        submit it every week in which you design or operate: weeks 1 to 5, weeks 8 and 9, and the
+        simulation week in which your team is on console. At the end of the course, the logs are
+        the raw material of your portfolio.
+      fr: >-
+        Le journal de bord de SpaceCDF vous appartient. Il consigne ce que vous avez décidé, dans
+        quel rôle, et pourquoi. Vous le remettez chaque semaine où vous concevez ou exploitez : les
+        semaines 1 à 5, les semaines 8 et 9, et la semaine de simulation où votre équipe est aux
+        consoles. À la fin du cours, ces journaux sont la matière première de votre portfolio.
+    do:
+      - click: {role: button, name: Logbook}
+      - wait_for: {css: "#c2o-logbook"}
+      - highlight: {target: {css: "#c2o-logbook"}, seconds: 3, point: false}
+
+  - id: export
+    title: {en: "Download this week's decision log", fr: "Télécharger le journal des décisions de la semaine"}
+    capture: >-
+      Seats (Roles in a multi-person room) › Decision log tab, signed in as an invented student
+      with three or four records this week. Ring "Whose decisions: Mine", then From and To (this
+      week), then press Download PDF; the downloaded file's name shown in the browser's download
+      bar.
+    say:
+      en: >-
+        At the end of each class, open Seats and the Decision log tab. Under whose decisions,
+        keep Mine. From and To already cover this week, from Monday to today. Press Download PDF.
+        The file arrives with its name already in the form the guide asks for.
+      fr: >-
+        À la fin de chaque cours, ouvrez Postes et l’onglet Journal des décisions. Pour les
+        décisions de qui, gardez Les miennes. Les dates De et Vers couvrent déjà la semaine, du
+        lundi à aujourd’hui. Appuyez sur Télécharger le PDF. Le fichier arrive déjà nommé comme le
+        demande le guide.
+    do:
+      - click: {target: {text: Seats, exact: true}}
+      - click: {target: {role: tab, name: Decision log}}
+      - highlight: {target: {label: Whose decisions}, seconds: 2.4}
+      - highlight: {target: {role: button, name: Download PDF}, seconds: 2.5}
+
+  - id: check
+    title: {en: "Check it before you upload", fr: "Vérifier avant de déposer"}
+    capture: >-
+      The records listed under the Download buttons: ring the options and the rationale of one
+      record, then type "none" in its AI-use box and Save. Then open the downloaded PDF and scroll
+      it once (header with name, role, mission and dates).
+    say:
+      en: >-
+        Check the list before you download it. Every decision has its options and a reason. A good
+        record also says what the choice costs and to whom, who was involved, and what is still
+        open. Each record has a box for how you used AI for that decision: write it, or none, and
+        save. If a reason is missing, add it in the logbook now, while you remember, and download
+        again.
+      fr: >-
+        Vérifiez la liste avant de la télécharger. Chaque décision a ses options et une raison. Une
+        bonne fiche dit aussi ce que le choix coûte et à qui, qui y a participé, et ce qui reste
+        ouvert. Chaque fiche a une case pour la façon dont vous avez utilisé l’IA pour cette
+        décision : remplissez-la, ou écrivez « aucun », et enregistrez. S’il manque une raison,
+        ajoutez-la maintenant dans le journal de bord, tant que vous vous en souvenez, et
+        téléchargez de nouveau.
+    do:
+      - highlight: {target: {label: "How you used AI for this decision (or \"none\")"}, seconds: 2.5}
+    question:
+      type: multichoice
+      text:
+        en: "Which record would earn the top mark in the weekly log?"
+        fr: "Quelle fiche obtiendrait la meilleure note dans le journal hebdomadaire ?"
+      options:
+        - text: {en: "Options, choice and reason, what it costs and to whom, who was involved, and what is still open.", fr: "Les options, le choix et sa raison, ce qu’il coûte et à qui, qui y a participé, et ce qui reste ouvert."}
+          correct: true
+        - text: {en: "The choice and a reason.", fr: "Le choix et une raison."}
+          why: {en: "That earns a 1 or a 2; the top mark also needs the cost, the people involved and what is open.", fr: "Cela vaut 1 ou 2 ; la note maximale demande aussi le coût, les personnes impliquées et ce qui reste ouvert."}
+        - text: {en: "A list of every decision of the class, without reasons.", fr: "La liste de toutes les décisions de la classe, sans raisons."}
+          why: {en: "The log is your own decisions, each with its reason.", fr: "Le journal contient vos propres décisions, chacune avec sa raison."}
+
+  - id: upload
+    title: {en: "Name it and upload it", fr: "Nommer et déposer"}
+    capture: >-
+      The downloaded file ON27_W01_DL_<family>_<given>.pdf in the browser's download list.
+      Brightspace cannot be filmed: show the file name and the folder name as an overlay card (js
+      overlay or a still from the decision-log guide).
+    say:
+      en: >-
+        Keep the file name as it is: the course code ON27, the week, DL for decision log, then your
+        family name and given name. Upload the PDF to the Brightspace folder for that week's
+        decision log by Thursday at 23:59. The log stays with the study, but download it at the end
+        of each class all the same, before you leave the room, while every reason is fresh.
+      fr: >-
+        Gardez le nom du fichier tel quel : le code du cours ON27, la semaine, DL pour journal de
+        décisions, puis votre nom de famille et votre prénom. Déposez le PDF dans le dossier
+        Brightspace du journal de décisions de la semaine, avant le jeudi à 23 h 59. Le journal
+        reste avec l’étude, mais téléchargez-le quand même à la fin de chaque cours, avant de
+        quitter la salle, pendant que chaque raison est fraîche.
+    do:
+      - wait: 1.0
+    question:
+      type: truefalse
+      text:
+        en: "It is best to download the week's log on Thursday evening, just before the deadline."
+        fr: "Le mieux est de télécharger le journal de la semaine le jeudi soir, juste avant l’échéance."
+      answer: false

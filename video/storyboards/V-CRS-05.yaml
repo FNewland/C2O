@@ -1,0 +1,146 @@
+# Winter 2027 (WP3), NEW-PORTFOLIO. The two individual reflective portfolio briefs (GNG 3100 and
+# SYS 5186) before the week 12 discussion. Homework of week 11 (opens with the week 11 notice,
+# 5 April). Animated page video/explainers/portfolio.html: renders now.
+id: V-CRS-05
+new_id: NEW-PORTFOLIO
+week: 12
+length_min: 5
+audience: all
+waits_on: []
+title:
+  en: "The individual reflective portfolio"
+  fr: "Le portfolio réflexif individuel"
+summary:
+  en: "The two portfolio briefs: GNG 3100 reviews all the decisions you submitted; SYS 5186 writes a critical, literature-informed review of the design and the operations training. Choosing evidence, tying it to a rubric row, and submitting."
+  fr: "Les deux consignes du portfolio : en GNG 3100, un retour sur toutes les décisions remises ; en SYS 5186, un examen critique, appuyé sur la littérature, de la conception et de la formation à l’exploitation. Choisir ses preuves, les lier à une ligne de la grille, et remettre."
+outcome:
+  en: "After this video you know which portfolio brief is yours, what its parts are, how to tie evidence from your logs to a rubric row, and when and where it is due."
+  fr: "Après cette vidéo, vous savez quelles consignes de portfolio sont les vôtres, quelles en sont les parties, comment lier une preuve tirée de vos journaux à une ligne de la grille, et quand et où remettre le travail."
+apps:
+  viz: default
+fresh_stack: viz
+ties: {}
+sources:
+  - design/docs/orbit_north/winter2027/templates/portfolio_brief_ug.en.md
+  - design/docs/orbit_north/winter2027/templates/portfolio_brief_grad.en.md
+  - video/explainers/briefing.js
+
+setup:
+  - {goto: {app: viz, path: '/video/explainers/portfolio.html?lang={lang}', settle: 1.5}}
+
+steps:
+  - id: ug
+    title: {en: "GNG 3100: a review of your decisions", fr: "GNG 3100 : un retour sur vos décisions"}
+    capture: >-
+      portfolio.html scene ug.
+    say:
+      en: >-
+        If you are in GNG 3100, your portfolio reviews all the decisions you submitted
+        over the course, in 1500 to 2000 words with your logs as an annex. Read all your
+        logs again, in order, before you write. Then put every decision in a table,
+        marked as trivial, a judgement, or collaborative. Look closely at five that
+        taught you something, at least two from design and two from operations. Compare
+        what you recorded in weeks 1 to 3 with weeks 8 to 11, find one design decision
+        whose consequences you met at the console, and name two moments where your
+        knowledge ran out.
+      fr: >-
+        Si vous êtes en GNG 3100, votre portfolio revient sur toutes les décisions que
+        vous avez remises pendant le cours, en 1500 à 2000 mots, avec vos journaux en
+        annexe. Relisez tous vos journaux, dans l’ordre, avant d’écrire. Placez ensuite
+        chaque décision dans un tableau, en la classant comme triviale, de jugement ou
+        collective. Examinez de près cinq décisions qui vous ont appris quelque chose,
+        dont au moins deux de conception et deux d’exploitation. Comparez ce que vous
+        consigniez en semaines 1 à 3 avec les semaines 8 à 11, trouvez une décision de
+        conception dont vous avez vu les effets aux consoles, et nommez deux moments où
+        vos connaissances ont atteint leur limite.
+    do:
+      - {js: 'EX.play(''ug'', ${say})'}
+    question:
+      type: multichoice
+      text:
+        en: "For GNG 3100, which five decisions do you look at closely?"
+        fr: "En GNG 3100, quelles cinq décisions examinez-vous de près ?"
+      options:
+        - text: {en: "Five that taught you something, at least two from design and two from operations.", fr: "Cinq qui vous ont appris quelque chose, dont au moins deux de conception et deux d’exploitation."}
+          correct: true
+        - text: {en: "The five most recent.", fr: "Les cinq plus récentes."}
+        - text: {en: "Five from the design weeks only.", fr: "Cinq des semaines de conception seulement."}
+          why: {en: "The brief asks for both halves of the course.", fr: "Les consignes demandent les deux moitiés du cours."}
+
+  - id: grad
+    title: {en: "SYS 5186: a critical review", fr: "SYS 5186 : un examen critique"}
+    capture: >-
+      portfolio.html scene grad.
+    say:
+      en: >-
+        If you are in SYS 5186, you take a position on how well the class's design
+        process and operations training worked as systems engineering, in 2500 to 3000
+        words. Start from one question your review answers. Use your own evidence, cited
+        by week and item, and at least five sources: the two course textbooks count,
+        along with standards and handbooks and at least two peer-reviewed papers. Cover
+        the design, the operations and the link between them, and propose one
+        improvement with how you would know it worked. Critical means you weigh the
+        evidence for and against your own position.
+      fr: >-
+        Si vous êtes en SYS 5186, vous prenez position sur la façon dont le processus de
+        conception et la formation à l’exploitation de la classe ont fonctionné du point
+        de vue de l’ingénierie des systèmes, en 2500 à 3000 mots. Partez d’une question
+        à laquelle votre examen répond. Utilisez vos propres preuves, citées par semaine
+        et par élément, et au moins cinq sources : les deux manuels du cours comptent,
+        ainsi que des normes et des guides, et au moins deux articles évalués par les
+        pairs. Traitez la conception, l’exploitation et le lien entre elles, et proposez
+        une amélioration avec la façon de savoir si elle fonctionne. Critique signifie
+        que vous pesez les preuves pour et contre votre propre position.
+    do:
+      - {js: 'EX.play(''grad'', ${say})'}
+    question:
+      type: truefalse
+      text:
+        en: "For SYS 5186, the two course textbooks count among the five sources."
+        fr: "En SYS 5186, les deux manuels du cours comptent parmi les cinq sources."
+      answer: true
+
+  - id: evidence
+    title: {en: "Evidence tied to a rubric row", fr: "Une preuve liée à une ligne de la grille"}
+    capture: >-
+      portfolio.html scene evidence.
+    say:
+      en: >-
+        In both portfolios, a claim about what you can do rests on an entry from your
+        logs. Take an invented example: your week 4 log records a battery trade between
+        77 and 115 watt-hours, with the depth of discharge for each and the mass it cost
+        Structures. That entry is evidence for the rubric row on trade studies. Say
+        which row, which level the entry supports, and why. The self-review in week 12
+        gives you the rows to choose from.
+      fr: >-
+        Dans les deux portfolios, une affirmation sur ce que vous savez faire s’appuie
+        sur une entrée de vos journaux. Prenons un exemple inventé : votre journal de la
+        semaine 4 consigne un compromis de batterie entre 77 et 115 wattheures, avec la
+        profondeur de décharge de chacune et la masse que cela coûtait à Structures.
+        Cette entrée est une preuve pour la ligne de la grille sur les études de
+        compromis. Dites quelle ligne, quel niveau l’entrée appuie, et pourquoi. Le
+        bilan personnel de la semaine 12 vous donne les lignes parmi lesquelles choisir.
+    do:
+      - {js: 'EX.play(''evidence'', ${say})'}
+
+  - id: submit
+    title: {en: "When and where", fr: "Quand et où"}
+    capture: >-
+      portfolio.html scene submit.
+    say:
+      en: >-
+        The portfolio is due on Thursday 22 April at 23:59, in the Brightspace folder
+        W12 Portfolio, with the file name shown on the screen. It counts for ten percent
+        in GNG 3100 and twenty percent in SYS 5186. Section seven is your note on the
+        use of AI, and the annex holds your logs as submitted, or the extracts you cite.
+        Nothing is submitted on the course site. The two briefs, with their rubrics, are
+        on the course site.
+      fr: >-
+        Le portfolio est à remettre le jeudi 22 avril à 23 h 59, dans le dossier
+        Brightspace W12 Portfolio, avec le nom de fichier affiché à l’écran. Il compte
+        pour dix pour cent en GNG 3100 et vingt pour cent en SYS 5186. La section sept
+        est votre note sur l’usage de l’IA, et l’annexe contient vos journaux tels que
+        remis, ou les extraits que vous citez. Rien n’est remis sur le site du cours.
+        Les deux fiches de consignes, avec leurs grilles, sont sur le site du cours.
+    do:
+      - {js: 'EX.play(''submit'', ${say})'}

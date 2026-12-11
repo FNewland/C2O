@@ -101,6 +101,10 @@ SECRET_NAMES = re.compile(r"(^|/)(\.env(\..*)?|.*\.pem|.*\.key|credentials[^/]*\
                           r"service[-_]account[^/]*\.json|id_(rsa|ed25519)[^/]*)$", re.I)
 FORBIDDEN_SRC = (re.compile(r"(^|/)workspace/"), re.compile(r"(^|/)drafts?(/|$)"), re.compile(r"logbook"),
                  re.compile(r"_DRAFT"), re.compile(r"(^|/)\.git/"), re.compile(r"(^|/)node_modules/"))
+#: The class registry (class lists, accounts, roles, timetable; docs/plan_2027-01/CLASS_REGISTRY.md §7):
+#: no file whose path names it, and no text file that carries its marker, is ever published.
+REGISTRY_NAME_RE = re.compile(r"registry|roster|class[_ -]?list|classlist|accounts\.json", re.I)
+REGISTRY_MARK_RE = re.compile(r'"c2o_registry"\s*:')
 #: EXPORT_CHECK_SPEC.md 4.1 MK-03 (document markings, first 20 lines) and MK-04 (anywhere).
 MK03_RE = re.compile(r"\b(CONFIDENTIAL|authori[sz]ed use only|proprietary|company private|do not distribute|"
                      r"internal use only)\b", re.I)
@@ -1466,6 +1470,8 @@ def audit(site: Site, series: dict, manifest: dict, *, allow_videos: bool) -> tu
         for rx in FORBIDDEN_SRC:
             if rx.search(src):
                 probs.append(f"{s.dest}: {src} is from a workspace, draft or logbook location")
+        if REGISTRY_NAME_RE.search(src) or REGISTRY_NAME_RE.search(s.dest):
+            probs.append(f"{s.dest}: {src} looks like class-registry data (class lists and accounts are never published)")
         if SECRET_NAMES.search(src) or SECRET_NAMES.search(s.dest):
             probs.append(f"{s.dest}: secret-like file name")
         if GNG_RE.search(src) or GNG_RE.search(s.dest):
@@ -1486,9 +1492,13 @@ def audit(site: Site, series: dict, manifest: dict, *, allow_videos: bool) -> tu
             probs.append(f"{rel}: symbolic link")
         if SECRET_NAMES.search(rel) or GNG_RE.search(rel):
             probs.append(f"{rel}: forbidden file name")
+        if REGISTRY_NAME_RE.search(rel):
+            probs.append(f"{rel}: class-registry file name")
         if f.suffix.lower() in TEXT_EXT:
             txt = f.read_text(encoding="utf-8", errors="replace")
             probs += text_problems(txt, rel)
+            if REGISTRY_MARK_RE.search(txt):
+                probs.append(f"{rel}: class-registry data (its \"c2o_registry\" marker)")
             if f.suffix == ".html":
                 # the books page and every page's own text never list a draft volume; the worked
                 # example's case files and reports may cite one by name (they are public files

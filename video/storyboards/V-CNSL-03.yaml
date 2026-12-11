@@ -1,0 +1,187 @@
+# Winter 2027 (WP3), NEW-CONSOLE-FDYN. The Flight Dynamics (AOCS) console (position `aocs`) in use during LEOP and
+# commissioning. Homework of week 8 for its operators and observers in both teams.
+# Cards confirmed against sim/configs/eosat1/procedures/procedure_index.yaml (required_positions,
+# position_roles) on 11 December 2026.
+# CAPTURE AFTER WP5 LANDS: mission control is gaining several operators per position, the Garnet
+# and Grey teams, the observer view with timed comments, and timetable gating. Each step's
+# ``capture`` says what must be on screen; the ``do`` actions are placeholders. When WP5 has
+# landed: write the actions (the setup already loads the breakpoint and opens the position),
+# validate, take a silent capture (``build V-CNSL-03 --tts silence --lang en``) and remove ``hold``.
+id: V-CNSL-03
+new_id: NEW-CONSOLE-FDYN
+week: 9
+length_min: 6
+audience: [aocs]
+waits_on: [WP5]
+hold: "capture after WP5 lands: several operators per position, Garnet and Grey teams, observer view, timetable gating"
+title:
+  en: "At the console: Flight Dynamics (AOCS)"
+  fr: "À la console : Dynamique de vol (SCAO)"
+summary:
+  en: "The Flight Dynamics console: the displays to keep open, rates, modes and the Sun-acquisition sequence, the cards where it does most, a wheel anomaly in telemetry, the loop, and what the observer watches."
+  fr: "La console de dynamique de vol : les affichages à garder ouverts, vitesses angulaires, modes et séquence d’acquisition du Soleil, les fiches où elle agit le plus, une anomalie de roue dans la télémesure, la boucle, et ce que surveille l’observateur."
+outcome:
+  en: "After this video you can keep the right displays open at the Flight Dynamics (AOCS) console, know the cards where it does most, and make its calls on the loop."
+  fr: "Après cette vidéo, vous savez garder les bons affichages ouverts à la console Dynamique de vol (SCAO), connaissez les fiches où elle agit le plus, et savez faire ses annonces sur la boucle."
+apps:
+  mcs: default
+fresh_stack: sim
+ties:
+  cards: [LEOP-005, LEOP-007, COM-003, COM-004, COM-005, CTG-007]
+sources:
+  - sim/configs/eosat1/mcs/positions.yaml
+  - sim/configs/eosat1/procedures/procedure_index.yaml
+  - design/docs/orbit_north/winter2027/templates/ops_roles.en.md
+  - sim/configs/eosat1/procedures/leop/sun_acquisition.md
+  - sim/configs/eosat1/procedures/contingency/reaction_wheel_anomaly.md
+
+setup:
+  - {api: {app: instructor, json: {name: card-LEOP-005, type: load_breakpoint}, method: POST, path: /api/command}}
+  - {wait: 2}
+  - {goto: {app: mcs, path: '/?lang={lang}&position=aocs', settle: 4}}
+
+steps:
+  - id: displays
+    title: {en: "The displays to keep open", fr: "Les affichages à garder ouverts"}
+    capture: >-
+      AFTER WP5: MCS at position aocs, team Garnet, invented operator, breakpoint
+      card-LEOP-005. Ring the AOCS tab: rates, mode, wheel speeds; then a trend of the
+      three rates.
+    say:
+      en: >-
+        Flight Dynamics, FDYN, owns the attitude and orbit control system, the AOCS. Its
+        console shows the overview, the AOCS tab, a read-only propulsion tab,
+        commanding, procedures, trends and the manual. Keep the AOCS tab open with the
+        body rates, the attitude mode and the wheel speeds, and a trend of the rates.
+      fr: >-
+        La dynamique de vol, FDYN, possède le système de contrôle d’attitude et
+        d’orbite, le SCAO. Sa console montre la vue d’ensemble, l’onglet SCAO, un onglet
+        propulsion en lecture seule, la commande, les procédures, les tendances et le
+        manuel. Gardez ouvert l’onglet SCAO avec les vitesses angulaires, le mode
+        d’attitude et la vitesse des roues, et une tendance des vitesses angulaires.
+    do:
+      - {wait: 1.0}
+
+  - id: sun
+    title: {en: "Rates, modes and the Sun acquisition", fr: "Vitesses angulaires, modes et acquisition du Soleil"}
+    capture: >-
+      AFTER WP5: MCS at position aocs, team Garnet, invented operator, breakpoint
+      card-LEOP-005. Rates trend falling under DETUMBLE; the mode field changes to
+      COARSE_SUN on its own.
+    say:
+      en: >-
+        After separation the spacecraft tumbles. In the sequential power-on of the
+        launch and early orbit phase, LEOP-007, this position powers the magnetometer,
+        the magnetorquers and the GPS receiver, and commands DETUMBLE. The magnetorquers
+        slow the rates. When they fall below the threshold, the spacecraft hands over by
+        itself to COARSE_SUN and turns its arrays to the Sun. In LEOP-005 you observe
+        that handover and command nothing: you report the rates as they fall, and the
+        mode change when it comes.
+      fr: >-
+        Après la séparation, le satellite tourne sur lui-même. Pendant la mise sous
+        tension séquentielle de la phase de lancement et de début d’orbite, LEOP-007, ce
+        poste alimente le magnétomètre, les magnétocoupleurs et le récepteur GPS, et
+        commande DETUMBLE. Les magnétocoupleurs ralentissent la rotation. Quand les
+        vitesses passent sous le seuil, le satellite passe de lui-même en COARSE_SUN et
+        tourne ses panneaux vers le Soleil. Dans LEOP-005, vous observez ce passage sans
+        rien commander : vous annoncez les vitesses qui baissent, puis le changement de
+        mode quand il arrive.
+    do:
+      - {wait: 1.0}
+    question:
+      type: truefalse
+      text:
+        en: "In LEOP-005, Flight Dynamics commands the change from DETUMBLE to COARSE_SUN."
+        fr: "Dans LEOP-005, la dynamique de vol commande le passage de DETUMBLE à COARSE_SUN."
+      answer: false
+
+  - id: cards
+    title: {en: "The cards where Flight Dynamics does most", fr: "Les fiches où la dynamique de vol agit le plus"}
+    capture: >-
+      AFTER WP5: MCS at position aocs, team Garnet, invented operator, breakpoint
+      card-LEOP-005. Procedures tab with the listed cards; open COM-004.
+    say:
+      en: >-
+        In LEOP, Flight Dynamics commands DETUMBLE in LEOP-007, observes the Sun
+        acquisition in LEOP-005, and processes the GPS position for the orbit
+        determination in LEOP-003. Commissioning is largely this position's: sensor
+        calibration, commissioning procedure COM-003, actuator checkout, COM-004, mode
+        transitions, COM-005, the pointing for calibration and first light in COM-011
+        and COM-012, and the closure readback in COM-013. Its main contingency is the
+        reaction wheel anomaly, contingency procedure CTG-007.
+      fr: >-
+        En LEOP, la dynamique de vol commande DETUMBLE dans LEOP-007, observe
+        l’acquisition du Soleil dans LEOP-005, et traite la position GPS pour la
+        détermination d’orbite dans LEOP-003. La mise en service revient en grande
+        partie à ce poste : l’étalonnage des capteurs, COM-003, la vérification des
+        actionneurs, COM-004, les transitions de modes, COM-005, le pointage pour
+        l’étalonnage et la première image dans COM-011 et COM-012, et la relecture de
+        clôture dans COM-013. Sa principale contingence est l’anomalie de roue de
+        réaction, la procédure de contingence CTG-007.
+    do:
+      - {wait: 1.0}
+
+  - id: wheel
+    title: {en: "A wheel anomaly in telemetry", fr: "Une anomalie de roue dans la télémesure"}
+    capture: >-
+      AFTER WP5: MCS at position aocs, team Garnet, invented operator, breakpoint
+      card-COM-004. Alternative take on scenario aocs_wheel_failure: one wheel speed
+      diverging, its current up, attitude error growing.
+    say:
+      en: >-
+        A failing reaction wheel shows in its own telemetry first: its speed drifts from
+        the commanded value or stops following it, its current rises, and the attitude
+        error on the axis it controls grows. Compare the four wheels; one that disagrees
+        with the others is the suspect. Report it with the numbers, and open CTG-007.
+      fr: >-
+        Une roue de réaction défaillante se voit d’abord dans sa propre télémesure : sa
+        vitesse s’écarte de la consigne ou cesse de la suivre, son courant augmente, et
+        l’erreur d’attitude sur l’axe qu’elle contrôle grandit. Comparez les quatre
+        roues ; celle qui diverge des autres est suspecte. Signalez-la avec les nombres,
+        et ouvrez CTG-007.
+    do:
+      - {wait: 1.0}
+    question:
+      type: multichoice
+      text:
+        en: "Which sign points to one reaction wheel in particular?"
+        fr: "Quel signe désigne une roue de réaction en particulier ?"
+      options:
+        - text: {en: "Its speed no longer follows its command while the others do.", fr: "Sa vitesse ne suit plus sa consigne alors que les autres la suivent."}
+          correct: true
+        - text: {en: "The battery state of charge falls.", fr: "L’état de charge de la batterie baisse."}
+        - text: {en: "The mode is COARSE_SUN.", fr: "Le mode est COARSE_SUN."}
+
+  - id: loop
+    title: {en: "What to say on the loop, and when", fr: "Que dire sur la boucle, et quand"}
+    capture: >-
+      AFTER WP5: MCS at position aocs, team Garnet, invented operator, breakpoint
+      card-LEOP-005. Voice loops panel.
+    say:
+      en: >-
+        Call Flight with the rates and the mode at acquisition, at each mode change, and
+        when a rate or the attitude error leaves its band. In a manoeuvre, report the
+        attitude hold before and after.
+      fr: >-
+        Appelez le directeur de vol avec les vitesses angulaires et le mode à
+        l’acquisition, à chaque changement de mode, et quand une vitesse ou l’erreur
+        d’attitude sort de sa plage. Pendant une manœuvre, annoncez le maintien
+        d’attitude avant et après.
+    do:
+      - {wait: 1.0}
+
+  - id: observer
+    title: {en: "What the observer of this position watches", fr: "Ce que surveille l’observateur de ce poste"}
+    capture: >-
+      AFTER WP5: observer view of the aocs position with one comment tagged P.
+    say:
+      en: >-
+        The observer of Flight Dynamics watches whether the rates were reported as
+        numbers with units, whether a mode change was announced, and whether the
+        position commanded only when the card said so.
+      fr: >-
+        L’observateur de la dynamique de vol vérifie que les vitesses sont annoncées en
+        nombres avec unités, que chaque changement de mode est annoncé, et que le poste
+        ne commande que lorsque la fiche le prévoit.
+    do:
+      - {wait: 1.0}

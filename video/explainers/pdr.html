@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Preliminary Design Review in this course</title>
+<link rel="stylesheet" href="explainer.css">
+<link rel="stylesheet" href="briefing.css">
+</head>
+<body>
+<div class="ex-frame">
+  <div class="ex-head"><span class="ex-kicker" data-t="kicker"></span><span class="ex-title" data-t="title"></span></div>
+  <div class="ex-stage">
+<svg viewBox="0 0 1280 620" id="stage" aria-labelledby="stage-title">
+  <title id="stage-title">What a PDR decides, the evening of 22 February, the team report, and how the PDR is marked</title>
+  <g id="note" class="ex-hidden">
+    <rect x="40" y="530" width="1200" height="74" rx="8" fill="#1f2b33" stroke="#5fb4dc"/>
+    <text x="58" y="560" id="note-a"></text>
+    <text x="58" y="588" class="small muted" id="note-b"></text>
+  </g>
+</svg>
+  </div>
+  <div class="ex-foot" data-t="foot"></div>
+</div>
+<script src="explainer.js"></script>
+<script src="briefing.js"></script>
+<script>
+EX.labels({
+  en: {
+    kicker: "Course", title: "The Preliminary Design Review in this course",
+    d_cap: "A PDR asks: is the design complete and consistent enough to go to detailed design?",
+    d1: "Requirements", d1a: "settled, each traced", d2: "Each subsystem", d2a: "a design that meets them", d2b: "with margin",
+    d3: "Interfaces", d3a: "known, agreed by both sides", d4: "Main risks", d4a: "each with an owner",
+    o1: "GO", o2: "GO WITH ACTIONS", o3: "NO GO", o_s: "the board's outcome; every action has an owner and a date",
+    e_cap: "Monday 22 February, from 17:30: one class, one merged deck",
+    e1: "Top level: 15 min + 5 of questions", e1s: "team leader and Systems", e2: "Each subteam: 7 min + 3 of questions", e2s: "in turn, one subsystem after another",
+    e3: "Deck uploaded by the team leader role by Monday 22 February, 12:00",
+    e4: "One speaker per slide · every member speaks or answers a question",
+    e5: "Each subteam is the board for another: the first question and two actions, entered in the tool",
+    e6: "Include the decision you would least like to be asked about · English or French",
+    r_cap: "The report: one document for the class, due Thursday 25 February, 23:59", r_h1: "Section", r_h2: "Who", r_h3: "What",
+    r1: "1 The mission", r1a: "team leader, Systems", r1b: "need, concept, requirements, budgets, risks, licences, conflicts",
+    r2: "2 to 10 Subsystems", r2a: "each subteam, named", r2b: "must do · design and one alternative · numbers · interfaces · open points · board actions",
+    r3: "11 Annex", r3a: "from SpaceCDF", r3b: "the exported review package: requirements, budgets, decisions, risks",
+    r4: "12 AI use", r4a: "one note for the team", r4b: "who used what, for what, and how it was checked",
+    m_cap: "25 % of the course grade, in three parts", m_h1: "Part", m_h2: "Who is marked", m_h3: "Share",
+    m1: "Presentation", m1a: "per subteam; the top level for team leader and Systems", m1b: "10 %",
+    m2: "Report", m2a: "each subteam on its section and on the whole", m2b: "10 %",
+    m3: "Individual reflection", m3a: "you: design process, design tool, course so far", m3b: "5 %",
+    rb: "Rubric rows: 1.2 requirements and architecture · 3.1 margins and budgets · 3.2 trade studies · 3.4 risk · 2.4 concurrent design · 4.4 communication",
+    lv: "GNG 3100: level 3 is the target for an A · SYS 5186: level 3 is the baseline; an A shows a good deal of level 4",
+    n1a: "The board reviews the decisions the team made; it does not redesign the spacecraft.",
+    n1b: "Our PDR closes the design half of the course (weeks 2 to 5).",
+    n2a: "Ten minutes per subteam goes quickly: rehearse once, with a timer.",
+    n2b: "Answer a board question with a number, or name it as an open point with an owner.",
+    n3a: "Build the annex from the tool's exports; write what the tool cannot export.",
+    n3b: "The video on exporting from SpaceCDF shows each export and where it goes.",
+    n4a: "The reflection has its own template and is due the same Thursday.",
+    n4b: "Brief, template and rubric: PDR brief, on the course site.",
+    foot: "ORBIT NORTH · SYS 5186 / GNG 3100 · winter 2027 · PDR brief",
+  },
+  fr: {
+    kicker: "Cours", title: "La revue de conception préliminaire dans ce cours",
+    d_cap: "Une PDR demande : la conception est-elle assez complète et cohérente pour passer à la conception détaillée ?",
+    d1: "Exigences", d1a: "arrêtées, chacune tracée", d2: "Chaque sous-système", d2a: "une conception qui les tient", d2b: "avec marge",
+    d3: "Interfaces", d3a: "connues, acceptées des deux côtés", d4: "Principaux risques", d4a: "chacun avec un responsable",
+    o1: "GO", o2: "GO AVEC ACTIONS", o3: "NO GO", o_s: "l’issue du comité ; chaque action a un responsable et une date",
+    e_cap: "Lundi 22 février, dès 17 h 30 : une classe, un diaporama commun",
+    e1: "Niveau supérieur : 15 min + 5 de questions", e1s: "chef d’équipe et ingénierie système", e2: "Chaque sous-équipe : 7 min + 3 de questions", e2s: "à tour de rôle, un sous-système après l’autre",
+    e3: "Diaporama déposé par le rôle de chef d’équipe avant le lundi 22 février, 12 h",
+    e4: "Une personne par diapositive · chaque membre parle ou répond à une question",
+    e5: "Chaque sous-équipe sert de comité à une autre : la première question et deux actions, saisies dans l’outil",
+    e6: "Incluez la décision sur laquelle vous aimeriez le moins être interrogés · en français ou en anglais",
+    r_cap: "Le rapport : un document pour la classe, à remettre le jeudi 25 février, 23 h 59", r_h1: "Section", r_h2: "Qui", r_h3: "Quoi",
+    r1: "1 La mission", r1a: "chef d’équipe, ingénierie système", r1b: "besoin, concept, exigences, bilans, risques, licences, conflits",
+    r2: "2 à 10 Sous-systèmes", r2a: "chaque sous-équipe, nommée", r2b: "ce qu’il doit faire · conception et une variante · nombres · interfaces · points ouverts · actions",
+    r3: "11 Annexe", r3a: "tirée de SpaceCDF", r3b: "le dossier de revue exporté : exigences, bilans, décisions, risques",
+    r4: "12 Usage de l’IA", r4a: "une note pour l’équipe", r4b: "qui a utilisé quoi, pour quoi, et comment cela a été vérifié",
+    m_cap: "25 % de la note du cours, en trois parties", m_h1: "Partie", m_h2: "Qui est noté", m_h3: "Part",
+    m1: "Présentation", m1a: "par sous-équipe ; le niveau supérieur pour chef d’équipe et ingénierie système", m1b: "10 %",
+    m2: "Rapport", m2a: "chaque sous-équipe sur sa section et sur l’ensemble", m2b: "10 %",
+    m3: "Réflexion individuelle", m3a: "vous : processus de conception, outil, cours jusqu’ici", m3b: "5 %",
+    rb: "Lignes de la grille : 1.2 exigences et architecture · 3.1 marges et bilans · 3.2 compromis · 3.4 risques · 2.4 conception concourante · 4.4 communication",
+    lv: "GNG 3100 : le niveau 3 vise un A · SYS 5186 : le niveau 3 est la base ; un A montre une bonne part du niveau 4",
+    n1a: "Le comité examine les décisions de l’équipe ; il ne refait pas la conception du satellite.",
+    n1b: "Notre PDR clôt la moitié conception du cours (semaines 2 à 5).",
+    n2a: "Dix minutes par sous-équipe passent vite : répétez une fois, chronomètre en main.",
+    n2b: "Répondez au comité par un nombre, ou nommez un point ouvert avec son responsable.",
+    n3a: "Construisez l’annexe à partir des exports de l’outil ; rédigez ce que l’outil n’exporte pas.",
+    n3b: "La vidéo sur l’export depuis SpaceCDF montre chaque export et sa place.",
+    n4a: "La réflexion a son propre gabarit et se remet le même jeudi.",
+    n4b: "Consignes, gabarit et grille : la fiche PDR, sur le site du cours.",
+    foot: "ORBIT NORTH · SYS 5186 / GNG 3100 · hiver 2027 · consignes de la PDR",
+  },
+});
+BR.build({
+  decides: [
+    {kind: "flow", y: 90, h: 120, caption: "d_cap", items: [
+      {k: "d1", s: "d1a"}, {k: "d2", s: "d2a", s2: "d2b"}, {k: "d3", s: "d3a"}, {k: "d4", s: "d4a"}]},
+    {kind: "flow", y: 280, h: 70, arrows: false, items: [{k: "o1", cls: "ok"}, {k: "o2", cls: "warn"}, {k: "o3", cls: "bad"}]},
+    {kind: "lines", y: 390, items: ["o_s"], cls: "small muted"},
+    {kind: "note", a: "n1a", b: "n1b"},
+  ],
+  evening: [
+    {kind: "cards", y: 70, cols: 2, h: 120, caption: "e_cap", items: [
+      {k: "e1", lines: ["e1s"], cls: "on"}, {k: "e2", lines: ["e2s"]}]},
+    {kind: "lines", y: 250, items: ["e3", "e4", "e5", "e6"], cls: "small", step: 42},
+    {kind: "note", a: "n2a", b: "n2b"},
+  ],
+  report: [
+    {kind: "rows", y: 110, h: 58, caption: "r_cap", head: ["r_h1", "r_h2", "r_h3"], cols: [40, 330, 600], items: [
+      {k: "r1", cells: ["r1a", "r1b"], cls: "on"}, {k: "r2", cells: ["r2a", "r2b"]}, {k: "r3", cells: ["r3a", "r3b"], cls: "ok"}, {k: "r4", cells: ["r4a", "r4b"]}]},
+    {kind: "note", a: "n3a", b: "n3b"},
+  ],
+  marking: [
+    {kind: "rows", y: 100, caption: "m_cap", head: ["m_h1", "m_h2", "m_h3"], cols: [40, 330, 1100], items: [
+      {k: "m1", cells: ["m1a", "m1b"]}, {k: "m2", cells: ["m2a", "m2b"]}, {k: "m3", cells: ["m3a", "m3b"], cls: "on"}]},
+    {kind: "lines", y: 320, items: ["rb", "lv"], cls: "small", step: 40},
+    {kind: "note", a: "n4a", b: "n4b"},
+  ],
+});
+</script>
+</body>
+</html>

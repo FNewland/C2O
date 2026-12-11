@@ -18,6 +18,27 @@ The pipeline does not use XTTS-v2 (its licence is non-commercial, outputs
 included), edge-tts (Microsoft's service terms) or Remotion (it needs a
 company licence for universities).
 
+## Winter 2027
+
+The render-and-publish checklist for the winter 2027 offering, French first, with the first
+batch (the videos of 11 January) is in `RENDER_AND_PUBLISH_2027.md`. The 28 videos written for
+it carry WP1's working id in `new_id:` (mapping in `new_video_ids.yaml`) and a few more fields:
+
+* `outcome` in `{en, fr}`: what the viewer can do after the video (the closing card shows it when
+  the video has no workbook tie);
+* `length_min`, and `waits_on` (the work packages whose screens it films);
+* `hold: "reason"` while those screens are not ready: `build-all` and `render_all.sh` skip it;
+* per step, `capture:`: what must be on screen in the final take. For a held video the `do`
+  actions are placeholders until the screens exist.
+
+Course briefings (`V-CRS-*`, `V-OPS-14`) are animated pages built from data
+(`explainers/briefing.js`): scenes of cards, rows, flows and time blocks with bilingual labels.
+
+`python -m c2ovideo langs` lists, per video, the languages built in `out/` and listed in the
+published catalogue. `python -m c2ovideo draft ID` builds silent DRAFT packages from the
+storyboard alone into `out/_drafts/` (never published). A one-language build keeps the other
+language as it was published (see `docs/plan_2027-01/H5P_FR_FINDINGS.md`).
+
 ## Rendering with the cloned voice
 
 The narration uses Chatterbox Multilingual, which reproduces a speaker from a

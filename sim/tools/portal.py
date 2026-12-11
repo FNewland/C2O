@@ -620,6 +620,9 @@ a.pt-tile.is-primary[href]:hover{ background:var(--accent-wash); border-color:va
 .pt-user b{ font-weight:500; color:var(--tx); font-family:var(--mono); }
 .pt-user a{ margin-left:var(--sp-3); }
 
+/* Text given in both languages (the class administration tile): the page's lang shows one. */
+html:not([lang="fr"]) .pt-fr, html[lang="fr"] .pt-en{ display:none; }
+
 /* In-page jumps land below the sticky title bar. */
 [id^="stage-"],#learn,#instructor{ scroll-margin-top:72px; }
 
@@ -708,6 +711,24 @@ def _tool_tile(tool, url: str) -> str:
     return _tile(tid=f"tool-{tool.key}", href=url, icon=tool.icon, name=tool.name,
                  purpose=tool.purpose, status=_status_cell("data-tool", tool.key),
                  data=f' data-tool="{html.escape(tool.key)}"')
+
+
+def _admin_tile() -> str:
+    """The class administration (sim/tools/c2o_registry/admin.py), instructors only. Its text is
+    in both languages here (the registry keeps its strings with itself); the page's lang
+    attribute, which the language switch updates, shows one."""
+    from portal_icons import use
+    def two(en: str, fr: str) -> str:
+        return f'<span class="pt-en" lang="en">{html.escape(en)}</span><span class="pt-fr" lang="fr">{html.escape(fr)}</span>'
+    return ('<li><a class="pt-tile" id="row-admin" href="/admin" data-href="/admin">'
+            f'<span class="pt-tile-ic">{use("lock")}</span>'
+            '<span class="pt-tile-tx"><span class="pt-name">'
+            + two("Class administration", "Administration des classes") + '</span><span class="pt-purpose">'
+            + two("Class lists and accounts, design roles and operations teams, missions, the timetable "
+                  "and when the simulator runs.",
+                  "Listes de classe et comptes, rôles de conception et équipes d’exploitation, missions, "
+                  "planning et heures de fonctionnement du simulateur.")
+            + f'</span></span><span class="pt-go">{use("arrow")}</span></a></li>')
 
 
 def visible_services(instructor: bool) -> tuple[Service, ...]:
@@ -805,6 +826,7 @@ def build_page(cfg: Config, *, request_host: str | None, user: str | None,
             '<p class="pt-sec-sub" data-i18n>Instructors only. Run the simulator and prepare '
             'the training scenarios.</p>'
             '<ul class="pt-grid">'
+            + _admin_tile()
             + "".join(_service_tile(s, cfg.link(s, request_host)) for s in instr)
             + '</ul></section>')
     else:
@@ -1080,12 +1102,51 @@ def create_app(cfg: Config | None = None, prober: Prober | None = None) -> web.A
     video_library.register(app, is_instructor=_instructor, user_of=lambda r: iap_user(r.headers))
     import draft_library
     draft_library.register(app, is_instructor=_instructor, user_of=lambda r: iap_user(r.headers))
+    _register_registry(app, cfg, prober)
 
     app.router.add_get("/", index)
     app.router.add_get("/api/status", status)
     app.router.add_get("/healthz", healthz)
     app.on_cleanup.append(_close)
     return app
+
+
+def _register_registry(app: web.Application, cfg: Config, prober: Prober) -> None:
+    """The class registry (sim/tools/c2o_registry, docs/plan_2027-01/CLASS_REGISTRY.md): its API
+    under /api/registry, the instructors' admin pages under /admin, and its background agent
+    (cloud default on; SMO_REGISTRY_AGENT=0/1 overrides)."""
+    from c2o_registry import admin as reg_admin
+    from c2o_registry import agent as reg_agent
+    from c2o_registry import api as reg_api
+
+    async def link_state() -> str:
+        return str(((await prober.snapshot()).get("link") or {}).get("state") or "UNREACHABLE")
+
+    reg = reg_api.from_env(domain=cfg.domain, link_state=link_state)
+    reg_api.register(app, reg)
+    reg_admin.register(app, contact=CONTACT_EMAIL)
+    want = os.environ.get("SMO_REGISTRY_AGENT", "").strip()
+    if reg.store.read_only or want == "0" or (not cfg.domain and want != "1"):
+        return
+    sim = next(s for s in SERVICES if s.key == "sim")
+    host, port = cfg.targets(sim)[0]
+    http = reg_agent.Http(lambda: aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=15)))
+    ag = reg_agent.Agent(reg.store, http=http, link_state=link_state, sim_base=f"http://{host}:{port}",
+                         sim_host=f"sim.{cfg.domain}" if cfg.domain else None,
+                         bucket=os.environ.get("SMO_REGISTRY_CONTROL_BUCKET", "").strip() or None)
+
+    key = web.AppKey("c2o_registry_agent", asyncio.Task)
+
+    async def _start(_app):
+        _app[key] = asyncio.create_task(ag.run())
+
+    async def _stop(_app):
+        t = _app.get(key)
+        if t:
+            t.cancel()
+        await http.close()
+    app.on_startup.append(_start)
+    app.on_cleanup.append(_stop)
 
 
 def main():

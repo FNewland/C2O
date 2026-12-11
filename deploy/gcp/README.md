@@ -81,6 +81,8 @@ you what is public.
 | `rotate-link-secret.sh` | New link session secret, rolled out to both VMs |
 | `teardown.sh` | Deletes everything `setup.sh` made |
 | `env/*.example` | The cloud `ground.env` / `space.env` templates that `vm-bootstrap.sh` fills in |
+| `controller/` | The timetable controller's Cloud Run function ([Timetable controller](#timetable-controller)) |
+| `registry_cli.py` | The Python side of `c2o users import` (batches, slips), `c2o class sync` and `c2o schedule` |
 
 Run every script from the repository root in **Google Cloud Shell** (gcloud is already signed in there),
 for example `bash deploy/gcp/start.sh`, or on your Mac with gcloud installed and signed in as
@@ -139,20 +141,68 @@ so one lost phone can't lock you out.
 
 ## 2. Enforce 2-step verification (10 min)
 
-Admin console → **Security → Authentication → 2-step verification** (direct link: admin.google.com/ac/security/2sv).
+**Recommendation (owner's requirement "2FA as a minimum"):** 2-step verification (2SV) enforced for
+**every** `@c2o.live` account, students included. A C2O account opens mission control, the design
+tool and the class's work; a password alone is too little for accounts handed out to a whole class.
+New accounts get a **two-week enrolment period**, so the first class (Monday 11 January) sets it up
+together. Students use an **authenticator app or a passkey**; text messages are not allowed. Everyone
+prints or saves their **backup codes**. communiversity.studio keeps its own sign-in and 2FA; this
+section is about c2o.live only.
+
+Admin console → **Security → Authentication → 2-step verification** (direct link:
+admin.google.com/ac/security/2sv). Select the **top organisational unit** (`c2o.live`) on the left.
 
 | Setting | Value | Why |
 |---|---|---|
 | Allow users to turn on 2-Step Verification | **On** | Required before enforcement |
 | Enforcement | **On** | Starts immediately. "From date" starts within 24-48 h of the date |
-| New user enrollment period | **1 week** | A new student can sign in with only a password for this long, then must enrol. Create accounts about a week before the first lab and enrol everyone in that lab. Allowed range: 1 day to 6 months |
+| New user enrollment period | **2 weeks** | A new account can sign in with only its password for this long, then must enrol. Create the class's accounts in the week before the first class (4 to 8 January), so the period runs past 11 January. Allowed values run from 1 day to 6 months **[verify the list]** |
 | Frequency | **Allow user to trust the device** ✔ | Students get fewer prompts on their own laptops. Untick it for a stricter regime |
-| Methods | **Any except verification codes via text, phone call** | Allows authenticator apps (Google Authenticator, Microsoft Authenticator, 1Password…), security keys, passkeys and Google prompts, but not SMS. *Only security key* is too strict for students |
+| Methods | **Any except verification codes via text, phone call** | Authenticator apps (Google Authenticator, Microsoft Authenticator, 1Password, Bitwarden…), passkeys, security keys and Google prompts; no SMS. *Only security key* is too strict for students |
 
-Click **Save**. **[verify]** that *Methods* is offered in Cloud Identity Free. Google's help page doesn't
-list per-edition support. If the option is missing, *Any* is the fallback; it permits SMS.
+Click **Save**. **[verify]** that *Methods* is offered in Cloud Identity Free. If it is missing, *Any*
+is the fallback; it permits SMS. Passkeys: Security → Authentication → **Passwordless** (allow users
+to skip passwords with a passkey) can stay at its default; a passkey also counts as a second step
+**[verify the label]**.
 
 Turn 2SV on for `admin@c2o.live` itself **before** enforcement reaches it.
+
+**Is it on today?** Two ways:
+
+* Admin console → Security → Authentication → 2-step verification, top unit selected: *Enforcement*
+  shows **On** (or *From* a date), and each sub-unit shows "Inherited" or "Overridden". Directory →
+  Users, add the column *2-step verification enrollment* to see who has enrolled and who is enforced.
+* `c2o users policy` (after `c2o users login`, which now also asks for the read-only policy scope)
+  lists the 2SV settings Google reports per organisational unit and says whether enforcement is on
+  **[verify: Cloud Identity Policy API]**. The admin page's Accounts section shows each student's
+  enrolment after `c2o class sync`.
+
+**A student without a smartphone.** In this order: a **passkey** on their own laptop (Windows Hello,
+Touch ID, or the browser's passkey store); a **password manager on the laptop** that makes the 6-digit
+codes (Bitwarden, KeePassXC, 1Password); a **security key** lent by the department (FIDO2, about CAD
+35); last resort, a temporary exception (below). In each case they print the backup codes too.
+
+**A student locked out** (lost phone, new laptop, no backup codes): Admin console → Directory →
+Users → the student → **Security → 2-step verification → Get backup verification codes**; give
+one code in person or by a call, never by e-mail. A forgotten password: `c2o users reset name`.
+
+**Temporary exception** (a student waiting for a security key): Directory → Organizational units →
+create `2SV exception` under the top unit; move the student into it; in the 2SV page select that unit
+and set Enforcement **Off** (overridden). Move them back once enrolled; the page lists the unit so it
+is not forgotten.
+
+**Alternative, if you choose it: enforced for instructors, optional for students.** One setting,
+made possible by putting students in their own unit:
+
+1. Directory → Organizational units → **create `Students`** under `c2o.live`. Set
+   `STUDENTS_OU=/Students` in `c2o.env`, so `c2o users import` puts new student accounts there
+   (move existing ones: Directory → Users → select → *Change organizational unit*).
+2. Security → Authentication → 2-step verification: keep the top unit **enforced** (instructors and
+   admins stay there); select **Students**, set *Enforcement* **Off** (overridden), keep *Allow users
+   to turn on 2-Step Verification* **On**. Students may still enrol; nobody forces them.
+
+Going back is the same setting: Students → *Inherit*. The OU is useful even with the recommended
+policy (exceptions, later scoping), so creating it costs nothing.
 
 ## 3. Groups and the first users (15 min, then 1 min per user)
 
@@ -165,6 +215,9 @@ Turn 2SV on for `admin@c2o.live` itself **before** enforcement reaches it.
 
 For each group, under *Access settings*, keep "Who can join the group" set to **Only invited users**.
 External members should stay **Off**.
+
+**For a class, use the admin page and a batch** ([Class registry and accounts](#class-registry-and-accounts)).
+The commands below remain for single accounts and for instructors.
 
 **Users, with `c2o`** (after step 5; the groups above must exist). Sign in once per computer for
 user management. A browser opens: choose **admin@c2o.live** and allow the access it asks for.
@@ -531,21 +584,11 @@ question. Run it on your Mac or in Cloud Shell, from anywhere.
 | `c2o down` | Class off: runs `stop.sh`. A stopped VM costs only its disk; data, IP, certificates and sign-in all stay. `--sim` stops only the cloud simulator |
 | `c2o down --all` | Also deletes the two load-balancer forwarding rules (`stop.sh --lb`): about CAD 0.50 a day less, but the site is unreachable until `c2o up`, which then takes a few minutes longer. For breaks of weeks |
 
-**Automatic start and stop**
-
-```bash
-c2o schedule set "Mon-Fri 08:00-18:00"      # or "Mon,Wed 13:00-17:30", "Mon-Tue,Thu-Fri 08:45-12:15", "weekdays 09:00-17:00"
-c2o schedule show
-c2o schedule clear
-```
-
-This is a Compute Engine **instance schedule** (`c2o-schedule`, time zone America/Toronto) attached to
-the ground VM, and to the simulator VM when `SIM_MODE=cloud` (`--ground-only` / `--with-sim` override).
-One time window for all the chosen days: Google allows one start and one stop time per schedule.
-Starts and stops can run up to 15 minutes late, so start a little early; a VM you start by hand is
-stopped at the next stop time. The load balancer is billed around the clock either way, and the
-schedule does not recreate it after `c2o down --all`. Between terms: `c2o schedule clear` and
-`c2o down --all`.
+**Automatic start and stop:** the timetable controller ([Timetable controller](#timetable-controller)).
+`c2o schedule show` prints its plan; `c2o up --for 3h` and `c2o down` override it. The older
+instance schedule (`c2o schedule set "Mon-Fri 08:00-18:00"`, `clear`; one Compute Engine schedule,
+time zone America/Toronto, one window for all chosen days, up to 15 minutes late) is for
+`CONTROLLER=no` only.
 
 **Users** (sign in once with `c2o users login`, step 3)
 
@@ -555,6 +598,9 @@ schedule does not recreate it after `c2o down --all`. Between terms: `c2o schedu
 | `c2o users seats` | Accounts used of the 50 Cloud Identity Free allows (suspended accounts count) |
 | `c2o users add jdoe --name "Jane Doe" [--role instructor]` | New account, temporary password printed once, put in the role's group |
 | `c2o users import class.csv [--apply]` | A class list (`email,first,last,role`), dry run first |
+| `c2o users import c2o-b-….json [--apply]` | A batch from the admin page: student accounts, printable slips ([Class registry](#class-registry-and-accounts)) |
+| `c2o users policy` | The 2-step verification settings Google reports, per organisational unit |
+| `c2o class sync` | Account states and 2SV enrolment to the admin page |
 | `c2o users reset jdoe` | New temporary password (lost password) |
 | `c2o users role jdoe instructor` | Move between `c2o-students` and `c2o-instructors` |
 | `c2o users suspend jdoe` / `unsuspend` | Block or allow sign-in; the account still uses a seat |
@@ -656,6 +702,161 @@ Link events are `key=value` lines (`event=link_up`, `link_down`, `link_supersede
 `gcloud compute resource-policies create instance-schedule c2o-schedule` plus
 `gcloud compute instances add-resource-policies`; users go to the Admin SDK Directory API
 (`admin.googleapis.com/admin/directory/v1`, users and group members).
+
+## Class registry and accounts
+
+The class registry keeps, for each class: the people (given and family name, language, level,
+account, the address the class list gave), the missions, the design roles, the two operations teams
+with their positions, and the timetable. It runs in the welcome page process on the ground VM
+(`sim/tools/c2o_registry`); its files are in the ground workspace volume (`registry/`) on the VM's
+disk in Toronto, never in Git, never on the public site (the site's audit refuses them), never in an
+export. Contract: `docs/plan_2027-01/CLASS_REGISTRY.md`. Instructors work on
+**https://app.c2o.live/admin** (English and French); students see only their own classes, and only
+their classmates' names.
+
+| Section | What you do there |
+|---|---|
+| Classes | Create a class; upload a class list (CSV or XLSX from uOttawa's systems, English or French column names); check the dry run (new, check, already there, duplicates, errors; accounts proposed); apply; edit or remove a person |
+| Accounts | Seats used of the 50; each person's account state and 2SV enrolment; prepare the batch of accounts to create |
+| Roles | Design roles (room size, any number of people per role, one person in several roles, "Everyone to this role") and operations teams (Garnet, Grey, seven positions, operators and observers); drag and drop, or select and *Add* with the keyboard; **prepared sets** made ahead and applied in one action in class (week 2 at about 19:20, week 7 at 18:35) |
+| Missions and simulator | Which class or team may edit or read each mission; which simulator configurations and start points (cold boot, the card breakpoints, breakpoints saved in the simulator) the class may use; whether class members may watch the simulator screens outside their own slots |
+| Timetable | Week view, next session, new and edited slots, copy a week, import WP1's `schedule.yaml` (its `proposed` slots arrive as **drafts**: only instructors see them and no VM starts for them until you untick *Draft*) |
+| Platform | What runs now and what the controller plans, "Extend this session by 30 minutes", "A simulator session is running" (the stop safeguard), the cost of the timetable |
+
+**Settings it needs** (all written by `setup.sh` and `vm-bootstrap.sh`; nothing to edit by hand):
+`sim/docker/registry.env`, read only by the welcome page: the batch-signing key (Secret Manager
+`c2o-registry-batch-key`), the welcome page's IAP audience (metadata `c2o-iap-audience-portal`), the
+controller's bucket and the account cap. **After updating to this version: rerun `setup.sh`, then
+`sudo bash /opt/c2o/deploy/gcp/vm-bootstrap.sh refresh` on the ground VM**, and `c2o users login`
+once on your Mac (a new read-only scope for `c2o users policy`). Until the audience is set the admin
+pages show everything but refuse changes ("audience-unset").
+
+### Creating the accounts (decided: from your computer, not from the server)
+
+1. Admin page → **Classes**: upload the class list, check, apply.
+2. **Accounts** → *Prepare a batch*: the page downloads `c2o-b-….json`, signed with the batch key.
+   It holds names and account names; no password and no contact address.
+3. On your Mac: `c2o users import ~/Downloads/c2o-b-….json` (dry run), then the same with
+   `--apply`. The command checks the signature, refuses anything but new **student** accounts in
+   `@c2o.live` (it never changes an existing account, so an instructor in the list stays an
+   instructor), stops at the 50-account cap (`--over-cap` if Google raised it), creates the accounts
+   with a random first password that must be changed at first sign-in (in `STUDENTS_OU` if set),
+   and opens **a sheet of slips to print**: one per student, in their language first and the other
+   below, with the account, the first password and the four sign-in steps. No password appears on
+   the screen, on a command line, in a log or in the registry. Press Enter when it is printed: the
+   sheet is deleted. Then it sends the account states to the admin page (`c2o class sync`).
+4. Hand out the slips in the first class (below). A student who was absent: `c2o users reset name`,
+   and give them the new password in person.
+
+**Why not from the admin page (option a).** The Admin SDK can be called by a service account that
+holds an admin role, without domain-wide delegation (Admin console → Account → Admin roles → a
+custom role with *Users: Create, Read, Update* → *Assign service accounts*). Even narrowed to user
+management, that credential would sit on the internet-facing ground VM, and *Update* includes
+resetting passwords: anyone who broke into the VM could take over every student account. Google's
+page does not show an organisational-unit scope for service-account assignments, so it could not be
+narrowed to `/Students` with certainty. Option b keeps the only admin credential on your Mac and
+shows you every account before it exists, at the cost of one command per class list. Not built.
+
+**Why slips and not e-mail.** Cloud Identity Free has no mail service, so the server cannot send;
+a password e-mailed to a university address sits in two mailboxes indefinitely; and the first class
+sets up 2SV together anyway. Slips are handed out once, and the first password dies at first sign-in.
+
+### First class: accounts and 2-step verification checklist
+
+For WP1's week 1 session plan (accounts must work by 18:20).
+
+* **Two to three weeks before** (by 21 December): `c2o users seats` (room for the class under 50?
+  if not, ask Google for more now: §1 "User limit"); §2 settings in place, `c2o users policy` says
+  enforcement is on; create OU `Students` and set `STUDENTS_OU` (optional, §2); test with
+  `test.student` from a private window: password change, 2SV enrolment with an authenticator app.
+* **4 to 8 January**: upload the class list, apply, prepare the batch, `c2o users import … --apply`,
+  print the slips (and a spare set of instructions without passwords for the room screen).
+  Check the timetable (Timetable → Import from the course schedule) and `c2o schedule show`.
+* **11 January, 17:15**: the controller has started the ground VM (`c2o schedule show`, or the
+  admin page's Platform section); `https://app.c2o.live` opens.
+* **In class**: hand out the slips; everyone signs in at app.c2o.live, chooses a password, installs
+  an authenticator app or makes a passkey, enrols in 2SV, prints or photographs the backup codes;
+  students without a smartphone take the laptop paths of §2; note anyone who could not finish.
+* **After class**: `c2o class sync`; the Accounts section shows who has not enrolled; they have
+  until the enrolment period ends (two weeks after their account was made). Collect the unused slips
+  and destroy them.
+
+## Timetable controller
+
+The simulator VM and the voice VM run only during `sim` slots; the ground VM (design tool, tools,
+mission control) during every slot. Outside the slots everything is off and the signed-in addresses
+show a plain page: the platform is asleep, the next session, the open material at c2o.live, the
+contact line.
+
+```
+admin page ──timetable.json, control.json──► gs://<PROJECT>-control (Toronto) ◄──override.json── c2o up/down/schedule
+                                                   │  ▲ status.json
+Cloud Scheduler (Toronto, every 5 min) ──OIDC──► Cloud Run function c2o-controller (Toronto)
+                                                   ├─ Compute Engine: start / stop c2o-ground-vm, c2o-sim-vm, c2o-voice-vm
+                                                   └─ gs://<PROJECT>-site/asleep/index.html (the "asleep" page)
+```
+
+**Chosen: Cloud Scheduler + a Cloud Run function** (workflow §7.4 option A). It runs while every VM
+is off, which a controller on the ground VM cannot; Compute Engine instance schedules allow one
+start and one stop time per schedule, which a weekly timetable with labs and team practices does not
+fit. The decision code (`sim/tools/c2o_registry/controller.py`) is the same in the function, in
+`c2o schedule show` on your Mac and on the admin page, and the tests run it with a fake clock.
+
+**Rules.** A window starts 15 minutes before its first slot (boot, then the ground agent loads the
+slot's start point through the space link) and ends 10 minutes after its last; slots less than 30
+minutes apart are one window. Each run compares the wanted with the actual state and corrects only
+the difference, so a missed run is caught by the next. A break inside a slot (weeks 10 and 11) never
+stops anything; pause the simulation in the instructor console as usual. At the end of a `sim` slot,
+during the grace period, the welcome page saves a breakpoint named `<class>-<slot>-end`. Draft slots
+start nothing.
+
+**Overrides and safeguards.**
+
+| You do | Effect |
+|---|---|
+| `c2o up [--for 3h]` | VMs on now and kept on for that long (`--sim=cloud` default from `SIM_MODE`) |
+| `c2o down [--sim] [--for 2h]` | VMs off now; the controller keeps them off until the current window would have ended (or `--for`); the next slot starts as planned. `--sim`: the simulator only |
+| Admin page → *Extend this session by 30 minutes* | Whatever runs stays on 30 minutes past its planned stop (repeatable, up to 120 minutes at a time) |
+| Admin page → *A simulator session is running* | A planned stop is held for up to an hour, with a warning on the Platform section; after that hour it stops anyway. Untick at the end |
+| `c2o schedule pause` / `resume` | The controller starts and stops nothing (for maintenance) |
+| `c2o schedule show` | Now, the next windows, overrides, the controller's last report, warnings and the cost |
+| `c2o schedule sync` | Copy the timetable from the ground VM now (the welcome page does it within a minute of a change while the ground VM runs) |
+| `c2o schedule tick` | One dry run from your Mac with the real VM states |
+| `c2o schedule deploy` | Redeploy the function after a code update |
+
+The older `c2o schedule set` (one window for all days) still exists for `CONTROLLER=no`; with the
+controller on, `setup.sh` and `c2o schedule show` warn if one is left attached: `c2o schedule clear`.
+
+**The asleep page.** The URL map has a custom error response policy: when a screen's back end
+answers 5xx (its VM is off), the load balancer serves `/asleep/index.html` from the public site's
+bucket with status 503. The controller rewrites that page when the next session changes; it has
+no script, no style attribute, both languages, no names (the bucket is public). `c2o site push`
+leaves `asleep/` alone. **[verify]** in the real project that Google applies the policy to the load
+balancer's own "no healthy upstream" answer (its documentation covers errors from back ends and
+says load-balancer errors are covered, with exceptions). If it is not, the fallback is a second URL
+map that the controller swaps in while everything is off; that needs `compute.urlMaps.update` for
+the controller, so it is not built until the first check says it is needed.
+
+**Permissions and residency.** The function's service account `c2o-controller` has a custom role
+with `compute.instances.get/list/start/stop/resume` and `compute.zoneOperations.get` only, object
+rights on the control bucket, and object rights on the public bucket limited by an IAM condition to
+`asleep/`. The ground VM's account may read and write the control bucket. Bucket, function, its
+build artefacts (Artifact Registry `gcf-artifacts`) and the Scheduler job are all in
+`northamerica-northeast2`. The function is not public (IAM invoker: the controller's account, used
+by Scheduler through an OIDC token).
+
+**Cost.** Scheduler: 3 jobs free per billing account (one used). Function: about 8,700 short calls
+a month, inside the free tier. Bucket: a few kilobytes. For the winter timetable (12 classes, 4
+design labs, 5 team practice slots, 1 preparation slot): about 65 h of ground VM, 32 h of
+simulator and 32 h of voice VM over the term, roughly **CAD 11 of VM time for the whole term**,
+against about CAD 176 a month for those VMs running around the clock. The fixed costs (load
+balancer rules, Cloud Armor, disks, addresses: about CAD 61 a month) do not change. `c2o schedule
+show` and the Platform section print the month-by-month estimate. **[verify]** prices in the
+calculator.
+
+**Set up:** `CONTROLLER=yes` (default) in `c2o.env`, then `bash deploy/gcp/setup.sh` (it enables
+Cloud Scheduler, Cloud Functions, Cloud Run, Cloud Build and Artifact Registry, and creates the
+bucket, service account, role, function and job), then `c2o schedule show` after five minutes.
 
 ## Voice loops
 
@@ -884,6 +1085,13 @@ snapshots (`--storage-location`), and the secrets (user-managed replication in `
 The load balancer is Google's global front end: visitors connect at Google's nearest edge, which
 forwards to the Toronto VMs; it stores nothing.
 
+The class registry (class lists, accounts, roles, timetable, its audit trail) is on the ground VM's
+disk in the ground workspace volume; disk snapshots contain it while they exist. The timetable
+controller's bucket holds the timetable and the instructors' overrides (slot ids, dates, class ids,
+no names) in `REGION`; its function, build artefacts and Scheduler job are in `REGION` too. Account
+batches pass through your Mac's Downloads folder (names and account names, no passwords); the slip
+sheet lives in a private temporary folder until you press Enter.
+
 ## Public site
 
 Decided by Franz Newland on 2026-12-06: what needs little computing is open to everyone without signing
@@ -1107,6 +1315,11 @@ it is idle or saturated (`gcloud compute instances set-machine-type`, VM stopped
 | Org-policy error adding a Gmail account to IAM | Intended (domain-restricted sharing). Use `@c2o.live` accounts |
 | `c2o users …`: "needs a sign-in with admin rights" | Run `c2o users login` and sign in as `admin@c2o.live`. In Cloud Shell too: its built-in credentials lack the Admin SDK scopes |
 | `c2o users …`: "Admin SDK API is not enabled" | Rerun `setup.sh` (it enables `admin.googleapis.com`), wait a minute |
+| Admin page: every change refused, "audience-unset" | Rerun `setup.sh` (it writes `c2o-iap-audience-portal`), then `vm-bootstrap.sh refresh` on the ground VM |
+| Admin page: "This page is out of date" | The welcome page restarted or the batch key changed: reload the page |
+| `c2o users import`: "signature does not match" | The file was edited, or comes from another deployment: prepare the batch again on the admin page |
+| VMs do not start for a slot | `c2o schedule show`: is the slot a draft? paused? the controller's last report and warnings; Cloud Run logs of `c2o-controller` in Logging; `c2o schedule tick` |
+| Signed-in hosts show Google's own 502/503 text while asleep | The custom error policy does not cover it ([Timetable controller](#timetable-controller), [verify]); tell the owner, the URL-map fallback is designed |
 | `c2o schedule`: VMs never start or stop | The Compute Engine service agent needs *Compute Instance Admin (v1)*: rerun `setup.sh` (or `c2o schedule set` again). Check the schedule's audit logs (Logging, resource *VM instance*, `compute.instances.start`) |
 
 ---
@@ -1183,6 +1396,20 @@ ShellCheck 0.11.0, **without any Google Cloud credentials**:
   `c2o site push|down` ran against a stub gcloud (`test_deploy_site.py`). Not checked: the bucket, the
   org-policy exception, the backend bucket's headers and IAP's access-denied page in a real project
   **[verify]**.
+
+- **Class registry and timetable controller (2026-12-11):** `sim/tests/test_registry` (104 tests):
+  the registry API (identity, every instructor route refused to a student, CSRF and origin, the
+  signed-header rule, role and team editors, prepared sets, timetable editing, copy, overlap, drafts,
+  WP1 import, `/now` gating, extend and session flags), class lists (CSV and XLSX, English and French
+  headers, Windows-1252, accents, duplicates, numbered accounts, size and zip-bomb limits), timetable
+  arithmetic across 14 March 2027 and the two no-class Mondays (against the time-zone database and
+  the built-in rule), the controller with a fake clock, the Cloud Run function and the slot agent
+  with fake Google and simulator calls, `c2o users import` with a batch (signature, no password on
+  screen or command line, slips, class sync) and `c2o up/down/schedule` against stub gcloud and curl,
+  and `setup.sh`/`teardown.sh` dry runs (function, role, job, IAM condition, URL-map error policy).
+  Not checked: the function deploy, Scheduler's OIDC call, the custom error policy on a real load
+  balancer, the Policy API, `gcloud storage` from the ground VM's containers through the metadata
+  server **[verify]**.
 
 **Not checked (needs a real project):** anything that calls Google: API enablement, resource creation,
 IAP with the Google-managed client, WebSockets through IAP and the 3600 s reconnect, health-check

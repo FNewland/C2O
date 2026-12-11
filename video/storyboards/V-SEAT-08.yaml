@@ -1,0 +1,185 @@
+# Winter 2027 (WP3), NEW-SEAT-TH. Introduces the Thermal role (SpaceCDF seat `thermal_engineer`) before the
+# subteam weeks. Homework of week 2 for the people who hold the role; everyone by week 4.
+#
+# CAPTURE AFTER WP6 AND WP7 LAND: the role model (several people per role) and the guided task
+# list with the always-open logbook are being built now. Each step's ``capture`` says what must be
+# on screen; the ``do`` actions are placeholders until then. When both have landed: write the
+# actions against the real screens, run ``python -m c2ovideo validate V-SEAT-08``, a silent take
+# (``build V-SEAT-08 --tts silence --lang en``), and remove ``hold``.
+id: V-SEAT-08
+new_id: NEW-SEAT-TH
+week: 3
+length_min: 5
+audience: all
+waits_on: [WP6, WP7]
+hold: "capture after WP6 (roles in the room, several people per role) and WP7 (guided task list, logbook) land"
+title:
+  en: "Your subteam: Thermal"
+  fr: "Votre sous-équipe : Thermique"
+summary:
+  en: "The Thermal role in SpaceCDF: the temperature of every unit; hot and cold cases and their inputs; unit limits; a radiator or heater as a change other roles must accept; the first tasks of week 3."
+  fr: "Le rôle Thermique dans SpaceCDF : la température de chaque équipement ; cas chaud et cas froid et leurs entrées ; les limites des équipements ; un radiateur ou un réchauffeur comme changement que d’autres rôles acceptent ; les premières tâches de la semaine 3."
+outcome:
+  en: "After this video you know what the Thermal role owns, who it works with, and your first three tasks in week 3."
+  fr: "Après cette vidéo, vous savez ce que possède le rôle Thermique, avec qui il travaille, et quelles sont vos trois premières tâches de la semaine 3."
+apps:
+  spacecdf: default
+ties:
+  decisions: [D-3.1-THERMAL]
+sources:
+  - design/configs/seats.yaml
+  - design/frontend/src/guide/tasks.ts
+  - design/frontend/src/guide/content.ts
+  - design/docs/orbit_north/winter2027/templates/design_roles.en.md
+
+setup:
+  - {goto: {app: spacecdf, path: '/?lang={lang}'}}
+
+steps:
+  - id: owns
+    title: {en: "What the role owns", fr: "Ce que possède le rôle"}
+    capture: >-
+      AFTER WP6/WP7: SpaceCDF on the class mission, signed in as an invented student who
+      holds the Thermal role (several people share it), guided task list for week 3 open,
+      logbook open beside the work. Open on the spacecraft view; ring Analyses › thermal
+      hot and cold cases.
+    say:
+      en: >-
+        Thermal owns the temperature of every unit on the spacecraft. In SpaceCDF the
+        role opens on the spacecraft view with the analyses: the hot case, the cold
+        case, and the radiator proposal.
+      fr: >-
+        Thermique possède la température de chaque équipement du satellite. Dans
+        SpaceCDF, le rôle s’ouvre sur la vue du satellite avec les analyses : le cas
+        chaud, le cas froid et la proposition de radiateur.
+    do:
+      - {wait: 1.0}
+
+  - id: cases
+    title: {en: "Hot and cold cases, and their inputs", fr: "Cas chaud et cas froid, et leurs entrées"}
+    capture: >-
+      Analyses › thermal: inputs list with owners, then the hot and cold results per unit.
+    say:
+      en: >-
+        The hot case is the warmest the spacecraft gets: full sun, the highest loads
+        switched on, the end of life when surfaces have degraded. The cold case is the
+        opposite: the longest eclipse with the fewest units on. The inputs come from
+        others: sun angles and eclipses from Mission analysis, the power each unit
+        dissipates from Power and the unit owners, the surfaces and layout from
+        Structures.
+      fr: >-
+        Le cas chaud est la situation la plus chaude du satellite : plein soleil, les
+        charges les plus fortes allumées, la fin de vie quand les surfaces se sont
+        dégradées. Le cas froid est l’inverse : la plus longue éclipse avec le moins
+        d’équipements allumés. Les entrées viennent des autres : les angles solaires et
+        les éclipses de l’analyse de mission, la puissance dissipée par chaque
+        équipement de Puissance et des responsables d’équipements, les surfaces et
+        l’agencement de Structures.
+    do:
+      - {wait: 1.0}
+    question:
+      type: multichoice
+      text:
+        en: "Which situation is the cold case?"
+        fr: "Quelle situation correspond au cas froid ?"
+      options:
+        - text: {en: "The longest eclipse with the fewest units switched on.", fr: "La plus longue éclipse avec le moins d’équipements allumés."}
+          correct: true
+        - text: {en: "Full sun with every unit on.", fr: "Plein soleil avec tous les équipements allumés."}
+          why: {en: "That is the hot case.", fr: "C’est le cas chaud."}
+        - text: {en: "The day of launch.", fr: "Le jour du lancement."}
+
+  - id: limits
+    title: {en: "Unit limits: who gives them, where they live", fr: "Les limites des équipements : qui les donne, où elles sont"}
+    capture: >-
+      Blocks › a unit's properties with operating and survival temperature limits filled
+      in by its owner.
+    say:
+      en: >-
+        Each unit has an operating range and a wider survival range. The owner of the
+        unit gives them, from the datasheet: the battery from Power, the detector from
+        Payload. They are recorded on the unit in the tool, so the analysis compares
+        every temperature with the right range. A unit with no limits recorded cannot be
+        checked.
+      fr: >-
+        Chaque équipement a une plage de fonctionnement et une plage de survie plus
+        large. Le responsable de l’équipement les donne, d’après la fiche technique : la
+        batterie par Puissance, le détecteur par Charge utile. Elles sont enregistrées
+        sur l’équipement dans l’outil, pour que l’analyse compare chaque température à
+        la bonne plage. Un équipement sans limites enregistrées ne peut pas être
+        vérifié.
+    do:
+      - {wait: 1.0}
+
+  - id: proposal
+    title: {en: "A radiator or a heater is a change others accept", fr: "Un radiateur ou un réchauffeur est un changement que les autres acceptent"}
+    capture: >-
+      Decide › proposals (WP6): Thermal proposes a 2 W heater to Power; Power's
+      counter-proposal with its reason.
+    say:
+      en: >-
+        When a unit runs too hot, you may propose a radiator, which takes area and mass
+        from Structures. When it runs too cold, a heater takes power from Power. Either
+        way you are asking another role to give something, so it goes as a proposal in
+        the tool, and the owner accepts it, rejects it, or answers with a
+        counter-proposal, each with a reason.
+      fr: >-
+        Quand un équipement chauffe trop, vous pouvez proposer un radiateur, qui prend
+        de la surface et de la masse à Structures. Quand il est trop froid, un
+        réchauffeur prend de la puissance à Puissance. Dans les deux cas, vous demandez
+        à un autre rôle de céder quelque chose : cela passe par une proposition dans
+        l’outil, que le responsable accepte, rejette, ou à laquelle il répond par une
+        contre-proposition, chaque fois avec une raison.
+    do:
+      - {wait: 1.0}
+    question:
+      type: truefalse
+      text:
+        en: "Thermal can add a heater on its own, since temperatures belong to Thermal."
+        fr: "Thermique peut ajouter un réchauffeur seule, puisque les températures lui appartiennent."
+      answer: false
+
+  - id: tasks
+    title: {en: "Your first three tasks in week 3", fr: "Vos trois premières tâches de la semaine 3"}
+    capture: >-
+      The task list with the first three week 3 tasks highlighted in turn (Read what your
+      subsystem must do; Put your own numbers in; Choose the architecture of your
+      subsystem), pressing each one to show the tab it opens (Requirements at subsystem
+      level; Budget; Decide › Trade studies).
+    say:
+      en: >-
+        Your first three tasks in week 3 are at the top of your task list, in order, and
+        each one opens the place in the tool where it is done. First, read what your
+        subsystem must do: the requirements Systems flowed down to you, at the subsystem
+        level. Second, put your own numbers in: in the budget, your subsystem's mass and
+        average power, replacing the starting values. Third, choose the architecture of
+        your subsystem as a trade in Decide, with at least two candidates and the reason
+        the runner-up lost. Sizing, with a second option to compare, comes next.
+      fr: >-
+        Vos trois premières tâches de la semaine 3 sont en tête de votre liste de
+        tâches, dans l’ordre, et chacune ouvre l’endroit de l’outil où elle se fait.
+        D’abord, lisez ce que votre sous-système doit faire : les exigences que
+        l’ingénierie système vous a attribuées, au niveau du sous-système. Ensuite,
+        saisissez vos propres valeurs : dans le bilan, la masse et la puissance moyenne
+        de votre sous-système, à la place des valeurs de départ. Enfin, choisissez
+        l’architecture de votre sous-système par un compromis dans Décider, avec au
+        moins deux candidates et la raison du rejet de la suivante. Le dimensionnement,
+        avec une deuxième option à comparer, vient ensuite.
+    do:
+      - {wait: 1.0}
+
+  - id: people
+    title: {en: "Who to talk to in the first hour", fr: "À qui parler pendant la première heure"}
+    capture: >-
+      Role list of the room; ring Power and Structures.
+    say:
+      en: >-
+        In the first hour, talk to Power about heaters and dissipation, to Structures
+        about surfaces and where units sit, and to each unit owner for their temperature
+        limits.
+      fr: >-
+        Pendant la première heure, parlez à Puissance des réchauffeurs et de la
+        dissipation, à Structures des surfaces et de l’emplacement des équipements, et à
+        chaque responsable d’équipement de ses limites de température.
+    do:
+      - {wait: 1.0}

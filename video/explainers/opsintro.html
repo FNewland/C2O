@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Introduction to operations</title>
+<link rel="stylesheet" href="explainer.css">
+<link rel="stylesheet" href="briefing.css">
+</head>
+<body>
+<div class="ex-frame">
+  <div class="ex-head"><span class="ex-kicker" data-t="kicker"></span><span class="ex-title" data-t="title"></span></div>
+  <div class="ex-stage">
+<svg viewBox="0 0 1280 620" id="stage" aria-labelledby="stage-title">
+  <title id="stage-title">EOSAT-1 and the class design, mission phases, a pass, procedure cards, and weeks 7 to 11</title>
+  <g id="note" class="ex-hidden">
+    <rect x="40" y="530" width="1200" height="74" rx="8" fill="#1f2b33" stroke="#5fb4dc"/>
+    <text x="58" y="560" id="note-a"></text>
+    <text x="58" y="588" class="small muted" id="note-b"></text>
+  </g>
+</svg>
+  </div>
+  <div class="ex-foot" data-t="foot"></div>
+</div>
+<script src="explainer.js"></script>
+<script src="briefing.js"></script>
+<script>
+EX.labels({
+  en: {
+    kicker: "Operations", title: "Introduction to operations: from the design to the control room",
+    s_cap: "EOSAT-1, the spacecraft the class will fly",
+    s1: "6U CubeSat", s1a: "multispectral imager", s1b: "4 bands for ocean colour",
+    s2: "Sun-synchronous orbit", s2a: "about 513 km", s2b: "about 15 orbits a day",
+    s3: "Four ground stations", s3a: "Iqaluit, Inuvik", s3b: "Svalbard, Troll",
+    m_cap: "Your design roles, and the console positions that fly the same subsystems", m_h1: "Design role (weeks 2 to 6)", m_h2: "Console position (weeks 7 to 11)",
+    m1: "Team leader", m1a: "Flight Director", m2: "Power, Thermal", m2a: "Power and Thermal",
+    m3: "AOCS, Mission analysis", m3a: "Flight Dynamics (AOCS)", m4: "Comms and OBDH", m4a: "TT&C · FDIR / Systems",
+    m5: "Payload", m5a: "Payload Operations", m6: "Propulsion", m6a: "Propulsion",
+    p_cap: "Mission phases", p1: "LEOP", p1a: "launch and early orbit", p1b: "LEOP-001 to LEOP-007",
+    p2: "Commissioning", p2a: "every subsystem checked out", p2b: "COM-001 to COM-013",
+    p3: "Routine operations", p3a: "imaging, downlink, health", p3b: "NOM cards",
+    p4: "End of life", p4a: "passivation, disposal", p4b: "EOL cards",
+    c_cap: "Contingency cards (CTG) and emergency cards (EMG) can be needed in any phase",
+    a_cap: "A pass: the spacecraft above a station's horizon", a0: "before AOS", a0s: "pass plan, GO poll", a1: "AOS", a1s: "acquisition of signal",
+    a2: "about 8 to 10 minutes", a2s: "telemetry, commands, downlink", a3: "LOS", a3s: "loss of signal", a4: "between passes", a4s: "the spacecraft is on its own",
+    k_cap: "A procedure card", k1: "Entry state", k1a: "where the spacecraft must be", k2: "Steps", k2a: "TC: the command",
+    k2b: "Verify: the expected value", k3: "GO / NO-GO", k3a: "a poll before going on", k4: "Exit state, NEXT", k4a: "where it leaves you",
+    w_cap: "Weeks 7 to 11", w_h1: "Week", w_h2: "What you do",
+    w7: "7 · 1 March", w7a: "the mission, the tools, positions assigned, the first pass walked through",
+    w8: "8 · 8 March", w8a: "LEOP walkthrough, both teams, known contingencies",
+    w9: "9 · 15 March", w9a: "commissioning walkthrough, both teams, known contingencies",
+    w10: "10 · 22 March", w10a: "simulation: Garnet on console, Grey observing; failures injected",
+    w11: "11 · 5 April", w11a: "simulation: the teams swap",
+    n1a: "The class designed its own mission; EOSAT-1 is a mission of the same kind, with a full simulator.",
+    n1b: "The subsystems you sized are the ones you now operate.",
+    n2a: "Each phase ends in a state the next phase starts from.",
+    n2b: "Cards are numbered by phase; each one names the card that follows it.",
+    n3a: "Everything is planned around passes: there is no contact between them.",
+    n3b: "What must happen between passes is loaded on board in advance.",
+    n4a: "Operators follow the card because it was tested, and because the team then knows where it is.",
+    n4b: "A step done differently is recorded, with the reason.",
+    n5a: "The simulator runs only in timetabled sessions.",
+    n5b: "Your next slot is shown on the welcome page of c2o.live.",
+    foot: "ORBIT NORTH · SYS 5186 / GNG 3100 · winter 2027 · Spacecraft Mission Operations (course textbook)",
+  },
+  fr: {
+    kicker: "Exploitation", title: "Introduction à l’exploitation : de la conception à la salle de contrôle",
+    s_cap: "EOSAT-1, le satellite que la classe va exploiter",
+    s1: "CubeSat 6U", s1a: "imageur multispectral", s1b: "4 bandes pour la couleur de l’océan",
+    s2: "Orbite héliosynchrone", s2a: "environ 513 km", s2b: "environ 15 orbites par jour",
+    s3: "Quatre stations sol", s3a: "Iqaluit, Inuvik", s3b: "Svalbard, Troll",
+    m_cap: "Vos rôles de conception, et les postes qui exploitent les mêmes sous-systèmes", m_h1: "Rôle de conception (semaines 2 à 6)", m_h2: "Poste en salle de contrôle (semaines 7 à 11)",
+    m1: "Chef d’équipe", m1a: "Directeur de vol", m2: "Puissance, Thermique", m2a: "Puissance et thermique",
+    m3: "SCAO, Analyse de mission", m3a: "Dynamique de vol (SCAO)", m4: "Communications et OBDH", m4a: "TT&C · FDIR / Systèmes",
+    m5: "Charge utile", m5a: "Opérations de la charge utile", m6: "Propulsion", m6a: "Propulsion",
+    p_cap: "Les phases de la mission", p1: "LEOP", p1a: "lancement et début d’orbite", p1b: "LEOP-001 à LEOP-007",
+    p2: "Mise en service", p2a: "chaque sous-système vérifié", p2b: "COM-001 à COM-013",
+    p3: "Exploitation courante", p3a: "imagerie, transmission, santé", p3b: "fiches NOM",
+    p4: "Fin de vie", p4a: "passivation, retrait", p4b: "fiches EOL",
+    c_cap: "Les fiches de contingence (CTG) et d’urgence (EMG) peuvent servir dans toutes les phases",
+    a_cap: "Un passage : le satellite au-dessus de l’horizon d’une station", a0: "avant l’AOS", a0s: "plan de passage, scrutin GO", a1: "AOS", a1s: "acquisition du signal",
+    a2: "environ 8 à 10 minutes", a2s: "télémesure, commandes, données", a3: "LOS", a3s: "perte du signal", a4: "entre les passages", a4s: "le satellite est seul",
+    k_cap: "Une fiche de procédure", k1: "État d’entrée", k1a: "où doit être le satellite", k2: "Étapes", k2a: "TC : la commande",
+    k2b: "Verify : la valeur attendue", k3: "GO / NO-GO", k3a: "un scrutin avant de continuer", k4: "État de sortie, NEXT", k4a: "où elle vous laisse",
+    w_cap: "Semaines 7 à 11", w_h1: "Semaine", w_h2: "Ce que vous faites",
+    w7: "7 · 1er mars", w7a: "la mission, les outils, les postes attribués, le premier passage pas à pas",
+    w8: "8 · 8 mars", w8a: "parcours de la LEOP, les deux équipes, contingences connues",
+    w9: "9 · 15 mars", w9a: "parcours de la mise en service, les deux équipes, contingences connues",
+    w10: "10 · 22 mars", w10a: "simulation : Grenat aux consoles, Gris en observation ; pannes injectées",
+    w11: "11 · 5 avril", w11a: "simulation : les équipes échangent",
+    n1a: "La classe a conçu sa propre mission ; EOSAT-1 est une mission du même type, avec un simulateur complet.",
+    n1b: "Les sous-systèmes que vous avez dimensionnés sont ceux que vous exploitez maintenant.",
+    n2a: "Chaque phase se termine dans un état d’où part la phase suivante.",
+    n2b: "Les fiches sont numérotées par phase ; chacune nomme la fiche qui la suit.",
+    n3a: "Tout s’organise autour des passages : il n’y a aucun contact entre eux.",
+    n3b: "Ce qui doit se faire entre deux passages est chargé à bord à l’avance.",
+    n4a: "Les opérateurs suivent la fiche parce qu’elle a été éprouvée, et parce que l’équipe sait alors où elle en est.",
+    n4b: "Une étape faite autrement est consignée, avec sa raison.",
+    n5a: "Le simulateur ne fonctionne que pendant les séances prévues.",
+    n5b: "Votre prochaine séance s’affiche sur la page d’accueil de c2o.live.",
+    foot: "ORBIT NORTH · SYS 5186 / GNG 3100 · hiver 2027 · Exploitation des missions spatiales (manuel du cours)",
+  },
+});
+BR.build({
+  eosat: [
+    {kind: "cards", y: 70, cols: 3, h: 130, caption: "s_cap", items: [
+      {k: "s1", lines: ["s1a", "s1b"], cls: "on"}, {k: "s2", lines: ["s2a", "s2b"]}, {k: "s3", lines: ["s3a", "s3b"]}]},
+    {kind: "rows", y: 290, h: 30, caption: "m_cap", head: ["m_h1", "m_h2"], cols: [40, 520], items: [
+      {k: "m1", cells: ["m1a"]}, {k: "m2", cells: ["m2a"]}, {k: "m3", cells: ["m3a"]}, {k: "m4", cells: ["m4a"]}, {k: "m5", cells: ["m5a"]}, {k: "m6", cells: ["m6a"]}]},
+    {kind: "note", a: "n1a", b: "n1b"},
+  ],
+  phases: [
+    {kind: "flow", y: 90, h: 120, caption: "p_cap", items: [
+      {k: "p1", s: "p1a", s2: "p1b", cls: "on"}, {k: "p2", s: "p2a", s2: "p2b", cls: "on"}, {k: "p3", s: "p3a", s2: "p3b"}, {k: "p4", s: "p4a", s2: "p4b"}]},
+    {kind: "lines", y: 270, items: ["c_cap"], cls: "small", step: 30},
+    {kind: "note", a: "n2a", b: "n2b"},
+  ],
+  pass: [
+    {kind: "flow", y: 110, h: 110, caption: "a_cap", items: [
+      {k: "a0", s: "a0s"}, {k: "a1", s: "a1s", cls: "ok"}, {k: "a2", s: "a2s", cls: "on"}, {k: "a3", s: "a3s", cls: "warn"}, {k: "a4", s: "a4s"}]},
+    {kind: "note", a: "n3a", b: "n3b"},
+  ],
+  cards: [
+    {kind: "flow", y: 110, h: 120, caption: "k_cap", items: [
+      {k: "k1", s: "k1a"}, {k: "k2", s: "k2a", s2: "k2b", cls: "on"}, {k: "k3", s: "k3a", cls: "warn"}, {k: "k4", s: "k4a"}]},
+    {kind: "note", a: "n4a", b: "n4b"},
+  ],
+  weeks: [
+    {kind: "rows", y: 110, caption: "w_cap", head: ["w_h1", "w_h2"], cols: [40, 300], items: [
+      {k: "w7", cells: ["w7a"], cls: "on"}, {k: "w8", cells: ["w8a"]}, {k: "w9", cells: ["w9a"]}, {k: "w10", cells: ["w10a"], cls: "warn"}, {k: "w11", cells: ["w11a"], cls: "warn"}]},
+    {kind: "note", a: "n5a", b: "n5b"},
+  ],
+});
+</script>
+</body>
+</html>

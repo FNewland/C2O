@@ -1,0 +1,181 @@
+# Winter 2027 (WP3), NEW-CONSOLE-EPS. The Power and Thermal console (position `eps_tcs`) in use during LEOP and
+# commissioning. Homework of week 8 for its operators and observers in both teams.
+# Cards confirmed against sim/configs/eosat1/procedures/procedure_index.yaml (required_positions,
+# position_roles) on 11 December 2026.
+# CAPTURE AFTER WP5 LANDS: mission control is gaining several operators per position, the Garnet
+# and Grey teams, the observer view with timed comments, and timetable gating. Each step's
+# ``capture`` says what must be on screen; the ``do`` actions are placeholders. When WP5 has
+# landed: write the actions (the setup already loads the breakpoint and opens the position),
+# validate, take a silent capture (``build V-CNSL-02 --tts silence --lang en``) and remove ``hold``.
+id: V-CNSL-02
+new_id: NEW-CONSOLE-EPS
+week: 9
+length_min: 6
+audience: [eps_tcs]
+waits_on: [WP5]
+hold: "capture after WP5 lands: several operators per position, Garnet and Grey teams, observer view, timetable gating"
+title:
+  en: "At the console: Power and Thermal"
+  fr: "À la console : Puissance et thermique"
+summary:
+  en: "The Power and Thermal console: the displays to keep open, the values to call at acquisition of signal, the cards where it does most, an under-voltage before the alarm, the loop, and what the observer watches."
+  fr: "La console Puissance et thermique : les affichages à garder ouverts, les valeurs à annoncer à l’acquisition du signal, les fiches où elle agit le plus, une sous-tension avant l’alarme, la boucle, et ce que surveille l’observateur."
+outcome:
+  en: "After this video you can keep the right displays open at the Power and Thermal console, know the cards where it does most, and make its calls on the loop."
+  fr: "Après cette vidéo, vous savez garder les bons affichages ouverts à la console Puissance et thermique, connaissez les fiches où elle agit le plus, et savez faire ses annonces sur la boucle."
+apps:
+  mcs: default
+fresh_stack: sim
+ties:
+  cards: [LEOP-004, LEOP-007, COM-001, COM-002, CTG-001]
+sources:
+  - sim/configs/eosat1/mcs/positions.yaml
+  - sim/configs/eosat1/procedures/procedure_index.yaml
+  - design/docs/orbit_north/winter2027/templates/ops_roles.en.md
+  - sim/configs/eosat1/procedures/leop/solar_array_verification.md
+  - sim/configs/eosat1/procedures/contingency/undervoltage_loadshed.md
+
+setup:
+  - {api: {app: instructor, json: {name: card-LEOP-004, type: load_breakpoint}, method: POST, path: /api/command}}
+  - {wait: 2}
+  - {goto: {app: mcs, path: '/?lang={lang}&position=eps_tcs', settle: 4}}
+
+steps:
+  - id: displays
+    title: {en: "The displays to keep open", fr: "Les affichages à garder ouverts"}
+    capture: >-
+      AFTER WP5: MCS at position eps_tcs, team Garnet, invented operator, breakpoint
+      card-LEOP-004. Ring the EPS tab, then open Trends with bus voltage and state of
+      charge.
+    say:
+      en: >-
+        Power and Thermal sees the overview, the electrical power and thermal tabs,
+        commanding, procedures, trends and the manual. Keep the electrical power tab and
+        a trend of bus voltage and battery state of charge open through every pass, with
+        the thermal tab one click away.
+      fr: >-
+        Le poste Puissance et thermique voit la vue d’ensemble, les onglets énergie et
+        thermique, la commande, les procédures, les tendances et le manuel. Gardez
+        ouverts, pendant chaque passage, l’onglet énergie et une tendance de la tension
+        du bus et de l’état de charge de la batterie, l’onglet thermique à un clic.
+    do:
+      - {wait: 1.0}
+
+  - id: aos
+    title: {en: "The values to call at acquisition of signal", fr: "Les valeurs à annoncer à l’acquisition du signal"}
+    capture: >-
+      AFTER WP5: MCS at position eps_tcs, team Garnet, invented operator, breakpoint
+      card-LEOP-004. First housekeeping of the pass: ring bus voltage, state of charge,
+      array currents.
+    say:
+      en: >-
+        At acquisition of signal, report the bus voltage with its trend, the battery
+        state of charge, whether the arrays are generating, and any temperature near a
+        limit. Give values with units: bus at thirty point one volts, steady.
+      fr: >-
+        À l’acquisition du signal, annoncez la tension du bus avec sa tendance, l’état
+        de charge de la batterie, si les panneaux produisent, et toute température
+        proche d’une limite. Donnez les valeurs avec leurs unités : bus à trente virgule
+        un volts, stable.
+    do:
+      - {wait: 1.0}
+
+  - id: cards
+    title: {en: "The cards where Power and Thermal does most", fr: "Les fiches où Puissance et thermique agit le plus"}
+    capture: >-
+      AFTER WP5: MCS at position eps_tcs, team Garnet, invented operator, breakpoint
+      card-LEOP-004. Procedures tab: LEOP-004, LEOP-007, COM-001, COM-002, COM-010,
+      CTG-001 listed; open LEOP-004.
+    say:
+      en: >-
+        In the launch and early orbit phase, LEOP, this position verifies the solar
+        wings, LEOP-004, and commands the power lines in the sequential power-on,
+        LEOP-007. In commissioning it leads the electrical power checkout, commissioning
+        procedure COM-001, and the thermal verification, COM-002, and switches the
+        payload cooler on in COM-010. In contingencies it executes the under-voltage
+        load shed, contingency procedure CTG-001, the progressive load shed, CTG-023,
+        and the thermal response of CTG-004.
+      fr: >-
+        Pendant la phase de lancement et de début d’orbite, la LEOP, ce poste vérifie
+        les ailes solaires, LEOP-004, et commande les lignes d’alimentation pendant la
+        mise sous tension séquentielle, LEOP-007. En mise en service, il mène la
+        vérification du sous-système énergie, COM-001, et la vérification thermique,
+        COM-002, et allume le refroidisseur de la charge utile dans COM-010. En
+        contingence, il exécute le délestage sur sous-tension, la procédure de
+        contingence CTG-001, le délestage progressif, CTG-023, et la réponse thermique
+        de CTG-004.
+    do:
+      - {wait: 1.0}
+    question:
+      type: multichoice
+      text:
+        en: "Which card has Power and Thermal command the power lines during LEOP?"
+        fr: "Quelle fiche fait commander les lignes d’alimentation par Puissance et thermique pendant la LEOP ?"
+      options:
+        - text: {en: "LEOP-007, the sequential power-on.", fr: "LEOP-007, la mise sous tension séquentielle."}
+          correct: true
+        - text: {en: "LEOP-001, the first acquisition.", fr: "LEOP-001, la première acquisition."}
+          why: {en: "LEOP-001 is led by TT&C and FDIR / Systems.", fr: "LEOP-001 est menée par TT&C et FDIR / Systèmes."}
+        - text: {en: "COM-006, the link verification.", fr: "COM-006, la vérification de la liaison."}
+          why: {en: "In COM-006 this position only powers the transmitter line in step 0.", fr: "Dans COM-006, ce poste n’alimente que la ligne de l’émetteur à l’étape 0."}
+
+  - id: undervoltage
+    title: {en: "An under-voltage before the alarm", fr: "Une sous-tension avant l’alarme"}
+    capture: >-
+      AFTER WP5: MCS at position eps_tcs, team Garnet, invented operator, breakpoint
+      card-LEOP-004. Alternative take on scenario eps_undervoltage: trends of bus voltage
+      and state of charge over three passes, before the alarm.
+    say:
+      en: >-
+        An under-voltage shows itself before the alarm. The bus voltage drifts down pass
+        after pass, the state of charge falls in sunlight when it should rise, and the
+        battery current stays negative after eclipse exit. Call it on the loop as soon
+        as you see the trend, with the numbers. The load shed of CTG-001 is easier to
+        run calmly from a trend than from an alarm.
+      fr: >-
+        Une sous-tension se voit avant l’alarme. La tension du bus baisse de passage en
+        passage, l’état de charge diminue au soleil alors qu’il devrait monter, et le
+        courant de la batterie reste négatif après la sortie d’éclipse. Annoncez-la sur
+        la boucle dès que vous voyez la tendance, avec les nombres. Le délestage de
+        CTG-001 se mène plus calmement à partir d’une tendance qu’à partir d’une alarme.
+    do:
+      - {wait: 1.0}
+    question:
+      type: truefalse
+      text:
+        en: "A falling state of charge in sunlight is an early sign of an under-voltage."
+        fr: "Un état de charge qui baisse au soleil est un signe précoce de sous-tension."
+      answer: true
+
+  - id: loop
+    title: {en: "What to say on the loop, and when", fr: "Que dire sur la boucle, et quand"}
+    capture: >-
+      AFTER WP5: MCS at position eps_tcs, team Garnet, invented operator, breakpoint
+      card-LEOP-004. Voice loops panel; poll drawer with Power answering.
+    say:
+      en: >-
+        Call Flight at acquisition with the power state, at every value that leaves its
+        expected band, and before any load is switched. Answer each poll with go, or
+        no-go and the number behind it.
+      fr: >-
+        Appelez le directeur de vol à l’acquisition avec l’état énergétique, à chaque
+        valeur qui sort de sa plage attendue, et avant toute commutation de charge.
+        Répondez à chaque scrutin par go, ou no-go avec le nombre qui le justifie.
+    do:
+      - {wait: 1.0}
+
+  - id: observer
+    title: {en: "What the observer of this position watches", fr: "Ce que surveille l’observateur de ce poste"}
+    capture: >-
+      AFTER WP5: observer view of eps_tcs with one comment tagged C.
+    say:
+      en: >-
+        The observer of Power and Thermal watches whether values were called with units
+        and trends, whether a drifting voltage was reported before the alarm, and
+        whether every load switched was announced and confirmed.
+      fr: >-
+        L’observateur de Puissance et thermique vérifie que les valeurs sont annoncées
+        avec unités et tendances, qu’une tension qui dérive est signalée avant l’alarme,
+        et que chaque commutation de charge est annoncée puis confirmée.
+    do:
+      - {wait: 1.0}

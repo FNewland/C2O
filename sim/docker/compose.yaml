@@ -372,6 +372,14 @@ services:
       gsg:
         condition: service_started
     command: ["python", "tools/portal.py", "--host", "0.0.0.0", "--port", "8090"]
+    # Class registry (sim/tools/c2o_registry): its settings and batch-signing key, written by
+    # deploy/gcp/vm-bootstrap.sh; only this service reads them. Its files are in
+    # ground-workspace/registry (on the VM's disk, never in the image or the repository).
+    env_file:
+      - path: ./ground.env
+        required: false
+      - path: ./registry.env
+        required: false
     environment:
       SMO_PORTAL_PROBE: ${SMO_PORTAL_PROBE:-design=spacecdf:8000,tools=tools:8100,scenarios=scenario-gen:8096,adcs=adcs-viewer:8097}
       <<: *logbook-env

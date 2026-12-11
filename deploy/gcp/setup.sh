@@ -565,6 +565,88 @@ if [ "$PUBLIC_SITE" = yes ]; then
         "${hdr_args[@]}" >/dev/null
 fi
 
+# ── 5d. Class registry (on the welcome page) ───────────────────────────
+# The registry lives on the ground VM (sim/tools/c2o_registry). It gets: the key that signs
+# the account batches the admin page hands to `c2o users import` (the VM itself holds no
+# Google admin credential), and the welcome page's IAP audience, so it checks IAP's signed
+# header before it accepts a change.
+log "Class registry: batch-signing key $SECRET_BATCH, the welcome page's IAP audience"
+if ! exists secrets describe "$SECRET_BATCH"; then
+    gcloud secrets create "$SECRET_BATCH" --replication-policy=user-managed --locations="$REGION" \
+        --labels=app=c2o
+fi
+if [ -z "$(gcloud secrets versions list "$SECRET_BATCH" --filter='state=ENABLED' --limit=1 \
+        --format='value(name)' 2>/dev/null || true)" ]; then
+    info "generating the batch-signing key (first run; it never appears on a command line)"
+    python3 -c 'import secrets; print(secrets.token_urlsafe(48))' \
+        | gcloud secrets versions add "$SECRET_BATCH" --data-file=- >/dev/null
+fi
+retry gcloud secrets add-iam-policy-binding "$SECRET_BATCH" --member="serviceAccount:$SA_GROUND_EMAIL" \
+    --role=roles/secretmanager.secretAccessor --condition=None >/dev/null
+bid="$(gcloud compute backend-services describe "$BE_PORTAL" --global --format='value(id)')"
+[[ "$bid" =~ ^[0-9]+$ ]] || die "backend service $BE_PORTAL has no numeric id ('$bid')"
+gcloud compute instances add-metadata "$VM_GROUND" --zone="$ZONE" \
+    --metadata="c2o-iap-audience-portal=/projects/$project_number/global/backendServices/$bid,c2o-user-cap=${USER_CAP:-50}" >/dev/null
+info "ground VM metadata c2o-iap-audience-portal set (vm-bootstrap.sh refresh applies it)"
+
+# ── 5e. Timetable controller ────────────────────────────────────────────
+# Cloud Scheduler (every 5 min) calls a Cloud Run function in $REGION that starts and stops
+# the VMs from the timetable (README "Timetable controller"). It runs while every VM is off.
+# Its service account may get, list, start and stop VMs (a custom role) and read and write
+# its own bucket and the asleep/ folder of the public site's bucket; nothing else.
+if [ "$CONTROLLER" = yes ]; then
+    log "Timetable controller: bucket gs://$CONTROL_BUCKET, function $CTL_FN, job $CTL_JOB ($REGION)"
+    gcloud services enable cloudscheduler.googleapis.com cloudfunctions.googleapis.com run.googleapis.com \
+        cloudbuild.googleapis.com artifactregistry.googleapis.com >/dev/null
+    if ! gcloud storage buckets describe "gs://$CONTROL_BUCKET" --format='value(name)' >/dev/null 2>&1; then
+        gcloud storage buckets create "gs://$CONTROL_BUCKET" --location="$REGION" --default-storage-class=STANDARD \
+            --uniform-bucket-level-access --public-access-prevention --soft-delete-duration=0 \
+            || die "could not create gs://$CONTROL_BUCKET (name taken? set CONTROL_BUCKET in c2o.env)"
+    fi
+    if ! exists iam service-accounts describe "$SA_CTL_EMAIL"; then
+        gcloud iam service-accounts create "$SA_CTL" --display-name="C2O timetable controller"
+    fi
+    ctl_perms="compute.instances.get,compute.instances.list,compute.instances.start,compute.instances.stop,compute.instances.resume,compute.zoneOperations.get"
+    if gcloud iam roles describe "$CTL_ROLE" --project="$PROJECT" --format='value(name)' >/dev/null 2>&1; then
+        gcloud iam roles update "$CTL_ROLE" --project="$PROJECT" --permissions="$ctl_perms" --quiet >/dev/null
+    else
+        gcloud iam roles create "$CTL_ROLE" --project="$PROJECT" --title="C2O timetable controller" \
+            --description="Start and stop the C2O VMs" --permissions="$ctl_perms" --stage=GA >/dev/null
+    fi
+    retry gcloud projects add-iam-policy-binding "$PROJECT" --member="serviceAccount:$SA_CTL_EMAIL" \
+        --role="projects/$PROJECT/roles/$CTL_ROLE" --condition=None --quiet >/dev/null
+    retry gcloud projects add-iam-policy-binding "$PROJECT" --member="serviceAccount:$SA_CTL_EMAIL" \
+        --role=roles/logging.logWriter --condition=None --quiet >/dev/null
+    for m in "$SA_CTL_EMAIL" "$SA_GROUND_EMAIL"; do
+        retry gcloud storage buckets add-iam-policy-binding "gs://$CONTROL_BUCKET" --member="serviceAccount:$m" \
+            --role=roles/storage.objectAdmin >/dev/null
+    done
+    if [ "$PUBLIC_SITE" = yes ]; then
+        retry gcloud storage buckets add-iam-policy-binding "gs://$SITE_BUCKET" --member="serviceAccount:$SA_CTL_EMAIL" \
+            --role=roles/storage.objectAdmin \
+            --condition="title=asleep-page,expression=resource.name.startsWith(\"projects/_/buckets/$SITE_BUCKET/objects/asleep/\")" >/dev/null
+    fi
+    gcloud compute instances add-metadata "$VM_GROUND" --zone="$ZONE" \
+        --metadata="c2o-control-bucket=$CONTROL_BUCKET" >/dev/null
+    deploy_controller
+    retry gcloud functions add-invoker-policy-binding "$CTL_FN" --region="$REGION" \
+        --member="serviceAccount:$SA_CTL_EMAIL" >/dev/null
+    ctl_uri="$(gcloud functions describe "$CTL_FN" --region="$REGION" --format='value(serviceConfig.uri)')"
+    [ -n "$ctl_uri" ] || die "the function $CTL_FN has no URL (deploy failed?)"
+    sched_args=(--location="$REGION" --schedule="*/5 * * * *" --time-zone=Etc/UTC --uri="$ctl_uri"
+                --http-method=post --oidc-service-account-email="$SA_CTL_EMAIL" --oidc-token-audience="$ctl_uri"
+                --attempt-deadline=120s --description="C2O: start and stop the VMs from the timetable")
+    if gcloud scheduler jobs describe "$CTL_JOB" --location="$REGION" --format='value(name)' >/dev/null 2>&1; then
+        gcloud scheduler jobs update http "$CTL_JOB" "${sched_args[@]}" >/dev/null
+    else
+        gcloud scheduler jobs create http "$CTL_JOB" "${sched_args[@]}" >/dev/null
+    fi
+    info "every 5 minutes: $CTL_JOB -> $ctl_uri"
+    if exists compute resource-policies describe "$PREFIX-schedule" --region="$REGION"; then
+        warn "The old instance schedule $PREFIX-schedule also starts and stops the VMs. Remove it: c2o schedule clear"
+    fi
+fi
+
 # ── 6. Load balancer front end ──────────────────────────────────────────
 log "URL map (host rules; only link.$DOMAIN/link, the VR paths, wall and the public site skip IAP)"
 bs() { printf 'https://www.googleapis.com/compute/v1/projects/%s/global/backendServices/%s' "$PROJECT" "$1"; }
@@ -617,6 +699,20 @@ tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 # added to DNS before its rule existed showed the MCS (behind IAP, but a signed-in browser
 # would not notice). `c2o check` verifies this from outside.
 default_host="$DOMAIN"; [ "$INCLUDE_APEX" = "yes" ] || default_host="$HOST_APP"
+# While the timetable controller has a screen's VM stopped, the load balancer has no healthy
+# back end and answers 5xx; it then shows the "asleep" page the controller keeps in the public
+# site's bucket (asleep/index.html: next session, where the open material is, the contact line)
+# instead of its own error text. [verify] that this covers the LB's own "no healthy upstream".
+err_policy=""
+if [ "$CONTROLLER" = yes ] && [ "$PUBLIC_SITE" = yes ]; then
+    err_policy="defaultCustomErrorResponsePolicy:
+  errorService: $(bb "$BE_SITE")
+  errorResponseRules:
+  - matchResponseCodes:
+    - 5xx
+    path: /asleep/index.html
+    overrideResponseCode: 503"
+fi
 cat > "$tmp/urlmap.yaml" <<EOF
 name: $URLMAP
 defaultUrlRedirect:
@@ -625,6 +721,7 @@ defaultUrlRedirect:
   httpsRedirect: true
   redirectResponseCode: FOUND
   stripQuery: true
+$err_policy
 hostRules:
 $apex_rule
   - hosts:

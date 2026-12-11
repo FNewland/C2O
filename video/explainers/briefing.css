@@ -1,0 +1,6 @@
+/* Course briefing pages (briefing.js): boxes and colours on top of explainer.css. */
+.br-blk rect { fill: var(--panel); stroke: var(--line); stroke-width: 1.5; }
+.br-blk.on rect { stroke: var(--accent); stroke-width: 2.5; fill: #1f3442; }
+.br-blk.ok rect { stroke: var(--ok); stroke-width: 2.5; fill: #1d2f22; }
+.br-blk.warn rect { stroke: var(--warn); stroke-width: 2.5; fill: #2d2618; }
+.br-blk.bad rect { stroke: var(--bad); stroke-width: 2.5; fill: #2c1c1e; }

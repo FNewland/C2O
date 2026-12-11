@@ -1,0 +1,182 @@
+# Winter 2027 (WP3), NEW-SEAT-PROP. Introduces the Propulsion role (SpaceCDF seat `propulsion_engineer`) before the
+# subteam weeks. Homework of week 2 for the people who hold the role; everyone by week 4.
+#
+# CAPTURE AFTER WP6 AND WP7 LAND: the role model (several people per role) and the guided task
+# list with the always-open logbook are being built now. Each step's ``capture`` says what must be
+# on screen; the ``do`` actions are placeholders until then. When both have landed: write the
+# actions against the real screens, run ``python -m c2ovideo validate V-SEAT-10``, a silent take
+# (``build V-SEAT-10 --tts silence --lang en``), and remove ``hold``.
+id: V-SEAT-10
+new_id: NEW-SEAT-PROP
+week: 3
+length_min: 5
+audience: all
+waits_on: [WP6, WP7]
+hold: "capture after WP6 (roles in the room, several people per role) and WP7 (guided task list, logbook) land"
+title:
+  en: "Your subteam: Propulsion"
+  fr: "Votre sous-équipe : Propulsion"
+summary:
+  en: "The Propulsion role in SpaceCDF: delta-v, propellant and disposal; when a small satellite needs propulsion; the delta-v budget line by line; what a firing costs Power and Thermal; the first tasks of week 3."
+  fr: "Le rôle Propulsion dans SpaceCDF : delta-v, ergols et retrait de service ; quand un petit satellite a besoin de propulsion ; le bilan de delta-v ligne par ligne ; ce qu’une poussée coûte à Puissance et à Thermique ; les premières tâches de la semaine 3."
+outcome:
+  en: "After this video you know what the Propulsion role owns, who it works with, and your first three tasks in week 3."
+  fr: "Après cette vidéo, vous savez ce que possède le rôle Propulsion, avec qui il travaille, et quelles sont vos trois premières tâches de la semaine 3."
+apps:
+  spacecdf: default
+ties:
+  decisions: [D-3.4-PROPULSION, D-2.3-DEBRIS]
+sources:
+  - design/configs/seats.yaml
+  - design/frontend/src/guide/tasks.ts
+  - design/frontend/src/guide/content.ts
+  - design/docs/orbit_north/winter2027/templates/design_roles.en.md
+
+setup:
+  - {goto: {app: spacecdf, path: '/?lang={lang}'}}
+
+steps:
+  - id: owns
+    title: {en: "What the role owns", fr: "Ce que possède le rôle"}
+    capture: >-
+      AFTER WP6/WP7: SpaceCDF on the class mission, signed in as an invented student who
+      holds the Propulsion role (several people share it), guided task list for week 3
+      open, logbook open beside the work. Open on the spacecraft view with Analyses ›
+      propulsion (delta-v budget).
+    say:
+      en: >-
+        Propulsion owns the velocity change the mission needs, the delta-v, the
+        propellant that provides it, and the disposal of the spacecraft at the end of
+        its life, including a drag sail or any other device that brings it down. In
+        SpaceCDF the role opens on the spacecraft view with the delta-v budget and the
+        propellant.
+      fr: >-
+        Propulsion possède l’incrément de vitesse dont la mission a besoin, le delta-v,
+        les ergols qui le fournissent, et le retrait de service du satellite en fin de
+        vie, y compris une voile de traînée ou tout autre dispositif qui le fait
+        redescendre. Dans SpaceCDF, le rôle s’ouvre sur la vue du satellite avec le
+        bilan de delta-v et les ergols.
+    do:
+      - {wait: 1.0}
+
+  - id: need
+    title: {en: "When a small satellite needs propulsion", fr: "Quand un petit satellite a besoin de propulsion"}
+    capture: >-
+      Analyses › orbital lifetime after the mission, with and without a drag sail.
+    say:
+      en: >-
+        Many small satellites fly without propulsion. They need it to raise or keep an
+        orbit against drag, to avoid a collision, or to deorbit faster than drag alone
+        would. The disposal rule still applies to every mission: the spacecraft must
+        come down within the time the rule allows. So even without a thruster, this role
+        checks the lifetime in orbit and owns the device that shortens it.
+      fr: >-
+        Beaucoup de petits satellites volent sans propulsion. Ils en ont besoin pour
+        monter ou maintenir une orbite face à la traînée, pour éviter une collision, ou
+        pour redescendre plus vite que la traînée seule. La règle de retrait de service
+        s’applique à toutes les missions : le satellite doit redescendre dans le délai
+        qu’elle fixe. Même sans propulseur, ce rôle vérifie donc la durée de vie en
+        orbite et possède le dispositif qui la raccourcit.
+    do:
+      - {wait: 1.0}
+    question:
+      type: truefalse
+      text:
+        en: "A mission with no thruster has no work for the Propulsion role."
+        fr: "Une mission sans propulseur ne donne aucun travail au rôle Propulsion."
+      answer: false
+
+  - id: budget
+    title: {en: "The delta-v budget, line by line", fr: "Le bilan de delta-v, ligne par ligne"}
+    capture: >-
+      Analyses › propulsion: the delta-v lines table and the propellant mass result.
+    say:
+      en: >-
+        The delta-v budget lists every manoeuvre with its velocity change: correcting
+        the injection error, keeping the orbit against drag over the lifetime, a reserve
+        for collision avoidance, and disposal. Each line has its source and a margin.
+        The total, with the engine's efficiency, gives the propellant mass.
+      fr: >-
+        Le bilan de delta-v énumère chaque manœuvre avec son incrément de vitesse : la
+        correction de l’erreur d’injection, le maintien de l’orbite face à la traînée
+        sur la durée de vie, une réserve pour l’évitement de collision, et le retrait de
+        service. Chaque ligne a sa source et une marge. Le total, avec le rendement du
+        moteur, donne la masse d’ergols.
+    do:
+      - {wait: 1.0}
+    question:
+      type: multichoice
+      text:
+        en: "Which line belongs in the delta-v budget?"
+        fr: "Quelle ligne a sa place dans le bilan de delta-v ?"
+      options:
+        - text: {en: "A reserve for collision avoidance.", fr: "Une réserve pour l’évitement de collision."}
+          correct: true
+        - text: {en: "The battery's depth of discharge.", fr: "La profondeur de décharge de la batterie."}
+          why: {en: "That is Power's budget.", fr: "C’est le bilan de Puissance."}
+        - text: {en: "The daily data volume.", fr: "Le volume de données quotidien."}
+
+  - id: costs
+    title: {en: "What a firing costs Power and Thermal", fr: "Ce qu’une poussée coûte à Puissance et à Thermique"}
+    capture: >-
+      Modes: a manoeuvre mode with the propulsion line and the reservoir heater on, and
+      its power peak.
+    say:
+      en: >-
+        A thruster firing is not free for the rest of the spacecraft. The propulsion
+        line and any heater that warms the propellant draw power, often in a short peak
+        the battery must carry. The firing heats nearby units. Agree with Power on the
+        peak and its duration, and with Thermal on the heat, before the design fixes
+        them.
+      fr: >-
+        Une poussée n’est pas gratuite pour le reste du satellite. La ligne de
+        propulsion et tout réchauffeur qui chauffe les ergols consomment de la
+        puissance, souvent en un pic court que la batterie doit porter. La poussée
+        chauffe les équipements voisins. Convenez avec Puissance du pic et de sa durée,
+        et avec Thermique de la chaleur, avant que la conception ne les fige.
+    do:
+      - {wait: 1.0}
+
+  - id: tasks
+    title: {en: "Your first three tasks in week 3", fr: "Vos trois premières tâches de la semaine 3"}
+    capture: >-
+      The task list with the first three week 3 tasks highlighted in turn (Read what your
+      subsystem must do; Put your own numbers in; Choose the architecture of your
+      subsystem), pressing each one to show the tab it opens (Requirements at subsystem
+      level; Budget; Decide › Trade studies).
+    say:
+      en: >-
+        Your first three tasks in week 3 are at the top of your task list, in order, and
+        each one opens the place in the tool where it is done. First, read what your
+        subsystem must do: the requirements Systems flowed down to you, at the subsystem
+        level. Second, put your own numbers in: in the budget, your subsystem's mass and
+        average power, replacing the starting values. Third, choose the architecture of
+        your subsystem as a trade in Decide, with at least two candidates and the reason
+        the runner-up lost. Sizing, with a second option to compare, comes next.
+      fr: >-
+        Vos trois premières tâches de la semaine 3 sont en tête de votre liste de
+        tâches, dans l’ordre, et chacune ouvre l’endroit de l’outil où elle se fait.
+        D’abord, lisez ce que votre sous-système doit faire : les exigences que
+        l’ingénierie système vous a attribuées, au niveau du sous-système. Ensuite,
+        saisissez vos propres valeurs : dans le bilan, la masse et la puissance moyenne
+        de votre sous-système, à la place des valeurs de départ. Enfin, choisissez
+        l’architecture de votre sous-système par un compromis dans Décider, avec au
+        moins deux candidates et la raison du rejet de la suivante. Le dimensionnement,
+        avec une deuxième option à comparer, vient ensuite.
+    do:
+      - {wait: 1.0}
+
+  - id: people
+    title: {en: "Who to talk to in the first hour", fr: "À qui parler pendant la première heure"}
+    capture: >-
+      Role list of the room; ring Mission analysis, Power, Thermal.
+    say:
+      en: >-
+        In the first hour, talk to Mission analysis about the altitude and the lifetime,
+        to Power about the peak during a firing, and to Thermal about the heat.
+      fr: >-
+        Pendant la première heure, parlez à l’analyse de mission de l’altitude et de la
+        durée de vie, à Puissance du pic pendant une poussée, et à Thermique de la
+        chaleur.
+    do:
+      - {wait: 1.0}

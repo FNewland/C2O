@@ -12,6 +12,8 @@
          [--publish]           and copy into the welcome page's video folder
     publish ID [--dir DIR]     copy a built video into SMO_VIDEO_DIR
     catalog [--dir DIR]        re-sort the published videos into the term order (course_order.yaml)
+    langs [ID ...] [--held]    both languages built and published? (exit 1 when a package is missing)
+    draft ID ... | --all       storyboard drafts: silent H5P packages of title cards, no tools (out/_drafts)
     check ID [--lang ..]       speech-recognition check of the narration (optional)
     reviews                    print reviewers' notes saved on the welcome page
     stack setup sim|spacecdf   create sim/.venv or design/.venv (once, needs Python 3.11+)
@@ -176,7 +178,11 @@ def cmd_build(a) -> int:
         fingerprint.save(sb, fingerprint.compute(sb), list(_langs(None)))
     if a.publish:
         from . import publish
-        print("published →", publish.publish(sb, media))
+        target = publish.publish(sb, media)
+        print("published →", target)
+        kept = [l for l in publish.built_langs(sb, target) if l not in _langs(a.lang)]
+        if kept:
+            print(f"   kept as previously published: {', '.join(kept)} (this build made {a.lang} only)")
     print("done:", media)
     return 0
 
@@ -255,6 +261,29 @@ def cmd_build_all(a) -> int:
     return 1 if failed else 0
 
 
+def cmd_langs(a) -> int:
+    """Every storyboard: is each language built (out/) and published (catalogue)? Held videos are
+    listed apart and do not fail the check unless --held is given."""
+    from . import publish
+    sbs = [storyboard.load(i) for i in a.ids] if a.ids else storyboard.all_storyboards()
+    cat_f = publish.video_dir() / "catalog.json"
+    cat = json.loads(cat_f.read_text(encoding="utf-8")) if cat_f.exists() else {"videos": []}
+    listed = {v["id"]: sorted((v.get("langs") or {}).keys()) for v in cat.get("videos", [])}
+    bad = 0
+    print(f"{'video':12} {'out/':8} {'published':10}  (catalogue: {cat_f})")
+    for sb in sbs:
+        held = bool(sb.raw.get("hold"))
+        built = publish.built_langs(sb, OUT / sb.slug)
+        pub = listed.get(sb.id, [])
+        miss = [f"{l} not built" for l in LANGS if l not in built] + [f"{l} not published" for l in LANGS if l not in pub]
+        flag = "ok" if not miss else ("held: " if held else "MISSING: ") + ", ".join(miss)
+        if miss and (a.held or not held):
+            bad += 1
+        print(f"{sb.id:12} {','.join(built) or '-':8} {','.join(pub) or '-':10}  {flag}")
+    print(f"{bad} video(s) missing a language" + ("" if a.held else " (held videos not counted; --held to count them)"))
+    return 1 if bad else 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="c2ovideo", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -278,6 +307,11 @@ def main(argv=None) -> int:
     cg = sub.add_parser("catalog"); cg.add_argument("--dir")
     c = sub.add_parser("check"); c.add_argument("id"); c.add_argument("--lang"); c.add_argument("--model", default="small")
     sub.add_parser("reviews")
+    lg = sub.add_parser("langs", help="are both languages built and published?")
+    lg.add_argument("ids", nargs="*"); lg.add_argument("--held", action="store_true", help="count held videos too")
+    dr = sub.add_parser("draft", help="silent draft H5P packages from the storyboard alone")
+    dr.add_argument("ids", nargs="*"); dr.add_argument("--all", action="store_true", help="every storyboard written for winter 2027")
+    dr.add_argument("--lang")
     r = sub.add_parser("repack", help="rewrite built .h5p packages with the current library set")
     r.add_argument("ids", nargs="*")
     s = sub.add_parser("stack"); s.add_argument("action", choices=["setup", "up", "down", "status"]); s.add_argument("which", nargs="?", default="spacecdf")
@@ -330,6 +364,17 @@ def main(argv=None) -> int:
     elif a.cmd == "check":
         from . import check
         return check.run(storyboard.load(a.id), _langs(a.lang), a.model)
+    elif a.cmd == "langs":
+        return cmd_langs(a)
+    elif a.cmd == "draft":
+        from . import draft
+        ids = a.ids or ([sb.id for sb in storyboard.all_storyboards() if sb.raw.get("new_id")] if a.all else [])
+        if not ids:
+            raise SystemExit("name the videos, or --all for every winter 2027 storyboard")
+        for vid in ids:
+            sb = storyboard.load(vid)
+            for lang in _langs(a.lang):
+                print(f"{sb.id} [{lang}] draft → {draft.build(sb, lang)}")
     elif a.cmd == "reviews":
         from . import publish
         d = publish.video_dir() / "_review"

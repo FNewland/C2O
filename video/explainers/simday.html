@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Simulation day</title>
+<link rel="stylesheet" href="explainer.css">
+<link rel="stylesheet" href="briefing.css">
+</head>
+<body>
+<div class="ex-frame">
+  <div class="ex-head"><span class="ex-kicker" data-t="kicker"></span><span class="ex-title" data-t="title"></span></div>
+  <div class="ex-stage">
+<svg viewBox="0 0 1280 620" id="stage" aria-labelledby="stage-title">
+  <title id="stage-title">The simulation evening, failures, what operators are marked on, and what each person hands in</title>
+  <g id="note" class="ex-hidden">
+    <rect x="40" y="530" width="1200" height="74" rx="8" fill="#1f2b33" stroke="#5fb4dc"/>
+    <text x="58" y="560" id="note-a"></text>
+    <text x="58" y="588" class="small muted" id="note-b"></text>
+  </g>
+</svg>
+  </div>
+  <div class="ex-foot" data-t="foot"></div>
+</div>
+<script src="explainer.js"></script>
+<script src="briefing.js"></script>
+<script>
+EX.labels({
+  en: {
+    kicker: "Operations", title: "Simulation day: how the session runs",
+    t_cap: "Monday 22 March (Garnet on console) and Monday 5 April (Grey on console)",
+    t1: "17:20", t2: "17:30", t3: "17:45", t4: "19:05", t5: "19:15", t6: "20:05", t7: "20:25",
+    e1: "Arrive", e2: "Briefing", e3: "On console", e4: "Break", e5: "On console", e6: "Debrief", e7: "Exports",
+    l1: "17:20 operators claim their desks and check the voice loop; observers open the observer view",
+    l2: "19:05 the simulator is paused; the two teams do not discuss the session",
+    l3: "20:05 the Flight Director hands over; hot debrief: operators first, then one observer per position",
+    f_cap: "Failures", f1: "Injected by the instructor", f1a: "nobody is told which, or when",
+    f2: "The instructor answers", f2a: "only as the ground network", f2b: "and the mission manager",
+    f3: "Finishing every card", f3a: "is not required", f3b: "stop, find the cause, recover",
+    r_cap: "Operators: the team is marked position by position (15 % of the course grade)", r_h1: "Rubric row", r_h2: "What it looks like at the console",
+    r1: "1.4 Decision under uncertainty", r1a: "a call made with what the telemetry shows, assumptions said aloud",
+    r2: "2.3 Digital twin and simulation", r2a: "reading the simulator's outputs as you would a real spacecraft's",
+    r3: "4.2 Multidisciplinary collaboration", r3a: "positions that ask each other, not only the Flight Director",
+    r4: "3.3 Technical decision leadership", r4a: "SYS 5186: leading a sub-area of the team's operations",
+    o_cap: "What each person hands in", o_h1: "Who", o_h2: "What", o_h3: "When",
+    o1: "Operators", o1a: "decision log of the live session, with the console log", o1b: "the Thursday after",
+    o2: "Observers", o2a: "observation log during; critique report after", o2b: "the Thursday after",
+    o3: "Everyone", o3a: "before leaving: export the logbook and the console log, or the comments", o3b: "20:25",
+    n1a: "The evening runs to the clock: arrive at 17:20 so the session starts on time.",
+    n1b: "The simulator runs only in this slot.",
+    n2a: "A team that stops, finds the cause and recovers safely scores above one that finishes fast on luck.",
+    n2b: "Ask the ground network or the mission manager as you would in a real control room.",
+    n3a: "Members receive the team's mark, moved one level up or down where a person's contribution clearly differs.",
+    n3b: "GNG 3100: level 3 is the target for an A · SYS 5186: level 3 is the baseline.",
+    n4a: "Export before you leave the room.",
+    n4b: "Briefs: simulation brief and observer critique brief, on the course site.",
+    foot: "ORBIT NORTH · SYS 5186 / GNG 3100 · winter 2027 · simulation brief",
+  },
+  fr: {
+    kicker: "Exploitation", title: "Jour de simulation : déroulement de la séance",
+    t_cap: "Lundi 22 mars (Grenat aux consoles) et lundi 5 avril (Gris aux consoles)",
+    t1: "17 h 20", t2: "17 h 30", t3: "17 h 45", t4: "19 h 05", t5: "19 h 15", t6: "20 h 05", t7: "20 h 25",
+    e1: "Arrivée", e2: "Briefing", e3: "Aux consoles", e4: "Pause", e5: "Aux consoles", e6: "Débriefing", e7: "Exports",
+    l1: "17 h 20 : les opérateurs prennent leur poste et vérifient la boucle vocale ; les observateurs ouvrent la vue d’observation",
+    l2: "19 h 05 : le simulateur est mis en pause ; les deux équipes ne discutent pas de la séance",
+    l3: "20 h 05 : le directeur de vol passe la main ; débriefing à chaud : les opérateurs d’abord, puis un observateur par poste",
+    f_cap: "Les pannes", f1: "Injectées par l’enseignant", f1a: "personne ne sait lesquelles, ni quand",
+    f2: "L’enseignant répond", f2a: "seulement comme réseau sol", f2b: "et comme responsable de mission",
+    f3: "Finir toutes les fiches", f3a: "n’est pas exigé", f3b: "s’arrêter, trouver la cause, rétablir",
+    r_cap: "Opérateurs : l’équipe est notée poste par poste (15 % de la note du cours)", r_h1: "Ligne de la grille", r_h2: "À quoi cela ressemble aux consoles",
+    r1: "1.4 Décision en situation d’incertitude", r1a: "une décision prise sur ce que montre la télémesure, hypothèses dites à voix haute",
+    r2: "2.3 Jumeau numérique et simulation", r2a: "lire les sorties du simulateur comme celles d’un vrai satellite",
+    r3: "4.2 Collaboration pluridisciplinaire", r3a: "des postes qui s’interrogent entre eux, pas seulement le directeur de vol",
+    r4: "3.3 Direction des décisions techniques", r4a: "SYS 5186 : diriger une partie de l’exploitation de l’équipe",
+    o_cap: "Ce que chacun remet", o_h1: "Qui", o_h2: "Quoi", o_h3: "Quand",
+    o1: "Opérateurs", o1a: "journal de décisions de la séance, avec le journal de console", o1b: "le jeudi suivant",
+    o2: "Observateurs", o2a: "journal d’observation pendant ; rapport critique après", o2b: "le jeudi suivant",
+    o3: "Tout le monde", o3a: "avant de partir : exporter le journal de bord et le journal de console, ou les commentaires", o3b: "20 h 25",
+    n1a: "La soirée suit l’horloge : arrivez à 17 h 20 pour que la séance commence à l’heure.",
+    n1b: "Le simulateur ne fonctionne que dans ce créneau.",
+    n2a: "Une équipe qui s’arrête, trouve la cause et rétablit le satellite en sécurité obtient plus qu’une équipe rapide et chanceuse.",
+    n2b: "Interrogez le réseau sol ou le responsable de mission comme dans une vraie salle de contrôle.",
+    n3a: "Les membres reçoivent la note de l’équipe, montée ou baissée d’un niveau quand une contribution diffère nettement.",
+    n3b: "GNG 3100 : le niveau 3 vise un A · SYS 5186 : le niveau 3 est la base.",
+    n4a: "Exportez avant de quitter la salle.",
+    n4b: "Consignes : fiche de simulation et fiche du rapport critique d’observation, sur le site du cours.",
+    foot: "ORBIT NORTH · SYS 5186 / GNG 3100 · hiver 2027 · consignes de simulation",
+  },
+});
+BR.build({
+  evening: [
+    {kind: "time", y: 100, caption: "t_cap", items: [
+      {t: "t1", k: "e1", m: 10}, {t: "t2", k: "e2", m: 15}, {t: "t3", k: "e3", m: 80, cls: "on"}, {t: "t4", k: "e4", m: 10, cls: "warn"},
+      {t: "t5", k: "e5", m: 50, cls: "on"}, {t: "t6", k: "e6", m: 20}, {t: "t7", k: "e7", m: 10, cls: "ok"}]},
+    {kind: "lines", y: 250, items: ["l1", "l2", "l3"], cls: "small", step: 40},
+    {kind: "note", a: "n1a", b: "n1b"},
+  ],
+  failures: [
+    {kind: "cards", y: 80, cols: 3, h: 150, caption: "f_cap", items: [
+      {k: "f1", lines: ["f1a"], cls: "bad"}, {k: "f2", lines: ["f2a", "f2b"]}, {k: "f3", lines: ["f3a", "f3b"], cls: "ok"}]},
+    {kind: "note", a: "n2a", b: "n2b"},
+  ],
+  rubric: [
+    {kind: "rows", y: 110, caption: "r_cap", head: ["r_h1", "r_h2"], cols: [40, 470], items: [
+      {k: "r1", cells: ["r1a"]}, {k: "r2", cells: ["r2a"]}, {k: "r3", cells: ["r3a"]}, {k: "r4", cells: ["r4a"], cls: "on"}]},
+    {kind: "note", a: "n3a", b: "n3b"},
+  ],
+  handin: [
+    {kind: "rows", y: 110, caption: "o_cap", head: ["o_h1", "o_h2", "o_h3"], cols: [40, 260, 1040], items: [
+      {k: "o1", cells: ["o1a", "o1b"]}, {k: "o2", cells: ["o2a", "o2b"]}, {k: "o3", cells: ["o3a", "o3b"], cls: "warn"}]},
+    {kind: "note", a: "n4a", b: "n4b"},
+  ],
+});
+</script>
+</body>
+</html>

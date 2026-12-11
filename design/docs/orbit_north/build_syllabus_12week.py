@@ -1,5 +1,10 @@
 """Build the 12-week ORBIT NORTH syllabus PDFs (EN + FR) with the course-book styling.
 
+SUPERSEDED for winter 2027 (11 December 2026): the syllabus on the Monday-evening calendar is
+winter2027/syllabus_winter2027.{en,fr}.md, built by winter2027/tools/build_templates.py into
+winter2027/build/{en,fr}/syllabus_winter2027.{pdf,docx}. This script still builds the November
+draft (two sessions a week, PDR in week 7) for the record.
+
     python orbit_north/build_syllabus_12week.py   # -> docs/pdf/ORBIT_NORTH_Syllabus_12wk_{EN,FR}.pdf
 """
 import pathlib

@@ -1,0 +1,186 @@
+# Winter 2027 (WP3), NEW-CONSOLE-TTC. The TT&C console (position `ttc`) in use during LEOP and
+# commissioning. Homework of week 8 for its operators and observers in both teams.
+# Cards confirmed against sim/configs/eosat1/procedures/procedure_index.yaml (required_positions,
+# position_roles) on 11 December 2026.
+# CAPTURE AFTER WP5 LANDS: mission control is gaining several operators per position, the Garnet
+# and Grey teams, the observer view with timed comments, and timetable gating. Each step's
+# ``capture`` says what must be on screen; the ``do`` actions are placeholders. When WP5 has
+# landed: write the actions (the setup already loads the breakpoint and opens the position),
+# validate, take a silent capture (``build V-CNSL-04 --tts silence --lang en``) and remove ``hold``.
+id: V-CNSL-04
+new_id: NEW-CONSOLE-TTC
+week: 9
+length_min: 6
+audience: [ttc]
+waits_on: [WP5]
+hold: "capture after WP5 lands: several operators per position, Garnet and Grey teams, observer view, timetable gating"
+title:
+  en: "At the console: TT&C"
+  fr: "À la console : TT&C"
+summary:
+  en: "The TT&C console: the displays to keep open, acquisition, lock and the rate ladder, the cards where it does most, no telemetry at pass start, the loop, and what the observer watches."
+  fr: "La console TT&C : les affichages à garder ouverts, l’acquisition, le verrouillage et l’échelle de débits, les fiches où elle agit le plus, pas de télémesure en début de passage, la boucle, et ce que surveille l’observateur."
+outcome:
+  en: "After this video you can keep the right displays open at the TT&C console, know the cards where it does most, and make its calls on the loop."
+  fr: "Après cette vidéo, vous savez garder les bons affichages ouverts à la console TT&C, connaissez les fiches où elle agit le plus, et savez faire ses annonces sur la boucle."
+apps:
+  mcs: default
+fresh_stack: sim
+ties:
+  cards: [LEOP-001, COM-006, CTG-019, CTG-003]
+sources:
+  - sim/configs/eosat1/mcs/positions.yaml
+  - sim/configs/eosat1/procedures/procedure_index.yaml
+  - design/docs/orbit_north/winter2027/templates/ops_roles.en.md
+  - sim/configs/eosat1/procedures/leop/first_acquisition.md
+  - sim/configs/eosat1/procedures/contingency/no_telemetry_at_pass.md
+
+setup:
+  - {api: {app: instructor, json: {name: card-LEOP-001, type: load_breakpoint}, method: POST, path: /api/command}}
+  - {wait: 2}
+  - {goto: {app: mcs, path: '/?lang={lang}&position=ttc', settle: 4}}
+
+steps:
+  - id: displays
+    title: {en: "The displays to keep open", fr: "Les affichages à garder ouverts"}
+    capture: >-
+      AFTER WP5: MCS at position ttc, team Garnet, invented operator, breakpoint
+      card-LEOP-001. Ring the TT&C tab: station, lock, signal, margin, rate.
+    say:
+      en: >-
+        TT&C stands for telemetry, tracking and command: this position owns the link
+        between the ground and the spacecraft. Its console shows the overview, the TT&C
+        tab, commanding, procedures, trends and the manual. Keep the TT&C tab open with
+        the station, the receiver lock, the signal strength, the link margin and the
+        data rate.
+      fr: >-
+        TT&C signifie télémesure, poursuite et télécommande : ce poste possède la
+        liaison entre le sol et le satellite. Sa console montre la vue d’ensemble,
+        l’onglet TT&C, la commande, les procédures, les tendances et le manuel. Gardez
+        ouvert l’onglet TT&C avec la station, le verrouillage du récepteur, la force du
+        signal, la marge de liaison et le débit.
+    do:
+      - {wait: 1.0}
+
+  - id: ladder
+    title: {en: "Acquisition, lock and the rate ladder", fr: "Acquisition, verrouillage et échelle de débits"}
+    capture: >-
+      AFTER WP5: MCS at position ttc, team Garnet, invented operator, breakpoint
+      card-LEOP-001. AOS: carrier lock, then frames counting; the rate field showing
+      BEACON, then LOW after the boot.
+    say:
+      en: >-
+        At acquisition of signal, the station locks on the carrier, then telemetry
+        starts to flow. EOSAT-1 has three data rates: BEACON, the slowest, used until
+        the application software is running; LOW, for routine passes; and HIGH, for
+        large downlinks such as the first image. You move up the ladder only when the
+        link margin allows it, and you come down a rung when the margin falls.
+      fr: >-
+        À l’acquisition du signal, la station se verrouille sur la porteuse, puis la
+        télémesure commence à arriver. EOSAT-1 a trois débits : BEACON, le plus lent,
+        utilisé tant que le logiciel d’application ne tourne pas ; LOW, pour les
+        passages courants ; et HIGH, pour les gros volumes comme la première image. Vous
+        ne montez d’un échelon que si la marge de liaison le permet, et vous redescendez
+        quand la marge baisse.
+    do:
+      - {wait: 1.0}
+    question:
+      type: truefalse
+      text:
+        en: "You move from LOW to HIGH only when the link margin allows it."
+        fr: "On ne passe de LOW à HIGH que si la marge de liaison le permet."
+      answer: true
+
+  - id: cards
+    title: {en: "The cards where TT&C does most", fr: "Les fiches où TT&C agit le plus"}
+    capture: >-
+      AFTER WP5: MCS at position ttc, team Garnet, invented operator, breakpoint
+      card-LEOP-001. Procedures tab with the listed cards; open COM-006.
+    say:
+      en: >-
+        TT&C configures the station and watches the first acquisition of the launch and
+        early orbit phase in LEOP-001, provides range and Doppler for the orbit
+        determination in LEOP-003, verifies the link at every rate in commissioning
+        procedure COM-006, and selects the HIGH rung for the first-light transfer in
+        COM-012. Its contingency procedures are the link loss, CTG-003, no telemetry at
+        pass start, CTG-019, and the station antenna failure, CTG-020.
+      fr: >-
+        Le poste TT&C configure la station et surveille la première acquisition de la
+        phase de lancement et de début d’orbite dans LEOP-001, fournit la distance et
+        l’effet Doppler pour la détermination d’orbite dans LEOP-003, vérifie la liaison
+        à chaque débit dans la procédure de mise en service COM-006, et choisit
+        l’échelon HIGH pour le transfert de la première image dans COM-012. Ses
+        contingences sont la perte de liaison, la procédure de contingence CTG-003,
+        l’absence de télémesure en début de passage, CTG-019, et la panne d’antenne de
+        station, CTG-020.
+    do:
+      - {wait: 1.0}
+
+  - id: notm
+    title: {en: "No telemetry at pass start", fr: "Pas de télémesure en début de passage"}
+    capture: >-
+      AFTER WP5: MCS at position ttc, team Garnet, invented operator, breakpoint
+      card-LEOP-001. Alternative take on scenario gs_tracking_loss: no frames at AOS; ring
+      antenna tracking and receiver lock.
+    say:
+      en: >-
+        When the pass starts and no telemetry arrives, the first question is whether the
+        fault is on the ground or on the spacecraft. Check the ground first, because it
+        is quicker: is the antenna tracking, is the receiver locked, is the station
+        configured for the right frequency and rate? If the ground is healthy, suspect
+        the spacecraft: CTG-019 walks you through it, with Power and Thermal reading the
+        transmitter line in the first housekeeping that comes in.
+      fr: >-
+        Quand le passage commence et qu’aucune télémesure n’arrive, la première question
+        est de savoir si la panne est au sol ou à bord. Vérifiez d’abord le sol, c’est
+        plus rapide : l’antenne poursuit-elle, le récepteur est-il verrouillé, la
+        station est-elle réglée sur la bonne fréquence et le bon débit ? Si le sol est
+        sain, soupçonnez le satellite : CTG-019 vous guide, avec Puissance et thermique
+        qui lit la ligne de l’émetteur dans la première télémesure de servitude reçue.
+    do:
+      - {wait: 1.0}
+    question:
+      type: multichoice
+      text:
+        en: "No telemetry at the start of a pass. What do you check first?"
+        fr: "Pas de télémesure au début d’un passage. Que vérifiez-vous d’abord ?"
+      options:
+        - text: {en: "The ground: antenna tracking, receiver lock, station set-up.", fr: "Le sol : poursuite de l’antenne, verrouillage du récepteur, réglage de la station."}
+          correct: true
+        - text: {en: "Send a reboot command to the spacecraft.", fr: "Envoyer une commande de redémarrage au satellite."}
+          why: {en: "Without a link you cannot confirm it, and the fault may be on the ground.", fr: "Sans liaison on ne peut pas la confirmer, et la panne peut être au sol."}
+        - text: {en: "Wait for the next pass.", fr: "Attendre le passage suivant."}
+
+  - id: loop
+    title: {en: "What to say on the loop, and when", fr: "Que dire sur la boucle, et quand"}
+    capture: >-
+      AFTER WP5: MCS at position ttc, team Garnet, invented operator, breakpoint
+      card-LEOP-001. Voice loops panel.
+    say:
+      en: >-
+        Call Flight at acquisition of signal, at carrier lock, when telemetry is
+        flowing, at every rate change, and at loss of signal. Say the margin with the
+        rate: lock, telemetry flowing, LOW, margin six decibels.
+      fr: >-
+        Appelez le directeur de vol à l’acquisition du signal, au verrouillage de la
+        porteuse, quand la télémesure arrive, à chaque changement de débit, et à la
+        perte du signal. Donnez la marge avec le débit : verrouillé, télémesure reçue,
+        LOW, marge de six décibels.
+    do:
+      - {wait: 1.0}
+
+  - id: observer
+    title: {en: "What the observer of this position watches", fr: "Ce que surveille l’observateur de ce poste"}
+    capture: >-
+      AFTER WP5: observer view of the ttc position with one comment tagged A.
+    say:
+      en: >-
+        The observer of TT&C watches whether acquisition, lock and loss of signal were
+        called on time, whether a rate change waited for the margin, and, with no
+        telemetry, whether the ground was checked before the spacecraft.
+      fr: >-
+        L’observateur de TT&C vérifie que l’acquisition, le verrouillage et la perte du
+        signal sont annoncés à temps, qu’un changement de débit attend la marge, et,
+        sans télémesure, que le sol est vérifié avant le satellite.
+    do:
+      - {wait: 1.0}

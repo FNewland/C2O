@@ -1,4 +1,6 @@
 """The video page follows the 12-week term: every storyboard is placed once, in its own week."""
+import pytest
+
 from c2ovideo import order, storyboard
 
 
@@ -11,7 +13,7 @@ def test_catalogue_is_sorted_into_term_order():
                       {"id": "V-OPS-01", "week": 2}]}
     order.sort_catalog(cat)
     assert [v["id"] for v in cat["videos"]] == ["V-DES-01", "V-SCDF-24", "V-OPS-01", "V-OPS-10"]
-    assert [v["week"] for v in cat["videos"]] == [1, 7, 8, 11]
+    assert [v["week"] for v in cat["videos"]] == [order.place(v["id"])[0] for v in cat["videos"]]
     assert cat["weeks"][0]["week"] == 1 and cat["weeks"][0]["title"]["fr"]
 
 
@@ -21,31 +23,34 @@ def test_operations_come_after_the_design_videos():
     assert first_ops >= last_design
 
 
-def test_moodle_course_lists_the_videos_in_the_same_order():
-    import re
-    from c2ovideo.storyboard import REPO
-    ids = re.findall(r'"(V-[A-Z]+-\d+)"', (REPO / "design/moodle/course/manifest.py").read_text(encoding="utf-8"))
-    term = sorted(order._load()["place"], key=lambda v: order.place(v)[1])
-    assert ids == term
+WP1 = storyboard.REPO / "design/docs/orbit_north/winter2027/course_order_winter2027.yaml"
 
 
-def test_moodle_term_layout_follows_the_twelve_weeks():
-    """The Moodle course's 12-week layout: one section per week, in the calendar's order,
-    with the operations weeks starting at week 8."""
-    import importlib.util
-    import os
-    from pathlib import Path
-    from c2ovideo.storyboard import REPO
-    spec = importlib.util.spec_from_file_location("moodle_manifest", REPO / "design/moodle/course/manifest.py")
-    m = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(m)
-    assert m.LAYOUT == os.environ.get("C2O_COURSE_LAYOUT", "term")
-    assert len(m.TERM) == len(m.SECTIONS) == 12
-    names = [t[0] for t in m.TERM]
-    assert all(n.startswith(f"Week {i} — ") for i, n in enumerate(names, 1))
-    assert "Operations training" in names[7] and "PDR" in names[6] and "Review" in names[11]
-    # the week each video sits in on the Moodle course is its week on the video page
-    for i, s in enumerate(m.SECTIONS, 1):
-        for item in s["items"]:
-            if item.startswith("V-"):
-                assert order.place(item)[0] == i, (item, i)
+@pytest.mark.skipif(not WP1.exists(), reason="WP1's winter 2027 course order is not in this checkout")
+def test_course_order_matches_the_winter_2027_schedule():
+    """The video page and WP1's schedule (which the Moodle build reads) put every video in the same
+    week. WP1 still names the new videos NEW-…; new_video_ids.yaml translates them."""
+    import yaml
+    wp1 = yaml.safe_load(WP1.read_text(encoding="utf-8"))
+    theirs = {int(w["week"]): sorted(order.pipeline_id(v) for v in w.get("videos") or []) for w in wp1["weeks"]}
+    ours = {int(w["week"]): sorted(v for v in w.get("videos") or []) for w in
+            yaml.safe_load(order.FILE.read_text(encoding="utf-8"))["weeks"]}
+    assert ours == theirs
+
+
+def test_twelve_weeks_pdr_in_six_operations_from_seven():
+    ws = order.weeks()
+    assert [w["week"] for w in ws] == list(range(1, 13))
+    assert all(w["title"].get("en") and w["title"].get("fr") for w in ws)
+    assert order.place("V-CRS-03")[0] < 6 <= order.place("V-SCDF-24")[0]      # PDR brief before week 6
+    assert order.place("V-OPS-14")[0] == 7 and order.place("V-OPS-01")[0] == 7
+
+
+def test_every_new_video_has_its_storyboard_and_week():
+    ids = order.new_ids()
+    assert len(ids) == 28 and len({e["id"] for e in ids.values()}) == 28
+    for new, e in ids.items():
+        sb = storyboard.load(e["id"])
+        assert sb.raw.get("new_id") == new, (e["id"], new)
+        assert order.place(e["id"])[0] == e["week"] == sb.week, (e["id"], new)
+        assert bool(sb.raw.get("hold")) == bool(e["waits_on"]), f"{e['id']}: held exactly when it waits on another package"

@@ -90,7 +90,7 @@ class stats {
     }
 
     /**
-     * One row per video and language: opened, finished (completion), answered (an attempt with a
+     * One row per video and language: opened, finished (an attempt recorded), answered (an attempt with a
      * score), mean first-attempt score. Plus 'either': students who finished it in either language.
      */
     public function video_rows(): array {
@@ -103,7 +103,11 @@ class stats {
             }
         }
         $opened = $this->per_cm('{course_modules_viewed} t', 't.coursemoduleid', '1 = 1', $cmids);
-        $done = $this->per_cm('{course_modules_completion} t', 't.coursemoduleid', 't.completionstate > 0', $cmids);
+        // Finished: an attempt was recorded (the video was played to its submit screen). Completion
+        // only says the activity was opened since the winter 2027 build, which gives no grades.
+        $attempts = '{h5pactivity_attempts} t JOIN {course_modules} cm ON cm.instance = t.h5pactivityid
+                     JOIN {modules} md ON md.id = cm.module AND md.name = \'h5pactivity\'';
+        $done = $this->per_cm($attempts, 'cm.id', '1 = 1', $cmids);
         $answered = $this->per_cm('{h5pactivity_attempts} t JOIN {course_modules} cm ON cm.instance = t.h5pactivityid
                                    JOIN {modules} md ON md.id = cm.module AND md.name = \'h5pactivity\'',
                                   'cm.id', 't.maxscore > 0', $cmids);
@@ -125,9 +129,11 @@ class stats {
             $ids = array_map(fn($cm) => $cm->id, array_values($v['cms']));
             [$in, $inparams] = $DB->get_in_or_equal($ids, SQL_PARAMS_NAMED, 'cm');
             $either[$vid] = (int)$DB->count_records_sql("SELECT COUNT(DISTINCT t.userid)
-                                                           FROM {course_modules_completion} t
+                                                           FROM {h5pactivity_attempts} t
+                                                           JOIN {course_modules} cm ON cm.instance = t.h5pactivityid
+                                                           JOIN {modules} md ON md.id = cm.module AND md.name = 'h5pactivity'
                                                            JOIN ($sql) s ON s.id = t.userid
-                                                          WHERE t.coursemoduleid $in AND t.completionstate > 0",
+                                                          WHERE cm.id $in",
                                                         $sparams + $inparams);
         }
         $rows = [];

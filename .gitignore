@@ -37,3 +37,10 @@ books/*/cover/_panels_*.pdf
 books/*/analysis/out/fe_work/
 *.whl
 books/O1-spacecraft-mission-operations/review/prose_2026-11/
+
+# public site build output (deploy/public_site/build.py)
+/deploy/public_site/out/
+/deploy/public_site/out.report.json
+
+# Class registry: class lists, accounts, roles, timetable (ground VM only; never committed)
+**/workspace/registry/

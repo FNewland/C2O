@@ -1,0 +1,154 @@
+# Winter 2027 (WP3), NEW-SIM-BRIEF. How the simulation evenings of weeks 10 and 11 run, for operators
+# and observers. Homework of week 9 (opens with the week 9 notice, 15 March). Animated page
+# video/explainers/simday.html: renders now.
+id: V-CRS-04
+new_id: NEW-SIM-BRIEF
+week: 10
+length_min: 5
+audience: all
+waits_on: []
+title:
+  en: "Simulation day: how the session runs"
+  fr: "Jour de simulation : déroulement de la séance"
+summary:
+  en: "The timeline of the two simulation evenings, failures injected without warning, what operators are marked on, what observers produce, and what to export before leaving."
+  fr: "Le déroulement des deux soirées de simulation, les pannes injectées sans préavis, ce sur quoi les opérateurs sont notés, ce que produisent les observateurs, et ce qu’il faut exporter avant de partir."
+outcome:
+  en: "After this video you know when to arrive, what happens in each part of the evening, how operators are marked, and what you hand in as an operator or an observer."
+  fr: "Après cette vidéo, vous savez quand arriver, ce qui se passe à chaque moment de la soirée, comment les opérateurs sont notés, et ce que vous remettez comme opérateur ou comme observateur."
+apps:
+  viz: default
+fresh_stack: viz
+ties: {}
+sources:
+  - design/docs/orbit_north/winter2027/templates/simulation_brief.en.md
+  - design/docs/orbit_north/winter2027/templates/observer_critique.en.md
+  - video/explainers/briefing.js
+
+setup:
+  - {goto: {app: viz, path: '/video/explainers/simday.html?lang={lang}', settle: 1.5}}
+
+steps:
+  - id: evening
+    title: {en: "The evening", fr: "La soirée"}
+    capture: >-
+      simday.html scene evening.
+    say:
+      en: >-
+        On Monday 22 March team Garnet is on console and team Grey observes. On Monday 5
+        April the teams swap. Arrive at 17:20: operators claim their desks and check the
+        voice loop, and observers open the observer view. At 17:30 there are the results
+        of last week's survey and a five-minute briefing. From 17:45 the team is on
+        console. At 19:05 the simulator is paused for a ten-minute break, and the two
+        teams do not discuss the session. At 20:05 the Flight Director hands over, and
+        the hot debrief starts: operators first, then one observer per position. The
+        last minutes are for the survey and the exports.
+      fr: >-
+        Le lundi 22 mars, l’équipe Grenat est aux consoles et l’équipe Gris observe. Le
+        lundi 5 avril, les équipes échangent. Arrivez à 17 h 20 : les opérateurs
+        prennent leur poste et vérifient la boucle vocale, et les observateurs ouvrent
+        la vue d’observation. À 17 h 30, les résultats du sondage de la semaine
+        précédente puis un briefing de cinq minutes. Dès 17 h 45, l’équipe est aux
+        consoles. À 19 h 05, le simulateur est mis en pause pour dix minutes, et les
+        deux équipes ne discutent pas de la séance. À 20 h 05, le directeur de vol passe
+        la main et le débriefing à chaud commence : les opérateurs d’abord, puis un
+        observateur par poste. Les dernières minutes servent au sondage et aux exports.
+    do:
+      - {js: 'EX.play(''evening'', ${say})'}
+    question:
+      type: truefalse
+      text:
+        en: "During the break the two teams compare notes on what has happened so far."
+        fr: "Pendant la pause, les deux équipes comparent leurs notes sur ce qui s’est passé."
+      answer: false
+
+  - id: failures
+    title: {en: "Failures, and how the instructor answers", fr: "Les pannes, et comment répond l’enseignant"}
+    capture: >-
+      simday.html scene failures.
+    say:
+      en: >-
+        The instructor injects failures during the session. Nobody is told which, or
+        when. During the session the instructor plays the ground station network and the
+        mission manager, and answers only in those roles, so ask as you would in a real
+        control room. Finishing every card is not required for a good mark. A team that
+        stops, finds the cause and recovers the spacecraft safely scores above a team
+        that finishes quickly on luck.
+      fr: >-
+        L’enseignant injecte des pannes pendant la séance. Personne ne sait lesquelles,
+        ni quand. Pendant la séance, l’enseignant joue le réseau des stations sol et le
+        responsable de mission, et ne répond que dans ces rôles : interrogez-le comme
+        dans une vraie salle de contrôle. Finir toutes les fiches n’est pas exigé pour
+        une bonne note. Une équipe qui s’arrête, trouve la cause et rétablit le
+        satellite en sécurité obtient plus qu’une équipe qui finit vite grâce à la
+        chance.
+    do:
+      - {js: 'EX.play(''failures'', ${say})'}
+    question:
+      type: multichoice
+      text:
+        en: "An alarm appears that no card you have open explains. What scores best?"
+        fr: "Une alarme apparaît, qu’aucune fiche ouverte n’explique. Qu’est-ce qui obtient le plus ?"
+      options:
+        - text: {en: "Stop, make the spacecraft safe, find the cause, then recover.", fr: "S’arrêter, mettre le satellite en sécurité, trouver la cause, puis rétablir."}
+          correct: true
+        - text: {en: "Carry on with the card to finish it in time.", fr: "Continuer la fiche pour la finir à temps."}
+          why: {en: "Finishing every card is not required; a safe recovery is.", fr: "Finir toutes les fiches n’est pas exigé ; un rétablissement sûr l’est."}
+        - text: {en: "Ask the instructor which failure it is.", fr: "Demander à l’enseignant de quelle panne il s’agit."}
+          why: {en: "The instructor answers only as the ground network and the mission manager.", fr: "L’enseignant ne répond que comme réseau sol et responsable de mission."}
+
+  - id: rubric
+    title: {en: "What operators are marked on", fr: "Ce sur quoi les opérateurs sont notés"}
+    capture: >-
+      simday.html scene rubric.
+    say:
+      en: >-
+        The operator session is fifteen percent of the course grade. The team is marked
+        during the session, position by position, on four rows of the programme rubric:
+        decision under uncertainty, use of the simulation, collaboration across
+        disciplines, and, for SYS 5186, technical decision leadership, since graduate
+        students lead a sub-area of the team's operations. Members receive the team's
+        mark, moved one level up or down where a person's own contribution clearly
+        differs.
+      fr: >-
+        La séance d’exploitation compte pour quinze pour cent de la note du cours.
+        L’équipe est notée pendant la séance, poste par poste, sur quatre lignes de la
+        grille du programme : la décision en situation d’incertitude, l’usage de la
+        simulation, la collaboration entre disciplines et, pour SYS 5186, la direction
+        des décisions techniques, puisque les étudiantes et étudiants des cycles
+        supérieurs dirigent une partie de l’exploitation de l’équipe. Les membres
+        reçoivent la note de l’équipe, montée ou baissée d’un niveau quand la
+        contribution d’une personne diffère nettement.
+    do:
+      - {js: 'EX.play(''rubric'', ${say})'}
+
+  - id: handin
+    title: {en: "What to hand in, and what to export before leaving", fr: "Ce qu’il faut remettre, et exporter avant de partir"}
+    capture: >-
+      simday.html scene handin.
+    say:
+      en: >-
+        Operators submit the decision log of the live session, with the console log
+        attached: the decisions you took or advised, each with what you saw in
+        telemetry, the options, your choice and its result. Observers keep the
+        observation log during the session and write the critique report afterwards,
+        which has its own brief. Both are due in Brightspace on the Thursday after your
+        session at 23:59. Before you leave the room, export your logbook and the console
+        log, or, as an observer, your timed comments.
+      fr: >-
+        Les opérateurs remettent le journal de décisions de la séance, avec le journal
+        de console en pièce jointe : les décisions prises ou conseillées, chacune avec
+        ce que montrait la télémesure, les options, votre choix et son résultat. Les
+        observateurs tiennent le journal d’observation pendant la séance et rédigent
+        ensuite le rapport critique, qui a ses propres consignes. Les deux se remettent
+        dans Brightspace le jeudi qui suit votre séance, à 23 h 59. Avant de quitter la
+        salle, exportez votre journal de bord et le journal de console, ou, comme
+        observateur, vos commentaires horodatés.
+    do:
+      - {js: 'EX.play(''handin'', ${say})'}
+    question:
+      type: truefalse
+      text:
+        en: "Observers hand in an observation log and, afterwards, a critique report."
+        fr: "Les observateurs remettent un journal d’observation puis, ensuite, un rapport critique."
+      answer: true

@@ -403,7 +403,8 @@ def test_page_script_handles_coming_soon_and_unusable_cards():
     t = pt.build_page(pt.Config(), request_host="h", user=None)
     for m in re.finditer(r'<a class="pt-tile[^"]*" id="[^"]+" href="([^"]+)" data-href="([^"]+)"', t):
         assert m.group(1) == m.group(2)
-    assert len(re.findall(r'<a class="pt-tile', t)) == len(pt.SERVICES) + len(pc.ENG_TOOLS) + 3   # videos, worked example, drafts
+    # videos, worked example, drafts, and the class administration (c2o_registry/admin.py)
+    assert len(re.findall(r'<a class="pt-tile', t)) == len(pt.SERVICES) + len(pc.ENG_TOOLS) + 4
 
 
 def test_page_css_respects_the_accessibility_rules():

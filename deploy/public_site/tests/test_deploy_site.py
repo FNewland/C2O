@@ -54,11 +54,12 @@ if pos[:3] == ["compute", "url-maps", "import"]:
     shutil.copy(opt("--source"), os.path.join(d, pos[3] + ".yaml")); out()
 if pos[:3] == ["iap", "settings", "set"]:
     shutil.copy(pos[3], os.path.join(d, "iap.yaml")); out()
-if pos[:3] == ["storage", "buckets", "add-iam-policy-binding"] and "iam" in fail:
+if pos[:3] == ["storage", "buckets", "add-iam-policy-binding"] and "iam" in fail and opt("--member") == "allUsers":
     sys.stderr.write("ERROR: One or more users named in the policy do not belong to a permitted customer.\n"); out("", 1)
 if pos[:3] == ["storage", "buckets", "get-iam-policy"]:
     out(json.dumps({"bindings": [{"role": "roles/storage.objectViewer", "members": ["allUsers"]}]}))
 if pos[:3] == ["storage", "buckets", "describe"] and "bucket" in os.environ.get("STUB_HAVE", ""): out("b")
+if pos[:2] == ["functions", "describe"] and "uri" in fmt: out("https://c2o-controller-test.a.run.app")  # timetable controller
 if "describe" in pos or "list-instances" in pos or pos[-1:] == ["list"]: out("", 1)
 if pos[:3] == ["secrets", "versions", "add"]: sys.stdin.read()
 out()
@@ -152,7 +153,8 @@ def test_without_the_public_site_the_apex_keeps_the_welcome_page(env):
     um = yaml.safe_load((stub / "c2o-urlmap.yaml").read_text())
     hosts = {h["hosts"][0]: h["pathMatcher"] for h in um["hostRules"]}
     assert hosts["c2o.live"] == "portal" and hosts["app.c2o.live"] == "portal"
-    assert not any(c[:2] == ["storage", "buckets"] for c in calls(stub))
+    # no public-site bucket (the timetable controller's private bucket is another matter)
+    assert not any(c[:2] == ["storage", "buckets"] and "c2o-test-site" in " ".join(c) for c in calls(stub))
 
 
 def test_a_refused_public_binding_is_explained(env):

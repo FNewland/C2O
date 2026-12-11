@@ -1,0 +1,186 @@
+# Winter 2027 (WP3), NEW-SEAT-STR. Introduces the Structures and configuration role (SpaceCDF seat `structures_engineer`) before the
+# subteam weeks. Homework of week 2 for the people who hold the role; everyone by week 4.
+#
+# CAPTURE AFTER WP6 AND WP7 LAND: the role model (several people per role) and the guided task
+# list with the always-open logbook are being built now. Each step's ``capture`` says what must be
+# on screen; the ``do`` actions are placeholders until then. When both have landed: write the
+# actions against the real screens, run ``python -m c2ovideo validate V-SEAT-09``, a silent take
+# (``build V-SEAT-09 --tts silence --lang en``), and remove ``hold``.
+id: V-SEAT-09
+new_id: NEW-SEAT-STR
+week: 3
+length_min: 5
+audience: all
+waits_on: [WP6, WP7]
+hold: "capture after WP6 (roles in the room, several people per role) and WP7 (guided task list, logbook) land"
+title:
+  en: "Your subteam: Structures and configuration"
+  fr: "Votre sous-équipe : Structures et configuration"
+summary:
+  en: "The Structures and configuration role in SpaceCDF: the mass budget, the envelope and the layout; the CubeSat Design Specification; centre of gravity, deployables and the launch option; asking for mass back; the first tasks of week 3."
+  fr: "Le rôle Structures et configuration dans SpaceCDF : bilan de masse, enveloppe et agencement ; la spécification CubeSat ; centre de gravité, déployables et option de lancement ; demander de la masse en retour ; les premières tâches de la semaine 3."
+outcome:
+  en: "After this video you know what the Structures and configuration role owns, who it works with, and your first three tasks in week 3."
+  fr: "Après cette vidéo, vous savez ce que possède le rôle Structures et configuration, avec qui il travaille, et quelles sont vos trois premières tâches de la semaine 3."
+apps:
+  spacecdf: default
+ties:
+  decisions: [D-3.4-FORMFACTOR, D-1.3-FOS]
+sources:
+  - design/configs/seats.yaml
+  - design/frontend/src/guide/tasks.ts
+  - design/frontend/src/guide/content.ts
+  - design/docs/orbit_north/winter2027/templates/design_roles.en.md
+
+setup:
+  - {goto: {app: spacecdf, path: '/?lang={lang}'}}
+
+steps:
+  - id: owns
+    title: {en: "What the role owns", fr: "Ce que possède le rôle"}
+    capture: >-
+      AFTER WP6/WP7: SpaceCDF on the class mission, signed in as an invented student who
+      holds the Structures and configuration role (several people share it), guided task
+      list for week 3 open, logbook open beside the work. Open on the spacecraft view with
+      the envelope and centre of gravity shown; ring Mass properties.
+    say:
+      en: >-
+        Structures and configuration owns the mass budget, the envelope the spacecraft
+        must fit in, and where each unit sits. In SpaceCDF the role opens on the
+        spacecraft view: the envelope from the CubeSat Design Specification, the centre
+        of gravity, and the mass properties.
+      fr: >-
+        Structures et configuration possède le bilan de masse, l’enveloppe dans laquelle
+        le satellite doit tenir, et l’emplacement de chaque équipement. Dans SpaceCDF,
+        le rôle s’ouvre sur la vue du satellite : l’enveloppe tirée de la spécification
+        CubeSat, le centre de gravité et les propriétés de masse.
+    do:
+      - {wait: 1.0}
+
+  - id: cds
+    title: {en: "The CubeSat Design Specification limits", fr: "Les limites de la spécification CubeSat"}
+    capture: >-
+      Spacecraft view › CDS compliance matrix with one red line (centre of gravity
+      offset).
+    say:
+      en: >-
+        A CubeSat flies in a deployer, and the CubeSat Design Specification sets what
+        fits: the outer dimensions, the maximum mass for each size, how far the centre
+        of gravity may sit from the geometric centre, and the rails that must stay
+        clear. The tool checks the design against those limits. A failed check is a
+        launch problem, so it comes first.
+      fr: >-
+        Un CubeSat vole dans un déployeur, et la spécification CubeSat fixe ce qui y
+        entre : les dimensions extérieures, la masse maximale pour chaque format,
+        l’écart admis entre le centre de gravité et le centre géométrique, et les rails
+        qui doivent rester dégagés. L’outil vérifie la conception par rapport à ces
+        limites. Une vérification manquée est un problème de lancement : elle passe donc
+        en premier.
+    do:
+      - {wait: 1.0}
+
+  - id: cg
+    title: {en: "Centre of gravity, deployables and the launch option", fr: "Centre de gravité, déployables et option de lancement"}
+    capture: >-
+      Spacecraft view: move the battery one slot and show the centre of gravity and
+      inertia update.
+    say:
+      en: >-
+        The launch option the class chose in week 1 fixes the deployer, and with it the
+        size and mass you can use. Heavy units, such as the battery or a propulsion
+        tank, move the centre of gravity. Deployable panels and antennas must fold
+        inside the envelope and open in orbit. Each placement you choose changes the
+        inertia that attitude and orbit control, the AOCS, sizes its wheels with, so
+        tell the AOCS role when it changes.
+      fr: >-
+        L’option de lancement choisie par la classe en semaine 1 fixe le déployeur, et
+        avec lui le format et la masse disponibles. Les équipements lourds, comme la
+        batterie ou un réservoir de propulsion, déplacent le centre de gravité. Les
+        panneaux et antennes déployables doivent se replier dans l’enveloppe et s’ouvrir
+        en orbite. Chaque emplacement choisi change l’inertie avec laquelle le système
+        de contrôle d’attitude et d’orbite, le SCAO, dimensionne ses roues : prévenez le
+        rôle SCAO quand elle change.
+    do:
+      - {wait: 1.0}
+    question:
+      type: truefalse
+      text:
+        en: "Moving the battery can change the inertia that AOCS uses to size the wheels."
+        fr: "Déplacer la batterie peut changer l’inertie que le SCAO utilise pour dimensionner les roues."
+      answer: true
+
+  - id: giveback
+    title: {en: "Asking other roles to give mass back", fr: "Demander aux autres rôles de rendre de la masse"}
+    capture: >-
+      Budget › mass roll-up over the limit; a proposal to Payload asking for 150 g back
+      (WP6).
+    say:
+      en: >-
+        When the total with its margins goes over the limit, you do not cut another
+        role's mass yourself. You show the roll-up, name the largest lines and the ones
+        that grew most, and send a proposal to each owner asking for a number. They
+        answer with what they can give and what it costs them. The result is recorded as
+        a decision.
+      fr: >-
+        Quand le total avec ses marges dépasse la limite, vous ne réduisez pas vous-même
+        la masse d’un autre rôle. Vous montrez le cumul, nommez les plus grosses lignes
+        et celles qui ont le plus augmenté, et envoyez à chaque responsable une
+        proposition qui demande une valeur. Chacun répond avec ce qu’il peut céder et ce
+        que cela lui coûte. Le résultat est consigné comme une décision.
+    do:
+      - {wait: 1.0}
+    question:
+      type: multichoice
+      text:
+        en: "The mass total with margins is over the limit. What does Structures do first?"
+        fr: "Le total de masse avec marges dépasse la limite. Que fait d’abord Structures ?"
+      options:
+        - text: {en: "Show the roll-up and send each owner of a large or growing line a proposal asking for a number.", fr: "Montrer le cumul et envoyer à chaque responsable d’une ligne grosse ou en hausse une proposition demandant une valeur."}
+          correct: true
+        - text: {en: "Reduce the largest line in the tool.", fr: "Réduire la plus grosse ligne dans l’outil."}
+          why: {en: "Each value belongs to one role; you propose a change to its owner.", fr: "Chaque valeur appartient à un rôle ; vous proposez un changement à son responsable."}
+        - text: {en: "Use the system margin.", fr: "Utiliser la marge système."}
+          why: {en: "The system margin is a decision for Systems and the team leader, after the subteams have looked for mass.", fr: "La marge système relève de l’ingénierie système et du chef d’équipe, après que les sous-équipes ont cherché de la masse."}
+
+  - id: tasks
+    title: {en: "Your first three tasks in week 3", fr: "Vos trois premières tâches de la semaine 3"}
+    capture: >-
+      The task list with the first three week 3 tasks highlighted in turn (Read what your
+      subsystem must do; Put your own numbers in; Choose the architecture of your
+      subsystem), pressing each one to show the tab it opens (Requirements at subsystem
+      level; Budget; Decide › Trade studies).
+    say:
+      en: >-
+        Your first three tasks in week 3 are at the top of your task list, in order, and
+        each one opens the place in the tool where it is done. First, read what your
+        subsystem must do: the requirements Systems flowed down to you, at the subsystem
+        level. Second, put your own numbers in: in the budget, your subsystem's mass and
+        average power, replacing the starting values. Third, choose the architecture of
+        your subsystem as a trade in Decide, with at least two candidates and the reason
+        the runner-up lost. Sizing, with a second option to compare, comes next.
+      fr: >-
+        Vos trois premières tâches de la semaine 3 sont en tête de votre liste de
+        tâches, dans l’ordre, et chacune ouvre l’endroit de l’outil où elle se fait.
+        D’abord, lisez ce que votre sous-système doit faire : les exigences que
+        l’ingénierie système vous a attribuées, au niveau du sous-système. Ensuite,
+        saisissez vos propres valeurs : dans le bilan, la masse et la puissance moyenne
+        de votre sous-système, à la place des valeurs de départ. Enfin, choisissez
+        l’architecture de votre sous-système par un compromis dans Décider, avec au
+        moins deux candidates et la raison du rejet de la suivante. Le dimensionnement,
+        avec une deuxième option à comparer, vient ensuite.
+    do:
+      - {wait: 1.0}
+
+  - id: people
+    title: {en: "Who to talk to in the first hour", fr: "À qui parler pendant la première heure"}
+    capture: >-
+      Role list of the room; ring Payload, Power, AOCS.
+    say:
+      en: >-
+        In the first hour, talk to every role about its mass, starting with Payload and
+        Power, and to AOCS about inertia.
+      fr: >-
+        Pendant la première heure, parlez à chaque rôle de sa masse, en commençant par
+        Charge utile et Puissance, et au SCAO de l’inertie.
+    do:
+      - {wait: 1.0}

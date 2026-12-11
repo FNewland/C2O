@@ -9,6 +9,7 @@ import yaml
 from .storyboard import ROOT
 
 FILE = ROOT / "course_order.yaml"
+NEW_IDS = ROOT / "new_video_ids.yaml"
 
 
 @lru_cache(maxsize=1)
@@ -61,3 +62,17 @@ def sort_catalog(cat: dict) -> dict:
     cat["videos"].sort(key=lambda v: (v.get("week") or 99, v.get("order", 10_000), v["id"]))
     cat["weeks"] = weeks()
     return cat
+
+
+@lru_cache(maxsize=1)
+def new_ids() -> dict:
+    """WP1's working ids of the winter 2027 videos (NEW-…) -> {id, week, min, waits_on}."""
+    if not NEW_IDS.exists():
+        return {}
+    return (yaml.safe_load(NEW_IDS.read_text(encoding="utf-8")) or {}).get("new_ids") or {}
+
+
+def pipeline_id(vid: str) -> str:
+    """The pipeline id of ``vid``: itself, or the V-… id a NEW-… working id maps to."""
+    e = new_ids().get(vid)
+    return e["id"] if e else vid

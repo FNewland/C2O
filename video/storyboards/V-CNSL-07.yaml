@@ -1,0 +1,187 @@
+# Winter 2027 (WP3), NEW-CONSOLE-PROP. The Propulsion console (position `propulsion`) in use during LEOP and
+# commissioning. Homework of week 8 for its operators and observers in both teams.
+# Cards confirmed against sim/configs/eosat1/procedures/procedure_index.yaml (required_positions,
+# position_roles) on 11 December 2026.
+# CAPTURE AFTER WP5 LANDS: mission control is gaining several operators per position, the Garnet
+# and Grey teams, the observer view with timed comments, and timetable gating. Each step's
+# ``capture`` says what must be on screen; the ``do`` actions are placeholders. When WP5 has
+# landed: write the actions (the setup already loads the breakpoint and opens the position),
+# validate, take a silent capture (``build V-CNSL-07 --tts silence --lang en``) and remove ``hold``.
+id: V-CNSL-07
+new_id: NEW-CONSOLE-PROP
+week: 9
+length_min: 6
+audience: [propulsion]
+waits_on: [WP5]
+hold: "capture after WP5 lands: several operators per position, Garnet and Grey teams, observer view, timetable gating"
+title:
+  en: "At the console: Propulsion"
+  fr: "À la console : Propulsion"
+summary:
+  en: "The Propulsion console: the displays to keep open, what to watch while the thruster is off, supporting Flight Dynamics and Power, CTG-028 and the conditions for a firing, the loop, and what the observer watches."
+  fr: "La console de propulsion : les affichages à garder ouverts, quoi surveiller propulseur éteint, l’appui à la dynamique de vol et à Puissance, CTG-028 et les conditions d’un tir, la boucle, et ce que surveille l’observateur."
+outcome:
+  en: "After this video you can keep the right displays open at the Propulsion console, know the cards where it does most, and make its calls on the loop."
+  fr: "Après cette vidéo, vous savez garder les bons affichages ouverts à la console Propulsion, connaissez les fiches où elle agit le plus, et savez faire ses annonces sur la boucle."
+apps:
+  mcs: default
+fresh_stack: sim
+ties:
+  cards: [CTG-028, NOM-013]
+sources:
+  - sim/configs/eosat1/mcs/positions.yaml
+  - sim/configs/eosat1/procedures/procedure_index.yaml
+  - design/docs/orbit_north/winter2027/templates/ops_roles.en.md
+  - sim/configs/eosat1/procedures/contingency/propulsion_anomaly.md
+  - sim/configs/eosat1/procedures/nominal/orbit_manoeuvre_execution.md
+
+setup:
+  - {api: {app: instructor, json: {name: card-COM-005, type: load_breakpoint}, method: POST, path: /api/command}}
+  - {wait: 2}
+  - {goto: {app: mcs, path: '/?lang={lang}&position=propulsion', settle: 4}}
+
+steps:
+  - id: displays
+    title: {en: "The displays to keep open", fr: "Les affichages à garder ouverts"}
+    capture: >-
+      AFTER WP5: MCS at position propulsion, team Garnet, invented operator, breakpoint
+      card-COM-005. Ring the PROP tab (state, propellant mass, reservoir temperature),
+      then the TCS tab's thruster heater.
+    say:
+      en: >-
+        EOSAT-1 carries a small electric thruster fed from an iodine reservoir. It
+        exists for collision avoidance and for disposal at the end of the mission. The
+        Propulsion console shows the overview, the propulsion tab, the thermal tab,
+        since the reservoir heater is a thermal circuit, commanding, procedures, trends
+        and the manual.
+      fr: >-
+        EOSAT-1 porte un petit propulseur électrique alimenté par un réservoir d’iode.
+        Il sert à l’évitement de collision et au retrait de service en fin de mission.
+        La console de propulsion montre la vue d’ensemble, l’onglet propulsion, l’onglet
+        thermique, puisque le réchauffeur du réservoir est un circuit thermique, la
+        commande, les procédures, les tendances et le manuel.
+    do:
+      - {wait: 1.0}
+
+  - id: idle
+    title: {en: "While the thruster is off", fr: "Propulseur éteint"}
+    capture: >-
+      AFTER WP5: MCS at position propulsion, team Garnet, invented operator, breakpoint
+      card-COM-005. Trend of propellant mass flat and reservoir temperature steady;
+      alternative take on scenario prop_slow_leak showing the mass trend falling.
+    say:
+      en: >-
+        In the launch and early orbit phase, LEOP, and in commissioning the propulsion
+        line is off, and it should stay off. You watch the propulsion state, the
+        propellant mass and its trend, and the reservoir temperature. A reservoir that
+        warms without a command, or a propellant mass that falls while nothing fires, is
+        an early sign of trouble: report it at once.
+      fr: >-
+        Pendant la phase de lancement et de début d’orbite, la LEOP, et la mise en
+        service, la ligne de propulsion est éteinte, et doit le rester. Vous surveillez
+        l’état de la propulsion, la masse d’ergols et sa tendance, et la température du
+        réservoir. Un réservoir qui se réchauffe sans commande, ou une masse d’ergols
+        qui baisse alors que rien ne pousse, est un signe précoce de problème :
+        signalez-le aussitôt.
+    do:
+      - {wait: 1.0}
+    question:
+      type: truefalse
+      text:
+        en: "A propellant mass that falls while the thruster is off should be reported at once."
+        fr: "Une masse d’ergols qui baisse alors que le propulseur est éteint doit être signalée aussitôt."
+      answer: true
+
+  - id: support
+    title: {en: "Supporting Flight Dynamics and Power", fr: "Appuyer la dynamique de vol et Puissance"}
+    capture: >-
+      AFTER WP5: MCS at position propulsion, team Garnet, invented operator, breakpoint
+      card-COM-005. Poll drawer with the answer 'go, propulsion line off as expected'; the
+      read-only PROP view at the aocs position for comparison.
+    say:
+      en: >-
+        Before any firing, Flight Dynamics computes the manoeuvre and Propulsion
+        executes it. Power and Thermal switches the propulsion line on and off, and must
+        have the energy: the reservoir warm-up, ignition and firing all draw from the
+        battery. In LEOP and commissioning your answer to each poll is propulsion line
+        off, as expected, and your work is to know the state you will hand over for the
+        first manoeuvre.
+      fr: >-
+        Avant tout tir, la dynamique de vol calcule la manœuvre et la propulsion
+        l’exécute. Puissance et thermique allume et éteint la ligne de propulsion, et
+        doit disposer de l’énergie : le préchauffage du réservoir, l’allumage et le tir
+        puisent tous dans la batterie. En LEOP et en mise en service, votre réponse à
+        chaque scrutin est « ligne de propulsion éteinte, comme prévu », et votre
+        travail consiste à connaître l’état que vous transmettrez pour la première
+        manœuvre.
+    do:
+      - {wait: 1.0}
+
+  - id: ctg028
+    title: {en: "CTG-028 and the conditions for a firing", fr: "CTG-028 et les conditions d’un tir"}
+    capture: >-
+      AFTER WP5: MCS at position propulsion, team Garnet, invented operator, breakpoint
+      card-COM-005. Procedures tab: CTG-028 open beside the PROP tab with the arm-inhibit
+      mask shown.
+    say:
+      en: >-
+        A firing needs every condition met: the spacecraft in sunlight with enough
+        sunlight left for the whole arc, the reservoir warmed into its arming band, the
+        propulsion line powered, and the Flight Director's go. The thruster refuses to
+        arm if an interlock is not met, and says which. When something goes wrong,
+        contingency procedure CTG-028 makes the thruster safe and, above all,
+        establishes how much velocity change remains for collision avoidance and
+        disposal.
+      fr: >-
+        Un tir demande que toutes les conditions soient réunies : le satellite au
+        soleil, avec assez de temps d’ensoleillement pour tout l’arc, le réservoir
+        chauffé dans sa plage d’armement, la ligne de propulsion alimentée, et le go du
+        directeur de vol. Le propulseur refuse de s’armer si un verrouillage n’est pas
+        satisfait, et indique lequel. En cas de problème, la procédure de contingence
+        CTG-028 met le propulseur en sécurité et, surtout, établit quel incrément de
+        vitesse reste disponible pour l’évitement de collision et le retrait de service.
+    do:
+      - {wait: 1.0}
+    question:
+      type: multichoice
+      text:
+        en: "What is the main aim of CTG-028?"
+        fr: "Quel est le but principal de CTG-028 ?"
+      options:
+        - text: {en: "Make the thruster safe and know how much velocity change remains for collision avoidance and disposal.", fr: "Mettre le propulseur en sécurité et savoir quel incrément de vitesse reste pour l’évitement de collision et le retrait."}
+          correct: true
+        - text: {en: "Fire again at once to finish the manoeuvre.", fr: "Tirer de nouveau tout de suite pour finir la manœuvre."}
+        - text: {en: "Switch off Power and Thermal.", fr: "Éteindre Puissance et thermique."}
+
+  - id: loop
+    title: {en: "What to say on the loop, and when", fr: "Que dire sur la boucle, et quand"}
+    capture: >-
+      AFTER WP5: MCS at position propulsion, team Garnet, invented operator, breakpoint
+      card-COM-005. Voice loops panel.
+    say:
+      en: >-
+        Answer each poll with the propulsion state, call Flight if the reservoir
+        temperature or the propellant mass changes without a command, and during a
+        firing report arming, ignition and the end of the arc.
+      fr: >-
+        Répondez à chaque scrutin avec l’état de la propulsion, appelez le directeur de
+        vol si la température du réservoir ou la masse d’ergols change sans commande, et
+        pendant un tir annoncez l’armement, l’allumage et la fin de l’arc.
+    do:
+      - {wait: 1.0}
+
+  - id: observer
+    title: {en: "What the observer of this position watches", fr: "Ce que surveille l’observateur de ce poste"}
+    capture: >-
+      AFTER WP5: observer view of the propulsion position with one comment tagged P.
+    say:
+      en: >-
+        The observer of Propulsion watches whether the propulsion state was confirmed in
+        each poll, whether unexpected changes were reported, and, in a firing, whether
+        every condition was checked before arming.
+      fr: >-
+        L’observateur de la propulsion vérifie que l’état de la propulsion est confirmé
+        à chaque scrutin, que les changements inattendus sont signalés, et, lors d’un
+        tir, que chaque condition est vérifiée avant l’armement.
+    do:
+      - {wait: 1.0}

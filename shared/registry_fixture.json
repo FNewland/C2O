@@ -1,0 +1,2300 @@
+{
+ "c2o_registry": 1,
+ "kind": "fixture",
+ "note": "Invented people only. Shape: docs/plan_2027-01/CLASS_REGISTRY.md. Regenerate with: python sim/tools/c2o_registry/fixture.py",
+ "domain": "c2o.live",
+ "time_zone": "America/Toronto",
+ "instructors": [
+  "instructor.demo@c2o.live"
+ ],
+ "classes": [
+  {
+   "id": "orbit-north-2027w",
+   "title": {
+    "en": "ORBIT NORTH (GNG 3100 / SYS 5186), winter 2027",
+    "fr": "ORBIT NORTH (GNG 3100 / SYS 5186), hiver 2027"
+   },
+   "term": {
+    "starts": "2027-01-11",
+    "ends": "2027-04-14"
+   },
+   "state": "active",
+   "people": [
+    {
+     "id": "amelie-tremblay",
+     "given": "Amélie",
+     "family": "Tremblay",
+     "lang": "fr",
+     "level": "ug",
+     "account": "amelie.tremblay@c2o.live",
+     "contact": "amelie.tremblay@example.org",
+     "status": "active",
+     "account_state": "active",
+     "twosv": true
+    },
+    {
+     "id": "etienne-gagnon",
+     "given": "Étienne",
+     "family": "Gagnon",
+     "lang": "fr",
+     "level": "grad",
+     "account": "etienne.gagnon@c2o.live",
+     "contact": "etienne.gagnon@example.org",
+     "status": "active",
+     "account_state": "active",
+     "twosv": true
+    },
+    {
+     "id": "zoe-nakamura",
+     "given": "Zoë",
+     "family": "Nakamura",
+     "lang": "en",
+     "level": "ug",
+     "account": "zoe.nakamura@c2o.live",
+     "contact": "zoe.nakamura@example.org",
+     "status": "active",
+     "account_state": "active",
+     "twosv": true
+    },
+    {
+     "id": "jean-francois-cote",
+     "given": "Jean-François",
+     "family": "Côté",
+     "lang": "fr",
+     "level": "ug",
+     "account": "jean-francois.cote@c2o.live",
+     "contact": "jean-francois.cote@example.org",
+     "status": "active",
+     "account_state": "active",
+     "twosv": true
+    },
+    {
+     "id": "ngozi-okafor",
+     "given": "Ngozi",
+     "family": "Okafor",
+     "lang": "en",
+     "level": "grad",
+     "account": "ngozi.okafor@c2o.live",
+     "contact": "ngozi.okafor@example.org",
+     "status": "active",
+     "account_state": "active",
+     "twosv": true
+    },
+    {
+     "id": "mateo-garcia-lopez",
+     "given": "Mateo",
+     "family": "García López",
+     "lang": "en",
+     "level": "ug",
+     "account": "mateo.garcia-lopez@c2o.live",
+     "contact": "mateo.garcia-lopez@example.org",
+     "status": "active",
+     "account_state": "active",
+     "twosv": true
+    },
+    {
+     "id": "siobhan-oneill",
+     "given": "Siobhán",
+     "family": "O'Neill",
+     "lang": "en",
+     "level": "ug",
+     "account": "siobhan.oneill@c2o.live",
+     "contact": "siobhan.oneill@example.org",
+     "status": "active",
+     "account_state": "active",
+     "twosv": true
+    },
+    {
+     "id": "priya-raman",
+     "given": "Priya",
+     "family": "Raman",
+     "lang": "en",
+     "level": "grad",
+     "account": "priya.raman@c2o.live",
+     "contact": "priya.raman@example.org",
+     "status": "active",
+     "account_state": "active",
+     "twosv": true
+    },
+    {
+     "id": "wei-zhang",
+     "given": "Wei",
+     "family": "Zhang",
+     "lang": "en",
+     "level": "ug",
+     "account": "wei.zhang@c2o.live",
+     "contact": "wei.zhang@example.org",
+     "status": "active",
+     "account_state": "active",
+     "twosv": true
+    },
+    {
+     "id": "chloe-berube",
+     "given": "Chloé",
+     "family": "Bérubé",
+     "lang": "fr",
+     "level": "ug",
+     "account": "chloe.berube@c2o.live",
+     "contact": "chloe.berube@example.org",
+     "status": "active",
+     "account_state": "active",
+     "twosv": true
+    },
+    {
+     "id": "kwame-mensah",
+     "given": "Kwame",
+     "family": "Mensah",
+     "lang": "en",
+     "level": "ug",
+     "account": "kwame.mensah@c2o.live",
+     "contact": "kwame.mensah@example.org",
+     "status": "active",
+     "account_state": "active",
+     "twosv": true
+    },
+    {
+     "id": "ines-haddad",
+     "given": "Inès",
+     "family": "Haddad",
+     "lang": "fr",
+     "level": "grad",
+     "account": "ines.haddad@c2o.live",
+     "contact": "ines.haddad@example.org",
+     "status": "active",
+     "account_state": "active",
+     "twosv": true
+    },
+    {
+     "id": "lukas-becker",
+     "given": "Lukas",
+     "family": "Becker",
+     "lang": "en",
+     "level": "ug",
+     "account": "lukas.becker@c2o.live",
+     "contact": "lukas.becker@example.org",
+     "status": "active",
+     "account_state": "active",
+     "twosv": true
+    },
+    {
+     "id": "sofia-rossi",
+     "given": "Sofia",
+     "family": "Rossi",
+     "lang": "en",
+     "level": "ug",
+     "account": "sofia.rossi@c2o.live",
+     "contact": "sofia.rossi@example.org",
+     "status": "active",
+     "account_state": "active",
+     "twosv": true
+    },
+    {
+     "id": "mathis-lavoie",
+     "given": "Mathis",
+     "family": "Lavoie",
+     "lang": "fr",
+     "level": "ug",
+     "account": "mathis.lavoie@c2o.live",
+     "contact": "mathis.lavoie@example.org",
+     "status": "active",
+     "account_state": "active",
+     "twosv": true
+    },
+    {
+     "id": "aisha-rahman",
+     "given": "Aisha",
+     "family": "Rahman",
+     "lang": "en",
+     "level": "grad",
+     "account": "aisha.rahman@c2o.live",
+     "contact": "aisha.rahman@example.org",
+     "status": "active",
+     "account_state": "active",
+     "twosv": true
+    },
+    {
+     "id": "noah-thompson",
+     "given": "Noah",
+     "family": "Thompson",
+     "lang": "en",
+     "level": "ug",
+     "account": "noah.thompson@c2o.live",
+     "contact": "noah.thompson@example.org",
+     "status": "active",
+     "account_state": "active",
+     "twosv": true
+    },
+    {
+     "id": "lea-fortin",
+     "given": "Léa",
+     "family": "Fortin",
+     "lang": "fr",
+     "level": "ug",
+     "account": "lea.fortin@c2o.live",
+     "contact": "lea.fortin@example.org",
+     "status": "active",
+     "account_state": "active",
+     "twosv": true
+    },
+    {
+     "id": "daniel-kowalski",
+     "given": "Daniel",
+     "family": "Kowalski",
+     "lang": "en",
+     "level": "ug",
+     "account": "daniel.kowalski@c2o.live",
+     "contact": "daniel.kowalski@example.org",
+     "status": "active",
+     "account_state": "active",
+     "twosv": false
+    },
+    {
+     "id": "fatou-diallo",
+     "given": "Fatou",
+     "family": "Diallo",
+     "lang": "fr",
+     "level": "grad",
+     "account": "fatou.diallo@c2o.live",
+     "contact": "fatou.diallo@example.org",
+     "status": "active",
+     "account_state": "active",
+     "twosv": true
+    },
+    {
+     "id": "sam-lee",
+     "given": "Sam",
+     "family": "Lee",
+     "lang": "en",
+     "level": "ug",
+     "account": "sam.lee@c2o.live",
+     "contact": "sam.lee@example.org",
+     "status": "active",
+     "account_state": "active",
+     "twosv": true
+    },
+    {
+     "id": "sam-lee2",
+     "given": "Sam",
+     "family": "Lee",
+     "lang": "en",
+     "level": "grad",
+     "account": "sam.lee2@c2o.live",
+     "contact": "sam.lee2@example.org",
+     "status": "active",
+     "account_state": "active",
+     "twosv": true
+    },
+    {
+     "id": "olivia-chen",
+     "given": "Olivia",
+     "family": "Chen",
+     "lang": "en",
+     "level": "ug",
+     "account": "olivia.chen@c2o.live",
+     "contact": "olivia.chen@example.org",
+     "status": "active",
+     "account_state": "active",
+     "twosv": true
+    },
+    {
+     "id": "gabriel-roy",
+     "given": "Gabriel",
+     "family": "Roy",
+     "lang": "fr",
+     "level": "ug",
+     "account": "gabriel.roy@c2o.live",
+     "contact": "gabriel.roy@example.org",
+     "status": "active",
+     "account_state": "active",
+     "twosv": true
+    },
+    {
+     "id": "hana-yilmaz",
+     "given": "Hana",
+     "family": "Yilmaz",
+     "lang": "en",
+     "level": "grad",
+     "account": "hana.yilmaz@c2o.live",
+     "contact": "hana.yilmaz@example.org",
+     "status": "active",
+     "account_state": "prepared",
+     "twosv": null
+    },
+    {
+     "id": "maelle-pelletier",
+     "given": "Maëlle",
+     "family": "Pelletier",
+     "lang": "fr",
+     "level": "ug",
+     "account": "maelle.pelletier@c2o.live",
+     "contact": "maelle.pelletier@example.org",
+     "status": "active",
+     "account_state": "active",
+     "twosv": true
+    }
+   ],
+   "missions": [
+    {
+     "id": "boreale",
+     "title": {
+      "en": "BORÉALE-1, Arctic sea-ice watch",
+      "fr": "BORÉALE-1, veille de la banquise arctique"
+     },
+     "kind": "design",
+     "from": "blank",
+     "spacecdf_study": null
+    },
+    {
+     "id": "eosat1",
+     "title": {
+      "en": "EOSAT-1 worked example",
+      "fr": "Exemple traité EOSAT-1"
+     },
+     "kind": "example",
+     "from": "eosat1",
+     "spacecdf_study": null
+    }
+   ],
+   "design": {
+    "mission": "boreale",
+    "preset": "9",
+    "optional": [
+     "propulsion_engineer"
+    ],
+    "roles": {
+     "team_leader": [
+      "etienne-gagnon",
+      "priya-raman"
+     ],
+     "systems_engineer": [
+      "ngozi-okafor",
+      "aisha-rahman",
+      "sam-lee2",
+      "fatou-diallo"
+     ],
+     "mission_analyst": [
+      "zoe-nakamura",
+      "mathis-lavoie",
+      "lea-fortin"
+     ],
+     "payload_lead": [
+      "ines-haddad",
+      "wei-zhang",
+      "olivia-chen"
+     ],
+     "power_engineer": [
+      "kwame-mensah",
+      "chloe-berube",
+      "noah-thompson"
+     ],
+     "aocs_engineer": [
+      "lukas-becker",
+      "jean-francois-cote",
+      "hana-yilmaz"
+     ],
+     "comms_engineer": [
+      "sofia-rossi",
+      "gabriel-roy",
+      "sam-lee"
+     ],
+     "thermal_engineer": [
+      "daniel-kowalski",
+      "maelle-pelletier"
+     ],
+     "structures_engineer": [
+      "amelie-tremblay",
+      "mateo-garcia-lopez",
+      "siobhan-oneill"
+     ],
+     "propulsion_engineer": [
+      "fatou-diallo"
+     ],
+     "customer": [
+      "amelie-tremblay",
+      "etienne-gagnon",
+      "zoe-nakamura",
+      "jean-francois-cote",
+      "ngozi-okafor",
+      "mateo-garcia-lopez",
+      "siobhan-oneill",
+      "priya-raman",
+      "wei-zhang",
+      "chloe-berube",
+      "kwame-mensah",
+      "ines-haddad",
+      "lukas-becker",
+      "sofia-rossi",
+      "mathis-lavoie",
+      "aisha-rahman",
+      "noah-thompson",
+      "lea-fortin",
+      "daniel-kowalski",
+      "fatou-diallo",
+      "sam-lee",
+      "sam-lee2",
+      "olivia-chen",
+      "gabriel-roy",
+      "hana-yilmaz",
+      "maelle-pelletier"
+     ],
+     "observer": []
+    }
+   },
+   "teams": {
+    "garnet": {
+     "members": [
+      "amelie-tremblay",
+      "chloe-berube",
+      "etienne-gagnon",
+      "ines-haddad",
+      "jean-francois-cote",
+      "kwame-mensah",
+      "lukas-becker",
+      "mateo-garcia-lopez",
+      "ngozi-okafor",
+      "priya-raman",
+      "siobhan-oneill",
+      "wei-zhang",
+      "zoe-nakamura"
+     ]
+    },
+    "grey": {
+     "members": [
+      "aisha-rahman",
+      "daniel-kowalski",
+      "fatou-diallo",
+      "gabriel-roy",
+      "hana-yilmaz",
+      "lea-fortin",
+      "maelle-pelletier",
+      "mathis-lavoie",
+      "noah-thompson",
+      "olivia-chen",
+      "sam-lee",
+      "sam-lee2",
+      "sofia-rossi"
+     ]
+    }
+   },
+   "ops": {
+    "garnet": {
+     "flight_director": {
+      "operators": [
+       "etienne-gagnon"
+      ],
+      "observers": [
+       "aisha-rahman"
+      ]
+     },
+     "eps_tcs": {
+      "operators": [
+       "amelie-tremblay",
+       "kwame-mensah"
+      ],
+      "observers": [
+       "noah-thompson"
+      ]
+     },
+     "aocs": {
+      "operators": [
+       "zoe-nakamura",
+       "lukas-becker"
+      ],
+      "observers": [
+       "lea-fortin"
+      ]
+     },
+     "ttc": {
+      "operators": [
+       "wei-zhang",
+       "chloe-berube",
+       "siobhan-oneill"
+      ],
+      "observers": [
+       "sam-lee"
+      ]
+     },
+     "payload_ops": {
+      "operators": [
+       "ines-haddad",
+       "mateo-garcia-lopez"
+      ],
+      "observers": [
+       "olivia-chen"
+      ]
+     },
+     "fdir_systems": {
+      "operators": [
+       "ngozi-okafor",
+       "priya-raman"
+      ],
+      "observers": [
+       "sam-lee2"
+      ]
+     },
+     "propulsion": {
+      "operators": [
+       "jean-francois-cote",
+       "ngozi-okafor"
+      ],
+      "observers": [
+       "fatou-diallo"
+      ]
+     }
+    },
+    "grey": {
+     "flight_director": {
+      "operators": [
+       "aisha-rahman"
+      ],
+      "observers": [
+       "etienne-gagnon"
+      ]
+     },
+     "eps_tcs": {
+      "operators": [
+       "noah-thompson",
+       "maelle-pelletier"
+      ],
+      "observers": [
+       "kwame-mensah"
+      ]
+     },
+     "aocs": {
+      "operators": [
+       "lea-fortin",
+       "gabriel-roy"
+      ],
+      "observers": [
+       "lukas-becker"
+      ]
+     },
+     "ttc": {
+      "operators": [
+       "sam-lee",
+       "daniel-kowalski"
+      ],
+      "observers": [
+       "wei-zhang"
+      ]
+     },
+     "payload_ops": {
+      "operators": [
+       "olivia-chen",
+       "hana-yilmaz"
+      ],
+      "observers": [
+       "ines-haddad"
+      ]
+     },
+     "fdir_systems": {
+      "operators": [
+       "sam-lee2",
+       "mathis-lavoie"
+      ],
+      "observers": [
+       "priya-raman"
+      ]
+     },
+     "propulsion": {
+      "operators": [
+       "fatou-diallo",
+       "sofia-rossi"
+      ],
+      "observers": [
+       "jean-francois-cote"
+      ]
+     }
+    }
+   },
+   "access": {
+    "missions": {
+     "boreale": {
+      "class": "edit"
+     },
+     "eosat1": {
+      "class": "view"
+     }
+    },
+    "sim": {
+     "configs": [
+      "eosat1"
+     ],
+     "start_points": [
+      "cold",
+      "card-LEOP-001",
+      "card-LEOP-002",
+      "card-LEOP-004",
+      "card-LEOP-007",
+      "card-LEOP-005",
+      "card-LEOP-006",
+      "card-LEOP-003",
+      "card-COM-001",
+      "card-COM-002",
+      "card-COM-004",
+      "card-COM-003",
+      "card-COM-005",
+      "card-COM-006",
+      "card-COM-007",
+      "card-COM-008",
+      "card-COM-009",
+      "card-COM-010",
+      "card-COM-012",
+      "card-COM-011",
+      "card-COM-013",
+      "card-END"
+     ],
+     "outside_slot": "view"
+    }
+   }
+  }
+ ],
+ "timetable": {
+  "slots": [
+   {
+    "id": "w01-class",
+    "date": "2027-01-11",
+    "start": "17:30",
+    "end": "20:30",
+    "class": "orbit-north-2027w",
+    "team": null,
+    "audience": "class",
+    "title": {
+     "en": "Week 1: Introductions, set-up, mission need and alternatives",
+     "fr": "Semaine 1 : Présentations, mise en route, besoin de la mission et solutions possibles"
+    },
+    "kind": "class",
+    "runs": [
+     "design"
+    ]
+   },
+   {
+    "id": "w02-class",
+    "date": "2027-01-18",
+    "start": "17:30",
+    "end": "20:30",
+    "class": "orbit-north-2027w",
+    "team": null,
+    "audience": "class",
+    "title": {
+     "en": "Week 2: MCR; mission and segment level",
+     "fr": "Semaine 2 : MCR ; niveaux mission et segment"
+    },
+    "kind": "class",
+    "runs": [
+     "design"
+    ]
+   },
+   {
+    "id": "w03-class",
+    "date": "2027-01-25",
+    "start": "17:30",
+    "end": "20:30",
+    "class": "orbit-north-2027w",
+    "team": null,
+    "audience": "class",
+    "title": {
+     "en": "Week 3: Space-segment subteams, part 1",
+     "fr": "Semaine 3 : Sous-équipes du segment spatial, partie 1"
+    },
+    "kind": "class",
+    "runs": [
+     "design",
+     "tools"
+    ]
+   },
+   {
+    "id": "lab-2027-01-27",
+    "date": "2027-01-27",
+    "start": "17:30",
+    "end": "19:30",
+    "kind": "open-lab",
+    "class": "orbit-north-2027w",
+    "team": null,
+    "audience": "class",
+    "runs": [
+     "design"
+    ],
+    "title": {
+     "en": "Open lab",
+     "fr": "Atelier libre"
+    }
+   },
+   {
+    "id": "w04-class",
+    "date": "2027-02-01",
+    "start": "17:30",
+    "end": "20:30",
+    "class": "orbit-north-2027w",
+    "team": null,
+    "audience": "class",
+    "title": {
+     "en": "Week 4: Space-segment subteams, part 2",
+     "fr": "Semaine 4 : Sous-équipes du segment spatial, partie 2"
+    },
+    "kind": "class",
+    "runs": [
+     "design",
+     "tools"
+    ]
+   },
+   {
+    "id": "lab-2027-02-03",
+    "date": "2027-02-03",
+    "start": "17:30",
+    "end": "19:30",
+    "kind": "open-lab",
+    "class": "orbit-north-2027w",
+    "team": null,
+    "audience": "class",
+    "runs": [
+     "design"
+    ],
+    "title": {
+     "en": "Open lab",
+     "fr": "Atelier libre"
+    }
+   },
+   {
+    "id": "w05-class",
+    "date": "2027-02-08",
+    "start": "17:30",
+    "end": "20:30",
+    "class": "orbit-north-2027w",
+    "team": null,
+    "audience": "class",
+    "title": {
+     "en": "Week 5: Resolve conflicts; prepare the PDR",
+     "fr": "Semaine 5 : Résoudre les conflits ; préparer la PDR"
+    },
+    "kind": "class",
+    "runs": [
+     "design",
+     "tools"
+    ]
+   },
+   {
+    "id": "lab-2027-02-10",
+    "date": "2027-02-10",
+    "start": "17:30",
+    "end": "19:30",
+    "kind": "open-lab",
+    "class": "orbit-north-2027w",
+    "team": null,
+    "audience": "class",
+    "runs": [
+     "design"
+    ],
+    "title": {
+     "en": "Open lab",
+     "fr": "Atelier libre"
+    }
+   },
+   {
+    "id": "lab-2027-02-17",
+    "date": "2027-02-17",
+    "start": "17:30",
+    "end": "19:30",
+    "kind": "open-lab",
+    "class": "orbit-north-2027w",
+    "team": null,
+    "audience": "class",
+    "runs": [
+     "design"
+    ],
+    "title": {
+     "en": "Open lab",
+     "fr": "Atelier libre"
+    }
+   },
+   {
+    "id": "w06-class",
+    "date": "2027-02-22",
+    "start": "17:30",
+    "end": "20:30",
+    "class": "orbit-north-2027w",
+    "team": null,
+    "audience": "class",
+    "title": {
+     "en": "Week 6: PDR",
+     "fr": "Semaine 6 : PDR"
+    },
+    "kind": "class",
+    "runs": [
+     "design"
+    ]
+   },
+   {
+    "id": "prep-2027-02-28",
+    "date": "2027-02-28",
+    "start": "14:00",
+    "end": "16:00",
+    "kind": "sim",
+    "class": "orbit-north-2027w",
+    "team": null,
+    "audience": "instructors",
+    "runs": [
+     "tools",
+     "sim"
+    ],
+    "sim": {
+     "config": "eosat1",
+     "start": {
+      "type": "breakpoint",
+      "name": "card-LEOP-001"
+     },
+     "scenario": null,
+     "voice": true,
+     "on_console": null,
+     "observing": null,
+     "others": "blocked",
+     "also": []
+    },
+    "title": {
+     "en": "Instructor preparation",
+     "fr": "Préparation enseignant"
+    }
+   },
+   {
+    "id": "w07-class",
+    "date": "2027-03-01",
+    "start": "17:30",
+    "end": "20:30",
+    "class": "orbit-north-2027w",
+    "team": null,
+    "audience": "class",
+    "title": {
+     "en": "Week 7: Operations training starts",
+     "fr": "Semaine 7 : Début de la formation aux opérations"
+    },
+    "kind": "sim",
+    "runs": [
+     "tools",
+     "sim"
+    ],
+    "sim": {
+     "config": "eosat1",
+     "start": {
+      "type": "breakpoint",
+      "name": "card-LEOP-001"
+     },
+     "scenario": "first_contact",
+     "voice": true,
+     "on_console": null,
+     "observing": null,
+     "others": "view",
+     "also": []
+    }
+   },
+   {
+    "id": "w08-class",
+    "date": "2027-03-08",
+    "start": "17:30",
+    "end": "20:30",
+    "class": "orbit-north-2027w",
+    "team": null,
+    "audience": "class",
+    "title": {
+     "en": "Week 8: LEOP and commissioning walkthrough (1)",
+     "fr": "Semaine 8 : LEOP et mise en service, parcours guidé (1)"
+    },
+    "kind": "sim",
+    "runs": [
+     "tools",
+     "sim"
+    ],
+    "sim": {
+     "config": "eosat1",
+     "start": {
+      "type": "breakpoint",
+      "name": "card-LEOP-001"
+     },
+     "scenario": null,
+     "voice": true,
+     "on_console": null,
+     "observing": null,
+     "others": "view",
+     "also": [
+      "card-LEOP-004",
+      "card-LEOP-005",
+      "card-LEOP-002"
+     ]
+    }
+   },
+   {
+    "id": "sim-2027-03-10-garnet",
+    "date": "2027-03-10",
+    "start": "17:30",
+    "end": "19:30",
+    "kind": "sim",
+    "class": "orbit-north-2027w",
+    "team": "garnet",
+    "audience": "team",
+    "runs": [
+     "tools",
+     "sim"
+    ],
+    "sim": {
+     "config": "eosat1",
+     "start": {
+      "type": "breakpoint",
+      "name": "card-LEOP-001"
+     },
+     "scenario": null,
+     "voice": true,
+     "on_console": "garnet",
+     "observing": null,
+     "others": "view",
+     "also": []
+    },
+    "title": {
+     "en": "Team practice: Garnet",
+     "fr": "Entraînement d’équipe : Grenat"
+    },
+    "draft": false
+   },
+   {
+    "id": "sim-2027-03-11-grey",
+    "date": "2027-03-11",
+    "start": "17:30",
+    "end": "19:30",
+    "kind": "sim",
+    "class": "orbit-north-2027w",
+    "team": "grey",
+    "audience": "team",
+    "runs": [
+     "tools",
+     "sim"
+    ],
+    "sim": {
+     "config": "eosat1",
+     "start": {
+      "type": "breakpoint",
+      "name": "card-LEOP-001"
+     },
+     "scenario": null,
+     "voice": true,
+     "on_console": "grey",
+     "observing": null,
+     "others": "view",
+     "also": []
+    },
+    "title": {
+     "en": "Team practice: Grey",
+     "fr": "Entraînement d’équipe : Gris"
+    },
+    "draft": false
+   },
+   {
+    "id": "w09-class",
+    "date": "2027-03-15",
+    "start": "17:30",
+    "end": "20:30",
+    "class": "orbit-north-2027w",
+    "team": null,
+    "audience": "class",
+    "title": {
+     "en": "Week 9: LEOP and commissioning walkthrough (2)",
+     "fr": "Semaine 9 : LEOP et mise en service, parcours guidé (2)"
+    },
+    "kind": "sim",
+    "runs": [
+     "tools",
+     "sim"
+    ],
+    "sim": {
+     "config": "eosat1",
+     "start": {
+      "type": "breakpoint",
+      "name": "card-COM-001"
+     },
+     "scenario": null,
+     "voice": true,
+     "on_console": null,
+     "observing": null,
+     "others": "view",
+     "also": [
+      "card-COM-004",
+      "card-COM-005",
+      "card-COM-009",
+      "card-COM-012"
+     ]
+    }
+   },
+   {
+    "id": "sim-2027-03-17-grey",
+    "date": "2027-03-17",
+    "start": "17:30",
+    "end": "19:30",
+    "kind": "sim",
+    "class": "orbit-north-2027w",
+    "team": "grey",
+    "audience": "team",
+    "runs": [
+     "tools",
+     "sim"
+    ],
+    "sim": {
+     "config": "eosat1",
+     "start": {
+      "type": "breakpoint",
+      "name": "card-COM-001"
+     },
+     "scenario": null,
+     "voice": true,
+     "on_console": "grey",
+     "observing": null,
+     "others": "view",
+     "also": []
+    },
+    "title": {
+     "en": "Team practice: Grey",
+     "fr": "Entraînement d’équipe : Gris"
+    },
+    "draft": false
+   },
+   {
+    "id": "sim-2027-03-18-garnet",
+    "date": "2027-03-18",
+    "start": "17:30",
+    "end": "19:30",
+    "kind": "sim",
+    "class": "orbit-north-2027w",
+    "team": "garnet",
+    "audience": "team",
+    "runs": [
+     "tools",
+     "sim"
+    ],
+    "sim": {
+     "config": "eosat1",
+     "start": {
+      "type": "breakpoint",
+      "name": "card-COM-001"
+     },
+     "scenario": null,
+     "voice": true,
+     "on_console": "garnet",
+     "observing": null,
+     "others": "view",
+     "also": []
+    },
+    "title": {
+     "en": "Team practice: Garnet",
+     "fr": "Entraînement d’équipe : Grenat"
+    },
+    "draft": false
+   },
+   {
+    "id": "w10-class",
+    "date": "2027-03-22",
+    "start": "17:30",
+    "end": "20:30",
+    "class": "orbit-north-2027w",
+    "team": null,
+    "audience": "class",
+    "title": {
+     "en": "Week 10: Simulation: Garnet on console, Grey observing",
+     "fr": "Semaine 10 : Simulation : Grenat en console, Gris en observation"
+    },
+    "kind": "sim",
+    "runs": [
+     "tools",
+     "sim"
+    ],
+    "sim": {
+     "config": "eosat1",
+     "start": {
+      "type": "breakpoint",
+      "name": "card-LEOP-001"
+     },
+     "scenario": null,
+     "voice": true,
+     "on_console": "garnet",
+     "observing": "grey",
+     "others": "view",
+     "also": []
+    }
+   },
+   {
+    "id": "sim-2027-03-31-grey",
+    "date": "2027-03-31",
+    "start": "17:30",
+    "end": "19:30",
+    "kind": "sim",
+    "class": "orbit-north-2027w",
+    "team": "grey",
+    "audience": "team",
+    "runs": [
+     "tools",
+     "sim"
+    ],
+    "sim": {
+     "config": "eosat1",
+     "start": {
+      "type": "breakpoint",
+      "name": "card-COM-001"
+     },
+     "scenario": null,
+     "voice": true,
+     "on_console": "grey",
+     "observing": null,
+     "others": "view",
+     "also": []
+    },
+    "title": {
+     "en": "Team practice: Grey",
+     "fr": "Entraînement d’équipe : Gris"
+    },
+    "draft": true
+   },
+   {
+    "id": "w11-class",
+    "date": "2027-04-05",
+    "start": "17:30",
+    "end": "20:30",
+    "class": "orbit-north-2027w",
+    "team": null,
+    "audience": "class",
+    "title": {
+     "en": "Week 11: Simulation: Grey on console, Garnet observing",
+     "fr": "Semaine 11 : Simulation : Gris en console, Grenat en observation"
+    },
+    "kind": "sim",
+    "runs": [
+     "tools",
+     "sim"
+    ],
+    "sim": {
+     "config": "eosat1",
+     "start": {
+      "type": "breakpoint",
+      "name": "card-COM-001"
+     },
+     "scenario": null,
+     "voice": true,
+     "on_console": "grey",
+     "observing": "garnet",
+     "others": "view",
+     "also": []
+    }
+   },
+   {
+    "id": "w12-class",
+    "date": "2027-04-12",
+    "start": "17:30",
+    "end": "20:30",
+    "class": "orbit-north-2027w",
+    "team": null,
+    "audience": "class",
+    "title": {
+     "en": "Week 12: Mission reviews and course review",
+     "fr": "Semaine 12 : Revues de mission et bilan du cours"
+    },
+    "kind": "class",
+    "runs": [
+     "design",
+     "tools"
+    ]
+   }
+  ]
+ },
+ "examples": {
+  "me": {
+   "ngozi.okafor@c2o.live": {
+    "account": "ngozi.okafor@c2o.live",
+    "instructor": false,
+    "person": {
+     "id": "ngozi-okafor",
+     "given": "Ngozi",
+     "family": "Okafor",
+     "lang": "en",
+     "level": "grad"
+    },
+    "classes": [
+     {
+      "id": "orbit-north-2027w",
+      "title": {
+       "en": "ORBIT NORTH (GNG 3100 / SYS 5186), winter 2027",
+       "fr": "ORBIT NORTH (GNG 3100 / SYS 5186), hiver 2027"
+      },
+      "state": "active",
+      "role": "student",
+      "team": "garnet",
+      "missions": [
+       {
+        "id": "boreale",
+        "access": "edit"
+       },
+       {
+        "id": "eosat1",
+        "access": "view"
+       }
+      ],
+      "design": {
+       "mission": "boreale",
+       "roles": [
+        "systems_engineer",
+        "customer"
+       ]
+      },
+      "ops": {
+       "operator": [
+        {
+         "team": "garnet",
+         "position": "fdir_systems"
+        },
+        {
+         "team": "garnet",
+         "position": "propulsion"
+        }
+       ],
+       "observer": []
+      }
+     }
+    ]
+   },
+   "aisha.rahman@c2o.live": {
+    "account": "aisha.rahman@c2o.live",
+    "instructor": false,
+    "person": {
+     "id": "aisha-rahman",
+     "given": "Aisha",
+     "family": "Rahman",
+     "lang": "en",
+     "level": "grad"
+    },
+    "classes": [
+     {
+      "id": "orbit-north-2027w",
+      "title": {
+       "en": "ORBIT NORTH (GNG 3100 / SYS 5186), winter 2027",
+       "fr": "ORBIT NORTH (GNG 3100 / SYS 5186), hiver 2027"
+      },
+      "state": "active",
+      "role": "student",
+      "team": "grey",
+      "missions": [
+       {
+        "id": "boreale",
+        "access": "edit"
+       },
+       {
+        "id": "eosat1",
+        "access": "view"
+       }
+      ],
+      "design": {
+       "mission": "boreale",
+       "roles": [
+        "systems_engineer",
+        "customer"
+       ]
+      },
+      "ops": {
+       "operator": [
+        {
+         "team": "grey",
+         "position": "flight_director"
+        }
+       ],
+       "observer": [
+        {
+         "team": "garnet",
+         "position": "flight_director"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "sofia.rossi@c2o.live": {
+    "account": "sofia.rossi@c2o.live",
+    "instructor": false,
+    "person": {
+     "id": "sofia-rossi",
+     "given": "Sofia",
+     "family": "Rossi",
+     "lang": "en",
+     "level": "ug"
+    },
+    "classes": [
+     {
+      "id": "orbit-north-2027w",
+      "title": {
+       "en": "ORBIT NORTH (GNG 3100 / SYS 5186), winter 2027",
+       "fr": "ORBIT NORTH (GNG 3100 / SYS 5186), hiver 2027"
+      },
+      "state": "active",
+      "role": "student",
+      "team": "grey",
+      "missions": [
+       {
+        "id": "boreale",
+        "access": "edit"
+       },
+       {
+        "id": "eosat1",
+        "access": "view"
+       }
+      ],
+      "design": {
+       "mission": "boreale",
+       "roles": [
+        "comms_engineer",
+        "customer"
+       ]
+      },
+      "ops": {
+       "operator": [
+        {
+         "team": "grey",
+         "position": "propulsion"
+        }
+       ],
+       "observer": []
+      }
+     }
+    ]
+   },
+   "zoe.nakamura@c2o.live": {
+    "account": "zoe.nakamura@c2o.live",
+    "instructor": false,
+    "person": {
+     "id": "zoe-nakamura",
+     "given": "Zoë",
+     "family": "Nakamura",
+     "lang": "en",
+     "level": "ug"
+    },
+    "classes": [
+     {
+      "id": "orbit-north-2027w",
+      "title": {
+       "en": "ORBIT NORTH (GNG 3100 / SYS 5186), winter 2027",
+       "fr": "ORBIT NORTH (GNG 3100 / SYS 5186), hiver 2027"
+      },
+      "state": "active",
+      "role": "student",
+      "team": "garnet",
+      "missions": [
+       {
+        "id": "boreale",
+        "access": "edit"
+       },
+       {
+        "id": "eosat1",
+        "access": "view"
+       }
+      ],
+      "design": {
+       "mission": "boreale",
+       "roles": [
+        "mission_analyst",
+        "customer"
+       ]
+      },
+      "ops": {
+       "operator": [
+        {
+         "team": "garnet",
+         "position": "aocs"
+        }
+       ],
+       "observer": []
+      }
+     }
+    ]
+   },
+   "instructor.demo@c2o.live": {
+    "account": "instructor.demo@c2o.live",
+    "instructor": true,
+    "person": null,
+    "classes": [
+     {
+      "id": "orbit-north-2027w",
+      "title": {
+       "en": "ORBIT NORTH (GNG 3100 / SYS 5186), winter 2027",
+       "fr": "ORBIT NORTH (GNG 3100 / SYS 5186), hiver 2027"
+      },
+      "state": "active",
+      "role": "instructor",
+      "team": null,
+      "missions": [
+       {
+        "id": "boreale",
+        "access": "edit"
+       },
+       {
+        "id": "eosat1",
+        "access": "edit"
+       }
+      ],
+      "design": {
+       "mission": "boreale",
+       "roles": []
+      },
+      "ops": {
+       "operator": [],
+       "observer": []
+      }
+     }
+    ]
+   }
+  },
+  "now": [
+   {
+    "case": "garnet operator, week 10 (Garnet on console)",
+    "account": "ngozi.okafor@c2o.live",
+    "answer": {
+     "at": "2027-03-22T21:40:00Z",
+     "time_zone": "America/Toronto",
+     "slot": {
+      "id": "w10-class",
+      "date": "2027-03-22",
+      "start": "17:30",
+      "end": "20:30",
+      "class": "orbit-north-2027w",
+      "team": null,
+      "audience": "class",
+      "title": {
+       "en": "Week 10: Simulation: Garnet on console, Grey observing",
+       "fr": "Semaine 10 : Simulation : Grenat en console, Gris en observation"
+      },
+      "kind": "sim",
+      "runs": [
+       "tools",
+       "sim"
+      ],
+      "sim": {
+       "config": "eosat1",
+       "start": {
+        "type": "breakpoint",
+        "name": "card-LEOP-001"
+       },
+       "scenario": null,
+       "voice": true,
+       "on_console": "garnet",
+       "observing": "grey",
+       "others": "view",
+       "also": []
+      },
+      "starts_at": "2027-03-22T17:30:00-04:00",
+      "ends_at": "2027-03-22T20:30:00-04:00",
+      "state": "now"
+     },
+     "next": {
+      "id": "w11-class",
+      "date": "2027-04-05",
+      "start": "17:30",
+      "end": "20:30",
+      "class": "orbit-north-2027w",
+      "team": null,
+      "audience": "class",
+      "title": {
+       "en": "Week 11: Simulation: Grey on console, Garnet observing",
+       "fr": "Semaine 11 : Simulation : Gris en console, Grenat en observation"
+      },
+      "kind": "sim",
+      "runs": [
+       "tools",
+       "sim"
+      ],
+      "sim": {
+       "config": "eosat1",
+       "start": {
+        "type": "breakpoint",
+        "name": "card-COM-001"
+       },
+       "scenario": null,
+       "voice": true,
+       "on_console": "grey",
+       "observing": "garnet",
+       "others": "view",
+       "also": []
+      },
+      "starts_at": "2027-04-05T17:30:00-04:00",
+      "ends_at": "2027-04-05T20:30:00-04:00",
+      "state": "later"
+     },
+     "open": {
+      "design": true,
+      "tools": true,
+      "sim": true
+     },
+     "sim": {
+      "may_view": true,
+      "may_command": true,
+      "as": "operator",
+      "positions": [
+       {
+        "team": "garnet",
+        "position": "fdir_systems"
+       },
+       {
+        "team": "garnet",
+        "position": "propulsion"
+       }
+      ],
+      "reason": null
+     },
+     "stopping": {
+      "at": "2027-03-23T00:40:00Z",
+      "in_s": 10800
+     }
+    }
+   },
+   {
+    "case": "grey member observing, week 10",
+    "account": "aisha.rahman@c2o.live",
+    "answer": {
+     "at": "2027-03-22T21:40:00Z",
+     "time_zone": "America/Toronto",
+     "slot": {
+      "id": "w10-class",
+      "date": "2027-03-22",
+      "start": "17:30",
+      "end": "20:30",
+      "class": "orbit-north-2027w",
+      "team": null,
+      "audience": "class",
+      "title": {
+       "en": "Week 10: Simulation: Garnet on console, Grey observing",
+       "fr": "Semaine 10 : Simulation : Grenat en console, Gris en observation"
+      },
+      "kind": "sim",
+      "runs": [
+       "tools",
+       "sim"
+      ],
+      "sim": {
+       "config": "eosat1",
+       "start": {
+        "type": "breakpoint",
+        "name": "card-LEOP-001"
+       },
+       "scenario": null,
+       "voice": true,
+       "on_console": "garnet",
+       "observing": "grey",
+       "others": "view",
+       "also": []
+      },
+      "starts_at": "2027-03-22T17:30:00-04:00",
+      "ends_at": "2027-03-22T20:30:00-04:00",
+      "state": "now"
+     },
+     "next": {
+      "id": "w11-class",
+      "date": "2027-04-05",
+      "start": "17:30",
+      "end": "20:30",
+      "class": "orbit-north-2027w",
+      "team": null,
+      "audience": "class",
+      "title": {
+       "en": "Week 11: Simulation: Grey on console, Garnet observing",
+       "fr": "Semaine 11 : Simulation : Gris en console, Grenat en observation"
+      },
+      "kind": "sim",
+      "runs": [
+       "tools",
+       "sim"
+      ],
+      "sim": {
+       "config": "eosat1",
+       "start": {
+        "type": "breakpoint",
+        "name": "card-COM-001"
+       },
+       "scenario": null,
+       "voice": true,
+       "on_console": "grey",
+       "observing": "garnet",
+       "others": "view",
+       "also": []
+      },
+      "starts_at": "2027-04-05T17:30:00-04:00",
+      "ends_at": "2027-04-05T20:30:00-04:00",
+      "state": "later"
+     },
+     "open": {
+      "design": true,
+      "tools": true,
+      "sim": true
+     },
+     "sim": {
+      "may_view": true,
+      "may_command": false,
+      "as": "observer",
+      "positions": [
+       {
+        "team": "garnet",
+        "position": "flight_director"
+       }
+      ],
+      "reason": "observing-team"
+     },
+     "stopping": {
+      "at": "2027-03-23T00:40:00Z",
+      "in_s": 10800
+     }
+    }
+   },
+   {
+    "case": "grey member at Garnet's practice slot",
+    "account": "sofia.rossi@c2o.live",
+    "answer": {
+     "at": "2027-03-10T23:00:00Z",
+     "time_zone": "America/Toronto",
+     "slot": null,
+     "next": {
+      "id": "sim-2027-03-11-grey",
+      "date": "2027-03-11",
+      "start": "17:30",
+      "end": "19:30",
+      "kind": "sim",
+      "class": "orbit-north-2027w",
+      "team": "grey",
+      "audience": "team",
+      "runs": [
+       "tools",
+       "sim"
+      ],
+      "sim": {
+       "config": "eosat1",
+       "start": {
+        "type": "breakpoint",
+        "name": "card-LEOP-001"
+       },
+       "scenario": null,
+       "voice": true,
+       "on_console": "grey",
+       "observing": null,
+       "others": "view",
+       "also": []
+      },
+      "title": {
+       "en": "Team practice: Grey",
+       "fr": "Entraînement d’équipe : Gris"
+      },
+      "draft": false,
+      "starts_at": "2027-03-11T17:30:00-05:00",
+      "ends_at": "2027-03-11T19:30:00-05:00",
+      "state": "later"
+     },
+     "open": {
+      "design": true,
+      "tools": true,
+      "sim": true
+     },
+     "sim": {
+      "may_view": true,
+      "may_command": false,
+      "as": "viewer",
+      "positions": [],
+      "reason": "not-in-slot"
+     },
+     "stopping": {
+      "at": "2027-03-11T00:40:00Z",
+      "in_s": 6000
+     }
+    }
+   },
+   {
+    "case": "student between sessions",
+    "account": "zoe.nakamura@c2o.live",
+    "answer": {
+     "at": "2027-01-12T15:00:00Z",
+     "time_zone": "America/Toronto",
+     "slot": null,
+     "next": {
+      "id": "w02-class",
+      "date": "2027-01-18",
+      "start": "17:30",
+      "end": "20:30",
+      "class": "orbit-north-2027w",
+      "team": null,
+      "audience": "class",
+      "title": {
+       "en": "Week 2: MCR; mission and segment level",
+       "fr": "Semaine 2 : MCR ; niveaux mission et segment"
+      },
+      "kind": "class",
+      "runs": [
+       "design"
+      ],
+      "starts_at": "2027-01-18T17:30:00-05:00",
+      "ends_at": "2027-01-18T20:30:00-05:00",
+      "state": "later"
+     },
+     "open": {
+      "design": true,
+      "tools": true,
+      "sim": false
+     },
+     "sim": {
+      "may_view": false,
+      "may_command": false,
+      "as": "none",
+      "positions": [],
+      "reason": "no-slot"
+     },
+     "stopping": null
+    }
+   },
+   {
+    "case": "instructor during the week 7 walkthrough",
+    "account": "instructor.demo@c2o.live",
+    "answer": {
+     "at": "2027-03-01T23:00:00Z",
+     "time_zone": "America/Toronto",
+     "slot": {
+      "id": "w07-class",
+      "date": "2027-03-01",
+      "start": "17:30",
+      "end": "20:30",
+      "class": "orbit-north-2027w",
+      "team": null,
+      "audience": "class",
+      "title": {
+       "en": "Week 7: Operations training starts",
+       "fr": "Semaine 7 : Début de la formation aux opérations"
+      },
+      "kind": "sim",
+      "runs": [
+       "tools",
+       "sim"
+      ],
+      "sim": {
+       "config": "eosat1",
+       "start": {
+        "type": "breakpoint",
+        "name": "card-LEOP-001"
+       },
+       "scenario": "first_contact",
+       "voice": true,
+       "on_console": null,
+       "observing": null,
+       "others": "view",
+       "also": []
+      },
+      "starts_at": "2027-03-01T17:30:00-05:00",
+      "ends_at": "2027-03-01T20:30:00-05:00",
+      "state": "now"
+     },
+     "next": {
+      "id": "w08-class",
+      "date": "2027-03-08",
+      "start": "17:30",
+      "end": "20:30",
+      "class": "orbit-north-2027w",
+      "team": null,
+      "audience": "class",
+      "title": {
+       "en": "Week 8: LEOP and commissioning walkthrough (1)",
+       "fr": "Semaine 8 : LEOP et mise en service, parcours guidé (1)"
+      },
+      "kind": "sim",
+      "runs": [
+       "tools",
+       "sim"
+      ],
+      "sim": {
+       "config": "eosat1",
+       "start": {
+        "type": "breakpoint",
+        "name": "card-LEOP-001"
+       },
+       "scenario": null,
+       "voice": true,
+       "on_console": null,
+       "observing": null,
+       "others": "view",
+       "also": [
+        "card-LEOP-004",
+        "card-LEOP-005",
+        "card-LEOP-002"
+       ]
+      },
+      "starts_at": "2027-03-08T17:30:00-05:00",
+      "ends_at": "2027-03-08T20:30:00-05:00",
+      "state": "later"
+     },
+     "open": {
+      "design": true,
+      "tools": true,
+      "sim": true
+     },
+     "sim": {
+      "may_view": true,
+      "may_command": true,
+      "as": "instructor",
+      "positions": [],
+      "reason": null
+     },
+     "stopping": {
+      "at": "2027-03-02T01:40:00Z",
+      "in_s": 9600
+     }
+    }
+   }
+  ],
+  "class_as_member": {
+   "id": "orbit-north-2027w",
+   "title": {
+    "en": "ORBIT NORTH (GNG 3100 / SYS 5186), winter 2027",
+    "fr": "ORBIT NORTH (GNG 3100 / SYS 5186), hiver 2027"
+   },
+   "term": {
+    "starts": "2027-01-11",
+    "ends": "2027-04-14"
+   },
+   "state": "active",
+   "people": [
+    {
+     "id": "amelie-tremblay",
+     "given": "Amélie",
+     "family": "Tremblay"
+    },
+    {
+     "id": "etienne-gagnon",
+     "given": "Étienne",
+     "family": "Gagnon"
+    },
+    {
+     "id": "zoe-nakamura",
+     "given": "Zoë",
+     "family": "Nakamura"
+    },
+    {
+     "id": "jean-francois-cote",
+     "given": "Jean-François",
+     "family": "Côté"
+    },
+    {
+     "id": "ngozi-okafor",
+     "given": "Ngozi",
+     "family": "Okafor"
+    },
+    {
+     "id": "mateo-garcia-lopez",
+     "given": "Mateo",
+     "family": "García López"
+    },
+    {
+     "id": "siobhan-oneill",
+     "given": "Siobhán",
+     "family": "O'Neill"
+    },
+    {
+     "id": "priya-raman",
+     "given": "Priya",
+     "family": "Raman"
+    },
+    {
+     "id": "wei-zhang",
+     "given": "Wei",
+     "family": "Zhang"
+    },
+    {
+     "id": "chloe-berube",
+     "given": "Chloé",
+     "family": "Bérubé"
+    },
+    {
+     "id": "kwame-mensah",
+     "given": "Kwame",
+     "family": "Mensah"
+    },
+    {
+     "id": "ines-haddad",
+     "given": "Inès",
+     "family": "Haddad"
+    },
+    {
+     "id": "lukas-becker",
+     "given": "Lukas",
+     "family": "Becker"
+    },
+    {
+     "id": "sofia-rossi",
+     "given": "Sofia",
+     "family": "Rossi"
+    },
+    {
+     "id": "mathis-lavoie",
+     "given": "Mathis",
+     "family": "Lavoie"
+    },
+    {
+     "id": "aisha-rahman",
+     "given": "Aisha",
+     "family": "Rahman"
+    },
+    {
+     "id": "noah-thompson",
+     "given": "Noah",
+     "family": "Thompson"
+    },
+    {
+     "id": "lea-fortin",
+     "given": "Léa",
+     "family": "Fortin"
+    },
+    {
+     "id": "daniel-kowalski",
+     "given": "Daniel",
+     "family": "Kowalski"
+    },
+    {
+     "id": "fatou-diallo",
+     "given": "Fatou",
+     "family": "Diallo"
+    },
+    {
+     "id": "sam-lee",
+     "given": "Sam",
+     "family": "Lee"
+    },
+    {
+     "id": "sam-lee2",
+     "given": "Sam",
+     "family": "Lee"
+    },
+    {
+     "id": "olivia-chen",
+     "given": "Olivia",
+     "family": "Chen"
+    },
+    {
+     "id": "gabriel-roy",
+     "given": "Gabriel",
+     "family": "Roy"
+    },
+    {
+     "id": "hana-yilmaz",
+     "given": "Hana",
+     "family": "Yilmaz"
+    },
+    {
+     "id": "maelle-pelletier",
+     "given": "Maëlle",
+     "family": "Pelletier"
+    }
+   ],
+   "missions": [
+    {
+     "id": "boreale",
+     "title": {
+      "en": "BORÉALE-1, Arctic sea-ice watch",
+      "fr": "BORÉALE-1, veille de la banquise arctique"
+     },
+     "kind": "design",
+     "from": "blank",
+     "spacecdf_study": null,
+     "access": "edit"
+    },
+    {
+     "id": "eosat1",
+     "title": {
+      "en": "EOSAT-1 worked example",
+      "fr": "Exemple traité EOSAT-1"
+     },
+     "kind": "example",
+     "from": "eosat1",
+     "spacecdf_study": null,
+     "access": "view"
+    }
+   ],
+   "design": {
+    "mission": "boreale",
+    "preset": "9",
+    "optional": [
+     "propulsion_engineer"
+    ],
+    "roles": {
+     "team_leader": [
+      "etienne-gagnon",
+      "priya-raman"
+     ],
+     "systems_engineer": [
+      "ngozi-okafor",
+      "aisha-rahman",
+      "sam-lee2",
+      "fatou-diallo"
+     ],
+     "mission_analyst": [
+      "zoe-nakamura",
+      "mathis-lavoie",
+      "lea-fortin"
+     ],
+     "payload_lead": [
+      "ines-haddad",
+      "wei-zhang",
+      "olivia-chen"
+     ],
+     "power_engineer": [
+      "kwame-mensah",
+      "chloe-berube",
+      "noah-thompson"
+     ],
+     "aocs_engineer": [
+      "lukas-becker",
+      "jean-francois-cote",
+      "hana-yilmaz"
+     ],
+     "comms_engineer": [
+      "sofia-rossi",
+      "gabriel-roy",
+      "sam-lee"
+     ],
+     "thermal_engineer": [
+      "daniel-kowalski",
+      "maelle-pelletier"
+     ],
+     "structures_engineer": [
+      "amelie-tremblay",
+      "mateo-garcia-lopez",
+      "siobhan-oneill"
+     ],
+     "propulsion_engineer": [
+      "fatou-diallo"
+     ],
+     "customer": [
+      "amelie-tremblay",
+      "etienne-gagnon",
+      "zoe-nakamura",
+      "jean-francois-cote",
+      "ngozi-okafor",
+      "mateo-garcia-lopez",
+      "siobhan-oneill",
+      "priya-raman",
+      "wei-zhang",
+      "chloe-berube",
+      "kwame-mensah",
+      "ines-haddad",
+      "lukas-becker",
+      "sofia-rossi",
+      "mathis-lavoie",
+      "aisha-rahman",
+      "noah-thompson",
+      "lea-fortin",
+      "daniel-kowalski",
+      "fatou-diallo",
+      "sam-lee",
+      "sam-lee2",
+      "olivia-chen",
+      "gabriel-roy",
+      "hana-yilmaz",
+      "maelle-pelletier"
+     ],
+     "observer": []
+    }
+   },
+   "teams": {
+    "garnet": [
+     "amelie-tremblay",
+     "chloe-berube",
+     "etienne-gagnon",
+     "ines-haddad",
+     "jean-francois-cote",
+     "kwame-mensah",
+     "lukas-becker",
+     "mateo-garcia-lopez",
+     "ngozi-okafor",
+     "priya-raman",
+     "siobhan-oneill",
+     "wei-zhang",
+     "zoe-nakamura"
+    ],
+    "grey": [
+     "aisha-rahman",
+     "daniel-kowalski",
+     "fatou-diallo",
+     "gabriel-roy",
+     "hana-yilmaz",
+     "lea-fortin",
+     "maelle-pelletier",
+     "mathis-lavoie",
+     "noah-thompson",
+     "olivia-chen",
+     "sam-lee",
+     "sam-lee2",
+     "sofia-rossi"
+    ]
+   },
+   "ops": {
+    "garnet": {
+     "flight_director": {
+      "operators": [
+       "etienne-gagnon"
+      ],
+      "observers": [
+       "aisha-rahman"
+      ]
+     },
+     "eps_tcs": {
+      "operators": [
+       "amelie-tremblay",
+       "kwame-mensah"
+      ],
+      "observers": [
+       "noah-thompson"
+      ]
+     },
+     "aocs": {
+      "operators": [
+       "zoe-nakamura",
+       "lukas-becker"
+      ],
+      "observers": [
+       "lea-fortin"
+      ]
+     },
+     "ttc": {
+      "operators": [
+       "wei-zhang",
+       "chloe-berube",
+       "siobhan-oneill"
+      ],
+      "observers": [
+       "sam-lee"
+      ]
+     },
+     "payload_ops": {
+      "operators": [
+       "ines-haddad",
+       "mateo-garcia-lopez"
+      ],
+      "observers": [
+       "olivia-chen"
+      ]
+     },
+     "fdir_systems": {
+      "operators": [
+       "ngozi-okafor",
+       "priya-raman"
+      ],
+      "observers": [
+       "sam-lee2"
+      ]
+     },
+     "propulsion": {
+      "operators": [
+       "jean-francois-cote",
+       "ngozi-okafor"
+      ],
+      "observers": [
+       "fatou-diallo"
+      ]
+     }
+    },
+    "grey": {
+     "flight_director": {
+      "operators": [
+       "aisha-rahman"
+      ],
+      "observers": [
+       "etienne-gagnon"
+      ]
+     },
+     "eps_tcs": {
+      "operators": [
+       "noah-thompson",
+       "maelle-pelletier"
+      ],
+      "observers": [
+       "kwame-mensah"
+      ]
+     },
+     "aocs": {
+      "operators": [
+       "lea-fortin",
+       "gabriel-roy"
+      ],
+      "observers": [
+       "lukas-becker"
+      ]
+     },
+     "ttc": {
+      "operators": [
+       "sam-lee",
+       "daniel-kowalski"
+      ],
+      "observers": [
+       "wei-zhang"
+      ]
+     },
+     "payload_ops": {
+      "operators": [
+       "olivia-chen",
+       "hana-yilmaz"
+      ],
+      "observers": [
+       "ines-haddad"
+      ]
+     },
+     "fdir_systems": {
+      "operators": [
+       "sam-lee2",
+       "mathis-lavoie"
+      ],
+      "observers": [
+       "priya-raman"
+      ]
+     },
+     "propulsion": {
+      "operators": [
+       "fatou-diallo",
+       "sofia-rossi"
+      ],
+      "observers": [
+       "jean-francois-cote"
+      ]
+     }
+    }
+   }
+  },
+  "timetable_first_two": [
+   {
+    "id": "w01-class",
+    "date": "2027-01-11",
+    "start": "17:30",
+    "end": "20:30",
+    "class": "orbit-north-2027w",
+    "team": null,
+    "audience": "class",
+    "title": {
+     "en": "Week 1: Introductions, set-up, mission need and alternatives",
+     "fr": "Semaine 1 : Présentations, mise en route, besoin de la mission et solutions possibles"
+    },
+    "kind": "class",
+    "runs": [
+     "design"
+    ],
+    "starts_at": "2027-01-11T17:30:00-05:00",
+    "ends_at": "2027-01-11T20:30:00-05:00"
+   },
+   {
+    "id": "w02-class",
+    "date": "2027-01-18",
+    "start": "17:30",
+    "end": "20:30",
+    "class": "orbit-north-2027w",
+    "team": null,
+    "audience": "class",
+    "title": {
+     "en": "Week 2: MCR; mission and segment level",
+     "fr": "Semaine 2 : MCR ; niveaux mission et segment"
+    },
+    "kind": "class",
+    "runs": [
+     "design"
+    ],
+    "starts_at": "2027-01-18T17:30:00-05:00",
+    "ends_at": "2027-01-18T20:30:00-05:00"
+   }
+  ]
+ }
+}

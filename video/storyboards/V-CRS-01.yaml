@@ -1,0 +1,166 @@
+# Winter 2027 (WP3), NEW-ONBOARD. The three places of the course and the first sign-in, so that
+# set-up in class 1 fits in 25 minutes. Watched before class 1 (week 1 section opens 4 January).
+# Animated page video/explainers/onboard.html: renders now. Optional later: replace the sign-in
+# scene with a capture of the real c2o.live sign-in once WP4's accounts and second factor are live
+# (capture plan in step "signin").
+id: V-CRS-01
+new_id: NEW-ONBOARD
+week: 1
+length_min: 4
+audience: all
+waits_on: []
+title:
+  en: "Getting set up: communiversity.studio, c2o.live and Brightspace"
+  fr: "Mise en route : communiversity.studio, c2o.live et Brightspace"
+summary:
+  en: "The three places you use in this course and what each is for, your first sign-in to c2o.live, choosing your language, the weekly notice, and where graded work goes."
+  fr: "Les trois endroits que vous utilisez dans ce cours et le rôle de chacun, votre première connexion à c2o.live, le choix de la langue, l’avis hebdomadaire, et où vont les travaux notés."
+outcome:
+  en: "After this video you can sign in to the three places of the course, set your language in each, and say where each kind of work goes."
+  fr: "Après cette vidéo, vous savez vous connecter aux trois endroits du cours, y choisir votre langue, et dire où va chaque type de travail."
+apps:
+  viz: default
+fresh_stack: viz
+ties: {}
+sources:
+  - design/docs/orbit_north/winter2027/templates/setup_guide.en.md
+  - design/docs/orbit_north/winter2027/templates/setup_guide.fr.md
+  - video/explainers/briefing.js
+
+setup:
+  - goto: {app: viz, path: "/video/explainers/onboard.html?lang={lang}", settle: 1.5}
+
+steps:
+  - id: places
+    title: {en: "Three places, three jobs", fr: "Trois endroits, trois rôles"}
+    capture: "onboard.html scene places: three cards (course site, tools, Brightspace)."
+    say:
+      en: >-
+        You use three places in this course. The course site, on communiversity.studio, holds the
+        weekly sections: the videos, the handouts, the briefs and templates, and the notice after
+        each class. The tools are on c2o.live. You do your design work in SpaceCDF, on
+        design.c2o.live, and from week 7 you use the operations tools, the simulator and mission
+        control. Brightspace, the university's site, takes every submission and holds every grade.
+      fr: >-
+        Vous utilisez trois endroits dans ce cours. Le site du cours, sur communiversity.studio,
+        contient les sections hebdomadaires : les vidéos, les documents, les consignes et les
+        gabarits, et l’avis envoyé après chaque cours. Les outils sont sur c2o.live. Vous faites
+        votre travail de conception dans SpaceCDF, sur design.c2o.live, et à partir de la semaine 7
+        vous utilisez les outils d’exploitation, le simulateur et le contrôle de mission.
+        Brightspace, le site de l’Université, reçoit toutes les remises et conserve toutes les
+        notes.
+    do:
+      - js: "EX.play('places', ${say})"
+    question:
+      type: multichoice
+      text:
+        en: "Where do you submit your weekly decision log?"
+        fr: "Où remettez-vous votre journal de décisions hebdomadaire ?"
+      options:
+        - text: {en: "In Brightspace.", fr: "Dans Brightspace."}
+          correct: true
+        - text: {en: "On the course site, communiversity.studio.", fr: "Sur le site du cours, communiversity.studio."}
+          why: {en: "Nothing is submitted on the course site.", fr: "Rien n’est remis sur le site du cours."}
+        - text: {en: "It stays in SpaceCDF; the instructor reads it there.", fr: "Il reste dans SpaceCDF ; l’enseignant le lit là."}
+          why: {en: "You export it from SpaceCDF and upload the file to Brightspace.", fr: "Vous l’exportez de SpaceCDF et déposez le fichier dans Brightspace."}
+
+  - id: signin
+    title: {en: "Your first sign-in to c2o.live", fr: "Votre première connexion à c2o.live"}
+    capture: >-
+      onboard.html scene signin (five boxes). Optional later, after WP4: replace with a capture of
+      the real sign-in on c2o.live with an invented test account (name@c2o.live), the password
+      change, the second-factor enrolment screen, then design.c2o.live with the EN/FR button and
+      the logbook button ringed. Never film a real student's account.
+    say:
+      en: >-
+        Before the first class, open c2o.live on a laptop and sign in with the account you were
+        sent by e-mail: your name at c2o.live, and the password in the message. Choose a new
+        password when the site asks. If it asks for a second factor, set it up with an
+        authenticator app on your phone. Then open design.c2o.live, choose English or French, and
+        open the logbook. Set-up in class takes about twenty-five minutes, and doing it beforehand
+        gives you that time back. If something fails, note which place it was and what the screen
+        shows, and tell the instructor. The simulator and mission control run only during the
+        timetabled sessions.
+      fr: >-
+        Avant le premier cours, ouvrez c2o.live sur un ordinateur et connectez-vous avec le compte
+        reçu par courriel : votre nom arobase c2o.live, et le mot de passe indiqué dans le message.
+        Choisissez un nouveau mot de passe quand le site le demande. S’il demande un second
+        facteur, configurez-le avec une application d’authentification sur votre téléphone. Ouvrez
+        ensuite design.c2o.live, choisissez le français ou l’anglais, et ouvrez le journal de bord.
+        La mise en route en classe prend environ vingt-cinq minutes ; la faire avant vous rend ce
+        temps. En cas d’échec, notez l’endroit et ce qu’affiche l’écran, et prévenez l’enseignant.
+        Le simulateur et le contrôle de mission ne fonctionnent que pendant les séances prévues à
+        l’horaire.
+    do:
+      - js: "EX.play('signin', ${say})"
+
+  - id: language
+    title: {en: "Your language, in each place", fr: "Votre langue, à chaque endroit"}
+    capture: "onboard.html scene language: four rows (course site, c2o.live and SpaceCDF, Brightspace, videos)."
+    say:
+      en: >-
+        Everything in this course exists in English and in French, and you may work, write and
+        present in either. On the course site, use the language menu at the top of the page. On
+        c2o.live and in SpaceCDF, use the EN and FR button in the top bar. Brightspace follows your
+        university profile. Each video has an English and a French version. Identifiers such as
+        procedure numbers and command names stay in English in both languages, as they do on the
+        consoles.
+      fr: >-
+        Tout dans ce cours existe en français et en anglais, et vous pouvez travailler, écrire et
+        présenter dans l’une ou l’autre langue. Sur le site du cours, utilisez le menu des langues
+        en haut de la page. Sur c2o.live et dans SpaceCDF, utilisez le bouton EN et FR dans la
+        barre du haut. Brightspace suit votre profil universitaire. Chaque vidéo a une version
+        française et une version anglaise. Les identifiants, comme les numéros de procédure et les
+        noms de commandes, restent en anglais dans les deux langues, comme sur les consoles.
+    do:
+      - js: "EX.play('language', ${say})"
+
+  - id: week
+    title: {en: "The weekly rhythm", fr: "Le rythme de la semaine"}
+    capture: "onboard.html scene week: Monday class, 20:45 notice, Thursday 23:59 deadline as time blocks."
+    say:
+      en: >-
+        Class runs on Mondays from 17:30 to 20:30. At 20:45 the same evening a notice goes out, in
+        English and French, in the Announcements of the course site and by e-mail. It has three
+        parts: a short summary of the class, the homework and its deadline, and what happens the
+        following week. The next week's section opens at the same time. Homework is due on
+        Thursday at 23:59, Toronto time, in Brightspace.
+      fr: >-
+        Le cours a lieu le lundi de 17 h 30 à 20 h 30. À 20 h 45 le même soir, un avis est publié,
+        en français et en anglais, dans les annonces du site du cours et par courriel. Il a trois
+        parties : un court résumé du cours, les travaux et leur échéance, et ce qui se passe la
+        semaine suivante. La section de la semaine suivante s’ouvre au même moment. Les travaux
+        sont à remettre le jeudi à 23 h 59, heure de Toronto, dans Brightspace.
+    do:
+      - js: "EX.play('week', ${say})"
+    question:
+      type: truefalse
+      text:
+        en: "The next week's section on the course site opens with the notice, on Monday at 20:45."
+        fr: "La section de la semaine suivante s’ouvre avec l’avis, le lundi à 20 h 45."
+      answer: true
+
+  - id: rules
+    title: {en: "Where graded work goes", fr: "Où vont les travaux notés"}
+    capture: "onboard.html scene rules: four lines."
+    say:
+      en: >-
+        One rule covers every assignment: anything graded or submitted goes to Brightspace, never to
+        the course site. The course site sits outside the university's systems, so it holds no
+        grades and takes no submissions. The questions inside the videos are self-checks, and they
+        are not graded. Each brief gives the Brightspace folder, the file name and the deadline, so
+        when in doubt, open the brief.
+      fr: >-
+        Une règle vaut pour tous les travaux : tout ce qui est noté ou remis va dans Brightspace,
+        jamais sur le site du cours. Le site du cours est hors des systèmes de l’Université ; il ne
+        contient donc aucune note et ne reçoit aucune remise. Les questions dans les vidéos servent
+        à vérifier votre compréhension et ne sont pas notées. Chaque fiche de consignes donne le
+        dossier Brightspace, le nom du fichier et l’échéance ; en cas de doute, ouvrez la fiche.
+    do:
+      - js: "EX.play('rules', ${say})"
+    question:
+      type: truefalse
+      text:
+        en: "Your answers to the questions in these videos count towards your grade."
+        fr: "Vos réponses aux questions de ces vidéos comptent dans votre note."
+      answer: false

@@ -1,0 +1,193 @@
+# Winter 2027 (WP3), NEW-PDR. The week 6 Preliminary Design Review as this course runs it: what a PDR
+# decides, the evening of 22 February, the team report, and the marking. Homework of week 3 (opens
+# with the week 3 notice, 25 January). Animated page video/explainers/pdr.html: renders now.
+id: V-CRS-03
+new_id: NEW-PDR
+week: 4
+length_min: 6
+audience: all
+waits_on: []
+title:
+  en: "The Preliminary Design Review in this course"
+  fr: "La revue de conception préliminaire dans ce cours"
+summary:
+  en: "What a Preliminary Design Review decides, how ours runs on 22 February (the top level, then each subteam, with a board), what the team report contains, and how the PDR is marked."
+  fr: "Ce que décide une revue de conception préliminaire, comment se déroule la nôtre le 22 février (le niveau supérieur, puis chaque sous-équipe, devant un comité), ce que contient le rapport d’équipe, et comment la PDR est notée."
+outcome:
+  en: "After this video you know what your subteam presents at the PDR, what goes in its section of the report, and the dates of the deck, the report and your reflection."
+  fr: "Après cette vidéo, vous savez ce que votre sous-équipe présente à la PDR, ce que contient sa section du rapport, et les dates du diaporama, du rapport et de votre réflexion."
+apps:
+  viz: default
+fresh_stack: viz
+ties: {}
+sources:
+  - design/docs/orbit_north/winter2027/templates/pdr_brief.en.md
+  - design/docs/orbit_north/winter2027/templates/pdr_brief.fr.md
+  - design/docs/orbit_north/winter2027/templates/pdr_board_sheet.en.md
+  - video/explainers/briefing.js
+
+setup:
+  - {goto: {app: viz, path: '/video/explainers/pdr.html?lang={lang}', settle: 1.5}}
+
+steps:
+  - id: decides
+    title: {en: "What a PDR decides", fr: "Ce que décide une PDR"}
+    capture: >-
+      pdr.html scene decides: four conditions in a row, then the three outcomes.
+    say:
+      en: >-
+        A preliminary design review, or PDR, asks whether a design is complete and
+        consistent enough to move on to detailed design. Four things must hold: the
+        requirements are settled and traced; each subsystem has a design that meets them
+        with margin; the interfaces between subsystems are known and agreed by both
+        sides; and the main risks each have an owner. A review board asks questions and
+        ends with an outcome: go, go with actions, or no go. Every action has an owner
+        and a date. Our PDR closes the design half of the course.
+      fr: >-
+        Une revue de conception préliminaire, la PDR, demande si une conception est
+        assez complète et cohérente pour passer à la conception détaillée. Quatre
+        conditions doivent tenir : les exigences sont arrêtées et tracées ; chaque
+        sous-système a une conception qui les tient avec marge ; les interfaces entre
+        sous-systèmes sont connues et acceptées des deux côtés ; et les principaux
+        risques ont chacun un responsable. Un comité de revue pose des questions et
+        conclut : go, go avec actions, ou no go. Chaque action a un responsable et une
+        date. Notre PDR clôt la moitié conception du cours.
+    do:
+      - {js: 'EX.play(''decides'', ${say})'}
+    question:
+      type: multichoice
+      text:
+        en: "Which of these must hold for a design to pass a PDR?"
+        fr: "Laquelle de ces conditions doit tenir pour qu’une conception passe la PDR ?"
+      options:
+        - text: {en: "Each subsystem has a design that meets its requirements with margin.", fr: "Chaque sous-système a une conception qui tient ses exigences avec marge."}
+          correct: true
+        - text: {en: "Every unit has been built and tested.", fr: "Chaque équipement a été fabriqué et essayé."}
+          why: {en: "That comes much later, in manufacture and qualification.", fr: "Cela vient bien plus tard, à la fabrication et à la qualification."}
+        - text: {en: "The board has chosen the design.", fr: "Le comité a choisi la conception."}
+          why: {en: "The team makes the design decisions; the board reviews them.", fr: "L’équipe prend les décisions de conception ; le comité les examine."}
+
+  - id: evening
+    title: {en: "The evening of 22 February", fr: "La soirée du 22 février"}
+    capture: >-
+      pdr.html scene evening: the two cards (top level; each subteam), then four rules.
+    say:
+      en: >-
+        The whole class presents on Monday 22 February, from the start of class. First
+        the top level, for fifteen minutes and five of questions, by the team leader and
+        Systems: the need, the concept, the requirements, the budgets with margins, the
+        top risks, the licences the mission needs, and the conflicts the team resolved.
+        Then each subteam in turn, seven minutes and three of questions: what the
+        subsystem must do, the design chosen and one alternative rejected, its budget
+        lines and margins, its interfaces and its open points. There is one merged deck,
+        which the team leader role uploads in Brightspace by noon that Monday. One
+        person speaks per slide, and every member of a subteam speaks or answers a
+        question. Include the decision you would least like to be asked about. You may
+        present in English or in French.
+      fr: >-
+        Toute la classe présente le lundi 22 février, dès le début du cours. D’abord le
+        niveau supérieur, quinze minutes et cinq de questions, par le chef d’équipe et
+        l’ingénierie système : le besoin, le concept, les exigences, les bilans avec
+        marges, les principaux risques, les licences nécessaires à la mission, et les
+        conflits que l’équipe a réglés. Puis chaque sous-équipe à son tour, sept minutes
+        et trois de questions : ce que le sous-système doit faire, la conception choisie
+        et une variante rejetée, ses lignes de bilan et ses marges, ses interfaces et
+        ses points ouverts. Il y a un seul diaporama commun, que le rôle de chef
+        d’équipe dépose dans Brightspace avant midi ce lundi-là. Une personne parle par
+        diapositive, et chaque membre d’une sous-équipe parle ou répond à une question.
+        Incluez la décision sur laquelle vous aimeriez le moins être interrogés. Vous
+        pouvez présenter en français ou en anglais.
+    do:
+      - {js: 'EX.play(''evening'', ${say})'}
+    question:
+      type: truefalse
+      text:
+        en: "Each subteam chooses one member to give its whole presentation."
+        fr: "Chaque sous-équipe choisit une personne pour faire toute sa présentation."
+      answer: false
+
+  - id: board
+    title: {en: "Your subteam on the board", fr: "Votre sous-équipe au comité"}
+    capture: >-
+      pdr.html scene evening stays on screen (rule five ringed); optional later: SpaceCDF
+      review actions entered by a board subteam, after WP6.
+    say:
+      en: >-
+        Each subteam is also the review board for one other subteam. When that subteam
+        finishes, yours asks the first question and leaves two actions, entered in the
+        tool so that they reach the owners. Prepare by reading the other subteam's
+        budget lines and open points before the evening. A good action names what must
+        be shown, by whom, and by when. The answer to each action goes in the report.
+      fr: >-
+        Chaque sous-équipe sert aussi de comité de revue à une autre sous-équipe. Quand
+        celle-ci a fini, la vôtre pose la première question et laisse deux actions,
+        saisies dans l’outil pour qu’elles parviennent aux responsables. Préparez-vous
+        en lisant avant la soirée les lignes de bilan et les points ouverts de l’autre
+        sous-équipe. Une bonne action dit ce qu’il faut montrer, par qui et pour quand.
+        La réponse à chaque action figure dans le rapport.
+    do:
+      - {js: 'EX.play(''evening'', ${say})'}
+
+  - id: report
+    title: {en: "The report", fr: "Le rapport"}
+    capture: >-
+      pdr.html scene report: four rows of the report template.
+    say:
+      en: >-
+        The report is one document for the class, due on Thursday 25 February at 23:59.
+        Section one, by the team leader and Systems, covers the mission as a whole.
+        Sections two to ten are one per subsystem, each written and named by its
+        subteam: what the subsystem must do, the design and one alternative considered,
+        the numbers and their assumptions, the interfaces, the open points and risks,
+        and the board's two actions with your answer to each. The annex is the review
+        package exported from SpaceCDF. The last section is one note on the use of AI
+        for the team.
+      fr: >-
+        Le rapport est un document unique pour la classe, à remettre le jeudi 25 février
+        à 23 h 59. La section un, par le chef d’équipe et l’ingénierie système, couvre
+        la mission dans son ensemble. Les sections deux à dix, une par sous-système,
+        sont rédigées et signées par chaque sous-équipe : ce que le sous-système doit
+        faire, la conception et une variante étudiée, les nombres et leurs hypothèses,
+        les interfaces, les points ouverts et les risques, et les deux actions du comité
+        avec votre réponse à chacune. L’annexe est le dossier de revue exporté de
+        SpaceCDF. La dernière section est une note unique sur l’usage de l’IA pour
+        l’équipe.
+    do:
+      - {js: 'EX.play(''report'', ${say})'}
+    question:
+      type: multichoice
+      text:
+        en: "Where does the answer to the board's two actions go?"
+        fr: "Où va la réponse aux deux actions du comité ?"
+      options:
+        - text: {en: "In your subteam's section of the report.", fr: "Dans la section de votre sous-équipe du rapport."}
+          correct: true
+        - text: {en: "In the annex exported from SpaceCDF.", fr: "Dans l’annexe exportée de SpaceCDF."}
+          why: {en: "The annex holds the exported tables; the answers are written in your section.", fr: "L’annexe contient les tableaux exportés ; les réponses se rédigent dans votre section."}
+        - text: {en: "In your individual reflection.", fr: "Dans votre réflexion individuelle."}
+
+  - id: marking
+    title: {en: "How the PDR is marked", fr: "Comment la PDR est notée"}
+    capture: >-
+      pdr.html scene marking: three parts with shares, rubric rows, levels expected.
+    say:
+      en: >-
+        The PDR is a quarter of the course grade, in three parts. The presentation is
+        ten percent, marked per subteam, with the top level marked for the team leader
+        and Systems. The report is ten percent: each subteam is marked on its own
+        section and on the whole. Your individual reflection on the design process, the
+        design tool and the course so far is five percent, with its own template, due
+        the same Thursday. The marks use six rows of the programme rubric, shown on the
+        screen. The brief, the report template and the rubric are on the course site.
+      fr: >-
+        La PDR compte pour un quart de la note du cours, en trois parties. La
+        présentation vaut dix pour cent, notée par sous-équipe, le niveau supérieur
+        étant noté pour le chef d’équipe et l’ingénierie système. Le rapport vaut dix
+        pour cent : chaque sous-équipe est notée sur sa section et sur l’ensemble. Votre
+        réflexion individuelle sur le processus de conception, l’outil et le cours
+        jusqu’ici vaut cinq pour cent, avec son propre gabarit, à remettre le même
+        jeudi. La notation s’appuie sur six lignes de la grille du programme, affichées
+        à l’écran. Les consignes, le gabarit du rapport et la grille sont sur le site du
+        cours.
+    do:
+      - {js: 'EX.play(''marking'', ${say})'}

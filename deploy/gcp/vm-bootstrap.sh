@@ -286,6 +286,68 @@ PY
     mv -f "$tmp" "$file"
 }
 
+# Class registry (ground VM only): sim/docker/registry.env for the welcome page, which alone
+# reads it (compose: portal env_file). The batch-signing key from Secret Manager, the welcome
+# page's IAP audience, the controller's bucket and the account cap. Missing pieces only turn
+# features off (unsigned batches are refused by c2o users import; without the audience the
+# admin pages refuse changes); never fatal.
+write_registry_env() {
+    [ "$ROLE" = ground ] || return 0
+    local file="$SIM_DIR/docker/registry.env" body code tmp key=""
+    body="$(mktemp)"
+    code="$(curl -sS -o "$body" -w '%{http_code}' -H "Authorization: Bearer $(token)" \
+        "https://secretmanager.googleapis.com/v1/projects/$PROJECT/secrets/$(attr c2o-batch-secret c2o-registry-batch-key)/versions/latest:access" \
+        2>/dev/null)" || code=000
+    if [ "$code" = 200 ]; then
+        key="$(python3 -c 'import base64,json,sys; sys.stdout.write(base64.b64decode(json.load(open(sys.argv[1]))["payload"]["data"]).decode().strip())' "$body")"
+    fi
+    rm -f "$body"
+    tmp="$(mktemp "$file.XXXX")"; chmod 600 "$tmp"
+    {
+        echo "# Class registry, written by vm-bootstrap.sh $(date -u +%FT%TZ)"
+        if [[ "$key" =~ ^[A-Za-z0-9_-]{32,}$ ]]; then echo "SMO_REGISTRY_BATCH_KEY=$key"; else
+            say "no batch-signing key readable (HTTP $code): batches are made unsigned (rerun setup.sh)"; fi
+        echo "SMO_REGISTRY_IAP_AUDIENCES=$(printf '%s' "$(attr c2o-iap-audience-portal)" | tr -cd 'A-Za-z0-9/ _-')"
+        echo "SMO_REGISTRY_CONTROL_BUCKET=$(printf '%s' "$(attr c2o-control-bucket)" | tr -cd 'a-z0-9._-')"
+        echo "SMO_REGISTRY_USER_CAP=$(printf '%s' "$(attr c2o-user-cap 50)" | tr -cd '0-9')"
+    } > "$tmp"
+    mv -f "$tmp" "$file"
+    [ -n "$(attr c2o-iap-audience-portal)" ] || say "WARNING: no c2o-iap-audience-portal metadata: the admin pages refuse changes until setup.sh has run"
+}
+
+# registry FILE KIND: put a file made by `c2o class sync` / `c2o users import` (KIND accounts)
+# into the registry folder of the ground workspace volume, by an atomic rename.
+# registry-export NAME: print timetable.json or control.json (c2o schedule sync).
+registry_dir() {
+    local mp
+    mp="$(docker volume inspect -f '{{.Mountpoint}}' "${VOL_PREFIX}ground-workspace" 2>/dev/null)" \
+        || die "registry: the ground-workspace volume does not exist yet (start the ground services once)"
+    mkdir -p "$mp/registry"; chown 10001:10001 "$mp/registry"; chmod 700 "$mp/registry"
+    printf '%s' "$mp/registry"
+}
+registry_put() {
+    local src="${1:-}" kind="${2:-}" dir
+    [ "$ROLE" = ground ] || die "registry: run this on the ground VM"
+    [ "$kind" = accounts ] || die "registry: only an accounts snapshot can be dropped in"
+    [ -s "$src" ] || die "registry: no file at '$src'"
+    python3 - "$src" <<'PY' || die "registry: the file is not an accounts snapshot"
+import json, sys
+d = json.load(open(sys.argv[1]))
+assert d.get("c2o_registry") == 1 and d.get("kind") == "accounts" and isinstance(d.get("accounts"), dict)
+PY
+    dir="$(registry_dir)"
+    install -m 600 -o 10001 -g 10001 "$src" "$dir/.accounts.json.new"
+    mv -f "$dir/.accounts.json.new" "$dir/accounts.json"
+    rm -f "$src"
+    say "registry: accounts snapshot in place"
+}
+registry_export() {
+    local name="${1:-}" dir
+    case "$name" in timetable|control) ;; *) die "registry-export: timetable or control" ;; esac
+    dir="$(registry_dir)"
+    if [ -f "$dir/$name.json" ]; then cat "$dir/$name.json"; else echo '{}'; fi
+}
+
 # ── Compose ─────────────────────────────────────────────────────────────
 compose() {
     # --env-file: the compose file interpolates SMO_PUBLISH_ADDR (and the
@@ -477,14 +539,14 @@ clean() {
 
 case "$ACTION" in
     boot)
-        install_docker; clone_repo; write_env; write_design_env; write_voice_env; up ;;
+        install_docker; clone_repo; write_env; write_design_env; write_voice_env; write_registry_env; up ;;
     refresh)
-        write_env; write_design_env; write_voice_env; up ;;
+        write_env; write_design_env; write_voice_env; write_registry_env; up ;;
     rotate)
         [ "$ROLE" = ground ] || die "rotate runs on the ground VM only (the sim VM then runs: refresh)"
         say "issuing NEW link credentials"
         new_creds | secret_add
-        write_env; write_design_env; write_voice_env; up ;;
+        write_env; write_design_env; write_voice_env; write_registry_env; up ;;
     update)
         # Pull, then hand over to the NEW copy of this script: bash keeps
         # running the version it started with, which would apply the old
@@ -502,7 +564,11 @@ case "$ACTION" in
         shift; videos "$@" ;;
     drafts)
         shift; drafts "$@" ;;
+    registry)
+        shift; registry_put "$@" ;;
+    registry-export)
+        shift; registry_export "$@"; exit 0 ;;
     *)
-        die "usage: vm-bootstrap.sh [boot|refresh|rotate|update|down|sizes|clean WHAT...|videos TARBALL|drafts TARBALL]" ;;
+        die "usage: vm-bootstrap.sh [boot|refresh|rotate|update|down|sizes|clean WHAT...|videos TARBALL|drafts TARBALL|registry FILE accounts|registry-export timetable|control]" ;;
 esac
 say "done ($ACTION, role $ROLE, $MY_IP)"

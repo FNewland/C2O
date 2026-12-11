@@ -179,6 +179,8 @@ def test_explainer_scenes_exist():
             continue
         html = (storyboard.REPO / pages[0].lstrip("/")).read_text(encoding="utf-8")
         defined = set(re.findall(r"EX\.scene\(\"([a-z0-9_]+)\"", html))
+        if "BR.build(" in html:                   # briefing pages declare their scenes as data
+            defined |= set(re.findall(r"^  ([a-z0-9_]+): \[", html.split("BR.build(", 1)[1], re.M))
         for st in sb.steps:
             for act in st.do:
                 m = re.search(r"EX\.play\('([a-z0-9_]+)'", act.get("js", "")) if isinstance(act, dict) else None

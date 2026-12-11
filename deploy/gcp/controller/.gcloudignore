@@ -1,0 +1,3 @@
+# Only the function and its copied c2o_registry modules are uploaded.
+__pycache__/
+*.pyc

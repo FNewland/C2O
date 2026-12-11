@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Getting set up</title>
+<link rel="stylesheet" href="explainer.css">
+<link rel="stylesheet" href="briefing.css">
+</head>
+<body>
+<div class="ex-frame">
+  <div class="ex-head"><span class="ex-kicker" data-t="kicker"></span><span class="ex-title" data-t="title"></span></div>
+  <div class="ex-stage">
+<svg viewBox="0 0 1280 620" id="stage" aria-labelledby="stage-title">
+  <title id="stage-title">The three places of the course, the first sign-in, languages, the weekly rhythm, and where graded work goes</title>
+  <g id="note" class="ex-hidden">
+    <rect x="40" y="530" width="1200" height="74" rx="8" fill="#1f2b33" stroke="#5fb4dc"/>
+    <text x="58" y="560" id="note-a"></text>
+    <text x="58" y="588" class="small muted" id="note-b"></text>
+  </g>
+</svg>
+  </div>
+  <div class="ex-foot" data-t="foot"></div>
+</div>
+<script src="explainer.js"></script>
+<script src="briefing.js"></script>
+<script>
+EX.labels({
+  en: {
+    kicker: "Course", title: "Getting set up: communiversity.studio, c2o.live and Brightspace",
+    p1: "Course site (Moodle)", p1a: "communiversity.studio", p1b: "weekly sections, videos, handouts", p1c: "briefs, templates, the notices",
+    p2: "Tools", p2a: "c2o.live · design.c2o.live", p2b: "SpaceCDF, the design tool", p2c: "from week 7: operations tools",
+    p3: "Brightspace", p3a: "the university's site", p3b: "every submission", p3c: "every grade",
+    s_cap: "First sign-in to c2o.live", s1: "Open c2o.live", s1a: "on a laptop", s2: "Sign in", s2a: "name@c2o.live", s2b: "password from the e-mail",
+    s3: "New password", s3a: "when asked", s4: "Second factor", s4a: "an authenticator app", s4b: "if the site asks", s5: "design.c2o.live", s5a: "choose EN or FR", s5b: "open the logbook",
+    l_cap: "Your language, in each place", l_h1: "Where", l_h2: "How",
+    l1: "Course site", l1a: "language menu at the top of the page", l2: "c2o.live and SpaceCDF", l2a: "EN / FR button in the top bar",
+    l3: "Brightspace", l3a: "your university profile", l4: "Videos", l4a: "each one exists in English and in French",
+    w_cap: "Every week", t1: "Mon 17:30", t2: "20:45", t3: "Tue, Wed", t4: "Thu 23:59", w1: "Monday: class", w2: "Notice", w3: "Homework", w4: "Thursday 23:59: due in Brightspace",
+    w_n1: "17:30 to 20:30", w_n2: "20:45: summary, homework, next week; the next section opens",
+    g1: "Graded or submitted work goes to Brightspace, never to the course site.",
+    g2: "The course site is outside the university's systems: no grades, no submissions.",
+    g3: "The questions inside the videos are self-checks. They are not graded.",
+    g4: "The simulator and mission control run only in timetabled sessions.",
+    n1a: "Three places, each with one job.",
+    n1b: "Set all three up before or during the first class, Monday 11 January.",
+    n2a: "Set-up in class 1 takes 25 minutes. Doing the sign-in beforehand saves you that time.",
+    n2b: "If something fails, note the place and what the screen shows, and tell the instructor.",
+    n3a: "Switching the language changes the screens; identifiers such as LEOP-001 stay in English.",
+    n3b: "You may work, write and present in English or in French.",
+    n4a: "Every Monday at 20:45: the notice, in English and French, in the course site's Announcements.",
+    n4b: "It also arrives by e-mail.",
+    n5a: "If you are unsure where something goes, the brief for each assignment says so.",
+    n5b: "Each brief gives the Brightspace folder, the file name and the deadline.",
+    foot: "ORBIT NORTH · SYS 5186 / GNG 3100 · winter 2027 · set-up guide",
+  },
+  fr: {
+    kicker: "Cours", title: "Mise en route : communiversity.studio, c2o.live et Brightspace",
+    p1: "Site du cours (Moodle)", p1a: "communiversity.studio", p1b: "sections hebdomadaires, vidéos, documents", p1c: "consignes, gabarits, les avis",
+    p2: "Outils", p2a: "c2o.live · design.c2o.live", p2b: "SpaceCDF, l’outil de conception", p2c: "dès la semaine 7 : outils d’exploitation",
+    p3: "Brightspace", p3a: "le site de l’Université", p3b: "toutes les remises", p3c: "toutes les notes",
+    s_cap: "Première connexion à c2o.live", s1: "Ouvrir c2o.live", s1a: "sur un ordinateur", s2: "Se connecter", s2a: "nom@c2o.live", s2b: "mot de passe du courriel",
+    s3: "Nouveau mot de passe", s3a: "quand on le demande", s4: "Second facteur", s4a: "une application d’authentification", s4b: "si le site le demande", s5: "design.c2o.live", s5a: "choisir EN ou FR", s5b: "ouvrir le journal de bord",
+    l_cap: "Votre langue, à chaque endroit", l_h1: "Où", l_h2: "Comment",
+    l1: "Site du cours", l1a: "menu des langues en haut de la page", l2: "c2o.live et SpaceCDF", l2a: "bouton EN / FR dans la barre du haut",
+    l3: "Brightspace", l3a: "votre profil universitaire", l4: "Vidéos", l4a: "chacune existe en français et en anglais",
+    w_cap: "Chaque semaine", t1: "lun. 17 h 30", t2: "20 h 45", t3: "mar., mer.", t4: "jeu. 23 h 59", w1: "Lundi : cours", w2: "Avis", w3: "Travaux", w4: "Jeudi 23 h 59 : remise dans Brightspace",
+    w_n1: "17 h 30 à 20 h 30", w_n2: "20 h 45 : résumé, travaux, semaine suivante ; la section suivante s’ouvre",
+    g1: "Les travaux notés ou remis vont dans Brightspace, jamais sur le site du cours.",
+    g2: "Le site du cours est hors des systèmes de l’Université : ni notes, ni remises.",
+    g3: "Les questions dans les vidéos servent à vérifier sa compréhension. Elles ne sont pas notées.",
+    g4: "Le simulateur et le contrôle de mission ne fonctionnent que pendant les séances prévues.",
+    n1a: "Trois endroits, chacun avec un rôle.",
+    n1b: "Configurez les trois avant ou pendant le premier cours, le lundi 11 janvier.",
+    n2a: "La mise en route en classe prend 25 minutes. Vous connecter avant vous fait gagner ce temps.",
+    n2b: "En cas d’échec, notez l’endroit et ce qu’affiche l’écran, et prévenez l’enseignant.",
+    n3a: "Changer de langue change les écrans ; les identifiants comme LEOP-001 restent en anglais.",
+    n3b: "Vous pouvez travailler, écrire et présenter en français ou en anglais.",
+    n4a: "Chaque lundi à 20 h 45 : l’avis, en français et en anglais, dans les annonces du site du cours.",
+    n4b: "Il arrive aussi par courriel.",
+    n5a: "Si vous ne savez pas où va un travail, ses consignes le disent.",
+    n5b: "Chaque fiche de consignes donne le dossier Brightspace, le nom du fichier et l’échéance.",
+    foot: "ORBIT NORTH · SYS 5186 / GNG 3100 · hiver 2027 · guide de mise en route",
+  },
+});
+BR.build({
+  places: [
+    {kind: "cards", y: 60, cols: 3, h: 170, items: [
+      {k: "p1", lines: ["p1a", "p1b", "p1c"]}, {k: "p2", lines: ["p2a", "p2b", "p2c"], cls: "on"}, {k: "p3", lines: ["p3a", "p3b", "p3c"], cls: "ok"}]},
+    {kind: "note", a: "n1a", b: "n1b"},
+  ],
+  signin: [
+    {kind: "flow", y: 90, h: 120, caption: "s_cap", items: [
+      {k: "s1", s: "s1a"}, {k: "s2", s: "s2a", s2: "s2b"}, {k: "s3", s: "s3a"}, {k: "s4", s: "s4a", s2: "s4b", cls: "warn"}, {k: "s5", s: "s5a", s2: "s5b", cls: "on"}]},
+    {kind: "lines", y: 300, items: ["g4"], cls: "small muted"},
+    {kind: "note", a: "n2a", b: "n2b"},
+  ],
+  language: [
+    {kind: "rows", y: 110, caption: "l_cap", head: ["l_h1", "l_h2"], cols: [40, 420], items: [
+      {k: "l1", cells: ["l1a"]}, {k: "l2", cells: ["l2a"], cls: "on"}, {k: "l3", cells: ["l3a"]}, {k: "l4", cells: ["l4a"]}]},
+    {kind: "note", a: "n3a", b: "n3b"},
+  ],
+  week: [
+    {kind: "time", y: 110, caption: "w_cap", items: [
+      {t: "t1", k: "w1", m: 180, cls: "on"}, {t: "t2", k: "w2", m: 60, cls: "warn"}, {t: "t3", k: "w3", m: 160}, {t: "t4", k: "w4", m: 220, cls: "ok"}]},
+    {kind: "lines", y: 260, items: ["w_n1", "w_n2"], cls: "small muted", step: 30},
+    {kind: "note", a: "n4a", b: "n4b"},
+  ],
+  rules: [
+    {kind: "lines", y: 90, items: ["g1", "g2", "g3", "g4"], step: 56},
+    {kind: "note", a: "n5a", b: "n5b"},
+  ],
+});
+</script>
+</body>
+</html>

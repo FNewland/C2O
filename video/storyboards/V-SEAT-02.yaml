@@ -1,0 +1,187 @@
+# Winter 2027 (WP3), NEW-SEAT-SYS. Introduces the Systems role (SpaceCDF seat `systems_engineer`) before the
+# subteam weeks. Homework of week 2 for the people who hold the role; everyone by week 4.
+#
+# CAPTURE AFTER WP6 AND WP7 LAND: the role model (several people per role) and the guided task
+# list with the always-open logbook are being built now. Each step's ``capture`` says what must be
+# on screen; the ``do`` actions are placeholders until then. When both have landed: write the
+# actions against the real screens, run ``python -m c2ovideo validate V-SEAT-02``, a silent take
+# (``build V-SEAT-02 --tts silence --lang en``), and remove ``hold``.
+id: V-SEAT-02
+new_id: NEW-SEAT-SYS
+week: 3
+length_min: 5
+audience: all
+waits_on: [WP6, WP7]
+hold: "capture after WP6 (roles in the room, several people per role) and WP7 (guided task list, logbook) land"
+title:
+  en: "Your subteam: Systems"
+  fr: "Votre sous-équipe : Ingénierie système"
+summary:
+  en: "The Systems role in SpaceCDF: segments, the requirement tree, budgets with margins and interfaces; the margin policy; reading the budget; the PDR; the first tasks of week 3."
+  fr: "Le rôle d’ingénierie système dans SpaceCDF : segments, arborescence des exigences, bilans avec marges et interfaces ; la politique de marges ; lire le bilan ; la PDR ; les premières tâches de la semaine 3."
+outcome:
+  en: "After this video you know what the Systems role owns, who it works with, and your first three tasks in week 3."
+  fr: "Après cette vidéo, vous savez ce que possède le rôle Ingénierie système, avec qui il travaille, et quelles sont vos trois premières tâches de la semaine 3."
+apps:
+  spacecdf: default
+ties:
+  decisions: [D-2.1-FLOWDOWN, D-2.4-MASS]
+sources:
+  - design/configs/seats.yaml
+  - design/frontend/src/guide/tasks.ts
+  - design/frontend/src/guide/content.ts
+  - design/docs/orbit_north/winter2027/templates/design_roles.en.md
+  - design/configs/margin_policy.yaml
+
+setup:
+  - {goto: {app: spacecdf, path: '/?lang={lang}'}}
+
+steps:
+  - id: owns
+    title: {en: "What the role owns", fr: "Ce que possède le rôle"}
+    capture: >-
+      AFTER WP6/WP7: SpaceCDF on the class mission, signed in as an invented student who
+      holds the Systems role (several people share it), guided task list for week 3 open,
+      logbook open beside the work. Open on Budget at mission level; ring the mass and
+      power roll-ups, then the Requirements tab.
+    say:
+      en: >-
+        Systems owns the segments, the requirement tree, the budgets with their margins,
+        and the interfaces between subsystems. In SpaceCDF the role opens on the budget
+        view at the mission level, with the requirement tree and the link review close
+        by. Every other role works inside one part of the spacecraft. Systems checks
+        whether the parts add up.
+      fr: >-
+        L’ingénierie système possède les segments, l’arborescence des exigences, les
+        bilans avec leurs marges, et les interfaces entre sous-systèmes. Dans SpaceCDF,
+        le rôle s’ouvre sur la vue des bilans au niveau de la mission, avec
+        l’arborescence des exigences et la revue des liaisons à portée de main. Les
+        autres rôles travaillent chacun dans une partie du satellite. L’ingénierie
+        système vérifie que les parties s’additionnent.
+    do:
+      - {wait: 1.0}
+
+  - id: margins
+    title: {en: "The margin policy", fr: "La politique de marges"}
+    capture: >-
+      Budget view with the margin columns (maturity category per line, system margin row)
+      and the margin convention note.
+    say:
+      en: >-
+        Each subsystem estimate carries a maturity margin: five percent for a qualified
+        unit bought off the shelf, ten for one with minor changes, twenty for a new
+        design. On top of the total, Systems holds a system margin: twenty percent in
+        the early phases, ten percent from the system requirements review onwards. The
+        subteams do not spend the system margin. Releasing it is a decision for Systems
+        and the team leader, recorded with its reason.
+      fr: >-
+        Chaque estimation de sous-système porte une marge de maturité : cinq pour cent
+        pour un équipement qualifié acheté sur étagère, dix pour un équipement
+        légèrement modifié, vingt pour une nouvelle conception. Au-dessus du total,
+        l’ingénierie système détient une marge système : vingt pour cent dans les
+        premières phases, dix pour cent à partir de la revue des exigences système. Les
+        sous-équipes ne dépensent pas la marge système. La libérer est une décision de
+        l’ingénierie système et du chef d’équipe, consignée avec sa raison.
+    do:
+      - {wait: 1.0}
+    question:
+      type: multichoice
+      text:
+        en: "Power needs more mass than its allocation, and the system margin is intact. Who decides whether to release margin?"
+        fr: "Puissance a besoin de plus de masse que son allocation, et la marge système est intacte. Qui décide de libérer de la marge ?"
+      options:
+        - text: {en: "Systems with the team leader, recording the reason.", fr: "L’ingénierie système avec le chef d’équipe, en consignant la raison."}
+          correct: true
+        - text: {en: "Power, since it owns the battery.", fr: "Puissance, puisqu’elle possède la batterie."}
+          why: {en: "Subteams do not spend the system margin.", fr: "Les sous-équipes ne dépensent pas la marge système."}
+        - text: {en: "Nobody: the system margin is never released.", fr: "Personne : la marge système n’est jamais libérée."}
+          why: {en: "It is released as the design matures, by a recorded decision.", fr: "Elle se libère à mesure que la conception mûrit, par une décision consignée."}
+
+  - id: budget
+    title: {en: "Reading the budget when a number changes", fr: "Lire le bilan quand un nombre change"}
+    capture: >-
+      Budget view before and after a change to the battery mass (made by an invented Power
+      student in a second browser); ring the moved line and the remaining margin.
+    say:
+      en: >-
+        When Power raises its battery mass, the mass roll-up changes at once and the
+        remaining margin goes down. Read three things: which line moved, by how much,
+        and whether the total with its margins still fits under the limit. If it no
+        longer fits, ask the subteam that moved whether it can give mass back elsewhere,
+        before anyone touches the system margin.
+      fr: >-
+        Quand Puissance augmente la masse de sa batterie, le cumul de masse change
+        aussitôt et la marge restante diminue. Lisez trois choses : quelle ligne a
+        bougé, de combien, et si le total avec ses marges tient encore sous la limite.
+        S’il ne tient plus, demandez d’abord à la sous-équipe qui a bougé si elle peut
+        rendre de la masse ailleurs, avant que quiconque touche à la marge système.
+    do:
+      - {wait: 1.0}
+
+  - id: pdr
+    title: {en: "What Systems shows at the PDR", fr: "Ce que montre l’ingénierie système à la PDR"}
+    capture: >-
+      Requirements tree at mission level, expanded one branch down to a subsystem
+      requirement with its verification method.
+    say:
+      en: >-
+        At the preliminary design review, the PDR, Systems presents the top level with
+        the team leader: the requirement tree, the mass, power, data and link budgets
+        with their margins, and the interfaces. The board will ask whether the budgets
+        close and what the smallest margin is, so know both numbers before you stand up.
+      fr: >-
+        À la revue de conception préliminaire, la PDR, l’ingénierie système présente le
+        niveau supérieur avec le chef d’équipe : l’arborescence des exigences, les
+        bilans de masse, de puissance, de données et de liaison avec leurs marges, et
+        les interfaces. Le comité demandera si les bilans se ferment et quelle est la
+        plus petite marge : connaissez ces deux nombres avant de vous lever.
+    do:
+      - {wait: 1.0}
+
+  - id: tasks
+    title: {en: "Your first three tasks in week 3", fr: "Vos trois premières tâches de la semaine 3"}
+    capture: >-
+      Task list: Flow requirements down to every subsystem (Requirements, the flow-down
+      control); Share out the mass and power limits (Budget, Propose from the roll-up).
+    say:
+      en: >-
+        Your first three tasks in week 3 are at the top of your task list. First, flow
+        the requirements down to every subsystem: in Requirements, derive a child from
+        each mission requirement and assign it, so that no subteam designs without one.
+        Second, share out the mass and power limits: once the subteams have confirmed
+        their estimates, propose allocations from the roll-up, and each owner agrees or
+        disputes its line. Third, answer what other roles sent you.
+      fr: >-
+        Vos trois premières tâches de la semaine 3 sont en tête de votre liste. D’abord,
+        dérivez les exigences vers chaque sous-système : dans Exigences, créez un enfant
+        pour chaque exigence de mission et affectez-le, pour qu’aucune sous-équipe ne
+        conçoive sans exigence. Ensuite, répartissez les limites de masse et de
+        puissance : une fois les estimations confirmées par les sous-équipes, proposez
+        des allocations à partir du cumul, et chaque responsable accepte ou conteste sa
+        ligne. Enfin, répondez à ce que les autres rôles vous ont envoyé.
+    do:
+      - {wait: 1.0}
+    question:
+      type: truefalse
+      text:
+        en: "Until Systems has allocated it, each subteam sets its own mass limit."
+        fr: "Tant que l’ingénierie système ne l’a pas allouée, chaque sous-équipe fixe sa propre limite de masse."
+      answer: false
+
+  - id: people
+    title: {en: "Who to talk to in the first hour", fr: "À qui parler pendant la première heure"}
+    capture: >-
+      Role list of the room; ring Payload, Power, Structures.
+    say:
+      en: >-
+        In the first hour you will talk to every subteam, since each needs its
+        requirements and its allocation from you. Start with Payload and Power, whose
+        numbers drive most of the others, then Structures for the mass limit set by the
+        launch option.
+      fr: >-
+        Pendant la première heure, vous parlerez à chaque sous-équipe, puisque chacune
+        attend de vous ses exigences et son allocation. Commencez par Charge utile et
+        Puissance, dont les nombres pilotent la plupart des autres, puis Structures pour
+        la limite de masse fixée par l’option de lancement.
+    do:
+      - {wait: 1.0}

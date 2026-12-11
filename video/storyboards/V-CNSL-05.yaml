@@ -1,0 +1,180 @@
+# Winter 2027 (WP3), NEW-CONSOLE-PAY. The Payload Operations console (position `payload_ops`) in use during LEOP and
+# commissioning. Homework of week 8 for its operators and observers in both teams.
+# Cards confirmed against sim/configs/eosat1/procedures/procedure_index.yaml (required_positions,
+# position_roles) on 11 December 2026.
+# CAPTURE AFTER WP5 LANDS: mission control is gaining several operators per position, the Garnet
+# and Grey teams, the observer view with timed comments, and timetable gating. Each step's
+# ``capture`` says what must be on screen; the ``do`` actions are placeholders. When WP5 has
+# landed: write the actions (the setup already loads the breakpoint and opens the position),
+# validate, take a silent capture (``build V-CNSL-05 --tts silence --lang en``) and remove ``hold``.
+id: V-CNSL-05
+new_id: NEW-CONSOLE-PAY
+week: 9
+length_min: 6
+audience: [payload_ops]
+waits_on: [WP5]
+hold: "capture after WP5 lands: several operators per position, Garnet and Grey teams, observer view, timetable gating"
+title:
+  en: "At the console: Payload Operations"
+  fr: "À la console : Opérations de la charge utile"
+summary:
+  en: "The Payload Operations console: the displays to keep open, payload power-on, the cooler and first light, the cards where it does most, what Payload does during LEOP, the loop, and what the observer watches."
+  fr: "La console des opérations de la charge utile : les affichages à garder ouverts, la mise sous tension, le refroidisseur et la première image, les fiches où elle agit le plus, ce que fait la charge utile pendant la LEOP, la boucle, et ce que surveille l’observateur."
+outcome:
+  en: "After this video you can keep the right displays open at the Payload Operations console, know the cards where it does most, and make its calls on the loop."
+  fr: "Après cette vidéo, vous savez garder les bons affichages ouverts à la console Opérations de la charge utile, connaissez les fiches où elle agit le plus, et savez faire ses annonces sur la boucle."
+apps:
+  mcs: default
+fresh_stack: sim
+ties:
+  cards: [COM-009, COM-010, COM-011, COM-012, CTG-006]
+sources:
+  - sim/configs/eosat1/mcs/positions.yaml
+  - sim/configs/eosat1/procedures/procedure_index.yaml
+  - design/docs/orbit_north/winter2027/templates/ops_roles.en.md
+  - sim/configs/eosat1/procedures/commissioning/payload_power_on.md
+  - sim/configs/eosat1/procedures/commissioning/first_light.md
+
+setup:
+  - {api: {app: instructor, json: {name: card-COM-009, type: load_breakpoint}, method: POST, path: /api/command}}
+  - {wait: 2}
+  - {goto: {app: mcs, path: '/?lang={lang}&position=payload_ops', settle: 4}}
+
+steps:
+  - id: displays
+    title: {en: "The displays to keep open", fr: "Les affichages à garder ouverts"}
+    capture: >-
+      AFTER WP5: MCS at position payload_ops, team Garnet, invented operator, breakpoint
+      card-COM-009. Ring the payload tab: power state, cooler, focal-plane temperature,
+      image catalogue.
+    say:
+      en: >-
+        Payload Operations sees the overview, the payload tab, commanding, procedures,
+        trends and the manual. Keep the payload tab open with the instrument's power
+        state, the cooler, the focal-plane temperature and the image catalogue.
+      fr: >-
+        Le poste des opérations de la charge utile voit la vue d’ensemble, l’onglet
+        charge utile, la commande, les procédures, les tendances et le manuel. Gardez
+        ouvert l’onglet charge utile avec l’état d’alimentation de l’instrument, le
+        refroidisseur, la température du plan focal et le catalogue d’images.
+    do:
+      - {wait: 1.0}
+
+  - id: firstlight
+    title: {en: "Power-on, the cooler and first light", fr: "Mise sous tension, refroidisseur et première image"}
+    capture: >-
+      AFTER WP5: MCS at position payload_ops, team Garnet, invented operator, breakpoint
+      card-COM-010. Focal-plane temperature trend falling to the ready threshold; the
+      ready flag set.
+    say:
+      en: >-
+        Commissioning brings the payload up in order. Commissioning procedure COM-009
+        powers the imager and checks its telemetry. In COM-010, Power and Thermal
+        switches the cooler on and you watch the focal plane cool down until the
+        instrument reports it is ready. COM-011 calibrates the instrument over a known
+        site. COM-012 takes the first image and brings it down, with Flight Dynamics
+        pointing and TT&C on the HIGH rate; you then judge its quality.
+      fr: >-
+        La mise en service démarre la charge utile dans l’ordre. COM-009 alimente
+        l’imageur et vérifie sa télémesure. Dans COM-010, Puissance et thermique allume
+        le refroidisseur et vous surveillez le refroidissement du plan focal jusqu’à ce
+        que l’instrument se déclare prêt. COM-011 étalonne l’instrument au-dessus d’un
+        site connu. COM-012 prend la première image et la fait descendre, avec la
+        dynamique de vol au pointage et TT&C au débit HIGH ; vous jugez ensuite sa
+        qualité.
+    do:
+      - {wait: 1.0}
+    question:
+      type: truefalse
+      text:
+        en: "In COM-010, Payload Operations switches the cooler on itself."
+        fr: "Dans COM-010, les opérations de la charge utile allument elles-mêmes le refroidisseur."
+      answer: false
+
+  - id: cards
+    title: {en: "The cards where Payload does most", fr: "Les fiches où la charge utile agit le plus"}
+    capture: >-
+      AFTER WP5: MCS at position payload_ops, team Garnet, invented operator, breakpoint
+      card-COM-009. Procedures tab with the listed cards; open COM-012.
+    say:
+      en: >-
+        This position leads COM-009 to COM-012 in commissioning. Its contingency
+        procedures are the payload anomaly, CTG-006, the corrupted image, CTG-015, and
+        the memory segment failure, CTG-016, where it leads the image catalogue and the
+        deletions.
+      fr: >-
+        Ce poste mène COM-009 à COM-012 pendant la mise en service. Ses contingences
+        sont l’anomalie de charge utile, la procédure de contingence CTG-006, l’image
+        corrompue, CTG-015, et la panne de segment mémoire, CTG-016, où il gère le
+        catalogue d’images et les suppressions.
+    do:
+      - {wait: 1.0}
+
+  - id: leop
+    title: {en: "During LEOP, with the instrument off", fr: "Pendant la LEOP, instrument éteint"}
+    capture: >-
+      AFTER WP5: MCS at position payload_ops, team Garnet, invented operator, breakpoint
+      card-COM-009. During a LEOP breakpoint (card-LEOP-007): payload tab showing OFF; the
+      poll answer 'go, payload off as expected'.
+    say:
+      en: >-
+        During the launch and early orbit phase, LEOP, the payload is off, by design.
+        Your job is to confirm that it stays off in each poll, payload off as expected
+        for this card, to follow what the other positions do to the power and thermal
+        state the instrument will need, and to prepare the commissioning cards that are
+        yours.
+      fr: >-
+        Pendant la phase de lancement et de début d’orbite, la LEOP, la charge utile est
+        éteinte, volontairement. Votre travail consiste à confirmer à chaque scrutin
+        qu’elle reste éteinte, « charge utile éteinte, comme prévu pour cette fiche », à
+        suivre ce que font les autres postes à l’état énergétique et thermique dont
+        l’instrument aura besoin, et à préparer les fiches de mise en service qui vous
+        reviennent.
+    do:
+      - {wait: 1.0}
+    question:
+      type: multichoice
+      text:
+        en: "What does Payload Operations do during LEOP?"
+        fr: "Que fait le poste des opérations de la charge utile pendant la LEOP ?"
+      options:
+        - text: {en: "Confirms the payload stays off, follows the power and thermal state, and prepares its commissioning cards.", fr: "Il confirme que la charge utile reste éteinte, suit l’état énergétique et thermique, et prépare ses fiches de mise en service."}
+          correct: true
+        - text: {en: "Takes test images to check the camera early.", fr: "Il prend des images d’essai pour vérifier la caméra tôt."}
+          why: {en: "The payload is off in LEOP by design.", fr: "La charge utile est éteinte en LEOP, volontairement."}
+        - text: {en: "Nothing until commissioning.", fr: "Rien jusqu’à la mise en service."}
+
+  - id: loop
+    title: {en: "What to say on the loop, and when", fr: "Que dire sur la boucle, et quand"}
+    capture: >-
+      AFTER WP5: MCS at position payload_ops, team Garnet, invented operator, breakpoint
+      card-COM-012. Voice loops panel.
+    say:
+      en: >-
+        Answer each poll with the payload state, call Flight when the focal plane
+        reaches its ready temperature, when an image is taken and when it is on the
+        ground, and report image quality with what you checked.
+      fr: >-
+        Répondez à chaque scrutin avec l’état de la charge utile, appelez le directeur
+        de vol quand le plan focal atteint sa température de fonctionnement, quand une
+        image est prise et quand elle est au sol, et annoncez la qualité de l’image avec
+        ce que vous avez vérifié.
+    do:
+      - {wait: 1.0}
+
+  - id: observer
+    title: {en: "What the observer of this position watches", fr: "Ce que surveille l’observateur de ce poste"}
+    capture: >-
+      AFTER WP5: observer view of payload_ops with one comment tagged T.
+    say:
+      en: >-
+        The observer of Payload Operations watches whether the payload state was
+        confirmed in each poll, whether the cooler and power steps waited for the
+        positions that own them, and how image quality was judged.
+      fr: >-
+        L’observateur des opérations de la charge utile vérifie que l’état de la charge
+        utile est confirmé à chaque scrutin, que les étapes du refroidisseur et de
+        l’alimentation attendent les postes qui en sont responsables, et comment la
+        qualité de l’image est jugée.
+    do:
+      - {wait: 1.0}

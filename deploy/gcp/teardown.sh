@@ -24,6 +24,21 @@ del() {  # del <describe-args...> -- <delete-args...>
     if exists "${d[@]}"; then info "deleting: ${x[*]}"; gcloud "${x[@]}" --quiet; fi
 }
 
+log "Timetable controller"
+if gcloud scheduler jobs describe "$CTL_JOB" --location="$REGION" --format='value(name)' >/dev/null 2>&1; then
+    info "deleting: scheduler job $CTL_JOB"; gcloud scheduler jobs delete "$CTL_JOB" --location="$REGION" --quiet
+fi
+if gcloud functions describe "$CTL_FN" --region="$REGION" --format='value(name)' >/dev/null 2>&1; then
+    info "deleting: function $CTL_FN"; gcloud functions delete "$CTL_FN" --region="$REGION" --quiet
+fi
+if gcloud storage buckets describe "gs://$CONTROL_BUCKET" --format='value(name)' >/dev/null 2>&1; then
+    info "deleting: gs://$CONTROL_BUCKET (the controller's copy of the timetable and its status)"
+    gcloud storage rm --recursive "gs://$CONTROL_BUCKET" --quiet || warn "could not delete gs://$CONTROL_BUCKET; delete it by hand"
+fi
+if gcloud iam roles describe "$CTL_ROLE" --project="$PROJECT" --format='value(name)' >/dev/null 2>&1; then
+    info "deleting: custom role $CTL_ROLE"; gcloud iam roles delete "$CTL_ROLE" --project="$PROJECT" --quiet >/dev/null
+fi
+
 log "Load balancer front end"
 del compute forwarding-rules describe "$FR_HTTPS" --global -- compute forwarding-rules delete "$FR_HTTPS" --global
 del compute forwarding-rules describe "$FR_HTTP" --global -- compute forwarding-rules delete "$FR_HTTP" --global
@@ -88,10 +103,12 @@ log "Secret and service accounts"
 del secrets describe "$SECRET" -- secrets delete "$SECRET"
 del secrets describe "$SECRET_AI" -- secrets delete "$SECRET_AI"
 del secrets describe "$SECRET_VOICE" -- secrets delete "$SECRET_VOICE"
-for sa in "$SA_GROUND_EMAIL" "$SA_SIM_EMAIL" "$SA_VOICE_EMAIL"; do
+del secrets describe "$SECRET_BATCH" -- secrets delete "$SECRET_BATCH"
+for sa in "$SA_GROUND_EMAIL" "$SA_SIM_EMAIL" "$SA_VOICE_EMAIL" "$SA_CTL_EMAIL"; do
     del iam service-accounts describe "$sa" -- iam service-accounts delete "$sa"
 done
 
 log "Teardown finished. Left in place: the project, its billing link, the IAP"
 info "settings, the Squarespace DNS records and Cloud Identity (users, groups, 2SV)."
+info "The class registry (class lists, roles, timetable) was on the ground VM's disk and is gone with it."
 info "Remove the DNS A records at Squarespace (voice and voice-turn too) so the names stop pointing at a released IP."

@@ -1,0 +1,185 @@
+# Winter 2027 (WP3), NEW-CONSOLE-FD. The Flight Director console (position `flight_director`) in use during LEOP and
+# commissioning. Homework of week 8 for its operators and observers in both teams.
+# Cards confirmed against sim/configs/eosat1/procedures/procedure_index.yaml (required_positions,
+# position_roles) on 11 December 2026.
+# CAPTURE AFTER WP5 LANDS: mission control is gaining several operators per position, the Garnet
+# and Grey teams, the observer view with timed comments, and timetable gating. Each step's
+# ``capture`` says what must be on screen; the ``do`` actions are placeholders. When WP5 has
+# landed: write the actions (the setup already loads the breakpoint and opens the position),
+# validate, take a silent capture (``build V-CNSL-01 --tts silence --lang en``) and remove ``hold``.
+id: V-CNSL-01
+new_id: NEW-CONSOLE-FD
+week: 9
+length_min: 6
+audience: [flight_director]
+waits_on: [WP5]
+hold: "capture after WP5 lands: several operators per position, Garnet and Grey teams, observer view, timetable gating"
+title:
+  en: "At the console: Flight Director"
+  fr: "À la console : Directeur de vol"
+summary:
+  en: "The Flight Director console: running the go/no-go poll, the pass plan and the clock, deciding with incomplete information, handover notes, the loop, and what the observer watches."
+  fr: "La console du directeur de vol : mener le scrutin go/no-go, le plan de passage et l’horloge, décider avec une information incomplète, les notes de relève, la boucle, et ce que surveille l’observateur."
+outcome:
+  en: "After this video you can keep the right displays open at the Flight Director console, know the cards where it does most, and make its calls on the loop."
+  fr: "Après cette vidéo, vous savez garder les bons affichages ouverts à la console Directeur de vol, connaissez les fiches où elle agit le plus, et savez faire ses annonces sur la boucle."
+apps:
+  mcs: default
+fresh_stack: sim
+ties:
+  cards: [LEOP-006, LEOP-003, COM-013]
+sources:
+  - sim/configs/eosat1/mcs/positions.yaml
+  - sim/configs/eosat1/procedures/procedure_index.yaml
+  - design/docs/orbit_north/winter2027/templates/ops_roles.en.md
+
+setup:
+  - {api: {app: instructor, json: {name: card-LEOP-003, type: load_breakpoint}, method: POST, path: /api/command}}
+  - {wait: 2}
+  - {goto: {app: mcs, path: '/?lang={lang}&position=flight_director', settle: 4}}
+
+steps:
+  - id: poll
+    title: {en: "The go/no-go poll", fr: "Le scrutin go/no-go"}
+    capture: >-
+      AFTER WP5: MCS at position flight_director, team Garnet, invented operator,
+      breakpoint card-LEOP-003. Start poll with label PHASE 5 GO/NO-GO; positions answer
+      in the poll drawer; one no-go shown.
+    say:
+      en: >-
+        The Flight Director, or FD, runs the go/no-go poll before every step that
+        changes the spacecraft's state. Start the poll from the console with a short
+        label, then call each position on the loop in a fixed order. Each answers go, or
+        no-go with the reason. One no-go stops the step until it is understood. The FD
+        also leads three cards: the time synchronisation of the launch and early orbit
+        phase, LEOP-006; the initial orbit determination, LEOP-003, which ends that
+        phase; and the closure of commissioning, commissioning procedure COM-013, which
+        declares the spacecraft ready for routine operations.
+      fr: >-
+        Le directeur de vol, le FD, mène le scrutin go/no-go avant chaque étape qui
+        change l’état du satellite. Lancez le scrutin depuis la console avec un court
+        libellé, puis appelez chaque poste sur la boucle dans un ordre fixe. Chacun
+        répond go, ou no-go avec la raison. Un seul no-go arrête l’étape jusqu’à ce
+        qu’on le comprenne. Le FD mène aussi trois fiches : la synchronisation de
+        l’heure de la phase de lancement et de début d’orbite, LEOP-006 ; la
+        détermination d’orbite initiale, LEOP-003, qui clôt cette phase ; et la clôture
+        de la mise en service, la procédure de mise en service COM-013, qui déclare le
+        satellite prêt pour l’exploitation courante.
+    do:
+      - {wait: 1.0}
+    question:
+      type: multichoice
+      text:
+        en: "Power answers no-go in your poll. What happens to the step?"
+        fr: "Puissance répond no-go à votre scrutin. Que devient l’étape ?"
+      options:
+        - text: {en: "It stops until the reason is understood.", fr: "Elle s’arrête jusqu’à ce que la raison soit comprise."}
+          correct: true
+        - text: {en: "It goes ahead if the other six said go.", fr: "Elle continue si les six autres ont dit go."}
+          why: {en: "One no-go stops the step.", fr: "Un seul no-go arrête l’étape."}
+        - text: {en: "The FD overrules it and records why.", fr: "Le FD passe outre et consigne pourquoi."}
+
+  - id: clock
+    title: {en: "The pass plan and the clock", fr: "Le plan de passage et l’horloge"}
+    capture: >-
+      AFTER WP5: MCS at position flight_director, team Garnet, invented operator,
+      breakpoint card-LEOP-003. Ring the AOS/LOS countdown and the planner's pass plan in
+      the side panel.
+    say:
+      en: >-
+        Keep the pass plan and the time to loss of signal in view. A pass of eight to
+        ten minutes leaves no time to discover the plan. Read it at the briefing, mark
+        which steps must happen in this pass, and decide in advance what you will drop
+        if time runs short.
+      fr: >-
+        Gardez en vue le plan de passage et le temps restant avant la perte du signal.
+        Un passage de huit à dix minutes ne laisse pas le temps de découvrir le plan.
+        Lisez-le au briefing, marquez les étapes qui doivent se faire pendant ce
+        passage, et décidez d’avance ce que vous abandonnerez si le temps manque.
+    do:
+      - {wait: 1.0}
+
+  - id: decide
+    title: {en: "Deciding with incomplete information", fr: "Décider avec une information incomplète"}
+    capture: >-
+      AFTER WP5: MCS at position flight_director, team Garnet, invented operator,
+      breakpoint card-LEOP-003. Console log: a decision entry with its reason.
+    say:
+      en: >-
+        Some calls come before the data is complete. Ask the position that owns the data
+        what it sees and how sure it is, ask what it would cost to wait one pass, and
+        say your decision aloud with its reason, so that it reaches the log. A safe,
+        reversible step is usually better than waiting; an irreversible one waits for
+        the evidence.
+      fr: >-
+        Certaines décisions arrivent avant que les données soient complètes. Demandez au
+        poste qui possède la donnée ce qu’il voit et à quel point il en est sûr,
+        demandez ce que coûterait d’attendre un passage, et annoncez votre décision à
+        voix haute avec sa raison, pour qu’elle entre au journal. Une étape sûre et
+        réversible vaut en général mieux qu’une attente ; une étape irréversible attend
+        les preuves.
+    do:
+      - {wait: 1.0}
+    question:
+      type: truefalse
+      text:
+        en: "An irreversible step should wait until the evidence is in."
+        fr: "Une étape irréversible doit attendre que les preuves soient là."
+      answer: true
+
+  - id: handover
+    title: {en: "Handover notes", fr: "Les notes de relève"}
+    capture: >-
+      AFTER WP5: MCS at position flight_director, team Garnet, invented operator,
+      breakpoint card-LEOP-003. Handover note typed in the handover field; the list of
+      handover notes.
+    say:
+      en: >-
+        At the end of a pass, or when another FD takes over, write a handover note:
+        where the spacecraft is, which card and step the team is on, what is open, and
+        what the next pass must do first. The next FD reads it before the briefing.
+      fr: >-
+        En fin de passage, ou quand un autre FD prend la relève, rédigez une note de
+        relève : où en est le satellite, sur quelle fiche et quelle étape se trouve
+        l’équipe, ce qui reste ouvert, et ce que le prochain passage doit faire en
+        premier. Le FD suivant la lit avant le briefing.
+    do:
+      - {wait: 1.0}
+
+  - id: loop
+    title: {en: "What to say on the loop, and when", fr: "Que dire sur la boucle, et quand"}
+    capture: >-
+      AFTER WP5: MCS at position flight_director, team Garnet, invented operator,
+      breakpoint card-LEOP-003. Voice loops panel with the FD loop talking indicator.
+    say:
+      en: >-
+        On the loop, the FD opens and closes each pass, runs the polls and gives the
+        decisions. Call positions by name, Flight to Power, and keep your own calls
+        short so the positions can report. When two positions disagree, the FD decides,
+        after hearing both.
+      fr: >-
+        Sur la boucle, le FD ouvre et ferme chaque passage, mène les scrutins et annonce
+        les décisions. Appelez les postes par leur nom, « Puissance, ici Directeur de
+        vol », et gardez vos propres annonces courtes pour laisser les postes rendre
+        compte. Quand deux postes sont en désaccord, le FD tranche, après les avoir
+        entendus tous les deux.
+    do:
+      - {wait: 1.0}
+
+  - id: observer
+    title: {en: "What the observer of this position watches", fr: "Ce que surveille l’observateur de ce poste"}
+    capture: >-
+      AFTER WP5: observer view of the FD position with two timed comments tagged D and C.
+    say:
+      en: >-
+        The observer of the FD watches whether each poll was run before the step it
+        covered, whether every no-go was resolved before going on, whether the decisions
+        were said aloud with a reason, and whether the pass plan was kept or changed
+        deliberately.
+      fr: >-
+        L’observateur du FD vérifie que chaque scrutin a eu lieu avant l’étape qu’il
+        couvrait, que chaque no-go a été résolu avant de continuer, que les décisions
+        ont été annoncées avec une raison, et que le plan de passage a été tenu ou
+        modifié délibérément.
+    do:
+      - {wait: 1.0}
