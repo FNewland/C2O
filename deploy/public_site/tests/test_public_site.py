@@ -64,10 +64,14 @@ def test_withheld_and_excluded_files_are_absent(site):
             assert hashlib.sha256((build.REPO / d["source"]).read_bytes()).hexdigest() not in shas, d["id"]
     for x in m["excluded"]:
         src = build.REPO / x["source"]
+        if x.get("copy_of"):   # the source of a listed student document, byte-identical to it (downloads.yaml)
+            continue
         if src.is_file():
             assert hashlib.sha256(src.read_bytes()).hexdigest() not in shas, x["source"]
-    # the syllabi carry a second e-mail address: withheld by the content rule
-    assert {"on-syllabus-en", "on-syllabus-fr"} <= {w[0] for w in rep["docs_withheld"]}
+    # no documentation page: only the four published e-books are files on the open site (owner, 11 Dec 2026)
+    assert set(rep["docs_published"]) == {"oer-textbook-en", "oer-textbook-fr", "ops-textbook-en", "ops-textbook-fr"}
+    assert not (out / "docs").exists() and not (out / "fr" / "docs").exists()
+    assert sorted(p.name for p in (out / "files" / "docs").iterdir()) == sorted(f"{i}.pdf" for i in rep["docs_published"])
     # D1 and O1 are released and downloadable; O2 and O3 e-books stay excluded (downloads.yaml)
     assert rep["ebooks"]["D1"] and rep["ebooks"]["O1"] and not rep["ebooks"]["O2"] and not rep["ebooks"]["O3"]
     assert rep["books_shown"] == ["D1", "O1", "O2", "O3"]
@@ -138,6 +142,43 @@ def test_audit_refuses_planted_sources(tmp_path):
     for frag in ("excluded in downloads.yaml", "instructor document", "comes from deploy/",
                  "draft volume", "workspace, draft or logbook", "not tracked by git", "forbidden file name"):
         assert frag in joined, frag
+
+
+def test_audit_refuses_a_revision_under_review(tmp_path):
+    """O1's revision for review (books/series.yaml revision:) goes to the drafts library only: its PDFs,
+    its review notes, any *_REVISION* file and its label on the books page all stop the build."""
+    import yaml
+    series = yaml.safe_load(build.SERIES.read_text(encoding="utf-8"))
+    o1 = next(v for v in series["volumes"] if v["id"] == "O1")
+    r = o1["revision"]
+    out = tmp_path / "o"
+    (out / "books").mkdir(parents=True)
+    site = build.Site(out=out, domain="c2o.live")
+    planted = [f"books/{o1['folder']}/pdf/{r['pdf']['en']}.pdf", f"books/{o1['folder']}/pdf/{r['pdf']['fr']}.pdf",
+               f"books/{o1['folder']}/{r['review']}", "design/docs/pdf/Some_Book_REVISION2.pdf"]
+    for src in planted:
+        site.sources.append(build.Source("files/x.pdf", src, "doc"))
+    (out / "books" / "index.html").write_text(f"<p>{r['label']['en']}</p><a href=\"/drafts/O1R1\">x</a>")
+    (out / f"{r['pdf']['fr']}.pdf").write_bytes(b"%PDF")
+    probs, _ = build.audit(site, series, build.load_downloads(), allow_videos=False)
+    joined = "\n".join(probs)
+    for src in planted:
+        assert f"{src} is a revision under review" in joined or f"{src} is from a workspace" in joined, src
+    assert "lists the revision under review" in joined
+    assert "a revision under review is never published" in joined
+    assert "links to a draft volume or the draft library" in joined
+
+
+def test_books_page_offers_the_published_o1_only(site):
+    out, rep = site
+    import yaml
+    series = yaml.safe_load(build.SERIES.read_text(encoding="utf-8"))
+    r = next(v for v in series["volumes"] if v["id"] == "O1")["revision"]
+    page = (out / "books" / "index.html").read_text(encoding="utf-8")
+    for t in r["label"].values():
+        assert t not in page
+    assert not any("REVISION" in p.name.upper() for p in out.rglob("*"))
+    assert set(rep["ebooks"]["O1"]) == {"ops-textbook-en", "ops-textbook-fr"}      # the published e-books
 
 
 def test_approvals_name_roles_never_people(site):

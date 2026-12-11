@@ -53,7 +53,7 @@ def pages(out: Path) -> dict[str, str]:
                        if "data-viz-run" in p.read_text(encoding="utf-8"))
         step = cands[0] if cands else step
     return {"home": "", "tool": "tools/thermnet/", "mission": "example/", "step": step,
-            "docs": "docs/", "books": "books/", "access": "access/"}
+            "books": "books/", "access": "access/"}
 
 
 def run(out: Path, shots: Path | None, axe_js: Path) -> dict:

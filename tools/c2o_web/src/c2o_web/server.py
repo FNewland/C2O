@@ -334,6 +334,8 @@ async def tool_page(request):
     types_json = json.dumps([{"schema": c.schema, "kind": c.kind, "keys": c.keys, "examples": c.examples}
                              for c in t.case_types()])
     fields_json = json.dumps(((t.describe or {}).get("fields") or {}).get(lang) or {})
+    types_json_safe = types_json.replace("</", "<\\/")      # outside the f-string: Python before 3.12
+    fields_json_safe = fields_json.replace("</", "<\\/")
     body = f"""
 <nav class="crumbs" aria-label="{e(_t(request, "nav.crumbs"))}"><ol><li><a href="/">{e(_t(request, "nav.all_tools"))}</a></li><li aria-current="page">{e(title)}</li></ol></nav>
 <h1{"" if tl == lang else f" lang={tl}"}>{e(title)} <span class="cli">c2o-{e(key)} {e(t.version)}</span></h1>
@@ -352,8 +354,8 @@ async def tool_page(request):
 <section aria-labelledby="h-results"><h2 id="h-results" tabindex="-1">{e(_t(request, "res.title"))}</h2>
 <div id="runs"><p>{e(_t(request, "tool.loading"))}</p></div>
 <div id="result"></div></section>
-<script type="application/json" id="case-types">{types_json.replace("</", "<\\/")}</script>
-<script type="application/json" id="case-fields">{fields_json.replace("</", "<\\/")}</script>
+<script type="application/json" id="case-types">{types_json_safe}</script>
+<script type="application/json" id="case-fields">{fields_json_safe}</script>
 """
     head = ('<script src="/static/chart.js?v=%s" defer></script><script src="/static/form.js?v=%s" defer></script>'
             '<script src="/static/app.js?v=%s" defer></script>') % (__version__, __version__, __version__)

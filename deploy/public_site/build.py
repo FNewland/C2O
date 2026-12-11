@@ -12,7 +12,6 @@ static tree for a Cloud Storage bucket (deploy/gcp/setup.sh "Public site"):
     /example/               the EOSAT-1 worked example: the thread, read only
     /example/<step>/        one step: cases, seeds, stored results with charts and tables,
                             approval, actions, notes
-    /docs/                  documentation cleared for students (downloads.yaml) and videos
     /videos/<slug>/         one course video (only when --videos gives a published folder)
     /books/                 released volumes of books/series.yaml and their cleared e-books
     /access/                accounts and sign-in (also IAP's access-denied page)
@@ -28,7 +27,8 @@ with c2o_core.mission, every file again against its SHA-256); smo_common/downloa
 books/series.yaml; the design system (smo_common/ui/design-system.css and fonts); and, only with
 --videos, a folder published by video/ (c2ovideo build --publish).
 
-Hard exclusions (audit(); the build fails on any): draft volumes, the draft library and anything
+Hard exclusions (audit(); the build fails on any): draft volumes, revisions under review of
+published volumes (series.yaml `revision:`, any *_REVISION* file), the draft library and anything
 under a workspace folder; anything matching GNG1103 / "GNG 1103"; any file downloads.yaml
 excludes or keeps for instructors; secrets, tokens, .env files; e-mail addresses other than the
 contact address; personal names in approvals; absolute build paths; anything from deploy/ other
@@ -100,7 +100,8 @@ PATH_RES = (re.compile(r"(?<![\w.])/(?:home|Users|root|opt/c2o|srv|var/lib/docke
 SECRET_NAMES = re.compile(r"(^|/)(\.env(\..*)?|.*\.pem|.*\.key|credentials[^/]*\.json|session\.env|"
                           r"service[-_]account[^/]*\.json|id_(rsa|ed25519)[^/]*)$", re.I)
 FORBIDDEN_SRC = (re.compile(r"(^|/)workspace/"), re.compile(r"(^|/)drafts?(/|$)"), re.compile(r"logbook"),
-                 re.compile(r"_DRAFT"), re.compile(r"(^|/)\.git/"), re.compile(r"(^|/)node_modules/"))
+                 re.compile(r"_DRAFT"), re.compile(r"_REVISION"), re.compile(r"(^|/)\.git/"),
+                 re.compile(r"(^|/)node_modules/"))
 #: The class registry (class lists, accounts, roles, timetable; docs/plan_2027-01/CLASS_REGISTRY.md §7):
 #: no file whose path names it, and no text file that carries its marker, is ever published.
 REGISTRY_NAME_RE = re.compile(r"registry|roster|class[_ -]?list|classlist|accounts\.json", re.I)
@@ -376,7 +377,7 @@ def build_assets(site: Site, text: Text) -> None:
 
 
 # ── page frame ───────────────────────────────────────────────────────────────
-NAV = (("", "nav.home"), ("tools/", "nav.tools"), ("example/", "nav.example"), ("docs/", "nav.docs"),
+NAV = (("", "nav.home"), ("tools/", "nav.tools"), ("example/", "nav.example"),
        ("books/", "nav.books"), ("access/", "nav.access"))
 
 
@@ -853,7 +854,8 @@ def page_step(site: Site, text: Text, ex: Example, st, lang: str, results: dict)
         tags.append(e(text.w("wx.phase_n", lang, n=st.phase)))
     parts.append(f'<p class="wx-tags">{" · ".join(tags)}</p>')
     if st.tool in _guide_keys():
-        parts.append(f'<p><a href="{site.url(lang, f"tools/{st.tool}/")}">{e(text.s("ex.tool_guide", lang))}{"\u00a0:" if lang == "fr" else ":"} '
+        colon = "\u00a0:" if lang == "fr" else ":"      # outside the f-string: Python before 3.12
+        parts.append(f'<p><a href="{site.url(lang, f"tools/{st.tool}/")}">{e(text.s("ex.tool_guide", lang))}{colon} '
                      f'<span{lang_attr(ttl, lang)}>{e(tt)}</span></a></p>')
     parts.append(f'<p class="note">{e(text.w("wx.read_only_help", lang).split(".")[0])}.</p>')
     # the cases are long: a short list of the sections, so the results are one step away
@@ -1092,7 +1094,7 @@ def page_home(site: Site, text: Text, ents: list[Entry], ex: Example, lang: str)
         '<ul class="pt-actions">'
         f'<li><a class="pt-act is-primary" href="{site.url(lang, "example/")}">{icon("review")}<span>{e(text.s("home.cta_example", lang))}</span></a></li>'
         f'<li><a class="pt-act" href="{site.url(lang, "tools/")}">{icon("tools")}<span>{e(text.s("home.cta_tools", lang))}</span></a></li>'
-        f'<li><a class="pt-act" href="{site.url(lang, "docs/")}">{icon("book")}<span>{e(text.s("nav.docs", lang))}</span></a></li>'
+        f'<li><a class="pt-act" href="{site.url(lang, "books/")}">{icon("book")}<span>{e(text.s("nav.books", lang))}</span></a></li>'
         '</ul></div>'
         f'<div class="pt-hero-art">{hero_picture(tuple(s.key for s in pc.STAGES))}</div></section>')
     open_items = "".join(f"<li>{e(text.s(f'home.open_{i}', lang))}</li>" for i in range(1, 5))
@@ -1235,53 +1237,6 @@ def publish_videos(site: Site, vdir: Path, vids: list[dict]) -> None:
                     site.copy(f"files/videos/{v['slug']}/{name}", src, "video", src_label=f"videos:{v['slug']}/{name}")
 
 
-def page_docs(site: Site, text: Text, docs: dict[str, dict], vids: list[dict], lang: str) -> None:
-    cats = ("textbook", "workbook", "reference", "guide")
-    secs = []
-    for c in cats:
-        items = [d for d in docs.values() if d["category"] == c]
-        if not items:
-            continue
-        lis = []
-        for d in sorted(items, key=lambda d: (d["title"]["en"], d["lang"] != lang)):
-            title = d["title"].get(lang) or d["title"]["en"]
-            meta = [text.s("docs.in_en" if d["lang"] == "en" else "docs.in_fr", lang),
-                    text.s("docs.pdf", lang, size=human_size(d["size"], lang))]
-            if d.get("licence"):
-                meta.append(text.s("docs.licence", lang, l=d["licence"]))
-            lis.append(f'<li class="ps-doc"><a href="{e(d["url"])}" hreflang="{d["lang"]}" type="application/pdf">'
-                       f'{e(title)}</a> <span class="note">({e(", ".join(meta))})</span></li>')
-        secs.append(f'<section aria-labelledby="h-{c}"><h2 id="h-{c}">{e(text.s(f"docs.cat.{c}", lang))}</h2>'
-                    f'<ul class="ps-docs">{"".join(lis)}</ul></section>')
-    # videos
-    if vids:
-        weeks: dict[int, list] = {}
-        for v in sorted(vids, key=lambda v: ((v.get("week") or 99), v.get("order") or 1e4, str(v.get("id")))):
-            weeks.setdefault(v.get("week") or 0, []).append(v)
-        vs = []
-        for w, items in sorted(weeks.items(), key=lambda kv: kv[0] or 99):
-            cards = []
-            for v in items:
-                d = (v.get("langs") or {}).get(lang) or (v.get("langs") or {}).get("en") or {}
-                vt, vl = text.bi(v.get("title"), lang, v.get("id", ""))
-                vsum, sl = text.bi(v.get("summary"), lang)
-                poster = d.get("poster")
-                img = (f'<img src="/files/videos/{e(v["slug"])}/{e(poster)}" alt="" loading="lazy">' if poster else "")
-                mins = max(1, round(float(d.get("duration") or 0) / 60))
-                cards.append(f'<li class="ps-vid">{img}<div><h4><a href="{site.url(lang, f"videos/{v["slug"]}/")}"{lang_attr(vl, lang)}>{e(vt)}</a></h4>'
-                             f'<p{lang_attr(sl, lang)}>{e(vsum)}</p><p class="note">{e(text.s("vid.duration", lang, t=mins))} · {e(str(v.get("id", "")))}</p></div></li>')
-            head = text.s("docs.week", lang, n=w) if w else text.s("docs.any_week", lang)
-            vs.append(f'<h3>{e(head)}</h3><ul class="ps-vids">{"".join(cards)}</ul>')
-        vhtml = f'<p>{e(text.s("docs.videos_lead", lang))}</p>' + "".join(vs)
-    else:
-        vhtml = f'<p class="note">{e(text.s("docs.videos_none", lang))}</p>'
-    secs.append(f'<section aria-labelledby="h-videos"><h2 id="h-videos">{e(text.s("docs.videos_h", lang))}</h2>{vhtml}</section>')
-    body = (f'<h1>{e(text.s("docs.title", lang))}</h1><p class="lead">{e(text.s("docs.lead", lang))}</p>' + "".join(secs))
-    site.page("docs", lang, frame(site, text, lang, "docs", text.s("docs.title", lang), body,
-                                  crumbs=[(text.s("nav.home", lang), site.url(lang)), (text.s("docs.title", lang), None)],
-                                  description=text.s("docs.lead", lang)))
-
-
 def page_video(site: Site, text: Text, v: dict, lang: str) -> None:
     langs = v.get("langs") or {}
     vlang = lang if lang in langs else "en"
@@ -1305,10 +1260,10 @@ def page_video(site: Site, text: Text, v: dict, lang: str) -> None:
             + f'<section aria-labelledby="h-dl"><h2 id="h-dl">{e(text.s("vid.downloads", lang))}</h2><ul>{"".join(dl)}</ul>'
             f'<p class="note">{e(text.s("vid.cc0", lang))}</p></section>'
             f'<p class="note">{e(text.s("vid.questions", lang))}</p>'
-            f'<p><a href="{site.url(lang, "docs/")}#h-videos">{e(text.s("vid.all", lang))}</a></p>')
+            )
     site.page(f"videos/{v['slug']}", lang, frame(
-        site, text, lang, f"videos/{v['slug']}", title, body, section="docs",
-        crumbs=[(text.s("nav.home", lang), site.url(lang)), (text.s("docs.title", lang), site.url(lang, "docs/")), (title, None)],
+        site, text, lang, f"videos/{v['slug']}", title, body, section="",
+        crumbs=[(text.s("nav.home", lang), site.url(lang)), (title, None)],
         description=summ))
 
 
@@ -1352,7 +1307,7 @@ def page_books(site: Site, text: Text, series: dict, books: BookChoice, lang: st
         if ebooks:
             eb = "<ul>" + "".join(
                 f'<li><a href="{e(d["url"])}" hreflang="{d["lang"]}" type="application/pdf">'
-                f'{e(text.s("books.download", lang, title=title, language=text.s(f"books.lang.{d["lang"]}", lang), size=human_size(d["size"], lang)))}'
+                f'{e(text.s("books.download", lang, title=title, language=text.s("books.lang." + d["lang"], lang), size=human_size(d["size"], lang)))}'
                 f'</a>' + (f' <span class="note">({e(text.s("docs.licence", lang, l=d["licence"]))})</span>' if d.get("licence") else "")
                 + "</li>" for d in ebooks) + "</ul>"
         else:
@@ -1377,11 +1332,12 @@ def page_books(site: Site, text: Text, series: dict, books: BookChoice, lang: st
 
 
 def page_access(site: Site, text: Text, lang: str) -> None:
+    mail = '<a href="mailto:%s">%s</a>' % (CONTACT, CONTACT)      # outside the f-string: Python before 3.12
     body = (f'<h1>{e(text.s("access.title", lang))}</h1>'
             f'<p class="lead">{e(text.s("access.p1", lang))}</p><p>{e(text.s("access.p2", lang))}</p>'
             + contact_box(site, text, lang)
             + f'<h2>{e(text.s("access.refused_h", lang))}</h2><p>{e(text.s("access.refused", lang))}</p>'
-            f'<p><strong>{text.s("contact.line", lang, name=e(CONTACT_NAME), mail=f"<a href=\"mailto:{CONTACT}\">{CONTACT}</a>")}</strong></p>')
+            f'<p><strong>{text.s("contact.line", lang, name=e(CONTACT_NAME), mail=mail)}</strong></p>')
     site.page("access", lang, frame(site, text, lang, "access", text.s("access.title", lang), body,
                                     crumbs=[(text.s("nav.home", lang), site.url(lang)), (text.s("access.title", lang), None)],
                                     description=text.s("access.p1", lang)))
@@ -1446,6 +1402,17 @@ def audit(site: Site, series: dict, manifest: dict, *, allow_videos: bool) -> tu
     draft_titles = [t for v in series.get("volumes") or [] if v.get("status") == "draft"
                     for t in (v.get("title") or {}).values() if t]
     draft_ids = [v["id"] for v in series.get("volumes") or [] if v.get("status") == "draft"]
+    # revisions under review of published volumes: their PDFs, review notes and labels stay off the site
+    revs = [v for v in series.get("volumes") or [] if v.get("revision")]
+    rev_files = set()
+    for v in revs:
+        r = v["revision"]
+        rev_files |= {f"books/{v['folder']}/pdf/{stem}{sfx}.pdf" for stem in (r.get("pdf") or {}).values()
+                      for sfx in ("", "_print")}
+        if r.get("review"):
+            rev_files.add(f"books/{v['folder']}/{r['review']}")
+    rev_stems = {Path(f).stem for f in rev_files}
+    rev_labels = [t for v in revs for t in ((v["revision"].get("label") or {}).values()) if t]
     own_assets = "deploy/public_site/assets/"
     repo_sources = []
     for s in site.sources:
@@ -1467,6 +1434,8 @@ def audit(site: Site, series: dict, manifest: dict, *, allow_videos: bool) -> tu
             probs.append(f"{s.dest}: {src} comes from deploy/")
         if any(src.startswith(f"books/{f}/") for f in draft_folders):
             probs.append(f"{s.dest}: {src} belongs to a draft volume")
+        if src in rev_files or Path(src).stem in rev_stems or "_REVISION" in s.dest:
+            probs.append(f"{s.dest}: {src} is a revision under review (drafts library only)")
         for rx in FORBIDDEN_SRC:
             if rx.search(src):
                 probs.append(f"{s.dest}: {src} is from a workspace, draft or logbook location")
@@ -1492,6 +1461,8 @@ def audit(site: Site, series: dict, manifest: dict, *, allow_videos: bool) -> tu
             probs.append(f"{rel}: symbolic link")
         if SECRET_NAMES.search(rel) or GNG_RE.search(rel):
             probs.append(f"{rel}: forbidden file name")
+        if "_REVISION" in rel.upper() or f.stem in rev_stems:
+            probs.append(f"{rel}: a revision under review is never published")
         if REGISTRY_NAME_RE.search(rel):
             probs.append(f"{rel}: class-registry file name")
         if f.suffix.lower() in TEXT_EXT:
@@ -1507,11 +1478,14 @@ def audit(site: Site, series: dict, manifest: dict, *, allow_videos: bool) -> tu
                     for t in draft_titles:
                         if t in txt:
                             probs.append(f"{rel}: lists the draft volume {t!r}")
+                    for t in rev_labels:
+                        if t in txt:
+                            probs.append(f"{rel}: lists the revision under review {t!r}")
                 else:
                     for t in draft_titles:
                         if t in txt:
                             info["draft_mentions"].setdefault(t, []).append(rel)
-                for fid in draft_ids:
+                for fid in draft_ids + [f"{v['id']}R{v['revision'].get('number', 1)}" for v in revs]:
                     if re.search(rf"/books/{re.escape(fid)}[-/]|/drafts?/", txt):
                         probs.append(f"{rel}: links to a draft volume or the draft library")
                 probs += html_url_problems(txt, rel, site.domain)
@@ -1591,6 +1565,13 @@ def build(out: Path, *, domain: str, videos: Path | None = None, robots: str = "
                 results[(st.id, run.id, lang)] = ex.run_result(run, lang, text)
     # the SpaceCDF screen's guide shows the concept-study step
     docs_choice = choose_docs(manifest)
+    # The open site has no documentation page (owner, 11 Dec 2026): the Books page carries the
+    # published e-books, and the course material is in Moodle and behind the sign-in.
+    book_pdfs = {f"design/docs/pdf/{stem}.pdf" for v in series.get("volumes") or [] if v.get("status") != "draft"
+                 for stem in (v.get("pdf") or {}).values()}
+    for d in [d for d in docs_choice.published if d["source"] not in book_pdfs]:
+        docs_choice.published.remove(d)
+        docs_choice.withheld.append((d["id"], "course material: in Moodle and behind the sign-in"))
     docs = publish_docs(site, docs_choice.published)
     books = choose_books(series, docs, manifest)
     vids = load_videos(videos)
@@ -1604,7 +1585,6 @@ def build(out: Path, *, domain: str, videos: Path | None = None, robots: str = "
         page_example(site, text, ex, lang)
         for st in ex.m.thread:
             page_step(site, text, ex, st, lang, results)
-        page_docs(site, text, docs, vids, lang)
         for v in vids:
             page_video(site, text, v, lang)
         page_books(site, text, series, books, lang)

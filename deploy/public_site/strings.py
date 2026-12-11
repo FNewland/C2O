@@ -177,7 +177,7 @@ S: dict[str, dict[str, str]] = {
     "vid.duration": {"en": "{t} min", "fr": "{t} min"},
     "vid.questions": {"en": "The signed-in version asks questions during the video and keeps your answers in your logbook.",
                       "fr": "La version accessible après connexion pose des questions pendant la vidéo et garde vos "
-                            "réponses dans votre carnet de bord."},
+                            "réponses dans votre journal de bord."},
     "vid.other_lang": {"en": "This video is not available in the page language; it plays in English.",
                        "fr": "Cette vidéo n'existe pas dans la langue de la page ; elle est lue en anglais."},
     "vid.all": {"en": "All course videos", "fr": "Toutes les vidéos du cours"},

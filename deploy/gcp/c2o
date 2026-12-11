@@ -1299,7 +1299,8 @@ admin_auth() {
     command -v curl >/dev/null || die "curl not found"
     command -v python3 >/dev/null || die "python3 not found"
     local tok
-    tok="$(gcloud auth application-default print-access-token 2>/dev/null)" || need_login_msg
+    # The sign-in from "c2o users login", never a service-account key left in the environment.
+    tok="$(env -u GOOGLE_APPLICATION_CREDENTIALS gcloud auth application-default print-access-token 2>/dev/null)" || need_login_msg
     [ -n "$tok" ] || need_login_msg
     ( umask 077
       printf 'header = "Authorization: Bearer %s"\nheader = "x-goog-user-project: %s"\n' "$tok" "$PROJECT" \
@@ -1561,7 +1562,20 @@ cmd_users() {
             log "Sign in for user management: a browser opens; choose admin@$DOMAIN (or another super admin)"
             # Called directly (not through the retrying wrapper), so its sign-in
             # link and questions reach the terminal as they happen.
-            "$gbin" auth application-default login --scopes="$ADMIN_SCOPES"
+            # Google blocks gcloud's own sign-in client for the Admin SDK scopes ("This app
+            # is blocked"). A Desktop OAuth client of this project works: save its JSON as
+            # ~/.config/c2o/oauth_client.json (or point C2O_OAUTH_CLIENT at it). README, "Create accounts".
+            local client="${C2O_OAUTH_CLIENT:-$HOME/.config/c2o/oauth_client.json}"
+            if [ -f "$client" ]; then
+                info "using the OAuth client in $client"
+                # A service-account key in this variable would be used in place of the sign-in.
+                ( unset GOOGLE_APPLICATION_CREDENTIALS
+                  "$gbin" auth application-default login --client-id-file="$client" --scopes="$ADMIN_SCOPES" )
+            else
+                warn "no OAuth client at $client: trying gcloud's own client, which Google usually blocks for these scopes"
+                warn "if the browser says \"This app is blocked\": create a Desktop OAuth client (README, \"Create accounts\"), save it there, and rerun"
+                "$gbin" auth application-default login --scopes="$ADMIN_SCOPES"
+            fi
             "$gbin" auth application-default set-quota-project "$PROJECT" \
                 || warn "could not set the quota project; if users commands then fail, rerun: c2o users login"
             api GET "$ADMIN_API/users?domain=$DOMAIN&maxResults=1"
