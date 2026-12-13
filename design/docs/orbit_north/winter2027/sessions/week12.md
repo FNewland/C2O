@@ -14,7 +14,7 @@ The hands-on share is under half this week. Hands-on work is 60 minutes tonight;
 - Skills self-review sheets printed. Students bring their exported decision logs.
 - MSE overview deck (15 minutes).
 - No simulator tonight; the design tool and the mission-control archives are open read-only.
-- Students have watched: `NEW-PORTFOLIO`.
+- Required of students before class (3 minutes of video): `V-CRS-05`. Everything else in the section is optional.
 - This week's section opened on the course site at 20:45 on Monday 5 April.
 
 ## Timetable
@@ -31,6 +31,13 @@ The hands-on share is under half this week. Hands-on work is 60 minutes tonight;
 | 19:20–19:55 | 35 | hands-on | Skills against the outcomes | Circulate. Ask for the evidence behind any level 4 claimed. | With your decision logs open: on the self-review sheet, place yourself on the level scale for each outcome row the course assessed, and name one piece of evidence from your logs for each. Compare with a partner for the last 10 minutes. |
 | 19:55–20:20 | 25 | hands-on | The portfolio | 10 minutes on the two briefs (GNG 3100: a review of all the decisions you submitted; SYS 5186: a critical, literature-informed review from a systems-engineering perspective) and the rubric. Then circulate. | 15 minutes: start the outline. GNG 3100: choose the decisions you will review and group them. SYS 5186: write your question and name three sources (the course textbooks count). |
 | 20:20–20:30 | 10 | talk | Close | Due date: Thursday 22 April 23:59 in Brightspace. What happens to accounts and exports after the course. Course evaluation. Thanks. | Export anything you still need from the tools. |
+
+## Class size: 10, 20 or 40
+
+| Block | 10 students | 20 students | 40 students |
+|---|---|---|---|
+| Skills against the outcomes | Pairs. | Pairs. | Pairs; the instructor samples ten sheets. |
+| The portfolio | As written. | As written. | As written; graduate students sit together for the last ten minutes. |
 
 ## Decisions the students make
 

@@ -254,11 +254,14 @@ async def update_element(element_id: str, body: ElementUpdate, request: Request)
 
     # Optimistic lock check
     if el["version"] != body.version:
+        # WP6: several people in one role edit the same element; say who changed it first
+        from ..seats.store import last_change
         raise HTTPException(409, {
             "error": "version_conflict",
             "your_version": body.version,
             "current_version": el["version"],
             "current_state": el,
+            "last_change": last_change(el["study_id"], element_id),
         })
 
     updates = {k: v for k, v in body.model_dump(exclude_unset=True, exclude={"version"}).items() if v is not None}
@@ -462,11 +465,26 @@ async def list_elements(
     element_type: str | None = None,
     domain: str | None = None,
     segment: str | None = None,
+    level: str | None = None,
+    level_mode: str = Query("exact", pattern="^(exact|upto)$"),
 ) -> list[dict]:
-    """List elements with optional filters."""
+    """List elements with optional filters. WP6: ``level`` (mission … unit, or ``current`` for
+    the team's level in work) keeps the elements of that level (``upto``: and the levels above)."""
+    from ..seats import roles as rl
+    lv = None
+    if level:
+        if level == "current":
+            from ..seats import store as seat_store
+            lv = ((seat_store.peek_team(study_id) or await seat_store.get_team(study_id)).get("level") or {}).get("current")
+        else:
+            lv = rl.norm_level(level)
+            if lv is None:
+                raise HTTPException(422, f"level must be one of {', '.join(rl.LEVELS)} or current")
     results = []
     for e in _elements.values():
         if e["study_id"] != study_id or e.get("deleted_at"):
+            continue
+        if lv and not rl.level_matches(rl.element_level(e), lv, level_mode):
             continue
         if element_type and e["element_type"] != element_type:
             continue

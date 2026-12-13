@@ -85,10 +85,11 @@ export function RecordDecision({ decision, capture, prefill, context, label, cla
   const { data } = useDecisions(studyId)
   const d = data?.decisions.find(x => x.id === decision)
   const done = d?.status === 'recorded'
+  const shown = label ?? (done ? t('Recorded') : t('Record decision'))
   return (
     <Button size="sm" variant="quiet" className={`c2o-lb-logthis c2o-lb-record${done ? ' is-done' : ''}${className ? ` ${className}` : ''}`}
       data-decision={decision}
-      aria-label={d ? t('Record the decision in your logbook: {{question}}', { question: d.question }) : t('Record decision')}
+      aria-label={d ? `${shown}: ${d.question}` : shown}
       title={done ? t('Recorded in your logbook. Click to record it again (for example after a change).')
         : t('Write the decision record: the options here are filled in, you add why (does not change the design)')}
       onClick={e => {
@@ -98,7 +99,7 @@ export function RecordDecision({ decision, capture, prefill, context, label, cla
         record({ decision, capture, ...pre, context })
       }}>
       {done ? <Glyph kind="ok" /> : <DecisionGlyph />}
-      <span>{label ?? (done ? t('Recorded') : t('Record decision'))}</span>
+      <span>{shown}</span>
     </Button>
   )
 }
@@ -373,6 +374,11 @@ function DecisionEditor({ draft }: { draft: DecisionDraft }) {
             placeholder={t('What is still TBD, and who closes it by when?')} />
         </section>
       )}
+      {/* WP7: the AI-use note travels with the record into the team decision log (WP6: record.ai_use) */}
+      <section className="c2o-lb-dr__sec">
+        <TextField label={t('AI use')} value={rec.ai_use ?? ''} onChange={v => set('ai_use', v)} rows={2}
+          placeholder={t('Which AI tool, for what, and what you checked yourself. Leave empty if none.')} />
+      </section>
       {err && <p className="t-12 c-alarm m-0" role="alert">{err}</p>}
       {saved && <p className="c2o-note c2o-note--ok m-0" role="status">{t('Decision recorded in your logbook.')}</p>}
       <div className="c2o-lb-dr__foot">

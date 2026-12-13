@@ -120,6 +120,5 @@ Sequence and commands: `design/moodle/REBUILD_AND_UPLOAD_2027-01.md`.
 - Before bundling for Moodle: `cd video && python -m c2ovideo langs`. A video shown
   "fr not built" is rebuilt in both languages (`bash scripts/render_all.sh ID`, without
   `LANG_ONLY`). `manifest.py` in strict mode refuses the same gap.
-- The 28 new videos have pipeline ids (`video/new_video_ids.yaml`); WP1's `schedule.yaml` still
-  names them `NEW-…`, so `manifest.py` reports them as having no storyboard until the schedule
-  uses the pipeline ids or the manifest translates through that file.
+- The 28 new videos have pipeline ids (`video/new_video_ids.yaml`); since the integration pass
+  (11 December) WP1's `schedule.yaml` uses them, and `manifest.py` finds every storyboard.

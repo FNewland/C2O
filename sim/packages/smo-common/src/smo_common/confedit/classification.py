@@ -138,6 +138,9 @@ _TABLE: list[FileClass] = [
     FileClass("fdir/procedures/*.yaml", "monitoring",
               "On-board recovery procedures", True, ("simulator",)),
     # ── scenarios ──
+    FileClass("course_breakpoints.yaml", "scenario", "Course start points (manifest)", False, (),
+              "The course's simulator start points and their checks. Edit in the repository, then "
+              "rebuild with tools/make_course_breakpoints.py (c2o breakpoints build)."),
     FileClass("scenarios/*.yaml", "scenario", "Training scenario", True,
               ("simulator",),
               "Safest student-visible edit surface; never edit the running "

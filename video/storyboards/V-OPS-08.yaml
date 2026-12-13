@@ -1,6 +1,6 @@
 # Week 5 — LEOP-006: read the unset on-board clock, compute the offset, set it
 # from the ground and check the result. From card-LEOP-006. Nominal card.
-# Prepares WB-5.5-L006 steps 2–5.
+# Prepares WB-8-L006 steps 2–5.
 id: V-OPS-08
 week: 9
 audience: all
@@ -14,7 +14,7 @@ apps:
   mcs: default
 fresh_stack: sim
 ties:
-  worksheets: [WB-5.5-L006, WB-5.5-L006/q2, WB-5.5-L006/q3, WB-5.5-L006/q5]
+  worksheets: [WB-8-L006, WB-8-L006/q2, WB-8-L006/q3, WB-8-L006/q5]
   cards: [LEOP-006]
 sources:
   - sim/configs/eosat1/procedures/leop/time_sync.md (LEOP-006)
@@ -62,7 +62,7 @@ steps:
       - highlight: {target: {css: "#diag-s9 table"}, seconds: 4, point: false}
     question:
       type: multichoice
-      worksheet: WB-5.5-L006/q2
+      worksheet: WB-8-L006/q2
       text:
         en: "The time reference reads NONE and the offset is years. What does that tell you?"
         fr: "La référence de temps indique NONE et l’écart se compte en années. Qu’est-ce que cela vous apprend ?"
@@ -142,7 +142,7 @@ steps:
       - highlight: {target: {css: "#diag-s9 table"}, seconds: 4, point: false}
     question:
       type: truefalse
-      worksheet: WB-5.5-L006/q5
+      worksheet: WB-8-L006/q5
       answer: true
       text:
         en: "After the set, the time reference should read GROUND and the residual offset be below 1 s."

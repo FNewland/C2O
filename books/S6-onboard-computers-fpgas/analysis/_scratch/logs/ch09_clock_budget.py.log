@@ -1,0 +1,45 @@
+drift_nominal_s_per_day          1.0368 s/day  12 ppm x 86 400 s
+drift_2sig_lo_s_per_day          0.3456 s/day  
+drift_2sig_hi_s_per_day          1.728 s/day  
+drift_fail_s_per_day             43.2 s/day  
+ppm_2sig_hi                      20 ppm  
+fail_over_nominal                41.6667 -  
+drift_nominal_stepped            1.0368 s/day  check: simulator rule stepped at 1 Hz
+t_to_1s_nominal_h                23.1481 h  1 s event threshold
+t_to_1s_2sig_hi_h                13.8889 h  
+t_to_1s_2sig_lo_h                69.4444 h  
+offset_8h_2sig_hi_s              0.576 s  sync once a shift, +2 sigma unit
+strip_early_km_1day              7.30147 km  time tag 1 day after correlation
+t_to_1s_fail_min                 33.3333 min  
+offset_at_yellow_s               0.5184 s  drift at 12 h since sync
+offset_at_red_s                  1.0368 s  drift at 24 h since sync
+offset_3day_s                    3.1104 s  manual 12 sec 5 example: 3 s after 3 days
+offset_10min_s                   0.0072 s  same clock ten minutes after a sync
+holdover_100ms_h                 2.31481 h  time to 100 ms at 12 ppm
+holdover_100ms_2sig_h            1.38889 h  
+t_safeboot_nominal_day           4.82253 day  free-run time before a resync jump exceeds 5 s
+t_safeboot_2sig_day              2.89352 day  
+t_safeboot_fail_h                2.77778 h  
+rate_est_err_ppm_24h             0.163682 ppm  two points 24 h apart, each with 10 ms error, combined as sqrt(2)x10 ms
+p2_offset_3day_2sig_s            5.184 s  Problem 9.2
+p7_rate_ppm                      312.5 ppm  Problem 9.7: offsets 0.20 s then 2.45 s, 2 h apart
+p7_rate_unc_ppm                  1.96419 ppm  10 ms per correlation point
+p8_jump_years                    26.6338 yr  jump of first sync after reboot at T-0
+v_orbit_km_s                     7.60937 km/s  
+v_ground_km_s                    7.04231 km/s  sub-satellite point speed, Earth rotation neglected
+gsd_m                            33.3905 m  h x pitch / focal length
+t_per_gsd_ms                     4.74142 ms  clock error worth one GSD
+holdover_1gsd_s                  395.118 s  free-running time at 12 ppm to accumulate one GSD of timing error
+alongtrack_per_s_km              7.04231 km per s of clock error  
+slant_range_5deg_km              2110.84 km  
+light_time_5deg_ms               7.041 ms  
+light_time_zenith_ms             1.71118 ms  
+slant_range_check_km             2110.84 km  law of cosines, independent
+budget_gps_disciplined           linear     1.009 ms  rss         1 ms  along-track     7.103 m (0.213 GSD)  [reference=0.001 ms, drift=0 ms, quantisation=0.007629 ms, stamping=1 ms]
+budget_gps_holdover_10min        linear     8.209 ms  rss     7.269 ms  along-track     57.81 m (1.73 GSD)  [reference=0.001 ms, drift=7.2 ms, quantisation=0.007629 ms, stamping=1 ms]
+budget_ground_8h                 linear     356.6 ms  rss     345.7 ms  along-track      2511 m (75.2 GSD)  [reference=10 ms, drift=345.6 ms, quantisation=0.007629 ms, stamping=1 ms]
+budget_ground_24h                linear      1048 ms  rss      1037 ms  along-track      7379 m (221 GSD)  [reference=10 ms, drift=1037 ms, quantisation=0.007629 ms, stamping=1 ms]
+budget_ground_postcorrected      linear     18.08 ms  rss      17.1 ms  along-track     127.3 m (3.81 GSD)  [reference=17.07 ms, drift=0 ms, quantisation=0.007629 ms, stamping=1 ms]
+postcorr_residual_ms             17.0711 ms  
+timeline_offset_at_30h_s         1.30528 s  offset just before GPS sync
+timeline_offset_at_66h_s         1.0368 s  offset at end of 24 h holdover

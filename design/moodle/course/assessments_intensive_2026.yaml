@@ -76,7 +76,7 @@ assessments:
       fr: La feuille CDF de chaque semaine de conception (dans le cahier du cours), remplie à partir de votre travail dans SpaceCDF, et votre participation aux ateliers.
     steps:
       - {en: "Before each studio, watch that week's videos and do the worksheet's preparation part.", fr: "Avant chaque atelier, regardez les vidéos de la semaine et faites la partie préparation de la feuille."}
-      - {en: "In the studio, work your discipline seat in SpaceCDF and record the decisions you take in your logbook.", fr: "En atelier, tenez votre poste disciplinaire dans SpaceCDF et consignez vos décisions dans votre carnet de bord."}
+      - {en: "In the studio, work your discipline seat in SpaceCDF and record the decisions you take in your logbook.", fr: "En atelier, tenez votre poste disciplinaire dans SpaceCDF et consignez vos décisions dans votre journal de bord."}
       - {en: "After the studio, finish the worksheet with the numbers SpaceCDF shows (budgets, margins, trade scores).", fr: "Après l'atelier, terminez la feuille avec les chiffres affichés par SpaceCDF (bilans, marges, notes des compromis)."}
       - {en: "Upload each week's worksheet to Brightspace by the next studio.", fr: "Déposez la feuille de chaque semaine dans Brightspace avant l'atelier suivant."}
     videos: [V-SCDF-04, V-SCDF-12, V-SCDF-02, V-SCDF-18, V-SCDF-19, V-SCDF-03, V-SCDF-09, V-SCDF-10, V-SCDF-13, V-SCDF-05, V-SCDF-20]
@@ -127,7 +127,7 @@ assessments:
       - {en: "Plan your passes in the mission planner before the shift.", fr: "Planifiez vos passages dans le planificateur de mission avant le quart."}
       - {en: "Run the shift: procedures, voice loop, go/no-go polls, anomaly response.", fr: "Menez le quart : procédures, boucle vocale, scrutins go/no-go, réponse aux anomalies."}
       - {en: "Write an anomaly ticket for every anomaly, with its cause and what you did.", fr: "Rédigez une fiche pour chaque anomalie, avec sa cause et ce que vous avez fait."}
-      - {en: "Download the logbooks and the console log at the end of the shift and upload them to Brightspace.", fr: "Téléchargez les carnets de bord et le journal de console à la fin du quart et déposez-les dans Brightspace."}
+      - {en: "Download the logbooks and the console log at the end of the shift and upload them to Brightspace.", fr: "Téléchargez les journaux de bord et le journal de console à la fin du quart et déposez-les dans Brightspace."}
     videos: [V-OPS-04, V-OPS-05, V-OPS-06, V-OPS-07, V-OPS-08, V-OPS-09, V-OPS-12, V-OPS-13, V-OPS-10, V-OPS-11]
     handouts: [W3DOCS-sim]
     reading:
@@ -177,9 +177,9 @@ assessments:
       fr: Donner un sens à ce que vous avez appris, voir où vos connaissances ont atteint leurs limites, et ce que vous ferez ensuite.
     produce:
       en: "A reflective portfolio. GNG 3100: a structured reflection with evidence from your logbook and team documents. SYS 5186: a critical, literature-informed analysis of 2500–3000 words."
-      fr: "Un portfolio réflexif. GNG 3100 : une réflexion structurée appuyée sur votre carnet de bord et les documents d'équipe. SYS 5186 : une analyse critique appuyée sur la littérature, de 2 500 à 3 000 mots."
+      fr: "Un portfolio réflexif. GNG 3100 : une réflexion structurée appuyée sur votre journal de bord et les documents d'équipe. SYS 5186 : une analyse critique appuyée sur la littérature, de 2 500 à 3 000 mots."
     steps:
-      - {en: "Download your logbooks from SpaceCDF and the MCS as you go: they are purged 48 hours after your last entry.", fr: "Téléchargez vos carnets de bord de SpaceCDF et du MCS au fur et à mesure : ils sont effacés 48 heures après votre dernière entrée."}
+      - {en: "Download your logbooks from SpaceCDF and the MCS as you go: they are purged 48 hours after your last entry.", fr: "Téléchargez vos journaux de bord de SpaceCDF et du MCS au fur et à mesure : ils sont effacés 48 heures après votre dernière entrée."}
       - {en: "Choose the pieces of evidence that best show your learning, and link each to a rubric criterion.", fr: "Choisissez les preuves qui montrent le mieux vos apprentissages et reliez chacune à un critère de la grille."}
       - {en: "Write where your knowledge ran out, what you did about it, and what you would do differently.", fr: "Écrivez où vos connaissances ont atteint leurs limites, ce que vous avez fait, et ce que vous feriez autrement."}
     videos: []

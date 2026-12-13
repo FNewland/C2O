@@ -104,13 +104,18 @@ class Actor:
     verified: bool = False
     enforced: bool = False
     instructor: bool = False
+    team: str = ""                # class crews (WP5): the team the person acts for here
+    role: str = ""                # operator | instructor ("" without crews)
 
     def log_fields(self) -> dict:
         """Command-log fields. ``person`` is empty when nobody is known
         (seats off and no typed name); ``verified`` is False unless the IAP
         assertion was checked."""
-        return {"person": self.name, "screen": self.screen,
-                "verified": bool(self.verified)}
+        out = {"person": self.name, "screen": self.screen,
+               "verified": bool(self.verified)}
+        if self.team:
+            out["team"] = self.team
+        return out
 
 
 # ── Anonymous ground activity ─────────────────────────────────────────────
@@ -199,7 +204,8 @@ class SeatService:
     def __init__(self, positions: list[str], *, sim_clock: Callable[[], float],
                  env: Optional[Mapping[str, str]] = None, mode: Optional[str] = None,
                  verifier=None, clock: Callable[[], float] = time.time,
-                 labels: Optional[Mapping[str, str]] = None):
+                 labels: Optional[Mapping[str, str]] = None, crew_source: Any = "env",
+                 ops_dir=None):
         env = dict(os.environ if env is None else env)
         self.env = env
         self.mode = mode or mode_from_env(env)
@@ -209,6 +215,14 @@ class SeatService:
         self.positions_meta = {p: {"label": str((labels or {}).get(p) or p)} for p in self.positions}
         self.registry = SeatRegistry(self.positions, clock=clock, sim_clock=sim_clock)
         self.activity = GroundActivity(sim_clock)
+        # Class crews (WP5): Garnet and Grey from the class registry, observers,
+        # comments, the session plan. Without a registry: the seat board as before.
+        from .crew import OpsSessions
+        from .crew_http import CrewHub
+        self.crew = CrewHub(self, env=env, sim_clock=sim_clock, source=crew_source,
+                            sessions=OpsSessions(ops_dir, env=env) if ops_dir else None)
+        if self.crew.active and self.enforced:
+            self.registry.authority = self.crew
         from smo_common.web.identity import instructor_emails
         self.instructors = instructor_emails(env)
         self.verify_jwt = self.mode == "iap" and str(env.get("SMO_IAP_VERIFY", "1")).strip() != "0"
@@ -287,6 +301,14 @@ class SeatService:
             return ident
         self.registry.touch_person(ident.person_id, ident.name, verified=ident.verified,
                                    instructor=ident.instructor)
+        if self.crew.active and ident.name == ident.person_id and "@" in ident.person_id:
+            p = self.crew.crew_for(ident.person_id, instructor=ident.instructor).get("person") or {}
+            full = f"{p.get('given', '')} {p.get('family', '')}".strip()
+            if full:
+                self.registry.touch_person(ident.person_id, full, verified=ident.verified,
+                                           instructor=ident.instructor)
+                ident = Identity(ident.person_id, full, ident.verified, ident.instructor,
+                                 ident.new_cookie)
         return ident
 
     async def instructor(self, request: web.Request) -> Identity:
@@ -306,8 +328,14 @@ class SeatService:
         return ident
 
     # ── command authority ───────────────────────────────────────────────
-    async def actor_for(self, request: web.Request, requested: Any = "") -> Actor:
-        """The position a command is sent from, decided on the server."""
+    async def actor_for(self, request: web.Request, requested: Any = "", *,
+                        need_key: bool = True) -> Actor:
+        """The position a command is sent from, decided on the server.
+
+        ``need_key``: a telecommand (or anything that sends one) needs the
+        command key of the position; answering a poll, acknowledging an alarm
+        or writing a note needs only to be an operator there (class crews).
+        Without class crews the two are the same: the desk the person holds."""
         requested = str(requested or "").strip()
         conn_id = screen_id(request)
         if not self.enforced:
@@ -330,15 +358,19 @@ class SeatService:
                          bool(soft and soft.instructor))
         ident = await self.person(request)
         pid = ident.person_id
-        held = self.registry.command_positions(pid)
-        conn = self.registry.conns.get(conn_id)
+        reg = self.registry
+        held = reg.command_positions(pid) if need_key else reg.operate_positions(pid)
+        conn = reg.conns.get(conn_id)
         if conn is not None and conn.person_id != pid:
             conn = None
+        crews = reg.authority is not None
         if requested:
             if requested not in self.positions:
                 raise SeatHttpError(403, "unknown-position", "Unknown position {position}",
                                     position=requested[:40])
             if requested not in held:
+                if crews and not ident.instructor:
+                    self._crew_refusal(pid, requested, need_key)
                 raise SeatHttpError(403, "not-holder",
                                     "You do not hold the {position} desk", position=requested,
                                     held=held)
@@ -347,12 +379,73 @@ class SeatService:
             pos = conn.active_position if conn is not None and conn.active_position in held \
                 else (held[0] if held else "")
             if not pos:
+                if crews and not ident.instructor:
+                    active = conn.active_position if conn is not None else ""
+                    if not active:
+                        near = reg.operate_positions(pid) or reg.view_positions(pid)
+                        active = near[0] if near else ""
+                    if active:
+                        self._crew_refusal(pid, active, need_key)
+                    if not reg.view_positions(pid):
+                        raise SeatHttpError(403, "read-only", "You may watch this session; you cannot "
+                                            "change anything")
                 raise SeatHttpError(403, "no-desk", "Claim a desk before commanding")
+        if need_key and crews and self.crew.paused() and not ident.instructor:
+            raise SeatHttpError(409, "paused", "The class is paused: commands resume when the "
+                                "instructor resumes the session")
+        team, role = "", ""
+        if crews:
+            seat = self.crew.role_at(pid, pos)
+            team = (seat or {}).get("team") or ""
+            role = (seat or {}).get("role") or ("instructor" if ident.instructor else "")
         return Actor(pos, pid, ident.name, conn.label if conn else "",
-                     conn.conn_id if conn else "", ident.verified, True, ident.instructor)
+                     conn.conn_id if conn else "", ident.verified, True, ident.instructor,
+                     team, role)
+
+    def _crew_refusal(self, pid: str, position: str, need_key: bool) -> None:
+        """The reason a crew member may not act at a position, as a 403."""
+        reg = self.registry
+        if position in reg.view_positions(pid) and position not in reg.operate_positions(pid):
+            raise SeatHttpError(403, "observer", "Observers watch {position}; they cannot command",
+                                position=position)
+        if need_key and position in reg.operate_positions(pid):
+            h = reg.holder_of(position)
+            if h:
+                raise SeatHttpError(403, "not-commander",
+                                    "{holder} has the command key at {position}: ask for it to send",
+                                    position=position, holder=reg.public_person(h)["name"])
+            raise SeatHttpError(403, "no-key", "Take the command key of {position} to send",
+                                position=position)
+        if position not in reg.view_positions(pid):
+            raise SeatHttpError(403, "not-crew", "You are not on {position} in this session",
+                                position=position)
 
     def may_act_for(self, person_id: str, position: str) -> bool:
         return (not self.enforced) or position in self.registry.command_positions(person_id)
+
+    def may_operate(self, person_id: str, position: str) -> bool:
+        """Answer a poll, acknowledge, write a note at the position (no key needed)."""
+        return (not self.enforced) or position in self.registry.operate_positions(person_id)
+
+    def may_view(self, person_id: str, position: str) -> bool:
+        """Select the position's displays (operators and observers)."""
+        if not self.enforced:
+            return True
+        p = self.registry.persons.get(person_id)
+        if p is not None and p.instructor:
+            return True
+        if self.registry.authority is not None:
+            c = self.crew.crew_for(person_id)
+            if c.get("access") == "viewer":
+                return position in self.positions
+        return position in self.registry.view_positions(person_id)
+
+    def journal(self, actor: "Actor", kind: str, **detail) -> None:
+        """Attribute one action to the person as well as the position (WP5)."""
+        if actor is None or not actor.person_id:
+            return
+        self.crew.journal(kind, pid=actor.person_id, name=actor.name, position=actor.position,
+                          **detail)
 
     # ── activity feed (anonymous) ───────────────────────────────────────
     def crew_positions(self) -> list[dict]:
@@ -378,11 +471,21 @@ class SeatService:
         if ident is None:
             return {"needs_name": True}
         pid = ident.person_id
+        crew = self.crew.crew_for(pid, instructor=ident.instructor) if self.crew.active else None
+        view = self.registry.view_positions(pid)
+        if crew is not None and (crew.get("access") in ("viewer", "instructor")):
+            view = list(self.positions)         # read-only (or instructor): the whole spacecraft
+        roles = {}
+        for s in (crew or {}).get("seats", []):
+            roles.setdefault(s["position"], {"role": s["role"], "team": s["team"]})
         return {"name": ident.name, "verified": ident.verified, "instructor": ident.instructor,
                 "needs_name": not ident.name,
                 "positions": self.registry.positions_of(pid),
                 "command_positions": self.registry.command_positions(pid),
-                "view_positions": self.registry.view_positions(pid),
+                "operate_positions": self.registry.operate_positions(pid),
+                "view_positions": view,
+                "crew": crew, "roles": roles,
+                "paused": self.crew.state.get("paused") if self.crew.active else None,
                 "requests": [{"position": r.position,
                               "from": self.registry.public_person(r.from_person)["name"],
                               "expires_in_s": max(0, round(r.expires - self.registry._now()))}
@@ -712,6 +815,10 @@ def register_seat_routes(app: web.Application, svc: SeatService, *,
     app.router.add_post("/api/seats/pair", pair)
     app.router.add_get("/api/seats/events", events)
     app.router.add_get("/api/seats/activity", activity)
+
+    # Class crews (WP5): /api/seats/crew*, comments, exports.
+    from .crew_http import register_crew_routes
+    register_crew_routes(app, svc)
 
 
 def summary_has_identity(summary: Any, secrets_: list[str]) -> list[str]:

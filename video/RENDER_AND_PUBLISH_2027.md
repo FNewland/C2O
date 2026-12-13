@@ -42,8 +42,8 @@ open out/v-scdf-25/v-scdf-25.en.mp4            # silent: check that each step sh
 If a step fails (`out/v-scdf-25/take-en/FAILED_<step>.png` shows where), the setup probably
 needs a seeded study with a few decision records: ask for the storyboard to be fixed. When the
 silent take is right, delete the `hold:` line in `storyboards/V-SCDF-25.yaml` and continue with
-step 2. WP1's decision-log guide still describes the older export (Logbook › Export, print to
-PDF) and should be updated to match.
+step 2. WP1's decision-log guide, the session plans and the Moodle page describe the same screens
+(updated at integration, 11 December).
 
 ### 1. Once per term: pull and check
 
@@ -124,9 +124,9 @@ sudo -u www-data php8.3 build_course.php
 sudo -u www-data php8.3 verify_course.php      # every video: an EN and an FR activity with a good package
 ```
 
-Until WP1's `schedule.yaml` names the new videos by their pipeline ids (or the manifest reads
-`video/new_video_ids.yaml`), `manifest.py` lists the new videos as having no storyboard. Check
-the `MISSING:` lines for `NEW-MCR` and `NEW-EXPORT-01` before the 11 January upload.
+WP1's `schedule.yaml` names the new videos by their pipeline ids (integration, 11 December), so
+`manifest.py` finds every storyboard; its `MISSING:` lines list only packages not built yet. Check
+those for `V-CRS-02` and `V-SCDF-25` before the 11 January upload.
 
 ## Later batches
 

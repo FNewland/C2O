@@ -35,9 +35,15 @@ from .models import VerificationItemRow
 logger = logging.getLogger(__name__)
 
 METHODS = ("A", "T", "I", "R", "D")
-LEVELS = ("unit", "subsystem", "system", "segment")
-PHASES = ("PDR", "CDR", "QR", "AR")
-STATUSES = ("planned", "in_progress", "passed", "failed", "waived")
+#: ``system`` is the pre-2027 name of the spacecraft level; ``segment`` is shown as "system / segment"
+LEVELS = ("unit", "subsystem", "spacecraft", "system", "segment", "in_orbit")
+PHASES = ("PDR", "CDR", "QR", "AR", "FRR", "IOV")
+#: ``defined`` (winter 2027): method, level, what, criterion and role written; ``passed`` is shown as
+#: "done" and needs evidence; ``waived`` needs a reason
+STATUSES = ("planned", "defined", "in_progress", "passed", "failed", "waived")
+STAGES = ("development", "qualification", "acceptance", "pre_launch", "in_orbit")
+TEST_KINDS = ("unit_test", "integration_test", "system_test")
+ORIGINS = ("person", "generated")
 
 #: Columns the generator may fill; on user-edited rows they are only written when empty.
 GENERATED_FIELDS = ("method", "level", "phase", "facility", "procedure_ref", "acceptance_criterion",
@@ -53,6 +59,12 @@ def _validate(kw: dict) -> None:
         raise ValueError(f"phase must be one of {PHASES}")
     if kw.get("status") is not None and kw["status"] not in STATUSES:
         raise ValueError(f"status must be one of {STATUSES}")
+    if kw.get("stage") is not None and kw["stage"] not in STAGES:
+        raise ValueError(f"stage must be one of {STAGES}")
+    if kw.get("test_kind") is not None and kw["test_kind"] not in TEST_KINDS:
+        raise ValueError(f"test_kind must be one of {TEST_KINDS}")
+    if kw.get("origin") is not None and kw["origin"] not in ORIGINS:
+        raise ValueError(f"origin must be one of {ORIGINS}")
 
 
 async def create_item(d: dict) -> dict:
@@ -93,6 +105,15 @@ async def get_by_requirement(study_id: str, requirement_id: str) -> dict | None:
 async def list_by_study(study_id: str) -> list[dict]:
     return await list_rows(VerificationItemRow, VerificationItemRow.study_id == study_id,
                            order_by=VerificationItemRow.created_at)
+
+
+async def list_by_requirements(study_id: str, requirement_ids: set[str] | list[str]) -> list[dict]:
+    """The entries of these requirements (one requirement and the requirements under it)."""
+    ids = list(requirement_ids)
+    if not ids:
+        return []
+    return await list_rows(VerificationItemRow, VerificationItemRow.study_id == study_id,
+                           VerificationItemRow.requirement_id.in_(ids), order_by=VerificationItemRow.created_at)
 
 
 async def list_by_requirement(requirement_id: str) -> list[dict]:
@@ -136,6 +157,9 @@ async def upsert_generated(item: dict) -> dict:
       ``status`` / ``evidence_ref`` which are kept once the item has left
       ``planned`` (closure evidence is not planning data);
     * row with ``edited_by_user=True`` → only empty generated fields are filled.
+
+    Winter 2027: the generator only ever writes its own rows (origin NULL or ``generated``); a
+    requirement that has an entry a person wrote or accepted gets no generated row at all.
     """
     study_id, requirement_id = item.get("study_id"), item.get("requirement_id")
     if not study_id or not requirement_id:
@@ -151,8 +175,16 @@ async def upsert_generated(item: dict) -> dict:
                 VerificationItemRow.deleted_at.is_(None),
             ).order_by(VerificationItemRow.created_at)
         )
-        row = result.scalars().first()
+        rows = list(result.scalars())
+        if any(r.origin == "person" for r in rows):
+            mine = [r for r in rows if r.origin in (None, "generated")]
+            for r in mine:                       # a person decided: the offer is withdrawn
+                r.deleted_at = utcnow()
+            await session.commit()
+            return row_to_dict(next(r for r in rows if r.origin == "person"))
+        row = next((r for r in rows if r.origin in (None, "generated")), None)
         if row is None:
+            kw.setdefault("origin", "generated")
             kw.setdefault("id", new_id("vi"))
             kw.setdefault("status", "planned")
             kw.setdefault("notes", "")

@@ -41,11 +41,12 @@ interface BudgetSummary {
   lines: BudgetLine[]
 }
 
-// Margin policy by design phase (configurable via Parametric tab)
+// Margin policy by design phase: D1 Table 8.4 (configs/margin_policy.yaml system_margin_ladder).
+// Equipment maturity margins do not change with the phase; the system margin does.
 const MARGIN_POLICY = {
   phase_a: { new_design: 20, modified: 10, off_the_shelf: 5, system: 20 },
-  phase_b: { new_design: 15, modified: 7, off_the_shelf: 3, system: 15 },
-  phase_c: { new_design: 10, modified: 5, off_the_shelf: 3, system: 10 },
+  phase_b: { new_design: 20, modified: 10, off_the_shelf: 5, system: 10 },
+  phase_c: { new_design: 20, modified: 10, off_the_shelf: 5, system: 5 },
 }
 
 const BUDGET_CONFIGS: { type: BudgetType; label: string; unit: string; color: string }[] = [
@@ -165,9 +166,9 @@ export function EngineeringBudgets() {
         <h2 style={{ margin: 0 }}>Engineering Budgets</h2>
         <select className="select" value={designPhase} onChange={e => setDesignPhase(e.target.value as any)}
           style={{ fontSize: fs.label, width: 'auto' }}>
-          <option value="phase_a">Phase A (20% margins)</option>
-          <option value="phase_b">Phase B (15% margins)</option>
-          <option value="phase_c">Phase C (10% margins)</option>
+          <option value="phase_a">Phase A (20% system margin)</option>
+          <option value="phase_b">Phase B (10% system margin)</option>
+          <option value="phase_c">Phase C (5% system margin)</option>
         </select>
         {Object.keys(parameterOverrides).length > 0 && (
           <button className="btn btn-sm" onClick={() => {

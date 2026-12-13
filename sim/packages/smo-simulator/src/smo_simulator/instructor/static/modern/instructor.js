@@ -36,6 +36,7 @@ import * as PF from "/static/shared/viz/powerflow.js";
 import { createFocus } from "/static/modern/focus.js";
 import { mountTimeline } from "/static/modern/timeline.js";
 import { mountSeatBoard } from "/static/shared/seatboard.js";
+import { mountClassCrew } from "/static/shared/classcrew.js";
 import * as V from "/static/modern/views.js";
 import { createDebrief } from "/static/modern/debrief.js";
 import { renderScore } from "/static/modern/score.js";
@@ -1361,6 +1362,15 @@ async function mountCrew() {
     try { mcsPositions = (await (await fetch("/api/seats", { cache: "no-store" })).json()).positions_meta || null; }
     catch (e) { /* */ }
   }
+  // Class crews (WP5): teams on console, pause for the break, breakpoints of the slot,
+  // who sits where and the observers' comments as they arrive; then the seat board.
+  mountClassCrew($("class-crew"), { base: "/api/seats", positions: mcsPositions || {},
+    onToast: (m, k) => showToast(m, k === "error" ? "error" : "success"),
+    onPause: async (on) => {
+      const res = await sendCommand({ type: on ? "freeze" : "resume" });
+      if (res && res.status === "ok") { frozen = on; renderTimeControl(); statePoll.kick(); }
+    },
+    onLoadBreakpoint: (name) => loadBreakpoint(name) });
   crewBoard = mountSeatBoard($("crew-board"), { base: "/api/seats", positions: mcsPositions || {},
     onToast: (m, k) => showToast(m, k === "error" ? "error" : "success") });
 }

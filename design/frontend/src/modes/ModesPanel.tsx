@@ -13,6 +13,7 @@
  *    data, cost, link) with its maturity category;
  *  - Rules: FDIR monitor / event-action stubs, risk entries, heaters, KB staleness.
  */
+import { useSeatStore } from '../seats/api'
 import { useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
@@ -704,6 +705,9 @@ function RulesView({ sid }: { sid: string }) {
       <div className="row wrap gap-2">
         <Button variant="primary" busy={busy} onClick={run}
           title={t('FMECA → monitors and event-actions, single points and analysis-only verification → risks, cold case → heaters')}>{t('Run the rules')}</Button>
+        {/* WP7: a role writes its own proposal to another role (the Proposals tab of the Roles drawer, WP6) */}
+        <Button onClick={() => useSeatStore.getState().setDrawer('proposals')} data-testid="write-proposal"
+          title={t('Propose a change to a value, a requirement or a choice another role owns')}>{t('Write a proposal')}</Button>
         <span className="t-12 c-3">{t('Proposals are kept: a rejected one is never proposed again; an accepted one whose inputs change is marked stale.')}</span>
       </div>
       {result && <Note tone="info" role="status">{result}</Note>}

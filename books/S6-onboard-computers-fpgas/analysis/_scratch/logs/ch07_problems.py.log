@@ -1,0 +1,12 @@
+P7.1 5 krad in Gy                                50 Gy   
+P7.1 LET 37 in pC/um                             0.383512 pC/um   
+P7.1 0.1 pC/um in LET                            9.64767 MeV cm2/mg   
+P7.2 dose 3.0 mm 3 yr                            5.63345 krad   
+P7.2 dose 5.0 mm 3 yr                            1.95318 krad   
+P7.3 crude bound 0.5*sigma*F(>1)                 3.28212e-06 /bit/day   
+P7.4 SAA rate factor vs mean                     5.96269    
+P7.4 share of daily upsets in SAA                38.7575 %   
+P7.5 RDM 20 krad at 2.5 mm                       2.93211    
+P7.5 RDM 20 krad at 1 mm                         0.816817    
+P7.6 threshold window                            65-200 mA   
+P7.8 device cross section from bit               0.00691405 cm2   paper: 6.6e-3 cm2/device

@@ -363,7 +363,12 @@ class TestLeopCommissioningFlyThrough:
         # the propagated mean (513 km); the TLE propagates to 503-530 km
         # geodetic over an orbit. Band = that range plus ~8-10 km margin.
         fly.verify(0x0212, lambda v: 495.0 <= v <= 540.0, "GPS altitude km")
-        assert abs(fly.p(0x0231) or 0.0) > 1e5, "ECEF X implausible"
+        # The radius, not one component: over the poles ECEF X alone can be
+        # under 100 km (2026-12-11: the course breakpoints fly LEOP-003 on a
+        # real Iqaluit/Inuvik pass and met exactly that).
+        rmag = sum((fly.p(x) or 0.0) ** 2
+                   for x in (0x0231, 0x0232, 0x0233)) ** 0.5
+        assert 6.80e6 < rmag < 6.95e6, f"ECEF radius implausible: {rmag:.0f} m"
         vmag = sum((fly.p(x) or 0.0) ** 2
                    for x in (0x0234, 0x0235, 0x0236)) ** 0.5
         assert 7400.0 < vmag < 7900.0, f"orbital velocity {vmag:.0f} m/s"

@@ -15,29 +15,47 @@
 #
 # phase: prep | during | debrief | exercise (spec §4). The end-of-session dialog offers the
 # matched debrief worksheet first, else the matched worksheet's "Notes & Reflections".
+#
+# Winter 2027 (CHANGES_2026-12_WORKBOOK.md): the worksheets are numbered by course week (LW-<week>.<n>).
+# A guide task opens a screen (frontend/src/guide/tasks.ts, `open`); the worksheet offered in the
+# logbook's Now tab is the one whose steps/tabs/levels/gates match that screen, so the rows below are
+# written against the screens the week's tasks open.
 
 defaults:
   tools: [design]
   phase: exercise
 
 worksheets:
-  LW-1.1: {phase: prep, steps: [wizard:home], tabs: [blocks], levels: [0], gates: [mdr]}
-  LW-1.2: {tabs: [requirements], levels: [0]}
-  LW-1.3: {tabs: [requirements, vv], levels: [0, 1, 4]}
-  LW-1.4: {steps: [wizard:problem, wizard:stakeholders, wizard:alternatives], tabs: [decide], levels: [0], gates: [mdr]}
-  LW-2.1: {tabs: [requirements, trace], gates: [srr]}
-  LW-2.2: {tabs: [functions, trace]}
-  LW-2.3: {steps: [wizard:architecture], tabs: [decide, analyses], levels: [0, 1]}
-  LW-2.4: {tabs: [blocks, interfaces, icd, budget], levels: [0, 1, 2]}
-  LW-3.1: {tabs: [budget, analyses, spacecraft], levels: [2, 3]}
-  LW-3.2: {tabs: [analyses, spacecraft], levels: [2, 3]}
-  LW-3.3: {tabs: [analyses], levels: [1, 2, 3]}
-  LW-3.4: {tabs: [spacecraft, blocks, budget], levels: [3]}
-  LW-4.1: {tabs: [blocks, budget, interfaces, icd], levels: [3]}
-  LW-4.2: {tabs: [vv], gates: [pdr]}
-  LW-4.3: {tabs: [vv, interfaces, decide], levels: [2, 3, 4]}
-  LW-4.4: {tabs: [budget, vv], levels: [0, 4], gates: [pdr]}
-  LW-5.1: {tabs: [analyses], levels: [1]}
-  LW-5.2: {tabs: [analyses, functions], levels: [1]}
-  LW-5.3: {phase: during}
-  LW-5.4: {phase: debrief, tabs: [vv], gates: [pdr]}
+  # week 1: need, alternatives, create mission (wizard steps; Traceability › Mission need at level 0)
+  LW-1.1: {phase: prep, steps: [wizard:problem, wizard:stakeholders], tabs: [trace], levels: [0], gates: [mdr]}
+  LW-1.2: {steps: [wizard:alternatives], tabs: [decide], levels: [0], gates: [mdr]}
+  LW-1.3: {steps: [wizard:architecture], tabs: [blocks], levels: [0]}
+  LW-1.4: {phase: debrief, steps: [wizard:architecture], tabs: [trace], levels: [0]}
+  LW-1.5: {phase: prep, steps: [wizard:home], tabs: [licensing]}
+  # week 2: needs as Customer, requirements, blocks and modes, orbit trade, ground segment, own trade
+  LW-2.1: {tabs: [requirements, trace], levels: [0]}
+  LW-2.2: {tabs: [requirements], levels: [0, 1, 3], gates: [prr, srr]}
+  LW-2.3: {tabs: [blocks, functions, modes, ops], levels: [0, 1]}
+  LW-2.4: {tabs: [decide, analyses], levels: [0]}
+  LW-2.5: {tabs: [analyses, decide, blocks], levels: [1]}
+  LW-2.6: {tabs: [decide], levels: [0, 1, 2, 3]}
+  # week 3: subsystem requirements, own numbers, architecture, sizing with a second option
+  LW-3.1: {tabs: [requirements, blocks, budget, analyses], levels: [2]}
+  LW-3.2: {tabs: [budget, analyses, spacecraft, modes, electrical], levels: [2, 3]}
+  LW-3.3: {tabs: [analyses, spacecraft, aocs], levels: [2, 3]}
+  LW-3.4: {tabs: [analyses, data, tmtc, licensing], levels: [1, 2, 3]}
+  LW-3.5: {tabs: [spacecraft, budget, licensing], levels: [3]}
+  LW-3.6: {tabs: [spacecraft, vv], levels: [2, 4], gates: [srr]}
+  LW-3.7: {tabs: [budget, analyses], levels: [2]}
+  # week 4: every part of the subsystem, interfaces and power by mode, peer walk-through, ops concepts
+  LW-4.1: {tabs: [blocks, budget], levels: [3]}
+  LW-4.2: {tabs: [interfaces, icd, electrical, data, modes], levels: [2, 3]}
+  LW-4.3: {phase: during, tabs: [blocks, interfaces], levels: [3]}
+  LW-4.4: {tabs: [modes, fdir, ops, analyses], levels: [0, 1]}
+  # week 5: conflicts between subsystems, risk, verification, PDR preparation
+  LW-5.1: {tabs: [budget, analyses, decide], levels: [0, 2]}
+  LW-5.2: {tabs: [vv, decide, fdir], levels: [2, 3, 4]}
+  LW-5.3: {tabs: [vv], gates: [pdr]}
+  LW-5.4: {tabs: [budget, vv], levels: [0, 4], gates: [pdr]}
+  # week 6: the PDR
+  LW-6.1: {phase: debrief, tabs: [vv], gates: [pdr]}

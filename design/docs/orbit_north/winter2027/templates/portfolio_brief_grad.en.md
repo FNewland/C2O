@@ -8,6 +8,8 @@
 
 **Weight.** {{weight:A9}} (the second figure applies to you).
 
+{{grad:A9}}
+
 ## What to do
 
 Take a position on how well the class's design process and operations training worked as systems engineering, and argue it from evidence and from the literature.

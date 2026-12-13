@@ -259,6 +259,9 @@ app.include_router(study_export_router.router, prefix="/api", tags=["Exports"])
 # SEMP / ECSS diagram models, SVG/PNG and the diagram document (design rules §3)
 from .routers import diagrams as diagrams_router  # noqa: E402
 app.include_router(diagrams_router.router, prefix="/api", tags=["Diagrams"])
+# Create-mission choices: spacecraft type, orbit type, launch option (WP6, winter 2027)
+from .routers import mission_choices as mission_choices_router  # noqa: E402
+app.include_router(mission_choices_router.router, prefix="/api", tags=["Mission choices"])
 # SpaceCDF seats (WP9): seat API, instructor class board, server-side write guard
 from . import seats as seats_pkg  # noqa: E402
 app.include_router(seats_pkg.router, prefix="/api", tags=["Seats"])
@@ -273,6 +276,9 @@ from .routers import ait as ait_router  # noqa: E402
 from .routers import schedule as schedule_router  # noqa: E402
 app.include_router(ait_router.router, prefix="/api", tags=["AIT and verification plan"])
 app.include_router(schedule_router.router, prefix="/api", tags=["Schedule and cost"])
+# Winter 2027: verification entries on every requirement, the verification matrix, the test plan builder
+from .routers import verification as verification_router  # noqa: E402
+app.include_router(verification_router.router, prefix="/api", tags=["Verification planning"])
 
 # Wave 3, step 0: every new router of the wave, registered once here (owners in
 # docs/dev/W0_SEAMS.md §9; no edits to this list during the parallel wave). Step 0 serves stubs.
@@ -289,6 +295,10 @@ app.include_router(sensitivity_router.router, prefix="/api", tags=["Sensitivity"
 app.include_router(changes_router.router, prefix="/api", tags=["Change proposals"])            # L 3.L4
 app.include_router(impact_router.router, prefix="/api", tags=["Key numbers and impact"])       # L 3.L6
 app.include_router(open_items_router.router, prefix="/api", tags=["Open items"])               # D 3.D4
+# Guided use (WP7, winter 2027): stage, confirmed analysis inputs, closed tasks
+from .routers import guide as guide_router  # noqa: E402
+app.include_router(guide_router.router, prefix="/api/guide", tags=["Guided use"])
+app.add_middleware(guide_router.GuideGate)   # with SPACECDF_GUIDED=1: no analysis run before its inputs are defined
 # PI addendum (SRR and PDR pass legitimately on camera); cost pricing routes are in routers/schedule.py (A 3.A7)
 from .routers import icd_issues as icd_issues_router, reliability as reliability_router  # noqa: E402
 from .routers import thermal_model as thermal_model_router, debris_assessment as debris_router  # noqa: E402

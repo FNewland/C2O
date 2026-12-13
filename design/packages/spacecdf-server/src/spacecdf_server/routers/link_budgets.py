@@ -28,7 +28,7 @@ import logging
 from typing import Any
 from uuid import uuid4
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field
 
 from ..services import link_cases as lc
@@ -316,7 +316,7 @@ async def licensing_sync(study_id: str) -> dict:
 
 
 @router.post("/studies/{study_id}/link-budgets/{case_id}/apply")
-async def apply_case(study_id: str, case_id: str) -> dict:
+async def apply_case(study_id: str, case_id: str, request: Request) -> dict:
     """Make a case the design case of its direction: ``requirements.link`` gets its values
     (through the mission-definition patch, so analyses made with the old link become stale)."""
     from sqlalchemy import select
@@ -331,7 +331,7 @@ async def apply_case(study_id: str, case_id: str) -> dict:
             raise HTTPException(404, f"Link case {case_id} not found")
         case = _row_dict(row)
         patch = {k: v for k, v in design_link_patch(case).items() if v is not None}
-        res = await update_mission(study_id, {"link": patch})
+        res = await update_mission(study_id, {"link": patch}, request)   # the change is logged as a decision (WP6)
         same = (await s.execute(select(LinkBudgetRow).where(LinkBudgetRow.study_id == study_id,
                                                             LinkBudgetRow.direction == row.direction))).scalars().all()
         for r in same:

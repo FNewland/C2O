@@ -7,13 +7,15 @@ Individual, 2 to 3 pages, with your observation log attached. You write it on th
 
 **Weight.** {{weight:A7}}.
 
+{{grad:A7}}
+
 ## Purpose
 
 The operators cannot see themselves work. You can. The report gives them something they can use, and it shows what you understood about operating a spacecraft by watching closely.
 
 ## Template
 
-**1. What I observed.** The position, the operators, the phase of the mission and the cards flown. Three or four lines.
+**1. What I observed.** The position, the operators, the day flown and the cards used. Three or four lines.
 
 **2. Timeline of the moments that mattered.** Five to eight entries taken from your observation log, each with the time, what happened, what the operators did, and the effect.
 

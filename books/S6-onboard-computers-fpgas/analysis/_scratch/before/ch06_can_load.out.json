@@ -1,0 +1,237 @@
+{
+ "standard frame bits s=0 none/worst": {
+  "value": "47/55",
+  "unit": "",
+  "check": ""
+ },
+ "standard frame bits s=1 none/worst": {
+  "value": "55/65",
+  "unit": "",
+  "check": ""
+ },
+ "standard frame bits s=4 none/worst": {
+  "value": "79/95",
+  "unit": "",
+  "check": ""
+ },
+ "standard frame bits s=8 none/worst": {
+  "value": "111/135",
+  "unit": "",
+  "check": ""
+ },
+ "extended frame bits s=8 none/worst": {
+  "value": "131/160",
+  "unit": "",
+  "check": ""
+ },
+ "random/structured search max stuffed bits, s=8": {
+  "value": 129,
+  "unit": "bits",
+  "check": "bound 135; search cannot exceed bound"
+ },
+ "all-zero frame s=8 stuffed bits": {
+  "value": 127,
+  "unit": "bits",
+  "check": ""
+ },
+ "CAN bits/s default SIDs stuffing none": {
+  "value": 1257.8,
+  "unit": "bit/s",
+  "check": ""
+ },
+ "CAN load at 1 Mbit/s default SIDs stuffing none": {
+  "value": 0.12578,
+  "unit": "%",
+  "check": ""
+ },
+ "CAN bits/s default SIDs stuffing worst": {
+  "value": 1527.0,
+  "unit": "bit/s",
+  "check": ""
+ },
+ "CAN load at 1 Mbit/s default SIDs stuffing worst": {
+  "value": 0.1527,
+  "unit": "%",
+  "check": ""
+ },
+ "CAN frames/s default SIDs": {
+  "value": 12.066666666666666,
+  "unit": "1/s",
+  "check": ""
+ },
+ "HK payload bytes/s default SIDs": {
+  "value": 86.33333333333333,
+  "unit": "B/s",
+  "check": "direct sum; efficiency check"
+ },
+ "CAN efficiency worst default SIDs": {
+  "value": 0.4523029906134032,
+  "unit": "",
+  "check": ""
+ },
+ "CAN bits/s all SIDs stuffing none": {
+  "value": 2516.5666666666666,
+  "unit": "bit/s",
+  "check": ""
+ },
+ "CAN load at 1 Mbit/s all SIDs stuffing none": {
+  "value": 0.2516566666666667,
+  "unit": "%",
+  "check": ""
+ },
+ "CAN bits/s all SIDs stuffing worst": {
+  "value": 3057.0833333333335,
+  "unit": "bit/s",
+  "check": ""
+ },
+ "CAN load at 1 Mbit/s all SIDs stuffing worst": {
+  "value": 0.30570833333333336,
+  "unit": "%",
+  "check": ""
+ },
+ "CAN frames/s all SIDs": {
+  "value": 23.633333333333333,
+  "unit": "1/s",
+  "check": ""
+ },
+ "HK payload bytes/s all SIDs": {
+  "value": 175.725,
+  "unit": "B/s",
+  "check": "direct sum; efficiency check"
+ },
+ "CAN efficiency worst all SIDs": {
+  "value": 0.45985007496251873,
+  "unit": "",
+  "check": ""
+ },
+ "CAN load all SIDs worst at 125 kbit/s": {
+  "value": 2.445666666666667,
+  "unit": "%",
+  "check": ""
+ },
+ "CAN load all SIDs worst at 250 kbit/s": {
+  "value": 1.2228333333333334,
+  "unit": "%",
+  "check": ""
+ },
+ "CAN load all SIDs worst at 500 kbit/s": {
+  "value": 0.6114166666666667,
+  "unit": "%",
+  "check": ""
+ },
+ "CAN load all SIDs worst at 1000 kbit/s": {
+  "value": 0.30570833333333336,
+  "unit": "%",
+  "check": ""
+ },
+ "payload efficiency limit 8-byte worst frame": {
+  "value": 0.4740740740740741,
+  "unit": "",
+  "check": ""
+ },
+ "one worst 8-byte frame time at 1 Mbit/s": {
+  "value": 135.0,
+  "unit": "us",
+  "check": ""
+ },
+ "CAN max bus length at 1000 kbit/s": {
+  "value": 20.0,
+  "unit": "m",
+  "check": "Prop_Seg 5 tq of 10, tq 100 ns"
+ },
+ "CAN max bus length at 500 kbit/s": {
+  "value": 70.0,
+  "unit": "m",
+  "check": "Prop_Seg 5 tq of 10, tq 200 ns"
+ },
+ "CAN max bus length at 250 kbit/s": {
+  "value": 169.99999999999997,
+  "unit": "m",
+  "check": "Prop_Seg 5 tq of 10, tq 400 ns"
+ },
+ "CAN sample point (1+5+2)/10": {
+  "value": 80.0,
+  "unit": "%",
+  "check": ""
+ },
+ "GR712RC clocks per bit at 80 MHz, 1 Mbit/s": {
+  "value": 80.0,
+  "unit": "",
+  "check": "prescaler 8 -> 10 tq"
+ },
+ "SpW max data rate at 100 Mbit/s": {
+  "value": 10.0,
+  "unit": "MB/s",
+  "check": "10-bit data characters"
+ },
+ "RMAP read 256 B: command bits": {
+  "value": 164,
+  "unit": "",
+  "check": ""
+ },
+ "RMAP read 256 B: reply bits": {
+  "value": 2694,
+  "unit": "",
+  "check": ""
+ },
+ "RMAP read 256 B: link time (no latency)": {
+  "value": 28.580000000000002,
+  "unit": "us",
+  "check": ""
+ },
+ "RMAP read 256 B: efficiency": {
+  "value": 71.65850244926521,
+  "unit": "%",
+  "check": "payload bits / line bits both directions"
+ },
+ "RMAP read 256 B: reply-path efficiency": {
+  "value": 95.02598366740905,
+  "unit": "%",
+  "check": ""
+ },
+ "SpW link start-up rate": {
+  "value": 10,
+  "unit": "Mbit/s",
+  "check": "ECSS-E-ST-50-12C"
+ },
+ "I2C Rp max standard 100 kbit/s Cb=100 pF": {
+  "value": 11802.195208308744,
+  "unit": "ohm",
+  "check": ""
+ },
+ "I2C Rp max standard 100 kbit/s Cb=400 pF": {
+  "value": 2950.548802077186,
+  "unit": "ohm",
+  "check": ""
+ },
+ "I2C Rp max fast 400 kbit/s Cb=100 pF": {
+  "value": 3540.658562492623,
+  "unit": "ohm",
+  "check": ""
+ },
+ "I2C Rp max fast 400 kbit/s Cb=400 pF": {
+  "value": 885.1646406231557,
+  "unit": "ohm",
+  "check": ""
+ },
+ "I2C Rp min 3.3 V, VOL 0.4 V at 3 mA": {
+  "value": 966.6666666666666,
+  "unit": "ohm",
+  "check": ""
+ },
+ "I2C rise time 2.2 kohm 100 pF": {
+  "value": 186.40600000000003,
+  "unit": "ns",
+  "check": ""
+ },
+ "I2C bus-clear clocks": {
+  "value": 9,
+  "unit": "",
+  "check": "UM10204 bus clear"
+ },
+ "RS-422 2 Mbit/s 8N1 byte rate": {
+  "value": 200.0,
+  "unit": "kB/s",
+  "check": ""
+ }
+}

@@ -11,7 +11,7 @@ week: 7
 length_min: 7
 audience: all
 waits_on: [WP5]
-hold: "capture after WP5 lands: several operators per position, Garnet and Grey teams, observer view, timetable gating"
+hold: "WP5 landed on 11 December: write the browser actions against mission control with a class registry (crew bar, command key, observer view, outside-slot page), then check with a silent take"
 title:
   en: "A tour of the operations tools"
   fr: "Visite des outils d’exploitation"
@@ -158,7 +158,7 @@ steps:
         Chaque opérateur a un journal d’exploitation. Le journal de console se remplit
         seul avec les commandes envoyées, leurs résultats, et les réponses go et no-go ;
         vous y ajoutez des repères, des notes et des décisions. En fin de séance,
-        exportez votre journal et le journal de console pour votre journal de décisions.
+        exportez votre journal et le journal de console pour votre journal des décisions.
     do:
       - {wait: 1.0}
 
@@ -170,13 +170,11 @@ steps:
     say:
       en: >-
         The simulator and mission control run only during timetabled sessions, to save
-        cost. Outside them, the welcome page of c2o.live says when your next session is
-        and what it will load. Arrive a few minutes early so you can sign in and claim
+        cost. Outside them, the welcome page you see when you sign in says when your next session is and what it will load. Arrive a few minutes early so you can sign in and claim
         your position before the session starts.
       fr: >-
         Le simulateur et le contrôle de mission ne fonctionnent que pendant les séances
-        prévues, pour limiter les coûts. En dehors, la page d’accueil de c2o.live
-        indique votre prochaine séance et ce qu’elle chargera. Arrivez quelques minutes
+        prévues, pour limiter les coûts. En dehors, la page d’accueil que vous voyez en vous connectant indique votre prochaine séance et ce qu’elle chargera. Arrivez quelques minutes
         en avance pour vous connecter et prendre votre poste avant le début.
     do:
       - {wait: 1.0}

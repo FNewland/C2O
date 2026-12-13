@@ -11,6 +11,9 @@
 import { useState, useCallback, useEffect, useRef } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { RecordDecision } from '../logbook'
+import { PickBox, TradePick } from '../guide/TradePick'
+import { groundRows, orbitRows } from '../guide/tradeOptions'
+import { useFocusSections } from '../guide/useFacts'
 import { useTranslation } from 'react-i18next'
 import { serverText } from '../i18n/serverText'
 import i18n, { fmtProse } from '../i18n'
@@ -21,7 +24,7 @@ import { askConfirm, askText, showAlert } from '../components/ui/Dialog'
 import { Button, Disclosure, Input, Note, Select, Tag, Textarea } from '../components/ui'
 import { useSeatStore } from '../seats/api'
 import { useWhereSection } from '../where/where'
-import { AbsoluteScaleMatrix, ChangeControlCard, ConditionFields, GATES, LEVEL_LABEL, LEVELS, OpenItemsPanel, RecordAsTradeButton,
+import { AbsoluteScaleMatrix, ChangeControlCard, ConditionFields, GATES, LEVEL_LABEL, LEVELS, OpenItemsPanel,
   TradeGateSummary, TradeSensitivityPm20, type ConditionValue, type TradeEvaluationV2, type TradeStateV2 } from './DecideV2'
 import { ChangesPanel, RaiseChangeButton } from './ChangesPanel'
 import { NegotiationPanel } from './NegotiationPanel'
@@ -31,7 +34,7 @@ const API = '/api'
 
 // English text is the i18n key: default trade criteria, kept in English in the stored
 // trade record; displayed with t(c, { context: 'criterion' }) (user-added names fall through).
-const DEFAULT_CRITERIA = ['Mass', 'Power', 'Cost', 'TRL', 'Risk']
+export const DEFAULT_CRITERIA = ['Mass', 'Power', 'Cost', 'TRL', 'Risk']
 
 /** One criterion-weighted Pugh trade with its pairwise weighting (W6: many per study, T-01…). */
 interface PughState {
@@ -152,11 +155,12 @@ function useTrades(studyId: string | null) {
     timers.current[tid] = window.setTimeout(() => { void put(tid, next) }, 400)
   }, [local, data, put])
 
-  const create = useCallback(async (title: string, seat: string) => {
+  const create = useCallback(async (title: string, seat: string, options: string[]) => {
     if (!studyId) return null
     const res = await fetch(`${API}/studies/${studyId}/trades`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ state: { title, seat, criteria: DEFAULT_CRITERIA, options: [i18n.t('Option A'), i18n.t('Option B'), i18n.t('Option C')], datum: 0 } }),
+      // WP7: a new trade starts with the options the team named and no criteria of the tool's choosing
+      body: JSON.stringify({ state: { title, seat, criteria: [], options, datum: 0 } }),
     })
     if (!res.ok) return null
     const it: TradeItem = await res.json()
@@ -236,12 +240,12 @@ export function DecisionPanel() {
       <TradeStudies studyId={studyId} />
 
       {/* Wave 3 (3.D4, 3.D7): the open-item register and the change-control flow */}
-      <OpenItemsPanel studyId={studyId} />
-      <ChangeControlCard studyId={studyId} />
+      <FocusSection id="open-items"><OpenItemsPanel studyId={studyId} /></FocusSection>
+      <FocusSection id="changes"><ChangeControlCard studyId={studyId} /></FocusSection>
       {/* Wave 3: change proposals (L 3.L4), negotiation records (H 3.H6), sensitivity (H 3.H5) */}
-      {studyId && <div className="mt-2"><ChangesPanel studyId={studyId} /></div>}
-      <div className="mt-2"><NegotiationPanel studyId={studyId} /></div>
-      <div className="mt-2"><SensitivityView studyId={studyId} /></div>
+      {studyId && <FocusSection id="changes"><div className="mt-2"><ChangesPanel studyId={studyId} /></div></FocusSection>}
+      <FocusSection id="negotiations"><div className="mt-2"><NegotiationPanel studyId={studyId} /></div></FocusSection>
+      <FocusSection id="sensitivity"><div className="mt-2"><SensitivityView studyId={studyId} /></div></FocusSection>
     </div>
   )
 }
@@ -265,9 +269,13 @@ function TradeStudies({ studyId }: { studyId: string | null }) {
   const upd = (patch: Partial<TradeState>) => { if (tid) trades.update(tid, patch) }
 
   const addTrade = async () => {
-    const title = await askText(t('Title of the new trade study:'), '')
+    const title = await askText(t('What is being decided? (the title of the trade study)'), '')
     if (title == null) return
-    const id = await trades.create(title.trim() || t('New trade'), mySeat)
+    const raw = await askText(t('Name the options you will compare, separated by commas (at least two):'), '')
+    if (raw == null) return
+    const options = splitList(raw).slice(0, 12)
+    if (options.length < 2) { void showAlert(t('A trade compares at least two options. Name them and try again.')); return }
+    const id = await trades.create(title.trim() || t('New trade'), mySeat, options)
     if (id) setPicked(id)
   }
   const removeTrade = async () => {
@@ -595,29 +603,6 @@ function MissionTradeWidget(_props: { studyId: string | null }) {
   )
 }
 
-/** The candidates the orbit trade showed, as record options (the picked one chosen). */
-function orbitName(c: any): string {
-  return c.name || `${String(c.orbit_type || '').toUpperCase()} ${c.altitude_km} km`
-}
-
-/** The trade's top five (the workbook asks for the top three) plus the one picked. */
-function orbitOptions(candidates: any[], picked: any) {
-  const top = candidates.slice(0, 5)
-  if (!top.includes(picked)) top.push(picked)
-  return top.map((c: any) => ({
-    name: orbitName(c),
-    values: {
-      'i (°)': Number((c.inclination_deg ?? 0).toFixed(1)),
-      ...(c.achievable_gsd_m != null ? { 'GSD (m)': Number(c.achievable_gsd_m.toFixed(1)) } : {}),
-      ...(c.revisit_days != null ? { [i18n.t('Revisit (d)')]: Number(c.revisit_days.toFixed(0)) } : {}),
-      ...(c.natural_lifetime_years != null ? { [i18n.t('Lifetime (yr)')]: Number(c.natural_lifetime_years.toFixed(0)) } : {}),
-      ...(c.compliant_25yr != null ? { [i18n.t('25-yr rule')]: !!c.compliant_25yr } : {}),
-    },
-    score: c.total_score || c.weighted_score || c.score || 0,
-    chosen: c === picked || undefined,
-  }))
-}
-
 // ─── Orbit Trade ───
 
 /** ✓ / ✗ with the words for screen readers; — when the server did not say. */
@@ -645,13 +630,17 @@ function OrbitTradeWidget({ studyId }: { studyId: string | null }) {
   const [result, setResult] = useState<any>(null)
   const [loading, setLoading] = useState(false)
   const qc = useQueryClient()
+  // WP7: the team ticks the candidates to compare; that one list feeds the trade and the decision.
+  const [picked, setPicked] = useState<string[]>([])
+  const rows = orbitRows(result?.candidates ?? [])
+  const toggle = (key: string) => setPicked(p => (p.includes(key) ? p.filter(k => k !== key) : [...p, key]))
 
   const runTrade = async () => {
     if (!studyId) return
     setLoading(true)
     try {
       const res = await fetch(`${API}/lifecycle/orbit-trade/${studyId}`)
-      if (res.ok) setResult(await res.json())
+      if (res.ok) { setResult(await res.json()); setPicked([]) }
     } finally { setLoading(false) }
   }
 
@@ -665,6 +654,7 @@ function OrbitTradeWidget({ studyId }: { studyId: string | null }) {
           <table className="c2o-table c2o-table--dense">
             <thead>
               <tr className="bb">
+                <th className="ctr">{t('Compare')}</th>
                 <th className="num">{t('Rank')}</th>
                 <th>{t('Orbit')}</th>
                 <th className="num">{t('Alt', { context: 'column' })}</th>
@@ -682,9 +672,12 @@ function OrbitTradeWidget({ studyId }: { studyId: string | null }) {
             </thead>
             <tbody>
               {result.candidates.map((c: any, i: number) => (
-                <tr key={i} className="bb">
+                <tr key={i} className={picked.includes(rows[i].key) ? 'bb is-picked' : 'bb'}>
+                  <td className="p-1 ta-c"><PickBox row={rows[i]} picked={picked} toggle={toggle} other={rows.find(r => r.key === rows[i].duplicateOf)?.label} /></td>
                   <td className="p-1 ta-r mono">{c.rank ?? i + 1}</td>
-                  <td className="p-1 w-500">{c.name || c.orbit_type}</td>
+                  <td className="p-1 w-500">{c.name || c.orbit_type}
+                    {rows[i].duplicateOf && <span className="t-12 c-3 w-400"> · {t('same orbit as {{name}}', { name: rows.find(r => r.key === rows[i].duplicateOf)?.label ?? '' })}</span>}
+                  </td>
                   <td className="p-1 ta-r mono">{c.altitude_km}</td>
                   <td className="p-1 ta-r mono">{c.inclination_deg?.toFixed(1)}</td>
                   <td className="p-1 ta-r mono">{c.period_min != null ? `${Number(c.period_min).toFixed(1)} min` : '—'}</td>
@@ -716,41 +709,13 @@ function OrbitTradeWidget({ studyId }: { studyId: string | null }) {
                     }} type="button" className="c2o-btn c2o-btn--sm">
                       {t('Apply')}
                     </button>
-                    <RecordDecision decision="D-2.3-ORBIT" capture="decide:orbit-trade" label={t('Record')}
-                      context={{ element: (() => {
-                        const els: any[] = qc.getQueryData(['elements', useUIStore.getState().studyId]) || []
-                        return els.find((e: any) => e.id === useUIStore.getState().focusElementId)?.name ?? null
-                      })() }}
-                      prefill={() => {
-                        const study: any = qc.getQueryData(['study', useUIStore.getState().studyId])
-                        const o = study?.requirements?.orbit || {}
-                        const perf = { orbit_altitude_km: o.altitude_km, orbit_inclination_deg: o.inclination_deg }
-                        return {
-                          options: orbitOptions(result.candidates, c),
-                          choice: `${orbitName(c)}, ${Number(c.inclination_deg ?? 0).toFixed(1)}°`,
-                          evidence: [
-                            { label: t('Altitude'), unit: 'km', after: c.altitude_km, ...(perf.orbit_altitude_km != null ? { before: perf.orbit_altitude_km } : {}) },
-                            { label: t('Inclination'), unit: '°', after: Number(Number(c.inclination_deg ?? 0).toFixed(1)), ...(perf.orbit_inclination_deg != null ? { before: perf.orbit_inclination_deg } : {}) },
-                            ...(c.natural_lifetime_years != null ? [{ label: t('Natural lifetime'), value: Number(c.natural_lifetime_years.toFixed(1)), unit: t('yr') }] : []),
-                            ...(c.achievable_gsd_m != null ? [{ label: 'GSD', value: Number(c.achievable_gsd_m.toFixed(1)), unit: 'm' }] : []),
-                          ],
-                        }
-                      }} />
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
-          <div className="mt-1">
-            <RecordAsTradeButton studyId={studyId} tool="orbit" title={t('Operational orbit')}
-              options={result.candidates.slice(0, 8).map((c: any, i: number) => ({
-                id: String.fromCharCode(65 + i), label: `${orbitName(c)}, ${Number(c.inclination_deg ?? 0).toFixed(1)}°`,
-                metrics: { [t('GSD (m)')]: c.achievable_gsd_m != null ? Number(Number(c.achievable_gsd_m).toFixed(1)) : null,
-                  [t('Revisit (days)')]: c.revisit_days != null ? Number(Number(c.revisit_days).toFixed(1)) : null,
-                  [t('Natural lifetime (yr)')]: c.natural_lifetime_years != null ? Number(Number(c.natural_lifetime_years).toFixed(1)) : null,
-                  [t('Eclipse (% of orbit)')]: c.eclipse_fraction != null ? Math.round(Number(c.eclipse_fraction) * 100) : null },
-              }))} />
-          </div>
+          <TradePick studyId={studyId} tool="orbit" title={t('Operational orbit')} rows={rows} picked={picked} setPicked={setPicked}
+            decision="D-2.3-ORBIT" capture="decide:orbit-trade" rests={['payload.performance', 'mission.lifetime']} />
           <p className="t-12 c-3 m-0 mt-1 measure">
             {t('Lifetime: natural decay without propulsion at mean solar activity. 25-yr: re-entry within 25 years (IADC / COPUOS guideline). FCC 5-yr: re-entry within 5 years after the mission ends (FCC rule, 2022). Apply makes it the mission orbit; the analyses run with the old orbit are then marked stale.')}
           </p>
@@ -875,6 +840,9 @@ function GroundTradeWidget({ studyId }: { studyId: string | null }) {
   const { t } = useTranslation()
   const [result, setResult] = useState<any>(null)
   const [loading, setLoading] = useState(false)
+  const [picked, setPicked] = useState<string[]>([])
+  const rows = groundRows(result?.alternatives ?? [])
+  const toggle = (key: string) => setPicked(p => (p.includes(key) ? p.filter(k => k !== key) : [...p, key]))
 
   const runTrade = async () => {
     if (!studyId) return
@@ -895,7 +863,7 @@ function GroundTradeWidget({ studyId }: { studyId: string | null }) {
           {result.alternatives.map((alt: any, i: number) => (
             <div key={i} className="c2o-dec-row">
               <div className="flex jc-sb">
-                <span className="w-600">{alt.name}</span>
+                <label className="row gap-2 ai-c w-600"><PickBox row={rows[i]} picked={picked} toggle={toggle} />{alt.name}</label>
                 <span className="mono c-ok">{((alt.score || 0) * 100).toFixed(0)}%</span>
               </div>
               <div className="t-12 c-2">
@@ -903,20 +871,6 @@ function GroundTradeWidget({ studyId }: { studyId: string | null }) {
                 {alt.contact_minutes_per_day && t(' | {{min}} min/day contact', { min: alt.contact_minutes_per_day.toFixed(0) })}
                 {alt.annual_cost_keur && t(' | {{cost}} kEUR/yr', { cost: alt.annual_cost_keur })}
               </div>
-              <RecordDecision decision="D-5.1-GROUND" capture="decide:ground-trade" prefill={() => ({
-                options: result.alternatives.map((a: any) => ({
-                  name: String(a.name),
-                  summary: (a.stations?.join(', ') || a.description || '').slice(0, 200),
-                  values: {
-                    ...(a.contact_minutes_per_day ? { [t('min/day')]: Number(a.contact_minutes_per_day.toFixed(0)) } : {}),
-                    ...(a.annual_cost_keur ? { [t('kEUR/yr')]: a.annual_cost_keur } : {}),
-                  },
-                  score: a.score || 0,
-                  chosen: a === alt || undefined,
-                })),
-                choice: String(alt.name),
-                evidence: result.recommendation ? [{ label: t('Tool recommendation'), value: String(result.recommendation).slice(0, 200) }] : undefined,
-              })} />
             </div>
           ))}
           {result.recommendation && (
@@ -924,14 +878,8 @@ function GroundTradeWidget({ studyId }: { studyId: string | null }) {
               {result.recommendation}
             </div>
           )}
-          <div className="mt-1">
-            <RecordAsTradeButton studyId={studyId} tool="ground" title={t('Ground segment architecture')}
-              options={result.alternatives.slice(0, 8).map((a: any, i: number) => ({
-                id: String.fromCharCode(65 + i), label: String(a.name),
-                metrics: { [t('Contact (min/day)')]: a.contact_minutes_per_day != null ? Math.round(a.contact_minutes_per_day) : null,
-                  [t('Annual cost (kEUR)')]: a.annual_cost_keur ?? null },
-              }))} />
-          </div>
+          <TradePick studyId={studyId} tool="ground" title={t('Ground segment architecture')} rows={rows} picked={picked} setPicked={setPicked}
+            decision="D-5.1-GROUND" capture="decide:ground-trade" rests={['orbit', 'payload.resources']} />
         </div>
       )}
     </ToolSection>
@@ -1274,6 +1222,21 @@ function CostLearningCurveWidget() {
 
 // ─── Shared components ───
 
+/** Tools that belong together: asking for the trade studies shows their matrix, weights and decision too. */
+const SECTION_GROUP: Record<string, string> = {
+  'trade-absolute': 'trades', 'trade-sensitivity': 'trades', 'trade-decision': 'trades', pugh: 'trades', pairwise: 'trades',
+}
+function focusAllows(focus: string[], id: string): boolean {
+  return focus.includes(id) || focus.includes(SECTION_GROUP[id] ?? '')
+}
+
+/** A register of the Decide tab outside the tool sections (open items, changes, negotiations, sensitivity). */
+function FocusSection({ id, children }: { id: string; children: React.ReactNode }) {
+  const focus = useFocusSections()
+  if (focus && !focus.includes(id)) return null
+  return <div data-where={`decide:${id}`}>{children}</div>
+}
+
 // ─── 3-Bin Decision Categorizer ───
 
 type DecisionItems = Record<number, Array<{ item: string; category: 'obvious' | 'trade' | 'explore'; rationale: string }>>
@@ -1475,6 +1438,9 @@ function ArchitectureTradeWidget({ currentLevel, focusElement }: { currentLevel:
 function ToolSection({ title, whereId, children }: { title: string; whereId: string; color?: string; children: React.ReactNode }) {
   const [open, setOpen] = useState(false)
   useWhereSection('decide', sec => { if (sec === whereId) setOpen(true) })
+  // WP7: while a task is in work, only the tools it uses are listed
+  const focus = useFocusSections()
+  if (focus && !focusAllows(focus, whereId)) return null
   return (
     <div data-where={`decide:${whereId}`}>
       <Disclosure ruled summary={title} open={open} onToggle={setOpen}>{children}</Disclosure>

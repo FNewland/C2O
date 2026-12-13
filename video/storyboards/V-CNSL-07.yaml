@@ -13,7 +13,7 @@ week: 9
 length_min: 6
 audience: [propulsion]
 waits_on: [WP5]
-hold: "capture after WP5 lands: several operators per position, Garnet and Grey teams, observer view, timetable gating"
+hold: "WP5 landed on 11 December: write the browser actions against mission control with a class registry (crew bar, command key, observer view), then check with a silent take"
 title:
   en: "At the console: Propulsion"
   fr: "À la console : Propulsion"
@@ -49,14 +49,13 @@ steps:
       then the TCS tab's thruster heater.
     say:
       en: >-
-        EOSAT-1 carries a small electric thruster fed from an iodine reservoir. It
-        exists for collision avoidance and for disposal at the end of the mission. The
+        EOSAT-1 carries a small electric thruster fed from an iodine reservoir. It exists for collision avoidance, for keeping the orbit against drag, and for disposal at the end of the mission. The
         Propulsion console shows the overview, the propulsion tab, the thermal tab,
         since the reservoir heater is a thermal circuit, commanding, procedures, trends
         and the manual.
       fr: >-
         EOSAT-1 porte un petit propulseur électrique alimenté par un réservoir d’iode.
-        Il sert à l’évitement de collision et au retrait de service en fin de mission.
+        Il sert à l’évitement de collision, au maintien de l’orbite face à la traînée, et au retrait de service en fin de mission.
         La console de propulsion montre la vue d’ensemble, l’onglet propulsion, l’onglet
         thermique, puisque le réchauffeur du réservoir est un circuit thermique, la
         commande, les procédures, les tendances et le manuel.

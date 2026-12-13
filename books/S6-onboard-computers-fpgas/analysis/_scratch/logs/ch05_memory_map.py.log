@@ -1,0 +1,54 @@
+subsystem map regions                            11    
+subsystem map non-volatile total                 14 MiB   
+subsystem map RAM total                          384 KiB   
+subsystem map top of NV                          0x00FC0000    
+subsystem map overlaps                           0    
+PUS S6 map regions                               7    
+PUS S6 map overlaps                              0    
+regions only in subsystem map                    HK Store, Event Store, Science Store, Alarm Store, Stack/Heap    
+regions only in PUS S6 map                       aocs_gains    
+bytes reachable by S6 but absent from subsystem map 12 B   
+subsystem-map bytes not reachable by S6          12.875 MiB   
+S6 patchable RAM window                          262156 B   
+S6 RAM window share of 256 MiB                   0.0976607 %   
+HK SID 1 EPS: payload/packet                     86/105 octets   TMBuilder 105 interval 1.0 s
+HK SID 2 AOCS: payload/packet                    134/153 octets   TMBuilder 153 interval 4.0 s
+HK SID 3 TCS: payload/packet                     31/50 octets   TMBuilder 50 interval 60.0 s
+HK SID 4 Platform: payload/packet                69/88 octets   TMBuilder 88 interval 8.0 s
+HK SID 5 Payload: payload/packet                 56/75 octets   TMBuilder 75 interval 8.0 s
+HK SID 6 TTC: payload/packet                     47/66 octets   TMBuilder 66 interval 8.0 s
+HK SID 7 AOCS_DETERMINATION: payload/packet      82/101 octets   TMBuilder 101 interval 4.0 s
+HK SID 8 EPS Power Management: payload/packet    27/46 octets   TMBuilder 46 interval 8.0 s
+HK SID 9 PROP: payload/packet                    40/59 octets   TMBuilder 59 interval 8.0 s
+HK SID 11 Beacon: payload/packet                 10/29 octets   TMBuilder 29 interval 30.0 s
+HK SID 12 GPS_NAV: payload/packet                40/59 octets   TMBuilder 59 interval 8.0 s
+largest HK packet                                153 octets   AOCS; configs/tests quote 152
+HK store bytes per slot                          233.017 B   
+HK slot margin over largest packet               52.2986 %   
+max_dump_bytes memory_map / pus_services         1024 / 4096    
+TM(6,6) octets at max_dump_bytes                 1047 octets   limit 256 (tm_builder MAX_TM_PACKET_OCTETS)
+largest dump that fits one 256-octet packet      233 B   
+dumps to read one 512 KiB image at 233 B         2251    
+checks to cover one 512 KiB image (max_check 1 MiB) 1    
+checks to cover the 4 MiB HK store               4    if the store were mapped for S6
+loads to patch one image at max_load 512 B       1024    
+HK packets/s, default SIDs [1, 11]               1.03333 1/s   
+HK store retention, default SIDs                 4.83871 h   
+HK bytes/s, default SIDs                         105.967 B/s   
+HK store wraps per day, default SIDs             4.96 1/day   
+HK store P/E cycles over 3 yr, default SIDs      5434.92 cycles   
+HK packets/s, all SIDs                           2.3 1/s   
+HK store retention, all SIDs                     2.17391 h   
+HK bytes/s, all SIDs                             219.425 B/s   
+HK store wraps per day, all SIDs                 11.04 1/day   
+HK store P/E cycles over 3 yr, all SIDs          12097.1 cycles   
+discrete-event retention, default SIDs           4.83861 h   
+retention / max contact gap (79.3 min), default  3.66107    
+retention / max contact gap (79.3 min), all SIDs 1.64483    
+endurance use default SIDs vs 1e+04              54.3492 %   
+endurance use all SIDs vs 1e+04                  120.971 %   
+endurance use default SIDs vs 1e+05              5.43492 %   
+endurance use all SIDs vs 1e+05                  12.0971 %   
+required endurance, all SIDs, margin x2          24194.2 cycles   
+config table cycles at one rewrite/day, 3 yr     1095.75 cycles   
+cycles if HK wear levelled over 16 MiB (all SIDs, bytes model) 1238.2 cycles   

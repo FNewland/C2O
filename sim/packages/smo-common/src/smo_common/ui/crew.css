@@ -1,0 +1,27 @@
+/* ============================================================================
+ * C2O DESIGN SYSTEM — crew.css  (served at /static/shared/crew.css)
+ * ============================================================================
+ * Operations teams Garnet and Grey (uOttawa's colours) and crew roles, for the
+ * MCS crew bar (static/modern/crew.js) and the instructor's class panel
+ * (classcrew.js). A team is never shown by colour alone: the chip always
+ * carries the team's name and a shape (Garnet a diamond, Grey a square).
+ * Team colours as graphics on every surface: dark >= 5.9:1, light >= 5.4:1.
+ * ============================================================================ */
+:root{--team-garnet:#F0788C;--team-grey:#B9BCC1}
+:root[data-theme="light"]{--team-garnet:#8F001A;--team-grey:#5E6166}
+.team-chip{display:inline-flex;align-items:center;gap:6px;min-height:22px;padding:0 8px 0 6px;
+  border:1px solid var(--line-2);border-left:3px solid var(--tc,var(--line-2));border-radius:var(--radius);
+  font-size:var(--fs-label);font-weight:600;color:var(--val);background:var(--s2);white-space:nowrap}
+.team-chip svg{width:10px;height:10px;flex:0 0 auto;fill:var(--tc)}
+.team-chip.garnet{--tc:var(--team-garnet)}
+.team-chip.grey{--tc:var(--team-grey)}
+.role-chip{display:inline-flex;align-items:center;gap:4px;min-height:22px;padding:0 8px;border-radius:var(--radius);
+  font-size:var(--fs-label);font-weight:600;border:1px solid var(--line-2);color:var(--val);white-space:nowrap}
+.role-chip.operator{background:var(--accent-wash);border-color:var(--accent)}
+.role-chip.observer{border-style:dashed}
+.role-chip.viewer{border-style:dotted}
+.tag-chip{display:inline-grid;place-items:center;min-width:22px;height:20px;border:1px solid var(--line-2);
+  border-radius:var(--radius);font-family:var(--mono);font-weight:600;font-size:var(--fs-label);color:var(--val)}
+.conn-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:middle;
+  border:1.5px solid var(--tx3)}
+.conn-dot.on{background:var(--ok);border-color:var(--ok)}

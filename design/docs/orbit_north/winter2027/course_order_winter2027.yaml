@@ -10,7 +10,7 @@ weeks:
   videos:
   - V-DES-01
   - V-DES-02
-  - NEW-ONBOARD
+  - V-CRS-01
 - week: 2
   title:
     en: MCR presentations; everyone as customer; the mission and segment levels; the non-space segments defined
@@ -18,10 +18,11 @@ weeks:
     fr: Présentations de la MCR ; tout le monde en client ; les niveaux mission et segment ; les segments non spatiaux
       définis ensemble ; compromis simples
   videos:
-  - NEW-MCR
+  - V-CRS-02
   - V-DES-03
   - V-SCDF-01
-  - NEW-EXPORT-01
+  - V-SCDF-25
+  - V-SCDF-27
   - V-SCDF-14
   - V-SCDF-08
   - V-SCDF-10
@@ -29,27 +30,31 @@ weeks:
   - V-SCDF-11
 - week: 3
   title:
-    en: 'Space-segment subteams, part 1: requirements, first sizing and the first budget'
-    fr: 'Sous-équipes du segment spatial, partie 1 : exigences, premier dimensionnement et premier bilan'
+    en: 'Space-segment subteams, part 1: requirements and how each is verified, first sizing, the first budget,
+      the licences'
+    fr: 'Sous-équipes du segment spatial, partie 1 : exigences et leur vérification, premier dimensionnement, premier
+      bilan, les licences'
   videos:
-  - NEW-SEAT-AOCS
-  - NEW-SEAT-COM
-  - NEW-SEAT-COST
-  - NEW-SEAT-MA
-  - NEW-SEAT-PL
-  - NEW-SEAT-PROP
-  - NEW-SEAT-PWR
-  - NEW-SEAT-STR
-  - NEW-SEAT-SYS
-  - NEW-SEAT-TH
-  - NEW-SEAT-TL
+  - V-SEAT-01
+  - V-SEAT-02
+  - V-SEAT-03
+  - V-SEAT-04
+  - V-SEAT-05
+  - V-SEAT-06
+  - V-SEAT-07
+  - V-SEAT-08
+  - V-SEAT-09
+  - V-SEAT-10
+  - V-SEAT-11
   - V-SCDF-17
   - V-DES-04
   - V-SCDF-04
 - week: 4
   title:
-    en: 'Space-segment subteams, part 2: every part of the subsystem looked at'
-    fr: 'Sous-équipes du segment spatial, partie 2 : chaque partie du sous-système examinée'
+    en: 'Space-segment subteams, part 2: every part of the subsystem looked at; debris, launch, registration and
+      export rules'
+    fr: 'Sous-équipes du segment spatial, partie 2 : chaque partie du sous-système examinée ; débris, lancement,
+      immatriculation et règles d''exportation'
   videos:
   - V-DES-06
   - V-SCDF-12
@@ -58,11 +63,12 @@ weeks:
   - V-DES-07
   - V-CON-02
   - V-DES-08
-  - NEW-PDR
+  - V-CRS-03
 - week: 5
   title:
-    en: 'Whole team: resolve the conflicts across subsystems and prepare the PDR'
-    fr: 'Toute l''équipe : résoudre les conflits entre sous-systèmes et préparer la PDR'
+    en: 'Whole team: resolve the conflicts across subsystems, build the test plan and prepare the PDR'
+    fr: 'Toute l''équipe : résoudre les conflits entre sous-systèmes, construire le plan d''essais et préparer la
+      PDR'
   videos:
   - V-DES-09
   - V-DES-10
@@ -71,7 +77,7 @@ weeks:
   - V-SCDF-09
   - V-SCDF-13
   - V-SCDF-19
-  - NEW-EXPORT-02
+  - V-SCDF-26
   - V-SCDF-05
   - V-SCDF-20
 - week: 6
@@ -96,8 +102,8 @@ weeks:
     fr: 'Début de la formation à l''exploitation : la mission, les outils, attribution des rôles d''exploitation,
       premier passage pas à pas'
   videos:
-  - NEW-OPS-INTRO
-  - NEW-OPS-TOOLS
+  - V-OPS-14
+  - V-OPS-15
   - V-CON-05
   - V-CON-06
   - V-OPS-01
@@ -106,7 +112,7 @@ weeks:
     en: LEOP walkthrough with both teams, and known contingencies (1)
     fr: Parcours de la LEOP avec les deux équipes, et contingences connues (1)
   videos:
-  - NEW-OPS-TEAMS
+  - V-OPS-16
   - V-OPS-02
   - V-OPS-03
   - V-PLN-01
@@ -116,13 +122,13 @@ weeks:
     en: Commissioning walkthrough with both teams, and known contingencies (2)
     fr: Parcours de la mise en service avec les deux équipes, et contingences connues (2)
   videos:
-  - NEW-CONSOLE-EPS
-  - NEW-CONSOLE-FD
-  - NEW-CONSOLE-FDIR
-  - NEW-CONSOLE-FDYN
-  - NEW-CONSOLE-PAY
-  - NEW-CONSOLE-PROP
-  - NEW-CONSOLE-TTC
+  - V-CNSL-01
+  - V-CNSL-02
+  - V-CNSL-03
+  - V-CNSL-04
+  - V-CNSL-05
+  - V-CNSL-06
+  - V-CNSL-07
   - V-OPS-04
   - V-OPS-05
   - V-OPS-06
@@ -133,17 +139,17 @@ weeks:
   - V-OPS-11
 - week: 10
   title:
-    en: 'Simulation 1: team Garnet on console, team Grey observing; the instructor injects failures'
-    fr: 'Simulation 1 : l''équipe Grenat aux consoles, l''équipe Gris en observation ; l''enseignant injecte des
-      pannes'
+    en: 'Simulation 1: a routine operations day; team Garnet on console, team Grey observing'
+    fr: 'Simulation 1 : une journée d''opérations de routine ; l''équipe Grenat aux consoles, l''équipe Gris en
+      observation'
   videos:
   - V-OPS-12
   - V-OPS-13
-  - NEW-SIM-BRIEF
+  - V-CRS-04
 - week: 11
   title:
-    en: 'Simulation 2: the teams swap; team Grey on console, team Garnet observing'
-    fr: 'Simulation 2 : les équipes échangent ; l''équipe Gris aux consoles, l''équipe Grenat en observation'
+    en: 'Simulation 2: a routine operations day; the teams swap'
+    fr: 'Simulation 2 : une journée d''opérations de routine ; les équipes échangent'
   videos: []
 - week: 12
   title:
@@ -152,4 +158,4 @@ weeks:
     fr: Deux revues de mission (15 minutes par équipe) ; bilan du cours ; la maîtrise en ingénierie des systèmes ;
       vos compétences au regard des résultats d'apprentissage ; le portfolio
   videos:
-  - NEW-PORTFOLIO
+  - V-CRS-05

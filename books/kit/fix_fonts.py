@@ -110,6 +110,10 @@ def _book_for(path: str):
         for lang, name in (v.get("pdf") or {}).items():
             if name == stem:
                 return series.t(v["title"], lang), lang
+        rev = v.get("revision") or {}
+        for lang, name in (rev.get("pdf") or {}).items():
+            if name == stem:       # a revision under review: the title says so
+                return f"{series.t(v['title'], lang)} ({series.t(rev['label'], lang)})", lang
     return None
 
 

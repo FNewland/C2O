@@ -1,7 +1,7 @@
 # Week 3 — SpaceCDF interfaces at spacecraft level: the block diagram and its
 # links, the Interfaces tab (proposed and accepted links, interface
 # requirements), the N² chart in Diagrams (diagram and table), and the ICD.
-# Prepares LW-2.4/C and the decision record D-2.4-INTERFACES. Follows V-DES-06.
+# Prepares LW-4.2/B and the decision record D-2.4-INTERFACES. Follows V-DES-06.
 id: V-SCDF-05
 week: 5
 audience: all
@@ -14,7 +14,7 @@ summary:
 apps:
   spacecdf: default
 ties:
-  worksheets: [LW-2.4/C]
+  worksheets: [LW-4.2/B]
   decisions: [D-2.4-INTERFACES]
 sources:
   - design/frontend/src/diagrams/DiagramsView.tsx (N² chart)
@@ -103,7 +103,7 @@ steps:
       - highlight: {target: {text: {en: "OBC 11", fr: "OBC 11"}, exact: true}, seconds: 3}
     question:
       type: multichoice
-      worksheet: LW-2.4/C
+      worksheet: LW-4.2/B
       text:
         en: "In an N² chart, the cell in the reaction wheel's row and the computer's column says D. What does it mean?"
         fr: "Dans une matrice N², la case de la ligne de la roue de réaction et de la colonne de l’ordinateur indique D. Qu’est-ce que cela veut dire ?"
@@ -156,7 +156,7 @@ steps:
       - highlight: {target: {css: "tr:has-text('rail_voltage')"}, seconds: 3}
     question:
       type: reflect
-      worksheet: LW-2.4/C
+      worksheet: LW-4.2/B
       text:
         en: "Pick one data interface on your spacecraft. Write its exchange item: what is sent, how often, over which bus, and who owns each end."
         fr: "Choisissez une interface de données de votre satellite. Écrivez son élément échangé : ce qui est envoyé, à quelle fréquence, par quel bus, et à qui appartient chaque extrémité."

@@ -157,7 +157,7 @@ def test_every_indexed_card_builds_or_is_cleanly_absent(provider):
 
 def test_nom001_checklist_follows_the_card_with_the_printed_sheet_beside(provider):
     cl = provider("NOM-001", "en")
-    assert cl["sheet_id"] == "WB-5.4-N001" and not cl["runnable"]
+    assert cl["sheet_id"] == "WB-10-N001" and not cl["runnable"]
     assert [s["n"] for s in cl["steps"]] == ["1", "2", "3", "4", "5", "6", "7"]   # the CARD's steps
     s4 = cl["steps"][3]
     # Book 2 baseline (2026-11-28): no transponder switch at a routine pass,
@@ -243,7 +243,7 @@ def test_compare_sheet_reports_each_kind_of_disagreement():
 
 def test_sheet_for_procedure_prefers_the_step_sheet():
     sheets = WorksheetCatalog(CFG / "worksheets").sheets()
-    assert sheet_for_procedure(sheets, "COM-012")["id"] == "WB-5.6-C012"   # not WB-5.6-FL
+    assert sheet_for_procedure(sheets, "COM-012")["id"] == "WB-9-C012"   # not WB-9-FL
     assert sheet_for_procedure(sheets, "NOM-002") is None
 
 
@@ -256,17 +256,17 @@ def test_checklist_for_a_card_without_a_sheet():
 
 def test_generated_sheets_mark_steps_forms_and_prefill():
     c = WorksheetCatalog(CFG / "worksheets")
-    n001 = c.get("WB-5.4-N001")
+    n001 = c.get("WB-10-N001")
     assert [q.get("step") for q in n001["questions"][:7]] == [str(i) for i in range(1, 8)]
     assert "step" not in n001["questions"][7]
-    at = c.get("WB-5.5-AT")
+    at = c.get("WB-8-AT")
     assert at["form"] == "anomaly" and at["instances"] is True
     assert {q.get("prefill") for q in at["questions"]} >= {"ticket_id", "param_value", "procedure"}
     assert not any("copy" in str(q.get("section", "")).lower() for q in at["questions"])
-    go = c.get("WB-5.5-GO")
+    go = c.get("WB-8-GO")
     assert any(q["text"]["en"] == "Notes for debrief" and q.get("prefill") == "gonogo"
                for q in go["questions"])          # a "**Label:** ____" field is no longer dropped
-    assert c.get("WB-5.6-HO")["form"] == "handover" and c.get("WB-5.6-DB")["form"] == "debrief"
+    assert c.get("WB-9-HO")["form"] == "handover" and c.get("WB-9-DB")["form"] == "debrief"
     loc = WorksheetCatalog.localise(at, "fr")
     assert loc["form"] == "anomaly" and loc["questions"][0]["prefill"] == "ticket_id"
 
@@ -275,10 +275,10 @@ def test_all_sheets_in_workbook_order_with_match():
     c = WorksheetCatalog(CFG / "worksheets")
     allm = c.all_for("mcs", {"procedure": "NOM-001"})
     ids = [w["id"] for w in allm]
-    assert ids.index("WB-5.4-N001") < ids.index("WB-5.5-AT") < ids.index("WB-A-CTG-001")
-    assert next(w for w in allm if w["id"] == "WB-5.4-N001")["match"] == "procedure"
-    assert next(w for w in allm if w["id"] == "WB-5.5-L001").get("match") is None
-    assert c.order("WB-5.0") == 0 and c.order("nope") is None
+    assert ids.index("WB-8-AT") < ids.index("WB-10-N001") < ids.index("WB-A-CTG-001")
+    assert next(w for w in allm if w["id"] == "WB-10-N001")["match"] == "procedure"
+    assert next(w for w in allm if w["id"] == "WB-7-L001").get("match") is None
+    assert c.order("WB-7-ORIENT") == 0 and c.order("nope") is None
 
 
 # ── store: the optional check / form payloads ──────────────────────────
@@ -291,7 +291,7 @@ def store(tmp_path):
 def _tick(store, key="s3", result="pass", run="1", **kw):
     body = {"kind": "worksheet", "tool": "mcs", "text": f"Step {key[1:]} — {result}",
             "context": {"procedure": "NOM-001", "position": "ttc"}, "sim_ts": "2026-03-10T04:18:22Z",
-            "worksheet": {"id": "WB-5.4-N001", "q": key, "title": "NOM-001", "q_text": "Step 3 — Link",
+            "worksheet": {"id": "WB-10-N001", "q": key, "title": "NOM-001", "q_text": "Step 3 — Link",
                           "checked": result == "pass", "instance": run},
             "check": {"procedure": "NOM-001", "step": key[1:], "key": key, "order": int(key[1:]) - 1,
                       "title": "Establish TTC Link", "run": run, "result": result, "source": "operator",
@@ -325,8 +325,8 @@ def test_bad_check_values_are_dropped(store):
 
 def test_form_payload_round_trip_and_compaction(store, monkeypatch):
     import smo_common.logbook.store as st
-    body = {"kind": "worksheet", "tool": "mcs", "text": "WB-5.5-AT — AT-1\nOutcome: recovered",
-            "worksheet": {"id": "WB-5.5-AT", "q": "form", "instance": "AT-1"},
+    body = {"kind": "worksheet", "tool": "mcs", "text": "WB-8-AT — AT-1\nOutcome: recovered",
+            "worksheet": {"id": "WB-8-AT", "q": "form", "instance": "AT-1"},
             "form": {"instance": "AT-1", "fields": [
                 {"q": "q4", "value": "eps.bat_soc = 17 %", "prefilled": True},
                 {"q": "q11", "value": "recovered"}, {"value": "no q"}, {"q": "q99"}],
@@ -341,8 +341,8 @@ def test_form_payload_round_trip_and_compaction(store, monkeypatch):
     _tick(store, key="s4")
     store.edit(P, e["id"], {"text": "again"})
     es = {x["worksheet"]["id"] + x["worksheet"]["q"]: x for x in store.entries(P)}
-    assert es["WB-5.5-ATform"]["form"]["fields"] == [{"q": "q11", "value": "safe"}]
-    assert es["WB-5.4-N001s4"]["check"]["key"] == "s4"
+    assert es["WB-8-ATform"]["form"]["fields"] == [{"q": "q11", "value": "safe"}]
+    assert es["WB-10-N001s4"]["check"]["key"] == "s4"
 
 
 # ── export ──────────────────────────────────────────────────────────────
@@ -352,14 +352,14 @@ def _workbook(store):
     _tick(store, key="s3", result="nogo", note="margin 1.2 dB")
     _tick(store, key="s5", result="skip")
     store.add(P, {"kind": "worksheet", "tool": "mcs", "text": "AT", "context": {"position": "eps"},
-                  "worksheet": {"id": "WB-5.5-AT", "q": "form", "instance": "AT-0820-7"},
+                  "worksheet": {"id": "WB-8-AT", "q": "form", "instance": "AT-0820-7"},
                   "form": {"instance": "AT-0820-7", "info": [{"label": "From alarm", "value": "eps.bat_soc"}],
                            "fields": [{"q": "q4", "value": "eps.bat_soc = 17 % | limit 25", "prefilled": True},
                                       {"q": "q11", "value": "recovered"}]}})
     store.add(P, {"kind": "decision", "tool": "mcs", "text": "Shed the payload first.",
                   "context": {"procedure": "CTG-001"}})
     store.add(P, {"kind": "worksheet", "tool": "mcs", "text": "Too slow on the callout.",
-                  "worksheet": {"id": "WB-5.5-DB", "q": "q3"}})
+                  "worksheet": {"id": "WB-8-DB", "q": "q3"}})
     return store.summary(P)
 
 
@@ -371,8 +371,8 @@ def test_markdown_reads_like_a_completed_workbook(store):
                  "- Session: Day 3 pass 1"):
         assert line in md
     wb, log = md.index("## Workbook"), md.index("## Log")
-    n001, at, db = (md.index("### WB-5.4-N001"), md.index("### WB-5.5-AT"), md.index("### WB-5.5-DB"))
-    assert wb < n001 < at < db < log                      # printed workbook order, then the log
+    n001, at, db = (md.index("### WB-10-N001"), md.index("### WB-8-AT"), md.index("### WB-8-DB"))
+    assert wb < at < db < n001 < log                      # printed workbook order (weeks 8, then 10), then the log
     assert "| # | Step | Check (expected) | Observed | Time (UTC · sim) | By | Result | Note |" in md
     rows = [ln for ln in md.splitlines() if ln.startswith("| 3 |") or ln.startswith("| 4 |")]
     assert rows[0].startswith("| 3 |") and "**NO-GO**" in rows[0] and "margin 1.2 dB" in rows[0]
@@ -396,29 +396,29 @@ def test_markdown_in_french(store):
 def test_html_export_tables_and_escaping(store):
     s = _workbook(store)
     store.add(P, {"kind": "worksheet", "tool": "mcs", "text": "<b>x</b>",
-                  "worksheet": {"id": "WB-5.5-AT", "q": "form"},
+                  "worksheet": {"id": "WB-8-AT", "q": "form"},
                   "form": {"fields": [{"q": "q12", "value": "<script>alert(1)</script>"}]}})
     h = to_html(store.summary(P), P, now=NOW, header={"team": "<Borealis>"})
     assert "<table class='cl'>" in h and "<th>Observed</th>" in h and "class=dev" in h
     assert "<script>" not in h and "&lt;script&gt;" in h and "&lt;Borealis&gt;" in h
-    assert h.index("WB-5.4-N001") < h.index("WB-5.5-AT")
+    assert h.index("WB-8-AT") < h.index("WB-10-N001")
     assert len(s["entries"]) == 6
 
 
 def test_one_sheet_only(store):
     s = _workbook(store)
-    doc = build_document(s, P, sheet="WB-5.5-AT", now=NOW)
-    assert [x["id"] for x in doc["sheets"]] == ["WB-5.5-AT"] and doc["log"] == []
-    md = to_markdown(s, P, sheet="WB-5.5-AT", now=NOW)
-    assert "_Worksheet WB-5.5-AT only_" in md and "WB-5.4-N001" not in md
-    assert export_filename("md", NOW, "WB-5.5-AT") == "c2o-logbook-WB-5.5-AT-20261102-2341.md"
+    doc = build_document(s, P, sheet="WB-8-AT", now=NOW)
+    assert [x["id"] for x in doc["sheets"]] == ["WB-8-AT"] and doc["log"] == []
+    md = to_markdown(s, P, sheet="WB-8-AT", now=NOW)
+    assert "_Worksheet WB-8-AT only_" in md and "WB-10-N001" not in md
+    assert export_filename("md", NOW, "WB-8-AT") == "c2o-logbook-WB-8-AT-20261102-2341.md"
 
 
 def test_old_records_still_export(store):
     store.add(P, {"kind": "worksheet", "tool": "mcs", "text": "Done", "worksheet":
-                  {"id": "WB-5.4-N001", "q": "q3", "checked": True}})
+                  {"id": "WB-10-N001", "q": "q3", "checked": True}})
     md = to_markdown(store.summary(P), P, lookup=WorksheetCatalog(CFG / "worksheets").question, now=NOW)
-    assert "3. AOCS: Verify AOCS pointing: HK_REQUEST(sid=2)" in md and "[x] Done" in md
+    assert "3. Flight Dynamics: Verify AOCS pointing: HK_REQUEST(sid=2)" in md and "[x] Done" in md
 
 
 # ── the SpaceCDF twin reads the same file safely ───────────────────────
@@ -454,7 +454,7 @@ def test_spacecdf_twin_folds_and_renders_the_new_records(store):
         out = fn(entries=entries, person_label=P, exported_at=NOW, expires_at=None,
                  retention_h=48.0, lang="en")
         # each record's readable summary is shown, grouped under its worksheet
-        assert "Step 3 — nogo" in out and "WB-5.4-N001" in out and "Shed the payload first." in out
+        assert "Step 3 — nogo" in out and "WB-10-N001" in out and "Shed the payload first." in out
     sys.modules.pop("_twin_lb.store", None)
     sys.modules.pop("_twin_lb.export", None)
     sys.modules.pop("_twin_lb", None)
@@ -486,7 +486,7 @@ async def test_checklist_route(tmp_path):
         r = await c.get("/api/logbook/checklist?procedure=NOM-001&lang=fr", headers=H)
         assert r.status == 200
         j = await r.json()
-        assert j["sheet_id"] == "WB-5.4-N001" and j["lang"] == "fr" and len(j["steps"]) == 7
+        assert j["sheet_id"] == "WB-10-N001" and j["lang"] == "fr" and len(j["steps"]) == 7
         assert (await c.get("/api/logbook/checklist?procedure=NOPE-1", headers=H)).status == 404
         assert (await c.get("/api/logbook/checklist", headers=H)).status == 404
     finally:
@@ -505,7 +505,7 @@ async def test_export_header_sheet_and_copy(tmp_path):
     c = await _client(tmp_path)
     try:
         r = await c.post("/api/logbook/entries", headers=H, json={
-            "kind": "worksheet", "text": "AT", "worksheet": {"id": "WB-5.5-AT", "q": "form", "instance": "AT-1"},
+            "kind": "worksheet", "text": "AT", "worksheet": {"id": "WB-8-AT", "q": "form", "instance": "AT-1"},
             "form": {"instance": "AT-1", "fields": [{"q": "q11", "value": "recovered"}]}})
         assert r.status == 201 and (await r.json())["form"]["instance"] == "AT-1"
         await c.post("/api/logbook/entries", headers=H, json={"kind": "thought", "text": "free note"})
@@ -515,21 +515,21 @@ async def test_export_header_sheet_and_copy(tmp_path):
         assert "- Team: Borealis" in md and "- Position: ttc" in md and "free note" in md
         j = await (await c.get("/api/logbook", headers=H)).json()
         assert j["last_download"] is None and j["unsaved"] == 2      # a copy is not a download
-        r = await c.get("/api/logbook/export?format=html&sheet=WB-5.5-AT", headers=H)
+        r = await c.get("/api/logbook/export?format=html&sheet=WB-8-AT", headers=H)
         h = await r.text()
-        assert "c2o-logbook-WB-5.5-AT-" in r.headers["Content-Disposition"]
+        assert "c2o-logbook-WB-8-AT-" in r.headers["Content-Disposition"]
         assert "recovered" in h and "free note" not in h
         j = await (await c.get("/api/logbook", headers=H)).json()
         assert j["last_download"] is not None
         r = await c.get("/api/logbook/worksheets?all=1&context=" + json.dumps({"procedure": "NOM-001"}),
                         headers=H)
         ws = (await r.json())["worksheets"]
-        # every MCS sheet in printed-workbook order (WB-5.1, the Day 1 score
+        # every MCS sheet in printed-workbook order (WB-7-POSITIONS, the Day 1 score
         # cards, comes first since 2026-11-04); NOM-001's sheet matches here
         ids = [w["id"] for w in ws]
-        assert ids[0] == "WB-5.1" and ids.index("WB-5.1") < ids.index("WB-5.4-N001")
-        assert next(w for w in ws if w["id"] == "WB-5.4-N001")["match"] == "procedure"
+        assert ids[0] == "WB-7-POSITIONS" and ids.index("WB-7-POSITIONS") < ids.index("WB-10-N001")
+        assert next(w for w in ws if w["id"] == "WB-10-N001")["match"] == "procedure"
         assert any(w["id"] == "WB-A-CTG-020" for w in ws)
-        assert next(w for w in ws if w["id"] == "WB-5.5-AT")["form"] == "anomaly"
+        assert next(w for w in ws if w["id"] == "WB-8-AT")["form"] == "anomaly"
     finally:
         await c.close()

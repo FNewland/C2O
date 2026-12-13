@@ -263,6 +263,29 @@ async def test_now_gates_the_simulator_by_slot(s):
     assert garnet["stopping"]["at"] == "2027-03-23T00:40:00Z"
 
 
+async def test_console_plan_by_position_prepares_a_mixed_crew(s):
+    """Week 9's mixed crew prepared in the timetable: sim.console {position: team}. /now reports, per
+    position, operator where the person's team flies it and observer where the other team does."""
+    tt = await j(await s.c.get("/api/registry/timetable", headers=hdr(PROF)))
+    w10 = next(x for x in tt["slots"] if x["id"] == "w10-class")
+    keep = {k: w10[k] for k in ("id", "date", "start", "end", "kind", "class", "audience", "title", "runs", "sim")}
+    bad = {**keep, "sim": {**w10["sim"], "console": {"captain": "grey"}}}
+    r = await s.c.put("/api/registry/timetable/slots/w10-class", headers=s.w(PROF), json=bad)
+    assert r.status == 400 and "captain" in (await r.json())["message"]
+    plan = {**keep, "sim": {**w10["sim"], "console": {"fdir_systems": "grey", "aocs": ""}}}
+    await j(await s.c.put("/api/registry/timetable/slots/w10-class", headers=s.w(PROF), json=plan))
+    stored = next(x for x in (await j(await s.c.get("/api/registry/timetable", headers=hdr(PROF))))["slots"] if x["id"] == "w10-class")
+    assert stored["sim"]["console"] == {"fdir_systems": "grey"}
+    # Ngozi operates FDIR and Propulsion for Garnet: Propulsion stays Garnet's, FDIR is now Grey's
+    ng = (await j(await s.c.get("/api/registry/now", headers=hdr("ngozi.okafor@c2o.live"))))["sim"]
+    assert ng["as"] == "operator" and ng["positions"] == [{"team": "garnet", "position": "propulsion"}]
+    assert {"team": "grey", "position": "fdir_systems", "role": "observer", "own": "garnet"} in ng["seats"]
+    # Sam Lee operates FDIR for Grey: an operator tonight although Grey is the observing team
+    sam = (await j(await s.c.get("/api/registry/now", headers=hdr("sam.lee2@c2o.live"))))["sim"]
+    assert sam["as"] == "operator" and sam["may_command"]
+    assert {"team": "grey", "position": "fdir_systems"} in sam["positions"]
+
+
 async def test_students_never_see_drafts_or_instructor_preparation(s):
     stu = await j(await s.c.get("/api/registry/timetable", headers=hdr("lea-fortin@c2o.live".replace("-", "."))))
     ids = {x["id"] for x in stu["slots"]}

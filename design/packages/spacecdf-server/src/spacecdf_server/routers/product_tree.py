@@ -56,6 +56,10 @@ class DefaultTreeRequest(BaseModel):
     mission_name: str = "Mission"
     spacecraft_class: str = "nano"
     include_equipment: bool = False
+    #: WP7 (winter 2027): False leaves the subsystem blocks without mass and power, so the first
+    #: budget is made of numbers the subteams entered. True (the default) keeps the class-based
+    #: starting estimates of earlier studies.
+    with_estimates: bool = True
 
 
 @router.post("/studies/{study_id}/product-tree/default")
@@ -92,6 +96,12 @@ async def create_default_tree(study_id: str, body: DefaultTreeRequest) -> dict:
         populated.append(await er.populate_subsystems(
             study_id, parent_element_id=sc["id"],
             body=er.PopulateRequest(spacecraft_class=body.spacecraft_class, include_equipment=body.include_equipment)))
+        if not body.with_estimates:
+            for sub in [e for e in _study_elements(study_id) if e.get("parent_id") == sc["id"] and e.get("element_type") == "subsystem"]:
+                if sub.get("mass_kg") is not None or sub.get("power_avg_w") is not None or sub.get("power_peak_w") is not None:
+                    sub.update(mass_kg=None, power_avg_w=None, power_peak_w=None)
+                    er._sync_maturity(sub)
+                    await er.db_update_element(sub["id"], sub)
         # W2.09: a Harness subsystem, so harness requirements have an element to land on
         if not any(e.get("parent_id") == sc["id"] and "harness" in (e.get("name") or "").lower()
                    for e in _study_elements(study_id)):

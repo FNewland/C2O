@@ -1,0 +1,52 @@
+{
+ "P5.1 syndrome": {
+  "value": 7,
+  "unit": "",
+  "check": ""
+ },
+ "P5.1 corrected": {
+  "value": "1011010",
+  "unit": "",
+  "check": ""
+ },
+ "P5.1 data d1d2d3d4": {
+  "value": "1010",
+  "unit": "",
+  "check": ""
+ },
+ "P5.4 CRC 2F 11": {
+  "value": "0x09C7",
+  "unit": "",
+  "check": ""
+ },
+ "P5.5 rate": {
+  "value": 1.5333333333333334,
+  "unit": "1/s",
+  "check": ""
+ },
+ "P5.5 retention": {
+  "value": 3.260869565217391,
+  "unit": "h",
+  "check": ""
+ },
+ "P5.6 rate": {
+  "value": 0.9506426344208685,
+  "unit": "1/s",
+  "check": ""
+ },
+ "P5.7 overlap": {
+  "value": "Configuration 131072 B",
+  "unit": "",
+  "check": ""
+ },
+ "P5.8 dumps": {
+  "value": 5065,
+  "unit": "",
+  "check": ""
+ },
+ "region starts aligned to min(size,64 KiB)": {
+  "value": true,
+  "unit": "",
+  "check": ""
+ }
+}

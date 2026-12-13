@@ -1,0 +1,6 @@
+P8.1 T max for 1e-3/yr, sim                      3150.45 min   
+P8.1 T max for 1e-3/yr, worst week               5.7745 min   
+P8.2 UE/yr 1% MBU no interleave                  47.3364 /yr   
+P8.3 crossover 2000 FIT                          39.5361 yr   
+P8.3 crossover 20000 FIT                         3.95361 yr   
+P8.5 ramp time to keep in-rush+max load below 90% of 200 mA 3.102 ms   

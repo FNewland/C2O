@@ -1,0 +1,27 @@
+## 00_front_matter.md: 1501 prose words, 6 em dashes in prose, 4.00/1000
+## 01_obc_in_the_spacecraft.md: 6212 prose words, 0 em dashes in prose, 0.00/1000
+02_obc_architectures.md:283: [stock] …- **Robustness measures.** Watchdog timers, selective power cycling and so…
+## 02_obc_architectures.md: 5394 prose words, 0 em dashes in prose, 0.00/1000
+## 03_processors.md: 5008 prose words, 0 em dashes in prose, 0.00/1000
+## 04_inside_the_obc_board.md: 6308 prose words, 0 em dashes in prose, 0.00/1000
+## 05_memory_and_edac.md: 6173 prose words, 0 em dashes in prose, 0.00/1000
+06_buses_and_interfaces.md:17: [announced count] …Five questions decide which interface connects two units.…
+## 06_buses_and_interfaces.md: 5058 prose words, 0 em dashes in prose, 0.00/1000
+## 07_radiation_and_electronics.md: 4797 prose words, 0 em dashes in prose, 0.00/1000
+## 08_radiation_mitigation.md: 5755 prose words, 0 em dashes in prose, 0.00/1000
+09_time_and_clocks.md:140: [announced count] …A single correlation point gives the offset at one instant. Two points separated by an interval  give the frequency offset, , with…
+## 09_time_and_clocks.md: 5916 prose words, 0 em dashes in prose, 0.00/1000
+## 10_fpga_technology.md: 4999 prose words, 0 em dashes in prose, 0.00/1000
+## 11_fpga_radiation_design.md: 5722 prose words, 0 em dashes in prose, 0.00/1000
+## 12_open_fpga_toolchains.md: 6094 prose words, 0 em dashes in prose, 0.00/1000
+## 13_board_design.md: 6289 prose words, 0 em dashes in prose, 0.00/1000
+## 14_test_hil_handover.md: 5163 prose words, 0 em dashes in prose, 0.00/1000
+## 91_appendix_a_obdh_datasheet.md: 93 prose words, 0 em dashes in prose, 0.00/1000
+## 92_appendix_b_codes_checks.md: 324 prose words, 0 em dashes in prose, 0.00/1000
+93_appendix_c_tool_validation.md:16: [US spelling] …| GEVS generalized random, qualification, ≤ 22.7 kg | 14.1 grms | 14.1246 | ±0…
+## 93_appendix_c_tool_validation.md: 258 prose words, 0 em dashes in prose, 0.00/1000
+94_appendix_d_glossary.md:108: [US spelling] …| ECSS | European Cooperation for Space Standardization |…
+## 94_appendix_d_glossary.md: 766 prose words, 0 em dashes in prose, 0.00/1000
+## 95_appendix_e_design_review_register.md: 212 prose words, 0 em dashes in prose, 0.00/1000
+## 99_back_matter.md: 1442 prose words, 1 em dashes in prose, 0.69/1000
+TOTALS {'stock': 1, 'announced count': 2, 'US spelling': 2}

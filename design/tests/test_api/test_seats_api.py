@@ -45,9 +45,14 @@ def _seat_env(monkeypatch):
 
 
 async def seat_study(client, study, size="9"):
+    """A study in the one-person-per-seat mode these tests cover (WP6 made several people per
+    role the default; ``multi: false`` brings back exclusive seats, see test_roles_api.py)."""
     r = await client.post(f"/api/studies/{study}/team/preset", json={"team_size": size}, headers=PROF)
     assert r.status_code == 200, r.text
     assert r.json()["enabled"] is True
+    r = await client.post(f"/api/studies/{study}/team/settings", json={"multi": False}, headers=PROF)
+    assert r.status_code == 200, r.text
+    assert r.json()["multi"] is False
     return r.json()
 
 

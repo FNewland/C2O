@@ -25,6 +25,7 @@ ROOT = HERE.parents[2]
 OUT = ROOT / "shared" / "registry_fixture.json"
 DOMAIN = "c2o.live"
 CLASS_ID = "orbit-north-2027w"           # WP1 schedule.yaml course.class_id
+TA = "ta.demo@c2o.live"                  # an invented teaching assistant
 
 #: (given, family, language, level). Invented.
 PEOPLE = [
@@ -203,6 +204,10 @@ def build_class() -> dict:
             "sim": {"configs": ["eosat1"], "start_points": ["cold"] + list(catalog.CARD_BREAKPOINTS),
                     "outside_slot": "view"},
         },
+        # the teaching team (invented): a teaching assistant who runs sessions without the owner's
+        # rights over accounts; the owner is an instructor through SMO_INSTRUCTORS
+        "staff": [{"account": TA, "given": "Robin", "family": "Dubois", "role": "ta"}],
+        "settings": {"week": None, "breaks": ["2027-02-15", "2027-03-29"]},
     }
 
 

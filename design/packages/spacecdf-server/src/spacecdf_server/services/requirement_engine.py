@@ -344,8 +344,24 @@ def validate_smart(req: dict[str, Any]) -> SMARTCheck:
                 check.codes.append("how")
                 break
 
+    # Verifiable: how? (winter 2027). Only when the caller says what is known about verification:
+    # ``verifiable`` True (a verification entry, or a method in the requirement record), False (recorded
+    # as not verifiable as written), None (nothing says how it will be checked).
+    verifiable_ok = True
+    if "verifiable" in req:
+        v = req.get("verifiable")
+        if v is False:
+            verifiable_ok = False
+            issues.append("Not verifiable as written: rewrite it so a test, analysis, review or inspection can check it")
+            check.codes.append("verifiable")
+        elif v is None:
+            verifiable_ok = False
+            issues.append("Verifiable: how? Say how it will be checked (method, level, stage)")
+            check.codes.append("verifiable")
+
     check.issues = issues
-    check.is_smart = check.specific and check.measurable and check.relevant and check.traceable and not check.is_how_not_what
+    check.is_smart = (check.specific and check.measurable and check.relevant and check.traceable
+                      and not check.is_how_not_what and verifiable_ok)
 
     return check
 

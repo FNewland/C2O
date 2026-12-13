@@ -98,3 +98,30 @@ tr.is-open > th, tr.is-open > td { background: var(--interactive-wash); }
   .c2o-board__head { padding: var(--sp-2) var(--sp-3); }
   .c2o-board__wrap { margin: var(--sp-2); }
 }
+
+/* WP6: roles with many people */
+.c2o-rolegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--sp-2); margin: 0; padding: 0; }
+.c2o-rolecard { display: flex; flex-direction: column; gap: var(--sp-1); padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-1); }
+.c2o-rolecard.is-mine { border-color: var(--interactive); box-shadow: inset 3px 0 0 var(--interactive); }
+.c2o-rolecard__people { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-2); margin: 0; padding: 0; }
+.c2o-rolecard__person { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-label); }
+.c2o-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-3); flex: none; }
+.c2o-dot--active { background: var(--status-ok); }
+.c2o-dot--away { background: transparent; border: 1px solid var(--text-3); }
+.c2o-dot--idle, .c2o-dot--reclaimable { background: var(--status-stale, var(--text-3)); }
+.c2o-propcomments { border-left: 2px solid var(--line); padding-left: var(--sp-2); }
+.c2o-choiceblock__opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--sp-1); }
+.c2o-choiceblock__opt { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; cursor: pointer; }
+.c2o-choiceblock__opt input { margin: 0 0 2px 0; }
+.c2o-choiceblock__opt:has(input:checked) { border-color: var(--interactive); box-shadow: inset 0 0 0 1px var(--interactive); }
+.c2o-choiceblock__opt:has(input:focus-visible) { outline: 2px solid var(--focus, var(--interactive)); outline-offset: 2px; }
+.c2o-choiceblock__help summary { cursor: pointer; color: var(--interactive); font-size: var(--fs-label); }
+
+/* Integration (winter 2027): with the logbook docked on the right, toasts sit beside it, so they
+   never cover its footer (the Download buttons) or the Now box. Under 900 px the logbook overlays
+   the page full width; toasts then rise above its footer. */
+body.c2o-logbook-docked .c2o-toasts { right: calc(var(--lb-width) + var(--sp-4)); }
+@media (max-width: 899px) {
+  body.c2o-logbook-docked .c2o-toasts { right: var(--sp-4); bottom: calc(var(--sp-4) + 96px); z-index: 1600; }
+}

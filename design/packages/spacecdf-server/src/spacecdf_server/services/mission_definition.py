@@ -83,6 +83,7 @@ class MissionPatch(BaseModel):
     num_spacecraft: int | None = Field(default=None, ge=1, le=10000)
     launch_date_target: str | None = None
     launch_vehicle: str | None = None
+    launch_option: str | None = None
     disposal_method: str | None = None
     ground_stations: list[str] | None = None
     constraints: dict[str, Any] | None = None
@@ -143,11 +144,18 @@ def apply_mission_patch(study: Study, patch: MissionPatch) -> tuple[list[str], l
 
     for f in ("name", "mission_type", "spacecraft_class", "design_lifetime_years", "reliability_target",
               "success_horizon_months", "target_cost_meur", "target_mass_kg", "num_spacecraft",
-              "launch_date_target", "launch_vehicle", "ground_stations"):
+              "launch_date_target", "launch_vehicle", "launch_option", "ground_stations"):
         if f in sent and (getattr(patch, f) is not None or f in ("target_cost_meur", "target_mass_kg",
                                                                  "launch_date_target", "launch_vehicle",
-                                                                 "success_horizon_months")):
+                                                                 "launch_option", "success_horizon_months")):
             req[f] = getattr(patch, f)
+    if "launch_option" in sent and patch.launch_option:
+        from .mission_choices import option as choice_option
+        opt = choice_option("launch_option", patch.launch_option)
+        if opt is None:
+            raise ValueError(f"unknown launch option {patch.launch_option!r}")
+        if "launch_vehicle" not in sent or not patch.launch_vehicle:
+            req["launch_vehicle"] = opt.get("vehicle") or req.get("launch_vehicle")
     if "disposal_method" in sent:
         dm = (patch.disposal_method or "").strip().lower() or None
         if dm is not None and dm not in DISPOSAL_METHODS:

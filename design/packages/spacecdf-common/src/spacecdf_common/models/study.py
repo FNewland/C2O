@@ -137,6 +137,9 @@ class MissionRequirements(BaseModel):
     # Nov 2026 (mission definition editor)
     link: LinkRequirements = Field(default_factory=LinkRequirements)
     launch_vehicle: str | None = Field(default=None, description="Launch / deployer choice, free text")
+    # WP6 (winter 2027): one of configs/mission_choices.yaml launch options (rideshare_sso …),
+    # chosen on the create-mission page; launch_vehicle keeps the free-text detail
+    launch_option: str | None = Field(default=None, description="rideshare_sso | iss_deployment | rideshare_leo | …")
     disposal_method: str | None = Field(default=None, description="natural_decay | drag_sail | propulsive | ...")
     constraints: dict[str, Any] = Field(default_factory=dict, description="Additional mission-specific constraints")
 

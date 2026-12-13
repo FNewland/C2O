@@ -699,10 +699,27 @@ async def run_design_rules(study_id: str, thermal: bool = Query(True)) -> dict:
             "proposals": await mode_repo.list_proposals(study_id)}
 
 
+#: WP6: the level a rule proposal belongs to (FDIR monitors, event-actions and heaters act on
+#: units of a subsystem; risks are system level)
+RULE_KIND_LEVEL = {"monitor": "subsystem", "action": "subsystem", "heater": "unit", "risk": "system"}
+
+
 @router.get("/studies/{study_id}/design-rules/proposals")
-async def list_rule_proposals(study_id: str, kind: str | None = Query(None)) -> dict:
+async def list_rule_proposals(study_id: str, kind: str | None = Query(None), level: str | None = Query(None),
+                              level_mode: str = Query("exact", pattern="^(exact|upto)$")) -> dict:
+    """WP6: each proposal carries its ``level``; ``level`` (or ``current``) filters them."""
     from ..services.mode_rules import rules_ref
-    return {"study_id": study_id, "proposals": await mode_repo.list_proposals(study_id, kind), "refs": rules_ref()}
+    from ..seats import roles as rl
+    rows = await mode_repo.list_proposals(study_id, kind)
+    for p in rows:
+        p.setdefault("level", RULE_KIND_LEVEL.get(p.get("kind"), "subsystem"))
+    if level:
+        lv = rl.norm_level(level)
+        if level == "current":
+            from ..seats import store as seat_store
+            lv = ((seat_store.peek_team(study_id) or await seat_store.get_team(study_id)).get("level") or {}).get("current")
+        rows = [p for p in rows if rl.level_matches(p.get("level"), lv, level_mode)]
+    return {"study_id": study_id, "proposals": rows, "refs": rules_ref()}
 
 
 async def _accept_risk(study_id: str, p: dict) -> str:

@@ -4,7 +4,11 @@
 #
 # Numbering: a strand letter and a number within the strand (see books/README.md).
 # accent: cover accent; mark (optional): badge and spine-block colour, default accent.
-# Status: forthcoming = ISBNs issued; in-production = written, ISBNs pending; planned.
+# Status: forthcoming = ISBNs issued; in-production = written, ISBNs pending; planned;
+#   draft = first draft, listed only in draft builds and the reviewers' drafts library.
+# revision (optional, on a published volume): a revision under review, built by kit/build_revision.py
+#   to <folder>/pdf/ under its own names and listed only in the drafts library. `pdf` stays the
+#   published edition until the revision is accepted.
 
 publisher: {en: "Published by Franz Newland", fr: "Publié par Franz Newland"}
 series_name: {en: "Open space book series", fr: "Collection ouverte de manuels spatiaux"}
@@ -51,6 +55,19 @@ volumes:
       en: {print: "978-1-0660423-0-2", ebook: "978-1-0660423-1-9"}
       fr: {print: "978-1-0660423-2-6", ebook: "978-1-0660423-3-3"}
     pdf: {en: Spacecraft_Mission_Operations, fr: Spacecraft_Mission_Operations_FR}
+    # A revision under review (books/kit/build_revision.py). The published edition above stays as sent to
+    # eCampusOntario: published builds, the public site and the student downloads keep using `pdf`. The
+    # revision is built to <folder>/pdf/ and shown only in the reviewers' drafts library (publish_drafts.py).
+    revision:
+      number: 1
+      label: {en: "Revision 1 (iodine thruster), for review", fr: "Révision 1 (propulseur à iode), à relire"}
+      short: {en: "Revision 1 for review", fr: "Révision 1 à relire"}       # running heads, cover band
+      date: {en: "11 December 2026", fr: "11 décembre 2026"}
+      base: {en: "Open Educational Resource edition 1.0, January 2027", fr: "Édition REL 1.0, janvier 2027"}
+      note: {en: "This revision updates the published book for EOSAT-1’s change from a monopropellant module to an iodine electric thruster. The published edition is unchanged until the revision is accepted.",
+             fr: "Cette révision met à jour le livre publié pour le passage d’EOSAT-1 d’un module monergol à un propulseur électrique à iode. L’édition publiée reste inchangée tant que la révision n’est pas acceptée."}
+      review: REVISION1_REVIEW.md
+      pdf: {en: Spacecraft_Mission_Operations_REVISION1, fr: Spacecraft_Mission_Operations_REVISION1_FR}
 
   - id: O2
     folder: O2-signals-from-orbit

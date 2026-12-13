@@ -44,3 +44,9 @@ new_ids:
   NEW-CONSOLE-PROP: {id: V-CNSL-07, week: 9,  min: 6, waits_on: [WP5]}
   NEW-SIM-BRIEF:    {id: V-CRS-04,  week: 10, min: 5, waits_on: []}
   NEW-PORTFOLIO:    {id: V-CRS-05,  week: 12, min: 5, waits_on: []}
+
+# Added after WP1's list (owner ruling 11 Dec 2026, question 4 of docs/plan_2027-01/SPACECDF_VERIFICATION.md):
+# not a NEW-… working id, so not in ``new_ids``. The course pack lists it in week 2 of
+# course_order_winter2027.yaml at its next revision (tests/test_order.py compares the two).
+added:
+  V-SCDF-27: {week: 2, min: 5, topic: "verification planning: requirements, matrix, test plan", waits_on: []}

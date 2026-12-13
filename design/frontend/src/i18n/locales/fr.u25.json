@@ -58,7 +58,6 @@
   "Medium (500–1000 kg)": "Moyen (500–1000 kg)",
   "Large (> 1000 kg)": "Grand (> 1000 kg)",
   "Flagship": "Phare",
-  "Mission definition: the values every analysis starts from. You can change them later in Traceability › Mission need.": "Définition de la mission : les valeurs dont part chaque analyse. Vous pourrez les modifier plus tard dans Traçabilité › Besoin de mission.",
   "Altitude must be a positive number": "L’altitude doit être un nombre positif",
   "Inclination must be between 0 and 180°": "L’inclinaison doit être comprise entre 0 et 180°",
   "LTAN must be HH:MM": "Le LTAN doit être au format HH:MM",

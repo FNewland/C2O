@@ -55,7 +55,7 @@ steps:
       type: multichoice
       text:
         en: "Where do you submit your weekly decision log?"
-        fr: "Où remettez-vous votre journal de décisions hebdomadaire ?"
+        fr: "Où remettez-vous votre journal des décisions hebdomadaire ?"
       options:
         - text: {en: "In Brightspace.", fr: "Dans Brightspace."}
           correct: true
@@ -73,20 +73,16 @@ steps:
       the logbook button ringed. Never film a real student's account.
     say:
       en: >-
-        Before the first class, open c2o.live on a laptop and sign in with the account you were
-        sent by e-mail: your name at c2o.live, and the password in the message. Choose a new
+        Before the first class, open c2o.live on a laptop, choose Sign in, and use the account you were sent by e-mail: your name at c2o.live, and the password in the message. Choose a new
         password when the site asks. If it asks for a second factor, set it up with an
-        authenticator app on your phone. Then open design.c2o.live, choose English or French, and
-        open the logbook. Set-up in class takes about twenty-five minutes, and doing it beforehand
+        authenticator app on your phone. Then open design.c2o.live, choose English or French, and find the logbook, which stays open beside your work. Set-up in class takes about twenty-five minutes, and doing it beforehand
         gives you that time back. If something fails, note which place it was and what the screen
         shows, and tell the instructor. The simulator and mission control run only during the
         timetabled sessions.
       fr: >-
-        Avant le premier cours, ouvrez c2o.live sur un ordinateur et connectez-vous avec le compte
-        reçu par courriel : votre nom arobase c2o.live, et le mot de passe indiqué dans le message.
+        Avant le premier cours, ouvrez c2o.live sur un ordinateur, choisissez Se connecter, et utilisez le compte reçu par courriel : votre nom arobase c2o.live, et le mot de passe indiqué dans le message.
         Choisissez un nouveau mot de passe quand le site le demande. S’il demande un second
-        facteur, configurez-le avec une application d’authentification sur votre téléphone. Ouvrez
-        ensuite design.c2o.live, choisissez le français ou l’anglais, et ouvrez le journal de bord.
+        facteur, configurez-le avec une application d’authentification sur votre téléphone. Ouvrez ensuite design.c2o.live, choisissez le français ou l’anglais, et repérez le journal de bord, qui reste ouvert à côté de votre travail.
         La mise en route en classe prend environ vingt-cinq minutes ; la faire avant vous rend ce
         temps. En cas d’échec, notez l’endroit et ce qu’affiche l’écran, et prévenez l’enseignant.
         Le simulateur et le contrôle de mission ne fonctionnent que pendant les séances prévues à

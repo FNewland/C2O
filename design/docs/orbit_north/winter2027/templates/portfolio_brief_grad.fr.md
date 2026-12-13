@@ -8,6 +8,8 @@
 
 **Pondération.** {{weight:A9}} (le second chiffre vous concerne).
 
+{{grad:A9}}
+
 ## Ce qu'il faut faire
 
 Prenez position sur la qualité, en tant qu'ingénierie des systèmes, du processus de conception de la classe et de sa formation à l'exploitation, et défendez cette position à partir des éléments recueillis et de la littérature.

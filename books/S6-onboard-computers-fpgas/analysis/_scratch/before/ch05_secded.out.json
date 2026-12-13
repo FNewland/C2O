@@ -1,0 +1,147 @@
+{
+ "H74 data 1011 -> codeword p1p2d1p4d2d3d4": {
+  "value": "0110011",
+  "unit": "",
+  "check": ""
+ },
+ "H74 syndrome after flipping position 5": {
+  "value": 5,
+  "unit": "",
+  "check": "must equal 5"
+ },
+ "H74 all 16x7 single errors located": {
+  "value": true,
+  "unit": "",
+  "check": ""
+ },
+ "SECDED data word": {
+  "value": "0x0801C000",
+  "unit": "",
+  "check": ""
+ },
+ "SECDED check bits c1 c2 c4 c8 c16 c32": {
+  "value": "101011",
+  "unit": "",
+  "check": ""
+ },
+ "SECDED overall parity p0": {
+  "value": 0,
+  "unit": "",
+  "check": ""
+ },
+ "SECDED codeword (39 bits, hex)": {
+  "value": "0x0500710012",
+  "unit": "",
+  "check": ""
+ },
+ "SECDED flip data bit 13: Hamming position": {
+  "value": 19,
+  "unit": "",
+  "check": ""
+ },
+ "SECDED flip data bit 13: syndrome": {
+  "value": 19,
+  "unit": "",
+  "check": "status corrected, corrected word 0x0801C000"
+ },
+ "SECDED flip data bits 13 and 20: status/syndrome": {
+  "value": "double/9",
+  "unit": "",
+  "check": ""
+ },
+ "SECDED single errors tested": {
+  "value": 7839,
+  "unit": "",
+  "check": "all corrected"
+ },
+ "SECDED double errors tested": {
+  "value": 148941,
+  "unit": "",
+  "check": "all detected"
+ },
+ "SECDED failures in exhaustive test": {
+  "value": 0,
+  "unit": "",
+  "check": ""
+ },
+ "SECDED double patterns per word": {
+  "value": 741,
+  "unit": "",
+  "check": ""
+ },
+ "SECDED triple patterns": {
+  "value": 9139,
+  "unit": "",
+  "check": ""
+ },
+ "SECDED triple errors miscorrected (fraction)": {
+  "value": 0.692854798117956,
+  "unit": "",
+  "check": "2807 flagged by out-of-range syndrome"
+ },
+ "SECDED code rate 32/39": {
+  "value": 0.8205128205128205,
+  "unit": "",
+  "check": ""
+ },
+ "SECDED storage overhead 7/32": {
+  "value": 0.21875,
+  "unit": "",
+  "check": ""
+ },
+ "SEC-DED check bits for k=8": {
+  "value": 5,
+  "unit": "bits",
+  "check": "SEC r=4; overhead 0.625"
+ },
+ "SEC-DED check bits for k=16": {
+  "value": 6,
+  "unit": "bits",
+  "check": "SEC r=5; overhead 0.375"
+ },
+ "SEC-DED check bits for k=32": {
+  "value": 7,
+  "unit": "bits",
+  "check": "SEC r=6; overhead 0.219"
+ },
+ "SEC-DED check bits for k=64": {
+  "value": 8,
+  "unit": "bits",
+  "check": "SEC r=7; overhead 0.125"
+ },
+ "SEC-DED check bits for k=128": {
+  "value": 9,
+  "unit": "bits",
+  "check": "SEC r=8; overhead 0.070"
+ },
+ "RS(12,8) over GF(2^4): t symbols": {
+  "value": 2,
+  "unit": "symbols",
+  "check": "burst of up to 5 bits always inside t symbols"
+ },
+ "RS(255,223) over GF(2^8): t symbols": {
+  "value": 16,
+  "unit": "symbols",
+  "check": "burst of up to 121 bits always inside t symbols"
+ },
+ "CRC check value '123456789'": {
+  "value": "0x29B1",
+  "unit": "",
+  "check": "standard check value 0x29B1"
+ },
+ "TC(17,1) octets before CRC": {
+  "value": "18 01 C0 01 00 04 2F 11 01",
+  "unit": "",
+  "check": ""
+ },
+ "TC(17,1) CRC": {
+  "value": "0x5670",
+  "unit": "",
+  "check": "binascii.crc_hqx gives 0x5670"
+ },
+ "CRC-16 undetected fraction of random long errors": {
+  "value": 1.52587890625e-05,
+  "unit": "",
+  "check": ""
+ }
+}

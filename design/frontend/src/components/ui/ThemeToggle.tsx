@@ -11,20 +11,23 @@ export function ThemeToggle({ style }: { style?: CSSProperties }) {
   const { t } = useTranslation()
   const theme = useTheme()
   const next = theme === 'dark' ? 'light' : 'dark'
+  // the accessible name starts with the visible word (WCAG 2.5.3, label in name)
+  const shown = theme === 'dark' ? t('Dark', { context: 'theme' }) : t('Light', { context: 'theme' })
+  const action = theme === 'dark' ? t('Switch to light theme') : t('Switch to dark theme')
   return (
     <button
       type="button"
       className="c2o-btn c2o-theme-toggle"
       style={style}
-      aria-label={theme === 'dark' ? t('Switch to light theme') : t('Switch to dark theme')}
-      title={theme === 'dark' ? t('Switch to light theme') : t('Switch to dark theme')}
+      aria-label={`${shown} · ${action}`}
+      title={action}
       onClick={() => setTheme(next)}
     >
       <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
         <circle cx="6" cy="6" r="5" fill="none" stroke="currentColor" strokeWidth="1.2" />
         <path d="M6 1a5 5 0 0 1 0 10Z" fill="currentColor" />
       </svg>
-      <span className="c2o-theme-toggle__label">{theme === 'dark' ? t('Dark', { context: 'theme' }) : t('Light', { context: 'theme' })}</span>
+      <span className="c2o-theme-toggle__label">{shown}</span>
     </button>
   )
 }

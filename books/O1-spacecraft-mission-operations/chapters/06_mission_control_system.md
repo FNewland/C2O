@@ -37,7 +37,7 @@ The ground-segment chapter of *Concurrent Spacecraft Design* (Chapter 17) lists 
 | Archive and retrieval | Stores every packet, parameter, event, alarm and command for later analysis | Chapter 11 |
 | Logging and interfaces | Logs operator actions; exchanges data with planning, flight dynamics and the stations | Chapters 5, 8, 9, 10 |
 
-For EOSAT-1, the scale of the job is set by its database: 458 telemetry parameters, carried in 11 housekeeping report structures; 220 telecommand definitions; 49 ground limit bands checked by the MCS; 41 on-board monitoring definitions and 30 event-action rules on the spacecraft; and the 73 cards of the procedure set. A larger mission has ten or a hundred times as many parameters, but the functions are the same.
+For EOSAT-1, the scale of the job is set by its database: 459 telemetry parameters, carried in 11 housekeeping report structures; 220 telecommand definitions; 48 ground limit bands checked by the MCS; 38 on-board monitoring definitions and 30 event-action rules on the spacecraft; and the 73 cards of the procedure set. A larger mission has ten or a hundred times as many parameters, but the functions are the same.
 
 ### 6.1.1 The MCS shows only what the ground knows
 
@@ -268,8 +268,8 @@ A **limit** is a range outside which a parameter's value calls for attention. Mo
 
 A spacecraft is usually monitored twice: by the ground, on every sample it receives, and by the spacecraft itself, continuously, through its on-board monitoring service. The two sets of checks are deliberately different.
 
-- **On-board monitors** run all the time, including between contacts, and can trigger on-board actions through event-action rules. EOSAT-1 carries 41 monitoring definitions, two of which require the out-of-limit condition to persist for 30 consecutive checks before reporting (the array-yield monitors), and 30 event-action rules.
-- **Ground limits** run only while telemetry is received, cannot trigger anything on board, and can cover parameters the spacecraft does not monitor at all. EOSAT-1's MCS checks 49 ground limit bands.
+- **On-board monitors** run all the time, including between contacts, and can trigger on-board actions through event-action rules. EOSAT-1 carries 38 monitoring definitions, two of which require the out-of-limit condition to persist for 30 consecutive checks before reporting (the array-yield monitors), and 30 event-action rules.
+- **Ground limits** run only while telemetry is received, cannot trigger anything on board, and can cover parameters the spacecraft does not monitor at all. EOSAT-1's MCS checks 48 ground limit bands.
 
 The two sets overlap only partly. Of the parameters with ground limits on EOSAT-1, 30 have no on-board monitor (among them the per-line currents, the gyro temperature, the position dilution of precision of the Global Positioning System (GPS) receiver, the on-board buffer fills and the telemetry rate parameters), and 15 parameters monitored on board have no ground limit. Where both exist, their thresholds are chosen together. Table 6.6 shows two examples.
 

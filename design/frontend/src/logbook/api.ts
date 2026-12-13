@@ -60,6 +60,8 @@ export interface DecisionRecord {
   criteria?: RecordCriterion[]
   choice?: string
   rationale?: string
+  /** which AI tool was used, for what, and what the person checked (kept in the team decision log) */
+  ai_use?: string
   evidence?: RecordEvidence[]
   consequences?: string
   margin_impact?: string

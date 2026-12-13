@@ -71,7 +71,7 @@ seats:
       prefixes: [payload]
       element_domains: [payload, instrument, instruments, imager]
     sees_first: {view: spacecraft, panel: analyses, focus: {en: "Payload sizing, imager catalogue, data rate", fr: "Dimensionnement de la charge utile, catalogue d’imageurs, débit de données"}}
-    tabs: [blocks, spacecraft, tmtc, fdir, analyses, requirements, decide]
+    tabs: [blocks, spacecraft, tmtc, fdir, analyses, requirements, decide, modes]
 
   - id: power_engineer
     label: {en: Power, fr: Puissance}
@@ -82,7 +82,7 @@ seats:
       prefixes: [power, eps]
       element_domains: [power, eps, electrical]
     sees_first: {view: spacecraft, panel: budget, focus: {en: "Power by mode, EPS equipment, eclipse energy", fr: "Puissance par mode, équipements EPS, énergie en éclipse"}}
-    tabs: [blocks, spacecraft, modes, budget, electrical, interfaces, fdir, aocs, analyses, decide]
+    tabs: [blocks, spacecraft, modes, budget, electrical, interfaces, fdir, aocs, analyses, decide, requirements]
 
   - id: aocs_engineer
     label: {en: AOCS, fr: SCAO}
@@ -93,7 +93,7 @@ seats:
       prefixes: [aocs, adcs]
       element_domains: [aocs, adcs, gnc, attitude]
     sees_first: {view: spacecraft, panel: analyses, focus: {en: "Pointing budget, actuator sizing, disturbance torques", fr: "Bilan de pointage, dimensionnement des actionneurs, couples perturbateurs"}}
-    tabs: [blocks, spacecraft, budget, aocs, fdir, analyses, decide]
+    tabs: [blocks, spacecraft, budget, aocs, fdir, analyses, decide, requirements]
 
   - id: comms_engineer
     label: {en: Comms & OBDH, fr: Communications et OBDH}
@@ -104,7 +104,7 @@ seats:
       prefixes: [link, data, ttc, obdh]
       element_domains: [ttc, comms, communications, rf, obc, obdh, cdh, data, dhs, software]
     sees_first: {view: spacecraft, panel: analyses, focus: {en: "Link budget, data budget, RF band, licensing", fr: "Bilan de liaison, bilan de données, bande RF, licences"}}
-    tabs: [blocks, spacecraft, modes, budget, interfaces, data, icd, tmtc, analyses, decide, licensing]
+    tabs: [blocks, spacecraft, modes, budget, interfaces, data, icd, tmtc, analyses, decide, licensing, requirements]
 
   - id: thermal_engineer
     label: {en: Thermal, fr: Thermique}
@@ -115,7 +115,7 @@ seats:
       prefixes: [thermal]
       element_domains: [thermal, tcs]
     sees_first: {view: spacecraft, panel: analyses, focus: {en: "Hot and cold cases, radiator proposal", fr: "Cas chaud et cas froid, proposition de radiateur"}}
-    tabs: [blocks, spacecraft, modes, fdir, analyses, decide]
+    tabs: [blocks, spacecraft, modes, fdir, analyses, decide, requirements]
 
   - id: structures_engineer
     label: {en: Structures & config, fr: Structures et configuration}
@@ -126,7 +126,7 @@ seats:
       prefixes: [mass, structure]
       element_domains: [structure, structures, mechanisms, configuration]
     sees_first: {view: spacecraft, panel: spacecraft, focus: {en: "CDS envelope, centre of gravity, mass properties", fr: "Enveloppe CDS, centre de gravité, propriétés de masse"}}
-    tabs: [blocks, spacecraft, budget, analyses, decide]
+    tabs: [blocks, spacecraft, budget, analyses, decide, requirements]
 
   - id: propulsion_engineer
     label: {en: Propulsion, fr: Propulsion}
@@ -142,7 +142,7 @@ seats:
       # a disposal device even with no ΔV (seats/guard.py required_optional_seats).
       element_domains: [propulsion, prop, disposal, deorbit]
     sees_first: {view: spacecraft, panel: analyses, focus: {en: "ΔV budget, propellant", fr: "Bilan de ΔV, ergols"}}
-    tabs: [blocks, spacecraft, budget, analyses, decide, licensing]
+    tabs: [blocks, spacecraft, budget, analyses, decide, licensing, requirements]
 
   - id: cost_engineer
     label: {en: Cost & risk, fr: Coûts et risques}
@@ -162,7 +162,7 @@ seats:
     kind: customer
     exclusive: false
     sees_first: {view: top, panel: requirements, focus: {en: "Objectives and requirement status", fr: "Objectifs et état des exigences"}}
-    tabs: [requirements, trace, blocks]
+    tabs: [requirements, trace, blocks, modes]
 
   - id: observer
     label: {en: Observer, fr: Observateur}
@@ -178,18 +178,18 @@ seats:
     sees_first: {view: top, panel: blocks, focus: {en: "Class board", fr: "Tableau de la classe"}}
     tabs: [blocks, spacecraft, modes, budget, requirements, functions, interfaces, electrical, data, icd, tmtc, fdir, aocs, ops, trace, decide, analyses, licensing]
 
-# Team-size presets (C2O default). Each group is held by one person: claiming a group's card
+# Room presets (C2O default; WP6: the number of ROLES in the room). Each group is one role: claiming its card
 # claims every seat in it. The seats stay distinct (ownership, review inbox, audit).
 presets:
   - id: "4"
-    label: {en: "4 people", fr: "4 personnes"}
+    label: {en: "4 roles", fr: "4 rôles"}
     groups:
       - [team_leader, systems_engineer]
       - [mission_analyst, payload_lead]
       - [power_engineer, thermal_engineer]
       - [aocs_engineer, comms_engineer, structures_engineer]
   - id: "6"
-    label: {en: "6 people", fr: "6 personnes"}
+    label: {en: "6 roles", fr: "6 rôles"}
     groups:
       - [team_leader, systems_engineer]
       - [mission_analyst]
@@ -198,7 +198,7 @@ presets:
       - [aocs_engineer, structures_engineer]
       - [comms_engineer]
   - id: "9"
-    label: {en: "7–9 people (one seat each)", fr: "7 à 9 personnes (un poste chacun)"}
+    label: {en: "7 to 9 roles (one seat per role)", fr: "7 à 9 rôles (un poste par rôle)"}
     groups:
       - [team_leader]
       - [systems_engineer]

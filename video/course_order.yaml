@@ -24,7 +24,7 @@ weeks:
     title:
       en: "MCR presentations; everyone as customer; the mission and segment levels; the non-space segments defined together; simple trades"
       fr: "Présentations de la MCR ; tout le monde en client ; les niveaux mission et segment ; les segments non spatiaux définis ensemble ; compromis simples"
-    videos: [V-CRS-02, V-DES-03, V-SCDF-01, V-SCDF-25, V-SCDF-14, V-SCDF-08, V-SCDF-10, V-DES-05, V-SCDF-11]
+    videos: [V-CRS-02, V-DES-03, V-SCDF-01, V-SCDF-25, V-SCDF-14, V-SCDF-08, V-SCDF-10, V-DES-05, V-SCDF-11, V-SCDF-27]
   - week: 3
     title:
       en: "Space-segment subteams, part 1: requirements, first sizing and the first budget"

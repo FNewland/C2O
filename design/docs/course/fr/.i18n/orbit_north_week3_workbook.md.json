@@ -8,490 +8,610 @@
    "fr_hash": "e3b0c44298fc1c14"
   },
   {
-   "id": "part-5-orbitnorth-week-3-workbook",
-   "en_hash": "95f7969fa02fda72",
-   "fr_hash": "ed801b69d777be97"
+   "id": "operations-workbook-weeks-7-to-12",
+   "en_hash": "34af4e3e871e4f07",
+   "fr_hash": "7fdf35c83144edaa"
   },
   {
-   "id": "worksheet-wb-5-0-orientation-check",
-   "en_hash": "a0fb96f58cf7a13f",
-   "fr_hash": "fffc92706fc035b5"
+   "id": "week-7-the-mission-we-fly-the-tools-and-the-first-pass",
+   "en_hash": "ce0ecc46cb3071e6",
+   "fr_hash": "3d40b327fde4765c"
   },
   {
-   "id": "worksheet-wb-5-0-orientation-check/section-a-mission-facts",
+   "id": "week-7-the-mission-we-fly-the-tools-and-the-first-pass/in-class",
+   "en_hash": "cbf6f5accc223ea8",
+   "fr_hash": "912c46f0dc7799ad"
+  },
+  {
+   "id": "week-7-the-mission-we-fly-the-tools-and-the-first-pass/what-to-think-about-and-decide",
+   "en_hash": "7b2153de52e0531c",
+   "fr_hash": "d4a6493cba608339"
+  },
+  {
+   "id": "week-7-the-mission-we-fly-the-tools-and-the-first-pass/homework",
+   "en_hash": "9f0127ffd0b1030d",
+   "fr_hash": "a01e5dd2864642b4"
+  },
+  {
+   "id": "week-7-the-mission-we-fly-the-tools-and-the-first-pass/worksheets-this-week",
+   "en_hash": "8a5126a8eca886da",
+   "fr_hash": "201a865d0f2dda4c"
+  },
+  {
+   "id": "worksheet-wb-7-orient-orientation-check",
+   "en_hash": "d42b2fc71162af90",
+   "fr_hash": "7846ce1a331a09bf"
+  },
+  {
+   "id": "worksheet-wb-7-orient-orientation-check/section-a-mission-facts",
    "en_hash": "065524d084ea2a8b",
    "fr_hash": "ef2a4cff01d84134"
   },
   {
-   "id": "worksheet-wb-5-0-orientation-check/section-b-control-room-positions",
-   "en_hash": "52fc8af1d5ade0a5",
-   "fr_hash": "54da2f514cc845b8"
+   "id": "worksheet-wb-7-orient-orientation-check/section-b-control-room-positions",
+   "en_hash": "1e81e4384923510b",
+   "fr_hash": "13373e1dafd88b7e"
   },
   {
-   "id": "worksheet-wb-5-0-orientation-check/section-c-pre-week-reflection",
+   "id": "worksheet-wb-7-orient-orientation-check/section-c-pre-week-reflection",
    "en_hash": "2a4e534a02df700b",
    "fr_hash": "d538c91a540e8436"
   },
   {
-   "id": "worksheet-wb-5-1-position-score-cards-round-robin",
-   "en_hash": "6b546028f9710122",
-   "fr_hash": "97da73a55b6a9875"
+   "id": "worksheet-wb-7-positions-position-cards-tool-hunt",
+   "en_hash": "f03244641f818bec",
+   "fr_hash": "c674f9156f2a9d6d"
   },
   {
-   "id": "worksheet-wb-5-1-position-score-cards-round-robin/5-1-1-flight-director",
-   "en_hash": "1b88657477f1ceba",
-   "fr_hash": "be7245a51a5be3be"
+   "id": "worksheet-wb-7-positions-position-cards-tool-hunt/flight-director",
+   "en_hash": "9f55feba21981541",
+   "fr_hash": "344e79eac41e6386"
   },
   {
-   "id": "worksheet-wb-5-1-position-score-cards-round-robin/5-1-2-power-thermal",
-   "en_hash": "166bc814c4c80a0c",
-   "fr_hash": "7f31e11bb181b0da"
+   "id": "worksheet-wb-7-positions-position-cards-tool-hunt/power-thermal",
+   "en_hash": "b3ddff875e1dc9e3",
+   "fr_hash": "a6001b3cd59427b9"
   },
   {
-   "id": "worksheet-wb-5-1-position-score-cards-round-robin/5-1-3-flight-dynamics",
-   "en_hash": "db0b75e6692c0994",
-   "fr_hash": "03c2909bbf4d6ca7"
+   "id": "worksheet-wb-7-positions-position-cards-tool-hunt/flight-dynamics",
+   "en_hash": "8f53594a50ec4749",
+   "fr_hash": "4eec5abb426df8ff"
   },
   {
-   "id": "worksheet-wb-5-1-position-score-cards-round-robin/5-1-4-tt-c",
-   "en_hash": "dcbb70d9bc15b785",
-   "fr_hash": "72915e7f1a347d1f"
+   "id": "worksheet-wb-7-positions-position-cards-tool-hunt/tt-c",
+   "en_hash": "c043205a00ec7ae9",
+   "fr_hash": "5bf8c120f5ee9300"
   },
   {
-   "id": "worksheet-wb-5-1-position-score-cards-round-robin/5-1-5-payload-operations",
-   "en_hash": "1386a8393bfb6576",
-   "fr_hash": "08056e448a80eefb"
+   "id": "worksheet-wb-7-positions-position-cards-tool-hunt/payload-operations",
+   "en_hash": "a7507c1eaa426607",
+   "fr_hash": "a4a104054f558395"
   },
   {
-   "id": "worksheet-wb-5-1-position-score-cards-round-robin/5-1-6-fdir-systems",
-   "en_hash": "8a7a4b1d7e4238db",
-   "fr_hash": "0564308a5397efe2"
+   "id": "worksheet-wb-7-positions-position-cards-tool-hunt/fdir-systems",
+   "en_hash": "d823d0e55d6c714b",
+   "fr_hash": "1f52f0fd789c1199"
   },
   {
-   "id": "worksheet-wb-5-1-position-score-cards-round-robin/5-1-7-propulsion",
-   "en_hash": "33dc4e817b171713",
-   "fr_hash": "06a3f0a595be869f"
+   "id": "worksheet-wb-7-positions-position-cards-tool-hunt/propulsion",
+   "en_hash": "466e624d29a68b07",
+   "fr_hash": "b502f1d10c10d567"
   },
   {
-   "id": "worksheet-wb-5-3-pp-day-1-pass-plan-team-exercise",
-   "en_hash": "87bd78b18c584328",
-   "fr_hash": "05e2f57fbc58a7d7"
+   "id": "worksheet-wb-7-vl-voice-loop-callout-drill",
+   "en_hash": "c91410797148a309",
+   "fr_hash": "28ea6d1c530312d7"
   },
   {
-   "id": "worksheet-wb-5-3-pp-day-1-pass-plan-team-exercise/read-aloud-notes",
+   "id": "worksheet-wb-7-l001-leop-001-first-acquisition-of-signal-obc-boot-confirm-each-step",
+   "en_hash": "6e060a4363e6a01b",
+   "fr_hash": "d025f0d437b85d99"
+  },
+  {
+   "id": "worksheet-wb-7-pp-pass-plan-team-exercise",
+   "en_hash": "bbbf23452d04d145",
+   "fr_hash": "69daaa38d2152d91"
+  },
+  {
+   "id": "worksheet-wb-7-pp-pass-plan-team-exercise/read-aloud-notes",
    "en_hash": "04cc9462bd19d3fb",
    "fr_hash": "3dd59ea502575d57"
   },
   {
-   "id": "worksheet-wb-5-4-vl-day-2-voice-loop-callout-drill",
-   "en_hash": "8c35ee015e914535",
-   "fr_hash": "de82f5718078bf66"
+   "id": "worksheet-wb-7-fd-flight-dynamics-workshop",
+   "en_hash": "34574915c764bf40",
+   "fr_hash": "493025440a7a13dd"
   },
   {
-   "id": "worksheet-wb-5-4-n001-nom-001-pass-startup-confirm-each-step",
-   "en_hash": "6dd27fbf47fdf07a",
-   "fr_hash": "c0d4e198dd3e2506"
-  },
-  {
-   "id": "worksheet-wb-5-4-c003-ctg-003-ttc-link-loss-recovery-confirm-each-step",
-   "en_hash": "c7db01da597b0831",
-   "fr_hash": "c8af243c5fa4fa18"
-  },
-  {
-   "id": "worksheet-wb-5-4-n012-nom-012-shift-handover-template",
-   "en_hash": "2d39e104547bec17",
-   "fr_hash": "0cb3ff3504702d01"
-  },
-  {
-   "id": "worksheet-wb-5-4-fd-day-2-flight-dynamics-workshop",
-   "en_hash": "cf4158890d5301a1",
-   "fr_hash": "d2ef2fb480677c07"
-  },
-  {
-   "id": "worksheet-wb-5-4-fd-day-2-flight-dynamics-workshop/exercise-1-predict-next-three-aos-times",
+   "id": "worksheet-wb-7-fd-flight-dynamics-workshop/exercise-1-predict-next-three-aos-times",
    "en_hash": "f2ac4d78a852b624",
    "fr_hash": "cb1e69f270356ee0"
   },
   {
-   "id": "worksheet-wb-5-4-fd-day-2-flight-dynamics-workshop/exercise-2-pass-duration-vs-max-elevation",
+   "id": "worksheet-wb-7-fd-flight-dynamics-workshop/exercise-2-pass-duration-vs-max-elevation",
    "en_hash": "ff19976c2afd2d76",
    "fr_hash": "889801939b592959"
   },
   {
-   "id": "worksheet-wb-5-4-fd-day-2-flight-dynamics-workshop/exercise-3-eclipse-arithmetic",
+   "id": "worksheet-wb-7-fd-flight-dynamics-workshop/exercise-3-eclipse-arithmetic",
    "en_hash": "17a4c6541278290b",
    "fr_hash": "cfa69fbfc2798bc5"
   },
   {
-   "id": "worksheet-wb-5-4-q-day-2-operations-training-quiz-response-sheet",
-   "en_hash": "e859b6287fdab6bb",
-   "fr_hash": "6ae6843def9f7c18"
+   "id": "week-8-leop-with-both-teams-and-known-contingencies",
+   "en_hash": "75cd2142fd84a069",
+   "fr_hash": "c75bd70aea08e899"
   },
   {
-   "id": "worksheet-wb-5-4-q-day-2-operations-training-quiz-response-sheet/voice-loop-discipline-3-qs",
-   "en_hash": "f2f850c02d3c3f10",
-   "fr_hash": "1370585f99930444"
+   "id": "week-8-leop-with-both-teams-and-known-contingencies/in-class",
+   "en_hash": "2ba8a5c805083731",
+   "fr_hash": "733b121778193af1"
   },
   {
-   "id": "worksheet-wb-5-4-q-day-2-operations-training-quiz-response-sheet/mcs-ui-navigation-3-qs",
-   "en_hash": "324a728b8a26f307",
-   "fr_hash": "8d7b857dc1de4692"
+   "id": "week-8-leop-with-both-teams-and-known-contingencies/what-to-think-about-and-decide",
+   "en_hash": "2402017b8779bd11",
+   "fr_hash": "640e9aa6ed5ee220"
   },
   {
-   "id": "worksheet-wb-5-4-q-day-2-operations-training-quiz-response-sheet/telemetry-interpretation-limits-and-sids-3-qs",
-   "en_hash": "2e64b67d74afad18",
-   "fr_hash": "31f96b4b9746733e"
+   "id": "week-8-leop-with-both-teams-and-known-contingencies/homework",
+   "en_hash": "559920bcf58f3f5c",
+   "fr_hash": "a49b5b2494ac260f"
   },
   {
-   "id": "worksheet-wb-5-4-q-day-2-operations-training-quiz-response-sheet/procedure-structure-2-qs",
-   "en_hash": "20944f830253a5a0",
-   "fr_hash": "9e82d27452d587a7"
+   "id": "week-8-leop-with-both-teams-and-known-contingencies/worksheets-this-week",
+   "en_hash": "b402f843dbecfa2d",
+   "fr_hash": "57769c5f64da58fc"
   },
   {
-   "id": "worksheet-wb-5-4-q-day-2-operations-training-quiz-response-sheet/anomaly-response-2-qs",
-   "en_hash": "2bdcf19640b6d4ee",
-   "fr_hash": "7d680b8c638fe71e"
+   "id": "worksheet-wb-8-pb-leop-pre-pass-briefing-checklist",
+   "en_hash": "43c09392380c53ec",
+   "fr_hash": "6691d04819fe09c3"
   },
   {
-   "id": "worksheet-wb-5-4-q-day-2-operations-training-quiz-response-sheet/pass-timing-arithmetic-2-qs",
-   "en_hash": "38ca32a3de17e688",
-   "fr_hash": "e2faaa22fb890a57"
+   "id": "worksheet-wb-8-l002-leop-002-initial-health-check-confirm-each-step",
+   "en_hash": "09c75aa367715a05",
+   "fr_hash": "0fcf7d69a35fbff1"
   },
   {
-   "id": "worksheet-wb-5-5-pb-day-3-leop-pre-pass-briefing-checklist",
-   "en_hash": "f2eda699a013b40f",
-   "fr_hash": "2b2ce2c55a15e6bd"
+   "id": "worksheet-wb-8-l007-leop-007-sequential-power-on-confirm-each-step",
+   "en_hash": "b68970c710f083ad",
+   "fr_hash": "750be769529b43a9"
   },
   {
-   "id": "worksheet-wb-5-5-l001-leop-001-first-acquisition-of-signal-obc-boot-confirm-each-step",
-   "en_hash": "631809f50b4fa10a",
-   "fr_hash": "46aa5f00780a1e7a"
+   "id": "worksheet-wb-8-l005-leop-005-sun-acquisition-observe-confirm-each-step",
+   "en_hash": "96b450403f9b5788",
+   "fr_hash": "d646f92ba975da61"
   },
   {
-   "id": "worksheet-wb-5-5-l006-leop-006-time-synchronisation-confirm-each-step",
-   "en_hash": "c233394b0267bf97",
-   "fr_hash": "2fadca7ef21dbf03"
+   "id": "worksheet-wb-8-l006-leop-006-time-synchronisation-confirm-each-step",
+   "en_hash": "8781deab968c0cb3",
+   "fr_hash": "07ca5a15452419c5"
   },
   {
-   "id": "worksheet-wb-5-5-l002-leop-002-initial-health-check-confirm-each-step",
-   "en_hash": "0d238b810c0998dd",
-   "fr_hash": "e0f00c81df7d5323"
+   "id": "worksheet-wb-8-l003-leop-003-initial-orbit-determination-and-end-of-leop-confirm-each-step",
+   "en_hash": "afd0f95b99d108c3",
+   "fr_hash": "60ca8730fbf7b208"
   },
   {
-   "id": "worksheet-wb-5-5-l007-leop-007-sequential-power-on-confirm-each-step",
-   "en_hash": "db9dd249915aeffc",
-   "fr_hash": "ed81371783eb6d12"
+   "id": "worksheet-wb-8-at-anomaly-ticket-3-copies",
+   "en_hash": "55fbbbba8575cd23",
+   "fr_hash": "f79c4654630cc215"
   },
   {
-   "id": "worksheet-wb-5-5-l005-leop-005-sun-acquisition-observe-confirm-each-step",
-   "en_hash": "890e840a24692057",
-   "fr_hash": "159b20ea87d2c070"
-  },
-  {
-   "id": "worksheet-wb-5-5-l003-leop-003-initial-orbit-determination-and-end-of-leop-confirm-each-step",
-   "en_hash": "3f4dcff04fd65abb",
-   "fr_hash": "d35b1e0700abe0e9"
-  },
-  {
-   "id": "worksheet-wb-5-5-at-day-3-anomaly-ticket-3-copies",
-   "en_hash": "d9fdc65b5a951cec",
-   "fr_hash": "bc831a865ffe2b87"
-  },
-  {
-   "id": "worksheet-wb-5-5-at-day-3-anomaly-ticket-3-copies/ticket-copy-1",
+   "id": "worksheet-wb-8-at-anomaly-ticket-3-copies/ticket-copy-1",
    "en_hash": "1106c59e4aae1b7d",
    "fr_hash": "91657a9892f156ad"
   },
   {
-   "id": "worksheet-wb-5-5-at-day-3-anomaly-ticket-3-copies/ticket-copy-2",
+   "id": "worksheet-wb-8-at-anomaly-ticket-3-copies/ticket-copy-2",
    "en_hash": "1b17623c12a275ce",
    "fr_hash": "7903b1dfe1350277"
   },
   {
-   "id": "worksheet-wb-5-5-at-day-3-anomaly-ticket-3-copies/ticket-copy-3",
+   "id": "worksheet-wb-8-at-anomaly-ticket-3-copies/ticket-copy-3",
    "en_hash": "306a51cadad428b9",
    "fr_hash": "d36465bf0bc1dafc"
   },
   {
-   "id": "worksheet-wb-5-5-go-day-3-end-of-pass-go-no-go-scorecard",
-   "en_hash": "533036339a1b94a0",
-   "fr_hash": "137fc4d414378dcd"
+   "id": "worksheet-wb-8-go-end-of-block-go-no-go-scorecard",
+   "en_hash": "e18eb446363b721b",
+   "fr_hash": "ec99ffd13b96f204"
   },
   {
-   "id": "worksheet-wb-5-5-obs-day-3-observer-worksheets-axes-used-communications-technical",
-   "en_hash": "c75669216c4084bc",
-   "fr_hash": "2fbb0b5f05483a69"
+   "id": "worksheet-wb-8-obs-before-you-observe-leop",
+   "en_hash": "db0ed4b3eafe6187",
+   "fr_hash": "f40440e62dfa1211"
   },
   {
-   "id": "worksheet-wb-5-5-obs-day-3-observer-worksheets-axes-used-communications-technical/observer-worksheet-communications-axis",
-   "en_hash": "8dc764b9a1ba7c1c",
-   "fr_hash": "c94052acb52bad32"
+   "id": "worksheet-wb-8-obs-before-you-observe-leop/before-the-block",
+   "en_hash": "a857077ab548457f",
+   "fr_hash": "7b9d65594d3b10a5"
   },
   {
-   "id": "worksheet-wb-5-5-obs-day-3-observer-worksheets-axes-used-communications-technical/observer-worksheet-technical-axis",
-   "en_hash": "0b209487a316cbb2",
-   "fr_hash": "c2225a335d6d42b9"
+   "id": "worksheet-wb-8-obs-before-you-observe-leop/after-the-block",
+   "en_hash": "4ef777e67a67c4b3",
+   "fr_hash": "02a13be2c1629097"
   },
   {
-   "id": "worksheet-wb-5-5-ho-day-3-inter-pass-handover-turnover-form",
-   "en_hash": "f487421e4cb7e3f7",
-   "fr_hash": "ae5a1610d307a38c"
+   "id": "worksheet-wb-8-ho-handover-between-teams",
+   "en_hash": "86250ff882692cae",
+   "fr_hash": "f08daf46a3698169"
   },
   {
-   "id": "worksheet-wb-5-5-ho-day-3-inter-pass-handover-turnover-form/handover-position",
+   "id": "worksheet-wb-8-ho-handover-between-teams/handover-position",
    "en_hash": "91f856ad4a51bc89",
    "fr_hash": "cf3ae21eb3e6948b"
   },
   {
-   "id": "worksheet-wb-5-5-db-day-3-post-shift-debrief-reflection",
-   "en_hash": "c40f79f377ea12c5",
-   "fr_hash": "6473db5886ec09d2"
+   "id": "worksheet-wb-8-db-debrief-reflection-leop",
+   "en_hash": "2f34a5a37bfdb94f",
+   "fr_hash": "b179c0882b5691f8"
   },
   {
-   "id": "worksheet-wb-5-6-pb-day-4-commissioning-pre-pass-set-briefing",
-   "en_hash": "9260bb3e1d395c6b",
-   "fr_hash": "d956ce5ba116fc08"
+   "id": "week-9-commissioning-with-both-teams-and-known-contingencies",
+   "en_hash": "0fd31f4ab9dfbbb1",
+   "fr_hash": "e5e9532dc6d41abc"
   },
   {
-   "id": "worksheet-wb-5-6-c001-com-001-eps-checkout-confirm-each-step",
-   "en_hash": "de157e0871917f5a",
-   "fr_hash": "c038cfbc13d294fe"
+   "id": "week-9-commissioning-with-both-teams-and-known-contingencies/in-class",
+   "en_hash": "7ccc2af64bd5070e",
+   "fr_hash": "f090ade8555143e3"
   },
   {
-   "id": "worksheet-wb-5-6-c002-com-002-tcs-verification-confirm-each-step",
-   "en_hash": "cb46d1504501f3fa",
-   "fr_hash": "689c50117a51c936"
+   "id": "week-9-commissioning-with-both-teams-and-known-contingencies/what-to-think-about-and-decide",
+   "en_hash": "4c98b88406fae133",
+   "fr_hash": "1f85868752403f8f"
   },
   {
-   "id": "worksheet-wb-5-6-c005-com-005-aocs-mode-transitions-confirm-each-step",
-   "en_hash": "63eddfb7b9fbf638",
-   "fr_hash": "6dc15da6694b61d0"
+   "id": "week-9-commissioning-with-both-teams-and-known-contingencies/homework",
+   "en_hash": "4f06c81fb2fc8a63",
+   "fr_hash": "6d33e2a2c32b5e8d"
   },
   {
-   "id": "worksheet-wb-5-6-c006-com-006-ttc-link-verification-confirm-each-step",
-   "en_hash": "6c1d0d268fab12b7",
-   "fr_hash": "62eede7c112e9b6d"
+   "id": "week-9-commissioning-with-both-teams-and-known-contingencies/worksheets-this-week",
+   "en_hash": "83b0b157da18deea",
+   "fr_hash": "8290a60a9aa3ffaa"
   },
   {
-   "id": "worksheet-wb-5-6-c007-com-007-obdh-checkout-confirm-each-step",
-   "en_hash": "be5c38da7c9c2e77",
-   "fr_hash": "acace22bff483b4b"
+   "id": "worksheet-wb-9-pb-commissioning-briefing",
+   "en_hash": "06b595ef856ab391",
+   "fr_hash": "0281c536076c12e4"
   },
   {
-   "id": "worksheet-wb-5-6-c008-com-008-fdir-configuration-confirm-each-step",
-   "en_hash": "6ebd34f75a420936",
-   "fr_hash": "549fbc07779c4923"
+   "id": "worksheet-wb-9-c001-com-001-eps-checkout-confirm-each-step",
+   "en_hash": "9039e4d9ae3b9baf",
+   "fr_hash": "2ed322a8e683c276"
   },
   {
-   "id": "worksheet-wb-5-6-c009-com-009-payload-power-on-confirm-each-step",
-   "en_hash": "84773b26b71f5f76",
-   "fr_hash": "7addc12bc59b281f"
+   "id": "worksheet-wb-9-c002-com-002-tcs-verification-confirm-each-step",
+   "en_hash": "fe2e4e682664f845",
+   "fr_hash": "bd20305c081c8d11"
   },
   {
-   "id": "worksheet-wb-5-6-c010-com-010-fpa-cooler-activation-confirm-each-step-spans-eclipse",
-   "en_hash": "41f0852100f8eca2",
-   "fr_hash": "bdcd7c019fa883f3"
+   "id": "worksheet-wb-9-c005-com-005-aocs-mode-transitions-confirm-each-step",
+   "en_hash": "6c66eec40c05367b",
+   "fr_hash": "4b9d20a1fef76a73"
   },
   {
-   "id": "worksheet-wb-5-6-fpa-fpa-cool-down-monitor-sheet",
-   "en_hash": "8452bd870ca17786",
-   "fr_hash": "56f283e47ca31e7b"
+   "id": "worksheet-wb-9-c006-com-006-ttc-link-verification-confirm-each-step",
+   "en_hash": "2a798b04b501ba23",
+   "fr_hash": "e67ec2fb9cabe282"
   },
   {
-   "id": "worksheet-wb-5-6-c011-com-011-payload-calibration-confirm-each-step",
-   "en_hash": "50636d994767d97e",
-   "fr_hash": "d9416c06bb031179"
+   "id": "worksheet-wb-9-c007-com-007-obdh-checkout-confirm-each-step",
+   "en_hash": "ccd5bf0933b1fc76",
+   "fr_hash": "b1298139119af79f"
   },
   {
-   "id": "worksheet-wb-5-6-c012-com-012-first-light-confirm-each-step",
-   "en_hash": "7de5a9133936e34e",
-   "fr_hash": "eae482e4f598f96b"
+   "id": "worksheet-wb-9-c008-com-008-fdir-configuration-confirm-each-step",
+   "en_hash": "5e4aff6f0cf67ae2",
+   "fr_hash": "6eae78c3c8d24392"
   },
   {
-   "id": "worksheet-wb-5-6-fl-first-light-image-assessment",
-   "en_hash": "6391bd32c27f0597",
-   "fr_hash": "ba2f935572e6d14f"
+   "id": "worksheet-wb-9-c009-com-009-payload-power-on-confirm-each-step",
+   "en_hash": "ef5de333a2f44581",
+   "fr_hash": "34e28fdadaa764db"
   },
   {
-   "id": "worksheet-wb-5-6-ma-day-4-multi-anomaly-response-form",
-   "en_hash": "892734880e05dc2f",
-   "fr_hash": "bcd07010cc85e9fe"
+   "id": "worksheet-wb-9-c010-com-010-fpa-cooler-activation-confirm-each-step-spans-eclipse",
+   "en_hash": "752336540b7f826d",
+   "fr_hash": "240578a76be6822c"
   },
   {
-   "id": "worksheet-wb-5-6-go-day-4-pass-set-criteria-scorecard",
-   "en_hash": "8a1a1eec7d8b878d",
-   "fr_hash": "382f1fa77b7b1552"
+   "id": "worksheet-wb-9-fpa-fpa-cool-down-monitor-sheet",
+   "en_hash": "b6c329cf9514105b",
+   "fr_hash": "227393d9eda1c22c"
   },
   {
-   "id": "worksheet-wb-5-6-obs-day-4-observer-worksheets-axes-team-space-usage",
-   "en_hash": "e970b1e34e0a412c",
-   "fr_hash": "d79bb4bc62202f6f"
+   "id": "worksheet-wb-9-c011-com-011-payload-calibration-confirm-each-step",
+   "en_hash": "4b2263bc47b1e2d9",
+   "fr_hash": "0109268c24bca424"
   },
   {
-   "id": "worksheet-wb-5-6-obs-day-4-observer-worksheets-axes-team-space-usage/observer-worksheet-team-axis",
-   "en_hash": "149fd654479b3cb5",
-   "fr_hash": "6984be70176f084b"
+   "id": "worksheet-wb-9-c012-com-012-first-light-confirm-each-step",
+   "en_hash": "e7151dea7859e3c6",
+   "fr_hash": "9135a027579fe47c"
   },
   {
-   "id": "worksheet-wb-5-6-obs-day-4-observer-worksheets-axes-team-space-usage/observer-worksheet-space-usage-axis",
-   "en_hash": "a3cd2da253cf9007",
-   "fr_hash": "820f303963a9aecf"
+   "id": "worksheet-wb-9-fl-first-light-image-assessment",
+   "en_hash": "4c38fb0b93b918d6",
+   "fr_hash": "972d0c9b81e2d238"
   },
   {
-   "id": "worksheet-wb-5-6-ho-day-4-inter-pass-handover-turnover-form",
-   "en_hash": "51ca52b3b6b43cf5",
-   "fr_hash": "49b9a65edc3ee78b"
+   "id": "worksheet-wb-9-ma-multi-anomaly-response-form",
+   "en_hash": "110ab7d828f6edf6",
+   "fr_hash": "e493ccd5c169edc4"
   },
   {
-   "id": "worksheet-wb-5-6-ho-day-4-inter-pass-handover-turnover-form/handover-position",
+   "id": "worksheet-wb-9-go-commissioning-criteria-scorecard",
+   "en_hash": "ba4c123b5ab121e6",
+   "fr_hash": "aa76f6fce2c592db"
+  },
+  {
+   "id": "worksheet-wb-9-obs-before-you-observe-commissioning",
+   "en_hash": "ceba4c99984723fc",
+   "fr_hash": "12891e16c3291d2d"
+  },
+  {
+   "id": "worksheet-wb-9-obs-before-you-observe-commissioning/before-the-block",
+   "en_hash": "a857077ab548457f",
+   "fr_hash": "7b9d65594d3b10a5"
+  },
+  {
+   "id": "worksheet-wb-9-obs-before-you-observe-commissioning/after-the-block",
+   "en_hash": "4ef777e67a67c4b3",
+   "fr_hash": "02a13be2c1629097"
+  },
+  {
+   "id": "worksheet-wb-9-ho-handover-between-teams-commissioning",
+   "en_hash": "0d3aeb59df8d4918",
+   "fr_hash": "d4d5f035d72d2edf"
+  },
+  {
+   "id": "worksheet-wb-9-ho-handover-between-teams-commissioning/handover-position",
    "en_hash": "948a24104e7b9f41",
    "fr_hash": "c4abf61f57727d3c"
   },
   {
-   "id": "worksheet-wb-5-6-db-day-4-post-shift-debrief-reflection",
-   "en_hash": "a39d4230e8fba6b9",
-   "fr_hash": "6b93e007dc070564"
+   "id": "worksheet-wb-9-db-debrief-reflection-commissioning",
+   "en_hash": "6dbc649739706c85",
+   "fr_hash": "3144077d57fd62e9"
   },
   {
-   "id": "worksheet-wb-5-7-sa-day-5-personal-self-assessment",
-   "en_hash": "a4146b4cd838362b",
-   "fr_hash": "77f07c5f0e1964a4"
+   "id": "weeks-10-and-11-the-simulations",
+   "en_hash": "cb133add4adf2110",
+   "fr_hash": "8afbe0d86fc3bd41"
   },
   {
-   "id": "worksheet-wb-5-7-ll-cohort-lessons-learned-contribution",
-   "en_hash": "a7aaa94ba9e8fd02",
-   "fr_hash": "6aaed3538fbda4f5"
+   "id": "weeks-10-and-11-the-simulations/in-class",
+   "en_hash": "7772b05030ac6ed1",
+   "fr_hash": "20439c29e1c31d2f"
   },
   {
-   "id": "worksheet-wb-5-7-ll-cohort-lessons-learned-contribution/lesson-1",
+   "id": "weeks-10-and-11-the-simulations/what-to-think-about-and-decide",
+   "en_hash": "3f861cc6e0c793cd",
+   "fr_hash": "75b84cd20f5b6e76"
+  },
+  {
+   "id": "weeks-10-and-11-the-simulations/homework",
+   "en_hash": "3ada43155b22fd79",
+   "fr_hash": "014a9643bcd2c5dc"
+  },
+  {
+   "id": "weeks-10-and-11-the-simulations/worksheets-these-weeks",
+   "en_hash": "bbae9f00cf007e17",
+   "fr_hash": "79f7f680ccb2b754"
+  },
+  {
+   "id": "worksheet-wb-10-plan-your-plan-for-the-simulation",
+   "en_hash": "05f5b1bd9d0c01fb",
+   "fr_hash": "750f8b034e9f387e"
+  },
+  {
+   "id": "worksheet-wb-10-plan-your-plan-for-the-simulation/part-a-on-console",
+   "en_hash": "bd4176e5c4302bd8",
+   "fr_hash": "71375ebaeb2e2b87"
+  },
+  {
+   "id": "worksheet-wb-10-plan-your-plan-for-the-simulation/part-b-observing",
+   "en_hash": "c1d189a4c7ade974",
+   "fr_hash": "8bd492179df78be2"
+  },
+  {
+   "id": "worksheet-wb-10-plan-your-plan-for-the-simulation/part-c-for-the-hot-debrief",
+   "en_hash": "b710671346bf10c2",
+   "fr_hash": "d41f33860fe9c9f8"
+  },
+  {
+   "id": "worksheet-wb-10-n001-nom-001-pass-startup-confirm-each-step",
+   "en_hash": "ca99697efb59c181",
+   "fr_hash": "0d932712fc6256a3"
+  },
+  {
+   "id": "worksheet-wb-10-n012-nom-012-shift-handover-template",
+   "en_hash": "4a2bdc7e03df9808",
+   "fr_hash": "0ca53143a42eb4c8"
+  },
+  {
+   "id": "week-12-mission-reviews-the-course-and-the-portfolio",
+   "en_hash": "0f979efb194c6f3c",
+   "fr_hash": "bc5f6cc27d9affa6"
+  },
+  {
+   "id": "week-12-mission-reviews-the-course-and-the-portfolio/in-class",
+   "en_hash": "9d86e3e8b4718ce4",
+   "fr_hash": "641a5a886c9e21a9"
+  },
+  {
+   "id": "week-12-mission-reviews-the-course-and-the-portfolio/what-to-think-about-and-decide",
+   "en_hash": "d894e6da3e2482a6",
+   "fr_hash": "455416f96024385b"
+  },
+  {
+   "id": "week-12-mission-reviews-the-course-and-the-portfolio/homework",
+   "en_hash": "32d19a592221c238",
+   "fr_hash": "77a90b1d94cb2cb3"
+  },
+  {
+   "id": "week-12-mission-reviews-the-course-and-the-portfolio/worksheets-this-week",
+   "en_hash": "1408d92d10767a44",
+   "fr_hash": "ea1297421c85a39a"
+  },
+  {
+   "id": "worksheet-wb-12-fr-mission-review-preparation",
+   "en_hash": "71db9d0f3e62675a",
+   "fr_hash": "6ec7e7608a3e018c"
+  },
+  {
+   "id": "worksheet-wb-12-fr-mission-review-preparation/section-1-what-the-simulation-asked-of-us",
+   "en_hash": "f363cff2a18abbdf",
+   "fr_hash": "8e03219dad0699c4"
+  },
+  {
+   "id": "worksheet-wb-12-fr-mission-review-preparation/section-2-telemetry-we-watched",
+   "en_hash": "5da7c58c70efaa7b",
+   "fr_hash": "6e19262683ca171b"
+  },
+  {
+   "id": "worksheet-wb-12-fr-mission-review-preparation/section-3-decisions-under-time-pressure",
+   "en_hash": "e50afa4a04d79769",
+   "fr_hash": "498d6d3f634bb0ee"
+  },
+  {
+   "id": "worksheet-wb-12-fr-mission-review-preparation/section-4-what-worked-well-and-badly-as-a-team",
+   "en_hash": "20e464f587d00d3e",
+   "fr_hash": "5da8959752b9da2e"
+  },
+  {
+   "id": "worksheet-wb-12-fr-mission-review-preparation/section-5-recommendations",
+   "en_hash": "9ef9bc8730a50d8d",
+   "fr_hash": "92002192db1c7879"
+  },
+  {
+   "id": "worksheet-wb-12-sa-operations-self-assessment",
+   "en_hash": "8140975733cb38d3",
+   "fr_hash": "ed7dacdea8bcde8a"
+  },
+  {
+   "id": "worksheet-wb-12-ll-lessons-for-the-next-class",
+   "en_hash": "44263f5cc834083c",
+   "fr_hash": "222801c954677ae4"
+  },
+  {
+   "id": "worksheet-wb-12-ll-lessons-for-the-next-class/lesson-1",
    "en_hash": "61a7eb16e296776e",
    "fr_hash": "8f1b0d8f7e141f9d"
   },
   {
-   "id": "worksheet-wb-5-7-ll-cohort-lessons-learned-contribution/lesson-2",
+   "id": "worksheet-wb-12-ll-lessons-for-the-next-class/lesson-2",
    "en_hash": "3603348e1c5587a0",
    "fr_hash": "2b5d041d165637cd"
   },
   {
-   "id": "worksheet-wb-5-7-ll-cohort-lessons-learned-contribution/lesson-3",
+   "id": "worksheet-wb-12-ll-lessons-for-the-next-class/lesson-3",
    "en_hash": "21c6c2b2cab7b512",
    "fr_hash": "a62321644f7603fb"
   },
   {
-   "id": "worksheet-wb-5-7-wi-what-if-branch-reflection",
-   "en_hash": "b902a60c91800d1d",
-   "fr_hash": "804a1fbfb39138d8"
+   "id": "worksheet-wb-12-wi-what-if-branch-reflection",
+   "en_hash": "02bfb7eba976a99d",
+   "fr_hash": "376a1eda714038a1"
   },
   {
-   "id": "worksheet-wb-5-7-fr-final-mission-review-prep",
-   "en_hash": "8a6e897447987c99",
-   "fr_hash": "499016649d529568"
+   "id": "worksheet-wb-12-port-portfolio-outline",
+   "en_hash": "e9c212338ddeaf8c",
+   "fr_hash": "313700e5a449d4f1"
   },
   {
-   "id": "worksheet-wb-5-7-fr-final-mission-review-prep/section-1-mission-objectives",
-   "en_hash": "ee580c7477847534",
-   "fr_hash": "cd43e4dea9a9da9f"
+   "id": "worksheet-wb-12-port-portfolio-outline/part-a-gng-3100-the-decisions-you-will-review",
+   "en_hash": "7573d94054a7bde5",
+   "fr_hash": "93418506c474d9de"
   },
   {
-   "id": "worksheet-wb-5-7-fr-final-mission-review-prep/section-2-telemetry-summary-across-the-week",
-   "en_hash": "086742c2b5c7da54",
-   "fr_hash": "b663e72b1c53f826"
+   "id": "worksheet-wb-12-port-portfolio-outline/part-b-sys-5186-your-question-and-sources",
+   "en_hash": "44fabc8269e904dc",
+   "fr_hash": "5049c42633c160bc"
   },
   {
-   "id": "worksheet-wb-5-7-fr-final-mission-review-prep/section-3-anomalies-log",
-   "en_hash": "23b8039a3c4288e6",
-   "fr_hash": "dc7f61d9efe0b2ae"
+   "id": "worksheet-wb-12-port-portfolio-outline/part-c-evidence-and-plan",
+   "en_hash": "6a1cc49cbc14d45f",
+   "fr_hash": "b3d7544a0f31e04c"
   },
   {
-   "id": "worksheet-wb-5-7-fr-final-mission-review-prep/section-4-compliance-with-ecss-e-st-70-11c",
-   "en_hash": "11fde82c127dde77",
-   "fr_hash": "fb4699e4c31c9cf1"
+   "id": "appendix-wb-a-contingency-confirm-each-step",
+   "en_hash": "c610d5e80dd0b210",
+   "fr_hash": "6a9e29272faa3758"
   },
   {
-   "id": "worksheet-wb-5-7-fr-final-mission-review-prep/section-5-crew-performance-self-assessment",
-   "en_hash": "8483c30be304519f",
-   "fr_hash": "5bac558780dbee16"
+   "id": "appendix-wb-a-contingency-confirm-each-step/ctg-001-under-voltage-load-shed",
+   "en_hash": "402d452fbbcba026",
+   "fr_hash": "53781ec65d9c0c23"
   },
   {
-   "id": "worksheet-wb-5-7-fr-final-mission-review-prep/section-6-recommendations-for-next-cycle",
-   "en_hash": "2f15cbc212fefdb4",
-   "fr_hash": "f8c0b1e833b4bd60"
-  },
-  {
-   "id": "worksheet-wb-5-7-ce-course-evaluation",
-   "en_hash": "f148931308a83d1f",
-   "fr_hash": "3925698843154ac2"
-  },
-  {
-   "id": "appendix-wb-a-contingency-confirm-each-step-week-3-likely",
-   "en_hash": "fcd3618f4255d931",
-   "fr_hash": "090c311571ae0993"
-  },
-  {
-   "id": "appendix-wb-a-contingency-confirm-each-step-week-3-likely/ctg-001-under-voltage-load-shed",
-   "en_hash": "27c989b01b2551c7",
-   "fr_hash": "2ce2f3584ec0f5a3"
-  },
-  {
-   "id": "appendix-wb-a-contingency-confirm-each-step-week-3-likely/ctg-002-aocs-anomaly-recovery",
+   "id": "appendix-wb-a-contingency-confirm-each-step/ctg-002-aocs-anomaly-recovery",
    "en_hash": "3e72ffe5023ed702",
    "fr_hash": "7f805fac0ef68271"
   },
   {
-   "id": "appendix-wb-a-contingency-confirm-each-step-week-3-likely/ctg-007-reaction-wheel-anomaly",
+   "id": "appendix-wb-a-contingency-confirm-each-step/ctg-003-ttc-link-loss-recovery",
+   "en_hash": "4808c25b74208dca",
+   "fr_hash": "cc82089aa78bbaea"
+  },
+  {
+   "id": "appendix-wb-a-contingency-confirm-each-step/ctg-007-reaction-wheel-anomaly",
    "en_hash": "88b63893ed4c388b",
    "fr_hash": "b906404c15988ac7"
   },
   {
-   "id": "appendix-wb-a-contingency-confirm-each-step-week-3-likely/ctg-008-star-tracker-failure",
+   "id": "appendix-wb-a-contingency-confirm-each-step/ctg-008-star-tracker-failure",
    "en_hash": "1eaae16f2d06bf86",
    "fr_hash": "aa75253da01640a4"
   },
   {
-   "id": "appendix-wb-a-contingency-confirm-each-step-week-3-likely/ctg-009-solar-array-degradation",
-   "en_hash": "cedd707ac5e6a251",
-   "fr_hash": "e7eda1ec6469b336"
+   "id": "appendix-wb-a-contingency-confirm-each-step/ctg-009-solar-array-degradation",
+   "en_hash": "695bb394dc0d46a1",
+   "fr_hash": "e853042e03db216c"
   },
   {
-   "id": "appendix-wb-a-contingency-confirm-each-step-week-3-likely/ctg-010-obdh-watchdog-recovery",
-   "en_hash": "96b1ee56516b5fd2",
-   "fr_hash": "9e8f944087e5edde"
+   "id": "appendix-wb-a-contingency-confirm-each-step/ctg-010-obdh-watchdog-recovery",
+   "en_hash": "676050626105cbc4",
+   "fr_hash": "6ea506348ced9037"
   },
   {
-   "id": "appendix-wb-a-contingency-confirm-each-step-week-3-likely/ctg-012-overcurrent-response",
-   "en_hash": "af6aa984db0d9887",
-   "fr_hash": "c8ea7aa6473d247e"
+   "id": "appendix-wb-a-contingency-confirm-each-step/ctg-012-overcurrent-response",
+   "en_hash": "86ea1eda52fce366",
+   "fr_hash": "7802b8d3cc4bfd6c"
   },
   {
-   "id": "appendix-wb-a-contingency-confirm-each-step-week-3-likely/ctg-015-corrupted-image-recovery",
+   "id": "appendix-wb-a-contingency-confirm-each-step/ctg-015-corrupted-image-recovery",
    "en_hash": "ae554820aebc09b7",
    "fr_hash": "a569587fc665401a"
   },
   {
-   "id": "appendix-wb-a-contingency-confirm-each-step-week-3-likely/ctg-017-bus-failure-switchover",
+   "id": "appendix-wb-a-contingency-confirm-each-step/ctg-017-bus-failure-switchover",
    "en_hash": "9fb697e6529ed1cd",
    "fr_hash": "6356b44494f29c8b"
   },
   {
-   "id": "appendix-wb-a-contingency-confirm-each-step-week-3-likely/ctg-019-no-telemetry-at-pass-start",
-   "en_hash": "c46b7bd3d7b4fe35",
-   "fr_hash": "8ce42d7ad7f8d2b4"
+   "id": "appendix-wb-a-contingency-confirm-each-step/ctg-019-no-telemetry-at-pass-start",
+   "en_hash": "91b4472ac466b29d",
+   "fr_hash": "e6fce6303331b4e7"
   },
   {
-   "id": "appendix-wb-a-contingency-confirm-each-step-week-3-likely/ctg-020-ground-station-antenna-failure",
+   "id": "appendix-wb-a-contingency-confirm-each-step/ctg-020-ground-station-antenna-failure",
    "en_hash": "b8f00cf65d6aafee",
    "fr_hash": "3fea8a31d7a1e2e3"
   },
   {
-   "id": "appendix-wb-b-end-of-week-shift-log-cohort-copy",
-   "en_hash": "a3b0953449cdfa55",
-   "fr_hash": "57ac1b2552041af6"
+   "id": "appendix-wb-b-end-of-session-shift-log",
+   "en_hash": "651ebf333bd4a1cd",
+   "fr_hash": "24724bbae801d8ae"
   },
   {
    "id": "appendix-wb-c-workbook-self-check",
-   "en_hash": "acc3b052c8efb8b5",
-   "fr_hash": "4a357d00633e9454"
+   "en_hash": "f41ed42054cab341",
+   "fr_hash": "8948faf45468fa2f"
   }
  ],
- "en_commit": "d55eff7"
+ "en_commit": "8905a25"
 }

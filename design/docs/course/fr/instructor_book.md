@@ -1,6 +1,6 @@
 # Guide de l'enseignant SpaceCDF
 
-**Supplément au manuel libre *Exploitation des missions spatiales* (livre 2) · Public : opérateur du simulateur et enseignant chargé de l'accompagnement**
+**Supplément au manuel libre *Exploitation des missions spatiales* (livre 2) · Public : opérateur du simulateur et enseignant chargé de l'accompagnement**
 
 Ce court volume couvre les contenus côté simulateur des semaines d'exploitation
 du cours ; le texte et les fiches destinés aux opérateurs sont dans le livre 2.
@@ -14,6 +14,30 @@ Sommaire :
 2. Catalogue des scénarios d'anomalie (YAML par scénario, moments de déclenchement, réponse attendue des opérateurs)
 3. Composition de plusieurs anomalies
 4. Protocoles d'accompagnement et notation selon les critères de passage
+
+
+## Note pour l'hiver 2027 (11 décembre 2026)
+
+À l'hiver 2027, l'exploitation d'ORBIT NORTH occupe les semaines 7 à 11 d'un cours de douze
+semaines : semaine 7 le premier passage, semaine 8 la LEOP, semaine 9 la recette en orbite,
+semaines 10 et 11 deux simulations d'exploitation de routine avec une contingence chacune, une
+équipe en console et l'autre en observation. Les plans de séance, le guide de déroulement de
+l'enseignant, les menus de pannes et l'horaire sont dans le dossier de cours de l'hiver 2027,
+`design/docs/orbit_north/winter2027/` (`sessions/`, `INSTRUCTOR_RUNBOOK.md`, `schedule.yaml`).
+Pour ce cours, ils remplacent le placement jour par jour de ce guide (« jour 3 » se lit
+semaine 8, « jour 4 » semaine 9) et le chapitre 2, Journée de simulation de mission, dont les
+rôles et la chronologie appartiennent au stage intensif de 2026.
+
+Le centre de contrôle a changé depuis la rédaction de ce guide. Il compte deux équipes, Grenat
+et Gris ; plusieurs opérateurs par poste, dont un seul détient la clé de commande ; des
+observateurs de l'autre équipe qui enregistrent des commentaires horodatés et étiquetés
+(exportés comme journal d'observation) ; un export du journal de console par opérateur ; un
+panneau de classe avec une pause de mi-séance ; et des séances de simulateur qui ne tournent que
+dans les créneaux de l'horaire (le simulateur est arrêté en dehors). Le catalogue des scénarios,
+les règles de composition des anomalies et les fiches de déclenchement restent valables. EOSAT-1
+embarque désormais un propulseur ionique à grilles à iode
+(`docs/compliance/EOSAT1_IODINE_BASELINE.md`) ; les passages de ce guide qu'utilise le cours
+d'hiver ont été corrigés en conséquence à la même date.
 
 ---
 
@@ -175,19 +199,21 @@ simulées sont la valeur `duration_s` du fichier.
 | `ttc_pa_overheat.yaml` | Moyen | progressif | Surchauffe de l'amplificateur de puissance bande S | CTG-003 | jour 3 ou 4 |
 | `debris_impact_hermes3.yaml` | Difficile | ponctuel | Étude de cas de conjonction / d'impact de débris | CTG-028 / NOM-004 | jour 3 ou 4 |
 | `scenario_2_cerise_adcs_fault.yaml` | Difficile | continu | Étude de cas d'une panne SCAO de type Cerise | CTG-002 | jour 4 |
-| `prop_slow_leak.yaml` | Moyen | progressif | Fuite lente d'ergol, pression du réservoir en baisse | CTG-028 | jour 3 ou 4 |
+| `prop_slow_leak.yaml` | Moyen | progressif | Perte lente d'iode par un joint de réservoir dégradé ; la masse d'iode (0x0B02) baisse d'un passage à l'autre | CTG-028 | jour 3 ou 4 |
 | `prop_underperformance.yaml` | Moyen | ponctuel | La poussée fournit moins de Δv que prévu | CTG-028 → replanification NOM-004 | jour 3 ou 4 |
-| `prop_valve_stuck_open.yaml` | Difficile | continu | Vanne d'isolement bloquée ouverte | CTG-028 | jour 4 |
+| `prop_neutraliser_failure.yaml` | Difficile | ponctuel | Le neutraliseur A tombe en panne ouverte avant un arc de compensation de traînée ; armement refusé tant que B n'est pas sélectionné | CTG-028 | jour 4 |
 | `prop_burn_eclipse_power.yaml` | Difficile | ponctuel | Manœuvre tentée dans un creux de puissance dû à l'éclipse | CTG-028 / CTG-001 | jour 4 |
 | `prop_attitude_loss_mid_burn.yaml` | Très difficile | ponctuel | L'erreur d'attitude dépasse la limite de poussée en cours d'allumage ; interruption à bord | CTG-028 → CTG-002 | jour 4 |
 
-**EOSAT-1 embarque une propulsion.** Un système à monergol vert de 1U, 66,9 m/s au total,
-pour l'évitement de débris, un maintien d'orbite limité et la poussée de 34,3 m/s
-d'abaissement du périgée en fin de vie (NOM-014 : périgée 513 → 390 km, rentrée en
+**EOSAT-1 embarque une propulsion.** Un propulseur ionique à grilles à iode (classe NPT30-I2,
+0,80 mN, 60 W en poussée, 378 g d'iode solide, environ 327 m/s utilisables après les pertes de
+résidu et de démarrage), pour l'évitement de débris, la compensation de traînée et l'abaissement
+du périgée en fin de vie, exécuté en environ 460 arcs de 20 min sur environ 30 jours
+(NOM-014 : périgée 513 → 390 km, rentrée en
 1,5 an à activité solaire moyenne, 4,2 ans au minimum solaire ; la seule
 décroissance naturelle prendrait 5,0 et 14,2 ans). Les télécommandes de propulsion sont les fonctions S8 108–118, la base de
 télémesure est 0x0B00, le SID de HK est le **9**. Une poussée réajuste le jeu d'éléments SGP4, de sorte que
-les passages et les éclipses se décalent réellement ensuite (1 m/s donne Δa
+les passages et les éclipses se décalent ensuite (1 m/s donne Δa
 +1,800 km et −33,5 s à +24 h), et l'accélération du temps est limitée
 à ≤ 10× pendant une poussée. Ne décrivez pas cette mission comme
 dépourvue de propulsion.
@@ -261,7 +287,7 @@ Cette séance est une **simulation pratique** des opérations de mission. L'anim
 | **Contrôleur satellite (SC)** | Envoie les commandes ; surveille la télémesure de servitude | Éditeur de ConOps, commande des modes |
 | **Opérateur de station sol (GSO)** | Gère la programmation de l'antenne ; acquisition de la liaison | Bilan de données, bilan de liaison |
 | **Opérateur charge utile (PO)** | Planifie et exécute les observations scientifiques | Paramètres de la charge utile, bilan de données |
-| **Dynamique du vol (FD-nav)** | Surveille l'orbite ; planifie et annonce les manœuvres (EOSAT-1 dispose d'une propulsion à monergol vert de 1U, 66,9 m/s) | Paramètres orbitaux, onglet PROP, durabilité |
+| **Dynamique du vol (FD-nav)** | Surveille l'orbite ; planifie et annonce les manœuvres (EOSAT-1 dispose d'un propulseur ionique à iode) | Paramètres orbitaux, onglet PROP, durabilité |
 | **Secrétaire des anomalies** | Documente tous les événements, anomalies et décisions | Fiche 5.3 |
 
 *Pour les équipes plus petites, cumulez les rôles : SC+GSO et PO+FD-nav sont des associations naturelles.*
@@ -448,7 +474,7 @@ Les équipes présentent :
 - le volume total de données transmises au sol en 30 jours par rapport au plan ;
 - le nombre d'observations scientifiques réalisées par rapport au plan ;
 - les anomalies rencontrées (lors de l'exercice d'injection) ;
-- l'état actuel des bilans : marge de puissance (charge nominale moyenne sur l'orbite ≈ 22,7 W pour une production ≈ 45,1 W à l'angle bêta le moins productif, β = −31,2°), marge de données, ergol restant sur les 66,9 m/s au total ;
+- l'état actuel des bilans : marge de puissance (charge nominale moyenne sur l'orbite ≈ 22,7 W pour une production ≈ 45,1 W à l'angle bêta le moins productif, β = −31,2°), marge de données, iode et Δv restants (`prop.dv_remaining`, 0x0B0C) ;
 - l'état de l'orbite : des alertes de conjonction ? La conformité aux règles sur les débris est-elle respectée ?
 
 ### Débriefing
@@ -556,7 +582,7 @@ Format des cartes :
   des opérateurs. Le satellite est en BOOTLOADER_OPS ; la balise est
   présente, mais l'OBC ne produira pas de HK complète, même après
   OBC_BOOT_APP.
-- **Premier indice.** SPACON voit `obdh.sw_image` (0x0311)
+- **Premier indice.** FDIR / systèmes voit `obdh.sw_image` (0x0311)
   passer correctement à 1 après l'étape 5, mais aucun paquet du SID 1 n'arrive
   dans l'intervalle de 1 seconde qui suit, et les SID que l'opérateur
   active ensuite avec `HK_ENABLE` (**S3.5**) — 3 (TCS, 60 s),
@@ -572,7 +598,7 @@ Format des cartes :
   l'absence de TM ; elle poursuit la procédure en commande en aveugle
   (en s'appuyant uniquement sur les acquittements S1 comme confirmation).
 - **Questions de débriefing.**
-  1. Comment SPACON s'est-il rendu compte que la HK complète n'arrivait pas (autrement qu'en
+  1. Comment FDIR / systèmes s'est-il rendu compte que la HK complète n'arrivait pas (autrement qu'en
      l'attendant) ?
   2. L'équipe a-t-elle correctement distingué *absence de TM* et *absence de
      commande* ?
@@ -699,7 +725,7 @@ Format des cartes :
   (`SET_TIME` S9.128) ; désactive à nouveau le mode balise et resélectionne le palier
   LOW ; consigne chaque étape perdue ; remplit une fiche d'anomalie.
 - **Questions de débriefing.**
-  1. SPACON a-t-il immédiatement reconnu la signature de la balise du chargeur
+  1. FDIR / systèmes a-t-il immédiatement reconnu la signature de la balise du chargeur
      d'amorçage ?
   2. L'équipe a-t-elle évité d'envoyer des commandes dans la précipitation pendant que l'OBC
      redémarrait ?
@@ -719,13 +745,13 @@ Format des cartes :
   (SID 4) montre `obdh.bus_a_status` (0x030F) = 1 (ERROR) avec
   `obdh.active_bus` (0x030E) = 0 (A).
 - **Procédure de reprise.** CTG-017 Basculement sur panne de bus.
-- **Critère de réussite du passage.** SPACON reconnaît la panne du bus A dans les
+- **Critère de réussite du passage.** FDIR / systèmes reconnaît la panne du bus A dans les
   30 s ; commande **`OBC_SELECT_BUS(bus=1)` (S8 func_id 54)** —
   *et non* `OBC_SWITCH_UNIT` (func 53), qui bascule l'unité
   OBC et relève de CTG-011 ; vérifie que `obdh.active_bus` = 1, que le bus B est
   sain et que la HK SCAO a repris ; remplit une fiche.
 - **Questions de débriefing.**
-  1. Comment SPACON a-t-il distingué *absence de HK SCAO* et *panne du bus
+  1. Comment FDIR / systèmes a-t-il distingué *absence de HK SCAO* et *panne du bus
      A* ?
   2. Le GO du FD pour le basculement a-t-il été donné proprement ?
   3. La reprise a-t-elle été plus rapide que celle du chien de garde ? Pourquoi

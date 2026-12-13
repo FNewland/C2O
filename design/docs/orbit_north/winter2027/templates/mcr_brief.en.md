@@ -6,6 +6,8 @@
 
 **Weight.** {{weight:A2}}.
 
+{{grad:A2}}
+
 ## What a Mission Concept Review is
 
 In a space programme, the Mission Concept Review is the first formal review. It asks whether the need is understood and whether the proposed concept is a credible way to meet it, before money is spent on design. (ECSS uses the letters MCR for a different review at the end of a mission; this course uses the NASA meaning.)
@@ -22,13 +24,13 @@ Ours is a light version with one purpose: each person shows that they understand
 | 4 | Who are the key stakeholders? | Include one who pays and one who could stop the mission. |
 | 5 | How might it be put together? | A very high-level picture: space, ground, launch, users. Boxes and arrows are enough. |
 
-Use the template `mcr_template.en.pptx` (or the French one). Keep each slide to what can be read in 12 seconds.
+Use the slide template (`mcr_template.en.pptx`, or the French one), which is on the course site in the week 1 section and nowhere else. Keep each slide to what can be read in 12 seconds.
 
 ## How the presentations run
 
-- Your slides go into one merged class deck. Upload a PDF, 16:9, five pages, by the deadline; a late file cannot be merged.
+- The instructor builds one merged class deck from the uploads. Upload a PDF, 16:9, five pages, by the deadline, so that your slides are in it.
 - The deck advances by itself every 12 seconds. You have 60 seconds in total.
-- The running order is posted on the course site by Sunday evening. The next speaker waits at the front.
+- The presentations take the first 30 minutes of class. The running order is posted on the course site by Sunday evening. The next speaker waits at the front.
 - There are no questions between speakers. While others present, you note the needs you also had and the needs you did not have.
 - You may present in English or French.
 

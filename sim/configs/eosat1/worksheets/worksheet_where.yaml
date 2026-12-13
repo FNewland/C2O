@@ -184,8 +184,8 @@ links:
     label: {en: "NASA — State of the Art of Small Spacecraft Technology", fr: "NASA — état de l'art des technologies des petits satellites (en anglais)"}
 
 sheets:
-  # ── WB-5.0 Orientation check (before Monday: the manual) ────────────────
-  WB-5.0:
+  # ── WB-7-ORIENT Orientation check (before week 7: the manual) ───────────
+  WB-7-ORIENT:
     default: {status: na}
     items:
       "EOSAT-1 platform": {status: manual, where: [doc.overview.bus, nasa-soa]}
@@ -207,18 +207,18 @@ sheets:
       "Pointing requirement in FINE_POINT": {status: manual, where: [doc.aocs.modes]}
       "Propulsion": {status: manual, where: [doc.orbit.prop]}
       "Flight Director": {status: manual, where: [doc.overview.positions, doc.desk]}
-      "SPACON": {status: manual, where: [doc.overview.positions, doc.desk]}
-      "AOCS Engineer": {status: manual, where: [doc.overview.positions, doc.desk]}
-      "EPS Engineer": {status: manual, where: [doc.overview.positions, doc.desk]}
-      "Thermal Engineer": {status: manual, where: [doc.overview.positions, doc.desk]}
-      "TT&C Engineer": {status: manual, where: [doc.overview.positions, doc.desk]}
+      "Power & Thermal": {status: manual, where: [doc.overview.positions, doc.desk]}
+      "Flight Dynamics": {status: manual, where: [doc.overview.positions, doc.desk]}
+      "TT&C": {status: manual, where: [doc.overview.positions, doc.desk]}
       "Payload Operations": {status: manual, where: [doc.overview.positions, doc.desk]}
-      "FDS / Orbit Analyst": {status: manual, where: [doc.overview.positions, doc.desk]}
-      "Ground Segment Engineer": {status: manual, where: [doc.overview.positions]}
+      "FDIR / Systems": {status: manual, where: [doc.overview.positions, doc.desk]}
+      "Propulsion": {status: manual, where: [doc.overview.positions, doc.desk]}
       "Mission Manager": {status: manual, where: [doc.overview.positions]}
+      "Ground-station network": {status: manual, where: [doc.overview.positions]}
+      "Observer": {status: na}
 
-  # ── WB-5.1 Position score cards ─────────────────────────────────────────
-  WB-5.1:
+  # ── WB-7-POSITIONS Position cards ───────────────────────────────────────
+  WB-7-POSITIONS:
     default: {status: na}
     items:
       "Polled positions": {status: screen, where: [mcs.gonogo, doc.desk.gonogo]}
@@ -280,8 +280,8 @@ sheets:
       "Bits set": {status: screen, where: [mcs.prp.inhibit]}
       "Gate blocking the arm": {status: screen, where: [mcs.prp.inhibit, doc.orbit.prop]}
 
-  # ── WB-5.3-PP Pass-plan team exercise (planner work) ────────────────────
-  WB-5.3-PP:
+  # ── WB-7-PP Pass-plan team exercise (planner work) ──────────────────────
+  WB-7-PP:
     default: {status: na}
     items:
       "Target pass": {status: screen, where: [planner.contacts, orbit.passes]}
@@ -306,19 +306,17 @@ sheets:
       "Recovery procedure for failure 2": {status: manual, where: [doc.fdir.matrix]}
 
   # ── Day 2 ───────────────────────────────────────────────────────────────
-  WB-5.4-N001:
+  WB-10-N001:
     items:
       "step 5": {status: screen, where: [mcs.pus.s3, mcs.fdir.journal]}
       "step 7": {status: screen, where: [mcs.gonogo, doc.desk.gonogo]}
       "Off-nominal items observed": {status: na}
-  WB-5.4-C003:
+  WB-A-CTG-003:
     items:
       "step 1": {status: na, where: [radio.lock, radio.rf]}
       "step 4": {status: screen, where: [param:0x0501, mcs.ttc.lock]}
       "step 6": {status: screen, where: [mcs.cmdhist, mcs.log]}
-      "Step at which link was recovered": {status: na}
-      "Anomaly ticket number": {status: na}
-  WB-5.4-N012:
+  WB-10-N012:
     items:
       "Phase and time": {status: screen, where: [param:0x0129, mcs.ovr]}
       "Last completed pass": {status: screen, where: [mcs.next, planner.contacts]}
@@ -333,9 +331,9 @@ sheets:
         fix: "Reworded: the imaging and downlinks booked in the planner's activity schedule."
       "GO authorisations outstanding": {status: screen, where: [mcs.gonogo]}
       "Voice-loop tone": {status: na, where: [ecss-ops]}
-  WB-5.4-VL:
+  WB-7-VL:
     default: {status: na}
-  WB-5.4-FD:
+  WB-7-FD:
     items:
       "Station · AOS":
         status: screen
@@ -359,24 +357,24 @@ sheets:
       "Concern?": {status: na}
 
   # ── Day 3: LEOP ─────────────────────────────────────────────────────────
-  WB-5.5-PB:
+  WB-8-PB:
     default: {status: na}
     items:
       "BP-2": {status: screen, where: [param:0x0129, param:0x0311]}
       "A real Iqaluit pass": {status: screen, where: [planner.contacts, mcs.next]}
       "FD has loaded LEOP procedure pack": {status: screen, where: [mcs.proc]}
-      "SPACON has reviewed the FDIR rule set": {status: screen, where: [mcs.fdir.s12, mcs.fdir.s19, doc.fdir.rules]}
-      "AOCS has reviewed residual tumble rates": {status: manual, where: [doc.leop.first], gap: "Before first contact there is no AOCS telemetry: the rates are the LEOP guide's prediction.", fix: "Linked to the LEOP guide."}
-      "EPS confirms SoC": {status: screen, where: [mcs.eps.flow]}
+      "FDIR / Systems has reviewed the FDIR rule set": {status: screen, where: [mcs.fdir.s12, mcs.fdir.s19, doc.fdir.rules]}
+      "Flight Dynamics has reviewed residual tumble rates": {status: manual, where: [doc.leop.first], gap: "Before first contact there is no AOCS telemetry: the rates are the LEOP guide's prediction.", fix: "Linked to the LEOP guide."}
+      "Power & Thermal confirms SoC": {status: screen, where: [mcs.eps.flow]}
       "TT&C has confirmed UHF beacon reception":
         status: screen
         before: none
         where: [mcs.pus.s3, mcs.see]
         gap: "Asked for ttc.beacon_active (0x0527 = 1), which the operator dictionary does not carry."
         fix: "Reworded to what the console shows: beacon SID 11 arriving (PUS page, S3 HK, Observed)."
-      "Ground Seg has confirmed Iqaluit antenna": {status: screen, where: [radio.datalink, radio.lock, doc.leop.first]}
-      "FDS has produced 24-h pass schedule": {status: screen, where: [planner.contacts, orbit.passes]}
-  WB-5.5-L001:
+      "TT&C has confirmed with the station": {status: screen, where: [radio.datalink, radio.lock, doc.leop.first]}
+      "Flight Dynamics has produced the 24-h pass schedule": {status: screen, where: [planner.contacts, orbit.passes]}
+  WB-7-L001:
     items:
       "step 1": {status: screen, where: [radio.lock, radio.datalink, planner.nextpass]}
       "step 2": {status: screen, where: [mcs.cmdhist, mcs.pus.s3]}
@@ -384,7 +382,7 @@ sheets:
       "AOS time": {status: screen, where: [mcs.next, planner.contacts]}
       "First accepted TC": {status: screen, where: [mcs.cmdhist]}
       "App boot complete": {status: screen, where: [mcs.events, mcs.obd.sw]}
-  WB-5.5-L006:
+  WB-8-L006:
     items:
       "step 2":
         status: screen
@@ -401,19 +399,19 @@ sheets:
       "step 4": {status: screen, where: [mcs.pus.s9, mcs.cmdhist]}
       "step 5": {status: screen, where: [mcs.pus.s9, param:0x0A13]}
       "step 6": {status: screen, where: [mcs.pus.s9, doc.time.drift]}
-  WB-5.5-L002:
+  WB-8-L002:
     items:
       "step 6": {status: na}
       "Consolidated PASS / FAIL": {status: na}
       "If FAIL, which contingency": {status: manual, where: [doc.fdir.matrix]}
-  WB-5.5-L007:
+  WB-8-L007:
     items:
       "step 4": {status: screen, where: [param:0x025E, mcs.cmdhist]}
       "SoC": {status: screen, where: [param:0x0101, param:0x0407]}
-  WB-5.5-L005:
+  WB-8-L005:
     items:
       "step 6": {status: screen, where: [mcs.aocs, mcs.eps.flow]}
-  WB-5.5-L003:
+  WB-8-L003:
     items:
       "step 1": {status: screen, where: [mcs.aocs.gps, wiki-dop]}
       "step 3":
@@ -429,7 +427,7 @@ sheets:
         fix: "Orbit tools: ECEF→ECI with Earth rotation, RAAN/AOP formulas fixed, LTAN shown."
       "step 6": {status: na, where: [orbit.passes]}
       "step 7": {status: screen, where: [mcs.gonogo, param:0x0129, mcs.events]}
-  WB-5.5-AT:
+  WB-8-AT:
     default: {status: na}
     items:
       "Ticket ID": {status: screen, where: [mcs.fdir.journal]}
@@ -442,7 +440,7 @@ sheets:
       "Procedure invoked": {status: screen, where: [mcs.proc, mcs.fdir.journal]}
       "Recovery actions taken": {status: screen, where: [mcs.cmdhist, mcs.log]}
       "Open items for next shift": {status: na}
-  WB-5.5-GO:
+  WB-8-GO:
     default: {status: na}
     items:
       "Onboard time set": {status: screen, where: [mcs.pus.s9]}
@@ -451,15 +449,11 @@ sheets:
       "Body rates": {status: screen, where: [param:0x0204, param:0x0205, param:0x0206]}
       "Anomaly ticket filed": {status: na}
       "Phase advanced to COMMISSIONING": {status: screen, where: [param:0x0129, mcs.cmdhist]}
-  WB-5.5-OBS:
+  WB-8-OBS:
     default: {status: na}
     items:
-      "MCS chat": {status: screen, where: [mcs.log]}
-      "GO/NO-GO protocol followed": {status: screen, where: [mcs.gonogo]}
-      "Anomaly detection time": {status: screen, where: [mcs.fdir.journal, mcs.cmdhist]}
-      "Command discipline": {status: screen, where: [mcs.cmdhist]}
-      "Procedure adherence": {status: na, where: [ecss-ops]}
-  WB-5.5-HO:
+      "Position observed": {status: screen, where: [mcs.gonogo]}
+  WB-8-HO:
     default: {status: na}
     items:
       "Current parameter values": {status: screen, where: [mcs.ovr]}
@@ -471,17 +465,17 @@ sheets:
         gap: "Asked for a \"pinned widget\": neither console has pinned widgets."
         fix: "Reworded: the console page and panel left open for the next operator."
       "Time": {status: screen, where: [mcs.ovr]}
-  WB-5.5-DB:
+  WB-8-DB:
     default: {status: na}
 
   # ── Day 4: commissioning ────────────────────────────────────────────────
-  WB-5.6-PB:
+  WB-9-PB:
     default: {status: na}
     items:
       "All 13 commissioning procedures": {status: screen, where: [mcs.proc]}
-      "Payload Ops has reviewed": {status: manual, where: [{tool: docs, proc: COM-009, label: {en: "Procedure COM-009", fr: "Procédure COM-009"}}, {tool: docs, proc: COM-012, label: {en: "Procedure COM-012", fr: "Procédure COM-012"}}]}
+      "Payload Operations has reviewed": {status: manual, where: [{tool: docs, proc: COM-009, label: {en: "Procedure COM-009", fr: "Procédure COM-009"}}, {tool: docs, proc: COM-012, label: {en: "Procedure COM-012", fr: "Procédure COM-012"}}]}
       "First Light target candidate": {status: screen, where: [planner.imaging]}
-  WB-5.6-C001:
+  WB-9-C001:
     items:
       "step 4": {status: screen, where: [param:0x0107, param:0x0101, param:0x0105, mcs.eps.eclipse]}
       "step 5": {status: screen, where: [param:0x0107, param:0x0101, mcs.eps.eclipse]}
@@ -491,7 +485,7 @@ sheets:
         gap: "The orbit balance was in Wh (power flow, This orbit); the row asks for a margin in W."
         fix: "EPS page, Projections: orbit-average margin (W)."
       "GO COM-002": {status: na}
-  WB-5.6-C002:
+  WB-9-C002:
     items:
       "step 2": {status: screen, where: [mcs.trnd, param:0x0406, param:0x0407]}
       "step 3": {status: screen, where: [mcs.trnd, mcs.eps.eclipse]}
@@ -501,44 +495,44 @@ sheets:
         gap: "Trends plots each zone over a chosen window; minimum, maximum and mean are read off the plot or the CSV export."
         fix: "Linked to Trends (24 h window, EXPORT CSV)."
       "GO COM-005": {status: na}
-  WB-5.6-C005:
+  WB-9-C005:
     items:
       "step 4": {status: screen, where: [param:0x020F, mcs.aocs.mode]}
       "step 8": {status: na, where: [mcs.cmdhist, mcs.trnd]}
-  WB-5.6-C006:
+  WB-9-C006:
     items:
       "step 2b": {status: screen, where: [mcs.cmd, mcs.ttc.gs]}
       "step 3": {status: screen, where: [param:0x0501, param:0x0502, param:0x0500]}
       "step 5": {status: screen, where: [param:0x0501, param:0x0502, param:0x0500]}
       "step 7": {status: screen, where: [mcs.ttc.gs, param:0x0503, planner.contacts]}
       "step 8": {status: screen, where: [mcs.ttc.link, doc.ttc.stations, wiki-linkbudget]}
-  WB-5.6-C007:
+  WB-9-C007:
     items:
       "step 8": {status: screen, where: [param:0x0300, mcs.obd.sw]}
       "step 9": {status: na, where: [mcs.obd]}
-  WB-5.6-C008:
+  WB-9-C008:
     items:
       "step 1": {status: screen, where: [mcs.fdir.s12, mcs.pus.s12, ecss-pus]}
-  WB-5.6-C009:
+  WB-9-C009:
     items:
       "step 9": {status: na, where: [mcs.pld]}
       "GO COM-010": {status: na}
-  WB-5.6-C010:
+  WB-9-C010:
     items:
       "step 9": {status: screen, where: [mcs.trnd]}
       "GO COM-011": {status: na}
-  WB-5.6-FPA:
+  WB-9-FPA:
     items:
       "T_fpa": {status: screen, where: [param:0x0601, param:0x0602, mcs.trnd]}
-  WB-5.6-C011:
+  WB-9-C011:
     items:
       "step 8": {status: none, where: [doc.payload.storage], gap: "The mean DN of a frame is an image-processing result: no tool reads the downlinked frames.", deferred: "Needs an image quick-look on the ground (a delayed-TM or payload tool); out of this audit's scope."}
       "GO COM-012": {status: na}
-  WB-5.6-C012:
+  WB-9-C012:
     items:
       "step 4": {status: screen, where: [param:0x0600]}
       "If deferred, justification": {status: na}
-  WB-5.6-FL:
+  WB-9-FL:
     default: {status: na}
     items:
       "Image ID": {status: screen, where: [param:0x060C, param:0x0605]}
@@ -550,11 +544,11 @@ sheets:
       "Image size": {status: screen, where: [param:0x060B, param:0x0647]}
       "Mean DN per band": {status: none, gap: "Image-processing result; no tool reads the frames.", deferred: "Needs an image quick-look tool."}
       "Cloud cover": {status: none, gap: "Image-processing result; no tool reads the frames.", deferred: "Needs an image quick-look tool."}
-  WB-5.6-MA:
+  WB-9-MA:
     default: {status: na}
     items:
       "First indicator time": {status: screen, where: [mcs.fdir.journal, mcs.cmdhist]}
-  WB-5.6-GO:
+  WB-9-GO:
     default: {status: na}
     items:
       "Phase advanced to COMMISSIONING": {status: screen, where: [param:0x0129, mcs.cmdhist]}
@@ -562,9 +556,9 @@ sheets:
       "AOCS NOMINAL": {status: screen, where: [param:0x020F, param:0x0217]}
       "FDIR rule set verified": {status: screen, where: [mcs.fdir.s12, mcs.fdir.s19]}
       "First Light image acquired": {status: screen, where: [param:0x0605]}
-  WB-5.6-OBS:
+  WB-9-OBS:
     default: {status: na}
-  WB-5.6-HO:
+  WB-9-HO:
     default: {status: na}
     items:
       "Current parameter values": {status: screen, where: [mcs.ovr]}
@@ -574,10 +568,10 @@ sheets:
         before: none
         where: [mcs.ovr]
         gap: "Asked for a \"pinned widget\": neither console has pinned widgets."
-        fix: "Reworded, as on WB-5.5-HO."
+        fix: "Reworded, as on WB-8-HO."
       "FDIR rules currently active": {status: screen, where: [mcs.fdir.journal, mcs.fdir.s19]}
       "Time": {status: screen, where: [mcs.ovr]}
-  WB-5.6-DB:
+  WB-9-DB:
     default: {status: na}
 
   # ── Appendix A: contingency cards ───────────────────────────────────────
@@ -631,23 +625,20 @@ sheets:
       "step 5": {status: screen, where: [planner.sched, planner.contacts]}
 
   # ── Day 5 review and appendices ─────────────────────────────────────────
-  WB-5.7-SA:
+  WB-12-SA:
     default: {status: na}
-  WB-5.7-LL:
+  WB-12-LL:
     default: {status: na}
-  WB-5.7-WI:
+  WB-12-WI:
     default: {status: na}
-  WB-5.7-FR:
+  WB-12-PORT:
+    default: {status: na}
+  WB-10-PLAN:
+    default: {status: na}
+  WB-12-FR:
     default: {status: na}
     items:
       "Three most-watched parameters": {status: screen, where: [mcs.trnd]}
-      "Wed —": {status: screen, where: [mcs.fdir.journal]}
-      "Thu —": {status: screen, where: [mcs.fdir.journal]}
-      "5.1 Operability": {status: na, where: [ecss-ops]}
-      "5.2 Operations preparation": {status: na, where: [ecss-ops]}
-      "5.3 Procedure design": {status: na, where: [ecss-ops]}
-      "5.4 Anomaly management": {status: na, where: [ecss-ops]}
-      "5.5 Reporting": {status: na, where: [ecss-ops]}
   WB-B:
     default: {status: na}
     items:

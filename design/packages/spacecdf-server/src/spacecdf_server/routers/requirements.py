@@ -145,6 +145,16 @@ def normalise_fields(body: dict[str, Any]) -> dict[str, Any]:
     def bad(field: str, value: Any, allowed: Any) -> HTTPException:
         return HTTPException(422, f"{field} {value!r} is not one of {list(allowed)}")
 
+    # WP6 (winter 2027): a stakeholder need carries a measure and a must-have flag. They are the
+    # requirement's acceptance criterion and priority 1 (mandatory); must_have false is priority 2.
+    if "measure" in body:
+        m = body.pop("measure")
+        if m is not None and "acceptance" not in body:
+            body["acceptance"] = m
+    if "must_have" in body:
+        mh = body.pop("must_have")
+        if mh is not None and "priority" not in body:
+            body["priority"] = 1 if mh else 2
     if "verification_stage" in body:                      # alias of verification_phase
         body.setdefault("verification_phase", body.pop("verification_stage"))
     if "level" in body:
@@ -235,13 +245,21 @@ def code_taken(study_id: str, code: str, except_id: str | None = None) -> dict |
 
 # ─── Several parents and objectives (relations) ───
 
-async def _relation_maps(study_id: str) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
-    """(extra parents, extra objectives) per requirement id, from ``derives`` / ``traces``."""
-    from ..db.relation_repo import list_relations_by_study
+async def _relation_maps(study_id: str, source_id: str | None = None,
+                         parents_only: bool = False) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
+    """(extra parents, extra objectives) per requirement id, from ``derives`` / ``traces``.
+    ``source_id``: the relations of that one requirement only (one row, not the study's);
+    ``parents_only``: the ``derives`` relations alone (the objectives map stays empty)."""
+    from ..db.relation_repo import list_relations_by_study, list_relations_for
     parents: dict[str, list[str]] = {}
     objectives: dict[str, list[str]] = {}
     try:
-        rels = await list_relations_by_study(study_id)
+        if source_id:
+            rels = await list_relations_for("requirement", source_id, kind="derives" if parents_only else None,
+                                            direction="out")
+        else:
+            rels = await list_relations_by_study(study_id, kind="derives" if parents_only else None,
+                                                 source_kind="requirement")
     except Exception:
         logger.exception("relations unavailable for study %s", study_id)
         return parents, objectives
@@ -260,11 +278,15 @@ def _with_lists(req: dict, parents: dict[str, list[str]], objectives: dict[str, 
     pids = ([first] if first else []) + [p for p in parents.get(req["id"], []) if p != first]
     oid = req.get("objective_id")
     oids = ([oid] if oid else []) + [o for o in objectives.get(req["id"], []) if o != oid]
-    return {**req, "parent_ids": pids, "objective_ids": oids}
+    # WP6: a need's measure and must-have flag (acceptance criterion, priority 1)
+    return {**req, "parent_ids": pids, "objective_ids": oids,
+            "measure": req.get("acceptance"), "must_have": req.get("priority") == 1}
 
 
-async def with_lists(study_id: str, reqs: list[dict]) -> list[dict]:
-    parents, objectives = await _relation_maps(study_id)
+async def with_lists(study_id: str, reqs: list[dict], *, parents_only: bool = False) -> list[dict]:
+    """The requirements with ``parent_ids`` and ``objective_ids`` (``parents_only``: the extra
+    parents alone, for readers of the requirement tree that never look at the objectives)."""
+    parents, objectives = await _relation_maps(study_id, reqs[0]["id"] if len(reqs) == 1 else None, parents_only)
     return [_with_lists(r, parents, objectives) for r in reqs]
 
 
@@ -325,6 +347,12 @@ async def verify_requirements(study_id: str) -> dict:
     orphans = 0
     smart_pass = 0
     smart_fail = 0
+    # Verifiable: how? (winter 2027): a person's verification entry, else a method in the record
+    from ..db import verification_repo
+    from ..services.verification_entries import verifiable as _verifiable
+    by_req: dict[str, list[dict]] = {}
+    for e in await verification_repo.list_by_study(study_id):
+        by_req.setdefault(e["requirement_id"], []).append(e)
 
     for req in reqs:
         req_issues: list[str] = []
@@ -337,7 +365,10 @@ async def verify_requirements(study_id: str) -> dict:
             req_issues.append("Not derived from a parent requirement (orphan)")
             req_codes.append("orphan")
         try:
-            check = validate_smart({**req, "has_parent": has_parent or bool(req.get("parent_id"))})
+            ver = _verifiable(by_req.get(req["id"], []))
+            if ver is None and (req.get("verification_method") or req.get("verification_methods")):
+                ver = True
+            check = validate_smart({**req, "has_parent": has_parent or bool(req.get("parent_id")), "verifiable": ver})
             if check.is_smart:
                 smart_pass += 1
             else:

@@ -11,7 +11,7 @@ week: 8
 length_min: 5
 audience: all
 waits_on: [WP5]
-hold: "capture after WP5 lands: several operators per position, Garnet and Grey teams, observer view, timetable gating"
+hold: "WP5 landed on 11 December: write the browser actions against mission control with a class registry (crew bar, command key, observer view, outside-slot page), then check with a silent take"
 title:
   en: "Seven positions, two teams, and the observer"
   fr: "Sept postes, deux équipes, et l’observateur"
@@ -71,19 +71,13 @@ steps:
   - id: sharing
     title: {en: "Several operators on one position", fr: "Plusieurs opérateurs à un même poste"}
     capture: >-
-      AFTER WP5: two invented operators signed in on Power and Thermal; the console log
-      shows two commands, each with its operator's name.
+      AFTER WP5: two invented operators signed in on Power and Thermal; ring the crew bar's Command key line and the Take the command key / Ask for the key buttons; the console log shows two commands, each with its operator's name.
     say:
       en: >-
-        A position may have two or three operators. Before each pass, agree who
-        commands, who reads the telemetry aloud, and who keeps the log, and swap between
-        passes. Everyone at the position sees the same screens, and the console log
+        A position may have two or three operators. One of them holds the position's command key, and only the key holder sends commands; the others prepare commands, acknowledge alarms, answer polls and ask for the key when they need it. Before each pass, agree who holds the key, who reads the telemetry aloud, and who keeps the log, and swap between passes. Everyone at the position sees the same screens, and the console log
         records each action under the name of the person who took it.
       fr: >-
-        Un poste peut avoir deux ou trois opérateurs. Avant chaque passage, convenez de
-        qui commande, qui lit la télémesure à voix haute et qui tient le journal, et
-        changez entre les passages. Toutes les personnes du poste voient les mêmes
-        écrans, et le journal de console enregistre chaque action au nom de la personne
+        Un poste peut avoir deux ou trois opérateurs. L’un d’eux tient la clé de commande du poste, et seul le détenteur de la clé envoie des commandes ; les autres préparent les commandes, acquittent les alarmes, répondent aux scrutins et demandent la clé quand ils en ont besoin. Avant chaque passage, convenez de qui tient la clé, qui lit la télémesure à voix haute et qui tient le journal, et changez entre les passages. Toutes les personnes du poste voient les mêmes écrans, et le journal de console enregistre chaque action au nom de la personne
         qui l’a faite.
     do:
       - {wait: 1.0}

@@ -13,7 +13,7 @@ import json
 import logging
 import os
 import secrets
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -33,10 +33,17 @@ REG_KEY = web.AppKey("c2o_registry", object)
 
 @dataclass
 class Ident:
+    """Who is asking. ``instructor`` is the owner's rule (SMO_INSTRUCTORS: every route, accounts
+    included); ``staff`` maps the classes whose teaching team lists the account to its role there
+    (``instructor`` or ``ta``: the session routes of that class, no accounts)."""
     account: str | None
     instructor: bool
     verified: bool
     cloud: bool
+    staff: dict = field(default_factory=dict)
+
+    def teaches(self, cid: str | None) -> bool:
+        return self.instructor or (cid is not None and cid in self.staff)
 
 
 class ApiError(Exception):
@@ -67,6 +74,7 @@ class Registry:
         self.batch_key = batch_key
         self.schedule_path = schedule_path or SCHEDULE_YAML
         self.env = os.environ if env is None else env
+        self.agent = None                     # the registry agent (agent.Agent) when it may drive the simulator
 
     # ── identity ───────────────────────────────────────────────────
     def now(self) -> datetime:
@@ -98,7 +106,10 @@ class Registry:
             instructor = True                 # laptop: the person at the keyboard
         else:
             instructor = account is not None and account in listed
-        return Ident(account, instructor, verified, self.cloud)
+        staff = {}
+        if account:
+            staff = access.teaching({"classes": self.store.classes()}, account)
+        return Ident(account, instructor, verified, self.cloud, staff)
 
     def csrf_token(self, ident: Ident) -> str:
         mac = hmac.new(self.csrf_secret, (ident.account or "local").encode(), hashlib.sha256).digest()
@@ -160,12 +171,18 @@ def register(app: web.Application, reg: Registry) -> None:
     app[REG_KEY] = reg
     store = reg.store
 
-    def handler(fn, *, write=False, instructor=False):
+    def handler(fn, *, write=False, instructor=False, teach=False):
+        """``instructor``: the owner's routes (SMO_INSTRUCTORS). ``teach``: also the teaching team
+        of the class named in the path (any class's teaching team when the path names none)."""
         async def h(request):
             try:
                 ident = await reg.ident(request)
                 if instructor and not ident.instructor:
                     raise ApiError(403, "instructors-only", "This is for the instructors.")
+                if teach and not ident.instructor:
+                    cid = request.match_info.get("cls")
+                    if not (ident.staff and (cid is None or cid in ident.staff)):
+                        raise ApiError(403, "instructors-only", "This is for the class's teaching team.")
                 if write:
                     reg.check_write(request, ident)
                 return await fn(request, ident)
@@ -183,7 +200,7 @@ def register(app: web.Application, reg: Registry) -> None:
         if cls is None:
             raise ApiError(404, "not-found", "No such class.")
         me = model.by_account(cls, ident.account or "") if ident.account else None
-        if not ident.instructor and (me is None or me.get("status") != "active"):
+        if not ident.teaches(cid) and (me is None or me.get("status") != "active"):
             raise ApiError(404, "not-found", "No such class.")
         return cls, me
 
@@ -194,7 +211,12 @@ def register(app: web.Application, reg: Registry) -> None:
 
     async def r_class(request, ident):
         cls, me = get_cls(request.match_info["cls"], ident)
-        body = model.for_instructor(cls) if ident.instructor else model.for_member(cls, me["id"])
+        if ident.instructor:
+            body = model.for_instructor(cls)
+        elif ident.teaches(cls["id"]):
+            body = model.for_staff(cls)
+        else:
+            body = model.for_member(cls, me["id"])
         return web.json_response(body, headers=_etag(cls.get("rev")))
 
     async def r_design_get(request, ident):
@@ -235,7 +257,8 @@ def register(app: web.Application, reg: Registry) -> None:
         at = reg.now()
         t = snap["timetable"]
         return web.json_response({"time_zone": t.get("time_zone"), "rev": t.get("rev", 0),
-                                  "slots": [timetable.view(p, at) for p in timetable.in_range(ps, a, b)]},
+                                  "slots": [timetable.view(p, at, staff=ident.teaches(p.slot["class"]))
+                                            for p in timetable.in_range(ps, a, b)]},
                                  headers=_etag(t.get("rev")))
 
     async def r_now(request, ident):
@@ -601,7 +624,7 @@ def register(app: web.Application, reg: Registry) -> None:
 
     async def r_staged_get(request, ident):
         cls, _ = get_cls(request.match_info["cls"], ident)
-        if not ident.instructor:
+        if not ident.teaches(cls["id"]):
             raise ApiError(403, "instructors-only", "This is for the instructors.")
         return web.json_response(cls.get("staged") or {}, headers=_etag(cls.get("rev")))
 
@@ -630,6 +653,150 @@ def register(app: web.Application, reg: Registry) -> None:
     async def r_audit(request, ident):
         return web.json_response({"audit": store.audit_tail(200)}, headers={"Cache-Control": "no-store"})
 
+    # ── the owner: teaching team; everyone teaching: the class's settings ──
+    async def r_staff_put(request, ident):
+        body = await _body(request)
+        cls, res = _update(request, ident, "staff.set",
+                           lambda c: model.set_staff(c, body, domain=reg.domain or store.domain))
+        return web.json_response({"staff": res}, headers=_etag(cls["rev"]))
+
+    async def r_settings_put(request, ident):
+        body = await _body(request)
+        cls, res = _update(request, ident, "settings.set", lambda c: model.set_settings(c, body),
+                           detail={k: body.get(k) for k in ("week",) if k in body})
+        week = model.course_week(cls, reg.now().astimezone(tz.zone(store.timetable().get("time_zone"))).date())
+        return web.json_response({"settings": res, "week": week}, headers=_etag(cls["rev"]))
+
+    # ── the teaching team: one class's session ──────────────────────
+    def _class_slots(cid: str) -> list:
+        snap = reg.snapshot()
+        zone = tz.zone(snap["time_zone"])
+        return [p for p in timetable.placed(snap["timetable"].get("slots") or [], zone) if p.slot["class"] == cid]
+
+    async def r_teach(request, ident):
+        """Today's slots and the next sessions of one class, with the private picks of its
+        simulator slots, the start points, what the agent did, and the course week."""
+        cid = request.match_info["cls"]
+        cls, _ = get_cls(cid, ident)
+        at = reg.now()
+        zone = tz.zone(store.timetable().get("time_zone"))
+        today = at.astimezone(zone).date()
+        ps = _class_slots(cid)
+        cur = [p for p in timetable.current(ps, at) if not p.slot.get("draft")]
+        todays = [p for p in ps if p.start.astimezone(zone).date() == today]
+        nxt = [p for p in timetable.upcoming(ps, at) if not p.slot.get("draft")][:6]
+        picks = store.picks()
+        agent_state = store.get_json("agent_state.json", {}) or {}
+        sim_soon = [p for p in timetable.upcoming(ps, at - timedelta(hours=4)) if p.slot["kind"] == "sim"][:12]
+
+        def v(p):
+            d = timetable.view(p, at, staff=True)
+            if p.slot["kind"] == "sim":
+                d["pick"] = picks.get(p.id)
+                d["agent"] = {k: (agent_state.get(k) or {}).get(p.id) for k in ("loaded", "saved")}
+            return d
+        return web.json_response({
+            "at": tz.utc_iso(at), "class": {"id": cid, "title": cls["title"]},
+            "role": "owner" if ident.instructor else ident.staff.get(cid),
+            "week": model.course_week(cls, today), "settings": cls.get("settings") or {"week": None},
+            "now": [v(p) for p in cur], "today": [v(p) for p in todays], "next": [v(p) for p in nxt],
+            "sim_slots": [v(p) for p in sim_soon],
+            "link_up": await reg.link_up(), "can_drive": reg.agent is not None,
+            "scenarios": {c["id"]: c["scenarios"] for c in catalog.sim_configs()},
+            "start_points": catalog.known_breakpoints(None if store.read_only else store.root),
+        }, headers={"Cache-Control": "no-store"})
+
+    def _sim_slot(cid: str, sid: str):
+        p = next((p for p in _class_slots(cid) if p.id == sid), None)
+        if p is None or p.slot["kind"] != "sim":
+            raise ApiError(404, "not-found", "No simulator slot of this class with that id.")
+        return p
+
+    async def r_pick_get(request, ident):
+        cid, sid = request.match_info["cls"], request.match_info["sid"]
+        get_cls(cid, ident)
+        _sim_slot(cid, sid)
+        return web.json_response({"slot": sid, "pick": store.picks().get(sid)}, headers={"Cache-Control": "no-store"})
+
+    async def r_pick_put(request, ident):
+        cid, sid = request.match_info["cls"], request.match_info["sid"]
+        get_cls(cid, ident)
+        p = _sim_slot(cid, sid)
+        body = await _body(request)
+        names = body.get("failures") or []
+        if not isinstance(names, list):
+            raise ApiError(400, "bad-body", "failures: a list of scenario names")
+        known = {s for c in catalog.sim_configs() if c["id"] == (p.slot.get("sim") or {}).get("config", "eosat1")
+                 for s in c["scenarios"]}
+        out = []
+        for n in names[:8]:
+            n = str(n or "").strip()[:80]
+            if not n:
+                continue
+            if known and n not in known:
+                raise ApiError(400, "bad-scenario", f"{n!r} is not a scenario of this configuration.")
+            if n not in out:
+                out.append(n)
+        note = str(body.get("note") or "").strip()[:400]
+        pick = {"failures": out, "note": note} if (out or note) else None
+        res = store.set_pick(sid, pick, by=ident.account, cls=cid)
+        return web.json_response({"slot": sid, "pick": res}, headers={"Cache-Control": "no-store"})
+
+    async def r_drive(request, ident):
+        """Drive the simulator during this class's slot: load a start point, freeze, resume,
+        start or stop a scenario. Through the space link, as the instructor console does."""
+        cid = request.match_info["cls"]
+        get_cls(cid, ident)
+        body = await _body(request)
+        action = str(body.get("action") or "")
+        if reg.agent is None:
+            raise ApiError(409, "no-link", "This server does not drive the simulator (laptop or fixture run).")
+        if not await reg.link_up():
+            raise ApiError(409, "no-link", "The simulator is not connected. It runs only in simulator slots.")
+        at = reg.now()
+        ps = _class_slots(cid)
+        p = next((x for x in ps if x.slot["kind"] == "sim" and not x.slot.get("draft")
+                  and x.start - timedelta(minutes=15) <= at < x.end + timedelta(minutes=10)), None)
+        if p is None and not ident.instructor:
+            raise ApiError(409, "not-in-slot", "No simulator slot of this class is in force now.")
+        sim = (p.slot.get("sim") if p else None) or {}
+        name = str(body.get("name") or "").strip()[:120]
+        if action == "load":
+            allowed = {b["name"] for b in catalog.known_breakpoints(None if store.read_only else store.root)}
+            allowed |= {(sim.get("start") or {}).get("name") or "", *(sim.get("also") or [])}
+            ok_saved = name.startswith(f"{cid}-") and name.endswith("-end")
+            if not name or (name not in allowed and not ok_saved):
+                raise ApiError(400, "bad-breakpoint", "Choose one of the start points offered.")
+            ok, why = await reg.agent.load(name)
+            if ok and body.get("hold", True):
+                await reg.agent.sim_command({"type": "freeze"})
+        elif action in ("freeze", "resume"):
+            ok, why = await reg.agent.sim_command({"type": action})
+        elif action == "scenario":
+            cfg = sim.get("config") or "eosat1"
+            known = {x for c in catalog.sim_configs() if c["id"] == cfg for x in c["scenarios"]}
+            if name not in known:
+                raise ApiError(400, "bad-scenario", "Choose one of the scenarios offered.")
+            ok, why = await reg.agent.sim_command({"type": "start_scenario", "name": name})
+        elif action == "stop_scenario":
+            ok, why = await reg.agent.sim_command({"type": "stop_scenario"})
+        else:
+            raise ApiError(400, "bad-action", "action: load, freeze, resume, scenario or stop_scenario")
+        # the audit and the log name the action and the slot, never a scenario name
+        store.audit(ident.account, f"sim.{action}", cls=cid,
+                    detail={"slot": p.id if p else None, "ok": ok, **({"name": name} if action == "load" else {})})
+        if not ok:
+            raise ApiError(409, "sim-refused", f"The simulator did not do it ({why[:80]}).")
+        return web.json_response({"done": action, "slot": p.id if p else None}, headers={"Cache-Control": "no-store"})
+
+    # ── the owner: today and what needs attention ──────────────────
+    async def r_today(request, ident):
+        from . import attention
+        snap = reg.snapshot()
+        at = reg.now()
+        return web.json_response(attention.today(snap, store, at=at, link_up=await reg.link_up()),
+                                 headers={"Cache-Control": "no-store"})
+
     R = app.router
     R.add_get("/api/registry/me", handler(r_me))
     R.add_get("/api/registry/csrf", handler(r_csrf))
@@ -644,15 +811,15 @@ def register(app: web.Application, reg: Registry) -> None:
     R.add_post("/api/registry/timetable/import", handler(r_tt_import, write=True, instructor=True))
     R.add_get("/api/registry/classes/{cls}", handler(r_class))
     R.add_get("/api/registry/classes/{cls}/design-roles", handler(r_design_get))
-    R.add_put("/api/registry/classes/{cls}/design-roles", handler(r_design_put, write=True, instructor=True))
+    R.add_put("/api/registry/classes/{cls}/design-roles", handler(r_design_put, write=True, teach=True))
     R.add_get("/api/registry/classes/{cls}/ops", handler(r_ops_get))
-    R.add_put("/api/registry/classes/{cls}/ops", handler(r_ops_put, write=True, instructor=True))
+    R.add_put("/api/registry/classes/{cls}/ops", handler(r_ops_put, write=True, teach=True))
     R.add_get("/api/registry/classes/{cls}/teams", handler(r_teams_get))
-    R.add_put("/api/registry/classes/{cls}/teams", handler(r_teams_put, write=True, instructor=True))
-    R.add_get("/api/registry/classes/{cls}/staged", handler(r_staged_get, instructor=True))
-    R.add_put("/api/registry/classes/{cls}/staged/{name}", handler(r_staged_put, write=True, instructor=True))
-    R.add_delete("/api/registry/classes/{cls}/staged/{name}", handler(r_staged_del, write=True, instructor=True))
-    R.add_post("/api/registry/classes/{cls}/staged/{name}/apply", handler(r_staged_apply, write=True, instructor=True))
+    R.add_put("/api/registry/classes/{cls}/teams", handler(r_teams_put, write=True, teach=True))
+    R.add_get("/api/registry/classes/{cls}/staged", handler(r_staged_get, teach=True))
+    R.add_put("/api/registry/classes/{cls}/staged/{name}", handler(r_staged_put, write=True, teach=True))
+    R.add_delete("/api/registry/classes/{cls}/staged/{name}", handler(r_staged_del, write=True, teach=True))
+    R.add_post("/api/registry/classes/{cls}/staged/{name}/apply", handler(r_staged_apply, write=True, teach=True))
     R.add_put("/api/registry/classes/{cls}/missions", handler(r_missions_put, write=True, instructor=True))
     R.add_get("/api/registry/admin/classes", handler(r_classes, instructor=True))
     R.add_post("/api/registry/admin/classes", handler(r_class_create, write=True, instructor=True))
@@ -669,6 +836,13 @@ def register(app: web.Application, reg: Registry) -> None:
     R.add_post("/api/registry/admin/platform/extend", handler(r_extend, write=True, instructor=True))
     R.add_post("/api/registry/admin/platform/session", handler(r_session, write=True, instructor=True))
     R.add_get("/api/registry/admin/audit", handler(r_audit, instructor=True))
+    R.add_get("/api/registry/admin/today", handler(r_today, instructor=True))
+    R.add_put("/api/registry/admin/classes/{cls}/staff", handler(r_staff_put, write=True, instructor=True))
+    R.add_put("/api/registry/classes/{cls}/settings", handler(r_settings_put, write=True, teach=True))
+    R.add_get("/api/registry/teach/{cls}", handler(r_teach, teach=True))
+    R.add_get("/api/registry/teach/{cls}/picks/{sid}", handler(r_pick_get, teach=True))
+    R.add_put("/api/registry/teach/{cls}/picks/{sid}", handler(r_pick_put, write=True, teach=True))
+    R.add_post("/api/registry/teach/{cls}/sim", handler(r_drive, write=True, teach=True))
 
 
 def from_env(*, domain: str, link_state=None, env=None) -> Registry:

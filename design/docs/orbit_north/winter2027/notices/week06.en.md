@@ -17,9 +17,9 @@ Thank you all: every subteam presented. Marks and the boards' actions come back 
 
 Due **Thursday 25 February at 23:59** (Toronto time).
 
-- **PDR report.** One team document with a named section per subteam, with the review package exported from SpaceCDF. Upload to "W06 PDR report".
+- **PDR report.** One team document with a named section per subteam, with the review package, the verification matrix and the corrected test plan exported from SpaceCDF in annex. Upload to "W06 PDR report".
 - **Individual reflection.** Fill in the template: your reflection on the design process, and your feedback on the design tool and on the course so far. Upload to "W06 Individual reflection".
-- **Videos.** Watch the introduction to operations videos (course site, week 7). Nothing to upload.
+- **Before next class (required, about 23 minutes of video).** Watch: Introduction to operations: from the design to the control room (4 min); A tour of the operations tools (7 min); NOM-001: working through a procedure card (5 min); The life of a telecommand, from acceptance to completion (7 min). These are listed first in the week 7 section of the course site; everything under "Optional resources" is a bonus. Nothing to upload.
 
 Everything is submitted in Brightspace, in the folder named in each item. Add your AI-use note to each file.
 

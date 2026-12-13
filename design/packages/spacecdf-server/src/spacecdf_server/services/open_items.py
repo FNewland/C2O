@@ -42,7 +42,7 @@ _DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 #: change-proposal statuses that are no longer open (L's table)
 CHANGE_DONE = ("accepted", "approved", "rejected", "closed", "implemented", "withdrawn")
 FIELDS = ("code", "kind", "title", "description", "owner_seat", "status", "blocks_gate", "due", "condition",
-          "fallback", "resolution", "source_ref", "links", "data")
+          "fallback", "resolution", "source_ref", "links", "data", "level", "raised_by")
 
 
 def gate_index(g: str | None) -> int:
@@ -76,7 +76,27 @@ def row_dict(r: Any) -> dict[str, Any]:
             "owner_seat": r.owner_seat, "status": r.status, "blocks_gate": r.blocks_gate, "due": r.due,
             "condition": r.condition, "fallback": r.fallback, "resolution": r.resolution, "source_ref": r.source_ref,
             "links": dict(r.links_json or {}), "data": dict(r.data_json or {}), "origin": r.origin,
-            "source": "register", "editable": True, "created_at": _iso(r.created_at), "updated_at": _iso(r.updated_at)}
+            "source": "register", "editable": True, "created_at": _iso(r.created_at), "updated_at": _iso(r.updated_at),
+            "level": getattr(r, "level", "") or default_level(r.owner_seat, r.kind),
+            "raised_by": getattr(r, "raised_by", "") or ""}
+
+
+def default_level(owner_seat: str | None, kind: str | None = None) -> str:
+    """The level of an item that was stored without one (WP6): a PI decision, a change and the Team
+    leader's items are mission level; Systems' items system level; a domain seat's subsystem."""
+    from ..seats import config as seats_cfg
+    if kind in ("pi_decision", "change"):
+        return "mission"
+    k = seats_cfg.kind(owner_seat or "") if owner_seat else ""
+    if owner_seat in ("team_leader", "customer") or k == "lead":
+        return "mission"
+    if owner_seat == "mission_analyst":
+        return "mission"
+    if k == "systems":
+        return "system"
+    if k == "domain":
+        return "subsystem"
+    return "mission"
 
 
 def clean(body: dict[str, Any], partial: bool = False) -> dict[str, Any]:
@@ -93,7 +113,7 @@ def clean(body: dict[str, Any], partial: bool = False) -> dict[str, Any]:
             continue
         v = "" if v is None else str(v)
         lim = {"code": 32, "kind": 24, "title": 240, "owner_seat": 48, "status": 16, "blocks_gate": 16, "due": 10,
-               "source_ref": 64}.get(k, 4000)
+               "source_ref": 64, "level": 16, "raised_by": 255}.get(k, 4000)
         out[k] = v.strip()[:lim]
     if "kind" in out and out["kind"] not in STORED_KINDS:
         raise ValueError(f"kind must be one of {', '.join(STORED_KINDS)}")
@@ -107,6 +127,12 @@ def clean(body: dict[str, Any], partial: bool = False) -> dict[str, Any]:
         raise ValueError("due must be YYYY-MM-DD")
     if "owner_seat" in out and out["owner_seat"]:
         out["owner_seat"] = seat_for_label(out["owner_seat"]) or out["owner_seat"]
+    if out.get("level"):
+        from ..seats.roles import LEVELS, norm_level
+        lv = norm_level(out["level"])
+        if lv is None:
+            raise ValueError(f"level must be one of {', '.join(LEVELS)}")
+        out["level"] = lv
     if not partial and not (out.get("title") or out.get("code")):
         raise ValueError("an open item needs a title or a code")
     return out
@@ -140,7 +166,9 @@ async def create(study_id: str, body: dict[str, Any], origin: str = "user") -> d
                           blocks_gate=d.get("blocks_gate", ""), due=d.get("due", ""), condition=d.get("condition", ""),
                           fallback=d.get("fallback", ""), resolution=d.get("resolution", ""),
                           source_ref=d.get("source_ref", ""), links_json=d.get("links") or None,
-                          data_json=d.get("data") or None, origin=origin, order=int(n))
+                          data_json=d.get("data") or None, origin=origin, order=int(n),
+                          level=d.get("level") or default_level(d.get("owner_seat"), d.get("kind")),
+                          raised_by=d.get("raised_by", ""))
         s.add(row)
         await s.commit()
         await s.refresh(row)
@@ -240,7 +268,8 @@ async def _rid_items(study_id: str, study: Any) -> list[dict[str, Any]]:
                     "status": "open" if r["status"] in RID_OPEN else "closed", "blocks_gate": _next_gate([], canon),
                     "due": r["due_date"], "condition": "", "fallback": "", "resolution": r["closure_evidence"],
                     "source_ref": r["gate"], "links": {"criterion": r["criterion_id"]} if r["criterion_id"] else {},
-                    "data": {"severity": r["severity"], "raised_at": r["gate"]}, "source": "review", "editable": False})
+                    "data": {"severity": r["severity"], "raised_at": r["gate"]}, "source": "review", "editable": False,
+                    "level": default_level(r["owner_seat"], r["kind"])})
     return out
 
 
@@ -258,15 +287,21 @@ def _trade_items(study: Any) -> list[dict[str, Any]]:
                         "due": dec.get("due") or "", "condition": dec.get("condition") or "",
                         "fallback": dec.get("fallback") or "", "resolution": "", "source_ref": tid,
                         "links": {"risks": list(dec.get("risks") or []), "trade": tid}, "data": {},
-                        "source": "trade", "editable": False})
+                        "source": "trade", "editable": False, "level": _trade_level(st)})
         elif st.get("status") != "decided" and st.get("level") in ("mission", "system", "architecture") and st.get("gate"):
             out.append({"id": f"trade:{tid}", "code": tid, "kind": "undecided_trade",
                         "title": f"{tid} {st.get('title') or ''}".strip()[:240],
                         "description": st.get("recommendation") or "", "owner_seat": st.get("seat") or "",
                         "status": "open", "blocks_gate": st.get("gate"), "due": "", "condition": "", "fallback": "",
                         "resolution": "", "source_ref": tid, "links": {"trade": tid}, "data": {},
-                        "source": "trade", "editable": False})
+                        "source": "trade", "editable": False, "level": _trade_level(st)})
     return out
+
+
+def _trade_level(st: dict[str, Any]) -> str:
+    from ..seats.roles import norm_level
+    lv = str(st.get("level") or "")
+    return "system" if lv == "architecture" else (norm_level(lv) or default_level(st.get("seat")))
 
 
 async def _change_items(study_id: str) -> list[dict[str, Any]]:
@@ -283,13 +318,16 @@ async def _change_items(study_id: str) -> list[dict[str, Any]]:
                     "status": "closed" if done else "open", "blocks_gate": c.get("decision_gate") or "",
                     "due": "", "condition": "", "fallback": "", "resolution": c.get("status") if done else "",
                     "source_ref": c.get("source_trade") or "", "links": {"change": c["id"]}, "data": {"status": c.get("status")},
-                    "source": "change", "editable": False})
+                    "source": "change", "editable": False, "level": "mission"})
     return out
 
 
 async def register(study_id: str, study: Any, *, blocks_gate: str | None = None, exact: bool = False,
-                   include_closed: bool = False) -> dict[str, Any]:
-    """The joined register (see the module doc), filtered by the gate the items block."""
+                   include_closed: bool = False, level: str | None = None, level_mode: str = "exact",
+                   roles: list[str] | None = None) -> dict[str, Any]:
+    """The joined register (see the module doc), filtered by the gate the items block, and (WP6)
+    by the level in work (``exact`` or ``upto``: that level and the ones above it) and the owning
+    seats (``roles``: the seats of the role in work; unowned items are kept)."""
     items = [*await list_stored(study_id), *await _rid_items(study_id, study), *_trade_items(study),
              *await _change_items(study_id)]
     # a change with a stored mirror (code) is listed once: the change itself
@@ -316,8 +354,13 @@ async def register(study_id: str, study: Any, *, blocks_gate: str | None = None,
     items = keep
     canon, _order = _profile_canon(study, blocks_gate)
     sel = []
+    from ..seats.roles import level_matches
     for i in items:
         if not include_closed and i["status"] != "open":
+            continue
+        if level and not level_matches(i.get("level"), level, level_mode):
+            continue
+        if roles and i.get("owner_seat") and i["owner_seat"] not in roles:
             continue
         if blocks_gate:
             gi, ci = gate_index(i.get("blocks_gate")), gate_index(canon)
@@ -331,7 +374,36 @@ async def register(study_id: str, study: Any, *, blocks_gate: str | None = None,
         by_gate.setdefault(i.get("blocks_gate") or "", []).append(i["code"] or i["id"])
     counts = {"total": len(sel), "open": sum(1 for i in sel if i["status"] == "open"),
               "by_kind": {k: sum(1 for i in sel if i["kind"] == k) for k in KINDS if any(i["kind"] == k for i in sel)}}
-    return {"items": sel, "by_gate": by_gate, "counts": counts, "blocks_gate": canon if blocks_gate else None}
+    counts["by_level"] = {lv: sum(1 for i in sel if i.get("level") == lv) for lv in
+                          ("mission", "segment", "system", "subsystem", "unit")}
+    return {"items": sel, "by_gate": by_gate, "counts": counts, "blocks_gate": canon if blocks_gate else None,
+            "level": level}
+
+
+async def raise_level(study_id: str, item_id: str, by: str, reason: str = "") -> dict[str, Any] | None:
+    """An issue moves to the level above (subsystem → system …), keeping where it came from."""
+    from ..db.engine import get_session_factory
+    from ..db.models_changes import OpenItemRow
+    from ..seats.roles import level_above
+    async with get_session_factory()() as s:
+        row = await s.get(OpenItemRow, item_id)
+        if row is None or row.study_id != study_id:
+            return None
+        cur = row.level or default_level(row.owner_seat, row.kind)
+        up = level_above(cur)
+        if up is None:
+            raise ValueError("the item is already at mission level")
+        hist = list((row.data_json or {}).get("raised") or [])
+        hist.append({"from": cur, "to": up, "by": by, "reason": reason[:500],
+                     "at": datetime.now(timezone.utc).isoformat()})
+        row.data_json = {**dict(row.data_json or {}), "raised": hist}
+        row.level = up
+        if up in ("mission", "segment", "system") and row.owner_seat and row.owner_seat not in ("team_leader", "systems_engineer"):
+            row.data_json = {**row.data_json, "previous_owner": row.owner_seat}
+            row.owner_seat = "systems_engineer" if up == "system" else "team_leader"
+        await s.commit()
+        await s.refresh(row)
+        return row_dict(row)
 
 
 async def record_resolution(study_id: str, conflict: dict[str, Any], rationale: str, seat: str, by: str = "") -> dict[str, Any]:

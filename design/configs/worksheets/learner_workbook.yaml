@@ -10,118 +10,238 @@ where_map: design/configs/worksheets/where_map.yaml
 worksheets:
 - id: LW-1.1
   number: '1.1'
-  title: {en: Introduction to Space Mission Design, fr: Introduction à la conception de missions spatiales}
+  title: {en: The Mission Need, fr: Le besoin de mission}
   phase: prep
   applies:
     tools: [design]
-    steps: ['wizard:home']
-    tabs: [blocks]
+    steps: ['wizard:problem', 'wizard:stakeholders']
+    tabs: [trace]
     levels: [0]
     gates: [mdr]
   questions:
   - id: A
-    text: {en: 'Part A: The 17 SE Processes – SpaceCDF Mapping', fr: 'Partie A : Les 17 processus d''ingénierie
-        système – correspondance avec SpaceCDF'}
+    text: {en: 'Part A: Example Missions', fr: 'Partie A : Exemples de missions'}
     kind: text
-    prompt: {en: 'For each NASA SE process (NPR 7123.1D), identify which SpaceCDF feature implements it.
-        Write the tab name, button, or panel. If the process requires human judgment that the tool cannot
-        automate, mark "Manual" in the last column.', fr: 'Pour chaque processus d''ingénierie système
-        de la NASA (NPR 7123.1D), identifiez la fonctionnalité de SpaceCDF qui le met en œuvre. Indiquez
-        le nom de l''onglet, du bouton ou du panneau. Si le processus exige un jugement humain que l''outil
-        ne peut pas automatiser, inscrivez « Manuel » dans la dernière colonne.'}
+    prompt: {en: 'The instructor presents example missions. For each one discussed, note who needs it
+        and what they need, in words that name no solution.', fr: 'L’enseignant présente des exemples
+        de missions. Pour chacune de celles dont la classe discute, notez qui en a besoin et de quoi,
+        en termes qui ne nomment aucune solution.'}
     points:
-    - {en: 'Reflection: Which processes are well-supported by the tool? Which ones fundamentally require
-        human judgment and cannot be fully automated? Write your answer below:', fr: 'Réflexion : quels
-        processus l''outil prend-il bien en charge ? Lesquels exigent fondamentalement un jugement humain
-        et ne peuvent pas être entièrement automatisés ? Rédigez votre réponse ci-dessous :'}
-    where: [guide, requirements.l0, functions, interfaces, decide.pugh, analyses.design_loop, vv.gates,
-      vv.risks]
-    links: [nasa-seh]
-    book: ['1.3', '1.6']
+    - {en: 'The mission the class chose, and the reasons given in the room:', fr: 'La mission choisie
+        par la classe, et les raisons données dans la salle :'}
+    - {en: 'The one you would have chosen, and why:', fr: 'Celle que vous auriez choisie, et pourquoi
+        :'}
+    book: ['4.1']
   - id: B
-    text: {en: 'Part B: Lifecycle Phase Identification', fr: 'Partie B : Identification des phases du
-        cycle de vie'}
+    text: {en: 'Part B: Stakeholder Analysis Matrix', fr: 'Partie B : Matrice d''analyse des parties prenantes'}
     kind: text
-    prompt: {en: 'For each activity below, identify which NASA lifecycle phase (Pre-A through F) it belongs
-        to and which review gate marks the end of that phase:', fr: 'Pour chacune des activités ci-dessous,
-        indiquez à quelle phase du cycle de vie NASA (de pré-A à F) elle appartient et quel jalon de revue
-        marque la fin de cette phase :'}
-    where: [vv.gates]
-    links: [nasa-seh]
-    book: ['1.4']
+    prompt: {en: 'Identify at least 4 stakeholders for your team''s mission. For each, capture their needs,
+        constraints, priority, and influence level.', fr: 'Identifiez au moins 4 parties prenantes de
+        la mission de votre équipe. Pour chacune, relevez ses besoins, ses contraintes, sa priorité et
+        son niveau d''influence.'}
+    points:
+    - {en: 'Question: Which stakeholder has the most influence over your mission? Do any stakeholders
+        have conflicting needs? If so, how might you resolve the conflict?', fr: 'Question : quelle partie
+        prenante a le plus d''influence sur votre mission ? Certaines parties prenantes ont-elles des
+        besoins contradictoires ? Si oui, comment pourriez-vous résoudre ce conflit ?'}
+    where: [wizard.stakeholders, trace.need]
+    book: ['4.2']
   - id: C
-    text: {en: 'Part C: CDF Position Interaction Analysis', fr: 'Partie C : Analyse des interactions entre
-        postes du CDF'}
+    text: {en: 'Part C: Problem and Need Statement', fr: 'Partie C : Énoncé du problème et du besoin'}
     kind: text
-    prompt: {en: 'For each design conflict below, identify which engineering positions must interact to
-        resolve it. Then briefly describe how you would approach the resolution.', fr: 'Pour chacun des
-        conflits de conception ci-dessous, identifiez les postes d''ingénierie qui doivent interagir pour
-        le résoudre. Décrivez ensuite brièvement comment vous aborderiez sa résolution.'}
+    prompt: {en: 'Write your team''s mission problem statement. It must answer all four questions: What
+        is the problem? Who is affected? What is the impact? What constraints exist?', fr: 'Rédigez l''énoncé
+        du problème de la mission de votre équipe. Il doit répondre aux quatre questions suivantes : quel
+        est le problème ? Qui est concerné ? Quel est l''impact ? Quelles contraintes existent ?'}
     points:
-    - {en: 'Conflict 1: The payload requires 50 W but the solar array can only provide 30 W.', fr: 'Conflit
-        1 : la charge utile demande 50 W, mais le générateur solaire ne peut fournir que 30 W.'}
-    - {en: 'Conflict 2: The reaction wheel vibration exceeds the payload''s pointing stability requirement.',
-      fr: 'Conflit 2 : les vibrations des roues de réaction dépassent l''exigence de stabilité de pointage
-        de la charge utile.'}
-    - {en: 'Conflict 3: The selected orbit (700 km) requires a propulsive deorbit for debris compliance,
-        but there is no mass budget remaining for a propulsion system.', fr: 'Conflit 3 : l''orbite retenue
-        (700 km) impose une désorbitation propulsive pour respecter les règles relatives aux débris, mais
-        il ne reste aucune marge dans le bilan de masse pour un système propulsif.'}
-    - {en: 'Conflict 4: The X-band downlink antenna pattern interferes with the payload''s sensitive optical
-        receiver.', fr: 'Conflit 4 : le diagramme de rayonnement de l''antenne de liaison descendante
-        en bande X interfère avec le récepteur optique sensible de la charge utile.'}
-    links: [esa-cdf]
-    book: ['1.5', '21']
+    - {en: 'Problem Statement:', fr: 'Énoncé du problème :'}
+    - {en: 'Peer Review Checklist (exchange with another team):', fr: 'Liste de vérification pour l''évaluation
+        par les pairs (à échanger avec une autre équipe) :'}
+    where: [wizard.problem, trace.need, vv.gates]
+    book: ['4.1']
   - id: D
-    text: {en: 'Part D: SpaceCDF Tool Exploration', fr: 'Partie D : Exploration de l''outil SpaceCDF'}
+    text: {en: 'Part D: The Needs That Matter Most', fr: 'Partie D : Les besoins qui comptent le plus'}
     kind: text
-    prompt: {en: 'Navigate through the SpaceCDF tool and answer each question:', fr: 'Parcourez l''outil
-        SpaceCDF et répondez à chaque question :'}
+    prompt: {en: Write 2–3 mission objectives. Score each against the quality checklist., fr: Rédigez
+        2 à 3 objectifs de mission. Évaluez chacun d'eux au regard de la liste de critères de qualité.}
     points:
-    - {en: 'Open the readiness checklist in the status bar ("Level 0 readiness n/m"). Which checks does
-        it list for your level, and which are not met yet?', fr: 'Ouvrez la liste de maturité de la barre
-        d''état (« Maturité du niveau 0 : n/m »). Quelles vérifications énumère-t-elle pour votre niveau,
-        et lesquelles ne sont pas encore satisfaites ?'}
-    - {en: 'In V&V › Review Gates, what are the MDR exit criteria? Which are must-pass, and which does
-        the tool evaluate automatically rather than leave to you (manual)?', fr: 'Dans V&V › Jalons de
-        revue, quels sont les critères de sortie de la MDR ? Lesquels sont obligatoires, et lesquels l''outil
-        évalue-t-il automatiquement plutôt que de vous les laisser (manuels) ?'}
-    - {en: 'Which seats (engineering positions) can a team choose under Team size (seats), in the last
-        Mission Definition step?', fr: 'Quels postes d''ingénierie une équipe peut-elle choisir sous Taille
-        de l’équipe (postes), à la dernière étape de Définition de la mission ?'}
-    - {en: 'What steps does SpaceCDF guide you through, from left to right (the Mission Definition steps,
-        then the level tabs)?', fr: 'Par quelles étapes SpaceCDF vous guide-t-il, de gauche à droite (les
-        étapes de Définition de la mission, puis les onglets de niveau) ?'}
-    - {en: 'Open the Guide (toolbar) at your level: which learning objectives and tips does it list? In
-        V&V › Review Gates, which criteria does your seat own?', fr: 'Ouvrez le Guide (barre d''outils)
-        à votre niveau : quels objectifs d''apprentissage et conseils énumère-t-il ? Dans V&V › Jalons
-        de revue, quels critères relèvent de votre poste ?'}
-    where: [readiness, vv.gates, wizard.architecture, guide]
-  - id: E
-    text: {en: 'Part E: V-Model Sketch', fr: 'Partie E : Esquisse du cycle en V'}
-    kind: text
-    prompt: {en: 'In the space below, sketch the System-V model from memory. Label each level on both
-        the left side (decomposition) and right side (integration). Draw the horizontal traceability arrows
-        and label them.', fr: 'Dans l''espace ci-dessous, esquissez de mémoire le cycle en V. Nommez chaque
-        niveau sur la branche gauche (décomposition) et sur la branche droite (intégration). Tracez les
-        flèches de traçabilité horizontale et nommez-les.'}
-    book: ['1.2']
+    - {en: 'Objective 1:', fr: 'Objectif 1 :'}
+    - {en: 'Objective 2:', fr: 'Objectif 2 :'}
+    - {en: 'Objective 3 (optional):', fr: 'Objectif 3 (facultatif) :'}
+    where: [wizard.stakeholders, trace, trace.need]
+    book: ['4.3']
   - id: notes
     text: {en: Notes & Reflections, fr: Notes et réflexions}
     kind: text
-    prompt: {en: 'Record key points below, questions you want to follow up on, and connections to your
-        mission concept:', fr: 'Notez ci-dessous les points clés, les questions que vous souhaitez approfondir
-        et les liens avec votre concept de mission :'}
+    prompt: {en: 'Record the decisions made today, the open questions, and what you want to look into
+        before week 2:', fr: 'Consignez les décisions prises aujourd’hui, les questions ouvertes et ce
+        que vous voulez approfondir avant la semaine 2 :'}
 - id: LW-1.2
   number: '1.2'
-  title: {en: Canadian Space Ecosystem & Regulatory Environment, fr: Écosystème spatial canadien et environnement
-      réglementaire}
+  title: {en: Ways of Meeting the Need, fr: Les façons de répondre au besoin}
   phase: exercise
   applies:
     tools: [design]
-    steps: []
-    tabs: [requirements]
+    steps: ['wizard:alternatives']
+    tabs: [decide]
     levels: [0]
+    gates: [mdr]
+  questions:
+  - id: A
+    text: {en: 'Part A: The Approach Your Table Defends', fr: 'Partie A : La solution que défend votre
+        table'}
+    kind: text
+    points:
+    - {en: 'Approach given to your table:', fr: 'Solution confiée à votre table :'}
+    - {en: 'Its strongest case (which need it serves best, and by how much):', fr: 'Son meilleur argument
+        (le besoin qu’elle sert le mieux, et dans quelle mesure) :'}
+    - {en: 'Its weakest point, stated as another table would state it:', fr: 'Son point le plus faible,
+        tel qu’une autre table le formulerait :'}
+    - {en: 'What would have to be true for this approach to win:', fr: 'Ce qui devrait être vrai pour
+        que cette solution l’emporte :'}
+    book: ['4.6']
+  - id: B
+    text: {en: 'Part B: Trade Study – Space vs Non-Space', fr: 'Partie B : Étude de compromis – solution
+        spatiale ou non spatiale'}
+    kind: text
+    prompt: {en: Complete a trade study evaluating whether a dedicated satellite is the right solution
+        for your mission need., fr: Réalisez une étude de compromis pour déterminer si un satellite dédié
+        est la bonne solution au besoin de votre mission.}
+    points:
+    - {en: 'Decision statement:', fr: 'Énoncé de la décision :'}
+    - {en: 'Alternatives:', fr: 'Solutions envisagées :'}
+    - {en: 'Criteria and Weights (must sum to 1.0):', fr: 'Critères et pondérations (leur somme doit valoir
+        1,0) :'}
+    - {en: 'Scoring Matrix (normalised 0–1):', fr: 'Matrice de notation (normalisée de 0 à 1) :'}
+    - {en: 'Result: The highest-scoring alternative is:', fr: 'Résultat : la solution qui obtient le meilleur
+        score est :'}
+    - {en: 'Decision statement (1 paragraph – include top 2 alternatives and why one was selected over
+        the other):', fr: 'Énoncé de la décision (1 paragraphe – présentez les 2 meilleures solutions
+        et expliquez pourquoi l''une a été préférée à l''autre) :'}
+    - {en: 'Sensitivity check: If you increase the weight of your second-most-important criterion by 20%
+        (and re-normalise), does the ranking change?', fr: 'Contrôle de sensibilité : si vous augmentez
+        de 20 % la pondération de votre deuxième critère le plus important (puis renormalisez), le classement
+        change-t-il ?'}
+    where: [wizard.alternatives, decide.mission_trade, decide.pairwise, decide.pugh, trace.need]
+    book: ['4.5', '4.6', '4.7']
+  - id: C
+    text: {en: 'Part C: The Class Decision', fr: 'Partie C : La décision de la classe'}
+    kind: text
+    points:
+    - {en: 'The approach the class chose:', fr: 'La solution choisie par la classe :'}
+    - {en: 'The reasons two voters gave:', fr: 'Les raisons données par deux votants :'}
+    - {en: 'The approach you would have chosen yourself, and why:', fr: 'La solution que vous auriez choisie
+        vous-même, et pourquoi :'}
+    - {en: 'What evidence would make the class reopen this decision?', fr: 'Quels éléments amèneraient
+        la classe à rouvrir cette décision ?'}
+    where: [wizard.alternatives, decide.mission_trade]
+    book: ['4.6']
+  - id: notes
+    text: {en: Notes & Reflections, fr: Notes et réflexions}
+    kind: text
+- id: LW-1.3
+  number: '1.3'
+  title: {en: Three Choices at Create Mission, fr: Trois choix à la création de la mission}
+  phase: exercise
+  applies:
+    tools: [design]
+    steps: ['wizard:architecture']
+    tabs: [blocks]
+    levels: [0]
+    gates: []
+  questions:
+  - id: A
+    text: {en: 'Part A: Spacecraft Type', fr: 'Partie A : Type d’engin spatial'}
+    kind: text
+    points:
+    - {en: 'Options on the page your table considered:', fr: 'Options de la page examinées par votre table
+        :'}
+    - {en: 'The need that drives the choice:', fr: 'Le besoin qui motive le choix :'}
+    - {en: 'What this choice fixes for other roles (mass limit, volume, power, launch):', fr: 'Ce que
+        ce choix fixe pour les autres rôles (limite de masse, volume, puissance, lancement) :'}
+    - {en: 'What would make the class revisit it:', fr: 'Ce qui amènerait la classe à y revenir :'}
+    where: [wizard.architecture]
+    book: ['12.1']
+  - id: B
+    text: {en: 'Part B: Orbit Type', fr: 'Partie B : Type d’orbite'}
+    kind: text
+    points:
+    - {en: 'Options on the page your table considered:', fr: 'Options de la page examinées par votre table
+        :'}
+    - {en: 'The need that drives the choice (revisit, latitudes covered, lighting, resolution):', fr: 'Le
+        besoin qui motive le choix (revisite, latitudes couvertes, éclairage, résolution) :'}
+    - {en: 'What it costs another choice (launch, power, communications, lifetime):', fr: 'Ce qu’il coûte
+        à un autre choix (lancement, puissance, télécommunications, durée de vie) :'}
+    - {en: 'What would make the class revisit it:', fr: 'Ce qui amènerait la classe à y revenir :'}
+    where: [wizard.architecture]
+    book: ['7.3']
+  - id: C
+    text: {en: 'Part C: Launch Option', fr: 'Partie C : Option de lancement'}
+    kind: text
+    points:
+    - {en: 'Options on the page your table considered:', fr: 'Options de la page examinées par votre table
+        :'}
+    - {en: 'What the option fixes for Structures and for the schedule:', fr: 'Ce que l’option fixe pour
+        Structures et pour le calendrier :'}
+    - {en: 'The risk it carries, and who would own that risk:', fr: 'Le risque qu’elle comporte, et qui
+        en serait responsable :'}
+    - {en: 'What would make the class revisit it:', fr: 'Ce qui amènerait la classe à y revenir :'}
+    where: [wizard.architecture]
+    book: ['3.5']
+  - id: D
+    text: {en: 'Part D: What Is Not Decided Yet', fr: 'Partie D : Ce qui n’est pas encore décidé'}
+    kind: text
+    prompt: {en: 'The page leaves the payload, the communication link, the altitude and inclination, the
+        ground stations, the design life and the mass target for later weeks. For three of them, say which
+        week and which role you expect to decide it, and what that role will need first.', fr: 'La page
+        laisse pour les semaines suivantes la charge utile, la liaison de télécommunications, l’altitude
+        et l’inclinaison, les stations sol, la durée de vie et la masse cible. Pour trois de ces points,
+        indiquez la semaine et le rôle qui, selon vous, en décidera, et ce dont ce rôle aura besoin d’abord.'}
+    where: [wizard.architecture, trace.need]
+  - id: notes
+    text: {en: Notes & Reflections, fr: Notes et réflexions}
+    kind: text
+- id: LW-1.4
+  number: '1.4'
+  title: {en: Preparing Your Mission Concept Review, fr: Préparer votre revue de concept de mission}
+  phase: debrief
+  applies:
+    tools: [design]
+    steps: ['wizard:architecture']
+    tabs: [trace]
+    levels: [0]
+    gates: []
+  questions:
+  - id: A
+    text: {en: 'Part A: Five Slides', fr: 'Partie A : Cinq diapositives'}
+    kind: text
+    prompt: {en: 'Plan one message per slide. Write the sentence you will say, then what the slide shows.',
+      fr: 'Prévoyez un message par diapositive. Écrivez la phrase que vous direz, puis ce que montre la
+        diapositive.'}
+    book: ['4.1', '4.2']
+  - id: B
+    text: {en: 'Part B: One Minute', fr: 'Partie B : Une minute'}
+    kind: text
+    points:
+    - {en: 'Time your first run-through:', fr: 'Durée de votre premier essai :'}
+    - {en: 'What you cut to fit, and why it could go:', fr: 'Ce que vous avez coupé pour tenir dans le
+        temps, et pourquoi cela pouvait partir :'}
+    - {en: 'The one point you want the class to remember:', fr: 'Le point que vous voulez que la classe
+        retienne :'}
+    - {en: 'Where your understanding differs from the room''s, if it does:', fr: 'Là où votre compréhension
+        diffère de celle de la salle, le cas échéant :'}
+  - id: notes
+    text: {en: Notes & Reflections, fr: Notes et réflexions}
+    kind: text
+- id: LW-1.5
+  number: '1.5'
+  title: {en: Canada in Space and the Rules That Apply, fr: Le Canada dans l’espace et les règles applicables}
+  phase: prep
+  applies:
+    tools: [design]
+    steps: ['wizard:home']
+    tabs: [licensing]
+    levels: []
     gates: []
   questions:
   - id: A
@@ -211,156 +331,44 @@ worksheets:
     prompt: {en: 'Record key points below, regulatory questions you need to research further, and implications
         for your mission design:', fr: 'Notez ci-dessous les points clés, les questions réglementaires
         que vous devez approfondir et leurs conséquences sur la conception de votre mission :'}
-- id: LW-1.3
-  number: '1.3'
-  title: {en: International Standards for Space Systems, fr: Normes internationales pour les systèmes
-      spatiaux}
+- id: LW-2.1
+  number: '2.1'
+  title: {en: 'Listening at the MCR, and the Needs of Your Group', fr: 'Écouter la MCR, et les besoins
+      de votre groupe'}
   phase: exercise
   applies:
     tools: [design]
     steps: []
-    tabs: [requirements, vv]
-    levels: [0, 1, 4]
+    tabs: [requirements, trace]
+    levels: [0]
     gates: []
   questions:
   - id: A
-    text: {en: 'Part A: Standard Applicability Matrix', fr: 'Partie A : Matrice d''applicabilité des normes'}
+    text: {en: 'Part A: Listening Sheet', fr: 'Partie A : Fiche d’écoute'}
     kind: text
-    prompt: {en: 'For your team''s mission concept, determine which ECSS and NASA standards apply. For
-        each standard, decide whether it is fully applicable, partially applicable (with tailoring), or
-        not applicable. Justify your decision.', fr: 'Pour le concept de mission de votre équipe, déterminez
-        quelles normes ECSS et NASA s''appliquent. Pour chaque norme, décidez si elle est entièrement
-        applicable, partiellement applicable (avec adaptation) ou non applicable. Justifiez votre décision.'}
+    prompt: {en: 'While others present, note the needs you heard.', fr: 'Pendant les autres présentations,
+        notez les besoins entendus.'}
     points:
-    - {en: 'Question: What is the minimum set of standards your mission MUST comply with regardless of
-        mission class?', fr: 'Question : quel est l''ensemble minimal de normes que votre mission DOIT
-        respecter, quelle que soit sa classe ?'}
-    where: [export, interfaces, diagrams]
-    links: [ecss]
-    book: ['3.2', '3.3', '3.4']
-  - id: B
-    text: {en: 'Part B: CDS Rev 14 Compliance Checklist', fr: 'Partie B : Liste de vérification de conformité
-        à la CDS rév. 14'}
-    kind: text
-    prompt: {en: 'If your mission uses a CubeSat form factor, complete this compliance checklist. If not,
-        skip to Part C.', fr: 'Si votre mission utilise un format CubeSat, remplissez cette liste de vérification
-        de conformité. Sinon, passez à la partie C.'}
-    where: [spacecraft]
-    links: [cds]
-    book: ['3.5', '12.1']
-  - id: C
-    text: {en: 'Part C: Debris Mitigation Compliance', fr: 'Partie C : Conformité en matière d''atténuation
-        des débris'}
-    kind: text
-    prompt: {en: 'Complete the following debris mitigation assessment for your mission orbit:', fr: 'Effectuez
-        l''évaluation suivante de l''atténuation des débris pour l''orbite de votre mission :'}
-    points:
-    - {en: 'Planned orbit altitude:', fr: 'Altitude d''orbite prévue :'}
-    - {en: 'Estimated natural orbital lifetime (without propulsion):', fr: 'Durée de vie orbitale naturelle
-        estimée (sans propulsion) :'}
-    - {en: 'Compliance assessment:', fr: 'Évaluation de la conformité :'}
-    - {en: 'If non-compliant with the 5-year FCC rule, what options exist?', fr: 'Si la mission n''est
-        pas conforme à la règle FCC des 5 ans, quelles options s''offrent à vous ?'}
-    - {en: 'Passivation plan (list all stored energy sources and how you will deplete them at end of life):',
-      fr: 'Plan de passivation (énumérez toutes les sources d''énergie stockée et la manière dont vous
-        les épuiserez en fin de vie) :'}
-    where: [decide.orbit_trade, analyses.dl_dv, export]
-    links: [fcc-5yr, copuos-debris, esa-debris]
-    book: ['3.6', '7.5']
-  - id: D
-    text: {en: 'Part D: Structural Design Margins', fr: 'Partie D : Marges de dimensionnement structural'}
-    kind: text
-    prompt: {en: 'If your mission has preliminary structural design information, calculate the margin
-        of safety:', fr: 'Si vous disposez d''informations préliminaires sur la conception structurale
-        de votre mission, calculez la marge de sécurité :'}
-    points:
-    - {en: 'Worked example: For Al 7075-T6 ($\sigma_{yield}$ = 503 MPa), applied stress = 200 MPa, FoS
-        (yield) = 1.25:', fr: 'Exemple résolu : pour l''Al 7075-T6 ($\sigma_{yield}$ = 503 MPa), contrainte
-        appliquée = 200 MPa, FoS (limite d''élasticité) = 1,25 :'}
-    - {en: 'Your calculation:', fr: 'Votre calcul :'}
-    book: ['12.1']
-  - id: E
-    text: {en: 'Part E: SpaceCDF Compliance Checks', fr: 'Partie E : Vérifications de conformité dans
-        SpaceCDF'}
-    kind: text
-    prompt: {en: 'SpaceCDF has no single compliance panel: each check sits where that part of the design
-        is done. Find them and answer:', fr: 'SpaceCDF n''a pas de panneau de conformité unique : chaque
-        vérification se trouve là où se fait cette partie de la conception. Trouvez-les et répondez :'}
-    points:
-    - {en: 'What is the debris mitigation status of your mission? (Decide › Orbit Trade Study, columns
-        Lifetime, 25-yr and FCC 5-yr; Export › Deorbit & Debris Compliance)', fr: 'Quel est l''état de
-        votre mission en matière d''atténuation des débris ? (Décider › Étude de compromis d''orbite,
-        colonnes Durée de vie, 25 ans et FCC 5 ans ; Exporter › Conformité désorbitation et débris)'}
-    - {en: 'What orbital altitude would be needed to comply with the FCC 5-year rule WITHOUT propulsion?
-        (Compare the natural lifetimes of the candidates in Decide › Orbit Trade Study)', fr: 'Quelle
-        altitude orbitale faudrait-il pour respecter la règle FCC des 5 ans SANS propulsion ? (Comparez
-        la durée de vie naturelle des candidates dans Décider › Étude de compromis d''orbite.)'}
-    - {en: 'Which standards does SpaceCDF cite for your design? (Export › ECSS Compliance Matrix; screens
-        such as Interfaces and Diagrams name the standard they follow)', fr: 'Quelles normes SpaceCDF
-        cite-t-il pour votre conception ? (Exporter › Matrice de conformité ECSS ; des écrans comme Interfaces
-        et Schémas nomment la norme qu''ils suivent)'}
-    - {en: 'Are there any compliance flags (warnings or errors) on your current design? (Analyses › Conflicts)',
-      fr: 'Votre conception actuelle présente-t-elle des signalements de conformité (avertissements ou
-        erreurs) ? (Analyses › Conflits)'}
-    where: [decide.orbit_trade, export, analyses.conflicts]
-  - id: notes
-    text: {en: Notes & Reflections, fr: Notes et réflexions}
-    kind: text
-    prompt: {en: 'Record key points about standards applicability, compliance challenges, and design implications
-        for your mission:', fr: 'Notez les points clés concernant l''applicabilité des normes, les difficultés
-        de conformité et les conséquences sur la conception de votre mission :'}
-- id: LW-1.4
-  number: '1.4'
-  title: {en: 'Mission Needs, Trade Studies & Concept of Operations', fr: 'Besoins de mission, études
-      de compromis et concept d''opérations'}
-  phase: exercise
-  applies:
-    tools: [design]
-    steps: ['wizard:problem', 'wizard:stakeholders', 'wizard:alternatives']
-    tabs: [decide]
-    levels: [0]
-    gates: [mdr]
-  questions:
-  - id: A
-    text: {en: 'Part A: Stakeholder Analysis Matrix', fr: 'Partie A : Matrice d''analyse des parties prenantes'}
-    kind: text
-    prompt: {en: 'Identify at least 4 stakeholders for your team''s mission. For each, capture their needs,
-        constraints, priority, and influence level.', fr: 'Identifiez au moins 4 parties prenantes de
-        la mission de votre équipe. Pour chacune, relevez ses besoins, ses contraintes, sa priorité et
-        son niveau d''influence.'}
-    points:
-    - {en: 'Question: Which stakeholder has the most influence over your mission? Do any stakeholders
-        have conflicting needs? If so, how might you resolve the conflict?', fr: 'Question : quelle partie
-        prenante a le plus d''influence sur votre mission ? Certaines parties prenantes ont-elles des
-        besoins contradictoires ? Si oui, comment pourriez-vous résoudre ce conflit ?'}
-    where: [wizard.stakeholders, trace.need]
+    - {en: 'Stakeholders nobody mentioned:', fr: 'Parties prenantes que personne n’a mentionnées :'}
     book: ['4.2']
   - id: B
-    text: {en: 'Part B: Problem Statement', fr: 'Partie B : Énoncé du problème'}
+    text: {en: 'Part B: The Needs of Your Stakeholder Group', fr: 'Partie B : Les besoins de votre groupe
+        de parties prenantes'}
     kind: text
-    prompt: {en: 'Write your team''s mission problem statement. It must answer all four questions: What
-        is the problem? Who is affected? What is the impact? What constraints exist?', fr: 'Rédigez l''énoncé
-        du problème de la mission de votre équipe. Il doit répondre aux quatre questions suivantes : quel
-        est le problème ? Qui est concerné ? Quel est l''impact ? Quelles contraintes existent ?'}
+    prompt: {en: 'Write each need as your group would say it, with the measure that tells you it is met.
+        Mark at most three as must-have.', fr: 'Écrivez chaque besoin comme votre groupe le formulerait,
+        avec la mesure qui indique qu’il est satisfait. Marquez-en trois au plus comme indispensables.'}
     points:
-    - {en: 'Problem Statement:', fr: 'Énoncé du problème :'}
-    - {en: 'Peer Review Checklist (exchange with another team):', fr: 'Liste de vérification pour l''évaluation
-        par les pairs (à échanger avec une autre équipe) :'}
-    where: [wizard.problem, trace.need, vv.gates]
-    book: ['4.1']
+    - {en: 'Why these three are must-have, and what your group gives up on the others:', fr: 'Pourquoi
+        ces trois-là sont indispensables, et ce à quoi votre groupe renonce pour les autres :'}
+    - {en: 'The need of another table you objected to, and why:', fr: 'Le besoin d’une autre table auquel
+        vous vous êtes opposé, et pourquoi :'}
+    - {en: 'What the class ranked first after the merge, and whether you agree:', fr: 'Ce que la classe
+        a classé en premier après la fusion, et si vous êtes d’accord :'}
+    where: [requirements.l0, trace.need]
+    book: ['4.2', '5.3']
   - id: C
-    text: {en: 'Part C: Mission Objectives', fr: 'Partie C : Objectifs de mission'}
-    kind: text
-    prompt: {en: Write 2–3 mission objectives. Score each against the quality checklist., fr: Rédigez
-        2 à 3 objectifs de mission. Évaluez chacun d'eux au regard de la liste de critères de qualité.}
-    points:
-    - {en: 'Objective 1:', fr: 'Objectif 1 :'}
-    - {en: 'Objective 2:', fr: 'Objectif 2 :'}
-    - {en: 'Objective 3 (optional):', fr: 'Objectif 3 (facultatif) :'}
-    where: [wizard.stakeholders, trace, trace.need]
-    book: ['4.3']
-  - id: D
-    text: {en: 'Part D: MoE / MoP / TPM Trace', fr: 'Partie D : Traçabilité MoE / MoP / TPM'}
+    text: {en: 'Part C: MoE / MoP / TPM Trace', fr: 'Partie C : Traçabilité MoE / MoP / TPM'}
     kind: text
     prompt: {en: 'For your primary objective, trace the measurement hierarchy:', fr: 'Pour votre objectif
         primaire, retracez la hiérarchie des mesures :'}
@@ -375,81 +383,19 @@ worksheets:
         :'}
     links: [nasa-seh]
     book: ['4.3']
-  - id: E
-    text: {en: 'Part E: Trade Study – Space vs Non-Space', fr: 'Partie E : Étude de compromis – solution
-        spatiale ou non spatiale'}
-    kind: text
-    prompt: {en: Complete a trade study evaluating whether a dedicated satellite is the right solution
-        for your mission need., fr: Réalisez une étude de compromis pour déterminer si un satellite dédié
-        est la bonne solution au besoin de votre mission.}
-    points:
-    - {en: 'Decision statement:', fr: 'Énoncé de la décision :'}
-    - {en: 'Alternatives:', fr: 'Solutions envisagées :'}
-    - {en: 'Criteria and Weights (must sum to 1.0):', fr: 'Critères et pondérations (leur somme doit valoir
-        1,0) :'}
-    - {en: 'Scoring Matrix (normalised 0–1):', fr: 'Matrice de notation (normalisée de 0 à 1) :'}
-    - {en: 'Result: The highest-scoring alternative is:', fr: 'Résultat : la solution qui obtient le meilleur
-        score est :'}
-    - {en: 'Decision statement (1 paragraph – include top 2 alternatives and why one was selected over
-        the other):', fr: 'Énoncé de la décision (1 paragraphe – présentez les 2 meilleures solutions
-        et expliquez pourquoi l''une a été préférée à l''autre) :'}
-    - {en: 'Sensitivity check: If you increase the weight of your second-most-important criterion by 20%
-        (and re-normalise), does the ranking change?', fr: 'Contrôle de sensibilité : si vous augmentez
-        de 20 % la pondération de votre deuxième critère le plus important (puis renormalisez), le classement
-        change-t-il ?'}
-    where: [wizard.alternatives, decide.mission_trade, decide.pairwise, decide.pugh, trace.need]
-    book: ['4.5', '4.6', '4.7']
-  - id: F
-    text: {en: 'Part F: Concept of Operations Outline', fr: 'Partie F : Plan du concept d''opérations'}
-    kind: text
-    prompt: {en: 'Document your preliminary ConOps following the NASA SEH Appendix S structure:', fr: 'Documentez
-        votre ConOps préliminaire en suivant la structure de l''annexe S du NASA SEH :'}
-    points:
-    - {en: '1. Mission Architecture:', fr: '1. Architecture de la mission :'}
-    - {en: '2. Orbit-Average Power Budget:', fr: '2. Bilan de puissance moyenne sur l''orbite :'}
-    - {en: '3. Data Budget:', fr: '3. Bilan de données :'}
-    where: [modes.machine, modes.energy, modes.data, diagrams]
-    links: [nasa-seh]
-    book: ['4.8']
-  - id: G
-    text: {en: 'Part G: SpaceCDF Tool Entry', fr: 'Partie G : Saisie dans l''outil SpaceCDF'}
-    kind: text
-    prompt: {en: 'In SpaceCDF, enter your mission need in Mission Definition (steps 1 Problem, 2 Stakeholders,
-        3 Alternatives, 4 Architecture). Then answer:', fr: 'Dans SpaceCDF, saisissez votre besoin de
-        mission dans Définition de la mission (étapes 1 Problème, 2 Parties prenantes, 3 Solutions de
-        rechange, 4 Architecture). Répondez ensuite aux questions suivantes :'}
-    points:
-    - {en: 'In step 1 (Problem), which mission type did you choose, and how does it change the alternatives
-        that step 3 offers?', fr: 'À l''étape 1 (Problème), quel type de mission avez-vous choisi, et
-        comment modifie-t-il les solutions de rechange proposées à l''étape 3 ?'}
-    - {en: 'In step 3 (Alternatives), SpaceCDF analyses the alternatives. Does its ranking match your
-        manual trade study result from Part E?', fr: 'À l''étape 3 (Solutions de rechange), SpaceCDF analyse
-        les solutions de rechange. Son classement correspond-il au résultat de l''étude de compromis manuelle
-        de la partie E ?'}
-    - {en: 'On the Blocks tab at levels 0 and 1, how many segments and systems does your architecture
-        have?', fr: 'Dans l''onglet Blocs, aux niveaux 0 et 1, combien de segments et de systèmes votre
-        architecture comporte-t-elle ?'}
-    - {en: 'In Decide › Orbit Trade Study (level 0), evaluate the orbit options (at least 3 candidates).
-        Which orbit ranks first, and why?', fr: 'Dans Décider › Étude de compromis d''orbite (niveau 0),
-        évaluez les options d''orbite (au moins 3 candidates). Quelle orbite arrive en tête, et pourquoi
-        ?'}
-    where: [wizard.problem, wizard.alternatives, blocks.l1, decide.orbit_trade]
   - id: notes
     text: {en: Notes & Reflections, fr: Notes et réflexions}
     kind: text
-    prompt: {en: 'Record key decisions made today, open questions, and what you want to investigate further:',
-      fr: 'Notez les décisions clés prises aujourd''hui, les questions en suspens et ce que vous souhaitez
-        approfondir :'}
-- id: LW-2.1
-  number: '2.1'
-  title: {en: The System-V and Requirements Engineering, fr: Le cycle en V et l'ingénierie des exigences}
+- id: LW-2.2
+  number: '2.2'
+  title: {en: Requirements, fr: Les exigences}
   phase: exercise
   applies:
     tools: [design]
     steps: []
-    tabs: [requirements, trace]
-    levels: []
-    gates: [srr]
+    tabs: [requirements]
+    levels: [0, 1, 3]
+    gates: [prr, srr]
   questions:
   - id: A
     text: {en: 'Part A: System-V Mapping', fr: 'Partie A : Correspondance avec le cycle en V'}
@@ -496,39 +442,38 @@ worksheets:
         de puissance positive dans tous les modes opérationnels, y compris en éclipse. »'}
     book: ['5.6']
   - id: E
-    text: {en: 'Part E: SpaceCDF Requirements Generation', fr: 'Partie E : Génération des exigences dans
-        SpaceCDF'}
+    text: {en: 'Part E: Your Mission Requirements', fr: 'Partie E : Vos exigences de mission'}
     kind: text
+    prompt: {en: Systems and the team leader turn the merged needs into mission requirements with the
+        Customers. Answer for the requirements your table wrote or reviewed., fr: Ingénierie système et
+        le chef d’équipe transforment avec les Clients les besoins fusionnés en exigences de mission.
+        Répondez pour les exigences que votre table a rédigées ou revues.}
     points:
-    - {en: 'When the study was created, SpaceCDF wrote one mission requirement per objective (Requirements
-        tab, level 0). How many are there, and how many Suggested templates does the tab offer?', fr: 'À
-        la création de l''étude, SpaceCDF a rédigé une exigence de mission par objectif (onglet Exigences,
-        niveau 0). Combien y en a-t-il, et combien de Modèles suggérés l''onglet propose-t-il ?'}
-    - {en: 'Count the requirements at each level (V&V › Requirements gives the totals):', fr: 'Comptez
-        les exigences à chaque niveau (V&V › Exigences donne les totaux) :'}
-    - {en: 'Classify 5 requirements by type:', fr: 'Classez 5 exigences par type :'}
-    - {en: 'Find one requirement that says HOW (implementation) not WHAT. Write it and your correction:',
-      fr: 'Trouvez une exigence qui énonce le COMMENT (mise en œuvre) et non le QUOI. Recopiez-la avec
-        votre correction :'}
-    - {en: 'Set at least 5 requirements to Approved and reject at least 1 (delete or rewrite it). Record
-        your decisions:', fr: 'Passez au moins 5 exigences à l''état Approuvée et rejetez-en au moins
-        1 (supprimez-la ou réécrivez-la). Consignez vos décisions :'}
-    - {en: 'For 5 key requirements, set the verification method on the Requirements tab and choose the
-        phase:', fr: 'Pour 5 exigences clés, choisissez la méthode de vérification dans l''onglet Exigences
-        et indiquez la phase :'}
-    where: [requirements.l0, vv.reqs, requirements.l2]
+    - {en: 'Which need does each mission requirement cover? Name a need that no requirement covers yet,
+        if', fr: 'Quel besoin chaque exigence de mission couvre-t-elle ? Nommez un besoin qu’aucune exigence
+        ne'}
+    - {en: 'Which values (design life, mass target, others) are still to be decided, who owns each, and
+        by', fr: 'Quelles valeurs (durée de vie, masse cible, autres) restent à décider, qui en est responsable,
+        et'}
+    - {en: 'For three requirements, the verification method you chose and why that method and no other:',
+      fr: 'Pour trois exigences, la méthode de vérification choisie, et pourquoi celle-là et pas une autre
+        :'}
+    - {en: 'One requirement you rejected or rewrote, and the reason:', fr: 'Une exigence que vous avez
+        rejetée ou réécrite, et la raison :'}
+    where: [requirements.l0, trace.need, vv.reqs]
+    book: ['5.2', '5.5']
   - id: notes
     text: {en: Notes & Reflections, fr: Notes et réflexions}
     kind: text
-- id: LW-2.2
-  number: '2.2'
-  title: {en: Functional Decomposition and Allocation, fr: Décomposition fonctionnelle et allocation}
+- id: LW-2.3
+  number: '2.3'
+  title: {en: 'Functions, Segments and Modes', fr: 'Fonctions, segments et modes'}
   phase: exercise
   applies:
     tools: [design]
     steps: []
-    tabs: [functions, trace]
-    levels: []
+    tabs: [blocks, functions, modes, ops]
+    levels: [0, 1]
     gates: []
   questions:
   - id: A
@@ -574,36 +519,46 @@ worksheets:
         clés, définissez des critères de performance quantitatifs :'}
     book: ['6.4']
   - id: E
-    text: {en: 'Part E: SpaceCDF Coverage Check', fr: 'Partie E : Vérification de la couverture dans SpaceCDF'}
+    text: {en: 'Part E: Concept of Operations Outline', fr: 'Partie E : Plan du concept d''opérations'}
     kind: text
-    prompt: {en: 'After entering functions in SpaceCDF:', fr: 'Après avoir saisi les fonctions dans SpaceCDF
-        :'}
+    prompt: {en: 'Document your preliminary ConOps following the NASA SEH Appendix S structure:', fr: 'Documentez
+        votre ConOps préliminaire en suivant la structure de l''annexe S du NASA SEH :'}
     points:
-    - {en: 'How many total functions in your tree?', fr: 'Combien de fonctions votre arbre compte-t-il
-        au total ?'}
-    - {en: 'How many leaf functions?', fr: 'Combien de fonctions terminales ?'}
-    - {en: 'How many functions are still unallocated (the "unallocated" tag), and which leaf functions
-        have no requirement tracing to them (Traceability tab)?', fr: 'Combien de fonctions sont encore
-        non allouées (étiquette « non allouée »), et quelles fonctions terminales ne sont reliées à aucune
-        exigence (onglet Traçabilité) ?'}
-    - {en: 'List the uncovered functions and derive requirements for them:', fr: 'Énumérez les fonctions
-        non couvertes et dérivez-en des exigences :'}
-    - {en: 'Are there any functions the tool generated that are NOT appropriate for your mission? List
-        and explain why you removed them:', fr: 'L''outil a-t-il généré des fonctions qui ne conviennent
-        PAS à votre mission ? Énumérez-les et expliquez pourquoi vous les avez supprimées :'}
-    where: [functions, trace]
+    - {en: '1. Mission Architecture:', fr: '1. Architecture de la mission :'}
+    - {en: '2. Orbit-Average Power Budget:', fr: '2. Bilan de puissance moyenne sur l''orbite :'}
+    - {en: '3. Data Budget:', fr: '3. Bilan de données :'}
+    where: [modes.machine, modes.energy, modes.data, diagrams]
+    links: [nasa-seh]
+    book: ['4.8']
+  - id: F
+    text: {en: 'Part F: The Non-Space Segments', fr: 'Partie F : Les segments non spatiaux'}
+    kind: text
+    prompt: {en: 'The ground, launch, user and operations segments are defined in class by the people
+        at those tables. For your segment:', fr: 'Les segments sol, lancement, utilisateurs et exploitation
+        sont définis en classe par les personnes assises à ces tables. Pour votre segment :'}
+    points:
+    - {en: 'What the segment must do (three functions):', fr: 'Ce que le segment doit faire (trois fonctions)
+        :'}
+    - {en: 'Its interfaces with the space segment, and what crosses each:', fr: 'Ses interfaces avec le
+        segment spatial, et ce qui traverse chacune :'}
+    - {en: 'What was decided together, and who disagreed:', fr: 'Ce qui a été décidé ensemble, et qui
+        n’était pas d’accord :'}
+    - {en: 'What is still open, its owner, and when it will be settled:', fr: 'Ce qui reste ouvert, son
+        responsable, et quand ce sera réglé :'}
+    where: [blocks.l1, ops]
+    book: ['8.1', '17.1', '18.1']
   - id: notes
     text: {en: Notes & Reflections, fr: Notes et réflexions}
     kind: text
-- id: LW-2.3
-  number: '2.3'
-  title: {en: Orbit Selection and Mission Architecture, fr: Choix de l'orbite et architecture de la mission}
+- id: LW-2.4
+  number: '2.4'
+  title: {en: The Operational Orbit Trade, fr: Le compromis d’orbite opérationnelle}
   phase: exercise
   applies:
     tools: [design]
-    steps: ['wizard:architecture']
+    steps: []
     tabs: [decide, analyses]
-    levels: [0, 1]
+    levels: [0]
     gates: []
   questions:
   - id: A
@@ -623,13 +578,24 @@ worksheets:
     links: [esa-orbits, celestrak]
     book: ['7.1', '7.2']
   - id: B
-    text: {en: 'Part B: Orbit Trade Matrix', fr: 'Partie B : Matrice de compromis d''orbite'}
+    text: {en: 'Part B: The Options and the Criteria', fr: 'Partie B : Les options et les critères'}
     kind: text
-    prompt: {en: 'From Decide › Orbit Trade Study (level 0), record the top 3 candidates:', fr: 'Relevez
-        dans Décider › Étude de compromis d''orbite (niveau 0) les 3 meilleures orbites candidates :'}
     points:
-    - {en: 'Selected orbit:', fr: 'Orbite retenue :'}
+    - {en: 'Options your table nominated, and why each is worth comparing:', fr: 'Options proposées par
+        votre table, et pourquoi chacune mérite d’être comparée :'}
+    - {en: 'The criterion your table proposed, and the need it serves:', fr: 'Le critère proposé par votre
+        table, et le besoin qu’il sert :'}
+    - {en: 'Criteria and weights the room set:', fr: 'Critères et poids fixés dans la salle :'}
+    - {en: 'The inputs the scores rest on, and who confirmed each (or accepted a default):', fr: 'Les
+        entrées sur lesquelles reposent les scores, et qui a confirmé chacune (ou accepté une valeur par
+        défaut) :'}
+    - {en: 'Result:', fr: 'Résultat :'}
+    - {en: 'Do you agree with the score? Why or why not?', fr: 'Êtes-vous d’accord avec le score ? Pourquoi
+        ?'}
+    - {en: 'What would change the ranking (a weight, an input, a missing option)?', fr: 'Qu’est-ce qui
+        changerait le classement (un poids, une entrée, une option manquante) ?'}
     where: [decide.orbit_trade]
+    book: ['7.3', '7.4']
   - id: C
     text: {en: 'Part C: Debris Compliance', fr: 'Partie C : Conformité en matière de débris'}
     kind: text
@@ -657,95 +623,191 @@ worksheets:
   - id: notes
     text: {en: Notes & Reflections, fr: Notes et réflexions}
     kind: text
-- id: LW-2.4
-  number: '2.4'
-  title: {en: 'Mission Architecture – Segments, Interfaces, and Budgets', fr: 'Architecture de la mission
-      – segments, interfaces et bilans'}
+- id: LW-2.5
+  number: '2.5'
+  title: {en: The Ground Segment and Contact Time, fr: Le segment sol et le temps de contact}
   phase: exercise
   applies:
     tools: [design]
     steps: []
-    tabs: [blocks, interfaces, icd, budget]
-    levels: [0, 1, 2]
+    tabs: [analyses, decide, blocks]
+    levels: [1]
     gates: []
   questions:
   - id: A
-    text: {en: 'Part A: Mass Budget', fr: 'Partie A : Bilan de masse'}
+    text: {en: 'Part A: Ground Station Contact Analysis', fr: 'Partie A : Analyse des contacts avec la
+        station sol'}
     kind: text
-    prompt: {en: 'Complete from your SpaceCDF design (or estimate if pre-run). Budget › Mass shows each
-        element''s nominal value (current best estimate) and maturity margin, and the 25 % system margin
-        on top; compare them with the 20 % equipment margin used here:', fr: 'Complétez à partir de votre
-        conception SpaceCDF (ou par estimation si l''outil n''a pas encore été utilisé). Bilans › Masse
-        affiche la valeur nominale (meilleure estimation actuelle) et la marge de maturité de chaque élément,
-        puis la marge système de 25 % ; comparez-les à la marge d''équipement de 20 % utilisée ici :'}
     points:
-    - {en: 'Show margin calculation:', fr: 'Détaillez le calcul de la marge :'}
-    where: [budget.mass, vv.budget]
-    book: ['8.4']
+    - {en: Calculate contact time and data volume per pass for your mission., fr: Calculez la durée de
+        contact et le volume de données par passage pour votre mission.}
+    - {en: 'Maximum slant range:', fr: 'Distance oblique maximale :'}
+    - {en: 'Average pass duration (approximate):', fr: 'Durée moyenne d''un passage (approximative) :'}
+    - {en: 'Data volume per pass:', fr: 'Volume de données par passage :'}
+    where: [analyses.ground, decide.contacts]
+    links: [esa-estrack]
+    book: ['11.7', '17.2']
   - id: B
-    text: {en: 'Part B: Power Budget by Mode', fr: 'Partie B : Bilan de puissance par mode'}
+    text: {en: 'Part B: Data Budget Closure', fr: 'Partie B : Bouclage du bilan de données'}
     kind: text
-    prompt: {en: 'Modes › Power by mode lists each unit''s power in the tool''s modes (LEOP, Commissioning,
-        Nominal, Imaging, Downlink, Safe, Survival); use Nominal for Idle. Eclipse is a case, not a mode:
-        Modes › Energy per orbit shows how each mode fares through the eclipse.', fr: 'Modes › Puissance
-        par mode donne la puissance de chaque unité dans les modes de l''outil (LEOP, mise en service,
-        nominal, prise de vue, liaison descendante, survie, survie extrême) ; utilisez le mode nominal
-        pour la veille. L''éclipse est un cas, pas un mode : Modes › Énergie par orbite montre comment
-        chaque mode traverse l''éclipse.'}
     points:
-    - {en: 'Orbit-average power calculation (show working):', fr: 'Calcul de la puissance moyenne sur
-        l''orbite (détaillez) :'}
-    - {en: 'SA power required:', fr: 'Puissance requise du générateur solaire :'}
-    where: [modes.power, modes.energy, budget.power]
-    book: ['8.4', '9.1']
+    - {en: 'Does the data budget close? Y / N', fr: 'Le bilan de données est-il bouclé ? O / N'}
+    where: [analyses.ground, modes.data]
   - id: C
-    text: {en: 'Part C: Interface Identification', fr: 'Partie C : Identification des interfaces'}
+    text: {en: 'Part C: Ground Station Network Design', fr: 'Partie C : Conception du réseau de stations
+        sol'}
     kind: text
-    prompt: {en: 'List the 5 most critical interfaces in your design:', fr: 'Énumérez les 5 interfaces
-        les plus critiques de votre conception :'}
     points:
-    - {en: 'Write 2 formal interface requirements for your most critical pair:', fr: 'Rédigez 2 exigences
-        d''interface formelles pour votre paire la plus critique :'}
-    - {en: 'IR-001:', fr: 'IR-001 :'}
-    - {en: 'IR-002:', fr: 'IR-002 :'}
-    where: [interfaces, icd, diagrams, requirements.l2]
-    book: ['8.3']
+    - {en: 'Total ground segment cost estimate:', fr: 'Estimation du coût total du segment sol :'}
+    where: [analyses.ground, decide.ground_trade]
+    links: [esa-estrack]
+    book: ['17.1', '17.5']
   - id: D
-    text: {en: 'Part D: Conflict Resolution', fr: 'Partie D : Résolution de conflit'}
+    text: {en: 'Part D: LEOP Timeline', fr: 'Partie D : Chronologie de la LEOP'}
     kind: text
-    prompt: {en: 'From Analyses › Conflicts (or an amber block on the Spacecraft tab), identify one conflict:',
-      fr: 'Dans Analyses › Conflits (ou d''après un bloc orange de l''onglet Satellite), identifiez un
-        conflit :'}
-    points:
-    - {en: 'Conflict description:', fr: 'Description du conflit :'}
-    - {en: 'Severity: Critical / Major / Minor', fr: 'Gravité : critique / majeure / mineure'}
-    - {en: 'Resolution options considered:', fr: 'Options de résolution envisagées :'}
-    - {en: 'Selected resolution:', fr: 'Résolution retenue :'}
-    - {en: 'Rationale:', fr: 'Justification :'}
-    where: [analyses.conflicts, spacecraft, electrical]
-  - id: E
-    text: {en: 'Part E: Budget Health Check', fr: 'Partie E : Contrôle de l''état des bilans'}
+    prompt: {en: 'Construct the LEOP timeline for the first 72 hours after separation:', fr: 'Construisez
+        la chronologie de la LEOP pour les 72 premières heures après la séparation :'}
+    where: [modes.machine, diagrams, ops]
+    book: ['17.4', '18.1']
+  - id: notes
+    text: {en: Notes & Reflections, fr: Notes et réflexions}
     kind: text
-    prompt: {en: 'From the Budget tab (Mass, Power, Data, Cost) and V&V › Budget Rollup, record each budget:',
-      fr: 'Dans l''onglet Bilans (Masse, Puissance, Données, Coût) et dans V&V › Bilans consolidés, relevez
-        chaque bilan :'}
+    prompt: {en: 'What is the most challenging aspect of your ground segment design? What would you do
+        differently with more budget?', fr: 'Quel est l''aspect le plus difficile de la conception de
+        votre segment sol ? Que feriez-vous différemment avec un budget plus important ?'}
+- id: LW-2.6
+  number: '2.6'
+  title: {en: A Simple Trade Study of Your Own, fr: Une étude de compromis simple}
+  phase: exercise
+  applies:
+    tools: [design]
+    steps: []
+    tabs: [decide]
+    levels: [0, 1, 2, 3]
+    gates: []
+  questions:
+  - id: A
+    text: {en: 'Part A: The Decision', fr: 'Partie A : La décision'}
+    kind: text
     points:
-    - {en: 'Which budget is tightest?', fr: 'Quel bilan est le plus tendu ?'}
-    - {en: 'What single design change would improve it?', fr: 'Quelle modification de conception unique
-        l''améliorerait ?'}
-    where: [budget.mass, budget.power, budget.data, budget.cost, vv.budget]
+    - {en: 'The decision statement (what is being chosen, for which need):', fr: 'L’énoncé de la décision
+        (ce qui est choisi, pour quel besoin) :'}
+    - {en: 'Options (at least two, one of which may be the current baseline):', fr: 'Options (au moins
+        deux, dont éventuellement la référence actuelle) :'}
+    where: [decide.pugh]
+    book: ['4.5']
+  - id: B
+    text: {en: 'Part B: Criteria and Weights', fr: 'Partie B : Critères et poids'}
+    kind: text
+    points:
+    - {en: 'How you set the weights:', fr: 'Comment vous avez fixé les poids :'}
+    where: [decide.pugh, decide.pairwise]
+    book: ['4.5']
+  - id: C
+    text: {en: 'Part C: Result and Sensitivity', fr: 'Partie C : Résultat et sensibilité'}
+    kind: text
+    points:
+    - {en: 'Highest-scoring option:', fr: 'Option la mieux notée :'}
+    - {en: 'Does a 20 % change in the weight of your second criterion change the ranking?', fr: 'Une variation
+        de 20 % du poids de votre deuxième critère change-t-elle le classement ?'}
+    - {en: 'The decision, with the runner-up and why it lost:', fr: 'La décision, avec l’option classée
+        deuxième et la raison de son échec :'}
+    where: [decide.pugh]
+    book: ['4.5']
   - id: notes
     text: {en: Notes & Reflections, fr: Notes et réflexions}
     kind: text
 - id: LW-3.1
   number: '3.1'
+  title: {en: Working in Your Role, fr: Travailler dans votre rôle}
+  phase: exercise
+  applies:
+    tools: [design]
+    steps: []
+    tabs: [requirements, blocks, budget, analyses]
+    levels: [2]
+    gates: []
+  questions:
+  - id: A
+    text: {en: 'Part A: What Your Subsystem Must Do', fr: 'Partie A : Ce que votre sous-système doit faire'}
+    kind: text
+    points:
+    - {en: 'Requirements already on your subsystem (codes):', fr: 'Exigences déjà portées par votre sous-système
+        (codes) :'}
+    - {en: 'Two requirements that are missing, each traced to a need:', fr: 'Deux exigences manquantes,
+        chacune reliée à un besoin :'}
+    where: [requirements.l2, trace]
+    book: ['5.4']
+  - id: B
+    text: {en: 'Part B: The Numbers You Need, and From Whom', fr: 'Partie B : Les valeurs dont vous avez
+        besoin, et de qui'}
+    kind: text
+    points:
+    - {en: 'Defaults you accepted, and why you could live with each for now:', fr: 'Valeurs par défaut
+        acceptées, et pourquoi chacune vous convient pour l’instant :'}
+    where: [blocks.params, analyses.design_loop]
+  - id: C
+    text: {en: 'Part C: Two Options Compared', fr: 'Partie C : Deux options comparées'}
+    kind: text
+    points:
+    - {en: 'The option you carry, and what would make you switch:', fr: 'L’option retenue, et ce qui vous
+        ferait changer :'}
+    where: [analyses.design_loop, blocks.params]
+    book: ['8.4']
+  - id: D
+    text: {en: 'Part D: Proposals Sent and Answered', fr: 'Partie D : Propositions envoyées et reçues'}
+    kind: text
+    points:
+    - {en: 'Sent:', fr: 'Envoyées :'}
+    - {en: 'Received:', fr: 'Reçues :'}
+  - id: E
+    text: {en: 'Part E: CDF Position Interaction Analysis', fr: 'Partie E : Analyse des interactions entre
+        postes du CDF'}
+    kind: text
+    prompt: {en: 'For each design conflict below, identify which engineering positions must interact to
+        resolve it. Then briefly describe how you would approach the resolution.', fr: 'Pour chacun des
+        conflits de conception ci-dessous, identifiez les postes d''ingénierie qui doivent interagir pour
+        le résoudre. Décrivez ensuite brièvement comment vous aborderiez sa résolution.'}
+    points:
+    - {en: 'Conflict 1: The payload requires 50 W but the solar array can only provide 30 W.', fr: 'Conflit
+        1 : la charge utile demande 50 W, mais le générateur solaire ne peut fournir que 30 W.'}
+    - {en: 'Conflict 2: The reaction wheel vibration exceeds the payload''s pointing stability requirement.',
+      fr: 'Conflit 2 : les vibrations des roues de réaction dépassent l''exigence de stabilité de pointage
+        de la charge utile.'}
+    - {en: 'Conflict 3: The selected orbit (700 km) requires a propulsive deorbit for debris compliance,
+        but there is no mass budget remaining for a propulsion system.', fr: 'Conflit 3 : l''orbite retenue
+        (700 km) impose une désorbitation propulsive pour respecter les règles relatives aux débris, mais
+        il ne reste aucune marge dans le bilan de masse pour un système propulsif.'}
+    - {en: 'Conflict 4: The X-band downlink antenna pattern interferes with the payload''s sensitive optical
+        receiver.', fr: 'Conflit 4 : le diagramme de rayonnement de l''antenne de liaison descendante
+        en bande X interfère avec le récepteur optique sensible de la charge utile.'}
+    links: [esa-cdf]
+    book: ['1.5', '21']
+  - id: F
+    text: {en: 'Part F: The First Roll-Up', fr: 'Partie F : Le premier bilan consolidé'}
+    kind: text
+    points:
+    - {en: 'Where the design is over its limits, and by how much:', fr: 'Là où la conception dépasse ses
+        limites, et de combien :'}
+    - {en: 'The overrun that touches your subsystem, and what you could give back:', fr: 'Le dépassement
+        qui touche votre sous-système, et ce que vous pourriez rendre :'}
+    where: [budget.mass, budget.power, vv.budget]
+    book: ['8.4']
+  - id: notes
+    text: {en: Notes & Reflections, fr: Notes et réflexions}
+    kind: text
+    prompt: {en: 'Record key points below, questions you want to follow up on, and connections to your
+        mission concept:', fr: 'Notez ci-dessous les points clés, les questions que vous souhaitez approfondir
+        et les liens avec votre concept de mission :'}
+- id: LW-3.2
+  number: '3.2'
   title: {en: Power System and Thermal Control Design, fr: Conception du sous-système d'alimentation électrique
       et du contrôle thermique}
   phase: exercise
   applies:
     tools: [design]
     steps: []
-    tabs: [budget, analyses, spacecraft]
+    tabs: [budget, analyses, spacecraft, modes, electrical]
     levels: [2, 3]
     gates: []
   questions:
@@ -800,10 +862,12 @@ worksheets:
     where: [analyses.physics_thermal, decide.arch]
     book: ['9.4']
   - id: D
-    text: {en: 'Part D: SpaceCDF Verification', fr: 'Partie D : Vérification avec SpaceCDF'}
+    text: {en: 'Part D: Your Hand Result Against the Analysis', fr: 'Partie D : Votre résultat manuel
+        comparé à l’analyse'}
     kind: text
-    prompt: {en: 'Compare your hand calculations to SpaceCDF values:', fr: 'Comparez vos calculs manuels
-        aux valeurs de SpaceCDF :'}
+    prompt: {en: Mission simulation and Physics run once their inputs are confirmed. Compare your hand
+        results with theirs., fr: Simulation de mission et Physique s’exécutent une fois leurs entrées
+        confirmées. Comparez vos résultats manuels aux leurs.}
     where: [analyses.dl_power, analyses.physics_thermal]
   - id: justification
     text: {en: Decision Justification, fr: Justification des décisions}
@@ -824,15 +888,15 @@ worksheets:
   - id: notes
     text: {en: Notes & Reflections, fr: Notes et réflexions}
     kind: text
-- id: LW-3.2
-  number: '3.2'
+- id: LW-3.3
+  number: '3.3'
   title: {en: Attitude and Orbit Control System (AOCS), fr: Système de contrôle d'attitude et d'orbite
       (SCAO)}
   phase: exercise
   applies:
     tools: [design]
     steps: []
-    tabs: [analyses, spacecraft]
+    tabs: [analyses, spacecraft, aocs]
     levels: [2, 3]
     gates: []
   questions:
@@ -890,11 +954,16 @@ worksheets:
     where: [analyses.physics_aocs]
     book: ['10.4']
   - id: E
-    text: {en: 'Part E: SpaceCDF Verification', fr: 'Partie E : Vérification avec SpaceCDF'}
+    text: {en: 'Part E: Your Hand Result Against the Analysis', fr: 'Partie E : Votre résultat manuel
+        comparé à l’analyse'}
     kind: text
-    prompt: {en: 'Compare your hand calculations to the AOCS section of Analyses › Physics (mass / AOCS
-        / thermal):', fr: 'Comparez vos calculs manuels à la section SCAO d''Analyses › Physique (masse
-        / AOCS / thermique) :'}
+    prompt: {en: 'The Physics analysis computes disturbance torques and the wheel margin once the component
+        masses, positions and the pointing requirement are confirmed.', fr: L’analyse Physique calcule
+        les couples perturbateurs et la marge des roues une fois confirmés les masses et positions des
+        composants et l’exigence de pointage.}
+    points:
+    - {en: 'Which inputs explain the difference, and which result do you carry into the budget?', fr: 'Quelles
+        entrées expliquent l’écart, et quel résultat reportez-vous dans le bilan ?'}
     where: [analyses.physics_aocs]
   - id: justification
     text: {en: Decision Justification, fr: Justification des décisions}
@@ -914,15 +983,15 @@ worksheets:
   - id: notes
     text: {en: Notes & Reflections, fr: Notes et réflexions}
     kind: text
-- id: LW-3.3
-  number: '3.3'
+- id: LW-3.4
+  number: '3.4'
   title: {en: Communications and Link Budget Design, fr: Conception des télécommunications et bilan de
       liaison}
   phase: exercise
   applies:
     tools: [design]
     steps: []
-    tabs: [analyses]
+    tabs: [analyses, data, tmtc, licensing]
     levels: [1, 2, 3]
     gates: []
   questions:
@@ -965,11 +1034,15 @@ worksheets:
     where: [modes.data, analyses.ground, analyses.dl_link, budget.data]
     book: ['11.9']
   - id: D
-    text: {en: 'Part D: SpaceCDF Comparison', fr: 'Partie D : Comparaison avec SpaceCDF'}
+    text: {en: 'Part D: Your Hand Result Against the Analysis', fr: 'Partie D : Votre résultat manuel
+        comparé à l’analyse'}
     kind: text
-    prompt: {en: 'Open Analyses › Design loop (link and data) and Analyses › Ground segment, and compare:',
-      fr: 'Ouvrez Analyses › Boucle de conception (liaison et données) et Analyses › Segment sol, puis
-        comparez :'}
+    prompt: {en: 'The Ground segment analysis gives contact time and data returned once the orbit, the
+        stations and the rates are confirmed.', fr: 'L’analyse Segment sol donne le temps de contact et
+        les données rapatriées une fois l’orbite, les stations et les débits confirmés.'}
+    points:
+    - {en: 'Where do the two disagree, and what does the difference tell you about your assumptions?',
+      fr: 'Où les deux divergent-ils, et que vous apprend l’écart sur vos hypothèses ?'}
     where: [analyses.dl_link, analyses.ground]
   - id: E
     text: {en: 'Part E: Modulation and Coding Selection', fr: 'Partie E : Choix de la modulation et du
@@ -1003,15 +1076,14 @@ worksheets:
   - id: notes
     text: {en: Notes & Reflections, fr: Notes et réflexions}
     kind: text
-- id: LW-3.4
-  number: '3.4'
-  title: {en: 'Structure, Propulsion, and Equipment Selection', fr: 'Structure, propulsion et choix des
-      équipements'}
+- id: LW-3.5
+  number: '3.5'
+  title: {en: Structure and Propulsion, fr: Structure et propulsion}
   phase: exercise
   applies:
     tools: [design]
     steps: []
-    tabs: [spacecraft, blocks, budget]
+    tabs: [spacecraft, budget, licensing]
     levels: [3]
     gates: []
   questions:
@@ -1054,37 +1126,6 @@ worksheets:
     - {en: 'Fraction of total spacecraft mass:', fr: 'Fraction de la masse totale du satellite :'}
     where: [decide.arch, analyses.dl_dv, decide.orbit_trade, equipment.propulsion]
     book: ['12.2', '7.5']
-  - id: D
-    text: {en: 'Part D: Equipment Selection Log', fr: 'Partie D : Journal de choix des équipements'}
-    kind: text
-    prompt: {en: 'Using the Equipment Catalog (Blocks tab inside a subsystem, level 3), select components
-        for each category:', fr: 'À l''aide du Catalogue des équipements (onglet Blocs dans un sous-système,
-        niveau 3), choisissez les composants de chaque catégorie :'}
-    points:
-    - {en: 'Parametric estimate (from Session 2.4):', fr: 'Estimation paramétrique (séance 2.4) :'}
-    - {en: 'Equipment-based total:', fr: 'Total fondé sur les équipements :'}
-    - {en: 'Difference:', fr: 'Écart :'}
-    - {en: 'Any incompatibilities detected? (RF band mismatch, voltage mismatch, interface conflict)',
-      fr: 'Des incompatibilités ont-elles été détectées ? (bande RF, tension ou interface incompatibles)'}
-    where: [equipment, budget.mass, electrical, databus]
-  - id: E
-    text: {en: 'Part E: Component Trade Study', fr: 'Partie E : Étude de compromis sur un composant'}
-    kind: text
-    points:
-    - {en: 'Subsystem traded:', fr: 'Sous-système étudié :'}
-    - {en: 'Winner:', fr: 'Option retenue :'}
-    - {en: 'Rationale (beyond the numbers):', fr: 'Justification (au-delà des chiffres) :'}
-    where: [decide.pairwise, decide.pugh, equipment]
-    book: ['4.5', '12.4']
-  - id: F
-    text: {en: 'Part F: Final Budget Health Check', fr: 'Partie F : Contrôle final de l''état des bilans'}
-    kind: text
-    prompt: {en: 'After equipment selection, record final budget status:', fr: 'Après le choix des équipements,
-        consignez l''état final des bilans :'}
-    points:
-    - {en: 'Any budget that does not close?', fr: 'Un bilan n''est-il pas bouclé ?'}
-    - {en: 'Proposed fix:', fr: 'Correction proposée :'}
-    where: [budget.mass, budget.power, vv.budget, analyses.conflicts]
   - id: justification
     text: {en: Decision Justification, fr: Justification des décisions}
     kind: text
@@ -1104,256 +1145,89 @@ worksheets:
   - id: notes
     text: {en: Notes & Reflections, fr: Notes et réflexions}
     kind: text
-- id: LW-4.1
-  number: '4.1'
-  title: {en: Equipment Selection & Bill of Materials, fr: Choix des équipements et nomenclature}
+- id: LW-3.6
+  number: '3.6'
+  title: {en: Standards That Apply to Your Subsystem, fr: Les normes qui s’appliquent à votre sous-système}
   phase: exercise
   applies:
     tools: [design]
     steps: []
-    tabs: [blocks, budget, interfaces, icd]
-    levels: [3]
+    tabs: [spacecraft, vv]
+    levels: [2, 4]
+    gates: [srr]
+  questions:
+  - id: A
+    text: {en: 'Part A: Standard Applicability Matrix', fr: 'Partie A : Matrice d''applicabilité des normes'}
+    kind: text
+    prompt: {en: 'For your team''s mission concept, determine which ECSS and NASA standards apply. For
+        each standard, decide whether it is fully applicable, partially applicable (with tailoring), or
+        not applicable. Justify your decision.', fr: 'Pour le concept de mission de votre équipe, déterminez
+        quelles normes ECSS et NASA s''appliquent. Pour chaque norme, décidez si elle est entièrement
+        applicable, partiellement applicable (avec adaptation) ou non applicable. Justifiez votre décision.'}
+    points:
+    - {en: 'Question: What is the minimum set of standards your mission MUST comply with regardless of
+        mission class?', fr: 'Question : quel est l''ensemble minimal de normes que votre mission DOIT
+        respecter, quelle que soit sa classe ?'}
+    where: [export, interfaces, diagrams]
+    links: [ecss]
+    book: ['3.2', '3.3', '3.4']
+  - id: B
+    text: {en: 'Part B: CDS Rev 14 Compliance Checklist', fr: 'Partie B : Liste de vérification de conformité
+        à la CDS rév. 14'}
+    kind: text
+    prompt: {en: 'If your mission uses a CubeSat form factor, complete this compliance checklist. If not,
+        skip to Part C.', fr: 'Si votre mission utilise un format CubeSat, remplissez cette liste de vérification
+        de conformité. Sinon, passez à la partie C.'}
+    where: [spacecraft]
+    links: [cds]
+    book: ['3.5', '12.1']
+  - id: C
+    text: {en: 'Part C: Debris Mitigation Compliance', fr: 'Partie C : Conformité en matière d''atténuation
+        des débris'}
+    kind: text
+    prompt: {en: 'Complete the following debris mitigation assessment for your mission orbit:', fr: 'Effectuez
+        l''évaluation suivante de l''atténuation des débris pour l''orbite de votre mission :'}
+    points:
+    - {en: 'Planned orbit altitude:', fr: 'Altitude d''orbite prévue :'}
+    - {en: 'Estimated natural orbital lifetime (without propulsion):', fr: 'Durée de vie orbitale naturelle
+        estimée (sans propulsion) :'}
+    - {en: 'Compliance assessment:', fr: 'Évaluation de la conformité :'}
+    - {en: 'If non-compliant with the 5-year FCC rule, what options exist?', fr: 'Si la mission n''est
+        pas conforme à la règle FCC des 5 ans, quelles options s''offrent à vous ?'}
+    - {en: 'Passivation plan (list all stored energy sources and how you will deplete them at end of life):',
+      fr: 'Plan de passivation (énumérez toutes les sources d''énergie stockée et la manière dont vous
+        les épuiserez en fin de vie) :'}
+    where: [decide.orbit_trade, analyses.dl_dv, export]
+    links: [fcc-5yr, copuos-debris, esa-debris]
+    book: ['3.6', '7.5']
+  - id: D
+    text: {en: 'Part D: Structural Design Margins', fr: 'Partie D : Marges de dimensionnement structural'}
+    kind: text
+    prompt: {en: 'If your mission has preliminary structural design information, calculate the margin
+        of safety:', fr: 'Si vous disposez d''informations préliminaires sur la conception structurale
+        de votre mission, calculez la marge de sécurité :'}
+    points:
+    - {en: 'Worked example: For Al 7075-T6 ($\sigma_{yield}$ = 503 MPa), applied stress = 200 MPa, FoS
+        (yield) = 1.25:', fr: 'Exemple résolu : pour l''Al 7075-T6 ($\sigma_{yield}$ = 503 MPa), contrainte
+        appliquée = 200 MPa, FoS (limite d''élasticité) = 1,25 :'}
+    - {en: 'Your calculation:', fr: 'Votre calcul :'}
+    book: ['12.1']
+  - id: notes
+    text: {en: Notes & Reflections, fr: Notes et réflexions}
+    kind: text
+    prompt: {en: 'Record key points about standards applicability, compliance challenges, and design implications
+        for your mission:', fr: 'Notez les points clés concernant l''applicabilité des normes, les difficultés
+        de conformité et les conséquences sur la conception de votre mission :'}
+- id: LW-3.7
+  number: '3.7'
+  title: {en: Cost Estimate, fr: Estimation des coûts}
+  phase: exercise
+  applies:
+    tools: [design]
+    steps: []
+    tabs: [budget, analyses]
+    levels: [2]
     gates: []
-  questions:
-  - id: A
-    text: {en: 'Part A: Make/Buy/Reuse Decisions', fr: 'Partie A : Décisions faire, acheter ou réutiliser'}
-    kind: text
-    prompt: {en: 'For each subsystem, document the procurement decision and rationale:', fr: 'Pour chaque
-        sous-système, documentez la décision d''approvisionnement et sa justification :'}
-    where: [equipment, vv.maturity]
-    links: [nasa-trl]
-    book: ['13.1', '13.2']
-  - id: B
-    text: {en: 'Part B: Bill of Materials (BOM)', fr: 'Partie B : Nomenclature (BOM)'}
-    kind: text
-    prompt: {en: 'Complete the BOM from V&V › BOM (your Equipment Catalog selections; part number and
-        ECCN are not in SpaceCDF):', fr: 'Complétez la nomenclature à partir de V&V › Nomenclature (vos
-        choix dans le Catalogue des équipements ; la référence et l''ECCN ne figurent pas dans SpaceCDF)
-        :'}
-    where: [vv.bom]
-    book: ['13.3']
-  - id: C
-    text: {en: 'Part C: Budget Tracking', fr: 'Partie C : Suivi des bilans'}
-    kind: text
-    prompt: {en: 'After all selections, record the live budget values from the Budget tab and the V&V
-        › BOM totals:', fr: 'Une fois tous les choix effectués, relevez les valeurs des bilans en temps
-        réel dans l''onglet Bilans et les totaux de V&V › Nomenclature :'}
-    where: [budget.mass, budget.power, vv.bom]
-  - id: D
-    text: {en: 'Part D: Export Control Assessment', fr: 'Partie D : Évaluation au titre du contrôle des
-        exportations'}
-    kind: text
-    prompt: {en: 'List any components that may require export licences:', fr: 'Énumérez les composants
-        susceptibles d''exiger une licence d''exportation :'}
-    where: [vv.bom]
-    links: [ecl-guide]
-    book: ['2.8', '13.4']
-  - id: E
-    text: {en: 'Part E: Interface Compatibility Check', fr: 'Partie E : Vérification de la compatibilité
-        des interfaces'}
-    kind: text
-    prompt: {en: 'For each selected component, verify interface compatibility:', fr: 'Pour chaque composant
-        retenu, vérifiez la compatibilité des interfaces :'}
-    where: [electrical, databus, interfaces, analyses.ground]
-    book: ['13.5']
-  - id: F
-    text: {en: 'Part F: Interface Incompatibility Resolution', fr: 'Partie F : Résolution d''une incompatibilité
-        d''interface'}
-    kind: text
-    prompt: {en: 'Describe one interface incompatibility found during selection and how you resolved it:',
-      fr: 'Décrivez une incompatibilité d''interface constatée lors du choix des équipements et la manière
-        dont vous l''avez résolue :'}
-    points:
-    - {en: 'Issue:', fr: 'Problème :'}
-    - {en: 'Components involved:', fr: 'Composants concernés :'}
-    - {en: 'Root cause:', fr: 'Cause première :'}
-    - {en: 'Resolution chosen:', fr: 'Résolution retenue :'}
-    - {en: 'Impact on budget:', fr: 'Incidence sur les bilans :'}
-    where: [electrical, databus, analyses.conflicts]
-  - id: notes
-    text: {en: Notes & Reflections, fr: Notes et réflexions}
-    kind: text
-    prompt: {en: 'What was the most difficult equipment selection decision? Why?', fr: 'Quelle a été la
-        décision de choix d''équipement la plus difficile ? Pourquoi ?'}
-- id: LW-4.2
-  number: '4.2'
-  title: {en: Verification & Validation Planning, fr: Planification de la vérification et de la validation}
-  phase: exercise
-  applies:
-    tools: [design]
-    steps: []
-    tabs: [vv]
-    levels: []
-    gates: [pdr]
-  questions:
-  - id: A
-    text: {en: 'Part A: ATIR(D) Method Assignment', fr: 'Partie A : Attribution des méthodes ATIR(D)'}
-    kind: text
-    prompt: {en: 'For 10 key requirements from your SpaceCDF V&V Matrix, assign the verification method
-        and justify:', fr: 'Pour 10 exigences clés de votre Matrice V&V (V&V Matrix) dans SpaceCDF, attribuez
-        la méthode de vérification et justifiez-la :'}
-    points:
-    - {en: 'Summary count: Analysis:', fr: 'Décompte : analyse :'}
-    where: [vv.reqs, requirements.l0, analyses.vv, export]
-    book: ['5.5', '14.2', '14.4']
-  - id: B
-    text: {en: 'Part B: Dual-Method Requirements', fr: 'Partie B : Exigences à double méthode'}
-    kind: text
-    prompt: {en: 'Identify 3 requirements that need BOTH analysis (early confidence) AND test (final proof):',
-      fr: 'Identifiez 3 exigences qui nécessitent À LA FOIS une analyse (confiance précoce) ET un essai
-        (preuve finale) :'}
-    book: ['14.2']
-  - id: C
-    text: {en: 'Part C: Environmental Test Sequence', fr: 'Partie C : Séquence d''essais d''environnement'}
-    kind: text
-    prompt: {en: 'For your selected launch vehicle, specify the complete proto-flight test sequence:',
-      fr: 'Pour le lanceur retenu, spécifiez la séquence complète d''essais protovol :'}
-    points:
-    - {en: 'Launch vehicle:', fr: 'Lanceur :'}
-    - {en: 'Total test campaign duration estimate:', fr: 'Durée totale estimée de la campagne d''essais
-        :'}
-    links: [gevs]
-    book: ['14.3']
-  - id: D
-    text: {en: 'Part D: Vibration Test Profile', fr: 'Partie D : Profil de l''essai de vibrations'}
-    kind: text
-    prompt: {en: 'Record the random vibration PSD profile from your launch vehicle PUG:', fr: 'Relevez
-        le profil de DSP des vibrations aléatoires dans le manuel utilisateur (PUG) de votre lanceur :'}
-    points:
-    - {en: 'Overall gRMS (calculated):', fr: 'gRMS global (calculé) :'}
-    - {en: 'Show your calculation:', fr: 'Détaillez votre calcul :'}
-    links: [rideshare-pug, gevs]
-    book: ['14.3']
-  - id: E
-    text: {en: 'Part E: TVAC Cycle Profile', fr: 'Partie E : Profil d''un cycle TVAC'}
-    kind: text
-    prompt: {en: 'Sketch or describe one TVAC cycle:', fr: 'Esquissez ou décrivez un cycle TVAC :'}
-    points:
-    - {en: 'Hot extreme: +', fr: 'Extrême chaud : +'}
-    - {en: 'Ramp rate:', fr: 'Vitesse de rampe :'}
-    - {en: 'Functional test at each extreme? Y / N Duration of functional test:', fr: 'Essai fonctionnel
-        à chaque extrême ? O / N Durée de l''essai fonctionnel :'}
-    - {en: 'Calculate time for one cycle:', fr: 'Calculez la durée d''un cycle :'}
-    - {en: 'Total TVAC campaign:', fr: 'Campagne TVAC totale :'}
-    links: [gevs]
-    book: ['14.3']
-  - id: F
-    text: {en: 'Part F: Waiver Identification', fr: 'Partie F : Identification des dérogations'}
-    kind: text
-    prompt: {en: 'Are there any requirements that cannot be verified by the standard method? Document
-        potential waivers:', fr: 'Certaines exigences ne peuvent-elles pas être vérifiées par la méthode
-        standard ? Documentez les dérogations potentielles :'}
-    where: [analyses.vv, vv.reqs]
-    book: ['14.4']
-  - id: notes
-    text: {en: Notes & Reflections, fr: Notes et réflexions}
-    kind: text
-    prompt: {en: 'Which environmental test do you consider most critical for your mission? Why?', fr: 'Quel
-        essai d''environnement jugez-vous le plus critique pour votre mission ? Pourquoi ?'}
-- id: LW-4.3
-  number: '4.3'
-  title: {en: 'Risk, Interfaces & FMECA', fr: 'Risques, interfaces et AMDEC'}
-  phase: exercise
-  applies:
-    tools: [design]
-    steps: []
-    tabs: [vv, interfaces, decide]
-    levels: [2, 3, 4]
-    gates: []
-  questions:
-  - id: A
-    text: {en: 'Part A: Risk Register', fr: 'Partie A : Registre des risques'}
-    kind: text
-    prompt: {en: Identify at least 5 technical risks for your mission design. Score each on the 5x5 matrix.,
-      fr: Identifiez au moins 5 risques techniques pour la conception de votre mission. Attribuez à chacun
-        un score sur la matrice 5 x 5.}
-    points:
-    - {en: 'Scoring reminder: L x C = Score. Low (1-4), Medium (5-9), High (10-15), Critical (16-25).',
-      fr: 'Rappel du calcul : L x C = score (L = vraisemblance, likelihood ; C = conséquence). Faible
-        (1-4), moyen (5-9), élevé (10-15), critique (16-25).'}
-    - {en: 'How many risks are High or Critical (before mitigation)?', fr: 'Combien de risques sont élevés
-        ou critiques (avant réduction) ?'}
-    - {en: 'How many remain High or Critical after mitigation?', fr: 'Combien restent élevés ou critiques
-        après réduction ?'}
-    where: [vv.risks]
-    links: [nasa-risk]
-    book: ['15.1', '15.2']
-  - id: B
-    text: {en: 'Part B: 5x5 Risk Matrix Plot', fr: 'Partie B : Report sur la matrice des risques 5 x 5'}
-    kind: text
-    prompt: {en: Plot your risks on the matrix below. Write the risk number in the appropriate cell.,
-      fr: Reportez vos risques sur la matrice ci-dessous. Inscrivez le numéro du risque dans la case appropriée.}
-    where: [vv.risks, diagrams]
-  - id: C
-    text: {en: 'Part C: N-Squared (N^2) Interface Matrix', fr: 'Partie C : Matrice d''interfaces N-carré
-        (N^2)'}
-    kind: text
-    prompt: {en: 'Fill in the interface matrix for your mission''s subsystems. Use abbreviations: - P
-        = Power (electrical) - D = Data (I2C, SPI, UART, CAN, RS-422) - R = RF (coaxial) - M = Mechanical
-        (mounting, alignment) - T = Thermal (conductive/radiative)', fr: 'Remplissez la matrice d''interfaces
-        des sous-systèmes de votre mission. Utilisez les abréviations suivantes : - P = puissance (électrique)
-        - D = données (I2C, SPI, UART, CAN, RS-422) - R = RF (coaxial) - M = mécanique (fixation, alignement)
-        - T = thermique (conductif/radiatif)'}
-    points:
-    - {en: 'Total number of interfaces identified:', fr: 'Nombre total d''interfaces identifiées :'}
-    - {en: 'Interface conflicts detected: (describe at least 2)', fr: 'Conflits d''interface détectés
-        : (décrivez-en au moins 2)'}
-    - {en: 'Conflict:', fr: 'Conflit :'}
-    where: [diagrams, interfaces, icd, analyses.conflicts]
-    book: ['8.3', '15.3']
-  - id: D
-    text: {en: 'Part D: FMECA Table', fr: 'Partie D : Tableau d''AMDEC (FMECA)'}
-    kind: text
-    prompt: {en: 'Complete for 4 critical components:', fr: 'Remplissez le tableau pour 4 composants critiques
-        :'}
-    where: [analyses.fmeca, vv.fmeca, fdir.fmeca]
-    book: ['15.4']
-  - id: E
-    text: {en: 'Part E: Single-Point Failure Analysis', fr: 'Partie E : Analyse des points de défaillance
-        unique'}
-    kind: text
-    prompt: {en: 'List all single-point failures in your design:', fr: 'Énumérez tous les points de défaillance
-        unique (SPF) de votre conception :'}
-    points:
-    - {en: 'Total SPFs identified:', fr: 'Nombre total de SPF identifiés :'}
-    where: [analyses.fmeca, analyses.conflicts]
-  - id: F
-    text: {en: 'Part F: Reliability Calculation', fr: 'Partie F : Calcul de fiabilité'}
-    kind: text
-    prompt: {en: 'Calculate the series reliability for your mission''s critical chain (components that
-        must all work for mission success):', fr: 'Calculez la fiabilité série de la chaîne critique de
-        votre mission (composants qui doivent tous fonctionner pour que la mission réussisse) :'}
-    points:
-    - {en: R_series = R_1 x R_2 x ... x R_n =, fr: R_series = R_1 x R_2 x ... x R_n =}
-    - {en: R_series =, fr: R_series =}
-    - {en: R_redundant = 1 - (1 - R)^2 = 1 - (1 -, fr: R_redundant = 1 - (1 - R)^2 = 1 - (1 -}
-    - {en: New R_series (with redundancy) =, fr: Nouvelle R_series (avec redondance) =}
-    - {en: 'Improvement: from', fr: 'Amélioration : de'}
-    book: ['15.4']
-  - id: G
-    text: {en: 'Part G: Risk Discussion', fr: 'Partie G : Discussion sur les risques'}
-    kind: text
-    prompt: {en: 'What is the highest-risk item in your design? What would it take (cost, mass, schedule)
-        to bring the risk to an acceptable level?', fr: 'Quel est l''élément le plus risqué de votre conception
-        ? Que faudrait-il (coût, masse, délais) pour ramener ce risque à un niveau acceptable ?'}
-    where: [vv.risks]
-    book: ['15.1', '15.5']
-  - id: notes
-    text: {en: Notes & Reflections, fr: Notes et réflexions}
-    kind: text
-    prompt: {en: 'Which single-point failure concerns you the most? Would you accept it, or is mitigation
-        essential?', fr: 'Quel point de défaillance unique vous inquiète le plus ? L''accepteriez-vous,
-        ou sa réduction est-elle indispensable ?'}
-- id: LW-4.4
-  number: '4.4'
-  title: {en: Cost Estimation & Design Review, fr: Estimation des coûts et revue de conception}
-  phase: exercise
-  applies:
-    tools: [design]
-    steps: []
-    tabs: [budget, vv]
-    levels: [0, 4]
-    gates: [pdr]
   questions:
   - id: A
     text: {en: 'Part A: Mission Cost Estimate (WBS)', fr: 'Partie A : Estimation du coût de la mission
@@ -1396,98 +1270,214 @@ worksheets:
     - {en: 'What would you change to reduce total cost by 20%?', fr: 'Que modifieriez-vous pour réduire
         le coût total de 20 % ?'}
     where: [budget.cost, analyses.dl_cost]
-  - id: E
-    text: {en: 'Part E: Design Review Readiness', fr: 'Partie E : État de préparation à la revue de conception'}
-    kind: text
-    prompt: {en: 'From V&V › Review Gates, assess your readiness for SRR/PDR:', fr: 'Dans V&V › Jalons
-        de revue, évaluez votre état de préparation à la SRR ou à la PDR :'}
-    points:
-    - {en: 'Must-pass criteria met:', fr: 'Critères obligatoires satisfaits :'}
-    - {en: 'Overall readiness: READY / NOT READY', fr: 'État de préparation global : PRÊT / NON PRÊT'}
-    - {en: 'Action items to achieve readiness:', fr: 'Actions à mener pour être prêt :'}
-    where: [vv.gates]
-  - id: F
-    text: {en: 'Part F: Presentation Preparation', fr: 'Partie F : Préparation de la présentation'}
-    kind: text
-    prompt: {en: 'Outline your 12-minute design review presentation:', fr: 'Établissez le plan de votre
-        présentation de revue de conception de 12 minutes :'}
-    where: [export]
-    book: ['16.5', '16.6']
   - id: notes
     text: {en: Notes & Reflections, fr: Notes et réflexions}
     kind: text
     prompt: {en: 'What is the most uncertain element in your cost estimate? How would you reduce the uncertainty?',
       fr: 'Quel est l''élément le plus incertain de votre estimation des coûts ? Comment réduiriez-vous
         cette incertitude ?'}
-- id: LW-5.1
-  number: '5.1'
-  title: {en: Ground Segment & Operations Architecture, fr: Segment sol et architecture des opérations}
+- id: LW-4.1
+  number: '4.1'
+  title: {en: Every Part of Your Subsystem, fr: Chaque partie de votre sous-système}
   phase: exercise
   applies:
     tools: [design]
     steps: []
-    tabs: [analyses]
-    levels: [1]
+    tabs: [blocks, budget]
+    levels: [3]
     gates: []
   questions:
   - id: A
-    text: {en: 'Part A: Ground Station Contact Analysis', fr: 'Partie A : Analyse des contacts avec la
-        station sol'}
+    text: {en: 'Part A: Sized, Decided or Open', fr: 'Partie A : Dimensionné, décidé ou ouvert'}
     kind: text
-    points:
-    - {en: Calculate contact time and data volume per pass for your mission., fr: Calculez la durée de
-        contact et le volume de données par passage pour votre mission.}
-    - {en: 'Maximum slant range:', fr: 'Distance oblique maximale :'}
-    - {en: 'Average pass duration (approximate):', fr: 'Durée moyenne d''un passage (approximative) :'}
-    - {en: 'Data volume per pass:', fr: 'Volume de données par passage :'}
-    where: [analyses.ground, decide.contacts]
-    links: [esa-estrack]
-    book: ['11.7', '17.2']
+    prompt: {en: 'For the elements that took the most thought, say which state you set and why.', fr: 'Pour
+        les éléments qui ont demandé le plus de réflexion, indiquez l’état choisi et pourquoi.'}
+    where: [blocks.params, equipment]
+    book: ['13.1']
   - id: B
-    text: {en: 'Part B: Data Budget Closure', fr: 'Partie B : Bouclage du bilan de données'}
+    text: {en: 'Part B: Equipment Selection Log', fr: 'Partie B : Journal de choix des équipements'}
     kind: text
+    prompt: {en: 'Using the Equipment Catalog (Blocks tab inside a subsystem, level 3), select components
+        for each category:', fr: 'À l''aide du Catalogue des équipements (onglet Blocs dans un sous-système,
+        niveau 3), choisissez les composants de chaque catégorie :'}
     points:
-    - {en: 'Does the data budget close? Y / N', fr: 'Le bilan de données est-il bouclé ? O / N'}
-    where: [analyses.ground, modes.data]
+    - {en: 'Parametric estimate (your first sizing, week 3):', fr: 'Estimation paramétrique (votre premier
+        dimensionnement, semaine 3) :'}
+    - {en: 'Equipment-based total:', fr: 'Total fondé sur les équipements :'}
+    - {en: 'Difference:', fr: 'Écart :'}
+    - {en: 'Any incompatibilities detected? (RF band mismatch, voltage mismatch, interface conflict)',
+      fr: 'Des incompatibilités ont-elles été détectées ? (bande RF, tension ou interface incompatibles)'}
+    where: [equipment, budget.mass, electrical, databus]
   - id: C
-    text: {en: 'Part C: Ground Station Network Design', fr: 'Partie C : Conception du réseau de stations
-        sol'}
+    text: {en: 'Part C: Component Trade Study', fr: 'Partie C : Étude de compromis sur un composant'}
     kind: text
     points:
-    - {en: 'Total ground segment cost estimate:', fr: 'Estimation du coût total du segment sol :'}
-    where: [analyses.ground, decide.ground_trade]
-    links: [esa-estrack]
-    book: ['17.1', '17.5']
+    - {en: 'Subsystem traded:', fr: 'Sous-système étudié :'}
+    - {en: 'Winner:', fr: 'Option retenue :'}
+    - {en: 'Rationale (beyond the numbers):', fr: 'Justification (au-delà des chiffres) :'}
+    where: [decide.pairwise, decide.pugh, equipment]
+    book: ['4.5', '12.4']
   - id: D
-    text: {en: 'Part D: LEOP Timeline', fr: 'Partie D : Chronologie de la LEOP'}
+    text: {en: 'Part D: Make/Buy/Reuse Decisions', fr: 'Partie D : Décisions faire, acheter ou réutiliser'}
     kind: text
-    prompt: {en: 'Construct the LEOP timeline for the first 72 hours after separation:', fr: 'Construisez
-        la chronologie de la LEOP pour les 72 premières heures après la séparation :'}
-    where: [modes.machine, diagrams, ops]
-    book: ['17.4', '18.1']
+    prompt: {en: 'For each subsystem, document the procurement decision and rationale:', fr: 'Pour chaque
+        sous-système, documentez la décision d''approvisionnement et sa justification :'}
+    where: [equipment, vv.maturity]
+    links: [nasa-trl]
+    book: ['13.1', '13.2']
   - id: E
-    text: {en: 'Part E: Mission Operations Timeline (Gantt Chart)', fr: 'Partie E : Chronologie des opérations
-        de la mission (diagramme de Gantt)'}
+    text: {en: 'Part E: Bill of Materials (BOM)', fr: 'Partie E : Nomenclature (BOM)'}
     kind: text
-    prompt: {en: 'Sketch the operations timeline from launch to end of life:', fr: 'Esquissez la chronologie
-        des opérations, du lancement à la fin de vie :'}
-    where: [diagrams]
-    book: ['17.4']
+    prompt: {en: 'Complete the BOM from V&V › BOM (your Equipment Catalog selections; part number and
+        ECCN are not in SpaceCDF):', fr: 'Complétez la nomenclature à partir de V&V › Nomenclature (vos
+        choix dans le Catalogue des équipements ; la référence et l''ECCN ne figurent pas dans SpaceCDF)
+        :'}
+    where: [vv.bom]
+    book: ['13.3']
+  - id: F
+    text: {en: 'Part F: Export Control Assessment', fr: 'Partie F : Évaluation au titre du contrôle des
+        exportations'}
+    kind: text
+    prompt: {en: 'List any components that may require export licences:', fr: 'Énumérez les composants
+        susceptibles d''exiger une licence d''exportation :'}
+    where: [vv.bom]
+    links: [ecl-guide]
+    book: ['2.8', '13.4']
   - id: notes
     text: {en: Notes & Reflections, fr: Notes et réflexions}
     kind: text
-    prompt: {en: 'What is the most challenging aspect of your ground segment design? What would you do
-        differently with more budget?', fr: 'Quel est l''aspect le plus difficile de la conception de
-        votre segment sol ? Que feriez-vous différemment avec un budget plus important ?'}
-- id: LW-5.2
-  number: '5.2'
-  title: {en: Mission Operations Concepts, fr: Concepts d'opérations de mission}
+    prompt: {en: 'What was the most difficult equipment selection decision? Why?', fr: 'Quelle a été la
+        décision de choix d''équipement la plus difficile ? Pourquoi ?'}
+- id: LW-4.2
+  number: '4.2'
+  title: {en: Interfaces and Power by Mode, fr: Interfaces et puissance par mode}
   phase: exercise
   applies:
     tools: [design]
     steps: []
-    tabs: [analyses, functions]
-    levels: [1]
+    tabs: [interfaces, icd, electrical, data, modes]
+    levels: [2, 3]
+    gates: []
+  questions:
+  - id: A
+    text: {en: 'Part A: Power Budget by Mode', fr: 'Partie A : Bilan de puissance par mode'}
+    kind: text
+    prompt: {en: 'Modes › Power by mode lists each unit''s power in the tool''s modes (LEOP, Commissioning,
+        Nominal, Imaging, Downlink, Safe, Survival); use Nominal for Idle. Eclipse is a case, not a mode:
+        Modes › Energy per orbit shows how each mode fares through the eclipse.', fr: 'Modes › Puissance
+        par mode donne la puissance de chaque unité dans les modes de l''outil (LEOP, mise en service,
+        nominal, prise de vue, liaison descendante, survie, survie extrême) ; utilisez le mode nominal
+        pour la veille. L''éclipse est un cas, pas un mode : Modes › Énergie par orbite montre comment
+        chaque mode traverse l''éclipse.'}
+    points:
+    - {en: 'Orbit-average power calculation (show working):', fr: 'Calcul de la puissance moyenne sur
+        l''orbite (détaillez) :'}
+    - {en: 'SA power required:', fr: 'Puissance requise du générateur solaire :'}
+    where: [modes.power, modes.energy, budget.power]
+    book: ['8.4', '9.1']
+  - id: B
+    text: {en: 'Part B: Interface Identification', fr: 'Partie B : Identification des interfaces'}
+    kind: text
+    prompt: {en: 'List the 5 most critical interfaces in your design:', fr: 'Énumérez les 5 interfaces
+        les plus critiques de votre conception :'}
+    points:
+    - {en: 'Write 2 formal interface requirements for your most critical pair:', fr: 'Rédigez 2 exigences
+        d''interface formelles pour votre paire la plus critique :'}
+    - {en: 'IR-001:', fr: 'IR-001 :'}
+    - {en: 'IR-002:', fr: 'IR-002 :'}
+    where: [interfaces, icd, diagrams, requirements.l2]
+    book: ['8.3']
+  - id: C
+    text: {en: 'Part C: N-Squared (N^2) Interface Matrix', fr: 'Partie C : Matrice d''interfaces N-carré
+        (N^2)'}
+    kind: text
+    prompt: {en: 'Fill in the interface matrix for your mission''s subsystems. Use abbreviations: - P
+        = Power (electrical) - D = Data (I2C, SPI, UART, CAN, RS-422) - R = RF (coaxial) - M = Mechanical
+        (mounting, alignment) - T = Thermal (conductive/radiative)', fr: 'Remplissez la matrice d''interfaces
+        des sous-systèmes de votre mission. Utilisez les abréviations suivantes : - P = puissance (électrique)
+        - D = données (I2C, SPI, UART, CAN, RS-422) - R = RF (coaxial) - M = mécanique (fixation, alignement)
+        - T = thermique (conductif/radiatif)'}
+    points:
+    - {en: 'Total number of interfaces identified:', fr: 'Nombre total d''interfaces identifiées :'}
+    - {en: 'Interface conflicts detected: (describe at least 2)', fr: 'Conflits d''interface détectés
+        : (décrivez-en au moins 2)'}
+    - {en: 'Conflict:', fr: 'Conflit :'}
+    where: [diagrams, interfaces, icd, analyses.conflicts]
+    book: ['8.3', '15.3']
+  - id: D
+    text: {en: 'Part D: Interface Compatibility Check', fr: 'Partie D : Vérification de la compatibilité
+        des interfaces'}
+    kind: text
+    prompt: {en: 'For each selected component, verify interface compatibility:', fr: 'Pour chaque composant
+        retenu, vérifiez la compatibilité des interfaces :'}
+    where: [electrical, databus, interfaces, analyses.ground]
+    book: ['13.5']
+  - id: E
+    text: {en: 'Part E: Interface Incompatibility Resolution', fr: 'Partie E : Résolution d''une incompatibilité
+        d''interface'}
+    kind: text
+    prompt: {en: 'Describe one interface incompatibility found during selection and how you resolved it:',
+      fr: 'Décrivez une incompatibilité d''interface constatée lors du choix des équipements et la manière
+        dont vous l''avez résolue :'}
+    points:
+    - {en: 'Issue:', fr: 'Problème :'}
+    - {en: 'Components involved:', fr: 'Composants concernés :'}
+    - {en: 'Root cause:', fr: 'Cause première :'}
+    - {en: 'Resolution chosen:', fr: 'Résolution retenue :'}
+    - {en: 'Impact on budget:', fr: 'Incidence sur les bilans :'}
+    where: [electrical, databus, analyses.conflicts]
+  - id: notes
+    text: {en: Notes & Reflections, fr: Notes et réflexions}
+    kind: text
+- id: LW-4.3
+  number: '4.3'
+  title: {en: Peer Walk-Through, fr: Revue croisée}
+  phase: during
+  applies:
+    tools: [design]
+    steps: []
+    tabs: [blocks, interfaces]
+    levels: [3]
+    gates: []
+  questions:
+  - id: A
+    text: {en: 'Part A: As Reviewer', fr: 'Partie A : En tant que relecteur'}
+    kind: text
+    points:
+    - {en: 'The subsystem you reviewed:', fr: 'Le sous-système que vous avez relu :'}
+    - {en: 'An interface you think is unsettled, and why:', fr: 'Une interface que vous jugez non réglée,
+        et pourquoi :'}
+    - {en: 'A number you do not believe, and what you would expect instead:', fr: 'Une valeur à laquelle
+        vous ne croyez pas, et ce que vous attendriez à la place :'}
+    - {en: 'The two proposals you sent (to which role, what value, what reason):', fr: 'Les deux propositions
+        envoyées (à quel rôle, quelle valeur, quelle raison) :'}
+    where: [interfaces, blocks.params]
+  - id: B
+    text: {en: 'Part B: As Owner', fr: 'Partie B : En tant que responsable'}
+    kind: text
+    points:
+    - {en: 'The question from the reviewers you found hardest to answer:', fr: 'La question des relecteurs
+        à laquelle il a été le plus difficile de répondre :'}
+  - id: C
+    text: {en: 'Part C: Coverage Report', fr: 'Partie C : Point sur la couverture'}
+    kind: text
+    points:
+    - {en: 'Elements done:', fr: 'Éléments faits :'}
+    - {en: 'The open element that worries you most, and why:', fr: 'L’élément ouvert qui vous inquiète
+        le plus, et pourquoi :'}
+    where: [blocks.params]
+  - id: notes
+    text: {en: Notes & Reflections, fr: Notes et réflexions}
+    kind: text
+- id: LW-4.4
+  number: '4.4'
+  title: {en: Operations Concepts for the Design, fr: Concepts d’exploitation pour la conception}
+  phase: exercise
+  applies:
+    tools: [design]
+    steps: []
+    tabs: [modes, fdir, ops, analyses]
+    levels: [0, 1]
     gates: []
   questions:
   - id: A
@@ -1570,113 +1560,145 @@ worksheets:
     prompt: {en: 'How much autonomy should your spacecraft have? Where is the line between onboard decision-making
         and ground control?', fr: 'Quel degré d''autonomie votre engin spatial doit-il avoir ? Où se situe
         la frontière entre la prise de décision à bord et le contrôle depuis le sol ?'}
-- id: LW-5.3
-  number: '5.3'
-  title: {en: Mission Simulation Day, fr: Journée de simulation de mission}
-  phase: during
+- id: LW-5.1
+  number: '5.1'
+  title: {en: Conflicts Between Subsystems, fr: Les conflits entre sous-systèmes}
+  phase: exercise
   applies:
     tools: [design]
     steps: []
-    tabs: []
-    levels: []
+    tabs: [budget, analyses, decide]
+    levels: [0, 2]
     gates: []
   questions:
-  - id: simulation-event-log
-    text: {en: Simulation Event Log, fr: Journal des événements de la simulation}
+  - id: A
+    text: {en: 'Part A: The Conflicts Your Subteam Posted', fr: 'Partie A : Les conflits affichés par
+        votre sous-équipe'}
     kind: text
-    prompt: {en: 'Record ALL events, decisions, and actions in real-time during the simulation:', fr: 'Consignez
-        TOUS les événements, décisions et actions en temps réel pendant la simulation :'}
-    book: ['19.2']
-  - id: leop-checklist
-    text: {en: LEOP Checklist, fr: Liste de vérification de la LEOP}
+    where: [analyses.conflicts, budget.mass, interfaces]
+    book: ['8.4', '12.5']
+  - id: B
+    text: {en: 'Part B: Mass Budget', fr: 'Partie B : Bilan de masse'}
     kind: text
-    prompt: {en: 'Check off each LEOP milestone as it is achieved during the simulation:', fr: 'Cochez
-        chaque jalon de la LEOP dès qu''il est atteint pendant la simulation :'}
-  - id: anomaly-response-form-1
-    text: {en: Anomaly Response Form 1, fr: Fiche de traitement d'anomalie 1}
-    kind: text
-    prompt: {en: Complete this form for each injected anomaly during the simulation., fr: Remplissez cette
-        fiche pour chaque anomalie injectée pendant la simulation.}
+    prompt: {en: 'Complete from your SpaceCDF design (or estimate if pre-run). Budget › Mass shows each
+        element''s nominal value (current best estimate) and maturity margin, and the 25 % system margin
+        on top; compare them with the 20 % equipment margin used here:', fr: 'Complétez à partir de votre
+        conception SpaceCDF (ou par estimation si l''outil n''a pas encore été utilisé). Bilans › Masse
+        affiche la valeur nominale (meilleure estimation actuelle) et la marge de maturité de chaque élément,
+        puis la marge système de 25 % ; comparez-les à la marge d''équipement de 20 % utilisée ici :'}
     points:
-    - {en: 'Observation (exact telemetry values and symptoms):', fr: 'Observation (valeurs de télémesure
-        exactes et symptômes) :'}
-    - {en: 'Initial Assessment (what do you think happened?):', fr: 'Évaluation initiale (que s''est-il
-        passé selon vous ?) :'}
-    - {en: 'Diagnosis (root cause after investigation):', fr: 'Diagnostic (cause première après investigation)
-        :'}
-    - {en: 'Action Taken (commands sent, procedures executed):', fr: 'Actions menées (télécommandes envoyées,
-        procédures exécutées) :'}
-    - {en: 'Final Result (system state after response):', fr: 'Résultat final (état du système après traitement)
-        :'}
-    - {en: 'Follow-up Required:', fr: 'Suivi nécessaire :'}
-    - {en: 'Procedure used:', fr: 'Procédure utilisée :'}
-    book: ['18.5']
-  - id: anomaly-response-form-2
-    text: {en: Anomaly Response Form 2, fr: Fiche de traitement d'anomalie 2}
+    - {en: 'Show margin calculation:', fr: 'Détaillez le calcul de la marge :'}
+    where: [budget.mass, vv.budget]
+    book: ['8.4']
+  - id: C
+    text: {en: 'Part C: Budget Health Check', fr: 'Partie C : Contrôle de l''état des bilans'}
     kind: text
+    prompt: {en: 'From the Budget tab (Mass, Power, Data, Cost) and V&V › Budget Rollup, record each budget:',
+      fr: 'Dans l''onglet Bilans (Masse, Puissance, Données, Coût) et dans V&V › Bilans consolidés, relevez
+        chaque bilan :'}
     points:
-    - {en: 'Observation (exact telemetry values and symptoms):', fr: 'Observation (valeurs de télémesure
-        exactes et symptômes) :'}
-    - {en: 'Initial Assessment (what do you think happened?):', fr: 'Évaluation initiale (que s''est-il
-        passé selon vous ?) :'}
-    - {en: 'Diagnosis (root cause after investigation):', fr: 'Diagnostic (cause première après investigation)
-        :'}
-    - {en: 'Action Taken (commands sent, procedures executed):', fr: 'Actions menées (télécommandes envoyées,
-        procédures exécutées) :'}
-    - {en: 'Final Result (system state after response):', fr: 'Résultat final (état du système après traitement)
-        :'}
-    - {en: 'Follow-up Required:', fr: 'Suivi nécessaire :'}
-    - {en: 'Procedure used:', fr: 'Procédure utilisée :'}
-  - id: anomaly-response-form-3
-    text: {en: Anomaly Response Form 3, fr: Fiche de traitement d'anomalie 3}
+    - {en: 'Which budget is tightest?', fr: 'Quel bilan est le plus tendu ?'}
+    - {en: 'What single design change would improve it?', fr: 'Quelle modification de conception unique
+        l''améliorerait ?'}
+    where: [budget.mass, budget.power, budget.data, budget.cost, vv.budget]
+  - id: D
+    text: {en: 'Part D: Conflict Resolution', fr: 'Partie D : Résolution d’un conflit'}
     kind: text
+    prompt: {en: 'For the conflict at your table:', fr: 'Pour le conflit traité à votre table :'}
     points:
-    - {en: 'Observation (exact telemetry values and symptoms):', fr: 'Observation (valeurs de télémesure
-        exactes et symptômes) :'}
-    - {en: 'Initial Assessment:', fr: 'Évaluation initiale :'}
-    - {en: 'Diagnosis:', fr: 'Diagnostic :'}
-    - {en: 'Action Taken:', fr: 'Actions menées :'}
-    - {en: 'Final Result:', fr: 'Résultat final :'}
-    - {en: 'Procedure used:', fr: 'Procédure utilisée :'}
-  - id: commissioning-status
-    text: {en: Commissioning Status, fr: État de la recette en orbite}
-    kind: text
-    prompt: {en: 'After the commissioning phase of the simulation, record subsystem checkout status:',
-      fr: 'À l''issue de la phase de recette en orbite de la simulation, consignez l''état de vérification
-        de chaque sous-système :'}
-  - id: nominal-operations-summary
-    text: {en: Nominal Operations Summary, fr: Synthèse des opérations nominales}
-    kind: text
-    prompt: {en: 'After the nominal operations phase, record:', fr: 'À l''issue de la phase d''opérations
-        nominales, consignez :'}
-  - id: what-went-well
-    text: {en: 'What went well?', fr: 'Qu''est-ce qui a bien fonctionné ?'}
-    kind: text
-  - id: what-could-be-improved
-    text: {en: 'What could be improved?', fr: 'Qu''est-ce qui pourrait être amélioré ?'}
-    kind: text
-  - id: design-weaknesses-revealed-by-simulation
-    text: {en: Design weaknesses revealed by simulation, fr: Faiblesses de conception révélées par la
-        simulation}
-    kind: text
-    where: [analyses.conflicts, modes.energy, fdir.fmeca]
-  - id: procedure-changes-needed
-    text: {en: Procedure changes needed, fr: Modifications de procédures nécessaires}
-    kind: text
-  - id: fdir-gaps-identified
-    text: {en: FDIR gaps identified, fr: Lacunes FDIR identifiées}
-    kind: text
-    where: [fdir.fmeca, fdir.monitors]
+    - {en: 'The shared number or interface:', fr: 'La valeur partagée ou l’interface :'}
+    - {en: 'Owner role:', fr: 'Rôle responsable :'}
+    - {en: 'Resolution agreed, and its cost:', fr: 'Résolution convenue, et son coût :'}
+    - {en: 'Who agreed, and who accepted it in the tool:', fr: 'Qui a donné son accord, et qui l’a acceptée
+        dans l’outil :'}
+    - {en: 'If unresolved: owner and date before the PDR:', fr: 'Si non résolu : responsable et date avant
+        la PDR :'}
+    where: [analyses.conflicts, spacecraft, electrical]
+    book: ['8.4', '12.5']
   - id: notes
     text: {en: Notes & Reflections, fr: Notes et réflexions}
     kind: text
-    prompt: {en: 'What was the most stressful moment during the simulation? What did it teach you about
-        operations?', fr: 'Quel a été le moment le plus stressant de la simulation ? Que vous a-t-il appris
-        sur les opérations ?'}
-- id: LW-5.4
-  number: '5.4'
-  title: {en: Final Review & Presentations, fr: Revue finale et présentations}
-  phase: debrief
+- id: LW-5.2
+  number: '5.2'
+  title: {en: Risk and Failure Modes, fr: Risques et modes de défaillance}
+  phase: exercise
+  applies:
+    tools: [design]
+    steps: []
+    tabs: [vv, decide, fdir]
+    levels: [2, 3, 4]
+    gates: []
+  questions:
+  - id: A
+    text: {en: 'Part A: Risk Register', fr: 'Partie A : Registre des risques'}
+    kind: text
+    prompt: {en: Identify at least 5 technical risks for your mission design. Score each on the 5x5 matrix.,
+      fr: Identifiez au moins 5 risques techniques pour la conception de votre mission. Attribuez à chacun
+        un score sur la matrice 5 x 5.}
+    points:
+    - {en: 'Scoring reminder: L x C = Score. Low (1-4), Medium (5-9), High (10-15), Critical (16-25).',
+      fr: 'Rappel du calcul : L x C = score (L = vraisemblance, likelihood ; C = conséquence). Faible
+        (1-4), moyen (5-9), élevé (10-15), critique (16-25).'}
+    - {en: 'How many risks are High or Critical (before mitigation)?', fr: 'Combien de risques sont élevés
+        ou critiques (avant réduction) ?'}
+    - {en: 'How many remain High or Critical after mitigation?', fr: 'Combien restent élevés ou critiques
+        après réduction ?'}
+    where: [vv.risks]
+    links: [nasa-risk]
+    book: ['15.1', '15.2']
+  - id: B
+    text: {en: 'Part B: 5x5 Risk Matrix Plot', fr: 'Partie B : Report sur la matrice des risques 5 x 5'}
+    kind: text
+    prompt: {en: Plot your risks on the matrix below. Write the risk number in the appropriate cell.,
+      fr: Reportez vos risques sur la matrice ci-dessous. Inscrivez le numéro du risque dans la case appropriée.}
+    where: [vv.risks, diagrams]
+  - id: C
+    text: {en: 'Part C: FMECA Table', fr: 'Partie C : Tableau d''AMDEC (FMECA)'}
+    kind: text
+    prompt: {en: 'Complete for 4 critical components:', fr: 'Remplissez le tableau pour 4 composants critiques
+        :'}
+    where: [analyses.fmeca, vv.fmeca, fdir.fmeca]
+    book: ['15.4']
+  - id: D
+    text: {en: 'Part D: Single-Point Failure Analysis', fr: 'Partie D : Analyse des points de défaillance
+        unique'}
+    kind: text
+    prompt: {en: 'List all single-point failures in your design:', fr: 'Énumérez tous les points de défaillance
+        unique (SPF) de votre conception :'}
+    points:
+    - {en: 'Total SPFs identified:', fr: 'Nombre total de SPF identifiés :'}
+    where: [analyses.fmeca, analyses.conflicts]
+  - id: E
+    text: {en: 'Part E: Reliability Calculation', fr: 'Partie E : Calcul de fiabilité'}
+    kind: text
+    prompt: {en: 'Calculate the series reliability for your mission''s critical chain (components that
+        must all work for mission success):', fr: 'Calculez la fiabilité série de la chaîne critique de
+        votre mission (composants qui doivent tous fonctionner pour que la mission réussisse) :'}
+    points:
+    - {en: R_series = R_1 x R_2 x ... x R_n =, fr: R_series = R_1 x R_2 x ... x R_n =}
+    - {en: R_series =, fr: R_series =}
+    - {en: R_redundant = 1 - (1 - R)^2 = 1 - (1 -, fr: R_redundant = 1 - (1 - R)^2 = 1 - (1 -}
+    - {en: New R_series (with redundancy) =, fr: Nouvelle R_series (avec redondance) =}
+    - {en: 'Improvement: from', fr: 'Amélioration : de'}
+    book: ['15.4']
+  - id: F
+    text: {en: 'Part F: Risk Discussion', fr: 'Partie F : Discussion sur les risques'}
+    kind: text
+    prompt: {en: 'What is the highest-risk item in your design? What would it take (cost, mass, schedule)
+        to bring the risk to an acceptable level?', fr: 'Quel est l''élément le plus risqué de votre conception
+        ? Que faudrait-il (coût, masse, délais) pour ramener ce risque à un niveau acceptable ?'}
+    where: [vv.risks]
+    book: ['15.1', '15.5']
+  - id: notes
+    text: {en: Notes & Reflections, fr: Notes et réflexions}
+    kind: text
+    prompt: {en: 'Which single-point failure concerns you the most? Would you accept it, or is mitigation
+        essential?', fr: 'Quel point de défaillance unique vous inquiète le plus ? L''accepteriez-vous,
+        ou sa réduction est-elle indispensable ?'}
+- id: LW-5.3
+  number: '5.3'
+  title: {en: Verification Planning, fr: Planification de la vérification}
+  phase: exercise
   applies:
     tools: [design]
     steps: []
@@ -1685,7 +1707,104 @@ worksheets:
     gates: [pdr]
   questions:
   - id: A
-    text: {en: 'Part A: Final Design Summary', fr: 'Partie A : Synthèse de la conception finale'}
+    text: {en: 'Part A: ATIR(D) Method Assignment', fr: 'Partie A : Attribution des méthodes ATIR(D)'}
+    kind: text
+    prompt: {en: 'For 10 key requirements from your SpaceCDF V&V Matrix, assign the verification method
+        and justify:', fr: 'Pour 10 exigences clés de votre Matrice V&V (V&V Matrix) dans SpaceCDF, attribuez
+        la méthode de vérification et justifiez-la :'}
+    points:
+    - {en: 'Summary count: Analysis:', fr: 'Décompte : analyse :'}
+    where: [vv.reqs, requirements.l0, analyses.vv, export]
+    book: ['5.5', '14.2', '14.4']
+  - id: B
+    text: {en: 'Part B: Dual-Method Requirements', fr: 'Partie B : Exigences à double méthode'}
+    kind: text
+    prompt: {en: 'Identify 3 requirements that need BOTH analysis (early confidence) AND test (final proof):',
+      fr: 'Identifiez 3 exigences qui nécessitent À LA FOIS une analyse (confiance précoce) ET un essai
+        (preuve finale) :'}
+    book: ['14.2']
+  - id: C
+    text: {en: 'Part C: Environmental Test Sequence', fr: 'Partie C : Séquence d''essais d''environnement'}
+    kind: text
+    prompt: {en: 'For your selected launch vehicle, specify the complete proto-flight test sequence:',
+      fr: 'Pour le lanceur retenu, spécifiez la séquence complète d''essais protovol :'}
+    points:
+    - {en: 'Launch vehicle:', fr: 'Lanceur :'}
+    - {en: 'Total test campaign duration estimate:', fr: 'Durée totale estimée de la campagne d''essais
+        :'}
+    links: [gevs]
+    book: ['14.3']
+  - id: D
+    text: {en: 'Part D: Vibration Test Profile', fr: 'Partie D : Profil de l''essai de vibrations'}
+    kind: text
+    prompt: {en: 'Record the random vibration PSD profile from your launch vehicle PUG:', fr: 'Relevez
+        le profil de DSP des vibrations aléatoires dans le manuel utilisateur (PUG) de votre lanceur :'}
+    points:
+    - {en: 'Overall gRMS (calculated):', fr: 'gRMS global (calculé) :'}
+    - {en: 'Show your calculation:', fr: 'Détaillez votre calcul :'}
+    links: [rideshare-pug, gevs]
+    book: ['14.3']
+  - id: E
+    text: {en: 'Part E: TVAC Cycle Profile', fr: 'Partie E : Profil d''un cycle TVAC'}
+    kind: text
+    prompt: {en: 'Sketch or describe one TVAC cycle:', fr: 'Esquissez ou décrivez un cycle TVAC :'}
+    points:
+    - {en: 'Hot extreme: +', fr: 'Extrême chaud : +'}
+    - {en: 'Ramp rate:', fr: 'Vitesse de rampe :'}
+    - {en: 'Functional test at each extreme? Y / N Duration of functional test:', fr: 'Essai fonctionnel
+        à chaque extrême ? O / N Durée de l''essai fonctionnel :'}
+    - {en: 'Calculate time for one cycle:', fr: 'Calculez la durée d''un cycle :'}
+    - {en: 'Total TVAC campaign:', fr: 'Campagne TVAC totale :'}
+    links: [gevs]
+    book: ['14.3']
+  - id: F
+    text: {en: 'Part F: Waiver Identification', fr: 'Partie F : Identification des dérogations'}
+    kind: text
+    prompt: {en: 'Are there any requirements that cannot be verified by the standard method? Document
+        potential waivers:', fr: 'Certaines exigences ne peuvent-elles pas être vérifiées par la méthode
+        standard ? Documentez les dérogations potentielles :'}
+    where: [analyses.vv, vv.reqs]
+    book: ['14.4']
+  - id: notes
+    text: {en: Notes & Reflections, fr: Notes et réflexions}
+    kind: text
+    prompt: {en: 'Which environmental test do you consider most critical for your mission? Why?', fr: 'Quel
+        essai d''environnement jugez-vous le plus critique pour votre mission ? Pourquoi ?'}
+- id: LW-5.4
+  number: '5.4'
+  title: {en: Preparing the PDR, fr: Préparer la PDR}
+  phase: exercise
+  applies:
+    tools: [design]
+    steps: []
+    tabs: [budget, vv]
+    levels: [0, 4]
+    gates: [pdr]
+  questions:
+  - id: A
+    text: {en: 'Part A: Design Review Readiness', fr: 'Partie A : État de préparation à la revue de conception'}
+    kind: text
+    prompt: {en: 'From V&V › Review Gates, assess your readiness for SRR/PDR:', fr: 'Dans V&V › Jalons
+        de revue, évaluez votre état de préparation à la SRR ou à la PDR :'}
+    points:
+    - {en: 'Must-pass criteria met:', fr: 'Critères obligatoires satisfaits :'}
+    - {en: 'Overall readiness: READY / NOT READY', fr: 'État de préparation global : PRÊT / NON PRÊT'}
+    - {en: 'Action items to achieve readiness:', fr: 'Actions à mener pour être prêt :'}
+    where: [vv.gates]
+  - id: B
+    text: {en: 'Part B: The Decision You Would Least Like to Be Asked About', fr: 'Partie B : La décision
+        que vous aimeriez le moins défendre'}
+    kind: text
+    points:
+    - {en: 'The decision:', fr: 'La décision :'}
+    - {en: 'The alternatives you weighed, and why you chose this one:', fr: 'Les solutions pesées, et
+        pourquoi vous avez choisi celle-ci :'}
+    - {en: 'The evidence you will show:', fr: 'Les éléments que vous montrerez :'}
+    - {en: 'The question you expect, and your answer:', fr: 'La question que vous attendez, et votre réponse
+        :'}
+    book: ['16.5']
+  - id: C
+    text: {en: 'Part C: Final Design Summary', fr: 'Partie C : Synthèse de la conception finale'}
     kind: text
     prompt: {en: 'Record the final state of your design from V&V › Budget Rollup, the Budget tab and Analyses
         › Conflicts:', fr: 'Relevez l''état final de votre conception dans V&V › Bilans consolidés, l''onglet
@@ -1695,66 +1814,57 @@ worksheets:
         O / N Sinon, lesquels ne le sont pas ?'}
     - {en: 'Number of unresolved conflicts:', fr: 'Nombre de conflits non résolus :'}
     where: [vv.budget, budget.mass, analyses.conflicts]
-  - id: B
-    text: {en: 'Part B: Documentation Checklist', fr: 'Partie B : Liste de vérification de la documentation'}
-    kind: text
-    prompt: {en: 'Tick each document generated from Export (toolbar):', fr: 'Cochez chaque document généré
-        depuis Exporter (barre d''outils) :'}
-    points:
-    - {en: 'Total documents generated:', fr: 'Nombre total de documents générés :'}
-    where: [export]
-  - id: C
-    text: {en: 'Part C: Presentation Outline', fr: 'Partie C : Plan de la présentation'}
-    kind: text
-    prompt: {en: 'Prepare your 12-minute final design review presentation:', fr: 'Préparez votre présentation
-        de revue de conception finale de 12 minutes :'}
-    points:
-    - {en: 'Presenter(s):', fr: 'Présentateur(s) ou présentatrice(s) :'}
-    - {en: 'Backup slides prepared on:', fr: 'Diapositives de secours préparées sur :'}
   - id: D
-    text: {en: 'Part D: Peer Review Evaluation', fr: 'Partie D : Évaluation par les pairs'}
+    text: {en: 'Part D: Presentation Preparation', fr: 'Partie D : Préparation de la présentation'}
     kind: text
-    points:
-    - {en: 'Team being reviewed:', fr: 'Équipe évaluée :'}
-    - {en: 'Reviewers:', fr: 'Évaluateurs :'}
-    - {en: 'Presentation quality:', fr: 'Qualité de la présentation :'}
-    - {en: 'Board recommendation: GO / NO GO / GO WITH ACTIONS', fr: 'Recommandation du comité : GO /
-        NO GO / GO AVEC ACTIONS'}
-    - {en: 'Action items for the presenting team:', fr: 'Actions pour l''équipe qui présente :'}
-    - {en: 'Strongest aspect of this team''s design:', fr: 'Point fort principal de la conception de cette
-        équipe :'}
-    - {en: 'Biggest area for improvement:', fr: 'Principal axe d''amélioration :'}
-  - id: E
-    text: {en: 'Part E: Lessons Learned', fr: 'Partie E : Retour d''expérience'}
-    kind: text
-    points:
-    - {en: 'What was the most challenging design decision your team faced?', fr: 'Quelle a été la décision
-        de conception la plus difficile pour votre équipe ?'}
-    - {en: 'What would you do differently if starting the course over?', fr: 'Que feriez-vous différemment
-        si vous recommenciez le cours ?'}
-    - {en: 'What does the design need next (Phase B activities)?', fr: 'De quoi la conception a-t-elle
-        besoin maintenant (activités de phase B) ?'}
-    - {en: 'What was the most valuable SpaceCDF feature?', fr: 'Quelle fonctionnalité de SpaceCDF vous
-        a été la plus utile ?'}
-    - {en: 'What feature was missing that you needed?', fr: 'Quelle fonctionnalité vous a manqué ?'}
-    - {en: 'What concept from this course will you apply in your future work?', fr: 'Quelle notion de
-        ce cours appliquerez-vous dans votre travail futur ?'}
-  - id: F
-    text: {en: 'Part F: Self-Assessment Rubric', fr: 'Partie F : Grille d''autoévaluation'}
-    kind: text
-    prompt: {en: 'Rate your own learning across the three weeks of the course. Be honest – this is for
-        your own reflection, not grading.', fr: Évaluez vos propres apprentissages au cours des trois
-        semaines du cours. Soyez honnête – cette grille sert à votre propre réflexion et n'est pas notée.}
-    points:
-    - {en: 'Scale: 1 = No familiarity, 2 = Basic awareness, 3 = Can apply with guidance, 4 = Can apply
-        independently, 5 = Can teach others', fr: 'Échelle : 1 = aucune connaissance, 2 = notions de base,
-        3 = capable d''appliquer avec un accompagnement, 4 = capable d''appliquer en autonomie, 5 = capable
-        d''enseigner à d''autres'}
-    - {en: 'Overall self-assessment:', fr: 'Autoévaluation globale :'}
-    - {en: 'One thing I am most proud of from this course:', fr: 'Ce dont je suis le plus fier ou la plus
-        fière dans ce cours :'}
+    prompt: {en: 'Outline your 12-minute design review presentation:', fr: 'Établissez le plan de votre
+        présentation de revue de conception de 12 minutes :'}
+    where: [export]
+    book: ['16.5', '16.6']
   - id: notes
     text: {en: Notes & Reflections, fr: Notes et réflexions}
     kind: text
-    prompt: {en: 'Final thoughts on the course, the design process, and what comes next:', fr: 'Dernières
-        réflexions sur le cours, sur le processus de conception et sur la suite :'}
+    prompt: {en: 'What is the most uncertain element in your cost estimate? How would you reduce the uncertainty?',
+      fr: 'Quel est l''élément le plus incertain de votre estimation des coûts ? Comment réduiriez-vous
+        cette incertitude ?'}
+- id: LW-6.1
+  number: '6.1'
+  title: {en: At the PDR, fr: À la PDR}
+  phase: debrief
+  applies:
+    tools: [design]
+    steps: []
+    tabs: [vv]
+    levels: []
+    gates: [pdr]
+  questions:
+  - id: A
+    text: {en: 'Part A: Questions You Expect', fr: 'Partie A : Les questions que vous attendez'}
+    kind: text
+    book: ['16.5']
+  - id: B
+    text: {en: 'Part B: As Board', fr: 'Partie B : En tant que comité'}
+    kind: text
+    where: [vv.gates]
+    book: ['16.5']
+  - id: C
+    text: {en: 'Part C: Actions on Your Subteam', fr: 'Partie C : Les actions qui visent votre sous-équipe'}
+    kind: text
+    book: ['16.5']
+  - id: D
+    text: {en: 'Part D: Lifecycle Phase Identification', fr: 'Partie D : Identification des phases du
+        cycle de vie'}
+    kind: text
+    prompt: {en: 'For each activity below, identify which NASA lifecycle phase (Pre-A through F) it belongs
+        to and which review gate marks the end of that phase:', fr: 'Pour chacune des activités ci-dessous,
+        indiquez à quelle phase du cycle de vie NASA (de pré-A à F) elle appartient et quel jalon de revue
+        marque la fin de cette phase :'}
+    where: [vv.gates]
+    links: [nasa-seh]
+    book: ['1.4']
+  - id: notes
+    text: {en: Notes & Reflections, fr: Notes et réflexions}
+    kind: text
+    prompt: {en: 'Note here what you want to say in your reflection about the design process, the tool
+        and the course so far:', fr: 'Notez ici ce que vous voulez dire dans votre réflexion sur le processus
+        de conception, l’outil et le cours jusqu’ici :'}

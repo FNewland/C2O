@@ -10,6 +10,7 @@ the controller computes.
     registry_cli.py snapshot DIR CAP DOMAIN OUT.json
     registry_cli.py override up|down|pause|resume  CURRENT.json TIMETABLE.json [--for 3h] [--sim] [--vms sim]
     registry_cli.py show TIMETABLE.json STATUS.json OVERRIDE.json CONTROL.json [--sim-mode cloud] [--voice yes]
+    registry_cli.py busy TIMETABLE.json [--within 45m]   exit 3 if a slot is on now or starts within the time
 """
 from __future__ import annotations
 
@@ -291,12 +292,29 @@ def cmd_show(a: list[str]) -> None:
               f"CAD {c['always_on_vms_cad_month']:.0f} a month.")
 
 
+def cmd_busy(a: list[str]) -> None:
+    """``c2o breakpoints build`` takes the simulator VM's CPUs for about 25 minutes: refuse when a
+    slot (not a draft) is on now or starts within ``--within`` (default 45 minutes)."""
+    from c2o_registry import timetable, tz
+    tt = _load(a[0]) if a else {}
+    within = _dur(a[a.index("--within") + 1]) if "--within" in a else timedelta(minutes=45)
+    zone = tz.zone(tt.get("time_zone"))
+    now = tz.now_utc()
+    for p in timetable.placed(tt.get("slots") or [], zone, drafts=False):
+        if p.start <= now + within and p.end > now:
+            when = p.start.astimezone(zone).strftime("%a %d %b %H:%M")
+            title = (p.slot.get("title") or {}).get("en") or p.id
+            print(f"{p.id} ({title}) at {when}")
+            sys.exit(3)
+    print("free")
+
+
 def main() -> None:
     if len(sys.argv) < 2:
         die(__doc__)
     cmd, args = sys.argv[1], sys.argv[2:]
     {"batch-to-csv": cmd_batch_to_csv, "sheet": cmd_sheet, "snapshot": cmd_snapshot,
-     "override": cmd_override, "show": cmd_show}.get(cmd, lambda _a: die(__doc__))(args)
+     "override": cmd_override, "show": cmd_show, "busy": cmd_busy}.get(cmd, lambda _a: die(__doc__))(args)
 
 
 if __name__ == "__main__":

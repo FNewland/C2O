@@ -81,10 +81,23 @@ class MEKF6:
         self.converged = False
         self.initialised = q0 is not None or warm
 
+    #: A bias estimate beyond this is outside the prior the re-initialisation
+    #: restores (5 sigma of the 0.05 deg/s bias block of ``_initial_P``).
+    BIAS_REINIT_LIMIT_RAD_S = 5.0 * math.radians(0.05)
+
     def init_from_quat(self, q_meas, att_sigma_rad: float) -> None:
         self.q = quat_normalize(np.asarray(q_meas, float))
         self.P = self._initial_P()
         self.P[:3, :3] = np.eye(3) * att_sigma_rad ** 2
+        # The bias covariance just went back to its prior, so a bias estimate
+        # far outside that prior goes back to the prior mean too. Kept, it
+        # re-diverged the attitude within a second of every re-initialisation:
+        # after a long coarse-Sun coast the estimate had absorbed ~1.2 deg/s,
+        # and the divergence watchdog in update_st re-initialised every 10 s
+        # and rejected every star-tracker fix in between, so COM-003 never saw
+        # the tracker aid the filter (2026-12-11, course breakpoints).
+        if float(np.linalg.norm(self.b)) > self.BIAS_REINIT_LIMIT_RAD_S:
+            self.b = np.zeros(3)
         self.initialised = True
 
     # ── propagate ────────────────────────────────────────────────────

@@ -6,7 +6,8 @@ speaker's own accent more faithfully; it ignores the language id).
 
 Runs under its own Python (the ``python`` key of the chatterbox voice in voices.yaml),
 because Chatterbox pins torch and transformers versions the rest of the pipeline does
-not need. Request: {"text", "lang", "ref", "out", "exaggeration", "cfg_weight", "seed"};
+not need. Request: {"text", "lang", "ref", "out", "exaggeration", "cfg_weight", "seed"} and
+optionally "temperature" (lower = steadier delivery and accent; the model's default is 0.8);
 reply: {"ok": true, "seconds": ...} or {"ok": false, "error": ...}.
 
 Chatterbox Multilingual (Resemble AI) is MIT-licensed; its output carries Resemble's
@@ -55,6 +56,8 @@ def main() -> None:
             print(f"chatterbox: {device} unavailable ({type(e).__name__}: {e})", file=sys.stderr, flush=True)
     if model is None:
         raise SystemExit("chatterbox: no usable device")
+    import inspect
+    gen_params = inspect.signature(model.generate).parameters      # older builds have no temperature
     print(json.dumps({"ready": True}), flush=True)
     for line in sys.stdin:
         if not line.strip():
@@ -67,6 +70,8 @@ def main() -> None:
                           cfg_weight=float(r.get("cfg_weight", 0.5)))
                 if not english:
                     kw["language_id"] = r["lang"]
+                if r.get("temperature") is not None and "temperature" in gen_params:
+                    kw["temperature"] = float(r["temperature"])
                 wav = model.generate(r["text"], **kw)
             ta.save(r["out"], wav, model.sr, encoding="PCM_S", bits_per_sample=16)
             seconds = wav.shape[-1] / model.sr

@@ -9,10 +9,15 @@
    their three parts; the two notices before a break say there is no class.
 3. Every date written out in English or French anywhere in the pack ("Thursday 14 January",
    "jeudi 14 janvier") has the right weekday for 2027.
-4. Every storyboard in video/storyboards is placed in a week; every NEW- id is in the list.
+4. Every storyboard in video/storyboards is placed in a week, the 28 new videos included (pipeline ids).
 5. House writing rules: listed words, reversal frames, label-colon reveals, em-dash rate.
 6. No e-mail address other than the two allowed.
 7. The readiness forms have their 29 fields.
+8. The owner's rulings of 11 December 2026: at most 30 minutes of required video a week; nothing in the
+   pack says which contingency runs in weeks 10 and 11 (no failures menu, no scenario name of the
+   routine-day shortlist, no "inject" in the student texts of those weeks); every brief carries the
+   graduate table; every session plan says how it scales at 10, 20 and 40; the syllabus has no
+   late-work section and the same sections in both languages; simulator days end at 23:00.
 """
 from __future__ import annotations
 
@@ -95,7 +100,8 @@ for p in texts:
 
 # 4
 have = {p.stem for p in (REPO / "video/storyboards").glob("*.yaml")}
-used = {v for w in sched["weeks"] for k in w["videos"].values() for v in k}
+VKEYS = ("before_class", "in_class", "assigned_as_homework")
+used = {v for w in sched["weeks"] for k in VKEYS for v in w["videos"][k]}
 new_ids = {v["id"] for v in sched["new_videos"]}
 if have - used:
     err(f"storyboards not placed: {sorted(have - used)}")
@@ -103,25 +109,48 @@ for v in used - have:
     if not (v in new_ids or (v.endswith("*") and any(i.startswith(v[:-1]) for i in new_ids))):
         err(f"video id not known: {v}")
 
+# 4a: the pack cites the new videos by their pipeline ids only (the working ids stay in videos_needed.md and
+# in the ``was`` field of schedule.yaml)
+for p in [HERE / "course_order_winter2027.yaml", HERE / "RELEASE_CALENDAR.md", HERE / "README.md", HERE / "INSTRUCTOR_RUNBOOK.md"] + \
+        sorted((HERE / "sessions").glob("*.md")) + sorted((HERE / "notices").glob("*.md")) + sorted((HERE / "templates").glob("*.md")):
+    for m in re.finditer(r"\bNEW-[A-Z0-9*-]+", p.read_text(encoding="utf-8")):
+        err(f"{p.relative_to(HERE)}: working id {m.group(0)} (use the pipeline id, video/new_video_ids.yaml)")
+for w in sched["weeks"]:
+    for k in VKEYS:
+        lst = w["videos"][k]
+        if any(v.endswith("*") for v in lst):
+            err(f"week {w['week']}: {k} has a wildcard (list the videos in role or position order)")
+
 # 4b: simulator scenarios and card breakpoints named in the slots exist
 scen = {p.stem for p in (REPO / "sim/configs/eosat1/scenarios").glob("*.yaml")}
-cards = set(re.findall(r"(?m)^  - id: ((?:LEOP|COM)-\d{3})", (REPO / "sim/configs/eosat1/procedures/procedure_index.yaml").read_text(encoding="utf-8")))
+cards = set(re.findall(r"(?m)^  - id: ((?:LEOP|COM|NOM|CTG|EMG)-\d{3})", (REPO / "sim/configs/eosat1/procedures/procedure_index.yaml").read_text(encoding="utf-8")))
+course_bp = set(re.findall(r"(?m)^  - id: (crs-[a-z0-9-]+)", (REPO / "sim/configs/eosat1/course_breakpoints.yaml").read_text(encoding="utf-8")))
+PRIVATE = "instructor's choice, kept on the server"
 for w in sched["weeks"]:
     for sl in w["platform"]["slots"]:
         sim = sl.get("sim") or {}
-        for f in (sim.get("failures") or []) + (sim.get("failures_menu") or []) + ([sim["scenario"]] if sim.get("scenario") else []):
+        if "failures_menu" in sim:
+            err(f"week {w['week']}: failures_menu (the choice for weeks 10 and 11 is private)")
+        fl = sim.get("failures") or []
+        if isinstance(fl, str):
+            if fl != PRIVATE or w["week"] not in (10, 11):
+                err(f"week {w['week']}: failures {fl!r}")
+            fl = []
+        if w["week"] in (10, 11) and (fl or sim.get("scenario")):
+            err(f"week {w['week']}: a failure or scenario is named for a graded simulation")
+        for f in fl + ([sim["scenario"]] if sim.get("scenario") else []):
             name = f.split(" ")[0]
             if name not in scen and "by hand" not in f:
                 err(f"week {w['week']}: scenario {name} not in sim/configs/eosat1/scenarios")
         for b in [sim.get("breakpoint")] + (sim.get("further_breakpoints") or []):
-            if b and b[len("card-"):] not in cards:
-                err(f"week {w['week']}: breakpoint {b} has no card")
+            if b and b not in course_bp and b[len("card-"):] not in cards:
+                err(f"week {w['week']}: breakpoint {b} is neither a course breakpoint nor a card breakpoint")
         for c in sim.get("cards") or []:
             if c not in cards:
                 err(f"week {w['week']}: card {c}")
 
 # 5
-WORDS_EN = r"\b(crucial|vital|pivotal|seamless(ly)?|leverag\w+|realm|foster\w*|underscor\w+|holistic\w*|nuanced|myriad|paramount|genuinely|truly|robust\w*)\b"
+WORDS_EN = r"\b(crucial|vital|pivotal|seamless(ly)?|leverag\w+|realm|foster\w*|underscor\w+|holistic\w*|nuanced|myriad|paramount|genuinely|truly|quietly|robust\w*)\b"
 WORDS_FR = r"\b(crucial\w*|vitale?s?|charnière|holistique\w*|nuancée?s?|myriade|primordial\w*|véritablement|vraiment|robuste\w*|tirer parti)\b"
 FRAMES = [r"\bis not [^.;:\n]{1,60}[;,] it is\b", r"\bisn't [^.;:\n]{1,60}[;,] it's\b", r"\bnot (just|only|merely|simply) [^.\n]{1,80}\bbut\b",
           r"\bnot an? [^.,;\n]{1,40},? but\b", r"\bn'est pas [^.;\n]{1,60}(, mais|; c'est|, c'est)\b", r"\bnon pas\b", r"\bil ne s'agit pas\b",
@@ -162,6 +191,56 @@ try:
             err(f"readiness_form.{lang}.pdf: {len(f)} fields")
 except ImportError:
     print("pypdf not installed: form check skipped")
+
+# 8
+mins = sched["video_minutes"]
+for w in sched["weeks"]:
+    n, v = w["week"], w["videos"]
+    placed = v["before_class"] + v["in_class"]
+    one = v["required_one_of"]
+    total = sum(mins[x]["min"] for x in v["required"]) + (max(mins[x]["min"] for x in one["videos"]) if one else 0)
+    if total != v["required_minutes"] or total > 30:
+        err(f"week {n}: required video {total} min (stated {v['required_minutes']}, limit 30)")
+    for x in v["required"] + (one["videos"] if one else []):
+        if x not in placed:
+            err(f"week {n}: required video {x} is not in the week's section")
+    if not v["required"] and not one and not w["required_reading"]:
+        err(f"week {n}: nothing required before class")
+    plan = (HERE / w["session_plan"]).read_text(encoding="utf-8")
+    if "## Class size: 10, 20 or 40" not in plan:
+        err(f"{w['session_plan']}: no class-size section")
+    sims = [sl for sl in w["platform"]["slots"] if sl["kind"] == "sim" and not sl.get("proposed")]
+    if 7 <= n <= 11:
+        ends = sorted(datetime.fromisoformat(sl["end"]).strftime("%H:%M") for sl in sims)
+        if ends != ["20:30", "21:45", "23:00"]:
+            err(f"week {n}: simulator slots end at {ends} (class, practice 1, practice 2 to 23:00)")
+        for a_, b_ in zip(sorted(sims, key=lambda x: x["start"]), sorted(sims, key=lambda x: x["start"])[1:]):
+            if a_["end"] >= b_["start"]:
+                err(f"week {n}: simulator slots overlap")
+SECRET = re.compile(r"routine_ctg_rt\w*|\bRT-\d\b|failures?[ _]menu|menu des pannes", re.I)
+for p in [q for q in HERE.rglob("*") if q.is_file() and q.suffix in (".md", ".yaml", ".py") and "build" not in q.parts and q.name != "check_pack.py"]:
+    for m in SECRET.finditer(p.read_text(encoding="utf-8")):
+        err(f"{p.relative_to(HERE)}: \"{m.group(0)}\" (nothing in the pack may point at the contingency of weeks 10 and 11)")
+for n in (9, 10, 11):
+    for lang in ("en", "fr"):
+        t = (HERE / f"notices/week{n:02d}.{lang}.md").read_text(encoding="utf-8")
+        if re.search(r"inject|panne|failure", t, re.I):
+            err(f"notices/week{n:02d}.{lang}.md: speaks of failures or injection")
+for lang, marker in (("en", "What differs for graduate students"), ("fr", "Ce qui diffère aux cycles supérieurs")):
+    for stem in ("mcr_brief", "decision_log_guide", "pdr_brief", "first_pass_log", "observation_log", "simulation_brief",
+                 "observer_critique", "mission_review_brief", "portfolio_brief_ug", "portfolio_brief_grad"):
+        b = HERE / "build" / lang / f"{stem}.md"
+        if b.exists() and marker not in b.read_text(encoding="utf-8").replace("\u00a0", " ").replace("\u202f", " "):
+            err(f"build/{lang}/{stem}.md: no graduate table")
+    if "{{grad_table}}" not in (HERE / f"syllabus_winter2027.{lang}.md").read_text(encoding="utf-8"):
+        err(f"syllabus {lang}: no graduate table")
+syl = {lang: (HERE / f"syllabus_winter2027.{lang}.md").read_text(encoding="utf-8") for lang in ("en", "fr")}
+if len(re.findall(r"(?m)^## ", syl["en"])) != len(re.findall(r"(?m)^## ", syl["fr"])) or syl["en"].count("> **Did you know?**") != len(re.findall(r"> \*\*Le saviez-vous", syl["fr"])):
+    err("syllabus: the English and French versions do not have the same sections and boxes")
+if re.search(r"(?mi)^#+ .*\b(late|retard)\b", syl["en"] + syl["fr"]) or re.search(r"medical certificate|certificat médical", syl["en"] + syl["fr"]):
+    err("syllabus: late or missed-work policy text")
+if (HERE / "templates/need_brief.en.md").exists():
+    err("templates/need_brief: the class chooses the need (mission_need_examples replaces the fixed brief)")
 
 print(f"checked {len(sched['weeks'])} weeks, {len(authored)} authored Markdown files, {n_dates} written-out dates, {len(have)} storyboards, {len(new_ids)} new videos")
 if errors:

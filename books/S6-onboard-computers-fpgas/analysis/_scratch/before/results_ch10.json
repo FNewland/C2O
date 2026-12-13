@@ -1,0 +1,200 @@
+{
+ "pixel_rate_Mpix_s": {
+  "value": 7.995392,
+  "unit": "Mpixel/s",
+  "note": "8192 px x 4 bands x 244 Hz"
+ },
+ "bit_rate_Mbit_s": {
+  "value": 95.944704,
+  "unit": "Mbit/s",
+  "note": "check: payload.yaml data_rate_mbps 96"
+ },
+ "byte_rate_MB_s": {
+  "value": 11.993088,
+  "unit": "MB/s",
+  "note": ""
+ },
+ "readout_4MB_s": {
+  "value": 0.333525443989071,
+  "unit": "s",
+  "note": "configured 4 MB frame"
+ },
+ "physical_frame_MB": {
+  "value": 100.663296,
+  "unit": "MB",
+  "note": "8192 x 4 x 12 bit x 2048 lines"
+ },
+ "readout_physical_s": {
+  "value": 8.39344262295082,
+  "unit": "s",
+  "note": "= lines / line rate"
+ },
+ "strip_time_check_s": {
+  "value": 8.39344262295082,
+  "unit": "s",
+  "note": ""
+ },
+ "store_images_raw": {
+  "value": 5000.0,
+  "unit": "images",
+  "note": ""
+ },
+ "obc_dmips_core": {
+  "value": 100.0,
+  "unit": "DMIPS",
+  "note": ""
+ },
+ "obc_dmips_free": {
+  "value": 65.0,
+  "unit": "DMIPS",
+  "note": "after the 35 % baseline load"
+ },
+ "instr_per_pixel_free": {
+  "value": 8.129682697233607,
+  "unit": "instr/pixel",
+  "note": ""
+ },
+ "instr_per_pixel_whole_core": {
+  "value": 12.507204149590164,
+  "unit": "instr/pixel",
+  "note": ""
+ },
+ "instr_per_byte_free": {
+  "value": 5.419788464822404,
+  "unit": "instr/byte",
+  "note": ""
+ },
+ "instr_per_pixel_3x_free": {
+  "value": 24.38904809170082,
+  "unit": "instr/pixel",
+  "note": "processor 3x faster"
+ },
+ "p6_instr_per_pixel_400dmips": {
+  "value": 50.028816598360656,
+  "unit": "instr/pixel",
+  "note": "Problem 10.6"
+ },
+ "p1_lut4_64": {
+  "value": 21,
+  "unit": "LUT4",
+  "note": "Problem 10.1"
+ },
+ "p1_lut6_64": {
+  "value": 13,
+  "unit": "LUT6",
+  "note": "Problem 10.1"
+ },
+ "can_ratio": {
+  "value": 95.944704,
+  "unit": "x CAN 1 Mbit/s",
+  "note": ""
+ },
+ "rs422_ratio": {
+  "value": 47.972352,
+  "unit": "x RS-422 2 Mbit/s",
+  "note": ""
+ },
+ "payload_power_w": {
+  "value": 5.5,
+  "unit": "W",
+  "note": ""
+ },
+ "fpga_power_assumed_w": {
+  "value": 1.5,
+  "unit": "W",
+  "note": "[ASSUMPTION E8]"
+ },
+ "fpga_share_of_payload": {
+  "value": 0.2727272727272727,
+  "unit": "-",
+  "note": ""
+ },
+ "cfg_upsets_per_day_D1_low": {
+  "value": 0.0125,
+  "unit": "upsets/day",
+  "note": ""
+ },
+ "cfg_upsets_3yr_D1_low": {
+  "value": 13.696875000000002,
+  "unit": "upsets",
+  "note": "3-year design life"
+ },
+ "cfg_upsets_per_day_D1_high": {
+  "value": 0.125,
+  "unit": "upsets/day",
+  "note": ""
+ },
+ "cfg_upsets_3yr_D1_high": {
+  "value": 136.96875,
+  "unit": "upsets",
+  "note": "3-year design life"
+ },
+ "cfg_upsets_per_day_simulator": {
+  "value": 0.49499999999999994,
+  "unit": "upsets/day",
+  "note": ""
+ },
+ "cfg_upsets_3yr_simulator": {
+  "value": 542.39625,
+  "unit": "upsets",
+  "note": "3-year design life"
+ },
+ "cfg_bits_assumed": {
+  "value": 100000000.0,
+  "unit": "bit",
+  "note": "[ASSUMPTION A10.1]"
+ },
+ "trade": {
+  "criteria": [
+   "Configuration-upset handling",
+   "Throughput headroom",
+   "Power",
+   "Development effort and tools",
+   "In-orbit reprogramming",
+   "Heritage, supply and cost"
+  ],
+  "weights": [
+   0.3,
+   0.15,
+   0.15,
+   0.15,
+   0.1,
+   0.15
+  ],
+  "scores": {
+   "A Flash FPGA (RTG4 class)": [
+    5,
+    4,
+    4,
+    3,
+    3,
+    3
+   ],
+   "B SRAM FPGA + SEM scrub": [
+    2,
+    5,
+    3,
+    4,
+    5,
+    3
+   ]
+  },
+  "totals": {
+   "A Flash FPGA (RTG4 class)": 3.9000000000000004,
+   "B SRAM FPGA + SEM scrub": 3.35
+  },
+  "oat_flips": [],
+  "breakeven_upset_weight": 0.14286000000000001,
+  "mc_A_wins_fraction": 0.98725,
+  "mc_uniform_A_wins_fraction": 0.46625
+ },
+ "yosys_parity32": {
+  "SB_LUT4": 21
+ },
+ "parity32_lut4_bound": 11,
+ "yosys_counter16": {
+  "SB_CARRY": 14,
+  "SB_DFF": 16,
+  "SB_LUT4": 16
+ }
+}

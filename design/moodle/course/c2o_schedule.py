@@ -141,7 +141,7 @@ class Schedule:
 
     # ── videos ───────────────────────────────────────────────────────────────────────────
     def expand(self, ids: list[str], order_hint: list[str] = ()) -> list[str]:
-        """``NEW-SEAT-*`` becomes every listed new video with that prefix (in the order of the
+        """``V-SEAT-*`` becomes every listed new video with that prefix (in the order of the
         hint list, which is the previous week's homework, then the new_videos list)."""
         out: list[str] = []
         for vid in ids:

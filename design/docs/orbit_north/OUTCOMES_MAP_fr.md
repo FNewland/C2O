@@ -78,66 +78,79 @@ L’étiquette du 7 nov. présente SYS 5186 comme introduction/développement se
 
 | ID | Titre | Résultats du cours | CLO du programme |
 |---|---|---|---|
-| LW-1.1 | Introduction à la conception de missions spatiales | LO 1, LO 2 | 1.1 Cadrage du problème et analyse des besoins |
-| LW-1.2 | Écosystème spatial canadien et environnement réglementaire | LO 1, LO 3 | 7.4 Navigation dans l’écosystème, 5.4† Pratique contrôlée ou habilitée |
-| LW-1.3 | Normes internationales pour les systèmes spatiaux | LO 2 | 5.1† Normes : choisir et adapter |
-| LW-1.4 | Besoins de mission, études de compromis et concept d'opérations | LO 2 | 1.1 Cadrage du problème et analyse des besoins, 4.1† Mobilisation des parties prenantes, 3.2 Conduite d’études de compromis |
-| LW-2.1 | Le cycle en V et l'ingénierie des exigences | LO 2 | 1.2 Exigences et architecture |
-| LW-2.2 | Décomposition fonctionnelle et allocation | LO 2 | 1.2 Exigences et architecture |
-| LW-2.3 | Choix de l'orbite et architecture de la mission | LO 2, LO 4 | 3.2 Conduite d’études de compromis |
-| LW-2.4 | Architecture de la mission – segments, interfaces et bilans | LO 2, LO 4 | 1.2 Exigences et architecture, 3.1 Gestion des marges et des bilans |
-| LW-3.1 | Conception du sous-système d'alimentation électrique et du contrôle thermique | LO 4 | 2.4 Participation à la conception concourante, 3.1 Gestion des marges et des bilans |
-| LW-3.2 | Système de contrôle d'attitude et d'orbite (SCAO) | LO 4 | 2.4 Participation à la conception concourante, 3.1 Gestion des marges et des bilans |
-| LW-3.3 | Conception des télécommunications et bilan de liaison | LO 4 | 2.4 Participation à la conception concourante, 3.1 Gestion des marges et des bilans |
-| LW-3.4 | Structure, propulsion et choix des équipements | LO 4 | 2.4 Participation à la conception concourante, 3.2 Conduite d’études de compromis |
-| LW-4.1 | Choix des équipements et nomenclature | LO 3, LO 4 | 3.2 Conduite d’études de compromis, 5.4† Pratique contrôlée ou habilitée |
-| LW-4.2 | Planification de la vérification et de la validation | LO 4 | 1.3† Intégration et vérification |
-| LW-4.3 | Risques, interfaces et AMDEC | LO 5 | 3.4† Gestion des risques, 1.2 Exigences et architecture |
-| LW-4.4 | Estimation des coûts et revue de conception | LO 4, LO 5, LO G1 | 3.1 Gestion des marges et des bilans, 4.4† Communication et animation |
-| LW-5.1 | Segment sol et architecture des opérations | LO 6 | 1.2 Exigences et architecture |
-| LW-5.2 | Concepts d'opérations de mission | LO 6 | 1.4 Décision en situation d’incertitude |
-| LW-5.3 | Journée de simulation de mission | LO 6, LO 7 | 1.4 Décision en situation d’incertitude, 2.3† Jumeau numérique et simulation |
-| LW-5.4 | Revue finale et présentations | LO 7, LO 8 | 4.4† Communication et animation, 6.2† Pratique réflexive |
-| WB-5.0 | Vérification des acquis préalables | LO 6 | 6.1 Agilité d’apprentissage d’un domaine |
-| WB-5.1 | Cartes de score par poste (tour de rôle) | LO 6, LO 7 | 6.1 Agilité d’apprentissage d’un domaine, 4.2 Collaboration multidisciplinaire |
-| WB-5.3-PP | Jour 1 : exercice d'équipe de plan de passage | LO 6 | 1.4 Décision en situation d’incertitude, 2.3† Jumeau numérique et simulation |
-| WB-5.4-N001 | NOM-001 Ouverture de passage (confirmer chaque étape) | LO 6 | 1.4 Décision en situation d’incertitude |
-| WB-5.4-C003 | CTG-003 Rétablissement après perte de liaison TTC (confirmer chaque étape) | LO 6 | 1.4 Décision en situation d’incertitude |
-| WB-5.4-N012 | NOM-012 Modèle de passation de consignes | LO 6, LO 7 | 4.4† Communication et animation |
-| WB-5.4-FD | Jour 2 : atelier de dynamique du vol | LO 6 | 2.3† Jumeau numérique et simulation |
-| WB-5.4-VL | Jour 2 : exercice d'entraînement aux annonces de boucle vocale | LO 7 | 4.4† Communication et animation |
-| WB-5.5-PB | Jour 3 : liste de vérification du briefing avant passage LEOP | LO 6, LO 7 | 4.4† Communication et animation |
-| WB-5.5-L001 | LEOP-001 Première acquisition du signal et amorçage de l'OBC (confirmer chaque étape) | LO 6 | 1.4 Décision en situation d’incertitude |
-| WB-5.5-L006 | LEOP-006 Synchronisation temporelle (confirmer chaque étape) | LO 6 | 1.4 Décision en situation d’incertitude |
-| WB-5.5-L002 | LEOP-002 Bilan de santé initial (confirmer chaque étape) | LO 6 | 1.4 Décision en situation d’incertitude |
-| WB-5.5-L007 | LEOP-007 Mise sous tension séquentielle (confirmer chaque étape) | LO 6 | 1.4 Décision en situation d’incertitude |
-| WB-5.5-L005 | LEOP-005 Acquisition du Soleil (observer, confirmer chaque étape) | LO 6 | 2.3† Jumeau numérique et simulation |
-| WB-5.5-L003 | LEOP-003 Restitution d'orbite initiale et fin de la LEOP (confirmer chaque étape) | LO 6 | 1.4 Décision en situation d’incertitude, 2.3† Jumeau numérique et simulation |
-| WB-5.5-AT | Jour 3 : fiche d'anomalie (3 exemplaires) | LO 6 | 1.4 Décision en situation d’incertitude |
-| WB-5.5-GO | Jour 3 : grille GO/NO-GO de fin de passage | LO 6, LO G2 | 1.4 Décision en situation d’incertitude, 3.3† Leadership des décisions techniques |
-| WB-5.5-OBS | Jour 3 : fiches d'observation (axes utilisés : Communications + Technique) | LO 7 | 4.4† Communication et animation, 4.2 Collaboration multidisciplinaire |
-| WB-5.5-HO | Jour 3 : fiche de passation entre passages | LO 6, LO 7 | 4.4† Communication et animation |
-| WB-5.5-DB | Jour 3 : réflexion de débriefing après le quart | LO 8 | 6.2† Pratique réflexive |
-| WB-5.6-PB | Jour 4 : briefing avant la série de passages de recette en orbite | LO 6, LO 7 | 4.4† Communication et animation |
-| WB-5.6-C001 | COM-001 Vérification de l'EPS (confirmer chaque étape) | LO 6 | 1.3† Intégration et vérification |
-| WB-5.6-C002 | COM-002 Vérification du TCS (confirmer chaque étape) | LO 6 | 1.3† Intégration et vérification |
-| WB-5.6-C005 | COM-005 Transitions de modes SCAO (confirmer chaque étape) | LO 6 | 1.3† Intégration et vérification, 2.3† Jumeau numérique et simulation |
-| WB-5.6-C006 | COM-006 Vérification de la liaison TTC (confirmer chaque étape) | LO 6 | 1.3† Intégration et vérification |
-| WB-5.6-C007 | COM-007 Vérification de l'OBDH (confirmer chaque étape) | LO 6 | 1.3† Intégration et vérification |
-| WB-5.6-C008 | COM-008 Configuration de la FDIR (confirmer chaque étape) | LO 6 | 1.3† Intégration et vérification |
-| WB-5.6-C009 | COM-009 Mise sous tension de la charge utile (confirmer chaque étape) | LO 6 | 1.3† Intégration et vérification |
-| WB-5.6-C010 | COM-010 Activation du refroidisseur du FPA (confirmer chaque étape ; s'étend sur une éclipse) | LO 6 | 1.3† Intégration et vérification |
-| WB-5.6-FPA | Fiche de suivi de la mise en froid du FPA | LO 6 | 2.3† Jumeau numérique et simulation |
-| WB-5.6-C011 | COM-011 Étalonnage de la charge utile (confirmer chaque étape) | LO 6 | 1.3† Intégration et vérification |
-| WB-5.6-C012 | COM-012 Première lumière (confirmer chaque étape) | LO 6 | 1.3† Intégration et vérification |
-| WB-5.6-FL | Évaluation de l'image de première lumière | LO 6 | 1.3† Intégration et vérification, 1.4 Décision en situation d’incertitude |
-| WB-5.6-MA | Jour 4 : formulaire de traitement d'anomalies multiples | LO 6, LO G2 | 1.4 Décision en situation d’incertitude, 3.3† Leadership des décisions techniques |
-| WB-5.6-GO | Jour 4 : grille des critères de la série de passages | LO 6, LO G2 | 1.4 Décision en situation d’incertitude, 3.3† Leadership des décisions techniques |
-| WB-5.6-OBS | Jour 4 : fiches d'observation (axes : Équipe + Occupation de l'espace) | LO 7 | 4.4† Communication et animation, 4.2 Collaboration multidisciplinaire |
-| WB-5.6-HO | Jour 4 : fiche de passation entre passages | LO 6, LO 7 | 4.4† Communication et animation |
-| WB-5.6-DB | Jour 4 : réflexion de débriefing après le quart | LO 8 | 6.2† Pratique réflexive |
+| LW-1.2 | Les façons de répondre au besoin | LO 1, LO 2 | 1.1 Cadrage du problème et analyse des besoins, 3.2 Conduite d’études de compromis |
+| LW-1.3 | Trois choix à la création de la mission | LO 2 | 3.2 Conduite d’études de compromis, 1.2 Exigences et architecture |
+| LW-1.4 | Préparer votre revue de concept de mission | LO 2, LO 7 | 1.1 Cadrage du problème et analyse des besoins, 4.4† Communication et animation |
+| LW-2.1 | Écouter la MCR, et les besoins de votre groupe | LO 2, LO 7 | 1.1 Cadrage du problème et analyse des besoins, 4.2 Collaboration multidisciplinaire |
+| LW-2.6 | Une étude de compromis simple | LO 4, LO G1 | 3.2 Conduite d’études de compromis, 3.1 Gestion des marges et des bilans |
+| LW-4.3 | Revue croisée | LO 7, LO 4 | 4.4† Communication et animation, 4.2 Collaboration multidisciplinaire |
+| LW-5.1 | Les conflits entre sous-systèmes | LO 4, LO 7, LO G2 | 3.3† Leadership des décisions techniques, 4.2 Collaboration multidisciplinaire, 2.4 Participation à la conception concourante |
+| LW-6.1 | À la PDR | LO 4, LO 7 | 4.4† Communication et animation, 3.4† Gestion des risques |
+| WB-10-PLAN | Votre plan pour la simulation | LO 6, LO 7 | 1.4 Décision en situation d’incertitude, 4.2 Collaboration multidisciplinaire |
+| WB-12-PORT | Plan du portfolio | LO 8, LO G4 | 6.2† Pratique réflexive, 6.3 Constitution du portfolio |
+| LW-1.1 | Le besoin de mission | LO 2 | 1.1 Cadrage du problème et analyse des besoins, 4.1† Mobilisation des parties prenantes, 3.2 Conduite d’études de compromis |
+| LW-1.5 | Le Canada dans l’espace et les règles applicables | LO 1, LO 3 | 7.4 Navigation dans l’écosystème, 5.4† Pratique contrôlée ou habilitée |
+| LW-2.2 | Les exigences | LO 2 | 1.2 Exigences et architecture |
+| LW-2.3 | Fonctions, segments et modes | LO 2 | 1.2 Exigences et architecture |
+| LW-2.4 | Le compromis d’orbite opérationnelle | LO 2, LO 4 | 3.2 Conduite d’études de compromis |
+| LW-2.5 | Le segment sol et le temps de contact | LO 6 | 1.2 Exigences et architecture |
+| LW-3.1 | Travailler dans votre rôle | LO 1, LO 2 | 1.1 Cadrage du problème et analyse des besoins |
+| LW-3.2 | Conception du sous-système d'alimentation électrique et du contrôle thermique | LO 4 | 2.4 Participation à la conception concourante, 3.1 Gestion des marges et des bilans |
+| LW-3.3 | Système de contrôle d'attitude et d'orbite (SCAO) | LO 4 | 2.4 Participation à la conception concourante, 3.1 Gestion des marges et des bilans |
+| LW-3.4 | Conception des télécommunications et bilan de liaison | LO 4 | 2.4 Participation à la conception concourante, 3.1 Gestion des marges et des bilans |
+| LW-3.5 | Structure et propulsion | LO 4 | 2.4 Participation à la conception concourante, 3.2 Conduite d’études de compromis |
+| LW-3.6 | Les normes qui s’appliquent à votre sous-système | LO 2 | 5.1† Normes : choisir et adapter |
+| LW-3.7 | Estimation des coûts | LO 4, LO 5, LO G1 | 3.1 Gestion des marges et des bilans, 4.4† Communication et animation |
+| LW-4.1 | Chaque partie de votre sous-système | LO 3, LO 4 | 3.2 Conduite d’études de compromis, 5.4† Pratique contrôlée ou habilitée |
+| LW-4.2 | Interfaces et puissance par mode | LO 2, LO 4 | 1.2 Exigences et architecture, 3.1 Gestion des marges et des bilans |
+| LW-4.4 | Concepts d’exploitation pour la conception | LO 6 | 1.4 Décision en situation d’incertitude |
+| LW-5.2 | Risques et modes de défaillance | LO 5 | 3.4† Gestion des risques, 1.2 Exigences et architecture |
+| LW-5.3 | Planification de la vérification | LO 4, LO 6, LO 7 | 1.3† Intégration et vérification, 1.4 Décision en situation d’incertitude, 2.3† Jumeau numérique et simulation |
+| LW-5.4 | Préparer la PDR | LO 7, LO 8 | 4.4† Communication et animation, 6.2† Pratique réflexive |
+| WB-7-FD | Atelier de dynamique du vol | LO 6 | 2.3† Jumeau numérique et simulation |
+| WB-7-L001 | LEOP-001 Première acquisition du signal et amorçage de l'OBC (confirmer chaque étape) | LO 6 | 1.4 Décision en situation d’incertitude |
+| WB-7-ORIENT | Vérification des acquis préalables | LO 6 | 6.1 Agilité d’apprentissage d’un domaine |
+| WB-7-POSITIONS | Cartes par poste (chasse aux outils) | LO 6, LO 7 | 6.1 Agilité d’apprentissage d’un domaine, 4.2 Collaboration multidisciplinaire |
+| WB-7-PP | Exercice d'équipe de plan de passage | LO 6 | 1.4 Décision en situation d’incertitude, 2.3† Jumeau numérique et simulation |
+| WB-7-VL | Exercice d'entraînement aux annonces de boucle vocale | LO 7 | 4.4† Communication et animation |
+| WB-8-AT | Fiche d'anomalie (3 exemplaires) | LO 6 | 1.4 Décision en situation d’incertitude |
+| WB-8-DB | Réflexion de débriefing, LEOP | LO 8 | 6.2† Pratique réflexive |
+| WB-8-GO | Grille GO/NO-GO de fin de bloc | LO 6, LO G2 | 1.4 Décision en situation d’incertitude, 3.3† Leadership des décisions techniques |
+| WB-8-HO | Passation entre équipes | LO 6, LO 7 | 4.4† Communication et animation |
+| WB-8-L002 | LEOP-002 Bilan de santé initial (confirmer chaque étape) | LO 6 | 1.4 Décision en situation d’incertitude |
+| WB-8-L003 | LEOP-003 Restitution d'orbite initiale et fin de la LEOP (confirmer chaque étape) | LO 6 | 1.4 Décision en situation d’incertitude, 2.3† Jumeau numérique et simulation |
+| WB-8-L005 | LEOP-005 Acquisition du Soleil (observer, confirmer chaque étape) | LO 6 | 2.3† Jumeau numérique et simulation |
+| WB-8-L006 | LEOP-006 Synchronisation temporelle (confirmer chaque étape) | LO 6 | 1.4 Décision en situation d’incertitude |
+| WB-8-L007 | LEOP-007 Mise sous tension séquentielle (confirmer chaque étape) | LO 6 | 1.4 Décision en situation d’incertitude |
+| WB-8-OBS | Avant d'observer : LEOP | LO 7 | 4.4† Communication et animation, 4.2 Collaboration multidisciplinaire |
+| WB-8-PB | Liste de vérification du briefing avant passage LEOP | LO 6, LO 7 | 4.4† Communication et animation |
+| WB-9-C001 | COM-001 Vérification de l'EPS (confirmer chaque étape) | LO 6 | 1.3† Intégration et vérification |
+| WB-9-C002 | COM-002 Vérification du TCS (confirmer chaque étape) | LO 6 | 1.3† Intégration et vérification |
+| WB-9-C005 | COM-005 Transitions de modes SCAO (confirmer chaque étape) | LO 6 | 1.3† Intégration et vérification, 2.3† Jumeau numérique et simulation |
+| WB-9-C006 | COM-006 Vérification de la liaison TTC (confirmer chaque étape) | LO 6 | 1.3† Intégration et vérification |
+| WB-9-C007 | COM-007 Vérification de l'OBDH (confirmer chaque étape) | LO 6 | 1.3† Intégration et vérification |
+| WB-9-C008 | COM-008 Configuration de la FDIR (confirmer chaque étape) | LO 6 | 1.3† Intégration et vérification |
+| WB-9-C009 | COM-009 Mise sous tension de la charge utile (confirmer chaque étape) | LO 6 | 1.3† Intégration et vérification |
+| WB-9-C010 | COM-010 Activation du refroidisseur du FPA (confirmer chaque étape ; s'étend sur une éclipse) | LO 6 | 1.3† Intégration et vérification |
+| WB-9-C011 | COM-011 Étalonnage de la charge utile (confirmer chaque étape) | LO 6 | 1.3† Intégration et vérification |
+| WB-9-C012 | COM-012 Première lumière (confirmer chaque étape) | LO 6 | 1.3† Intégration et vérification |
+| WB-9-DB | Réflexion de débriefing, recette en orbite | LO 8 | 6.2† Pratique réflexive |
+| WB-9-FL | Évaluation de l'image de première lumière | LO 6 | 1.3† Intégration et vérification, 1.4 Décision en situation d’incertitude |
+| WB-9-FPA | Fiche de suivi de la mise en froid du FPA | LO 6 | 2.3† Jumeau numérique et simulation |
+| WB-9-GO | Grille des critères de recette en orbite | LO 6, LO G2 | 1.4 Décision en situation d’incertitude, 3.3† Leadership des décisions techniques |
+| WB-9-HO | Passation entre équipes, recette en orbite | LO 6, LO 7 | 4.4† Communication et animation |
+| WB-9-MA | Formulaire de traitement d'anomalies multiples | LO 6, LO G2 | 1.4 Décision en situation d’incertitude, 3.3† Leadership des décisions techniques |
+| WB-9-OBS | Avant d'observer : recette en orbite | LO 7 | 4.4† Communication et animation, 4.2 Collaboration multidisciplinaire |
+| WB-9-PB | Briefing avant la recette en orbite | LO 6, LO 7 | 4.4† Communication et animation |
+| WB-10-N001 | NOM-001 Ouverture de passage (confirmer chaque étape) | LO 6 | 1.4 Décision en situation d’incertitude |
+| WB-10-N012 | NOM-012 Modèle de passation de consignes | LO 6, LO 7 | 4.4† Communication et animation |
+| WB-12-FR | Préparation de la revue de mission | LO 4, LO 6 | 4.4† Communication et animation |
+| WB-12-LL | Retour d'expérience pour la prochaine classe | LO 8, LO G3 | 6.2† Pratique réflexive |
+| WB-12-SA | Autoévaluation en exploitation | LO 8 | 6.2† Pratique réflexive, 6.3 Constitution du portfolio |
+| WB-12-WI | Réflexion sur la branche « Et si ? » | LO 8 | 6.2† Pratique réflexive, 1.4 Décision en situation d’incertitude |
 | WB-A-CTG-001 | CTG-001 Délestage sur sous-tension | LO 6 | 1.4 Décision en situation d’incertitude |
 | WB-A-CTG-002 | CTG-002 Reprise après anomalie SCAO | LO 6 | 1.4 Décision en situation d’incertitude |
+| WB-A-CTG-003 | CTG-003 Rétablissement après perte de liaison TTC | LO 6 | 1.4 Décision en situation d’incertitude |
 | WB-A-CTG-007 | CTG-007 Anomalie de roue de réaction | LO 6 | 1.4 Décision en situation d’incertitude |
 | WB-A-CTG-008 | CTG-008 Panne du senseur stellaire | LO 6 | 1.4 Décision en situation d’incertitude |
 | WB-A-CTG-009 | CTG-009 Dégradation du générateur solaire | LO 6 | 1.4 Décision en situation d’incertitude |
@@ -147,11 +160,7 @@ L’étiquette du 7 nov. présente SYS 5186 comme introduction/développement se
 | WB-A-CTG-017 | CTG-017 Basculement sur panne de bus | LO 6 | 1.4 Décision en situation d’incertitude |
 | WB-A-CTG-019 | CTG-019 Absence de télémesure en début de passage | LO 6 | 1.4 Décision en situation d’incertitude |
 | WB-A-CTG-020 | CTG-020 Panne d'antenne de station sol | LO 6 | 1.4 Décision en situation d’incertitude |
-| WB-5.7-SA | Jour 5 : autoévaluation personnelle | LO 8 | 6.2† Pratique réflexive, 6.3 Constitution du portfolio |
-| WB-5.7-LL | Contribution au retour d'expérience de la promotion | LO 8, LO G3 | 6.2† Pratique réflexive |
-| WB-5.7-WI | Réflexion sur la branche « Et si ? » | LO 8 | 6.2† Pratique réflexive, 1.4 Décision en situation d’incertitude |
-| WB-5.7-FR | Préparation de la revue finale de mission | LO 4, LO 6 | 4.4† Communication et animation |
-| WB-B | Main courante de clôture de la semaine (exemplaire de la promotion) | LO 6 | 6.3 Constitution du portfolio |
+| WB-B | Main courante de fin de séance | LO 6 | 6.3 Constitution du portfolio |
 | WB-C | Autocontrôle du cahier | LO 8 | 6.3 Constitution du portfolio |
 
 ## 5. Fiches de décision (enseignant seulement)
@@ -182,6 +191,35 @@ L’étiquette du 7 nov. présente SYS 5186 comme introduction/développement se
 
 | Vidéo | Résultats du cours | CLO du programme | Questions (type → CLO) |
 |---|---|---|---|
+| V-CRS-01 Mise en route : communiversity.studio, c2o.live et Brightspace | LO 7 | 4.2 Collaboration multidisciplinaire | places (multichoice) → 4.2 ; week (truefalse) → 4.2 ; rules (truefalse) → 4.2 |
+| V-CRS-02 Notre revue de concept de mission : cinq diapositives, une minute | LO 2, LO 7 | 1.1 Cadrage du problème et analyse des besoins, 4.4† Communication et animation | ours (truefalse) → 1.1, 4.4† ; example (multichoice) → 1.1, 4.4† ; timer (truefalse) → 1.1, 4.4† ; submit (multichoice) → 1.1, 4.4† |
+| V-CRS-03 La revue de conception préliminaire dans ce cours | LO 4, LO 5 | 3.4† Gestion des risques, 4.4† Communication et animation | decides (multichoice) → 3.4†, 4.4† ; evening (truefalse) → 3.4†, 4.4† ; report (multichoice) → 3.4†, 4.4† |
+| V-CRS-04 Jour de simulation : déroulement de la séance | LO 6, LO 7 | 1.4 Décision en situation d’incertitude, 4.2 Collaboration multidisciplinaire | evening (truefalse) → 1.4, 4.2 ; failures (multichoice) → 1.4, 4.2 ; handin (truefalse) → 1.4, 4.2 |
+| V-CRS-05 Le portfolio réflexif individuel | LO 8, LO G4 | 6.2† Pratique réflexive, 6.3 Constitution du portfolio | ug (multichoice) → 6.2†, 6.3 ; grad (truefalse) → 6.2†, 6.3 |
+| V-SCDF-25 Exporter votre journal des décisions | LO 8 | 6.2† Pratique réflexive | check (multichoice) → 6.2† ; upload (truefalse) → 6.2† |
+| V-SCDF-26 Exporter depuis SpaceCDF pour la PDR | LO 4, LO 5 | 3.4† Gestion des risques, 4.4† Communication et animation | pack (multichoice) → 3.4†, 4.4† ; figures (truefalse) → 3.4†, 4.4† ; write (multichoice) → 3.4†, 4.4† |
+| V-SCDF-27 Dire comment chaque exigence sera vérifiée | LO 2, LO 4 | 1.2 Exigences et architecture, 2.4 Participation à la conception concourante | offer (multichoice) → 1.2, 2.4 ; plan (truefalse) → 1.2, 2.4 |
+| V-OPS-14 Introduction à l’exploitation : de la conception à la salle de contrôle | LO 6 | 6.1 Agilité d’apprentissage d’un domaine | phases (multichoice) → 6.1 ; pass (truefalse) → 6.1 |
+| V-OPS-15 Visite des outils d’exploitation | LO 6 | 1.4 Décision en situation d’incertitude | mcs (multichoice) → 1.4 ; wall (truefalse) → 1.4 ; slots (multichoice) → 1.4 |
+| V-OPS-16 Sept postes, deux équipes, et l’observateur | LO 6, LO 7 | 4.2 Collaboration multidisciplinaire, 4.4† Communication et animation | sharing (truefalse) → 4.2, 4.4† ; observer (multichoice) → 4.2, 4.4† |
+| V-SEAT-01 Votre sous-équipe : Chef d’équipe | LO 4, LO G2 | 3.3† Leadership des décisions techniques, 4.2 Collaboration multidisciplinaire | standup (truefalse) → 3.3†, 4.2 ; conflict (multichoice) → 3.3†, 4.2 |
+| V-SEAT-02 Votre sous-équipe : Ingénierie système | LO 2, LO 4, LO G2 | 1.2 Exigences et architecture, 3.3† Leadership des décisions techniques | margins (multichoice) → 1.2, 3.3† ; tasks (truefalse) → 1.2, 3.3† |
+| V-SEAT-03 Votre sous-équipe : Analyse de mission et opérations | LO 4 | 2.4 Participation à la conception concourante, 4.2 Collaboration multidisciplinaire | orbit (multichoice) → 2.4, 4.2 ; contact (truefalse) → 2.4, 4.2 |
+| V-SEAT-04 Votre sous-équipe : Charge utile | LO 4 | 2.4 Participation à la conception concourante, 4.2 Collaboration multidisciplinaire | need (multichoice) → 2.4, 4.2 ; data (truefalse) → 2.4, 4.2 |
+| V-SEAT-05 Votre sous-équipe : Puissance | LO 4 | 2.4 Participation à la conception concourante, 4.2 Collaboration multidisciplinaire | modes (truefalse) → 2.4, 4.2 ; sizing (multichoice) → 2.4, 4.2 |
+| V-SEAT-06 Votre sous-équipe : Contrôle d’attitude et d’orbite | LO 4 | 2.4 Participation à la conception concourante, 4.2 Collaboration multidisciplinaire | cases (multichoice) → 2.4, 4.2 ; needs (truefalse) → 2.4, 4.2 |
+| V-SEAT-07 Votre sous-équipe : Communications et gestion de bord | LO 4 | 2.4 Participation à la conception concourante, 4.2 Collaboration multidisciplinaire | link (truefalse) → 2.4, 4.2 ; hk (multichoice) → 2.4, 4.2 |
+| V-SEAT-08 Votre sous-équipe : Thermique | LO 4 | 2.4 Participation à la conception concourante, 4.2 Collaboration multidisciplinaire | cases (multichoice) → 2.4, 4.2 ; proposal (truefalse) → 2.4, 4.2 |
+| V-SEAT-09 Votre sous-équipe : Structures et configuration | LO 4 | 2.4 Participation à la conception concourante, 4.2 Collaboration multidisciplinaire | cg (truefalse) → 2.4, 4.2 ; giveback (multichoice) → 2.4, 4.2 |
+| V-SEAT-10 Votre sous-équipe : Propulsion | LO 4 | 2.4 Participation à la conception concourante, 4.2 Collaboration multidisciplinaire | need (truefalse) → 2.4, 4.2 ; budget (multichoice) → 2.4, 4.2 |
+| V-SEAT-11 Votre sous-équipe : Coûts et risques | LO 5 | 3.4† Gestion des risques, 3.1 Gestion des marges et des bilans | write (multichoice) → 3.4†, 3.1 ; rate (truefalse) → 3.4†, 3.1 |
+| V-CNSL-01 À la console : Directeur de vol | LO 6, LO G2 | 2.3† Jumeau numérique et simulation, 3.3† Leadership des décisions techniques | poll (multichoice) → 2.3†, 3.3† ; decide (truefalse) → 2.3†, 3.3† |
+| V-CNSL-02 À la console : Puissance et thermique | LO 6 | 1.4 Décision en situation d’incertitude, 2.3† Jumeau numérique et simulation | cards (multichoice) → 1.4, 2.3† ; undervoltage (truefalse) → 1.4, 2.3† |
+| V-CNSL-03 À la console : Dynamique de vol (SCAO) | LO 6 | 1.4 Décision en situation d’incertitude, 2.3† Jumeau numérique et simulation | sun (truefalse) → 1.4, 2.3† ; wheel (multichoice) → 1.4, 2.3† |
+| V-CNSL-04 À la console : TT&C | LO 6 | 1.4 Décision en situation d’incertitude, 2.3† Jumeau numérique et simulation | ladder (truefalse) → 1.4, 2.3† ; notm (multichoice) → 1.4, 2.3† |
+| V-CNSL-05 À la console : Opérations de la charge utile | LO 6 | 1.4 Décision en situation d’incertitude, 2.3† Jumeau numérique et simulation | firstlight (truefalse) → 1.4, 2.3† ; leop (multichoice) → 1.4, 2.3† |
+| V-CNSL-06 À la console : FDIR / Systèmes | LO 6 | 1.4 Décision en situation d’incertitude, 2.3† Jumeau numérique et simulation | verify (truefalse) → 1.4, 2.3† ; ticket (multichoice) → 1.4, 2.3† |
+| V-CNSL-07 À la console : Propulsion | LO 6 | 1.4 Décision en situation d’incertitude, 2.3† Jumeau numérique et simulation | idle (truefalse) → 1.4, 2.3† ; ctg028 (multichoice) → 1.4, 2.3† |
 | V-DES-01 Le paysage spatial canadien | LO 1, LO 3 | 7.4 Navigation dans l’écosystème | regulators (multichoice) → 7.4 ; launch (reflect) → 7.4, 6.2† |
 | V-DES-02 Le processus d’ingénierie système | LO 2 | 1.2 Exigences et architecture, 2.4 Participation à la conception concourante | vee (multichoice) → 1.2, 2.4 ; concurrent (reflect) → 1.2, 2.4, 6.2† |
 | V-DES-03 Du besoin au concept d’opérations | LO 2 | 1.1 Cadrage du problème et analyse des besoins, 3.2 Conduite d’études de compromis | trade (multichoice) → 1.1, 3.2 ; conops (reflect) → 1.1, 3.2, 6.2† |
@@ -244,15 +282,15 @@ L’étiquette du 7 nov. présente SYS 5186 comme introduction/développement se
 
 | Résultat du cours | Pratiqué dans (fiches · vidéos) | Évalué dans |
 |---|---|---|
-| LO 1 | 2 · 1 | A1, A2 |
-| LO 2 | 7 · 13 | A1, A2, A3, A4 |
+| LO 1 | 3 · 1 | A1, A2 |
+| LO 2 | 11 · 16 | A1, A2, A3, A4 |
 | LO 3 | 2 · 2 | A4 |
-| LO 4 | 10 · 19 | A3, A4, A8 |
-| LO 5 | 2 · 11 | A3, A4 |
-| LO 6 | 49 · 18 | A5, A6, A7, A8 |
-| LO 7 | 11 · 3 | A2, A6, A7 |
-| LO 8 | 7 · 0 | A9 |
-| LO G1 | 1 · 2 | A4 |
-| LO G2 | 3 · 3 | A4, A6, A8 |
+| LO 4 | 14 · 32 | A3, A4, A8 |
+| LO 5 | 2 · 14 | A3, A4 |
+| LO 6 | 50 · 29 | A5, A6, A7, A8 |
+| LO 7 | 17 · 7 | A2, A6, A7 |
+| LO 8 | 8 · 2 | A9 |
+| LO G1 | 2 · 2 | A4 |
+| LO G2 | 4 · 6 | A4, A6, A8 |
 | LO G3 | 1 · 0 | A7, A9 |
-| LO G4 | 0 · 0 | A9 |
+| LO G4 | 1 · 1 | A9 |

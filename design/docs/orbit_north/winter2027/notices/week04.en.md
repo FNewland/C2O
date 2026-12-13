@@ -7,7 +7,7 @@ subject: "ORBIT NORTH, week 4: today's class, homework for Thursday 4 February, 
 
 ## 1. Today's class
 
-Tonight each subteam set out to look at every part of its subsystem, to walk a neighbouring subteam through it, and to answer the issues that subteam raised.
+Tonight each subteam set out to look at every part of its subsystem, to walk a neighbouring subteam through it, and to answer the points that subteam raised. Debris mitigation, launch and registration, and export screening were worked by the roles concerned, and each regulatory requirement received its verification.
 
 <!-- instructor-edit:start (change this line after class if needed) -->
 The tally of finished and open elements per subteam is on the course site.
@@ -17,13 +17,13 @@ The tally of finished and open elements per subteam is on the course site.
 
 Due **Thursday 4 February at 23:59** (Toronto time).
 
-- **Decision log and coverage checklist.** Export the log, add a photo or scan of your subteam's checklist, and upload to "W04 Decision log".
-- **Videos.** Watch the remaining subsystem videos and the one on exporting content (course site, week 5). Nothing to upload.
+- **Decision log.** Seats › Decision log › Download PDF, then upload it to "W04 Decision log". Your subteam's coverage list stays in the tool.
+- **Before next class (required, about 22 minutes of video).** Watch: Exporting content from SpaceCDF for the PDR (5 min); Interfaces and the N² chart in SpaceCDF (5 min); Modes, power and the downlink: two negotiations (6 min); Integration: interfaces, stack, power lines, FDIR and operations (6 min). These are listed first in the week 5 section of the course site; everything under "Optional resources" is a bonus. Nothing to upload.
 
 Everything is submitted in Brightspace, in the folder named in each item. Add your AI-use note to each file.
 
 ## 3. Next week
 
-The subteams come back together. We collect the conflicts between subsystems, settle them at mixed tables, and start preparing the PDR.
+The subteams come back together. We collect the conflicts between subsystems, settle them at mixed tables, build the test plan together, and start preparing the PDR.
 
 Franz

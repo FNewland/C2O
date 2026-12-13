@@ -47,6 +47,31 @@ GAP_S = 0.28          # pause between sentences
 ABBREV = ("e.g.", "i.e.", "p. ex.", "c.-à-d.", "vs.", "etc.", "fig.", "No.", "n°")
 
 
+RETAKES = ROOT / "lexicon" / "retakes.yaml"
+
+
+def retakes(lang: str) -> dict:
+    """Sentences to voice again with another seed: {sentence as written in the storyboard: take number}.
+
+    A cloned voice sometimes drifts on one sentence (a vowel from another accent). Raising the take
+    number gives that sentence a new seed, and so a new reading, without touching any other."""
+    if not RETAKES.is_file():
+        return {}
+    d = yaml.safe_load(RETAKES.read_text(encoding="utf-8")) or {}
+    return {" ".join(str(k).split()): int(v) for k, v in (d.get(lang) or {}).items()}
+
+
+def set_retake(lang: str, sentence: str) -> int:
+    """Raise the take number of one sentence; returns the new number."""
+    d = (yaml.safe_load(RETAKES.read_text(encoding="utf-8")) if RETAKES.is_file() else None) or {}
+    key = " ".join(sentence.split())
+    d.setdefault(lang, {})
+    d[lang][key] = int(d[lang].get(key, 0)) + 1
+    RETAKES.write_text("# Sentences voiced again with another seed (python -m c2ovideo retake). Take 0 is the default.\n"
+                       + yaml.safe_dump(d, allow_unicode=True, sort_keys=True, width=1000), encoding="utf-8")
+    return d[lang][key]
+
+
 def voices() -> dict:
     return yaml.safe_load((ROOT / "voices.yaml").read_text(encoding="utf-8"))
 
@@ -101,6 +126,7 @@ class Clip:
 VOICES_DIR = CACHE / "voices"
 CBX_LOG = CACHE / "cbx_worker.log"
 _CBX: dict = {}  # one worker per (python, model)
+_CBX_USED: dict = {}      # sentences voiced by the current worker, per (python, model)
 
 
 def _ref_path(engine: dict) -> Path:
@@ -174,9 +200,21 @@ def _synth(engine: dict, text: str, lang: str) -> np.ndarray:
             out = f.name
         req = {"text": text, "lang": engine.get("lang", lang)[:2], "ref": str(_ref_path(engine)), "out": out,
                "exaggeration": engine.get("exaggeration", 0.5), "cfg_weight": engine.get("cfg_weight", 0.5),
-               "seed": int(hashlib.sha256(text.encode()).hexdigest()[:8], 16)}
+               "seed": int(hashlib.sha256((text + "#%d" % int(engine.get("take", 0)) if engine.get("take")
+                                           else text).encode()).hexdigest()[:8], 16)}
+        if engine.get("temperature") is not None:
+            req["temperature"] = float(engine["temperature"])
         rep = {}
-        for _attempt in range(2):  # a worker killed for memory is restarted once
+        wkey = (str(Path(engine.get("python", "python3")).expanduser()), engine.get("model", "multilingual"))
+        # On Apple GPUs the worker's memory grows with every sentence (about 150 MB each, seen on
+        # 11 Dec 2026: 16 GB after 114 sentences), so a worker is retired after a set number and
+        # the next sentence starts a fresh one. C2O_CBX_RECYCLE=0 turns this off.
+        limit = int(os.environ.get("C2O_CBX_RECYCLE", "25") or 0)
+        if limit and _CBX_USED.get(wkey, 0) >= limit and wkey in _CBX:
+            _stop(_CBX.pop(wkey))
+            _CBX_USED[wkey] = 0
+        _CBX_USED[wkey] = _CBX_USED.get(wkey, 0) + 1
+        for _attempt in range(3):  # a worker killed for memory, or out of GPU memory, is restarted
             w = _cbx(engine)
             try:
                 w.stdin.write(json.dumps(req) + "\n")
@@ -184,6 +222,14 @@ def _synth(engine: dict, text: str, lang: str) -> np.ndarray:
                 rep = json.loads(w.stdout.readline() or "{}")
             except (BrokenPipeError, OSError):
                 rep = {}
+            if "out of memory" in str(rep.get("error", "")).lower():
+                # The GPU pool fills over a long run (and other applications share it): a fresh
+                # worker starts from an empty pool. The sentence is then voiced again.
+                _stop(w)
+                _CBX.pop(wkey, None)
+                _CBX_USED[wkey] = 1
+                rep = {}
+                continue
             if rep or w.poll() is None:
                 break
         if not rep.get("ok"):
@@ -235,8 +281,12 @@ def say(text: str, lang: str, override: str | None = None) -> list[Clip]:
         # key the cache on the reference recording's content, not just its name
         engine = dict(engine, ref_sha=hashlib.sha256(_ref_path(engine).read_bytes()).hexdigest()[:16])
     clips = []
+    again = retakes(lang) if engine["backend"] == "chatterbox" else {}
+    base_engine = engine
     for sent in sentences(text):
         spoken_text = lexicon.spoken(sent, lang)
+        take = again.get(" ".join(sent.split()), 0)
+        engine = dict(base_engine, take=take) if take else base_engine      # take 0 keeps the old cache key
         key = hashlib.sha256(json.dumps([engine, spoken_text], sort_keys=True).encode()).hexdigest()[:24]
         d = CACHE / "tts" / lang
         d.mkdir(parents=True, exist_ok=True)

@@ -1,9 +1,20 @@
 # ORBIT NORTH : plan de cours, hiver 2027
 
-**Conception et exploitation de missions spatiales · 3 crédits**
+**Conception et exploitation de missions spatiales · 3 crédits**\
 GNG 3100 Sujets en génie I · SYS 5186 Sujets avancés en ingénierie système · Hiver 2027
 
-> **Ébauche soumise à l'approbation de l'enseignant, 11 décembre 2026.** Les pondérations des évaluations sont proposées et la salle reste à confirmer.
+> **Le saviez-vous ?** Avec Alouette 1, lancé le 29 septembre 1962, le Canada est devenu le troisième pays à concevoir et à construire son propre satellite. Ce cours vous demande d'en concevoir un à votre tour, puis d'en piloter un.
+
+## Le cours en un coup d'œil
+
+| | |
+|---|---|
+| **Quand** | Le lundi, de 17 h 30 à 20 h 30, du 11 janvier au 12 avril 2027 (12 cours) |
+| **Ce que vous faites** | Concevoir une petite mission spatiale à l'échelle de la classe, puis piloter un satellite en deux équipes |
+| **Avant chaque cours** | Au plus 30 minutes de vidéo, ou un chapitre de manuel ; tout le reste est facultatif |
+| **Après chaque cours** | Un avis à 20 h 45 avec un résumé, le travail à remettre et la suite |
+| **Travail à remettre** | Le jeudi à 23 h 59, dans Brightspace |
+| **Deux cotes, une salle** | GNG 3100 (premier cycle) et SYS 5186 (cycles supérieurs) partagent toutes les séances ; le tableau « Ce qui diffère aux cycles supérieurs » indique où le travail diffère |
 
 ## Renseignements sur le cours
 
@@ -13,21 +24,23 @@ Chaque séance comprend un long bloc de travail pratique dans les outils, une pa
 
 | Semaines | Bloc |
 |---|---|
-| 1 et 2 | Présentations, le besoin de mission, la revue de concept de mission, les niveaux mission et segment |
-| 3 à 6 | Conception concourante de l'engin spatial en sous-équipes, jusqu'à la revue de conception préliminaire en semaine 6 |
+| 1 et 2 | Présentations, le besoin de mission choisi par la classe, la revue de concept de mission, les niveaux mission et segment |
+| 3 à 6 | Conception concourante de l'engin spatial en sous-équipes, avec son plan de vérification et ses licences, jusqu'à la revue de conception préliminaire en semaine 6 |
 | 7 à 9 | Formation à l'exploitation sur le simulateur EOSAT-1 et le contrôle de mission |
-| 10 et 11 | Deux simulations : les équipes Grenat et Gris se relaient aux consoles et en observation |
+| 10 et 11 | Deux simulations d'une journée d'opérations de routine : les équipes Grenat et Gris se relaient aux consoles et en observation |
 | 12 | Revues de mission, bilan du cours, portfolio |
+
+La classe peut compter de 10 à 40 personnes. Dans une petite classe, une personne tient plus d'un rôle de conception ou plus d'un poste de console ; dans une grande classe, plusieurs personnes partagent un rôle et conviennent de qui pilote l'outil, qui consigne et qui vérifie.
 
 **Où se trouvent les choses.**
 
 | Espace | Ce qu'il contient |
 |---|---|
 | Site du cours (Moodle, communiversity.studio) | Sections hebdomadaires, vidéos, documents, consignes, avis. Rien n'y est remis. |
-| Outils (c2o.live ; conception sur design.c2o.live) | SpaceCDF pour les semaines de conception ; les outils d'exploitation, le simulateur et le contrôle de mission pour les semaines d'exploitation. Le simulateur ne fonctionne que pendant les séances inscrites à l'horaire. |
+| Outils (c2o.live ; conception sur design.c2o.live) | SpaceCDF pour les semaines de conception ; les outils d'exploitation, le simulateur et le contrôle de mission pour les semaines d'exploitation. Le simulateur ne fonctionne que pendant les séances inscrites à l'horaire : les lundis des semaines 7 à 11, il reste en marche après le cours pour deux créneaux d'entraînement par équipe, jusqu'à 23 h. |
 | Brightspace | Toutes les remises et toutes les notes. |
 
-**Mode.** En présentiel. Les séances de conception et les simulations exigent votre présence dans la salle. Les vidéos du cours et les deux manuels ouverts sont accessibles en ligne.
+**Mode.** En présentiel. Les séances de conception et les simulations exigent votre présence dans la salle. Les vidéos du cours et les deux manuels ouverts sont accessibles en ligne. Les diapositives montrées en classe ne sont pas publiées ; les vidéos et les manuels portent le contenu.
 
 ## Renseignements sur l'enseignant
 
@@ -68,17 +81,19 @@ personnes sans formation préalable en spatial.
 
 La classe travaille comme une seule équipe de conception sur une mission, puis comme deux équipes d'exploitation sur un satellite.
 
-**Semaines 1 et 2 : le besoin et la mission.** Nous faisons connaissance, nous regardons ce que le Canada fait dans l'espace, et nous mettons tout en route. À la fin de la première soirée, la classe a défini le besoin auquel répond sa mission, comparé d'autres façons d'y répondre, et créé la mission dans SpaceCDF avec trois choix faits : le type d'engin spatial, le type d'orbite et l'option de lancement. La semaine 2 s'ouvre sur une revue de concept de mission où chaque personne présente en une minute sa propre compréhension de la mission. Tout le monde prend ensuite le rôle de client pour saisir et classer les besoins, puis la classe travaille au niveau de la mission et des segments : blocs, modes, exigences, segments sol, lancement et utilisateurs, et une première étude de compromis.
+**Semaines 1 et 2 : le besoin et la mission.** Nous faisons connaissance, nous regardons ce que le Canada fait dans l'espace, et nous mettons tout en route. Pendant la première soirée, la classe choisit le besoin auquel répond sa mission : des besoins sont proposés sur une feuille que vous lisez à l'avance, les tables peuvent en ajouter, et le choix se fait dans la salle, par un vote. La classe compare ensuite d'autres façons de répondre au besoin et crée la mission dans SpaceCDF avec trois choix faits : le type d'engin spatial, le type d'orbite et l'option de lancement. La semaine 2 s'ouvre sur une revue de concept de mission où chaque personne présente en une minute sa propre compréhension de la mission. Tout le monde prend ensuite le rôle de client pour saisir et classer les besoins et dire comment chacun sera vérifié, puis la classe travaille au niveau de la mission et des segments : blocs, modes, exigences, segments sol, lancement et utilisateurs, et une première étude de compromis.
 
-**Semaines 3 à 6 : l'engin spatial.** Vous travaillez dans une sous-équipe qui tient un rôle de conception (ingénierie système, analyse de mission et opérations, charge utile, puissance, SCAO, communications et gestion des données, thermique, structures, propulsion, coûts et risques, ou chef d'équipe), avec plusieurs personnes par rôle. Les semaines 3 et 4 se passent en sous-équipes ; à la fin de la semaine 4, chaque partie de chaque sous-système a été examinée. En semaine 5, les sous-équipes se retrouvent pour résoudre les conflits entre sous-systèmes et préparer la revue de conception préliminaire. La revue a lieu en semaine 6, après la semaine de lecture : toute la classe présente, le niveau supérieur d'abord puis chaque sous-système, et la présentation est notée.
+**Semaines 3 à 6 : l'engin spatial.** Vous travaillez dans une sous-équipe qui tient un rôle de conception (ingénierie système, analyse de mission et opérations, charge utile, puissance, SCAO, communications et gestion des données, thermique, structures, propulsion, coûts et risques, ou chef d'équipe), avec plusieurs personnes par rôle. Les semaines 3 et 4 se passent en sous-équipes ; à la fin de la semaine 4, chaque partie de chaque sous-système a été examinée et chaque exigence dit comment elle sera vérifiée. Ces deux semaines traitent aussi la réglementation canadienne là où elle pèse sur la conception : les licences de spectre et de télédétection en semaine 3, puis la réduction des débris, le lancement et l'immatriculation, et les règles d'exportation en semaine 4. En semaine 5, les sous-équipes se retrouvent pour résoudre les conflits entre sous-systèmes, construire le plan d'essais et préparer la revue de conception préliminaire. La revue a lieu en semaine 6, après la semaine de lecture : toute la classe présente, le niveau supérieur d'abord puis chaque sous-système, et la présentation est notée.
 
 Les méthodes d'ingénierie des systèmes (exigences, décomposition fonctionnelle, bilans et marges, études de compromis, risques) s'apprennent dans l'outil, qui porte le processus, le registre des risques et les listes de contrôle des revues.
 
-**Semaines 7 à 11 : l'exploitation.** La classe passe à la salle de contrôle d'EOSAT-1, un petit satellite d'observation de la Terre. La semaine 7 présente la mission, les outils et les sept postes d'exploitation, forme les deux équipes (Grenat et Gris) et suit pas à pas le premier passage. Les semaines 8 et 9 font parcourir aux deux équipes le lancement et le début de vie en orbite (LEOP) puis la mise en service, avec des contingences connues. Aux semaines 10 et 11, une équipe est aux consoles pendant toute la séance tandis que l'autre observe chaque poste ; l'enseignant injecte des pannes. Les équipes échangent entre les deux semaines.
+**Semaines 7 à 11 : l'exploitation.** La classe passe à la salle de contrôle d'EOSAT-1, un petit satellite d'observation de la Terre. La semaine 7 présente la mission, les outils et les sept postes d'exploitation, forme les deux équipes (Grenat et Gris) et suit pas à pas le premier passage. Les semaines 8 et 9 font parcourir aux deux équipes le lancement et le début de vie en orbite (LEOP) puis la mise en service, avec des contingences connues. Chaque passage se déroule sur l'orbite réelle : vous ne pouvez commander le satellite et voir sa télémesure que lorsqu'une station sol l'a en vue. Aux semaines 10 et 11, une équipe est aux consoles pendant toute la séance tandis que l'autre observe chaque poste. Les deux soirées déroulent une journée d'opérations de routine dès le premier contact du matin : mise en route du passage, un vidage, une prise de vue, un arc de maintien d'orbite avec le propulseur à iode, les contrôles après poussée et une relève. L'imprévu fait partie de la journée : l'enseignant joue le réseau de stations et le responsable de mission. Les équipes échangent entre les deux semaines.
+
+> **Le saviez-vous ?** Un satellite en orbite basse fait le tour de la planète en 95 minutes environ, et une station sol le voit pendant 8 à 17 minutes à la fois. Dans le simulateur, EOSAT-1 communique avec cinq stations : Iqaluit, Inuvik, Svalbard, Troll et O'Higgins.
 
 **Semaine 12 : les revues.** Chaque équipe d'exploitation présente une revue de mission de 15 minutes. Nous faisons ensuite le bilan de tout le cours, nous regardons la maîtrise en ingénierie des systèmes, nous comparons vos compétences aux résultats d'apprentissage en ingénierie des systèmes, et nous passons en revue le portfolio réflexif individuel.
 
-Il n'y a aucun manuel à acheter. Les lectures, les outils et les deux manuels ouverts du cours, *Conception concourante d'engins spatiaux* et *Exploitation des missions spatiales*, sont fournis.
+Il n'y a aucun manuel à acheter. Les outils et les deux manuels ouverts du cours, *Conception concourante d'engins spatiaux* et *Exploitation des missions spatiales*, sont fournis.
 
 ## Affirmation autochtone
 
@@ -219,14 +234,27 @@ consistent à faire quelque chose pour la première fois.
 
 Le cours emploie la terminologie de la NASA : la *revue de concept de mission (Mission Concept Review, MCR)* clôt la pré-phase A et la *revue de conception préliminaire (Preliminary Design Review, PDR)* clôt la phase B. L'ECSS emploie le sigle MCR pour la revue de clôture de mission, à la fin de la phase E ; ce sens n'est pas utilisé ici. Les revues intermédiaires de la phase A (revue préliminaire des exigences et revue des exigences système) ne sont pas tenues séparément dans ce cours ; leur contenu est couvert par les tâches d'exigences de SpaceCDF aux semaines 2 et 3. Notre MCR est une version allégée : chaque personne présente sa propre compréhension de la mission que la classe a choisie.
 
-## Documentation requise
+## Avant chaque cours : l'obligatoire et le facultatif
 
-Toutes les lectures obligatoires sont fournies. Les deux manuels du cours sont ouverts (CC BY 4.0) et gratuits, en français et en anglais ; chaque section hebdomadaire du site du cours indique les chapitres à lire :
+La section de chaque semaine, sur le site du cours, présente d'abord les éléments obligatoires, puis une partie intitulée **Ressources facultatives**.
 
-- **Livre 1, *Conception concourante d'engins spatiaux*** (édition anglaise : *Concurrent Spacecraft Design: An Open Textbook on Mission Design and Concurrent Engineering*). La moitié du cours consacrée à la conception, semaines 1 à 6 : la méthode, l'écosystème canadien et les normes (chapitres 1 à 3, semaine 1), les besoins de mission, les exigences, les fonctions et l'orbite (chapitres 4 à 7, semaine 2), l'architecture, les bilans et les sous-systèmes (chapitres 8 à 13, semaines 3 et 4), la vérification, les risques, les coûts et les revues (chapitres 14 à 16, semaines 5 et 6).
-- **Livre 2, *Exploitation des missions spatiales*** (édition anglaise : *Spacecraft Mission Operations: An Open Textbook on Flying a Small Satellite*). La moitié consacrée à l'exploitation, semaines 7 à 12. Semaine 7 : chapitres 1 à 3 et 6. Semaine 8 : chapitres 4, 5, 7 et 14. Semaine 9 : chapitres 15, 17 (§17.1 à 17.3) et 18. Semaines 10 et 11 : chapitres 8, 12, 13 (§13.4) et le reste du chapitre 17. Semaine 12 : §1.4 et §1.6.
+- **Obligatoire.** Au plus 30 minutes de vidéo du cours par semaine, avec des questions d'entraînement, ou un chapitre de manuel à la place. Aux semaines 3 et 9, l'une des vidéos obligatoires est celle de votre propre rôle de conception ou de votre propre poste de console.
+- **Ressources facultatives.** Des chapitres des deux manuels du cours, d'autres vidéos et des liens. Elles sont là quand vous voulez approfondir votre sous-système ou votre poste. Rien dans le cours n'est noté sur elles.
 
-Références ouvertes de référence à mettre en signet :
+{{prep_table}}
+
+Les durées des vidéos sont celles prévues dans les scénarimages ; quand un scénarimage n'en donne pas, la durée est estimée à partir de sa narration.
+
+> **Le saviez-vous ?** Un CubeSat se compose d'unités de 10 cm de côté. La norme a été rédigée à Cal Poly et à Stanford en 1999 pour que des étudiantes et des étudiants puissent construire et lancer un satellite pendant la durée d'un diplôme.
+
+## Matériel du cours
+
+Tout est fourni. Les deux manuels du cours sont ouverts (CC BY 4.0) et gratuits, en français et en anglais :
+
+- **Livre 1, *Conception concourante d'engins spatiaux*** (édition anglaise : *Concurrent Spacecraft Design: An Open Textbook on Mission Design and Concurrent Engineering*). La moitié du cours consacrée à la conception, semaines 1 à 6.
+- **Livre 2, *Exploitation des missions spatiales*** (édition anglaise : *Spacecraft Mission Operations: An Open Textbook on Flying a Small Satellite*). La moitié consacrée à l'exploitation, semaines 7 à 12. Son chapitre 16 est la lecture obligatoire de la semaine 10, et une partie de son chapitre 17 celle de la semaine 11.
+
+Références ouvertes utiles à mettre en signet, toutes facultatives :
 
 - NASA *CubeSat 101: Basic Concepts and Processes for First-Time
   CubeSat Developers*
@@ -236,13 +264,9 @@ Références ouvertes de référence à mettre en signet :
 - ECSS-E-ST-10C Rév. 1, *System Engineering General Requirements*
   (disponible librement chez l'ECSS).
 - Cal Poly CubeSat Design Specification, Rév. 14 (CDS Rev 14).
-- Plateforme SpaceCDF : accès web et guides de tâches fournis au
-  début du cours.
-- Étude personnelle facultative : le programme Space Systems
-  Engineering (Lisa Guerra, NASA, Texas Space Grant) à l'adresse
-  `https://spacese.spacegrant.org`. Le cours ne suit plus ce programme
-  module par module, puisque son contenu est livré par l'outil SpaceCDF,
-  mais il demeure une référence utile.
+- Le programme Space Systems Engineering (Lisa Guerra, NASA, Texas
+  Space Grant) à l'adresse `https://spacese.spacegrant.org`, pour
+  l'étude personnelle.
 
 ## Stratégie d'évaluation
 
@@ -253,9 +277,9 @@ Les travaux notés se remettent uniquement dans Brightspace. Chaque livrable com
 | A1 | Formulaire de préparation au cours | Individuel | {{wg:A1}} | {{ws:A1}} | Semaine 1 (peut être remis avant le cours) |
 | A2 | Revue de concept de mission : 5 diapositives, 1 minute | Individuel | {{wg:A2}} | {{ws:A2}} | Diapositives remises en semaine 1 ; présentation en semaine 2 |
 | A3 | Journaux des décisions hebdomadaires | Individuel | {{wg:A3}} | {{ws:A3}} | Semaines 1 à 5 et 8 à 11 |
-| A4 | Revue de conception préliminaire : présentation (10 %), rapport (10 %), réflexion individuelle (5 %) | Équipe et individuel | {{wg:A4}} | {{ws:A4}} | Semaine 6 |
+| A4 | Revue de conception préliminaire : présentation (10 %), rapport (10 %), réflexion individuelle (5 %). Comprend le plan de vérification | Équipe et individuel | {{wg:A4}} | {{ws:A4}} | Semaine 6 |
 | A5 | Journaux de la formation à l'exploitation : journal du premier passage, journaux d'observation | Individuel | {{wg:A5}} | {{ws:A5}} | Semaines 7 à 9 |
-| A6 | Simulation : séance aux consoles | Équipe | {{wg:A6}} | {{ws:A6}} | Semaine 10 ou 11 |
+| A6 | Simulation : séance aux consoles (une journée d'opérations de routine) | Équipe | {{wg:A6}} | {{ws:A6}} | Semaine 10 ou 11 |
 | A7 | Rapport de critique de l'observateur | Individuel | {{wg:A7}} | {{ws:A7}} | Semaine 10 ou 11 |
 | A8 | Revue de mission en équipe (15 minutes) | Équipe | {{wg:A8}} | {{ws:A8}} | Semaine 12 |
 | A9 | Portfolio réflexif individuel. GNG 3100 : un bilan de toutes les décisions remises pendant le cours. SYS 5186 : un examen critique, appuyé sur la littérature, de la conception de la mission et de la formation à l'exploitation du point de vue de l'ingénierie des systèmes | Individuel | {{wg:A9}} | {{ws:A9}} | {{portfolio}} |
@@ -268,21 +292,27 @@ Les grandes évaluations sont notées avec les grilles de la maîtrise en ingén
 | Évaluation | Résultats du cours | Lignes de la grille du programme (et le résultat du programme auquel chacune se rattache) |
 |---|---|---|
 | A2 Revue de concept de mission | LO 1, LO 2, LO 7 | 1.1 Cadrage du problème et analyse des besoins (PLO1) ; 4.1 Mobilisation des parties prenantes (PLO3) ; 4.4 Communication et animation (PLO3) |
-| A4 Revue de conception préliminaire | LO 2, LO 3, LO 4, LO 5, LO 8, LO G1, LO G2 | 1.2 Exigences et architecture (PLO2) ; 3.1 Gestion des marges et des bilans (PLO1) ; 3.2 Conduite d'études de compromis (PLO1) ; 3.4 Gestion des risques (PLO4) ; 2.4 Participation à la conception concourante (PLO5) ; 4.4 Communication et animation (PLO3) ; 6.2 Pratique réflexive (réflexion) |
+| A4 Revue de conception préliminaire | LO 2, LO 3, LO 4, LO 5, LO 8, LO G1, LO G2 | 1.2 Exigences et architecture (PLO2) ; 1.3 Intégration et vérification (PLO2) ; 3.1 Gestion des marges et des bilans (PLO1) ; 3.2 Conduite d'études de compromis (PLO1) ; 3.4 Gestion des risques (PLO4) ; 2.4 Participation à la conception concourante (PLO5) ; 4.4 Communication et animation (PLO3) ; 6.2 Pratique réflexive (réflexion) |
 | A6 Simulation : séance aux consoles | LO 6, LO 7, LO G2 | 1.4 Décision en situation d'incertitude (PLO1) ; 2.3 Jumeau numérique et simulation (PLO5) ; 4.2 Collaboration multidisciplinaire (PLO4) ; 3.3 Leadership des décisions techniques (PLO4, SYS 5186) |
 | A7 Rapport de critique de l'observateur | LO 6, LO 7, LO G3 | 4.4 Communication et animation (PLO3) ; 4.2 Collaboration multidisciplinaire (PLO4) |
 | A8 Revue de mission en équipe | LO 6, LO 7, LO G2 | 4.2 Collaboration multidisciplinaire (PLO4) ; 4.4 Communication et animation (PLO3) |
 | A9 Portfolio réflexif individuel | LO 8, LO G3, LO G4 | 6.2 Pratique réflexive ; 6.3 Constitution du portfolio ; 4.3 Éthique et gouvernance (PLO4) |
 
-**Niveau attendu**
+**Niveau attendu.** Les grilles du programme comptent cinq niveaux. Le travail de GNG 3100 est attendu au niveau 3 (engagement approfondi). Le travail de SYS 5186 est attendu au niveau 4 (premier leadership). Chaque document de consignes reproduit les lignes sur lesquelles il est noté, avec les cinq niveaux, et dit à quoi ressemblent les deux niveaux attendus dans ce travail.
 
-- GNG 3100 : le niveau 3 (engagement approfondi) est la cible d'un A.
-- SYS 5186 : le niveau 3 (engagement approfondi) est le niveau de base ; un A montre une bonne part de niveau 4 (premier leadership).
+## Ce qui diffère aux cycles supérieurs
+
+Les deux cotes partagent la même salle, les mêmes équipes et les mêmes dates de remise. Chaque document de consignes reprend sa ligne de ce tableau.
+
+{{grad_table}}
+
+> **Le saviez-vous ?** Le grenat et le gris sont les couleurs de l'Université d'Ottawa. Ce sont aussi les noms des deux équipes d'exploitation.
 
 ## Charge de travail
 
 - 3 heures de cours par semaine, le lundi soir.
-- Environ 6 heures hors cours par semaine : les vidéos et les lectures avant le cours, le journal des décisions hebdomadaire, et le travail d'équipe sur les deux revues.
+- Environ 6 heures hors cours par semaine : au plus 30 minutes de vidéo obligatoire ou un chapitre avant le cours, le journal des décisions hebdomadaire, et le travail d'équipe sur les deux revues.
+- Les lundis des semaines 7 à 11, chaque équipe dispose d'un créneau d'entraînement sur le simulateur après le cours (de 20 h 35 à 21 h 45 ou de 21 h 50 à 23 h). Il vous est offert ; libre à vous de vous en servir.
 - Les semaines les plus chargées sont celles qui précèdent la revue de conception préliminaire (semaines 5 et 6) et votre simulation (semaine 10 ou 11). Prévoyez-les.
 
 Pendant les semaines de conception, les valeurs de votre sous-équipe servent d'entrée à toutes les autres ; un travail non fait touche donc toute la classe.
@@ -299,16 +329,11 @@ votre choix. L'efficacité de la communication est évaluée tout au long du
 cours ; choisir la langue et le registre appropriés à un public donné fait
 partie de cette évaluation.
 
-## Travaux en retard et révision de note
+## Révision de note
 
-Tous les travaux doivent être remis avant la date et l'heure
-indiquées. En cas de maladie ou d'autre situation grave, contactez
-l'enseignant le plus tôt possible ; la réglementation universitaire
-exige qu'une remise en retard pour cause de maladie soit appuyée par
-un certificat médical. Les demandes formelles de révision de note
-doivent suivre le Règlement académique A-9. Veuillez d'abord me
-contacter pour clarification avant d'entreprendre une démarche
-formelle.
+Les demandes formelles de révision de note suivent le Règlement
+académique A-9. Veuillez d'abord me contacter pour clarification avant
+d'entreprendre une démarche formelle.
 
 ## Lignes directrices de participation
 
@@ -328,8 +353,8 @@ Les apprenant·e·s sont attendu·e·s :
 
 - Pour gérer leur temps : les semaines de CDF s'enchaînent, et un retard
   d'une semaine coûte la suivante à toute l'équipe.
-- Pour arriver à chaque séance préparé·e·s, après avoir lu les lectures
-  requises et fait tout travail préalable.
+- Pour arriver à chaque séance préparé·e·s, après avoir fait le
+  visionnement ou la lecture obligatoires de la semaine.
 - Pour participer positivement aux activités d'équipe ; on ne réussit
   pas ce cours en franc-tireur.
 - Pour démontrer leur intégrité académique ; tout usage d'IA
@@ -338,9 +363,11 @@ Les apprenant·e·s sont attendu·e·s :
 
 ## Calendrier du cours
 
-La section de chaque semaine s'ouvre sur le site du cours avec l'avis du cours précédent (le lundi à 20 h 45) ; la semaine 1 s'ouvre le lundi 4 janvier à 9 h. Le travail est à remettre dans Brightspace le jeudi qui suit le cours, à 23 h 59, sauf si une autre heure est indiquée.
+La section de chaque semaine s'ouvre sur le site du cours avec l'avis du cours précédent (le lundi à 20 h 45) ; la semaine 1 s'ouvre le lundi 4 janvier à 9 h. Le travail est à remettre dans Brightspace le jeudi qui suit le cours, à 23 h 59, sauf si une autre heure est indiquée. Les couleurs marquent les blocs du cours : le besoin et la mission (semaines 1 et 2), l'engin spatial (3 à 6), la formation à l'exploitation (7 à 9), les simulations (10 et 11) et les revues (12).
 
 {{calendar}}
+
+> **Le saviez-vous ?** La ligne directrice pour retirer un satellite de l'orbite basse était autrefois de 25 ans après la fin de sa mission. Les règles plus récentes en demandent cinq, et l'outil de conception vérifie votre conception par rapport à cinq ans.
 
 ## Règlement sur le bilinguisme à l'Université d'Ottawa
 

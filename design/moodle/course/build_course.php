@@ -122,6 +122,20 @@ if (!$course) {
         }
     }
 }
+
+// One section per page. With "all sections on one page", Moodle links a section to an anchor on the
+// course page, so a card of the Edwiser card format only reloads the page (seen on the live site,
+// 12 Dec 2026). Formats without this option are left alone.
+if (isset($course->id)) {
+    $fmt = course_get_format($course->id);
+    $fo = $fmt->get_format_options();
+    if (array_key_exists('coursedisplay', $fo) && (int)$fo['coursedisplay'] !== COURSE_DISPLAY_MULTIPAGE) {
+        $say('  course layout: one section per page');
+        if (!$dry) {
+            $fmt->update_course_format_options(['coursedisplay' => COURSE_DISPLAY_MULTIPAGE]);
+        }
+    }
+}
 require_once($CFG->dirroot . '/mod/forum/lib.php');
 $news = forum_get_course_forum($course->id, 'news');
 $newsname = '<span lang="en" class="multilang">Announcements</span><span lang="fr" class="multilang">Annonces</span>';

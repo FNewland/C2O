@@ -31,6 +31,10 @@
 #   sudo bash /opt/c2o/deploy/gcp/vm-bootstrap.sh update     # git pull c2o-ref, rebuild, restart
 #   sudo bash /opt/c2o/deploy/gcp/vm-bootstrap.sh down       # stop the containers
 #   sudo bash /opt/c2o/deploy/gcp/vm-bootstrap.sh sizes      # size of each data volume (c2o data list)
+#   sudo bash /opt/c2o/deploy/gcp/vm-bootstrap.sh breakpoints ensure|check
+#        sim VM only: build (ensure: only the missing or stale ones) or check the course start
+#        points inside the sim container (tools/make_course_breakpoints.py), into the
+#        space-workspace volume; ensure then restarts the simulator. `c2o breakpoints` runs this.
 #   sudo bash /opt/c2o/deploy/gcp/vm-bootstrap.sh clean telemetry dumps reports [designs] [logbooks]
 #        empty those recording volumes on this VM: stops the containers that
 #        use them, deletes the files with the already-built image (no pulls),
@@ -307,7 +311,9 @@ write_registry_env() {
         echo "# Class registry, written by vm-bootstrap.sh $(date -u +%FT%TZ)"
         if [[ "$key" =~ ^[A-Za-z0-9_-]{32,}$ ]]; then echo "SMO_REGISTRY_BATCH_KEY=$key"; else
             say "no batch-signing key readable (HTTP $code): batches are made unsigned (rerun setup.sh)"; fi
-        echo "SMO_REGISTRY_IAP_AUDIENCES=$(printf '%s' "$(attr c2o-iap-audience-portal)" | tr -cd 'A-Za-z0-9/ _-')"
+        # the welcome page's own audience, then SpaceCDF's (it reads the registry with the
+        # caller's forwarded IAP token, minted for design.<domain>)
+        echo "SMO_REGISTRY_IAP_AUDIENCES=$(printf '%s %s' "$(attr c2o-iap-audience-portal)" "$(attr c2o-iap-audience-design)" | tr -cd 'A-Za-z0-9/ _-' | sed 's/ *$//')"
         echo "SMO_REGISTRY_CONTROL_BUCKET=$(printf '%s' "$(attr c2o-control-bucket)" | tr -cd 'a-z0-9._-')"
         echo "SMO_REGISTRY_USER_CAP=$(printf '%s' "$(attr c2o-user-cap 50)" | tr -cd '0-9')"
     } > "$tmp"
@@ -384,6 +390,19 @@ up() {
     compose up -d --build --remove-orphans
     compose ps
     tidy_docker after
+}
+
+# ── Course breakpoints (c2o breakpoints build|check) ────────────────────
+breakpoints() {
+    local mode="${1:-}"
+    [ "$ROLE" = sim ] || die "breakpoints: run on the simulator VM (role sim)"
+    case "$mode" in ensure|check) ;; *) die "breakpoints: ensure or check" ;; esac
+    say "course breakpoints: --$mode in the sim container (workspace volume space-workspace)"
+    compose run --rm --no-deps -T sim python tools/make_course_breakpoints.py "--$mode" </dev/null
+    if [ "$mode" = ensure ]; then
+        say "restarting the simulator so that it lists the breakpoints"
+        compose restart sim
+    fi
 }
 
 # ── Recordings (c2o data list / clean) ──────────────────────────────────
@@ -568,7 +587,9 @@ case "$ACTION" in
         shift; registry_put "$@" ;;
     registry-export)
         shift; registry_export "$@"; exit 0 ;;
+    breakpoints)
+        shift; breakpoints "$@" ;;
     *)
-        die "usage: vm-bootstrap.sh [boot|refresh|rotate|update|down|sizes|clean WHAT...|videos TARBALL|drafts TARBALL|registry FILE accounts|registry-export timetable|control]" ;;
+        die "usage: vm-bootstrap.sh [boot|refresh|rotate|update|down|sizes|clean WHAT...|videos TARBALL|drafts TARBALL|registry FILE accounts|registry-export timetable|control|breakpoints ensure|check]" ;;
 esac
 say "done ($ACTION, role $ROLE, $MY_IP)"

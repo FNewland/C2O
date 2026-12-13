@@ -45,6 +45,10 @@ class CreateStudyRequest(BaseModel):
     # and the optional seats (propulsion_engineer, cost_engineer).
     team_size: str | int | None = None
     optional_seats: list[str] = Field(default_factory=list)
+    # WP6: why the team chose the spacecraft type, orbit type and launch option on the
+    # create-mission page ({key: rationale}); logged with the three choices as decisions
+    choice_rationale: dict[str, str] = Field(default_factory=dict)
+    choice_ai_use: str = Field(default="", max_length=2000)
 
 
 @router.get("/")
@@ -66,6 +70,14 @@ async def create_study(req: CreateStudyRequest, request: Request) -> dict:
     - Standard interface matrix
     """
     requirements = req.requirements
+    if requirements.launch_option:
+        # WP6: a launch option from configs/mission_choices.yaml; the free-text vehicle follows it
+        from ..services import mission_choices as mc
+        opt = mc.option("launch_option", requirements.launch_option)
+        if opt is None:
+            raise HTTPException(422, f"unknown launch option {requirements.launch_option!r}")
+        if not requirements.launch_vehicle:
+            requirements = requirements.model_copy(update={"launch_vehicle": opt.get("vehicle")})
 
     # Parse mission need if provided
     mission_need = MissionNeed()
@@ -117,11 +129,30 @@ async def create_study(req: CreateStudyRequest, request: Request) -> dict:
             seat_service.apply_preset(state, str(req.team_size), req.optional_seats)
         except ValueError as exc:
             raise HTTPException(400, str(exc)) from exc
+        creator = person_of(request) if request is not None else None
+        if creator is not None and not creator.anonymous:
+            state["owner"] = {"person_id": creator.id, "name": creator.name, "at": seat_store.now_iso()}
         await seat_store.save_team(study.id, state)
         await seat_store.log_event(study.id, "", person_of(request) if request is not None else None,
                                    "preset", str(state["preset"]),
                                    {"optional": state["optional"], "at_creation": True})
         team_preset = state["preset"]
+
+    # WP6: the three early choices made on the create-mission page are the first decisions
+    try:
+        from ..seats.identity import person as person_of_req
+        from ..services import mission_choices as mc
+        creator = person_of_req(request)
+        if not creator.anonymous:
+            after = mc.snapshot(study.requirements)
+            for key in mc.KEYS:
+                if after.get(key) in (None, ""):
+                    continue
+                await mc.record_changes(study.id, {key: None}, {key: after[key]}, person=creator, seat_id="",
+                                        rationale=str(req.choice_rationale.get(key, ""))[:4000],
+                                        ai_use=req.choice_ai_use, source="create_mission")
+    except Exception:  # noqa: BLE001
+        logger.warning("create-mission choices not logged for %s", study.id, exc_info=True)
 
     return {
         "id": study.id,
@@ -210,7 +241,7 @@ async def get_study(study_id: str) -> Study:
 
 
 @router.patch("/{study_id}/mission")
-async def update_mission(study_id: str, body: dict[str, Any]) -> dict:
+async def update_mission(study_id: str, body: dict[str, Any], request: Request) -> dict:
     """Edit the mission definition after creation (Nov 2026): mission need, orbit, payloads,
     class, lifetime, launch / disposal, link, ground-station names. Validated as a whole
     (422 and nothing changed on error); every analysis run made with the old values comes
@@ -226,10 +257,25 @@ async def update_mission(study_id: str, body: dict[str, Any]) -> dict:
         patch = MissionPatch(**body)
     except ValidationError as exc:
         raise HTTPException(422, detail=[{"loc": e.get("loc"), "msg": e.get("msg")} for e in exc.errors()]) from exc
+    from ..services import mission_choices as mc
+    choices_before = mc.snapshot(study.requirements)
     try:
         changed, warnings = apply_mission_patch(study, patch)
     except ValueError as exc:
         raise HTTPException(422, detail=str(exc)) from exc
+    choices_after = mc.snapshot(study.requirements)
+    if choices_before != choices_after:
+        # WP6: one source of truth; every change of the three early choices is a decision
+        try:
+            from ..seats.service import seat_ctx
+            ctx = await seat_ctx(request, study_id)
+            await mc.record_changes(study_id, choices_before, choices_after, person=ctx.person,
+                                    seat_id=ctx.active or ("instructor" if ctx.instructor else ""),
+                                    rationale=str(getattr(request.state, "choice_rationale", "") or ""),
+                                    ai_use=str(getattr(request.state, "choice_ai_use", "") or ""),
+                                    source=request.url.path)
+        except Exception:  # noqa: BLE001 — the change stands even if the log write fails
+            logger.warning("mission choice change not logged for %s", study_id, exc_info=True)
     if changed:
         try:
             await db_save_study(study)

@@ -166,8 +166,9 @@ async def test_eosat1_reference_import_round_trips(client, study_obj, study):
     r = await client.post(f"/api/studies/{study}/cdr/import/eosat1", json={})
     assert r.status_code == 200, r.text
     counts = r.json()["counts"]
-    assert counts["parameters"] == 458 and counts["hk"] == 11 and counts["commands"] == 220 and counts["events"] == 155
-    assert counts["monitors"] == 41 and counts["event_actions"] == 30 + 17 and counts["rate_tiers"] == 3
+    # the iodine thruster (sim commits 5cc6af0 and 578debc): 459 parameters, 156 events
+    assert counts["parameters"] == 459 and counts["hk"] == 11 and counts["commands"] == 220 and counts["events"] == 156
+    assert counts["monitors"] == 38 and counts["event_actions"] == 30 + 17 and counts["rate_tiers"] == 3
     v = await _view(client, study)
     assert v["dataset"] == "reference"
     assert not [c for c in v["checks"] if c["severity"] == "alarm"], [c["message"]["en"] for c in v["checks"] if c["severity"] == "alarm"]
@@ -191,8 +192,8 @@ async def test_eosat1_reference_import_round_trips(client, study_obj, study):
     src_tc = yaml.safe_load((root / "commands/tc_catalog.yaml").read_text())["commands"]
     assert [(t["name"], t.get("func_id")) for t in files["commands/tc_catalog.yaml"]["commands"]] == \
         [(t["name"], t.get("func_id")) for t in src_tc]
-    assert len(files["events/event_catalog.yaml"]["events"]) == 155
-    assert len(files["monitoring/s12_definitions.yaml"]["s12_definitions"]) == 41
+    assert len(files["events/event_catalog.yaml"]["events"]) == 156
+    assert len(files["monitoring/s12_definitions.yaml"]["s12_definitions"]) == 38
     assert len(files["monitoring/s19_rules.yaml"]["s19_rules"]) == 30
     assert len(files["subsystems/fdir.yaml#rules"]["rules"]) == 17
     assert files["simulation.yaml#housekeeping"]["default_enabled_sids"] == [1, 11]
@@ -244,7 +245,7 @@ async def test_cdr_gate_reads_the_cdr_model(client, study_obj, study):
     g = (await client.get(f"/api/studies/{study}/rules/gates/cdr")).json()
     by = {c["id"]: c for c in g["criteria"]}
     assert [c["id"] for c in g["criteria"] if "-EC-" in c["id"]] == [f"CDR-EC-{i:02d}" for i in range(1, 12)]
-    assert g["system_margin"]["mass_percent"] == 10
+    assert g["system_margin"]["mass_percent"] == 5          # D1 Table 8.4, Phase C (margin_policy.yaml)
     assert by["CDR-EC-03"]["status"] == "fail" and "propose" in by["CDR-EC-03"]["evidence_found"]
     assert {p["id"] for p in g["products_baselined"]} >= {"tmtc_db", "fdir_spec", "aocs_design", "interfaces", "design_files"}
 

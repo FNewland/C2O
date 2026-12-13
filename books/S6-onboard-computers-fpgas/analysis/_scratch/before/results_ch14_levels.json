@@ -1,0 +1,44 @@
+{
+ "mpe_grms": 5.567822766518718,
+ "protoflight_grms": 8.188900853081334,
+ "protoflight_duration_s_per_axis": 60.0,
+ "workmanship_grms": 6.789244567073062,
+ "obc_ranges_C": {
+  "predicted": [
+   -12.6,
+   33.0
+  ],
+  "aft": [
+   -12.6,
+   33.0
+  ],
+  "qualification": [
+   -27.6,
+   48.0
+  ],
+  "protoflight": [
+   -22.6,
+   43.0
+  ],
+  "acceptance": [
+   -17.6,
+   38.0
+  ]
+ },
+ "gevs_cycles_total_minimum": 12,
+ "gevs_cycles_before_system": 8,
+ "gevs_cycles_subsystem_minimum": 4,
+ "gevs_cycles_system": 4,
+ "margin_to_unit_rating_cold_K": 17.399999999999977,
+ "margin_to_unit_rating_hot_K": 42.0,
+ "margin_to_mcs_red_low_K": -2.6000000000000227,
+ "zero_event_factor_95": 2.99573227355399,
+ "fluence_for_sigma_UL_1e-10": 29957322735.539898,
+ "events_for_10pct": 100,
+ "fluence_for_100_events": 1000000000000.0,
+ "beam_seconds_at_1e8": 10000.0,
+ "beam_hours_at_1e8": 2.7777777777777777,
+ "n_zero_failure_p0.99": 299,
+ "n_zero_failure_p0.999": 2995,
+ "mc_prob_pass_if_p_exactly_0.99": 0.0491
+}

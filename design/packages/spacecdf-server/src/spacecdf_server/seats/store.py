@@ -52,9 +52,12 @@ def _parse(ts: str | None) -> float:
 
 
 def default_state() -> dict[str, Any]:
-    return {"enabled": False, "preset": None, "optional": [], "groups": [], "holdings": {},
-            "locked": {}, "requests": {}, "hands": {}, "frozen": None, "timer": None,
-            "messages": [], "signoffs": {}, "subscriptions": {}, "wanted": {}, "active": {}}
+    from .roles import new_state_defaults
+    state = {"enabled": False, "preset": None, "optional": [], "groups": [], "holdings": {},
+             "locked": {}, "requests": {}, "hands": {}, "frozen": None, "timer": None,
+             "messages": [], "signoffs": {}, "subscriptions": {}, "wanted": {}, "active": {}}
+    new_state_defaults(state)       # WP6: roles in the room, several people per role
+    return state
 
 
 def lock_for(study_id: str) -> asyncio.Lock:
@@ -66,6 +69,11 @@ def lock_for(study_id: str) -> asyncio.Lock:
 
 def reset_memory() -> None:
     """Tests: forget everything held in memory (the DB fixture is per test)."""
+    try:
+        from .router import invalidate_next_cache
+        invalidate_next_cache()
+    except Exception:  # noqa: BLE001
+        pass
     _team.clear()
     _loaded.clear()
     _locks.clear()
@@ -78,16 +86,27 @@ async def get_team(study_id: str) -> dict[str, Any]:
     if study_id in _team:
         return _team[study_id]
     state = default_state()
+    migrated = False
     if study_id not in _loaded:
         try:
             async with get_session_factory()() as s:
                 row = await s.get(StudyTeamRow, study_id)
                 if row is not None and isinstance(row.state_json, dict):
-                    state.update(copy.deepcopy(row.state_json))
+                    stored = copy.deepcopy(row.state_json)
+                    # A stored version-1 document has no "version": upgrade it (roles.migrate_state)
+                    state = {k: v for k, v in state.items()
+                             if k not in ("version", "multi", "self_claim", "roster", "owner", "level")}
+                    state.update(stored)
+                    if study_id != CLASS:
+                        from .roles import migrate_state
+                        migrated = migrate_state(state)
         except Exception:  # noqa: BLE001
             logger.debug("team state not loaded for %s", study_id, exc_info=True)
         _loaded.add(study_id)
     _team[study_id] = state
+    if migrated:
+        await save_team(study_id, state)
+        logger.info("team document of %s migrated to roles (version 2)", study_id)
     return state
 
 
@@ -254,17 +273,37 @@ def last_edit_ts(study_id: str, element_id: str, field: str) -> str | None:
     return None
 
 
+def last_change(study_id: str, element_id: str) -> dict[str, Any] | None:
+    """Who last changed an element through SpaceCDF (memory trail): for the 409 of a stale edit,
+    so two people in one role see who got there first."""
+    for ev in reversed(_events_mem):
+        if ev["study_id"] != study_id or ev["action"] not in ("edit", "accept"):
+            continue
+        if (ev.get("detail") or {}).get("element_id") == element_id:
+            return {k: ev[k] for k in ("ts", "person_id", "person_name", "seat_id")} | \
+                {"fields": list((ev.get("detail") or {}).get("fields") or [])}
+    return None
+
+
 # ─── pending changes ─────────────────────────────────────────────────────────
 
 _PC_COLS = ("id", "study_id", "owner_seat", "kind", "element_id", "element_name", "param_keys",
             "option_id", "by_person", "by_name", "by_seat", "status", "reviewed_by", "reviewed_name",
-            "reviewed_seat", "comment")
+            "reviewed_seat", "comment",
+            # WP6: proposals written by a person
+            "source", "target_type", "title", "rationale", "level", "affected_seats")
+_PC_DEFAULTS = {"source": "edit", "target_type": "", "title": "", "rationale": "", "level": "", "affected_seats": []}
 
 
 def _pc_from_row(r: PendingChangeRow) -> dict[str, Any]:
     d = {k: getattr(r, k) for k in _PC_COLS}
+    for k, v in _PC_DEFAULTS.items():
+        if d.get(k) is None:
+            d[k] = list(v) if isinstance(v, list) else v
     d["old"] = r.old_json or {}
     d["new"] = r.new_json or {}
+    d["evidence"] = list(r.evidence_json or [])
+    d["comments"] = list(r.comments_json or [])
     d["created_at"] = r.created_at.replace(tzinfo=timezone.utc).isoformat() if r.created_at else None
     d["reviewed_at"] = r.reviewed_at.replace(tzinfo=timezone.utc).isoformat() if r.reviewed_at else None
     return d
@@ -272,7 +311,9 @@ def _pc_from_row(r: PendingChangeRow) -> dict[str, Any]:
 
 async def add_pending(pc: dict[str, Any]) -> dict[str, Any]:
     pc = {"id": uuid.uuid4().hex[:16], "status": "pending", "reviewed_by": "", "reviewed_name": "",
-          "reviewed_seat": "", "comment": "", "created_at": now_iso(), "reviewed_at": None, **pc}
+          "reviewed_seat": "", "comment": "", "created_at": now_iso(), "reviewed_at": None,
+          **{k: (list(v) if isinstance(v, list) else v) for k, v in _PC_DEFAULTS.items()},
+          "evidence": [], "comments": [], **pc}
     _pending_mem[pc["id"]] = pc
     try:
         async with get_session_factory()() as s:
@@ -281,7 +322,10 @@ async def add_pending(pc: dict[str, Any]) -> dict[str, Any]:
                 element_id=pc.get("element_id") or "", element_name=pc.get("element_name") or "",
                 param_keys=list(pc.get("param_keys") or []), old_json=pc.get("old") or {},
                 new_json=pc.get("new") or {}, option_id=pc.get("option_id"),
-                by_person=pc["by_person"], by_name=pc["by_name"], by_seat=pc["by_seat"]))
+                by_person=pc["by_person"], by_name=pc["by_name"], by_seat=pc["by_seat"],
+                source=pc["source"], target_type=pc["target_type"], title=pc["title"], rationale=pc["rationale"],
+                level=pc["level"], affected_seats=list(pc["affected_seats"]), evidence_json=list(pc["evidence"]),
+                comments_json=list(pc["comments"])))
             await s.commit()
     except Exception:  # noqa: BLE001
         logger.debug("pending change not persisted", exc_info=True)
@@ -313,6 +357,24 @@ async def get_pending(pc_id: str) -> dict[str, Any] | None:
     except Exception:  # noqa: BLE001
         pass
     return _pending_mem.get(pc_id)
+
+
+async def add_comment(pc_id: str, comment: dict[str, Any]) -> dict[str, Any] | None:
+    """A comment on a proposal (WP6): {id, at, person_id, name, seat, text}."""
+    pc = await get_pending(pc_id)
+    if pc is None:
+        return None
+    pc["comments"] = [*(pc.get("comments") or []), comment][-200:]
+    _pending_mem[pc_id] = pc
+    try:
+        async with get_session_factory()() as s:
+            r = await s.get(PendingChangeRow, pc_id)
+            if r is not None:
+                r.comments_json = list(pc["comments"])
+                await s.commit()
+    except Exception:  # noqa: BLE001
+        logger.debug("proposal comment not persisted", exc_info=True)
+    return pc
 
 
 async def close_pending(pc_id: str, status: str, p: Person, seat_id: str, comment: str) -> dict[str, Any] | None:

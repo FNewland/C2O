@@ -102,7 +102,9 @@
 .c2o-wb__hide { position: absolute; top: 8px; right: 8px; z-index: 5; }
 .c2o-wb__activity { min-height: 0; display: flex; flex-direction: column; background: var(--surface-0); }
 .c2o-wb__tabbar { display: flex; align-items: center; gap: var(--sp-2); padding: 0 var(--sp-3) 0 var(--sp-2); background: var(--surface-1); border-bottom: 1px solid var(--line); }
-.c2o-wb__tabs { flex: 1 1 auto; min-width: 0; }
+.c2o-wb__tabs { flex: 1 1 260px; min-width: 0; }
+/* 1024 px with the task list and the logbook both open: the links (Show everything, Show diagram) go to a second line before they cover a tab */
+.c2o-wb__tabbar { flex-wrap: wrap; }
 .c2o-wb__show { flex: none; }
 .c2o-wb__panel { flex: 1; overflow: auto; background: var(--surface-0); }
 

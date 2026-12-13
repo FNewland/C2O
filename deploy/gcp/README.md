@@ -251,10 +251,19 @@ Delete `pw.csv` once the passwords are sent. Rerunning an import creates only th
 The other user commands are in §11. `c2o users login` runs `gcloud auth application-default login`
 with the Admin SDK scopes (`admin.directory.user`, `admin.directory.group.member`, plus
 `cloud-platform`) and sets the project as its quota project; `setup.sh` enables the Admin SDK API.
-**[verify]** that Google accepts those scopes with gcloud's own sign-in client; if it shows "This app
-is blocked", create a *Desktop* OAuth client in the project (APIs & Services → Credentials), download
-its JSON and run `gcloud auth application-default login --client-id-file=client.json
---scopes=…` with the same scopes.
+Google blocks gcloud's own sign-in client for these scopes (the browser shows "This app is
+blocked"), so the sign-in uses a Desktop OAuth client of this project. Once:
+
+1. Google Cloud console, project `c2o-live-prod`: **APIs & Services → OAuth consent screen**. If none
+   exists, create it with user type **Internal** (only c2o.live accounts can use it), any app name,
+   and your address as support contact.
+2. **APIs & Services → Credentials → Create credentials → OAuth client ID**, application type
+   **Desktop app**, name "c2o admin CLI". Download the JSON.
+3. `mkdir -p ~/.config/c2o && mv ~/Downloads/client_secret_*.json ~/.config/c2o/oauth_client.json && chmod 600 ~/.config/c2o/oauth_client.json`
+4. `c2o users login` and choose admin@c2o.live.
+
+`C2O_OAUTH_CLIENT` points at another file if you keep it elsewhere. The CLI ignores a
+`GOOGLE_APPLICATION_CREDENTIALS` variable left in the terminal by another project.
 
 **Or by hand in the Admin console:** **Directory → Users → Add new user** (first name, last name,
 `name@c2o.live`, generated password, "ask for a password change at next sign-in"), then open the
@@ -714,13 +723,22 @@ export. Contract: `docs/plan_2027-01/CLASS_REGISTRY.md`. Instructors work on
 **https://app.c2o.live/admin** (English and French); students see only their own classes, and only
 their classmates' names.
 
+Three signed-in views sit on the welcome page (screenshots: `docs/plan_2027-01/registry_views/`):
+
+| Address | Who | What it shows |
+|---|---|---|
+| `https://app.c2o.live/admin` (lands on **Today**) | you (`VOICE_INSTRUCTORS`) | today's slots, what runs, the controller's last report and overrides, what needs attention (start points not built, no failure scenario chosen for a graded simulation, accounts without 2SV, drafts, clock changes), links to each tool's instructor screens; then the sections below |
+| `https://app.c2o.live/teach` | the class's teaching team (Classes → *Teaching team*: instructor or teaching assistant) and you | today's slot and plan, the course week, who is in which role, team and position, the simulator (start, pause, load a breakpoint of the slot and freeze, start or stop a failure scenario), the failure scenarios kept on the server for each simulator slot, prepared sets, links to the class panel and the Crew view. No account, class-list, timetable or platform route |
+| `https://app.c2o.live/class` (and a card at the top of the welcome page) | every signed-in account | the student's class, team, roles and position for the slot in force, what is open now and until when, the next sessions of their class and team, links to what they may open, where to hand in work (Brightspace, named only), and a plain message when nothing runs for them |
+
 | Section | What you do there |
 |---|---|
+| Today | The landing page above |
 | Classes | Create a class; upload a class list (CSV or XLSX from uOttawa's systems, English or French column names); check the dry run (new, check, already there, duplicates, errors; accounts proposed); apply; edit or remove a person |
 | Accounts | Seats used of the 50; each person's account state and 2SV enrolment; prepare the batch of accounts to create |
 | Roles | Design roles (room size, any number of people per role, one person in several roles, "Everyone to this role") and operations teams (Garnet, Grey, seven positions, operators and observers); drag and drop, or select and *Add* with the keyboard; **prepared sets** made ahead and applied in one action in class (week 2 at about 19:20, week 7 at 18:35) |
 | Missions and simulator | Which class or team may edit or read each mission; which simulator configurations and start points (cold boot, the card breakpoints, breakpoints saved in the simulator) the class may use; whether class members may watch the simulator screens outside their own slots |
-| Timetable | Week view, next session, new and edited slots, copy a week, import WP1's `schedule.yaml` (its `proposed` slots arrive as **drafts**: only instructors see them and no VM starts for them until you untick *Draft*) |
+| Timetable | Week view, next session, new and edited slots (hosts on, class, team, start point: cold, a course start point `crs-`, a card, a saved breakpoint or the end state of an earlier slot; *Hold* freezes the simulator after the load until the instructor starts it), copy a week, *Publish* a draft, import WP1's `schedule.yaml` with a dry run first (its `proposed` slots arrive as **drafts**: only instructors see them and no VM starts for them), the cost of the timetable, a note in weeks where the clocks change. Failure scenarios are never set here: see `/teach` |
 | Platform | What runs now and what the controller plans, "Extend this session by 30 minutes", "A simulator session is running" (the stop safeguard), the cost of the timetable |
 
 **Settings it needs** (all written by `setup.sh` and `vm-bootstrap.sh`; nothing to edit by hand):
@@ -730,6 +748,26 @@ controller's bucket and the account cap. **After updating to this version: rerun
 `sudo bash /opt/c2o/deploy/gcp/vm-bootstrap.sh refresh` on the ground VM**, and `c2o users login`
 once on your Mac (a new read-only scope for `c2o users policy`). Until the audience is set the admin
 pages show everything but refuse changes ("audience-unset").
+
+### Course start points: `c2o breakpoints build`
+
+The simulator sessions of weeks 7 to 11 start from the course breakpoints (`crs-…`,
+`sim/configs/eosat1/course_breakpoints.yaml`). They are built on the simulator VM, in its workspace
+volume, and never committed. Once before week 7 and after every `c2o update sim`, outside class time:
+
+```bash
+c2o up --sim=cloud --for 1h        # if the simulator VM is off
+c2o breakpoints build              # about 25 minutes; builds only what is missing or out of date, checks, restarts the simulator
+c2o breakpoints check              # a few minutes: loads each one and checks its state
+```
+
+It refuses while a slot is on or starts within 45 minutes (`--force` overrides). The registry agent
+loads a slot's start point once, from 15 minutes before the slot; for a class session (*Hold*, on
+by default) it then freezes the simulator, so the spacecraft is still 5 minutes before its pass when
+the instructor presses *Start* on `/teach` (or resumes in the instructor console). A slot's start
+point never loads while another simulator slot is in force or its end state is not yet saved, so
+the 20:35 and 21:50 practice slots follow the class without cutting into it; the end state of each
+slot is saved as `<class>-<slot>-end`, which a later slot can start from.
 
 ### Creating the accounts (decided: from your computer, not from the server)
 
@@ -1231,6 +1269,19 @@ CSV from `/drafts`. Notes are kept on the ground VM in `workspace/draft-review/`
 The zone in step 1 is `ZONE` from `c2o.env`. The files are served by the welcome
 page itself (`sim/tools/draft_library.py`), never as a static folder, so a file the catalogue does
 not name is never reachable.
+
+**Revisions of published books.** A published volume can carry a revision for review (`revision:` in
+`books/series.yaml`; today O1, revision 1, for the iodine thruster). It is built to the volume's own
+`pdf/` folder under `*_REVISION1*.pdf` names, so the published PDFs in `design/docs/pdf`, the student
+downloads and the public site keep the edition already sent to eCampusOntario. `publish_drafts.py` packs
+it with the drafts under the id `O1R1`, in English and French; on `/drafts` its card is marked as a
+revision of a published book, and its notes record which language edition a page number refers to.
+```bash
+python3 books/kit/build_revision.py O1      # EN and FR e-books, about 10 min; refuses any published name
+python3 books/kit/publish_drafts.py
+c2o update ground                           # once, so the welcome page knows revision entries
+c2o drafts push
+```
 
 ## 12. Costs
 

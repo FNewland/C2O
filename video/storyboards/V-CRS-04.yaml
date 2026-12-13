@@ -2,17 +2,18 @@
 # and observers. Homework of week 9 (opens with the week 9 notice, 15 March). Animated page
 # video/explainers/simday.html: renders now.
 id: V-CRS-04
+
 new_id: NEW-SIM-BRIEF
 week: 10
-length_min: 5
+length_min: 4
 audience: all
 waits_on: []
 title:
   en: "Simulation day: how the session runs"
   fr: "Jour de simulation : déroulement de la séance"
 summary:
-  en: "The timeline of the two simulation evenings, failures injected without warning, what operators are marked on, what observers produce, and what to export before leaving."
-  fr: "Le déroulement des deux soirées de simulation, les pannes injectées sans préavis, ce sur quoi les opérateurs sont notés, ce que produisent les observateurs, et ce qu’il faut exporter avant de partir."
+  en: "The timeline of the two simulation evenings, the routine day flown on real passes, a contingency injected without warning, what operators are marked on, what observers produce, and what to export before leaving."
+  fr: "Le déroulement des deux soirées de simulation, la journée de routine sur des passages réels, une contingence injectée sans préavis, ce sur quoi les opérateurs sont notés, ce que produisent les observateurs, et ce qu’il faut exporter avant de partir."
 outcome:
   en: "After this video you know when to arrive, what happens in each part of the evening, how operators are marked, and what you hand in as an operator or an observer."
   fr: "Après cette vidéo, vous savez quand arriver, ce qui se passe à chaque moment de la soirée, comment les opérateurs sont notés, et ce que vous remettez comme opérateur ou comme observateur."
@@ -35,24 +36,18 @@ steps:
       simday.html scene evening.
     say:
       en: >-
-        On Monday 22 March team Garnet is on console and team Grey observes. On Monday 5
-        April the teams swap. Arrive at 17:20: operators claim their desks and check the
+        On Monday 22 March team Garnet is on console and team Grey observes. On Monday 5 April the teams swap. Both teams fly the same routine day of operations: pass start-up, a downlink, an imaging session, an orbit-maintenance arc with the iodine thruster, the post-burn checks, and a handover to the next shift. Arrive at 17:20: operators claim their desks and check the
         voice loop, and observers open the observer view. At 17:30 there are the results
         of last week's survey and a five-minute briefing. From 17:45 the team is on
         console. At 19:05 the simulator is paused for a ten-minute break, and the two
-        teams do not discuss the session. At 20:05 the Flight Director hands over, and
-        the hot debrief starts: operators first, then one observer per position. The
-        last minutes are for the survey and the exports.
+        teams do not discuss the session. At 20:05 the Flight Director hands over with a written note for the next shift, and the hot debrief starts: operators first, then one observer per position. The last minutes are for the survey and the exports. After class the simulator stays up until 23:00 for two practice slots, one per team.
       fr: >-
-        Le lundi 22 mars, l’équipe Grenat est aux consoles et l’équipe Gris observe. Le
-        lundi 5 avril, les équipes échangent. Arrivez à 17 h 20 : les opérateurs
+        Le lundi 22 mars, l’équipe Grenat est aux consoles et l’équipe Gris observe. Le lundi 5 avril, les équipes échangent. Les deux équipes déroulent la même journée d’exploitation de routine : la mise en route du passage, une transmission de données, une séance d’imagerie, un arc de maintien d’orbite avec le propulseur à iode, les vérifications après la poussée, et une passation à l’équipe suivante. Arrivez à 17 h 20 : les opérateurs
         prennent leur poste et vérifient la boucle vocale, et les observateurs ouvrent
         la vue d’observation. À 17 h 30, les résultats du sondage de la semaine
         précédente puis un briefing de cinq minutes. Dès 17 h 45, l’équipe est aux
         consoles. À 19 h 05, le simulateur est mis en pause pour dix minutes, et les
-        deux équipes ne discutent pas de la séance. À 20 h 05, le directeur de vol passe
-        la main et le débriefing à chaud commence : les opérateurs d’abord, puis un
-        observateur par poste. Les dernières minutes servent au sondage et aux exports.
+        deux équipes ne discutent pas de la séance. À 20 h 05, le directeur de vol passe la main avec une note écrite pour l’équipe suivante, et le débriefing à chaud commence : les opérateurs d’abord, puis un observateur par poste. Les dernières minutes servent au sondage et aux exports. Après le cours, le simulateur reste disponible jusqu’à 23 h pour deux créneaux d’entraînement, un par équipe.
     do:
       - {js: 'EX.play(''evening'', ${say})'}
     question:
@@ -63,25 +58,19 @@ steps:
       answer: false
 
   - id: failures
-    title: {en: "Failures, and how the instructor answers", fr: "Les pannes, et comment répond l’enseignant"}
+    title: {en: "Real passes, a contingency, and how the instructor answers", fr: "Passages réels, une contingence, et comment répond l’enseignant"}
     capture: >-
       simday.html scene failures.
     say:
       en: >-
-        The instructor injects failures during the session. Nobody is told which, or
-        when. During the session the instructor plays the ground station network and the
+        The passes are real. Commands go up and telemetry comes down only in contact, and a contact lasts eight to seventeen minutes. Between contacts the simulator runs ten times faster once the Flight Director calls ready for the acquisition of signal, so what you prepare between passes decides what fits in the next one. The day also brings a contingency, injected by the instructor, and the two evenings carry different ones. Nobody is told which, or when. During the session the instructor plays the ground station network and the
         mission manager, and answers only in those roles, so ask as you would in a real
-        control room. Finishing every card is not required for a good mark. A team that
-        stops, finds the cause and recovers the spacecraft safely scores above a team
-        that finishes quickly on luck.
+        control room. Finishing every card is not required for a good mark. A team that stops, finds the cause, keeps the spacecraft safe and replans the day scores above a team that finishes quickly on luck.
       fr: >-
-        L’enseignant injecte des pannes pendant la séance. Personne ne sait lesquelles,
-        ni quand. Pendant la séance, l’enseignant joue le réseau des stations sol et le
+        Les passages sont réels. Les commandes montent et la télémesure descend seulement pendant le contact, et un contact dure de huit à dix-sept minutes. Entre deux contacts, le simulateur va dix fois plus vite dès que le directeur de vol annonce être prêt pour l’acquisition du signal : ce que vous préparez entre les passages décide de ce qui tient dans le suivant. La journée apporte aussi une contingence, injectée par l’enseignant, et les deux soirées n’ont pas la même. Personne ne sait laquelle, ni quand. Pendant la séance, l’enseignant joue le réseau des stations sol et le
         responsable de mission, et ne répond que dans ces rôles : interrogez-le comme
         dans une vraie salle de contrôle. Finir toutes les fiches n’est pas exigé pour
-        une bonne note. Une équipe qui s’arrête, trouve la cause et rétablit le
-        satellite en sécurité obtient plus qu’une équipe qui finit vite grâce à la
-        chance.
+        une bonne note. Une équipe qui s’arrête, trouve la cause, garde le satellite en sécurité et replanifie la journée obtient plus qu’une équipe qui finit vite grâce à la chance.
     do:
       - {js: 'EX.play(''failures'', ${say})'}
     question:
@@ -136,7 +125,7 @@ steps:
         session at 23:59. Before you leave the room, export your logbook and the console
         log, or, as an observer, your timed comments.
       fr: >-
-        Les opérateurs remettent le journal de décisions de la séance, avec le journal
+        Les opérateurs remettent le journal des décisions de la séance, avec le journal
         de console en pièce jointe : les décisions prises ou conseillées, chacune avec
         ce que montrait la télémesure, les options, votre choix et son résultat. Les
         observateurs tiennent le journal d’observation pendant la séance et rédigent

@@ -23,6 +23,9 @@ CONFIG_DIR = str(Path(__file__).parent.parent / "configs" / "eosat1")
 # working tree's workspace/ (one private folder per test process).
 os.environ.setdefault("SMO_AUTO_SNAPSHOT_DIR",
                       tempfile.mkdtemp(prefix="smo-auto-snapshots-"))
+# Class-session records (observer comments, attributed console log; WP5)
+# likewise go to a private folder per test process.
+os.environ.setdefault("SMO_OPS_DIR", tempfile.mkdtemp(prefix="smo-ops-sessions-"))
 
 
 # ── Test tiers (R4 §6; docs/TESTING.md) ─────────────────────────────

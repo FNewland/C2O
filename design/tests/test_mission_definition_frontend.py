@@ -51,8 +51,13 @@ def test_round_trip_from_study_requirements_and_validation():
 
 
 def test_wiring_no_fixed_orbit_and_server_side_applies():
+    # The create-mission page offers three choices only (WP6, winter 2027): the wizard sends them
+    # through choicesToRequirements, whose orbit numbers come from the server's choice document
+    # (GET /mission-choices), not from a value typed in the page.
     wiz = (SRC / "workbench" / "MissionWizard.tsx").read_text(encoding="utf-8")
-    assert "altitude_km: 500, inclination_deg: 97.4" not in wiz and "toRequirements(missionDef)" in wiz
+    assert "altitude_km: 500" not in wiz and "choicesToRequirements(choicesDoc, choiceValues)" in wiz
+    ch = (SRC / "workbench" / "missionChoices.ts").read_text(encoding="utf-8")
+    assert "altitude_km:" not in ch and "orbitOpt?.orbit" in ch
     dec = (SRC / "workbench" / "DecisionPanel.tsx").read_text(encoding="utf-8")
     assert "orbit_altitude_km: c.altitude_km" not in dec and "/mission`" in dec
     assert "body.custom_stations" not in dec and "orbit_params" in dec

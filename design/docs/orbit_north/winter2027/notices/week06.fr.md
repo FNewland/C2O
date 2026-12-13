@@ -17,9 +17,9 @@ Merci à toutes et à tous : chaque sous-équipe a présenté. Les notes et les
 
 À remettre au plus tard le **jeudi 25 février à 23 h 59** (heure de Toronto).
 
-- **Rapport de la PDR.** Un seul document d'équipe, avec une section nommée par sous-équipe et le dossier de revue exporté de SpaceCDF. Déposez-le dans « W06 PDR report ».
+- **Rapport de la PDR.** Un seul document d'équipe, avec une section nommée par sous-équipe et, en annexe, le dossier de revue, la matrice de vérification et le plan d'essais corrigé exportés de SpaceCDF. Déposez-le dans « W06 PDR report ».
 - **Réflexion individuelle.** Remplissez le gabarit : votre réflexion sur le processus de conception, et vos commentaires sur l'outil de conception et sur le cours jusqu'ici. Déposez-la dans « W06 Individual reflection ».
-- **Vidéos.** Regardez les vidéos d'introduction à l'exploitation (site du cours, semaine 7). Rien à déposer.
+- **Avant le prochain cours (obligatoire, environ 23 minutes de vidéo).** À regarder : Introduction à l’exploitation : de la conception à la salle de contrôle (4 min) ; Visite des outils d’exploitation (7 min) ; NOM-001 : dérouler une fiche de procédure (5 min) ; La vie d’une télécommande, de l’acceptation à l’exécution (7 min). Ces éléments figurent en premier dans la section de la semaine 7 du site du cours ; tout ce qui se trouve sous « Ressources facultatives » est un complément. Rien à déposer.
 
 Tout se remet dans Brightspace, dans le dossier indiqué pour chaque élément. Ajoutez votre note sur l'utilisation de l'IA à chaque fichier.
 

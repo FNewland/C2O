@@ -26,6 +26,13 @@ Model (redesign s5 "Data model sketch", ops half)::
 Presence: a holder is *active* while one of their screens has sent a
 heartbeat in the last 3 min, *idle* after that, and the desk is *reclaimable*
 by someone else after 5 min. Data stays with the desk, not the person.
+
+Class crews (WP5, winter 2027): with a class registry, ``authority`` (a
+``smo_mcs.crew_http.CrewAuthority``) says who is an operator or an observer
+of each position. Then a desk holder is the position's *command key*: only a
+registered operator of the position may hold it, several operators share the
+position (all see it; with policy ``any`` all may send), observers see it and
+never command, and while the class is paused no desk times out.
 """
 from __future__ import annotations
 
@@ -123,6 +130,8 @@ class SeatRegistry:
         self.version = 0
         #: last presence state per position, for idle/active edge events
         self._presence: dict[str, str] = {}
+        #: class crews (WP5): None = every person may hold any desk (stand-alone)
+        self.authority = None
 
     # ── helpers ─────────────────────────────────────────────────────────
     def _now(self) -> float:
@@ -150,6 +159,22 @@ class SeatRegistry:
         if p is None:
             raise SeatError("unknown-person", "Unknown participant", 404)
         return p
+
+    def _need_crew(self, person_id: str, position: str) -> None:
+        """With class crews: only a registered operator of the position (or an
+        instructor) may hold its desk, the command key."""
+        a = self.authority
+        if a is None:
+            return
+        p = self.persons.get(person_id)
+        if p is not None and p.instructor:
+            return
+        why = a.may_hold(person_id, position)
+        if why:
+            raise SeatError(why, {"observer": "Observers watch {position} and cannot command",
+                                  "not-crew": "You are not an operator of {position} in this session",
+                                  "paused": "The class is paused"}.get(why, "Refused"),
+                            403, position=position)
 
     def _need_instructor(self, by: str) -> None:
         p = self.persons.get(by)
@@ -231,7 +256,7 @@ class SeatRegistry:
         if p is not None:
             p.last_seen = c.last_heartbeat
         if active_position and active_position != c.active_position and \
-                active_position in self.command_positions(person_id):
+                active_position in self.view_positions(person_id):
             c.active_position = active_position
             self.version += 1
         return c
@@ -272,7 +297,7 @@ class SeatRegistry:
         else:
             pos = []
         c.view = {"kind": kind, "positions": pos}
-        if kind == "position" and pos[0] in self.command_positions(c.person_id):
+        if kind == "position" and pos[0] in self.view_positions(c.person_id):
             c.active_position = pos[0]
         self._event("view", pos[0] if pos else "", c.person_id, by, screen=c.label, view=kind)
         return c
@@ -288,16 +313,36 @@ class SeatRegistry:
 
     def command_positions(self, person_id: str) -> list[str]:
         """Positions this person may command from: desks they hold, plus
-        desks where the instructor made them second commander."""
+        desks where the instructor made them second commander, plus (class
+        crews) the positions where every operator may send."""
         out = self.positions_of(person_id)
+        a = self.authority
+        if a is not None:
+            for p in a.operator_positions(person_id):
+                if p not in out and a.policy(p) == "any":
+                    out.append(p)
+            out = [p for p in self.positions if p in out]
         for p in self.positions:
             for h in self.pairs.get(p, []):
                 if h.person_id == person_id and h.role == "second" and p not in out:
                     out.append(p)
         return out
 
-    def view_positions(self, person_id: str) -> list[str]:
+    def operate_positions(self, person_id: str) -> list[str]:
+        """Positions where this person acts without the command key (answer a
+        poll, acknowledge an alarm, write a note): their command positions and,
+        with class crews, every position they are an operator of."""
         out = self.command_positions(person_id)
+        a = self.authority
+        if a is not None:
+            out += [p for p in a.operator_positions(person_id) if p not in out]
+        return [p for p in self.positions if p in out]
+
+    def view_positions(self, person_id: str) -> list[str]:
+        out = self.operate_positions(person_id)
+        a = self.authority
+        if a is not None:
+            out += [p for p in a.observer_positions(person_id) if p not in out]
         for p in self.positions:
             for h in self.pairs.get(p, []):
                 if h.person_id == person_id and p not in out:
@@ -319,6 +364,8 @@ class SeatRegistry:
         age = self._now() - hb
         if age < self.idle_s:
             return "active"
+        if self.authority is not None and self.authority.paused():
+            return "idle"                 # the break (weeks 10, 11): nobody's desk times out
         return "idle" if age < self.reclaim_s else "away"
 
     def seat_state(self, position: str) -> str:
@@ -336,6 +383,7 @@ class SeatRegistry:
     def claim(self, person_id: str, position: str) -> Holding:
         self._need_person(person_id)
         self._need_position(position)
+        self._need_crew(person_id, position)
         if self.is_locked(position):
             raise SeatError("locked", "The instructor has locked the desks", 423)
         cur = self.holders.get(position)
@@ -373,6 +421,7 @@ class SeatRegistry:
         """Ask the holder for the desk; a free desk is simply claimed."""
         self._need_person(person_id)
         self._need_position(position)
+        self._need_crew(person_id, position)
         if self.is_locked(position):
             raise SeatError("locked", "The instructor has locked the desks", 423)
         h = self.holders.get(position)
@@ -430,6 +479,7 @@ class SeatRegistry:
         if person_id is None:
             return self.vacate(by, position)
         self._need_person(person_id)
+        self._need_crew(person_id, position)
         cur = self.holders.get(position)
         if cur is not None and cur.person_id == person_id:
             return
@@ -550,8 +600,8 @@ class SeatRegistry:
         for c in self.conns.values():
             if c.person_id != person_id:
                 continue
-            if c.active_position not in cmd:
-                c.active_position = cmd[0] if cmd else ""
+            if c.active_position not in see:
+                c.active_position = cmd[0] if cmd else (see[0] if see else "")
             v = c.view
             if v.get("kind") == "position":
                 pos = [p for p in v.get("positions", []) if p in see] or (cmd[:1] or see[:1])

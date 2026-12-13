@@ -202,7 +202,7 @@ EX.scene("verify", (beat) => {
   beat(0.3, () => { lit("tm", "warn"); EX.pulse("st-tm", 3); });
   beat(0.45, () => {
     EX.raw("notice-code", EX.lang === "fr" ? "TM(1,7) reçu · aocs.mode = 2 (DETUMBLE)" : "TM(1,7) received · aocs.mode = 2 (DETUMBLE)");
-    EX.raw("notice-why", EX.lang === "fr" ? "… mais le champ magnétique mesuré vaut 0 nT : le magnétomètre est éteint, la loi ne fait rien. La fiche vérifie le champ." : "… but the measured field reads 0 nT: the magnetometer is off and the law does nothing. The card checks the field.");
+    EX.raw("notice-why", EX.lang === "fr" ? "… mais le champ magnétique mesuré vaut 0 nT : le magnétomètre a cessé de fournir des mesures, la loi ne fait rien. La fiche vérifie le champ." : "… but the measured field reads 0 nT: the magnetometer has dropped out and the law does nothing. The card checks the field.");
     const n = EX.$("notice").querySelector("rect"); n.setAttribute("fill", "#2d2618"); n.setAttribute("stroke", "#e0a640");
     EX.show("notice");
   });

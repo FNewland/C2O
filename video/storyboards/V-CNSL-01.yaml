@@ -13,7 +13,7 @@ week: 9
 length_min: 6
 audience: [flight_director]
 waits_on: [WP5]
-hold: "capture after WP5 lands: several operators per position, Garnet and Grey teams, observer view, timetable gating"
+hold: "WP5 landed on 11 December: write the browser actions against mission control with a class registry (crew bar, command key, observer view), then check with a silent take"
 title:
   en: "At the console: Flight Director"
   fr: "À la console : Directeur de vol"
@@ -87,13 +87,12 @@ steps:
       the side panel.
     say:
       en: >-
-        Keep the pass plan and the time to loss of signal in view. A pass of eight to
-        ten minutes leaves no time to discover the plan. Read it at the briefing, mark
+        Keep the pass plan and the time to loss of signal in view. A contact of eight to seventeen minutes leaves no time to discover the plan. Read it at the briefing, mark
         which steps must happen in this pass, and decide in advance what you will drop
         if time runs short.
       fr: >-
         Gardez en vue le plan de passage et le temps restant avant la perte du signal.
-        Un passage de huit à dix minutes ne laisse pas le temps de découvrir le plan.
+        Un contact de huit à dix-sept minutes ne laisse pas le temps de découvrir le plan.
         Lisez-le au briefing, marquez les étapes qui doivent se faire pendant ce
         passage, et décidez d’avance ce que vous abandonnerez si le temps manque.
     do:

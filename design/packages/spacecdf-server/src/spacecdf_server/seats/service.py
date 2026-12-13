@@ -17,6 +17,7 @@ from typing import Any
 from fastapi import HTTPException, Request
 
 from . import config as cfg
+from . import roles as rl
 from . import store
 from .identity import Person, confirmed_review, person as person_of, requested_seat
 
@@ -66,6 +67,13 @@ def pick_active(state: dict[str, Any], person_id: str, held: list[str], wanted: 
 async def seat_ctx(request: Request | None, study_id: str, p: Person | None = None) -> SeatCtx:
     p = p or (person_of(request) if request is not None else Person("anon", "", False))
     state = await store.get_team(study_id)
+    if request is not None and not (request.headers.get("x-c2o-name") or "").strip():
+        # no typed name (a script, or a browser before the name prompt): use the roster's name
+        known = (state.get("roster") or {}).get(p.id)
+        if known and known.get("name"):
+            p = Person(p.id, known["name"], p.verified, p.email)
+    if not p.anonymous and state.get("enabled") and rl.bind_name_placeholder(state, p.id, p.name, p.verified):
+        await store.save_team(study_id, state)
     held = held_by(state, p.id) if not p.anonymous else []
     active = pick_active(state, p.id, held, requested_seat(request) if request is not None else None)
     return SeatCtx(study_id=study_id, person=p, state=state, held=held, active=active,
@@ -102,15 +110,59 @@ def seat_view(study_id: str, state: dict[str, Any], seat_id: str) -> dict[str, A
         st = "locked"
     elif not holders:
         st = "free"
-    elif cfg.is_exclusive(seat_id) and holders[0]["status"] != "active":
+    elif rl.is_exclusive(state, seat_id) and holders[0]["status"] != "active":
         st = "idle"
     else:
         st = "held"
     req = (state.get("requests") or {}).get(seat_id)
     return {"id": seat_id, "label": cfg.label(seat_id), "kind": cfg.kind(seat_id),
-            "exclusive": cfg.is_exclusive(seat_id), "state": st, "holders": holders,
-            "reclaimable": bool(holders) and cfg.is_exclusive(seat_id) and holders[0]["status"] == "reclaimable",
+            "exclusive": rl.is_exclusive(state, seat_id), "state": st, "holders": holders,
+            "reclaimable": bool(holders) and rl.is_exclusive(state, seat_id) and holders[0]["status"] == "reclaimable",
             "locked": locked, "request": req}
+
+
+def editing_now(study_id: str) -> dict[str, list[str]]:
+    """person id → element ids they hold an edit lock on (the study socket's locks), so people
+    who share a role see who is working on what."""
+    try:
+        from ..routers.ws import _edit_locks
+    except Exception:  # noqa: BLE001
+        return {}
+    out: dict[str, list[str]] = {}
+    for eid, lock in (_edit_locks.get(study_id) or {}).items():
+        hid = lock.held_by_id or ""
+        pid = ("local:" + hid[7:]) if hid.startswith("client:") else hid
+        if pid:
+            out.setdefault(pid, []).append(eid)
+    return out
+
+
+def roles_view(study_id: str, state: dict[str, Any]) -> dict[str, Any]:
+    """Roles with their people (WP6): one card per role, many people per card."""
+    if not state.get("enabled"):
+        return {"version": state.get("version", 1), "multi": bool(state.get("multi")), "roles": [],
+                "level": state.get("level") or {"current": "mission"}}
+    pres = store.presence(study_id)
+    editing = editing_now(study_id)
+    roles_out = []
+    for r in rl.roles(state):
+        people = []
+        for h in rl.people_in_role(state, r):
+            pd = pres.get(h["person_id"]) or {}
+            people.append({"person_id": h["person_id"], "name": h["name"], "verified": bool(h.get("verified")),
+                           # never seen in this study since the server started: away (not "active")
+                           "status": store.holder_status(study_id, h) if h["person_id"] in pres else "away",
+                           "assigned_by": h.get("assigned_by", ""),
+                           "active_seat": pd.get("active_seat"),
+                           "here": (pd.get("active_seat") in r["seats"]) if pd.get("active_seat") else False,
+                           "editing": editing.get(h["person_id"], [])})
+        people.sort(key=lambda p: ({"active": 0, "idle": 1, "reclaimable": 2}.get(p["status"], 3), p["name"].lower()))
+        roles_out.append({**r, "count": len(people),
+                          "active_count": sum(1 for p in people if p["status"] == "active"), "people": people})
+    return {"version": state.get("version", 1), "multi": bool(state.get("multi")),
+            "self_claim": state.get("self_claim", True) is not False, "owner": state.get("owner"),
+            "level": state.get("level") or {"current": "mission"}, "roles": roles_out,
+            "roster_count": len(state.get("roster") or {}), "registry": state.get("registry")}
 
 
 def team_view(study_id: str, state: dict[str, Any], ctx: SeatCtx | None = None) -> dict[str, Any]:
@@ -124,14 +176,33 @@ def team_view(study_id: str, state: dict[str, Any], ctx: SeatCtx | None = None) 
         "messages": list(state.get("messages") or [])[-20:],
         "hands": state.get("hands") or {}, "signoffs": state.get("signoffs") or {},
     }
+    out.update(roles_view(study_id, state))
     if ctx is not None:
+        out["can_assign"] = can_assign(ctx)
         out["me"] = {**ctx.person.public(), "held": ctx.held, "active": ctx.active,
                      "instructor": ctx.instructor,
+                     "roles": rl.roles_of_person(state, ctx.person.id),
+                     "active_role": (rl.role_of_seat(state, ctx.active) or {}).get("key"),
                      "requests_to_me": [{"seat": sid, **r} for sid, r in (state.get("requests") or {}).items()
                                         if sid in ctx.held],
                      "my_requests": [{"seat": sid, **r} for sid, r in (state.get("requests") or {}).items()
                                      if r.get("person_id") == ctx.person.id]}
     return out
+
+
+def can_assign(ctx: SeatCtx) -> bool:
+    """Who puts people in roles: the instructor; on a laptop with no instructor and no registry,
+    the session owner (whoever created the session) or, with no owner recorded, the Team leader."""
+    if ctx.instructor:
+        return True
+    from .identity import instructor_mode
+    from .registry import registry_configured
+    if instructor_mode() == "list" or registry_configured():
+        return False
+    owner = (ctx.state.get("owner") or {}).get("person_id")
+    if owner:
+        return owner == ctx.person.id
+    return ctx.holds("team_leader")
 
 
 # ─── claiming and handover ───────────────────────────────────────────────────
@@ -156,6 +227,8 @@ async def claim(ctx: SeatCtx, seat_ids: list[str]) -> list[str]:
     _require_enabled(ctx)
     if ctx.person.anonymous:
         raise _http(401, "anonymous", "Sign in or enter a name first")
+    if not ctx.instructor and ctx.state.get("self_claim") is False and not can_assign(ctx):
+        raise _http(403, "assigned_roles_only", "The instructor assigns the roles in this session")
     hold = ctx.state.setdefault("holdings", {})
     reclaimed: list[tuple[str, dict]] = []
     for sid in seat_ids:
@@ -165,7 +238,7 @@ async def claim(ctx: SeatCtx, seat_ids: list[str]) -> list[str]:
         hs = hold.get(sid) or []
         if any(h["person_id"] == ctx.person.id for h in hs):
             continue
-        if cfg.is_exclusive(sid) and hs:
+        if rl.is_exclusive(ctx.state, sid) and hs:
             if store.holder_status(ctx.study_id, hs[0]) != "reclaimable":
                 raise _http(409, "seat_held", f"{cfg.label(sid)['en']} is held by {hs[0]['name']}",
                             seat=sid, holder=hs[0]["name"])
@@ -174,7 +247,7 @@ async def claim(ctx: SeatCtx, seat_ids: list[str]) -> list[str]:
         hs = hold.setdefault(sid, [])
         if any(h["person_id"] == ctx.person.id for h in hs):
             continue
-        if cfg.is_exclusive(sid):
+        if rl.is_exclusive(ctx.state, sid):
             hs.clear()
         hs.append(_holding(ctx.person, "self"))
         (ctx.state.get("requests") or {}).pop(sid, None)
@@ -212,7 +285,7 @@ async def request_handover(ctx: SeatCtx, seat_id: str) -> dict[str, Any]:
     if (ctx.state.get("locked") or {}).get(seat_id):
         raise _http(423, "seat_locked", "The instructor locked this seat")
     hs = (ctx.state.get("holdings") or {}).get(seat_id) or []
-    if not hs or not cfg.is_exclusive(seat_id) or store.holder_status(ctx.study_id, hs[0]) == "reclaimable":
+    if not hs or not rl.is_exclusive(ctx.state, seat_id) or store.holder_status(ctx.study_id, hs[0]) == "reclaimable":
         await claim(ctx, [seat_id])
         return {"claimed": True}
     if hs[0]["person_id"] == ctx.person.id:
@@ -262,7 +335,7 @@ async def reassign(ctx: SeatCtx, seat_id: str, person_id: str | None, name: str 
         ver = bool(pres.get("verified", (known or {}).get("verified", person_id.startswith("iap:"))))
         new = {"person_id": person_id, "name": nm, "verified": ver, "since": store.now_iso(),
                "assigned_by": "instructor"}
-        if cfg.is_exclusive(seat_id):
+        if rl.is_exclusive(ctx.state, seat_id):
             hs[:] = [new]
         elif not any(h["person_id"] == person_id for h in hs):
             hs.append(new)
@@ -301,9 +374,11 @@ async def switch_active(ctx: SeatCtx, seat_id: str) -> None:
 
 async def set_preset(ctx: SeatCtx, preset: str | None, optional: list[str] | None) -> None:
     """Choose the team size (instructor or Team leader; anyone while the study has no seats)."""
-    if ctx.enabled and not (ctx.instructor or ctx.holds("team_leader")):
+    if ctx.enabled and not (ctx.instructor or ctx.holds("team_leader") or can_assign(ctx)):
         raise _http(403, "lead_only", "Only the Team leader or the instructor changes the team size")
     apply_preset(ctx.state, preset, optional)
+    if ctx.state.get("enabled") and not ctx.state.get("owner") and not ctx.person.anonymous:
+        ctx.state["owner"] = {"person_id": ctx.person.id, "name": ctx.person.name, "at": store.now_iso()}
     await store.save_team(ctx.study_id, ctx.state)
     await store.log_event(ctx.study_id, "team_leader" if ctx.holds("team_leader") else "", ctx.person, "preset",
                           str(preset or "solo"), {"optional": list(ctx.state.get("optional") or [])})
@@ -358,7 +433,8 @@ async def element_edit_decision(request: Request, element: dict[str, Any], field
         return {"mode": "direct", "ctx": ctx, "owner": owner}
     if not (ctx.instructor or ctx.active_kind in cfg.EDITING_KINDS):
         raise _http(403, "read_only_seat", "Your seat cannot edit design parameters")
-    holder = ((ctx.state.get("holdings") or {}).get(owner) or [{}])[0].get("name", "")
+    names = [h.get("name", "") for h in ((ctx.state.get("holdings") or {}).get(owner) or [])]
+    holder = ", ".join(names[:3]) + (f" +{len(names) - 3}" if len(names) > 3 else "")
     if not confirmed_review(request):
         raise _http(409, "owned_by_other_seat",
                     f"Owned by {cfg.label(owner)['en']} — your change goes to them for review",

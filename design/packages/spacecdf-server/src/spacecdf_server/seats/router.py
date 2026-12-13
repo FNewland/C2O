@@ -116,9 +116,18 @@ async def release_instructor(request: Request) -> dict:
 
 # ─── team ────────────────────────────────────────────────────────────────────
 
+async def _due_plans(study_id: str, request: Request, ctx: SeatCtx) -> SeatCtx:
+    from .roles_router import apply_due_plans
+    from .snapshot import take_due
+    changed = bool(ctx.state.get("plans")) and await apply_due_plans(study_id, ctx.state)
+    if any(not s.get("study_id") for s in ctx.state.get("snapshots") or []):
+        changed = await take_due(study_id, ctx.state) or changed
+    return await seat_ctx(request, study_id) if changed else ctx
+
+
 @router.get("/studies/{study_id}/team")
 async def get_team(study_id: str, request: Request) -> dict:
-    ctx = await _ctx(request, study_id)
+    ctx = await _due_plans(study_id, request, await _ctx(request, study_id))
     return team_view(study_id, ctx.state, ctx)
 
 
@@ -203,7 +212,7 @@ class HeartbeatBody(BaseModel):
 
 @router.post("/studies/{study_id}/team/heartbeat")
 async def post_heartbeat(study_id: str, body: HeartbeatBody, request: Request) -> dict:
-    ctx = await _ctx(request, study_id)
+    ctx = await _due_plans(study_id, request, await _ctx(request, study_id))
     store.touch(study_id, ctx.person, active_seat=ctx.active)
     return team_view(study_id, ctx.state, ctx)
 
@@ -311,9 +320,12 @@ async def _review(study_id: str, pc_id: str, request: Request, action: str, comm
                                           "message": f"Only {cfg.label(pc['owner_seat'])['en']} reviews this change",
                                           "owner_seat": pc["owner_seat"]})
             seat = pc["owner_seat"] if ctx.holds(pc["owner_seat"]) else "instructor"
+        if action in ("accept", "reject") and pc.get("source") == "proposal" and not comment.strip():
+            raise HTTPException(400, {"code": "comment_required", "message": "Give the reason for the decision"})
         applied = None
         if action == "accept":
-            applied = await apply_pending(pc)
+            from .proposals import apply as apply_any
+            applied = await apply_any(pc)
         status = {"accept": "accepted", "reject": "rejected", "withdraw": "withdrawn"}[action]
         pc = await store.close_pending(pc_id, status, ctx.person, seat, comment)
         await store.log_event(study_id, seat, ctx.person, action, pc.get("element_name") or pc.get("element_id", ""), {
@@ -561,21 +573,51 @@ async def ledger(study_id: str, request: Request) -> dict:
 
 # ─── the seat's "Next" card ──────────────────────────────────────────────────
 
+# WP6 capacity: with 25-40 people in one study every browser asks for its Next card every 20 s
+# and again on each team_changed push. One gate evaluation takes 0.5-1 s of the single worker,
+# so it is shared: one evaluation per study at a time (single flight), kept NEXT_CACHE_S seconds.
+NEXT_CACHE_S = 15.0
+_next_cache: dict[str, tuple[float, Any]] = {}
+_next_locks: dict[str, Any] = {}
+
+
+async def _gate_eval_shared(study_id: str) -> dict[str, Any] | None:
+    import asyncio
+    import time as _t
+    hit = _next_cache.get(study_id)
+    if hit and _t.time() - hit[0] < NEXT_CACHE_S:
+        return hit[1]
+    lk = _next_locks.setdefault(study_id, asyncio.Lock())
+    async with lk:
+        hit = _next_cache.get(study_id)
+        if hit and _t.time() - hit[0] < NEXT_CACHE_S:
+            return hit[1]
+        from ..routers import gates as gates_router
+        gate_ev = None
+        try:
+            study = _study_or_404(study_id)
+            profile = gates_router.study_profile(study)
+            cur = gates_router.current_gate(profile, study)
+            if cur:
+                gate_ev = await gates_router.evaluate_study_gate(study_id, cur["id"])
+        except Exception:  # noqa: BLE001
+            logger.debug("next: gate evaluation failed", exc_info=True)
+        _next_cache[study_id] = (_t.time(), gate_ev)
+        return gate_ev
+
+
+def invalidate_next_cache(study_id: str | None = None) -> None:
+    if study_id:
+        _next_cache.pop(study_id, None)
+    else:
+        _next_cache.clear()
+
+
 async def next_for_seat(study_id: str, ctx: SeatCtx, seat: str) -> dict[str, Any]:
     """First failing must-pass gate item owned by the seat → proposals awaiting the seat →
     changed subscriptions → the seat's first unstarted step → nothing."""
-    from ..routers import gates as gates_router
-    gate_ev = None
-    try:
-        study = _study_or_404(study_id)
-        profile = gates_router.study_profile(study)
-        cur = gates_router.current_gate(profile, study)
-        if cur:
-            gate_ev = await gates_router.evaluate_study_gate(study_id, cur["id"])
-    except HTTPException:
-        raise
-    except Exception:  # noqa: BLE001
-        logger.debug("next: gate evaluation failed", exc_info=True)
+    _study_or_404(study_id)
+    gate_ev = await _gate_eval_shared(study_id)
     mine = [c for c in (gate_ev or {}).get("criteria", []) if c.get("owner_seat") == seat]
     gate_short = ((gate_ev or {}).get("gate") or {}).get("short")
     fail = next((c for c in mine if c["priority"] == "must_pass" and c["status"] == "fail"), None)

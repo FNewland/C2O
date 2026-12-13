@@ -9,7 +9,12 @@
    console uses (the GSG on this VM, ``/api/breakpoint/load`` and ``/save`` are on its
    allowlist):
    * from the slot's lead time until 20 minutes after its start, once per slot: load its start
-     point (a card or saved breakpoint; a cold start needs nothing);
+     point (a course, card or saved breakpoint; a cold start needs nothing), but never while
+     another simulator slot is in force or its end state is not saved yet (back-to-back slots on
+     simulator days: class 17:30, practice 20:35 and 21:50);
+   * right after the load, when the slot holds (``sim.hold``, the default for class sessions):
+     freeze the simulator, so the start point is still 5 minutes before its pass when the
+     instructor starts the session from the instructor view (/teach) or the instructor console;
    * in the grace period after its end, once per slot: save a breakpoint named
      ``<class>-<slot>-end``.
    What was done is kept in ``agent_state.json`` so a restart of this page never reloads a
@@ -57,6 +62,19 @@ class Http:
     async def close(self):
         if self._s is not None:
             await self._s.close()
+
+
+def _status(body: bytes, code: int) -> str:
+    try:
+        d = json.loads(body or b"{}")
+    except ValueError:
+        d = {}
+    if isinstance(d, dict):
+        st = str(d.get("status") or "")
+        if st in ("loaded", "ok", "saved"):
+            return st
+        return str(d.get("error") or d.get("message") or st or f"HTTP {code}")
+    return f"HTTP {code}"
 
 
 class Agent:
@@ -159,8 +177,24 @@ class Agent:
                                                          "breakpoints": keep})
             self._bp_read = at
 
+    async def sim_command(self, cmd: dict) -> tuple[bool, str]:
+        """One instructor command (``freeze``, ``resume``, ``start_scenario``, ``stop_scenario``)
+        through the space link, as the instructor console sends it."""
+        code, body = await self.http.request("POST", f"{self.sim_base}/api/command",
+                                             headers=self._sim_headers(), json_body=cmd)
+        return code == 200, _status(body, code)
+
+    async def load(self, name: str) -> tuple[bool, str]:
+        """Load a breakpoint by name. The simulator answers 200 with ``{"status": "failed"}``
+        when it could not, so the body decides."""
+        code, body = await self.http.request("POST", f"{self.sim_base}/api/breakpoint/load",
+                                             headers=self._sim_headers(), json_body={"name": name})
+        st = _status(body, code)
+        return code == 200 and st == "loaded", st
+
     async def slot_actions(self, at: datetime) -> list[str]:
-        """Load the start point at the start of a sim slot and save at its end (once each)."""
+        """Load the start point at the start of a sim slot (and freeze when the slot holds) and
+        save at its end (once each)."""
         done = []
         t = self.store.timetable()
         ps = [p for p in timetable.placed(t.get("slots") or [], tz.zone(t.get("time_zone"))) if p.slot["kind"] == "sim" and not p.slot.get("draft")]
@@ -168,24 +202,36 @@ class Agent:
         loaded, saved = st.setdefault("loaded", {}), st.setdefault("saved", {})
         for p in ps:
             sid = p.slot["id"]
-            start = (p.slot.get("sim") or {}).get("start") or {"type": "cold"}
-            if (p.start - controller.LEAD <= at <= p.start + LOAD_WINDOW_AFTER_START and sid not in loaded
-                    and start.get("type") != "cold" and start.get("name")):
-                code, _ = await self.http.request("POST", f"{self.sim_base}/api/breakpoint/load",
-                                                  headers=self._sim_headers(), json_body={"name": start["name"]})
-                loaded[sid] = {"at": tz.utc_iso(at), "name": start["name"], "ok": code == 200}
-                logger.info("registry agent: slot %s start point %s loaded (HTTP %s)", sid, start["name"], code)
-                done.append(f"load {sid}")
+            sim = p.slot.get("sim") or {}
+            start = sim.get("start") or {"type": "cold"}
             if p.end <= at < p.end + controller.GRACE and sid not in saved:
-                name = f"{p.slot['class']}-{sid}-end"[:100]
+                name = timetable.saved_name(p.slot["class"], sid)
                 code, _ = await self.http.request("POST", f"{self.sim_base}/api/breakpoint/save",
                                                   headers=self._sim_headers(), json_body={"name": name})
                 saved[sid] = {"at": tz.utc_iso(at), "name": name, "ok": code == 200}
                 logger.info("registry agent: slot %s end state saved as %s (HTTP %s)", sid, name, code)
                 done.append(f"save {sid}")
+            busy = any(q is not p and (q.start <= at < q.end or (q.end <= at < q.end + controller.GRACE
+                                                                and q.slot["id"] not in saved))
+                       for q in ps)
+            if (p.start - controller.LEAD <= at <= p.start + LOAD_WINDOW_AFTER_START and sid not in loaded
+                    and start.get("type") != "cold" and start.get("name") and not busy):
+                ok, why = await self.load(start["name"])
+                rec = {"at": tz.utc_iso(at), "name": start["name"], "ok": ok}
+                if not ok:
+                    rec["error"] = why[:80]
+                if ok and timetable.hold_of(p.slot):
+                    rec["held"], _ = await self.sim_command({"type": "freeze"})
+                loaded[sid] = rec
+                logger.info("registry agent: slot %s start point %s loaded (%s)%s", sid, start["name"],
+                            "ok" if ok else why[:40], ", frozen until the instructor starts" if rec.get("held") else "")
+                done.append(f"load {sid}")
         if done:
             self._save_state(st)
         return done
+
+    def last_load(self, sid: str) -> dict | None:
+        return (self._state().get("loaded") or {}).get(sid)
 
     async def tick(self) -> list[str]:
         at = self._clock()

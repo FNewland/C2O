@@ -1,0 +1,33 @@
+pixel_rate_Mpix_s                7.99539 Mpixel/s  8192 px x 4 bands x 244 Hz
+bit_rate_Mbit_s                  95.9447 Mbit/s  check: payload.yaml data_rate_mbps 96
+byte_rate_MB_s                   11.9931 MB/s  
+readout_4MB_s                    0.333525 s  configured 4 MB frame
+physical_frame_MB                100.663 MB  8192 x 4 x 12 bit x 2048 lines
+readout_physical_s               8.39344 s  = lines / line rate
+strip_time_check_s               8.39344 s  
+store_images_raw                 5000 images  
+obc_dmips_core                   100 DMIPS  
+obc_dmips_free                   65 DMIPS  after the 35 % baseline load
+instr_per_pixel_free             8.12968 instr/pixel  
+instr_per_pixel_whole_core       12.5072 instr/pixel  
+instr_per_byte_free              5.41979 instr/byte  
+instr_per_pixel_3x_free          24.389 instr/pixel  processor 3x faster
+p6_instr_per_pixel_400dmips      50.0288 instr/pixel  Problem 10.6
+p1_lut4_64                       21 LUT4  Problem 10.1
+p1_lut6_64                       13 LUT6  Problem 10.1
+can_ratio                        95.9447 x CAN 1 Mbit/s  
+rs422_ratio                      47.9724 x RS-422 2 Mbit/s  
+payload_power_w                  5.5 W  
+fpga_power_assumed_w             1.5 W  [ASSUMPTION E8]
+fpga_share_of_payload            0.272727 -  
+cfg_upsets_per_day_D1_low        0.0125 upsets/day  
+cfg_upsets_3yr_D1_low            13.6969 upsets  3-year design life
+cfg_upsets_per_day_D1_high       0.125 upsets/day  
+cfg_upsets_3yr_D1_high           136.969 upsets  3-year design life
+cfg_upsets_per_day_simulator     0.495 upsets/day  
+cfg_upsets_3yr_simulator         542.396 upsets  3-year design life
+cfg_bits_assumed                 1e+08 bit  [ASSUMPTION A10.1]
+trade {'criteria': ['Configuration-upset handling', 'Throughput headroom', 'Power', 'Development effort and tools', 'In-orbit reprogramming', 'Heritage, supply and cost'], 'weights': [0.3, 0.15, 0.15, 0.15, 0.1, 0.15], 'scores': {'A Flash FPGA (RTG4 class)': [5, 4, 4, 3, 3, 3], 'B SRAM FPGA + SEM scrub': [2, 5, 3, 4, 5, 3]}, 'totals': {'A Flash FPGA (RTG4 class)': 3.9000000000000004, 'B SRAM FPGA + SEM scrub': 3.35}, 'oat_flips': [], 'breakeven_upset_weight': 0.14286000000000001, 'mc_A_wins_fraction': 0.98725, 'mc_uniform_A_wins_fraction': 0.46625}
+yosys_parity32 {'SB_LUT4': 21}
+parity32_lut4_bound 11
+yosys_counter16 {'SB_CARRY': 14, 'SB_DFF': 16, 'SB_LUT4': 16}

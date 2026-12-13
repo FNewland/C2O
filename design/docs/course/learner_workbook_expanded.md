@@ -1,26 +1,47 @@
 ---
 title: "SpaceCDF — Course Workbook"
-subtitle: "Worksheets and exercises for the 40-hour Concurrent Design Facility intensive"
-version: "v6 — 2026-05-10"
+subtitle: "ORBIT NORTH, winter 2027: worksheets for the twelve Monday sessions"
+term: "2027"
+version: "v7 — 2026-12-11"
 ---
-
 
 # Note to the Learner
 
-This workbook is the companion volume to the *SpaceCDF Textbook*. It is
-designed to be used by you, alone or in a study team, at your own pace —
-no facilitator or instructor is required. Each chapter contains
-worksheets, calculations to perform, and reflections to write. Hints
-direct you back to the textbook chapter that introduces the underlying
-theory.
+This workbook goes with the ORBIT NORTH course (GNG 3100 and SYS 5186) in winter 2027. It follows the
+twelve Monday sessions in order. Weeks 1 to 6 are the design of the class mission in SpaceCDF
+(design.c2o.live); weeks 7 to 12 are the operations of EOSAT-1 in the simulator and mission control,
+and the reviews at the end of term.
 
-When the workbook mentions the SpaceCDF tool, you should have a working
-installation in front of you (see the *SpaceCDF Installation Guide*).
-The tool runs entirely on your own computer; instructions for navigation
-are written so that you can perform the steps without supervision.
+Each week starts with a page that says what happens in class, what you have to think about and
+decide, and what the homework is. The worksheets of the week follow. They ask for your reasoning:
+the options you weighed, the numbers you used, who you needed and what would change your mind.
 
-Spaces marked with a thin pencil rule are intended for your own notes.
-There are no marking rubrics in this volume.
+SpaceCDF shows each role a task list for the week, in order, with help for each task (Alt+T opens
+the list, Alt+H the help of the task in front of you). The task list says where to click. This
+workbook does not repeat it. Where a worksheet names a screen, it is to say where a number is.
+
+The logbook is always open on the right of SpaceCDF (Alt+L). Its **Now** tab shows the decisions of
+the task you are working on, a three-line box to save a decision while the reasons are fresh, and
+the worksheet that belongs to the screen you are on. You can answer the worksheet questions there,
+or on paper. The questions are the same.
+
+**Each week, before Thursday 23:59.** In SpaceCDF, open **Seats › Decision log**, choose **Mine** and
+the dates of the week, add the AI-use line under each decision, then **Download PDF**. Keep the file
+name it comes with and upload the file to that week's Brightspace folder. The logbooks stay on the
+server until 14 May 2027; download every week all the same, since the weekly file is what you submit. In the operations weeks the
+console log and the observation log are exported from mission control (week 7 page).
+
+**Where things are.** The course site (Moodle on communiversity.studio) holds the videos, the briefs,
+the templates and the weekly notices. Brightspace takes every submission and holds every grade. The
+templates named in this workbook (readiness form, MCR brief and slide template, reflection, PDR
+brief and report template, first-pass log, observation log, observer critique, mission-review
+brief, portfolio briefs) are on the course site, in English and French. Each week's section of the
+course site lists first what is required before class (30 minutes of video at most, or a chapter),
+then optional resources.
+
+Write in the spaces with a pencil rule, or in the logbook. There are no marks for this workbook
+itself. The decisions you record in it and in the logbook are the evidence your portfolio draws on
+in week 12.
 
 # Acknowledgement — Generative AI (AIG)
 
@@ -35,56 +56,107 @@ pedagogical commentary remain owned by the SpaceCDF teaching team.
 Peters (2023), Logos IA-EN, CC BY-NC-SA 4.0 —
 https://mpeters.uqo.ca/en/logos-ia-en-peters-2023/*
 
-Any course deliverable that you produce based on this workbook — or
-any document exported by SpaceCDF — must carry the AIG badge and a
-short note describing how generative AI was used. Refusing to use AI
-where it is permitted is fine; what is not acceptable is using it
-without saying so.
+Any course deliverable that you produce based on this workbook, or
+any document exported by SpaceCDF, must carry the AIG badge and a
+short note describing how generative AI was used. The decision log
+asks for that note under each decision (the AI-use line). Refusing to
+use AI where it is permitted is fine; using it without saying so is
+not acceptable.
 
 ---
 
-# Worksheet 1.1: Introduction to Space Mission Design
+# The Twelve Weeks
+
+| Week | Monday | In class | Homework (Thursday 23:59 unless stated) |
+|---|---|---|---|
+| 1 | 11 January | Introductions; Canada in space; set-up; the class chooses the mission need; alternatives; Create Mission & Start Design | Readiness form; decision log; MCR slides; required watching for week 2 (about 24 minutes) |
+| 2 | 18 January | Mission Concept Review (30 minutes); everyone as Customer; how each need will be checked; mission and segment level; the orbit trade | Decision log; required watching for week 3 (about 16 minutes, with the video of your own role) |
+| 3 | 25 January | Subteams, part 1: requirements and how each is verified, first sizing with two options, the first budget, the licences | Decision log; required watching for week 4 (about 22 minutes) |
+| 4 | 1 February | Subteams, part 2: every part of the subsystem looked at; peer walk-through; debris, launch, registration and export rules | Decision log; required watching for week 5 (about 22 minutes) |
+| 5 | 8 February | Conflicts between subsystems; the test plan; preparing the PDR | Decision log; conflicts resolved; verification gaps closed; PDR slides and report in progress; required watching for week 6 (about 26 minutes) |
+| | 15 February | Reading week, no class | |
+| 6 | 22 February | Preliminary Design Review | PDR deck (Monday 12:00); PDR report; individual reflection; required watching for week 7 (about 25 minutes) |
+| 7 | 1 March | The mission we fly; the tools; teams and positions; the first pass, on a real pass | First-pass log; required watching for week 8 (about 19 minutes) |
+| 8 | 8 March | LEOP with both teams, on real passes; known contingencies | Decision log (operations); observation log; required watching for week 9 (about 20 minutes, with the video of your own console) |
+| 9 | 15 March | Commissioning with both teams; known contingencies | Decision log; observation log; the simulation-day video (5 minutes) and chapter 16 of Book 2 |
+| 10 | 22 March | Simulation of a routine operations day: Garnet on console, Grey observing | On console: decision log with the console log. Observing: observer critique. Chapter 17 of Book 2, sections 17.4 to 17.7 |
+| | 29 March | Easter break, no class | |
+| 11 | 5 April | Simulation of a routine operations day: Grey on console, Garnet observing | As week 10; mission-review slides (Monday 12 April, 12:00); the portfolio video (5 minutes) |
+| 12 | 12 April | Mission reviews; course review; skills against the outcomes; the portfolio | Portfolio (Thursday 22 April, 23:59) |
+
+The notice sent after each class at 20:45 gives the exact homework and deadline. Where it differs
+from this table, the notice is right.
+
+---
+
+# Week 1: The Mission Need, Alternatives, and the Mission Created
+
+**Monday 11 January 2027.**
+
+## In class
+
+You meet the class, hear how Canada works in space, and get signed in to the course site,
+c2o.live and Brightspace. Then the class works out the need its mission will answer. A sheet
+of candidate needs is on the course site beforehand; tables may add one of their own, one voice
+speaks for each, everyone places two dots, and the class votes between the last two. Each table then defends
+one way of meeting the need (a satellite, a constellation, aircraft or drones, ground sensors, bought
+data) and the class votes. At the end of the evening the class mission is created in SpaceCDF with
+three choices made: spacecraft type, orbit type and launch option. Everything else about the
+spacecraft is left open on purpose.
+
+## What to think about and decide
+
+- Who would notice if this mission did not exist, and what would they lose? A need that names a
+  satellite, a camera or an orbit has already chosen the answer.
+- Which stakeholder could stop the mission (a regulator, a funder, a land owner, a community)?
+- For the approach your table defends: what is its strongest case, and where is it weakest?
+- For each of the three choices at Create Mission: which need drives it, what it fixes for other
+  roles, and what would make the class revisit it.
+
+## Homework
+
+- The pre-course readiness form (fillable PDF on the course site), to Brightspace.
+- Your decision log for week 1 (need, approach, the three choices), to Brightspace.
+- Your Mission Concept Review slides: five slides, one minute, your own understanding of the
+  mission (Worksheet 1.4 and the MCR brief). The instructor builds the class deck from the uploads.
+- The required videos for week 2 (about 24 minutes), listed first in its section of the course site.
+
+## Worksheets this week
+
+Worksheets 1.1 to 1.3 in class; 1.4 at home; 1.5 to read before week 3 if you will hold the Comms,
+Propulsion or Cost and risk role.
+
+---
+
+# Worksheet 1.1: The Mission Need
 
 | | |
 |---|---|
 | **Name:** | __________________________________________ |
-| **Date:** | __________________________________________ |
-| **Team:** | __________________________________________ |
-| **Session:** | 1.1 -- Introduction to Space Mission Design |
+| **Week:** | 1 (Monday 11 January 2027) |
+| **Table:** | __________________________________________ |
 
 ---
 
-## Part A: The 17 SE Processes -- SpaceCDF Mapping
+## Part A: Example Missions
 
-For each NASA SE process (NPR 7123.1D), identify which SpaceCDF feature implements it. Write the tab name, button, or panel. If the process requires human judgment that the tool cannot automate, mark "Manual" in the last column.
+The instructor presents example missions. For each one discussed, note who needs it and what they
+need, in words that name no solution.
 
-*Hint: Start with the Guide on the toolbar: level by level, it lists what to do and which tab does it. Then walk the level tabs (0 Mission, 1 Segment, 2 System / element, 3 Subsystem, V&V) and the activity tabs (Blocks, Requirements, Functions, Interfaces, Decide, Analyses…). Many processes map to more than one feature; the "Where in SpaceCDF" links under this part in the logbook open the main ones.*
+| # | Example mission | Who needs it | What they need (no solution words) | Solution words you heard |
+|---|-----------------|--------------|-------------------------------------|--------------------------|
+| 1 | ____________ | ____________ | ________________________ | ________________________ |
+| 2 | ____________ | ____________ | ________________________ | ________________________ |
+| 3 | ____________ | ____________ | ________________________ | ________________________ |
+| 4 | ____________ | ____________ | ________________________ | ________________________ |
 
-| # | SE Process | SpaceCDF Feature(s) | Manual? |
-|---|-----------|---------------------|---------|
-| 1 | Stakeholder Expectations Definition | __________________________________________ | ______ |
-| 2 | Technical Requirements Definition | __________________________________________ | ______ |
-| 3 | Logical Decomposition | __________________________________________ | ______ |
-| 4 | Design Solution Definition | __________________________________________ | ______ |
-| 5 | Product Implementation | __________________________________________ | ______ |
-| 6 | Product Integration | __________________________________________ | ______ |
-| 7 | Product Verification | __________________________________________ | ______ |
-| 8 | Product Validation | __________________________________________ | ______ |
-| 9 | Product Transition | __________________________________________ | ______ |
-| 10 | Technical Planning | __________________________________________ | ______ |
-| 11 | Requirements Management | __________________________________________ | ______ |
-| 12 | Interface Management | __________________________________________ | ______ |
-| 13 | Technical Risk Management | __________________________________________ | ______ |
-| 14 | Configuration Management | __________________________________________ | ______ |
-| 15 | Technical Data Management | __________________________________________ | ______ |
-| 16 | Technical Assessment | __________________________________________ | ______ |
-| 17 | Decision Analysis | __________________________________________ | ______ |
-
-**Reflection:** Which processes are well-supported by the tool? Which ones fundamentally require human judgment and cannot be fully automated? Write your answer below:
+**The mission the class chose, and the reasons given in the room:**
 
 _______________________________________________
 
 _______________________________________________
+
+**The one you would have chosen, and why:**
 
 _______________________________________________
 
@@ -92,140 +164,104 @@ _______________________________________________
 
 ---
 
-## Part B: Lifecycle Phase Identification
+## Part B: Stakeholder Analysis Matrix
 
-For each activity below, identify which NASA lifecycle phase (Pre-A through F) it belongs to and which review gate marks the end of that phase:
+Identify at least 4 stakeholders for your team's mission. For each, capture their needs, constraints, priority, and influence level.
 
-| Activity | NASA Phase | Review Gate |
-|----------|-----------|-------------|
-| "We need to monitor sea ice thickness in the Canadian Arctic" | __________ | __________ |
-| Writing system-level "shall" requirements with verification methods | __________ | __________ |
-| Selecting a specific reaction wheel vendor after evaluating 3 options | __________ | __________ |
-| Running thermal-vacuum qualification tests on the flight model | __________ | __________ |
-| Operating the satellite and producing daily data products | __________ | __________ |
-| Decommissioning the satellite and performing passivation | __________ | __________ |
-| Preliminary orbit trade study comparing SSO, ISS-orbit, and polar | __________ | __________ |
-| Detailed finite element analysis of the primary structure | __________ | __________ |
+| # | Stakeholder | Role | Key Needs | Constraints Imposed | Priority (P/S/T) | Influence (H/M/L) |
+|---|-------------|------|-----------|--------------------|--------------------|-------------------|
+| 1 | ____________ | ____________ | ________________________ | ________________________ | ______ | ______ |
+| 2 | ____________ | ____________ | ________________________ | ________________________ | ______ | ______ |
+| 3 | ____________ | ____________ | ________________________ | ________________________ | ______ | ______ |
+| 4 | ____________ | ____________ | ________________________ | ________________________ | ______ | ______ |
+| 5 | ____________ | ____________ | ________________________ | ________________________ | ______ | ______ |
+| 6 | ____________ | ____________ | ________________________ | ________________________ | ______ | ______ |
 
-*Hint: Refer to the lifecycle phase table in Session 1.1, Section 4.3. Consider: What level of design detail does this activity require?*
+*P = Primary (must satisfy), S = Secondary (should satisfy), T = Tertiary (nice to have)*
+*H = High influence, M = Medium, L = Low*
 
----
-
-## Part C: CDF Position Interaction Analysis
-
-For each design conflict below, identify which engineering positions must interact to resolve it. Then briefly describe how you would approach the resolution.
-
-**Conflict 1:** The payload requires 50 W but the solar array can only provide 30 W.
-
-Positions involved: _______________________________________________
-
-Resolution approach: _______________________________________________
+**Question:** Which stakeholder has the most influence over your mission? Do any stakeholders have conflicting needs? If so, how might you resolve the conflict?
 
 _______________________________________________
 
-**Conflict 2:** The reaction wheel vibration exceeds the payload's pointing stability requirement.
-
-Positions involved: _______________________________________________
-
-Resolution approach: _______________________________________________
-
 _______________________________________________
 
-**Conflict 3:** The selected orbit (700 km) requires a propulsive deorbit for debris compliance, but there is no mass budget remaining for a propulsion system.
-
-Positions involved: _______________________________________________
-
-Resolution approach: _______________________________________________
-
 _______________________________________________
-
-**Conflict 4:** The X-band downlink antenna pattern interferes with the payload's sensitive optical receiver.
-
-Positions involved: _______________________________________________
-
-Resolution approach: _______________________________________________
 
 _______________________________________________
 
 ---
 
-## Part D: SpaceCDF Tool Exploration
+## Part C: Problem and Need Statement
 
-Navigate through the SpaceCDF tool and answer each question:
+Write your team's mission problem statement. It must answer all four questions: What is the problem? Who is affected? What is the impact? What constraints exist?
 
-1. Open the readiness checklist in the status bar ("Level 0 readiness n/m"). Which checks does it list for your level, and which are not met yet?
+**Problem Statement:**
 
-   _______________________________________________
+_______________________________________________
 
-   _______________________________________________
+_______________________________________________
 
-   _______________________________________________
+_______________________________________________
 
-2. In V&V › Review Gates, what are the MDR exit criteria? Which are must-pass, and which does the tool evaluate automatically rather than leave to you (manual)?
+_______________________________________________
 
-   _______________________________________________
+_______________________________________________
 
-   _______________________________________________
+_______________________________________________
 
-   _______________________________________________
+**Peer Review Checklist** (exchange with another team):
 
-3. Which seats (engineering positions) can a team choose under Team size (seats), in the last Mission Definition step?
-
-   _______________________________________________
-
-   _______________________________________________
-
-4. What steps does SpaceCDF guide you through, from left to right (the Mission Definition steps, then the level tabs)?
-
-   _______________________________________________
-
-5. Open the Guide (toolbar) at your level: which learning objectives and tips does it list? In V&V › Review Gates, which criteria does your seat own?
-
-   _______________________________________________
-
-   _______________________________________________
-
-   _______________________________________________
+| Criterion | Pass? | Feedback |
+|-----------|-------|---------|
+| Describes WHAT is needed, not HOW to achieve it? | ______ | _________________________________ |
+| Identifies the capability gap? | ______ | _________________________________ |
+| Names specific affected stakeholders? | ______ | _________________________________ |
+| Quantifies the impact of not solving it? | ______ | _________________________________ |
+| States constraints (budget, schedule, regulatory)? | ______ | _________________________________ |
+| Free of solution language? (No specific satellite type, orbit, component named) | ______ | _________________________________ |
 
 ---
 
-## Part E: V-Model Sketch
+## Part D: The Needs That Matter Most
 
-In the space below, sketch the System-V model from memory. Label each level on both the left side (decomposition) and right side (integration). Draw the horizontal traceability arrows and label them.
+Write 2--3 mission objectives. Score each against the quality checklist.
 
-*Use this space for your sketch:*
+**Objective 1:** _______________________________________________
 
-|   |
-|---|
-|   |
-|   |
-|   |
-|   |
-|   |
-|   |
-|   |
-|   |
-|   |
-|   |
-|   |
-|   |
-|   |
-|   |
-|   |
+_______________________________________________
+
+| Quality Criterion | Yes/No | Notes |
+|-------------------|--------|-------|
+| States WHAT, not HOW? | ______ | _________________________________ |
+| Has measurable criterion with number + unit? | ______ | _________________________________ |
+| Achievable with current technology (TRL $\geq$ 4)? | ______ | _________________________________ |
+| Relevant to the problem statement? | ______ | _________________________________ |
+| Traceable to a specific stakeholder need? | ______ | _________________________________ |
+| Classified as primary or secondary? | ______ | _________________________________ |
+
+**Objective 2:** _______________________________________________
+
+_______________________________________________
+
+| Quality Criterion | Yes/No | Notes |
+|-------------------|--------|-------|
+| States WHAT, not HOW? | ______ | _________________________________ |
+| Has measurable criterion with number + unit? | ______ | _________________________________ |
+| Achievable with current technology (TRL $\geq$ 4)? | ______ | _________________________________ |
+| Relevant to the problem statement? | ______ | _________________________________ |
+| Traceable to a specific stakeholder need? | ______ | _________________________________ |
+| Classified as primary or secondary? | ______ | _________________________________ |
+
+**Objective 3 (optional):** _______________________________________________
+
+_______________________________________________
 
 ---
 
 ## Notes & Reflections
 
-Record key points below, questions you want to follow up on, and connections to your mission concept:
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
+Record the decisions made today, the open questions, and what you want to look into before week 2:
 
 _______________________________________________
 
@@ -237,14 +273,288 @@ _______________________________________________
 
 ---
 
-# Worksheet 1.2: Canadian Space Ecosystem & Regulatory Environment
+# Worksheet 1.2: Ways of Meeting the Need
 
 | | |
 |---|---|
 | **Name:** | __________________________________________ |
-| **Date:** | __________________________________________ |
-| **Team:** | __________________________________________ |
-| **Session:** | 1.2 -- Canadian Space Ecosystem & Regulatory Environment |
+| **Week:** | 1 (Monday 11 January 2027) |
+| **Table:** | __________________________________________ |
+
+---
+
+## Part A: The Approach Your Table Defends
+
+**Approach given to your table:** _______________________________________________
+
+**Its strongest case (which need it serves best, and by how much):**
+
+_______________________________________________
+
+_______________________________________________
+
+**Its weakest point, stated as another table would state it:**
+
+_______________________________________________
+
+_______________________________________________
+
+**What would have to be true for this approach to win:**
+
+_______________________________________________
+
+---
+
+## Part B: Trade Study -- Space vs Non-Space
+
+Complete a trade study evaluating whether a dedicated satellite is the right solution for your mission need.
+
+**Decision statement:** _______________________________________________
+
+**Alternatives:**
+
+| # | Alternative | Description |
+|---|------------|-------------|
+| 1 | __________________________ | ________________________________________________ |
+| 2 | __________________________ | ________________________________________________ |
+| 3 | __________________________ | ________________________________________________ |
+| 4 | Do nothing / status quo | ________________________________________________ |
+
+**Criteria and Weights** (must sum to 1.0):
+
+*Use pairwise comparison or direct assignment. Show your weight derivation below.*
+
+| Criterion | Weight | Direction (higher/lower is better) |
+|-----------|--------|-----------------------------------|
+| __________________________ | ______ | __________ |
+| __________________________ | ______ | __________ |
+| __________________________ | ______ | __________ |
+| __________________________ | ______ | __________ |
+| __________________________ | ______ | __________ |
+| **Total** | **1.00** | |
+
+*Weight derivation (pairwise comparison table or notes):*
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+**Scoring Matrix** (normalised 0--1):
+
+| Alternative | Criterion 1 | Criterion 2 | Criterion 3 | Criterion 4 | Criterion 5 | **Weighted Total** |
+|------------|:-----------:|:-----------:|:-----------:|:-----------:|:-----------:|:-----------------:|
+| 1: ____________ | ______ | ______ | ______ | ______ | ______ | ______ |
+| 2: ____________ | ______ | ______ | ______ | ______ | ______ | ______ |
+| 3: ____________ | ______ | ______ | ______ | ______ | ______ | ______ |
+| 4: Do nothing | ______ | ______ | ______ | ______ | ______ | ______ |
+
+*Recall: Weighted Total = $\sum w_c \times s(a,c)$*
+
+**Result:** The highest-scoring alternative is: _______________________________________________
+
+**Decision statement** (1 paragraph -- include top 2 alternatives and why one was selected over the other):
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+**Sensitivity check:** If you increase the weight of your second-most-important criterion by 20% (and re-normalise), does the ranking change?
+
+_______________________________________________
+
+_______________________________________________
+
+---
+
+## Part C: The Class Decision
+
+**The approach the class chose:** _______________________________________________
+
+**The reasons two voters gave:**
+
+1. _______________________________________________
+
+2. _______________________________________________
+
+**The approach you would have chosen yourself, and why:**
+
+_______________________________________________
+
+_______________________________________________
+
+**What evidence would make the class reopen this decision?**
+
+_______________________________________________
+
+## Notes & Reflections
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+---
+
+# Worksheet 1.3: Three Choices at Create Mission
+
+| | |
+|---|---|
+| **Name:** | __________________________________________ |
+| **Week:** | 1 (Monday 11 January 2027) |
+| **Table:** | __________________________________________ |
+
+The create-mission page (step 4, "Select starting architecture") asks for three choices only:
+spacecraft type, orbit type and launch option. Each has a short explanation, what it affects later,
+a book section and a video beside it. Each can be changed later by the role that owns it; anyone
+else writes a proposal. Two tables propose each choice to the class.
+
+---
+
+## Part A: Spacecraft Type
+
+**Options on the page your table considered:** _______________________________________________
+
+**The need that drives the choice:** _______________________________________________
+
+**What this choice fixes for other roles (mass limit, volume, power, launch):**
+
+_______________________________________________
+
+_______________________________________________
+
+**What would make the class revisit it:** _______________________________________________
+
+---
+
+## Part B: Orbit Type
+
+**Options on the page your table considered:** _______________________________________________
+
+**The need that drives the choice (revisit, latitudes covered, lighting, resolution):**
+
+_______________________________________________
+
+**What it costs another choice (launch, power, communications, lifetime):**
+
+_______________________________________________
+
+_______________________________________________
+
+**What would make the class revisit it:** _______________________________________________
+
+---
+
+## Part C: Launch Option
+
+**Options on the page your table considered:** _______________________________________________
+
+**What the option fixes for Structures and for the schedule:**
+
+_______________________________________________
+
+_______________________________________________
+
+**The risk it carries, and who would own that risk:**
+
+_______________________________________________
+
+**What would make the class revisit it:** _______________________________________________
+
+---
+
+## Part D: What Is Not Decided Yet
+
+The page leaves the payload, the communication link, the altitude and inclination, the ground
+stations, the design life and the mass target for later weeks. For three of them, say which week and
+which role you expect to decide it, and what that role will need first.
+
+| Item left open | Week | Role that decides | What it needs first |
+|----------------|------|-------------------|---------------------|
+| __________ | ____ | __________ | ________________________ |
+| __________ | ____ | __________ | ________________________ |
+| __________ | ____ | __________ | ________________________ |
+
+## Notes & Reflections
+
+_______________________________________________
+
+_______________________________________________
+
+---
+
+# Worksheet 1.4: Preparing Your Mission Concept Review
+
+| | |
+|---|---|
+| **Name:** | __________________________________________ |
+| **Week:** | 1, homework for Monday 18 January 2027 |
+| **Slides due:** | Thursday 14 January 2027, 23:59, in Brightspace |
+
+Our Mission Concept Review presents the mission concept the class has chosen, as each person
+understands it. You present alone, five slides in one minute; the slides advance by themselves. The
+MCR brief and the slide template are on the course site.
+
+---
+
+## Part A: Five Slides
+
+Plan one message per slide. Write the sentence you will say, then what the slide shows.
+
+| Slide | Heading | What you will say (one sentence) | What the slide shows |
+|-------|---------|----------------------------------|----------------------|
+| 1 | Purpose of the mission | ________________________ | ________________ |
+| 2 | Who needs it | ________________________ | ________________ |
+| 3 | The key needs | ________________________ | ________________ |
+| 4 | The key stakeholders | ________________________ | ________________ |
+| 5 | How it might be put together (very high-level architecture) | ________________________ | ________________ |
+
+---
+
+## Part B: One Minute
+
+**Time your first run-through:** _____ s. **Second:** _____ s.
+
+**What you cut to fit, and why it could go:**
+
+_______________________________________________
+
+**The one point you want the class to remember:**
+
+_______________________________________________
+
+**Where your understanding differs from the room's, if it does:**
+
+_______________________________________________
+
+## Notes & Reflections
+
+_______________________________________________
+
+_______________________________________________
+
+---
+
+# Worksheet 1.5: Canada in Space and the Rules That Apply
+
+| | |
+|---|---|
+| **Name:** | __________________________________________ |
+| **Week:** | 1, kept open until the PDR |
+| **Role:** | __________________________________________ |
+
+Start Part A after the week 1 talk. The other parts belong to the roles that meet the rules:
+Comms and data handling (spectrum, Part C), Propulsion and Mission analysis (remote sensing licence,
+debris, Part B), and Cost and risk (export control and timeline, Parts D and E). Each answers
+them for the class mission in weeks 3 and 4.
 
 ---
 
@@ -392,293 +702,98 @@ _______________________________________________
 
 ---
 
-# Worksheet 1.3: International Standards for Space Systems
+# Week 2: The Mission Concept Review, the Needs, and the Mission and Segment Levels
+
+**Monday 18 January 2027.**
+
+## In class
+
+The evening opens with the Mission Concept Review, for the first 30 minutes: everyone presents for
+one minute, in a running order posted the day before. While others present, you fill a listening sheet. Then the whole class
+works as Customer: each table speaks for one stakeholder group and enters its needs in SpaceCDF,
+each with a measure, marks at most three as must-have, and says how each need will be checked. After the break your role for weeks 3 to
+5 appears in the seat bar. You sit at a segment table (space, ground, launch, users and
+operations) and work through your role's tasks at the mission and segment level. The class ends with
+the operational-orbit trade on the room screen, on the options the tables nominate.
+
+## What to think about and decide
+
+- What measure tells you a need is met? A need without a number is sent back at the merge.
+- Which three needs of your group are must-have, and which need of another table would you object
+  to?
+- What must each segment do? The ground, launch, user and operations segments are defined tonight,
+  by everyone at those tables, and no subteam owns them afterwards.
+- For the orbit trade: which options are worth comparing, which criterion matters to your group, and
+  do you agree with the score once you see it?
+
+## Homework
+
+- Your decision log for week 2, to Brightspace.
+- The required videos for week 3 (about 16 minutes): two on requirements and the introduction to
+  your own role. The introductions to the other roles are optional.
+
+## Worksheets this week
+
+Worksheet 2.1 during and after the MCR; 2.2 to 2.5 at your segment table, by role; 2.6 if you run a
+trade of your own.
+
+---
+
+# Worksheet 2.1: Listening at the MCR, and the Needs of Your Group
 
 | | |
 |---|---|
 | **Name:** | __________________________________________ |
-| **Date:** | __________________________________________ |
-| **Team:** | __________________________________________ |
-| **Session:** | 1.3 -- International Standards for Space Systems |
+| **Week:** | 2 (Monday 18 January 2027) |
+| **Stakeholder group:** | __________________________________________ |
 
 ---
 
-## Part A: Standard Applicability Matrix
+## Part A: Listening Sheet
 
-For your team's mission concept, determine which ECSS and NASA standards apply. For each standard, decide whether it is fully applicable, partially applicable (with tailoring), or not applicable. Justify your decision.
+While others present, note the needs you heard.
 
-| Standard | Branch | Applicability | Tailoring Notes / Justification |
-|----------|--------|--------------|-------------------------------|
-| ECSS-M-ST-10C (Project Management) | M | __________ | _____________________________________ |
-| ECSS-M-ST-40C (Configuration Management) | M | __________ | _____________________________________ |
-| ECSS-M-ST-80C (Risk Management) | M | __________ | _____________________________________ |
-| ECSS-E-ST-10C (Systems Engineering) | E | __________ | _____________________________________ |
-| ECSS-E-ST-20C (Electrical & Electronic) | E | __________ | _____________________________________ |
-| ECSS-E-ST-32C (Structures) | E | __________ | _____________________________________ |
-| ECSS-E-ST-40C (Software) | E | __________ | _____________________________________ |
-| ECSS-E-ST-50C (Communications) | E | __________ | _____________________________________ |
-| ECSS-Q-ST-10C (Product Assurance) | Q | __________ | _____________________________________ |
-| ECSS-U-AS-10C (Debris Mitigation) | U | __________ | _____________________________________ |
-| ISO 24113 (Debris Mitigation) | -- | __________ | _____________________________________ |
-| NPR 7123.1D (SE Processes) | -- | __________ | _____________________________________ |
+| Needs I also had | Needs I did not have |
+|------------------|----------------------|
+| ________________________ | ________________________ |
+| ________________________ | ________________________ |
+| ________________________ | ________________________ |
+| ________________________ | ________________________ |
 
-*Hint: A university CubeSat mission would typically invoke ECSS-E-ST-10C with heavy tailoring, ECSS-U-AS-10C fully, and might waive ECSS-Q-ST-10C (product assurance) due to cost constraints. A CSA-funded mission would typically require more complete ECSS compliance.*
+**Stakeholders nobody mentioned:** _______________________________________________
 
-**Question:** What is the minimum set of standards your mission MUST comply with regardless of mission class?
+---
+
+## Part B: The Needs of Your Stakeholder Group
+
+Write each need as your group would say it, with the measure that tells you it is met. Mark at most
+three as must-have.
+
+| # | Need | Measure (number and unit) | Must-have? |
+|---|------|---------------------------|------------|
+| 1 | ________________________ | ________________ | ______ |
+| 2 | ________________________ | ________________ | ______ |
+| 3 | ________________________ | ________________ | ______ |
+| 4 | ________________________ | ________________ | ______ |
+| 5 | ________________________ | ________________ | ______ |
+
+**Why these three are must-have, and what your group gives up on the others:**
 
 _______________________________________________
 
 _______________________________________________
 
-_______________________________________________
-
----
-
-## Part B: CDS Rev 14 Compliance Checklist
-
-If your mission uses a CubeSat form factor, complete this compliance checklist. If not, skip to Part C.
-
-| CDS Requirement | Your Design Value | Compliant? | Notes |
-|----------------|------------------|-----------|-------|
-| Unit dimensions (100 x 100 x 113.5 mm per U) | __________ | __________ | __________ |
-| Mass per U ($\leq$ 2.0 kg) | __________ | __________ | __________ |
-| Total mass (for your form factor) | __________ | __________ | __________ |
-| Rail material (hard-anodised Al) | __________ | __________ | __________ |
-| CG within 2 cm of geometric centre | __________ | __________ | __________ |
-| No protrusions beyond envelope during launch | __________ | __________ | __________ |
-| RF silence for 30 min after deployment | __________ | __________ | __________ |
-| Deployment switches on all deployables | __________ | __________ | __________ |
-| Propulsion inhibits (3 independent, if applicable) | __________ | __________ | __________ |
-
-*Hint: The Spacecraft tab (level 2) shows the form factor SpaceCDF infers and the CDS 14.1 Table 1 mass limit against your design mass plus margin. Check rails, dimensions, the RBF pin and the deployment switches against the CDS itself (linked in the logbook).*
-
----
-
-## Part C: Debris Mitigation Compliance
-
-Complete the following debris mitigation assessment for your mission orbit:
-
-1. **Planned orbit altitude:** __________ km
-
-2. **Estimated natural orbital lifetime** (without propulsion):
-
-   *Use the rule of thumb: $\tau_{years} \approx \frac{h - 200}{30} \times \frac{m/A}{50}$ where $h$ is altitude (km), $m$ is mass (kg), $A$ is cross-section area (m$^2$)*
-
-   $h$ = __________ km, $m$ = __________ kg, $A$ = __________ m$^2$
-
-   $m/A$ = __________ kg/m$^2$
-
-   $\tau$ = __________ years (approximate)
-
-3. **Compliance assessment:**
-
-   | Requirement | Limit | Your Mission | Compliant? |
-   |-------------|-------|-------------|-----------|
-   | IADC post-mission lifetime | $\leq$ 25 years | __________ | __________ |
-   | FCC post-mission lifetime (2024+) | $\leq$ 5 years | __________ | __________ |
-   | ISO 24113 disposal reliability | $\geq$ 90% | __________ | __________ |
-
-4. **If non-compliant with the 5-year FCC rule, what options exist?**
-
-   _______________________________________________
-
-   _______________________________________________
-
-   _______________________________________________
-
-5. **Passivation plan** (list all stored energy sources and how you will deplete them at end of life):
-
-   | Energy Source | Passivation Method |
-   |-------------|-------------------|
-   | Battery | __________________________________________ |
-   | Pressure vessels (if any) | __________________________________________ |
-   | Reaction wheels | __________________________________________ |
-   | RF transmitter | __________________________________________ |
-   | Other: __________ | __________________________________________ |
-
----
-
-## Part D: Structural Design Margins
-
-If your mission has preliminary structural design information, calculate the margin of safety:
-
-*Use the formula: $MoS = \frac{\sigma_{allowable}}{FoS \times \sigma_{applied}} - 1$*
-
-**Worked example:** For Al 7075-T6 ($\sigma_{yield}$ = 503 MPa), applied stress = 200 MPa, FoS (yield) = 1.25:
-
-$MoS = \frac{503}{1.25 \times 200} - 1 = \frac{503}{250} - 1 = 1.012$
-
-This is a positive margin (compliant).
-
-**Your calculation:**
-
-Material: __________ , $\sigma_{allowable}$ = __________ MPa
-
-$\sigma_{applied}$ = __________ MPa, FoS = __________
-
-$MoS$ = __________ (show work below)
+**The need of another table you objected to, and why:**
 
 _______________________________________________
+
+**What the class ranked first after the merge, and whether you agree:**
 
 _______________________________________________
 
 ---
 
-## Part E: SpaceCDF Compliance Checks
-
-SpaceCDF has no single compliance panel: each check sits where that part of the design is done. Find them and answer:
-
-1. What is the debris mitigation status of your mission? (Decide › Orbit Trade Study, columns Lifetime, 25-yr and FCC 5-yr; Export › Deorbit & Debris Compliance)
-
-   _______________________________________________
-
-2. What orbital altitude would be needed to comply with the FCC 5-year rule WITHOUT propulsion? (Compare the natural lifetimes of the candidates in Decide › Orbit Trade Study)
-
-   _______________________________________________
-
-3. Which standards does SpaceCDF cite for your design? (Export › ECSS Compliance Matrix; screens such as Interfaces and Diagrams name the standard they follow)
-
-   _______________________________________________
-
-   _______________________________________________
-
-4. Are there any compliance flags (warnings or errors) on your current design? (Analyses › Conflicts)
-
-   _______________________________________________
-
-   _______________________________________________
-
----
-
-## Notes & Reflections
-
-Record key points about standards applicability, compliance challenges, and design implications for your mission:
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
----
-
-# Worksheet 1.4: Mission Needs, Trade Studies & Concept of Operations
-
-| | |
-|---|---|
-| **Name:** | __________________________________________ |
-| **Date:** | __________________________________________ |
-| **Team:** | __________________________________________ |
-| **Session:** | 1.4 -- Mission Needs, Trade Studies & ConOps |
-
----
-
-## Part A: Stakeholder Analysis Matrix
-
-Identify at least 4 stakeholders for your team's mission. For each, capture their needs, constraints, priority, and influence level.
-
-| # | Stakeholder | Role | Key Needs | Constraints Imposed | Priority (P/S/T) | Influence (H/M/L) |
-|---|-------------|------|-----------|--------------------|--------------------|-------------------|
-| 1 | ____________ | ____________ | ________________________ | ________________________ | ______ | ______ |
-| 2 | ____________ | ____________ | ________________________ | ________________________ | ______ | ______ |
-| 3 | ____________ | ____________ | ________________________ | ________________________ | ______ | ______ |
-| 4 | ____________ | ____________ | ________________________ | ________________________ | ______ | ______ |
-| 5 | ____________ | ____________ | ________________________ | ________________________ | ______ | ______ |
-| 6 | ____________ | ____________ | ________________________ | ________________________ | ______ | ______ |
-
-*P = Primary (must satisfy), S = Secondary (should satisfy), T = Tertiary (nice to have)*
-*H = High influence, M = Medium, L = Low*
-
-**Question:** Which stakeholder has the most influence over your mission? Do any stakeholders have conflicting needs? If so, how might you resolve the conflict?
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
----
-
-## Part B: Problem Statement
-
-Write your team's mission problem statement. It must answer all four questions: What is the problem? Who is affected? What is the impact? What constraints exist?
-
-**Problem Statement:**
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-**Peer Review Checklist** (exchange with another team):
-
-| Criterion | Pass? | Feedback |
-|-----------|-------|---------|
-| Describes WHAT is needed, not HOW to achieve it? | ______ | _________________________________ |
-| Identifies the capability gap? | ______ | _________________________________ |
-| Names specific affected stakeholders? | ______ | _________________________________ |
-| Quantifies the impact of not solving it? | ______ | _________________________________ |
-| States constraints (budget, schedule, regulatory)? | ______ | _________________________________ |
-| Free of solution language? (No specific satellite type, orbit, component named) | ______ | _________________________________ |
-
----
-
-## Part C: Mission Objectives
-
-Write 2--3 mission objectives. Score each against the quality checklist.
-
-**Objective 1:** _______________________________________________
-
-_______________________________________________
-
-| Quality Criterion | Yes/No | Notes |
-|-------------------|--------|-------|
-| States WHAT, not HOW? | ______ | _________________________________ |
-| Has measurable criterion with number + unit? | ______ | _________________________________ |
-| Achievable with current technology (TRL $\geq$ 4)? | ______ | _________________________________ |
-| Relevant to the problem statement? | ______ | _________________________________ |
-| Traceable to a specific stakeholder need? | ______ | _________________________________ |
-| Classified as primary or secondary? | ______ | _________________________________ |
-
-**Objective 2:** _______________________________________________
-
-_______________________________________________
-
-| Quality Criterion | Yes/No | Notes |
-|-------------------|--------|-------|
-| States WHAT, not HOW? | ______ | _________________________________ |
-| Has measurable criterion with number + unit? | ______ | _________________________________ |
-| Achievable with current technology (TRL $\geq$ 4)? | ______ | _________________________________ |
-| Relevant to the problem statement? | ______ | _________________________________ |
-| Traceable to a specific stakeholder need? | ______ | _________________________________ |
-| Classified as primary or secondary? | ______ | _________________________________ |
-
-**Objective 3 (optional):** _______________________________________________
-
-_______________________________________________
-
----
-
-## Part D: MoE / MoP / TPM Trace
+## Part C: MoE / MoP / TPM Trace
 
 For your primary objective, trace the measurement hierarchy:
 
@@ -709,181 +824,21 @@ _______________________________________________
 
 ---
 
-## Part E: Trade Study -- Space vs Non-Space
-
-Complete a trade study evaluating whether a dedicated satellite is the right solution for your mission need.
-
-**Decision statement:** _______________________________________________
-
-**Alternatives:**
-
-| # | Alternative | Description |
-|---|------------|-------------|
-| 1 | __________________________ | ________________________________________________ |
-| 2 | __________________________ | ________________________________________________ |
-| 3 | __________________________ | ________________________________________________ |
-| 4 | Do nothing / status quo | ________________________________________________ |
-
-**Criteria and Weights** (must sum to 1.0):
-
-*Use pairwise comparison or direct assignment. Show your weight derivation below.*
-
-| Criterion | Weight | Direction (higher/lower is better) |
-|-----------|--------|-----------------------------------|
-| __________________________ | ______ | __________ |
-| __________________________ | ______ | __________ |
-| __________________________ | ______ | __________ |
-| __________________________ | ______ | __________ |
-| __________________________ | ______ | __________ |
-| **Total** | **1.00** | |
-
-*Weight derivation (pairwise comparison table or notes):*
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-**Scoring Matrix** (normalised 0--1):
-
-| Alternative | Criterion 1 | Criterion 2 | Criterion 3 | Criterion 4 | Criterion 5 | **Weighted Total** |
-|------------|:-----------:|:-----------:|:-----------:|:-----------:|:-----------:|:-----------------:|
-| 1: ____________ | ______ | ______ | ______ | ______ | ______ | ______ |
-| 2: ____________ | ______ | ______ | ______ | ______ | ______ | ______ |
-| 3: ____________ | ______ | ______ | ______ | ______ | ______ | ______ |
-| 4: Do nothing | ______ | ______ | ______ | ______ | ______ | ______ |
-
-*Recall: Weighted Total = $\sum w_c \times s(a,c)$*
-
-**Result:** The highest-scoring alternative is: _______________________________________________
-
-**Decision statement** (1 paragraph -- include top 2 alternatives and why one was selected over the other):
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-**Sensitivity check:** If you increase the weight of your second-most-important criterion by 20% (and re-normalise), does the ranking change?
-
-_______________________________________________
-
-_______________________________________________
-
----
-
-## Part F: Concept of Operations Outline
-
-Document your preliminary ConOps following the NASA SEH Appendix S structure:
-
-**1. Mission Architecture:**
-
-Space segment: _______________________________________________
-
-Ground segment: _______________________________________________
-
-User segment: _______________________________________________
-
-**2. Orbit-Average Power Budget:**
-
-*Calculate using: $P_{avg} = \sum P_{mode,i} \times DC_i$*
-
-| Mode | Power (W) | Duty Cycle (fraction of orbit) | P x DC (W) |
-|------|-----------|-------------------------------|-----------|
-| Idle / Housekeeping | __________ | __________ | __________ |
-| Science / Imaging | __________ | __________ | __________ |
-| Downlink | __________ | __________ | __________ |
-| Eclipse | __________ | __________ | __________ |
-| | | **Orbit-average power:** | **__________ W** |
-
-Solar array requirement: $P_{SA}$ = __________ W
-
-*Show your calculation:*
-
-_______________________________________________
-
-_______________________________________________
-
-**3. Data Budget:**
-
-Daily data generation: __________ GB/day
-
-Downlink capacity per pass: __________ GB/pass
-
-Passes per day: __________
-
-Daily downlink capacity: __________ GB/day
-
-Balance (downlink $\geq$ generation)? __________
-
----
-
-## Part G: SpaceCDF Tool Entry
-
-In SpaceCDF, enter your mission need in Mission Definition (steps 1 Problem, 2 Stakeholders, 3 Alternatives, 4 Architecture). Then answer:
-
-1. In step 1 (Problem), which mission type did you choose, and how does it change the alternatives that step 3 offers?
-
-   _______________________________________________
-
-2. In step 3 (Alternatives), SpaceCDF analyses the alternatives. Does its ranking match your manual trade study result from Part E?
-
-   _______________________________________________
-
-   _______________________________________________
-
-3. On the Blocks tab at levels 0 and 1, how many segments and systems does your architecture have?
-
-   _______________________________________________
-
-4. In Decide › Orbit Trade Study (level 0), evaluate the orbit options (at least 3 candidates). Which orbit ranks first, and why?
-
-   _______________________________________________
-
----
-
 ## Notes & Reflections
 
-Record key decisions made today, open questions, and what you want to investigate further:
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
 _______________________________________________
 
 _______________________________________________
 
 ---
 
-# Worksheet 2.1: The System-V and Requirements Engineering
+# Worksheet 2.2: Requirements
 
 | | |
 |---|---|
-| **Name:** | _______________________________________ |
-| **Date:** | _______________________________________ |
-| **Team / Mission:** | _______________________________________ |
-| **Role / Position:** | _______________________________________ |
-
-**SpaceCDF Tab:** Requirements
+| **Name:** | __________________________________________ |
+| **Week:** | 2, and again in week 3 for your subsystem |
+| **Role:** | __________________________________________ |
 
 ---
 
@@ -996,50 +951,35 @@ _____________________________________________________________________
 
 ---
 
-## Part E: SpaceCDF Requirements Generation
+## Part E: Your Mission Requirements
 
-1. When the study was created, SpaceCDF wrote one mission requirement per objective (Requirements tab, level 0). How many are there, and how many Suggested templates does the tab offer? ____
+Systems and the team leader turn the merged needs into mission requirements with the Customers.
+Answer for the requirements your table wrote or reviewed.
 
-2. Count the requirements at each level (V&V › Requirements gives the totals):
-   - Mission: ____ &nbsp;&nbsp;&nbsp; System: ____ &nbsp;&nbsp;&nbsp; Subsystem: ____
+1. Which need does each mission requirement cover? Name a need that no requirement covers yet, if
+   there is one, and who will write it.
 
-3. Classify 5 requirements by type:
+   _______________________________________________
 
-| Req ID | Requirement Text (abbreviated) | Type (Functional / Performance / Interface / Constraint / Environmental) |
-|--------|-------------------------------|-------------------------------------------------------------------------|
-| | | |
-| | | |
-| | | |
-| | | |
-| | | |
+2. Which values (design life, mass target, others) are still to be decided, who owns each, and by
+   which week?
 
-4. Find one requirement that says HOW (implementation) not WHAT. Write it and your correction:
+   | Value still open | Owner role | By week |
+   |------------------|------------|---------|
+   | __________ | __________ | ____ |
+   | __________ | __________ | ____ |
 
-   - **Original:** _______________________________________________
-   - **Corrected:** _______________________________________________
+3. For three requirements, the verification method you chose and why that method and no other:
 
-5. Set at least 5 requirements to Approved and reject at least 1 (delete or rewrite it). Record your decisions:
+   | Requirement | Method (A/T/I/R) | Why |
+   |-------------|------------------|-----|
+   | __________ | ____ | ________________________ |
+   | __________ | ____ | ________________________ |
+   | __________ | ____ | ________________________ |
 
-| Req ID | Action (Accept/Edit/Reject) | Rationale |
-|--------|----------------------------|-----------|
-| | | |
-| | | |
-| | | |
-| | | |
-| | | |
-| | | |
+4. One requirement you rejected or rewrote, and the reason:
 
-6. For 5 key requirements, set the verification method on the Requirements tab and choose the phase:
-
-| Req ID | Verification Method (A/T/I/D) | Phase (B/C/D/E) | Rationale for Method |
-|--------|-------------------------------|-----------------|---------------------|
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-
----
+   _______________________________________________
 
 ## Notes & Reflections
 
@@ -1061,16 +1001,13 @@ _____________________________________________________________________
 
 ---
 
-# Worksheet 2.2: Functional Decomposition and Allocation
+# Worksheet 2.3: Functions, Segments and Modes
 
 | | |
 |---|---|
-| **Name:** | _______________________________________ |
-| **Date:** | _______________________________________ |
-| **Team / Mission:** | _______________________________________ |
-| **Role / Position:** | _______________________________________ |
-
-**SpaceCDF Tab:** Functions
+| **Name:** | __________________________________________ |
+| **Week:** | 2 (Monday 18 January 2027) |
+| **Segment table:** | __________________________________________ |
 
 ---
 
@@ -1191,33 +1128,78 @@ For 4 key functions, define quantitative performance criteria:
 
 ---
 
-## Part E: SpaceCDF Coverage Check
+## Part E: Concept of Operations Outline
 
-After entering functions in SpaceCDF:
+Document your preliminary ConOps following the NASA SEH Appendix S structure:
 
-1. How many total functions in your tree? ____
+**1. Mission Architecture:**
 
-2. How many leaf functions? ____
+Space segment: _______________________________________________
 
-3. How many functions are still unallocated (the "unallocated" tag), and which leaf functions have no requirement tracing to them (Traceability tab)? ____
+Ground segment: _______________________________________________
 
-4. List the uncovered functions and derive requirements for them:
+User segment: _______________________________________________
 
-| Function ID | Function Name | Derived Requirement |
-|-------------|--------------|-------------------|
-| | | |
-| | | |
-| | | |
+**2. Orbit-Average Power Budget:**
 
-5. Are there any functions the tool generated that are NOT appropriate for your mission? List and explain why you removed them:
+*Calculate using: $P_{avg} = \sum P_{mode,i} \times DC_i$*
 
-_____________________________________________________________________
+| Mode | Power (W) | Duty Cycle (fraction of orbit) | P x DC (W) |
+|------|-----------|-------------------------------|-----------|
+| Idle / Housekeeping | __________ | __________ | __________ |
+| Science / Imaging | __________ | __________ | __________ |
+| Downlink | __________ | __________ | __________ |
+| Eclipse | __________ | __________ | __________ |
+| | | **Orbit-average power:** | **__________ W** |
 
-_____________________________________________________________________
+Solar array requirement: $P_{SA}$ = __________ W
 
-_____________________________________________________________________
+*Show your calculation:*
+
+_______________________________________________
+
+_______________________________________________
+
+**3. Data Budget:**
+
+Daily data generation: __________ GB/day
+
+Downlink capacity per pass: __________ GB/pass
+
+Passes per day: __________
+
+Daily downlink capacity: __________ GB/day
+
+Balance (downlink $\geq$ generation)? __________
 
 ---
+
+## Part F: The Non-Space Segments
+
+The ground, launch, user and operations segments are defined in class by the people at those
+tables. For your segment:
+
+**What the segment must do (three functions):**
+
+1. _______________________________________________
+
+2. _______________________________________________
+
+3. _______________________________________________
+
+**Its interfaces with the space segment, and what crosses each:**
+
+_______________________________________________
+
+_______________________________________________
+
+**What was decided together, and who disagreed:**
+
+_______________________________________________
+
+**What is still open, its owner, and when it will be settled:**
+
+_______________________________________________
 
 ## Notes & Reflections
 
@@ -1239,16 +1221,17 @@ _____________________________________________________________________
 
 ---
 
-# Worksheet 2.3: Orbit Selection and Mission Architecture
+# Worksheet 2.4: The Operational Orbit Trade
 
 | | |
 |---|---|
-| **Name:** | _______________________________________ |
-| **Date:** | _______________________________________ |
-| **Team / Mission:** | _______________________________________ |
-| **Role / Position:** | _______________________________________ |
+| **Name:** | __________________________________________ |
+| **Week:** | 2 (Monday 18 January 2027) |
+| **Role:** | __________________________________________ |
 
-**SpaceCDF Tabs:** Blocks (levels 0–1), Decide › Orbit Trade Study, Analyses › Design loop
+The orbit trade compares the options the tables nominate, two to eight of the candidates the tool
+lists (A to H), on criteria and weights set in the room. It opens once Payload and the Customers have
+confirmed the inputs it rests on.
 
 ---
 
@@ -1318,23 +1301,44 @@ _____________________________________________________________________
 
 ---
 
-## Part B: Orbit Trade Matrix
+## Part B: The Options and the Criteria
 
-From Decide › Orbit Trade Study (level 0), record the top 3 candidates:
+**Options your table nominated, and why each is worth comparing:**
 
-| Rank | Orbit Type | Alt (km) | Inc (deg) | GSD (m) | Revisit (d) | Natural Lifetime (yr) | FCC 5-yr? | Score |
-|------|-----------|---------|---------|---------|-------------|----------------------|-----------|-------|
-| 1 | | | | | | | | |
-| 2 | | | | | | | | |
-| 3 | | | | | | | | |
+| Letter | Orbit (altitude, inclination, type) | Why compare it |
+|--------|--------------------------------------|----------------|
+| ____ | ________________________ | ________________________ |
+| ____ | ________________________ | ________________________ |
+| ____ | ________________________ | ________________________ |
 
-**Selected orbit:** ___________ **Rationale:** ___________________________________
+**The criterion your table proposed, and the need it serves:**
 
-_____________________________________________________________________
+_______________________________________________
 
-_____________________________________________________________________
+**Criteria and weights the room set:**
 
----
+| Criterion | Weight | Need it serves |
+|-----------|--------|----------------|
+| __________ | ______ | ________________ |
+| __________ | ______ | ________________ |
+| __________ | ______ | ________________ |
+| __________ | ______ | ________________ |
+
+**The inputs the scores rest on, and who confirmed each (or accepted a default):**
+
+_______________________________________________
+
+**Result:** _______________________________________________
+
+**Do you agree with the score? Why or why not?**
+
+_______________________________________________
+
+_______________________________________________
+
+**What would change the ranking (a weight, an input, a missing option)?**
+
+_______________________________________________
 
 ## Part C: Debris Compliance
 
@@ -1415,200 +1419,406 @@ _____________________________________________________________________
 
 ---
 
-# Worksheet 2.4: Mission Architecture -- Segments, Interfaces, and Budgets
+# Worksheet 2.5: The Ground Segment and Contact Time
 
 | | |
 |---|---|
-| **Name:** | _______________________________________ |
-| **Date:** | _______________________________________ |
-| **Team / Mission:** | _______________________________________ |
-| **Role / Position:** | _______________________________________ |
+| **Name:** | __________________________________________ |
+| **Week:** | 2, completed by Mission analysis and Comms in week 3 |
+| **Role:** | __________________________________________ |
 
-**SpaceCDF Tabs:** Blocks, Interfaces, Budget, Modes, V&V › Budget Rollup
-
----
-
-## Key Equations Reference
-
-> **Mass margin:** $\text{Margin}_\% = \frac{M_{\text{alloc}} - M_{\text{MEV}}}{M_{\text{alloc}}} \times 100\%$
-> &nbsp;&nbsp; Green: > 20% | Amber: 10--20% | Red: < 10%
->
-> **MEV:** $M_{\text{MEV}} = M_{\text{CBE}} + \text{equipment margin} + \text{system margin}$
->
-> **Orbit-average power:** $P_{\text{avg}} = \sum (P_{\text{mode}} \times f_{\text{duty}})$
->
-> **SA power:** $P_{\text{SA}} = P_{\text{peak}} + \frac{P_{\text{ecl}} \times t_{\text{ecl}}}{t_{\text{sun}} \times \eta_{\text{charge}}}$
->
-> **ECSS Phase A margins:** Equipment 20% + System 20% = ~44% compound
+The ground segment is defined together in week 2. The analysis of contact time waits until the orbit
+is confirmed and stations are selected; nothing in it counts until those inputs are yours.
 
 ---
 
-## Part A: Mass Budget
+## Part A: Ground Station Contact Analysis
 
-Complete from your SpaceCDF design (or estimate if pre-run). Budget › Mass shows each element's nominal value (current best estimate) and maturity margin, and the 25 % system margin on top; compare them with the 20 % equipment margin used here:
+**Calculate contact time and data volume per pass for your mission.**
 
-| Subsystem | CBE Mass (kg) | % of Dry | Equip. Margin (20%) | MEV (kg) |
-|-----------|--------------|----------|---------------------|---------|
-| Payload | | | | |
-| EPS | | | | |
-| AOCS | | | | |
-| Comms (TTC) | | | | |
-| OBC | | | | |
-| Thermal | | | | |
-| Structure | | | | |
-| Harness | | | | |
-| Propulsion | | | | |
-| **Dry Total (CBE)** | | 100% | | |
-| **System margin (20%)** | | | | |
-| **Dry MEV** | | | | |
-| Propellant | | | | |
-| **Wet Mass** | | | | |
-| **Launcher Allocation** | | | | |
-| **Mass Margin** | | | | |
-| **Mass Margin %** | | | G / A / R | |
+### Input Parameters
 
-**Show margin calculation:**
+| Parameter | Value | Source |
+|-----------|-------|--------|
+| Orbital altitude (h) | _____ km | SpaceCDF orbit selection |
+| Minimum elevation angle (epsilon) | _____ deg | Ground station spec (typically 5-10) |
+| Downlink data rate (R) | _____ Mbps | SpaceCDF link budget |
+| Protocol efficiency (eta) | _____ (typically 0.85-0.95) | CCSDS overhead estimate |
+| Ground station latitude | _____ deg | Selected station |
+| Earth radius (R_E) | 6371 km | Constant |
 
-_____________________________________________________________________
+### Calculations
 
-_____________________________________________________________________
+**Maximum slant range:**
 
----
+rho = R_E x (sqrt((h/R_E + 1)^2 - cos^2(epsilon)) - sin(epsilon))
 
-## Part B: Power Budget by Mode
+rho = 6371 x (sqrt((_____/6371 + 1)^2 - cos^2(_____)) - sin(_____))
 
-Modes › Power by mode lists each unit's power in the tool's modes (LEOP, Commissioning, Nominal, Imaging, Downlink, Safe, Survival); use Nominal for Idle. Eclipse is a case, not a mode: Modes › Energy per orbit shows how each mode fares through the eclipse.
+rho = _____ km
 
-| Subsystem | Safe (W) | Idle (W) | Imaging (W) | Downlink (W) | Eclipse (W) |
-|-----------|---------|---------|-------------|-------------|-------------|
-| OBC | | | | | |
-| AOCS | | | | | |
-| Payload | | | | | |
-| Comms (TX) | | | | | |
-| Thermal | | | | | |
-| **Total** | | | | | |
-| **Duty cycle (%)** | | | | | |
+**Average pass duration (approximate):**
 
-**Orbit-average power calculation (show working):**
+T_avg ~ _____ minutes (from the Ground segment analysis once the orbit and stations are confirmed, or estimated by hand)
 
-$P_{\text{avg}} = $ _____ $\times$ _____ $+$ _____ $\times$ _____ $+$ _____ $\times$ _____ $+$ _____ $\times$ _____ $= $ _____ W
+**Data volume per pass:**
 
-_____________________________________________________________________
-
-**SA power required:**
-
-$P_{\text{recharge}} = \frac{P_{\text{ecl}} \times t_{\text{ecl}}}{t_{\text{sun}} \times \eta_{\text{charge}}} = \frac{\ \ \ \ \times \ \ \ \ }{\ \ \ \ \times 0.9} = $ _____ W
-
-$P_{\text{SA,EOL}} = P_{\text{peak}} + P_{\text{recharge}} = $ _____ $+$ _____ $= $ _____ W
-
-$P_{\text{SA,BOL}} = P_{\text{SA,EOL}} / (1 - 0.025)^n = $ _____ $/ $ _____ $= $ _____ W
-
-_____________________________________________________________________
+V_data = R x T x eta = _____ Mbps x _____ s x _____ = _____ Mbit = _____ MB
 
 ---
 
-## Part C: Interface Identification
+## Part B: Data Budget Closure
 
-List the 5 most critical interfaces in your design:
+| Parameter | Value | Unit |
+|-----------|------:|------|
+| Daily data generation (payload) | | MB/day |
+| Daily data generation (housekeeping) | | MB/day |
+| **Total daily generation** | | **MB/day** |
+| | | |
+| Passes per day (GS 1: _____________) | | passes |
+| Data per pass (GS 1) | | MB |
+| Subtotal downlink (GS 1) | | MB/day |
+| | | |
+| Passes per day (GS 2: _____________) | | passes |
+| Data per pass (GS 2) | | MB |
+| Subtotal downlink (GS 2) | | MB/day |
+| | | |
+| **Total daily downlink capacity** | | **MB/day** |
+| | | |
+| **Data budget margin** | | **MB/day** |
+| **Margin percentage** | | **%** |
 
-| # | Subsystem A | Subsystem B | Interface Types (M/E/T/D/R/O) | Key Concern |
-|---|-------------|-------------|-------------------------------|-------------|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
+**Does the data budget close?** Y / N
 
-**Write 2 formal interface requirements** for your most critical pair:
+If not, what changes would close it? (check all that apply)
 
-Interface: ____________ <-> ____________
-
-**IR-001:** _______________________________________________
-
-_____________________________________________________________________
-
-**IR-002:** _______________________________________________
-
-_____________________________________________________________________
-
-Verification method for IR-001: _____ &nbsp; IR-002: _____
-
----
-
-## Part D: Conflict Resolution
-
-From Analyses › Conflicts (or an amber block on the Spacecraft tab), identify one conflict:
-
-**Conflict description:** _______________________________________________
-
-_____________________________________________________________________
-
-**Severity:** Critical / Major / Minor
-
-**Resolution options considered:**
-
-| # | Option | Pros | Cons |
-|---|--------|------|------|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Selected resolution:** _______________________________________________
-
-**Rationale:** _______________________________________________
+- [ ] Add another ground station at: _______________
+- [ ] Increase data rate to: _____ Mbps (requires: _______________)
+- [ ] Reduce payload data generation to: _____ MB/day (impact: _______________)
+- [ ] Add onboard compression (ratio: _____:1)
+- [ ] Use SatNOGS network for additional passes
+- [ ] Other: _______________________________________________
 
 ---
 
-## Part E: Budget Health Check
+## Part C: Ground Station Network Design
 
-From the Budget tab (Mass, Power, Data, Cost) and V&V › Budget Rollup, record each budget:
+| Station # | Location | Latitude | Antenna | Band | Data Rate | Passes/Day | Role |
+|:-:|---------|:--------:|---------|:----:|:---------:|:----------:|------|
+| 1 | | | | | | | Primary TTC |
+| 2 | | | | | | | Payload DL |
+| 3 | | | | | | | Backup/SatNOGS |
 
-| Budget | Value | Margin | Status (G/A/R) |
-|--------|-------|--------|----------------|
-| Mass | _____ kg wet vs _____ kg alloc | _____% | |
-| Power (worst mode) | _____ W vs _____ W SA | _____% | |
-| Link | _____ dB margin | >= 3 dB? | |
-| Cost | _____ MEUR vs _____ ceiling | _____% | |
-| Pointing | _____ deg vs _____ deg req | _____% | |
+**Total ground segment cost estimate:** _____ kEUR
 
-**Which budget is tightest?** _______________________________________________
+| Cost Element | Annual Cost (kEUR) | Notes |
+|-------------|-------------------:|-------|
+| Antenna rental / ownership | | |
+| MCS software licence | | |
+| Network connectivity | | |
+| Operations staff (_____ FTE) | | |
+| **Total annual** | | |
+| **Mission lifetime (_____ yr)** | | |
 
-**What single design change would improve it?** ____________________________
+---
 
-_____________________________________________________________________
+## Part D: LEOP Timeline
+
+Construct the LEOP timeline for the first 72 hours after separation:
+
+| Time (UTC) | Sim Time | Activity | Success Criterion | Status |
+|-----------|----------|---------|-------------------|:------:|
+| T+0 | Separation | Deployment switches release | | [ ] |
+| T+30 min | Timer expires | Antenna deployment commanded | | [ ] |
+| T+_____ | | Beacon acquisition | Carrier lock | [ ] |
+| T+_____ | | First HK telemetry | Data decoded | [ ] |
+| T+_____ | | First uplink command | ACK received | [ ] |
+| T+_____ | | SA deployment (if separate) | Power generation confirmed | [ ] |
+| T+_____ | | ADCS initialisation | Attitude determination active | [ ] |
+| T+_____ | | ADCS calibration | Pointing < _____ deg | [ ] |
+| T+_____ | | Full duplex validation | Uplink + downlink at ops rate | [ ] |
+| T+_____ | | Health assessment complete | All subsystems nominal | [ ] |
 
 ---
 
 ## Notes & Reflections
 
-_____________________________________________________________________
+What is the most challenging aspect of your ground segment design? What would you do differently with more budget?
 
-_____________________________________________________________________
+_______________________________________________
 
-_____________________________________________________________________
+_______________________________________________
 
-_____________________________________________________________________
+_______________________________________________
 
-_____________________________________________________________________
+_______________________________________________
 
-_____________________________________________________________________
+_______________________________________________
 
-_____________________________________________________________________
+_______________________________________________
 
-_____________________________________________________________________
+_______________________________________________
+
+_______________________________________________
 
 ---
 
-# Worksheet 3.1: Power System and Thermal Control Design
+# Worksheet 2.6: A Simple Trade Study of Your Own
 
 | | |
 |---|---|
-| **Name:** | _______________________________________ |
-| **Date:** | _______________________________________ |
-| **Team / Mission:** | _______________________________________ |
-| **Role / Position:** | _______________________________________ |
+| **Name:** | __________________________________________ |
+| **Week:** | 2, and any week after |
+| **Role:** | __________________________________________ |
 
-**SpaceCDF Tabs:** Analyses › Design loop (power sizing), Modes › Energy per orbit, Analyses › Physics (thermal network), Budget › Power
+A new trade in SpaceCDF starts empty: you name the options, the criteria and the weights. Use this
+sheet to prepare them.
+
+---
+
+## Part A: The Decision
+
+**The decision statement (what is being chosen, for which need):**
+
+_______________________________________________
+
+**Options (at least two, one of which may be the current baseline):**
+
+| # | Option | Why it is a real candidate |
+|---|--------|----------------------------|
+| 1 | ____________ | ________________________ |
+| 2 | ____________ | ________________________ |
+| 3 | ____________ | ________________________ |
+
+---
+
+## Part B: Criteria and Weights
+
+| Criterion | Weight | Higher or lower is better | Where the value comes from |
+|-----------|--------|---------------------------|----------------------------|
+| __________ | ______ | ______ | ________________ |
+| __________ | ______ | ______ | ________________ |
+| __________ | ______ | ______ | ________________ |
+| **Total** | **1.00** | | |
+
+**How you set the weights:**
+
+_______________________________________________
+
+---
+
+## Part C: Result and Sensitivity
+
+**Highest-scoring option:** _______________________________________________
+
+**Does a 20 % change in the weight of your second criterion change the ranking?**
+
+_______________________________________________
+
+**The decision, with the runner-up and why it lost:**
+
+_______________________________________________
+
+_______________________________________________
+
+## Notes & Reflections
+
+_______________________________________________
+
+---
+
+# Week 3: Space-Segment Subteams, Part 1
+
+**Monday 25 January 2027.**
+
+## In class
+
+You work in your subteam, at your role's tasks in order: read what your subsystem must do and write
+the two requirements that are missing, put your own numbers in, choose the architecture of the
+subsystem, then size it and compare a second option. An analysis states what it is for, what it
+reads and what it produces, and it runs only once its inputs are confirmed by the roles that own
+them. A default you accept is logged as a decision and as an open assumption. Where you need a number
+another role owns, you write a proposal or go and ask. After a one-minute stand-up per subteam you
+say how each of your requirements will be verified (method, level, stage, and a pass criterion from
+its measure) and answer what others sent you. Comms and Payload, with the team leader, work through
+the spectrum and remote-sensing licences and write each obligation as a requirement. Systems shows
+the first budget roll-up at the end; nobody fixes it tonight.
+
+## What to think about and decide
+
+- Which number are you waiting for, and from whom?
+- Which inputs do you confirm as yours, and which defaults do you accept? Each accepted default is a
+  decision with your name on it.
+- Of your two options, which do you carry, and what would make you switch?
+- For each proposal you receive: accept, reject or counter-propose, with a reason.
+
+## Homework
+
+- Your decision log for week 3, to Brightspace.
+- The required videos for week 4 (about 22 minutes), with the PDR video. The videos on the other
+  subsystems are optional. The PDR brief opens with the notice.
+
+## Worksheets this week
+
+Worksheet 3.1 for every role. Then the sheet of your role: 3.2 Power and Thermal, 3.3 AOCS, 3.4
+Comms and data handling, 3.5 Structures and Propulsion, 3.6 for the standards that apply to your
+subsystem, 3.7 Cost and risk. Mission analysis continues 2.4 and 2.5; Payload continues 2.1 Part C
+with the Customers.
+
+---
+
+# Worksheet 3.1: Working in Your Role
+
+| | |
+|---|---|
+| **Name:** | __________________________________________ |
+| **Week:** | 3 (Monday 25 January 2027), kept through week 5 |
+| **Role:** | __________________________________________ |
+
+---
+
+## Part A: What Your Subsystem Must Do
+
+**Requirements already on your subsystem (codes):** _______________________________________________
+
+**Two requirements that are missing, each traced to a need:**
+
+| # | Requirement | Traces to (need or mission requirement) | Verification |
+|---|-------------|------------------------------------------|--------------|
+| 1 | ________________________ | ________________ | ______ |
+| 2 | ________________________ | ________________ | ______ |
+
+---
+
+## Part B: The Numbers You Need, and From Whom
+
+| Input | Owner role | Asked how (proposal, in person) | Answer by | Received |
+|-------|------------|----------------------------------|-----------|----------|
+| __________ | __________ | __________ | ______ | ______ |
+| __________ | __________ | __________ | ______ | ______ |
+| __________ | __________ | __________ | ______ | ______ |
+
+**Defaults you accepted, and why you could live with each for now:**
+
+_______________________________________________
+
+_______________________________________________
+
+---
+
+## Part C: Two Options Compared
+
+| | Option 1 | Option 2 |
+|---|----------|----------|
+| Description | ________________ | ________________ |
+| Mass (kg) | ______ | ______ |
+| Power (W) | ______ | ______ |
+| Other figure that matters | ______ | ______ |
+| What it asks of other roles | ________________ | ________________ |
+
+**The option you carry, and what would make you switch:**
+
+_______________________________________________
+
+_______________________________________________
+
+---
+
+## Part D: Proposals Sent and Answered
+
+**Sent:**
+
+| To role | Value proposed | Reason | Outcome |
+|---------|----------------|--------|---------|
+| __________ | __________ | ________________ | __________ |
+| __________ | __________ | ________________ | __________ |
+
+**Received:**
+
+| From role | Value proposed | Accept, reject or counter | Reason |
+|-----------|----------------|---------------------------|--------|
+| __________ | __________ | __________ | ________________ |
+| __________ | __________ | __________ | ________________ |
+
+---
+
+## Part E: CDF Position Interaction Analysis
+
+For each design conflict below, identify which engineering positions must interact to resolve it. Then briefly describe how you would approach the resolution.
+
+**Conflict 1:** The payload requires 50 W but the solar array can only provide 30 W.
+
+Positions involved: _______________________________________________
+
+Resolution approach: _______________________________________________
+
+_______________________________________________
+
+**Conflict 2:** The reaction wheel vibration exceeds the payload's pointing stability requirement.
+
+Positions involved: _______________________________________________
+
+Resolution approach: _______________________________________________
+
+_______________________________________________
+
+**Conflict 3:** The selected orbit (700 km) requires a propulsive deorbit for debris compliance, but there is no mass budget remaining for a propulsion system.
+
+Positions involved: _______________________________________________
+
+Resolution approach: _______________________________________________
+
+_______________________________________________
+
+**Conflict 4:** The X-band downlink antenna pattern interferes with the payload's sensitive optical receiver.
+
+Positions involved: _______________________________________________
+
+Resolution approach: _______________________________________________
+
+_______________________________________________
+
+---
+
+## Part F: The First Roll-Up
+
+**Where the design is over its limits, and by how much:**
+
+_______________________________________________
+
+**The overrun that touches your subsystem, and what you could give back:**
+
+_______________________________________________
+
+## Notes & Reflections
+
+Record key points below, questions you want to follow up on, and connections to your mission concept:
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+---
+
+# Worksheet 3.2: Power System and Thermal Control Design
+
+| | |
+|---|---|
+| **Name:** | __________________________________________ |
+| **Week:** | 3 and 4 |
+| **Role:** | Power, Thermal |
 
 ---
 
@@ -1856,24 +2066,24 @@ _____________________________________________________________________
 
 ---
 
-## Part D: SpaceCDF Verification
+## Part D: Your Hand Result Against the Analysis
 
-Compare your hand calculations to SpaceCDF values:
+Mission simulation and Physics run once their inputs are confirmed. Compare your hand results with
+theirs.
 
-| Parameter | Hand Calculation | SpaceCDF Value | Difference |
-|-----------|-----------------|---------------|------------|
-| SA power required (BOL) | _____ W | _____ W | _____ W |
-| Battery capacity | _____ Wh | _____ Wh | _____ Wh |
-| Orbit-average power | _____ W | _____ W | _____ W |
-| Eclipse duration | _____ min | _____ min | _____ min |
+| Quantity | Your hand result | Analysis result | Difference (%) |
+|----------|------------------|-----------------|----------------|
+| Orbit-average power (W) | ______ | ______ | ______ |
+| Minimum battery state of charge (%) | ______ | ______ | ______ |
+| Energy balance per orbit (Wh) | ______ | ______ | ______ |
+| Worst thermal margin (°C) | ______ | ______ | ______ |
 
-If there are significant differences, explain why:
+**Which inputs did the analysis use that you did not (or the reverse)? Which result do you trust,
+and why?**
 
-_____________________________________________________________________
+_______________________________________________
 
-_____________________________________________________________________
-
----
+_______________________________________________
 
 ## Decision Justification
 
@@ -1929,16 +2139,13 @@ _____________________________________________________________________
 
 ---
 
-# Worksheet 3.2: Attitude and Orbit Control System (AOCS)
+# Worksheet 3.3: Attitude and Orbit Control System (AOCS)
 
 | | |
 |---|---|
-| **Name:** | _______________________________________ |
-| **Date:** | _______________________________________ |
-| **Team / Mission:** | _______________________________________ |
-| **Role / Position:** | _______________________________________ |
-
-**SpaceCDF Tabs:** Analyses › Physics (AOCS section), Decide › Architecture Trades (AOCS), Budget › Mass
+| **Name:** | __________________________________________ |
+| **Week:** | 3 and 4 |
+| **Role:** | AOCS |
 
 ---
 
@@ -2187,23 +2394,22 @@ _____________________________________________________________________
 
 ---
 
-## Part E: SpaceCDF Verification
+## Part E: Your Hand Result Against the Analysis
 
-Compare your hand calculations to the AOCS section of Analyses › Physics (mass / AOCS / thermal):
+The Physics analysis computes disturbance torques and the wheel margin once the component masses,
+positions and the pointing requirement are confirmed.
 
-| Parameter | Hand Calculation | SpaceCDF | Match? |
-|-----------|-----------------|----------|--------|
-| RSS pointing error | _____ deg | _____ deg | |
-| Dominant contributor | ____________ | ____________ | |
-| Margin to requirement | _____ % | _____ % | |
+| Quantity | Your hand result | Analysis result | Difference (%) |
+|----------|------------------|-----------------|----------------|
+| Total disturbance torque (N m) | ______ | ______ | ______ |
+| Momentum per orbit (N m s) | ______ | ______ | ______ |
+| Wheel margin (%) | ______ | ______ | ______ |
 
-If there are differences, explain:
+**Which inputs explain the difference, and which result do you carry into the budget?**
 
-_____________________________________________________________________
+_______________________________________________
 
-_____________________________________________________________________
-
----
+_______________________________________________
 
 ## Decision Justification
 
@@ -2257,16 +2463,13 @@ _____________________________________________________________________
 
 ---
 
-# Worksheet 3.3: Communications and Link Budget Design
+# Worksheet 3.4: Communications and Link Budget Design
 
 | | |
 |---|---|
-| **Name:** | _______________________________________ |
-| **Date:** | _______________________________________ |
-| **Team / Mission:** | _______________________________________ |
-| **Role / Position:** | _______________________________________ |
-
-**SpaceCDF Tabs:** Analyses › Design loop (link and data), Analyses › Ground segment, Decide › Architecture Trades (TTC), Equipment Catalog (Communications), TM/TC › Rate ladder
+| **Name:** | __________________________________________ |
+| **Week:** | 3 and 4 |
+| **Role:** | Comms and data handling |
 
 ---
 
@@ -2522,24 +2725,22 @@ _____________________________________________________________________
 
 ---
 
-## Part D: SpaceCDF Comparison
+## Part D: Your Hand Result Against the Analysis
 
-Open Analyses › Design loop (link and data) and Analyses › Ground segment, and compare:
+The Ground segment analysis gives contact time and data returned once the orbit, the stations and
+the rates are confirmed.
 
-| Parameter | Hand Calculation | SpaceCDF | Difference |
-|-----------|-----------------|----------|------------|
-| EIRP (dBW) | | | |
-| FSPL (dB) | | | |
-| C/N$_0$ (dBHz) | | | |
-| Link Margin (dB) | | | |
+| Quantity | Your hand result | Analysis result | Difference |
+|----------|------------------|-----------------|------------|
+| Link margin at 10° elevation (dB) | ______ | ______ | ______ |
+| Contact time per day (min) | ______ | ______ | ______ |
+| Data returned per day (MB) | ______ | ______ | ______ |
 
-If there are differences, explain:
+**Where do the two disagree, and what does the difference tell you about your assumptions?**
 
-_____________________________________________________________________
+_______________________________________________
 
-_____________________________________________________________________
-
----
+_______________________________________________
 
 ## Part E: Modulation and Coding Selection
 
@@ -2613,16 +2814,13 @@ _____________________________________________________________________
 
 ---
 
-# Worksheet 3.4: Structure, Propulsion, and Equipment Selection
+# Worksheet 3.5: Structure and Propulsion
 
 | | |
 |---|---|
-| **Name:** | _______________________________________ |
-| **Date:** | _______________________________________ |
-| **Team / Mission:** | _______________________________________ |
-| **Role / Position:** | _______________________________________ |
-
-**SpaceCDF Tabs:** Equipment Catalog (Blocks, level 3), Spacecraft, Budget, Decide › Pugh Matrix
+| **Name:** | __________________________________________ |
+| **Week:** | 3 and 4 |
+| **Role:** | Structures, Propulsion |
 
 ---
 
@@ -2875,89 +3073,6 @@ _____________________________________________________________________
 
 ---
 
-## Part D: Equipment Selection Log
-
-Using the Equipment Catalog (Blocks tab inside a subsystem, level 3), select components for each category:
-
-| Category | Component Selected | Manufacturer | Mass (kg) | Power (W) | Cost (kEUR) | Qty | Total Mass |
-|----------|-------------------|-------------|-----------|-----------|-------------|-----|-----------|
-| EPS Board | | | | | | 1 | |
-| Battery | | | | | | 1 | |
-| Solar Panels | | | | | | | |
-| OBC | | | | | | 1 | |
-| Reaction Wheel | | | | | | x | |
-| Magnetorquer | | | | | | x | |
-| Star Tracker | | | | | | | |
-| Sun Sensor | | | | | | x | |
-| Transponder | | | | | | 1 | |
-| Antenna | | | | | | | |
-| Payload | | | | | | 1 | |
-| Structure | | | | | | 1 | |
-| Harness | | | | | | 1 | |
-| Propulsion | | | | | | | |
-| **TOTAL** | | | **_____** | | **_____** | | |
-
-**Parametric estimate (from Session 2.4):** _____ kg
-
-**Equipment-based total:** _____ kg
-
-**Difference:** _____ kg ( _____ %)
-
-**Any incompatibilities detected?** (RF band mismatch, voltage mismatch, interface conflict)
-
-_____________________________________________________________________
-
-_____________________________________________________________________
-
----
-
-## Part E: Component Trade Study
-
-**Subsystem traded:** _____________ &nbsp;&nbsp; **Options compared:** 3
-
-| Criterion | Weight | Option A: _________ | Score | Option B: _________ | Score | Option C: _________ | Score |
-|-----------|--------|---------------------|-------|---------------------|-------|---------------------|-------|
-| Mass | 0.20 | | | | | | |
-| Power | 0.15 | | | | | | |
-| Cost | 0.20 | | | | | | |
-| TRL | 0.15 | | | | | | |
-| Heritage | 0.15 | | | | | | |
-| Performance | 0.15 | | | | | | |
-| **Weighted** | **1.00** | | **_____** | | **_____** | | **_____** |
-
-**Winner:** _____________ &nbsp;&nbsp; **Score:** _____
-
-**Rationale (beyond the numbers):**
-
-_____________________________________________________________________
-
-_____________________________________________________________________
-
-_____________________________________________________________________
-
----
-
-## Part F: Final Budget Health Check
-
-After equipment selection, record final budget status:
-
-| Budget | Value | Margin | Status |
-|--------|-------|--------|--------|
-| Mass (wet vs allocation) | _____ / _____ kg | _____ % | G / A / R |
-| Power (worst mode vs SA) | _____ / _____ W | _____ % | G / A / R |
-| Link margin | _____ dB | >= 3 dB? | G / A / R |
-| Cost vs ceiling | _____ / _____ MEUR | _____ % | G / A / R |
-| Pointing (RSS vs req) | _____ / _____ deg | _____ % | G / A / R |
-| Data (DL vs gen) | _____ / _____ GB/day | _____ % | G / A / R |
-
-**Any budget that does not close?** _______________________________________________
-
-**Proposed fix:** _______________________________________________
-
-_____________________________________________________________________
-
----
-
 ## Decision Justification
 
 Explain WHY you made each key structural and propulsion decision.
@@ -3012,143 +3127,41 @@ _____________________________________________________________________
 
 ---
 
-# Worksheet 4.1: Equipment Selection & Bill of Materials
+# Worksheet 3.6: Standards That Apply to Your Subsystem
 
-**Name:** ___________________________  **Date:** ___________  **Team:** ___________
+| | |
+|---|---|
+| **Name:** | __________________________________________ |
+| **Week:** | 3 and 4 |
+| **Role:** | __________________________________________ |
 
-**Mission Name:** ___________________________  **Form Factor:** ______U
-
----
-
-## Part A: Make/Buy/Reuse Decisions
-
-For each subsystem, document the procurement decision and rationale:
-
-| Subsystem | Decision (Buy/Reuse/Make) | Rationale | Lead Time |
-|-----------|--------------------------|-----------|-----------|
-| Structure | | | |
-| EPS (solar array) | | | |
-| EPS (battery) | | | |
-| EPS (distribution) | | | |
-| OBC | | | |
-| AOCS (sensors) | | | |
-| AOCS (actuators) | | | |
-| TTC (transceiver) | | | |
-| TTC (antenna) | | | |
-| Thermal | | | |
-| Payload | | | |
-| Propulsion (if applicable) | | | |
+Structures takes Parts B and D, Propulsion and Mission analysis Part C, Systems Part A. Every role
+reads Part A for its own subsystem.
 
 ---
 
-## Part B: Bill of Materials (BOM)
+## Part A: Standard Applicability Matrix
 
-Complete the BOM from V&V › BOM (your Equipment Catalog selections; part number and ECCN are not in SpaceCDF):
+For your team's mission concept, determine which ECSS and NASA standards apply. For each standard, decide whether it is fully applicable, partially applicable (with tailoring), or not applicable. Justify your decision.
 
-| Item ID | Component | Manufacturer | Part Number | Qty | Mass (g) | Power (W) | Cost (kEUR) | TRL | ECCN |
-|---------|-----------|-------------|-------------|-----|----------|-----------|-------------|-----|------|
-| STR-001 | | | | | | | | | |
-| EPS-001 | | | | | | | | | |
-| EPS-002 | | | | | | | | | |
-| EPS-003 | | | | | | | | | |
-| OBC-001 | | | | | | | | | |
-| AOCS-001 | | | | | | | | | |
-| AOCS-002 | | | | | | | | | |
-| AOCS-003 | | | | | | | | | |
-| TTC-001 | | | | | | | | | |
-| TTC-002 | | | | | | | | | |
-| THM-001 | | | | | | | | | |
-| PLD-001 | | | | | | | | | |
-| HRN-001 | | | | | | | | | |
-| | | | | | | | | | |
-| | | | | | | | | | |
+| Standard | Branch | Applicability | Tailoring Notes / Justification |
+|----------|--------|--------------|-------------------------------|
+| ECSS-M-ST-10C (Project Management) | M | __________ | _____________________________________ |
+| ECSS-M-ST-40C (Configuration Management) | M | __________ | _____________________________________ |
+| ECSS-M-ST-80C (Risk Management) | M | __________ | _____________________________________ |
+| ECSS-E-ST-10C (Systems Engineering) | E | __________ | _____________________________________ |
+| ECSS-E-ST-20C (Electrical & Electronic) | E | __________ | _____________________________________ |
+| ECSS-E-ST-32C (Structures) | E | __________ | _____________________________________ |
+| ECSS-E-ST-40C (Software) | E | __________ | _____________________________________ |
+| ECSS-E-ST-50C (Communications) | E | __________ | _____________________________________ |
+| ECSS-Q-ST-10C (Product Assurance) | Q | __________ | _____________________________________ |
+| ECSS-U-AS-10C (Debris Mitigation) | U | __________ | _____________________________________ |
+| ISO 24113 (Debris Mitigation) | -- | __________ | _____________________________________ |
+| NPR 7123.1D (SE Processes) | -- | __________ | _____________________________________ |
 
----
+*Hint: A university CubeSat mission would typically invoke ECSS-E-ST-10C with heavy tailoring, ECSS-U-AS-10C fully, and might waive ECSS-Q-ST-10C (product assurance) due to cost constraints. A CSA-funded mission would typically require more complete ECSS compliance.*
 
-## Part C: Budget Tracking
-
-After all selections, record the live budget values from the Budget tab and the V&V › BOM totals:
-
-| Budget | BOM Total | Parametric Estimate | Allocation | Margin | Margin % |
-|--------|-----------|--------------------|-----------:|-------:|---------:|
-| Dry mass | _____ g | _____ g | _____ g | _____ g | _____% |
-| Peak power | _____ W | _____ W | _____ W | _____ W | _____% |
-| Total cost | _____ kEUR | _____ kEUR | _____ kEUR | _____ kEUR | _____% |
-| Volume | _____% of ___U | | 100% | _____% | |
-
-Does everything fit within allocation? Y / N
-
-If not, what would you change? _______________________________________________
-
-_______________________________________________
-
----
-
-## Part D: Export Control Assessment
-
-List any components that may require export licences:
-
-| Component | ECCN / USML Category | Controlled? | Licence Required? | Action Needed |
-|-----------|---------------------|-------------|-------------------|--------------|
-| | | Y / N | Y / N | |
-| | | Y / N | Y / N | |
-| | | Y / N | Y / N | |
-| | | Y / N | Y / N | |
-
-Are there any ITAR-controlled items? Y / N
-
-If yes, what TAA (Technical Assistance Agreement) or DSP-5 licence is needed?
-
-_______________________________________________
-
----
-
-## Part E: Interface Compatibility Check
-
-For each selected component, verify interface compatibility:
-
-| Component | Bus Voltage OK? | Data Protocol OK? | RF Band Match? | Connector OK? | Notes |
-|-----------|:-:|:-:|:-:|:-:|-------|
-| | Y / N | Y / N | Y / N / NA | Y / N | |
-| | Y / N | Y / N | Y / N / NA | Y / N | |
-| | Y / N | Y / N | Y / N / NA | Y / N | |
-| | Y / N | Y / N | Y / N / NA | Y / N | |
-| | Y / N | Y / N | Y / N / NA | Y / N | |
-| | Y / N | Y / N | Y / N / NA | Y / N | |
-
----
-
-## Part F: Interface Incompatibility Resolution
-
-Describe one interface incompatibility found during selection and how you resolved it:
-
-**Issue:** _______________________________________________
-
-_______________________________________________
-
-**Components involved:** _______________________________________________
-
-**Root cause:** _______________________________________________
-
-**Resolution chosen:** _______________________________________________
-
-**Impact on budget:** _______________________________________________
-
----
-
-## Notes & Reflections
-
-What was the most difficult equipment selection decision? Why?
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
+**Question:** What is the minimum set of standards your mission MUST comply with regardless of mission class?
 
 _______________________________________________
 
@@ -3158,291 +3171,89 @@ _______________________________________________
 
 ---
 
-# Worksheet 4.2: Verification & Validation Planning
+## Part B: CDS Rev 14 Compliance Checklist
 
-**Name:** ___________________________  **Date:** ___________  **Team:** ___________
+If your mission uses a CubeSat form factor, complete this compliance checklist. If not, skip to Part C.
 
-**Mission Name:** ___________________________
+| CDS Requirement | Your Design Value | Compliant? | Notes |
+|----------------|------------------|-----------|-------|
+| Unit dimensions (100 x 100 x 113.5 mm per U) | __________ | __________ | __________ |
+| Mass per U ($\leq$ 2.0 kg) | __________ | __________ | __________ |
+| Total mass (for your form factor) | __________ | __________ | __________ |
+| Rail material (hard-anodised Al) | __________ | __________ | __________ |
+| CG within 2 cm of geometric centre | __________ | __________ | __________ |
+| No protrusions beyond envelope during launch | __________ | __________ | __________ |
+| RF silence for 30 min after deployment | __________ | __________ | __________ |
+| Deployment switches on all deployables | __________ | __________ | __________ |
+| Propulsion inhibits (3 independent, if applicable) | __________ | __________ | __________ |
 
----
-
-## Part A: ATIR(D) Method Assignment
-
-For 10 key requirements from your SpaceCDF V&V Matrix, assign the verification method and justify:
-
-| # | Req ID | Requirement Text (abbreviated) | Method (A/T/I/R/D) | Phase (B/C/D) | Level (Unit/Sub/Sys) | Justification |
-|---|--------|-------------------------------|:-:|:-:|:-:|--------------|
-| 1 | | | | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
-| 4 | | | | | | |
-| 5 | | | | | | |
-| 6 | | | | | | |
-| 7 | | | | | | |
-| 8 | | | | | | |
-| 9 | | | | | | |
-| 10 | | | | | | |
-
-**Summary count:** Analysis: ___ / Test: ___ / Inspection: ___ / Review of design: ___ / Demonstration: ___
+*Hint: The Spacecraft tab (level 2) shows the form factor SpaceCDF infers and the CDS 14.1 Table 1 mass limit against your design mass plus margin. Check rails, dimensions, the RBF pin and the deployment switches against the CDS itself (linked in the logbook).*
 
 ---
 
-## Part B: Dual-Method Requirements
+## Part C: Debris Mitigation Compliance
 
-Identify 3 requirements that need BOTH analysis (early confidence) AND test (final proof):
+Complete the following debris mitigation assessment for your mission orbit:
 
-| Requirement ID | Requirement Text | Analysis (Phase B) | Test (Phase C/D) | Why Both Needed? |
-|---------------|-----------------|-------------------|------------------|-----------------|
-| | | | | |
-| | | | | |
-| | | | | |
+1. **Planned orbit altitude:** __________ km
 
----
+2. **Estimated natural orbital lifetime** (without propulsion):
 
-## Part C: Environmental Test Sequence
+   *Use the rule of thumb: $\tau_{years} \approx \frac{h - 200}{30} \times \frac{m/A}{50}$ where $h$ is altitude (km), $m$ is mass (kg), $A$ is cross-section area (m$^2$)*
 
-For your selected launch vehicle, specify the complete proto-flight test sequence:
+   $h$ = __________ km, $m$ = __________ kg, $A$ = __________ m$^2$
 
-**Launch vehicle:** _______________  **PUG reference:** _______________
+   $m/A$ = __________ kg/m$^2$
 
-| Step | Test | Specification | Duration | Pass Criteria |
-|:----:|------|--------------|----------|--------------|
-| 1 | Initial functional test | Full performance baseline | _____ hr | All parameters nominal |
-| 2 | Sine vibration | _____ g, _____ - _____ Hz | _____ min/axis x 3 | No resonance shift > 5% |
-| 3 | Random vibration | _____ gRMS overall | _____ min/axis x 3 | No structural damage |
-| 4 | Post-vibe functional test | Same as step 1 | _____ hr | Compare to baseline |
-| 5 | Thermal vacuum -- hot | + _____ C (predicted max + 10 C) | _____ cycles | Functional at hot extreme |
-| 6 | Thermal vacuum -- cold | - _____ C (predicted min - 10 C) | _____ cycles | Functional at cold extreme |
-| 7 | Post-TVAC functional test | Same as step 1 | _____ hr | Compare to baseline |
-| 8 | EMC test | Required? Y / N | _____ day | No interference |
-| 9 | Mass measurement | Calibrated scale (+/- 0.01 kg) | 30 min | M <= _____ kg |
-| 10 | Deployer fit check | _____ deployer | 2 hr | Fits; slides freely |
+   $\tau$ = __________ years (approximate)
 
-**Total test campaign duration estimate:** _____ weeks
+3. **Compliance assessment:**
 
----
+   | Requirement | Limit | Your Mission | Compliant? |
+   |-------------|-------|-------------|-----------|
+   | IADC post-mission lifetime | $\leq$ 25 years | __________ | __________ |
+   | FCC post-mission lifetime (2024+) | $\leq$ 5 years | __________ | __________ |
+   | ISO 24113 disposal reliability | $\geq$ 90% | __________ | __________ |
 
-## Part D: Vibration Test Profile
+4. **If non-compliant with the 5-year FCC rule, what options exist?**
 
-Record the random vibration PSD profile from your launch vehicle PUG:
+   _______________________________________________
 
-| Frequency (Hz) | PSD Level (g^2/Hz) | Slope |
-|:-:|:-:|:-:|
-| 20 | | Start |
-| 20 - _____ | | + _____ dB/oct |
-| _____ - _____ | | Flat |
-| _____ - 2000 | | - _____ dB/oct |
-| 2000 | | End |
+   _______________________________________________
 
-**Overall gRMS (calculated):** _____ gRMS
+   _______________________________________________
 
-**Show your calculation:**
+5. **Passivation plan** (list all stored energy sources and how you will deplete them at end of life):
 
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
+   | Energy Source | Passivation Method |
+   |-------------|-------------------|
+   | Battery | __________________________________________ |
+   | Pressure vessels (if any) | __________________________________________ |
+   | Reaction wheels | __________________________________________ |
+   | RF transmitter | __________________________________________ |
+   | Other: __________ | __________________________________________ |
 
 ---
 
-## Part E: TVAC Cycle Profile
+## Part D: Structural Design Margins
 
-Sketch or describe one TVAC cycle:
+If your mission has preliminary structural design information, calculate the margin of safety:
 
-**Hot extreme:** + _____ C    **Cold extreme:** - _____ C
+*Use the formula: $MoS = \frac{\sigma_{allowable}}{FoS \times \sigma_{applied}} - 1$*
 
-**Ramp rate:** _____ C/min    **Dwell time at extreme:** _____ hr
+**Worked example:** For Al 7075-T6 ($\sigma_{yield}$ = 503 MPa), applied stress = 200 MPa, FoS (yield) = 1.25:
 
-**Functional test at each extreme?** Y / N    **Duration of functional test:** _____ hr
+$MoS = \frac{503}{1.25 \times 200} - 1 = \frac{503}{250} - 1 = 1.012$
 
-**Calculate time for one cycle:**
+This is a positive margin (compliant).
 
-t_cycle = _______________________________________________
+**Your calculation:**
 
-= _____ hours
+Material: __________ , $\sigma_{allowable}$ = __________ MPa
 
-**Total TVAC campaign:** _____ cycles x _____ hr + _____ hr setup = _____ hr = _____ days
+$\sigma_{applied}$ = __________ MPa, FoS = __________
 
----
-
-## Part F: Waiver Identification
-
-Are there any requirements that cannot be verified by the standard method? Document potential waivers:
-
-| Req ID | Standard Method | Proposed Alternative | Justification | Risk |
-|--------|:-:|:-:|--------------|------|
-| | | | | |
-| | | | | |
-
----
-
-## Notes & Reflections
-
-Which environmental test do you consider most critical for your mission? Why?
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
----
-
-# Worksheet 4.3: Risk, Interfaces & FMECA
-
-**Name:** ___________________________  **Date:** ___________  **Team:** ___________
-
-**Mission Name:** ___________________________
-
----
-
-## Part A: Risk Register
-
-Identify at least 5 technical risks for your mission design. Score each on the 5x5 matrix.
-
-**Scoring reminder:** L x C = Score. Low (1-4), Medium (5-9), High (10-15), Critical (16-25).
-
-| # | Risk Description | L (1-5) | C (1-5) | Score | Category (L/M/H/C) | Mitigation Strategy | Owner (Position) | Post-Mitigation Score |
-|:-:|-----------------|:-:|:-:|:-:|:-:|-------------------|:-:|:-:|
-| 1 | | | | | | | | |
-| 2 | | | | | | | | |
-| 3 | | | | | | | | |
-| 4 | | | | | | | | |
-| 5 | | | | | | | | |
-| 6 | | | | | | | | |
-| 7 | | | | | | | | |
-
-**How many risks are High or Critical (before mitigation)?** _____
-
-**How many remain High or Critical after mitigation?** _____
-
----
-
-## Part B: 5x5 Risk Matrix Plot
-
-Plot your risks on the matrix below. Write the risk number in the appropriate cell.
-
-```
-             Consequence ->
-             1       2       3       4       5
-  L   5 |       |       |       |       |       |
-  i   4 |       |       |       |       |       |
-  k   3 |       |       |       |       |       |
-  e   2 |       |       |       |       |       |
-  l   1 |       |       |       |       |       |
-```
-
----
-
-## Part C: N-Squared (N^2) Interface Matrix
-
-Fill in the interface matrix for your mission's subsystems. Use abbreviations:
-- **P** = Power (electrical)
-- **D** = Data (I2C, SPI, UART, CAN, RS-422)
-- **R** = RF (coaxial)
-- **M** = Mechanical (mounting, alignment)
-- **T** = Thermal (conductive/radiative)
-
-|  | EPS | OBC | AOCS | TTC | Payload | Structure |
-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| **EPS** | --- | | | | | |
-| **OBC** | | --- | | | | |
-| **AOCS** | | | --- | | | |
-| **TTC** | | | | --- | | |
-| **Payload** | | | | | --- | |
-| **Structure** | | | | | | --- |
-
-**Total number of interfaces identified:** _____
-
-**Interface conflicts detected:** (describe at least 2)
-
-1. Conflict: _______________________________________________
-
-   Resolution: _______________________________________________
-
-2. Conflict: _______________________________________________
-
-   Resolution: _______________________________________________
-
----
-
-## Part D: FMECA Table
-
-Complete for 4 critical components:
-
-| Component | Function | Failure Mode | Cause | Local Effect | System Effect | Severity (1-5) | Detection Method | Compensating Provision |
-|-----------|----------|-------------|-------|-------------|---------------|:-:|:-:|:-:|
-| | | | | | | | | |
-| | | | | | | | | |
-| | | | | | | | | |
-| | | | | | | | | |
-
----
-
-## Part E: Single-Point Failure Analysis
-
-List all single-point failures in your design:
-
-| # | Component | Failure Mode | Effect on Mission | SPF? | Acceptable? | Mitigation (if not acceptable) |
-|:-:|-----------|-------------|-------------------|:-:|:-:|:-:|
-| 1 | | | | Y/N | Y/N | |
-| 2 | | | | Y/N | Y/N | |
-| 3 | | | | Y/N | Y/N | |
-| 4 | | | | Y/N | Y/N | |
-| 5 | | | | Y/N | Y/N | |
-
-**Total SPFs identified:** _____    **Accepted:** _____    **Mitigated:** _____
-
----
-
-## Part F: Reliability Calculation
-
-Calculate the series reliability for your mission's critical chain (components that must all work for mission success):
-
-| Component | Individual Reliability (R_i) | Mission Duration Used |
-|-----------|:--:|:-:|
-| | | |
-| | | |
-| | | |
-| | | |
-| | | |
-
-**R_series = R_1 x R_2 x ... x R_n = _____________________________**
-
-**R_series = ___________**
-
-If you added redundancy to one component (e.g., dual deployment mechanism), recalculate:
-
-**R_redundant = 1 - (1 - R)^2 = 1 - (1 - _____)^2 = _____**
-
-**New R_series (with redundancy) = _____**
-
-**Improvement: from _____ to _____ (+ _____ percentage points)**
-
----
-
-## Part G: Risk Discussion
-
-What is the highest-risk item in your design? What would it take (cost, mass, schedule) to bring the risk to an acceptable level?
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
+$MoS$ = __________ (show work below)
 
 _______________________________________________
 
@@ -3452,7 +3263,7 @@ _______________________________________________
 
 ## Notes & Reflections
 
-Which single-point failure concerns you the most? Would you accept it, or is mitigation essential?
+Record key points about standards applicability, compliance challenges, and design implications for your mission:
 
 _______________________________________________
 
@@ -3472,11 +3283,13 @@ _______________________________________________
 
 ---
 
-# Worksheet 4.4: Cost Estimation & Design Review
+# Worksheet 3.7: Cost Estimate
 
-**Name:** ___________________________  **Date:** ___________  **Team:** ___________
-
-**Mission Name:** ___________________________
+| | |
+|---|---|
+| **Name:** | __________________________________________ |
+| **Week:** | 3 to 5 |
+| **Role:** | Cost and risk |
 
 ---
 
@@ -3582,52 +3395,6 @@ _______________________________________________
 
 ---
 
-## Part E: Design Review Readiness
-
-From V&V › Review Gates, assess your readiness for SRR/PDR:
-
-| # | Gate Criterion | Status (Pass/Fail/Manual) | Evidence Location | If Fail: Action Needed |
-|:-:|---------------|:------------------------:|:-:|:-:|
-| 1 | Mission need justified | | | |
-| 2 | Requirements complete & traceable | | | |
-| 3 | All budgets close with margin | | | |
-| 4 | Equipment selected (BOM complete) | | | |
-| 5 | Interfaces defined, conflicts resolved | | | |
-| 6 | V&V approach defined | | | |
-| 7 | Risks identified with mitigations | | | |
-| 8 | Cost estimate with WBS | | | |
-| 9 | ConOps defined | | | |
-| 10 | Sustainability compliance | | | |
-
-**Must-pass criteria met:** _____ / _____
-
-**Overall readiness:** READY / NOT READY
-
-**Action items to achieve readiness:**
-
-1. _______________________________________________
-
-2. _______________________________________________
-
-3. _______________________________________________
-
----
-
-## Part F: Presentation Preparation
-
-Outline your 12-minute design review presentation:
-
-| Section | Duration | Key Message | Evidence/Data to Show |
-|---------|:--------:|------------|---------------------|
-| 1. Mission Need | 2 min | | |
-| 2. Why Space? | 2 min | | |
-| 3. System Design | 3 min | | |
-| 4. Equipment & V&V | 2 min | | |
-| 5. Risk & Cost | 2 min | | |
-| 6. Operations & Lessons | 1 min | | |
-
----
-
 ## Notes & Reflections
 
 What is the most uncertain element in your cost estimate? How would you reduce the uncertainty?
@@ -3650,148 +3417,203 @@ _______________________________________________
 
 ---
 
-# Worksheet 5.1: Ground Segment & Operations Architecture
+# Week 4: Space-Segment Subteams, Part 2: Every Part Looked At
 
-**Name:** ___________________________  **Date:** ___________  **Team:** ___________
+**Monday 1 February 2027.**
 
-**Mission Name:** ___________________________  **Orbit:** _____ km, _____ deg inclination
+## In class
 
----
+By 20:10 every element of every subsystem has been opened and is sized, decided, or marked open
+with an owner and a date. The task "Look at every part of your subsystem" holds that list for your
+subteam; the team leader collects the counts. After the break each subteam walks a paired subteam
+through its subsystem, element by element, and the reviewers send two proposals to the owning role:
+one on an interface they think is unsettled, one on a number they do not believe. Then you answer
+what was sent to you, settle interfaces with your neighbours, and set power by mode with Power.
+Propulsion and Mission analysis work through debris mitigation; the team leader takes launch,
+registration and export screening; each regulatory requirement receives its verification. The
+evening ends with a coverage report from each subteam.
 
-## Part A: Ground Station Contact Analysis
+## What to think about and decide
 
-**Calculate contact time and data volume per pass for your mission.**
+- For each element: sized, decided or open? What would change if it were twice as heavy or drew
+  twice the power?
+- Which equipment candidates did you compare, and why the one you chose?
+- Which loads are yours in each mode? Power owns the total; you own your loads.
+- As reviewer: which interface of the other subsystem is unsettled, and which of its numbers do you
+  not believe?
 
-### Input Parameters
+## Homework
 
-| Parameter | Value | Source |
-|-----------|-------|--------|
-| Orbital altitude (h) | _____ km | SpaceCDF orbit selection |
-| Minimum elevation angle (epsilon) | _____ deg | Ground station spec (typically 5-10) |
-| Downlink data rate (R) | _____ Mbps | SpaceCDF link budget |
-| Protocol efficiency (eta) | _____ (typically 0.85-0.95) | CCSDS overhead estimate |
-| Ground station latitude | _____ deg | Selected station |
-| Earth radius (R_E) | 6371 km | Constant |
+- Your decision log for week 4, to Brightspace.
+- The required videos for week 5 (about 22 minutes), with the video on exporting content. The
+  other subsystem videos are optional.
 
-### Calculations
+## Worksheets this week
 
-**Maximum slant range:**
-
-rho = R_E x (sqrt((h/R_E + 1)^2 - cos^2(epsilon)) - sin(epsilon))
-
-rho = 6371 x (sqrt((_____/6371 + 1)^2 - cos^2(_____)) - sin(_____))
-
-rho = _____ km
-
-**Average pass duration (approximate):**
-
-T_avg ~ _____ minutes (from STK/SpaceCDF or estimate: ~6 min for 500 km SSO)
-
-**Data volume per pass:**
-
-V_data = R x T x eta = _____ Mbps x _____ s x _____ = _____ Mbit = _____ MB
+Worksheets 4.1 and 4.2 for every subteam; 4.3 during the walk-through; 4.4 for Mission analysis and
+operations, with Systems.
 
 ---
 
-## Part B: Data Budget Closure
+# Worksheet 4.1: Every Part of Your Subsystem
 
-| Parameter | Value | Unit |
-|-----------|------:|------|
-| Daily data generation (payload) | | MB/day |
-| Daily data generation (housekeeping) | | MB/day |
-| **Total daily generation** | | **MB/day** |
-| | | |
-| Passes per day (GS 1: _____________) | | passes |
-| Data per pass (GS 1) | | MB |
-| Subtotal downlink (GS 1) | | MB/day |
-| | | |
-| Passes per day (GS 2: _____________) | | passes |
-| Data per pass (GS 2) | | MB |
-| Subtotal downlink (GS 2) | | MB/day |
-| | | |
-| **Total daily downlink capacity** | | **MB/day** |
-| | | |
-| **Data budget margin** | | **MB/day** |
-| **Margin percentage** | | **%** |
-
-**Does the data budget close?** Y / N
-
-If not, what changes would close it? (check all that apply)
-
-- [ ] Add another ground station at: _______________
-- [ ] Increase data rate to: _____ Mbps (requires: _______________)
-- [ ] Reduce payload data generation to: _____ MB/day (impact: _______________)
-- [ ] Add onboard compression (ratio: _____:1)
-- [ ] Use SatNOGS network for additional passes
-- [ ] Other: _______________________________________________
+| | |
+|---|---|
+| **Name:** | __________________________________________ |
+| **Week:** | 4 (Monday 1 February 2027) |
+| **Role:** | __________________________________________ |
 
 ---
 
-## Part C: Ground Station Network Design
+## Part A: Sized, Decided or Open
 
-| Station # | Location | Latitude | Antenna | Band | Data Rate | Passes/Day | Role |
-|:-:|---------|:--------:|---------|:----:|:---------:|:----------:|------|
-| 1 | | | | | | | Primary TTC |
-| 2 | | | | | | | Payload DL |
-| 3 | | | | | | | Backup/SatNOGS |
+For the elements that took the most thought, say which state you set and why.
 
-**Total ground segment cost estimate:** _____ kEUR
+| Element | State (sized, decided, open) | Why | If open: owner and date |
+|---------|------------------------------|-----|-------------------------|
+| __________ | __________ | ________________ | __________ |
+| __________ | __________ | ________________ | __________ |
+| __________ | __________ | ________________ | __________ |
+| __________ | __________ | ________________ | __________ |
 
-| Cost Element | Annual Cost (kEUR) | Notes |
-|-------------|-------------------:|-------|
-| Antenna rental / ownership | | |
-| MCS software licence | | |
-| Network connectivity | | |
-| Operations staff (_____ FTE) | | |
-| **Total annual** | | |
-| **Mission lifetime (_____ yr)** | | |
+**One element where you asked "what if it were twice as heavy, or drew twice the power?", and the
+answer:**
 
----
+_______________________________________________
 
-## Part D: LEOP Timeline
-
-Construct the LEOP timeline for the first 72 hours after separation:
-
-| Time (UTC) | Sim Time | Activity | Success Criterion | Status |
-|-----------|----------|---------|-------------------|:------:|
-| T+0 | Separation | Deployment switches release | | [ ] |
-| T+30 min | Timer expires | Antenna deployment commanded | | [ ] |
-| T+_____ | | Beacon acquisition | Carrier lock | [ ] |
-| T+_____ | | First HK telemetry | Data decoded | [ ] |
-| T+_____ | | First uplink command | ACK received | [ ] |
-| T+_____ | | SA deployment (if separate) | Power generation confirmed | [ ] |
-| T+_____ | | ADCS initialisation | Attitude determination active | [ ] |
-| T+_____ | | ADCS calibration | Pointing < _____ deg | [ ] |
-| T+_____ | | Full duplex validation | Uplink + downlink at ops rate | [ ] |
-| T+_____ | | Health assessment complete | All subsystems nominal | [ ] |
+_______________________________________________
 
 ---
 
-## Part E: Mission Operations Timeline (Gantt Chart)
+## Part B: Equipment Selection Log
 
-Sketch the operations timeline from launch to end of life:
+Using the Equipment Catalog (Blocks tab inside a subsystem, level 3), select components for each category:
 
-```
-Phase:       LEOP  Commission  Early Ops    Nominal Operations         EOL
-Week:     1  2  3  4  5  6  7  8  9  ... 26 ... 52 ... 104 ... 156
-          |  |  |  |  |  |  |  |  |       |      |       |       |
-Staffing: ________________________________________________
-          24/7     16/7        8/5         8/5 or automated    8/5
-          
-Key milestones:
-  L+___: First light
-  L+___: Commissioning complete
-  L+___: Orbit maintenance manoeuvre (if applicable)
-  L+___: End of nominal mission
-  L+___: Extended mission (if applicable)
-  L+___: Passivation and deorbit
-```
+| Category | Component Selected | Manufacturer | Mass (kg) | Power (W) | Cost (kEUR) | Qty | Total Mass |
+|----------|-------------------|-------------|-----------|-----------|-------------|-----|-----------|
+| EPS Board | | | | | | 1 | |
+| Battery | | | | | | 1 | |
+| Solar Panels | | | | | | | |
+| OBC | | | | | | 1 | |
+| Reaction Wheel | | | | | | x | |
+| Magnetorquer | | | | | | x | |
+| Star Tracker | | | | | | | |
+| Sun Sensor | | | | | | x | |
+| Transponder | | | | | | 1 | |
+| Antenna | | | | | | | |
+| Payload | | | | | | 1 | |
+| Structure | | | | | | 1 | |
+| Harness | | | | | | 1 | |
+| Propulsion | | | | | | | |
+| **TOTAL** | | | **_____** | | **_____** | | |
+
+**Parametric estimate (your first sizing, week 3):** _____ kg
+
+**Equipment-based total:** _____ kg
+
+**Difference:** _____ kg ( _____ %)
+
+**Any incompatibilities detected?** (RF band mismatch, voltage mismatch, interface conflict)
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+---
+
+## Part C: Component Trade Study
+
+**Subsystem traded:** _____________ &nbsp;&nbsp; **Options compared:** 3
+
+| Criterion | Weight | Option A: _________ | Score | Option B: _________ | Score | Option C: _________ | Score |
+|-----------|--------|---------------------|-------|---------------------|-------|---------------------|-------|
+| Mass | 0.20 | | | | | | |
+| Power | 0.15 | | | | | | |
+| Cost | 0.20 | | | | | | |
+| TRL | 0.15 | | | | | | |
+| Heritage | 0.15 | | | | | | |
+| Performance | 0.15 | | | | | | |
+| **Weighted** | **1.00** | | **_____** | | **_____** | | **_____** |
+
+**Winner:** _____________ &nbsp;&nbsp; **Score:** _____
+
+**Rationale (beyond the numbers):**
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+---
+
+## Part D: Make/Buy/Reuse Decisions
+
+For each subsystem, document the procurement decision and rationale:
+
+| Subsystem | Decision (Buy/Reuse/Make) | Rationale | Lead Time |
+|-----------|--------------------------|-----------|-----------|
+| Structure | | | |
+| EPS (solar array) | | | |
+| EPS (battery) | | | |
+| EPS (distribution) | | | |
+| OBC | | | |
+| AOCS (sensors) | | | |
+| AOCS (actuators) | | | |
+| TTC (transceiver) | | | |
+| TTC (antenna) | | | |
+| Thermal | | | |
+| Payload | | | |
+| Propulsion (if applicable) | | | |
+
+---
+
+## Part E: Bill of Materials (BOM)
+
+Complete the BOM from V&V › BOM (your Equipment Catalog selections; part number and ECCN are not in SpaceCDF):
+
+| Item ID | Component | Manufacturer | Part Number | Qty | Mass (g) | Power (W) | Cost (kEUR) | TRL | ECCN |
+|---------|-----------|-------------|-------------|-----|----------|-----------|-------------|-----|------|
+| STR-001 | | | | | | | | | |
+| EPS-001 | | | | | | | | | |
+| EPS-002 | | | | | | | | | |
+| EPS-003 | | | | | | | | | |
+| OBC-001 | | | | | | | | | |
+| AOCS-001 | | | | | | | | | |
+| AOCS-002 | | | | | | | | | |
+| AOCS-003 | | | | | | | | | |
+| TTC-001 | | | | | | | | | |
+| TTC-002 | | | | | | | | | |
+| THM-001 | | | | | | | | | |
+| PLD-001 | | | | | | | | | |
+| HRN-001 | | | | | | | | | |
+| | | | | | | | | | |
+| | | | | | | | | | |
+
+---
+
+## Part F: Export Control Assessment
+
+List any components that may require export licences:
+
+| Component | ECCN / USML Category | Controlled? | Licence Required? | Action Needed |
+|-----------|---------------------|-------------|-------------------|--------------|
+| | | Y / N | Y / N | |
+| | | Y / N | Y / N | |
+| | | Y / N | Y / N | |
+| | | Y / N | Y / N | |
+
+Are there any ITAR-controlled items? Y / N
+
+If yes, what TAA (Technical Assistance Agreement) or DSP-5 licence is needed?
+
+_______________________________________________
 
 ---
 
 ## Notes & Reflections
 
-What is the most challenging aspect of your ground segment design? What would you do differently with more budget?
+What was the most difficult equipment selection decision? Why?
 
 _______________________________________________
 
@@ -3811,11 +3633,245 @@ _______________________________________________
 
 ---
 
-# Worksheet 5.2: Mission Operations Concepts
+# Worksheet 4.2: Interfaces and Power by Mode
 
-**Name:** ___________________________  **Date:** ___________  **Team:** ___________
+| | |
+|---|---|
+| **Name:** | __________________________________________ |
+| **Week:** | 4 (Monday 1 February 2027) |
+| **Role:** | __________________________________________ |
 
-**Mission Name:** ___________________________
+---
+
+## Key Equations Reference
+
+> **Mass margin:** $\text{Margin}_\% = \frac{M_{\text{alloc}} - M_{\text{MEV}}}{M_{\text{alloc}}} \times 100\%$
+> &nbsp;&nbsp; Green: > 20% | Amber: 10--20% | Red: < 10%
+>
+> **MEV:** $M_{\text{MEV}} = M_{\text{CBE}} + \text{equipment margin} + \text{system margin}$
+>
+> **Orbit-average power:** $P_{\text{avg}} = \sum (P_{\text{mode}} \times f_{\text{duty}})$
+>
+> **SA power:** $P_{\text{SA}} = P_{\text{peak}} + \frac{P_{\text{ecl}} \times t_{\text{ecl}}}{t_{\text{sun}} \times \eta_{\text{charge}}}$
+>
+> **ECSS Phase A margins:** Equipment 20% + System 20% = ~44% compound
+
+---
+
+## Part A: Power Budget by Mode
+
+Modes › Power by mode lists each unit's power in the tool's modes (LEOP, Commissioning, Nominal, Imaging, Downlink, Safe, Survival); use Nominal for Idle. Eclipse is a case, not a mode: Modes › Energy per orbit shows how each mode fares through the eclipse.
+
+| Subsystem | Safe (W) | Idle (W) | Imaging (W) | Downlink (W) | Eclipse (W) |
+|-----------|---------|---------|-------------|-------------|-------------|
+| OBC | | | | | |
+| AOCS | | | | | |
+| Payload | | | | | |
+| Comms (TX) | | | | | |
+| Thermal | | | | | |
+| **Total** | | | | | |
+| **Duty cycle (%)** | | | | | |
+
+**Orbit-average power calculation (show working):**
+
+$P_{\text{avg}} = $ _____ $\times$ _____ $+$ _____ $\times$ _____ $+$ _____ $\times$ _____ $+$ _____ $\times$ _____ $= $ _____ W
+
+_____________________________________________________________________
+
+**SA power required:**
+
+$P_{\text{recharge}} = \frac{P_{\text{ecl}} \times t_{\text{ecl}}}{t_{\text{sun}} \times \eta_{\text{charge}}} = \frac{\ \ \ \ \times \ \ \ \ }{\ \ \ \ \times 0.9} = $ _____ W
+
+$P_{\text{SA,EOL}} = P_{\text{peak}} + P_{\text{recharge}} = $ _____ $+$ _____ $= $ _____ W
+
+$P_{\text{SA,BOL}} = P_{\text{SA,EOL}} / (1 - 0.025)^n = $ _____ $/ $ _____ $= $ _____ W
+
+_____________________________________________________________________
+
+---
+
+## Part B: Interface Identification
+
+List the 5 most critical interfaces in your design:
+
+| # | Subsystem A | Subsystem B | Interface Types (M/E/T/D/R/O) | Key Concern |
+|---|-------------|-------------|-------------------------------|-------------|
+| 1 | | | | |
+| 2 | | | | |
+| 3 | | | | |
+| 4 | | | | |
+| 5 | | | | |
+
+**Write 2 formal interface requirements** for your most critical pair:
+
+Interface: ____________ <-> ____________
+
+**IR-001:** _______________________________________________
+
+_____________________________________________________________________
+
+**IR-002:** _______________________________________________
+
+_____________________________________________________________________
+
+Verification method for IR-001: _____ &nbsp; IR-002: _____
+
+---
+
+## Part C: N-Squared (N^2) Interface Matrix
+
+Fill in the interface matrix for your mission's subsystems. Use abbreviations:
+- **P** = Power (electrical)
+- **D** = Data (I2C, SPI, UART, CAN, RS-422)
+- **R** = RF (coaxial)
+- **M** = Mechanical (mounting, alignment)
+- **T** = Thermal (conductive/radiative)
+
+|  | EPS | OBC | AOCS | TTC | Payload | Structure |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| **EPS** | --- | | | | | |
+| **OBC** | | --- | | | | |
+| **AOCS** | | | --- | | | |
+| **TTC** | | | | --- | | |
+| **Payload** | | | | | --- | |
+| **Structure** | | | | | | --- |
+
+**Total number of interfaces identified:** _____
+
+**Interface conflicts detected:** (describe at least 2)
+
+1. Conflict: _______________________________________________
+
+   Resolution: _______________________________________________
+
+2. Conflict: _______________________________________________
+
+   Resolution: _______________________________________________
+
+---
+
+## Part D: Interface Compatibility Check
+
+For each selected component, verify interface compatibility:
+
+| Component | Bus Voltage OK? | Data Protocol OK? | RF Band Match? | Connector OK? | Notes |
+|-----------|:-:|:-:|:-:|:-:|-------|
+| | Y / N | Y / N | Y / N / NA | Y / N | |
+| | Y / N | Y / N | Y / N / NA | Y / N | |
+| | Y / N | Y / N | Y / N / NA | Y / N | |
+| | Y / N | Y / N | Y / N / NA | Y / N | |
+| | Y / N | Y / N | Y / N / NA | Y / N | |
+| | Y / N | Y / N | Y / N / NA | Y / N | |
+
+---
+
+## Part E: Interface Incompatibility Resolution
+
+Describe one interface incompatibility found during selection and how you resolved it:
+
+**Issue:** _______________________________________________
+
+_______________________________________________
+
+**Components involved:** _______________________________________________
+
+**Root cause:** _______________________________________________
+
+**Resolution chosen:** _______________________________________________
+
+**Impact on budget:** _______________________________________________
+
+---
+
+## Notes & Reflections
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+---
+
+# Worksheet 4.3: Peer Walk-Through
+
+| | |
+|---|---|
+| **Name:** | __________________________________________ |
+| **Week:** | 4 (Monday 1 February 2027) |
+| **Paired subteam:** | __________________________________________ |
+
+---
+
+## Part A: As Reviewer
+
+**The subsystem you reviewed:** _______________________________________________
+
+**An interface you think is unsettled, and why:**
+
+_______________________________________________
+
+**A number you do not believe, and what you would expect instead:**
+
+_______________________________________________
+
+**The two proposals you sent (to which role, what value, what reason):**
+
+1. _______________________________________________
+
+2. _______________________________________________
+
+---
+
+## Part B: As Owner
+
+| Proposal received | From | Accept, reject or counter | Reason |
+|-------------------|------|---------------------------|--------|
+| ________________ | ______ | __________ | ________________ |
+| ________________ | ______ | __________ | ________________ |
+
+**The question from the reviewers you found hardest to answer:**
+
+_______________________________________________
+
+---
+
+## Part C: Coverage Report
+
+**Elements done:** _____ **Elements open:** _____
+
+**The open element that worries you most, and why:**
+
+_______________________________________________
+
+## Notes & Reflections
+
+_______________________________________________
+
+_______________________________________________
+
+---
+
+# Worksheet 4.4: Operations Concepts for the Design
+
+| | |
+|---|---|
+| **Name:** | __________________________________________ |
+| **Week:** | 4 and 5 |
+| **Role:** | Mission analysis and operations, Systems |
+
+The modes and rules you write here are the ones the design must support. In weeks 7 to 11 you will
+see how an operations team works with the modes and rules of another spacecraft.
 
 ---
 
@@ -3995,267 +4051,268 @@ _______________________________________________
 
 ---
 
-# Worksheet 5.3: Mission Simulation Day
+# Week 5: Conflicts Between Subsystems, and Preparing the PDR
 
-**Name:** ___________________________  **Date:** ___________  **Team:** ___________
+**Monday 8 February 2027.**
 
-**Mission Name:** ___________________________
+## In class
 
-**Your Role:** ___________________________  (FD / SC / GSO / PO / FD-nav / Logger)
+The subteams come back together. Systems and the team leader show the list "Unsettled between
+subsystems" on the room screen: budget overruns, open proposals, values changed after they were
+confirmed. Each subteam posts up to three conflicts on the board. At mixed tables, the owner of each
+number sits with every affected role and a chair from an unaffected role; a resolution is refused
+unless it says what it costs and to whom. The owning role accepts the agreed value in the tool. After
+the break the team leader runs the PDR checklist and gives each failing item an owner. The class
+then builds the test plan together: Systems proposes the campaigns, each role agrees those it is
+part of, the model philosophy is recorded, and each verification gap is given to a role. The rest
+of the evening is PDR preparation from the tool's exports.
 
----
+## What to think about and decide
 
-## Simulation Event Log
+- Which three conflicts matter most to your subteam?
+- For each option at your conflict table: what does it cost each role? Who gives margin back?
+- Is the design ready for the PDR gate? Which failing item is yours?
+- Which of your decisions would you least like to be asked about at the PDR? That one goes in the
+  slides.
 
-Record ALL events, decisions, and actions in real-time during the simulation:
+## Homework
 
-| # | Sim Time | Real Time | Event / Observation | Action Taken | Result | Logged By |
-|:-:|----------|:---------:|--------------------:|-------------|--------|:---------:|
-| 1 | T+0 | | Separation | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
-| 4 | | | | | | |
-| 5 | | | | | | |
-| 6 | | | | | | |
-| 7 | | | | | | |
-| 8 | | | | | | |
-| 9 | | | | | | |
-| 10 | | | | | | |
-| 11 | | | | | | |
-| 12 | | | | | | |
-| 13 | | | | | | |
-| 14 | | | | | | |
-| 15 | | | | | | |
-| 16 | | | | | | |
-| 17 | | | | | | |
-| 18 | | | | | | |
-| 19 | | | | | | |
-| 20 | | | | | | |
+- Your decision log for week 5, to Brightspace.
+- Every conflict resolved, or given an owner and a date before 22 February.
+- PDR slides and report in progress. The merged deck is due in Brightspace on Monday 22 February at
+  12:00. There is no class on 15 February (reading week).
+- Each verification gap given to your role closed, or waived with its risk.
+- The required videos for week 6 (about 26 minutes).
 
----
+## Worksheets this week
 
-## LEOP Checklist
-
-Check off each LEOP milestone as it is achieved during the simulation:
-
-| # | Milestone | Time Achieved | Status | Notes |
-|:-:|-----------|:-------------:|:------:|-------|
-| 1 | Separation confirmed | | [ ] | |
-| 2 | 30-min timer expired | | [ ] | |
-| 3 | Antenna deployed | | [ ] | |
-| 4 | Beacon acquired | | [ ] | |
-| 5 | First HK telemetry decoded | | [ ] | |
-| 6 | First uplink command ACK'd | | [ ] | |
-| 7 | Solar array deployed (if sep.) | | [ ] | |
-| 8 | ADCS detumble complete | | [ ] | |
-| 9 | ADCS calibration complete | | [ ] | |
-| 10 | Full duplex validated | | [ ] | |
-| 11 | All subsystems nominal | | [ ] | |
+Worksheet 5.1 at the conflict tables; 5.2 and 5.3 for Systems, Cost and risk, and each subteam's
+part of the PDR; 5.4 for everyone.
 
 ---
 
-## Anomaly Response Form 1
+# Worksheet 5.1: Conflicts Between Subsystems
 
-Complete this form for each injected anomaly during the simulation.
-
-| Field | Entry |
-|-------|-------|
-| **Anomaly ID** | ANO-SIM-001 |
-| **Sim Time** | |
-| **Real Time** | |
-| **Severity** | Green / Yellow / Orange / Red |
-| **Affected Subsystem** | |
-
-**Observation** (exact telemetry values and symptoms):
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-**Initial Assessment** (what do you think happened?):
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-**Diagnosis** (root cause after investigation):
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-**Action Taken** (commands sent, procedures executed):
-
-| Step | Time | Action | Expected Result | Actual Result |
-|:----:|:----:|--------|----------------|:-------------:|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
-
-**Final Result** (system state after response):
-
-_______________________________________________
-
-_______________________________________________
-
-**Follow-up Required:**
-
-_______________________________________________
-
-**Procedure used:** _______________  **Did it work as written?** Y / N / Partially
-
-If not, what changes are needed? _______________________________________________
+| | |
+|---|---|
+| **Name:** | __________________________________________ |
+| **Week:** | 5 (Monday 8 February 2027) |
+| **Role:** | __________________________________________ |
 
 ---
 
-## Anomaly Response Form 2
+## Part A: The Conflicts Your Subteam Posted
 
-| Field | Entry |
-|-------|-------|
-| **Anomaly ID** | ANO-SIM-002 |
-| **Sim Time** | |
-| **Real Time** | |
-| **Severity** | Green / Yellow / Orange / Red |
-| **Affected Subsystem** | |
-
-**Observation** (exact telemetry values and symptoms):
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-**Initial Assessment** (what do you think happened?):
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-**Diagnosis** (root cause after investigation):
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-**Action Taken** (commands sent, procedures executed):
-
-| Step | Time | Action | Expected Result | Actual Result |
-|:----:|:----:|--------|----------------|:-------------:|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
-
-**Final Result** (system state after response):
-
-_______________________________________________
-
-_______________________________________________
-
-**Follow-up Required:**
-
-_______________________________________________
-
-**Procedure used:** _______________  **Did it work as written?** Y / N / Partially
-
-If not, what changes are needed? _______________________________________________
+| # | Shared number or interface | Owner role | Affected roles | Why it matters to you |
+|---|----------------------------|------------|----------------|-----------------------|
+| 1 | ________________ | __________ | __________ | ________________ |
+| 2 | ________________ | __________ | __________ | ________________ |
+| 3 | ________________ | __________ | __________ | ________________ |
 
 ---
 
-## Anomaly Response Form 3
+## Part B: Mass Budget
 
-| Field | Entry |
-|-------|-------|
-| **Anomaly ID** | ANO-SIM-003 |
-| **Sim Time** | |
-| **Real Time** | |
-| **Severity** | Green / Yellow / Orange / Red |
-| **Affected Subsystem** | |
+Complete from your SpaceCDF design (or estimate if pre-run). Budget › Mass shows each element's nominal value (current best estimate) and maturity margin, and the 25 % system margin on top; compare them with the 20 % equipment margin used here:
 
-**Observation** (exact telemetry values and symptoms):
+| Subsystem | CBE Mass (kg) | % of Dry | Equip. Margin (20%) | MEV (kg) |
+|-----------|--------------|----------|---------------------|---------|
+| Payload | | | | |
+| EPS | | | | |
+| AOCS | | | | |
+| Comms (TTC) | | | | |
+| OBC | | | | |
+| Thermal | | | | |
+| Structure | | | | |
+| Harness | | | | |
+| Propulsion | | | | |
+| **Dry Total (CBE)** | | 100% | | |
+| **System margin (20%)** | | | | |
+| **Dry MEV** | | | | |
+| Propellant | | | | |
+| **Wet Mass** | | | | |
+| **Launcher Allocation** | | | | |
+| **Mass Margin** | | | | |
+| **Mass Margin %** | | | G / A / R | |
 
-_______________________________________________
+**Show margin calculation:**
 
-_______________________________________________
+_____________________________________________________________________
 
-_______________________________________________
-
-**Initial Assessment:**
-
-_______________________________________________
-
-_______________________________________________
-
-**Diagnosis:**
-
-_______________________________________________
-
-_______________________________________________
-
-**Action Taken:**
-
-| Step | Time | Action | Expected Result | Actual Result |
-|:----:|:----:|--------|----------------|:-------------:|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-
-**Final Result:**
-
-_______________________________________________
-
-**Procedure used:** _______________  **Did it work as written?** Y / N / Partially
+_____________________________________________________________________
 
 ---
 
-## Commissioning Status
+## Part C: Budget Health Check
 
-After the commissioning phase of the simulation, record subsystem checkout status:
+From the Budget tab (Mass, Power, Data, Cost) and V&V › Budget Rollup, record each budget:
 
-| Subsystem | Checkout Complete? | Performance vs Spec | Issues Found |
-|-----------|:-:|:-:|:-:|
-| EPS | [ ] | Nominal / Degraded / Failed | |
-| OBC | [ ] | Nominal / Degraded / Failed | |
-| AOCS | [ ] | Nominal / Degraded / Failed | |
-| TTC | [ ] | Nominal / Degraded / Failed | |
-| Thermal | [ ] | Nominal / Degraded / Failed | |
-| Payload | [ ] | Nominal / Degraded / Failed | |
-| Propulsion | [ ] | Nominal / Degraded / Failed / NA | |
+| Budget | Value | Margin | Status (G/A/R) |
+|--------|-------|--------|----------------|
+| Mass | _____ kg wet vs _____ kg alloc | _____% | |
+| Power (worst mode) | _____ W vs _____ W SA | _____% | |
+| Link | _____ dB margin | >= 3 dB? | |
+| Cost | _____ MEUR vs _____ ceiling | _____% | |
+| Pointing | _____ deg vs _____ deg req | _____% | |
 
----
+**Which budget is tightest?** _______________________________________________
 
-## Nominal Operations Summary
+**What single design change would improve it?** ____________________________
 
-After the nominal operations phase, record:
-
-| Metric | Planned | Actual (Simulated) | Variance |
-|--------|--------:|-------------------:|---------:|
-| Science observations completed | | | |
-| Data downlinked (MB) | | | |
-| Anomalies encountered | | | |
-| Ground contacts made | | | |
-| Safe mode entries | | | |
+_____________________________________________________________________
 
 ---
 
-## Simulation Debrief
+## Part D: Conflict Resolution
 
-### What went well?
+For the conflict at your table:
+
+**The shared number or interface:** _______________________________________________
+
+**Owner role:** __________ **Chair (unaffected role):** __________
+
+| # | Option | What it costs each role | Who gives margin back |
+|---|--------|-------------------------|-----------------------|
+| 1 | ________________ | ________________________ | __________ |
+| 2 | ________________ | ________________________ | __________ |
+| 3 | ________________ | ________________________ | __________ |
+
+**Resolution agreed, and its cost:**
+
+_______________________________________________
+
+_______________________________________________
+
+**Who agreed, and who accepted it in the tool:** _______________________________________________
+
+**If unresolved: owner and date before the PDR:** _______________________________________________
+
+## Notes & Reflections
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+---
+
+# Worksheet 5.2: Risk and Failure Modes
+
+| | |
+|---|---|
+| **Name:** | __________________________________________ |
+| **Week:** | 5 (Monday 8 February 2027) |
+| **Role:** | __________________________________________ |
+
+---
+
+## Part A: Risk Register
+
+Identify at least 5 technical risks for your mission design. Score each on the 5x5 matrix.
+
+**Scoring reminder:** L x C = Score. Low (1-4), Medium (5-9), High (10-15), Critical (16-25).
+
+| # | Risk Description | L (1-5) | C (1-5) | Score | Category (L/M/H/C) | Mitigation Strategy | Owner (Position) | Post-Mitigation Score |
+|:-:|-----------------|:-:|:-:|:-:|:-:|-------------------|:-:|:-:|
+| 1 | | | | | | | | |
+| 2 | | | | | | | | |
+| 3 | | | | | | | | |
+| 4 | | | | | | | | |
+| 5 | | | | | | | | |
+| 6 | | | | | | | | |
+| 7 | | | | | | | | |
+
+**How many risks are High or Critical (before mitigation)?** _____
+
+**How many remain High or Critical after mitigation?** _____
+
+---
+
+## Part B: 5x5 Risk Matrix Plot
+
+Plot your risks on the matrix below. Write the risk number in the appropriate cell.
+
+```
+             Consequence ->
+             1       2       3       4       5
+  L   5 |       |       |       |       |       |
+  i   4 |       |       |       |       |       |
+  k   3 |       |       |       |       |       |
+  e   2 |       |       |       |       |       |
+  l   1 |       |       |       |       |       |
+```
+
+---
+
+## Part C: FMECA Table
+
+Complete for 4 critical components:
+
+| Component | Function | Failure Mode | Cause | Local Effect | System Effect | Severity (1-5) | Detection Method | Compensating Provision |
+|-----------|----------|-------------|-------|-------------|---------------|:-:|:-:|:-:|
+| | | | | | | | | |
+| | | | | | | | | |
+| | | | | | | | | |
+| | | | | | | | | |
+
+---
+
+## Part D: Single-Point Failure Analysis
+
+List all single-point failures in your design:
+
+| # | Component | Failure Mode | Effect on Mission | SPF? | Acceptable? | Mitigation (if not acceptable) |
+|:-:|-----------|-------------|-------------------|:-:|:-:|:-:|
+| 1 | | | | Y/N | Y/N | |
+| 2 | | | | Y/N | Y/N | |
+| 3 | | | | Y/N | Y/N | |
+| 4 | | | | Y/N | Y/N | |
+| 5 | | | | Y/N | Y/N | |
+
+**Total SPFs identified:** _____    **Accepted:** _____    **Mitigated:** _____
+
+---
+
+## Part E: Reliability Calculation
+
+Calculate the series reliability for your mission's critical chain (components that must all work for mission success):
+
+| Component | Individual Reliability (R_i) | Mission Duration Used |
+|-----------|:--:|:-:|
+| | | |
+| | | |
+| | | |
+| | | |
+| | | |
+
+**R_series = R_1 x R_2 x ... x R_n = _____________________________**
+
+**R_series = ___________**
+
+If you added redundancy to one component (e.g., dual deployment mechanism), recalculate:
+
+**R_redundant = 1 - (1 - R)^2 = 1 - (1 - _____)^2 = _____**
+
+**New R_series (with redundancy) = _____**
+
+**Improvement: from _____ to _____ (+ _____ percentage points)**
+
+---
+
+## Part F: Risk Discussion
+
+What is the highest-risk item in your design? What would it take (cost, mass, schedule) to bring the risk to an acceptable level?
 
 _______________________________________________
 
@@ -4263,31 +4320,7 @@ _______________________________________________
 
 _______________________________________________
 
-### What could be improved?
-
 _______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-### Design weaknesses revealed by simulation:
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-### Procedure changes needed:
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-### FDIR gaps identified:
 
 _______________________________________________
 
@@ -4297,7 +4330,7 @@ _______________________________________________
 
 ## Notes & Reflections
 
-What was the most stressful moment during the simulation? What did it teach you about operations?
+Which single-point failure concerns you the most? Would you accept it, or is mitigation essential?
 
 _______________________________________________
 
@@ -4317,15 +4350,207 @@ _______________________________________________
 
 ---
 
-# Worksheet 5.4: Final Review & Presentations
+# Worksheet 5.3: Verification Planning
 
-**Name:** ___________________________  **Date:** ___________  **Team:** ___________
-
-**Mission Name:** ___________________________
+| | |
+|---|---|
+| **Name:** | __________________________________________ |
+| **Week:** | 5 (Monday 8 February 2027) |
+| **Role:** | __________________________________________ |
 
 ---
 
-## Part A: Final Design Summary
+## Part A: ATIR(D) Method Assignment
+
+For 10 key requirements from your SpaceCDF V&V Matrix, assign the verification method and justify:
+
+| # | Req ID | Requirement Text (abbreviated) | Method (A/T/I/R/D) | Phase (B/C/D) | Level (Unit/Sub/Sys) | Justification |
+|---|--------|-------------------------------|:-:|:-:|:-:|--------------|
+| 1 | | | | | | |
+| 2 | | | | | | |
+| 3 | | | | | | |
+| 4 | | | | | | |
+| 5 | | | | | | |
+| 6 | | | | | | |
+| 7 | | | | | | |
+| 8 | | | | | | |
+| 9 | | | | | | |
+| 10 | | | | | | |
+
+**Summary count:** Analysis: ___ / Test: ___ / Inspection: ___ / Review of design: ___ / Demonstration: ___
+
+---
+
+## Part B: Dual-Method Requirements
+
+Identify 3 requirements that need BOTH analysis (early confidence) AND test (final proof):
+
+| Requirement ID | Requirement Text | Analysis (Phase B) | Test (Phase C/D) | Why Both Needed? |
+|---------------|-----------------|-------------------|------------------|-----------------|
+| | | | | |
+| | | | | |
+| | | | | |
+
+---
+
+## Part C: Environmental Test Sequence
+
+For your selected launch vehicle, specify the complete proto-flight test sequence:
+
+**Launch vehicle:** _______________  **PUG reference:** _______________
+
+| Step | Test | Specification | Duration | Pass Criteria |
+|:----:|------|--------------|----------|--------------|
+| 1 | Initial functional test | Full performance baseline | _____ hr | All parameters nominal |
+| 2 | Sine vibration | _____ g, _____ - _____ Hz | _____ min/axis x 3 | No resonance shift > 5% |
+| 3 | Random vibration | _____ gRMS overall | _____ min/axis x 3 | No structural damage |
+| 4 | Post-vibe functional test | Same as step 1 | _____ hr | Compare to baseline |
+| 5 | Thermal vacuum -- hot | + _____ C (predicted max + 10 C) | _____ cycles | Functional at hot extreme |
+| 6 | Thermal vacuum -- cold | - _____ C (predicted min - 10 C) | _____ cycles | Functional at cold extreme |
+| 7 | Post-TVAC functional test | Same as step 1 | _____ hr | Compare to baseline |
+| 8 | EMC test | Required? Y / N | _____ day | No interference |
+| 9 | Mass measurement | Calibrated scale (+/- 0.01 kg) | 30 min | M <= _____ kg |
+| 10 | Deployer fit check | _____ deployer | 2 hr | Fits; slides freely |
+
+**Total test campaign duration estimate:** _____ weeks
+
+---
+
+## Part D: Vibration Test Profile
+
+Record the random vibration PSD profile from your launch vehicle PUG:
+
+| Frequency (Hz) | PSD Level (g^2/Hz) | Slope |
+|:-:|:-:|:-:|
+| 20 | | Start |
+| 20 - _____ | | + _____ dB/oct |
+| _____ - _____ | | Flat |
+| _____ - 2000 | | - _____ dB/oct |
+| 2000 | | End |
+
+**Overall gRMS (calculated):** _____ gRMS
+
+**Show your calculation:**
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+---
+
+## Part E: TVAC Cycle Profile
+
+Sketch or describe one TVAC cycle:
+
+**Hot extreme:** + _____ C    **Cold extreme:** - _____ C
+
+**Ramp rate:** _____ C/min    **Dwell time at extreme:** _____ hr
+
+**Functional test at each extreme?** Y / N    **Duration of functional test:** _____ hr
+
+**Calculate time for one cycle:**
+
+t_cycle = _______________________________________________
+
+= _____ hours
+
+**Total TVAC campaign:** _____ cycles x _____ hr + _____ hr setup = _____ hr = _____ days
+
+---
+
+## Part F: Waiver Identification
+
+Are there any requirements that cannot be verified by the standard method? Document potential waivers:
+
+| Req ID | Standard Method | Proposed Alternative | Justification | Risk |
+|--------|:-:|:-:|--------------|------|
+| | | | | |
+| | | | | |
+
+---
+
+## Notes & Reflections
+
+Which environmental test do you consider most critical for your mission? Why?
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+---
+
+# Worksheet 5.4: Preparing the PDR
+
+| | |
+|---|---|
+| **Name:** | __________________________________________ |
+| **Week:** | 5, for Monday 22 February 2027 |
+| **Role:** | __________________________________________ |
+
+---
+
+## Part A: Design Review Readiness
+
+From V&V › Review Gates, assess your readiness for SRR/PDR:
+
+| # | Gate Criterion | Status (Pass/Fail/Manual) | Evidence Location | If Fail: Action Needed |
+|:-:|---------------|:------------------------:|:-:|:-:|
+| 1 | Mission need justified | | | |
+| 2 | Requirements complete & traceable | | | |
+| 3 | All budgets close with margin | | | |
+| 4 | Equipment selected (BOM complete) | | | |
+| 5 | Interfaces defined, conflicts resolved | | | |
+| 6 | V&V approach defined | | | |
+| 7 | Risks identified with mitigations | | | |
+| 8 | Cost estimate with WBS | | | |
+| 9 | ConOps defined | | | |
+| 10 | Sustainability compliance | | | |
+
+**Must-pass criteria met:** _____ / _____
+
+**Overall readiness:** READY / NOT READY
+
+**Action items to achieve readiness:**
+
+1. _______________________________________________
+
+2. _______________________________________________
+
+3. _______________________________________________
+
+---
+
+## Part B: The Decision You Would Least Like to Be Asked About
+
+**The decision:** _______________________________________________
+
+**The alternatives you weighed, and why you chose this one:**
+
+_______________________________________________
+
+_______________________________________________
+
+**The evidence you will show:** _______________________________________________
+
+**The question you expect, and your answer:**
+
+_______________________________________________
+
+## Part C: Final Design Summary
 
 Record the final state of your design from V&V › Budget Rollup, the Budget tab and Analyses › Conflicts:
 
@@ -4349,37 +4574,12 @@ Record the final state of your design from V&V › Budget Rollup, the Budget tab
 
 ---
 
-## Part B: Documentation Checklist
+## Part D: Presentation Preparation
 
-Tick each document generated from Export (toolbar):
+Outline your 12-minute design review presentation:
 
-| Document | Generated? | Complete? | Notes |
-|----------|:----------:|:---------:|-------|
-| MRD (Mission Requirements Document) | [ ] | [ ] | |
-| Technical Specification | [ ] | [ ] | |
-| Verification Plan | [ ] | [ ] | |
-| ConOps Document | [ ] | [ ] | |
-| SEMP (Systems Engineering Mgmt Plan) | [ ] | [ ] | |
-| IRD (Interface Requirements Document) | [ ] | [ ] | |
-| Risk Management Plan | [ ] | [ ] | |
-| Test Plan | [ ] | [ ] | |
-| Bill of Materials | [ ] | [ ] | |
-| ITU Filing Template | [ ] | [ ] | |
-| RSSSA Filing | [ ] | [ ] | |
-| Export Control Assessment | [ ] | [ ] | |
-| End-of-Life Report | [ ] | [ ] | |
-| COPUOS Registration | [ ] | [ ] | |
-
-**Total documents generated:** _____ / 14
-
----
-
-## Part C: Presentation Outline
-
-Prepare your 12-minute final design review presentation:
-
-| Section | Time | Key Points to Cover | Evidence / Data to Show |
-|---------|:----:|--------------------|-----------------------|
+| Section | Duration | Key Message | Evidence/Data to Show |
+|---------|:--------:|------------|---------------------|
 | 1. Mission Need | 2 min | | |
 | 2. Why Space? | 2 min | | |
 | 3. System Design | 3 min | | |
@@ -4387,435 +4587,129 @@ Prepare your 12-minute final design review presentation:
 | 5. Risk & Cost | 2 min | | |
 | 6. Operations & Lessons | 1 min | | |
 
-**Presenter(s):** _______________________________________________
-
-**Backup slides prepared on:** _______________________________________________
-
 ---
 
-## Part D: Peer Review Evaluation
+## Notes & Reflections
 
-*Complete this section while reviewing another team's presentation.*
-
-**Team being reviewed:** ___________________________
-
-**Reviewers:** ___________________________
-
-| # | Criterion | Score (0-2) | Comments / Questions |
-|:-:|-----------|:----------:|---------------------|
-| 1 | Mission need clearly justified | | |
-| 2 | Requirements complete and traceable | | |
-| 3 | All budgets close with margin | | |
-| 4 | Equipment selected with justified trades | | |
-| 5 | Interfaces defined, conflicts resolved | | |
-| 6 | V&V approach defined | | |
-| 7 | Risks identified with mitigations | | |
-| 8 | Cost estimate with WBS and P80 | | |
-| 9 | ConOps and ground segment designed | | |
-| 10 | Sustainability compliance | | |
-| | **TOTAL** | **/ 20** | |
-
-**Presentation quality:**
-
-| Criterion | Score (1-5) | Comments |
-|-----------|:----------:|---------|
-| Clarity of communication | | |
-| Use of evidence (data, not assertions) | | |
-| Ability to answer questions | | |
-| Time management | | |
-
-**Board recommendation:** GO / NO GO / GO WITH ACTIONS
-
-**Action items for the presenting team:**
-
-| # | Action | Responsible | Deadline |
-|:-:|--------|:-----------:|:--------:|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Strongest aspect of this team's design:**
+What is the most uncertain element in your cost estimate? How would you reduce the uncertainty?
 
 _______________________________________________
 
-**Biggest area for improvement:**
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
 
 _______________________________________________
 
 ---
 
-## Part E: Lessons Learned
+# Week 6: The Preliminary Design Review
 
-1. **What was the most challenging design decision your team faced?**
+**Monday 22 February 2027.**
 
-   _______________________________________________
+## In class
 
-   _______________________________________________
+The design is frozen at 17:30: the room screen opens a read-only snapshot of the class mission for
+the board's questions. The team leader and Systems present the top level for 15 minutes; then each
+subteam has 7 minutes and 3 of questions. Each subteam is the review board for one other subteam.
+After the presentations each board agrees two actions for the subteam it reviewed and enters them in
+the tool as issues at that subsystem's level. Each subteam then answers the actions raised on it: fix
+now, or record the plan and the owner.
 
-   _______________________________________________
+## What to think about and decide
 
-2. **What would you do differently if starting the course over?**
+- As presenter: what to show in seven minutes. The rubric rewards a decision defended with its
+  alternatives over a tour of every screen.
+- As board: which two actions, each with its evidence?
+- For each action on your subteam: fix now or plan, and why.
 
-   _______________________________________________
+## Homework
 
-   _______________________________________________
+- The merged PDR deck (one per class), Monday 22 February at 12:00, in Brightspace.
+- The PDR report (one team document, from the PDR brief and report template), Thursday 25 February.
+- Your individual reflection on the design process, the design tool and the course so far
+  (reflection template), Thursday 25 February.
+- The required videos for week 7 (about 25 minutes).
+- Download your decision log for your own records: it is evidence for the portfolio.
 
-   _______________________________________________
+## Worksheets this week
 
-3. **What does the design need next (Phase B activities)?**
-
-   _______________________________________________
-
-   _______________________________________________
-
-   _______________________________________________
-
-4. **What was the most valuable SpaceCDF feature?**
-
-   _______________________________________________
-
-   _______________________________________________
-
-5. **What feature was missing that you needed?**
-
-   _______________________________________________
-
-   _______________________________________________
-
-6. **What concept from this course will you apply in your future work?**
-
-   _______________________________________________
-
-   _______________________________________________
-
-   _______________________________________________
+Worksheet 6.1 during the review.
 
 ---
 
-## Part F: Self-Assessment Rubric
+# Worksheet 6.1: At the PDR
 
-Rate your own learning across the three weeks of the course. Be honest -- this is for your own reflection, not grading.
+| | |
+|---|---|
+| **Name:** | __________________________________________ |
+| **Week:** | 6 (Monday 22 February 2027) |
+| **Board for:** | __________________________________________ |
 
-| Competency | Week 1 Start (1-5) | Now (1-5) | Evidence of Growth |
-|-----------|:------------------:|:---------:|-------------------|
-| Define a space mission starting from the problem, not the solution | | | |
-| Write verifiable, traceable requirements (SMART format) | | | |
-| Conduct a structured trade study with weighted criteria | | | |
-| Size subsystems using parametric models and engineering budgets | | | |
-| Select COTS equipment and verify interface compatibility | | | |
-| Construct a verification matrix with ATIR(D) methods | | | |
-| Assess risk using a 5x5 matrix and define mitigations | | | |
-| Estimate mission cost using parametric and bottom-up methods | | | |
-| Design a ground segment and calculate data budget | | | |
-| Define operational modes, FDIR rules, and procedures | | | |
-| Respond to anomalies using a systematic process | | | |
-| Present a design to a review board with evidence | | | |
+---
 
-**Scale:** 1 = No familiarity, 2 = Basic awareness, 3 = Can apply with guidance, 4 = Can apply independently, 5 = Can teach others
+## Part A: Questions You Expect
 
-**Overall self-assessment:**
+| Question you expect | Who answers it (role that owns the number) |
+|---------------------|--------------------------------------------|
+| ________________________ | __________ |
+| ________________________ | __________ |
+| ________________________ | __________ |
 
-At the start of this course, I would describe my systems engineering ability as:
+---
 
-_______________________________________________
+## Part B: As Board
 
-Now, I would describe it as:
+| # | Action for the subteam you reviewed | Evidence (slide, number, requirement) | Entered as issue at level |
+|---|-------------------------------------|---------------------------------------|---------------------------|
+| 1 | ________________________ | ________________ | __________ |
+| 2 | ________________________ | ________________ | __________ |
 
-_______________________________________________
+---
 
-**One thing I am most proud of from this course:**
+## Part C: Actions on Your Subteam
 
-_______________________________________________
+| Action | Fix now or plan | Reason | Owner |
+|--------|-----------------|--------|-------|
+| ________________ | __________ | ________________ | __________ |
+| ________________ | __________ | ________________ | __________ |
 
-_______________________________________________
+---
+
+## Part D: Lifecycle Phase Identification
+
+For each activity below, identify which NASA lifecycle phase (Pre-A through F) it belongs to and which review gate marks the end of that phase:
+
+| Activity | NASA Phase | Review Gate |
+|----------|-----------|-------------|
+| "We need to monitor sea ice thickness in the Canadian Arctic" | __________ | __________ |
+| Writing system-level "shall" requirements with verification methods | __________ | __________ |
+| Selecting a specific reaction wheel vendor after evaluating 3 options | __________ | __________ |
+| Running thermal-vacuum qualification tests on the flight model | __________ | __________ |
+| Operating the satellite and producing daily data products | __________ | __________ |
+| Decommissioning the satellite and performing passivation | __________ | __________ |
+| Preliminary orbit trade study comparing SSO, ISS-orbit, and polar | __________ | __________ |
+| Detailed finite element analysis of the primary structure | __________ | __________ |
+
+*Hint: Refer to the lifecycle phase table in section 1.4 of *Concurrent Spacecraft Design*. Consider: What level of design detail does this activity require?*
 
 ---
 
 ## Notes & Reflections
 
-Final thoughts on the course, the design process, and what comes next:
+Note here what you want to say in your reflection about the design process, the tool and the course
+so far:
 
 _______________________________________________
 
 _______________________________________________
 
 _______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
----
-
-# Final Review and Presentations
-
-*Moved from the textbook Part 2 wrap-up to the workbook so it sits with the worksheets it depends on.*
-
-
-> **Expected reading before this session.** SMAD4 Ch. 22 (optimization); Wertz et al. SME Ch. 9.
-
-
-
-**Prerequisites:** All previous sessions (complete design through simulation)
-**References:** ECSS-M-ST-10C Rev.1 section 6 (Reviews), NPR 7123.1D Appendix G, NASA SEH Rev 2 section 3.7, ECSS-E-ST-10C section 4 (Technical Dossier)
-
----
-
-## Learning Objectives
-
-By the end of this session, participants will be able to:
-1. Prepare a complete design documentation package for review
-2. Conduct a design review presentation with evidence-based arguments
-3. Evaluate a peer team's design against gate criteria
-4. Provide constructive technical feedback using a structured rubric
-5. Identify lessons learned and articulate next steps for Phase B
-
----
-
-## 1. Design Documentation Review
-Before presenting, each team must verify that their design documentation is complete and internally consistent.
-
-### Documentation Checklist
-
-| Document | Source in SpaceCDF | Status Check |
-|----------|-------------------|-------------|
-| Mission Requirements Document (MRD) | Export -> Systems Engineering | All requirements baselined? |
-| Technical Specification (TS) | Export -> Design Reviews (SRR / PDR pack) | All budgets captured? |
-| Concept of Operations (ConOps) | Export -> Systems Engineering | All phases defined? |
-| Verification Plan (VP) | V&V Matrix tab | All requirements have methods? |
-| Bill of Materials (BOM) | Export -> Systems Engineering; V&V › BOM | All equipment listed with TRL? |
-| Risk Register | Worksheet 4.3 | All risks scored and mitigated? |
-| Interface Matrix (N^2) | Worksheet 4.3 | Interfaces identified? Conflicts resolved? |
-| Cost Estimate | Worksheet 4.4 | WBS complete? P80 computed? |
-| Operations Concept | Modes and FDIR tabs | Modes, FDIR, procedures defined? |
-| Sustainability Assessment | Sustainability Card | Debris compliance score? |
-
-### Internal Consistency Checks
-
-Before presenting, verify:
-
-| Check | How to Verify | Common Error |
-|-------|-------------|-------------|
-| Mass budget closes | Budget › Mass: margin > 0% | Equipment added without updating budget |
-| Power budget closes | Modes › Energy per orbit: every mode sustainable | Eclipse mode power not checked |
-| Link budget closes | Analyses › Ground segment: margin >= 3 dB | Rain attenuation not included |
-| Data budget closes | Modes › Data chain: daily downlink >= daily generation | Assumed too many passes per day |
-| Cost is within ceiling | Budget › Cost: total <= allocated budget | Forgot launch cost or operations |
-| Requirements traceable | Every requirement maps to an objective | Orphan requirements (no parent objective) |
-| V&V complete | Every requirement has a method assigned | "TBD" entries remaining |
-| No unresolved conflicts | Analyses › Conflicts: none open | Interface mismatches not addressed |
-
-### SpaceCDF Document Generation
-
-Open **Export** on the toolbar and generate all documents:
-1. ECSS Documents: MRD, TS, VP, ConOps, SEMP, IRD
-2. Design Data: BOM, Parametric Model Data
-3. Regulatory Filings: ITU API, RSSSA, Export Assessment, COPUOS, EOL Report
-4. Presentation: Summary slide data (auto-populated)
-
----
-
-## 2. Presentation Structure
-Each team presents a 12-minute design review followed by 5 minutes of Q&A from the peer review board.
-
-*[Source: ECSS-M-ST-10C Rev.1 section 6; NPR 7123.1D Appendix G (Review Process)]*
-
-### Presentation Outline
-| Section | Duration | Content | Evidence |
-|---------|----------|---------|----------|
-| **1. Mission Need** | 2 min | Problem statement; stakeholders; objectives with MoPs | Mission Need step |
-| **2. Why Space?** | 2 min | Trade study results; why space beats alternatives | Mission Trade results |
-| **3. System Design** | 3 min | Architecture; orbit; key parameters; budget status | Budget tab, V&V › Budget Rollup |
-| **4. Equipment & Verification** | 2 min | Key equipment; BOM summary; V&V approach; test plan | BOM, V&V Matrix |
-| **5. Risk & Cost** | 2 min | Top 5 risks; cost estimate (P50/P80); schedule | Risk register, cost tab |
-| **6. Operations & Lessons** | 1 min | ConOps summary; FDIR; what would you change | ConOps, simulation debrief |
-
-### Presentation Best Practices
-
-**Slide design:**
-- One key message per slide
-- Data, not prose (budgets, trade tables, not paragraphs)
-- Include backup slides with detailed analyses for Q&A
-
-**Delivery:**
-- Lead with conclusions: "Our mass budget closes with 22% margin"
-- Show evidence for every claim: "Link budget analysis shows 4.2 dB margin at worst case"
-- Acknowledge risks honestly: "Antenna deployment is our highest risk at 12 (L3 x C4)"
-- For questions you cannot answer: "Good question -- we will take that as an action item"
-
-**Common pitfalls to avoid:**
-- Reading slides verbatim
-- Hiding known problems (review boards always find them)
-- Presenting analysis without stating assumptions
-- Spending too long on the mission description and rushing through technical results
-
----
-
-## 3. Peer Review Process
-Each team acts as a review board for another team. This mirrors the real design review process where an independent board evaluates the project.
-
-### Review Board Roles
-
-| Role | Responsibility | Key Questions to Ask |
-|------|---------------|---------------------|
-| **Chair** | Manages review; ensures all criteria covered | "Let's systematically check each gate criterion" |
-| **Systems reviewer** | Evaluates overall architecture and budgets | "Do all budgets close? What is the minimum margin?" |
-| **Technical reviewer** | Evaluates subsystem design decisions | "Why did you choose this component over alternatives?" |
-| **Risk reviewer** | Evaluates risk management and V&V | "What is your highest risk? Is the mitigation adequate?" |
-| **Operations reviewer** | Evaluates ConOps, ground segment, regulatory | "What happens if you lose contact for 48 hours?" |
-
-### Gate Criteria Evaluation
-
-The review board evaluates the presenting team against PDR-level gate criteria:
-
-| # | Criterion | Score (0-2) | Notes |
-|---|-----------|------------|-------|
-| 1 | Mission need clearly justified | 0 = missing, 1 = partial, 2 = strong | Is the problem real? Is space the right answer? |
-| 2 | Requirements complete and traceable | 0/1/2 | All requirements linked to objectives? Verifiable? |
-| 3 | All budgets close with adequate margin | 0/1/2 | Mass, power, link, data, pointing -- all positive? |
-| 4 | Equipment selected with justified trades | 0/1/2 | BOM complete? TRL adequate? Trade studies documented? |
-| 5 | Interfaces defined and conflicts resolved | 0/1/2 | N^2 matrix? No unresolved conflicts? |
-| 6 | V&V approach defined for all requirements | 0/1/2 | Methods assigned? Test plan outlined? |
-| 7 | Risks identified with mitigations | 0/1/2 | Risk register with scores? Top risks mitigated? |
-| 8 | Cost estimate with WBS and P80 | 0/1/2 | Both parametric and bottom-up? Learning curve applied? |
-| 9 | ConOps and ground segment designed | 0/1/2 | Modes defined? FDIR architecture? Ground stations? |
-| 10 | Sustainability compliance | 0/1/2 | Debris compliance? FCC 5-year rule? Passivation plan? |
-
-### Review Board Questions Bank
-
-Standard questions for the review board to ask:
-
-- "Why is space the right answer? What alternatives were considered?"
-- "What is your mass margin? What drives it? What if the payload is 20% heavier than estimated?"
-- "Walk me through your link budget at worst case. What is the minimum margin?"
-- "What are your top 3 risks? What is the residual risk after mitigation?"
-- "Show me your data budget. Does it close with a single ground station?"
-- "What happens during a safe mode entry in eclipse? Does the thermal budget survive?"
-- "Which component has the lowest TRL? What is your qualification plan?"
-- "Have you started spectrum licensing? What is on the critical path?"
-- "What is your single-point failure list? Which ones have you accepted?"
-- "If you had 6 more months and 20% more budget, what would you change?"
-
----
-
-## 4. Team Presentations
-### Instructions
-
-**Presentation Schedule:** 12 minutes presentation + 5 minutes Q&A per team.
-
-For 4 teams: allocate 17 min x 4 = 68 min. Adjust timing based on actual number of teams. If fewer than 4 teams, allow 15 min presentation + 8 min Q&A.
-
-**For the presenting team:**
-1. Present the 6-section outline above
-2. Use SpaceCDF live for demonstrations where helpful (show the Budget tab and V&V › Budget Rollup)
-3. Respond to board questions with evidence
-
-**For the review board:**
-1. Complete the gate criteria evaluation form on Worksheet 5.4
-2. Ask at least 3 substantive questions
-3. Provide a GO / NO GO / GO WITH ACTIONS recommendation
-4. Document action items with responsible person and deadline
-
-**After each presentation:**
-- Chair announces the board's recommendation
-- Action items are recorded
-- Brief applause and transition to next team
-
----
-
-## 5. Course Wrap-Up & Lessons Learned
-### Individual Reflection
-Each participant completes the self-assessment rubric on Worksheet 5.4, reflecting on their learning across all three weeks.
-
-### Team Lessons Learned
-Each team discusses and reports:
-
-1. **Most challenging design decision:** What trade-off was hardest to resolve? Why?
-2. **Biggest surprise:** What aspect of mission design was most different from expectations?
-3. **Tool feedback:** What SpaceCDF feature was most valuable? What was missing?
-4. **Process insight:** How did concurrent design change your approach to engineering?
-5. **If starting over:** What would you do differently in Week 1?
-
-### Key Takeaways from the Course
-| Week | Theme | Core Lesson |
-|------|-------|------------|
-| **Week 1** | Requirements & Architecture | Start with the problem, not the solution. Requirements define WHAT, not HOW. |
-| **Week 2** | Subsystem Design & Budgets | Engineering budgets are the language of systems engineering. Everything trades against everything. |
-| **Week 3** | Integration, Verification & Operations | Building the thing right (verification) and building the right thing (validation) matter as much as designing it. Operations reveal what analysis cannot. |
-
-### The Systems Engineering V-Model -- Completed
-
-```
-You started here:                          You finished here:
-                                           
-  Mission Need                               Mission Validated
-     |                                              ^
-     v                                              |
-  Requirements                              Requirements Verified
-     |                                              ^
-     v                                              |
-  System Design                             System Integrated (sim)
-     |                                              ^
-     v                                              |
-  Subsystem Design                          Subsystem V&V Planned
-     |                                              ^
-     v                                              |
-  Equipment Selected  ------>  Equipment Verified (BOM + compliance)
-  
-  Week 1-2 (left side)         Week 3 (right side)
-```
-
-*You have traversed the complete V-model: from mission need to verified, validated design.*
-
-### Next Steps for Participants
-
-- **SpaceCDF access** continues after the course
-- **Apply the methodology** to your own missions or projects
-- **Use the tool** for CDF-style studies with your team
-- **Refer to the Course Textbook** for session plans and appendices
-- **Share feedback** to improve the course for future cohorts
-
-### Course Evaluation
-
-Distribute the course evaluation form. Key questions:
-- Which session was most valuable? Least valuable?
-- What content should be added? Removed?
-- How effective was the simulation day?
-- Would you recommend this course to colleagues?
-- What is one thing you will do differently in your engineering practice as a result?
-
----
-
-## Cited References
-
-| # | Reference | URL |
-|---|-----------|-----|
-| 1 | ECSS-M-ST-10C Rev.1 (Project Planning and Implementation) | https://ecss.nl/standard/ecss-m-st-10c-rev-1-project-planning-and-implementation/ |
-| 2 | NPR 7123.1D Appendix G (Review Process) | https://nodis3.gsfc.nasa.gov/displayDir.cfm?t=NPR&c=7123&s=1D |
-| 3 | NASA SEH Rev 2, section 3.7 (Technical Reviews) | https://www.nasa.gov/reference/systems-engineering-handbook/ |
-| 4 | ECSS-E-ST-10C (System Engineering) | https://ecss.nl/standard/ecss-e-st-10c-rev-1-system-engineering-general-requirements/ |
-
----
-
-## Session Summary
-
-| Topic | Key Takeaway |
-|-------|-------------|
-| Documentation | Complete package: MRD, TS, ConOps, VP, BOM, Risk Register, Cost, Regulatory |
-| Consistency | All budgets must close; no unresolved conflicts; requirements fully traceable |
-| Presentation | 6 sections: need, justification, design, V&V, risk+cost, operations+lessons |
-| Peer review | Independent board evaluates against gate criteria; GO/NO GO/GO with actions |
-| Best practices | Lead with conclusions, show evidence, acknowledge risks, answer directly |
-| V-model | Course traverses full V: needs -> requirements -> design -> V&V -> validation |
-| Lessons learned | Document what worked, what failed, and what to change -- this is the real output |
-

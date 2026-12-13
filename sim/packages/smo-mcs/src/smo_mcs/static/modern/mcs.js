@@ -686,6 +686,9 @@ export function connectWS() {
     go_nogo_status: (m) => handleGoNoGo(m),
     go_nogo_result: (m) => handleGoNoGo(m),
     vr_requests: (m) => handleVrRequests(m),
+    // Class crews (WP5): presence at shared positions and the class pause, for crew.js.
+    crew_presence: (m) => document.dispatchEvent(new CustomEvent("c2o:crew-ws", { detail: m })),
+    crew_pause: (m) => document.dispatchEvent(new CustomEvent("c2o:crew-ws", { detail: m })),
     // Console seats: the server refused a position this person does not hold.
     seat_refused: (m) => {
       announce(tText("Refused: you do not hold the {{position}} desk", { position: m.position || "" }));
@@ -1102,6 +1105,8 @@ export function applyPositionFilter() {
   if (S.page === "man") loadProcedureCards();   // cards are per position
   const pi = POSITION_INFO[S.position] || {};
   setText("pos-detail", pi.title ? tText(pi.title) : S.position);   // no-op when absent
+  // crew.js: team, role and presence follow the position in view
+  document.dispatchEvent(new CustomEvent("c2o:position", { detail: S.position }));
 }
 
 /* Overview for a single-subsystem position (review #15): its own blocks,
@@ -6303,8 +6308,13 @@ function renderPosSelect() {
   const desks = seatDesks();
   const holderOf = {};
   for (const c of ((S.seats && S.seats.board) || {}).positions || []) holderOf[c.position] = c.holder;
+  // Class crews: each position says whether this person operates or observes it.
+  const roles = (S.seats && S.seats.me && S.seats.me.roles) || {};
+  const teamWord = (t) => (t === "garnet" ? tText("Garnet") : t === "grey" ? tText("Grey") : "");
   sel.innerHTML = Object.entries(S.positions).map(([id, p]) => {
-    const label = p.label ? tdb(`pos:${id}:label`, p.label) : id;
+    let label = p.label ? tdb(`pos:${id}:label`, p.label) : id;
+    const r = roles[id];
+    if (r) label += r.role === "observer" ? ` · ${tText("observer")} (${teamWord(r.team)})` : ` · ${tText("operator")}`;
     if (!desks || desks.includes(id)) return `<option value="${esc(id)}">${esc(label)}</option>`;
     const h = holderOf[id];
     const why = h ? tText("held by {{name}}", { name: h.name }) : tText("vacant: claim it under Desk");

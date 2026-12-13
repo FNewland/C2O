@@ -1,39 +1,89 @@
-# Part 5 — OrbitNorth Week 3 Workbook
+# Operations Workbook: Weeks 7 to 12
 
-This part of the workbook is the operator's pad for the five-day
-**OrbitNorth Week 3** spacecraft operations training. It runs
-Monday 17 August to Friday 21 August 2026 at the uOttawa
-Cyberrange.
+This part of the workbook is the operator's pad for the operations weeks of
+ORBIT NORTH: training on EOSAT-1 in weeks 7 to 9, the two simulations in weeks
+10 and 11, and the reviews of week 12. It follows Part 2 of the textbook
+*Spacecraft Mission Operations*.
 
-The structure mirrors Part 2 of the textbook. For every nominal
-and contingency procedure run during the week, there is a
-**confirm-each-step** worksheet: you tick each step when
-verified, write the actual telemetry value in the *note* column,
-and flag anything off-nominal. Anomaly tickets, handover
-templates, observer worksheets, and end-of-shift debrief pages
-are between the day worksheets.
+The class is split into two teams, **Garnet** and **Grey**. Each team holds the
+seven positions of mission control: Flight Director, Power & Thermal, Flight
+Dynamics, TT&C, Payload Operations, FDIR / Systems and Propulsion. A position may
+have several operators; one of them holds the command key at a time. The other
+team observes: each observer sits with one position, sees what its operators
+see, cannot command, and saves timed comments with a tag (P procedure, C
+communication, D decision, T teamwork, A anomaly).
+
+Mission control records much of what a paper log used to hold. Your console log
+(**My console log**, in the top bar) lists what you
+commanded and when; the observer panel (**Comment**) keeps your comments and
+prints them as your observation log (**Observation log, print or PDF**). The
+worksheets here keep what the screens do not: the value you expected before a
+step, why you made a call, what you would do differently.
+
+For every procedure flown in class there is a **confirm-each-step** worksheet:
+tick each step when verified, write the actual telemetry value in the *note*
+column, and flag anything off-nominal. The same sheets open in the logbook
+beside the procedure card. Anomaly tickets, handover forms, scorecards and
+debrief pages sit between them.
 
 **How to use these worksheets.**
 
-- Bring the printed worksheet to the console at the start of
-  every shift.
-- Write in pen so corrections are visible (cross out, don't
-  erase).
-- Fill in every box, even if the answer is "nominal" or
-  "n/a — not run".
-- Hand the completed worksheet to the instructor at end of shift.
-  The cohort lessons-learned register feeds off them.
+- Have the worksheet open (on paper or in the logbook) at the console when the
+  card starts.
+- Write the value you expect before you send a command; the observer notes
+  whether it matched.
+- Fill in every box, even if the answer is "nominal" or "n/a, not run".
+- Export your console log and your observer comments before you leave.
 
-The worksheet IDs follow the pattern `WB-5.X-NAME` so they
-cross-reference cleanly with textbook chapters.
+Worksheet ids read `WB-<week>-<name>`. The contingency pages are in Appendix
+WB-A; they are not tied to a week, because the instructor does not announce
+which failure is coming.
 
 ---
 
-# Worksheet WB-5.0 — Orientation Check
+# Week 7: The Mission We Fly, the Tools, and the First Pass
 
-**Use:** complete *before* arriving at the Cyberrange Monday
-morning. Brings you up to a common baseline with the rest of the
-cohort.
+**Monday 1 March 2027.**
+
+## In class
+
+The class moves from designing a mission to flying one. EOSAT-1 is a small
+Earth-observation satellite; the instructor shows what it shares with the class
+design and what differs, and why. In pairs you hunt for eight things in mission
+control, the planner and the wall. The teams and positions are then published:
+each position has one or more operators and, from the other team, one or more
+observers. After the break the class reads card LEOP-001 aloud and practises a
+go/no-go poll. Garnet flies the first pass while Grey observes; then Grey flies
+the same pass while Garnet observes. No failures are injected this week.
+
+## What to think about and decide
+
+- Which decision from your design do you expect to meet again in operations?
+- At a shared position: who commands (the command key), who reads, who logs?
+  Agree it before the pass and note it in your first-pass log.
+- As observer: what is worth a timed comment? Write what happened and its
+  effect, with the time.
+- When the card gives a condition, how do you judge from live telemetry that it
+  is met?
+
+## Homework
+
+- The first-pass log (template on the course site), to Brightspace.
+- The second set of introduction to operations videos.
+
+## Worksheets this week
+
+WB-7-ORIENT before class; WB-7-POSITIONS during the tool hunt; WB-7-VL before
+the first pass; WB-7-L001 during the pass. WB-7-PP and WB-7-FD are practice for
+anyone who wants more time with the planner and the orbit tools.
+
+---
+
+# Worksheet WB-7-ORIENT — Orientation Check
+
+**Use:** complete before class on Monday 1 March, from the textbook
+*Spacecraft Mission Operations* and the EOSAT-1 manual. It brings everyone to
+the same starting point.
 
 **Name:** _________________________________   **Date:** ______________
 
@@ -64,15 +114,15 @@ For each position, write a one-sentence mandate in your own words.
 | Position | Mandate (one sentence) |
 |----------|------------------------|
 | Flight Director | |
-| SPACON / FDIR & Systems | |
-| AOCS Engineer | |
-| EPS Engineer | |
-| Thermal Engineer | |
-| TT&C Engineer | |
+| Power & Thermal | |
+| Flight Dynamics | |
+| TT&C | |
 | Payload Operations | |
-| FDS / Orbit Analyst | |
-| Ground Segment Engineer | |
-| Mission Manager | |
+| FDIR / Systems | |
+| Propulsion | |
+| Mission Manager (the instructor) | |
+| Ground-station network (the instructor) | |
+| Observer (the other team) | |
 
 ### Section C — Pre-week reflection
 
@@ -90,19 +140,18 @@ _____________________________________________________________
 
 ---
 
-# Worksheet WB-5.1 — Position score cards (round-robin)
+# Worksheet WB-7-POSITIONS — Position Cards (tool hunt)
 
-**Use:** Monday afternoon 13:00 – 15:00: a 15-minute briefing, then
-seven 15-minute stations, one per configured MCS console
-(`configs/eosat1/mcs/positions.yaml`). One card per console. As
-each station's 15-minute slot ends, write a one-sentence
-observation under "Insight" and a one-sentence question under
-"Question to ask". Mission Manager and Ground Segment are room
-roles, not consoles; the ground-segment checks sit on the TT&C card.
+**Use:** week 7, the tool hunt (18:00 to 18:35), in pairs, swapping who
+drives halfway. One card per position of the seven in mission control
+(`configs/eosat1/mcs/positions.yaml`). After each card, write a one-sentence
+observation under "Insight" and a one-sentence question under "Question to
+ask". The Mission Manager and the ground-station network are played by the
+instructor; the ground-station checks sit on the TT&C card.
 
 **Name:** _________________________________
 
-## 5.1.1 Flight Director
+## Flight Director
 
 - **Task:** Run a GO/NO-GO round from the MCS **GO/NO-GO** tab (bottom
   drawer). Poll three positions for *go for* `CONNECTION_TEST` (S17.1) —
@@ -117,7 +166,7 @@ roles, not consoles; the ground-segment checks sit on the TT&C card.
 - **Insight:** _________________________________________________
 - **Question to ask:** _________________________________________
 
-## 5.1.2 Power & Thermal
+## Power & Thermal
 
 - **Task:** Predict battery SoC at exit of the next eclipse, then
   identify which heater is at the highest duty cycle and predict
@@ -133,7 +182,7 @@ roles, not consoles; the ground-segment checks sit on the TT&C card.
 - **Insight:** _________________________________________________
 - **Question to ask:** _________________________________________
 
-## 5.1.3 Flight Dynamics
+## Flight Dynamics
 
 - **Task:** Read `aocs.att_error` (0x0217) and verify it is inside
   the NOMINAL (mode 4, nadir-tracking) budget of < 1.0°. In
@@ -151,7 +200,7 @@ roles, not consoles; the ground-segment checks sit on the TT&C card.
 - **Insight:** _________________________________________________
 - **Question to ask:** _________________________________________
 
-## 5.1.4 TT&C
+## TT&C
 
 - **Task:** Walk the TM rate ladder at AOS and confirm which ground
   station is carrying the pass. The ladder has three
@@ -172,7 +221,7 @@ roles, not consoles; the ground-segment checks sit on the TT&C card.
 - **Insight:** _________________________________________________
 - **Question to ask:** _________________________________________
 
-## 5.1.5 Payload Operations
+## Payload Operations
 
 - **Task:** Schedule a single imaging session in the planner
   (**Imaging opportunities → Schedule**). Confirm FPA temperature is at
@@ -184,7 +233,7 @@ roles, not consoles; the ground-segment checks sit on the TT&C card.
 - **Insight:** _________________________________________________
 - **Question to ask:** _________________________________________
 
-## 5.1.6 FDIR / Systems
+## FDIR / Systems
 
 - **Task:** Walk through one on-board monitor in the FDIR page's
   **On-board monitoring (S12)** table; explain its trigger, threshold,
@@ -196,7 +245,7 @@ roles, not consoles; the ground-segment checks sit on the TT&C card.
 - **Insight:** _________________________________________________
 - **Question to ask:** _________________________________________
 
-## 5.1.7 Propulsion
+## Propulsion
 
 - **Task:** Without commanding anything, read the propulsion state
   and name the interlock that is currently blocking an arm (PRP page,
@@ -214,9 +263,78 @@ roles, not consoles; the ground-segment checks sit on the TT&C card.
 
 ---
 
-# Worksheet WB-5.3-PP — Day 1 Pass-Plan Team Exercise
+# Worksheet WB-7-VL — Voice-Loop Callout Drill
 
-**Team:** ☐ Borealis  ☐ Austral   **Lead:** _______________
+**Use:** week 7, before the first pass, or at home with a partner.
+One plays FD, the other plays the named position. Record what was said.
+
+| # | Scenario | Your callout (verbatim) | Pass/Fail |
+|---|----------|------------------------|-----------|
+| 1 | FD asks AOCS for pointing report | | ☐ ☐ |
+| 2 | AOCS reports pointing 0.28°, nominal | | ☐ ☐ |
+| 3 | FD asks EPS for eclipse-entry predictor | | ☐ ☐ |
+| 4 | EPS reports eclipse entry T+04:12, SoC at exit 78% | | ☐ ☐ |
+| 5 | FD polls 3 positions for GO on payload power-on | | ☐ ☐ |
+| 6 | EPS responds: "no-go, payload line 3 already drawing 0.35 A with the line commanded OFF" | | ☐ ☐ |
+| 7 | FD calls HOLD on payload power-on | | ☐ ☐ |
+| 8 | TT&C calls anomaly: BER climbed to 1e-3 | | ☐ ☐ |
+| 9 | FD requests rate fallback | | ☐ ☐ |
+| 10 | TT&C reports tier stepped down HIGH→LOW, rate 16 kbps, BER 1e-7 nominal | | ☐ ☐ |
+
+**Self-score (out of 10):** ______
+
+**One callout I want to practice more:** ____________________
+
+---
+
+# Worksheet WB-7-L001 — LEOP-001 First Acquisition of Signal & OBC Boot (confirm each step)
+
+**Operator (TT&C lead):** ___________________   **Pass start:** ________
+
+Entry state: cold boot — OBC in the bootloader, only the `obc` and `ttc_rx`
+lines on, clock unset. The pass is a **scheduled** one: pass override is an
+instructor control, and no card asks an operator to force contact.
+
+| # | Owner | Action | Expected verification | ☐ done | Actual note |
+|---|-------|--------|----------------------|:------:|-------------|
+| 1 | TT&C | Configure the Iqaluit receiver for the scheduled pass: point at the predicted AOS, auto-track, wide acquisition (±40 kHz), demodulator on the **SAFE** rung (1 kBd BPSK, conv(7,1/2)+RS) | station TRACKING_READY at the predicted AOS; pass window open | ☐ | |
+| 2 | TT&C | First uplink, sent blind into the window: `CONNECTION_TEST` (S17.1) | S1.1 acceptance < 10 s; S17.2 report < 10 s; beacon SID 11 arriving < 30 s — the auto-TX hold-down has powered the `ttc_tx` line | ☐ | |
+| 3 | TT&C | Verify carrier lock and link quality | beacon frames decode continuously < 30 s; TT&C page (ground): `ttc.rssi` (0x0502) > −126 dBm, `ttc.link_margin` (0x0503) > 3.0 dB. `ttc.link_status` is in SID 6, which the bootloader does not emit: it is checked at step 5a | ☐ | Doppler: ____ |
+| 4 | FDIR / Systems | Confirm the bootloader: `HK_REQUEST(sid=11)` (S3.27) | beacon packet received; `obdh.sw_image` (0x0311) = 0 (BOOTLOADER) < 10 s | ☐ | |
+| 5 | FDIR / Systems | Boot the application: `OBC_BOOT_APP` (S8.1 func 55); after its S1.7, `HK_ENABLE(sid=3)`, `HK_ENABLE(sid=4)`, `HK_ENABLE(sid=6)` (**S3.5**) | S1.1 + S1.3 < 5 s; S1.7 < 15 s (event 0x0310 BOOT_COMPLETE; a CRC failure gives S1.8 and 0x0305 BOOT_FAILURE); `obdh.sw_image` = 1 < 15 s; `obdh.boot_state` (0x0A15) = 2; only SIDs 1 and 11 stream after the boot, then SIDs 3 (60 s), 4 (8 s), 6 (8 s) appear | ☐ | |
+| 5a | TT&C | Clear beacon mode, then select LOW: `TTC_SET_BEACON_MODE(on=0)` (S8.1 func 70), `TTC_SET_DATA_RATE(rate=0)` (func 65). Re-configure the ground demodulator to 16 kBd first | S1.1 + S1.7, not S1.8, < 5 s each; `ttc.beacon_mode` (0x0521) = 0; `ttc.link_status` (0x0501) = **2** (LOCKED) < 15 s; `ttc.tm_data_rate` (0x0506) = 16000 bps, `ttc.tm_tier` (0x0539) = 1, `ttc.tm_symbol_rate` (0x053B) = 16000 Bd | ☐ | |
+| 6 | FDIR / Systems | Note the unset clock — **do not sync here**: time is LEOP-006's job | `obdh.time_ref` (0x0A13) = 0 (NONE); timestamps read year-2000 CUC — correct behaviour, not a fault | ☐ | |
+| 7 | FDIR / Systems | Power sanity check: `HK_REQUEST(sid=1)` (S3.27) | `eps.bus_voltage` (0x0105) 29.6–34.6 V; `eps.bat_soc` (0x0101) > 50 %; `eps.pl_ttc_tx` (0x0112) = 1 (auto-TX hold-down); `eps.power_gen` (0x0107) reported, small while tumbling | ☐ | |
+| 8 | TT&C | Log and report: AOS, first accepted TC, application boot, HK values; confirm the pass is long enough for LEOP-002 or book the next one | First Acquisition Report distributed; clear to LEOP-002 | ☐ | |
+
+**Recorded values:**
+- AOS time (UTC): ____________
+- First accepted TC: ____________
+- App boot complete: ____________
+- `obdh.time_ref` (expect 0): ____
+- `eps.bus_voltage`: ____ V    `eps.bat_soc`: ____ %
+
+**Common mistakes to avoid (instructor recap):**
+- Sending a telecommand outside the bootloader allow-list before the
+  application has booted (S1.8 failure code **0x0006**, "Not permitted in
+  bootloader"). Inside the CRC window the OBC is still the bootloader: wait
+  for the S1.7 of `OBC_BOOT_APP`.
+- Synchronising the clock in this card. `SET_TIME` belongs to LEOP-006.
+- Letting the auto-TX hold-down (`auto_tx_hold_s` in `simulation.yaml`,
+  re-armed by every accepted TC) expire mid-procedure.
+- Trying `TTC_SET_DATA_RATE` before clearing beacon mode — refused with
+  0x0007; application boot does **not** clear it.
+- Expecting SIDs 2 and 5 after step 5 (SID 2 is enabled in LEOP-007 and SID 5
+  in COM-009, once their lines are powered), or any SID other than 1 and 11
+  without an explicit `HK_ENABLE` (S3.5).
+
+**Exit criterion met?** ☐ yes ☐ no   **FD signature:** _______________
+
+---
+
+# Worksheet WB-7-PP — Pass-Plan Team Exercise
+
+**Team:** ☐ Garnet  ☐ Grey   **Lead:** _______________
 
 | Field | Entry |
 |-------|-------|
@@ -248,122 +366,7 @@ What we defended: _________________________________________________
 
 ---
 
-# Worksheet WB-5.4-VL — Day 2 Voice-Loop Callout Drill
-
-**Use:** Tuesday 09:00 – 10:00. Pair drill. One plays FD, the
-other plays the named subsystem. Record what was said.
-
-| # | Scenario | Your callout (verbatim) | Pass/Fail |
-|---|----------|------------------------|-----------|
-| 1 | FD asks AOCS for pointing report | | ☐ ☐ |
-| 2 | AOCS reports pointing 0.28°, nominal | | ☐ ☐ |
-| 3 | FD asks EPS for eclipse-entry predictor | | ☐ ☐ |
-| 4 | EPS reports eclipse entry T+04:12, SoC at exit 78% | | ☐ ☐ |
-| 5 | FD polls 3 positions for GO on payload power-on | | ☐ ☐ |
-| 6 | EPS responds: "no-go, payload line 3 already drawing 0.35 A with the line commanded OFF" | | ☐ ☐ |
-| 7 | FD calls HOLD on payload power-on | | ☐ ☐ |
-| 8 | TT&C calls anomaly: BER climbed to 1e-3 | | ☐ ☐ |
-| 9 | FD requests rate fallback | | ☐ ☐ |
-| 10 | TT&C reports tier stepped down HIGH→LOW, rate 16 kbps, BER 1e-7 nominal | | ☐ ☐ |
-
-**Self-score (out of 10):** ______
-
-**One callout I want to practice more:** ____________________
-
----
-
-# Worksheet WB-5.4-N001 — NOM-001 Pass Startup (confirm each step)
-
-**Use:** Tuesday afternoon dry-run, every nominal pass thereafter.
-
-**Operator:** ___________________   **Pass:** ___________________
-
-| # | Owner | Action | Expected verification | ☐ done | Note / actual value |
-|---|-------|--------|----------------------|:------:|---------------------|
-| 1 | SPACON | Verify OBC status: `HK_REQUEST(sid=4)` (S3.27) | `obdh.mode` (0x0300) = 0 (NOMINAL) and `obdh.cpu_load` (0x0302) < 80 % within 10 s; `obdh.uptime` (0x0308) consistent with the last known value. `obdh.mode` ≠ 0: abort the pass, run CTG-010 | ☐ | |
-| 2 | EPS | Verify EPS health: `HK_REQUEST(sid=1)` | `eps.bat_soc` (0x0101) > 50 %; `eps.bus_voltage` (0x0105) > 30.9 V; `eps.power_gen` (0x0107) > `eps.power_cons` (0x0106). Either limit missed: CTG-005, no payload operations | ☐ | |
-| 3 | AOCS | Verify AOCS pointing: `HK_REQUEST(sid=2)` | `aocs.mode` (0x020F) in {4, 8} (NOMINAL, or ECLIPSE on the shadow side); `aocs.att_error` (0x0217) < 1.0° (allow 400 s to re-converge after a disturbance); `aocs.rate_roll` (0x0204) and `aocs.rate_yaw` (0x0206) within ±0.05°/s; `aocs.rate_pitch` (0x0205) in [0.043, 0.083]°/s — nadir tracking carries the orbit rate, +0.063°/s | ☐ | |
-| 4 | TT&C | Establish the link; no transponder switch at a routine pass (keep the selected unit) | `ttc.link_status` (0x0501) = **2** (LOCKED) within 15 s; TT&C page (ground): `ttc.rssi` (0x0502) > −126 dBm, `ttc.link_margin` (0x0503) > 3.0 dB. No link in 15 s: `TTC_SWITCH_REDUNDANT` and verify again; both fail → TT&C anomaly | ☐ | |
-| 5 | SPACON | Full housekeeping collection: `HK_REQUEST` (S3.27) of SIDs 1 EPS, 2 AOCS, 3 TCS, 4 OBDH, 5 Payload, 6 TT&C | all six packets within 30 s; no out-of-limit parameter flagged by the MCS limit checker | ☐ | |
-| 6 | Payload | Payload preparation, only if imaging or a downlink is planned: `PAYLOAD_SET_MODE(mode=1)` STANDBY (S8.1 func 26) | `payload.mode` (0x0600) = 1 within 20 s; `tcs.cooler_fpa` (0x040C) = 0 (STANDBY does not run the cooler; it is switched on as the imaging preparation, NOM-002 step 2); `payload.store_used` (0x0604) < 90 % | ☐ | not planned ☐ |
-| 7 | FD | Pass readiness declaration: poll each position GO / NO-GO | EPS: SoC > 50 %, bus > 30.9 V, margin positive · AOCS: NOMINAL, error < 1°, roll and yaw rates < 0.05°/s, pitch at the orbit rate · TT&C: link up, RSSI > −126 dBm, margin > 3 dB · TCS: every zone inside the limits on the TCS page · OBDH: NOMINAL, CPU < 80 % · Payload: STANDBY if needed, store < 90 %. Any NO-GO: its off-nominal procedure first | ☐ | |
-
-On-demand reads are `HK_REQUEST` (S3.27); periodic reporting is switched on with
-`HK_ENABLE` (S3.5). Only SIDs 1 (EPS) and 11 (beacon) are enabled at boot; the
-others are enabled by the cards that power their subsystems.
-
-No link at step 4 although the ground is nominal: the S-band chain only radiates
-when `ttc.tx_active` (0x0525) = 1, and `ttc.tx_gate_status` (0x052B) names the
-missing permission — that is CTG-019, not this card.
-
-**Off-nominal items observed:** __________________________________
-
-___________________________________________________________________
-
-**FD signature:** ________________   **Time complete:** _________
-
----
-
-# Worksheet WB-5.4-C003 — CTG-003 TTC Link Loss Recovery (confirm each step)
-
-**Operator:** ___________________   **Trigger time:** _________
-
-Link loss is confirmed when `ttc.link_status` = 0 for more than 30 s after the
-predicted AOS, or when an established link drops mid-pass. Every command after
-step 1 is sent **blind**: no telemetry is expected until the link returns.
-
-| # | Owner | Action | Expected verification | ☐ done | Note / actual value |
-|---|-------|--------|----------------------|:------:|---------------------|
-| 1 | Ground Seg | Confirm the link loss is not a ground issue: antenna tracking, uplink transmitter power, receiver lock, Doppler pre-compensation, local RFI or weather | ground fault → resolve locally; ground confirmed nominal → spacecraft-side recovery | ☐ | |
-| 2 | TT&C | Re-acquire on the primary transponder: blind `HK_REQUEST(sid=6)` (S3.27), wait 30 s | `ttc.link_status` (0x0501) = **2** (LOCKED) within 30 s; TT&C page (ground): `ttc.rssi` (0x0502) > −126 dBm. Link back → step 5; no response → step 3 | ☐ | |
-| 3 | TT&C | Switch to the redundant transponder: blind `TTC_SWITCH_REDUNDANT` (S8.1 func 64), wait 45 s | `ttc.link_status` = 2 within 45 s; `ttc.mode` (0x0500) shows the redundant unit. Link back → step 5; none → step 4 | ☐ | |
-| 4 | TT&C | Second attempt on the primary: blind `TTC_SWITCH_PRIMARY` (S8.1 func 63), wait 45 s | `ttc.link_status` = 2 within 45 s. Link back → step 5; still none after both units → step 6 | ☐ | |
-| 5 | TT&C | Verify link quality and subsystem health: `HK_REQUEST(sid=6)`, `HK_REQUEST(sid=1)`, `HK_REQUEST(sid=4)` | `ttc.link_status` = 2; TT&C page (ground): `ttc.rssi` > −126 dBm, `ttc.link_margin` (0x0503) > 3.0 dB; active unit `ttc.mode` (0x0500) recorded; `eps.bus_voltage` (0x0105) > 30.9 V; `obdh.mode` (0x0300) not SAFE or EMERGENCY. Margin > 3 dB and all nominal → recovered | ☐ | unit: ____ |
-| 6 | TT&C | Escalation, no link: log every blind command with its time; notify the Mission Director and Flight Dynamics; book the next pass; record the time of the last **accepted** telecommand (last S1.1) | first passes planned after T+24 h and T+48 h: the command-loss timer `ttc.time_since_last_tc` (0x053D, FDIR TTC-01) switches to the OTHER transponder 24 h after the last accepted TC (event CMD_LOSS_TIMEOUT 0x0514) and again every further 24 h. No link after two consecutive passes → **EMG-004** | ☐ | last S1.1: ____ |
-
-Blind commands that are not received do not restart the command-loss timer.
-When the link returns, send a telecommand at once, or the timer switches away
-from the working unit 24 h later. With both transponders failed the link is
-really cut — no telecommand is received and nothing is transmitted, beacon
-included — and nothing from the ground can recover it: escalate to EMG-004 and
-keep listening.
-
-**Step at which link was recovered (if any):** ______
-
-**Anomaly ticket number:** ______
-
-**FD signature:** ________________   **Time complete:** _________
-
----
-
-# Worksheet WB-5.4-N012 — NOM-012 Shift Handover Template
-
-**Use:** every shift change. Outgoing FD reads each row; incoming
-FD reads back items 3 and 7. Target: under 6 minutes.
-
-**Outgoing FD:** _____________   **Incoming FD:** _____________
-**Shift end:** _______________   **Handover start:** _________
-
-| # | Item | Outgoing FD says | Incoming FD reads back? |
-|---|------|------------------|:----------------------:|
-| 1 | Phase and time | | |
-| 2 | Last completed pass | | |
-| 3 | **Open anomalies** (rule name, status, recovery procedure step) | | ☐ |
-| 4 | Open work items (procedures in progress) | | |
-| 5 | Next pass (station, AOS, planned procedures, operator-of-record) | | |
-| 6 | Customer commitments active (imaging and downlinks booked in the planner) | | |
-| 7 | **GO authorisations outstanding** | | ☐ |
-| 8 | Voice-loop tone (team rested / tense / etc.) | | |
-
-**Handover end:** _________   **Duration:** ____ : ____ (target < 6:00)
-
-**Both FDs sign below to acknowledge handover complete.**
-
-Outgoing: ____________________  Incoming: ____________________
-
----
-
-# Worksheet WB-5.4-FD — Day 2 Flight-Dynamics Workshop
+# Worksheet WB-7-FD — Flight-Dynamics Workshop
 
 **Operator:** ___________________
 
@@ -399,52 +402,50 @@ Formula used (write here): _____________________________________
 
 ---
 
-# Worksheet WB-5.4-Q — Day 2 Operations Training Quiz Response Sheet
+# Week 8: LEOP With Both Teams, and Known Contingencies
 
-**Name:** ___________________   **Time started:** _____________
+**Monday 8 March 2027.**
 
-Pass mark: 11 of 15. Solutions on the back of the instructor pack.
+## In class
 
-### Voice-loop discipline (3 Qs)
+All of LEOP is flown in flight order, the teams alternating by block: first
+acquisition and the initial health check, solar array verification and
+sequential power-on, then Sun acquisition, time synchronisation and the end of
+LEOP with the initial orbit determination. Two known contingencies follow, one
+per team, without warning of when.
 
-1. ____________________________________________________________
-2. ____________________________________________________________
-3. ____________________________________________________________
+## What to think about and decide
 
-### MCS UI navigation (3 Qs)
+- Before each command: what value do you expect, and what will you do if it
+  does not come?
+- Is the spacecraft healthy enough to power on the next load? The card gives
+  limits; the telemetry moves.
+- When the telemetry stops at the start of a pass: is the fault on the ground or
+  on the spacecraft? Rule out causes in order.
+- Under-voltage: shed loads now, or confirm the cause first? It is a trade
+  between time and information.
+- When can the Flight Director declare the end of LEOP? Read the exit criteria
+  position by position.
 
-4. ____________________________________________________________
-5. ____________________________________________________________
-6. ____________________________________________________________
+## Homework
 
-### Telemetry interpretation — limits and SIDs (3 Qs)
+- Your decision log for operations (from your console log and the worksheets),
+  to Brightspace.
+- Your observation log (Observation log, print or PDF), to Brightspace.
+- The console video for your position and the LEOP card videos.
 
-7. ____________________________________________________________
-8. ____________________________________________________________
-9. ____________________________________________________________
+## Worksheets this week
 
-### Procedure structure (2 Qs)
-
-10. ____________________________________________________________
-11. ____________________________________________________________
-
-### Anomaly response (2 Qs)
-
-12. ____________________________________________________________
-13. ____________________________________________________________
-
-### Pass timing arithmetic (2 Qs)
-
-14. ____________________________________________________________
-15. ____________________________________________________________
-
-**Self-mark when graded:** ____ / 15   **Pass?** ☐ yes ☐ no
+WB-8-PB before each block; the LEOP confirm-each-step sheets in flight order
+(WB-7-L001, WB-8-L002, WB-8-L007, WB-8-L005, WB-8-L006, WB-8-L003); WB-8-AT for
+each anomaly; WB-8-HO at the change of team; WB-8-OBS before you observe;
+WB-8-GO and WB-8-DB at the end. The contingency cards are in Appendix WB-A.
 
 ---
 
-# Worksheet WB-5.5-PB — Day 3 LEOP Pre-Pass Briefing Checklist
+# Worksheet WB-8-PB — LEOP Pre-Pass Briefing Checklist
 
-**Team:** ☐ Borealis ☐ Austral   **Pass:** ☐ Pass 1 ☐ Pass 2
+**Team on console:** ☐ Garnet ☐ Grey   **Block:** ______
 
 | Item | ☐ |
 |------|:--:|
@@ -453,12 +454,12 @@ Pass mark: 11 of 15. Solutions on the back of the instructor pack.
 | BP-2 (`first_contact.yaml`) loaded; spacecraft in phase 3 (BOOTLOADER) | ☐ |
 | A real Iqaluit pass is scheduled for first contact (pass override is an instructor control; no operator forces contact) | ☐ |
 | FD has loaded LEOP procedure pack into procedure panel | ☐ |
-| SPACON has reviewed the FDIR rule set on the FDIR panel (there is **no** FDIR table-load telecommand — the rule set is `subsystems/fdir.yaml` + `monitoring/`) | ☐ |
-| AOCS has reviewed residual tumble rates (~1–2 °/s per axis from the separation impulse) | ☐ |
-| EPS confirms SoC ~90 % (`eps.bat_soc` 0x0101); only the non-switchable `obc` (line 0) and `ttc_rx` (line 1) are ON — every switchable line defaults OFF | ☐ |
+| FDIR / Systems has reviewed the FDIR rule set on the FDIR panel (there is **no** FDIR table-load telecommand — the rule set is `subsystems/fdir.yaml` + `monitoring/`) | ☐ |
+| Flight Dynamics has reviewed residual tumble rates (~1–2 °/s per axis from the separation impulse) | ☐ |
+| Power & Thermal confirms SoC ~90 % (`eps.bat_soc` 0x0101); only the non-switchable `obc` (line 0) and `ttc_rx` (line 1) are ON — every switchable line defaults OFF | ☐ |
 | TT&C has confirmed UHF beacon reception: beacon SID 11 arriving (PUS page, S3 HK, Observed column); note the beacon is a separate radio from the S-band prime | ☐ |
-| Ground Seg has confirmed Iqaluit antenna on-target, demodulator on the **SAFE** rung (1 000 bps, BPSK, conv(7,1/2)+RS, 1 kBd) | ☐ |
-| FDS has produced 24-h pass schedule and handed to FD/TT&C/Ground Seg | ☐ |
+| TT&C has confirmed with the station that the Iqaluit antenna is on target, demodulator on the **SAFE** rung (1 000 bps, BPSK, conv(7,1/2)+RS, 1 kBd) | ☐ |
+| Flight Dynamics has produced the 24-h pass schedule and handed it to the FD and TT&C | ☐ |
 | Anomaly ticket forms blank-printed and available at each console | ☐ |
 | Voice-loop language declared (callouts in English) | ☐ |
 
@@ -468,82 +469,18 @@ Pass mark: 11 of 15. Solutions on the back of the instructor pack.
 
 ---
 
-# Worksheet WB-5.5-L001 — LEOP-001 First Acquisition of Signal & OBC Boot (confirm each step)
+# Worksheet WB-8-L002 — LEOP-002 Initial Health Check (confirm each step)
 
-**Operator (TT&C lead):** ___________________   **Pass start:** ________
-
-Entry state: cold boot — OBC in the bootloader, only the `obc` and `ttc_rx`
-lines on, clock unset. The pass is a **scheduled** one: pass override is an
-instructor control, and no card asks an operator to force contact.
-
-| # | Owner | Action | Expected verification | ☐ done | Actual note |
-|---|-------|--------|----------------------|:------:|-------------|
-| 1 | Ground Seg | Configure the Iqaluit receiver for the scheduled pass: point at the predicted AOS, auto-track, wide acquisition (±40 kHz), demodulator on the **SAFE** rung (1 kBd BPSK, conv(7,1/2)+RS) | station TRACKING_READY at the predicted AOS; pass window open | ☐ | |
-| 2 | TT&C | First uplink, sent blind into the window: `CONNECTION_TEST` (S17.1) | S1.1 acceptance < 10 s; S17.2 report < 10 s; beacon SID 11 arriving < 30 s — the auto-TX hold-down has powered the `ttc_tx` line | ☐ | |
-| 3 | TT&C | Verify carrier lock and link quality | beacon frames decode continuously < 30 s; TT&C page (ground): `ttc.rssi` (0x0502) > −126 dBm, `ttc.link_margin` (0x0503) > 3.0 dB. `ttc.link_status` is in SID 6, which the bootloader does not emit: it is checked at step 5a | ☐ | Doppler: ____ |
-| 4 | SPACON | Confirm the bootloader: `HK_REQUEST(sid=11)` (S3.27) | beacon packet received; `obdh.sw_image` (0x0311) = 0 (BOOTLOADER) < 10 s | ☐ | |
-| 5 | SPACON | Boot the application: `OBC_BOOT_APP` (S8.1 func 55); after its S1.7, `HK_ENABLE(sid=3)`, `HK_ENABLE(sid=4)`, `HK_ENABLE(sid=6)` (**S3.5**) | S1.1 + S1.3 < 5 s; S1.7 < 15 s (event 0x0310 BOOT_COMPLETE; a CRC failure gives S1.8 and 0x0305 BOOT_FAILURE); `obdh.sw_image` = 1 < 15 s; `obdh.boot_state` (0x0A15) = 2; only SIDs 1 and 11 stream after the boot, then SIDs 3 (60 s), 4 (8 s), 6 (8 s) appear | ☐ | |
-| 5a | TT&C | Clear beacon mode, then select LOW: `TTC_SET_BEACON_MODE(on=0)` (S8.1 func 70), `TTC_SET_DATA_RATE(rate=0)` (func 65). Re-configure the ground demodulator to 16 kBd first | S1.1 + S1.7, not S1.8, < 5 s each; `ttc.beacon_mode` (0x0521) = 0; `ttc.link_status` (0x0501) = **2** (LOCKED) < 15 s; `ttc.tm_data_rate` (0x0506) = 16000 bps, `ttc.tm_tier` (0x0539) = 1, `ttc.tm_symbol_rate` (0x053B) = 16000 Bd | ☐ | |
-| 6 | SPACON | Note the unset clock — **do not sync here**: time is LEOP-006's job | `obdh.time_ref` (0x0A13) = 0 (NONE); timestamps read year-2000 CUC — correct behaviour, not a fault | ☐ | |
-| 7 | SPACON | Power sanity check: `HK_REQUEST(sid=1)` (S3.27) | `eps.bus_voltage` (0x0105) 29.6–34.6 V; `eps.bat_soc` (0x0101) > 50 %; `eps.pl_ttc_tx` (0x0112) = 1 (auto-TX hold-down); `eps.power_gen` (0x0107) reported, small while tumbling | ☐ | |
-| 8 | TT&C | Log and report: AOS, first accepted TC, application boot, HK values; confirm the pass is long enough for LEOP-002 or book the next one | First Acquisition Report distributed; clear to LEOP-002 | ☐ | |
-
-**Recorded values:**
-- AOS time (UTC): ____________
-- First accepted TC: ____________
-- App boot complete: ____________
-- `obdh.time_ref` (expect 0): ____
-- `eps.bus_voltage`: ____ V    `eps.bat_soc`: ____ %
-
-**Common mistakes to avoid (instructor recap):**
-- Sending a telecommand outside the bootloader allow-list before the
-  application has booted (S1.8 failure code **0x0006**, "Not permitted in
-  bootloader"). Inside the CRC window the OBC is still the bootloader: wait
-  for the S1.7 of `OBC_BOOT_APP`.
-- Synchronising the clock in this card. `SET_TIME` belongs to LEOP-006.
-- Letting the auto-TX hold-down (`auto_tx_hold_s` in `simulation.yaml`,
-  re-armed by every accepted TC) expire mid-procedure.
-- Trying `TTC_SET_DATA_RATE` before clearing beacon mode — refused with
-  0x0007; application boot does **not** clear it.
-- Expecting SIDs 2 and 5 after step 5 (SID 2 is enabled in LEOP-007 and SID 5
-  in COM-009, once their lines are powered), or any SID other than 1 and 11
-  without an explicit `HK_ENABLE` (S3.5).
-
-**Exit criterion met?** ☐ yes ☐ no   **FD signature:** _______________
-
----
-
-# Worksheet WB-5.5-L006 — LEOP-006 Time Synchronisation (confirm each step)
-
-**Operator (SPACON):** ___________________
-
-| # | Action | Expected verification | ☐ done | Note |
-|---|--------|----------------------|:------:|------|
-| 1 | Verify OBC status and the link: `HK_REQUEST(sid=4)`, `HK_REQUEST(sid=6)` (S3.27) | `obdh.mode` (0x0300) ≤ 1 (NOMINAL or SAFE); `obdh.cpu_load` (0x0302) < 80 %; TT&C page (ground): `ttc.link_margin` (0x0503) > 3.0 dB | ☐ | |
-| 2 | Read the clock, its reference and the slant range: `REQUEST_TIME` (**S9.129**), `HK_REQUEST(sid=6)`, `HK_REQUEST(sid=4)` | TM(9,2) < 10 s. T_obc = `obdh.obc_time` (0x0309) + `obdh.obc_time_fine` (0x0A12) / 65536, CUC seconds since J2000; `obdh.time_ref` (0x0A13), expect 0 (NONE); `obdh.time_since_sync_s` (0x0A14), expect 4294967295 (never synced); T_ground; OWLT = slant range / c, read on the PUS page, S9 TIME (one-way light time, from the ground's orbit prediction), expect **3–22 ms** | ☐ | OWLT: ____ ms |
-| 3 | Calculate the time delta: Δt = T_obc − (T_ground − OWLT) | a negative Δt of roughly the mission age is the expected LEOP signature; the FD approves the correction | ☐ | Δt: ____ s |
-| 4 | Send the time update: `SET_TIME(cuc_seconds=T_corrected)` (**S9.128**), with T_corrected = T_ground at send + OWLT + about 50 ms, on the J2000 epoch — a Unix time is about 9.5e8 s too large, and the argument goes *inside* the backticks: a bare `SET_TIME` sends cuc_seconds = 0 | S1.1 < 5 s; no S1.2 rejection | ☐ | T_corrected: ____ |
-| 5 | Verify the time accuracy: `REQUEST_TIME` (S9.129), `HK_REQUEST(sid=4)` | `obdh.time_ref` = 1 (GROUND) < 15 s; `obdh.mode` = 0 < 10 s; residual = T_obc_new − (T_ground − OWLT) within ±1.0 s (LEOP threshold; NOM-008 tightens it) | ☐ | residual: ____ s |
-| 6 | Validate the clock rate: a second time report (S9.2) and SID 4 sample after a known ground interval | report < 10 s; drift = ((T_obc2 − T_obc1) − (T_gnd2 − T_gnd1)) / interval × 1e6 < 100 ppm | ☐ | ____ ppm |
-| 6a | Path B, GPS time discipline, once the receiver has a fix: `HK_ENABLE(sid=12)` (S3.5), then `OBC_GPS_TIME_SYNC` (S8.1 func **80**) — ground set first, GPS second | SID 12 periodic within 8 s; `aocs.gps_fix` (0x0274) ≥ 2 (TTFF up to 15 min from LEOP-007; no fix yet → sync on the next contact); S1.1 + S1.7 < 5 s; `obdh.time_ref` = 2 (GPS) < 15 s, 3 (HOLDOVER) acceptable; `obdh.time_since_sync_s` small | ☐ | |
-| 7 | Confirm time-stamping and log: `HK_REQUEST(sid=4)` | `obdh.uptime` (0x0308) > 0 (no reboot); `obdh.time_ref` in {1, 2, 3}; HK packets carry mission-date timestamps. Log Δt, the jump in event 0x030C, the residual and the drift | ☐ | |
-
-**Exit criterion met?** ☐ yes ☐ no
-
----
-
-# Worksheet WB-5.5-L002 — LEOP-002 Initial Health Check (confirm each step)
-
-**Operator (SPACON consolidates):**  ___________________
+**Operator (FDIR / Systems consolidates):**  ___________________
 
 | # | Owner | Action | Expected verification | ☐ done | Note |
 |---|-------|--------|----------------------|:------:|------|
-| 1 | EPS | Full EPS housekeeping: `HK_REQUEST(sid=1)` (S3.27) | `eps.bus_voltage` (0x0105) 29.6–34.6 V; `eps.bat_voltage` (0x0100) reported; `eps.bat_soc` (0x0101) > 50 %; `eps.power_gen` (0x0107) > 0 W in sunlight — 0 W is expected with `eps.eclipse_flag` (0x0108) = 1: re-check after eclipse exit | ☐ | ☐ OK ☐ NOT-OK |
-| 2 | EPS | Confirm the unpowered subsystems are dark (same SID 1 report) | `eps.pl_aocs_wheels` (0x0117) = 0 (until LEOP-007); `eps.pl_payload` (0x0113) = 0 (until COM-009); `eps.pl_fpa_cooler` (0x0114) = 0 (until COM-010); `eps.pl_prop` (0x014A) = 0 | ☐ | ☐ dark ☐ powered early |
+| 1 | Power & Thermal | Full EPS housekeeping: `HK_REQUEST(sid=1)` (S3.27) | `eps.bus_voltage` (0x0105) 29.6–34.6 V; `eps.bat_voltage` (0x0100) reported; `eps.bat_soc` (0x0101) > 50 %; `eps.power_gen` (0x0107) > 0 W in sunlight — 0 W is expected with `eps.eclipse_flag` (0x0108) = 1: re-check after eclipse exit | ☐ | ☐ OK ☐ NOT-OK |
+| 2 | Power & Thermal | Confirm the unpowered subsystems are dark (same SID 1 report) | `eps.pl_aocs_wheels` (0x0117) = 0 (until LEOP-007); `eps.pl_payload` (0x0113) = 0 (until COM-009); `eps.pl_fpa_cooler` (0x0114) = 0 (until COM-010); `eps.pl_prop` (0x014A) = 0 | ☐ | ☐ dark ☐ powered early |
 | 3 | Thermal | Thermal housekeeping: `HK_REQUEST(sid=3)` | `tcs.temp_obc` (0x0406) inside the OBC limits on the TCS page; `tcs.temp_battery` (0x0407) 0 to +35 °C; `tcs.temp_fpa` (0x0408) reported (payload unpowered: ambient) | ☐ | ☐ OK ☐ NOT-OK |
-| 4 | SPACON | OBDH housekeeping: `HK_REQUEST(sid=4)` | `obdh.mode` (0x0300) = 0 (NOMINAL) or 1 (SAFE); `obdh.cpu_load` (0x0302) < 70 % | ☐ | ☐ OK ☐ NOT-OK |
+| 4 | FDIR / Systems | OBDH housekeeping: `HK_REQUEST(sid=4)` | `obdh.mode` (0x0300) = 0 (NOMINAL) or 1 (SAFE); `obdh.cpu_load` (0x0302) < 70 % | ☐ | ☐ OK ☐ NOT-OK |
 | 5 | TT&C | TT&C housekeeping: `HK_REQUEST(sid=6)` | `ttc.link_status` (0x0501) = **2** (LOCKED); TT&C page (ground): `ttc.rssi` (0x0502) > −126 dBm, `ttc.link_margin` (0x0503) > 3.0 dB | ☐ | ☐ OK ☐ NOT-OK |
-| 6 | SPACON | Compile the health assessment summary for the FD; flag any value outside its post-separation range | all powered subsystems nominal → clear to LEOP-004 | ☐ | |
+| 6 | FDIR / Systems | Compile the health assessment summary for the FD; flag any value outside its post-separation range | all powered subsystems nominal → clear to LEOP-004 | ☐ | |
 
 **Consolidated PASS / FAIL:** ☐ PASS ☐ FAIL
 
@@ -553,9 +490,9 @@ instructor control, and no card asks an operator to force contact.
 
 ---
 
-# Worksheet WB-5.5-L007 — LEOP-007 Sequential Power-On (confirm each step)
+# Worksheet WB-8-L007 — LEOP-007 Sequential Power-On (confirm each step)
 
-**Operator (SPACON lead):**  ___________________
+**Operator (FDIR / Systems lead):**  ___________________
 
 LEOP-007 powers only what the rest of LEOP needs — heaters if their
 zones need heat, the AOCS suite line, the magnetometer, magnetorquers
@@ -573,12 +510,12 @@ the three gyros are S2 devices `S2_AOCS_GYROSCOPE_0/1/2`.
 
 | # | Owner | Action | Verification | ☐ done | Note |
 |---|-------|--------|--------------|:------:|------|
-| 1 | EPS | Verify the EPS baseline: `HK_REQUEST(sid=1)` (S3.27) | `eps.bus_voltage` (0x0105) 29.6–34.6 V; `eps.bat_soc` (0x0101) > 60 %; `eps.power_gen` (0x0107) > 20 W | ☐ | |
-| 2 | EPS | Heater lines **only as needed**: read `tcs.temp_battery` (0x0407) and `tcs.temp_obc` (0x0406) from SID 3; `EPS_POWER_ON(line_index=5)` (S8.1 func **19**) only if the battery is below +5 °C; `EPS_POWER_ON(line_index=6)` only if the OBC zone is below −10 °C (its heater ON point) | `eps.pl_htr_bat` (0x0115) / `eps.pl_htr_obc` (0x0116) = 1 within 5 s for each line commanded; the others still off. Log which lines this card energised: COM-002 reads it as its entry state | ☐ | lines energised: ____ |
+| 1 | Power & Thermal | Verify the EPS baseline: `HK_REQUEST(sid=1)` (S3.27) | `eps.bus_voltage` (0x0105) 29.6–34.6 V; `eps.bat_soc` (0x0101) > 60 %; `eps.power_gen` (0x0107) > 20 W | ☐ | |
+| 2 | Power & Thermal | Heater lines **only as needed**: read `tcs.temp_battery` (0x0407) and `tcs.temp_obc` (0x0406) from SID 3; `EPS_POWER_ON(line_index=5)` (S8.1 func **19**) only if the battery is below +5 °C; `EPS_POWER_ON(line_index=6)` only if the OBC zone is below −10 °C (its heater ON point) | `eps.pl_htr_bat` (0x0115) / `eps.pl_htr_obc` (0x0116) = 1 within 5 s for each line commanded; the others still off. Log which lines this card energised: COM-002 reads it as its entry state | ☐ | lines energised: ____ |
 | 3 | EPS / AOCS | Energise the AOCS suite line and enable its HK: `EPS_POWER_ON(line_index=7)` (func 19), then `HK_ENABLE(sid=2)` (**S3.5**) | `eps.pl_aocs_wheels` (0x0117) = 1 within 5 s; SID 2 periodic within one 4 s interval; the wheels stay disabled until COM-004 | ☐ | |
-| 4 | AOCS | Both DETUMBLE legs first, and the GPS receiver: `S2_AOCS_MAGNETOMETER(device_id=521, state=1)`, `MTQ_ENABLE(enable=1)` (S8.1 func_id **9**), `S2_AOCS_GPS_RECEIVER(device_id=527, state=1)` | `aocs.mtq_enabled` (0x025E) = 1 within 10 s | ☐ | |
-| 5 | AOCS | Command DETUMBLE: `AOCS_SET_MODE(mode=2)` (S8.1 func_id **0**) — mode **2 = DETUMBLE** | S1.1 + S1.7 < 5 s; `aocs.mode` (0x020F) = 2; `aocs.mag_enabled` (0x025C) = 1; `aocs.mag_field_total` (0x0277) 5000–70000 nT; `aocs.rate_roll`, `aocs.rate_pitch`, `aocs.rate_yaw` (0x0204–0x0206) trending down within 60 s | ☐ | |
-| 6 | EPS | Confirm the exit power state: `HK_REQUEST(sid=1)`, `GET_PARAM(param_id=0x0260)` (S20.1) | `eps.pl_payload` (0x0113), `eps.pl_fpa_cooler` (0x0114), `eps.pl_prop` (0x014A) = 0; `aocs.wheels_enabled` (0x0260) = 0; margin positive — `eps.power_gen` (0x0107) above `eps.power_cons` (0x0106), or SoC stable or rising | ☐ | |
+| 4 | Flight Dynamics | Both DETUMBLE legs first, and the GPS receiver: `S2_AOCS_MAGNETOMETER(device_id=521, state=1)`, `MTQ_ENABLE(enable=1)` (S8.1 func_id **9**), `S2_AOCS_GPS_RECEIVER(device_id=527, state=1)` | `aocs.mtq_enabled` (0x025E) = 1 within 10 s | ☐ | |
+| 5 | Flight Dynamics | Command DETUMBLE: `AOCS_SET_MODE(mode=2)` (S8.1 func_id **0**) — mode **2 = DETUMBLE** | S1.1 + S1.7 < 5 s; `aocs.mode` (0x020F) = 2; `aocs.mag_enabled` (0x025C) = 1; `aocs.mag_field_total` (0x0277) 5000–70000 nT; `aocs.rate_roll`, `aocs.rate_pitch`, `aocs.rate_yaw` (0x0204–0x0206) trending down within 60 s | ☐ | |
+| 6 | Power & Thermal | Confirm the exit power state: `HK_REQUEST(sid=1)`, `GET_PARAM(param_id=0x0260)` (S20.1) | `eps.pl_payload` (0x0113), `eps.pl_fpa_cooler` (0x0114), `eps.pl_prop` (0x014A) = 0; `aocs.wheels_enabled` (0x0260) = 0; margin positive — `eps.power_gen` (0x0107) above `eps.power_cons` (0x0106), or SoC stable or rising | ☐ | |
 
 The DETUMBLE command is refused if a leg is missing (0x0A20 no magnetometer,
 0x0A21 no magnetorquers, 0x0004 line off): that is why step 4 comes first.
@@ -594,9 +531,9 @@ The DETUMBLE command is refused if a leg is missing (0x0A20 no magnetometer,
 
 ---
 
-# Worksheet WB-5.5-L005 — LEOP-005 Sun Acquisition (observe, confirm each step)
+# Worksheet WB-8-L005 — LEOP-005 Sun Acquisition (observe, confirm each step)
 
-**Operator (AOCS):**  ___________________
+**Operator (Flight Dynamics):**  ___________________
 
 This card commands **no** mode change: the handover from DETUMBLE to
 COARSE_SUN is automatic.
@@ -617,9 +554,28 @@ The B-dot convergence is **slow**: the 0.5°/s guard typically takes about
 
 ---
 
-# Worksheet WB-5.5-L003 — LEOP-003 Initial Orbit Determination and End of LEOP (confirm each step)
+# Worksheet WB-8-L006 — LEOP-006 Time Synchronisation (confirm each step)
 
-**Operator (FDS, with the FD for step 7):**  ___________________
+**Operator (FDIR / Systems):** ___________________
+
+| # | Action | Expected verification | ☐ done | Note |
+|---|--------|----------------------|:------:|------|
+| 1 | Verify OBC status and the link: `HK_REQUEST(sid=4)`, `HK_REQUEST(sid=6)` (S3.27) | `obdh.mode` (0x0300) ≤ 1 (NOMINAL or SAFE); `obdh.cpu_load` (0x0302) < 80 %; TT&C page (ground): `ttc.link_margin` (0x0503) > 3.0 dB | ☐ | |
+| 2 | Read the clock, its reference and the slant range: `REQUEST_TIME` (**S9.129**), `HK_REQUEST(sid=6)`, `HK_REQUEST(sid=4)` | TM(9,2) < 10 s. T_obc = `obdh.obc_time` (0x0309) + `obdh.obc_time_fine` (0x0A12) / 65536, CUC seconds since J2000; `obdh.time_ref` (0x0A13), expect 0 (NONE); `obdh.time_since_sync_s` (0x0A14), expect 4294967295 (never synced); T_ground; OWLT = slant range / c, read on the PUS page, S9 TIME (one-way light time, from the ground's orbit prediction), expect **3–22 ms** | ☐ | OWLT: ____ ms |
+| 3 | Calculate the time delta: Δt = T_obc − (T_ground − OWLT) | a negative Δt of roughly the mission age is the expected LEOP signature; the FD approves the correction | ☐ | Δt: ____ s |
+| 4 | Send the time update: `SET_TIME(cuc_seconds=T_corrected)` (**S9.128**), with T_corrected = T_ground at send + OWLT + about 50 ms, on the J2000 epoch — a Unix time is about 9.5e8 s too large, and the argument goes *inside* the backticks: a bare `SET_TIME` sends cuc_seconds = 0 | S1.1 < 5 s; no S1.2 rejection | ☐ | T_corrected: ____ |
+| 5 | Verify the time accuracy: `REQUEST_TIME` (S9.129), `HK_REQUEST(sid=4)` | `obdh.time_ref` = 1 (GROUND) < 15 s; `obdh.mode` = 0 < 10 s; residual = T_obc_new − (T_ground − OWLT) within ±1.0 s (LEOP threshold; NOM-008 tightens it) | ☐ | residual: ____ s |
+| 6 | Validate the clock rate: a second time report (S9.2) and SID 4 sample after a known ground interval | report < 10 s; drift = ((T_obc2 − T_obc1) − (T_gnd2 − T_gnd1)) / interval × 1e6 < 100 ppm | ☐ | ____ ppm |
+| 6a | Path B, GPS time discipline, once the receiver has a fix: `HK_ENABLE(sid=12)` (S3.5), then `OBC_GPS_TIME_SYNC` (S8.1 func **80**) — ground set first, GPS second | SID 12 periodic within 8 s; `aocs.gps_fix` (0x0274) ≥ 2 (TTFF up to 15 min from LEOP-007; no fix yet → sync on the next contact); S1.1 + S1.7 < 5 s; `obdh.time_ref` = 2 (GPS) < 15 s, 3 (HOLDOVER) acceptable; `obdh.time_since_sync_s` small | ☐ | |
+| 7 | Confirm time-stamping and log: `HK_REQUEST(sid=4)` | `obdh.uptime` (0x0308) > 0 (no reboot); `obdh.time_ref` in {1, 2, 3}; HK packets carry mission-date timestamps. Log Δt, the jump in event 0x030C, the residual and the drift | ☐ | |
+
+**Exit criterion met?** ☐ yes ☐ no
+
+---
+
+# Worksheet WB-8-L003 — LEOP-003 Initial Orbit Determination and End of LEOP (confirm each step)
+
+**Operator (Flight Dynamics, with the FD for step 7):**  ___________________
 
 | # | Action | Verification | ☐ done | Note |
 |---|--------|--------------|:------:|------|
@@ -635,7 +591,7 @@ The B-dot convergence is **slow**: the 0.5°/s guard typically takes about
 
 ---
 
-# Worksheet WB-5.5-AT — Day 3 Anomaly Ticket (3 copies)
+# Worksheet WB-8-AT — Anomaly Ticket (3 copies)
 
 Print three. Use one per anomaly observed (planned injections or
 unplanned). Each ticket signed by FD.
@@ -699,9 +655,9 @@ unplanned). Each ticket signed by FD.
 
 ---
 
-# Worksheet WB-5.5-GO — Day 3 End-of-Pass GO/NO-GO Scorecard
+# Worksheet WB-8-GO — End-of-Block GO/NO-GO Scorecard
 
-**Assessor:** ______________   **Pass:** ☐ Pass 1 (Team A) ☐ Pass 2 (Team B)
+**Assessor:** ______________   **Team on console:** ☐ Garnet ☐ Grey
 
 | Criterion | ☐ achieved |
 |-----------|:----------:|
@@ -713,64 +669,46 @@ unplanned). Each ticket signed by FD.
 | AOCS wheels line ON, AOCS through DETUMBLE (2) into COARSE_SUN (3) | ☐ |
 | Body rates < 0.5°/s on all axes; `aocs.att_error` < 15° in the COARSE_SUN hold | ☐ |
 | Anomaly ticket filed for any injection | ☐ |
-| Phase advanced to COMMISSIONING (5) with `SYS_SET_MISSION_PHASE` (func 120) (Pass 2 only) | ☐ |
+| Phase advanced to COMMISSIONING (5) with `SYS_SET_MISSION_PHASE` (func 120) (end of LEOP only) | ☐ |
 
-**Score:** ____ / 9 (Pass 1) or ____ / 9 (Pass 2)
+**Score:** ____ / 9
 
 **Notes for debrief:** _________________________________________
 
 ---
 
-# Worksheet WB-5.5-OBS — Day 3 Observer Worksheets (axes used: Communications + Technical)
+# Worksheet WB-8-OBS — Before You Observe: LEOP
 
-(Print both. Each observer fills one per pass they observe.)
+Observer comments are saved in mission control (**Comment**, at the end of the
+bar) with the time, the card and the step. This sheet is your plan before the
+block, and the questions you answer at the end.
 
-### Observer worksheet — Communications axis
+**Position observed:** _______________   **Team observed:** ☐ Garnet ☐ Grey
 
-**Observer:** _____________  **Pass observed:** _____________
+### Before the block
 
-| Item | Note (timestamp + what + who) |
-|------|-------------------------------|
-| Voice-loop discipline (callouts, hot-mike) | |
-| GO/NO-GO protocol followed | |
-| Cross-talk incidents (count + timestamps) | |
-| MCS chat — used for what? | |
-| Handover: timing, content, completeness | |
-| Silent confusion (operator did wrong thing because no one said anything)? | |
+**The card steps at this position that matter most, and why:** _______________
 
-**Worked well:** _________________________________________________
+**What "done well" looks like at those steps:** _______________
 
-**Could improve:** ______________________________________________
+**The tag you will watch first (P, C, D, T or A), and why:** _______________
 
-**Specific recommendation:** _____________________________________
+### After the block
 
-### Observer worksheet — Technical axis
+**The moment you learned most from watching:** _______________
 
-**Observer:** _____________  **Pass observed:** _____________
+**One thing this position did that you will copy:** _______________
 
-| Item | Note |
-|------|------|
-| Procedure adherence — any skipped or out-of-order steps? | |
-| Anomaly detection time — first indicator to first action | |
-| Telemetry interpretation — any misreads? | |
-| Command discipline — any unauthorised commands? | |
-| Use of FDIR panel — did anyone watch it? | |
-| Outcome vs pass criteria | |
-
-**Worked well:** _________________________________________________
-
-**Could improve:** ______________________________________________
-
-**Specific recommendation:** _____________________________________
+**One thing you would suggest they try differently, and why:** _______________
 
 ---
 
-# Worksheet WB-5.5-HO — Day 3 Inter-Pass Handover Turnover Form
+# Worksheet WB-8-HO — Handover Between Teams
 
-**Use:** between Pass 1 and Pass 2 (Team A → Team B). One per
+**Use:** when the teams change over between blocks. One per
 position; outgoing operator signs, incoming operator signs.
 
-Print 9 copies (one per console position).
+Print one copy per position.
 
 ### Handover — Position: ______________________
 
@@ -788,7 +726,7 @@ Print 9 copies (one per console position).
 
 ---
 
-# Worksheet WB-5.5-DB — Day 3 Post-Shift Debrief Reflection
+# Worksheet WB-8-DB — Debrief Reflection, LEOP
 
 **Name:** _____________________
 
@@ -814,30 +752,69 @@ Print 9 copies (one per console position).
 
    ___________________________________________________________
 
-5. What is one specific thing you will do differently tomorrow?
+5. What is one specific thing you will do differently next week?
 
    ___________________________________________________________
 
 ---
 
-# Worksheet WB-5.6-PB — Day 4 Commissioning Pre-Pass-Set Briefing
+# Week 9: Commissioning With Both Teams, and Known Contingencies
+
+**Monday 15 March 2027.**
+
+## In class
+
+Commissioning: five cards are flown and the others are read from their entry
+and exit states. Grey starts on console. The blocks take the power subsystem
+checkout, the actuator checkout, the mode transitions, payload power-on with
+cooler activation, and first light. Anomalies arrive in the middle of cards. In
+the last block a mixed crew flies, three positions from one team and four from
+the other.
+
+## What to think about and decide
+
+- Is the subsystem commissioned? Each card ends with a declaration that someone
+  has to make and justify from telemetry.
+- When an anomaly arrives in the middle of a card: continue, or stop?
+- When a temperature trends towards its limit: act, or wait? Read the trend
+  against the limit and the time left in the pass.
+- When a command is rejected: resend, investigate or abandon? Read the
+  verification report first.
+- In a mixed crew: how do two teams agree their calls in two minutes?
+
+## Homework
+
+- Your decision log and your observation log, to Brightspace.
+- The commissioning videos and the simulation briefing video. The simulation
+  brief and the observer critique brief come with the notice.
+
+## Worksheets this week
+
+WB-9-PB before the first block; the commissioning confirm-each-step sheets
+(WB-9-C001 to WB-9-C012) for the cards flown; WB-9-FPA during cooler
+activation; WB-9-FL at first light; WB-9-MA if anomalies overlap; WB-9-HO at the
+change of team; WB-9-OBS before you observe; WB-9-GO and WB-9-DB at the end.
+
+---
+
+# Worksheet WB-9-PB — Commissioning Briefing
 
 | Item | ☐ |
 |------|:-:|
 | BP-3 `commissioning_day_start.yaml` scenario loaded (instructor-authored — see the Instructor Book; it is not in the shipped `configs/eosat1/scenarios/` set) | ☐ |
 | Spacecraft in phase 4 (LEOP), `eps.spacecraft_phase` (0x0129) = 4 — COMMISSIONING (5) is declared by LEOP-003 step 7 | ☐ |
-| Position assignments posted (different team from yesterday) | ☐ |
-| Pass-set timeline understood (4 sim passes in 2.5 h real time) | ☐ |
+| Teams and positions posted; the team on console for each block known | ☐ |
+| Block timeline understood (blocks A to E this evening) | ☐ |
 | All 13 commissioning procedures (COM-001…COM-013) loaded in the procedure index | ☐ |
-| EPS confirms SoC ~90 %, `eps.pl_payload` (0x0113) = 0 | ☐ |
-| Thermal confirms FPA at its uncooled equilibrium, `payload.fpa_temp` (0x0601) about −5 to +7 °C | ☐ |
-| Payload Ops has reviewed COM-009/-010/-011/-012 in detail | ☐ |
-| First Light target candidate selected (FDS) | ☐ |
+| Power & Thermal confirms SoC ~90 %, `eps.pl_payload` (0x0113) = 0 | ☐ |
+| Power & Thermal confirms FPA at its uncooled equilibrium, `payload.fpa_temp` (0x0601) about −5 to +7 °C | ☐ |
+| Payload Operations has reviewed COM-009/-010/-011/-012 in detail | ☐ |
+| First Light target candidate selected (Flight Dynamics) | ☐ |
 | Compressed-time speed multiplier set (instructor) | ☐ |
 
 ---
 
-# Worksheet WB-5.6-C001 — COM-001 EPS Checkout (confirm each step)
+# Worksheet WB-9-C001 — COM-001 EPS Checkout (confirm each step)
 
 | # | Action | Expected | ☐ | Note |
 |---|--------|----------|:-:|------|
@@ -858,7 +835,7 @@ duty-cycled in), on the **100 Wh** pack.
 
 ---
 
-# Worksheet WB-5.6-C002 — COM-002 TCS Verification (confirm each step)
+# Worksheet WB-9-C002 — COM-002 TCS Verification (confirm each step)
 
 | # | Action | Expected | ☐ | Note |
 |---|--------|----------|:-:|------|
@@ -880,7 +857,7 @@ powering its line.
 
 ---
 
-# Worksheet WB-5.6-C005 — COM-005 AOCS Mode Transitions (confirm each step)
+# Worksheet WB-9-C005 — COM-005 AOCS Mode Transitions (confirm each step)
 
 **Mode codes** (`aocs/aocs_mode_codes.yaml`, canonical): 0 OFF,
 1 SAFE_BOOT, 2 DETUMBLE, 3 COARSE_SUN, 4 NOMINAL, 5 FINE_POINT,
@@ -906,7 +883,7 @@ A 3-of-4 wheel set still flies FINE_POINT: bit 1 of `aocs.fine_ready` means
 
 ---
 
-# Worksheet WB-5.6-C006 — COM-006 TTC Link Verification (confirm each step)
+# Worksheet WB-9-C006 — COM-006 TTC Link Verification (confirm each step)
 
 The TM rate ladder has exactly three rungs: **SAFE 1 kbps / LOW 16 kbps /
 HIGH 128 kbps** (SAFE was called BEACON until 2026-08c; "beacon" now means only
@@ -938,7 +915,7 @@ code: elevation is never one of them.
 
 ---
 
-# Worksheet WB-5.6-C007 — COM-007 OBDH Checkout (confirm each step)
+# Worksheet WB-9-C007 — COM-007 OBDH Checkout (confirm each step)
 
 | # | Action | Expected | ☐ | Note |
 |---|--------|----------|:-:|------|
@@ -959,7 +936,7 @@ There is no watchdog-kick telecommand: the watchdog state is read from the
 
 ---
 
-# Worksheet WB-5.6-C008 — COM-008 FDIR Configuration (confirm each step)
+# Worksheet WB-9-C008 — COM-008 FDIR Configuration (confirm each step)
 
 There is **no** FDIR table-load telecommand. The rule set is
 static configuration (`subsystems/fdir.yaml` plus the S12 limit
@@ -986,7 +963,7 @@ from memory: limits are configuration, and they change.
 
 ---
 
-# Worksheet WB-5.6-C009 — COM-009 Payload Power-On (confirm each step)
+# Worksheet WB-9-C009 — COM-009 Payload Power-On (confirm each step)
 
 | # | Action | Expected | ☐ | Note |
 |---|--------|----------|:-:|------|
@@ -1007,7 +984,7 @@ about 0.08 A at 32 V on line 3.
 
 ---
 
-# Worksheet WB-5.6-C010 — COM-010 FPA Cooler Activation (confirm each step; spans eclipse)
+# Worksheet WB-9-C010 — COM-010 FPA Cooler Activation (confirm each step; spans eclipse)
 
 The FPA cooler is a **miniature Stirling-class cryocooler** running
 at about 23 % of Carnot (`fpa_cooler_carnot_fraction` 0.23) — not a
@@ -1023,7 +1000,7 @@ about 10 minutes and never overshoots the setpoint.
 | 1 | Record the pre-activation state, cooler OFF (cool-down T = 0): `HK_REQUEST(sid=3)`, `HK_REQUEST(sid=6)`, `HK_REQUEST(sid=5)` (S3.27) | `payload.fpa_temp` (0x0601) ∈ [+8, +14] °C; `tcs.temp_fpa` (0x0408) consistent with it; `payload.mode` (0x0600) = 1 | ☐ | T_fpa: ____ °C |
 | 2 | Enable the cooler: `FPA_COOLER(on=1)` (S8.1 func_id **43**), then `GET_PARAM(param_id=0x040C)`, `GET_PARAM(param_id=0x0114)` | `tcs.cooler_fpa` (0x040C) = 1 **and** `eps.pl_fpa_cooler` (0x0114) = 1 — both, or the cooler is not actually running | ☐ | |
 | 3 | Cooler power draw: `HK_REQUEST(sid=1)`, `GET_PARAM(param_id=0x0106)` (S20.1) | `eps.power_cons` (0x0106) up **14–16 W** on the pre-cooler baseline within 30 s; `eps.bus_voltage` (0x0105) > 30.9 V | ☐ | ____ W |
-| 4 | First 5 minutes: `GET_PARAM(param_id=0x0601)` at T+2 and T+5 min (every minute on WB-5.6-FPA) | `payload.fpa_temp` < +4 °C at T+2 and < −8 °C at T+5. The ramp is exponential: slower at T+5 than at T+2 is expected | ☐ | T+5: __ °C |
+| 4 | First 5 minutes: `GET_PARAM(param_id=0x0601)` at T+2 and T+5 min (every minute on WB-9-FPA) | `payload.fpa_temp` < +4 °C at T+2 and < −8 °C at T+5. The ramp is exponential: slower at T+5 than at T+2 is expected | ☐ | T+5: __ °C |
 | 5 | Settling: `GET_PARAM(param_id=0x0601)` at T+10 and T+15 min | T+10 ∈ [−16.0, −14.0] °C; T+15 ∈ [−16.0, −15.0] °C. A reading below −16.5 °C is a **control fault**, not an over-performing cooler | ☐ | T+15: __ °C |
 | 6 | Operational temperature: `GET_PARAM(param_id=0x0601)`, `GET_PARAM(param_id=0x0610)`, `GET_PARAM(param_id=0x0631)`, `GET_PARAM(param_id=0x064A)`, `GET_PARAM(param_id=0x064B)` | `payload.fpa_temp` ∈ [−16.5, −14.5] °C; `payload.fpa_ready` (0x0610) = 1 within 60 s (hysteresis); `payload.fpa_setpoint` (0x0631) = −15.0; `payload.cooler_margin_k` (0x064B) > 0 (about +5 K); floor at `payload.cooler_floor_c` (0x064A) | ☐ | margin: ____ K |
 | 7 | Stability: `GET_PARAM(param_id=0x0601)` at T+35, T+40 and T+45 min | `payload.fpa_temp` ∈ [−16.5, −14.5] °C at every sample; peak-to-peak < 1.0 °C over 10 min (below 0.5 °C is normal control) | ☐ | p-p: ____ °C |
@@ -1041,7 +1018,7 @@ cooler's own draw is `payload.cooler_pwr` (0x0602), about 15 W.
 
 ---
 
-# Worksheet WB-5.6-FPA — FPA Cool-Down Monitor Sheet
+# Worksheet WB-9-FPA — FPA Cool-Down Monitor Sheet
 
 **Use:** during COM-010. The loop closes in about 10 minutes, so
 record `payload.fpa_temp` (0x0601) every minute for the first
@@ -1077,7 +1054,7 @@ record `payload.fpa_temp` (0x0601) every minute for the first
 
 ---
 
-# Worksheet WB-5.6-C011 — COM-011 Payload Calibration (confirm each step)
+# Worksheet WB-9-C011 — COM-011 Payload Calibration (confirm each step)
 
 Radiometric calibration is its own payload mode: `payload.mode`
 (0x0600) = **3 (CALIBRATION)**. Dark calibration no longer requires
@@ -1106,7 +1083,7 @@ A completed calibration also logs the S5 event 0x060B CALIBRATION_COMPLETE.
 
 ---
 
-# Worksheet WB-5.6-C012 — COM-012 First Light (confirm each step)
+# Worksheet WB-9-C012 — COM-012 First Light (confirm each step)
 
 | # | Action | Expected | ☐ | Note |
 |---|--------|----------|:-:|------|
@@ -1120,7 +1097,7 @@ A completed calibration also logs the S5 event 0x060B CALIBRATION_COMPLETE.
 | 8 | Downlink over Service 13: `TTC_SET_DOWNLINK_MODE(on=1)`, `TTC_SET_DATA_RATE(rate=1)` (HIGH), `S13_CREATE_TRANSFER(scene_id=1, size_mb=0)`, `S13_REPORT_STATUS(transfer_id=T)`, `S13_END_TRANSFER(transfer_id=T)`, `TTC_SET_DATA_RATE(rate=0)`, `TTC_SET_DOWNLINK_MODE(on=0)` | `ttc.tm_data_rate` (0x0506) = 128000 bps; TM(13,129) open report — transfer id, block count and CRC-32 recorded; `payload.transfer_active` (0x062D) = 1, `payload.transfer_progress` (0x062E) rising, then 0x062D = 0; back at 16000 bps with `ttc.downlink_mode` (0x053C) = 0; CRC-32 OK on the ground | ☐ | rx time: ______ |
 | 9 | First Light assessment: `AOCS_SET_MODE(mode=4)`, `HK_REQUEST(sid=2)`, `HK_REQUEST(sid=5)` | `aocs.mode` = 4 within 30 s; `payload.mode` = 1; `payload.cooler_pwr` (0x0602) = 0 (cooler released at step 7); payload team: geometry, all four bands, no artefacts, dark current; First Light Report | ☐ | quality: ____ |
 
-Image quality and geo-registration go on WB-5.6-FL. A capture also logs the S5
+Image quality and geo-registration go on WB-9-FL. A capture also logs the S5
 event 0x0613 IMAGE_CAPTURED.
 
 **Exit?** ☐ yes ☐ no   **First Light declared?** ☐ yes ☐ formally deferred
@@ -1129,7 +1106,7 @@ event 0x0613 IMAGE_CAPTURED.
 
 ---
 
-# Worksheet WB-5.6-FL — First Light Image Assessment
+# Worksheet WB-9-FL — First Light Image Assessment
 
 | Field | Entry |
 |-------|-------|
@@ -1150,10 +1127,10 @@ event 0x0613 IMAGE_CAPTURED.
 
 ---
 
-# Worksheet WB-5.6-MA — Day 4 Multi-Anomaly Response Form
+# Worksheet WB-9-MA — Multi-Anomaly Response Form
 
 **Use:** if the instructor injects more than one anomaly in a
-pass-set. One row per anomaly; signed by FD at end of recovery.
+block. One row per anomaly; signed by FD at end of recovery.
 
 | Anomaly # | First indicator time | Position to flag it | Procedure invoked | Recovery time (s) | Outcome | FD sig |
 |-----------|---------------------|--------------------:|-------------------|-------------------|---------|--------|
@@ -1171,9 +1148,9 @@ ___________________________________________________________________
 
 ---
 
-# Worksheet WB-5.6-GO — Day 4 Pass-Set Criteria Scorecard
+# Worksheet WB-9-GO — Commissioning Criteria Scorecard
 
-**Assessor:** ______________   **Pass-set:** ☐ Pass-set 1 (Team A) ☐ Pass-set 2 (Team B)
+**Assessor:** ______________   **Team on console:** ☐ Garnet ☐ Grey
 
 | Criterion | ☐ achieved |
 |-----------|:----------:|
@@ -1190,47 +1167,35 @@ ___________________________________________________________________
 
 ---
 
-# Worksheet WB-5.6-OBS — Day 4 Observer Worksheets (axes: Team + Space usage)
+# Worksheet WB-9-OBS — Before You Observe: Commissioning
 
-### Observer worksheet — Team axis
+Observer comments are saved in mission control (**Comment**, at the end of the
+bar) with the time, the card and the step. This sheet is your plan before the
+block, and the questions you answer at the end.
 
-**Observer:** _____________
+**Position observed:** _______________   **Team observed:** ☐ Garnet ☐ Grey
 
-| Item | Note |
-|------|------|
-| Did each position know its role? | |
-| Was the FD authoritative? | |
-| Anyone over-loaded or under-utilised? | |
-| Did anyone do another position's job? | |
-| Was fatigue handled (breaks, water)? | |
-| How did the team handle disagreement? | |
+### Before the block
 
-**Worked well:** ________________________   **Could improve:** _______________________
+**The card steps at this position that matter most, and why:** _______________
 
-**Specific recommendation:** _________________________________________
+**What "done well" looks like at those steps:** _______________
 
-### Observer worksheet — Space-usage axis
+**The tag you will watch first (P, C, D, T or A), and why:** _______________
 
-**Observer:** _____________
+### After the block
 
-| Item | Note |
-|------|------|
-| Console layout — could every position see what they needed? | |
-| Line of sight — could FD see all positions? | |
-| Distractions (phones, side talk, music)? | |
-| Lighting, temperature, noise — issues? | |
-| Movement around the room (procedures, water) | |
-| Physical comfort — chairs, monitors, posture | |
+**The moment you learned most from watching:** _______________
 
-**Worked well:** ________________________   **Could improve:** _______________________
+**One thing this position did that you will copy:** _______________
 
-**Specific recommendation:** _________________________________________
+**One thing you would suggest they try differently, and why:** _______________
 
 ---
 
-# Worksheet WB-5.6-HO — Day 4 Inter-Pass Handover Turnover Form
+# Worksheet WB-9-HO — Handover Between Teams, Commissioning
 
-(Same format as WB-5.5-HO; print 9 copies, one per console
+(Same format as WB-8-HO; print 9 copies, one per console
 position.)
 
 ### Handover — Position: ______________________
@@ -1250,9 +1215,9 @@ position.)
 
 ---
 
-# Worksheet WB-5.6-DB — Day 4 Post-Shift Debrief Reflection
+# Worksheet WB-9-DB — Debrief Reflection, Commissioning
 
-(Same five-question prompt as WB-5.5-DB.)
+(The same five questions as WB-8-DB.)
 
 1. What is one decision you took during the shift that, in
    retrospect, you would not take again? Why?
@@ -1281,28 +1246,250 @@ position.)
 
 ---
 
-# Worksheet WB-5.7-SA — Day 5 Personal Self-Assessment
+# Weeks 10 and 11: The Simulations
+
+**Monday 22 March 2027 (Garnet on console, Grey observing) and Monday 5 April
+2027 (Grey on console, Garnet observing).** There is no class on 29 March.
+
+## In class
+
+Each simulation is a session of routine operations of EOSAT-1, with one
+contingency. One team is on console for the whole session; the other observes,
+one or more observers per position. The instructor plays the ground-station
+network and the mission manager, and answers only in those roles. The failure
+is not announced: its symptoms appear in telemetry. The simulator is paused for
+the break; the operators leave the consoles and the teams do not talk. At 20:00
+the Flight Director gives a handover note. A hot debrief follows: operators
+first, then one observer per position.
+
+## What to think about and decide
+
+- On console: go or no-go at every pass and card, each position answering with a
+  value.
+- What is wrong, and how sure are we? Some symptoms fit two cards; which applies?
+- Act now, or gather more information? Every failure has a cost for waiting and
+  a cost for acting on the wrong cause.
+- What must the handover note say so that another team could continue without
+  asking questions?
+- Observing: what evidence, with times, supports each point of your critique,
+  and what could the operators act on?
+
+## Homework
+
+- On console: your decision log from the live session with your console log, to
+  Brightspace, by the Thursday.
+- Observing: the observer critique report (brief and template on the course
+  site), built from your observation log, to Brightspace, by the Thursday.
+- After week 11: each team prepares its 15-minute mission review (brief on the
+  course site); slides in Brightspace by Monday 12 April at 12:00.
+
+## Worksheets these weeks
+
+WB-10-PLAN before the session; WB-10-N001 at each pass start; WB-8-AT for each
+anomaly (the confirm-each-step pages of the contingency cards are in Appendix
+WB-A); WB-10-N012 for the handover note. Observers use WB-10-PLAN Part B and the
+observer panel in mission control.
+
+---
+
+# Worksheet WB-10-PLAN — Your Plan for the Simulation
+
+**Week:** ☐ 10  ☐ 11   **Team:** ☐ Garnet ☐ Grey   **Position:** _______________
+
+### Part A — On console
+
+**How your crew shares the position (who holds the command key, who reads, who logs):** _______________
+
+**The three parameters you will watch most, and their limits:** _______________
+
+**The contingency cards whose symptoms would show first at your position:** _______________
+
+**What you will say on the loop when you see something wrong (first words):** _______________
+
+### Part B — Observing
+
+**The operators you observe, and what you will look for in their first pass:** _______________
+
+**The tag you expect to use most (P, C, D, T or A), and why:** _______________
+
+**How you will keep times precise enough for the critique:** _______________
+
+### Part C — For the hot debrief
+
+**What we saw:** _______________
+
+**What we did:** _______________
+
+**What we would do again, or differently:** _______________
+
+---
+
+# Worksheet WB-10-N001 — NOM-001 Pass Startup (confirm each step)
+
+**Use:** at the start of every routine pass in weeks 10 and 11, and
+whenever a block starts from a new acquisition.
+
+**Operator:** ___________________   **Pass:** ___________________
+
+| # | Owner | Action | Expected verification | ☐ done | Note / actual value |
+|---|-------|--------|----------------------|:------:|---------------------|
+| 1 | FDIR / Systems | Verify OBC status: `HK_REQUEST(sid=4)` (S3.27) | `obdh.mode` (0x0300) = 0 (NOMINAL) and `obdh.cpu_load` (0x0302) < 80 % within 10 s; `obdh.uptime` (0x0308) consistent with the last known value. `obdh.mode` ≠ 0: abort the pass, run CTG-010 | ☐ | |
+| 2 | Power & Thermal | Verify EPS health: `HK_REQUEST(sid=1)` | `eps.bat_soc` (0x0101) > 50 %; `eps.bus_voltage` (0x0105) > 30.9 V; `eps.power_gen` (0x0107) > `eps.power_cons` (0x0106). Either limit missed: CTG-005, no payload operations | ☐ | |
+| 3 | Flight Dynamics | Verify AOCS pointing: `HK_REQUEST(sid=2)` | `aocs.mode` (0x020F) in {4, 8} (NOMINAL, or ECLIPSE on the shadow side); `aocs.att_error` (0x0217) < 1.0° (allow 400 s to re-converge after a disturbance); `aocs.rate_roll` (0x0204) and `aocs.rate_yaw` (0x0206) within ±0.05°/s; `aocs.rate_pitch` (0x0205) in [0.043, 0.083]°/s — nadir tracking carries the orbit rate, +0.063°/s | ☐ | |
+| 4 | TT&C | Establish the link; no transponder switch at a routine pass (keep the selected unit) | `ttc.link_status` (0x0501) = **2** (LOCKED) within 15 s; TT&C page (ground): `ttc.rssi` (0x0502) > −126 dBm, `ttc.link_margin` (0x0503) > 3.0 dB. No link in 15 s: `TTC_SWITCH_REDUNDANT` and verify again; both fail → TT&C anomaly | ☐ | |
+| 5 | FDIR / Systems | Full housekeeping collection: `HK_REQUEST` (S3.27) of SIDs 1 EPS, 2 AOCS, 3 TCS, 4 OBDH, 5 Payload, 6 TT&C | all six packets within 30 s; no out-of-limit parameter flagged by the MCS limit checker | ☐ | |
+| 6 | Payload | Payload preparation, only if imaging or a downlink is planned: `PAYLOAD_SET_MODE(mode=1)` STANDBY (S8.1 func 26) | `payload.mode` (0x0600) = 1 within 20 s; `tcs.cooler_fpa` (0x040C) = 0 (STANDBY does not run the cooler; it is switched on as the imaging preparation, NOM-002 step 2); `payload.store_used` (0x0604) < 90 % | ☐ | not planned ☐ |
+| 7 | FD | Pass readiness declaration: poll each position GO / NO-GO | EPS: SoC > 50 %, bus > 30.9 V, margin positive · AOCS: NOMINAL, error < 1°, roll and yaw rates < 0.05°/s, pitch at the orbit rate · TT&C: link up, RSSI > −126 dBm, margin > 3 dB · TCS: every zone inside the limits on the TCS page · OBDH: NOMINAL, CPU < 80 % · Payload: STANDBY if needed, store < 90 %. Any NO-GO: its off-nominal procedure first | ☐ | |
+
+On-demand reads are `HK_REQUEST` (S3.27); periodic reporting is switched on with
+`HK_ENABLE` (S3.5). Only SIDs 1 (EPS) and 11 (beacon) are enabled at boot; the
+others are enabled by the cards that power their subsystems.
+
+No link at step 4 although the ground is nominal: the S-band chain only radiates
+when `ttc.tx_active` (0x0525) = 1, and `ttc.tx_gate_status` (0x052B) names the
+missing permission — that is CTG-019, not this card.
+
+**Off-nominal items observed:** __________________________________
+
+___________________________________________________________________
+
+**FD signature:** ________________   **Time complete:** _________
+
+---
+
+# Worksheet WB-10-N012 — NOM-012 Shift Handover Template
+
+**Use:** at the end of the simulation (20:00 to 20:05) and at any change
+of crew. Outgoing FD reads each row; incoming FD reads back items 3 and 7.
+Target: under 6 minutes.
+
+**Outgoing FD:** _____________   **Incoming FD:** _____________
+**Shift end:** _______________   **Handover start:** _________
+
+| # | Item | Outgoing FD says | Incoming FD reads back? |
+|---|------|------------------|:----------------------:|
+| 1 | Phase and time | | |
+| 2 | Last completed pass | | |
+| 3 | **Open anomalies** (rule name, status, recovery procedure step) | | ☐ |
+| 4 | Open work items (procedures in progress) | | |
+| 5 | Next pass (station, AOS, planned procedures, operator-of-record) | | |
+| 6 | Customer commitments active (imaging and downlinks booked in the planner) | | |
+| 7 | **GO authorisations outstanding** | | ☐ |
+| 8 | Voice-loop tone (team rested / tense / etc.) | | |
+
+**Handover end:** _________   **Duration:** ____ : ____ (target < 6:00)
+
+**Both FDs sign below to acknowledge handover complete.**
+
+Outgoing: ____________________  Incoming: ____________________
+
+---
+
+# Week 12: Mission Reviews, the Course, and the Portfolio
+
+**Monday 12 April 2027.**
+
+## In class
+
+Each team presents a 15-minute mission review of the simulation it ran, with
+what worked well or badly as a team, and takes questions from the other team.
+In mixed groups the class then reviews the course: what to keep, change and
+add, for the design weeks, the operations weeks and the tools. After the break
+the instructor presents the Master of Systems Engineering and its outcomes; you
+place yourself on the outcome levels with evidence from your own logs, and start
+the outline of your individual reflective portfolio.
+
+## What to think about and decide
+
+- What does your team say about itself? The brief asks for what worked badly as
+  well as what worked well, with evidence from logs and observer reports.
+- Where do you sit on each outcome row, and which entry in your logs shows it?
+- GNG 3100: which of your submitted decisions will the portfolio review, and how
+  will you group them? SYS 5186: what question will your critical review ask, and
+  which three sources will you start from (the course textbooks count)?
+
+## Homework
+
+- The individual reflective portfolio (brief for your course code on the course
+  site), to Brightspace by the date given there.
+- Export anything you still need from the tools before the accounts close.
+
+## Worksheets this week
+
+WB-12-FR with your team before the review; WB-12-SA and WB-12-LL during the
+course review; WB-12-PORT for the portfolio outline. The skills self-review
+sheet used in class is on the course site.
+
+---
+
+# Worksheet WB-12-FR — Mission Review Preparation
+
+Each team presents a 15-minute mission review of the simulation it ran, then 5
+minutes of questions from the other team. Use this sheet to collect material
+with your team; the mission-review brief on the course site gives the marking.
+
+### Section 1 — What the simulation asked of us
+
+| Item | What happened | Evidence (log, time, observer comment) |
+|------|---------------|----------------------------------------|
+| Routine passes flown | | |
+| The contingency: first symptom and who saw it | | |
+| The card we chose, and the one we nearly chose | | |
+| State at the handover note | | |
+
+### Section 2 — Telemetry we watched
+
+Three most-watched parameters and their typical values:
+
+1. ___________________________________________________________
+2. ___________________________________________________________
+3. ___________________________________________________________
+
+### Section 3 — Decisions under time pressure
+
+| # | Time | Decision | Who made it | Information we had | What we learned afterwards |
+|---|------|----------|-------------|--------------------|----------------------------|
+| 1 | | | | | |
+| 2 | | | | | |
+| 3 | | | | | |
+
+### Section 4 — What worked well and badly as a team
+
+**Worked well, with evidence:** _______________________________________________
+
+**Worked badly, with evidence:** _______________________________________________
+
+**What the observers saw that we did not:** _______________________________________________
+
+### Section 5 — Recommendations
+
+1. ___________________________________________________________
+2. ___________________________________________________________
+3. ___________________________________________________________
+
+---
+
+# Worksheet WB-12-SA — Operations Self-Assessment
 
 **Name:** _____________________
 
-For each row, score yourself 1–3 (1 = developing, 2 = competent,
-3 = strong). Be honest — the cohort average is 2.0.
+For each row, score yourself 1 to 3 (1 = developing, 2 = competent, 3 = strong)
+and name the evidence: an entry in your console log, a comment an observer made
+on your position, a worksheet, a moment in the debrief.
 
 | Row | Competency | Score (1–3) | Evidence |
 |-----|------------|:-----------:|----------|
 | 1 | Voice-loop discipline | | |
-| 2 | Procedure compliance | | |
+| 2 | Procedure compliance (expected value stated before each command) | | |
 | 3 | Telemetry interpretation | | |
-| 4 | Anomaly response timing | | |
-| 5 | Handover quality | | |
-| 6 | Position rotation completion | | |
-| 7 | Pass-plan quality (Day 1 exercise) | | |
-| 8 | Quiz score / 15 | | |
+| 4 | Anomaly response (first indicator to first action) | | |
+| 5 | Sharing a position (command key, reading, logging) | | |
+| 6 | Handover quality | | |
+| 7 | Observation: comments with times and effects | | |
+| 8 | Observer critique: evidence and recommendations | | |
 | 9 | Debrief contribution | | |
 
-**Total:** ____ / 27   **Honours threshold:** 22
-
-**Three things I am proudest of this week:**
+**Three things I am proudest of in the operations weeks:**
 
 1. ___________________________________________________________
 2. ___________________________________________________________
@@ -1316,12 +1503,13 @@ For each row, score yourself 1–3 (1 = developing, 2 = competent,
 
 ---
 
-# Worksheet WB-5.7-LL — Cohort Lessons-Learned Contribution
+# Worksheet WB-12-LL — Lessons for the Next Class
 
 **Name:** _____________________
 
-Each cohort member adds at least three lessons to the cohort
-register. The register is read by next year's cohort.
+Write at least three lessons for the next class: from the design weeks, the
+operations weeks or the tools. The instructor gathers them during the course
+review and passes them on.
 
 ### Lesson 1
 
@@ -1355,7 +1543,7 @@ register. The register is read by next year's cohort.
 
 ---
 
-# Worksheet WB-5.7-WI — "What If" Branch Reflection
+# Worksheet WB-12-WI — "What If" Branch Reflection
 
 If the instructor ran a branch-replay, fill this in.
 
@@ -1373,112 +1561,42 @@ ___________________________________________________________________
 
 ---
 
-# Worksheet WB-5.7-FR — Final Mission Review Prep
+# Worksheet WB-12-PORT — Portfolio Outline
 
-The cohort produces a 4–6 page CFMR (final mission review) document on Day 5
-afternoon. Use this worksheet to collect material.
+**Course code:** ☐ GNG 3100  ☐ SYS 5186
 
-### Section 1 — Mission objectives
+### Part A — GNG 3100: the decisions you will review
 
-Were the Week 3 objectives met? (Day 5, list each with PASS/FAIL.)
+| Decision (week, id or title) | Group | Why it belongs in the portfolio |
+|------------------------------|-------|---------------------------------|
+| | | |
+| | | |
+| | | |
+| | | |
 
-| Objective | PASS / FAIL | Evidence |
-|-----------|:-----------:|----------|
-| Operated all 9 positions for at least one full pass | ☐ / ☐ | |
-| Ran a planning cycle end-to-end | ☐ / ☐ | |
-| Executed one nominal procedure as lead | ☐ / ☐ | |
-| Executed one contingency procedure as lead | ☐ / ☐ | |
-| Critiqued a peer team's shift | ☐ / ☐ | |
-| Produced a shift log and anomaly ticket | ☐ / ☐ | |
+**How you grouped them, and what each group shows:** _______________
 
-### Section 2 — Telemetry summary across the week
+### Part B — SYS 5186: your question and sources
 
-Three most-watched parameters and their typical values:
+**The question your critical review asks:** _______________
 
-1. ___________________________________________________________
-2. ___________________________________________________________
-3. ___________________________________________________________
+**Three sources to start from (the course textbooks count):** _______________
 
-### Section 3 — Anomalies log
+**The part of the design or the operations it examines:** _______________
 
-| Date | Anomaly | Procedure | Outcome | Root cause |
-|------|---------|-----------|---------|------------|
-| Wed | | | | |
-| Wed | | | | |
-| Thu | | | | |
-| Thu | | | | |
+### Part C — Evidence and plan
 
-### Section 4 — Compliance with ECSS-E-ST-70-11C
+**The evidence from your logs you will use first:** _______________
 
-Tick each clause you can demonstrate compliance with from the
-cohort's shift logs and worksheets.
-
-| Clause area | ☐ |
-|-------------|:-:|
-| 5.1 Operability principles | ☐ |
-| 5.2 Operations preparation | ☐ |
-| 5.3 Procedure design | ☐ |
-| 5.4 Anomaly management | ☐ |
-| 5.5 Reporting and review | ☐ |
-
-### Section 5 — Crew performance self-assessment
-
-(Aggregated from WB-5.7-SA across the cohort.)
-
-| Position | Cohort mean score (1–3) |
-|----------|:-----------------------:|
-| FD | |
-| SPACON | |
-| AOCS | |
-| EPS | |
-| Thermal | |
-| TT&C | |
-| Payload | |
-| FDS | |
-| Ground Seg | |
-| Mission Manager | |
-
-### Section 6 — Recommendations for next cycle
-
-1. ___________________________________________________________
-2. ___________________________________________________________
-3. ___________________________________________________________
+**What you will write first, and when:** _______________
 
 ---
 
-# Worksheet WB-5.7-CE — Course Evaluation
+# Appendix WB-A — Contingency confirm-each-step
 
-**Anonymous.** Drop in the box by the door.
-
-| Item | 1 (poor) | 2 | 3 | 4 | 5 (excellent) |
-|------|:--------:|:-:|:-:|:-:|:-------------:|
-| Lesson-plan structure (Mon/Tue) | ☐ | ☐ | ☐ | ☐ | ☐ |
-| Simulator realism (Wed/Thu) | ☐ | ☐ | ☐ | ☐ | ☐ |
-| Instructor coaching | ☐ | ☐ | ☐ | ☐ | ☐ |
-| Cyberrange facility | ☐ | ☐ | ☐ | ☐ | ☐ |
-| Workbook usefulness | ☐ | ☐ | ☐ | ☐ | ☐ |
-| Pace (too slow / right / too fast) | slow ☐ | ☐ | right ☐ | ☐ | fast ☐ |
-| Confidence to operate a real shift now | low ☐ | ☐ | medium ☐ | ☐ | high ☐ |
-
-**One thing you would change for next year:**
-
-___________________________________________________________________
-
-___________________________________________________________________
-
-**One thing you would keep exactly as it is:**
-
-___________________________________________________________________
-
-___________________________________________________________________
-
----
-
-# Appendix WB-A — Contingency confirm-each-step (Week-3-likely)
-
-The contingency confirm pages below are reference: they sit in
-this workbook so that if the instructor injects a scenario, the
-team has a ready-printed page to follow on the console.
+The contingency confirm pages below are reference: they sit in this workbook so
+that, when the instructor injects a failure in weeks 8 to 11, the team has a
+page to follow on the console. The cards themselves are in mission control.
 
 ## CTG-001 Under-Voltage Load Shed
 
@@ -1490,14 +1608,14 @@ that worked: hold at that level and go straight to step 6.
 
 | # | Owner | Action | Verification | ☐ | Note |
 |---|-------|--------|--------------|:-:|------|
-| 1 | EPS | Detect and confirm, and read what FDIR has already shed: `HK_REQUEST(sid=1)` (S3.27). FD authorises; announce "UNDERVOLTAGE — completing load shed from the ground" | `eps.uv_flag` (0x010E) = 1; record `eps.bus_voltage` (0x0105, expect < 28.4 V), `eps.bat_soc` (0x0101), `eps.bat_voltage` (0x0100), `eps.power_cons` (0x0106), `eps.power_gen` (0x0107), `eps.eclipse_flag` (0x0108), `eps.load_shed_stage` (0x0134), and `eps.pl_payload` (0x0113), `eps.pl_fpa_cooler` (0x0114), `eps.pl_ttc_tx` (0x0112), `eps.pl_aocs_wheels` (0x0117): 1 = still ON, 0 = already shed | ☐ | stage: __ V: __ |
-| 2 | EPS | Priority 1, payload OFF (payload line still ON): `PAYLOAD_SET_MODE(mode=0)` (S8.1 func **26**), `HK_REQUEST(sid=5)`, `HK_REQUEST(sid=1)` 30 s later | `payload.mode` (0x0600) = 0 within 10 s; `eps.power_cons` down; `eps.bus_voltage` recorded | ☐ | V: ____ |
-| 3 | EPS | Priority 2, FPA cooler OFF (cooler line still ON): `FPA_COOLER(on=0)` (func **43**), `GET_PARAM(param_id=0x040C)`, `HK_REQUEST(sid=3)`, `HK_REQUEST(sid=1)` 30 s later | `tcs.cooler_fpa` (0x040C) = 0 within 5 s; `eps.power_cons` down about 15 W; `eps.bus_voltage` recorded | ☐ | V: ____ |
-| 4 | EPS | Priority 3, transmitter OFF (`ttc_tx` line still ON): `TTC_PA_OFF` (func **67**), `HK_REQUEST(sid=6)`, `HK_REQUEST(sid=1)` 30 s later | `ttc.pa_on` (0x0516) = 0 within 5 s; `eps.power_cons` down about 20 W; `eps.bus_voltage` recorded. The S-band downlink is now gone; uplink stays | ☐ | V: ____ |
-| 5 | EPS | Priority 4, wheels line OFF (still ON): `EPS_POWER_OFF(line_index=7)` (func **20**), `HK_REQUEST(sid=1)` 30 s later | `eps.pl_aocs_wheels` (0x0117) = 0 within 5 s; `eps.bus_voltage` recorded. Active attitude control is lost | ☐ | V: ____ |
-| 5B | EPS | Last resort only, every level taken and the bus still falling — OBC EMERGENCY: `OBC_SET_MODE(mode=2)` (func **50**), `HK_REQUEST(sid=4)` | `obdh.mode` (0x0300) = 2 within 15 s | ☐ | not needed ☐ |
-| 6 | EPS | Monitor recovery: `HK_REQUEST(sid=1)` every 60 s | `eps.bus_voltage` and `eps.bat_soc` trending up; `eps.power_gen` > 0 W in sunlight; `eps.bat_current` (0x0109) positive (charging). Restore when bus > 32.1 V **and** SoC > 40 % | ☐ | time: ____ |
-| 7 | EPS | Restore in reverse priority, bus stable 5 min between loads, each line powered before its unit: `EPS_POWER_ON(line_index=7)` (+ `AOCS_SET_MODE(mode=2)` only if `aocs.mode` (0x020F) = 0); `EPS_POWER_ON(line_index=2)` if `eps.pl_ttc_tx` = 0, then `TTC_PA_ON`; `EPS_POWER_ON(line_index=4)` if `eps.pl_fpa_cooler` = 0, the cooler itself left OFF (it runs only for imaging preparation; the STANDBY command below would switch it off); `EPS_POWER_ON(line_index=3)` if `eps.pl_payload` = 0, then `PAYLOAD_SET_MODE(mode=1)` | `eps.pl_aocs_wheels` = 1 within 5 s; after each load `eps.bus_voltage` > 31.5 V and `eps.bat_soc` > 35 %; all loads back, power budget positive | ☐ | |
+| 1 | Power & Thermal | Detect and confirm, and read what FDIR has already shed: `HK_REQUEST(sid=1)` (S3.27). FD authorises; announce "UNDERVOLTAGE — completing load shed from the ground" | `eps.uv_flag` (0x010E) = 1; record `eps.bus_voltage` (0x0105, expect < 28.4 V), `eps.bat_soc` (0x0101), `eps.bat_voltage` (0x0100), `eps.power_cons` (0x0106), `eps.power_gen` (0x0107), `eps.eclipse_flag` (0x0108), `eps.load_shed_stage` (0x0134), and `eps.pl_payload` (0x0113), `eps.pl_fpa_cooler` (0x0114), `eps.pl_ttc_tx` (0x0112), `eps.pl_aocs_wheels` (0x0117): 1 = still ON, 0 = already shed | ☐ | stage: __ V: __ |
+| 2 | Power & Thermal | Priority 1, payload OFF (payload line still ON): `PAYLOAD_SET_MODE(mode=0)` (S8.1 func **26**), `HK_REQUEST(sid=5)`, `HK_REQUEST(sid=1)` 30 s later | `payload.mode` (0x0600) = 0 within 10 s; `eps.power_cons` down; `eps.bus_voltage` recorded | ☐ | V: ____ |
+| 3 | Power & Thermal | Priority 2, FPA cooler OFF (cooler line still ON): `FPA_COOLER(on=0)` (func **43**), `GET_PARAM(param_id=0x040C)`, `HK_REQUEST(sid=3)`, `HK_REQUEST(sid=1)` 30 s later | `tcs.cooler_fpa` (0x040C) = 0 within 5 s; `eps.power_cons` down about 15 W; `eps.bus_voltage` recorded | ☐ | V: ____ |
+| 4 | Power & Thermal | Priority 3, transmitter OFF (`ttc_tx` line still ON): `TTC_PA_OFF` (func **67**), `HK_REQUEST(sid=6)`, `HK_REQUEST(sid=1)` 30 s later | `ttc.pa_on` (0x0516) = 0 within 5 s; `eps.power_cons` down about 20 W; `eps.bus_voltage` recorded. The S-band downlink is now gone; uplink stays | ☐ | V: ____ |
+| 5 | Power & Thermal | Priority 4, wheels line OFF (still ON): `EPS_POWER_OFF(line_index=7)` (func **20**), `HK_REQUEST(sid=1)` 30 s later | `eps.pl_aocs_wheels` (0x0117) = 0 within 5 s; `eps.bus_voltage` recorded. Active attitude control is lost | ☐ | V: ____ |
+| 5B | Power & Thermal | Last resort only, every level taken and the bus still falling — OBC EMERGENCY: `OBC_SET_MODE(mode=2)` (func **50**), `HK_REQUEST(sid=4)` | `obdh.mode` (0x0300) = 2 within 15 s | ☐ | not needed ☐ |
+| 6 | Power & Thermal | Monitor recovery: `HK_REQUEST(sid=1)` every 60 s | `eps.bus_voltage` and `eps.bat_soc` trending up; `eps.power_gen` > 0 W in sunlight; `eps.bat_current` (0x0109) positive (charging). Restore when bus > 32.1 V **and** SoC > 40 % | ☐ | time: ____ |
+| 7 | Power & Thermal | Restore in reverse priority, bus stable 5 min between loads, each line powered before its unit: `EPS_POWER_ON(line_index=7)` (+ `AOCS_SET_MODE(mode=2)` only if `aocs.mode` (0x020F) = 0); `EPS_POWER_ON(line_index=2)` if `eps.pl_ttc_tx` = 0, then `TTC_PA_ON`; `EPS_POWER_ON(line_index=4)` if `eps.pl_fpa_cooler` = 0, the cooler itself left OFF (it runs only for imaging preparation; the STANDBY command below would switch it off); `EPS_POWER_ON(line_index=3)` if `eps.pl_payload` = 0, then `PAYLOAD_SET_MODE(mode=1)` | `eps.pl_aocs_wheels` = 1 within 5 s; after each load `eps.bus_voltage` > 31.5 V and `eps.bat_soc` > 35 %; all loads back, power budget positive | ☐ | |
 
 With the S-band PA off, the **UHF beacon survives**: it is a separate radio, so
 HK SID 11 keeps arriving (PUS page, S3 HK, Observed column). Nothing that FDIR or
@@ -1517,6 +1635,28 @@ this card opened comes back by itself: step 7 re-powers each line explicitly.
 
 There is no SAFE_POINT mode; mode 1 is SAFE_BOOT, a post-boot propagate-only
 state, not a recovery target. A star-tracker fault follows CTG-008.
+
+## CTG-003 TTC Link Loss Recovery
+
+Link loss is confirmed when `ttc.link_status` = 0 for more than 30 s after the
+predicted AOS, or when an established link drops mid-pass. Every command after
+step 1 is sent **blind**: no telemetry is expected until the link returns.
+
+| # | Owner | Action | Expected verification | ☐ done | Note / actual value |
+|---|-------|--------|----------------------|:------:|---------------------|
+| 1 | TT&C | Confirm the link loss is not a ground issue: antenna tracking, uplink transmitter power, receiver lock, Doppler pre-compensation, local RFI or weather | ground fault → resolve locally; ground confirmed nominal → spacecraft-side recovery | ☐ | |
+| 2 | TT&C | Re-acquire on the primary transponder: blind `HK_REQUEST(sid=6)` (S3.27), wait 30 s | `ttc.link_status` (0x0501) = **2** (LOCKED) within 30 s; TT&C page (ground): `ttc.rssi` (0x0502) > −126 dBm. Link back → step 5; no response → step 3 | ☐ | |
+| 3 | TT&C | Switch to the redundant transponder: blind `TTC_SWITCH_REDUNDANT` (S8.1 func 64), wait 45 s | `ttc.link_status` = 2 within 45 s; `ttc.mode` (0x0500) shows the redundant unit. Link back → step 5; none → step 4 | ☐ | |
+| 4 | TT&C | Second attempt on the primary: blind `TTC_SWITCH_PRIMARY` (S8.1 func 63), wait 45 s | `ttc.link_status` = 2 within 45 s. Link back → step 5; still none after both units → step 6 | ☐ | |
+| 5 | TT&C | Verify link quality and subsystem health: `HK_REQUEST(sid=6)`, `HK_REQUEST(sid=1)`, `HK_REQUEST(sid=4)` | `ttc.link_status` = 2; TT&C page (ground): `ttc.rssi` > −126 dBm, `ttc.link_margin` (0x0503) > 3.0 dB; active unit `ttc.mode` (0x0500) recorded; `eps.bus_voltage` (0x0105) > 30.9 V; `obdh.mode` (0x0300) not SAFE or EMERGENCY. Margin > 3 dB and all nominal → recovered | ☐ | unit: ____ |
+| 6 | TT&C | Escalation, no link: log every blind command with its time; notify the Mission Director and Flight Dynamics; book the next pass; record the time of the last **accepted** telecommand (last S1.1) | first passes planned after T+24 h and T+48 h: the command-loss timer `ttc.time_since_last_tc` (0x053D, FDIR TTC-01) switches to the OTHER transponder 24 h after the last accepted TC (event CMD_LOSS_TIMEOUT 0x0514) and again every further 24 h. No link after two consecutive passes → **EMG-004** | ☐ | last S1.1: ____ |
+
+Blind commands that are not received do not restart the command-loss timer.
+When the link returns, send a telecommand at once, or the timer switches away
+from the working unit 24 h later. With both transponders failed the link is
+really cut — no telecommand is received and nothing is transmitted, beacon
+included — and nothing from the ground can recover it: escalate to EMG-004 and
+keep listening.
 
 ## CTG-007 Reaction Wheel Anomaly
 
@@ -1689,16 +1829,16 @@ radiating throughout.
 
 ---
 
-# Appendix WB-B — End-of-Week Shift Log (cohort copy)
+# Appendix WB-B — End-of-Session Shift Log
 
-**Use:** completed by the FD at end of every shift. One sheet per
-shift. Goes into cohort archive.
+**Use:** completed by the FD at the end of every session on console. One
+sheet per session. It goes to the team's mission review.
 
 | Field | Entry |
 |-------|-------|
 | Shift date | |
 | Shift FD | |
-| Team | ☐ Borealis ☐ Austral |
+| Team | ☐ Garnet ☐ Grey |
 | Pass(es) covered | |
 | Procedures executed | |
 | Anomalies (count + ticket IDs) | |
@@ -1712,41 +1852,29 @@ shift. Goes into cohort archive.
 
 # Appendix WB-C — Workbook self-check
 
-At end of Week 3, the workbook should contain:
+At the end of week 11, the operations part of the workbook should contain:
 
-- ☐ WB-5.0 orientation check (filled before Monday)
-- ☐ WB-5.1 seven position score cards (one per MCS console)
-- ☐ WB-5.3-PP pass-plan exercise output
-- ☐ WB-5.4-VL voice-loop drill responses
-- ☐ WB-5.4-N001 NOM-001 confirm-each-step (one per pass)
-- ☐ WB-5.4-C003 CTG-003 confirm-each-step (if invoked)
-- ☐ WB-5.4-N012 NOM-012 handover (one per handover)
-- ☐ WB-5.4-FD flight-dynamics workshop output
-- ☐ WB-5.4-Q quiz response sheet (graded)
-- ☐ WB-5.5-PB LEOP pre-pass briefing checklist (one per pass)
-- ☐ WB-5.5-L001 / -L006 / -L002 / -L007 / -L005 confirm-each-step (one each per pass operated)
-- ☐ WB-5.5-AT anomaly tickets (≥ 1 per pass operated)
-- ☐ WB-5.5-GO end-of-pass scorecard
-- ☐ WB-5.5-OBS observer worksheet (one per pass observed)
-- ☐ WB-5.5-HO inter-pass handover (one per position)
-- ☐ WB-5.5-DB debrief reflection
-- ☐ WB-5.6-PB pre-pass-set briefing
-- ☐ WB-5.6-C001 through WB-5.6-C012 confirm-each-step (one each)
-- ☐ WB-5.6-FPA cool-down monitor sheet
-- ☐ WB-5.6-FL First Light assessment
-- ☐ WB-5.6-MA multi-anomaly form (if applicable)
-- ☐ WB-5.6-GO pass-set scorecard
-- ☐ WB-5.6-OBS observer worksheet
-- ☐ WB-5.6-HO inter-pass handover
-- ☐ WB-5.6-DB debrief reflection
-- ☐ WB-5.7-SA personal self-assessment
-- ☐ WB-5.7-LL ≥ 3 cohort lessons-learned contributions
-- ☐ WB-5.7-WI what-if reflection (if a branch replay ran)
-- ☐ WB-5.7-FR final mission review prep (cohort copy)
-- ☐ WB-5.7-CE course evaluation (anonymous; in the box)
-- ☐ WB-A contingency confirm-each-step pages used as needed
-- ☐ WB-B shift log per shift
+- ☐ WB-7-ORIENT orientation check (before week 7)
+- ☐ WB-7-POSITIONS seven position cards
+- ☐ WB-7-VL voice-loop drill responses
+- ☐ WB-7-L001 LEOP-001 confirm-each-step (one per pass flown)
+- ☐ WB-8-PB LEOP briefing checklist (one per block on console)
+- ☐ WB-8-L002 / -L007 / -L005 / -L006 / -L003 confirm-each-step (one each per card flown)
+- ☐ WB-8-AT anomaly tickets (one per anomaly, weeks 8 to 11)
+- ☐ WB-8-GO and WB-9-GO scorecards
+- ☐ WB-8-OBS and WB-9-OBS observer plans
+- ☐ WB-8-HO and WB-9-HO handovers between teams
+- ☐ WB-8-DB and WB-9-DB debrief reflections
+- ☐ WB-9-PB commissioning briefing
+- ☐ WB-9-C001 to WB-9-C012 confirm-each-step (for the cards flown)
+- ☐ WB-9-FPA cool-down monitor sheet
+- ☐ WB-9-FL First Light assessment
+- ☐ WB-9-MA multi-anomaly form (if applicable)
+- ☐ WB-10-PLAN plan for each simulation
+- ☐ WB-10-N001 NOM-001 confirm-each-step (one per pass on console)
+- ☐ WB-10-N012 handover note (if you were Flight Director)
+- ☐ WB-A contingency confirm-each-step pages used
+- ☐ WB-B shift log per session on console
+- ☐ Console log and observation log exported after every session
 
-**FD signature at end of Week 3:** _______________________
-
-**Workbook handed to instructor:** ____ : ____ (UTC)
+**Checked by (name):** _______________________

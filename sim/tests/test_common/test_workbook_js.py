@@ -76,7 +76,7 @@ def test_runner_results(tmp_path):
 def test_runs_ticks_and_progress(tmp_path):
     out = run("""
       const mk = (key, run, result, ts, extra = {}) => ({id: key + run + ts, kind: "worksheet", ts,
-        worksheet: {id: "WB-5.4-N001", q: key, instance: run, checked: result === "pass"},
+        worksheet: {id: "WB-10-N001", q: key, instance: run, checked: result === "pass"},
         check: {key, run, result, ...extra}});
       const es = [mk("s1", "1", "pass", "2026-11-02T10:00:00.000Z"),
                   mk("s2", "1", "nogo", "2026-11-02T10:01:00.000Z"),
@@ -85,10 +85,10 @@ def test_runs_ticks_and_progress(tmp_path):
                   {...mk("s3", "2", "pass", "2026-11-02T11:01:00.000Z"), id: "older"},
                   {kind: "decision", ts: "2026-11-02T11:03:00.000Z"}];
       const steps = [{key: "s1"}, {key: "s2"}, {key: "s3"}];
-      const t2 = C.ticksFor(es, "WB-5.4-N001", "2");
-      return [C.runIds(es, "WB-5.4-N001"), C.nextRunId(es, "WB-5.4-N001"), C.nextRunId(es, "OTHER"),
+      const t2 = C.ticksFor(es, "WB-10-N001", "2");
+      return [C.runIds(es, "WB-10-N001"), C.nextRunId(es, "WB-10-N001"), C.nextRunId(es, "OTHER"),
               Object.keys(t2).sort(), t2.s3.check.result,
-              C.progress(steps, C.ticksFor(es, "WB-5.4-N001", "1")), C.progress(steps, t2),
+              C.progress(steps, C.ticksFor(es, "WB-10-N001", "1")), C.progress(steps, t2),
               C.isDeviation("nogo"), C.isDeviation("go")];
     """, tmp_path)
     assert out[0] == ["1", "2"] and out[1] == "3" and out[2] == "1"
@@ -125,7 +125,7 @@ def test_every_workbook_string_is_translated():
 
 def test_tools_without_checklists_work_step_sheets_row_by_row():
     """Only the MCS serves /api/logbook/checklist. In the radio view and the
-    orbit tools a confirm-each-step sheet (WB-5.5-L001, WB-5.5-L003…) used to
+    orbit tools a confirm-each-step sheet (WB-7-L001, WB-8-L003…) used to
     call it (404 in the console) and show nothing; it now opens as the
     printed sheet with its step rows."""
     wb = (UI / "workbook.js").read_text(encoding="utf-8")

@@ -4,6 +4,8 @@ Individual. About two pages in total. {{submit:HW06-REFLECT}}
 
 It counts for 5 % of the course grade, as part of the PDR assessment. Parts B and C are read as feedback and are not marked for their content: critical comments cost you nothing.
 
+The reflection is the same for GNG 3100 and SYS 5186 and is marked on rubric row 6.2. What differs for graduate students in the rest of the PDR assessment is set out in the PDR brief.
+
 **Name:** ____________________  **Course code:** GNG 3100 / SYS 5186  **Design role:** ____________________
 
 ## Part A. The design process (about one page)

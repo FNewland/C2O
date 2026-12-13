@@ -1,0 +1,37 @@
+# Routine-day contingency RT-8 (SYS 5186 / GNG 3100 weeks 10-11 shortlist;
+# docs/plan_2027-01/SIM_SESSIONS.md §6). Start it from the instructor console on the
+# routine-day start point (crs-rout-01-day-start or later). It fires when the iodine reservoir passes 75 C during the warm-up of the arc.
+# duration_s is long (8 h of sim time) because the session compresses time between passes
+# and a scenario that ends clears its failures: stop it yourself at the debrief.
+name: 'Routine day RT-8: neutraliser A failure before the arc'
+difficulty: INTERMEDIATE
+duration_s: 28800
+briefing: 'Neutraliser A fails during the reservoir warm-up. PROP_ARM is refused (inhibit bit 8)
+  while the hot reservoir loses iodine vapour. The team switches to neutraliser B and re-arms inside
+  the sunlit window, or safes the system and replans the arc.
+
+  '
+events:
+- condition: 2820 >= 75
+  action: inject
+  params:
+    subsystem: prop
+    failure: neutraliser_failed
+    magnitude: 1.0
+    onset: step
+    branch: 0
+expected_responses:
+- category: detect
+  description: Read the ARM refusal and the inhibit mask bit 8
+- category: isolate
+  description: Identify the failed neutraliser branch
+- category: recover
+  description: Select neutraliser B and re-arm, or safe and replan (CTG-028)
+  tc: PROP_NEUT_SELECT
+  within_s: 1800
+- category: plan
+  description: Record the loss of redundancy and its effect on the remaining arcs
+harmful_commands:
+- tc: PROP_NEUT_SELECT(branch=0)
+  reason: Selects the failed neutraliser
+  penalty: 10

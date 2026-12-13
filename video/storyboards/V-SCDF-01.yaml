@@ -1,5 +1,5 @@
 # Week 2 — from mission need to the first decision records (SpaceCDF wizard).
-# Prepares LW-1.4 parts A–E and the decision records D-1.4-PROBLEM / -OBJECTIVES / -SPACE.
+# Prepares LW-1.1 parts A–E and the decision records D-1.4-PROBLEM / -OBJECTIVES / -SPACE.
 id: V-SCDF-01
 week: 2
 audience: all
@@ -12,11 +12,11 @@ summary:
 apps:
   spacecdf: default
 ties:
-  worksheets: [LW-1.4/A, LW-1.4/B, LW-1.4/C, LW-1.4/E]
+  worksheets: [LW-1.1/B, LW-1.1/C, LW-1.1/D, LW-1.2/B]
   decisions: [D-1.4-PROBLEM, D-1.4-SPACE]
 sources:
   - books/D1-concurrent-spacecraft-design/chapters (§4.1 mission need, §4.2 stakeholders and objectives)
-  - design/configs/worksheets/learner_workbook.yaml (LW-1.4)
+  - design/configs/worksheets/learner_workbook.yaml (LW-1.1)
 
 setup:
   - goto: {app: spacecdf, path: "/?lang={lang}"}
@@ -77,7 +77,7 @@ steps:
             fr: "Les agences de lutte contre les feux reçoivent les alertes dans les 30 minutes suivant l’acquisition, de mai à septembre, entre 48 et 62° N."
     question:
       type: multichoice
-      worksheet: LW-1.4/B
+      worksheet: LW-1.1/C
       text:
         en: "Which of these is a problem statement, not a solution?"
         fr: "Lequel de ces énoncés est un énoncé de problème, et non une solution ?"
@@ -108,7 +108,7 @@ steps:
     do:
       - click: {css: "[data-decision='D-1.4-PROBLEM']"}
       - wait_for: {css: "#c2o-logbook"}
-      - highlight: {target: {css: "#c2o-logbook .c2o-lb-dec-ws, #c2o-logbook :text-matches('Worksheet 1.4|Fiche 1.4')"}, seconds: 3}
+      - highlight: {target: {css: "#c2o-logbook :text-matches('Worksheet 1\\.1|Fiche 1\\.1') >> nth=0"}, seconds: 3}
       - type:
           target: {placeholder: "Why this option? What made the runner-up lose? What would change your mind?"}
           delay_ms: 12
@@ -120,16 +120,10 @@ steps:
     title: {en: "Saving the logbook", fr: "Enregistrer le journal de bord"}
     say:
       en: >-
-        The record is then saved. It is private to the user and stored in this browser, and the
-        server deletes it forty-eight hours after the last entry. At the end of each session,
-        the logbook should therefore be downloaded, either as Markdown, a plain-text format, or
-        as printable HTML, and kept with the workbook. The Worksheets tab lists the worksheet
+        The record is then saved in the logbook, which is private to you. The logbook shows the date on which the server deletes it; for this course it is kept until 14 May 2027. At the end of each session, download it all the same, either as Markdown, a plain-text format, or as printable HTML, and keep it with the workbook. The Worksheets tab lists the worksheet
         sections that correspond to the current step.
       fr: >-
-        La fiche est ensuite enregistrée. Elle est privée et conservée dans ce navigateur, et le
-        serveur la supprime quarante-huit heures après la dernière saisie. À la fin de chaque
-        séance, il faut donc télécharger le journal de bord, en Markdown, un format texte
-        simple, ou en HTML imprimable, et le conserver avec le cahier de travail. L’onglet des
+        La fiche est ensuite enregistrée dans le journal de bord, qui vous est personnel. Le journal indique la date à laquelle le serveur le supprime ; pour ce cours, il est conservé jusqu’au 14 mai 2027. À la fin de chaque séance, téléchargez-le tout de même, en Markdown, un format texte simple, ou en HTML imprimable, et conservez-le avec le cahier de travail. L’onglet des
         fiches liste les sections du cahier qui correspondent à l’étape en cours.
     do:
       - click: {role: button, name: Save decision record}
@@ -172,7 +166,7 @@ steps:
       - highlight: {target: {css: "[data-decision='D-1.4-OBJECTIVES']"}, seconds: 2.5}
     question:
       type: truefalse
-      worksheet: LW-1.4/C
+      worksheet: LW-1.1/D
       answer: false
       text:
         en: "An objective without a way to measure it can still be verified at the preliminary design review (PDR)."
@@ -208,7 +202,7 @@ steps:
       - highlight: {target: {css: "[data-decision='D-1.4-SPACE']"}, seconds: 3}
     question:
       type: reflect
-      worksheet: LW-1.4/E
+      worksheet: LW-1.2/B
       text:
         en: "Which non-space alternative came closest for your own mission, and why did it lose? Write one or two sentences, then copy them into Part E of your workbook."
         fr: "Pour votre propre mission, quelle solution non spatiale s’est approchée le plus, et pourquoi a-t-elle perdu ? Écrivez une ou deux phrases, puis reportez-les dans la partie E de votre cahier."

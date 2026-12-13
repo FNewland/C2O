@@ -29,7 +29,7 @@ pages:
     assessment: A1
     homework: [HW01-READY]
     templates: [H-READINESS]
-    videos: [NEW-ONBOARD]
+    videos: [V-CRS-01]
     purpose:
       en: "The form tells the instructors what you want from the course, the area you lean towards (mechanical, electrical, software, science or another) and what you already know. Design roles in week 2 are assigned from these forms."
       fr: "Le formulaire indique à l'équipe pédagogique ce que vous attendez du cours, le domaine qui vous attire (mécanique, électrique, logiciel, sciences ou autre) et ce que vous savez déjà. Les rôles de conception de la semaine 2 sont attribués à partir de ces formulaires."
@@ -48,66 +48,72 @@ pages:
     assessment: A2
     homework: [HW01-MCR]
     templates: [H-MCR, H-MCR-PPTX]
-    videos: [NEW-MCR]
+    videos: [V-CRS-02]
     purpose:
-      en: "The Mission Concept Review in week 2 checks that everyone understands the mission the class chose in week 1. Each person presents their own understanding, so the class starts the mission-level design from a shared picture."
-      fr: "La revue de concept de mission de la semaine 2 vérifie que chacun comprend la mission choisie par la classe en semaine 1. Chaque personne présente sa propre compréhension, et la classe commence la conception au niveau mission à partir d'une vision commune."
+      en: "The Mission Concept Review in week 2 checks that everyone understands the mission the class chose in week 1. Each person presents their own understanding, so the class starts the mission-level design from a shared picture. The presentations take the first 30 minutes of the class."
+      fr: "La revue de concept de mission de la semaine 2 vérifie que chacun comprend la mission choisie par la classe en semaine 1. Chaque personne présente sa propre compréhension, et la classe commence la conception au niveau mission à partir d'une vision commune. Les présentations occupent les 30 premières minutes du cours."
     produce:
       en: "Five slides, 16:9, presented in one minute: the purpose of the mission; who needs it; the key needs; the key stakeholders; how it might be put together (a very high-level architecture)."
       fr: "Cinq diapositives, 16:9, présentées en une minute : la raison d'être de la mission ; qui en a besoin ; les besoins principaux ; les principales parties prenantes ; comment elle pourrait être construite (une architecture de très haut niveau)."
     steps:
       - en: "Watch the MCR video and read the brief and template."
         fr: "Regardez la vidéo sur la MCR et lisez les consignes et le gabarit."
-      - en: "Start from your week 1 decision log: the need, the alternatives and the three choices made at \"Create mission\"."
-        fr: "Partez de votre journal des décisions de la semaine 1 : le besoin, les options et les trois choix faits à « Créer la mission »."
+      - en: "Start from your week 1 decision log: the need the class chose, the alternatives and the three choices made at \"Create mission\"."
+        fr: "Partez de votre journal des décisions de la semaine 1 : le besoin choisi par la classe, les options et les trois choix faits à « Créer la mission »."
       - en: "Make one slide per question, then rehearse with a timer. One minute goes quickly; keep one idea per slide."
         fr: "Faites une diapositive par question, puis répétez avec un chronomètre. Une minute passe vite ; gardez une idée par diapositive."
-      - en: "Export to PDF and upload. Your slides go into the merged class deck shown at the start of week 2."
-        fr: "Exportez en PDF et déposez. Vos diapositives entrent dans le diaporama commun présenté au début de la semaine 2."
+      - en: "Export to PDF and upload. The instructor builds the merged class deck shown at the start of week 2 from the uploads."
+        fr: "Exportez en PDF et déposez. L'enseignant construit, à partir des dépôts, le diaporama commun présenté au début de la semaine 2."
 
   - id: DLOG
     assessment: A3
     homework: [HW01-DL, HW02-DL, HW03-DL, HW04-DL, HW05-DL, HW08-DL, HW09-DL, HW10-DL, HW11-DL]
     templates: [H-DLOG]
-    videos: [NEW-EXPORT-01]
+    videos: [V-SCDF-25]
     purpose:
       en: "The decision log records each decision you took part in, the options you looked at and the reasons for the choice. It is the evidence for your portfolio at the end of the course."
       fr: "Le journal des décisions consigne chaque décision à laquelle vous avez participé, les options examinées et les raisons du choix. Il sert de preuve pour votre portfolio en fin de cours."
     produce:
-      en: "Each week with a log due, a PDF exported from the logbook of the tool you used that week (SpaceCDF in the design weeks, the operations logbook in the operations weeks)."
-      fr: "Chaque semaine où un journal est dû, un PDF exporté du carnet de bord de l'outil utilisé cette semaine-là (SpaceCDF pendant les semaines de conception, le carnet d'exploitation pendant les semaines d'exploitation)."
+      en: "Each week with a log due, one PDF. Design weeks: downloaded from SpaceCDF (Seats › Decision log › Download PDF), already named ON27_W<week>_DL_<Family>_<Given>.pdf, with your name, role and mission in the header and an AI-use note under each decision. Operations weeks: your console log from mission control (My console log), printed to PDF under the same name."
+      fr: "Chaque semaine où un journal est dû, un PDF. Semaines de conception : téléchargé de SpaceCDF (Postes › Journal des décisions › Télécharger le PDF), déjà nommé ON27_W<semaine>_DL_<Nom>_<Prénom>.pdf, avec votre nom, votre rôle et la mission en en-tête et une note sur l'usage de l'IA sous chaque décision. Semaines d'exploitation : votre journal de console du contrôle de mission (Mon journal de console), imprimé en PDF sous le même nom."
     steps:
-      - en: "Record decisions in the logbook during class, as they are taken."
-        fr: "Consignez les décisions dans le carnet de bord pendant le cours, au moment où elles sont prises."
-      - en: "After class, complete each entry: the options, the choice, the reason, who was involved and any AI use."
-        fr: "Après le cours, complétez chaque entrée : les options, le choix, la raison, qui y a participé et toute utilisation de l'IA."
-      - en: "Export the week's log to PDF (the export video shows how), name it as shown below and upload it."
-        fr: "Exportez le journal de la semaine en PDF (la vidéo sur l'export montre comment), nommez-le comme indiqué ci-dessous et déposez-le."
+      - en: "During class, save each decision as it is taken in the logbook's Now box (what was decided or changed, what else was considered, why). Full record opens the complete decision record."
+        fr: "Pendant le cours, consignez chaque décision au moment où elle est prise dans l'encadré Actuel du journal de bord (ce qui a été décidé ou modifié, ce qui a aussi été envisagé, pourquoi). Fiche complète ouvre la fiche de décision entière."
+      - en: "Open Seats › Decision log. Leave Whose decisions on Mine and check that From and To cover the class week."
+        fr: "Ouvrez Postes › Journal des décisions. Laissez Décisions de qui sur Les miennes et vérifiez que Du et Au couvrent la semaine du cours."
+      - en: "Under each decision, fill How you used AI for this decision (or write none) and Save."
+        fr: "Sous chaque décision, remplissez Comment vous avez utilisé l'IA pour cette décision (ou écrivez aucun) et Enregistrer."
+      - en: "Download PDF (the export video shows the screens), keep the file name it comes with and upload it."
+        fr: "Télécharger le PDF (la vidéo sur l'export montre les écrans), gardez le nom de fichier proposé et déposez-le."
 
   - id: PDR
     assessment: A4
     homework: [HW06-PDRDECK, HW06-PDRREP]
+    rubrics: ["1.2", "1.3", "3.1", "3.2", "3.4", "2.4", "4.4"]
     templates: [H-PDR, H-PDR-BOARD]
-    videos: [NEW-PDR, NEW-EXPORT-02]
+    videos: [V-CRS-03, V-SCDF-27, V-SCDF-26]
     purpose:
-      en: "The Preliminary Design Review in week 6 is the whole class presenting its design at the top level and for each subsystem. The board checks that the design meets the requirements with margin, that the interfaces are agreed and that the open risks have owners."
-      fr: "La revue de conception préliminaire de la semaine 6 est la présentation de la conception par toute la classe, au niveau global puis pour chaque sous-système. Le comité vérifie que la conception satisfait les exigences avec marge, que les interfaces sont convenues et que chaque risque ouvert a un responsable."
+      en: "The Preliminary Design Review in week 6 is the whole class presenting its design at the top level and for each subsystem. The board checks that the design meets the requirements with margin, that the interfaces are agreed, that the open risks have owners and that every requirement says how it will be verified."
+      fr: "La revue de conception préliminaire de la semaine 6 est la présentation de la conception par toute la classe, au niveau global puis pour chaque sous-système. Le comité vérifie que la conception satisfait les exigences avec marge, que les interfaces sont convenues, que chaque risque ouvert a un responsable et que chaque exigence dit comment elle sera vérifiée."
     produce:
-      en: "A merged presentation deck (one per class, due before the class on the PDR day) and the PDR report (due the Thursday of week 6). The individual reflection is on its own page."
-      fr: "Un diaporama commun (un pour la classe, dû avant le cours le jour de la PDR) et le rapport de PDR (dû le jeudi de la semaine 6). La réflexion individuelle a sa propre page."
+      en: "A merged presentation deck (one per class, due before the class on the PDR day) and the PDR report (due the Thursday of week 6), with the verification matrix and the test plan as corrected by the team in its annex. The individual reflection is on its own page."
+      fr: "Un diaporama commun (un pour la classe, dû avant le cours le jour de la PDR) et le rapport de PDR (dû le jeudi de la semaine 6), avec en annexe la matrice de vérification et le plan d'essais corrigé par l'équipe. La réflexion individuelle a sa propre page."
     steps:
       - en: "Read the PDR brief and watch the PDR video in week 3, so each subteam knows what it must show."
         fr: "Lisez les consignes de la PDR et regardez la vidéo sur la PDR en semaine 3, pour que chaque sous-équipe sache ce qu'elle doit montrer."
-      - en: "In week 5, resolve the conflicts between subsystems and freeze the numbers you will present."
-        fr: "En semaine 5, réglez les conflits entre sous-systèmes et figez les chiffres que vous présenterez."
-      - en: "Export the budgets, requirements and decisions from SpaceCDF (see the export video) and build your subteam's slides into the merged deck."
-        fr: "Exportez les bilans, les exigences et les décisions de SpaceCDF (voir la vidéo sur l'export) et intégrez les diapositives de votre sous-équipe au diaporama commun."
+      - en: "In weeks 2 to 4, say how each need and each requirement will be verified as you write it; in weeks 3 and 4, write each licensing and regulatory obligation as a requirement with its verification."
+        fr: "Aux semaines 2 à 4, dites comment chaque besoin et chaque exigence seront vérifiés au moment de les rédiger ; aux semaines 3 et 4, rédigez chaque obligation de licence ou de réglementation comme une exigence avec sa vérification."
+      - en: "In week 5, resolve the conflicts between subsystems, agree the test plan, close or waive the verification gaps, and freeze the numbers you will present."
+        fr: "En semaine 5, réglez les conflits entre sous-systèmes, convenez du plan d'essais, comblez les lacunes de vérification ou consignez une dérogation, et figez les chiffres que vous présenterez."
+      - en: "Export the budgets, requirements, decisions, the verification matrix and the draft test plan from SpaceCDF (see the export video) and build your subteam's slides into the merged deck."
+        fr: "Exportez de SpaceCDF les bilans, les exigences, les décisions, la matrice de vérification et l'ébauche du plan d'essais (voir la vidéo sur l'export) et intégrez les diapositives de votre sous-équipe au diaporama commun."
       - en: "After the review, write up the report with the board's actions and upload it."
         fr: "Après la revue, rédigez le rapport avec les actions du comité et déposez-le."
 
   - id: REFLECT
     assessment: A4
     homework: [HW06-REFLECT]
+    rubrics: ["6.2"]
     templates: [H-REFLECT]
     videos: []
     purpose:
@@ -128,7 +134,7 @@ pages:
     assessment: A5
     homework: [HW07-FPL]
     templates: [H-FIRSTPASS, H-OPS-ROLES]
-    videos: [NEW-OPS-INTRO, NEW-OPS-TOOLS]
+    videos: [V-OPS-14, V-OPS-15]
     purpose:
       en: "In week 7 the class walks through the first pass of EOSAT-1 together. The first-pass log shows that you can follow a pass from your position: what you saw, what was commanded, what was checked."
       fr: "En semaine 7, la classe parcourt ensemble le premier passage d'EOSAT-1. Le journal du premier passage montre que vous savez suivre un passage depuis votre poste : ce que vous avez vu, ce qui a été commandé, ce qui a été vérifié."
@@ -147,7 +153,7 @@ pages:
     assessment: A5
     homework: [HW08-OBS, HW09-OBS]
     templates: [H-OBSLOG]
-    videos: [NEW-OPS-TEAMS]
+    videos: [V-OPS-16]
     purpose:
       en: "In weeks 8 and 9 each team spends part of the LEOP and commissioning walkthroughs observing the other team's positions. The observation log trains you to watch a console closely and to write comments an operator can use."
       fr: "En semaines 8 et 9, chaque équipe passe une partie des parcours de LEOP et de mise en service à observer les postes de l'autre équipe. Le journal d'observation vous entraîne à suivre une console de près et à écrire des commentaires utiles à l'opérateur."
@@ -164,18 +170,18 @@ pages:
     assessment: A6
     homework: [HW10-DL, HW11-DL]
     templates: [H-SIMRULES]
-    videos: [NEW-SIM-BRIEF]
+    videos: [V-CRS-04]
     purpose:
-      en: "In weeks 10 and 11 one team runs EOSAT-1 on console for the whole session while the other team observes, then the teams swap. The instructor injects failures. Your work at the console is assessed in class."
-      fr: "En semaines 10 et 11, une équipe exploite EOSAT-1 aux consoles pendant toute la séance pendant que l'autre observe, puis les équipes échangent. L'instructeur injecte des pannes. Votre travail à la console est évalué en classe."
+      en: "In weeks 10 and 11 one team runs EOSAT-1 on console for the whole session while the other team observes, then the teams swap. Both evenings fly a routine day of operations from the first contact of the morning: pass start-up, a downlink, an imaging session, an orbit-maintenance arc with the iodine thruster, the post-burn checks and a handover. Expect the unexpected: the instructor plays the station network and the mission manager. Your work at the console is assessed in class."
+      fr: "En semaines 10 et 11, une équipe exploite EOSAT-1 aux consoles pendant toute la séance pendant que l'autre observe, puis les équipes échangent. Les deux soirées déroulent une journée d'opérations de routine dès le premier contact du matin : mise en route du passage, un vidage, une prise de vue, un arc de maintien d'orbite avec le propulseur à iode, les contrôles après poussée et une relève. L'imprévu fait partie de la journée : l'enseignant joue le réseau de stations et le responsable de mission. Votre travail à la console est évalué en classe."
     produce:
       en: "Your work at the console, and the decision log of the session you operated (uploaded as in the weekly decision logs)."
       fr: "Votre travail à la console, et le journal des décisions de la séance que vous avez exploitée (déposé comme les journaux hebdomadaires)."
     steps:
-      - en: "Read the simulation brief and watch the simulation-day video before week 10."
-        fr: "Lisez les consignes de la simulation et regardez la vidéo sur le jour de simulation avant la semaine 10."
-      - en: "Know the cards your position leads in LEOP and commissioning, and your call sign on the loop."
-        fr: "Connaissez les fiches que votre poste dirige en LEOP et en mise en service, et votre indicatif sur la boucle."
+      - en: "Read the simulation brief, watch the simulation-day video and read chapter 16 of Book 2 (Routine Operations) before week 10."
+        fr: "Lisez les consignes de la simulation, regardez la vidéo sur le jour de simulation et lisez le chapitre 16 du livre 2 (les opérations de routine) avant la semaine 10."
+      - en: "Know the routine cards your position leads (NOM-001 to NOM-013), where the contingency cards are, and your call sign on the loop. Your team has a practice slot on the routine day after class in week 9."
+        fr: "Connaissez les fiches de routine que votre poste dirige (NOM-001 à NOM-013), l'endroit où se trouvent les fiches de contingence, et votre indicatif sur la boucle. Votre équipe dispose d'un créneau d'entraînement sur la journée de routine après le cours de la semaine 9."
       - en: "On the day, log decisions as you take them. Export the log after the session and upload it."
         fr: "Le jour venu, consignez les décisions au moment où vous les prenez. Exportez le journal après la séance et déposez-le."
 
@@ -221,7 +227,7 @@ pages:
     assessment: A9
     homework: [HW12-PORT]
     templates: [H-PORTFOLIO-UG, H-SKILLS]
-    videos: [NEW-PORTFOLIO]
+    videos: [V-CRS-05]
     level: ug
     title:
       en: "Individual reflective portfolio (GNG 3100)"
@@ -244,7 +250,7 @@ pages:
     assessment: A9
     homework: [HW12-PORT]
     templates: [H-PORTFOLIO-GRAD, H-SKILLS]
-    videos: [NEW-PORTFOLIO]
+    videos: [V-CRS-05]
     level: grad
     title:
       en: "Individual reflective portfolio (SYS 5186)"

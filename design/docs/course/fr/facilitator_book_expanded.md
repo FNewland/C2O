@@ -13,6 +13,30 @@ running: "SpaceCDF — Manuel du cours"
 toc: true
 ---
 
+## Note pour l'hiver 2027 (11 décembre 2026)
+
+À l'hiver 2027, ORBIT NORTH se donne en douze séances du lundi (GNG 3100 et SYS 5186). Son
+calendrier, ses plans de séance, ses consignes, ses gabarits et son plan de cours sont dans le
+dossier de cours de l'hiver 2027 (`design/docs/orbit_north/winter2027/` ; pour les étudiants, sur
+le site du cours et sur la page de documentation de c2o.live), ses fiches dans le cahier
+d'exercices du cours, et ses lectures dans les deux manuels libres, *Conception concourante
+d'engins spatiaux* et *Exploitation des missions spatiales*. Pour ce cours, ils remplacent les
+chapitres de séance de ce manuel (séances 1.1 à 5.4), avec leurs horaires, leurs tailles d'équipe
+et leurs descriptions des écrans de SpaceCDF. Les dossiers de préparation par rôle et l'annexe des
+postes restent utiles à lire.
+
+SpaceCDF a changé depuis la rédaction de ce manuel. Les rôles sont distincts des personnes :
+plusieurs personnes peuvent tenir un même rôle, et tout le monde peut être Client en même temps.
+La page de création de la mission ne demande que trois choix (type d'engin spatial, type d'orbite,
+option de lancement). Chaque rôle dispose d'une liste de tâches par semaine, avec une aide pour
+chaque tâche. Une analyse attend que ses entrées soient confirmées par les rôles qui en sont
+responsables, et une valeur par défaut acceptée est consignée. Le journal de bord reste ouvert,
+avec un onglet « Actuel », et le journal des décisions s'exporte par personne (Postes › Journal
+des décisions › Télécharger le PDF). EOSAT-1 embarque désormais un propulseur ionique à grilles à
+iode (`docs/compliance/EOSAT1_IODINE_BASELINE.md`) : les passages qui décrivent son module à
+monergol vert (chapitre 3.2 et annexe des postes) ne sont plus à jour. Là où ce manuel et l'outil
+diffèrent, suivez l'outil et le dossier de cours.
+
 ## Comment utiliser ce manuel
 
 Ce manuel constitue le volume de cours de SpaceCDF. Il accompagne le

@@ -34,6 +34,9 @@ import { SeatDrawer } from './seats/SeatDrawer'
 import { ClassBoard } from './seats/ClassBoard'
 import { useSeatStore } from './seats/api'
 import { useSeatBootstrap } from './seats/hooks'
+import { GuideRail } from './guide/GuideRail'
+import { useGuide } from './guide/useFacts'
+import { openTarget } from './guide/open'
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1, staleTime: 2_000 } },
@@ -119,9 +122,14 @@ function StatusBar() {
   const qc = useQueryClient()
   // Seats (WP9): the active seat's "Next" card replaces the readiness "Next: …" label.
   const seatNext = useSeatStore(s => !!(s.team?.enabled && s.team.me?.active && !s.shadow))
+  // Guided use (WP7): the task rail says what is next; the design loop waits for its inputs.
+  const guide = useGuide()
+  const loopGate = guide.gates.design_loop
+  const loopBlocked = guide.ready && !loopGate.canRun
 
   const runAnalysis = useCallback(async () => {
     if (!studyId || analysisRunning) return
+    if (loopBlocked) { void openTarget({ level: 0, panel: 'analyses', section: 'design_loop' }); return }
     setAnalysisRunning(true)
     try {
       // Run the design loop on THIS study (its requirements, ConOps and element tree;
@@ -232,7 +240,7 @@ function StatusBar() {
     } finally {
       setAnalysisRunning(false)
     }
-  }, [studyId, analysisRunning, setAnalysisRunning, qc])
+  }, [studyId, analysisRunning, setAnalysisRunning, qc, loopBlocked])
 
   return (
     <div className="c2o-contextbar">
@@ -256,8 +264,8 @@ function StatusBar() {
         })}
       </nav>
 
-      <ReadinessChecklist hideNext={seatNext} />
-      {seatNext && <SeatNext />}
+      <ReadinessChecklist hideNext={seatNext || guide.ready} />
+      {seatNext && !guide.ready && <SeatNext />}
       <EscalationBanner />
 
       <span className="grow" />
@@ -268,9 +276,11 @@ function StatusBar() {
         type="button"
         className={analysisRunning ? 'c2o-btn c2o-btn--active' : 'c2o-btn c2o-btn--primary'}
         onClick={runAnalysis}
-        aria-disabled={analysisRunning || undefined}
+        aria-disabled={analysisRunning || loopBlocked || undefined}
         aria-busy={analysisRunning}
-        title={analysisRunning ? t('Analysis is running') : t('Fill empty mass, power and cost values from the design agents')}
+        data-reason={loopBlocked ? t('{{n}} inputs of the design loop are not defined yet. Open Analyses to see which, and who owns them.', { n: loopGate.blocking.length }) : undefined}
+        data-testid="run-analysis"
+        title={analysisRunning ? t('Analysis is running') : loopBlocked ? undefined : t('Fill empty mass, power and cost values from the design agents')}
       >
         {analysisRunning ? t('Analysing...') : t('Run Analysis')}
       </button>
@@ -416,6 +426,13 @@ function AppShell() {
   )
 }
 
+/** The margin bars read analysis results: they show once an analysis has run on defined inputs. */
+function GuardedMarginTower() {
+  const guide = useGuide()
+  const any = Object.values(guide.gates).some(g => g.canRun)
+  return !guide.ready || any ? <MarginTower /> : null
+}
+
 function Workbench() {
   const showExport = useUIStore(s => s.showExport)
   const showGuide = useUIStore(s => s.showGuide)
@@ -436,9 +453,13 @@ function Workbench() {
       <LogbookBanner />
       <SeatBanners />
       <StatusBar />
-      <MarginTower />
+      <GuardedMarginTower />
       <main className="c2o-shell__main">
-        <LevelWorkbench />
+        {/* Guided use (WP7): the task rail beside the work */}
+        <div className="c2o-guide-wrap">
+          <GuideRail />
+          <div className="c2o-guide-main"><LevelWorkbench /></div>
+        </div>
       </main>
       {showExport && <ExportPanel onClose={() => useUIStore.getState().setShowExport(false)} />}
       {showGuide && <GuidancePanel onClose={() => useUIStore.getState().setShowGuide(false)} />}

@@ -59,17 +59,13 @@ steps:
     say:
       en: >-
         Our review is lighter, and it has one purpose. Each of you presents your own understanding
-        of the mission the class chose in week 1. Everyone presents the same mission. Thirty
-        people will describe it in thirty slightly different ways: other users, another need at
-        the top of the list, another idea of who could stop it. We use those differences. Straight
+        of the mission the class chose in week 1. Everyone presents the same mission. Each of you will describe it a little differently: other users, another need at the top of the list, another idea of who could stop it. We use those differences. Straight
         after the presentations, everyone takes the Customer role in SpaceCDF and writes the needs
         together, and the notes you took during the review are the first input.
       fr: >-
         Notre revue est plus légère, et elle a un seul but. Chacune et chacun présente sa propre
         compréhension de la mission que la classe a choisie en semaine 1. Tout le monde présente
-        la même mission. Trente personnes la décriront de trente façons un peu différentes :
-        d’autres utilisateurs, un autre besoin en tête de liste, une autre idée de qui pourrait
-        l’arrêter. Nous nous servons de ces différences. Juste après les présentations, tout le
+        la même mission. Chaque personne la décrira un peu différemment : d’autres utilisateurs, un autre besoin en tête de liste, une autre idée de qui pourrait l’arrêter. Nous nous servons de ces différences. Juste après les présentations, tout le
         monde prend le rôle de Client dans SpaceCDF et rédige les besoins ensemble, et les notes
         prises pendant la revue en sont la première source.
     do:

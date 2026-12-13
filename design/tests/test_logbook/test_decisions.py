@@ -53,11 +53,11 @@ async def test_record_entry_is_self_describing(client):
     rec = e["record"]
     # catalogue facts filled in by the server
     assert rec["question"].startswith("Which orbit family") and rec["gate"] == "prr"
-    assert rec["seat"] == "mission_analyst" and rec["part"] == "LW-2.3/B"
-    assert rec["part_title"] == "Part B: Orbit Trade Matrix"
+    assert rec["seat"] == "mission_analyst" and rec["part"] == "LW-2.4/B"
+    assert rec["part_title"] == "Part B: The Options and the Criteria"
     # the workbook part, as worksheet answers carry it
-    assert e["worksheet"] == {"id": "LW-2.3", "q": "B", "section": "decision",
-                              "title": "Orbit Selection and Mission Architecture", "q_text": "Part B: Orbit Trade Matrix"}
+    assert e["worksheet"] == {"id": "LW-2.4", "q": "B", "section": "decision",
+                              "title": "The Operational Orbit Trade", "q_text": "Part B: The Options and the Criteria"}
     assert e["context"]["decision_id"] == "D-2.3-ORBIT" and e["context"]["study_id"] == "s1"
     # text is a complete plain rendering (what every export, ops included, prints)
     t = e["text"]
@@ -66,7 +66,7 @@ async def test_record_entry_is_self_describing(client):
                 "Criteria and weights: GSD (weight 0.4, lower is better); Lifetime (weight 0.6)",
                 "Rationale: Meets the 5 m GSD", "- Altitude: 500\u00a0km → 550\u00a0km",
                 "Consequences and risks: Needs a deorbit", "Margin impact: Mass margin unchanged.",
-                "Workbook LW-2.3/B · Gate PRR · Owner Mission analysis & ops"):
+                "Workbook LW-2.4/B · Gate PRR · Owner Mission analysis & ops"):
         assert bit in t, (bit, t)
 
 
@@ -121,7 +121,7 @@ async def test_status_per_study_and_due_by_gate(client):
     mcr = (await client.get("/api/logbook/decisions?study_id=s1&gate=mcr&lang=fr", headers=IAP)).json()
     assert mcr["due"]["gate"] == "mdr" and mcr["gates"][0]["label"].startswith("MDR — revue")
     orbit = next(d for d in body["decisions"] if d["id"] == "D-2.3-ORBIT")
-    assert orbit["part_title"] == "Part B: Orbit Trade Matrix" and orbit["seat_label"] == "Mission analysis & ops"
+    assert orbit["part_title"] == "Part B: The Options and the Criteria" and orbit["seat_label"] == "Mission analysis & ops"
     assert len(orbit["entries"]) == 1
     # another person sees nothing of Bob's (private, ruling L1)
     other = (await client.get("/api/logbook/decisions?study_id=s1")).json()
@@ -176,7 +176,7 @@ async def test_the_ops_implementation_reads_a_decision_record(client, lbdir):
     assert e["kind"] == "decision" and e.get("record")   # ops keeps it (compaction-safe)
     assert "Choice: SSO 550 km" in e["text"] and "Rationale:" in e["text"]
     assert e["context"]["decision_id"] == "D-2.3-ORBIT"
-    assert e["worksheet"]["id"] == "LW-2.3"
+    assert e["worksheet"]["id"] == "LW-2.4"
     # and its compaction keeps what our status needs
     kept = smo.LogbookStore.fold(smo.LogbookStore._compacted(smo.LogbookStore, recs)).entries[0]
     assert kept["context"]["decision_id"] == "D-2.3-ORBIT"
@@ -191,7 +191,7 @@ async def _book(client):
     await client.post("/api/logbook/entries", headers=IAP, json=_post(ORBIT))
     await client.post("/api/logbook/entries", headers=IAP, json={
         "kind": "worksheet", "tool": "design", "text": "Top three: SSO 500, 550, ISS",
-        "worksheet": {"id": "LW-2.3", "q": "B"}, "context": {"study_id": "s1"}})
+        "worksheet": {"id": "LW-2.4", "q": "B"}, "context": {"study_id": "s1"}})
     await client.post("/api/logbook/entries", headers=IAP, json={
         "kind": "thought", "tool": "design", "text": "Ask the instructor about the drag model", "context": {"study_id": "s1"}})
     await client.post("/api/logbook/entries", headers=IAP, json={
@@ -203,8 +203,8 @@ async def test_markdown_export_reads_like_the_workbook(client):
     md = (await client.get("/api/logbook/export?format=md&study_id=s1", headers=IAP)).text
     wb, open_, log = md.index("## Workbook"), md.index("## Open decisions"), md.index("## Log")
     assert wb < open_ < log
-    sheet = md.index("### Worksheet 2.3 · Orbit Selection and Mission Architecture")
-    part = md.index("#### Part B: Orbit Trade Matrix")
+    sheet = md.index("### Worksheet 2.4 · The Operational Orbit Trade")
+    part = md.index("#### Part B: The Options and the Criteria")
     block = md.index("##### Decision D-2.3-ORBIT · Which orbit family, altitude and inclination?")
     assert wb < sheet < part < block < md.index("**Worksheet answers**") < md.index("Top three") < open_
     assert "| **SSO 550 km** | GSD (m) 4.5, Lifetime (yr) 9 | 85 % | chosen |" in md
@@ -225,17 +225,17 @@ async def test_html_export_has_the_record_table(client):
     await _book(client)
     html = (await client.get("/api/logbook/export?format=html&lang=fr", headers=IAP)).text
     assert '<section class="dr">' in html and '<table class="opts">' in html and "<tr class=chosen>" in html
-    assert "Cahier d’exercices" in html and "Fiche 2.3" in html and "Décisions ouvertes" in html
+    assert "Cahier d’exercices" in html and "Fiche 2.4" in html and "Décisions ouvertes" in html
     assert "<script" not in html and "https://" not in html
 
 
 async def test_one_worksheet_export_does_not_count_as_download(client):
     await _book(client)
-    r = await client.get("/api/logbook/export?format=md&worksheet=LW-2.3&study_id=s1&inline=1", headers=IAP)
+    r = await client.get("/api/logbook/export?format=md&worksheet=LW-2.4&study_id=s1&inline=1", headers=IAP)
     assert r.status_code == 200 and r.headers["content-disposition"].startswith("inline;")
-    assert "c2o-LW-2.3-" in r.headers["content-disposition"]
+    assert "c2o-LW-2.4-" in r.headers["content-disposition"]
     md = r.text
-    assert md.startswith("# Worksheet 2.3 · Orbit Selection and Mission Architecture")
+    assert md.startswith("# Worksheet 2.4 · The Operational Orbit Trade")
     assert "#### Decision D-2.3-ORBIT" in md and "Top three" in md
     assert "Ask the instructor" not in md and "Battery" not in md, "one worksheet: no free log"
     # every part with something in it, in order; the open debris decision sits under part C

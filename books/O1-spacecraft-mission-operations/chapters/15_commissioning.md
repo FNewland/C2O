@@ -143,9 +143,9 @@ The excursion is the card's main decision. It is a deliberate fault-like transit
 
 Before the payload flies, the protection stack must be shown to be configured and alive. The fault-protection card enables and inventories the on-board monitoring service and its definitions, inventories the event-action table that binds monitoring events to recovery actions, reads the fault-protection summary telemetry, and runs a functional test of the commanded load-shed latch.
 
-*[Source: procedure COM-008; monitoring/s12_definitions.yaml (41 definitions); monitoring/s19_rules.yaml (30 event-action rules)]*
+*[Source: procedure COM-008; monitoring/s12_definitions.yaml (38 definitions); monitoring/s19_rules.yaml (30 event-action rules)]*
 
-The inventory is a comparison: what is on board against what the configuration baseline says should be on board. EOSAT-1's configuration holds 41 monitoring definitions and 30 event-action rules; Appendix B lists them. A missing or disabled rule found now is a configuration error; found after a fault, it is an anomaly report with a cause.
+The inventory is a comparison: what is on board against what the configuration baseline says should be on board. EOSAT-1's configuration holds 38 monitoring definitions and 30 event-action rules; Appendix B lists them. A missing or disabled rule found now is a configuration error; found after a fault, it is an anomaly report with a cause.
 
 The functional test is chosen to be informative and reversible. A commanded load-shed stage latches, removing loads in the fixed order (first the payload, then the cooler, then the S-band transmitter), and commanding stage zero clears the latch without re-powering anything. The test confirms that each stage sheds what it should and reports what it should, and the card ends with the latch cleared and every line in its entry state. Clearing the latch and re-powering the loads are separate steps by design: a protection that re-powers loads by itself when the ground clears it would undo the protection before anyone has checked why it fired.
 

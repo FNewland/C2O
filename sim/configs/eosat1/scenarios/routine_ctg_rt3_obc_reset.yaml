@@ -1,0 +1,33 @@
+# Routine-day contingency RT-3 (SYS 5186 / GNG 3100 weeks 10-11 shortlist;
+# docs/plan_2027-01/SIM_SESSIONS.md §6). Start it from the instructor console on the
+# routine-day start point (crs-rout-01-day-start or later). It fires 60 s of sim time after start: start it in a gap so the team meets the beacon at the next AOS.
+# duration_s is long (8 h of sim time) because the session compresses time between passes
+# and a scenario that ends clears its failures: stop it yourself at the debrief.
+name: 'Routine day RT-3: on-board computer watchdog reset'
+difficulty: ADVANCED
+duration_s: 28800
+briefing: 'The on-board computer resets and stays in its boot loader: only the beacon is on the air.
+  After the boot the spacecraft reads phase 4, attitude control is OFF, the payload is off, housekeeping
+  is back to its boot set and the clock has no reference. The whole team restores the routine state.
+
+  '
+events:
+- time_offset_s: 60
+  action: inject
+  params:
+    subsystem: obdh
+    failure: watchdog_reset
+    magnitude: 1.0
+    onset: step
+expected_responses:
+- category: detect
+  description: Recognise beacon-only telemetry and the reboot count increment at AOS
+- category: recover
+  description: Boot the application (OBC_BOOT_APP)
+  tc: OBC_BOOT_APP
+  state: obdh.sw_image == 1
+  within_s: 1800
+- category: recover
+  description: Restore HK, clock, attitude control, payload standby and declare phase 6 again
+- category: plan
+  description: Replan the day's remaining activities

@@ -1,9 +1,20 @@
 # ORBIT NORTH: syllabus, winter 2027
 
-**Space Mission Design and Operations · 3 credits**
+**Space Mission Design and Operations · 3 credits**\
 GNG 3100 Topics in Engineering I · SYS 5186 Advanced Topics in Systems Engineering · Winter 2027
 
-> **Draft for the instructor's approval, 11 December 2026.** The assessment weights are proposed and the room is to be confirmed.
+> **Did you know?** With Alouette 1, launched on 29 September 1962, Canada became the third country to design and build its own satellite. This course asks you to design one too, and then to fly one.
+
+## The course at a glance
+
+| | |
+|---|---|
+| **When** | Mondays, 17:30 to 20:30, 11 January to 12 April 2027 (12 classes) |
+| **What you do** | Design a small space mission as one class, then fly a satellite in two teams |
+| **Before each class** | 30 minutes of video at most, or a book chapter; everything else is optional |
+| **After each class** | A notice at 20:45 with a summary, the homework and what comes next |
+| **Homework** | Due on Thursdays at 23:59, in Brightspace |
+| **Two codes, one room** | GNG 3100 (undergraduate) and SYS 5186 (graduate) share every session; the table "What differs for graduate students" says where the work differs |
 
 ## Course Information
 
@@ -13,21 +24,23 @@ Every session has a large block of hands-on work in the tools, a break and a sho
 
 | Weeks | Block |
 |---|---|
-| 1 and 2 | Introductions, the mission need, the Mission Concept Review, the mission and segment levels |
-| 3 to 6 | Concurrent design of the spacecraft in subteams, ending with the Preliminary Design Review in week 6 |
+| 1 and 2 | Introductions, the mission need chosen by the class, the Mission Concept Review, the mission and segment levels |
+| 3 to 6 | Concurrent design of the spacecraft in subteams, with its verification plan and its licences, ending with the Preliminary Design Review in week 6 |
 | 7 to 9 | Operations training on the EOSAT-1 simulator and mission control |
-| 10 and 11 | Two simulations: teams Garnet and Grey take turns on console and observing |
+| 10 and 11 | Two simulations of a routine operations day: teams Garnet and Grey take turns on console and observing |
 | 12 | Mission reviews, review of the course, the portfolio |
+
+The class may hold 10 to 40 students. In a small class a person holds more than one design role or console position; in a large class several people share a role and agree who drives, who records and who checks.
 
 **Where things are.**
 
 | Place | What it holds |
 |---|---|
 | Course site (Moodle, communiversity.studio) | Weekly sections, videos, handouts, briefs, notices. Nothing is submitted there. |
-| Tools (c2o.live; design on design.c2o.live) | SpaceCDF for the design weeks; the operations tools, the simulator and mission control for the operations weeks. The simulator runs only in timetabled sessions. |
+| Tools (c2o.live; design on design.c2o.live) | SpaceCDF for the design weeks; the operations tools, the simulator and mission control for the operations weeks. The simulator runs only in timetabled sessions: on the Mondays of weeks 7 to 11 it stays up after class for two team practice slots, until 23:00. |
 | Brightspace | Every submission and every grade. |
 
-**Mode.** In person. The design sessions and the simulations need you in the room. The course videos and the two open textbooks are available online.
+**Mode.** In person. The design sessions and the simulations need you in the room. The course videos and the two open textbooks are available online. Slides shown in class are not posted; the videos and the books carry the content.
 
 ## Instructor Information
 
@@ -64,17 +77,19 @@ no prior space background.
 
 The class works as one design team on one mission, then as two operations teams on one spacecraft.
 
-**Weeks 1 and 2: the need and the mission.** We meet, look at what Canada does in space, and get set up. By the end of the first evening the class has defined the need its mission answers, compared other ways of meeting it, and created the mission in SpaceCDF with three choices made: spacecraft type, orbit type and launch option. Week 2 opens with a Mission Concept Review in which each person presents their own understanding of the mission in one minute. Everyone then takes the customer role to enter and rank the needs, and the class works at the mission and segment level: blocks, modes, requirements, the ground, launch and user segments, and a first trade study.
+**Weeks 1 and 2: the need and the mission.** We meet, look at what Canada does in space, and get set up. In the first evening the class chooses the need its mission answers: candidates are on a sheet you read beforehand, tables may add their own, and the choice is made in the room by a vote. The class then compares other ways of meeting the need and creates the mission in SpaceCDF with three choices made: spacecraft type, orbit type and launch option. Week 2 opens with a Mission Concept Review in which each person presents their own understanding of the mission in one minute. Everyone then takes the customer role to enter and rank the needs and to say how each will be checked, and the class works at the mission and segment level: blocks, modes, requirements, the ground, launch and user segments, and a first trade study.
 
-**Weeks 3 to 6: the spacecraft.** You work in a subteam that holds one design role (Systems, Mission analysis and operations, Payload, Power, AOCS, Comms and data handling, Thermal, Structures, Propulsion, Cost and risk, or Team leader), with several people in each role. Weeks 3 and 4 are spent in the subteams; by the end of week 4 every part of every subsystem has been looked at. In week 5 the subteams come back together to resolve the conflicts between subsystems and to prepare the Preliminary Design Review. The review takes place in week 6, after reading week: the whole class presents, the top level first and then each subsystem, and the presentation is graded.
+**Weeks 3 to 6: the spacecraft.** You work in a subteam that holds one design role (Systems, Mission analysis and operations, Payload, Power, AOCS, Comms and data handling, Thermal, Structures, Propulsion, Cost and risk, or Team leader), with several people in each role. Weeks 3 and 4 are spent in the subteams; by the end of week 4 every part of every subsystem has been looked at and every requirement says how it will be verified. The same two weeks cover Canadian regulation where it bites on the design: the spectrum and remote-sensing licences in week 3, and debris mitigation, launch and registration, and export rules in week 4. In week 5 the subteams come back together to resolve the conflicts between subsystems, to build the test plan and to prepare the Preliminary Design Review. The review takes place in week 6, after reading week: the whole class presents, the top level first and then each subsystem, and the presentation is graded.
 
 The systems-engineering methods (requirements, functional decomposition, budgets and margins, trade studies, risk) are learned inside the tool, which carries the process, the risk register and the review checklists.
 
-**Weeks 7 to 11: operations.** The class moves to the control room of EOSAT-1, a small Earth-observation satellite. Week 7 introduces the mission, the tools and the seven operations positions, forms the two teams (Garnet and Grey) and walks through the first pass. Weeks 8 and 9 walk both teams through launch and early operations (LEOP) and commissioning, with known contingencies. In weeks 10 and 11 one team is on console for the whole session while the other observes each position; the instructor injects failures. The teams swap between the two weeks.
+**Weeks 7 to 11: operations.** The class moves to the control room of EOSAT-1, a small Earth-observation satellite. Week 7 introduces the mission, the tools and the seven operations positions, forms the two teams (Garnet and Grey) and walks through the first pass. Weeks 8 and 9 walk both teams through launch and early operations (LEOP) and commissioning, with known contingencies. Every pass is flown on the real orbit: you can command and see telemetry only while a ground station has the satellite in view. In weeks 10 and 11 one team is on console for the whole session while the other observes each position. Both evenings fly a routine day of operations from the first contact of the morning: pass start-up, a downlink, an imaging session, an orbit-maintenance arc with the iodine thruster, the post-burn checks and a handover. Expect the unexpected: the instructor plays the station network and the mission manager. The teams swap between the two weeks.
+
+> **Did you know?** A satellite in low Earth orbit circles the planet about every 95 minutes, and a ground station sees it for 8 to 17 minutes at a time. In the simulator EOSAT-1 talks to five stations: Iqaluit, Inuvik, Svalbard, Troll and O'Higgins.
 
 **Week 12: reviews.** Each operations team presents a 15-minute mission review. We then review the whole course, look at the Master of Systems Engineering, compare your skills with the systems-engineering outcomes, and go through the individual reflective portfolio.
 
-There are no textbooks to buy. The readings, the tools and the two open textbooks of the course, *Concurrent Spacecraft Design* and *Spacecraft Mission Operations*, are provided.
+There are no textbooks to buy. The tools and the two open textbooks of the course, *Concurrent Spacecraft Design* and *Spacecraft Mission Operations*, are provided.
 
 ## Indigenous Affirmation
 
@@ -202,14 +217,27 @@ the first time.
 
 The course uses NASA terminology: the *Mission Concept Review (MCR)* closes Pre-Phase A and the *Preliminary Design Review (PDR)* closes Phase B. ECSS uses the abbreviation MCR for the Mission Close-out Review at the end of Phase E; that meaning is not used here. The intermediate reviews of Phase A (the Preliminary Requirements Review and the System Requirements Review) are not held separately in this course; their content is covered by the requirements tasks in SpaceCDF in weeks 2 and 3. Our MCR is a light version: each person presents their own understanding of the mission the class has chosen.
 
-## Required Materials
+## Before Each Class: Required and Optional
 
-All required readings are provided. The two course textbooks are open (CC BY 4.0) and free, in English and in French; each weekly section on the course site lists the chapters to read:
+Each week's section on the course site shows the required items first, then a part called **Optional resources**.
 
-- **Book 1, *Concurrent Spacecraft Design: An Open Textbook on Mission Design and Concurrent Engineering*** (French edition: *Conception concourante d'engins spatiaux*). The design half of the course, weeks 1 to 6: the method, the Canadian ecosystem and standards (chapters 1 to 3, week 1), mission needs, requirements, functions and the orbit (chapters 4 to 7, week 2), architecture, budgets and the subsystems (chapters 8 to 13, weeks 3 and 4), verification, risk, cost and reviews (chapters 14 to 16, weeks 5 and 6).
-- **Book 2, *Spacecraft Mission Operations: An Open Textbook on Flying a Small Satellite*** (French edition: *Exploitation des missions spatiales*). The operations half, weeks 7 to 12. Week 7: chapters 1 to 3 and 6. Week 8: chapters 4, 5, 7 and 14. Week 9: chapters 15, 17 (§17.1 to 17.3) and 18. Weeks 10 and 11: chapters 8, 12, 13 (§13.4) and the rest of 17. Week 12: §1.4 and §1.6.
+- **Required.** At most 30 minutes of course video a week, with practice questions, or a book chapter in its place. In weeks 3 and 9 one of the required videos is the one for your own design role or console position.
+- **Optional resources.** Chapters of the two course textbooks, further videos, and links. They are there when you want more depth on your subsystem or position. Nothing in the course is marked on them.
 
-Core open references students should bookmark:
+{{prep_table}}
+
+Video lengths are those planned in the storyboards; where a storyboard gives none, the length is estimated from its narration.
+
+> **Did you know?** A CubeSat is built from units 10 cm on a side. The standard was written at Cal Poly and Stanford in 1999 so that students could build and launch a satellite within the length of a degree.
+
+## Course Materials
+
+Everything is provided. The two course textbooks are open (CC BY 4.0) and free, in English and in French:
+
+- **Book 1, *Concurrent Spacecraft Design: An Open Textbook on Mission Design and Concurrent Engineering*** (French edition: *Conception concourante d'engins spatiaux*). The design half of the course, weeks 1 to 6.
+- **Book 2, *Spacecraft Mission Operations: An Open Textbook on Flying a Small Satellite*** (French edition: *Exploitation des missions spatiales*). The operations half, weeks 7 to 12. Its chapter 16 is the required reading for week 10 and part of its chapter 17 for week 11.
+
+Open references worth a bookmark, all optional:
 
 - NASA *CubeSat 101: Basic Concepts and Processes for First-Time
   CubeSat Developers*
@@ -219,13 +247,8 @@ Core open references students should bookmark:
 - ECSS-E-ST-10C Rev.1, *System Engineering General Requirements*
   (freely available from ECSS).
 - Cal Poly CubeSat Design Specification, Rev 14 (CDS Rev 14).
-- SpaceCDF platform: web access and the task guides provided at
-  the start of the course.
-- Optional self-study: the Space Systems Engineering curriculum
-  (Lisa Guerra, NASA, Texas Space Grant) at
-  `https://spacese.spacegrant.org`. The course no longer follows this
-  module-by-module, since its content is delivered through the SpaceCDF
-  tool, but it remains a useful reference.
+- The Space Systems Engineering curriculum (Lisa Guerra, NASA, Texas Space Grant) at
+  `https://spacese.spacegrant.org`, for self-study.
 
 ## Assessment Strategy
 
@@ -236,9 +259,9 @@ Graded work is submitted in Brightspace only. Every deliverable carries a note o
 | A1 | Pre-course readiness form | Individual | {{wg:A1}} | {{ws:A1}} | Week 1 (may be sent before the course) |
 | A2 | Mission Concept Review: 5 slides, 1 minute | Individual | {{wg:A2}} | {{ws:A2}} | Slides due week 1; presented in week 2 |
 | A3 | Weekly decision logs | Individual | {{wg:A3}} | {{ws:A3}} | Weeks 1 to 5 and 8 to 11 |
-| A4 | Preliminary Design Review: presentation (10 %), report (10 %), individual reflection (5 %) | Team and individual | {{wg:A4}} | {{ws:A4}} | Week 6 |
+| A4 | Preliminary Design Review: presentation (10 %), report (10 %), individual reflection (5 %). Includes the verification plan | Team and individual | {{wg:A4}} | {{ws:A4}} | Week 6 |
 | A5 | Operations training logs: first-pass log, observation logs | Individual | {{wg:A5}} | {{ws:A5}} | Weeks 7 to 9 |
-| A6 | Simulation: operator session | Team | {{wg:A6}} | {{ws:A6}} | Week 10 or 11 |
+| A6 | Simulation: operator session (a routine operations day) | Team | {{wg:A6}} | {{ws:A6}} | Week 10 or 11 |
 | A7 | Observer critique report | Individual | {{wg:A7}} | {{ws:A7}} | Week 10 or 11 |
 | A8 | Team mission review (15 minutes) | Team | {{wg:A8}} | {{ws:A8}} | Week 12 |
 | A9 | Individual reflective portfolio. GNG 3100: a review of all the decisions you submitted over the course. SYS 5186: a critical, literature-informed review of the mission design and the operations training from a systems-engineering perspective | Individual | {{wg:A9}} | {{ws:A9}} | {{portfolio}} |
@@ -251,21 +274,27 @@ The large assessments are marked with the rubrics of the Master of Systems Engin
 | Assessment | Course outcomes | Programme rubric rows (and the programme outcome each belongs to) |
 |---|---|---|
 | A2 Mission Concept Review | LO 1, LO 2, LO 7 | 1.1 Problem framing & need analysis (PLO1); 4.1 Stakeholder engagement (PLO3); 4.4 Communication & facilitation (PLO3) |
-| A4 Preliminary Design Review | LO 2, LO 3, LO 4, LO 5, LO 8, LO G1, LO G2 | 1.2 Requirements & architecture (PLO2); 3.1 Margin & budget management (PLO1); 3.2 Trade study execution (PLO1); 3.4 Risk management (PLO4); 2.4 Concurrent design participation (PLO5); 4.4 Communication & facilitation (PLO3); 6.2 Reflective practice (reflection) |
+| A4 Preliminary Design Review | LO 2, LO 3, LO 4, LO 5, LO 8, LO G1, LO G2 | 1.2 Requirements & architecture (PLO2); 1.3 Integration & verification (PLO2); 3.1 Margin & budget management (PLO1); 3.2 Trade study execution (PLO1); 3.4 Risk management (PLO4); 2.4 Concurrent design participation (PLO5); 4.4 Communication & facilitation (PLO3); 6.2 Reflective practice (reflection) |
 | A6 Simulation: operator session | LO 6, LO 7, LO G2 | 1.4 Decision under uncertainty (PLO1); 2.3 Digital twin & simulation (PLO5); 4.2 Multidisciplinary collaboration (PLO4); 3.3 Technical decision leadership (PLO4, SYS 5186) |
 | A7 Observer critique report | LO 6, LO 7, LO G3 | 4.4 Communication & facilitation (PLO3); 4.2 Multidisciplinary collaboration (PLO4) |
 | A8 Team mission review | LO 6, LO 7, LO G2 | 4.2 Multidisciplinary collaboration (PLO4); 4.4 Communication & facilitation (PLO3) |
 | A9 Individual reflective portfolio | LO 8, LO G3, LO G4 | 6.2 Reflective practice; 6.3 Portfolio curation; 4.3 Ethics & governance (PLO4) |
 
-**Level expected**
+**Level expected.** The programme rubrics have five levels. GNG 3100 work is expected at level 3 (Deeper engagement). SYS 5186 work is expected at level 4 (First leadership). Each brief prints the rows it is marked on, with all five levels, and says what the two expected levels look like in that piece of work.
 
-- GNG 3100: Level 3 (Deeper engagement) is the target for an A.
-- SYS 5186: Level 3 (Deeper engagement) is the baseline; an A shows a good deal of Level 4 (First leadership).
+## What Differs for Graduate Students
+
+Both codes sit in the same room, on the same teams, and hand in work on the same dates. Each brief repeats its own line of this table.
+
+{{grad_table}}
+
+> **Did you know?** Garnet and grey are the colours of the University of Ottawa. They are also the names of the two operations teams.
 
 ## Time Commitment
 
 - 3 hours of class each week, on Monday evening.
-- About 6 hours outside class each week: the videos and readings before class, the weekly decision log, and team work on the two reviews.
+- About 6 hours outside class each week: up to 30 minutes of required video or a chapter before class, the weekly decision log, and team work on the two reviews.
+- On the Mondays of weeks 7 to 11 each team has a practice slot on the simulator after class (20:35 to 21:45 or 21:50 to 23:00). It is offered, and it is yours to use or not.
 - The heavier weeks are those before the Preliminary Design Review (weeks 5 and 6) and before your simulation (week 10 or 11). Plan for them.
 
 In the design weeks your subteam's numbers are an input to everyone else's, so work left undone affects the whole class.
@@ -281,13 +310,9 @@ language. Communication effectiveness is assessed throughout the course;
 selecting the appropriate choice of language and register for a given
 audience is part of that assessment.
 
-## Late Assignments and Grade Revision
+## Grade Revision
 
-All assignments should be submitted by their posted due date and time.
-In the case of illness or other serious situations, contact the
-instructor as early as possible; university regulations require late
-submissions due to illness to be supported by a medical certificate.
-Formal grade revision requests must follow Academic Regulation A-9.
+Formal grade revision requests follow Academic Regulation A-9.
 Please contact me first for clarification before pursuing a formal
 appeal.
 
@@ -307,8 +332,8 @@ Learners are expected to take responsibility for their own success:
 
 - Manage your time; the CDF weeks build on each other, so
   falling behind one week costs the whole team the next.
-- Come to each session prepared, having completed required readings and
-  any pre-work.
+- Come to each session prepared, having done the required watching or
+  reading for the week.
 - Participate positively in team activities; you cannot pass this
   course as a lone operator.
 - Demonstrate academic integrity; all generative-AI use must be
@@ -316,9 +341,11 @@ Learners are expected to take responsibility for their own success:
 
 ## Course Calendar
 
-Each week's section on the course site opens with the notice of the previous class (Monday 20:45); week 1 opens on Monday 4 January at 09:00. Homework is due in Brightspace on the Thursday after class at 23:59 unless another time is shown.
+Each week's section on the course site opens with the notice of the previous class (Monday 20:45); week 1 opens on Monday 4 January at 09:00. Homework is due in Brightspace on the Thursday after class at 23:59 unless another time is shown. The colours mark the blocks of the course: the need and the mission (weeks 1 and 2), the spacecraft (3 to 6), operations training (7 to 9), the simulations (10 and 11) and the reviews (12).
 
 {{calendar}}
+
+> **Did you know?** The guideline for removing a satellite from low Earth orbit used to be 25 years after the end of its mission. Newer rules ask for five, and the design tool checks your design against five.
 
 ## Regulation on Bilingualism at the University of Ottawa
 

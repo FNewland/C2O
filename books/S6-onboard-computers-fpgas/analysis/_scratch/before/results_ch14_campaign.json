@@ -1,0 +1,625 @@
+{
+ "cases": {
+  "wd_nominal": {
+   "name": "watchdog_reset (NOMINAL)",
+   "t_bootloader": 1.0,
+   "t_application_back": null,
+   "outage_s": null,
+   "reboots": 1.0,
+   "final": {
+    "mode": 1.0,
+    "sw_image": 0.0,
+    "boot_state": 0.0,
+    "cause": 2.0,
+    "time_ref": 0.0,
+    "active_bus": 0.0,
+    "bus_a": 0.0,
+    "can_ok": 1.0,
+    "mem_err": 0.0,
+    "mmm_used": 20.0,
+    "reboot": 1.0
+   },
+   "delta_mem_err": 0.0,
+   "delta_mmm_used": 0.0,
+   "events": [
+    [
+     "0x300",
+     "OBC mode: NOMINAL -> SAFE"
+    ],
+    [
+     "0x300",
+     "OBDH_MODE_CHANGE"
+    ],
+    [
+     "0x301",
+     "OBC_REBOOT"
+    ],
+    [
+     "0x54",
+     "OBC reboot \u2014 reverted to bootloader/beacon mode"
+    ],
+    [
+     "0x56",
+     "HK enable set reset: SID(s) 1 switched OFF \u2014 OBC is in the b"
+    ]
+   ],
+   "first_event_t": 0.0,
+   "modes_seen": [
+    0.0,
+    1.0
+   ],
+   "min_uptime_after": 0.0
+  },
+  "wd_nominal_boot_cmd": {
+   "name": "watchdog_reset (NOMINAL), ground OBC_BOOT_APP at t=30 s",
+   "t_bootloader": 1.0,
+   "t_application_back": 39.0,
+   "outage_s": 38.0,
+   "reboots": 1.0,
+   "final": {
+    "mode": 0.0,
+    "sw_image": 1.0,
+    "boot_state": 2.0,
+    "cause": 2.0,
+    "time_ref": 0.0,
+    "active_bus": 0.0,
+    "bus_a": 0.0,
+    "can_ok": 1.0,
+    "mem_err": 0.0,
+    "mmm_used": 20.0,
+    "reboot": 1.0
+   },
+   "delta_mem_err": 0.0,
+   "delta_mmm_used": 0.0,
+   "events": [
+    [
+     "0x300",
+     "OBC mode: NOMINAL -> SAFE"
+    ],
+    [
+     "0x300",
+     "OBC mode: SAFE -> NOMINAL"
+    ],
+    [
+     "0x300",
+     "OBDH_MODE_CHANGE"
+    ],
+    [
+     "0x301",
+     "OBC_REBOOT"
+    ],
+    [
+     "0x310",
+     "BOOT_COMPLETE: application image verified and running (obdh."
+    ],
+    [
+     "0x52",
+     "OBC application booted \u2014 LEOP phase started"
+    ],
+    [
+     "0x54",
+     "OBC reboot \u2014 reverted to bootloader/beacon mode"
+    ],
+    [
+     "0x56",
+     "HK enable set reset: SID(s) 1 switched OFF \u2014 OBC is in the b"
+    ],
+    [
+     "0x56",
+     "HK enable set reset: SID(s) 1 switched ON \u2014 OBC application "
+    ]
+   ],
+   "first_event_t": 0.0,
+   "modes_seen": [
+    0.0,
+    1.0
+   ],
+   "min_uptime_after": 0.0,
+   "boot_cmd_to_application_s": 10.0
+  },
+  "wd_safe": {
+   "name": "watchdog_reset (SAFE)",
+   "t_bootloader": null,
+   "t_application_back": null,
+   "outage_s": null,
+   "reboots": 0.0,
+   "final": {
+    "mode": 1.0,
+    "sw_image": 1.0,
+    "boot_state": 2.0,
+    "cause": 0.0,
+    "time_ref": 0.0,
+    "active_bus": 0.0,
+    "bus_a": 0.0,
+    "can_ok": 1.0,
+    "mem_err": 0.0,
+    "mmm_used": 20.0,
+    "reboot": 0.0
+   },
+   "delta_mem_err": 0.0,
+   "delta_mmm_used": 0.0,
+   "events": [],
+   "first_event_t": null,
+   "modes_seen": [
+    1.0
+   ],
+   "min_uptime_after": 69.0
+  },
+  "obc_crash": {
+   "name": "obc_crash",
+   "t_bootloader": 1.0,
+   "t_application_back": null,
+   "outage_s": null,
+   "reboots": 1.0,
+   "final": {
+    "mode": 1.0,
+    "sw_image": 0.0,
+    "boot_state": 0.0,
+    "cause": 2.0,
+    "time_ref": 0.0,
+    "active_bus": 0.0,
+    "bus_a": 0.0,
+    "can_ok": 1.0,
+    "mem_err": 0.0,
+    "mmm_used": 20.0,
+    "reboot": 1.0
+   },
+   "delta_mem_err": 0.0,
+   "delta_mmm_used": 0.0,
+   "events": [
+    [
+     "0x300",
+     "OBC mode: NOMINAL -> SAFE"
+    ],
+    [
+     "0x300",
+     "OBDH_MODE_CHANGE"
+    ],
+    [
+     "0x301",
+     "OBC_REBOOT"
+    ],
+    [
+     "0x54",
+     "OBC reboot \u2014 reverted to bootloader/beacon mode"
+    ],
+    [
+     "0x56",
+     "HK enable set reset: SID(s) 1 switched OFF \u2014 OBC is in the b"
+    ]
+   ],
+   "first_event_t": 0.0,
+   "modes_seen": [
+    0.0,
+    1.0
+   ],
+   "min_uptime_after": 1.0
+  },
+  "mem_errors": {
+   "name": "memory_errors x5",
+   "t_bootloader": null,
+   "t_application_back": null,
+   "outage_s": null,
+   "reboots": 0.0,
+   "final": {
+    "mode": 0.0,
+    "sw_image": 1.0,
+    "boot_state": 2.0,
+    "cause": 0.0,
+    "time_ref": 0.0,
+    "active_bus": 0.0,
+    "bus_a": 0.0,
+    "can_ok": 1.0,
+    "mem_err": 5.0,
+    "mmm_used": 20.0,
+    "reboot": 0.0
+   },
+   "delta_mem_err": 5.0,
+   "delta_mmm_used": 0.0,
+   "events": [],
+   "first_event_t": null,
+   "modes_seen": [
+    0.0
+   ],
+   "min_uptime_after": 64.0
+  },
+  "mem_corruption": {
+   "name": "memory_corruption",
+   "t_bootloader": 1.0,
+   "t_application_back": null,
+   "outage_s": null,
+   "reboots": 1.0,
+   "final": {
+    "mode": 1.0,
+    "sw_image": 0.0,
+    "boot_state": 0.0,
+    "cause": 3.0,
+    "time_ref": 0.0,
+    "active_bus": 0.0,
+    "bus_a": 0.0,
+    "can_ok": 1.0,
+    "mem_err": 10.0,
+    "mmm_used": 20.0,
+    "reboot": 1.0
+   },
+   "delta_mem_err": 10.0,
+   "delta_mmm_used": 0.0,
+   "events": [
+    [
+     "0x300",
+     "OBC mode: NOMINAL -> SAFE"
+    ],
+    [
+     "0x300",
+     "OBDH_MODE_CHANGE"
+    ],
+    [
+     "0x301",
+     "OBC_REBOOT"
+    ],
+    [
+     "0x54",
+     "OBC reboot \u2014 reverted to bootloader/beacon mode"
+    ],
+    [
+     "0x56",
+     "HK enable set reset: SID(s) 1 switched OFF \u2014 OBC is in the b"
+    ]
+   ],
+   "first_event_t": 0.0,
+   "modes_seen": [
+    0.0,
+    1.0
+   ],
+   "min_uptime_after": 1.0
+  },
+  "seg_fail": {
+   "name": "memory_segment_fail seg 0",
+   "t_bootloader": null,
+   "t_application_back": null,
+   "outage_s": null,
+   "reboots": 0.0,
+   "final": {
+    "mode": 0.0,
+    "sw_image": 1.0,
+    "boot_state": 2.0,
+    "cause": 0.0,
+    "time_ref": 0.0,
+    "active_bus": 0.0,
+    "bus_a": 0.0,
+    "can_ok": 1.0,
+    "mem_err": 1.0,
+    "mmm_used": 26.25,
+    "reboot": 0.0
+   },
+   "delta_mem_err": 1.0,
+   "delta_mmm_used": 6.25,
+   "events": [],
+   "first_event_t": null,
+   "modes_seen": [
+    0.0
+   ],
+   "min_uptime_after": 64.0
+  },
+  "bus_a": {
+   "name": "bus_failure A",
+   "t_bootloader": null,
+   "t_application_back": null,
+   "outage_s": null,
+   "reboots": 0.0,
+   "final": {
+    "mode": 0.0,
+    "sw_image": 1.0,
+    "boot_state": 2.0,
+    "cause": 0.0,
+    "time_ref": 0.0,
+    "active_bus": 0.0,
+    "bus_a": 2.0,
+    "can_ok": 0.0,
+    "mem_err": 0.0,
+    "mmm_used": 20.0,
+    "reboot": 0.0
+   },
+   "delta_mem_err": 0.0,
+   "delta_mmm_used": 0.0,
+   "events": [
+    [
+     "0x304",
+     "BUS_FAILURE_A"
+    ],
+    [
+     "0x8a11",
+     "FDIR L3: spacecraft_emergency | param=obdh.can_bus_status va"
+    ],
+    [
+     "0xf0b",
+     "Spacecraft exited SAFE mode"
+    ]
+   ],
+   "first_event_t": 0.0,
+   "modes_seen": [
+    0.0
+   ],
+   "min_uptime_after": 64.0
+  },
+  "bus_a_select_b": {
+   "name": "bus_failure A, then OBC_SELECT_BUS B at t=30 s",
+   "t_bootloader": null,
+   "t_application_back": null,
+   "outage_s": null,
+   "reboots": 0.0,
+   "final": {
+    "mode": 0.0,
+    "sw_image": 1.0,
+    "boot_state": 2.0,
+    "cause": 0.0,
+    "time_ref": 0.0,
+    "active_bus": 1.0,
+    "bus_a": 2.0,
+    "can_ok": 1.0,
+    "mem_err": 0.0,
+    "mmm_used": 20.0,
+    "reboot": 0.0
+   },
+   "delta_mem_err": 0.0,
+   "delta_mmm_used": 0.0,
+   "events": [
+    [
+     "0x304",
+     "BUS_FAILURE_A"
+    ],
+    [
+     "0x8a11",
+     "FDIR L3: spacecraft_emergency | param=obdh.can_bus_status va"
+    ],
+    [
+     "0xf0a",
+     "Spacecraft entered SAFE mode"
+    ],
+    [
+     "0xf0b",
+     "Spacecraft exited SAFE mode"
+    ]
+   ],
+   "first_event_t": 0.0,
+   "modes_seen": [
+    0.0
+   ],
+   "min_uptime_after": 64.0
+  },
+  "cpu_spike": {
+   "name": "cpu_spike 100 %",
+   "t_bootloader": null,
+   "t_application_back": null,
+   "outage_s": null,
+   "reboots": 0.0,
+   "final": {
+    "mode": 1.0,
+    "sw_image": 1.0,
+    "boot_state": 2.0,
+    "cause": 0.0,
+    "time_ref": 0.0,
+    "active_bus": 0.0,
+    "bus_a": 0.0,
+    "can_ok": 1.0,
+    "mem_err": 0.0,
+    "mmm_used": 20.0,
+    "reboot": 0.0
+   },
+   "delta_mem_err": 0.0,
+   "delta_mmm_used": 0.0,
+   "events": [
+    [
+     "0x300",
+     "OBC mode: NOMINAL -> SAFE"
+    ],
+    [
+     "0x300",
+     "OBDH_MODE_CHANGE"
+    ],
+    [
+     "0x9302",
+     "OBDH CPU Load High: CPU load exceeds 90% | value=100.00 limi"
+    ],
+    [
+     "0x9302",
+     "OBDH CPU Load High: CPU load exceeds 90% | value=90.00 limit"
+    ],
+    [
+     "0x9302",
+     "OBDH CPU Load High: CPU load exceeds 90% | value=90.13 limit"
+    ],
+    [
+     "0x9302",
+     "OBDH CPU Load High: CPU load exceeds 90% | value=90.36 limit"
+    ],
+    [
+     "0x9302",
+     "OBDH CPU Load High: CPU load exceeds 90% | value=90.38 limit"
+    ],
+    [
+     "0x9302",
+     "OBDH CPU Load High: CPU load exceeds 90% | value=90.44 limit"
+    ],
+    [
+     "0x9302",
+     "OBDH CPU Load High: CPU load exceeds 90% | value=90.52 limit"
+    ],
+    [
+     "0x9302",
+     "OBDH CPU Load High: CPU load exceeds 90% | value=90.75 limit"
+    ],
+    [
+     "0x9302",
+     "OBDH CPU Load High: CPU load exceeds 90% | value=90.90 limit"
+    ],
+    [
+     "0x9302",
+     "OBDH CPU Load High: CPU load exceeds 90% | value=90.92 limit"
+    ]
+   ],
+   "first_event_t": 0.0,
+   "modes_seen": [
+    0.0,
+    1.0
+   ],
+   "min_uptime_after": 64.0,
+   "cpu_max": 100.0
+  },
+  "five_crashes": {
+   "name": "five obc_crash, 40 s apart",
+   "t_bootloader": 1.0,
+   "t_application_back": 49.0,
+   "outage_s": 48.0,
+   "reboots": 5.0,
+   "final": {
+    "mode": 1.0,
+    "sw_image": 0.0,
+    "boot_state": 0.0,
+    "cause": 2.0,
+    "time_ref": 0.0,
+    "active_bus": 1.0,
+    "bus_a": 0.0,
+    "can_ok": 1.0,
+    "mem_err": 0.0,
+    "mmm_used": 20.0,
+    "reboot": 5.0
+   },
+   "delta_mem_err": 0.0,
+   "delta_mmm_used": 0.0,
+   "events": [
+    [
+     "0x300",
+     "OBC mode: NOMINAL -> SAFE"
+    ],
+    [
+     "0x300",
+     "OBC mode: SAFE -> NOMINAL"
+    ],
+    [
+     "0x300",
+     "OBDH_MODE_CHANGE"
+    ],
+    [
+     "0x301",
+     "OBC_REBOOT"
+    ],
+    [
+     "0x310",
+     "BOOT_COMPLETE: application image verified and running (obdh."
+    ],
+    [
+     "0x52",
+     "OBC application booted \u2014 LEOP phase started"
+    ],
+    [
+     "0x54",
+     "OBC reboot \u2014 reverted to bootloader/beacon mode"
+    ],
+    [
+     "0x56",
+     "HK enable set reset: SID(s) 1 switched OFF \u2014 OBC is in the b"
+    ],
+    [
+     "0x56",
+     "HK enable set reset: SID(s) 1 switched ON \u2014 OBC application "
+    ],
+    [
+     "0x830a",
+     "FDIR L3: spacecraft_emergency | param=obdh.reboot_count val="
+    ],
+    [
+     "0x930a",
+     "OBDH Excessive Reboots: Reboot count exceeds 3 (anomaly indi"
+    ],
+    [
+     "0xa01c",
+     "S12 mon 32796: parameter returned to nominal"
+    ]
+   ],
+   "first_event_t": 0.0,
+   "modes_seen": [
+    0.0,
+    1.0
+   ],
+   "min_uptime_after": 1.0,
+   "sw_image_after_each_crash": [
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "reboot_count_trace": [
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    5.0
+   ],
+   "t_app_after_crash_at_40": 49.0,
+   "auto_boot_delay_s": 10.0
+  },
+  "image_corrupt": {
+   "name": "boot_image_corrupt + OBC_REBOOT",
+   "t_bootloader": 5.0,
+   "t_application_back": null,
+   "outage_s": null,
+   "reboots": 1.0,
+   "final": {
+    "mode": 1.0,
+    "sw_image": 0.0,
+    "boot_state": 0.0,
+    "cause": 1.0,
+    "time_ref": 0.0,
+    "active_bus": 0.0,
+    "bus_a": 0.0,
+    "can_ok": 1.0,
+    "mem_err": 0.0,
+    "mmm_used": 20.0,
+    "reboot": 1.0
+   },
+   "delta_mem_err": 0.0,
+   "delta_mmm_used": 0.0,
+   "events": [
+    [
+     "0x300",
+     "OBC mode: NOMINAL -> SAFE"
+    ],
+    [
+     "0x300",
+     "OBDH_MODE_CHANGE"
+    ],
+    [
+     "0x301",
+     "OBC_REBOOT"
+    ],
+    [
+     "0x54",
+     "OBC reboot \u2014 reverted to bootloader/beacon mode"
+    ],
+    [
+     "0x56",
+     "HK enable set reset: SID(s) 1 switched OFF \u2014 OBC is in the b"
+    ]
+   ],
+   "first_event_t": 4.0,
+   "modes_seen": [
+    0.0,
+    1.0
+   ],
+   "min_uptime_after": 1.0
+  },
+  "clock_drift": {
+   "name": "clock_drift 500 ppm",
+   "time_ref": 0.0,
+   "obc_seconds_elapsed": 3601.800003051758,
+   "sim_seconds": 3600.0,
+   "rate_ppm_measured": 500.0008477105133,
+   "offset_after_1h_s": 1.8000030517578125,
+   "expected_offset_1h_s": 1.8
+  }
+ },
+ "seed_note": "simulation.yaml seed; BreakpointManager restore per case"
+}

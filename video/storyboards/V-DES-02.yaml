@@ -4,6 +4,7 @@
 # SpaceCDF's ladder), and concurrent design on one shared model.
 # Animated page video/explainers/seprocess.html. Whole design team.
 id: V-DES-02
+
 week: 1
 audience: all
 title:
@@ -109,16 +110,12 @@ steps:
     say:
       en: >-
         In the early phases, masses and power consumption are not known accurately, so the team
-        holds a system margin in addition to every estimate: twenty percent in the first phases,
-        fifteen percent in Phase B, ten percent at the critical design review and five percent
-        during production. As the design matures and estimates are replaced by measurements, the
+        holds a system margin in addition to every estimate: twenty percent in the first phases, ten percent in Phase B, which ends at the preliminary design review, five percent at the critical design review, and none in production, when the masses are measured. As the design matures and estimates are replaced by measurements, the
         margin is released. A budget that closes only by using the margin intended for the next
         phase should be treated as a warning, not as a pass.
       fr: >-
         Dans les premières phases, les masses et les puissances ne sont pas connues avec
-        précision : l’équipe conserve donc une marge système en plus de chaque estimation, vingt
-        pour cent dans les premières phases, quinze pour cent en phase B, dix pour cent à la
-        revue critique de conception et cinq pour cent pendant la production. À mesure que la
+        précision : l’équipe conserve donc une marge système en plus de chaque estimation, vingt pour cent dans les premières phases, dix pour cent en phase B, qui se termine à la revue de conception préliminaire, cinq pour cent à la revue critique de conception, et aucune en production, quand les masses sont mesurées. À mesure que la
         conception mûrit et que les mesures remplacent les estimations, la marge est libérée. Un
         bilan qui ne se ferme qu’en utilisant la marge prévue pour la phase suivante doit être
         considéré comme un avertissement, et non comme une réussite.

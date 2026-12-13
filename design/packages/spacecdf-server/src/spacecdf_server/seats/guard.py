@@ -8,7 +8,8 @@ requirement id, or ``"study_id"`` in the JSON body). For a study with seats:
   to parameters, see ``service.element_edit_decision``);
 * a frozen study refuses writes (423 ``study_frozen``);
 * a person with no seat, or whose active seat is Observer, may not write (403);
-* the Customer may only write *mission-level* requirements (403 ``customer_requirements_only``).
+* the Customer may only write stakeholder needs and *mission-level* requirements (403
+  ``customer_requirements_only``).
 
 Parameter ownership, element deletion, gate decisions and study deletion are checked in the
 routes themselves (``service``). Seat, instructor, logbook and identity routes are exempt.
@@ -143,6 +144,11 @@ async def study_of(request: Request, body: dict[str, Any]) -> str | None:
     return sid if isinstance(sid, str) and sid else None
 
 
+#: Requirement levels the Customer writes: stakeholder needs (week 2 of the course: everyone
+#: enters needs as Customer) and mission requirements (WP7, winter 2027; before, mission only).
+CUSTOMER_LEVELS = ("stakeholder", "mission")
+
+
 def _customer_may(request: Request, body: dict[str, Any]) -> bool:
     path = request.url.path
     if not _REQ_ROUTE.match(path):
@@ -153,8 +159,8 @@ def _customer_may(request: Request, body: dict[str, Any]) -> bool:
         r = req_router._requirements.get(m.group(1)) or {}
         if path.rstrip("/").endswith("/derive"):
             return False
-        return r.get("level") == "mission"
-    return (body.get("level") or "system") == "mission"
+        return r.get("level") in CUSTOMER_LEVELS
+    return (body.get("level") or "system") in CUSTOMER_LEVELS
 
 
 async def _ensure(sid: str) -> None:
@@ -188,6 +194,9 @@ class SeatGuard(BaseHTTPMiddleware):
         state = store.peek_team(sid)
         if state is None:
             state = await store.get_team(sid)
+        if state.get("snapshot_of"):
+            # WP6: a review snapshot (seats/snapshot.py) is read-only for everyone
+            return _deny(423, "snapshot_read_only", "This is a read-only review snapshot")
         if not state.get("enabled"):
             return await call_next(request)
         ctx = await seat_ctx(request, sid)

@@ -201,7 +201,10 @@ def create_instructor_app(engine, ui_mode: str | None = None) -> web.Application
 
 
 SEATS_URL_KEY = web.AppKey("seats_url", str)
-_SEAT_FWD_HEADERS = ("Content-Type", "Accept", "Accept-Language", "X-SMO-Screen")
+#: The IAP pair travels too, as through the GSG (smo_link.gateway SEAT_REQ_HEADERS): the
+#: MCS verifies it. A laptop without IAP sends neither.
+_SEAT_FWD_HEADERS = ("Content-Type", "Accept", "Accept-Language", "X-SMO-Screen",
+                     "X-Goog-Authenticated-User-Email", "X-Goog-IAP-JWT-Assertion")
 
 
 async def handle_seats_local(request):

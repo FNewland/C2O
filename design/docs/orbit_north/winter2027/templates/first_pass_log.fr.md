@@ -4,6 +4,8 @@ Travail individuel. Une à deux pages. {{submit:HW07-FPL}}
 
 Remplissez-le à partir de ce que vous avez vu et fait le {{class:7}}, quand chaque équipe a réalisé le premier passage (fiche LEOP-001) une fois et l'a observé une fois. Il compte dans les journaux de la formation à l'exploitation ({{weight:A5}}).
 
+{{grad:A5}}
+
 **Nom :** ____________________  **Équipe :** Grenat / Gris  **Poste :** ____________________  **Partagé avec :** ____________________
 
 ## 1. Avant le passage

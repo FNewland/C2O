@@ -4,6 +4,9 @@
  * All mutations go through the server API. React Query invalidation
  * causes BlockDiagram to re-render with fresh data.
  */
+import i18n from '../i18n'
+import { useSeatStore } from '../seats/api'
+import { BlockDescription } from '../guide/BlockDescription'
 import { useState, useCallback, useRef, useEffect } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
@@ -219,6 +222,16 @@ export function BlocksPanel() {
     })
     if (res.ok) {
       qc.invalidateQueries({ queryKey: ['elements', studyId] })
+    } else if (res.status === 409) {
+      // WP7: two people in one role edited the same block; say who changed it (WP6: last_change)
+      const d = (await res.clone().json().catch(() => ({})))?.detail
+      if (d?.code === 'version_conflict') {
+        const lc = d.last_change || {}
+        useSeatStore.getState().toast(lc.person_name
+          ? i18n.t('{{name}} changed this block a moment ago ({{fields}}). It has been reloaded: check their value, then make your change again.', { name: lc.person_name, fields: (lc.fields || []).join(', ') || '…' })
+          : i18n.t('Someone changed this block a moment ago. It has been reloaded: make your change again.'), 'caution')
+        qc.invalidateQueries({ queryKey: ['elements', studyId] })
+      }
     }
   }, [studyId, qc, allElements])
 
@@ -282,18 +295,24 @@ export function BlocksPanel() {
                   <InlineEdit value={name} label={t('Name')} className="w-500"
                     onCommit={(v) => { requestLock(el.id); patchElement(el.id, { name: v }); releaseLock(el.id) }} />
                 )}
+                {/* WP7: what the block does, in a sentence (week 2 asks for it on every segment) */}
+                <BlockDescription value={el.description || ''} name={name} readOnly={locked} onCommit={(v) => patchElement(el.id, { description: v })} />
               </span>
               <span className="c2o-blocks__val">
                 {el.mass_kg != null ? (
                   <><InlineEdit value={el.mass_kg.toFixed(1)} label={t('Mass (kg)')} className="mono c2o-blocks__num" inputClassName="c2o-input--num c2o-blocks__numinput"
                     onCommit={(v) => { const n = parseFloat(v); if (!isNaN(n)) patchElement(el.id, { mass_kg: n }) }} /><span className="c2o-blocks__unit">kg</span></>
-                ) : <span className="c2o-nodata">{t('no mass')}</span>}
+                ) : locked ? <span className="c2o-nodata">{t('no mass')}</span>
+                  : <InlineEdit value={t('no mass')} label={t('Mass (kg)')} className="c2o-nodata" inputClassName="c2o-input--num c2o-blocks__numinput"
+                    onCommit={(v) => { const n = parseFloat(v); if (!isNaN(n)) patchElement(el.id, { mass_kg: n }) }} />}
               </span>
               <span className="c2o-blocks__val">
                 {el.power_avg_w != null ? (
                   <><InlineEdit value={el.power_avg_w.toFixed(1)} label={t('Average power (W)')} className="mono c2o-blocks__num" inputClassName="c2o-input--num c2o-blocks__numinput"
                     onCommit={(v) => { const n = parseFloat(v); if (!isNaN(n)) patchElement(el.id, { power_avg_w: n }) }} /><span className="c2o-blocks__unit">W</span></>
-                ) : <span className="c2o-nodata">{t('no power')}</span>}
+                ) : locked ? <span className="c2o-nodata">{t('no power')}</span>
+                  : <InlineEdit value={t('no power')} label={t('Average power (W)')} className="c2o-nodata" inputClassName="c2o-input--num c2o-blocks__numinput"
+                    onCommit={(v) => { const n = parseFloat(v); if (!isNaN(n)) patchElement(el.id, { power_avg_w: n }) }} />}
               </span>
               <span className="c2o-blocks__ctl">
                 <Button size="sm" variant="quiet" onClick={() => setQuantity(el)}

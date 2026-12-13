@@ -3,9 +3,10 @@
 # and weeks 7 to 11. Homework of week 6 (opens with the week 6 notice, 22 February). Animated
 # page video/explainers/opsintro.html: renders now, without the simulator.
 id: V-OPS-14
+
 new_id: NEW-OPS-INTRO
 week: 7
-length_min: 6
+length_min: 4
 audience: all
 waits_on: []
 title:
@@ -41,16 +42,14 @@ steps:
       en: >-
         From week 7 the class flies EOSAT-1. It is a six-unit CubeSat carrying a
         multispectral imager with four bands for ocean colour, in a Sun-synchronous
-        orbit at about 513 kilometres, about fifteen orbits a day, with four ground
-        stations: Iqaluit, Inuvik, Svalbard and Troll. The class designed its own
+        orbit at about 513 kilometres, about fifteen orbits a day, with five ground stations: Iqaluit, Inuvik and Svalbard in the north, Troll and O'Higgins in Antarctica. The class designed its own
         mission in weeks 2 to 6. EOSAT-1 is a mission of the same kind with a full
         simulator behind it, so the subsystems you sized are the ones you now operate.
         Each design role has a console position that flies the same subsystems.
       fr: >-
         À partir de la semaine 7, la classe exploite EOSAT-1. C’est un CubeSat de six
         unités qui porte un imageur multispectral à quatre bandes pour la couleur de
-        l’océan, sur une orbite héliosynchrone à environ 513 kilomètres, environ quinze
-        orbites par jour, avec quatre stations sol : Iqaluit, Inuvik, Svalbard et Troll.
+        l’océan, sur une orbite héliosynchrone à environ 513 kilomètres, environ quinze orbites par jour, avec cinq stations sol : Iqaluit, Inuvik et Svalbard au nord, Troll et O’Higgins en Antarctique.
         La classe a conçu sa propre mission pendant les semaines 2 à 6. EOSAT-1 est une
         mission du même type, avec un simulateur complet ; les sous-systèmes que vous
         avez dimensionnés sont donc ceux que vous exploitez maintenant. Chaque rôle de
@@ -105,16 +104,14 @@ steps:
     say:
       en: >-
         A pass is the time the spacecraft is above a ground station's horizon. It begins
-        at acquisition of signal, AOS, and ends at loss of signal, LOS, about eight to
-        ten minutes later for EOSAT-1. Only during a pass can the team see telemetry,
+        at acquisition of signal, AOS, and ends at loss of signal, LOS. The passes of neighbouring stations overlap, so a contact with EOSAT-1 lasts eight to seventeen minutes. Only during a pass can the team see telemetry,
         send commands and bring data down. Between passes the spacecraft is on its own,
         so whatever must happen then is loaded on board in advance. The team plans
         around the passes: a pass plan for each one, a go poll before acquisition, and
         the commands ready to send.
       fr: >-
         Un passage est le temps pendant lequel le satellite est au-dessus de l’horizon
-        d’une station sol. Il commence à l’acquisition du signal, l’AOS, et finit à la
-        perte du signal, la LOS, environ huit à dix minutes plus tard pour EOSAT-1.
+        d’une station sol. Il commence à l’acquisition du signal, l’AOS, et finit à la perte du signal, la LOS. Les passages des stations voisines se chevauchent, si bien qu’un contact avec EOSAT-1 dure de huit à dix-sept minutes.
         C’est seulement pendant un passage que l’équipe voit la télémesure, envoie des
         commandes et fait descendre des données. Entre deux passages, le satellite est
         seul : ce qui doit se faire alors est chargé à bord à l’avance. L’équipe
@@ -161,17 +158,11 @@ steps:
       en: >-
         In week 7 you meet the tools, receive your team and your position, and walk
         through the first pass together. In weeks 8 and 9 both teams walk through LEOP
-        and then commissioning, with some known contingencies. In weeks 10 and 11 one
-        team is on console for the whole evening while the other observes, and then the
-        teams swap; the instructor injects failures. The simulator runs only in these
-        timetabled sessions, and the welcome page of c2o.live shows your next one.
+        and then commissioning, with some known contingencies. In weeks 10 and 11 one team flies a routine day of operations for the whole evening while the other observes, and then the teams swap; the instructor injects failures. Every pass you fly is real. The simulator runs only in the timetabled sessions, and the welcome page you see when you sign in shows your next one.
       fr: >-
         En semaine 7, vous découvrez les outils, recevez votre équipe et votre poste, et
         parcourez ensemble le premier passage. En semaines 8 et 9, les deux équipes
         parcourent la LEOP puis la mise en service, avec quelques contingences connues.
-        En semaines 10 et 11, une équipe est aux consoles toute la soirée pendant que
-        l’autre observe, puis les équipes échangent ; l’enseignant injecte des pannes.
-        Le simulateur ne fonctionne que pendant ces séances prévues, et la page
-        d’accueil de c2o.live affiche la prochaine.
+        En semaines 10 et 11, une équipe déroule une journée d’exploitation de routine pendant toute la soirée pendant que l’autre observe, puis les équipes échangent ; l’enseignant injecte des pannes. Chaque passage que vous vivez aux consoles est réel. Le simulateur ne fonctionne que pendant les séances prévues, et la page d’accueil que vous voyez en vous connectant affiche la prochaine.
     do:
       - {js: 'EX.play(''weeks'', ${say})'}

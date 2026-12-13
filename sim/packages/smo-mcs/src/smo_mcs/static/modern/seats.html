@@ -57,6 +57,11 @@ const host = document.getElementById("board");
 let seats = {};
 try { seats = await (await fetch("/api/seats")).json(); } catch (e) { /* */ }
 if (seats.me && seats.me.instructor || !seats.enforced) {
+  // Class crews (WP5): teams on console, pause, who sits where, observers' comments.
+  const cc = document.createElement("div");
+  host.before(cc);
+  const { mountClassCrew } = await import("/static/shared/classcrew.js");
+  mountClassCrew(cc, { base: "/api/seats", positions, onToast: toast });
   mountSeatBoard(host, { base: "/api/seats", positions, onToast: toast });
 } else {
   // A participant: the desk list (claim and request from the console's Desk button).

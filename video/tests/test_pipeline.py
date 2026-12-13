@@ -99,7 +99,7 @@ def test_silence_backend_narrates_offline(tmp_path, monkeypatch):
 
 # -------------------------------------------------------------- worksheets
 def test_ties_resolve_to_bilingual_labels():
-    assert "Partie B" in worksheets.label("LW-1.4/B", "fr")
+    assert "Partie C" in worksheets.label("LW-1.1/C", "fr")
     assert worksheets.label("D-1.4-PROBLEM", "en").startswith("Decision record")
     with pytest.raises(worksheets.TieError):
         worksheets.resolve("WB-5.4-Q")

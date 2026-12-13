@@ -478,6 +478,12 @@ class MCSServer:
             list((self._positions or {}).keys()), sim_clock=self.sim_now_ts,
             labels={k: (getattr(v, "label", "") or getattr(v, "display_name", "") or k)
                     for k, v in (self._positions or {}).items()})
+        try:
+            self._seats.crew.context_provider = self._crew_context
+            self._seats.crew.on_presence = self._broadcast_crew
+            self._seats.crew.verification_rows = lambda: list(self._verification_log)
+        except Exception:  # noqa: BLE001
+            pass
         #: Who loaded the procedure in the runner: its commands are checked
         #: against THAT position's authority (walkthrough M2).
         self._proc_actor = None
@@ -1072,7 +1078,7 @@ class MCSServer:
             gs["color"] = _GS_COLORS[i % len(_GS_COLORS)]
         return out
 
-    async def _actor(self, request, requested=""):
+    async def _actor(self, request, requested="", *, need_key=True):
         """The position (and person, screen) a request acts for, decided on
         the server from the seat registry. Raises ``SeatHttpError``.
 
@@ -1086,7 +1092,55 @@ class MCSServer:
                 raise SeatHttpError(403, "unknown-position", "Unknown position {position}",
                                     position=pos[:40])
             return Actor(pos)
-        return await svc.actor_for(request, requested)
+        return await svc.actor_for(request, requested, need_key=need_key)
+
+    def _journal(self, actor, kind: str, **detail) -> None:
+        """Attribute one action to the person as well as the position (WP5 crews)."""
+        svc = getattr(self, "_seats", None)
+        if svc is not None and actor is not None:
+            try:
+                svc.journal(actor, kind, **detail)
+            except Exception as e:  # noqa: BLE001 -- never blocks a command
+                logger.debug("crew journal: %s", e)
+
+    def _crew_context(self) -> dict:
+        """Card and step in progress and the spacecraft phase, for observer comments."""
+        out = {}
+        try:
+            st = self._procedure_runner.status()
+            ref = st.get("procedure_ref") or st.get("procedure_name")
+            if ref and st.get("state") not in ("IDLE",):
+                step = int(st.get("current_step", -1))
+                text = ""
+                steps = getattr(self._procedure_runner, "steps", []) or []
+                if 0 <= step < len(steps):
+                    s0 = steps[step]
+                    text = str((s0.get("description") or s0.get("text") or s0.get("name") or "")
+                               if isinstance(s0, dict) else "")[:160]
+                out["card"] = {"procedure": str(ref)[:80], "step": step, "step_text": text}
+        except Exception:  # noqa: BLE001
+            pass
+        try:
+            e = self._param_cache.get(0x0129)
+            if e is not None:
+                out["phase"] = {0: "pre-separation", 1: "separation timer", 2: "initial power",
+                                3: "bootloader", 4: "LEOP", 5: "commissioning",
+                                6: "nominal"}.get(int(e["value"]), str(e["value"]))
+        except Exception:  # noqa: BLE001
+            pass
+        return out
+
+    async def _broadcast_crew(self, msg: dict) -> None:
+        """Crew presence ("X is preparing a command") and the pause, to every console.
+        Never observer comments: they stay with the observer and the instructor."""
+        data = json.dumps(msg)
+        async with self._ws_lock:
+            clients = list(self._ws_clients)
+        for ws, _p in clients:
+            try:
+                await ws.send_str(data)
+            except Exception:  # noqa: BLE001
+                pass
 
     def _check_position_access(self, position: str, service: int,
                                subtype: int, data_hex: str) -> tuple[bool, str]:
@@ -1590,6 +1644,10 @@ class MCSServer:
         app = web.Application()
         apply_http_policy(app, revalidate_prefixes=("/static/",),
                           max_age_prefixes={"/static/vendor/": 86400})
+        # Class crews (WP5): outside a person's slot the console shows what is
+        # allowed; observers and viewers cannot change anything on the server.
+        from smo_mcs.crew_http import crew_gate
+        app.middlewares.append(crew_gate(self._seats))
         self._http_app = app
         # Participant logbook (docs/plan_2026-11/LOGBOOK_SPEC.md): private
         # per person, /api/logbook on this origin, hourly purge task.
@@ -3494,6 +3552,13 @@ class MCSServer:
             async with self._tc_send_lock:
                 self._tc_writer.write(framed)
                 await self._tc_writer.drain()
+            self._journal(actor, "tc", command=str(name)[:80], seq=seq,
+                          service=service, subtype=subtype)
+            svc = getattr(self, "_seats", None)
+            if svc is not None and actor.person_id:
+                msg = svc.crew.set_preparing(actor.person_id, actor.name, position,
+                                             command="", armed=False, on=False)
+                await self._broadcast_crew(msg)
 
             return web.json_response({"status": "sent", "seq": seq})
         except Exception as e:
@@ -3678,9 +3743,16 @@ class MCSServer:
                 ws_person = None
 
         def _may(pos: str) -> bool:
+            """A GO/NO-GO vote: an operator of the position (no key needed)."""
             if svc is None or not svc.enforced:
                 return not self._positions or pos in self._positions
-            return ws_person is not None and svc.may_act_for(ws_person, pos)
+            return ws_person is not None and svc.may_operate(ws_person, pos)
+
+        def _may_view(pos: str) -> bool:
+            """set_position only chooses what the socket shows: observers too."""
+            if svc is None or not svc.enforced:
+                return not self._positions or pos in self._positions
+            return ws_person is not None and svc.may_view(ws_person, pos)
 
         async with self._ws_lock:
             self._ws_clients.append((ws, position))
@@ -3692,7 +3764,7 @@ class MCSServer:
                         data = json.loads(msg.data)
                         if data.get("type") == "set_position":
                             new_pos = data.get("position", "flight_director")
-                            if svc is not None and svc.enforced and not _may(new_pos):
+                            if svc is not None and svc.enforced and not _may_view(new_pos):
                                 await ws.send_str(json.dumps({
                                     "type": "seat_refused", "position": str(new_pos)[:40]}))
                                 continue
@@ -4572,6 +4644,8 @@ class MCSServer:
             )
             if not busy and "error" not in result:
                 self._proc_actor = loader
+                self._journal(loader, "proc_load", procedure=str(body.get("id") or body.get("name")
+                                                                  or body.get("source") or "")[:80])
                 result["position"] = loader.position
             if not document and procedure_ref:
                 entry = next((e for e in self._procedure_index
@@ -4632,6 +4706,7 @@ class MCSServer:
         if getattr(self, "_proc_actor", None) is None:
             self._proc_actor = actor
         result = await self._procedure_runner.start()
+        self._journal(actor, "proc", action="start", **self._proc_step_detail())
         return web.json_response(result)
 
     async def _handle_proc_pause(self, request):
@@ -4659,15 +4734,24 @@ class MCSServer:
         _a, err = await self._proc_control_actor(request)
         if err is not None:
             return err
+        detail = self._proc_step_detail()
         result = await self._procedure_runner.step_advance()
+        self._journal(_a, "proc", action="step", **detail)
         return web.json_response(result)
 
     async def _handle_proc_skip(self, request):
         _a, err = await self._proc_control_actor(request)
         if err is not None:
             return err
+        detail = self._proc_step_detail()
         result = await self._procedure_runner.skip_step()
+        self._journal(_a, "proc", action="skip", **detail)
         return web.json_response(result)
+
+    def _proc_step_detail(self) -> dict:
+        card = self._crew_context().get("card") or {}
+        return {"procedure": card.get("procedure", ""), "step": card.get("step"),
+                "step_text": card.get("step_text", "")}
 
     async def _handle_proc_status(self, request):
         return web.json_response(self._procedure_runner.status())
@@ -5671,6 +5755,14 @@ class MCSServer:
                                      status=400)
         position = await self._attributed_position(request, body.get("position", ""))
         ref = str(body.get("ref", ""))
+        svc = getattr(self, "_seats", None)
+        if position and svc is not None and svc.enforced and kind in ("note", "mark", "gonogo"):
+            from smo_mcs.seats_http import SeatHttpError
+            try:
+                self._journal(await self._actor(request, position, need_key=False), "note",
+                              text=text[:300], note_kind=kind)
+            except SeatHttpError:
+                pass
         try:
             row_id = self._archive.store_console_entry(
                 utc_epoch=ts, kind=kind, text=text, position=position,
@@ -5782,7 +5874,8 @@ class MCSServer:
         from smo_mcs.seats_http import SeatHttpError
         try:
             return (await self._actor(request, requested if requested in
-                                      (svc.registry.positions or []) else "")).position
+                                      (svc.registry.positions or []) else "",
+                                      need_key=False)).position
         except SeatHttpError:
             return ""
 
@@ -5803,7 +5896,9 @@ class MCSServer:
             req = str(requested or "")
             return req if (not self._positions or req in self._positions) else ""
         try:
-            return (await self._actor(request, requested)).position
+            a = await self._actor(request, requested, need_key=False)
+            self._journal(a, "ack", alarm=str(request.match_info.get("alarm_id", ""))[:40])
+            return a.position
         except SeatHttpError as e:
             return e.response()
 
@@ -6297,7 +6392,8 @@ class MCSServer:
             return web.json_response({"error": "invalid JSON"}, status=400)
         from smo_mcs.seats_http import SeatHttpError
         try:
-            position = (await self._actor(request, body.get("position") or "")).position
+            position = (await self._actor(request, body.get("position") or "",
+                                          need_key=False)).position
         except SeatHttpError as e:
             return e.response()
         if position != "flight_director":
@@ -6322,8 +6418,10 @@ class MCSServer:
             label = body.get("label", "GO/NO-GO Poll")
             from smo_mcs.seats_http import SeatHttpError
             try:
-                position = (await self._actor(request, body.get("position") or "")).position
+                poll_actor = await self._actor(request, body.get("position") or "", need_key=False)
+                position = poll_actor.position
             except SeatHttpError as e:
+                poll_actor = None
                 if e.code in ("not-holder", "unknown-position", "no-desk"):
                     position = ""
                 else:
@@ -6334,6 +6432,7 @@ class MCSServer:
                     {"error": "Only Flight Director can initiate polls"},
                     status=403,
                 )
+            self._journal(poll_actor, "poll", label=str(label)[:80])
 
             async with self._go_nogo_lock:
                 self._go_nogo_active = True
@@ -6381,9 +6480,12 @@ class MCSServer:
             # position is the responder's own desk (seat registry).
             from smo_mcs.seats_http import SeatHttpError
             try:
-                position = (await self._actor(request, body.get("position"))).position
+                vote_actor = await self._actor(request, body.get("position"), need_key=False)
+                position = vote_actor.position
             except SeatHttpError as e:
                 return e.response()
+            self._journal(vote_actor, "gonogo", response=response,
+                          label=str(self._go_nogo_label)[:80])
 
             async with self._go_nogo_lock:
                 if not self._go_nogo_active:

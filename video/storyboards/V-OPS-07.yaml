@@ -2,7 +2,7 @@
 # to COARSE_SUN live, and check the sun hold; command nothing. From
 # card-LEOP-005, frozen in setup so the handover happens on camera. The
 # fly-through's tip-off rates are small: the narration says real ones are
-# usually larger. Prepares WB-5.5-L005 steps 1, 3 and 4.
+# usually larger. Prepares WB-8-L005 steps 1, 3 and 4.
 id: V-OPS-07
 week: 9
 audience: all
@@ -16,7 +16,7 @@ apps:
   mcs: default
 fresh_stack: sim
 ties:
-  worksheets: [WB-5.5-L005, WB-5.5-L005/q1, WB-5.5-L005/q3, WB-5.5-L005/q4]
+  worksheets: [WB-8-L005, WB-8-L005/q1, WB-8-L005/q3, WB-8-L005/q4]
   cards: [LEOP-005]
 sources:
   - sim/configs/eosat1/procedures/leop/sun_acquisition.md (LEOP-005)
@@ -64,7 +64,7 @@ steps:
       - highlight: {target: {css: "#page-aocs tr[data-param='0x0206']"}, seconds: 2}
     question:
       type: multichoice
-      worksheet: WB-5.5-L005/q1
+      worksheet: WB-8-L005/q1
       text:
         en: "The rates are not falling after fifteen minutes of DETUMBLE. What do you look at first?"
         fr: "Les vitesses ne baissent pas après quinze minutes de DETUMBLE. Que regardez-vous d’abord ?"
@@ -99,7 +99,7 @@ steps:
       - highlight: {target: {css: "#page-aocs tr[data-param='0x020F']"}, seconds: 3}
     question:
       type: truefalse
-      worksheet: WB-5.5-L005/q3
+      worksheet: WB-8-L005/q3
       answer: false
       text:
         en: "Once the rates are low, command AOCS_SET_MODE(mode=3) to enter COARSE_SUN."
@@ -133,7 +133,7 @@ steps:
       - highlight: {target: {css: "#page-aocs tr[data-param='0x0215']"}, seconds: 3}
     question:
       type: reflect
-      worksheet: WB-5.5-L005/q4
+      worksheet: WB-8-L005/q4
       text:
         en: "The attitude error stays at 20° for ten minutes in COARSE_SUN. What do you check, in what order, before you call anyone?"
         fr: "L’erreur d’attitude reste à 20° pendant dix minutes en COARSE_SUN. Que vérifiez-vous, dans quel ordre, avant d’appeler qui que ce soit ?"

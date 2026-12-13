@@ -78,66 +78,79 @@ CLO tags, proposed: 1.1, 1.2, 1.3†, 1.4, 2.3†, 2.4, 3.1, 3.2, 3.3†, 3.4†
 
 | ID | Title | Course outcomes | Program CLOs |
 |---|---|---|---|
-| LW-1.1 | Introduction to Space Mission Design | LO 1, LO 2 | 1.1 Problem framing & need analysis |
-| LW-1.2 | Canadian Space Ecosystem & Regulatory Environment | LO 1, LO 3 | 7.4 Ecosystem navigation, 5.4† Controlled / cleared practice |
-| LW-1.3 | International Standards for Space Systems | LO 2 | 5.1† Standards: select & tailor |
-| LW-1.4 | Mission Needs, Trade Studies & Concept of Operations | LO 2 | 1.1 Problem framing & need analysis, 4.1† Stakeholder engagement, 3.2 Trade study execution |
-| LW-2.1 | The System-V and Requirements Engineering | LO 2 | 1.2 Requirements & architecture |
-| LW-2.2 | Functional Decomposition and Allocation | LO 2 | 1.2 Requirements & architecture |
-| LW-2.3 | Orbit Selection and Mission Architecture | LO 2, LO 4 | 3.2 Trade study execution |
-| LW-2.4 | Mission Architecture – Segments, Interfaces, and Budgets | LO 2, LO 4 | 1.2 Requirements & architecture, 3.1 Margin & budget management |
-| LW-3.1 | Power System and Thermal Control Design | LO 4 | 2.4 Concurrent design participation, 3.1 Margin & budget management |
-| LW-3.2 | Attitude and Orbit Control System (AOCS) | LO 4 | 2.4 Concurrent design participation, 3.1 Margin & budget management |
-| LW-3.3 | Communications and Link Budget Design | LO 4 | 2.4 Concurrent design participation, 3.1 Margin & budget management |
-| LW-3.4 | Structure, Propulsion, and Equipment Selection | LO 4 | 2.4 Concurrent design participation, 3.2 Trade study execution |
-| LW-4.1 | Equipment Selection & Bill of Materials | LO 3, LO 4 | 3.2 Trade study execution, 5.4† Controlled / cleared practice |
-| LW-4.2 | Verification & Validation Planning | LO 4 | 1.3† Integration & verification |
-| LW-4.3 | Risk, Interfaces & FMECA | LO 5 | 3.4† Risk management, 1.2 Requirements & architecture |
-| LW-4.4 | Cost Estimation & Design Review | LO 4, LO 5, LO G1 | 3.1 Margin & budget management, 4.4† Communication & facilitation |
-| LW-5.1 | Ground Segment & Operations Architecture | LO 6 | 1.2 Requirements & architecture |
-| LW-5.2 | Mission Operations Concepts | LO 6 | 1.4 Decision under uncertainty |
-| LW-5.3 | Mission Simulation Day | LO 6, LO 7 | 1.4 Decision under uncertainty, 2.3† Digital twin & simulation |
-| LW-5.4 | Final Review & Presentations | LO 7, LO 8 | 4.4† Communication & facilitation, 6.2† Reflective practice |
-| WB-5.0 | Orientation Check | LO 6 | 6.1 Domain learning agility |
-| WB-5.1 | Position score cards (round-robin) | LO 6, LO 7 | 6.1 Domain learning agility, 4.2 Multidisciplinary collaboration |
-| WB-5.3-PP | Day 1 Pass-Plan Team Exercise | LO 6 | 1.4 Decision under uncertainty, 2.3† Digital twin & simulation |
-| WB-5.4-N001 | NOM-001 Pass Startup (confirm each step) | LO 6 | 1.4 Decision under uncertainty |
-| WB-5.4-C003 | CTG-003 TTC Link Loss Recovery (confirm each step) | LO 6 | 1.4 Decision under uncertainty |
-| WB-5.4-N012 | NOM-012 Shift Handover Template | LO 6, LO 7 | 4.4† Communication & facilitation |
-| WB-5.4-FD | Day 2 Flight-Dynamics Workshop | LO 6 | 2.3† Digital twin & simulation |
-| WB-5.4-VL | Day 2 Voice-Loop Callout Drill | LO 7 | 4.4† Communication & facilitation |
-| WB-5.5-PB | Day 3 LEOP Pre-Pass Briefing Checklist | LO 6, LO 7 | 4.4† Communication & facilitation |
-| WB-5.5-L001 | LEOP-001 First Acquisition of Signal & OBC Boot (confirm each step) | LO 6 | 1.4 Decision under uncertainty |
-| WB-5.5-L006 | LEOP-006 Time Synchronisation (confirm each step) | LO 6 | 1.4 Decision under uncertainty |
-| WB-5.5-L002 | LEOP-002 Initial Health Check (confirm each step) | LO 6 | 1.4 Decision under uncertainty |
-| WB-5.5-L007 | LEOP-007 Sequential Power-On (confirm each step) | LO 6 | 1.4 Decision under uncertainty |
-| WB-5.5-L005 | LEOP-005 Sun Acquisition (observe, confirm each step) | LO 6 | 2.3† Digital twin & simulation |
-| WB-5.5-L003 | LEOP-003 Initial Orbit Determination and End of LEOP (confirm each step) | LO 6 | 1.4 Decision under uncertainty, 2.3† Digital twin & simulation |
-| WB-5.5-AT | Day 3 Anomaly Ticket (3 copies) | LO 6 | 1.4 Decision under uncertainty |
-| WB-5.5-GO | Day 3 End-of-Pass GO/NO-GO Scorecard | LO 6, LO G2 | 1.4 Decision under uncertainty, 3.3† Technical decision leadership |
-| WB-5.5-OBS | Day 3 Observer Worksheets (axes used: Communications + Technical) | LO 7 | 4.4† Communication & facilitation, 4.2 Multidisciplinary collaboration |
-| WB-5.5-HO | Day 3 Inter-Pass Handover Turnover Form | LO 6, LO 7 | 4.4† Communication & facilitation |
-| WB-5.5-DB | Day 3 Post-Shift Debrief Reflection | LO 8 | 6.2† Reflective practice |
-| WB-5.6-PB | Day 4 Commissioning Pre-Pass-Set Briefing | LO 6, LO 7 | 4.4† Communication & facilitation |
-| WB-5.6-C001 | COM-001 EPS Checkout (confirm each step) | LO 6 | 1.3† Integration & verification |
-| WB-5.6-C002 | COM-002 TCS Verification (confirm each step) | LO 6 | 1.3† Integration & verification |
-| WB-5.6-C005 | COM-005 AOCS Mode Transitions (confirm each step) | LO 6 | 1.3† Integration & verification, 2.3† Digital twin & simulation |
-| WB-5.6-C006 | COM-006 TTC Link Verification (confirm each step) | LO 6 | 1.3† Integration & verification |
-| WB-5.6-C007 | COM-007 OBDH Checkout (confirm each step) | LO 6 | 1.3† Integration & verification |
-| WB-5.6-C008 | COM-008 FDIR Configuration (confirm each step) | LO 6 | 1.3† Integration & verification |
-| WB-5.6-C009 | COM-009 Payload Power-On (confirm each step) | LO 6 | 1.3† Integration & verification |
-| WB-5.6-C010 | COM-010 FPA Cooler Activation (confirm each step; spans eclipse) | LO 6 | 1.3† Integration & verification |
-| WB-5.6-FPA | FPA Cool-Down Monitor Sheet | LO 6 | 2.3† Digital twin & simulation |
-| WB-5.6-C011 | COM-011 Payload Calibration (confirm each step) | LO 6 | 1.3† Integration & verification |
-| WB-5.6-C012 | COM-012 First Light (confirm each step) | LO 6 | 1.3† Integration & verification |
-| WB-5.6-FL | First Light Image Assessment | LO 6 | 1.3† Integration & verification, 1.4 Decision under uncertainty |
-| WB-5.6-MA | Day 4 Multi-Anomaly Response Form | LO 6, LO G2 | 1.4 Decision under uncertainty, 3.3† Technical decision leadership |
-| WB-5.6-GO | Day 4 Pass-Set Criteria Scorecard | LO 6, LO G2 | 1.4 Decision under uncertainty, 3.3† Technical decision leadership |
-| WB-5.6-OBS | Day 4 Observer Worksheets (axes: Team + Space usage) | LO 7 | 4.4† Communication & facilitation, 4.2 Multidisciplinary collaboration |
-| WB-5.6-HO | Day 4 Inter-Pass Handover Turnover Form | LO 6, LO 7 | 4.4† Communication & facilitation |
-| WB-5.6-DB | Day 4 Post-Shift Debrief Reflection | LO 8 | 6.2† Reflective practice |
+| LW-1.2 | Ways of Meeting the Need | LO 1, LO 2 | 1.1 Problem framing & need analysis, 3.2 Trade study execution |
+| LW-1.3 | Three Choices at Create Mission | LO 2 | 3.2 Trade study execution, 1.2 Requirements & architecture |
+| LW-1.4 | Preparing Your Mission Concept Review | LO 2, LO 7 | 1.1 Problem framing & need analysis, 4.4† Communication & facilitation |
+| LW-2.1 | Listening at the MCR, and the Needs of Your Group | LO 2, LO 7 | 1.1 Problem framing & need analysis, 4.2 Multidisciplinary collaboration |
+| LW-2.6 | A Simple Trade Study of Your Own | LO 4, LO G1 | 3.2 Trade study execution, 3.1 Margin & budget management |
+| LW-4.3 | Peer Walk-Through | LO 7, LO 4 | 4.4† Communication & facilitation, 4.2 Multidisciplinary collaboration |
+| LW-5.1 | Conflicts Between Subsystems | LO 4, LO 7, LO G2 | 3.3† Technical decision leadership, 4.2 Multidisciplinary collaboration, 2.4 Concurrent design participation |
+| LW-6.1 | At the PDR | LO 4, LO 7 | 4.4† Communication & facilitation, 3.4† Risk management |
+| WB-10-PLAN | Your Plan for the Simulation | LO 6, LO 7 | 1.4 Decision under uncertainty, 4.2 Multidisciplinary collaboration |
+| WB-12-PORT | Portfolio Outline | LO 8, LO G4 | 6.2† Reflective practice, 6.3 Portfolio curation |
+| LW-1.1 | The Mission Need | LO 2 | 1.1 Problem framing & need analysis, 4.1† Stakeholder engagement, 3.2 Trade study execution |
+| LW-1.5 | Canada in Space and the Rules That Apply | LO 1, LO 3 | 7.4 Ecosystem navigation, 5.4† Controlled / cleared practice |
+| LW-2.2 | Requirements | LO 2 | 1.2 Requirements & architecture |
+| LW-2.3 | Functions, Segments and Modes | LO 2 | 1.2 Requirements & architecture |
+| LW-2.4 | The Operational Orbit Trade | LO 2, LO 4 | 3.2 Trade study execution |
+| LW-2.5 | The Ground Segment and Contact Time | LO 6 | 1.2 Requirements & architecture |
+| LW-3.1 | Working in Your Role | LO 1, LO 2 | 1.1 Problem framing & need analysis |
+| LW-3.2 | Power System and Thermal Control Design | LO 4 | 2.4 Concurrent design participation, 3.1 Margin & budget management |
+| LW-3.3 | Attitude and Orbit Control System (AOCS) | LO 4 | 2.4 Concurrent design participation, 3.1 Margin & budget management |
+| LW-3.4 | Communications and Link Budget Design | LO 4 | 2.4 Concurrent design participation, 3.1 Margin & budget management |
+| LW-3.5 | Structure and Propulsion | LO 4 | 2.4 Concurrent design participation, 3.2 Trade study execution |
+| LW-3.6 | Standards That Apply to Your Subsystem | LO 2 | 5.1† Standards: select & tailor |
+| LW-3.7 | Cost Estimate | LO 4, LO 5, LO G1 | 3.1 Margin & budget management, 4.4† Communication & facilitation |
+| LW-4.1 | Every Part of Your Subsystem | LO 3, LO 4 | 3.2 Trade study execution, 5.4† Controlled / cleared practice |
+| LW-4.2 | Interfaces and Power by Mode | LO 2, LO 4 | 1.2 Requirements & architecture, 3.1 Margin & budget management |
+| LW-4.4 | Operations Concepts for the Design | LO 6 | 1.4 Decision under uncertainty |
+| LW-5.2 | Risk and Failure Modes | LO 5 | 3.4† Risk management, 1.2 Requirements & architecture |
+| LW-5.3 | Verification Planning | LO 4, LO 6, LO 7 | 1.3† Integration & verification, 1.4 Decision under uncertainty, 2.3† Digital twin & simulation |
+| LW-5.4 | Preparing the PDR | LO 7, LO 8 | 4.4† Communication & facilitation, 6.2† Reflective practice |
+| WB-7-FD | Flight-Dynamics Workshop | LO 6 | 2.3† Digital twin & simulation |
+| WB-7-L001 | LEOP-001 First Acquisition of Signal & OBC Boot (confirm each step) | LO 6 | 1.4 Decision under uncertainty |
+| WB-7-ORIENT | Orientation Check | LO 6 | 6.1 Domain learning agility |
+| WB-7-POSITIONS | Position Cards (tool hunt) | LO 6, LO 7 | 6.1 Domain learning agility, 4.2 Multidisciplinary collaboration |
+| WB-7-PP | Pass-Plan Team Exercise | LO 6 | 1.4 Decision under uncertainty, 2.3† Digital twin & simulation |
+| WB-7-VL | Voice-Loop Callout Drill | LO 7 | 4.4† Communication & facilitation |
+| WB-8-AT | Anomaly Ticket (3 copies) | LO 6 | 1.4 Decision under uncertainty |
+| WB-8-DB | Debrief Reflection, LEOP | LO 8 | 6.2† Reflective practice |
+| WB-8-GO | End-of-Block GO/NO-GO Scorecard | LO 6, LO G2 | 1.4 Decision under uncertainty, 3.3† Technical decision leadership |
+| WB-8-HO | Handover Between Teams | LO 6, LO 7 | 4.4† Communication & facilitation |
+| WB-8-L002 | LEOP-002 Initial Health Check (confirm each step) | LO 6 | 1.4 Decision under uncertainty |
+| WB-8-L003 | LEOP-003 Initial Orbit Determination and End of LEOP (confirm each step) | LO 6 | 1.4 Decision under uncertainty, 2.3† Digital twin & simulation |
+| WB-8-L005 | LEOP-005 Sun Acquisition (observe, confirm each step) | LO 6 | 2.3† Digital twin & simulation |
+| WB-8-L006 | LEOP-006 Time Synchronisation (confirm each step) | LO 6 | 1.4 Decision under uncertainty |
+| WB-8-L007 | LEOP-007 Sequential Power-On (confirm each step) | LO 6 | 1.4 Decision under uncertainty |
+| WB-8-OBS | Before You Observe: LEOP | LO 7 | 4.4† Communication & facilitation, 4.2 Multidisciplinary collaboration |
+| WB-8-PB | LEOP Pre-Pass Briefing Checklist | LO 6, LO 7 | 4.4† Communication & facilitation |
+| WB-9-C001 | COM-001 EPS Checkout (confirm each step) | LO 6 | 1.3† Integration & verification |
+| WB-9-C002 | COM-002 TCS Verification (confirm each step) | LO 6 | 1.3† Integration & verification |
+| WB-9-C005 | COM-005 AOCS Mode Transitions (confirm each step) | LO 6 | 1.3† Integration & verification, 2.3† Digital twin & simulation |
+| WB-9-C006 | COM-006 TTC Link Verification (confirm each step) | LO 6 | 1.3† Integration & verification |
+| WB-9-C007 | COM-007 OBDH Checkout (confirm each step) | LO 6 | 1.3† Integration & verification |
+| WB-9-C008 | COM-008 FDIR Configuration (confirm each step) | LO 6 | 1.3† Integration & verification |
+| WB-9-C009 | COM-009 Payload Power-On (confirm each step) | LO 6 | 1.3† Integration & verification |
+| WB-9-C010 | COM-010 FPA Cooler Activation (confirm each step; spans eclipse) | LO 6 | 1.3† Integration & verification |
+| WB-9-C011 | COM-011 Payload Calibration (confirm each step) | LO 6 | 1.3† Integration & verification |
+| WB-9-C012 | COM-012 First Light (confirm each step) | LO 6 | 1.3† Integration & verification |
+| WB-9-DB | Debrief Reflection, Commissioning | LO 8 | 6.2† Reflective practice |
+| WB-9-FL | First Light Image Assessment | LO 6 | 1.3† Integration & verification, 1.4 Decision under uncertainty |
+| WB-9-FPA | FPA Cool-Down Monitor Sheet | LO 6 | 2.3† Digital twin & simulation |
+| WB-9-GO | Commissioning Criteria Scorecard | LO 6, LO G2 | 1.4 Decision under uncertainty, 3.3† Technical decision leadership |
+| WB-9-HO | Handover Between Teams, Commissioning | LO 6, LO 7 | 4.4† Communication & facilitation |
+| WB-9-MA | Multi-Anomaly Response Form | LO 6, LO G2 | 1.4 Decision under uncertainty, 3.3† Technical decision leadership |
+| WB-9-OBS | Before You Observe: Commissioning | LO 7 | 4.4† Communication & facilitation, 4.2 Multidisciplinary collaboration |
+| WB-9-PB | Commissioning Briefing | LO 6, LO 7 | 4.4† Communication & facilitation |
+| WB-10-N001 | NOM-001 Pass Startup (confirm each step) | LO 6 | 1.4 Decision under uncertainty |
+| WB-10-N012 | NOM-012 Shift Handover Template | LO 6, LO 7 | 4.4† Communication & facilitation |
+| WB-12-FR | Mission Review Preparation | LO 4, LO 6 | 4.4† Communication & facilitation |
+| WB-12-LL | Lessons for the Next Class | LO 8, LO G3 | 6.2† Reflective practice |
+| WB-12-SA | Operations Self-Assessment | LO 8 | 6.2† Reflective practice, 6.3 Portfolio curation |
+| WB-12-WI | "What If" Branch Reflection | LO 8 | 6.2† Reflective practice, 1.4 Decision under uncertainty |
 | WB-A-CTG-001 | CTG-001 Under-Voltage Load Shed | LO 6 | 1.4 Decision under uncertainty |
 | WB-A-CTG-002 | CTG-002 AOCS Anomaly Recovery | LO 6 | 1.4 Decision under uncertainty |
+| WB-A-CTG-003 | CTG-003 TTC Link Loss Recovery | LO 6 | 1.4 Decision under uncertainty |
 | WB-A-CTG-007 | CTG-007 Reaction Wheel Anomaly | LO 6 | 1.4 Decision under uncertainty |
 | WB-A-CTG-008 | CTG-008 Star Tracker Failure | LO 6 | 1.4 Decision under uncertainty |
 | WB-A-CTG-009 | CTG-009 Solar Array Degradation | LO 6 | 1.4 Decision under uncertainty |
@@ -147,11 +160,7 @@ CLO tags, proposed: 1.1, 1.2, 1.3†, 1.4, 2.3†, 2.4, 3.1, 3.2, 3.3†, 3.4†
 | WB-A-CTG-017 | CTG-017 Bus Failure Switchover | LO 6 | 1.4 Decision under uncertainty |
 | WB-A-CTG-019 | CTG-019 No Telemetry at Pass Start | LO 6 | 1.4 Decision under uncertainty |
 | WB-A-CTG-020 | CTG-020 Ground Station Antenna Failure | LO 6 | 1.4 Decision under uncertainty |
-| WB-5.7-SA | Day 5 Personal Self-Assessment | LO 8 | 6.2† Reflective practice, 6.3 Portfolio curation |
-| WB-5.7-LL | Cohort Lessons-Learned Contribution | LO 8, LO G3 | 6.2† Reflective practice |
-| WB-5.7-WI | "What If" Branch Reflection | LO 8 | 6.2† Reflective practice, 1.4 Decision under uncertainty |
-| WB-5.7-FR | Final Mission Review Prep | LO 4, LO 6 | 4.4† Communication & facilitation |
-| WB-B | End-of-Week Shift Log (cohort copy) | LO 6 | 6.3 Portfolio curation |
+| WB-B | End-of-Session Shift Log | LO 6 | 6.3 Portfolio curation |
 | WB-C | Workbook self-check | LO 8 | 6.3 Portfolio curation |
 
 ## 5. Decision records (instructor only)
@@ -182,6 +191,35 @@ CLO tags, proposed: 1.1, 1.2, 1.3†, 1.4, 2.3†, 2.4, 3.1, 3.2, 3.3†, 3.4†
 
 | Video | Course outcomes | Program CLOs | Questions (type → CLOs) |
 |---|---|---|---|
+| V-CRS-01 Getting set up: communiversity.studio, c2o.live and Brightspace | LO 7 | 4.2 Multidisciplinary collaboration | places (multichoice) → 4.2; week (truefalse) → 4.2; rules (truefalse) → 4.2 |
+| V-CRS-02 Our Mission Concept Review: five slides, one minute | LO 2, LO 7 | 1.1 Problem framing & need analysis, 4.4† Communication & facilitation | ours (truefalse) → 1.1, 4.4†; example (multichoice) → 1.1, 4.4†; timer (truefalse) → 1.1, 4.4†; submit (multichoice) → 1.1, 4.4† |
+| V-CRS-03 The Preliminary Design Review in this course | LO 4, LO 5 | 3.4† Risk management, 4.4† Communication & facilitation | decides (multichoice) → 3.4†, 4.4†; evening (truefalse) → 3.4†, 4.4†; report (multichoice) → 3.4†, 4.4† |
+| V-CRS-04 Simulation day: how the session runs | LO 6, LO 7 | 1.4 Decision under uncertainty, 4.2 Multidisciplinary collaboration | evening (truefalse) → 1.4, 4.2; failures (multichoice) → 1.4, 4.2; handin (truefalse) → 1.4, 4.2 |
+| V-CRS-05 The individual reflective portfolio | LO 8, LO G4 | 6.2† Reflective practice, 6.3 Portfolio curation | ug (multichoice) → 6.2†, 6.3; grad (truefalse) → 6.2†, 6.3 |
+| V-SCDF-25 Exporting your decision log | LO 8 | 6.2† Reflective practice | check (multichoice) → 6.2†; upload (truefalse) → 6.2† |
+| V-SCDF-26 Exporting content from SpaceCDF for the PDR | LO 4, LO 5 | 3.4† Risk management, 4.4† Communication & facilitation | pack (multichoice) → 3.4†, 4.4†; figures (truefalse) → 3.4†, 4.4†; write (multichoice) → 3.4†, 4.4† |
+| V-SCDF-27 Saying how each requirement will be checked | LO 2, LO 4 | 1.2 Requirements & architecture, 2.4 Concurrent design participation | offer (multichoice) → 1.2, 2.4; plan (truefalse) → 1.2, 2.4 |
+| V-OPS-14 Introduction to operations: from the design to the control room | LO 6 | 6.1 Domain learning agility | phases (multichoice) → 6.1; pass (truefalse) → 6.1 |
+| V-OPS-15 A tour of the operations tools | LO 6 | 1.4 Decision under uncertainty | mcs (multichoice) → 1.4; wall (truefalse) → 1.4; slots (multichoice) → 1.4 |
+| V-OPS-16 Seven positions, two teams, and the observer | LO 6, LO 7 | 4.2 Multidisciplinary collaboration, 4.4† Communication & facilitation | sharing (truefalse) → 4.2, 4.4†; observer (multichoice) → 4.2, 4.4† |
+| V-SEAT-01 Your subteam: Team leader | LO 4, LO G2 | 3.3† Technical decision leadership, 4.2 Multidisciplinary collaboration | standup (truefalse) → 3.3†, 4.2; conflict (multichoice) → 3.3†, 4.2 |
+| V-SEAT-02 Your subteam: Systems | LO 2, LO 4, LO G2 | 1.2 Requirements & architecture, 3.3† Technical decision leadership | margins (multichoice) → 1.2, 3.3†; tasks (truefalse) → 1.2, 3.3† |
+| V-SEAT-03 Your subteam: Mission analysis and operations | LO 4 | 2.4 Concurrent design participation, 4.2 Multidisciplinary collaboration | orbit (multichoice) → 2.4, 4.2; contact (truefalse) → 2.4, 4.2 |
+| V-SEAT-04 Your subteam: Payload | LO 4 | 2.4 Concurrent design participation, 4.2 Multidisciplinary collaboration | need (multichoice) → 2.4, 4.2; data (truefalse) → 2.4, 4.2 |
+| V-SEAT-05 Your subteam: Power | LO 4 | 2.4 Concurrent design participation, 4.2 Multidisciplinary collaboration | modes (truefalse) → 2.4, 4.2; sizing (multichoice) → 2.4, 4.2 |
+| V-SEAT-06 Your subteam: Attitude and orbit control | LO 4 | 2.4 Concurrent design participation, 4.2 Multidisciplinary collaboration | cases (multichoice) → 2.4, 4.2; needs (truefalse) → 2.4, 4.2 |
+| V-SEAT-07 Your subteam: Communications and on-board data handling | LO 4 | 2.4 Concurrent design participation, 4.2 Multidisciplinary collaboration | link (truefalse) → 2.4, 4.2; hk (multichoice) → 2.4, 4.2 |
+| V-SEAT-08 Your subteam: Thermal | LO 4 | 2.4 Concurrent design participation, 4.2 Multidisciplinary collaboration | cases (multichoice) → 2.4, 4.2; proposal (truefalse) → 2.4, 4.2 |
+| V-SEAT-09 Your subteam: Structures and configuration | LO 4 | 2.4 Concurrent design participation, 4.2 Multidisciplinary collaboration | cg (truefalse) → 2.4, 4.2; giveback (multichoice) → 2.4, 4.2 |
+| V-SEAT-10 Your subteam: Propulsion | LO 4 | 2.4 Concurrent design participation, 4.2 Multidisciplinary collaboration | need (truefalse) → 2.4, 4.2; budget (multichoice) → 2.4, 4.2 |
+| V-SEAT-11 Your subteam: Cost and risk | LO 5 | 3.4† Risk management, 3.1 Margin & budget management | write (multichoice) → 3.4†, 3.1; rate (truefalse) → 3.4†, 3.1 |
+| V-CNSL-01 At the console: Flight Director | LO 6, LO G2 | 2.3† Digital twin & simulation, 3.3† Technical decision leadership | poll (multichoice) → 2.3†, 3.3†; decide (truefalse) → 2.3†, 3.3† |
+| V-CNSL-02 At the console: Power and Thermal | LO 6 | 1.4 Decision under uncertainty, 2.3† Digital twin & simulation | cards (multichoice) → 1.4, 2.3†; undervoltage (truefalse) → 1.4, 2.3† |
+| V-CNSL-03 At the console: Flight Dynamics (AOCS) | LO 6 | 1.4 Decision under uncertainty, 2.3† Digital twin & simulation | sun (truefalse) → 1.4, 2.3†; wheel (multichoice) → 1.4, 2.3† |
+| V-CNSL-04 At the console: TT&C | LO 6 | 1.4 Decision under uncertainty, 2.3† Digital twin & simulation | ladder (truefalse) → 1.4, 2.3†; notm (multichoice) → 1.4, 2.3† |
+| V-CNSL-05 At the console: Payload Operations | LO 6 | 1.4 Decision under uncertainty, 2.3† Digital twin & simulation | firstlight (truefalse) → 1.4, 2.3†; leop (multichoice) → 1.4, 2.3† |
+| V-CNSL-06 At the console: FDIR / Systems | LO 6 | 1.4 Decision under uncertainty, 2.3† Digital twin & simulation | verify (truefalse) → 1.4, 2.3†; ticket (multichoice) → 1.4, 2.3† |
+| V-CNSL-07 At the console: Propulsion | LO 6 | 1.4 Decision under uncertainty, 2.3† Digital twin & simulation | idle (truefalse) → 1.4, 2.3†; ctg028 (multichoice) → 1.4, 2.3† |
 | V-DES-01 The Canadian space landscape | LO 1, LO 3 | 7.4 Ecosystem navigation | regulators (multichoice) → 7.4; launch (reflect) → 7.4, 6.2† |
 | V-DES-02 The systems engineering process | LO 2 | 1.2 Requirements & architecture, 2.4 Concurrent design participation | vee (multichoice) → 1.2, 2.4; concurrent (reflect) → 1.2, 2.4, 6.2† |
 | V-DES-03 From need to concept of operations | LO 2 | 1.1 Problem framing & need analysis, 3.2 Trade study execution | trade (multichoice) → 1.1, 3.2; conops (reflect) → 1.1, 3.2, 6.2† |
@@ -244,15 +282,15 @@ CLO tags, proposed: 1.1, 1.2, 1.3†, 1.4, 2.3†, 2.4, 3.1, 3.2, 3.3†, 3.4†
 
 | Course outcome | Practised in (worksheets · videos) | Assessed in |
 |---|---|---|
-| LO 1 | 2 · 1 | A1, A2 |
-| LO 2 | 7 · 13 | A1, A2, A3, A4 |
+| LO 1 | 3 · 1 | A1, A2 |
+| LO 2 | 11 · 16 | A1, A2, A3, A4 |
 | LO 3 | 2 · 2 | A4 |
-| LO 4 | 10 · 19 | A3, A4, A8 |
-| LO 5 | 2 · 11 | A3, A4 |
-| LO 6 | 49 · 18 | A5, A6, A7, A8 |
-| LO 7 | 11 · 3 | A2, A6, A7 |
-| LO 8 | 7 · 0 | A9 |
-| LO G1 | 1 · 2 | A4 |
-| LO G2 | 3 · 3 | A4, A6, A8 |
+| LO 4 | 14 · 32 | A3, A4, A8 |
+| LO 5 | 2 · 14 | A3, A4 |
+| LO 6 | 50 · 29 | A5, A6, A7, A8 |
+| LO 7 | 17 · 7 | A2, A6, A7 |
+| LO 8 | 8 · 2 | A9 |
+| LO G1 | 2 · 2 | A4 |
+| LO G2 | 4 · 6 | A4, A6, A8 |
 | LO G3 | 1 · 0 | A7, A9 |
-| LO G4 | 0 · 0 | A9 |
+| LO G4 | 1 · 1 | A9 |

@@ -8,6 +8,8 @@
 
 **Pondération.** {{weight:A9}} (le premier chiffre vous concerne).
 
+{{grad:A9}}
+
 ## Ce qu'il faut faire
 
 Pendant la session, vous avez remis huit journaux des décisions, un journal du premier passage, des journaux d'observation, et soit un journal de séance en direct, soit une critique d'observateur. Relisez-les tous, dans l'ordre. Rédigez ensuite un bilan comportant les parties suivantes.

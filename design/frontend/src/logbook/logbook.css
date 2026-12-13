@@ -208,3 +208,41 @@ body.c2o-logbook-docked .c2o-home-frame { margin-right: var(--lb-width); }
 @media (prefers-reduced-motion: no-preference) {
   .c2o-lb-entry, .c2o-lb-chip { transition: background-color var(--motion) var(--ease); }
 }
+
+/* WP7: always there. Collapsed, the logbook is a strip at the edge; the page keeps 40 px for it. */
+:root { --lb-strip: 40px; --lb-width: 380px; }
+.c2o-logbook__tabs { overflow-x: auto; }
+.c2o-logbook__tabs [role='tab'] { padding-left: var(--sp-2); padding-right: var(--sp-2); white-space: nowrap; }
+body.c2o-logbook-stripped .c2o-shell,
+body.c2o-logbook-stripped .c2o-wizard,
+body.c2o-logbook-stripped .c2o-home-frame { margin-right: var(--lb-strip); }
+.c2o-logbook--strip { width: var(--lb-strip); align-items: center; }
+.c2o-logbook__stripbtn {
+  writing-mode: vertical-rl; border: 0; background: none; color: var(--text); cursor: pointer; font: inherit; font-weight: 600;
+  display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-3) 0; min-width: var(--lb-strip); min-height: 140px;
+}
+.c2o-logbook__stripbtn:hover { background: var(--surface-2); }
+.c2o-logbook__stripbtn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.c2o-logbook__stripbtn .c2o-lb-badge { writing-mode: horizontal-tb; }
+.c2o-logbook__due { color: var(--status-caution); font-size: var(--fs-label); font-weight: 600; }
+.c2o-lb-now { display: grid; gap: var(--sp-1); }
+.c2o-lb-now .c2o-field__label { margin-top: var(--sp-1); }
+.c2o-lb-now .c2o-input, .c2o-lb-now .c2o-textarea { width: 100%; min-width: 0; box-sizing: border-box; }
+.c2o-lb-nowdec { display: grid; gap: var(--sp-1); margin-top: var(--sp-2); }
+.c2o-lb-nowdec li { display: flex; gap: var(--sp-2); align-items: flex-start; padding: var(--sp-1) 0; border-top: 1px solid var(--line); font-size: var(--fs-body); }
+.c2o-lb-nowlist { display: grid; gap: var(--sp-2); }
+.c2o-lb-nowlist li { display: grid; gap: 2px; border-left: 2px solid var(--line-strong); padding-left: var(--sp-2); }
+.c2o-lb-nowlist__text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.c2o-lb-nowhelp { display: grid; gap: var(--sp-1); background: var(--surface-2); border-radius: var(--radius); padding: var(--sp-2); }
+@media (max-width: 899px) {
+  /* no room to dock: the open panel sits over the lower part of the page, so the field in work stays in view */
+  body.c2o-logbook-stripped .c2o-shell,
+  body.c2o-logbook-stripped .c2o-wizard,
+  body.c2o-logbook-stripped .c2o-home-frame { margin-right: 0; margin-bottom: var(--lb-strip); }
+  .c2o-logbook { top: auto; height: 60vh; height: 60dvh; border-left: 0; border-top: 1px solid var(--line-strong); }
+  .c2o-logbook--strip { width: 100vw; height: var(--lb-strip); top: auto; flex-direction: row; }
+  .c2o-logbook__stripbtn { writing-mode: horizontal-tb; min-height: var(--lb-strip); padding: 0 var(--sp-3); width: 100%; justify-content: center; }
+  body.c2o-logbook-docked .c2o-shell,
+  body.c2o-logbook-docked .c2o-wizard,
+  body.c2o-logbook-docked .c2o-home-frame { margin-bottom: 60vh; }
+}

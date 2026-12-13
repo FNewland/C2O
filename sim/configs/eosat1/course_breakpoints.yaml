@@ -1,0 +1,508 @@
+# Course breakpoints: the start points of the simulator sessions of SYS 5186 / GNG 3100
+# (winter 2027, weeks 7 to 11). Design: docs/plan_2027-01/SIM_SESSIONS.md.
+#
+# Built by sim/tools/make_course_breakpoints.py, which flies the LEOP and commissioning
+# cards headless on REAL passes (five stations of orbit.yaml, no pass override), then a
+# commissioned spacecraft into a routine day, and saves each breakpoint where its hook
+# says: at a fixed lead before the next acquisition of signal (AOS). The files go to
+# workspace/breakpoints/ (the folder the simulator reads at start-up, beside the card
+# breakpoints of tools/card_breakpoints.py). They are generated, not committed.
+#
+#   python tools/make_course_breakpoints.py            build all (from sim/)
+#   python tools/make_course_breakpoints.py --check    load each in a fresh simulator, assert
+#   python tools/make_course_breakpoints.py --ensure   build only if missing or stale
+#
+# Each file carries a `course` stamp: manifest_version, generator_version, the hash of the
+# state-relevant configuration and of the simulator code. --check fails (exit 2) when the
+# configuration changed after the build, and warns when only the code changed (the state
+# checks then decide).
+#
+# hook:   start                    the cold-booted spacecraft at the TLE epoch
+#         before_card: <CARD>      the exit state of the card before <CARD> (the entry state
+#                                  of <CARD>), held until the next pass
+#         commissioned             after COM-013 (phase 6, NOMINAL)
+#         routine_day_start | routine_midday | routine_afternoon   the routine day, see
+#                                  SIM_SESSIONS.md §5 (contacts C1 to C5)
+# lead_s: seconds before the AOS of the next contact at which the state is saved.
+# sunlit_s: that contact must open in sunlight (sunlit for 15 minutes already) and stay sunlit
+#         this long (cards that need
+#         generation, a Sun reference or a lit scene); min_el: its lowest maximum elevation.
+# check:  phase (spacecraft phase 0-6), override (pass override), in_contact, next_aos_s
+#         [min, max], failures (active injected failures), params {name: [op, value]} on
+#         the parameter pool, mcs {name: [op, value]} on what mission control decodes from
+#         the downlink after AOS once the first command of the pass has gone up.
+# Operators: ==, !=, >=, <=, in (list).
+#
+# Identifiers stay English; titles and descriptions are in English and International French.
+
+manifest_version: 1
+config: eosat1
+prefix: crs-
+store: workspace/breakpoints
+
+breakpoints:
+
+  # ── LEOP (weeks 7 and 8) ────────────────────────────────────────────────────────
+  - id: crs-leop-01-first-pass
+    hook: start
+    lead_s: 300
+    weeks: [7, 8]
+    cards: [LEOP-001, LEOP-002]
+    title:
+      en: "LEOP: 5 minutes before the first pass after separation"
+      fr: "LEOP : 5 minutes avant le premier passage après la séparation"
+    description:
+      en: >-
+        The separation timer has run out and the on-board computer is in its boot loader,
+        transmitting the beacon only. Solar wings stowed, attitude control off and tumbling,
+        battery near full. The first contact (Iqaluit, then Svalbard and Inuvik) opens 5
+        minutes after the load. Entry state of LEOP-001.
+      fr: >-
+        La minuterie de séparation est écoulée et l'ordinateur de bord est dans son chargeur
+        d'amorçage ; seule la balise émet. Ailes solaires repliées, contrôle d'attitude
+        arrêté, satellite en rotation libre, batterie presque pleine. Le premier contact
+        (Iqaluit, puis Svalbard et Inuvik) commence 5 minutes après le chargement. État
+        d'entrée de LEOP-001.
+    check:
+      phase: 3
+      override: false
+      in_contact: false
+      failures: 0
+      next_aos_s: [240, 360]
+      params:
+        obdh.sw_image: ["==", 0]
+        aocs.mode: ["==", 0]
+        eps.wing_status: ["==", 0]
+        eps.bat_soc: [">=", 80]
+      mcs:
+        obdh.sw_image: ["==", 0]
+
+  - id: crs-leop-02-second-pass
+    hook: {before_card: LEOP-002}
+    lead_s: 300
+    weeks: [8]
+    cards: [LEOP-002]
+    title:
+      en: "LEOP: application booted, 5 minutes before the second pass"
+      fr: "LEOP : logiciel d'application démarré, 5 minutes avant le deuxième passage"
+    description:
+      en: >-
+        LEOP-001 was flown on the first pass: the application software runs, housekeeping is
+        enabled, the beacon is off and the downlink is on the routine rate. Wings still
+        stowed, attitude control still off. Entry state of LEOP-002, at the next pass. Also
+        the start of the week 8 contingency on telemetry at pass start (CTG-019).
+      fr: >-
+        LEOP-001 a été exécutée au premier passage : le logiciel d'application tourne, la
+        télémesure de servitude est activée, la balise est coupée et la liaison descendante
+        est au débit de routine. Ailes toujours repliées, contrôle d'attitude toujours
+        arrêté. État d'entrée de LEOP-002, au passage suivant. Point de départ aussi de la
+        contingence de la semaine 8 sur la télémesure en début de passage (CTG-019).
+    check:
+      phase: 4
+      override: false
+      in_contact: false
+      failures: 0
+      next_aos_s: [240, 360]
+      params:
+        obdh.sw_image: ["==", 1]
+        eps.wing_status: ["==", 0]
+      mcs:
+        eps.spacecraft_phase: ["==", 4]
+        obdh.sw_image: ["==", 1]
+
+  - id: crs-leop-03-wings
+    sunlit_s: 900
+    hook: {before_card: LEOP-004}
+    lead_s: 300
+    weeks: [8]
+    cards: [LEOP-004, LEOP-007]
+    title:
+      en: "LEOP: health checked, 5 minutes before the wing deployment pass"
+      fr: "LEOP : santé vérifiée, 5 minutes avant le passage du déploiement des ailes"
+    description:
+      en: >-
+        LEOP-002 is done. The solar wings are still stowed, so the body panels alone charge
+        the battery. Entry state of LEOP-004 (wing deployment), followed by LEOP-007
+        (sequential power-on).
+      fr: >-
+        LEOP-002 est terminée. Les ailes solaires sont encore repliées : seuls les panneaux
+        du corps chargent la batterie. État d'entrée de LEOP-004 (déploiement des ailes),
+        suivie de LEOP-007 (mise sous tension séquentielle).
+    check:
+      phase: 4
+      override: false
+      in_contact: false
+      failures: 0
+      next_aos_s: [240, 360]
+      params:
+        eps.wing_status: ["==", 0]
+        obdh.sw_image: ["==", 1]
+      mcs:
+        eps.spacecraft_phase: ["==", 4]
+        eps.wing_status: ["==", 0]
+
+  - id: crs-leop-04-sun-acq
+    hook: {before_card: LEOP-005}
+    lead_s: 300
+    weeks: [8]
+    cards: [LEOP-005, LEOP-006, LEOP-003]
+    title:
+      en: "LEOP: detumbling out of contact, 5 minutes before the Sun acquisition pass"
+      fr: "LEOP : amortissement hors contact, 5 minutes avant le passage de l'acquisition du Soleil"
+    description:
+      en: >-
+        Wings deployed, sequential power-on done and DETUMBLE commanded before the last loss
+        of signal. The attitude control has been working out of contact since; the team
+        finds out at AOS how far it got. Entry state of LEOP-005, then LEOP-006 and LEOP-003.
+        Also the start of the week 8 under-voltage contingency (CTG-001).
+      fr: >-
+        Ailes déployées, mise sous tension séquentielle faite et mode DETUMBLE commandé avant
+        la dernière perte du signal. Le contrôle d'attitude travaille hors contact depuis ;
+        l'équipe découvre à l'acquisition du signal où il en est. État d'entrée de LEOP-005,
+        puis LEOP-006 et LEOP-003. Point de départ aussi de la contingence de sous-tension
+        de la semaine 8 (CTG-001).
+    check:
+      phase: 4
+      override: false
+      in_contact: false
+      failures: 0
+      next_aos_s: [240, 360]
+      params:
+        eps.wing_status: ["==", 3]
+        aocs.mode: [in, [2, 3, 4, 8]]
+      mcs:
+        eps.spacecraft_phase: ["==", 4]
+        eps.wing_status: ["==", 3]
+
+  - id: crs-leop-05-time-orbit
+    hook: {before_card: LEOP-006}
+    lead_s: 300
+    weeks: [8]
+    cards: [LEOP-006, LEOP-003]
+    title:
+      en: "LEOP: Sun acquired, 5 minutes before the time and orbit pass"
+      fr: "LEOP : Soleil acquis, 5 minutes avant le passage du temps et de l'orbite"
+    description:
+      en: >-
+        Sun acquisition is complete. The on-board clock still runs on its boot epoch and the
+        orbit has not been confirmed. Entry state of LEOP-006 (time synchronisation) and
+        LEOP-003 (orbit determination and the end of LEOP). The fall-back start of week 8,
+        block C.
+      fr: >-
+        L'acquisition du Soleil est terminée. L'horloge de bord tourne encore depuis son
+        époque de démarrage et l'orbite n'est pas confirmée. État d'entrée de LEOP-006
+        (synchronisation du temps) et de LEOP-003 (détermination d'orbite et fin de la
+        LEOP). Départ de repli du bloc C de la semaine 8.
+    check:
+      phase: 4
+      override: false
+      in_contact: false
+      failures: 0
+      next_aos_s: [240, 360]
+      params:
+        aocs.mode: [in, [3, 4, 8]]
+      mcs:
+        eps.spacecraft_phase: ["==", 4]
+
+  # ── Commissioning (week 9) ───────────────────────────────────────────────────────
+  - id: crs-com-01-eps
+    sunlit_s: 900
+    hook: {before_card: COM-001}
+    lead_s: 300
+    weeks: [9]
+    cards: [COM-001, COM-002]
+    title:
+      en: "Commissioning: LEOP closed, 5 minutes before the power checkout pass"
+      fr: "Mise en service : LEOP close, 5 minutes avant le passage de la vérification de l'alimentation"
+    description:
+      en: >-
+        LEOP-003 declared phase 5. Coarse Sun pointing on magnetorquers, wheels disabled,
+        payload off. Entry state of COM-001 (power subsystem checkout) and COM-002 (thermal).
+      fr: >-
+        LEOP-003 a déclaré la phase 5. Pointage grossier vers le Soleil par magnéto-coupleurs,
+        roues désactivées, charge utile éteinte. État d'entrée de COM-001 (vérification du
+        sous-système d'alimentation) et de COM-002 (thermique).
+    check:
+      phase: 5
+      override: false
+      in_contact: false
+      failures: 0
+      next_aos_s: [240, 360]
+      params:
+        payload.mode: ["==", 0]
+      mcs:
+        eps.spacecraft_phase: ["==", 5]
+
+  - id: crs-com-02-wheels
+    sunlit_s: 900
+    hook: {before_card: COM-004}
+    lead_s: 300
+    weeks: [9]
+    cards: [COM-004, COM-003]
+    title:
+      en: "Commissioning: power and thermal done, 5 minutes before the actuator pass"
+      fr: "Mise en service : alimentation et thermique faites, 5 minutes avant le passage des actionneurs"
+    description:
+      en: >-
+        COM-001 and COM-002 are done. The reaction wheels are still disabled. Entry state of
+        COM-004 (wheel enable and actuator checkout), then COM-003 (sensor calibration).
+      fr: >-
+        COM-001 et COM-002 sont terminées. Les roues de réaction sont encore désactivées.
+        État d'entrée de COM-004 (activation des roues et vérification des actionneurs),
+        puis COM-003 (étalonnage des capteurs).
+    check:
+      phase: 5
+      override: false
+      in_contact: false
+      failures: 0
+      next_aos_s: [240, 360]
+      mcs:
+        eps.spacecraft_phase: ["==", 5]
+
+  - id: crs-com-03-modes
+    hook: {before_card: COM-005}
+    lead_s: 300
+    weeks: [9]
+    cards: [COM-005]
+    title:
+      en: "Commissioning: sensors calibrated, 5 minutes before the mode transition pass"
+      fr: "Mise en service : capteurs étalonnés, 5 minutes avant le passage des transitions de mode"
+    description:
+      en: >-
+        Wheels enabled and checked, star tracker and gyros calibrated, attitude control in
+        its wheel-controlled nominal mode (or its eclipse hand-over). Entry state of COM-005
+        (mode transitions). Also the start of the week 9 wheel anomaly (CTG-007).
+      fr: >-
+        Roues activées et vérifiées, viseur d'étoiles et gyromètres étalonnés, contrôle
+        d'attitude dans son mode nominal sur roues (ou son relais d'éclipse). État d'entrée
+        de COM-005 (transitions de mode). Point de départ aussi de l'anomalie de roue de la
+        semaine 9 (CTG-007).
+    check:
+      phase: 5
+      override: false
+      in_contact: false
+      failures: 0
+      next_aos_s: [240, 360]
+      params:
+        aocs.mode: [in, [4, 8]]
+      mcs:
+        eps.spacecraft_phase: ["==", 5]
+        aocs.mode: [in, [4, 8]]
+
+  - id: crs-com-04-payload
+    hook: {before_card: COM-009}
+    lead_s: 300
+    weeks: [9]
+    cards: [COM-009, COM-010]
+    title:
+      en: "Commissioning: platform checked, 5 minutes before the payload power-on pass"
+      fr: "Mise en service : plateforme vérifiée, 5 minutes avant le passage de mise sous tension de la charge utile"
+    description:
+      en: >-
+        Attitude modes, TT&C rate ladder, on-board computer and protection functions are
+        commissioned. The payload line is off. Entry state of COM-009 (payload power-on) and
+        COM-010 (detector cooler). Also the start of the week 9 over-temperature (CTG-004).
+      fr: >-
+        Modes d'attitude, échelle de débits TT&C, ordinateur de bord et fonctions de
+        protection sont mis en service. La ligne de la charge utile est coupée. État d'entrée
+        de COM-009 (mise sous tension de la charge utile) et de COM-010 (refroidisseur du
+        détecteur). Point de départ aussi de la surchauffe de la semaine 9 (CTG-004).
+    check:
+      phase: 5
+      override: false
+      in_contact: false
+      failures: 0
+      next_aos_s: [240, 360]
+      params:
+        payload.mode: ["==", 0]
+      mcs:
+        eps.spacecraft_phase: ["==", 5]
+
+  - id: crs-com-05-first-light
+    sunlit_s: 900
+    hook: {before_card: COM-012}
+    lead_s: 300
+    weeks: [9]
+    cards: [COM-012, COM-011]
+    title:
+      en: "Commissioning: payload ready, 5 minutes before the first light pass"
+      fr: "Mise en service : charge utile prête, 5 minutes avant le passage de la première lumière"
+    description:
+      en: >-
+        Payload powered and its cooler commissioned. No image taken yet. Entry state of
+        COM-012 (first light and the first image transfer), then COM-011 (calibration).
+      fr: >-
+        Charge utile alimentée, refroidisseur mis en service. Aucune image prise encore.
+        État d'entrée de COM-012 (première lumière et premier transfert d'image), puis
+        COM-011 (étalonnage).
+    check:
+      phase: 5
+      override: false
+      in_contact: false
+      failures: 0
+      next_aos_s: [240, 360]
+      params:
+        payload.mode: [">=", 1]
+        payload.image_count: ["==", 0]
+      mcs:
+        eps.spacecraft_phase: ["==", 5]
+
+  - id: crs-com-06-closure
+    hook: {before_card: COM-013}
+    lead_s: 300
+    weeks: [9]
+    cards: [COM-013]
+    title:
+      en: "Commissioning: first light done, 5 minutes before the closure pass"
+      fr: "Mise en service : première lumière faite, 5 minutes avant le passage de clôture"
+    description:
+      en: >-
+        First light and calibration are done. Entry state of COM-013 (closure poll and the
+        declaration of phase 6). Fall-back start for a team that runs out of time in week 9.
+      fr: >-
+        Première lumière et étalonnage sont faits. État d'entrée de COM-013 (tour de
+        clôture et déclaration de la phase 6). Départ de repli pour une équipe à court de
+        temps en semaine 9.
+    check:
+      phase: 5
+      override: false
+      in_contact: false
+      failures: 0
+      next_aos_s: [240, 360]
+      params:
+        payload.image_count: [">=", 1]
+      mcs:
+        eps.spacecraft_phase: ["==", 5]
+
+  - id: crs-com-07-commissioned
+    hook: commissioned
+    lead_s: 120
+    weeks: [7, 9]
+    cards: [NOM-001, NOM-009]
+    title:
+      en: "Commissioned spacecraft, 2 minutes before a pass (tool tour, practice)"
+      fr: "Satellite mis en service, 2 minutes avant un passage (visite des outils, entraînement)"
+    description:
+      en: >-
+        Phase 6, spacecraft mode NOMINAL, payload in standby with the cooler off, downlink on
+        the routine rate. Used for the week 7 tool hunt (with the pass override on while the
+        tour lasts, as a training aid) and as the free practice state after week 9.
+      fr: >-
+        Phase 6, mode satellite NOMINAL, charge utile en veille avec le refroidisseur arrêté,
+        liaison descendante au débit de routine. Sert à la recherche dans les outils de la
+        semaine 7 (avec le forçage de passage actif le temps de la visite, comme aide à la
+        formation) et d'état d'entraînement libre après la semaine 9.
+    check:
+      phase: 6
+      sc_mode: 1
+      override: false
+      in_contact: false
+      failures: 0
+      next_aos_s: [60, 180]
+      params:
+        payload.mode: ["==", 1]
+        tcs.cooler_fpa: ["==", 0]
+        aocs.mode: [in, [4, 8]]
+      mcs:
+        eps.spacecraft_phase: ["==", 6]
+
+  # ── Routine operations (weeks 10 and 11, the same baseline for both teams) ─────────
+  - id: crs-rout-01-day-start
+    hook: routine_day_start
+    lead_s: 600
+    weeks: [10, 11]
+    cards: [NOM-001, NOM-009, NOM-011, NOM-003, NOM-002, NOM-004, NOM-013, NOM-007, NOM-012]
+    title:
+      en: "Routine day: 10 minutes before the first contact (C1)"
+      fr: "Journée de routine : 10 minutes avant le premier contact (C1)"
+    description:
+      en: >-
+        The day after commissioning. Phase 6, NOMINAL. Two images from the night's schedule
+        wait on board for downlink, the housekeeping store holds the night's telemetry, the
+        iodine reservoir is cold and safed. The day's plan: downlink at C1, an imaging
+        session at C2, an orbit-maintenance arc started at C3, the post-burn check and the
+        second downlink at C4, health check and handover at C5.
+      fr: >-
+        Le lendemain de la mise en service. Phase 6, NOMINAL. Deux images du programme de la
+        nuit attendent à bord d'être descendues, la mémoire de servitude contient la
+        télémesure de la nuit, le réservoir d'iode est froid et sécurisé. Le plan du jour :
+        vidage à C1, prise de vue à C2, arc de maintien d'orbite lancé à C3, contrôle après
+        poussée et second vidage à C4, bilan de santé et relève à C5.
+    check:
+      phase: 6
+      sc_mode: 1
+      override: false
+      in_contact: false
+      failures: 0
+      next_aos_s: [540, 660]
+      params:
+        payload.mode: ["==", 1]
+        payload.image_count: [">=", 2]
+        prop.state: ["==", 0]
+        tcs.cooler_fpa: ["==", 0]
+        eps.bat_soc: [">=", 60]
+        eps.load_shed_stage: ["==", 0]
+      mcs:
+        eps.spacecraft_phase: ["==", 6]
+        payload.image_count: [">=", 2]
+
+  - id: crs-rout-02-midday
+    hook: routine_midday
+    lead_s: 600
+    weeks: [10, 11]
+    cards: [NOM-004, NOM-013, NOM-009]
+    title:
+      en: "Routine day: downlink and imaging done, 10 minutes before C3 (burn contact)"
+      fr: "Journée de routine : vidage et prise de vue faits, 10 minutes avant C3 (contact de la poussée)"
+    description:
+      en: >-
+        The C1 downlink and the C2 image are done. The orbit-maintenance arc is planned and
+        not yet started: propulsion line off, reservoir cold. For a team that fell behind,
+        and for practice of NOM-013.
+      fr: >-
+        Le vidage de C1 et l'image de C2 sont faits. L'arc de maintien d'orbite est planifié
+        et pas encore lancé : ligne de propulsion coupée, réservoir froid. Pour une équipe
+        en retard, et pour s'entraîner à NOM-013.
+    check:
+      phase: 6
+      sc_mode: 1
+      override: false
+      in_contact: false
+      failures: 0
+      next_aos_s: [540, 660]
+      params:
+        payload.mode: ["==", 1]
+        prop.state: ["==", 0]
+        eps.load_shed_stage: ["==", 0]
+      mcs:
+        eps.spacecraft_phase: ["==", 6]
+
+  - id: crs-rout-03-afternoon
+    hook: routine_afternoon
+    lead_s: 600
+    weeks: [10, 11]
+    cards: [NOM-009, NOM-003, NOM-012]
+    title:
+      en: "Routine day: arc flown, 10 minutes before C4 (post-burn check)"
+      fr: "Journée de routine : arc effectué, 10 minutes avant C4 (contrôle après poussée)"
+    description:
+      en: >-
+        The orbit-maintenance arc has been flown out of contact and the propulsion is safed.
+        The post-burn orbit check, the second downlink and the handover remain. For a team
+        that fell behind, and for practice.
+      fr: >-
+        L'arc de maintien d'orbite a été effectué hors contact et la propulsion est
+        sécurisée. Restent le contrôle d'orbite après poussée, le second vidage et la relève.
+        Pour une équipe en retard, et pour s'entraîner.
+    check:
+      phase: 6
+      override: false
+      in_contact: false
+      failures: 0
+      next_aos_s: [540, 660]
+      params:
+        prop.state: ["==", 0]
+        prop.burn_status: [in, [3, 4]]
+        eps.load_shed_stage: ["==", 0]
+      mcs:
+        eps.spacecraft_phase: ["==", 6]

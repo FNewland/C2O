@@ -15,7 +15,7 @@ backend + built frontend, an Earth-observation study created through Mission Def
 every V&V section, Export and Guide, after accepting the proposed interfaces and proposing the
 electrical, data, TM/TC, FDIR, AOCS and operations models, and running every analysis.
 For each question: can the student answer it from the screens (which view), only from the open
-textbook *Concurrent Spacecraft Design* (`design/docs/oer`, § numbers below), or not at all?
+textbook *Concurrent Spacecraft Design* (`books/D1-concurrent-spacecraft-design`, § numbers below), or not at all?
 
 **Status vocabulary.**
 
@@ -32,20 +32,20 @@ textbook *Concurrent Spacecraft Design* (`design/docs/oer`, § numbers below), o
 
 | Status | Before | Now |
 |---|---:|---:|
-| screen | 27 | 25 |
-| screen+book | 0 | 65 |
+| screen | 43 | 30 |
+| screen+book | 4 | 67 |
 | book | 28 | 13 |
-| team | 38 | 29 |
-| ops | 7 | 7 |
-| partial | 19 | 0 |
-| gap | 21 | 0 |
+| team | 45 | 39 |
+| ops | 0 | 0 |
+| partial | 17 | 0 |
+| gap | 13 | 0 |
 | deferred | 0 | 1 |
-| **Total questions** | **140** | **140** |
+| **Total questions** | **150** | **150** |
 
 Questions that named a screen SpaceCDF does not have ("Design Dashboard", "Gate Review tab",
 "Compliance panel", "Link Budget tab", "Equipment Browser", "ConOps Editor", "Exports tab"…):
-**21 before, 0 now.** Questions with at least one "Where in SpaceCDF" link:
-**91**. Decisions with a "Where" link: **67 of 67**.
+**13 before, 0 now.** Questions with at least one "Where in SpaceCDF" link:
+**99**. Decisions with a "Where" link: **67 of 67**.
 
 ### What changed
 
@@ -72,8 +72,8 @@ Questions that named a screen SpaceCDF does not have ("Design Dashboard", "Gate 
    AOCS and thermal sections, Conflicts, Parameters & equations, Equipment Catalog, readiness
    checklist, Mission need.
 
-**"Where in SpaceCDF" links.** Every worksheet question the tool helps answer (91 of
-140; the rest are textbook, team or ops-simulator work) and every decision in the logbook now
+**"Where in SpaceCDF" links.** Every worksheet question the tool helps answer (99 of
+150; the rest are textbook, team or ops-simulator work) and every decision in the logbook now
 lists the places that answer it (`where`, generated into `learner_workbook.yaml` by
 `gen_worksheets.py`; decisions resolved by `logbook/where.py`). A link switches SpaceCDF there:
 Mission Definition step (before the study exists), level (drilling to the space segment,
@@ -82,7 +82,7 @@ card, budget, mode view, TM/TC or FDIR sub-tab, V&V section) or a toolbar dialog
 and highlights the anchor. The logbook stays open. The open-textbook sections and external
 reading are listed with it.
 
-**Rewordings (EN + FR, learner workbook).** 22 questions now use the screen's own
+**Rewordings (EN + FR, learner workbook).** 13 questions now use the screen's own
 names (listed in the table with "Reworded"); the four "SpaceCDF Tabs" headers of Worksheets
 2.3–3.4 and the 3.4 header name real tabs; the final-review checklist (session 5.4) points at
 Budget, Modes, Analyses and Export instead of a dashboard. Question ids are unchanged, so logbook
@@ -93,7 +93,7 @@ answers keep their place.
 (`frontend/src/where/links.ts`), opened in a new window with `rel="noopener noreferrer"`;
 French pages where the publisher has one.
 
-**Deferred.** Questions: LW-4.2/C — The server can draft a test campaign (lifecycle/test/environmental) but no screen shows it yet; the worksheet relies on the textbook and GEVS. Candidate for a later V&V screen. Screens no worksheet prepares for: 8 (section 3). Line-by-line link budget: stays the student's own calculation in Worksheet 3.3 Part B (the tool shows the margins it computed, not every row). Found, not fixed (design agents, outside this audit): `spacecdf-agents/pyproject.toml` registers 13 agents as entry points; the debris, sustainability, conflicts, radiation, volume and reliability agents are only in `registry.py`'s built-in list, which is used only when no entry point exists, so they never run and V&V › Review Gates reports MDR-EC-10 (debris compliance) as "run the design loop first" even after a run. The worksheets now point at the Orbit Trade Study columns and Export › Deorbit & Debris Compliance instead.
+**Deferred.** Questions: LW-5.3/C — The server can draft a test campaign (lifecycle/test/environmental) but no screen shows it yet; the worksheet relies on the textbook and GEVS. Candidate for a later V&V screen. Screens no worksheet prepares for: 8 (section 3). Line-by-line link budget: stays the student's own calculation in Worksheet 3.3 Part B (the tool shows the margins it computed, not every row). Found, not fixed (design agents, outside this audit): `spacecdf-agents/pyproject.toml` registers 13 agents as entry points; the debris, sustainability, conflicts, radiation, volume and reliability agents are only in `registry.py`'s built-in list, which is used only when no entry point exists, so they never run and V&V › Review Gates reports MDR-EC-10 (debris compliance) as "run the design loop first" even after a run. The worksheets now point at the Orbit Trade Study columns and Export › Deorbit & Debris Compliance instead.
 
 
 ## 1. Worksheet questions
@@ -101,18 +101,44 @@ French pages where the publisher has one.
 Where = the logbook's "Where in SpaceCDF" links, in order. Book = sections of the open textbook. Before/Now = status (vocabulary above).
 
 
-### LW-1.1 — Introduction to Space Mission Design
+### LW-1.1 — The Mission Need
 
 | Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
 |---|---|---|---|---|---|---|---|
-| A | Part A: The 17 SE Processes – SpaceCDF Mapping (1 sub-questions) | partial | screen+book | Guide (toolbar); Requirements (level 0 Mission); Functions; Interfaces (level 2); Decide › Pugh Matrix; Analyses › Design loop; V&V › Review Gates; V&V › Risk Register | §1.3, §1.6 | Nothing maps the 17 processes to SpaceCDF; students had to explore blind. | Where-links to the screens that carry most processes; textbook §1.6 walks the lifecycle in the tool. Links: nasa-seh. |
-| B | Part B: Lifecycle Phase Identification | book | screen+book | V&V › Review Gates | §1.4 | — | V&V › Review Gates shows the gate sequence of the study's profile (MDR → PRR → SRR → PDR → CDR, NASA names selectable). Links: nasa-seh. |
-| C | Part C: CDF Position Interaction Analysis (4 sub-questions) | book | book | — | §1.5, ch. 21 | — | Textbook §1.5 and the position reference (chapter 21); ESA CDF page for the real facility. Links: esa-cdf. |
-| D | Part D: SpaceCDF Tool Exploration (5 sub-questions) | gap | screen | Readiness checklist (status bar); V&V › Review Gates; Mission Definition › Architecture; Guide (toolbar) | — | Asked for a "Design Dashboard" with KPI cards, a "Gate Review tab" with MCR criteria, a "Positions tab"; none exist under those names. | Reworded (EN+FR) to the readiness checklist, V&V › Review Gates (MDR), Team size (seats) and the Guide. |
-| E | Part E: V-Model Sketch | team | team | — | §1.2 | — | — |
+| A | Part A: Example Missions | team | team | — | §4.1 | — | — |
+| B | Part B: Stakeholder Analysis Matrix (1 sub-questions) | partial | screen+book | Mission Definition › Stakeholders; Traceability › Mission need | §4.2 | Stakeholders entered in the wizard could not be seen again once the study existed. | New read-only Mission need card on the Traceability tab (problem, stakeholders, objectives, chosen alternative). |
+| C | Part C: Problem and Need Statement (2 sub-questions) | partial | screen+book | Mission Definition › Problem; Traceability › Mission need; V&V › Review Gates | §4.1 | — | Mission need card shows the committed problem statement; MDR criterion MDR-EC-01 checks it. |
+| D | Part D: The Needs That Matter Most (3 sub-questions) | screen | screen+book | Mission Definition › Stakeholders; Traceability; Traceability › Mission need | §4.3 | — | — |
 | notes | Notes & Reflections | team | team | — | — | — | — |
 
-### LW-1.2 — Canadian Space Ecosystem & Regulatory Environment
+### LW-1.2 — Ways of Meeting the Need
+
+| Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
+|---|---|---|---|---|---|---|---|
+| A | Part A: The Approach Your Table Defends | team | team | — | §4.6 | — | — |
+| B | Part B: Trade Study – Space vs Non-Space (7 sub-questions) | screen | screen+book | Mission Definition › Alternatives; Decide › Mission Trade: Space vs Alternatives (level 0); Decide › Pairwise Comparison Weighting; Decide › Pugh Matrix; Traceability › Mission need | §4.5, §4.6, §4.7 | — | — |
+| C | Part C: The Class Decision (4 sub-questions) | screen | screen | Mission Definition › Alternatives; Decide › Mission Trade: Space vs Alternatives (level 0) | §4.6 | — | — |
+| notes | Notes & Reflections | team | team | — | — | — | — |
+
+### LW-1.3 — Three Choices at Create Mission
+
+| Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
+|---|---|---|---|---|---|---|---|
+| A | Part A: Spacecraft Type (4 sub-questions) | screen+book | screen+book | Mission Definition › Architecture | §12.1 | — | — |
+| B | Part B: Orbit Type (4 sub-questions) | screen+book | screen+book | Mission Definition › Architecture | §7.3 | — | — |
+| C | Part C: Launch Option (4 sub-questions) | screen+book | screen+book | Mission Definition › Architecture | §3.5 | — | — |
+| D | Part D: What Is Not Decided Yet | screen | screen | Mission Definition › Architecture; Traceability › Mission need | — | — | — |
+| notes | Notes & Reflections | team | team | — | — | — | — |
+
+### LW-1.4 — Preparing Your Mission Concept Review
+
+| Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
+|---|---|---|---|---|---|---|---|
+| A | Part A: Five Slides | team | team | — | §4.1, §4.2 | — | — |
+| B | Part B: One Minute | team | team | — | — | — | — |
+| notes | Notes & Reflections | team | team | — | — | — | — |
+
+### LW-1.5 — Canada in Space and the Rules That Apply
 
 | Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
 |---|---|---|---|---|---|---|---|
@@ -123,31 +149,16 @@ Where = the logbook's "Where in SpaceCDF" links, in order. Book = sections of th
 | E | Part E: Regulatory Timeline (1 sub-questions) | book | book | — | §2.5 | — | Links: ised-space. |
 | notes | Notes & Reflections | team | team | — | — | — | — |
 
-### LW-1.3 — International Standards for Space Systems
+### LW-2.1 — Listening at the MCR, and the Needs of Your Group
 
 | Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
 |---|---|---|---|---|---|---|---|
-| A | Part A: Standard Applicability Matrix (1 sub-questions) | book | screen+book | Export (toolbar); Interfaces (level 2); Diagrams | §3.2, §3.3, §3.4 | — | Export › ECSS Compliance Matrix; each screen cites the ECSS standard it follows (Interfaces, Diagrams). Links: ecss. |
-| B | Part B: CDS Rev 14 Compliance Checklist | partial | screen+book | Spacecraft (level 2) | §3.5, §12.1 | Form factor and CDS mass limit are on the Spacecraft tab; rails, RBF and dimensions are not. | CDS 14.1 linked; textbook §3.5 for the items the tool does not check. Links: cds. |
-| C | Part C: Debris Mitigation Compliance (5 sub-questions) | partial | screen+book | Decide › Orbit Trade Study (level 0); Analyses › Design loop › Delta-v and propulsion; Export (toolbar) | §3.6, §7.5 | The orbit trade showed the 25-year check only; the FCC 5-year rule (returned by the server) was not displayed. | Orbit trade table now shows natural lifetime, a 25-yr column and an FCC 5-yr column; Design loop shows the deorbit delta-v. Links: fcc-5yr, copuos-debris, esa-debris. |
-| D | Part D: Structural Design Margins (2 sub-questions) | book | book | — | §12.1 | — | Hand calculation (worked example in the workbook); the tool has no stress analysis. |
-| E | Part E: SpaceCDF Compliance Checks (4 sub-questions) | gap | screen | Decide › Orbit Trade Study (level 0); Export (toolbar); Analyses › Conflicts | — | Named a "Compliance panel" with an orbital lifetime calculator; no such panel exists. The MDR debris criterion (MDR-EC-10) stays "not available" after a design loop because the debris agent never runs (see Deferred). | Reworded (EN+FR) to the Orbit Trade Study lifetimes and rule columns, Export › Deorbit & Debris Compliance and ECSS Compliance Matrix, and Analyses › Conflicts. |
+| A | Part A: Listening Sheet | team | team | — | §4.2 | — | — |
+| B | Part B: The Needs of Your Stakeholder Group (3 sub-questions) | screen | screen | Requirements (level 0 Mission); Traceability › Mission need | §4.2, §5.3 | — | — |
+| C | Part C: MoE / MoP / TPM Trace (4 sub-questions) | book | book | — | §4.3 | — | Links: nasa-seh. |
 | notes | Notes & Reflections | team | team | — | — | — | — |
 
-### LW-1.4 — Mission Needs, Trade Studies & Concept of Operations
-
-| Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
-|---|---|---|---|---|---|---|---|
-| A | Part A: Stakeholder Analysis Matrix (1 sub-questions) | partial | screen+book | Mission Definition › Stakeholders; Traceability › Mission need | §4.2 | Stakeholders entered in the wizard could not be seen again once the study existed. | New read-only Mission need card on the Traceability tab (problem, stakeholders, objectives, chosen alternative). |
-| B | Part B: Problem Statement (2 sub-questions) | partial | screen+book | Mission Definition › Problem; Traceability › Mission need; V&V › Review Gates | §4.1 | — | Mission need card shows the committed problem statement; MDR criterion MDR-EC-01 checks it. |
-| C | Part C: Mission Objectives (3 sub-questions) | screen | screen+book | Mission Definition › Stakeholders; Traceability; Traceability › Mission need | §4.3 | — | — |
-| D | Part D: MoE / MoP / TPM Trace (4 sub-questions) | book | book | — | §4.3 | — | Links: nasa-seh. |
-| E | Part E: Trade Study – Space vs Non-Space (7 sub-questions) | screen | screen+book | Mission Definition › Alternatives; Decide › Mission Trade: Space vs Alternatives (level 0); Decide › Pairwise Comparison Weighting; Decide › Pugh Matrix; Traceability › Mission need | §4.5, §4.6, §4.7 | — | — |
-| F | Part F: Concept of Operations Outline (3 sub-questions) | partial | screen+book | Modes › Mode machine; Modes › Energy per orbit; Modes › Data chain; Diagrams | §4.8 | The worksheet's "ConOps" sits on the Modes tab (mode machine, power and data per mode) under another name. | Where-links to Modes › Mode machine, Energy per orbit and Data chain; the mission phase timeline is under Diagrams. Links: nasa-seh. |
-| G | Part G: SpaceCDF Tool Entry (4 sub-questions) | gap | screen | Mission Definition › Problem; Mission Definition › Alternatives; Blocks (level 1 Segment); Decide › Orbit Trade Study (level 0) | — | Asked for mission-type auto-detection, a "ConOps tab" and a "Trade Studies tab"; the wizard step numbers were wrong. | Reworded (EN+FR) to Mission Definition steps 1 and 3, the Blocks tab and Decide › Orbit Trade Study. |
-| notes | Notes & Reflections | team | team | — | — | — | — |
-
-### LW-2.1 — The System-V and Requirements Engineering
+### LW-2.2 — Requirements
 
 | Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
 |---|---|---|---|---|---|---|---|
@@ -155,10 +166,10 @@ Where = the logbook's "Where in SpaceCDF" links, in order. Book = sections of th
 | B | Part B: Requirement Quality Assessment | screen | screen+book | Requirements (level 0 Mission) | §5.3 | — | Requirements › SMART Check scores each requirement. |
 | C | Part C: Requirement Hierarchy and Traceability (5 sub-questions) | screen | screen+book | Requirements (level 0 Mission); Traceability; V&V › Requirements | §5.4 | — | — |
 | D | Part D: Splitting Compound Requirements | book | book | — | §5.6 | — | — |
-| E | Part E: SpaceCDF Requirements Generation (6 sub-questions) | gap | screen | Requirements (level 0 Mission); V&V › Requirements; Requirements (level 2) | — | Named a "Generate from Objectives" button and a "Level filter"; the tool creates the mission requirements from the objectives at study creation and shows counts per level under V&V › Requirements. | Reworded (EN+FR) to the Requirements tab (suggested templates, status, verification method) and V&V › Requirements counts. |
+| E | Part E: Your Mission Requirements (4 sub-questions) | screen | screen | Requirements (level 0 Mission); Traceability › Mission need; V&V › Requirements | §5.2, §5.5 | — | — |
 | notes | Notes & Reflections | team | team | — | — | — | — |
 
-### LW-2.2 — Functional Decomposition and Allocation
+### LW-2.3 — Functions, Segments and Modes
 
 | Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
 |---|---|---|---|---|---|---|---|
@@ -166,129 +177,22 @@ Where = the logbook's "Where in SpaceCDF" links, in order. Book = sections of th
 | B | Part B: Function-to-Requirement Traceability | partial | screen+book | Functions; Requirements (level 2); Traceability | §6.3 | Functions show their allocation, not the requirements derived from them. | Where-links to Functions, Requirements and Traceability (element and function per requirement). |
 | C | Part C: Multi-Allocation Analysis (6 sub-questions) | screen | screen+book | Functions; Interfaces (level 2) | §6.3 | — | — |
 | D | Part D: Performance Criteria | book | book | — | §6.4 | — | — |
-| E | Part E: SpaceCDF Coverage Check (5 sub-questions) | gap | screen | Functions; Traceability | — | Asked for an "amber badge" on leaf functions without requirements; the Functions tab flags unallocated functions instead. | Reworded (EN+FR) to the "unallocated" tag and the Traceability tab. |
+| E | Part E: Concept of Operations Outline (3 sub-questions) | partial | screen+book | Modes › Mode machine; Modes › Energy per orbit; Modes › Data chain; Diagrams | §4.8 | The worksheet's "ConOps" sits on the Modes tab (mode machine, power and data per mode) under another name. | Where-links to Modes › Mode machine, Energy per orbit and Data chain; the mission phase timeline is under Diagrams. Links: nasa-seh. |
+| F | Part F: The Non-Space Segments (4 sub-questions) | screen+book | screen+book | Blocks (level 1 Segment); Operations | §8.1, §17.1, §18.1 | — | — |
 | notes | Notes & Reflections | team | team | — | — | — | — |
 
-### LW-2.3 — Orbit Selection and Mission Architecture
+### LW-2.4 — The Operational Orbit Trade
 
 | Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
 |---|---|---|---|---|---|---|---|
 | A | Part A: Orbital Mechanics Calculations (7 sub-questions) | partial | screen+book | Analyses › Design loop › Orbit; Spacecraft (level 2); Modes › Energy per orbit | §7.1, §7.2 | Only period and eclipse length were on screen; semi-major axis, velocity, eclipse fraction and the sun-synchronous inclination were not. | New Design loop › Orbit table (semi-major axis, period, velocity, eclipse and sunlight minutes, eclipse fraction, SSO inclination for the altitude) to check the hand calculation. Links: esa-orbits, celestrak. |
-| B | Part B: Orbit Trade Matrix (1 sub-questions) | partial | screen | Decide › Orbit Trade Study (level 0) | — | The worksheet says "Orbit Trade Advisor"; the screen is "Orbit Trade Study", and its table had no rank and no FCC 5-yr column. | Orbit trade table now has Rank, Period, Eclipse, Lifetime, 25-yr and FCC 5-yr columns. Reworded (EN+FR) to the screen name. |
+| B | Part B: The Options and the Criteria (7 sub-questions) | screen | screen | Decide › Orbit Trade Study (level 0) | §7.3, §7.4 | — | — |
 | C | Part C: Debris Compliance (1 sub-questions) | partial | screen+book | Decide › Orbit Trade Study (level 0); Analyses › Design loop › Delta-v and propulsion | §3.6, §7.5 | — | Deorbit delta-v now shown under Analyses › Design loop › Delta-v and propulsion. Links: fcc-5yr. |
 | D | Part D: Downstream Cascade Analysis | book | screen+book | Analyses › Design loop; Modes › Energy per orbit; Analyses › Ground segment | §7.3 | — | Apply the orbit, re-run the analyses and compare. |
 | E | Part E: Discussion | team | screen+book | Decide › Orbit Trade Study (level 0) | §7.3 | — | — |
 | notes | Notes & Reflections | team | team | — | — | — | — |
 
-### LW-2.4 — Mission Architecture – Segments, Interfaces, and Budgets
-
-| Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
-|---|---|---|---|---|---|---|---|
-| A | Part A: Mass Budget (1 sub-questions) | screen | screen+book | Budget › Mass (level 2); V&V › Budget Rollup | §8.4 | — | Reworded (EN+FR) prompt names the tool's margins (maturity margin per unit, 25 % system margin) next to the worksheet's 20 % equipment margin. |
-| B | Part B: Power Budget by Mode (2 sub-questions) | partial | screen+book | Modes › Power by mode; Modes › Energy per orbit; Budget › Power (level 2) | §8.4, §9.1 | The worksheet's mode columns (Safe, Idle, Imaging, Downlink, Eclipse) differ from the tool's modes. | Reworded (EN+FR) prompt maps the worksheet's columns to the tool's modes (Nominal for Idle; eclipse is a case, not a mode). |
-| C | Part C: Interface Identification (3 sub-questions) | screen | screen+book | Interfaces (level 2); ICD (level 2); Diagrams; Requirements (level 2) | §8.3 | — | — |
-| D | Part D: Conflict Resolution (5 sub-questions) | gap | screen | Analyses › Conflicts; Spacecraft (level 2); Electrical (level 2) | — | Named an "Interface Matrix" with red borders; conflicts are listed under Analyses › Conflicts and show as amber blocks on the Spacecraft tab. | Reworded (EN+FR). |
-| E | Part E: Budget Health Check (2 sub-questions) | gap | screen | Budget › Mass (level 2); Budget › Power (level 2); Budget › Data (level 2); Budget › Cost (level 2); V&V › Budget Rollup | — | Named a "Dashboard" with KPIs. | Reworded (EN+FR) to the Budget tab and V&V › Budget Rollup. |
-| notes | Notes & Reflections | team | team | — | — | — | — |
-
-### LW-3.1 — Power System and Thermal Control Design
-
-| Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
-|---|---|---|---|---|---|---|---|
-| A | Part A: Solar Array Sizing (10 sub-questions) | gap | screen+book | Analyses › Design loop › Power sizing; Modes › Energy per orbit; Spacecraft (level 2) | §9.2 | Array area and BOL/EOL power were computed by the design loop but not shown anywhere. | New Design loop › Power sizing table (sunlit and eclipse loads, array area, BOL and EOL power, battery capacity and depth of discharge). Links: nasa-soa. |
-| B | Part B: Battery Sizing (5 sub-questions) | partial | screen+book | Analyses › Design loop › Power sizing; Modes › Energy per orbit; Analyses › Mission simulation | §9.3 | — | Battery capacity and depth of discharge in Design loop › Power sizing; minimum state of charge in Mission simulation. |
-| C | Part C: Thermal Analysis (4 sub-questions) | gap | screen+book | Analyses › Physics (mass / AOCS / thermal) › Thermal network; Decide › Architecture Trades (level 2) | §9.4 | "From SpaceCDF Dashboard, record thermal predictions": the predictions are under Analyses › Physics (thermal network). | Reworded (EN+FR); where-link to the thermal network table (hot/cold temperature and margin per node). |
-| D | Part D: SpaceCDF Verification | gap | screen | Analyses › Design loop › Power sizing; Analyses › Physics (mass / AOCS / thermal) › Thermal network | — | The values to compare with were not displayed. | Design loop › Power sizing and Physics › Thermal network give the SpaceCDF column. |
-| justification | Decision Justification (3 sub-questions) | team | screen+book | Decide › Architecture Trades (level 2) | §9.1, §9.4 | — | — |
-| notes | Notes & Reflections | team | team | — | — | — | — |
-
-### LW-3.2 — Attitude and Orbit Control System (AOCS)
-
-| Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
-|---|---|---|---|---|---|---|---|
-| A | Part A: AOCS Architecture Selection (4 sub-questions) | screen | screen+book | Decide › Architecture Trades (level 2); Analyses › Physics (mass / AOCS / thermal) › AOCS; Budget › Mass (level 2) | §10.1 | — | Links: nasa-soa. |
-| B | Part B: Disturbance Torque Calculations (7 sub-questions) | screen | screen+book | Analyses › Physics (mass / AOCS / thermal) › AOCS | §10.2 | — | — |
-| C | Part C: Reaction Wheel Sizing (3 sub-questions) | screen | screen+book | Analyses › Physics (mass / AOCS / thermal) › AOCS; Blocks › Equipment Catalog (level 3, AOCS) | §10.3, §10.5 | — | — |
-| D | Part D: Pointing Error Budget (5 sub-questions) | screen | screen+book | Analyses › Physics (mass / AOCS / thermal) › AOCS | §10.4 | — | — |
-| E | Part E: SpaceCDF Verification | gap | screen | Analyses › Physics (mass / AOCS / thermal) › AOCS | — | Named a "Pointing Budget display". | Reworded (EN+FR) to Analyses › Physics (mass / AOCS / thermal), AOCS section. |
-| justification | Decision Justification (3 sub-questions) | team | screen+book | Decide › Architecture Trades (level 2) | §10.1 | — | — |
-| notes | Notes & Reflections | team | team | — | — | — | — |
-
-### LW-3.3 — Communications and Link Budget Design
-
-| Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
-|---|---|---|---|---|---|---|---|
-| A | Part A: Frequency Band Selection (6 sub-questions) | partial | screen+book | Decide › Architecture Trades (level 2); Analyses › Ground segment | §11.5, §2.7 | Bands are on screen; licence type, filing and cost are not. | Licensing from textbook §2.7 and the ISED and ITU pages. Links: ised-space, itu-smallsat. |
-| B | Part B: Complete Link Budget (3 sub-questions) | partial | screen+book | Analyses › Link budget, term by term; Analyses › Design loop › Link and data; Analyses › Ground segment | §11.2, §11.4, §11.8 | Only per-station G/T and margin were visible; downlink, TT&C and uplink margins from the design loop were hidden. | Design loop › Link and data shows the three margins and the downlink rate; Analyses › Link budget (2026-11) lays the budget out term by term, downlink and uplink, so students can check their own calculation against it. |
-| C | Part C: Data Budget (3 sub-questions) | screen | screen+book | Modes › Data chain; Analyses › Ground segment; Analyses › Design loop › Link and data; Budget › Data (level 2) | §11.9 | — | — |
-| D | Part D: SpaceCDF Comparison | gap | screen | Analyses › Design loop › Link and data; Analyses › Ground segment | — | Named a "Link Budget tab". | Reworded (EN+FR) to Analyses › Design loop (link and data) and Analyses › Ground segment. |
-| E | Part E: Modulation and Coding Selection (5 sub-questions) | book | screen+book | TM/TC › Rate ladder | §11.6 | — | TM/TC › Rate ladder lists modulation and coding per tier once the database is proposed. Links: ccsds. |
-| justification | Decision Justification (3 sub-questions) | team | screen+book | Decide › Architecture Trades (level 2); TM/TC › Rate ladder | §11.3, §11.6 | — | — |
-| notes | Notes & Reflections | team | team | — | — | — | — |
-
-### LW-3.4 — Structure, Propulsion, and Equipment Selection
-
-| Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
-|---|---|---|---|---|---|---|---|
-| A | Part A: CDS Compliance Check (1 sub-questions) | partial | screen+book | Spacecraft (level 2) | §12.1, §3.5 | Mass and form factor are checked on screen; dimensions, rails and inhibits are not. | CDS 14.1 linked for the items the tool does not check. Links: cds. |
-| B | Part B: Structural Margin Calculation (5 sub-questions) | book | book | — | §12.1 | — | — |
-| C | Part C: Propulsion Decision (9 sub-questions) | partial | screen+book | Decide › Architecture Trades (level 2); Analyses › Design loop › Delta-v and propulsion; Decide › Orbit Trade Study (level 0); Blocks › Equipment Catalog (level 3, Propulsion) | §12.2, §7.5 | The delta-v the design loop computed was not shown. | Design loop › Delta-v and propulsion shows deorbit and maintenance delta-v, Isp and propellant. |
-| D | Part D: Equipment Selection Log (4 sub-questions) | gap | screen | Blocks › Equipment Catalog (level 3 Subsystem); Budget › Mass (level 2); Electrical (level 2); Data (buses, level 2) | — | Named an "Equipment Browser"; it is the Equipment Catalog on the Blocks tab inside a subsystem (level 3). | Reworded (EN+FR); incompatibilities show as Electrical and Data findings. |
-| E | Part E: Component Trade Study (3 sub-questions) | screen | screen+book | Decide › Pairwise Comparison Weighting; Decide › Pugh Matrix; Blocks › Equipment Catalog (level 3 Subsystem) | §4.5, §12.4 | — | — |
-| F | Part F: Final Budget Health Check (2 sub-questions) | screen | screen | Budget › Mass (level 2); Budget › Power (level 2); V&V › Budget Rollup; Analyses › Conflicts | — | — | — |
-| justification | Decision Justification (3 sub-questions) | team | screen+book | Spacecraft (level 2); Decide › Architecture Trades (level 2) | §12.1, §12.2 | — | — |
-| notes | Notes & Reflections | team | team | — | — | — | — |
-
-### LW-4.1 — Equipment Selection & Bill of Materials
-
-| Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
-|---|---|---|---|---|---|---|---|
-| A | Part A: Make/Buy/Reuse Decisions | book | screen+book | Blocks › Equipment Catalog (level 3 Subsystem); V&V › Maturity | §13.1, §13.2 | — | Links: nasa-trl. |
-| B | Part B: Bill of Materials (BOM) | gap | screen+book | V&V › BOM | §13.3 | "From the SpaceCDF Equipment Browser selections": the BOM is under V&V › BOM; part number and ECCN are not in the tool. | Reworded (EN+FR); ECCN from the export-control guide (Part D). |
-| C | Part C: Budget Tracking | gap | screen | Budget › Mass (level 2); Budget › Power (level 2); V&V › BOM | — | Named a "SpaceCDF Dashboard". | Reworded (EN+FR) to the Budget tab and the V&V › BOM totals. |
-| D | Part D: Export Control Assessment | book | screen+book | V&V › BOM | §2.8, §13.4 | — | Links: ecl-guide. |
-| E | Part E: Interface Compatibility Check | partial | screen+book | Electrical (level 2); Data (buses, level 2); Interfaces (level 2); Analyses › Ground segment | §13.5 | — | Voltage and protocol checks are Electrical and Data findings; connectors stay a datasheet check. |
-| F | Part F: Interface Incompatibility Resolution (5 sub-questions) | screen | screen | Electrical (level 2); Data (buses, level 2); Analyses › Conflicts | — | — | — |
-| notes | Notes & Reflections | team | team | — | — | — | — |
-
-### LW-4.2 — Verification & Validation Planning
-
-| Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
-|---|---|---|---|---|---|---|---|
-| A | Part A: ATIR(D) Method Assignment (1 sub-questions) | screen | screen+book | V&V › Requirements; Requirements (level 0 Mission); Analyses › V&V; Export (toolbar) | §5.5, §14.2, §14.4 | — | — |
-| B | Part B: Dual-Method Requirements | book | book | — | §14.2 | — | — |
-| C | Part C: Environmental Test Sequence (2 sub-questions) | book | deferred | — | §14.3 | — | Deferred: The server can draft a test campaign (lifecycle/test/environmental) but no screen shows it yet; the worksheet relies on the textbook and GEVS. Candidate for a later V&V screen. Links: gevs. |
-| D | Part D: Vibration Test Profile (2 sub-questions) | book | book | — | §14.3 | — | Launcher PUG linked; vibration levels come from the PUG, not from SpaceCDF. Links: rideshare-pug, gevs. |
-| E | Part E: TVAC Cycle Profile (5 sub-questions) | book | book | — | §14.3 | — | Links: gevs. |
-| F | Part F: Waiver Identification | book | screen+book | Analyses › V&V; V&V › Requirements | §14.4 | — | — |
-| notes | Notes & Reflections | team | team | — | — | — | — |
-
-### LW-4.3 — Risk, Interfaces & FMECA
-
-| Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
-|---|---|---|---|---|---|---|---|
-| A | Part A: Risk Register (3 sub-questions) | screen | screen+book | V&V › Risk Register | §15.1, §15.2 | — | Links: nasa-risk. |
-| B | Part B: 5x5 Risk Matrix Plot | screen | screen | V&V › Risk Register; Diagrams | — | — | — |
-| C | Part C: N-Squared (N^2) Interface Matrix (3 sub-questions) | screen | screen+book | Diagrams; Interfaces (level 2); ICD (level 2); Analyses › Conflicts | §8.3, §15.3 | — | — |
-| D | Part D: FMECA Table | screen | screen+book | Analyses › FMECA; V&V › FMECA; FDIR › FMECA coverage | §15.4 | — | — |
-| E | Part E: Single-Point Failure Analysis (1 sub-questions) | screen | screen | Analyses › FMECA; Analyses › Conflicts | — | — | — |
-| F | Part F: Reliability Calculation (5 sub-questions) | book | book | — | §15.4 | — | — |
-| G | Part G: Risk Discussion | team | screen+book | V&V › Risk Register | §15.1, §15.5 | — | — |
-| notes | Notes & Reflections | team | team | — | — | — | — |
-
-### LW-4.4 — Cost Estimation & Design Review
-
-| Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
-|---|---|---|---|---|---|---|---|
-| A | Part A: Mission Cost Estimate (WBS) | gap | screen+book | Budget › Cost (level 2); Analyses › Design loop › Cost by element | §16.1, §16.2 | Named a "Cost tab"; the parametric split (hardware, launch, development, operations) was computed but not shown. | Reworded (EN+FR); new Design loop › Cost by element table. Links: nasa-ceh. |
-| B | Part B: Confidence Levels (3 sub-questions) | book | book | — | §16.4 | — | Links: nasa-ceh. |
-| C | Part C: Constellation Cost (if applicable) (4 sub-questions) | screen | screen+book | Decide › Constellation Cost Learning Curve (level 1); Decide › Constellation Sizing (level 1) | §16.3 | — | — |
-| D | Part D: Cost Drivers (2 sub-questions) | gap | screen | Budget › Cost (level 2); Analyses › Design loop › Cost by element | — | Named a "Cost Breakdown". | Reworded (EN+FR) to Budget › Cost and the Design loop cost table. |
-| E | Part E: Design Review Readiness (3 sub-questions) | gap | screen | V&V › Review Gates | — | Named a "Gate Review tab". | Reworded (EN+FR) to V&V › Review Gates. |
-| F | Part F: Presentation Preparation | team | team | Export (toolbar) | §16.5, §16.6 | — | — |
-| notes | Notes & Reflections | team | team | — | — | — | — |
-
-### LW-5.1 — Ground Segment & Operations Architecture
+### LW-2.5 — The Ground Segment and Contact Time
 
 | Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
 |---|---|---|---|---|---|---|---|
@@ -296,10 +200,127 @@ Where = the logbook's "Where in SpaceCDF" links, in order. Book = sections of th
 | B | Part B: Data Budget Closure (1 sub-questions) | screen | screen | Analyses › Ground segment; Modes › Data chain | — | — | — |
 | C | Part C: Ground Station Network Design (1 sub-questions) | screen | screen+book | Analyses › Ground segment; Decide › Ground Segment Trade (level 1) | §17.1, §17.5 | — | Links: esa-estrack. |
 | D | Part D: LEOP Timeline | book | screen+book | Modes › Mode machine; Diagrams; Operations | §17.4, §18.1 | — | — |
-| E | Part E: Mission Operations Timeline (Gantt Chart) | team | screen+book | Diagrams | §17.4 | — | — |
 | notes | Notes & Reflections | team | team | — | — | — | — |
 
-### LW-5.2 — Mission Operations Concepts
+### LW-2.6 — A Simple Trade Study of Your Own
+
+| Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
+|---|---|---|---|---|---|---|---|
+| A | Part A: The Decision (2 sub-questions) | screen | screen | Decide › Pugh Matrix | §4.5 | — | — |
+| B | Part B: Criteria and Weights (1 sub-questions) | screen | screen | Decide › Pugh Matrix; Decide › Pairwise Comparison Weighting | §4.5 | — | — |
+| C | Part C: Result and Sensitivity (3 sub-questions) | screen | screen | Decide › Pugh Matrix | §4.5 | — | — |
+| notes | Notes & Reflections | team | team | — | — | — | — |
+
+### LW-3.1 — Working in Your Role
+
+| Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
+|---|---|---|---|---|---|---|---|
+| A | Part A: What Your Subsystem Must Do (2 sub-questions) | screen | screen | Requirements (level 2); Traceability | §5.4 | — | — |
+| B | Part B: The Numbers You Need, and From Whom (1 sub-questions) | screen | screen | Blocks › Parameters & equations (level 2); Analyses › Design loop | — | — | — |
+| C | Part C: Two Options Compared (1 sub-questions) | screen | screen | Analyses › Design loop; Blocks › Parameters & equations (level 2) | §8.4 | — | — |
+| D | Part D: Proposals Sent and Answered | team | team | — | — | — | — |
+| E | Part E: CDF Position Interaction Analysis (4 sub-questions) | book | book | — | §1.5, ch. 21 | — | Textbook §1.5 and the position reference (chapter 21); ESA CDF page for the real facility. Links: esa-cdf. |
+| F | Part F: The First Roll-Up (2 sub-questions) | screen | screen | Budget › Mass (level 2); Budget › Power (level 2); V&V › Budget Rollup | §8.4 | — | — |
+| notes | Notes & Reflections | team | team | — | — | — | — |
+
+### LW-3.2 — Power System and Thermal Control Design
+
+| Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
+|---|---|---|---|---|---|---|---|
+| A | Part A: Solar Array Sizing (10 sub-questions) | gap | screen+book | Analyses › Design loop › Power sizing; Modes › Energy per orbit; Spacecraft (level 2) | §9.2 | Array area and BOL/EOL power were computed by the design loop but not shown anywhere. | New Design loop › Power sizing table (sunlit and eclipse loads, array area, BOL and EOL power, battery capacity and depth of discharge). Links: nasa-soa. |
+| B | Part B: Battery Sizing (5 sub-questions) | partial | screen+book | Analyses › Design loop › Power sizing; Modes › Energy per orbit; Analyses › Mission simulation | §9.3 | — | Battery capacity and depth of discharge in Design loop › Power sizing; minimum state of charge in Mission simulation. |
+| C | Part C: Thermal Analysis (4 sub-questions) | gap | screen+book | Analyses › Physics (mass / AOCS / thermal) › Thermal network; Decide › Architecture Trades (level 2) | §9.4 | "From SpaceCDF Dashboard, record thermal predictions": the predictions are under Analyses › Physics (thermal network). | Reworded (EN+FR); where-link to the thermal network table (hot/cold temperature and margin per node). |
+| D | Part D: Your Hand Result Against the Analysis | gap | screen | Analyses › Design loop › Power sizing; Analyses › Physics (mass / AOCS / thermal) › Thermal network | — | The values to compare with were not displayed. | Design loop › Power sizing and Physics › Thermal network give the SpaceCDF column. |
+| justification | Decision Justification (3 sub-questions) | team | screen+book | Decide › Architecture Trades (level 2) | §9.1, §9.4 | — | — |
+| notes | Notes & Reflections | team | team | — | — | — | — |
+
+### LW-3.3 — Attitude and Orbit Control System (AOCS)
+
+| Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
+|---|---|---|---|---|---|---|---|
+| A | Part A: AOCS Architecture Selection (4 sub-questions) | screen | screen+book | Decide › Architecture Trades (level 2); Analyses › Physics (mass / AOCS / thermal) › AOCS; Budget › Mass (level 2) | §10.1 | — | Links: nasa-soa. |
+| B | Part B: Disturbance Torque Calculations (7 sub-questions) | screen | screen+book | Analyses › Physics (mass / AOCS / thermal) › AOCS | §10.2 | — | — |
+| C | Part C: Reaction Wheel Sizing (3 sub-questions) | screen | screen+book | Analyses › Physics (mass / AOCS / thermal) › AOCS; Blocks › Equipment Catalog (level 3, AOCS) | §10.3, §10.5 | — | — |
+| D | Part D: Pointing Error Budget (5 sub-questions) | screen | screen+book | Analyses › Physics (mass / AOCS / thermal) › AOCS | §10.4 | — | — |
+| E | Part E: Your Hand Result Against the Analysis (1 sub-questions) | gap | screen | Analyses › Physics (mass / AOCS / thermal) › AOCS | — | Named a "Pointing Budget display". | Reworded (EN+FR) to Analyses › Physics (mass / AOCS / thermal), AOCS section. |
+| justification | Decision Justification (3 sub-questions) | team | screen+book | Decide › Architecture Trades (level 2) | §10.1 | — | — |
+| notes | Notes & Reflections | team | team | — | — | — | — |
+
+### LW-3.4 — Communications and Link Budget Design
+
+| Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
+|---|---|---|---|---|---|---|---|
+| A | Part A: Frequency Band Selection (6 sub-questions) | partial | screen+book | Decide › Architecture Trades (level 2); Analyses › Ground segment | §11.5, §2.7 | Bands are on screen; licence type, filing and cost are not. | Licensing from textbook §2.7 and the ISED and ITU pages. Links: ised-space, itu-smallsat. |
+| B | Part B: Complete Link Budget (3 sub-questions) | partial | screen+book | Analyses › Link budget, term by term; Analyses › Design loop › Link and data; Analyses › Ground segment | §11.2, §11.4, §11.8 | Only per-station G/T and margin were visible; downlink, TT&C and uplink margins from the design loop were hidden. | Design loop › Link and data shows the three margins and the downlink rate; Analyses › Link budget (2026-11) lays the budget out term by term, downlink and uplink, so students can check their own calculation against it. |
+| C | Part C: Data Budget (3 sub-questions) | screen | screen+book | Modes › Data chain; Analyses › Ground segment; Analyses › Design loop › Link and data; Budget › Data (level 2) | §11.9 | — | — |
+| D | Part D: Your Hand Result Against the Analysis (1 sub-questions) | gap | screen | Analyses › Design loop › Link and data; Analyses › Ground segment | — | Named a "Link Budget tab". | Reworded (EN+FR) to Analyses › Design loop (link and data) and Analyses › Ground segment. |
+| E | Part E: Modulation and Coding Selection (5 sub-questions) | book | screen+book | TM/TC › Rate ladder | §11.6 | — | TM/TC › Rate ladder lists modulation and coding per tier once the database is proposed. Links: ccsds. |
+| justification | Decision Justification (3 sub-questions) | team | screen+book | Decide › Architecture Trades (level 2); TM/TC › Rate ladder | §11.3, §11.6 | — | — |
+| notes | Notes & Reflections | team | team | — | — | — | — |
+
+### LW-3.5 — Structure and Propulsion
+
+| Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
+|---|---|---|---|---|---|---|---|
+| A | Part A: CDS Compliance Check (1 sub-questions) | partial | screen+book | Spacecraft (level 2) | §12.1, §3.5 | Mass and form factor are checked on screen; dimensions, rails and inhibits are not. | CDS 14.1 linked for the items the tool does not check. Links: cds. |
+| B | Part B: Structural Margin Calculation (5 sub-questions) | book | book | — | §12.1 | — | — |
+| C | Part C: Propulsion Decision (9 sub-questions) | partial | screen+book | Decide › Architecture Trades (level 2); Analyses › Design loop › Delta-v and propulsion; Decide › Orbit Trade Study (level 0); Blocks › Equipment Catalog (level 3, Propulsion) | §12.2, §7.5 | The delta-v the design loop computed was not shown. | Design loop › Delta-v and propulsion shows deorbit and maintenance delta-v, Isp and propellant. |
+| justification | Decision Justification (3 sub-questions) | team | screen+book | Spacecraft (level 2); Decide › Architecture Trades (level 2) | §12.1, §12.2 | — | — |
+| notes | Notes & Reflections | team | team | — | — | — | — |
+
+### LW-3.6 — Standards That Apply to Your Subsystem
+
+| Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
+|---|---|---|---|---|---|---|---|
+| A | Part A: Standard Applicability Matrix (1 sub-questions) | book | screen+book | Export (toolbar); Interfaces (level 2); Diagrams | §3.2, §3.3, §3.4 | — | Export › ECSS Compliance Matrix; each screen cites the ECSS standard it follows (Interfaces, Diagrams). Links: ecss. |
+| B | Part B: CDS Rev 14 Compliance Checklist | partial | screen+book | Spacecraft (level 2) | §3.5, §12.1 | Form factor and CDS mass limit are on the Spacecraft tab; rails, RBF and dimensions are not. | CDS 14.1 linked; textbook §3.5 for the items the tool does not check. Links: cds. |
+| C | Part C: Debris Mitigation Compliance (5 sub-questions) | partial | screen+book | Decide › Orbit Trade Study (level 0); Analyses › Design loop › Delta-v and propulsion; Export (toolbar) | §3.6, §7.5 | The orbit trade showed the 25-year check only; the FCC 5-year rule (returned by the server) was not displayed. | Orbit trade table now shows natural lifetime, a 25-yr column and an FCC 5-yr column; Design loop shows the deorbit delta-v. Links: fcc-5yr, copuos-debris, esa-debris. |
+| D | Part D: Structural Design Margins (2 sub-questions) | book | book | — | §12.1 | — | Hand calculation (worked example in the workbook); the tool has no stress analysis. |
+| notes | Notes & Reflections | team | team | — | — | — | — |
+
+### LW-3.7 — Cost Estimate
+
+| Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
+|---|---|---|---|---|---|---|---|
+| A | Part A: Mission Cost Estimate (WBS) | gap | screen+book | Budget › Cost (level 2); Analyses › Design loop › Cost by element | §16.1, §16.2 | Named a "Cost tab"; the parametric split (hardware, launch, development, operations) was computed but not shown. | Reworded (EN+FR); new Design loop › Cost by element table. Links: nasa-ceh. |
+| B | Part B: Confidence Levels (3 sub-questions) | book | book | — | §16.4 | — | Links: nasa-ceh. |
+| C | Part C: Constellation Cost (if applicable) (4 sub-questions) | screen | screen+book | Decide › Constellation Cost Learning Curve (level 1); Decide › Constellation Sizing (level 1) | §16.3 | — | — |
+| D | Part D: Cost Drivers (2 sub-questions) | gap | screen | Budget › Cost (level 2); Analyses › Design loop › Cost by element | — | Named a "Cost Breakdown". | Reworded (EN+FR) to Budget › Cost and the Design loop cost table. |
+| notes | Notes & Reflections | team | team | — | — | — | — |
+
+### LW-4.1 — Every Part of Your Subsystem
+
+| Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
+|---|---|---|---|---|---|---|---|
+| A | Part A: Sized, Decided or Open | screen | screen | Blocks › Parameters & equations (level 2); Blocks › Equipment Catalog (level 3 Subsystem) | §13.1 | — | — |
+| B | Part B: Equipment Selection Log (4 sub-questions) | gap | screen | Blocks › Equipment Catalog (level 3 Subsystem); Budget › Mass (level 2); Electrical (level 2); Data (buses, level 2) | — | Named an "Equipment Browser"; it is the Equipment Catalog on the Blocks tab inside a subsystem (level 3). | Reworded (EN+FR); incompatibilities show as Electrical and Data findings. |
+| C | Part C: Component Trade Study (3 sub-questions) | screen | screen+book | Decide › Pairwise Comparison Weighting; Decide › Pugh Matrix; Blocks › Equipment Catalog (level 3 Subsystem) | §4.5, §12.4 | — | — |
+| D | Part D: Make/Buy/Reuse Decisions | book | screen+book | Blocks › Equipment Catalog (level 3 Subsystem); V&V › Maturity | §13.1, §13.2 | — | Links: nasa-trl. |
+| E | Part E: Bill of Materials (BOM) | gap | screen+book | V&V › BOM | §13.3 | "From the SpaceCDF Equipment Browser selections": the BOM is under V&V › BOM; part number and ECCN are not in the tool. | Reworded (EN+FR); ECCN from the export-control guide (Part D). |
+| F | Part F: Export Control Assessment | book | screen+book | V&V › BOM | §2.8, §13.4 | — | Links: ecl-guide. |
+| notes | Notes & Reflections | team | team | — | — | — | — |
+
+### LW-4.2 — Interfaces and Power by Mode
+
+| Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
+|---|---|---|---|---|---|---|---|
+| A | Part A: Power Budget by Mode (2 sub-questions) | partial | screen+book | Modes › Power by mode; Modes › Energy per orbit; Budget › Power (level 2) | §8.4, §9.1 | The worksheet's mode columns (Safe, Idle, Imaging, Downlink, Eclipse) differ from the tool's modes. | Reworded (EN+FR) prompt maps the worksheet's columns to the tool's modes (Nominal for Idle; eclipse is a case, not a mode). |
+| B | Part B: Interface Identification (3 sub-questions) | screen | screen+book | Interfaces (level 2); ICD (level 2); Diagrams; Requirements (level 2) | §8.3 | — | — |
+| C | Part C: N-Squared (N^2) Interface Matrix (3 sub-questions) | screen | screen+book | Diagrams; Interfaces (level 2); ICD (level 2); Analyses › Conflicts | §8.3, §15.3 | — | — |
+| D | Part D: Interface Compatibility Check | partial | screen+book | Electrical (level 2); Data (buses, level 2); Interfaces (level 2); Analyses › Ground segment | §13.5 | — | Voltage and protocol checks are Electrical and Data findings; connectors stay a datasheet check. |
+| E | Part E: Interface Incompatibility Resolution (5 sub-questions) | screen | screen | Electrical (level 2); Data (buses, level 2); Analyses › Conflicts | — | — | — |
+| notes | Notes & Reflections | team | team | — | — | — | — |
+
+### LW-4.3 — Peer Walk-Through
+
+| Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
+|---|---|---|---|---|---|---|---|
+| A | Part A: As Reviewer | team | team | Interfaces (level 2); Blocks › Parameters & equations (level 2) | — | — | — |
+| B | Part B: As Owner | team | team | — | — | — | — |
+| C | Part C: Coverage Report (2 sub-questions) | screen | screen | Blocks › Parameters & equations (level 2) | — | — | — |
+| notes | Notes & Reflections | team | team | — | — | — | — |
+
+### LW-4.4 — Operations Concepts for the Design
 
 | Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
 |---|---|---|---|---|---|---|---|
@@ -311,34 +332,58 @@ Where = the logbook's "Where in SpaceCDF" links, in order. Book = sections of th
 | F | Part F: Anomaly Scenario (4 sub-questions) | partial | screen+book | Modes › Energy per orbit; Analyses › Mission simulation; Analyses › Physics (mass / AOCS / thermal) › Thermal network; FDIR › Load shed and safe mode | §18.5 | Survival over 40 h needs the safe-mode energy balance and the cold case, on two screens. | Where-links to both, plus the mission simulation. |
 | notes | Notes & Reflections | team | team | — | — | — | — |
 
-### LW-5.3 — Mission Simulation Day
+### LW-5.1 — Conflicts Between Subsystems
 
 | Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
 |---|---|---|---|---|---|---|---|
-| simulation-event-log | Simulation Event Log | ops | ops | — | §19.2 | — | — |
-| leop-checklist | LEOP Checklist | ops | ops | — | — | — | — |
-| anomaly-response-form-1 | Anomaly Response Form 1 | ops | ops | — | §18.5 | — | — |
-| anomaly-response-form-2 | Anomaly Response Form 2 | ops | ops | — | — | — | — |
-| anomaly-response-form-3 | Anomaly Response Form 3 | ops | ops | — | — | — | — |
-| commissioning-status | Commissioning Status | ops | ops | — | — | — | — |
-| nominal-operations-summary | Nominal Operations Summary | ops | ops | — | — | — | — |
-| what-went-well | What went well? | team | team | — | — | — | — |
-| what-could-be-improved | What could be improved? | team | team | — | — | — | — |
-| design-weaknesses-revealed-by-simulation | Design weaknesses revealed by simulation | team | screen | Analyses › Conflicts; Modes › Energy per orbit; FDIR › FMECA coverage | — | — | — |
-| procedure-changes-needed | Procedure changes needed | team | team | — | — | — | — |
-| fdir-gaps-identified | FDIR gaps identified | team | screen | FDIR › FMECA coverage; FDIR › Monitors | — | — | — |
+| A | Part A: The Conflicts Your Subteam Posted | screen | screen | Analyses › Conflicts; Budget › Mass (level 2); Interfaces (level 2) | §8.4, §12.5 | — | — |
+| B | Part B: Mass Budget (1 sub-questions) | screen | screen+book | Budget › Mass (level 2); V&V › Budget Rollup | §8.4 | — | Reworded (EN+FR) prompt names the tool's margins (maturity margin per unit, 25 % system margin) next to the worksheet's 20 % equipment margin. |
+| C | Part C: Budget Health Check (2 sub-questions) | gap | screen | Budget › Mass (level 2); Budget › Power (level 2); Budget › Data (level 2); Budget › Cost (level 2); V&V › Budget Rollup | — | Named a "Dashboard" with KPIs. | Reworded (EN+FR) to the Budget tab and V&V › Budget Rollup. |
+| D | Part D: Conflict Resolution (5 sub-questions) | screen | screen | Analyses › Conflicts; Spacecraft (level 2); Electrical (level 2) | §8.4, §12.5 | — | — |
 | notes | Notes & Reflections | team | team | — | — | — | — |
 
-### LW-5.4 — Final Review & Presentations
+### LW-5.2 — Risk and Failure Modes
 
 | Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
 |---|---|---|---|---|---|---|---|
-| A | Part A: Final Design Summary (2 sub-questions) | gap | screen | V&V › Budget Rollup; Budget › Mass (level 2); Analyses › Conflicts | — | Named a "SpaceCDF Dashboard". | Reworded (EN+FR) to V&V › Budget Rollup, the Budget tab and Analyses › Conflicts. |
-| B | Part B: Documentation Checklist (1 sub-questions) | gap | screen | Export (toolbar) | — | Named an "Exports tab"; documents come from Export on the toolbar. | Reworded (EN+FR). |
-| C | Part C: Presentation Outline | team | team | — | — | — | — |
-| D | Part D: Peer Review Evaluation | team | team | — | — | — | — |
-| E | Part E: Lessons Learned | team | team | — | — | — | — |
-| F | Part F: Self-Assessment Rubric | team | team | — | — | — | — |
+| A | Part A: Risk Register (3 sub-questions) | screen | screen+book | V&V › Risk Register | §15.1, §15.2 | — | Links: nasa-risk. |
+| B | Part B: 5x5 Risk Matrix Plot | screen | screen | V&V › Risk Register; Diagrams | — | — | — |
+| C | Part C: FMECA Table | screen | screen+book | Analyses › FMECA; V&V › FMECA; FDIR › FMECA coverage | §15.4 | — | — |
+| D | Part D: Single-Point Failure Analysis (1 sub-questions) | screen | screen | Analyses › FMECA; Analyses › Conflicts | — | — | — |
+| E | Part E: Reliability Calculation (5 sub-questions) | book | book | — | §15.4 | — | — |
+| F | Part F: Risk Discussion | team | screen+book | V&V › Risk Register | §15.1, §15.5 | — | — |
+| notes | Notes & Reflections | team | team | — | — | — | — |
+
+### LW-5.3 — Verification Planning
+
+| Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
+|---|---|---|---|---|---|---|---|
+| A | Part A: ATIR(D) Method Assignment (1 sub-questions) | screen | screen+book | V&V › Requirements; Requirements (level 0 Mission); Analyses › V&V; Export (toolbar) | §5.5, §14.2, §14.4 | — | — |
+| B | Part B: Dual-Method Requirements | book | book | — | §14.2 | — | — |
+| C | Part C: Environmental Test Sequence (2 sub-questions) | book | deferred | — | §14.3 | — | Deferred: The server can draft a test campaign (lifecycle/test/environmental) but no screen shows it yet; the worksheet relies on the textbook and GEVS. Candidate for a later V&V screen. Links: gevs. |
+| D | Part D: Vibration Test Profile (2 sub-questions) | book | book | — | §14.3 | — | Launcher PUG linked; vibration levels come from the PUG, not from SpaceCDF. Links: rideshare-pug, gevs. |
+| E | Part E: TVAC Cycle Profile (5 sub-questions) | book | book | — | §14.3 | — | Links: gevs. |
+| F | Part F: Waiver Identification | book | screen+book | Analyses › V&V; V&V › Requirements | §14.4 | — | — |
+| notes | Notes & Reflections | team | team | — | — | — | — |
+
+### LW-5.4 — Preparing the PDR
+
+| Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
+|---|---|---|---|---|---|---|---|
+| A | Part A: Design Review Readiness (3 sub-questions) | gap | screen | V&V › Review Gates | — | Named a "Gate Review tab". | Reworded (EN+FR) to V&V › Review Gates. |
+| B | Part B: The Decision You Would Least Like to Be Asked About | team | team | — | §16.5 | — | — |
+| C | Part C: Final Design Summary (2 sub-questions) | gap | screen | V&V › Budget Rollup; Budget › Mass (level 2); Analyses › Conflicts | — | Named a "SpaceCDF Dashboard". | Reworded (EN+FR) to V&V › Budget Rollup, the Budget tab and Analyses › Conflicts. |
+| D | Part D: Presentation Preparation | team | team | Export (toolbar) | §16.5, §16.6 | — | — |
+| notes | Notes & Reflections | team | team | — | — | — | — |
+
+### LW-6.1 — At the PDR
+
+| Part | Question | Before | Now | Where in SpaceCDF | Book | Gap | Fix |
+|---|---|---|---|---|---|---|---|
+| A | Part A: Questions You Expect | team | team | — | §16.5 | — | — |
+| B | Part B: As Board | screen | screen | V&V › Review Gates | §16.5 | — | — |
+| C | Part C: Actions on Your Subteam | team | team | — | §16.5 | — | — |
+| D | Part D: Lifecycle Phase Identification | book | screen+book | V&V › Review Gates | §1.4 | — | V&V › Review Gates shows the gate sequence of the study's profile (MDR → PRR → SRR → PDR → CDR, NASA names selectable). Links: nasa-seh. |
 | notes | Notes & Reflections | team | team | — | — | — | — |
 
 ## 2. Catalogue decisions
@@ -347,70 +392,70 @@ Where comes from the decision's own entry in `where_map.yaml`, else from its wor
 
 | Decision | Gate | Seat | Part | Where in SpaceCDF | Capture | Links |
 |---|---|---|---|---|---|---|
-| D-1.2-SUPPLIERS | PRR | team_leader | LW-1.2/A | Blocks › Equipment Catalog (level 3 Subsystem); V&V › BOM | — | csa-industry, csa-funding |
-| D-1.2-RSSSA | PRR | team_leader | LW-1.2/B | Export (toolbar) (from part) | — | rsssa-act, rsssa-guide |
-| D-1.2-SPECTRUM | PRR | comms_engineer | LW-1.2/C | Decide › Architecture Trades (level 2); Analyses › Ground segment (from part) | — | ised-space, itu-smallsat |
-| D-1.3-STANDARDS | PRR | systems_engineer | LW-1.3/A | Export (toolbar); Interfaces (level 2); Diagrams (from part) | — | ecss |
-| D-1.3-FOS | SRR | structures_engineer | LW-1.3/D | Spacecraft (level 2) | — | gevs |
-| D-1.4-STAKEHOLDERS | MDR | team_leader | LW-1.4/A | Mission Definition › Stakeholders; Traceability › Mission need | wizard:stakeholders | — |
-| D-1.4-PROBLEM | MDR | team_leader | LW-1.4/B | Mission Definition › Problem; Traceability › Mission need | wizard:problem | — |
-| D-1.4-OBJECTIVES | MDR | team_leader | LW-1.4/C | Mission Definition › Stakeholders; Traceability | wizard:stakeholders | — |
-| D-1.4-TPM | MDR | systems_engineer | LW-1.4/D | Traceability; Budget › Mass (level 2) | — | nasa-seh |
-| D-1.4-PAYLOAD | MDR | payload_lead | LW-1.4/D | Blocks › Parameters & equations (level 2); Decide › Orbit Trade Study (level 0) | — | nasa-seh |
-| D-1.4-SPACE | MDR | team_leader | LW-1.4/E | Mission Definition › Alternatives; Decide › Mission Trade: Space vs Alternatives (level 0) | wizard:alternatives, decide:mission-trade | — |
-| D-1.4-ARCHITECTURE | MDR | systems_engineer | LW-1.4/F | Mission Definition › Architecture; Blocks (level 0 Mission) | wizard:architecture | nasa-seh |
-| D-1.4-CONOPS | MDR | mission_analyst | LW-1.4/F | Modes › Mode machine; Modes › Energy per orbit; Modes › Data chain | — | nasa-seh |
-| D-2.1-BASELINE | PRR | systems_engineer | LW-2.1/E | Requirements (level 0 Mission); V&V › Requirements | — | — |
-| D-2.1-QUALITY | SRR | systems_engineer | LW-2.1/B | Requirements (level 0 Mission) | requirements:verify | — |
-| D-2.1-FLOWDOWN | SRR | systems_engineer | LW-2.1/C | Requirements (level 0 Mission); Traceability | requirements:flowdown | — |
-| D-2.2-FUNCTIONS | SRR | systems_engineer | LW-2.2/A | Functions | — | — |
-| D-2.2-ALLOCATION | SRR | systems_engineer | LW-2.2/C | Functions; Interfaces (level 2) | — | — |
-| D-2.3-ORBIT | PRR | mission_analyst | LW-2.3/B | Decide › Orbit Trade Study (level 0); Analyses › Design loop › Orbit | decide:orbit-trade | — |
-| D-2.3-CONSTELLATION | PRR | mission_analyst | LW-2.3/B | Decide › Constellation Sizing (level 1) | decide:constellation | — |
-| D-2.3-DEBRIS | PRR | mission_analyst | LW-2.3/C | Decide › Orbit Trade Study (level 0); Analyses › Design loop › Delta-v and propulsion | — | fcc-5yr |
-| D-2.3-PAYLOAD | PRR | payload_lead | LW-2.3/D | Decide › Orbit Trade Study (level 0); Blocks › Parameters & equations (level 2) | — | — |
-| D-2.4-MASS | PRR | systems_engineer | LW-2.4/A | Budget › Mass (level 2) | budget:mass | — |
-| D-2.4-POWER | PRR | power_engineer | LW-2.4/B | Budget › Power (level 2); Modes › Power by mode | budget:power | — |
-| D-2.4-INTERFACES | SRR | systems_engineer | LW-2.4/C | Interfaces (level 2) | interfaces:link, blocks:link | — |
-| D-2.4-CONFLICT | SRR | systems_engineer | LW-2.4/D | Analyses › Conflicts | — | — |
-| D-2.4-TIGHTEST | PRR | systems_engineer | LW-2.4/E | Budget › Mass (level 2); V&V › Budget Rollup | — | — |
-| D-3.1-EPS | SRR | power_engineer | LW-3.1/justification | Decide › Architecture Trades (level 2); Analyses › Design loop › Power sizing | decide:arch-trade | — |
-| D-3.1-ARRAY | PDR | power_engineer | LW-3.1/A | Analyses › Design loop › Power sizing; Blocks › Equipment Catalog (level 3 Subsystem) | — | nasa-soa |
-| D-3.1-BATTERY | PDR | power_engineer | LW-3.1/B | Analyses › Design loop › Power sizing; Modes › Energy per orbit | — | — |
-| D-3.1-THERMAL | SRR | thermal_engineer | LW-3.1/C | Decide › Architecture Trades (level 2); Analyses › Physics (mass / AOCS / thermal) › Thermal network | decide:arch-trade | — |
-| D-3.2-AOCS | SRR | aocs_engineer | LW-3.2/A | Decide › Architecture Trades (level 2); Analyses › Physics (mass / AOCS / thermal) › AOCS | decide:arch-trade | nasa-soa |
-| D-3.2-WHEELS | PDR | aocs_engineer | LW-3.2/C | Analyses › Physics (mass / AOCS / thermal) › AOCS; Blocks › Equipment Catalog (level 3, AOCS) | — | — |
-| D-3.2-POINTING | PDR | aocs_engineer | LW-3.2/D | Analyses › Physics (mass / AOCS / thermal) › AOCS | — | — |
-| D-3.3-BAND | SRR | comms_engineer | LW-3.3/A | Decide › Architecture Trades (level 2); Analyses › Ground segment | decide:arch-trade | ised-space, itu-smallsat |
-| D-3.3-LINK | PDR | comms_engineer | LW-3.3/B | Analyses › Link budget, term by term; Analyses › Design loop › Link and data; Analyses › Ground segment | — | — |
-| D-3.3-DATA | PDR | comms_engineer | LW-3.3/C | Budget › Data (level 2); Modes › Data chain | budget:data | — |
-| D-3.3-MODCOD | PDR | comms_engineer | LW-3.3/E | TM/TC › Rate ladder | — | ccsds |
-| D-3.4-FORMFACTOR | SRR | structures_engineer | LW-3.4/A | Spacecraft (level 2); Blocks › Equipment Catalog (level 3, Structure) | — | cds |
-| D-3.4-PROPULSION | SRR | propulsion_engineer | LW-3.4/C | Decide › Architecture Trades (level 2); Analyses › Design loop › Delta-v and propulsion | decide:arch-trade | — |
-| D-3.4-EQUIPMENT | PDR | systems_engineer | LW-3.4/D | Blocks › Equipment Catalog (level 3 Subsystem) | equipment:add | — |
-| D-3.4-TRADE | PDR | systems_engineer | LW-3.4/E | Decide › Pugh Matrix | decide:pugh | — |
-| D-3.4-BUDGETFIX | PDR | systems_engineer | LW-3.4/F | Budget › Mass (level 2); Analyses › Conflicts | — | — |
-| D-4.1-MAKEBUY | PDR | team_leader | LW-4.1/A | Blocks › Equipment Catalog (level 3 Subsystem); V&V › BOM | — | nasa-trl |
-| D-4.1-EXPORT | PDR | team_leader | LW-4.1/D | V&V › BOM | — | ecl-guide |
-| D-4.1-INCOMPAT | PDR | systems_engineer | LW-4.1/F | Electrical (level 2); Data (buses, level 2) | — | — |
-| D-4.2-METHODS | SRR | systems_engineer | LW-4.2/A | Requirements (level 0 Mission); V&V › Requirements | — | — |
-| D-4.2-TESTS | PDR | structures_engineer | LW-4.2/C | Analyses › V&V | — | gevs, rideshare-pug |
-| D-4.2-WAIVERS | PDR | systems_engineer | LW-4.2/F | Analyses › V&V | — | — |
-| D-4.3-RISKS | SRR | team_leader | LW-4.3/A | V&V › Risk Register | — | nasa-risk |
-| D-4.3-SPF | PDR | systems_engineer | LW-4.3/E | Analyses › FMECA | — | — |
-| D-4.4-COST | PDR | team_leader | LW-4.4/B | Budget › Cost (level 2); Analyses › Design loop › Cost by element | budget:cost | nasa-ceh |
-| D-GATE-MDR | MDR | team_leader | LW-4.4/E | V&V › Review Gates | gate:review | — |
-| D-GATE-PRR | PRR | team_leader | LW-4.4/E | V&V › Review Gates | — | — |
-| D-GATE-SRR | SRR | team_leader | LW-4.4/E | V&V › Review Gates | gate:review | — |
-| D-GATE-PDR | PDR | team_leader | LW-4.4/E | V&V › Review Gates | gate:review | — |
-| D-5.1-GROUND | SRR | mission_analyst | LW-5.1/C | Decide › Ground Segment Trade (level 1); Analyses › Ground segment | decide:ground-trade | esa-estrack |
-| D-5.1-LEOP | PDR | mission_analyst | LW-5.1/D | Modes › Mode machine; Operations | — | — |
-| D-5.2-MODES | SRR | mission_analyst | LW-5.2/A | Modes › Mode machine | — | — |
-| D-5.2-FDIR | PDR | systems_engineer | LW-5.2/B | FDIR › Monitors; FDIR › Event-actions | — | — |
-| D-5.2-STAFFING | PDR | mission_analyst | LW-5.2/E | Operations | — | — |
-| D-3.3-LADDER | CDR | comms_engineer | LW-3.3/E | TM/TC › Rate ladder | — | ccsds |
-| D-5.2-SAFEMODE | CDR | systems_engineer | LW-5.2/B | FDIR › Load shed and safe mode; Modes › Energy per orbit | — | — |
-| D-5.2-FLIGHTRULES | CDR | mission_analyst | LW-5.2/D | Operations | — | — |
+| D-1.2-SUPPLIERS | PRR | team_leader | LW-1.5/A | Blocks › Equipment Catalog (level 3 Subsystem); V&V › BOM | — | csa-industry, csa-funding |
+| D-1.2-RSSSA | PRR | team_leader | LW-1.5/B | Export (toolbar) (from part) | — | rsssa-act, rsssa-guide |
+| D-1.2-SPECTRUM | PRR | comms_engineer | LW-1.5/C | Decide › Architecture Trades (level 2); Analyses › Ground segment (from part) | — | ised-space, itu-smallsat |
+| D-1.3-STANDARDS | PRR | systems_engineer | LW-3.6/A | Export (toolbar); Interfaces (level 2); Diagrams (from part) | — | ecss |
+| D-1.3-FOS | SRR | structures_engineer | LW-3.6/D | Spacecraft (level 2) | — | gevs |
+| D-1.4-STAKEHOLDERS | MDR | team_leader | LW-1.1/B | Mission Definition › Stakeholders; Traceability › Mission need | wizard:stakeholders | — |
+| D-1.4-PROBLEM | MDR | team_leader | LW-1.1/C | Mission Definition › Problem; Traceability › Mission need | wizard:problem | — |
+| D-1.4-OBJECTIVES | MDR | team_leader | LW-1.1/D | Mission Definition › Stakeholders; Traceability | wizard:stakeholders | — |
+| D-1.4-TPM | MDR | systems_engineer | LW-2.1/C | Traceability; Budget › Mass (level 2) | — | nasa-seh |
+| D-1.4-PAYLOAD | MDR | payload_lead | LW-2.1/C | Blocks › Parameters & equations (level 2); Decide › Orbit Trade Study (level 0) | — | nasa-seh |
+| D-1.4-SPACE | MDR | team_leader | LW-1.2/B | Mission Definition › Alternatives; Decide › Mission Trade: Space vs Alternatives (level 0) | wizard:alternatives, decide:mission-trade | — |
+| D-1.4-ARCHITECTURE | MDR | systems_engineer | LW-1.3/A | Mission Definition › Architecture; Blocks (level 0 Mission) | wizard:architecture | — |
+| D-1.4-CONOPS | MDR | mission_analyst | LW-2.3/E | Modes › Mode machine; Modes › Energy per orbit; Modes › Data chain | — | nasa-seh |
+| D-2.1-BASELINE | PRR | systems_engineer | LW-2.2/E | Requirements (level 0 Mission); V&V › Requirements | — | — |
+| D-2.1-QUALITY | SRR | systems_engineer | LW-2.2/B | Requirements (level 0 Mission) | requirements:verify | — |
+| D-2.1-FLOWDOWN | SRR | systems_engineer | LW-2.2/C | Requirements (level 0 Mission); Traceability | requirements:flowdown | — |
+| D-2.2-FUNCTIONS | SRR | systems_engineer | LW-2.3/A | Functions | — | — |
+| D-2.2-ALLOCATION | SRR | systems_engineer | LW-2.3/C | Functions; Interfaces (level 2) | — | — |
+| D-2.3-ORBIT | PRR | mission_analyst | LW-2.4/B | Decide › Orbit Trade Study (level 0); Analyses › Design loop › Orbit | decide:orbit-trade | — |
+| D-2.3-CONSTELLATION | PRR | mission_analyst | LW-2.4/B | Decide › Constellation Sizing (level 1) | decide:constellation | — |
+| D-2.3-DEBRIS | PRR | mission_analyst | LW-2.4/C | Decide › Orbit Trade Study (level 0); Analyses › Design loop › Delta-v and propulsion | — | fcc-5yr |
+| D-2.3-PAYLOAD | PRR | payload_lead | LW-2.4/D | Decide › Orbit Trade Study (level 0); Blocks › Parameters & equations (level 2) | — | — |
+| D-2.4-MASS | PRR | systems_engineer | LW-5.1/B | Budget › Mass (level 2) | budget:mass | — |
+| D-2.4-POWER | PRR | power_engineer | LW-4.2/A | Budget › Power (level 2); Modes › Power by mode | budget:power | — |
+| D-2.4-INTERFACES | SRR | systems_engineer | LW-4.2/B | Interfaces (level 2) | interfaces:link, blocks:link | — |
+| D-2.4-CONFLICT | SRR | systems_engineer | LW-5.1/D | Analyses › Conflicts | — | — |
+| D-2.4-TIGHTEST | PRR | systems_engineer | LW-5.1/C | Budget › Mass (level 2); V&V › Budget Rollup | — | — |
+| D-3.1-EPS | SRR | power_engineer | LW-3.2/justification | Decide › Architecture Trades (level 2); Analyses › Design loop › Power sizing | decide:arch-trade | — |
+| D-3.1-ARRAY | PDR | power_engineer | LW-3.2/A | Analyses › Design loop › Power sizing; Blocks › Equipment Catalog (level 3 Subsystem) | — | nasa-soa |
+| D-3.1-BATTERY | PDR | power_engineer | LW-3.2/B | Analyses › Design loop › Power sizing; Modes › Energy per orbit | — | — |
+| D-3.1-THERMAL | SRR | thermal_engineer | LW-3.2/C | Decide › Architecture Trades (level 2); Analyses › Physics (mass / AOCS / thermal) › Thermal network | decide:arch-trade | — |
+| D-3.2-AOCS | SRR | aocs_engineer | LW-3.3/A | Decide › Architecture Trades (level 2); Analyses › Physics (mass / AOCS / thermal) › AOCS | decide:arch-trade | nasa-soa |
+| D-3.2-WHEELS | PDR | aocs_engineer | LW-3.3/C | Analyses › Physics (mass / AOCS / thermal) › AOCS; Blocks › Equipment Catalog (level 3, AOCS) | — | — |
+| D-3.2-POINTING | PDR | aocs_engineer | LW-3.3/D | Analyses › Physics (mass / AOCS / thermal) › AOCS | — | — |
+| D-3.3-BAND | SRR | comms_engineer | LW-3.4/A | Decide › Architecture Trades (level 2); Analyses › Ground segment | decide:arch-trade | ised-space, itu-smallsat |
+| D-3.3-LINK | PDR | comms_engineer | LW-3.4/B | Analyses › Link budget, term by term; Analyses › Design loop › Link and data; Analyses › Ground segment | — | — |
+| D-3.3-DATA | PDR | comms_engineer | LW-3.4/C | Budget › Data (level 2); Modes › Data chain | budget:data | — |
+| D-3.3-MODCOD | PDR | comms_engineer | LW-3.4/E | TM/TC › Rate ladder | — | ccsds |
+| D-3.4-FORMFACTOR | SRR | structures_engineer | LW-3.5/A | Spacecraft (level 2); Blocks › Equipment Catalog (level 3, Structure) | — | cds |
+| D-3.4-PROPULSION | SRR | propulsion_engineer | LW-3.5/C | Decide › Architecture Trades (level 2); Analyses › Design loop › Delta-v and propulsion | decide:arch-trade | — |
+| D-3.4-EQUIPMENT | PDR | systems_engineer | LW-4.1/B | Blocks › Equipment Catalog (level 3 Subsystem) | equipment:add | — |
+| D-3.4-TRADE | PDR | systems_engineer | LW-4.1/C | Decide › Pugh Matrix | decide:pugh | — |
+| D-3.4-BUDGETFIX | PDR | systems_engineer | LW-5.1/C | Budget › Mass (level 2); Analyses › Conflicts | — | — |
+| D-4.1-MAKEBUY | PDR | team_leader | LW-4.1/D | Blocks › Equipment Catalog (level 3 Subsystem); V&V › BOM | — | nasa-trl |
+| D-4.1-EXPORT | PDR | team_leader | LW-4.1/F | V&V › BOM | — | ecl-guide |
+| D-4.1-INCOMPAT | PDR | systems_engineer | LW-4.2/E | Electrical (level 2); Data (buses, level 2) | — | — |
+| D-4.2-METHODS | SRR | systems_engineer | LW-5.3/A | Requirements (level 0 Mission); V&V › Requirements | — | — |
+| D-4.2-TESTS | PDR | structures_engineer | LW-5.3/C | Analyses › V&V | — | gevs, rideshare-pug |
+| D-4.2-WAIVERS | PDR | systems_engineer | LW-5.3/F | Analyses › V&V | — | — |
+| D-4.3-RISKS | SRR | team_leader | LW-5.2/A | V&V › Risk Register | — | nasa-risk |
+| D-4.3-SPF | PDR | systems_engineer | LW-5.2/D | Analyses › FMECA | — | — |
+| D-4.4-COST | PDR | team_leader | LW-3.7/B | Budget › Cost (level 2); Analyses › Design loop › Cost by element | budget:cost | nasa-ceh |
+| D-GATE-MDR | MDR | team_leader | LW-5.4/A | V&V › Review Gates | gate:review | — |
+| D-GATE-PRR | PRR | team_leader | LW-5.4/A | V&V › Review Gates | — | — |
+| D-GATE-SRR | SRR | team_leader | LW-5.4/A | V&V › Review Gates | gate:review | — |
+| D-GATE-PDR | PDR | team_leader | LW-5.4/A | V&V › Review Gates | gate:review | — |
+| D-5.1-GROUND | SRR | mission_analyst | LW-2.5/C | Decide › Ground Segment Trade (level 1); Analyses › Ground segment | decide:ground-trade | esa-estrack |
+| D-5.1-LEOP | PDR | mission_analyst | LW-2.5/D | Modes › Mode machine; Operations | — | — |
+| D-5.2-MODES | SRR | mission_analyst | LW-4.4/A | Modes › Mode machine | — | — |
+| D-5.2-FDIR | PDR | systems_engineer | LW-4.4/B | FDIR › Monitors; FDIR › Event-actions | — | — |
+| D-5.2-STAFFING | PDR | mission_analyst | LW-4.4/E | Operations | — | — |
+| D-3.3-LADDER | CDR | comms_engineer | LW-3.4/E | TM/TC › Rate ladder | — | ccsds |
+| D-5.2-SAFEMODE | CDR | systems_engineer | LW-4.4/B | FDIR › Load shed and safe mode; Modes › Energy per orbit | — | — |
+| D-5.2-FLIGHTRULES | CDR | mission_analyst | LW-4.4/D | Operations | — | — |
 | D-CDR-TMTCDB | CDR | comms_engineer | none (CDR) | TM/TC › Database | — | ccsds |
 | D-CDR-LOADSHED | CDR | power_engineer | none (CDR) | FDIR › Load shed and safe mode; Electrical (level 2) | — | — |
 | D-CDR-AOCSMODES | CDR | aocs_engineer | none (CDR) | AOCS modes | — | — |

@@ -1,8 +1,16 @@
 # Feuille du besoin de mission
 
-Semaine 1, en classe, une par table. Chaque personne consigne aussi les choix de la table dans son propre carnet de bord, avec la raison.
+Semaine 1, en classe, une par table. Chaque personne consigne aussi les choix de la table, avec la raison, dans l'encadré Actuel de son propre journal de bord une fois la mission de la classe ouverte (vers 20 h 05) : les entrées enregistrées dans la mission entrent dans le journal des décisions.
 
 **Table :** ______  **Noms :** ____________________________________________
+
+## Le besoin choisi par la classe
+
+Parmi les besoins de la feuille et ceux ajoutés par les tables.
+
+**La classe a choisi :** ____________________  **Décompte du vote :** ______  **Arrivé deuxième :** ____________________
+
+**J'aurais choisi :** ____________________ parce que ____________________
 
 ## 1. Le besoin, en une phrase
 

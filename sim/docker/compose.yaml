@@ -59,9 +59,14 @@
 # another uid with the smo group added, hence SMO_LOGBOOK_SHARED_GROUP.
 # The space side keeps only the instructor's own logbook (space-workspace);
 # smo-link never carries logbook traffic.
+# SMO_LOGBOOK_KEEP_UNTIL (course hold, set in ground.env, e.g. 2027-05-14):
+# until that date nothing is purged, so a term's logbooks last past each
+# Thursday deadline to the portfolio; after it the 48-hour rule applies again.
+# Unset or empty: the 48-hour rule. SpaceCDF reads the same variable.
 x-logbook-env: &logbook-env
   SMO_LOGBOOK_DIR: /opt/smo/workspace/logbook
   SMO_LOGBOOK_SHARED_GROUP: "1"
+  SMO_LOGBOOK_KEEP_UNTIL: ${SMO_LOGBOOK_KEEP_UNTIL:-}
 
 name: smo
 
@@ -439,9 +444,15 @@ services:
     # The EOSAT-1 reference configuration is outside the design image's build
     # context; mount it read-only so the simulator export and the EOSAT-1
     # examples find it.
+    # Winter 2027 course: SPACECDF_GUIDED=1 makes the server refuse an analysis run before its
+    # inputs are confirmed; SPACECDF_REGISTRY_URL is the class registry inside this compose
+    # network (the welcome page, portal:8090), read with the caller's forwarded IAP headers;
+    # SMO_LOGBOOK_KEEP_UNTIL (course hold) comes in through *logbook-env.
     environment:
       <<: *logbook-env
       SPACECDF_SIM_CONFIG_DIR: /opt/eosat1-config
+      SPACECDF_GUIDED: ${SPACECDF_GUIDED:-1}
+      SPACECDF_REGISTRY_URL: ${SPACECDF_REGISTRY_URL:-http://portal:8090}
     volumes:
       - spacecdf-data:/data
       - ground-workspace:/opt/smo/workspace

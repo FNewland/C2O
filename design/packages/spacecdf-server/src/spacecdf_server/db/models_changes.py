@@ -78,6 +78,9 @@ class OpenItemRow(Base):
     order: Mapped[int] = mapped_column(Integer, default=0)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=_utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=_utcnow, onupdate=_utcnow)
+    # WP6 (winter 2027): the level the issue belongs to (mission … unit) and who raised it
+    level: Mapped[str] = mapped_column(String(16), default="")
+    raised_by: Mapped[str] = mapped_column(String(255), default="")
 
 
 # ─── owner D (3.D7, PI addendum: change control on camera) ─────────────────

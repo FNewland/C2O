@@ -49,8 +49,28 @@ export interface SeatView {
   request?: { person_id: string; name: string; expires: number; timeout_s: number } | null
 }
 export interface TeamMessage { id: string; at: string; from: string; text: string; scope: 'all' | 'team'; kind: string; code?: string }
+/** WP6: a role (a preset group of seats, or Customer / Observer) with the people in it. */
+export interface RolePerson {
+  person_id: string; name: string; verified: boolean; status: 'active' | 'idle' | 'reclaimable' | 'away'
+  assigned_by: string; active_seat?: string | null; here: boolean; editing: string[]
+}
+export interface RoleView {
+  key: string; seats: string[]; kind: SeatDef['kind']; label: Lang2
+  count: number; active_count: number; people: RolePerson[]
+}
+export type Level = 'mission' | 'segment' | 'system' | 'subsystem' | 'unit'
+export const LEVELS: Level[] = ['mission', 'segment', 'system', 'subsystem', 'unit']
+// English text is the i18n key
+export const LEVEL_LABELS: Record<Level, string> = {
+  mission: 'Mission', segment: 'Segment', system: 'System (spacecraft)', subsystem: 'Subsystem', unit: 'Unit',
+}
 export interface TeamView {
   study_id: string; enabled: boolean; preset: string | null; optional: string[]; groups: string[][]
+  /** WP6: version 2 = roles in the room, any number of people per role */
+  version?: number; multi?: boolean; self_claim?: boolean
+  owner?: { person_id: string; name: string; at: string } | null
+  level?: { current: Level; by?: string; at?: string | null }
+  roles?: RoleView[]; roster_count?: number; can_assign?: boolean
   seats: SeatView[]
   frozen: { by: string; at: string } | null
   timer: { ends_at: number; minutes: number; label: string; set_by: string } | null
@@ -59,6 +79,7 @@ export interface TeamView {
   me?: {
     id: string; name: string; verified: boolean; email: string | null
     held: string[]; active: string | null; instructor: boolean
+    roles?: string[]; active_role?: string | null
     requests_to_me: { seat: string; person_id: string; name: string; expires: number; timeout_s: number }[]
     my_requests: { seat: string; expires: number }[]
   }
@@ -77,9 +98,25 @@ export interface PendingChange {
   reviewed_name: string; reviewed_seat: string; reviewed_at: string | null; comment: string
 }
 
+/** WP6: a proposal written by a person (or a pending edit), with comments. */
+export interface Proposal extends PendingChange {
+  source: 'edit' | 'proposal'; target_type: '' | 'parameter' | 'requirement' | 'choice'
+  title: string; rationale: string; level: Level | ''; affected_seats: string[]; affected_roles: string[]
+  evidence: { label: string; value: string; url: string }[]
+  comments: { id: string; at: string; person_id: string; name: string; seat: string; text: string }[]
+  owner_label: Lang2 | null; owner_role: string | null; can_review: boolean; can_comment: boolean
+}
+export interface DecisionEntry {
+  id: string; study_id: string; ts: string; person_id: string; person_name: string; seat_id: string; role_key: string
+  seat_label: Lang2 | null; level: string; kind: 'record' | 'mission_choice' | 'proposal' | 'review'
+  decision_id: string; subject: string; choice: string; alternatives: { name: string; summary?: string; chosen?: boolean }[]
+  rationale: string; links: { label: string; url?: string; where?: string }[]; ai_use: string; source_ref: string
+  data: Record<string, unknown>
+}
+
 // ─── store ──────────────────────────────────────────────────────────────────
 
-export type DrawerTab = 'seats' | 'review' | 'subs' | 'ledger' | 'activity'
+export type DrawerTab = 'seats' | 'review' | 'proposals' | 'decisions' | 'subs' | 'ledger' | 'activity'
 interface Toast { id: number; text: string; tone: 'ok' | 'caution' | 'alarm' | 'info' }
 
 interface SeatStore {
@@ -208,6 +245,11 @@ export function seatErrorText(detail: any, status?: number): string {
     case 'instructor_taken': return i18n.t('Someone else is already the instructor.')
     case 'instructor_list': return i18n.t('Instructors are set on the server (SPACECDF_INSTRUCTORS).')
     case 'anonymous': return i18n.t('Enter your name first.')
+    case 'assign_not_allowed': return i18n.t('Only the instructor (or, on a laptop, the session owner) puts people in roles.')
+    case 'assigned_roles_only': return i18n.t('The instructor assigns the roles in this session.')
+    case 'snapshot_read_only': return i18n.t('This is a read-only review snapshot.')
+    case 'not_affected': return i18n.t('The affected roles, the owning role and Systems comment on this proposal.')
+    case 'not_in_role': return i18n.t('You are not in this role.')
   }
   if (detail && typeof detail === 'object' && detail.message) return String(detail.message)
   if (typeof detail === 'string') return detail
@@ -215,7 +257,7 @@ export function seatErrorText(detail: any, status?: number): string {
 }
 
 const QUIET_CODES = new Set(['owned_by_other_seat'])
-const TOAST_CODES = new Set(['no_seat', 'observer_read_only', 'customer_requirements_only', 'read_only_seat',
+const TOAST_CODES = new Set(['snapshot_read_only', 'no_seat', 'observer_read_only', 'customer_requirements_only', 'read_only_seat',
   'study_frozen', 'lead_only', 'instructor_only', 'delete_not_allowed'])
 
 function isApi(input: RequestInfo | URL): string | null {

@@ -19,6 +19,7 @@ dependencies = [
     "httpx>=0.27",
     "python-multipart>=0.0.9",
     "python-docx>=1.1",
+    "reportlab>=4.0",          # WP6: decision-log PDF export
 ]
 
 [project.optional-dependencies]

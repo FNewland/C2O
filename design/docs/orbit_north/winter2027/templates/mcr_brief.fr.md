@@ -6,6 +6,8 @@
 
 **Pondération.** {{weight:A2}}.
 
+{{grad:A2}}
+
 ## Ce qu'est une revue de concept de mission
 
 Dans un programme spatial, la revue de concept de mission (Mission Concept Review, MCR) est la première revue formelle. Elle vérifie que le besoin est compris et que le concept proposé est une façon crédible d'y répondre, avant de dépenser de l'argent en conception. (L'ECSS emploie le sigle MCR pour une autre revue, à la fin d'une mission ; ce cours suit l'usage de la NASA.)
@@ -22,13 +24,13 @@ La nôtre est une version allégée qui a un seul but : chaque personne montre 
 | 4 | Qui sont les parties prenantes clés ? | Incluez-en une qui paie et une qui pourrait arrêter la mission. |
 | 5 | Comment pourrait-elle être assemblée ? | Une vue de très haut niveau : espace, sol, lancement, utilisateurs. Des boîtes et des flèches suffisent. |
 
-Utilisez le gabarit `mcr_template.fr.pptx` (ou la version anglaise). Limitez chaque diapositive à ce qui se lit en 12 secondes.
+Utilisez le gabarit de diapositives (`mcr_template.fr.pptx`, ou la version anglaise), qui se trouve sur le site du cours, dans la section de la semaine 1, et nulle part ailleurs. Limitez chaque diapositive à ce qui se lit en 12 secondes.
 
 ## Déroulement des présentations
 
-- Vos diapositives entrent dans un seul diaporama commun. Déposez un PDF, au format 16:9, de cinq pages, avant l'échéance ; un fichier en retard ne peut pas être intégré.
+- L'enseignant construit un seul diaporama commun à partir des dépôts. Déposez un PDF, au format 16:9, de cinq pages, avant l'échéance, pour que vos diapositives y figurent.
 - Le diaporama avance tout seul toutes les 12 secondes. Vous disposez de 60 secondes en tout.
-- L'ordre de passage est affiché sur le site du cours d'ici dimanche soir. La personne suivante attend à l'avant.
+- Les présentations occupent les 30 premières minutes du cours. L'ordre de passage est affiché sur le site du cours d'ici dimanche soir. La personne suivante attend à l'avant.
 - Il n'y a pas de questions entre les présentations. Pendant que les autres présentent, vous notez les besoins que vous aviez aussi et ceux que vous n'aviez pas.
 - Vous pouvez présenter en français ou en anglais.
 

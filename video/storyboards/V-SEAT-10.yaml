@@ -150,7 +150,7 @@ steps:
         each one opens the place in the tool where it is done. First, read what your
         subsystem must do: the requirements Systems flowed down to you, at the subsystem
         level. Second, put your own numbers in: in the budget, your subsystem's mass and
-        average power, replacing the starting values. Third, choose the architecture of
+        average power, since your block starts with none. Third, choose the architecture of
         your subsystem as a trade in Decide, with at least two candidates and the reason
         the runner-up lost. Sizing, with a second option to compare, comes next.
       fr: >-
@@ -159,7 +159,7 @@ steps:
         D’abord, lisez ce que votre sous-système doit faire : les exigences que
         l’ingénierie système vous a attribuées, au niveau du sous-système. Ensuite,
         saisissez vos propres valeurs : dans le bilan, la masse et la puissance moyenne
-        de votre sous-système, à la place des valeurs de départ. Enfin, choisissez
+        de votre sous-système, car votre bloc démarre sans aucune des deux. Enfin, choisissez
         l’architecture de votre sous-système par un compromis dans Décider, avec au
         moins deux candidates et la raison du rejet de la suivante. Le dimensionnement,
         avec une deuxième option à comparer, vient ensuite.

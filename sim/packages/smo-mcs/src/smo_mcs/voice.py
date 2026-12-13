@@ -409,18 +409,24 @@ def room_name(settings: Settings, loop: Loop) -> str:
 
 
 def mint(cfg: VoiceLoops, settings: Settings, caller: Caller, position: str, *,
-         request_host: str | None = None) -> dict:
-    """One token per loop the position may hear; canPublish only on TALK."""
+         request_host: str | None = None, listen_only: bool = False) -> dict:
+    """One token per loop the position may hear; canPublish only on TALK.
+
+    ``listen_only`` (an observer of the position, WP5): the same loops as its
+    operators, every one at MON, so the token cannot publish. Observers do not
+    speak on the loop (course pack, ops_roles)."""
     from livekit import api as lk
     ttl = int(settings.ttl_s)
     attrs = {"position": position, "verified": "1" if caller.verified else "0",
-             "role": "instructor" if caller.instructor else "operator"}
+             "role": "instructor" if caller.instructor else ("observer" if listen_only else "operator")}
     identity = f"{caller.who}|{position}"
     out = []
     for loop in cfg.loops:
         access = loop.access_for(position)
         if access == "OFF":
             continue                      # never tell a browser about it
+        if listen_only and access == "TALK":
+            access = "MON"
         if loop.instructor_only and not caller.instructor:
             continue                      # belt and braces: validate() already forbids it
         talk = access == "TALK"
@@ -441,7 +447,7 @@ def mint(cfg: VoiceLoops, settings: Settings, caller: Caller, position: str, *,
     return {"url": settings.server_url(request_host), "position": position,
             "identity": {"name": caller.name, "verified": caller.verified,
                          "instructor": caller.instructor},
-            "issued_at": now, "expires_at": now + ttl, "ttl_s": ttl,
+            "issued_at": now, "expires_at": now + ttl, "ttl_s": ttl, "listen_only": bool(listen_only),
             "refresh_in_s": max(30, int(ttl * 0.75)),
             "recordings": cfg.recordings, "loops": out}
 
@@ -505,7 +511,8 @@ def register_voice_routes(app: web.Application, config_dir, *,
         ident = await seats.person(request, typed_name=typed_name or "", require=False)
         if ident is None or not ident.name:
             return None, []
-        desks = seats.registry.command_positions(ident.person_id)
+        # operators talk at their positions (key or not); observers listen at theirs
+        desks = seats.registry.view_positions(ident.person_id)
         return Caller(who=ident.person_id, name=ident.name, verified=ident.verified,
                       instructor=ident.instructor), desks
 
@@ -589,7 +596,11 @@ def register_voice_routes(app: web.Application, config_dir, *,
             # Seats on: the loops follow the desk the caller HOLDS, never a
             # position typed into the request (WP10).
             return _err(403, "not-holder", f"you do not hold the {position[:40]} desk")
-        result = mint(cfg, settings, caller, position, request_host=request.url.host)
+        listen = False
+        if desks is not None and position not in ROLE_POSITIONS and seats is not None:
+            listen = position not in seats.registry.operate_positions(caller.who)
+        result = mint(cfg, settings, caller, position, request_host=request.url.host,
+                      listen_only=listen)
         logger.info("voice token: %s as %s, %d loops", caller.who, position, len(result["loops"]))
         return web.json_response(result, headers=_NO_STORE)
 

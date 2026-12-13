@@ -173,7 +173,98 @@ def test_french_catalogue():
     fr = json.loads(CATALOG.read_text(encoding="utf-8"))
     src = (TOOLS / "draft_library.py").read_text(encoding="utf-8")
     keys = set(re.findall(r'T\("([^"]+)"', src))
-    keys |= {"Drafts for review", "Read and comment", "Add a note", "Save note", "Needs a ruling", "Will not change",
-             "— first drafts of the book series, for the author and reviewers."}
+    keys |= {"Drafts for review", "Read and comment", "Add a note", "Save note", "Needs a ruling", "Will not change"}
     missing = sorted(k for k in keys if k not in fr)
     assert not missing, missing
+
+
+# ── a revision under review of a published volume (books/series.yaml revision:, publish_drafts.py) ──
+REV_EN, REV_FR = "Spacecraft_Mission_Operations_REVISION1.pdf", "Spacecraft_Mission_Operations_REVISION1_FR.pdf"
+
+
+@pytest.fixture
+def with_revision(drafts):
+    d = drafts / "O1R1"
+    d.mkdir()
+    for name in (REV_EN, REV_FR):
+        (d / name).write_bytes(b"%PDF-1.7\n%" + name.encode() + b"\n")
+    (d / "cover.jpg").write_bytes(b"\xff\xd8\xff")
+    (d / "REVIEW.md").write_text("# O1 revision 1\n")
+    (d / "Spacecraft_Mission_Operations.pdf").write_bytes(b"%PDF published copy, not catalogued")
+    cat = json.loads((drafts / "catalog.json").read_text())
+    cat["volumes"].append({
+        "id": "O1R1", "kind": "revision", "base_id": "O1", "number": 1,
+        "title": "Spacecraft Mission Operations", "subtitle": "Sub", "about": "A",
+        "titles": {"en": "Spacecraft Mission Operations", "fr": "Exploitation des missions spatiales"},
+        "subtitles": {"en": "Sub", "fr": "Sous-titre"},
+        "pdf": REV_EN, "pages": 850, "bytes": 30, "cover": "cover.jpg", "review": "REVIEW.md",
+        "pdfs": {"en": {"file": REV_EN, "pages": 850, "bytes": 30}, "fr": {"file": REV_FR, "pages": 930, "bytes": 30}},
+        "revision": {"label": {"en": "Revision 1 (iodine thruster), for review", "fr": "Révision 1 (propulseur à iode), à relire"},
+                     "short": {"en": "Revision 1 for review", "fr": "Révision 1 à relire"},
+                     "date": {"en": "11 December 2026", "fr": "11 décembre 2026"},
+                     "base": {"en": "Edition 1.0", "fr": "Édition 1.0"},
+                     "revises": {"en": "Revises the published edition (Edition 1.0).",
+                                 "fr": "Révise l’édition publiée (Édition 1.0)."},
+                     "note": {"en": "Iodine thruster.", "fr": "Propulseur à iode."}}})
+    (drafts / "catalog.json").write_text(json.dumps(cat))
+    return drafts
+
+
+async def test_revision_listed_beside_the_drafts_for_reviewers_only(with_revision):
+    c = await _client()
+    try:
+        stu = _who("student@c2o.live")
+        for path in ("/drafts/O1R1", "/api/drafts/O1R1/notes", f"/media/drafts/O1R1/{REV_EN}",
+                     f"/media/drafts/O1R1/{REV_FR}", "/media/drafts/O1R1/REVIEW.md"):
+            assert (await c.get(path, headers=stu)).status == 403, path
+        h = _who("relectrice@c2o.live")
+        t = await (await c.get("/drafts", headers=h)).text()
+        vols = _boot(t)["volumes"]
+        assert [v["id"] for v in vols] == ["D2", "S3", "O1R1"]
+        rev = vols[-1]
+        assert rev["kind"] == "revision" and rev["base_id"] == "O1"
+        assert rev["revision"]["label"]["fr"].startswith("Révision 1")
+        assert 'id="dl-revs"' in t and "is-revision" in t      # the card and the intro line are marked
+        # both language editions are served; files the catalogue does not name are not
+        for name in (REV_EN, REV_FR, "REVIEW.md", "cover.jpg"):
+            assert (await c.get(f"/media/drafts/O1R1/{name}", headers=h)).status == 200, name
+        assert (await c.get("/media/drafts/O1R1/Spacecraft_Mission_Operations.pdf", headers=h)).status == 404
+        for bad in ("/drafts/O1R", "/drafts/O1RX", "/drafts/O1R123", "/drafts/O1"):
+            assert (await c.get(bad, headers=h)).status == 404, bad
+    finally:
+        await c.close()
+
+
+async def test_revision_page_shows_the_readers_language_and_its_label(with_revision):
+    c = await _client()
+    try:
+        h = _who("relectrice@c2o.live")
+        en = await (await c.get("/drafts/O1R1", headers=h)).text()
+        assert f'src="/media/drafts/O1R1/{REV_EN}#view=FitH"' in en
+        assert "O1 · Spacecraft Mission Operations" in en and "Revision 1 (iodine thruster), for review" in en
+        assert REV_FR in en                                    # both PDFs offered for download
+        fr = await (await c.get("/drafts/O1R1?lang=fr", headers=h)).text()
+        assert f'src="/media/drafts/O1R1/{REV_FR}#view=FitH"' in fr
+        assert "O1 · Exploitation des missions spatiales" in fr and "Révision 1 (propulseur à iode), à relire" in fr
+        assert "Révise l’édition publiée (Édition 1.0)." in fr
+        b = _boot(fr)
+        assert b["id"] == "O1R1" and set(b["pdfs"]) == {"en", "fr"} and b["revision"]["date"]["fr"] == "11 décembre 2026"
+    finally:
+        await c.close()
+
+
+async def test_revision_notes_work_as_for_drafts(with_revision):
+    c = await _client()
+    try:
+        rev, prof = _who("relectrice@c2o.live"), _who("prof@c2o.live")
+        d = await (await c.post("/api/drafts/O1R1/notes", headers=rev,
+                                json={"page": "FR 230", "kind": "question", "text": "Poussée 0,80 mN ?"})).json()
+        assert d["notes"][-1]["page"] == "FR 230"
+        assert (await (await c.post("/api/drafts/O1R1/notes/0", headers=prof, json={"status": "done"})).json()
+                )["notes"][0]["status"] == "done"
+        assert (Path(dl.review_dir()) / "O1R1.json").is_file() and not (Path(dl.review_dir()) / "O1.json").exists()
+        csvt = await (await c.get("/api/drafts/notes.csv", headers=prof)).text()
+        assert "O1R1,FR 230,question,done" in csvt
+    finally:
+        await c.close()
+

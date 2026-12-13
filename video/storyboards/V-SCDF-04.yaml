@@ -1,6 +1,6 @@
 # Week 2 — SpaceCDF Requirements tab: the SMART check and its findings, making
 # a requirement measurable (threshold), linking an orphan to its parent, a
-# flow-down, and the traceability view. Prepares LW-2.1/B and LW-2.1/C and
+# flow-down, and the traceability view. Prepares LW-2.2/B and LW-2.2/C and
 # the decision records D-2.1-QUALITY and D-2.1-FLOWDOWN. Follows V-DES-04.
 id: V-SCDF-04
 week: 3
@@ -14,7 +14,7 @@ summary:
 apps:
   spacecdf: default
 ties:
-  worksheets: [LW-2.1/B, LW-2.1/C]
+  worksheets: [LW-2.2/B, LW-2.2/C]
   decisions: [D-2.1-QUALITY, D-2.1-FLOWDOWN]
 sources:
   - design/frontend/src/workbench/RequirementsPanel.tsx
@@ -116,7 +116,7 @@ steps:
       - highlight: {target: {css: ".c2o-reqs__row:has-text('SR-003')"}, seconds: 3}
     question:
       type: multichoice
-      worksheet: LW-2.1/B
+      worksheet: LW-2.2/B
       text:
         en: "SR-001 says “downlink 2 GB of payload data per day”, but the check says it is not measurable. What fixes that?"
         fr: "SR-001 dit « transmettre 2 Go de données de charge utile par jour », mais le contrôle la dit non mesurable. Qu’est-ce qui corrige cela ?"
@@ -183,7 +183,7 @@ steps:
       - highlight: {target: {css: "[role=status] button"}, seconds: 2.5}
     question:
       type: reflect
-      worksheet: LW-2.1/C
+      worksheet: LW-2.2/C
       text:
         en: "Pick one of your system requirements. Name its parent, one child it flows down to, and the threshold that makes it measurable."
         fr: "Choisissez une de vos exigences système. Nommez son parent, un enfant vers lequel elle se décline, et le seuil qui la rend mesurable."

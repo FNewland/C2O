@@ -1,0 +1,120 @@
+{
+ "P_core_typ_W": 0.8300000000000001,
+ "P_core_max_W": 1.25,
+ "P_total_typ_W": 1.08,
+ "P_total_max_W": 1.5,
+ "P_design_W": 1.5,
+ "Tj_derated_limit_C": 110.0,
+ "board_over_structure_K": 5.0,
+ "board_tau_s": 525.0,
+ "protoflight_range_C": [
+  -22.600000000000023,
+  43.0
+ ],
+ "cases_board_C": {
+  "predicted_hot": 33.0,
+  "protoflight_hot": 43.0,
+  "yellow_high": 60.0,
+  "fdir_trip": 65.0,
+  "red_high": 70.0
+ },
+ "table": {
+  "predicted_hot": {
+   "strap_3": {
+    "Tj_C": 43.5,
+    "Tcase_C": 37.5,
+    "margin_K": 66.5
+   },
+   "pad_vias_8": {
+    "Tj_C": 51.0,
+    "Tcase_C": 45.0,
+    "margin_K": 59.0
+   },
+   "leads_only_20": {
+    "Tj_C": 69.0,
+    "Tcase_C": 63.0,
+    "margin_K": 41.0
+   }
+  },
+  "protoflight_hot": {
+   "strap_3": {
+    "Tj_C": 53.5,
+    "Tcase_C": 47.5,
+    "margin_K": 56.5
+   },
+   "pad_vias_8": {
+    "Tj_C": 61.0,
+    "Tcase_C": 55.0,
+    "margin_K": 49.0
+   },
+   "leads_only_20": {
+    "Tj_C": 79.0,
+    "Tcase_C": 73.0,
+    "margin_K": 31.0
+   }
+  },
+  "yellow_high": {
+   "strap_3": {
+    "Tj_C": 70.5,
+    "Tcase_C": 64.5,
+    "margin_K": 39.5
+   },
+   "pad_vias_8": {
+    "Tj_C": 78.0,
+    "Tcase_C": 72.0,
+    "margin_K": 32.0
+   },
+   "leads_only_20": {
+    "Tj_C": 96.0,
+    "Tcase_C": 90.0,
+    "margin_K": 14.0
+   }
+  },
+  "fdir_trip": {
+   "strap_3": {
+    "Tj_C": 75.5,
+    "Tcase_C": 69.5,
+    "margin_K": 34.5
+   },
+   "pad_vias_8": {
+    "Tj_C": 83.0,
+    "Tcase_C": 77.0,
+    "margin_K": 27.0
+   },
+   "leads_only_20": {
+    "Tj_C": 101.0,
+    "Tcase_C": 95.0,
+    "margin_K": 9.0
+   }
+  },
+  "red_high": {
+   "strap_3": {
+    "Tj_C": 80.5,
+    "Tcase_C": 74.5,
+    "margin_K": 29.5
+   },
+   "pad_vias_8": {
+    "Tj_C": 88.0,
+    "Tcase_C": 82.0,
+    "margin_K": 22.0
+   },
+   "leads_only_20": {
+    "Tj_C": 106.0,
+    "Tcase_C": 100.0,
+    "margin_K": 4.0
+   }
+  }
+ },
+ "limit_theta_cb0_red_high_Tj_C": 76.0,
+ "theta_jb_max_KperW": {
+  "predicted_hot": 51.3,
+  "protoflight_hot": 44.7,
+  "yellow_high": 33.3,
+  "fdir_trip": 30.0,
+  "red_high": 26.7
+ },
+ "Tboard_at_limit_leads_only_C": 74.0,
+ "Tboard_at_limit_pad_C": 92.0,
+ "euler_board_over_structure_K": 4.999775154713561,
+ "case_rating_margin_K": 25.0
+}

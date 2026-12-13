@@ -1,0 +1,33 @@
+{
+ "P_core_W": 1.25,
+ "I_core_A": 0.6944444444444444,
+ "P_ldo_W": 1.0416666666666665,
+ "optA_board_input_W": 3.46078431372549,
+ "optB_board_input_W": 2.494809688581315,
+ "optA_I33_A": 0.8914141414141414,
+ "optB_I33_A": 0.6426024955436721,
+ "optA_loss_W": 1.56078431372549,
+ "optB_loss_W": 0.5948096885813152,
+ "board_budget_W": 3.0,
+ "optA_margin_W": -0.4607843137254899,
+ "optB_margin_W": 0.5051903114186849,
+ "obc_line_current_A_at_24V_optA": 0.14419934640522875,
+ "ldo_Tj_C": 101.25,
+ "buck_loss_optA_W": 0.5191176470588236,
+ "buck_Tj_optA_C": 85.57352941176471,
+ "Tj_limit_C": 110.0,
+ "ldo_margin_K": 8.75
+}
+Bus input capacitor (ceramic) DC voltage 0.54 True True
+Bus input capacitor, 50 V alternative DC voltage 0.68 False False
+Buck converter, 60 V part input voltage 0.567 True True
+Buck converter, 40 V part input voltage 0.85 True False
+GR712RC VDDIO (3.3 V +3 %) supply vs max recommended (ECSS) 0.944 True n/a
+GR712RC VDDIO (3.3 V +3 %) supply vs absolute maximum (EEE 0.9) 0.809 n/a True
+GR712RC VDD (1.8 V +2 %) supply vs max recommended (ECSS) 0.942 True n/a
+GR712RC VDD (1.8 V +2 %) supply vs absolute maximum (EEE 0.9) 0.765 n/a True
+Core regulator (LDO or buck, 1.5 A) output current 0.463 True True
+SEL P-MOSFET V_DS 0.17 True True
+SEL P-MOSFET I_D at trip (2 x nominal) 0.257 True True
+Sense resistor 20 mOhm power at trip 0.132 True True
+Decoupling capacitor 6.3 V X7R on 3.3 V DC voltage 0.54 True needs >= 100 V rating (low-voltage rule, CDR style)

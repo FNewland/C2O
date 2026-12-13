@@ -6,7 +6,7 @@
 import { create } from 'zustand'
 import type { Context, DecisionRecord, EntryKind } from './api'
 
-export type PanelTab = 'entries' | 'decisions' | 'worksheets'
+export type PanelTab = 'now' | 'entries' | 'decisions' | 'worksheets'
 
 /**
  * A decision record being written: what the tool knew at the point of
@@ -58,6 +58,19 @@ interface LogbookUI {
   setSeat: (seat: string) => void
 }
 
+// WP7: the logbook is always there. `open` = the full panel; closed = a strip at the edge.
+// The choice is kept for this browser; on a narrow window it starts as the strip.
+const OPEN_KEY = 'scdf.logbook.open'
+function readOpen(): boolean {
+  try {
+    const v = localStorage.getItem(OPEN_KEY)
+    if (v === '1') return true
+    if (v === '0') return false
+    return typeof window !== 'undefined' && window.innerWidth >= 1360
+  } catch { return true }
+}
+function writeOpen(open: boolean) { try { localStorage.setItem(OPEN_KEY, open ? '1' : '0') } catch { /* private mode */ } }
+
 const SEAT_KEY = 'scdf.logbook.seat'
 function readSeat(): string {
   try { return localStorage.getItem(SEAT_KEY) || '' } catch { return '' }
@@ -66,8 +79,8 @@ function readSeat(): string {
 let nonce = 0
 
 export const useLogbookUI = create<LogbookUI>((set) => ({
-  open: false,
-  tab: 'entries',
+  open: readOpen(),
+  tab: 'now',
   prefill: null,
   wizardStep: null,
   gate: null,
@@ -75,8 +88,8 @@ export const useLogbookUI = create<LogbookUI>((set) => ({
   draft: null,
   seat: readSeat(),
 
-  setOpen: (open) => set({ open }),
-  toggle: () => set(s => ({ open: !s.open })),
+  setOpen: (open) => { writeOpen(open); set({ open }) },
+  toggle: () => set(s => { writeOpen(!s.open); return { open: !s.open } }),
   setTab: (tab) => set({ tab }),
   logThis: (context, kind = 'decision') => set({ open: true, tab: 'entries', prefill: { kind, context, nonce: ++nonce } }),
   setWizardStep: (wizardStep) => set({ wizardStep }),

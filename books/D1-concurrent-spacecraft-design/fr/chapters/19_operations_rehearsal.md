@@ -141,7 +141,7 @@ Le parcours a besoin d'un squelette, et les phases des opérations le fournissen
 | **Opérations de contingence** | Maintenir le satellite en sécurité ; diagnostiquer ; rétablir | **Entrée :** Une anomalie, dans n'importe quelle phase<br>**Sortie :** Satellite revenu dans son état antérieur ou dans un état dégradé accepté | Heures à semaines ; astreinte | Commission d'examen des anomalies si nécessaire |
 | **Fin de vie et retrait de service** | Passiver ; cesser les émissions ; laisser l'orbite décroître | **Entrée :** ELR franchie<br>**Sortie :** Satellite passivé, silencieux, autorités informées | 1 à 4 semaines | Revue de clôture de mission |
 
-*[Source : ECSS-M-ST-10C Rev.1 §4.4 (phases E et F et leurs revues) ; NASA SEH Rev 2 §3.8–§3.9 ; ESA, « Liftoff! » (la LEOP d'une mission d'agence dure de trois à quatorze jours, avec une présence 24 h/24) ; chapitre 17, §17.4, pour les durées et les effectifs propres aux CubeSats]*
+*[Source : ECSS-M-ST-10C Rev.1 §4.4 (phases E et F et leurs revues) ; NASA SEH Rev 2 §3.8–§3.9 ; ESA, « Liftoff! » (la LEOP d'une mission d'agence dure de trois à quatorze jours, avec une présence jour et nuit) ; chapitre 17, §17.4, pour les durées et les effectifs propres aux CubeSats]*
 
 ---
 
@@ -363,7 +363,7 @@ Le tableau 19.13 est le scénario de l'animateur pour EOSat-3U. Chaque injection
 |--------|------|---------------------------|-----------------|----------|
 | Sous-tension de la batterie en éclipse | Recette en orbite, première semaine | « Milieu d'éclipse : bus à 6,2 V, état de charge 18 %, batterie à 5 °C » | Une batterie de 43 Wh peut-elle en arriver là, et qu'est-ce qui le détecte en premier ? | Tableau des modes ; batterie ; règles FDIR |
 | Premier passage manqué | LEOP, T+50 min | « AOS : pas de porteuse » | Un passage silencieux est-il attendu, et qu'est-ce qui maintient le satellite en sécurité jusqu'au suivant ? | Chronologie LEOP ; prévisions de passage ; séquence de bord |
-| Défaillance d'une roue de réaction | Opérations nominales, quatrième mois | « Courant de la roue 3 au maximum, vitesse en baisse, erreur de pointage croissante » | La mission peut-elle continuer, et sur quoi ? | Nombre de roues ; bilan de pointage |
+| Défaillance d'une roue de réaction | Opérations nominales, 4ᵉ mois | « Courant de la roue 3 au maximum, vitesse en baisse, erreur de pointage croissante » | La mission peut-elle continuer, et sur quoi ? | Nombre de roues ; bilan de pointage |
 | Passage inattendu en mode survie | Opérations nominales, vendredi 18 h | « La balise indique SAFE ; compteur de redémarrages +3 en 10 min » | Le mode survie tient-il jusqu'au lundi ? La cause peut-elle être trouvée ? | Charge en survie ; journal FDIR ; constantes d'autonomie |
 | Imageur resté allumé | Opérations nominales | « Charge utile ON pendant une orbite entière après une erreur de programme ; température de la charge utile en hausse » | Quelque chose l'arrête-t-il avant des dégâts ? | Tableau FDIR ; cas thermique |
 | Mémoire de masse pleine | Opérations nominales, après une interruption de la station | « Opérateur charge utile : mémoire à 97 % » | La mémoire peut-elle se remplir, et qu'est-ce qui se remplit d'abord ? | Dimensionnement du stockage ; bilan de données |

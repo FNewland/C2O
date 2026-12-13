@@ -1,0 +1,258 @@
+{
+  "inputs": {
+    "thrust_range_mN": [
+      0.3,
+      1.1
+    ],
+    "isp_max_s": 2400.0,
+    "total_impulse_Ns": 5500.0,
+    "power_range_W": [
+      35.0,
+      65.0
+    ],
+    "wet_mass_kg": 1.2,
+    "envelope_mm": [
+      96,
+      96,
+      113
+    ],
+    "F_nom_N": 0.0008,
+    "P_nom_W": 55.0,
+    "P_N1_cap_W": 60.0,
+    "mdot_typ_kg_s": 7e-08,
+    "burn_time_rated_h": 1500.0,
+    "startup_loss_kg": 1.2e-05,
+    "warmup_min": [
+      10.0,
+      20.0
+    ],
+    "tank_T_C": [
+      80.0,
+      100.0
+    ],
+    "tank_p_kPa": [
+      2.0,
+      6.0
+    ],
+    "ion_speed_m_s": 40000.0,
+    "neut_life_h": 3600.0,
+    "qual_hours": 120.0,
+    "qual_cycles": 109,
+    "divergence_deg": [
+      10.0,
+      15.0
+    ]
+  },
+  "xv_e11": {
+    "thrust_max_mN": 1.1,
+    "thrust_limit_mN": 300.0,
+    "isp_max_s": 2400.0,
+    "isp_limit_s": 1500.0,
+    "power_max_W": 65.0,
+    "power_limit_W": 15000.0,
+    "thrust_ratio_to_limit": 0.003666666666666667,
+    "controlled": false
+  },
+  "mass": {
+    "iodine_capacity_kg": 0.378,
+    "isp_implied_by_rating_s": 1483.7140665022766,
+    "unit_dry_kg": 0.822,
+    "dry_as_built_kg": 11.671999999999999,
+    "saving_to_unallocated_kg": 0.3280000000000012,
+    "sc_dry_kg": 12.0,
+    "iodine_kg": 0.378,
+    "wet_kg": 12.378,
+    "old_module_wet_kg": 1.5499999999999998,
+    "new_module_wet_kg": 1.2,
+    "iodine_volume_cm3_at_4p9": 77.14285714285714
+  },
+  "performance": {
+    "isp_design_s": 1165.3899576890608,
+    "ve_m_s": 11428.571428571428,
+    "accel_m_s2": 6.463079657456778e-05,
+    "T_orb_s": 5669.291338582677,
+    "arc_s": 1200.0,
+    "arc_deg": 76.2,
+    "dv_per_arc_m_s": 0.07755695588948133,
+    "eff_perigee_lowering": 0.9639573681591356,
+    "eff_ecc": 0.927914736318271,
+    "jet_power_W": 16.0,
+    "jet_power_at_design_isp_W": 4.571428571428571,
+    "thrust_to_power_mN_kW": 13.333333333333334
+  },
+  "j2": {
+    "argp_rate_deg_day": -3.485919528631159
+  },
+  "budget": {
+    "lines": {
+      "Drag make-up, 2 years": {
+        "impulsive": 15.113780678904005,
+        "efficiency": 1.0,
+        "low_thrust": 15.113780678904005
+      },
+      "SMA/LTAN biasing": {
+        "impulsive": 3.0,
+        "efficiency": 1.0,
+        "low_thrust": 3.0
+      },
+      "Collision avoidance (6 events)": {
+        "impulsive": 0.6,
+        "efficiency": 1.0,
+        "low_thrust": 0.6
+      },
+      "Commissioning and calibration": {
+        "impulsive": 1.0,
+        "efficiency": 1.0,
+        "low_thrust": 1.0
+      },
+      "Eccentricity control": {
+        "impulsive": 1.5,
+        "efficiency": 0.927914736318271,
+        "low_thrust": 1.6165278352530723
+      },
+      "End-of-life disposal 513 -> 390 km perigee": {
+        "impulsive": 34.32036944992615,
+        "efficiency": 0.9639573681591356,
+        "low_thrust": 35.603617528716626
+      }
+    },
+    "subtotal_old_impulsive": 55.534150128830156,
+    "subtotal": 56.9339260428737,
+    "margin5": 2.8466963021436853,
+    "reserve10": 5.9780622345017385,
+    "total": 65.75868457951913,
+    "total_old": 64.14194339879883
+  },
+  "disposal": {
+    "dv_impulsive": 34.32036944992615,
+    "dv_tracked": 35.603617528716626,
+    "dv_fixed_centre": 38.061796917366316,
+    "eff_fixed": 0.9017012392882302,
+    "arcs": 459.06414351089,
+    "days_one_arc_per_orbit": 30.122319128011156,
+    "apsis_drift_deg": 105.00398049599399,
+    "life_min_yr": 4.173334345959709,
+    "life_mean_yr": 1.4619238131450059,
+    "option_360km_dv_impulsive": 42.80910529638277,
+    "option_360km_dv_tracked": 44.4097495495419,
+    "option_360km_life_min_yr": 2.8959766096712083
+  },
+  "propellant": {
+    "for_dv_kg": 0.07101707931953906,
+    "startup_losses_kg": 0.010174512471566097,
+    "residual_frac": 0.05,
+    "required_kg": 0.08546483346432122,
+    "loaded_kg": 0.378,
+    "ratio_loaded_to_required": 4.422871778692492,
+    "capability_dv_m_s": 354.4463260476519,
+    "capability_after_losses_m_s": 327.5703364845696,
+    "dv_margin_m_s": 261.8116519050505
+  },
+  "time": {
+    "per_line": {
+      "Drag make-up, 2 years": {
+        "dv": 15.113780678904005,
+        "impulse_Ns": 187.07837724347377,
+        "fire_h": 64.95776987620616,
+        "arcs": 194.8733096286185,
+        "days_one_arc_per_orbit": 12.786962574056332
+      },
+      "SMA/LTAN biasing": {
+        "dv": 3.0,
+        "impulse_Ns": 37.134,
+        "fire_h": 12.89375,
+        "arcs": 38.68125,
+        "days_one_arc_per_orbit": 2.5381397637795273
+      },
+      "Collision avoidance (6 events)": {
+        "dv": 0.6,
+        "impulse_Ns": 7.4268,
+        "fire_h": 2.57875,
+        "arcs": 7.73625,
+        "days_one_arc_per_orbit": 0.5076279527559056
+      },
+      "Commissioning and calibration": {
+        "dv": 1.0,
+        "impulse_Ns": 12.378,
+        "fire_h": 4.297916666666667,
+        "arcs": 12.89375,
+        "days_one_arc_per_orbit": 0.8460465879265092
+      },
+      "Eccentricity control": {
+        "dv": 1.6165278352530723,
+        "impulse_Ns": 20.00938154476253,
+        "fire_h": 6.947701925264767,
+        "arcs": 20.843105775794303,
+        "days_one_arc_per_orbit": 1.367657859304088
+      },
+      "End-of-life disposal 513 -> 390 km perigee": {
+        "dv": 35.603617528716626,
+        "impulse_Ns": 440.7015777704544,
+        "fire_h": 153.02138117029665,
+        "arcs": 459.06414351088995,
+        "days_one_arc_per_orbit": 30.12231912801115
+      }
+    },
+    "impulse_total_Ns": 813.9609977252877,
+    "impulse_frac_of_rating": 0.14799290867732504,
+    "fire_total_h": 282.62534643239155,
+    "fire_frac_of_rated_h": 0.18841689762159436,
+    "cycles": 847.8760392971748,
+    "cycles_vs_qual": 7.778679259607108,
+    "hours_vs_qual": 2.3552112202699296,
+    "neut_frac": 0.07850704067566432,
+    "energy_firing_kWh": 16.957520785943494
+  },
+  "power": {
+    "per_arc": {
+      "warmup_Wh": 4.0,
+      "ignition_Wh": 0.5833333333333334,
+      "firing_Wh": 20.0,
+      "standby_Wh": 1.5,
+      "aocs_extra_Wh": 1.0
+    },
+    "per_arc_total_Wh": 27.083333333333332,
+    "prop_orbit_avg_W": 17.197916666666668,
+    "load_orbit_avg_W": 39.99791666666667,
+    "gen_W": 45.1,
+    "ratio": 1.1275587270170322,
+    "allowed_prop_avg_W_at_1p10": 18.2,
+    "max_arc_min_at_1p10": 21.502937132858396,
+    "p_gen_daylight_W": 70.03105590062111,
+    "sunlit_firing_balance_W": -17.768944099378885,
+    "eclipse_Wh": 12.782362204724407,
+    "worst_dod_per_orbit": 0.18705343571184035,
+    "eclipse_firing_Wh": 29.266666666666666,
+    "old_prop_avg_W": 2.98,
+    "sunlit_min": 60.8503937007874,
+    "sequence_min": 33.0
+  },
+  "thermal": {
+    "reservoir_C_J_K": 200.0,
+    "reservoir_G_W_K": 0.057,
+    "tau_s": 3508.771929824561,
+    "warmup_15_to_80C_s": 718.8560044367233,
+    "hold_90C_W": 3.99,
+    "module_heat_firing_W": 40.5,
+    "iodine_vp_kPa": {
+      "20": 0.027077318869973565,
+      "50": 0.2805579194258844,
+      "80": 1.9539822322582923,
+      "90": 3.474873355423869,
+      "100": 5.991794773699283
+    }
+  },
+  "aocs": {
+    "torque_uNm_5mm": 4.000000000000001,
+    "momentum_per_arc_mNms": 4.800000000000001,
+    "wheel_capacity_mNms": 30.0,
+    "old_torque_uNm": 1650.0000000000002
+  },
+  "cam": {
+    "dv": 0.1,
+    "fire_min": 25.7875,
+    "lead_min": 38.7875,
+    "alongtrack_km_after_1_orbit": 1.7007874015748035,
+    "old_burn_s": 3.7575757575757582
+  }
+}

@@ -588,6 +588,16 @@ bid="$(gcloud compute backend-services describe "$BE_PORTAL" --global --format='
 gcloud compute instances add-metadata "$VM_GROUND" --zone="$ZONE" \
     --metadata="c2o-iap-audience-portal=/projects/$project_number/global/backendServices/$bid,c2o-user-cap=${USER_CAP:-50}" >/dev/null
 info "ground VM metadata c2o-iap-audience-portal set (vm-bootstrap.sh refresh applies it)"
+# SpaceCDF (design.$DOMAIN) reads the registry with the caller's forwarded IAP headers, whose
+# signed token names the design screen's backend: the registry accepts that audience for reads too.
+bid="$(gcloud compute backend-services describe "$PREFIX-be-design" --global --format='value(id)' 2>/dev/null || true)"
+if [[ "$bid" =~ ^[0-9]+$ ]]; then
+    gcloud compute instances add-metadata "$VM_GROUND" --zone="$ZONE" \
+        --metadata="c2o-iap-audience-design=/projects/$project_number/global/backendServices/$bid" >/dev/null
+    info "ground VM metadata c2o-iap-audience-design set (SpaceCDF's reads of the class registry)"
+else
+    warn "no backend service $PREFIX-be-design: SpaceCDF cannot copy roles from the class registry"
+fi
 
 # ── 5e. Timetable controller ────────────────────────────────────────────
 # Cloud Scheduler (every 5 min) calls a Cloud Run function in $REGION that starts and stops

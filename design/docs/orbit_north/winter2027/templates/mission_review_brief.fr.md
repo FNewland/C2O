@@ -6,14 +6,16 @@
 
 **Pondération.** {{weight:A8}}.
 
+{{grad:A8}}
+
 ## Ce qu'il faut couvrir
 
 La simulation que vous avez menée, et ce qui a bien ou mal fonctionné en équipe.
 
 | Partie | Minutes | Contenu |
 |---|---|---|
-| La séance | 3 | La phase pilotée, les fiches, la chronologie de la soirée en une image. |
-| Ce qui s'est passé | 5 | Les deux ou trois moments les plus importants : ce que vous avez vu, ce que vous avez décidé, ce qui en a résulté. Incluez les pannes telles que vous les compreniez sur le moment, puis ce qu'elles étaient réellement. |
+| La séance | 3 | La journée pilotée, les fiches, la chronologie de la soirée en une image. |
+| Ce qui s'est passé | 5 | Les deux ou trois moments les plus importants : ce que vous avez vu, ce que vous avez décidé, ce qui en a résulté. Incluez les imprévus tels que vous les compreniez sur le moment, puis ce qu'ils étaient réellement. |
 | L'équipe | 5 | Ce qui a bien fonctionné en équipe et ce qui a mal fonctionné, chaque point appuyé sur vos journaux et sur les rapports de critique des observateurs. |
 | La prochaine fois | 2 | Ce que vous changeriez avant de piloter de nouveau : dans l'équipe, dans les procédures, dans la conception du satellite. |
 

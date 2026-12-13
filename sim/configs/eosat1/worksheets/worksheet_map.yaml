@@ -45,47 +45,26 @@ source: design/docs/course/orbit_north_week3_workbook.md
 source_fr: design/docs/course/fr/orbit_north_week3_workbook.md
 
 worksheets:
-  # ── orientation ─────────────────────────────────────────────────────────
-  WB-5.0: {phase: prep, tools: [portal, docs]}
+  # ── Week 7: tools, positions, first pass ──────────────────────────────────
+  WB-7-ORIENT: {phase: prep, tools: [portal, docs]}
+  WB-7-POSITIONS: {phase: exercise, tools: [mcs, orbit, radio, docs]}
+  WB-7-VL: {phase: exercise, tools: [mcs, portal]}
+  WB-7-L001: {phase: during, tools: [mcs, radio], procedures: [LEOP-001]}
+  WB-7-PP: {phase: exercise, tools: [mcs, orbit]}
+  WB-7-FD: {phase: exercise, tools: [orbit]}
 
-  # ── Day 1: position round-robin, pass-plan exercise ─────────────────────
-  # (added 2026-11-04 with the worksheet screen audit: these sheets are
-  # worked on the screens, so they carry "where to find this" links)
-  WB-5.1: {phase: exercise, tools: [mcs, orbit, radio, docs]}
-  WB-5.3-PP: {phase: exercise, tools: [mcs, orbit]}
-
-  # ── Day 2: nominal pass, link loss, handover, flight dynamics ───────────
-  WB-5.4-N001: {phase: during, tools: [mcs], procedures: [NOM-001]}
-  WB-5.4-C003: {phase: during, tools: [mcs, radio], procedures: [CTG-003]}
-  WB-5.4-N012:
-    phase: during
-    tools: [mcs]
-    procedures: [NOM-012]
-    form: handover
-    prefill:
-      Phase and time: phase_time
-      Last completed pass: last_pass
-      Open anomalies: open_alarms
-      Open work items: procedure_state
-      Next pass: next_pass
-      GO authorisations outstanding: gonogo_open
-  WB-5.4-FD: {phase: exercise, tools: [orbit]}
-  # voice-loop drill: spoken callouts, the scenario values are on the sheet
-  WB-5.4-VL: {phase: exercise, tools: [mcs, portal]}
-
-  # ── Day 3: LEOP ─────────────────────────────────────────────────────────
-  WB-5.5-PB:
+  # ── Week 8: LEOP ──────────────────────────────────────────────────────────
+  WB-8-PB:
     phase: prep
     tools: [mcs, instructor]
     scenarios: [first_contact, separation, separation_sequence]
     form: briefing
-  WB-5.5-L001: {phase: during, tools: [mcs, radio], procedures: [LEOP-001]}
-  WB-5.5-L006: {phase: during, tools: [mcs], procedures: [LEOP-006]}
-  WB-5.5-L002: {phase: during, tools: [mcs], procedures: [LEOP-002]}
-  WB-5.5-L007: {phase: during, tools: [mcs], procedures: [LEOP-007]}
-  WB-5.5-L005: {phase: during, tools: [mcs], procedures: [LEOP-005]}
-  WB-5.5-L003: {phase: during, tools: [mcs, orbit], procedures: [LEOP-003]}
-  WB-5.5-AT:
+  WB-8-L002: {phase: during, tools: [mcs], procedures: [LEOP-002]}
+  WB-8-L007: {phase: during, tools: [mcs], procedures: [LEOP-007]}
+  WB-8-L005: {phase: during, tools: [mcs], procedures: [LEOP-005]}
+  WB-8-L006: {phase: during, tools: [mcs], procedures: [LEOP-006]}
+  WB-8-L003: {phase: during, tools: [mcs, orbit], procedures: [LEOP-003]}
+  WB-8-AT:
     phase: during
     tools: [mcs, delayed_tm, radio]
     context_keys: [alarm_id, anomaly]
@@ -101,14 +80,14 @@ worksheets:
       First operator to call it (position): position
       First-action time: first_action
       Procedure invoked (ID): procedure
-  WB-5.5-GO:
+  WB-8-GO:
     phase: debrief
     tools: [mcs, instructor]
     form: scorecard
     prefill:
       Notes for debrief: gonogo
-  WB-5.5-OBS: {phase: during, tools: [mcs, instructor]}
-  WB-5.5-HO:
+  WB-8-OBS: {phase: during, tools: [mcs, instructor]}
+  WB-8-HO:
     phase: during
     tools: [mcs]
     form: handover
@@ -118,41 +97,41 @@ worksheets:
       Current procedure state (file ID + step): procedure_state
       Open question for next shift: open_items
       Time: now
-  WB-5.5-DB:
+  WB-8-DB:
     phase: debrief
     tools: [mcs, instructor, delayed_tm, orbit, radio, portal]
     form: debrief
 
-  # ── Day 4: commissioning ────────────────────────────────────────────────
-  WB-5.6-PB:
+  # ── Week 9: commissioning ─────────────────────────────────────────────────
+  WB-9-PB:
     phase: prep
     tools: [mcs, instructor]
     scenarios: [sequential_checkout]
     form: briefing
-  WB-5.6-C001: {phase: during, tools: [mcs], procedures: [COM-001]}
-  WB-5.6-C002: {phase: during, tools: [mcs], procedures: [COM-002]}
-  WB-5.6-C005: {phase: during, tools: [mcs], procedures: [COM-005]}
-  WB-5.6-C006: {phase: during, tools: [mcs, radio], procedures: [COM-006]}
-  WB-5.6-C007: {phase: during, tools: [mcs], procedures: [COM-007]}
-  WB-5.6-C008: {phase: during, tools: [mcs], procedures: [COM-008]}
-  WB-5.6-C009: {phase: during, tools: [mcs], procedures: [COM-009]}
-  WB-5.6-C010: {phase: during, tools: [mcs], procedures: [COM-010]}
-  WB-5.6-FPA: {phase: during, tools: [mcs], procedures: [COM-010]}
-  WB-5.6-C011: {phase: during, tools: [mcs], procedures: [COM-011]}
-  WB-5.6-C012: {phase: during, tools: [mcs], procedures: [COM-012]}
-  WB-5.6-FL: {phase: during, tools: [mcs, delayed_tm], procedures: [COM-012]}
-  WB-5.6-MA:
+  WB-9-C001: {phase: during, tools: [mcs], procedures: [COM-001]}
+  WB-9-C002: {phase: during, tools: [mcs], procedures: [COM-002]}
+  WB-9-C005: {phase: during, tools: [mcs], procedures: [COM-005]}
+  WB-9-C006: {phase: during, tools: [mcs, radio], procedures: [COM-006]}
+  WB-9-C007: {phase: during, tools: [mcs], procedures: [COM-007]}
+  WB-9-C008: {phase: during, tools: [mcs], procedures: [COM-008]}
+  WB-9-C009: {phase: during, tools: [mcs], procedures: [COM-009]}
+  WB-9-C010: {phase: during, tools: [mcs], procedures: [COM-010]}
+  WB-9-FPA: {phase: during, tools: [mcs], procedures: [COM-010]}
+  WB-9-C011: {phase: during, tools: [mcs], procedures: [COM-011]}
+  WB-9-C012: {phase: during, tools: [mcs], procedures: [COM-012]}
+  WB-9-FL: {phase: during, tools: [mcs, delayed_tm], procedures: [COM-012]}
+  WB-9-MA:
     phase: during
     tools: [mcs, delayed_tm]
     context_keys: [alarm_id, anomaly]
     form: anomaly
-  WB-5.6-GO:
+  WB-9-GO:
     phase: debrief
     tools: [mcs, instructor]
     scenarios: [sequential_checkout]
     form: scorecard
-  WB-5.6-OBS: {phase: during, tools: [mcs, instructor]}
-  WB-5.6-HO:
+  WB-9-OBS: {phase: during, tools: [mcs, instructor]}
+  WB-9-HO:
     phase: during
     tools: [mcs]
     scenarios: [sequential_checkout]
@@ -164,15 +143,39 @@ worksheets:
       FDIR rules currently active (acknowledged): fdir_active
       Open question for next shift: open_items
       Time: now
-  WB-5.6-DB:
+  WB-9-DB:
     phase: debrief
     tools: [mcs, instructor]
     scenarios: [sequential_checkout]
     form: debrief
 
-  # ── Appendix A: contingency confirm-each-step pages ─────────────────────
+  # ── Weeks 10 and 11: the simulations ──────────────────────────────────────
+  WB-10-PLAN: {phase: prep, tools: [mcs, portal]}
+  WB-10-N001: {phase: during, tools: [mcs], procedures: [NOM-001]}
+  WB-10-N012:
+    phase: during
+    tools: [mcs]
+    procedures: [NOM-012]
+    form: handover
+    prefill:
+      Phase and time: phase_time
+      Last completed pass: last_pass
+      Open anomalies: open_alarms
+      Open work items: procedure_state
+      Next pass: next_pass
+      GO authorisations outstanding: gonogo_open
+
+  # ── Week 12: reviews ──────────────────────────────────────────────────────
+  WB-12-FR: {phase: debrief, tools: [mcs, portal]}
+  WB-12-SA: {phase: debrief, tools: [mcs, portal]}
+  WB-12-LL: {phase: debrief, tools: [mcs, portal]}
+  WB-12-WI: {phase: debrief, tools: [instructor, mcs, portal]}
+  WB-12-PORT: {phase: debrief, tools: [portal]}
+
+  # ── Appendix A: contingency confirm-each-step pages ───────────────────────
   WB-A-CTG-001: {phase: during, tools: [mcs], procedures: [CTG-001]}
   WB-A-CTG-002: {phase: during, tools: [mcs], procedures: [CTG-002]}
+  WB-A-CTG-003: {phase: during, tools: [mcs, radio], procedures: [CTG-003]}
   WB-A-CTG-007: {phase: during, tools: [mcs], procedures: [CTG-007]}
   WB-A-CTG-008: {phase: during, tools: [mcs], procedures: [CTG-008]}
   WB-A-CTG-009: {phase: during, tools: [mcs], procedures: [CTG-009], scenarios: [eps_anomaly]}
@@ -183,14 +186,6 @@ worksheets:
   WB-A-CTG-019: {phase: during, tools: [mcs, radio], procedures: [CTG-019]}
   WB-A-CTG-020: {phase: during, tools: [mcs, radio], procedures: [CTG-020]}
 
-  # ── Day 5: review ───────────────────────────────────────────────────────
-  # (WB-5.7-CE, the anonymous course evaluation, stays on paper: a logbook
-  # record carries the author's name.)
-  WB-5.7-SA: {phase: debrief, tools: [mcs, portal]}
-  WB-5.7-LL: {phase: debrief, tools: [mcs, portal]}
-  WB-5.7-WI: {phase: debrief, tools: [instructor, mcs, portal]}
-  WB-5.7-FR: {phase: debrief, tools: [mcs, portal]}
-
-  # ── Appendices B and C ──────────────────────────────────────────────────
+  # ── Appendices B and C ────────────────────────────────────────────────────
   WB-B: {phase: debrief, tools: [mcs, instructor]}
   WB-C: {phase: debrief, tools: [portal]}

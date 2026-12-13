@@ -1,6 +1,9 @@
 /**
  * VVPanel — Verification & Validation view for Level 4.
  *
+ * Winter 2027: two sections first, the verification matrix (every requirement with its
+ * verification entries and gaps) and the test plan builder (src/verification/).
+ *
  * Five sections:
  * 1. Budget Rollup: mass/power/cost hierarchy
  * 2. Requirement Traceability: derivation chains, orphans, SMART status
@@ -24,6 +27,8 @@ import { GateDecisions, RecordDecision, useLogbookUI } from '../logbook'
 import { TraceabilityTree } from '../components/TraceabilityTree'
 import { VVPlanPanel } from '../components/VVPlanPanel'
 import { AitPanel } from './AitPanel'
+import { VerificationMatrix } from '../verification/VerificationMatrix'
+import { TestPlanBuilder } from '../verification/TestPlanBuilder'
 import { useSeatStore } from '../seats/api'
 import { useWhereSection } from '../where/where'
 import { GateActionError, gateAction, pick, setGateProfile, useGateProfiles, useGateReview, useStudyGates, type GateState } from '../components/useGateReview'
@@ -61,12 +66,12 @@ const BUDGET_LABEL: Record<string, string> = {
 export function VVPanel() {
   const { t } = useTranslation()
   const studyId = useUIStore(s => s.studyId)
-  const [activeSection, setActiveSection] = useState<'budget' | 'reqs' | 'gates' | 'fmeca' | 'trace' | 'risks' | 'bom' | 'maturity'>(
-    () => (useSeatStore.getState().vvSection as 'gates' | null) ?? 'budget')
+  const [activeSection, setActiveSection] = useState<'matrix' | 'testplan' | 'budget' | 'reqs' | 'gates' | 'fmeca' | 'trace' | 'risks' | 'bom' | 'maturity'>(
+    () => (useSeatStore.getState().vvSection as 'gates' | null) ?? 'matrix')
   // Seats (WP9): the Team leader opens on the gate checklist; the Next card opens it too.
   const wantSection = useSeatStore(st => st.vvSection)
   // "Where in SpaceCDF" links open a V&V section (where/where.ts)
-  useWhereSection('vv', sec => { if (['budget', 'reqs', 'gates', 'fmeca', 'trace', 'risks', 'bom', 'maturity'].includes(sec)) setActiveSection(sec as 'budget') })
+  useWhereSection('vv', sec => { if (['matrix', 'testplan', 'budget', 'reqs', 'gates', 'fmeca', 'trace', 'risks', 'bom', 'maturity'].includes(sec)) setActiveSection(sec as 'budget') })
   useEffect(() => {
     if (wantSection === 'gates') { setActiveSection('gates'); useSeatStore.getState().openVV(null) }
   }, [wantSection])
@@ -83,8 +88,10 @@ export function VVPanel() {
     enabled: !!studyId, structuralSharing: false,
   })
 
-  type Section = 'budget' | 'reqs' | 'gates' | 'fmeca' | 'trace' | 'risks' | 'bom' | 'maturity'
+  type Section = 'matrix' | 'testplan' | 'budget' | 'reqs' | 'gates' | 'fmeca' | 'trace' | 'risks' | 'bom' | 'maturity'
   const sections: Array<{ id: Section; label: string }> = [
+    { id: 'matrix', label: t('Verification matrix') },
+    { id: 'testplan', label: t('Test plan') },
     { id: 'budget', label: t('Budget Rollup') },
     { id: 'reqs', label: t('Requirements') },
     { id: 'gates', label: t('Review Gates') },
@@ -101,6 +108,8 @@ export function VVPanel() {
         <Tabs idBase="vv" label={t('V&V sections')} value={activeSection} onChange={setActiveSection} items={sections} className="c2o-wb__tabs" />
       </div>
       <div {...tabPanelProps('vv', activeSection)} className="c2o-wb__panel c2o-pane">
+        {activeSection === 'matrix' && <VerificationMatrix />}
+        {activeSection === 'testplan' && <TestPlanBuilder />}
         {activeSection === 'budget' && <BudgetRollup elements={allElements} />}
         {activeSection === 'reqs' && <RequirementTraceability requirements={allRequirements} elements={allElements} studyId={studyId} />}
         {activeSection === 'gates' && <ReviewGates studyId={studyId} onOpenSection={sec => setActiveSection(sec as Section)} />}

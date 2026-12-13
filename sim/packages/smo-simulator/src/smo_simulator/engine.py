@@ -3226,18 +3226,23 @@ class SimulationEngine:
             self._reject_tc(pkt, 0x0004, reason)
             return
 
-        # Send S1.1 acceptance success
-        acc = self.tm_builder.build_verification_acceptance(pkt.primary.apid, pkt.primary.sequence_count)
-        self._enqueue_tm(acc)
-        if obdh and hasattr(obdh, 'record_tc_accepted'):
-            obdh.record_tc_accepted()
-
         # Auto-TX hold-down: a valid TC was just accepted, so the
         # spacecraft autonomously energises the TTC TX line and (re)arms
         # the hold-down timer. This guarantees the operator can see the
         # S1.1 acceptance and any subsequent S1.3/S1.7 / store-dump TM
         # without first having to manually power the transmitter on.
+        # Armed BEFORE the S1.1 is queued (2026-12-11): queued first, the
+        # acceptance of the first command of a real pass (hold lapsed, line
+        # cold, no pass override) met a closed downlink gate and was dropped,
+        # so every pass opened with a command that showed S1.3/S1.7 and no
+        # S1.1. Under the pass override the gap was masked.
         self._arm_auto_tx_hold()
+
+        # Send S1.1 acceptance success
+        acc = self.tm_builder.build_verification_acceptance(pkt.primary.apid, pkt.primary.sequence_count)
+        self._enqueue_tm(acc)
+        if obdh and hasattr(obdh, 'record_tc_accepted'):
+            obdh.record_tc_accepted()
 
         # S1.3 Execution start
         exec_start_reports = dispatcher.generate_s1_reports(

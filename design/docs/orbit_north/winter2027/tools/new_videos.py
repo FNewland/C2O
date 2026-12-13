@@ -1,6 +1,30 @@
 """The new videos the winter 2027 calendar needs (read by build_schedule.py; videos_needed.md is
 written from this list). Lengths in minutes. priority 1 = needed for the week to run as planned;
-2 = the week runs without it if the handout is used in its place."""
+2 = the week runs without it if the handout is used in its place.
+
+The videos were planned under working ids (NEW-…). The video pipeline (WP3) gave them its own ids
+(V-CRS, V-SEAT, V-SCDF, V-OPS, V-CNSL) in video/new_video_ids.yaml, which is the one place that maps
+the two. expanded() returns the pipeline id as ``id`` and keeps the working id as ``was``; the
+schedule, the session plans, the notices and the course order cite pipeline ids only.
+"""
+from pathlib import Path
+
+import yaml
+
+ID_FILE = Path(__file__).resolve().parents[5] / "video" / "new_video_ids.yaml"
+
+
+def pipeline_ids() -> dict[str, str]:
+    """NEW-… working id -> V-… pipeline id, from WP3's file."""
+    raw = yaml.safe_load(ID_FILE.read_text(encoding="utf-8")) or {}
+    return {k: v["id"] for k, v in (raw.get("new_ids") or {}).items()}
+
+
+def pid(working: str) -> str:
+    """The pipeline id of a working id (a wildcard NEW-SEAT-* becomes V-SEAT-*)."""
+    if working.endswith("*"):
+        return {"NEW-SEAT-*": "V-SEAT-*", "NEW-CONSOLE-*": "V-CNSL-*"}[working]
+    return pipeline_ids().get(working, working)
 
 SEAT_POINTS = {
     "TL": ("Team leader", "team_leader", ["what the role owns: the mission element, the gate checklist, the next action per role", "running a 10-minute stand-up across subteams", "when to call a conflict to the whole table and when to let two roles settle it", "what the team leader shows at the PDR"]),
@@ -88,5 +112,9 @@ def expanded() -> list[dict]:
                                 purpose=f"Shows the {name} console in use during LEOP and commissioning.",
                                 points=pts + ["what to say on the loop and when", "what the observer of this position should watch for"]))
         else:
-            out.append(v)
+            out.append(dict(v))
+    ids = pipeline_ids()
+    for v in out:
+        v["was"], v["id"] = v["id"], ids[v["id"]]
+    assert len(out) == len(ids) == len({v["id"] for v in out}), "new_videos.py and video/new_video_ids.yaml disagree"
     return out

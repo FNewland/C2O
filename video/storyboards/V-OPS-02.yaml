@@ -2,7 +2,7 @@
 # Starts from the card's real entry state (breakpoint card-LEOP-001, made by
 # sim/tools/card_breakpoints.py from the acceptance fly-through) and flies the
 # first command path by hand: blind uplink, bootloader check, application boot.
-# Prepares WB-5.5-L001 q2, q4, q5 and the log line q9.
+# Prepares WB-7-L001 q2, q4, q5 and the log line q9.
 id: V-OPS-02
 week: 8
 audience: all
@@ -17,7 +17,7 @@ apps:
 # restart simulator + MCS before each take (python -m c2ovideo stack)
 fresh_stack: sim
 ties:
-  worksheets: [WB-5.5-L001, WB-5.5-L001/q2, WB-5.5-L001/q5, WB-5.5-L001/q9]
+  worksheets: [WB-7-L001, WB-7-L001/q2, WB-7-L001/q5, WB-7-L001/q9]
   cards: [LEOP-001]
 sources:
   - sim/configs/eosat1/procedures/leop/first_acquisition.md (LEOP-001)
@@ -89,7 +89,7 @@ steps:
       - highlight: {target: {css: "header"}, seconds: 3, point: false}
     question:
       type: multichoice
-      worksheet: WB-5.5-L001/q2
+      worksheet: WB-7-L001/q2
       text:
         en: "Why can the first uplink be sent while the ground still hears nothing?"
         fr: "Pourquoi peut-on envoyer la première montée alors que le sol n’entend encore rien ?"
@@ -148,7 +148,7 @@ steps:
       - wait: 9.0
     question:
       type: truefalse
-      worksheet: WB-5.5-L001/q5
+      worksheet: WB-7-L001/q5
       answer: false
       text:
         en: "As soon as OBC_BOOT_APP is accepted (S1.1), you can send the next command."
@@ -208,7 +208,7 @@ steps:
       - highlight: {target: {css: "#proc-doc section[data-pc-step='s8']"}, seconds: 3, point: false}
     question:
       type: reflect
-      worksheet: WB-5.5-L001/q9
+      worksheet: WB-7-L001/q9
       text:
         en: "Write the Step 8 log line for this pass as you would say it on the loop: AOS time, first accepted command, application boot time."
         fr: "Rédigez la ligne de journal de l’étape 8 pour ce passage, comme vous la diriez sur la boucle : heure d’AOS, première commande acceptée, heure de démarrage de l’application."

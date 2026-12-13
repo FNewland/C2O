@@ -269,8 +269,8 @@ Format as SOURCES.md. Editor: merge into SOURCES.md.
   sequence), Annex B.1 and eq. B-1, Table B-2, Annex B.6–B.8 with Tables B-8 to B-12 and eq. B-10 to B-15; Annex I.1.3
   (AE-8/AP-8 accuracy factor 2, up to 4.5); Table I-4 (ESP benchmark). The Tables B-10 to B-12 values used in
   `analysis/ch04_let_spectra.py` are extracted to `analysis/data/ch04_ecss_tables_B10_B12.json` with provenance.
-- **SPENVIS** — the solar-proton background page https://www.spenvis.oma.be/help/background/flare/flare.html and the
-  GCR background page https://www.spenvis.oma.be/help/background/gcr/gcr.html were read on 2026-12-01 [F]. Content
+- **SPENVIS** — the solar-proton background page (SPENVIS help, Background, solar proton models; reached from
+  https://www.spenvis.oma.be/) and the GCR background page https://www.spenvis.oma.be/help/background/gcr/gcr.html were read on 2026-12-01 [F]. Content
   used: King (1974) spectra and the August 1972 anomalously large event; JPL model description with the Rosenqvist
   et al. parameters for > 10 and > 30 MeV (log₁₀ mean 8.07 and 7.42, log₁₀ σ 1.10 and 1.2, w 6.15 and 5.40 events per
   active year); Tranquille and Daly confidence levels (2 and 3 yr: 95 %); ESP worst-case > 30 MeV event 1.32 × 10¹⁰

@@ -98,10 +98,12 @@ async def soft_delete_relation(relation_id: str) -> bool:
     return await soft_delete_row(RequirementRelationRow, relation_id)
 
 
-async def list_relations_by_study(study_id: str, kind: str | None = None) -> list[dict]:
+async def list_relations_by_study(study_id: str, kind: str | None = None, source_kind: str | None = None) -> list[dict]:
     filters = [RequirementRelationRow.study_id == study_id]
     if kind:
         filters.append(RequirementRelationRow.kind == kind)
+    if source_kind:
+        filters.append(RequirementRelationRow.source_kind == source_kind)
     return await list_rows(RequirementRelationRow, *filters)
 
 

@@ -1,4 +1,4 @@
-# Week 6 — a unique task: first light, worked with COM-012 rev 2.0 (WB-5.6-C012).
+# Week 6 — a unique task: first light, worked with COM-012 rev 2.0 (WB-9-C012).
 # Starts from the card's real entry state (breakpoint card-COM-012): payload in
 # STANDBY with the cooler at -15 C, AOCS NOMINAL with a tracker in the loop.
 # Fine-ready check, FINE_POINT, IMAGING, the capture, the image in memory,
@@ -19,11 +19,11 @@ apps:
   mcs: default
 fresh_stack: sim
 ties:
-  worksheets: [WB-5.6-C012, WB-5.6-C012/q1, WB-5.6-C012/q6, WB-5.6-C012/q8]
+  worksheets: [WB-9-C012, WB-9-C012/q1, WB-9-C012/q6, WB-9-C012/q8]
   cards: [COM-012]
 sources:
   - sim/configs/eosat1/procedures/commissioning/first_light.md (COM-012 rev 2.0)
-  - sim/configs/eosat1/worksheets/ops_week3.yaml (WB-5.6-C012)
+  - sim/configs/eosat1/worksheets/ops_week3.yaml (WB-9-C012)
 
 setup:
   - api: {app: instructor, method: POST, path: /api/command, json: {type: load_breakpoint, name: card-COM-012}}
@@ -74,7 +74,7 @@ steps:
       - highlight: {target: {css: "#aocs-fineready"}, seconds: 5}
     question:
       type: multichoice
-      worksheet: WB-5.6-C012/q1
+      worksheet: WB-9-C012/q1
       text:
         en: "Why send the fine-ready check before commanding FINE_POINT?"
         fr: "Pourquoi envoyer le contrôle d’aptitude avant de commander FINE_POINT ?"
@@ -163,7 +163,7 @@ steps:
       - highlight: {target: {css: "#pld-params"}, seconds: 3, point: false}
     question:
       type: multichoice
-      worksheet: WB-5.6-C012/q6
+      worksheet: WB-9-C012/q6
       text:
         en: "payload.mem_used_mb (0x060B) reads 4001 MB after the capture. What does that tell you on its own?"
         fr: "payload.mem_used_mb (0x060B) lit 4001 Mo après la prise de vue. Qu’est-ce que cela vous dit à lui seul ?"
@@ -234,7 +234,7 @@ steps:
       - highlight: {target: {css: "#pld-schematic"}, seconds: 3, point: false}
     question:
       type: multichoice
-      worksheet: WB-5.6-C012/q8
+      worksheet: WB-9-C012/q8
       text:
         en: "Why does the card open DOWNLINK mode and the HIGH rate before the Service 13 transfer?"
         fr: "Pourquoi la fiche ouvre-t-elle le mode de liaison descendante et le débit HIGH avant le transfert du service 13 ?"
@@ -271,7 +271,7 @@ steps:
       - wait: 3
     question:
       type: reflect
-      worksheet: WB-5.6-C012/q9
+      worksheet: WB-9-C012/q9
       text:
         en: "The payload team reports that the first-light image is completely dark. Using the card, what do you check before you blame the instrument?"
         fr: "L’équipe de la charge utile signale que l’image de première lumière est entièrement noire. Avec la fiche, que vérifiez-vous avant de mettre en cause l’instrument ?"

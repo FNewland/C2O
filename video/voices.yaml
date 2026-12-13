@@ -15,12 +15,13 @@
 # virtualenv (`python`), see c2ovideo/cbx_worker.py.
 en:
   backend: chatterbox
-  model: english          # English-only Chatterbox keeps the speaker's British accent (A/B 2026-11-10, variant C)
-  ref: franz_en.wav
+  model: english          # English-only Chatterbox keeps the speaker's British accent
+  ref: franz_en.wav       # since 2026-12-11: take 2 of VOICE_REDO_EN.md (chosen by ear, row F)
   python: ~/cbx-venv/bin/python
   lang: en
-  exaggeration: 0.35
+  exaggeration: 0.35      # row E (second comparison, 2026-12-11): row F still had a New Zealand tinge
   cfg_weight: 0.6
+  temperature: 0.6        # the model's default is 0.8; lower keeps the accent from wandering
 fr:
   backend: chatterbox
   ref: franz_fr.wav

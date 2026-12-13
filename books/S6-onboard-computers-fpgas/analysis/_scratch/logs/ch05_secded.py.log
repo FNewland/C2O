@@ -1,0 +1,29 @@
+H74 data 1011 -> codeword p1p2d1p4d2d3d4         0110011    
+H74 syndrome after flipping position 5           5    must equal 5
+H74 all 16x7 single errors located               True    
+SECDED data word                                 0x0801C000    
+SECDED check bits c1 c2 c4 c8 c16 c32            101011    
+SECDED overall parity p0                         0    
+SECDED codeword (39 bits, hex)                   0x0500710012    
+SECDED flip data bit 13: Hamming position        19    
+SECDED flip data bit 13: syndrome                19    status corrected, corrected word 0x0801C000
+SECDED flip data bits 13 and 20: status/syndrome double/9    
+SECDED single errors tested                      7839    all corrected
+SECDED double errors tested                      148941    all detected
+SECDED failures in exhaustive test               0    
+SECDED double patterns per word                  741    
+SECDED triple patterns                           9139    
+SECDED triple errors miscorrected (fraction)     0.692855    2807 flagged by out-of-range syndrome
+SECDED code rate 32/39                           0.820513    
+SECDED storage overhead 7/32                     0.21875    
+SEC-DED check bits for k=8                       5 bits   SEC r=4; overhead 0.625
+SEC-DED check bits for k=16                      6 bits   SEC r=5; overhead 0.375
+SEC-DED check bits for k=32                      7 bits   SEC r=6; overhead 0.219
+SEC-DED check bits for k=64                      8 bits   SEC r=7; overhead 0.125
+SEC-DED check bits for k=128                     9 bits   SEC r=8; overhead 0.070
+RS(12,8) over GF(2^4): t symbols                 2 symbols   burst of up to 5 bits always inside t symbols
+RS(255,223) over GF(2^8): t symbols              16 symbols   burst of up to 121 bits always inside t symbols
+CRC check value '123456789'                      0x29B1    standard check value 0x29B1
+TC(17,1) octets before CRC                       18 01 C0 01 00 04 2F 11 01    
+TC(17,1) CRC                                     0x5670    binascii.crc_hqx gives 0x5670
+CRC-16 undetected fraction of random long errors 1.52588e-05    

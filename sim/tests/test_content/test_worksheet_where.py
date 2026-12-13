@@ -202,8 +202,8 @@ def test_every_where_key_matches_a_question():
     change there is caught."""
     wm = gen.WhereMap()
     with pytest.raises(gen.WhereError):
-        wm.sheets = {"WB-5.0": {"items": {"No such question": {"status": "na"}}}}
-        wm.apply("WB-5.0", [{"id": "q1", "text": {"en": "Orbit altitude (km)"}}])
+        wm.sheets = {"WB-7-ORIENT": {"items": {"No such question": {"status": "na"}}}}
+        wm.apply("WB-7-ORIENT", [{"id": "q1", "text": {"en": "Orbit altitude (km)"}}])
 
 
 def test_open_references_are_https_and_listed():
@@ -260,7 +260,7 @@ def test_localised_where_drops_unsafe_links():
 def test_logbook_serves_where_with_the_sheet():
     from smo_common.logbook.worksheets import WorksheetCatalog
     cat = WorksheetCatalog(WS)
-    sheet = next(w for w in cat.match("mcs", {"procedure": "LEOP-006"}, "fr") if w["id"] == "WB-5.5-L006")
+    sheet = next(w for w in cat.match("mcs", {"procedure": "LEOP-006"}, "fr") if w["id"] == "WB-8-L006")
     step2 = next(q for q in sheet["questions"] if q.get("step") == "2")
     places = {(w["tool"], w.get("tab"), w.get("focus")) for w in step2["where"]}
     assert ("mcs", "s9", "s9-owlt") in places

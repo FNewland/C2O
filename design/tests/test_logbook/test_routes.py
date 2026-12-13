@@ -127,35 +127,35 @@ async def test_worksheets_for_context(client):
     r = await client.get(f"/api/logbook/worksheets?tool=design&lang=en&context={ctx}", headers=IAP)
     body = r.json()
     ids = [w["id"] for w in body["worksheets"]]
-    assert "LW-2.4" in ids and all(w["match"] for w in body["worksheets"])
+    assert "LW-4.2" in ids and all(w["match"] for w in body["worksheets"])
     assert "LW-5.3" not in ids
-    ws = next(w for w in body["worksheets"] if w["id"] == "LW-2.4")
-    assert ws["title"] == "Mission Architecture – Segments, Interfaces, and Budgets"
+    ws = next(w for w in body["worksheets"] if w["id"] == "LW-4.2")
+    assert ws["title"] == "Interfaces and Power by Mode"
     assert ws["questions"][0]["id"] == "A" and ws["answered"] == {}
 
     await client.post("/api/logbook/entries", headers=IAP, json={
         "kind": "worksheet", "tool": "design", "text": "Dry mass 3.4 kg",
-        "worksheet": {"id": "LW-2.4", "q": "A"}, "lang": "en"})
+        "worksheet": {"id": "LW-4.2", "q": "A"}, "lang": "en"})
     r = await client.get(f"/api/logbook/worksheets?lang=fr&all=1&context={ctx}", headers=IAP)
     sheets = {w["id"]: w for w in r.json()["worksheets"]}
-    assert len(sheets) == 20 and sheets["LW-5.3"]["match"] is False
-    assert sheets["LW-2.4"]["answered"]["A"]
-    assert sheets["LW-2.4"]["title"].startswith("Architecture")
+    assert len(sheets) == 27 and sheets["LW-5.3"]["match"] is False
+    assert sheets["LW-4.2"]["answered"]["A"]
+    assert sheets["LW-4.2"]["title"].startswith("Interfaces")
 
 
 async def test_gate_context_matches_review_worksheets(client):
     ctx = json.dumps({"tab": "vv", "level": 4, "gate": "pdr"})
     ids = [w["id"] for w in (await client.get(f"/api/logbook/worksheets?context={ctx}")).json()["worksheets"]]
-    assert {"LW-4.2", "LW-4.4", "LW-5.4"} <= set(ids)
-    assert ids.index("LW-4.2") < ids.index("LW-1.3"), "gate match ranks above a tab-only match"
+    assert {"LW-5.3", "LW-5.4", "LW-6.1"} <= set(ids)
+    assert ids.index("LW-5.3") < ids.index("LW-3.6"), "gate match ranks above a tab-only match"
 
 
 async def test_worksheet_export_prints_question_text(client):
     await client.post("/api/logbook/entries", headers=IAP, json={
         "kind": "worksheet", "tool": "design", "text": "We pick SSO 550 km.",
-        "worksheet": {"id": "LW-2.3", "q": "B"}})
+        "worksheet": {"id": "LW-2.4", "q": "B"}})
     md = (await client.get("/api/logbook/export?format=md", headers=IAP)).text
-    assert "Worksheet 2.3 · Orbit Selection" in md and "#### Part B: Orbit Trade Matrix" in md
+    assert "Worksheet 2.4 · The Operational Orbit Trade" in md and "#### Part B: The Options and the Criteria" in md
     assert "We pick SSO 550 km." in md
 
 
@@ -171,7 +171,7 @@ async def test_worksheet_answer_carries_its_question_text(client, lbdir):
     """Like smo-common: title and q_text are stored so any tool's export prints them."""
     r = await client.post("/api/logbook/entries", headers=IAP, json={
         "kind": "worksheet", "tool": "design", "text": "x", "lang": "fr",
-        "worksheet": {"id": "LW-2.3", "q": "B"}})
+        "worksheet": {"id": "LW-2.4", "q": "B"}})
     ws = r.json()["worksheet"]
     assert ws["q_text"].startswith("Partie B") and ws["title"]
     r = await client.patch(f"/api/logbook/entries/{r.json()['id']}", headers=IAP, json={"text": "y", "checked": True})

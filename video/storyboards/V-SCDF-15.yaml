@@ -14,7 +14,7 @@ summary:
 apps:
   spacecdf: default
 ties:
-  worksheets: [LW-4.4/E, LW-4.4/F]
+  worksheets: [LW-5.4/A, LW-5.4/D]
   decisions: [D-GATE-PDR]
 sources:
   - design/docs/dev/DESIGN_SCRIPT_V2.md (scene 5.13)

@@ -21,6 +21,10 @@
 #   pair      id of the same document in the other language (both ways)
 #   licence   optional, shown beside the title
 #
+# An `excluded:` entry may say `copy_of: <id>`: the file is the source of that listed document,
+# kept where its project builds it, and the listed copy is byte-identical (the image and the open
+# site only take files under design/docs/pdf/ or sim/).
+#
 # Every PDF tracked in the repository is either a document below or an
 # `excluded:` entry with a reason (tests/test_common/test_downloads.py), so a
 # new book cannot go missing silently and a stale one cannot leak.
@@ -65,156 +69,26 @@ documents:
     size: 27673793
     pair: ops-textbook-en
     licence: CC BY 4.0
-  - id: spacecdf-textbook-en
-    title: {en: "SpaceCDF course textbook", fr: "Manuel du cours SpaceCDF"}
-    lang: en
-    audience: student
-    category: textbook
-    source: design/docs/pdf/en/SpaceCDF_Textbook.pdf
-    size: 9219297
-    pair: spacecdf-textbook-fr
-  - id: spacecdf-textbook-fr
-    title: {en: "SpaceCDF course textbook", fr: "Manuel du cours SpaceCDF"}
-    lang: fr
-    audience: student
-    category: textbook
-    source: design/docs/pdf/fr/SpaceCDF_Textbook_FR.pdf
-    size: 10175013
-    pair: spacecdf-textbook-en
 
   # ── workbooks ───────────────────────────────────────────────────────
   - id: spacecdf-workbook-en
-    title: {en: "SpaceCDF course workbook", fr: "Cahier d’exercices du cours SpaceCDF"}
+    title: {en: "Course workbook, winter 2027 (design and operations)", fr: "Cahier d’exercices du cours, hiver 2027 (conception et exploitation)"}
     lang: en
     audience: student
     category: workbook
     source: design/docs/pdf/en/SpaceCDF_Workbook.pdf
-    size: 1531911
+    size: 1530944
     pair: spacecdf-workbook-fr
   - id: spacecdf-workbook-fr
-    title: {en: "SpaceCDF course workbook", fr: "Cahier d’exercices du cours SpaceCDF"}
+    title: {en: "Course workbook, winter 2027 (design and operations)", fr: "Cahier d’exercices du cours, hiver 2027 (conception et exploitation)"}
     lang: fr
     audience: student
     category: workbook
     source: design/docs/pdf/fr/SpaceCDF_Workbook_FR.pdf
-    size: 1595982
+    size: 1578670
     pair: spacecdf-workbook-en
-  - id: on-w3-peer-review-en
-    title: {en: "Peer-review worksheet pack (week 3)", fr: "Fiches d’évaluation par les pairs (semaine 3)"}
-    lang: en
-    audience: student
-    category: workbook
-    source: design/docs/pdf/en/ORBIT_NORTH_W3_Peer_Review_Worksheets.pdf
-    size: 41162
-    pair: on-w3-peer-review-fr
-  - id: on-w3-peer-review-fr
-    title: {en: "Peer-review worksheet pack (week 3)", fr: "Fiches d’évaluation par les pairs (semaine 3)"}
-    lang: fr
-    audience: student
-    category: workbook
-    source: design/docs/pdf/fr/ORBIT_NORTH_W3_Peer_Review_Worksheets_FR.pdf
-    size: 46132
-    pair: on-w3-peer-review-en
-
-  # ── student references ──────────────────────────────────────────────
-  - id: on-w3-tool-reference-en
-    title: {en: "Student MCS and MPS reference (week 3)", fr: "Référence MCS et MPS pour les étudiants (semaine 3)"}
-    lang: en
-    audience: student
-    category: reference
-    source: design/docs/pdf/en/ORBIT_NORTH_W3_Student_Tool_Reference.pdf
-    size: 60129
-    pair: on-w3-tool-reference-fr
-  - id: on-w3-tool-reference-fr
-    title: {en: "Student MCS and MPS reference (week 3)", fr: "Référence MCS et MPS pour les étudiants (semaine 3)"}
-    lang: fr
-    audience: student
-    category: reference
-    source: design/docs/pdf/fr/ORBIT_NORTH_W3_Student_Tool_Reference_FR.pdf
-    size: 67361
-    pair: on-w3-tool-reference-en
-  - id: on-w3-procedure-quickref-en
-    title: {en: "Procedure quick-reference (week 3)", fr: "Aide-mémoire des procédures (semaine 3)"}
-    lang: en
-    audience: student
-    category: reference
-    source: design/docs/pdf/en/ORBIT_NORTH_W3_Student_Procedure_Quickref.pdf
-    size: 63056
-    pair: on-w3-procedure-quickref-fr
-  - id: on-w3-procedure-quickref-fr
-    title: {en: "Procedure quick-reference (week 3)", fr: "Aide-mémoire des procédures (semaine 3)"}
-    lang: fr
-    audience: student
-    category: reference
-    source: design/docs/pdf/fr/ORBIT_NORTH_W3_Student_Procedure_Quickref_FR.pdf
-    size: 67118
-    pair: on-w3-procedure-quickref-en
 
   # ── student guides ──────────────────────────────────────────────────
-  - id: on-syllabus-en
-    title: {en: "ORBIT NORTH syllabus (summer 2026)", fr: "Plan de cours ORBIT NORTH (été 2026)"}
-    lang: en
-    audience: student
-    category: guide
-    source: design/docs/pdf/ORBIT_NORTH_Syllabus_EN.pdf
-    size: 73189
-    pair: on-syllabus-fr
-  - id: on-syllabus-fr
-    title: {en: "ORBIT NORTH syllabus (summer 2026)", fr: "Plan de cours ORBIT NORTH (été 2026)"}
-    lang: fr
-    audience: student
-    category: guide
-    source: design/docs/pdf/ORBIT_NORTH_Syllabus_FR.pdf
-    size: 79027
-    pair: on-syllabus-en
-  - id: on-syllabus-12wk-en
-    title: {en: "ORBIT NORTH syllabus (12-week term)", fr: "Plan de cours ORBIT NORTH (session de 12 semaines)"}
-    lang: en
-    audience: student
-    category: guide
-    source: design/docs/pdf/ORBIT_NORTH_Syllabus_12wk_EN.pdf
-    size: 79334
-    pair: on-syllabus-12wk-fr
-  - id: on-syllabus-12wk-fr
-    title: {en: "ORBIT NORTH syllabus (12-week term)", fr: "Plan de cours ORBIT NORTH (session de 12 semaines)"}
-    lang: fr
-    audience: student
-    category: guide
-    source: design/docs/pdf/ORBIT_NORTH_Syllabus_12wk_FR.pdf
-    size: 87953
-    pair: on-syllabus-12wk-en
-  - id: on-w3-training-day1-en
-    title: {en: "Week 3 training day 1: operations concept", fr: "Semaine 3, journée de formation 1 : concept d’opérations"}
-    lang: en
-    audience: student
-    category: guide
-    source: design/docs/pdf/en/ORBIT_NORTH_W3_Training_Day1.pdf
-    size: 55627
-    pair: on-w3-training-day1-fr
-  - id: on-w3-training-day1-fr
-    title: {en: "Week 3 training day 1: operations concept", fr: "Semaine 3, journée de formation 1 : concept d’opérations"}
-    lang: fr
-    audience: student
-    category: guide
-    source: design/docs/pdf/fr/ORBIT_NORTH_W3_Training_Day1_FR.pdf
-    size: 62586
-    pair: on-w3-training-day1-en
-  - id: on-w3-training-day2-en
-    title: {en: "Week 3 training day 2: mission operations", fr: "Semaine 3, journée de formation 2 : opérations de mission"}
-    lang: en
-    audience: student
-    category: guide
-    source: design/docs/pdf/en/ORBIT_NORTH_W3_Training_Day2.pdf
-    size: 46197
-    pair: on-w3-training-day2-fr
-  - id: on-w3-training-day2-fr
-    title: {en: "Week 3 training day 2: mission operations", fr: "Semaine 3, journée de formation 2 : opérations de mission"}
-    lang: fr
-    audience: student
-    category: guide
-    source: design/docs/pdf/fr/ORBIT_NORTH_W3_Training_Day2_FR.pdf
-    size: 52235
-    pair: on-w3-training-day2-en
   - id: smo-installation-guide-en
     title: {en: "Simulator installation guide", fr: "Guide d’installation du simulateur"}
     lang: en
@@ -230,6 +104,217 @@ documents:
     source: design/docs/pdf/SpaceCDF_Installation_Guide.pdf
     size: 79708
 
+  # ── winter 2027 course pack (design/docs/orbit_north/winter2027, copied to design/docs/pdf/course
+  #    by design/docs/sync_course_pack_pdfs.py; the pack's own build/ is git-ignored) ───────────
+  - id: on27-syllabus-en
+    title: {en: "ORBIT NORTH syllabus, winter 2027", fr: "Plan de cours ORBIT NORTH, hiver 2027"}
+    lang: en
+    audience: student
+    category: guide
+    source: design/docs/pdf/course/en/ORBIT_NORTH_2027W_Syllabus_EN.pdf
+    size: 120003
+    pair: on27-syllabus-fr
+  - id: on27-syllabus-fr
+    title: {en: "ORBIT NORTH syllabus, winter 2027", fr: "Plan de cours ORBIT NORTH, hiver 2027"}
+    lang: fr
+    audience: student
+    category: guide
+    source: design/docs/pdf/course/fr/ORBIT_NORTH_2027W_Syllabus_FR.pdf
+    size: 127453
+    pair: on27-syllabus-en
+  - id: on27-setup-guide-en
+    title: {en: "Getting set up: course site, c2o.live, Brightspace", fr: "Mise en route : site du cours, c2o.live, Brightspace"}
+    lang: en
+    audience: student
+    category: guide
+    source: design/docs/pdf/course/en/ORBIT_NORTH_2027W_Setup_Guide_EN.pdf
+    size: 18617
+    pair: on27-setup-guide-fr
+  - id: on27-setup-guide-fr
+    title: {en: "Getting set up: course site, c2o.live, Brightspace", fr: "Mise en route : site du cours, c2o.live, Brightspace"}
+    lang: fr
+    audience: student
+    category: guide
+    source: design/docs/pdf/course/fr/ORBIT_NORTH_2027W_Setup_Guide_FR.pdf
+    size: 20215
+    pair: on27-setup-guide-en
+  - id: on27-readiness-form-en
+    title: {en: "Pre-course readiness form (fillable)", fr: "Formulaire de préparation au cours (à remplir)"}
+    lang: en
+    audience: student
+    category: workbook
+    source: design/docs/pdf/course/en/ORBIT_NORTH_2027W_Readiness_Form_EN.pdf
+    size: 442326
+    pair: on27-readiness-form-fr
+  - id: on27-readiness-form-fr
+    title: {en: "Pre-course readiness form (fillable)", fr: "Formulaire de préparation au cours (à remplir)"}
+    lang: fr
+    audience: student
+    category: workbook
+    source: design/docs/pdf/course/fr/ORBIT_NORTH_2027W_Readiness_Form_FR.pdf
+    size: 444564
+    pair: on27-readiness-form-en
+  - id: on27-decision-log-guide-en
+    title: {en: "Decision log: what to record and how to submit it", fr: "Journal des décisions : quoi consigner et comment le remettre"}
+    lang: en
+    audience: student
+    category: guide
+    source: design/docs/pdf/course/en/ORBIT_NORTH_2027W_Decision_Log_Guide_EN.pdf
+    size: 132316
+    pair: on27-decision-log-guide-fr
+  - id: on27-decision-log-guide-fr
+    title: {en: "Decision log: what to record and how to submit it", fr: "Journal des décisions : quoi consigner et comment le remettre"}
+    lang: fr
+    audience: student
+    category: guide
+    source: design/docs/pdf/course/fr/ORBIT_NORTH_2027W_Decision_Log_Guide_FR.pdf
+    size: 141811
+    pair: on27-decision-log-guide-en
+  - id: on27-mcr-brief-en
+    title: {en: "Mission Concept Review brief (week 2)", fr: "Consignes de la revue de concept de mission (semaine 2)"}
+    lang: en
+    audience: student
+    category: guide
+    source: design/docs/pdf/course/en/ORBIT_NORTH_2027W_MCR_Brief_EN.pdf
+    size: 37427
+    pair: on27-mcr-brief-fr
+  - id: on27-mcr-brief-fr
+    title: {en: "Mission Concept Review brief (week 2)", fr: "Consignes de la revue de concept de mission (semaine 2)"}
+    lang: fr
+    audience: student
+    category: guide
+    source: design/docs/pdf/course/fr/ORBIT_NORTH_2027W_MCR_Brief_FR.pdf
+    size: 40659
+    pair: on27-mcr-brief-en
+  - id: on27-reflection-template-en
+    title: {en: "Individual reflection template (week 6)", fr: "Gabarit de réflexion individuelle (semaine 6)"}
+    lang: en
+    audience: student
+    category: workbook
+    source: design/docs/pdf/course/en/ORBIT_NORTH_2027W_Reflection_Template_EN.pdf
+    size: 24977
+    pair: on27-reflection-template-fr
+  - id: on27-reflection-template-fr
+    title: {en: "Individual reflection template (week 6)", fr: "Gabarit de réflexion individuelle (semaine 6)"}
+    lang: fr
+    audience: student
+    category: workbook
+    source: design/docs/pdf/course/fr/ORBIT_NORTH_2027W_Reflection_Template_FR.pdf
+    size: 27583
+    pair: on27-reflection-template-en
+  - id: on27-pdr-brief-en
+    title: {en: "PDR brief and report template (week 6)", fr: "Consignes de la PDR et gabarit de rapport (semaine 6)"}
+    lang: en
+    audience: student
+    category: guide
+    source: design/docs/pdf/course/en/ORBIT_NORTH_2027W_PDR_Brief_EN.pdf
+    size: 49093
+    pair: on27-pdr-brief-fr
+  - id: on27-pdr-brief-fr
+    title: {en: "PDR brief and report template (week 6)", fr: "Consignes de la PDR et gabarit de rapport (semaine 6)"}
+    lang: fr
+    audience: student
+    category: guide
+    source: design/docs/pdf/course/fr/ORBIT_NORTH_2027W_PDR_Brief_FR.pdf
+    size: 53240
+    pair: on27-pdr-brief-en
+  - id: on27-first-pass-log-en
+    title: {en: "First-pass log (week 7)", fr: "Journal du premier passage (semaine 7)"}
+    lang: en
+    audience: student
+    category: workbook
+    source: design/docs/pdf/course/en/ORBIT_NORTH_2027W_First_Pass_Log_EN.pdf
+    size: 25085
+    pair: on27-first-pass-log-fr
+  - id: on27-first-pass-log-fr
+    title: {en: "First-pass log (week 7)", fr: "Journal du premier passage (semaine 7)"}
+    lang: fr
+    audience: student
+    category: workbook
+    source: design/docs/pdf/course/fr/ORBIT_NORTH_2027W_First_Pass_Log_FR.pdf
+    size: 26723
+    pair: on27-first-pass-log-en
+  - id: on27-observation-log-en
+    title: {en: "Observation log (weeks 7 to 11)", fr: "Journal d’observation (semaines 7 à 11)"}
+    lang: en
+    audience: student
+    category: workbook
+    source: design/docs/pdf/course/en/ORBIT_NORTH_2027W_Observation_Log_EN.pdf
+    size: 25795
+    pair: on27-observation-log-fr
+  - id: on27-observation-log-fr
+    title: {en: "Observation log (weeks 7 to 11)", fr: "Journal d’observation (semaines 7 à 11)"}
+    lang: fr
+    audience: student
+    category: workbook
+    source: design/docs/pdf/course/fr/ORBIT_NORTH_2027W_Observation_Log_FR.pdf
+    size: 27522
+    pair: on27-observation-log-en
+  - id: on27-observer-critique-en
+    title: {en: "Observer critique report (weeks 10 and 11)", fr: "Rapport de critique d’observateur (semaines 10 et 11)"}
+    lang: en
+    audience: student
+    category: workbook
+    source: design/docs/pdf/course/en/ORBIT_NORTH_2027W_Observer_Critique_EN.pdf
+    size: 29471
+    pair: on27-observer-critique-fr
+  - id: on27-observer-critique-fr
+    title: {en: "Observer critique report (weeks 10 and 11)", fr: "Rapport de critique d’observateur (semaines 10 et 11)"}
+    lang: fr
+    audience: student
+    category: workbook
+    source: design/docs/pdf/course/fr/ORBIT_NORTH_2027W_Observer_Critique_FR.pdf
+    size: 31015
+    pair: on27-observer-critique-en
+  - id: on27-mission-review-brief-en
+    title: {en: "Mission review brief (week 12)", fr: "Consignes de la revue de mission (semaine 12)"}
+    lang: en
+    audience: student
+    category: guide
+    source: design/docs/pdf/course/en/ORBIT_NORTH_2027W_Mission_Review_Brief_EN.pdf
+    size: 25675
+    pair: on27-mission-review-brief-fr
+  - id: on27-mission-review-brief-fr
+    title: {en: "Mission review brief (week 12)", fr: "Consignes de la revue de mission (semaine 12)"}
+    lang: fr
+    audience: student
+    category: guide
+    source: design/docs/pdf/course/fr/ORBIT_NORTH_2027W_Mission_Review_Brief_FR.pdf
+    size: 27547
+    pair: on27-mission-review-brief-en
+  - id: on27-portfolio-brief-ug-en
+    title: {en: "Reflective portfolio brief, GNG 3100", fr: "Consignes du portfolio réflexif, GNG 3100"}
+    lang: en
+    audience: student
+    category: guide
+    source: design/docs/pdf/course/en/ORBIT_NORTH_2027W_Portfolio_Brief_UG_EN.pdf
+    size: 31433
+    pair: on27-portfolio-brief-ug-fr
+  - id: on27-portfolio-brief-ug-fr
+    title: {en: "Reflective portfolio brief, GNG 3100", fr: "Consignes du portfolio réflexif, GNG 3100"}
+    lang: fr
+    audience: student
+    category: guide
+    source: design/docs/pdf/course/fr/ORBIT_NORTH_2027W_Portfolio_Brief_UG_FR.pdf
+    size: 33449
+    pair: on27-portfolio-brief-ug-en
+  - id: on27-portfolio-brief-grad-en
+    title: {en: "Reflective portfolio brief, SYS 5186", fr: "Consignes du portfolio réflexif, SYS 5186"}
+    lang: en
+    audience: student
+    category: guide
+    source: design/docs/pdf/course/en/ORBIT_NORTH_2027W_Portfolio_Brief_Grad_EN.pdf
+    size: 37689
+    pair: on27-portfolio-brief-grad-fr
+  - id: on27-portfolio-brief-grad-fr
+    title: {en: "Reflective portfolio brief, SYS 5186", fr: "Consignes du portfolio réflexif, SYS 5186"}
+    lang: fr
+    audience: student
+    category: guide
+    source: design/docs/pdf/course/fr/ORBIT_NORTH_2027W_Portfolio_Brief_Grad_FR.pdf
+    size: 40835
+    pair: on27-portfolio-brief-grad-en
+
   # ── instructor only ─────────────────────────────────────────────────
   - id: spacecdf-instructor-book-en
     title: {en: "SpaceCDF instructor book", fr: "Guide de l’enseignant SpaceCDF"}
@@ -237,7 +322,7 @@ documents:
     audience: instructor
     category: guide
     source: design/docs/pdf/en/SpaceCDF_Instructor_Book.pdf
-    size: 167406
+    size: 172705
     pair: spacecdf-instructor-book-fr
   - id: spacecdf-instructor-book-fr
     title: {en: "SpaceCDF instructor book", fr: "Guide de l’enseignant SpaceCDF"}
@@ -245,7 +330,7 @@ documents:
     audience: instructor
     category: guide
     source: design/docs/pdf/fr/SpaceCDF_Instructor_Book_FR.pdf
-    size: 183292
+    size: 189985
     pair: spacecdf-instructor-book-en
   - id: spacecdf-facilitator-book-en
     title: {en: "SpaceCDF facilitator's book (May 2026 edition)", fr: "Livre de l’animateur SpaceCDF (édition de mai 2026)"}
@@ -326,6 +411,8 @@ documents:
 
 # PDFs in the repository that are deliberately NOT offered anywhere.
 excluded:
+  - {source: design/docs/pdf/en/SpaceCDF_Textbook.pdf, reason: "old course textbook, withdrawn (owner, 11 Dec 2026): the two published books replace it"}
+  - {source: design/docs/pdf/fr/SpaceCDF_Textbook_FR.pdf, reason: "old course textbook, withdrawn (owner, 11 Dec 2026): the two published books replace it"}
   - {source: design/docs/pdf/SpaceCDF_Facilitator_Book.pre-cleanup.pdf, reason: "stale pre-cleanup build"}
   - {source: design/docs/pdf/SpaceCDF_Learner_Workbook.pre-cleanup.pdf, reason: "stale pre-cleanup build"}
   - {source: design/docs/pdf/SpaceCDF_Learner_Workbook.pdf, reason: "May 2026 learner workbook, superseded by en/SpaceCDF_Workbook.pdf"}
@@ -579,3 +666,25 @@ excluded:
   - {source: design/docs/pdf/Spacecraft_Mission_Operations_FR_print.pdf, reason: "hardback interior (print production file)"}
   - {source: design/docs/pdf/Spacecraft_Mission_Operations_cover_mixam_hardcover_14.61x9.21_wrap0.8.pdf, reason: "hardback case wrap (print production file)"}
   - {source: design/docs/pdf/Spacecraft_Mission_Operations_print.pdf, reason: "hardback interior (print production file)"}
+  # added 2026-12-11: winter 2027 (the 2026 intensive's student material retired; course-pack sources)
+  - {source: design/docs/pdf/en/ORBIT_NORTH_W3_Peer_Review_Worksheets.pdf, reason: "week 3 of the 2026 three-week intensive (peer-review worksheets); superseded by the winter 2027 workbook (Worksheet 4.3) and course pack"}
+  - {source: design/docs/pdf/fr/ORBIT_NORTH_W3_Peer_Review_Worksheets_FR.pdf, reason: "week 3 of the 2026 three-week intensive (peer-review worksheets); superseded by the winter 2027 workbook (Worksheet 4.3) and course pack"}
+  - {source: design/docs/pdf/en/ORBIT_NORTH_W3_Student_Tool_Reference.pdf, reason: "week 3 of the 2026 three-week intensive (team names, days, positions of that format); superseded by the operations workbook and the in-tool help"}
+  - {source: design/docs/pdf/fr/ORBIT_NORTH_W3_Student_Tool_Reference_FR.pdf, reason: "week 3 of the 2026 three-week intensive (team names, days, positions of that format); superseded by the operations workbook and the in-tool help"}
+  - {source: design/docs/pdf/en/ORBIT_NORTH_W3_Student_Procedure_Quickref.pdf, reason: "week 3 of the 2026 three-week intensive; the cards are in mission control and the confirm-each-step sheets in the operations workbook"}
+  - {source: design/docs/pdf/fr/ORBIT_NORTH_W3_Student_Procedure_Quickref_FR.pdf, reason: "week 3 of the 2026 three-week intensive; the cards are in mission control and the confirm-each-step sheets in the operations workbook"}
+  - {source: design/docs/pdf/ORBIT_NORTH_Syllabus_EN.pdf, reason: "summer 2026 syllabus (three-week intensive), superseded by the winter 2027 syllabus (on27-syllabus-*)"}
+  - {source: design/docs/pdf/ORBIT_NORTH_Syllabus_FR.pdf, reason: "summer 2026 syllabus (three-week intensive), superseded by the winter 2027 syllabus (on27-syllabus-*)"}
+  - {source: design/docs/pdf/ORBIT_NORTH_Syllabus_12wk_EN.pdf, reason: "November 2026 twelve-week syllabus, superseded by the winter 2027 syllabus (on27-syllabus-*)"}
+  - {source: design/docs/pdf/ORBIT_NORTH_Syllabus_12wk_FR.pdf, reason: "November 2026 twelve-week syllabus, superseded by the winter 2027 syllabus (on27-syllabus-*)"}
+  - {source: design/docs/pdf/en/ORBIT_NORTH_W3_Training_Day1.pdf, reason: "day 1 of week 3 of the 2026 three-week intensive; superseded by the winter 2027 week 7 session and the operations workbook"}
+  - {source: design/docs/pdf/fr/ORBIT_NORTH_W3_Training_Day1_FR.pdf, reason: "day 1 of week 3 of the 2026 three-week intensive; superseded by the winter 2027 week 7 session and the operations workbook"}
+  - {source: design/docs/pdf/en/ORBIT_NORTH_W3_Training_Day2.pdf, reason: "day 2 of week 3 of the 2026 three-week intensive; superseded by the winter 2027 weeks 7 to 9 and the operations workbook"}
+  - {source: design/docs/pdf/fr/ORBIT_NORTH_W3_Training_Day2_FR.pdf, reason: "day 2 of week 3 of the 2026 three-week intensive; superseded by the winter 2027 weeks 7 to 9 and the operations workbook"}
+  - {source: design/docs/orbit_north/winter2027/templates/readiness_form.en.pdf, copy_of: on27-readiness-form-en, reason: "course-pack source of on27-readiness-form-en (byte-identical copy under design/docs/pdf/course/en/, which the image and the open site take)"}
+  - {source: design/docs/orbit_north/winter2027/templates/readiness_form.fr.pdf, copy_of: on27-readiness-form-fr, reason: "course-pack source of on27-readiness-form-fr (byte-identical copy under design/docs/pdf/course/fr/, which the image and the open site take)"}
+  - {source: docs/plan_2027-01/spacecdf_wp6/ON27_W01_DL_Testperson_Ana.pdf, reason: "sample decision-log export from the WP6 walk-through (invented person); evidence, not course material"}
+  - {source: docs/plan_2027-01/spacecdf_verification/draft_test_plan_en.pdf, reason: "sample export from the verification-planning walk-through; evidence, not course material"}
+  - {source: docs/plan_2027-01/spacecdf_verification/draft_test_plan_fr.pdf, reason: "sample export from the verification-planning walk-through; evidence, not course material"}
+  - {source: docs/plan_2027-01/spacecdf_verification/verification_matrix_en.pdf, reason: "sample export from the verification-planning walk-through; evidence, not course material"}
+  - {source: docs/plan_2027-01/spacecdf_verification/verification_matrix_fr.pdf, reason: "sample export from the verification-planning walk-through; evidence, not course material"}

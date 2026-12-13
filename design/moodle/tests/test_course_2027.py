@@ -169,6 +169,54 @@ def test_every_video_in_both_languages_in_its_week(manifest):
     assert scheduled >= STORYBOARDS, f"storyboards with no week: {sorted(STORYBOARDS - scheduled)}"
 
 
+def test_required_first_then_optional_resources(manifest):
+    """Owner ruling, 11 December 2026: at most 30 minutes of required video a week; each week's
+    section shows what is required first and separately, then "Optional resources"."""
+    mins = S.raw["video_minutes"]
+    for wk in S.weeks:
+        v = wk.raw["videos"]
+        one = v["required_one_of"]
+        total = sum(mins[x]["min"] for x in v["required"]) + (max(mins[x]["min"] for x in one["videos"]) if one else 0)
+        assert total == v["required_minutes"] <= 30, wk.n
+        assert v["required"] or one or wk.raw["required_reading"], wk.n
+        sec = next(s for s in manifest["sections"] if s.get("week") == wk.n)
+        summ = sec["summary"]
+        assert "Required before class" in summ and "Obligatoire avant le cours" in summ, wk.n
+        if v["optional"] or wk.raw["optional_resources"]["reading"]:
+            assert summ.index("Required before class") < summ.index("Optional resources"), wk.n
+            assert "Ressources facultatives" in summ
+        req = set(v["required"]) | set(one["videos"] if one else [])
+        vids = [it for it in sec["items"] if it["type"] == "h5pactivity"]
+        flags = [it["optional"] for it in vids]
+        assert flags == sorted(flags), f"week {wk.n}: an optional video is listed before a required one"
+        for it in vids:
+            assert it["optional"] == (it["video"] not in req), it["idnumber"]
+            assert ("Optional video" in it["name"]) == it["optional"]
+
+
+def test_weeks_10_and_11_name_no_failure(manifest):
+    """The repository is public: which contingency runs in which week is kept on the server."""
+    for wk in S.weeks:
+        if wk.n not in (10, 11):
+            continue
+        for sl in wk.raw["platform"]["slots"]:
+            sim = sl.get("sim") or {}
+            assert "failures_menu" not in sim and not sim.get("scenario")
+            assert sim.get("failures") in ([], "instructor's choice, kept on the server")
+    text = _visible_text(manifest)
+    assert not re.search(r"routine_ctg_rt|\bRT-\d\b|injects failures|injecte des pannes", text)
+
+
+def test_assignment_pages_say_what_differs_for_graduate_students(manifest):
+    pages = [it for it in items(manifest) if it["idnumber"].startswith("ASSESS-")]
+    assert pages
+    for it in pages:
+        assert "What differs for graduate students" in it["content"], it["idnumber"]
+        assert "Ce qui diffère aux cycles supérieurs" in it["content"], it["idnumber"]
+    pdr = next(it for it in pages if it["idnumber"] == "ASSESS-PDR")
+    assert "1.3 Integration" in pdr["content"]            # rubric row 1.3 sits inside the PDR assessment
+
+
 def test_a_package_in_the_wrong_language_is_refused(tmp_path, videos):
     bad = tmp_path / "videos"
     shutil.copytree(videos, bad)

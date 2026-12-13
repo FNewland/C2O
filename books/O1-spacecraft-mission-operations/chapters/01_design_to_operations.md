@@ -176,7 +176,7 @@ ECSS-E-ST-70C asks the project to list, in a dedicated requirements document, th
 |---|---|---|---|
 | **Spacecraft user manual** | The basis of every procedure, display and limit | The user manual suite: mission overview; power, attitude, thermal, data handling, radio and payload manuals; orbit operations; FDIR; LEOP; time and clocks | Start of procedure writing (Phase C/D) |
 | **Detailed design documents** | Answers to the questions the manual does not anticipate, during anomalies | Subsystem configuration files and design notes | Phase D, and kept current |
-| **Monitoring and control database** | Every telemetry parameter with its calibration and limits, every telecommand with its arguments and verification | 220 telecommands; 49 ground limit entries; parameter and event catalogues | First ground-segment tests (Phase D) |
+| **Monitoring and control database** | Every telemetry parameter with its calibration and limits, every telecommand with its arguments and verification | 220 telecommands; 48 ground limit entries; parameter and event catalogues | First ground-segment tests (Phase D) |
 | **Validated spacecraft procedures** | The supplier's procedures, already run during integration and test, are the seed of the flight procedures | 73 operations procedures in six families, flown against the simulator | Procedure validation (Phase D) |
 | **Representative telemetry and telecommand samples** | Testing the ground software before the spacecraft is available | Recorded telemetry from simulator runs | Ground-segment integration |
 | **Radio compatibility test equipment and access to the spacecraft** | Proving that the ground stations and the spacecraft talk to each other | A software radio-frequency simulation of the link | Before the operational readiness review |
@@ -222,7 +222,7 @@ Table 1.5 compares the two spacecraft. Numbers for EOSat-3U are those of *Concur
 | Item | EOSat-3U | EOSAT-1 |
 |---|---|---|
 | Purpose | Agricultural monitoring; design example | Ocean-current and coastal monitoring; flight example |
-| Form factor and mass | 3U; 3.68 kg current best estimate, 5.30 kg with margins (6.0 kg allocation) | 6U; 12.0 kg dry, 12.4 kg with 0.4 kg of propellant |
+| Form factor and mass | 3U; 3.68 kg current best estimate, 5.30 kg with margins (6.0 kg allocation) | 6U; 12.0 kg dry, 12.378 kg with 0.378 kg of iodine |
 | Orbit | 500 km sun-synchronous, 10:30 local time of ascending node | 513 km mean altitude, 97.39° sun-synchronous, ascending node at about 10:00 local time |
 | Period and eclipse | 94.6 min; eclipse about 36 min | 94.5 min; eclipse 33–35 min on every orbit |
 | Battery and bus | 22 Wh, two cells in series (6.0–8.4 V) | 100 Wh, eight cells in series (24.0–33.6 V, 28.8 V nominal) |

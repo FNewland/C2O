@@ -255,7 +255,7 @@ def _summary(store):
          sim_ts="2026-03-10T04:18:22Z")
     _add(store, "Bus at 24.6 V", kind="observation", tool="delayed_tm")
     store.add(P, {"kind": "worksheet", "text": "I would not have shed the cooler first.",
-                  "tool": "mcs", "worksheet": {"id": "WB-5.5-DB", "q": "q1", "checked": True}})
+                  "tool": "mcs", "worksheet": {"id": "WB-8-DB", "q": "q1", "checked": True}})
     return store.summary(P)
 
 
@@ -269,7 +269,7 @@ def test_markdown_export(store):
     assert md.index("## Workbook") < md.index("## Log")
     assert "Mission control · Decision" in md and "Delayed TM · Observation" in md
     assert "procedure CTG-001" in md and "sim time 2026-03-10T04:18:22Z" in md
-    assert "### WB-5.5-DB — Day 3 Post-Shift Debrief Reflection" in md
+    assert "### WB-8-DB — Debrief Reflection, LEOP" in md
     assert "What is one decision you took during the shift" in md
     assert "[x] I would not have shed" in md
     assert "Deleted from the C2O server on" in md.splitlines()[-1]
@@ -311,25 +311,25 @@ def test_export_filename():
 def test_worksheet_matching():
     c = WorksheetCatalog()
     ids = [w["id"] for w in c.match("mcs", {"procedure": "NOM-001"})]
-    assert ids[0] == "WB-5.4-N001"
-    assert "WB-5.5-L001" not in ids                  # other procedures' sheets
-    assert "WB-5.5-DB" in ids                        # general for the MCS
-    assert [w["id"] for w in c.match("mcs", {"procedure": "LEOP-003"})][0] == "WB-5.5-L003"
-    assert [w["id"] for w in c.match("mcs", {"procedure": "COM-002"})][0] == "WB-5.6-C002"
-    assert [w["id"] for w in c.match("mcs", {"procedure": "CTG-003"})][0] == "WB-5.4-C003"
+    assert ids[0] == "WB-10-N001"
+    assert "WB-7-L001" not in ids                  # other procedures' sheets
+    assert "WB-8-DB" in ids                        # general for the MCS
+    assert [w["id"] for w in c.match("mcs", {"procedure": "LEOP-003"})][0] == "WB-8-L003"
+    assert [w["id"] for w in c.match("mcs", {"procedure": "COM-002"})][0] == "WB-9-C002"
+    assert [w["id"] for w in c.match("mcs", {"procedure": "CTG-003"})][0] == "WB-A-CTG-003"
     assert [w["id"] for w in c.match("instructor", {"scenario": "first_contact",
-                                                    "phase": "prep"})] == ["WB-5.5-PB"]
+                                                    "phase": "prep"})] == ["WB-8-PB"]
     deb = [w["id"] for w in c.match("instructor", {"phase": "debrief"})]
-    assert "WB-5.5-DB" in deb and "WB-5.5-GO" in deb
+    assert "WB-8-DB" in deb and "WB-8-GO" in deb
     at = c.match("delayed_tm", {"anomaly": True})
-    assert at[0]["id"] == "WB-5.5-AT" and at[0]["match"] == "context"
+    assert at[0]["id"] == "WB-8-AT" and at[0]["match"] == "context"
 
 
 def test_worksheet_localisation():
     w = WorksheetCatalog().match("mcs", {"procedure": "NOM-001"}, lang="fr")[0]
     assert w["title"].startswith("NOM-001 Ouverture de passage")
     assert w["questions"][0]["kind"] == "check"
-    assert w["questions"][0]["text"].startswith("1. SPACON : Vérifier l'état de l'OBC")
+    assert w["questions"][0]["text"].startswith("1. FDIR / systèmes : Vérifier l'état de l'OBC")
 
 
 # ── HTTP routes ────────────────────────────────────────────────────────
@@ -359,9 +359,9 @@ async def test_routes_round_trip_with_iap_identity(tmp_path):
         assert r.status == 201 and e["tool"] == "mcs" and e["context"] == {"page": "eps"}
 
         r = await c.post("/api/logbook/entries", headers=H, json={
-            "kind": "worksheet", "text": "nominal", "worksheet": {"id": "WB-5.5-DB", "q": "q2"}})
+            "kind": "worksheet", "text": "nominal", "worksheet": {"id": "WB-8-DB", "q": "q2"}})
         w = await r.json()
-        assert w["worksheet"]["title"] == "Day 3 Post-Shift Debrief Reflection"
+        assert w["worksheet"]["title"] == "Debrief Reflection, LEOP"
         assert w["worksheet"]["q_text"].startswith("What is one decision that surprised")
 
         r = await c.patch(f"/api/logbook/entries/{e['id']}", headers=H, json={"text": "NO-GO"})
@@ -388,7 +388,7 @@ async def test_routes_round_trip_with_iap_identity(tmp_path):
         r = await c.get("/api/logbook/worksheets?context=" + json.dumps({"procedure": "NOM-001"}),
                         headers=H)
         j = await r.json()
-        assert j["tool"] == "mcs" and j["worksheets"][0]["id"] == "WB-5.4-N001"
+        assert j["tool"] == "mcs" and j["worksheets"][0]["id"] == "WB-10-N001"
 
         r = await c.delete("/api/logbook", headers=H)
         assert (await r.json())["deleted"] is True

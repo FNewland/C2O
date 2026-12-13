@@ -176,7 +176,7 @@ L'ECSS-E-ST-70C demande au projet d'énumérer, dans un document d'exigences dé
 |---|---|---|---|
 | **Manuel utilisateur de l'engin spatial** | La base de chaque procédure, de chaque synoptique et de chaque limite | L'ensemble des manuels utilisateur : présentation de la mission ; manuels de puissance, d'attitude, de thermique, de gestion de bord, de radio et de charge utile ; opérations orbitales ; FDIR ; LEOP ; temps et horloges | Début de la rédaction des procédures (phase C/D) |
 | **Documents de conception détaillée** | Les réponses, pendant les anomalies, aux questions que le manuel n'anticipe pas | Fichiers de configuration et notes de conception des sous-systèmes | Phase D, puis tenus à jour |
-| **Base de données de surveillance et de commande** | Chaque paramètre de télémesure avec son étalonnage et ses limites, chaque télécommande avec ses arguments et sa vérification | 220 télécommandes ; 49 entrées de limites sol ; catalogues des paramètres et des événements | Premiers essais du segment sol (phase D) |
+| **Base de données de surveillance et de commande** | Chaque paramètre de télémesure avec son étalonnage et ses limites, chaque télécommande avec ses arguments et sa vérification | 220 télécommandes ; 48 entrées de limites sol ; catalogues des paramètres et des événements | Premiers essais du segment sol (phase D) |
 | **Procédures validées de l'engin spatial** | Les procédures du fournisseur, déjà exécutées pendant l'intégration et les essais, sont le germe des procédures de vol | 73 procédures d'exploitation en six familles, déroulées sur le simulateur | Validation des procédures (phase D) |
 | **Échantillons représentatifs de télémesure et de télécommande** | Tester le logiciel sol avant que l'engin spatial soit disponible | Télémesure enregistrée lors de sessions du simulateur | Intégration du segment sol |
 | **Équipement d'essai de compatibilité radio et accès à l'engin spatial** | Prouver que les stations sol et l'engin spatial se comprennent | Une simulation logicielle radiofréquence de la liaison | Avant la revue d'aptitude opérationnelle |
@@ -222,7 +222,7 @@ Le tableau 1.5 compare les deux engins spatiaux. Les valeurs d'EOSat-3U sont cel
 | Élément | EOSat-3U | EOSAT-1 |
 |---|---|---|
 | Objet | Surveillance agricole ; exemple de conception | Surveillance des courants océaniques et des côtes ; exemple de vol |
-| Format et masse | 3U ; 3,68 kg en meilleure estimation actuelle, 5,30 kg avec marges (allocation de 6,0 kg) | 6U ; 12,0 kg à sec, 12,4 kg avec 0,4 kg d'ergols |
+| Format et masse | 3U ; 3,68 kg en meilleure estimation actuelle, 5,30 kg avec marges (allocation de 6,0 kg) | 6U ; 12,0 kg à sec, 12,378 kg avec 0,378 kg d'iode |
 | Orbite | 500 km héliosynchrone, heure locale du nœud ascendant 10 h 30 | Altitude moyenne 513 km, héliosynchrone à 97,39°, nœud ascendant vers 10 h 00 heure locale |
 | Période et éclipse | 94,6 min ; éclipse d'environ 36 min | 94,5 min ; éclipse de 33–35 min à chaque orbite |
 | Batterie et bus | 22 Wh, deux éléments en série (6,0–8,4 V) | 100 Wh, huit éléments en série (24,0–33,6 V, 28,8 V nominal) |

@@ -324,24 +324,26 @@ async def apply_auto_closure(study_id: str, results: dict[str, Any], evidence_re
     (``{req_id: ComplianceResult | {status: ...}}``). Skips waived and
     user-edited items. Returns the updated item dicts."""
     items = items if items is not None else await verification_repo.list_by_study(study_id)
-    by_req = {it["requirement_id"]: it for it in items}
+    by_req: dict[str, list[dict]] = {}
+    for it in items:                       # winter 2027: a requirement may carry several entries
+        by_req.setdefault(it["requirement_id"], []).append(it)
     changed: list[dict] = []
     for rid, res in results.items():
         status = res.get("status") if isinstance(res, dict) else getattr(res, "status", None)
         target = closure_status(status)
-        item = by_req.get(rid)
-        if target is None or item is None:
+        if target is None:
             continue
-        if item.get("method") != "A" or item.get("status") == "waived" or item.get("edited_by_user"):
-            continue
-        ref = evidence_ref or item.get("evidence_ref")
-        if item.get("status") == target and item.get("evidence_ref") == ref:
-            continue
-        try:
-            updated = await verification_repo.set_status(item["id"], target, ref)
-        except ValueError:
-            continue
-        changed.append(updated)
+        for item in by_req.get(rid, []):
+            if item.get("method") != "A" or item.get("status") == "waived" or item.get("edited_by_user"):
+                continue
+            ref = evidence_ref or item.get("evidence_ref")
+            if item.get("status") == target and item.get("evidence_ref") == ref:
+                continue
+            try:
+                updated = await verification_repo.set_status(item["id"], target, ref)
+            except ValueError:
+                continue
+            changed.append(updated)
     if changed:
         try:
             from ..routers._arcadia_events import broadcast_mutation

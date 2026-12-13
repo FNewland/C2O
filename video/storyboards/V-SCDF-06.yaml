@@ -2,7 +2,7 @@
 # textbook bands, mitigating a critical risk (likelihood down, status,
 # owner), completing a risk's mitigation and owner, and the design-based FMECA
 # in Analyses (top risks, critical count, redundancy recommendations).
-# Prepares LW-4.3/A, LW-4.3/D and the decision record D-4.3-RISKS. Follows V-DES-11.
+# Prepares LW-5.2/A, LW-5.2/C and the decision record D-4.3-RISKS. Follows V-DES-11.
 id: V-SCDF-06
 week: 6
 audience: all
@@ -15,7 +15,7 @@ summary:
 apps:
   spacecdf: default
 ties:
-  worksheets: [LW-4.3/A, LW-4.3/D]
+  worksheets: [LW-5.2/A, LW-5.2/C]
   decisions: [D-4.3-RISKS]
 sources:
   - design/frontend/src/workbench/VVPanel.tsx (RiskRegister)
@@ -82,7 +82,7 @@ steps:
       - highlight: {target: {css: ".c2o-riskmx"}, seconds: 2.5}
     question:
       type: multichoice
-      worksheet: LW-4.3/A
+      worksheet: LW-5.2/A
       text:
         en: "A risk scores likelihood 3 and consequence 5. Which band is it in, and what does the textbook ask of it?"
         fr: "Un risque obtient une vraisemblance de 3 et une conséquence de 5. Dans quelle bande est-il, et que demande le manuel ?"
@@ -171,7 +171,7 @@ steps:
       - highlight: {target: {text: "Redundancy Recommendations", exact: true}, seconds: 3}
     question:
       type: reflect
-      worksheet: LW-4.3/D
+      worksheet: LW-5.2/C
       text:
         en: "Take the top failure mode for your design. Would you add redundancy, change the design, or accept it? What does each option cost?"
         fr: "Prenez le premier mode de défaillance de votre conception. Ajouteriez-vous de la redondance, changeriez-vous la conception, ou l’accepteriez-vous ? Que coûte chaque option ?"

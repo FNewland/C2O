@@ -65,7 +65,7 @@ Data (recordings on the VMs; scenarios, breakpoints and designs are kept)
   c2o data snapshot | snapshots | prune --keep 3
 
 Code and content (the welcome page is https://app.DOMAIN/)
-  c2o update [ground|sim|both]   pull the latest code on the VMs, rebuild, restart (default both)
+  c2o update [ground|sim|both]   new code on the VMs, rebuilt; then c2o breakpoints build|check
   c2o site build | push | down | up | status   https://DOMAIN/, no sign-in (c2o site --help)
   c2o videos push | drafts push  copy them to the welcome page (/videos; /drafts: reviewers only)
 
@@ -200,6 +200,25 @@ start a little early. The simulator VM is included when SIM_MODE=cloud
 (--ground-only / --with-sim override); the voice loops VM always follows the
 ground VM. The load balancer is billed whether or
 not the VMs run: between terms use `c2o down --all` as well.
+EOF
+}
+
+help_breakpoints() {
+    cat <<'EOF'
+c2o breakpoints build | check [--force]
+
+The start points of the simulator sessions of weeks 7 to 11 (prefix crs-, listed in
+sim/configs/eosat1/course_breakpoints.yaml) are built on the simulator VM, in its workspace
+volume. They are never in the repository.
+
+  build   build the missing or out-of-date ones (about 25 minutes on the simulator VM), check
+          each one, then restart the simulator so that it lists them
+  check   load each one in a fresh simulator and check its state (a few minutes)
+
+The simulator VM must be running: `c2o up --sim=cloud --for 1h` outside class time. Refused while
+a slot is on or starts within 45 minutes, because the build takes the VM's processors; --force
+skips that check. Run `c2o breakpoints build` after each `c2o update sim` and before week 7.
+The admin page (Today) says when a start point of the next two weeks is not built.
 EOF
 }
 
@@ -1120,6 +1139,49 @@ cmd_update() {
         run_bootstrap "$vm" update
     done
     log "Done. Check with: c2o status"
+    case "$which" in
+        sim|both) log "The simulator code may have changed: outside class time, run c2o breakpoints build (it rebuilds only what is out of date)." ;;
+    esac
+}
+
+# ── breakpoints ───────────────────────────────────────────────────────────
+# The course start points (sim/tools/make_course_breakpoints.py) are built inside the sim
+# container on the simulator VM (vm-bootstrap.sh breakpoints ensure|check).
+cmd_breakpoints() {
+    local sub="${1:-}" force=no mode a busy rc
+    [ "$#" -gt 0 ] && shift
+    for a in "$@"; do
+        case "$a" in
+            --force) force=yes ;;
+            *) die "breakpoints: unknown option $a (see c2o breakpoints --help)" ;;
+        esac
+    done
+    case "$sub" in
+        build) mode=ensure ;;
+        check) mode=check ;;
+        *) die "usage: c2o breakpoints build|check [--force]   (c2o breakpoints --help)" ;;
+    esac
+    require_gcloud_login
+    if [ "$force" != yes ] && ctl_on; then
+        new_tmp
+        ctl_get timetable.json > "$C2O_TMP/tt.json"
+        rc=0
+        busy="$(python3 "$C2O_DIR/registry_cli.py" busy "$C2O_TMP/tt.json" --within 45m)" || rc=$?
+        case "$rc" in
+            0) ;;
+            3) die "a slot is on or starts within 45 minutes: $busy. Run this outside class time, or add --force." ;;
+            *) warn "could not read the timetable from the controller bucket; going on" ;;
+        esac
+    fi
+    [ "$(vm_status "$VM_SIM")" = RUNNING ] \
+        || die "$VM_SIM is not running. Start it outside class time with: c2o up --sim=cloud --for 1h"
+    if [ "$mode" = ensure ]; then
+        log "Building the course start points on $VM_SIM (about 25 minutes; the simulator restarts at the end)"
+    else
+        log "Checking the course start points on $VM_SIM (a few minutes)"
+    fi
+    run_bootstrap "$VM_SIM" breakpoints "$mode"
+    log "Done. The admin page lists them once the simulator has been linked (Missions and simulator, Timetable)."
 }
 
 # ── videos ────────────────────────────────────────────────────────────────
@@ -1884,12 +1946,13 @@ main() {
         case "$cmd" in
             status) help_status ;; up) help_up ;; down) help_down ;; check) help_check ;;
             schedule) help_schedule ;; data) help_data ;; users) help_users ;; site) help_site ;;
+            breakpoints) help_breakpoints ;;
             *) help_main ;;
         esac
         return 0
     fi
     case "$cmd" in
-        status|up|down|schedule|data|users|class|videos|drafts|update|check|site) ;;
+        status|up|down|schedule|data|users|class|videos|drafts|update|check|site|breakpoints) ;;
         *) printf 'c2o: unknown command "%s"\n\n' "$cmd" >&2; help_main >&2; return 2 ;;
     esac
     # up/down hand over to start.sh / stop.sh, which load the settings themselves.
@@ -1911,6 +1974,7 @@ main() {
         update)   cmd_update ${args[@]+"${args[@]}"} ;;
         check)    cmd_check ${args[@]+"${args[@]}"} ;;
         site)     cmd_site ${args[@]+"${args[@]}"} ;;
+        breakpoints) cmd_breakpoints ${args[@]+"${args[@]}"} ;;
     esac
 }
 

@@ -34,6 +34,9 @@ import type { AnalysisRun, AnalysisConflict } from '../types/analyses'
 import { Button, Chevron, Note, Panel, StatusBadge } from '../components/ui'
 import { useWhereSection } from '../where/where'
 import { DesignLoopResults } from './DesignLoopResults'
+import { AnalysisBrief, GateSummary, ResultsWithheld, useAnalysisGate } from '../guide/AnalysisBrief'
+import { useFocusSections, useGuide } from '../guide/useFacts'
+import { Disclosure } from '../components/ui'
 
 const API = '/api'
 
@@ -185,7 +188,7 @@ function AnalysisCard({ def, run, openConflicts, active, onOpen, studyId, option
   def: CardDef; run: AnalysisRun | undefined; openConflicts: number; active: boolean; onOpen: () => void
   studyId: string; optionId: string | null
 }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const qc = useQueryClient()
   const setAnalysisRunning = useUIStore(s => s.setAnalysisRunning)
   const [error, setError] = useState<string | null>(null)
@@ -203,8 +206,11 @@ function AnalysisCard({ def, run, openConflicts, active, onOpen, studyId, option
     onSettled: () => { if (def.id === 'design_loop') setAnalysisRunning(false) },
   })
 
+  // WP7: Run waits for the required inputs to be defined by a person; until then no number is shown.
+  const { gate, ready } = useAnalysisGate(def.id)
+  const blocked = ready && !gate.canRun
   const summary = run?.summary || {}
-  const metrics = run ? def.metrics(summary, t) : []
+  const metrics = run && !blocked ? def.metrics(summary, t) : []
   const status = runMut.isPending || run?.status === 'running' ? 'running' : run?.status
   const running = status === 'running'
 
@@ -220,15 +226,16 @@ function AnalysisCard({ def, run, openConflicts, active, onOpen, studyId, option
         <span>{t(def.label)}</span>
       </button>
       <span className="c2o-an__state">
-        {running ? <StatusBadge status="info">{t('running')}</StatusBadge>
+        {blocked ? <GateSummary id={def.id} />
+          : running ? <StatusBadge status="info">{t('running')}</StatusBadge>
           : status === 'failed' ? <span title={summary.error}><StatusBadge status="alarm">{t('failed')}</StatusBadge></span>
           : run?.stale ? <span title={t('Inputs changed since this run')}><StatusBadge status="stale">{t('stale')}</StatusBadge></span>
           : status === 'ok' ? <StatusBadge status="ok">{t('ok')}</StatusBadge>
           : <StatusBadge status="nodata">{t('never run')}</StatusBadge>}
-        {openConflicts > 0 && <StatusBadge status="caution">{t('{{count}} conflicts', { count: openConflicts, defaultValue_one: '{{count}} conflict' })}</StatusBadge>}
+        {!blocked && openConflicts > 0 && <StatusBadge status="caution">{t('{{count}} conflicts', { count: openConflicts, defaultValue_one: '{{count}} conflict' })}</StatusBadge>}
       </span>
       <span className="c2o-an__when t-12 c-3" title={run?.finished_at || run?.started_at || ''}>
-        {run ? t('last run {{ago}}', { ago: ago(run.finished_at || run.started_at, t) }) : optionId ? t('never run in this option') : ''}
+        {blocked ? '' : run ? t('last run {{ago}}', { ago: ago(run.finished_at || run.started_at, t) }) : optionId ? t('never run in this option') : ''}
       </span>
       <span className="c2o-an__metrics">
         {metrics.length > 0 ? metrics.map(m => (
@@ -237,13 +244,18 @@ function AnalysisCard({ def, run, openConflicts, active, onOpen, studyId, option
             {metricView(m)}
           </span>
         )) : (
-          <span className="t-12 c-2" title={t(def.needs)}>{t('needs: {{needs}}', { needs: t(def.needs) })}</span>
+          <span className="t-12 c-2">{blocked
+            ? t('Waiting for: {{inputs}}', { inputs: gate.blocking.slice(0, 3).map(l => (i18n.language.startsWith('fr') ? l.def.label.fr : l.def.label.en)).join('; ')
+              + (gate.blocking.length > 3 ? t(' and {{n}} more', { n: gate.blocking.length - 3 }) : '') })
+            : t('Ready to run. Open it to read its purpose, inputs and outputs.')}</span>
         )}
       </span>
       <span className="c2o-an__act">
         {error && <span title={error}><StatusBadge status="alarm">{t('error')}</StatusBadge></span>}
-        <Button size="sm" onClick={() => runMut.mutate()} active={running} busy={running}>
-          {running ? t('Running…') : run ? t('Re-run') : t('Run')}
+        <Button size="sm" onClick={() => { if (blocked) onOpen(); else runMut.mutate() }} active={running} busy={running} data-testid={`run-${def.id}`}
+          className="c2o-reason-end"
+          disabledReason={blocked && active ? t('Define the inputs listed below first') : undefined}>
+          {blocked ? t('Inputs needed') : running ? t('Running…') : run ? t('Re-run') : t('Run')}
         </Button>
       </span>
     </li>
@@ -266,6 +278,7 @@ export function AnalysesPanel() {
   useWhereSection('analyses', sec => {
     if (sec === 'link_budget') setShowLink(true)
     else if (ANALYSIS_CARDS.some(c => c.id === sec)) setOpen(sec as AnalysisId)
+    else if (sec === 'compare') setShowCompare(true)
   })
 
   const { data: runs = [], error: runsError } = useAnalysisRuns(studyId, optionId)
@@ -284,14 +297,29 @@ export function AnalysesPanel() {
     openByAnalysis.set(c.analysis, (openByAnalysis.get(c.analysis) || 0) + 1)
   }
   const openDef = ANALYSIS_CARDS.find(d => d.id === open)
+  // WP7: the analyses the current task uses come first; the others are one click away.
+  const focus = useFocusSections()
+  const guide = useGuide()
+  const inFocus = (id: string) => !focus || focus.includes(id)
+  const firstCards = ANALYSIS_CARDS.filter(d => inFocus(d.id))
+  const otherCards = ANALYSIS_CARDS.filter(d => !inFocus(d.id))
+  const openGate = openDef ? guide.gates[openDef.id] : null
+  const anyGateOpen = !guide.ready || Object.values(guide.gates).some(x => x.canRun)
+  const card = (def: (typeof ANALYSIS_CARDS)[number]) => (
+    <AnalysisCard
+      key={def.id} def={def} run={byAnalysis.get(def.id)} openConflicts={openByAnalysis.get(def.id) || 0}
+      active={open === def.id} onOpen={() => setOpen(o => (o === def.id ? null : def.id))}
+      studyId={studyId} optionId={optionId}
+    />
+  )
 
   return (
     <div className="c2o-pane">
       <div className="flex ai-c gap-3 mb-2 wrap">
         <span className="t-12 c-2 measure">
           {optionId
-            ? t('Engineering analyses for the active option. Open one to see its results; Run recalculates it and refreshes parameters, conflicts and margins.')
-            : t('Engineering analyses for the baseline. Open one to see its results; Run recalculates it and refreshes parameters, conflicts and margins.')}
+            ? t('Analyses for the option you are working in. Open one to read what it is for, what it reads and what it produces. It runs when its inputs are defined.')
+            : t('Analyses for the baseline. Open one to read what it is for, what it reads and what it produces. It runs when its inputs are defined.')}
         </span>
         <span className="grow" />
         <Button size="sm" aria-pressed={showLink} className="c2o-toggle" data-where="analyses:link_budget" onClick={() => setShowLink(v => !v)}>
@@ -304,14 +332,13 @@ export function AnalysesPanel() {
       {runsError && <Note tone="alarm" className="mb-2">{t('analyses: {{message}}', { message: (runsError as Error).message })}</Note>}
 
       <ul className="list-reset c2o-an" aria-label={t('Analyses')}>
-        {ANALYSIS_CARDS.map(def => (
-          <AnalysisCard
-            key={def.id} def={def} run={byAnalysis.get(def.id)} openConflicts={openByAnalysis.get(def.id) || 0}
-            active={open === def.id} onOpen={() => setOpen(o => (o === def.id ? null : def.id))}
-            studyId={studyId} optionId={optionId}
-          />
-        ))}
+        {(firstCards.length ? firstCards : ANALYSIS_CARDS).map(card)}
       </ul>
+      {firstCards.length > 0 && otherCards.length > 0 && (
+        <Disclosure summary={t('Other analyses')} meta={<span className="mono t-12">{otherCards.length}</span>}>
+          <ul className="list-reset c2o-an" aria-label={t('Other analyses')}>{otherCards.map(card)}</ul>
+        </Disclosure>
+      )}
 
       {showLink && (
         <div data-where="analyses-link-budget">
@@ -329,6 +356,8 @@ export function AnalysesPanel() {
 
       {openDef && (
         <Section title={t(openDef.label)} color={openDef.color}>
+          <AnalysisBrief id={openDef.id} onCompare={() => setShowCompare(true)} />
+          {guide.ready && openGate && !openGate.canRun ? <ResultsWithheld id={openDef.id} /> : (
           <ErrorBoundary phaseName={openDef.label}>
             {open === 'design_loop' && (
               <div>
@@ -346,14 +375,19 @@ export function AnalysesPanel() {
             {open === 'vv' && <VVPlanPanel studyId={studyId} optionId={optionId} />}
             {open === 'fmeca' && <FMECAPanel studyId={studyId} optionId={optionId} />}
           </ErrorBoundary>
+          )}
         </Section>
       )}
 
-      <div data-where="analyses-conflicts">
-        <Section title={t('Conflicts')} color="var(--text-2)">
-          <ErrorBoundary phaseName="Conflicts"><ConflictsPanel studyId={studyId} optionId={optionId} /></ErrorBoundary>
-        </Section>
-      </div>
+      {(!focus || focus.includes('conflicts')) && (
+        <div data-where="analyses-conflicts"><div data-where="analyses:conflicts">
+          <Section title={t('Conflicts')} color="var(--text-2)">
+            {anyGateOpen
+              ? <ErrorBoundary phaseName="Conflicts"><ConflictsPanel studyId={studyId} optionId={optionId} /></ErrorBoundary>
+              : <Note tone="info">{t('Conflicts are listed once an analysis has run on inputs the team defined.')}</Note>}
+          </Section>
+        </div></div>
+      )}
     </div>
   )
 }

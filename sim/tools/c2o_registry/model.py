@@ -15,6 +15,11 @@ LEVELS = ("ug", "grad")
 PERSON_STATUS = ("active", "withdrawn")
 ACCOUNT_STATES = ("none", "prepared", "active", "suspended", "missing", "error")
 ACCESS = ("edit", "view", "none")
+#: The teaching team of a class (CLASS_REGISTRY.md §2): an instructor or a teaching assistant runs a
+#: session (today's plan, who is where, start points, failure scenarios, prepared sets) without the
+#: owner's rights over accounts, class lists, the timetable or the platform. Both roles have the same
+#: rights today; the label is what students and the pages show.
+STAFF_ROLES = ("instructor", "ta")
 CLASS_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,59}$")
 PID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,79}$")
 EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,}$")
@@ -46,6 +51,7 @@ def new_class(cid: str, title_en: str, title_fr: str = "", *, starts: str = "", 
         "ops": {t: {p: {"operators": [], "observers": []} for p in catalog.POSITIONS} for t in catalog.TEAMS},
         "access": {"missions": {}, "sim": {"configs": ["eosat1"], "start_points": ["cold"] + list(catalog.CARD_BREAKPOINTS),
                                            "outside_slot": "view"}},
+        "staff": [], "settings": {"week": None},
     }
 
 
@@ -280,6 +286,105 @@ def set_missions(cls: dict, body: dict) -> dict:
     return cls["access"]
 
 
+# ── teaching team and settings ─────────────────────────────────────────
+
+def staff_role(cls: dict, account: str | None) -> str | None:
+    """``instructor`` or ``ta`` when the account is in the class's teaching team, else None."""
+    a = (account or "").lower()
+    if not a:
+        return None
+    return next((m.get("role") for m in cls.get("staff") or [] if (m.get("account") or "").lower() == a), None)
+
+
+def set_staff(cls: dict, body, *, domain: str) -> list[dict]:
+    """Replace the teaching team: ``[{"account", "given", "family", "role"}]``. Accounts are
+    ``name@<domain>``; a student of the class cannot also be on its teaching team."""
+    items = body.get("staff") if isinstance(body, dict) else body
+    if not isinstance(items, list):
+        raise Invalid("bad-body", "staff: a list")
+    out, seen = [], set()
+    students = {(p.get("account") or "").lower() for p in cls.get("people") or [] if p.get("status") == "active"}
+    for m in items[:20]:
+        if not isinstance(m, dict):
+            raise Invalid("bad-body", "each member of the teaching team is an object")
+        acct = _t(m.get("account"), 254).lower()
+        if acct and "@" not in acct:
+            acct = f"{acct}@{domain}"
+        if not acct.endswith("@" + domain) or not usernames.valid_local(acct.split("@")[0]):
+            raise Invalid("bad-account", f"the account must be a name @{domain}")
+        if acct in seen:
+            raise Invalid("exists", f"{acct} is listed twice")
+        if acct in students:
+            raise Invalid("student", f"{acct} is a student of this class")
+        role = _t(m.get("role") or "instructor", 12)
+        if role not in STAFF_ROLES:
+            raise Invalid("bad-role", "role: instructor or ta")
+        given, family = _t(m.get("given")), _t(m.get("family"))
+        if not given or not family:
+            raise Invalid("bad-name", "given and family names are required")
+        seen.add(acct)
+        out.append({"account": acct, "given": given, "family": family, "role": role})
+    cls["staff"] = out
+    return out
+
+
+def course_week(cls: dict, today) -> int | None:
+    """The course week in force: the pinned week of the settings, else the week of the term the
+    date falls in (week 1 is the week of the first day; a break week counts with the week before
+    it, so reading week shows 5). None before the term."""
+    from datetime import date as _date, timedelta as _td
+    pinned = (cls.get("settings") or {}).get("week")
+    if isinstance(pinned, int) and 1 <= pinned <= 20:
+        return pinned
+    starts = (cls.get("term") or {}).get("starts") or ""
+    try:
+        d0 = _date.fromisoformat(starts)
+    except ValueError:
+        return None
+    if today < d0:
+        return None
+    breaks = [_date.fromisoformat(b) for b in (cls.get("settings") or {}).get("breaks") or []
+              if isinstance(b, str) and len(b) == 10]
+    monday0 = d0 - _td(days=d0.weekday())
+    weeks = (today - monday0).days // 7 + 1
+    monday = today - _td(days=today.weekday())
+    skipped = sum(1 for b in breaks if monday0 <= b - _td(days=b.weekday()) <= monday)
+    return max(1, weeks - skipped)
+
+
+def set_settings(cls: dict, body: dict) -> dict:
+    """``week``: a pinned course week (1-20) or null for the calendar's; ``breaks``: the Mondays of
+    weeks without class (reading week, Easter), so the calendar's count skips them."""
+    if not isinstance(body, dict):
+        raise Invalid("bad-body", "an object")
+    cur = dict(cls.get("settings") or {"week": None})
+    if "week" in body:
+        w = body["week"]
+        if w in (None, "", 0):
+            cur["week"] = None
+        else:
+            try:
+                w = int(w)
+            except (TypeError, ValueError):
+                raise Invalid("bad-week", "week: a number from 1 to 20, or empty") from None
+            if not 1 <= w <= 20:
+                raise Invalid("bad-week", "week: a number from 1 to 20, or empty")
+            cur["week"] = w
+    if "breaks" in body:
+        bs = body["breaks"] or []
+        if not isinstance(bs, list):
+            raise Invalid("bad-body", "breaks: a list of dates")
+        out = []
+        for b in bs[:10]:
+            b = _t(b, 10)
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", b):
+                raise Invalid("bad-date", "breaks: dates YYYY-MM-DD")
+            out.append(b)
+        cur["breaks"] = sorted(set(out))
+    cls["settings"] = cur
+    return cur
+
+
 # ── views ──────────────────────────────────────────────────────────────
 
 def team_of(cls: dict, pid: str) -> str | None:
@@ -330,7 +435,20 @@ def for_member(cls: dict, pid: str) -> dict:
         "design": copy.deepcopy(cls.get("design")),
         "teams": {t: list(v.get("members", [])) for t, v in (cls.get("teams") or {}).items()},
         "ops": copy.deepcopy(cls.get("ops")),
+        # the teaching team by name and role (no accounts), and the course week
+        "staff": [{"given": m["given"], "family": m["family"], "role": m["role"]} for m in cls.get("staff") or []],
+        "settings": {"week": (cls.get("settings") or {}).get("week")},
     }
+
+
+def for_staff(cls: dict) -> dict:
+    """What the teaching team sees of its own class: the instructors' view without the account
+    states and 2-step verification flags (accounts are the owner's)."""
+    d = for_instructor(cls)
+    for p in d.get("people") or []:
+        p.pop("account_state", None)
+        p.pop("twosv", None)
+    return d
 
 
 # ── prepared sets: role and team assignments made ahead, applied in one action ──

@@ -747,7 +747,7 @@ import I18n from "/static/shared/i18n.js";
 import { renderLogThis } from "/static/shared/logbook.js";
 /* Logbook context: the dumps on screen and the open tab. A "Log this" on
  * a step change, a high/medium event or an S12 transition adds what it is
- * about ("anomaly"), which puts the anomaly ticket (WB-5.5-AT) first. */
+ * about ("anomaly"), which puts the anomaly ticket (WB-8-AT) first. */
 window.c2oLogbookContext = () => {
   const names = [...loadedNames];
   const PAGES = { hk: "housekeeping", ev: "events", s12: "on-board monitoring", pk: "packet counts", an: "step changes" };

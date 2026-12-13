@@ -41,7 +41,7 @@ logger = logging.getLogger(__name__)
 
 __all__ = [
     "KINDS", "TOOLS", "LogbookError", "LogbookStore", "default_store_dir",
-    "file_name", "iso", "parse_ts",
+    "file_name", "iso", "keep_until", "parse_ts",
 ]
 
 KINDS = ("decision", "thought", "reflection", "observation", "worksheet")
@@ -105,6 +105,29 @@ def default_store_dir() -> Path:
     """``$SMO_LOGBOOK_DIR``, else ``workspace/logbook`` under the cwd."""
     env = os.environ.get("SMO_LOGBOOK_DIR", "").strip()
     return Path(env) if env else Path("workspace") / "logbook"
+
+
+def keep_until(env=None) -> datetime | None:
+    """The course hold, ``SMO_LOGBOOK_KEEP_UNTIL``: an ISO date (the end of that day in
+    Toronto) or an ISO time. Until then the purge deletes and trims nothing, so a term's
+    logbooks stay for the weekly Thursday submissions and the end-of-term portfolio; after it
+    the 48-hour rule applies again at the next hourly purge. Unset: the 48-hour rule.
+
+    The same setting and meaning as SpaceCDF's twin (spacecdf_server.logbook.store.keep_until),
+    which writes the same files: both purges must agree, or the stricter one deletes them."""
+    raw = str(((os.environ if env is None else env).get("SMO_LOGBOOK_KEEP_UNTIL") or "")).strip()
+    if not raw:
+        return None
+    try:
+        if len(raw) == 10:
+            from zoneinfo import ZoneInfo
+            d = datetime.fromisoformat(raw).replace(hour=23, minute=59, second=59)
+            return d.replace(tzinfo=ZoneInfo("America/Toronto")).astimezone(timezone.utc)
+        dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except ValueError:
+        logger.warning("SMO_LOGBOOK_KEEP_UNTIL=%r is not a date; ignored", raw)
+        return None
 
 
 def _env_hours(name: str, default: float) -> float:
@@ -286,6 +309,9 @@ class LogbookStore:
         if s:
             entries = [e for e in entries if (parse_ts(e.get("ts")) or s) > s]
         expires = fo.last_write + timedelta(hours=self.retention_h) if fo.last_write else None
+        hold = keep_until()
+        if expires is not None and hold is not None and expires < hold:
+            expires = hold + timedelta(hours=self.retention_h)
         unsaved = 0
         for e in fo.entries:
             t = parse_ts(e.get("updated_ts")) or parse_ts(e.get("ts"))
@@ -560,6 +586,12 @@ class LogbookStore:
         now = now or datetime.now(timezone.utc)
         stats = {"files_deleted": 0, "entries_dropped": 0, "files_kept": 0}
         if not self.dir.is_dir():
+            return stats
+        hold = keep_until()
+        if hold is not None and now < hold:
+            # course hold: nothing is deleted or trimmed until the stated date
+            stats["files_kept"] = len(list(self.dir.glob("*.jsonl")))
+            stats["held_until"] = iso(hold)
             return stats
         idle = timedelta(hours=self.retention_h).total_seconds()
         cutoff = now - timedelta(hours=self.max_age_h)

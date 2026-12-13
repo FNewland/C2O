@@ -62,8 +62,10 @@ def test_eosat1_import_counts(eosat_rows):
     by = {}
     for r in eosat_rows:
         by[r["kind"]] = by.get(r["kind"], 0) + 1
-    assert by["parameters"] == 458 and by["hk"] == 11 and by["commands"] == 220 and by["events"] == 155
-    assert by["monitors"] == 41 and by["event_actions"] == 47 and by["limits"] == 49
+    # the iodine thruster (sim commits 5cc6af0 and 578debc): parameters 458 -> 459 (0x0B01 and
+    # 0x0B05-0x0B08 retired, 0x0B1C-0x0B21 added), events 155 -> 156, S12 monitors 41 -> 38, limits 49 -> 48
+    assert by["parameters"] == 459 and by["hk"] == 11 and by["commands"] == 220 and by["events"] == 156
+    assert by["monitors"] == 38 and by["event_actions"] == 47 and by["limits"] == 48
     assert by["positions"] == 7 and by["gonogo"] == 11 and by["aocs_modes"] == 10 and by["rate_tiers"] == 3
     assert all(r["origin"] == cm.IMPORT_ORIGIN and r["status"] == "accepted" for r in eosat_rows)
     shed = next(r["data"] for r in eosat_rows if r["kind"] == "load_shed")
@@ -88,7 +90,7 @@ def test_export_round_trips_the_simulator_files(eosat_rows):
     out = cdr_sim.export_sim(eosat_rows)
     src_p = yaml.safe_load((root / "telemetry/parameters.yaml").read_text(encoding="utf-8"))["parameters"]
     got = out["telemetry/parameters.yaml"]["parameters"]
-    assert len(got) == 458
+    assert len(got) == len(src_p) == 459
     assert {(p["id"], p["name"], p["subsystem"]) for p in got} == {(p["id"], p["name"], p["subsystem"]) for p in src_p}
     src_e = yaml.safe_load((root / "events/event_catalog.yaml").read_text(encoding="utf-8"))["events"]
     assert [(e["id"], e["name"], e["severity"]) for e in out["events/event_catalog.yaml"]["events"]] == \

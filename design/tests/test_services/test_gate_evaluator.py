@@ -63,7 +63,7 @@ def test_every_criterion_names_an_owner_seat_and_a_step():
     seats = {s["id"] for s in catalogue().get("seats") or []}
     steps = set(gp.load()["steps"])
     panels = {"analyses", "budget", "blocks", "requirements", "functions", "interfaces", "decide", "vv:risks",
-              "tmtc", "fdir", "aocs", "ops"}
+              "tmtc", "fdir", "aocs", "ops", "vv:matrix", "vv:testplan"}
     data = yaml.safe_load(ge._criteria_file().read_text(encoding="utf-8"))
     for g in data["phases"].values():
         for c in g["exit_criteria"]:
@@ -183,7 +183,10 @@ def test_pdr_should_pass_items_are_advisory_and_do_not_block():
     # wave 3: PDR-EC-07 (allocated baseline) and PDR-EC-08 (function coverage) need their evidence
     assert by["PDR-EC-06"]["status"] == "not_evaluated"
     assert by["PDR-EC-07"]["status"] == by["PDR-EC-08"]["status"] == "not_evaluated"
-    assert res["summary"]["must_pass"] == 7 and res["summary"]["must_pass_met"] == 3
+    # owner ruling 11 Dec 2026: PDR-EC-09 (verification gaps) and PDR-EC-10 (model philosophy) read
+    # the study's verification matrix, which a bare evaluation does not have
+    assert by["PDR-EC-09"]["status"] == by["PDR-EC-10"]["status"] == "not_evaluated"
+    assert res["summary"]["must_pass"] == 9 and res["summary"]["must_pass_met"] == 3
 
 
 def test_pdr_data_budget_question_reads_the_budget():

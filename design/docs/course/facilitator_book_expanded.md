@@ -13,6 +13,27 @@ running: "SpaceCDF — Course Textbook"
 toc: true
 ---
 
+## Note for winter 2027 (11 December 2026)
+
+ORBIT NORTH runs in winter 2027 as twelve Monday sessions (GNG 3100 and SYS 5186). Its schedule,
+session plans, briefs, templates and syllabus are in the winter 2027 course pack
+(`design/docs/orbit_north/winter2027/`; for students, on the course site and on the documentation
+page of c2o.live), its worksheets are in the course workbook, and its reading is in the two open
+textbooks, *Concurrent Spacecraft Design* and *Spacecraft Mission Operations*. For that course
+they supersede the session chapters of this book (Sessions 1.1 to 5.4) with their timings, team
+sizes and descriptions of the SpaceCDF screens. The per-role background briefings and the
+position appendix remain useful reading.
+
+SpaceCDF has changed since this book was written. Roles are separate from people: several people
+may hold one role, and everyone may be Customer at once. The create-mission page asks for three
+choices only (spacecraft type, orbit type, launch option). Each role has a task list per week,
+with help for each task. An analysis waits until its inputs are confirmed by the roles that own
+them, and an accepted default is logged. The logbook stays open, with a "Now" tab, and the
+decision log is exported per person (Seats › Decision log › Download PDF). EOSAT-1 now carries an
+iodine gridded-ion thruster (`docs/compliance/EOSAT1_IODINE_BASELINE.md`): the passages that
+describe its green-monopropellant module (chapter 3.2 and the position appendix) are out of date.
+Where this book and the tool differ, follow the tool and the course pack.
+
 ## How to use this book
 
 This textbook is the SpaceCDF course volume. It accompanies the

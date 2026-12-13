@@ -894,6 +894,7 @@ def build_page(cfg: Config, *, request_host: str | None, user: str | None,
 {bar}
 {strip if instructor else ""}
 <main id="content" class="pt-main">
+<section class="pt-block pt-class" id="pt-class" aria-labelledby="h-class" hidden></section>
 {hero}
 {_flow_nav()}
 <ol class="pt-stages" aria-labelledby="h-flow">{"".join(stages)}</ol>
@@ -904,6 +905,7 @@ def build_page(cfg: Config, *, request_host: str | None, user: str | None,
 <script id="pt-boot" type="application/json">{boot}</script>
 {tool_frame.SCRIPT}
 {PAGE_JS}
+<script type="module" src="/class/panel.js"></script>
 </body></html>"""
 
 
@@ -1118,13 +1120,24 @@ def _register_registry(app: web.Application, cfg: Config, prober: Prober) -> Non
     from c2o_registry import admin as reg_admin
     from c2o_registry import agent as reg_agent
     from c2o_registry import api as reg_api
+    from c2o_registry import views as reg_views
 
     async def link_state() -> str:
         return str(((await prober.snapshot()).get("link") or {}).get("state") or "UNREACHABLE")
 
     reg = reg_api.from_env(domain=cfg.domain, link_state=link_state)
     reg_api.register(app, reg)
-    reg_admin.register(app, contact=CONTACT_EMAIL)
+    ops = next(s for s in SERVICES if s.key == "ops")
+    sim_svc = next(s for s in SERVICES if s.key == "sim")
+
+    def ops_links(request) -> dict:
+        host = request.url.host
+        out = {s.key: cfg.link(s, host) for s in SERVICES
+               if s.key in ("design", "ops", "plan", "tools", "tm", "orbit", "radio")}
+        out.update(seats=cfg.link(ops, host) + "seats", crew=cfg.link(sim_svc, host))
+        return out
+    reg_admin.register(app, contact=CONTACT_EMAIL, links=ops_links)
+    reg_views.register(app, contact=CONTACT_EMAIL, links=ops_links)
     want = os.environ.get("SMO_REGISTRY_AGENT", "").strip()
     if reg.store.read_only or want == "0" or (not cfg.domain and want != "1"):
         return
@@ -1134,6 +1147,7 @@ def _register_registry(app: web.Application, cfg: Config, prober: Prober) -> Non
     ag = reg_agent.Agent(reg.store, http=http, link_state=link_state, sim_base=f"http://{host}:{port}",
                          sim_host=f"sim.{cfg.domain}" if cfg.domain else None,
                          bucket=os.environ.get("SMO_REGISTRY_CONTROL_BUCKET", "").strip() or None)
+    reg.agent = ag                       # the instructor view (/teach) drives the simulator through it
 
     key = web.AppKey("c2o_registry_agent", asyncio.Task)
 

@@ -1,0 +1,40 @@
+WE4.1 boot and recovery timeline
+  watchdog timeout: config 30 s, manual 10 s
+  auto-boot timer 10 s; in obdh_basic.py the same timer is the CRC verification window
+  config: last kick -> bite 30 s -> bootloader -> app at 40 s (baseline H4b sum with separate CRC: 50 s)
+  manual: last kick -> bite 10 s -> bootloader -> app at 20 s (baseline H4b sum with separate CRC: 30 s)
+  beacon interval 30 s: first beacon 0-30 s after the reset; the operator may see 0 or 1 beacons in the 10 s bootloader window
+  simulator obc_crash: reset at tick 1, application back at tick 10 -> 10 s from injection, reboot_count 1
+  simulator watchdog_reset: reset at tick 1, application back at tick 11 -> 11 s from injection, reboot_count 1
+  note: the simulator bites at once on injection; the 30 s timeout is the real-hardware detection latency
+  boot loop (config): one cycle 40 s; 3rd reset at 110 s after first hang; 5th reboot (FDIR reboot_count > 4) at 190 s
+  boot loop (manual): one cycle 20 s; 3rd reset at 50 s after first hang; 5th reboot (FDIR reboot_count > 4) at 90 s
+
+Boot steps on hardware (estimates):
+  POR hold 200 ms; copy 512 KiB image from NOR at 6 cycles/word: 9.8 ms; CRC over image: 52 ms; total 262 ms vs the simulator's 10 s window
+
+WE4.2 watchdog timeout
+  longest legitimate kick gap: 3.01 s at 85 % load, 3.10 s at 98 % load
+  lower bound T_wd >= 2 x 3.10 = 6.20 s
+  stale wheel at max torque: 2.00e-03 N m / 0.06 kg m2 = 1.910 deg/s2; over 20 s (manual timeout + boot) 38.20 deg/s; over 40 s (config timeout + boot) 76.39 deg/s
+  stale magnetorquer at max dipole: 8.00e-05 N m / 0.06 kg m2 = 0.076 deg/s2; over 20 s (manual timeout + boot) 1.53 deg/s; over 40 s (config timeout + boot) 3.06 deg/s
+  wheel saturates after h/tau = 15 s; body-rate ceiling from Z authority h/I = 57.3 deg/s
+  time for a stale command to build 0.5 deg/s: wheel 0.26 s, magnetorquer 6.5 s
+
+Windowed watchdog: kicks accepted between 0.5 s and 2.0 s after the previous kick; a runaway loop kicking every 0.1 s is caught on its first early kick: True
+
+Hold-up: C = 2 P t / (V1^2 - V2^2) = 2 x 3.53 W x 10 ms / (24.0^2 - 18.0^2) = 280 uF
+  check: stored energy 35.3 mJ = Pin x t = 35.3 mJ
+
+Problems
+P4.1 window 0.5-2.0 s with 1.0 s kick period: early jitter up to 0.5 s, late up to 1.0 s
+P4.3 hold-up for 20 ms: 560 uF
+P4.4 device minimum 3.135 V; regulator minimum 3.234 V
+     a 3.0 V threshold lets the device run 0.135 V below its minimum before reset
+     threshold 3.18 V +/-1 %: 3.148-3.212 V, inside [3.135, 3.234]: True
+P4.5 image copy with 32 wait states: 55.7 ms
+P4.7 blocking 5 s: gap 6.10 s, lower bound 12.20 s vs manual 10 s and config 30 s
+P4.3 hold-up with V2 = 12 V: 163 uF
+P4.2 reset times with 5 s run before each hang: [30.0, 75.0, 120.0, 165.0, 210.0] -> 3rd at 120 s, 5th at 210 s
+WE4.2 timeout ratios to lower bound: 10 s -> 1.61, 30 s -> 4.84; outage 40 s / MTQ 6.5 s = 6.1
+S6-DR-04 heat telemetry at 35 % NOMINAL: 22.0 W vs 3.0 W board -> ratio 7.3; option (a) 2.0 + 0.03 x 35 = 3.05 W

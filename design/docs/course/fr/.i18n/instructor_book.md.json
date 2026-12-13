@@ -9,8 +9,13 @@
   },
   {
    "id": "spacecdf-instructor-book",
-   "en_hash": "b2e38de16c203a9f",
-   "fr_hash": "e283742728eed109"
+   "en_hash": "cb0e0173eaa3cc57",
+   "fr_hash": "5820968bf2d59c6e"
+  },
+  {
+   "id": "spacecdf-instructor-book/note-for-winter-2027-11-december-2026",
+   "en_hash": "d06e4fb9080d577a",
+   "fr_hash": "5f05d049f0c6ff4f"
   },
   {
    "id": "chapter-5-10-scenario-catalogue",
@@ -34,8 +39,8 @@
   },
   {
    "id": "chapter-5-10-scenario-catalogue/5-10-2-anomaly-scenario-catalogue-36",
-   "en_hash": "ead049170e460be8",
-   "fr_hash": "28b0e43ab1a5d9f5"
+   "en_hash": "2b690d7cc36fc2ca",
+   "fr_hash": "b4c8cf5dcbf41b73"
   },
   {
    "id": "chapter-5-10-scenario-catalogue/5-10-2-anomaly-scenario-catalogue-36/failure-injections-without-a-scenario-file",
@@ -49,8 +54,8 @@
   },
   {
    "id": "chapter-2-mission-simulation-day-instructor-walkthrough",
-   "en_hash": "9032d07209d8e0e9",
-   "fr_hash": "7da01cb04a24d4c6"
+   "en_hash": "d67f1848ee34301e",
+   "fr_hash": "c92af3e33cc87970"
   },
   {
    "id": "chapter-2-mission-simulation-day-instructor-walkthrough/learning-objectives",
@@ -64,8 +69,8 @@
   },
   {
    "id": "chapter-2-mission-simulation-day-instructor-walkthrough/1-simulation-overview-roles/role-assignments",
-   "en_hash": "d5e54bff5a4a1fc1",
-   "fr_hash": "9859ec24db135785"
+   "en_hash": "ed46e96fc7a788cc",
+   "fr_hash": "bdc6acf583df18ed"
   },
   {
    "id": "chapter-2-mission-simulation-day-instructor-walkthrough/1-simulation-overview-roles/simulation-timeline",
@@ -79,8 +84,8 @@
   },
   {
    "id": "chapter-2-mission-simulation-day-instructor-walkthrough/2-leop-simulation/facilitator-script-leop",
-   "en_hash": "ec4b8871121efb5a",
-   "fr_hash": "83812137432abec4"
+   "en_hash": "2690e7637b8f9e14",
+   "fr_hash": "18e37480a16d88e0"
   },
   {
    "id": "chapter-2-mission-simulation-day-instructor-walkthrough/3-commissioning-simulation",
@@ -139,8 +144,8 @@
   },
   {
    "id": "chapter-2-mission-simulation-day-instructor-walkthrough/5-nominal-operations-debrief/nominal-operations",
-   "en_hash": "94cfcabd53248533",
-   "fr_hash": "09fff8f387e165f7"
+   "en_hash": "b998f32cc4e5e3b8",
+   "fr_hash": "ceb3c1090f32bb5d"
   },
   {
    "id": "chapter-2-mission-simulation-day-instructor-walkthrough/5-nominal-operations-debrief/debrief",
@@ -214,8 +219,8 @@
   },
   {
    "id": "chapter-18-anomaly-cue-cards/18-1-no-tm-at-pass-start-easy",
-   "en_hash": "2aab108041f93597",
-   "fr_hash": "6991a09f125008da"
+   "en_hash": "d03ab2127fabe1aa",
+   "fr_hash": "5bc6c01f010a4193"
   },
   {
    "id": "chapter-18-anomaly-cue-cards/18-2-power-line-overcurrent-easy-day-3-or-4",
@@ -224,8 +229,8 @@
   },
   {
    "id": "chapter-18-anomaly-cue-cards/18-3-reaction-wheel-stuck-medium",
-   "en_hash": "00ca2b211990f4bd",
-   "fr_hash": "af2abae6015d68d7"
+   "en_hash": "5668402dc2aa2c30",
+   "fr_hash": "72173099d4d29a31"
   },
   {
    "id": "chapter-18-anomaly-cue-cards/18-4-star-tracker-failure-medium-day-3-or-4",
@@ -234,13 +239,13 @@
   },
   {
    "id": "chapter-18-anomaly-cue-cards/18-5-obc-watchdog-reset-hard",
-   "en_hash": "7f090c5efc67c4d8",
-   "fr_hash": "c5ea575ceb2a941a"
+   "en_hash": "a259bcf3f50f86a6",
+   "fr_hash": "ed4d5f4b4ed827dd"
   },
   {
    "id": "chapter-18-anomaly-cue-cards/18-6-obc-bus-failure-hard",
-   "en_hash": "68266404cbff8472",
-   "fr_hash": "444ca7884ff35cb4"
+   "en_hash": "66f46a0f94913165",
+   "fr_hash": "ee6f0f512346d190"
   },
   {
    "id": "chapter-18-anomaly-cue-cards/18-7-ground-station-antenna-failure-very-hard-day-4",
@@ -273,5 +278,5 @@
    "fr_hash": "8f5c6c08b2ba5111"
   }
  ],
- "en_commit": "8e9f66e"
+ "en_commit": "d9696e3"
 }

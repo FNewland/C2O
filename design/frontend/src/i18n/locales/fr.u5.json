@@ -13,8 +13,6 @@
   "Switch to dark theme": "Passer au thème sombre",
   "Dark_theme": "Sombre",
   "Light_theme": "Clair",
-  "Engineering analyses for the active option. Open one to see its results; Run recalculates it and refreshes parameters, conflicts and margins.": "Analyses d’ingénierie de l’option active. Ouvrir une analyse pour voir ses résultats ; Lancer la recalcule et met à jour les paramètres, les conflits et les marges.",
-  "Engineering analyses for the baseline. Open one to see its results; Run recalculates it and refreshes parameters, conflicts and margins.": "Analyses d’ingénierie du référentiel. Ouvrir une analyse pour voir ses résultats ; Lancer la recalcule et met à jour les paramètres, les conflits et les marges.",
   "Compare options": "Comparer les options",
   "{{label}}: {{value}}. Click to edit": "{{label}} : {{value}}. Cliquer pour modifier",
   "Elements at this level": "Éléments de ce niveau",

@@ -1,0 +1,81 @@
+rate simulator                                   12.96 /day   
+UE/yr simulator scrub 20 min                     6.34831e-06 /yr   T^2 approx 6.348e-06
+MTBUE simulator scrub 20 min                     157522 yr   
+UE/yr simulator scrub 24 h                       0.000457078 /yr   T^2 approx 4.571e-04
+MTBUE simulator scrub 24 h                       2187.81 yr   
+expected UE words, no scrub, 2 yr, simulator     0.667728 words   
+expected UE words, no scrub, 3 yr, simulator     1.50232 words   
+rate physics quiet LIS                           12.9981 /day   
+UE/yr physics quiet LIS scrub 20 min             6.38568e-06 /yr   T^2 approx 6.386e-06
+MTBUE physics quiet LIS scrub 20 min             156600 yr   
+UE/yr physics quiet LIS scrub 24 h               0.000459769 /yr   T^2 approx 4.598e-04
+MTBUE physics quiet LIS scrub 24 h               2175.01 yr   
+expected UE words, no scrub, 2 yr, physics quiet LIS 0.671659 words   
+expected UE words, no scrub, 3 yr, physics quiet LIS 1.51116 words   
+rate physics quiet FF400                         6.32754 /day   
+UE/yr physics quiet FF400 scrub 20 min           1.51327e-06 /yr   T^2 approx 1.513e-06
+MTBUE physics quiet FF400 scrub 20 min           660819 yr   
+UE/yr physics quiet FF400 scrub 24 h             0.000108956 /yr   T^2 approx 1.090e-04
+MTBUE physics quiet FF400 scrub 24 h             9178.05 yr   
+expected UE words, no scrub, 2 yr, physics quiet FF400 0.159177 words   
+expected UE words, no scrub, 3 yr, physics quiet FF400 0.35814 words   
+rate physics worst week                          302.715 /day   
+UE/yr physics worst week scrub 20 min            0.0034635 /yr   T^2 approx 3.463e-03
+MTBUE physics worst week scrub 20 min            288.725 yr   
+UE/yr physics worst week scrub 24 h              0.249371 /yr   T^2 approx 2.494e-01
+MTBUE physics worst week scrub 24 h              4.01009 yr   
+expected UE words, no scrub, 2 yr, physics worst week 363.533 words   
+expected UE words, no scrub, 3 yr, physics worst week 817.052 words   
+max scrub period for 1e-3 UE/yr at worst-week rate 0.0962418 h   
+max scrub period for 1e-3 UE/yr at simulator rate 52.5074 h   
+scrub bandwidth 20 min (256 MiB data)            223.696 kB/s   
+scrub share of 320 MB/s peak                     0.0699051 %   
+scrub share of 320 MB/s peak, 24 h               0.000970904 %   
+Monte Carlo P(>=2) scaled                        5.10375e-05    analytic 4.9668e-05
+expected UE words during one worst week, 20-min scrub 6.63778e-05 words   
+expected UE words during one worst week, 24 h scrub 0.00477919 words   
+GR712RC MBE rate, Poisson pair term              2.08704e-13 /device/day   published 4e-13 /device/day
+GR712RC MBE rate without the 1/2                 4.17408e-13 /device/day   
+GR712RC test residual/corrected ratio (IU)       0.000284175    
+UE/yr no interleave, MBU fraction 0.001          4.73364 /yr   each 2-bit MBU in one word is uncorrectable
+UE/yr no interleave, MBU fraction 0.01           47.3364 /yr   each 2-bit MBU in one word is uncorrectable
+UE/yr interleaved (random pairs only), sim, 20 min 6.34831e-06 /yr   
+simplex R, 3 yr, 2000 FIT                        0.948763    
+TMR R (perfect voter)                            0.992393    
+TMR R with 100 FIT voter                         0.989787    
+TMR crossover time ln2/lambda                    39.5361 yr   
+voter rate that cancels TMR gain at 3 yr         1709.65 FIT   
+TMR R with common-cause beta = 0.01              0.992016    unreliability 0.0080; beta=1 returns simplex
+TMR R with common-cause beta = 0.05              0.990497    unreliability 0.0095; beta=1 returns simplex
+TMR R with common-cause beta = 0.1               0.988572    unreliability 0.0114; beta=1 returns simplex
+unreliability simplex / TMR                      6.73583    
+TMR register fail rate, voted every clock        2.73026e-23 /bit/yr   3 lambda^2 Tclk
+simplex register upset probability, 3 yr, never rewritten 0.000454633    
+TMR register (no refresh) failure probability, 3 yr 6.19885e-07    
+TMR flip-flop overhead (3x + voter)              3 x   plus ~1 voter per protected bit
+3.3 V rail current                               0.484848 A   
+1.8 V rail current                               0.555556 A   
+OBC input current at 24.0 V                      0.125 A   
+OBC input current at 28.8 V                      0.104167 A   
+OBC input current at 33.6 V                      0.0892857 A   
+input-line current step for 200 mA SEL on 3.3 V  26.4423 mA   
+input current span over 24-33.6 V                35.7143 mA   
+3.3 V rail: max normal (+30%)                    0.630303 A   
+3.3 V rail: min normal + SEL                     0.539394 A   overlap if < max normal
+SDRAM rail: max normal                           0.13 A   
+SDRAM rail: min normal + SEL                     0.27 A   
+SDRAM rail threshold chosen                      0.2 A   
+window whole 3.3 V rail (min SEL - max normal)   -90.9091 mA   
+window SDRAM branch (min SEL - max normal)       140 mA   
+in-rush for 47 uF, 3.3 V in 1 ms                 155.1 mA   
+SDRAM rail current during soft start             255.1 mA   exceeds the 200 mA threshold: blank detection for the 1 ms ramp plus margin
+rail decay to 0.5 V (100 ohm bleed, 47 uF)       8.86923 ms   
+response time budget: filter + switch            15 us   
+time spent off per SEL event (off time 20 ms + reboot 50 s) 50.02 s   
+P(>=5 reboots in 3 yr) at 1/yr                   0.184737    
+P(>=5 reboots in 3 yr) at 2/yr                   0.714943    
+P(>=5 reboots in 3 yr) at 4/yr                   0.9924    
+P(>=5 in any given 24 h) at 2/yr                 4.08562e-14    
+time for seu_count to reach yellow 10 (sim)      18.5185 h   
+time for seu_count to reach red 50 (sim)         3.85802 day   
+seu_count after 1 orbit (5669.3 s), sim          0.850395    

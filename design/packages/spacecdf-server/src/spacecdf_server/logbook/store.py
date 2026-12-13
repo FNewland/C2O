@@ -86,6 +86,27 @@ def max_age_hours() -> float:
     return _env_float("SMO_LOGBOOK_MAX_AGE_H", 168.0)
 
 
+def keep_until() -> datetime | None:
+    """Course hold (WP6, winter 2027): ``SMO_LOGBOOK_KEEP_UNTIL`` (an ISO date, end of day in
+    Toronto, or an ISO time). Until then the purge deletes and trims nothing, so a term's logbooks
+    stay for the weekly submissions and the end-of-term portfolio. After it the normal rules apply
+    again: every file whose last write is older than the retention goes at the next hourly purge.
+    Unset = the 48-hour rule as before."""
+    raw = (os.environ.get("SMO_LOGBOOK_KEEP_UNTIL") or "").strip()
+    if not raw:
+        return None
+    try:
+        if len(raw) == 10:
+            from zoneinfo import ZoneInfo
+            d = datetime.fromisoformat(raw).replace(hour=23, minute=59, second=59)
+            return d.replace(tzinfo=ZoneInfo("America/Toronto")).astimezone(timezone.utc)
+        dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except ValueError:
+        logger.warning("SMO_LOGBOOK_KEEP_UNTIL=%r is not a date; ignored", raw)
+        return None
+
+
 def shared_group() -> bool:
     return os.environ.get("SMO_LOGBOOK_SHARED_GROUP", "").strip().lower() in ("1", "true", "yes")
 
@@ -517,6 +538,12 @@ class LogbookStore:
         return fold(self.read_records(person_id))
 
     def expires_at(self, folded: Folded) -> datetime | None:
+        hold = keep_until()
+        if hold is not None and folded.last_write is not None and folded.last_write + timedelta(hours=self.retention_h) < hold:
+            return hold + timedelta(hours=self.retention_h)
+        return self._expires_at(folded)
+
+    def _expires_at(self, folded: Folded) -> datetime | None:
         if folded.last_write is None:
             return None
         return folded.last_write + timedelta(hours=self.retention_h)
@@ -608,9 +635,14 @@ class LogbookStore:
     # ── purge ──
 
     def purge(self, *, now: datetime | None = None) -> dict:
-        """Apply retention and the max-age cap to every file. Idempotent."""
+        """Apply retention and the max-age cap to every file. Idempotent. Nothing is deleted
+        or trimmed before the course hold date (``keep_until``)."""
         now = now or now_utc()
         stats = {"deleted": 0, "trimmed": 0, "kept": 0}
+        hold = keep_until()
+        if hold is not None and now < hold:
+            stats["held_until"] = iso(hold)
+            return stats
         root = self.root
         if not root.is_dir():
             return stats

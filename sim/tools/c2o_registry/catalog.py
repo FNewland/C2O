@@ -128,10 +128,44 @@ def sim_configs() -> list[dict]:
     return out
 
 
+def course_breakpoints(config: str = "eosat1") -> list[dict]:
+    """The course start points of ``configs/<config>/course_breakpoints.yaml`` (prefix ``crs-``,
+    built on the simulator VM by ``c2o breakpoints build``): id, EN/FR title and the weeks that use
+    them. Read from the manifest, so the admin page lists them before the simulator has ever been
+    linked with them built."""
+    f = configs_dir() / config / "course_breakpoints.yaml"
+    try:
+        import yaml
+        doc = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
+    except Exception:  # noqa: BLE001 -- missing or malformed manifest: the admin page still works
+        return []
+    out = []
+    for b in doc.get("breakpoints") or []:
+        if not isinstance(b, dict) or not str(b.get("id") or "").startswith(str(doc.get("prefix") or "crs-")):
+            continue
+        t = b.get("title") or {}
+        out.append({"name": str(b["id"])[:120], "kind": "course",
+                    "title": {"en": str(t.get("en") or b["id"]), "fr": str(t.get("fr") or t.get("en") or b["id"])},
+                    "weeks": [int(w) for w in b.get("weeks") or [] if isinstance(w, int)]})
+    return out
+
+
 def known_breakpoints(registry_dir: Path | None) -> list[dict]:
-    """Start points an instructor may choose: cold boot, the card breakpoints, then any
-    breakpoint the simulator listed the last time it was reachable."""
-    out = [{"name": COLD, "kind": "cold"}] + [{"name": n, "kind": "card"} for n in CARD_BREAKPOINTS]
+    """Start points an instructor may choose: cold boot, the course breakpoints (``crs-``, from
+    the manifest), the card breakpoints, then any breakpoint the simulator listed the last time it
+    was reachable. A course breakpoint the simulator has not listed yet is marked ``built: false``
+    (``c2o breakpoints build`` makes it)."""
+    listed = None
+    if registry_dir is not None:
+        try:
+            listed = {str((b or {}).get("name")) for b in json.loads(
+                (registry_dir / "sim_breakpoints.json").read_text(encoding="utf-8")).get("breakpoints") or []}
+        except (OSError, ValueError):
+            listed = None
+    course = course_breakpoints()
+    for b in course:
+        b["built"] = None if listed is None else b["name"] in listed
+    out = [{"name": COLD, "kind": "cold"}] + course + [{"name": n, "kind": "card"} for n in CARD_BREAKPOINTS]
     seen = {b["name"] for b in out}
     if registry_dir is not None:
         try:

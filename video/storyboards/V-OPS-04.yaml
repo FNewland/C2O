@@ -1,7 +1,7 @@
 # Week 5 — LEOP-001 Step 5a (clear beacon mode, LOW rung) and LEOP-002 (initial
 # health check): the card that only observes. Starts from card-LEOP-001 with the
 # first part of LEOP-001 (contact, boot, HK enables) already flown through the
-# MCS API, so the video picks up where V-OPS-02 stops. Prepares WB-5.5-L002.
+# MCS API, so the video picks up where V-OPS-02 stops. Prepares WB-8-L002.
 id: V-OPS-04
 week: 9
 audience: all
@@ -15,7 +15,7 @@ apps:
   mcs: default
 fresh_stack: sim
 ties:
-  worksheets: [WB-5.5-L002, WB-5.5-L002/q1, WB-5.5-L002/q2]
+  worksheets: [WB-8-L002, WB-8-L002/q1, WB-8-L002/q2]
   cards: [LEOP-001, LEOP-002]
 sources:
   - sim/configs/eosat1/procedures/leop/first_acquisition.md (LEOP-001 Step 5a)
@@ -144,15 +144,13 @@ steps:
     say:
       en: >-
         Step 1 requests the power housekeeping report, structure identifier one, or SID one,
-        which is then read on the power page. The bus voltage should be between twenty-nine
-        point six and thirty-four point six volts, and the battery state of charge above fifty
+        which is then read on the power page. The bus voltage should be between twenty-eight point four and thirty-four point six volts, and the battery state of charge above fifty
         percent. Power generation may read zero: if the eclipse flag is set, the spacecraft is
         in the Earth's shadow and this is expected. The operator notes it and repeats the check
         after eclipse exit.
       fr: >-
         L’étape 1 demande le rapport de servitude énergie, identifiant de structure un, ou SID
-        un, que l’on lit ensuite sur la page énergie. La tension du bus doit être comprise entre
-        vingt-neuf virgule six et trente-quatre virgule six volts, et l’état de charge de la
+        un, que l’on lit ensuite sur la page énergie. La tension du bus doit être comprise entre vingt-huit virgule quatre et trente-quatre virgule six volts, et l’état de charge de la
         batterie supérieur à cinquante pour cent. La puissance générée peut afficher zéro : si
         l’indicateur d’éclipse est levé, le satellite est dans l’ombre de la Terre et c’est
         normal. L’opérateur le note et refait la vérification après la sortie d’éclipse.
@@ -169,7 +167,7 @@ steps:
       - highlight: {target: {css: "#page-eps tr[data-param='0x0107']"}, seconds: 2.5}
     question:
       type: truefalse
-      worksheet: WB-5.5-L002/q1
+      worksheet: WB-8-L002/q1
       answer: false
       text:
         en: "eps.power_gen reads 0 W during Step 1. The solar arrays have failed: call NO-GO."
@@ -225,7 +223,7 @@ steps:
       - highlight: {target: {css: "#proc-doc section[data-pc-step='s6']"}, seconds: 3, point: false}
     question:
       type: reflect
-      worksheet: WB-5.5-L002/q2
+      worksheet: WB-8-L002/q2
       text:
         en: "One of the Step 2 line flags reads 1. What do you write in the log, and who do you tell first?"
         fr: "L’un des indicateurs de ligne de l’étape 2 affiche 1. Qu’écrivez-vous dans le journal, et qui prévenez-vous d’abord ?"

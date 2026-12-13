@@ -8,6 +8,8 @@
 
 **Weight.** {{weight:A9}} (the first figure applies to you).
 
+{{grad:A9}}
+
 ## What to do
 
 Over the term you submitted eight decision logs, a first-pass log, observation logs, and either a live-session log or an observer critique. Read them all again, in order. Then write a review with these parts.

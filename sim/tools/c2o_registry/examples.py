@@ -10,6 +10,7 @@ CASES = [
     ("grey member at Garnet's practice slot", "sofia.rossi@c2o.live", False, "2027-03-10T23:00:00Z", True),
     ("student between sessions", "zoe.nakamura@c2o.live", False, "2027-01-12T15:00:00Z", False),
     ("instructor during the week 7 walkthrough", "instructor.demo@c2o.live", True, "2027-03-01T23:00:00Z", True),
+    ("teaching assistant during week 10", "ta.demo@c2o.live", False, "2027-03-22T21:40:00Z", True),
 ]
 
 

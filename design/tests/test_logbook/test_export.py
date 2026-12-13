@@ -20,17 +20,17 @@ ENTRIES = [
        context={"study_id": "s1", "study_name": "AuroraSat", "tab": "decide", "element": "EPS"}),
     _e(2, "2026-11-02T10:00:00.000Z", tool="mcs", kind="observation", text="Battery at 71 %",
        sim_ts="2026-03-10T04:18:22Z"),
-    _e(3, "2026-11-03T08:00:00.000Z", kind="worksheet", text="SSO 550 km", worksheet={"id": "LW-2.3", "q": "B"}),
+    _e(3, "2026-11-03T08:00:00.000Z", kind="worksheet", text="SSO 550 km", worksheet={"id": "LW-2.4", "q": "B"}),
     _e(4, "2026-11-03T08:05:00.000Z", kind="worksheet", text="Pegasus first",
-       worksheet={"id": "LW-2.3", "q": "A"}),
+       worksheet={"id": "LW-2.4", "q": "A"}),
     _e(5, "2026-11-03T08:10:00.000Z", kind="worksheet", text="Ops answer",
        worksheet={"id": "WB-5.5-DB", "q": "q3", "title": "Day 3 Post-Shift Debrief", "question": "What surprised you?"}),
 ]
 
 
 def lookup(wid, q, lang):
-    if wid == "LW-2.3":
-        return ("Orbit Selection", {"A": "Part A: Orbital Mechanics", "B": "Part B: Orbit Trade Matrix"}[q],
+    if wid == "LW-2.4":
+        return ("Orbit Selection", {"A": "Part A: Orbital Mechanics", "B": "Part B: The Options and the Criteria"}[q],
                 {"A": 0, "B": 1}[q])
     return None, None, 10_000
 
@@ -65,8 +65,8 @@ def test_workbook_comes_first_in_workbook_order():
     md = _md()
     wb, log = md.index("## Workbook"), md.index("## Log")
     assert wb < log
-    sheet = md.index("### Worksheet 2.3 · Orbit Selection")
-    a, b = md.index("#### Part A: Orbital Mechanics"), md.index("#### Part B: Orbit Trade Matrix")
+    sheet = md.index("### Worksheet 2.4 · Orbit Selection")
+    a, b = md.index("#### Part A: Orbital Mechanics"), md.index("#### Part B: The Options and the Criteria")
     assert wb < sheet < a < md.index("Pegasus first") < b < md.index("SSO 550 km") < log
     # an ops worksheet this tool has no YAML for still prints its stored question text, after the LW ones
     ops = md.index("### WB-5.5-DB · Day 3 Post-Shift Debrief")

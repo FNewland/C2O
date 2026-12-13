@@ -13,7 +13,7 @@ week: 9
 length_min: 6
 audience: [eps_tcs]
 waits_on: [WP5]
-hold: "capture after WP5 lands: several operators per position, Garnet and Grey teams, observer view, timetable gating"
+hold: "WP5 landed on 11 December: write the browser actions against mission control with a class registry (crew bar, command key, observer view), then check with a silent take"
 title:
   en: "At the console: Power and Thermal"
   fr: "À la console : Puissance et thermique"

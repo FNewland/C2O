@@ -4,6 +4,7 @@
 # and the power budget by mode with its orbit average (Table 8.4).
 # Animated page video/explainers/budgets.html. Whole design team.
 id: V-DES-06
+
 week: 4
 audience: all
 title:
@@ -89,16 +90,16 @@ steps:
     question:
       type: multichoice
       text:
-        en: "In Phase B, the system margin drops from 20 % to 15 %, but nothing else changes. What happens to this budget's margin against the allocation?"
-        fr: "En phase B, la marge système passe de 20 % à 15 %, sans autre changement. Qu’arrive-t-il à la marge de ce bilan face à l’allocation ?"
+        en: "In Phase B, the system margin drops from 20 % to 10 %, but nothing else changes. What happens to this budget's margin against the allocation?"
+        fr: "En phase B, la marge système passe de 20 % à 10 %, sans autre changement. Qu’arrive-t-il à la marge de ce bilan face à l’allocation ?"
       options:
-        - text: {en: "It grows: 4.42 × 1.15 = 5.08 kg, leaving 0.92 kg, about 15 %.", fr: "Elle augmente : 4,42 × 1,15 = 5,08 kg, il reste 0,92 kg, environ 15 %."}
+        - text: {en: "It grows: 4.42 × 1.10 = 4.86 kg, leaving 1.14 kg, about 19 %.", fr: "Elle augmente : 4,42 × 1,10 = 4,86 kg, il reste 1,14 kg, environ 19 %."}
           correct: true
           why: {en: "Released system margin becomes margin against the allocation, if the estimates did not grow.", fr: "La marge système libérée devient de la marge face à l’allocation, si les estimations n’ont pas augmenté."}
         - text: {en: "It shrinks, because the system margin is smaller.", fr: "Elle diminue, puisque la marge système est plus petite."}
           why: {en: "A smaller held margin means less mass is booked above the estimate.", fr: "Une marge réservée plus petite signifie moins de masse comptée au-dessus de l’estimation."}
         - text: {en: "Nothing: the system margin only applies in Phase A.", fr: "Rien : la marge système ne s’applique qu’en phase A."}
-          why: {en: "It applies in every phase, at a smaller value each time (Table 8.3).", fr: "Elle s’applique à chaque phase, avec une valeur plus petite à chaque fois (tableau 8.3)."}
+          why: {en: "It applies in every phase, at a smaller value each time, down to zero in Phase D (Table 8.4).", fr: "Elle s’applique à chaque phase, avec une valeur plus petite à chaque fois, jusqu’à zéro en phase D (tableau 8.4)."}
 
   - id: compound
     title: {en: "Combining margins", fr: "Le cumul des marges"}
@@ -106,16 +107,13 @@ steps:
       en: >-
         The two margins are multiplied together. In Phase A, with new equipment, one point two
         multiplied by one point two gives about forty-four percent above the best estimate. In
-        Phase C, with mostly flight-proven equipment, the total is about sixteen percent, and in
-        Phase D, with measured masses, about five percent. Margin is released only as estimates
+        Phase C, with mostly flight-proven equipment, one point zero five multiplied by one point zero five gives about ten percent. In Phase D the masses are measured, and what remains is the margin to the allocation, which must not fall below zero. Margin is released only as estimates
         are replaced by measurements, and never simply because a budget would not otherwise
         close.
       fr: >-
         Les deux marges se multiplient. En phase A, avec des équipements neufs, un virgule deux
         multiplié par un virgule deux donne environ quarante-quatre pour cent au-dessus de la
-        meilleure estimation. En phase C, avec des équipements surtout éprouvés en vol, le total
-        est d’environ seize pour cent, et en phase D, avec des masses mesurées, d’environ cinq
-        pour cent. La marge n’est libérée qu’à mesure que les mesures remplacent les
+        meilleure estimation. En phase C, avec des équipements surtout éprouvés en vol, un virgule zéro cinq multiplié par un virgule zéro cinq donne environ dix pour cent. En phase D, les masses sont mesurées, et il reste la marge face à l’allocation, qui ne doit pas devenir négative. La marge n’est libérée qu’à mesure que les mesures remplacent les
         estimations, et jamais simplement parce qu’un bilan ne se fermerait pas autrement.
     do:
       - js: "EX.play('compound', ${say})"

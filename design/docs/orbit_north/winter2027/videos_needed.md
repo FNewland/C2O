@@ -8,39 +8,42 @@ The existing 55 storyboards are placed in the new weeks in `schedule.yaml` (`vid
 
 House rules for the scripts: plain wording, no slogans, the same term for the same thing as the tool's screen, identifiers in English in both languages. Show the real screens of the winter 2027 build (the guided task list and the always-open logbook from WP7, the roles from WP6, the Garnet and Grey teams and the observer view from WP5). The seat and console videos are best recorded after those packages land.
 
-| Id | Title | Week | When watched | Min | Priority |
-|---|---|---|---|---|---|
-| `NEW-ONBOARD` | Getting set up: communiversity.studio, c2o.live and Brightspace | 1 | before class 1 | 4 | 2 |
-| `NEW-MCR` | Our Mission Concept Review: five slides, one minute | 1 | homework of week 1 | 5 | 1 |
-| `NEW-EXPORT-01` | Exporting your decision log | 1 | homework of week 1 | 3 | 1 |
-| `NEW-SEAT-TL` | Your subteam: Team leader | 2 | homework of week 2 (your own subteam); the others by week 4 | 5 | 1 |
-| `NEW-SEAT-SYS` | Your subteam: Systems | 2 | homework of week 2 (your own subteam); the others by week 4 | 5 | 1 |
-| `NEW-SEAT-MA` | Your subteam: Mission analysis and operations | 2 | homework of week 2 (your own subteam); the others by week 4 | 5 | 1 |
-| `NEW-SEAT-PL` | Your subteam: Payload | 2 | homework of week 2 (your own subteam); the others by week 4 | 5 | 1 |
-| `NEW-SEAT-PWR` | Your subteam: Power | 2 | homework of week 2 (your own subteam); the others by week 4 | 5 | 1 |
-| `NEW-SEAT-AOCS` | Your subteam: Attitude and orbit control | 2 | homework of week 2 (your own subteam); the others by week 4 | 5 | 1 |
-| `NEW-SEAT-COM` | Your subteam: Communications and on-board data handling | 2 | homework of week 2 (your own subteam); the others by week 4 | 5 | 1 |
-| `NEW-SEAT-TH` | Your subteam: Thermal | 2 | homework of week 2 (your own subteam); the others by week 4 | 5 | 1 |
-| `NEW-SEAT-STR` | Your subteam: Structures and configuration | 2 | homework of week 2 (your own subteam); the others by week 4 | 5 | 1 |
-| `NEW-SEAT-PROP` | Your subteam: Propulsion | 2 | homework of week 2 (your own subteam); the others by week 4 | 5 | 2 |
-| `NEW-SEAT-COST` | Your subteam: Cost and risk | 2 | homework of week 2 (your own subteam); the others by week 4 | 5 | 2 |
-| `NEW-PDR` | The Preliminary Design Review in this course | 3 | homework of week 3 | 6 | 1 |
-| `NEW-EXPORT-02` | Exporting content from SpaceCDF for the PDR | 4 | homework of week 4 | 5 | 1 |
-| `NEW-OPS-INTRO` | Introduction to operations: from the design to the control room | 6 | homework of week 6 | 6 | 1 |
-| `NEW-OPS-TOOLS` | A tour of the operations tools | 6 | homework of week 6 | 7 | 1 |
-| `NEW-OPS-TEAMS` | Seven positions, two teams, and the observer | 7 | homework of week 7 | 5 | 1 |
-| `NEW-CONSOLE-FD` | At the console: Flight Director | 8 | homework of week 8 (your own position) | 6 | 1 |
-| `NEW-CONSOLE-EPS` | At the console: Power and Thermal | 8 | homework of week 8 (your own position) | 6 | 1 |
-| `NEW-CONSOLE-FDYN` | At the console: Flight Dynamics (AOCS) | 8 | homework of week 8 (your own position) | 6 | 1 |
-| `NEW-CONSOLE-TTC` | At the console: TT&C | 8 | homework of week 8 (your own position) | 6 | 1 |
-| `NEW-CONSOLE-PAY` | At the console: Payload Operations | 8 | homework of week 8 (your own position) | 6 | 1 |
-| `NEW-CONSOLE-FDIR` | At the console: FDIR / Systems | 8 | homework of week 8 (your own position) | 6 | 1 |
-| `NEW-CONSOLE-PROP` | At the console: Propulsion | 8 | homework of week 8 (your own position) | 6 | 1 |
-| `NEW-SIM-BRIEF` | Simulation day: how the session runs | 9 | homework of week 9 | 5 | 1 |
-| `NEW-PORTFOLIO` | The individual reflective portfolio | 11 | homework of week 11 | 5 | 2 |
+Each video has the pipeline id that the video package gave it (`video/new_video_ids.yaml`) and, in the second column, the working id it was planned under.
 
-## `NEW-ONBOARD` Getting set up: communiversity.studio, c2o.live and Brightspace
+| Id | Working id | Title | Week | When watched | Min | Priority |
+|---|---|---|---|---|---|---|
+| `V-CRS-01` | `NEW-ONBOARD` | Getting set up: communiversity.studio, c2o.live and Brightspace | 1 | before class 1 | 4 | 2 |
+| `V-CRS-02` | `NEW-MCR` | Our Mission Concept Review: five slides, one minute | 1 | homework of week 1 | 5 | 1 |
+| `V-SCDF-25` | `NEW-EXPORT-01` | Exporting your decision log | 1 | homework of week 1 | 3 | 1 |
+| `V-SEAT-01` | `NEW-SEAT-TL` | Your subteam: Team leader | 2 | homework of week 2 (your own subteam); the others by week 4 | 5 | 1 |
+| `V-SEAT-02` | `NEW-SEAT-SYS` | Your subteam: Systems | 2 | homework of week 2 (your own subteam); the others by week 4 | 5 | 1 |
+| `V-SEAT-03` | `NEW-SEAT-MA` | Your subteam: Mission analysis and operations | 2 | homework of week 2 (your own subteam); the others by week 4 | 5 | 1 |
+| `V-SEAT-04` | `NEW-SEAT-PL` | Your subteam: Payload | 2 | homework of week 2 (your own subteam); the others by week 4 | 5 | 1 |
+| `V-SEAT-05` | `NEW-SEAT-PWR` | Your subteam: Power | 2 | homework of week 2 (your own subteam); the others by week 4 | 5 | 1 |
+| `V-SEAT-06` | `NEW-SEAT-AOCS` | Your subteam: Attitude and orbit control | 2 | homework of week 2 (your own subteam); the others by week 4 | 5 | 1 |
+| `V-SEAT-07` | `NEW-SEAT-COM` | Your subteam: Communications and on-board data handling | 2 | homework of week 2 (your own subteam); the others by week 4 | 5 | 1 |
+| `V-SEAT-08` | `NEW-SEAT-TH` | Your subteam: Thermal | 2 | homework of week 2 (your own subteam); the others by week 4 | 5 | 1 |
+| `V-SEAT-09` | `NEW-SEAT-STR` | Your subteam: Structures and configuration | 2 | homework of week 2 (your own subteam); the others by week 4 | 5 | 1 |
+| `V-SEAT-10` | `NEW-SEAT-PROP` | Your subteam: Propulsion | 2 | homework of week 2 (your own subteam); the others by week 4 | 5 | 2 |
+| `V-SEAT-11` | `NEW-SEAT-COST` | Your subteam: Cost and risk | 2 | homework of week 2 (your own subteam); the others by week 4 | 5 | 2 |
+| `V-CRS-03` | `NEW-PDR` | The Preliminary Design Review in this course | 3 | homework of week 3 | 6 | 1 |
+| `V-SCDF-26` | `NEW-EXPORT-02` | Exporting content from SpaceCDF for the PDR | 4 | homework of week 4 | 5 | 1 |
+| `V-OPS-14` | `NEW-OPS-INTRO` | Introduction to operations: from the design to the control room | 6 | homework of week 6 | 6 | 1 |
+| `V-OPS-15` | `NEW-OPS-TOOLS` | A tour of the operations tools | 6 | homework of week 6 | 7 | 1 |
+| `V-OPS-16` | `NEW-OPS-TEAMS` | Seven positions, two teams, and the observer | 7 | homework of week 7 | 5 | 1 |
+| `V-CNSL-01` | `NEW-CONSOLE-FD` | At the console: Flight Director | 8 | homework of week 8 (your own position) | 6 | 1 |
+| `V-CNSL-02` | `NEW-CONSOLE-EPS` | At the console: Power and Thermal | 8 | homework of week 8 (your own position) | 6 | 1 |
+| `V-CNSL-03` | `NEW-CONSOLE-FDYN` | At the console: Flight Dynamics (AOCS) | 8 | homework of week 8 (your own position) | 6 | 1 |
+| `V-CNSL-04` | `NEW-CONSOLE-TTC` | At the console: TT&C | 8 | homework of week 8 (your own position) | 6 | 1 |
+| `V-CNSL-05` | `NEW-CONSOLE-PAY` | At the console: Payload Operations | 8 | homework of week 8 (your own position) | 6 | 1 |
+| `V-CNSL-06` | `NEW-CONSOLE-FDIR` | At the console: FDIR / Systems | 8 | homework of week 8 (your own position) | 6 | 1 |
+| `V-CNSL-07` | `NEW-CONSOLE-PROP` | At the console: Propulsion | 8 | homework of week 8 (your own position) | 6 | 1 |
+| `V-CRS-04` | `NEW-SIM-BRIEF` | Simulation day: how the session runs | 9 | homework of week 9 | 5 | 1 |
+| `V-CRS-05` | `NEW-PORTFOLIO` | The individual reflective portfolio | 11 | homework of week 11 | 5 | 2 |
 
+## `V-CRS-01` Getting set up: communiversity.studio, c2o.live and Brightspace
+
+- Working id: `NEW-ONBOARD`
 - Purpose: So that set-up in class 1 fits in 25 minutes.
 - Audience: all students, before the first class
 - Length: about 4 minutes
@@ -52,8 +55,9 @@ House rules for the scripts: plain wording, no slogans, the same term for the sa
   - where the weekly notice appears and when (Mondays 20:45)
   - nothing graded is ever uploaded to the course site
 
-## `NEW-MCR` Our Mission Concept Review: five slides, one minute
+## `V-CRS-02` Our Mission Concept Review: five slides, one minute
 
+- Working id: `NEW-MCR`
 - Purpose: Explains what an MCR is in a real programme, and what this course's light version asks of each person.
 - Audience: all students
 - Length: about 5 minutes
@@ -65,8 +69,9 @@ House rules for the scripts: plain wording, no slogans, the same term for the sa
   - one minute in total, strict timer, one merged class deck, slides advance on their own every 12 seconds
   - what the marking guide looks for; how to submit the PDF in Brightspace by Thursday 23:59; the AI-use note
 
-## `NEW-EXPORT-01` Exporting your decision log
+## `V-SCDF-25` Exporting your decision log
 
+- Working id: `NEW-EXPORT-01`
 - Purpose: The decision log is submitted every week; this shows the export once, slowly.
 - Audience: all students
 - Length: about 3 minutes
@@ -78,8 +83,9 @@ House rules for the scripts: plain wording, no slogans, the same term for the sa
   - name the file ON27_W01_DL_Familyname_Givenname.pdf and upload it to Brightspace
   - export at the end of every class; do not leave it to Thursday night
 
-## `NEW-SEAT-TL` Your subteam: Team leader
+## `V-SEAT-01` Your subteam: Team leader
 
+- Working id: `NEW-SEAT-TL`
 - Purpose: Introduces the Team leader role before the subteam weeks.
 - Audience: students assigned to Team leader; everyone by week 4
 - Length: about 5 minutes
@@ -93,8 +99,9 @@ House rules for the scripts: plain wording, no slogans, the same term for the sa
   - your first three tasks in week 3 and where they are in the tool
   - who you will need to talk to in the first hour
 
-## `NEW-SEAT-SYS` Your subteam: Systems
+## `V-SEAT-02` Your subteam: Systems
 
+- Working id: `NEW-SEAT-SYS`
 - Purpose: Introduces the Systems role before the subteam weeks.
 - Audience: students assigned to Systems; everyone by week 4
 - Length: about 5 minutes
@@ -108,8 +115,9 @@ House rules for the scripts: plain wording, no slogans, the same term for the sa
   - your first three tasks in week 3 and where they are in the tool
   - who you will need to talk to in the first hour
 
-## `NEW-SEAT-MA` Your subteam: Mission analysis and operations
+## `V-SEAT-03` Your subteam: Mission analysis and operations
 
+- Working id: `NEW-SEAT-MA`
 - Purpose: Introduces the Mission analysis and operations role before the subteam weeks.
 - Audience: students assigned to Mission analysis and operations; everyone by week 4
 - Length: about 5 minutes
@@ -123,8 +131,9 @@ House rules for the scripts: plain wording, no slogans, the same term for the sa
   - your first three tasks in week 3 and where they are in the tool
   - who you will need to talk to in the first hour
 
-## `NEW-SEAT-PL` Your subteam: Payload
+## `V-SEAT-04` Your subteam: Payload
 
+- Working id: `NEW-SEAT-PL`
 - Purpose: Introduces the Payload role before the subteam weeks.
 - Audience: students assigned to Payload; everyone by week 4
 - Length: about 5 minutes
@@ -138,8 +147,9 @@ House rules for the scripts: plain wording, no slogans, the same term for the sa
   - your first three tasks in week 3 and where they are in the tool
   - who you will need to talk to in the first hour
 
-## `NEW-SEAT-PWR` Your subteam: Power
+## `V-SEAT-05` Your subteam: Power
 
+- Working id: `NEW-SEAT-PWR`
 - Purpose: Introduces the Power role before the subteam weeks.
 - Audience: students assigned to Power; everyone by week 4
 - Length: about 5 minutes
@@ -153,8 +163,9 @@ House rules for the scripts: plain wording, no slogans, the same term for the sa
   - your first three tasks in week 3 and where they are in the tool
   - who you will need to talk to in the first hour
 
-## `NEW-SEAT-AOCS` Your subteam: Attitude and orbit control
+## `V-SEAT-06` Your subteam: Attitude and orbit control
 
+- Working id: `NEW-SEAT-AOCS`
 - Purpose: Introduces the Attitude and orbit control role before the subteam weeks.
 - Audience: students assigned to Attitude and orbit control; everyone by week 4
 - Length: about 5 minutes
@@ -168,8 +179,9 @@ House rules for the scripts: plain wording, no slogans, the same term for the sa
   - your first three tasks in week 3 and where they are in the tool
   - who you will need to talk to in the first hour
 
-## `NEW-SEAT-COM` Your subteam: Communications and on-board data handling
+## `V-SEAT-07` Your subteam: Communications and on-board data handling
 
+- Working id: `NEW-SEAT-COM`
 - Purpose: Introduces the Communications and on-board data handling role before the subteam weeks.
 - Audience: students assigned to Communications and on-board data handling; everyone by week 4
 - Length: about 5 minutes
@@ -183,8 +195,9 @@ House rules for the scripts: plain wording, no slogans, the same term for the sa
   - your first three tasks in week 3 and where they are in the tool
   - who you will need to talk to in the first hour
 
-## `NEW-SEAT-TH` Your subteam: Thermal
+## `V-SEAT-08` Your subteam: Thermal
 
+- Working id: `NEW-SEAT-TH`
 - Purpose: Introduces the Thermal role before the subteam weeks.
 - Audience: students assigned to Thermal; everyone by week 4
 - Length: about 5 minutes
@@ -198,8 +211,9 @@ House rules for the scripts: plain wording, no slogans, the same term for the sa
   - your first three tasks in week 3 and where they are in the tool
   - who you will need to talk to in the first hour
 
-## `NEW-SEAT-STR` Your subteam: Structures and configuration
+## `V-SEAT-09` Your subteam: Structures and configuration
 
+- Working id: `NEW-SEAT-STR`
 - Purpose: Introduces the Structures and configuration role before the subteam weeks.
 - Audience: students assigned to Structures and configuration; everyone by week 4
 - Length: about 5 minutes
@@ -213,8 +227,9 @@ House rules for the scripts: plain wording, no slogans, the same term for the sa
   - your first three tasks in week 3 and where they are in the tool
   - who you will need to talk to in the first hour
 
-## `NEW-SEAT-PROP` Your subteam: Propulsion
+## `V-SEAT-10` Your subteam: Propulsion
 
+- Working id: `NEW-SEAT-PROP`
 - Purpose: Introduces the Propulsion role before the subteam weeks.
 - Audience: students assigned to Propulsion; everyone by week 4
 - Length: about 5 minutes
@@ -228,8 +243,9 @@ House rules for the scripts: plain wording, no slogans, the same term for the sa
   - your first three tasks in week 3 and where they are in the tool
   - who you will need to talk to in the first hour
 
-## `NEW-SEAT-COST` Your subteam: Cost and risk
+## `V-SEAT-11` Your subteam: Cost and risk
 
+- Working id: `NEW-SEAT-COST`
 - Purpose: Introduces the Cost and risk role before the subteam weeks.
 - Audience: students assigned to Cost and risk; everyone by week 4
 - Length: about 5 minutes
@@ -243,8 +259,9 @@ House rules for the scripts: plain wording, no slogans, the same term for the sa
   - your first three tasks in week 3 and where they are in the tool
   - who you will need to talk to in the first hour
 
-## `NEW-PDR` The Preliminary Design Review in this course
+## `V-CRS-03` The Preliminary Design Review in this course
 
+- Working id: `NEW-PDR`
 - Purpose: Describes the week 6 PDR: who presents what, how it is graded, what the report contains.
 - Audience: all students
 - Length: about 6 minutes
@@ -256,8 +273,9 @@ House rules for the scripts: plain wording, no slogans, the same term for the sa
   - the report: one team document with a named section per subteam, built from the tool's review package
   - the rubric rows and the levels; the individual reflection due the same Thursday
 
-## `NEW-EXPORT-02` Exporting content from SpaceCDF for the PDR
+## `V-SCDF-26` Exporting content from SpaceCDF for the PDR
 
+- Working id: `NEW-EXPORT-02`
 - Purpose: Shows every export the PDR report and deck draw on, and what each contains.
 - Audience: all students
 - Length: about 5 minutes
@@ -269,8 +287,9 @@ House rules for the scripts: plain wording, no slogans, the same term for the sa
   - what the tool does not export and has to be written by the subteam
   - naming and where each export goes in the report template
 
-## `NEW-OPS-INTRO` Introduction to operations: from the design to the control room
+## `V-OPS-14` Introduction to operations: from the design to the control room
 
+- Working id: `NEW-OPS-INTRO`
 - Purpose: Opens the second half of the course.
 - Audience: all students
 - Length: about 6 minutes
@@ -282,8 +301,9 @@ House rules for the scripts: plain wording, no slogans, the same term for the sa
   - procedure cards and why operators follow them
   - what weeks 7 to 11 will ask of you
 
-## `NEW-OPS-TOOLS` A tour of the operations tools
+## `V-OPS-15` A tour of the operations tools
 
+- Working id: `NEW-OPS-TOOLS`
 - Purpose: So that week 7's tool walkthrough starts from recognition.
 - Audience: all students
 - Length: about 7 minutes
@@ -295,8 +315,9 @@ House rules for the scripts: plain wording, no slogans, the same term for the sa
   - the operations logbook and its export
   - the simulator runs only in timetabled slots; where to see your next slot
 
-## `NEW-OPS-TEAMS` Seven positions, two teams, and the observer
+## `V-OPS-16` Seven positions, two teams, and the observer
 
+- Working id: `NEW-OPS-TEAMS`
 - Purpose: Explains how Garnet and Grey work, what sharing a position means, and what an observer does.
 - Audience: all students
 - Length: about 5 minutes
@@ -308,8 +329,9 @@ House rules for the scripts: plain wording, no slogans, the same term for the sa
   - what a useful observation looks like (time, what happened, what the operator did, effect)
   - the observation log export and where it is submitted
 
-## `NEW-CONSOLE-FD` At the console: Flight Director
+## `V-CNSL-01` At the console: Flight Director
 
+- Working id: `NEW-CONSOLE-FD`
 - Purpose: Shows the Flight Director console in use during LEOP and commissioning.
 - Audience: operators and observers of Flight Director in both teams
 - Length: about 6 minutes
@@ -323,8 +345,9 @@ House rules for the scripts: plain wording, no slogans, the same term for the sa
   - what to say on the loop and when
   - what the observer of this position should watch for
 
-## `NEW-CONSOLE-EPS` At the console: Power and Thermal
+## `V-CNSL-02` At the console: Power and Thermal
 
+- Working id: `NEW-CONSOLE-EPS`
 - Purpose: Shows the Power and Thermal console in use during LEOP and commissioning.
 - Audience: operators and observers of Power and Thermal in both teams
 - Length: about 6 minutes
@@ -338,8 +361,9 @@ House rules for the scripts: plain wording, no slogans, the same term for the sa
   - what to say on the loop and when
   - what the observer of this position should watch for
 
-## `NEW-CONSOLE-FDYN` At the console: Flight Dynamics (AOCS)
+## `V-CNSL-03` At the console: Flight Dynamics (AOCS)
 
+- Working id: `NEW-CONSOLE-FDYN`
 - Purpose: Shows the Flight Dynamics (AOCS) console in use during LEOP and commissioning.
 - Audience: operators and observers of Flight Dynamics (AOCS) in both teams
 - Length: about 6 minutes
@@ -353,8 +377,9 @@ House rules for the scripts: plain wording, no slogans, the same term for the sa
   - what to say on the loop and when
   - what the observer of this position should watch for
 
-## `NEW-CONSOLE-TTC` At the console: TT&C
+## `V-CNSL-04` At the console: TT&C
 
+- Working id: `NEW-CONSOLE-TTC`
 - Purpose: Shows the TT&C console in use during LEOP and commissioning.
 - Audience: operators and observers of TT&C in both teams
 - Length: about 6 minutes
@@ -368,8 +393,9 @@ House rules for the scripts: plain wording, no slogans, the same term for the sa
   - what to say on the loop and when
   - what the observer of this position should watch for
 
-## `NEW-CONSOLE-PAY` At the console: Payload Operations
+## `V-CNSL-05` At the console: Payload Operations
 
+- Working id: `NEW-CONSOLE-PAY`
 - Purpose: Shows the Payload Operations console in use during LEOP and commissioning.
 - Audience: operators and observers of Payload Operations in both teams
 - Length: about 6 minutes
@@ -383,8 +409,9 @@ House rules for the scripts: plain wording, no slogans, the same term for the sa
   - what to say on the loop and when
   - what the observer of this position should watch for
 
-## `NEW-CONSOLE-FDIR` At the console: FDIR / Systems
+## `V-CNSL-06` At the console: FDIR / Systems
 
+- Working id: `NEW-CONSOLE-FDIR`
 - Purpose: Shows the FDIR / Systems console in use during LEOP and commissioning.
 - Audience: operators and observers of FDIR / Systems in both teams
 - Length: about 6 minutes
@@ -398,8 +425,9 @@ House rules for the scripts: plain wording, no slogans, the same term for the sa
   - what to say on the loop and when
   - what the observer of this position should watch for
 
-## `NEW-CONSOLE-PROP` At the console: Propulsion
+## `V-CNSL-07` At the console: Propulsion
 
+- Working id: `NEW-CONSOLE-PROP`
 - Purpose: Shows the Propulsion console in use during LEOP and commissioning.
 - Audience: operators and observers of Propulsion in both teams
 - Length: about 6 minutes
@@ -413,8 +441,9 @@ House rules for the scripts: plain wording, no slogans, the same term for the sa
   - what to say on the loop and when
   - what the observer of this position should watch for
 
-## `NEW-SIM-BRIEF` Simulation day: how the session runs
+## `V-CRS-04` Simulation day: how the session runs
 
+- Working id: `NEW-SIM-BRIEF`
 - Purpose: Sets expectations for weeks 10 and 11 for operators and observers.
 - Audience: all students
 - Length: about 5 minutes
@@ -426,8 +455,9 @@ House rules for the scripts: plain wording, no slogans, the same term for the sa
   - what observers produce: the observation log during, the critique report by Thursday
   - what to bring, when to arrive, what to export before leaving
 
-## `NEW-PORTFOLIO` The individual reflective portfolio
+## `V-CRS-05` The individual reflective portfolio
 
+- Working id: `NEW-PORTFOLIO`
 - Purpose: Explains the two portfolio briefs before the week 12 discussion.
 - Audience: all students
 - Length: about 5 minutes

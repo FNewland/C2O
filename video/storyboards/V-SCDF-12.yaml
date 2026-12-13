@@ -15,7 +15,7 @@ summary:
 apps:
   spacecdf: default
 ties:
-  worksheets: [LW-2.1/C]
+  worksheets: [LW-2.2/C]
   decisions: [D-2.1-BASELINE, D-2.1-FLOWDOWN]
 sources:
   - design/docs/dev/DESIGN_SCRIPT_V2.md (scenes 2.6, 3.1)

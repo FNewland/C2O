@@ -24,8 +24,8 @@ import { HomeFrame } from '../components/ui/HomeFrame'
 import { useSeatStore } from '../seats/api'
 import { useWhereStore } from '../where/where'
 import { LogbookBanner, LogbookButton, RecordDecision, useLogbookUI } from '../logbook'
-import { MissionDefinitionFields } from './MissionDefinitionFields'
-import { defaultMissionDef, toRequirements, validateDraft, type MissionDefDraft } from './missionDef'
+import { CreateMissionChoices } from './CreateMissionChoices'
+import { choicesToRequirements, defaultChoices, useMissionChoices, type ChoiceReasons, type ChoiceValues } from './missionChoices'
 import { loadProjectFile } from './projectFile'
 
 const API = '/api'
@@ -161,12 +161,14 @@ export function MissionWizard() {
 
   // Step 4: Architecture
   const [selectedArch, setSelectedArch] = useState('single-leo')
-  // Orbit, payload, class, lifetime, launch / disposal, link (editable later: Traceability › Mission need)
-  const [missionDef, setMissionDef] = useState<MissionDefDraft>(defaultMissionDef)
-  const lifetime = missionDef.design_lifetime_years
-  const massTarget = missionDef.target_mass_kg
-  const defErrors = validateDraft(missionDef)
-  // Seats (WP9): team size chosen at creation; "solo" = no seats (everyone edits everything).
+  // WP6 (winter 2027): only the three choices that can be made now (spacecraft type, orbit type,
+  // launch option). The rest is chosen later in the flow; all three can be changed again.
+  const choicesDoc = useMissionChoices()
+  const [choices, setChoices] = useState<ChoiceValues | null>(null)
+  const [choiceReasons, setChoiceReasons] = useState<ChoiceReasons>({})
+  const choiceValues: ChoiceValues = choices ?? defaultChoices(choicesDoc)
+  const defErrors: string[] = []
+  // Roles in the room (WP6): how many roles; people are put in roles afterwards (several per role).
   const [teamSize, setTeamSize] = useState<string>('9')
   const [optionalSeats, setOptionalSeats] = useState<string[]>([])
 
@@ -208,7 +210,7 @@ export function MissionWizard() {
           requirements: {
             name,
             mission_type: missionType,
-            ...toRequirements(missionDef),
+            ...choicesToRequirements(choicesDoc, choiceValues),
             target_cost_meur: 2,
             // Stations with coordinates are added in Analyses › Ground segment (elements)
             ground_stations: [],
@@ -237,6 +239,7 @@ export function MissionWizard() {
             selection_rationale: selectionRationale,
             conops_summary: '',
           },
+          choice_rationale: Object.fromEntries(Object.entries(choiceReasons).filter(([, v]) => (v ?? '').trim())),
         }),
       })
       if (!studyRes.ok) { void showAlert(i18n.t('Failed to create study')); return }
@@ -248,7 +251,8 @@ export function MissionWizard() {
       const tree = await fetch(`${API}/studies/${studyId}/product-tree/default`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ architecture: selectedArch, mission_name: name, spacecraft_class: missionDef.spacecraft_class }),
+        // WP7: no mass or power of the tool's choosing on the subsystem blocks; each subteam enters its own
+        body: JSON.stringify({ architecture: selectedArch, mission_name: name, spacecraft_class: choiceValues.spacecraft_class, with_estimates: false }),
       }).then(r => (r.ok ? r.json() : null))
       const missionEl = { id: tree?.mission_id as string | undefined }
 
@@ -277,6 +281,10 @@ export function MissionWizard() {
         })
         useSeatStore.getState().setDrawer('seats')
       }
+
+      // WP6: the decisions recorded in the wizard (problem, alternatives, architecture) join the
+      // new study's decision log, so this week's export holds them
+      await fetch(`${API}/studies/${encodeURIComponent(studyId)}/team/decisions/import-logbook`, { method: 'POST' }).catch(() => null)
 
       setStudyId(studyId)
       qc.invalidateQueries()
@@ -587,23 +595,25 @@ export function MissionWizard() {
               chosen: a.id === selectedArch || undefined,
             })),
             choice: t(ARCH_PRESET_NAMES[selectedArch]),
-            evidence: [
-              { label: t('Design Lifetime (years)'), value: Number(lifetime) || lifetime },
-              { label: t('Target Mass (kg)'), value: Number(massTarget) || massTarget },
-            ],
+            evidence: (choicesDoc?.choices ?? []).map(c => ({
+              label: i18n.language.startsWith('fr') ? c.label.fr : c.label.en,
+              value: (() => { const o = c.options.find(x => x.value === choiceValues[c.key]); return o ? (i18n.language.startsWith('fr') ? o.label.fr : o.label.en) : choiceValues[c.key] })(),
+            })),
           })} />
         </div>
-        <div className="t-12 c-2 mb-1">
-          {t('Mission definition: the values every analysis starts from. You can change them later in Traceability › Mission need.')}
-        </div>
-        <MissionDefinitionFields value={missionDef} onChange={setMissionDef} />
+        <h2 className="t-15 w-600 mt-3 mb-1">{t('Three choices you can make now')}</h2>
+        <p className="t-12 c-2 mb-2">
+          {t('Each can be changed later, at mission level, by the role that owns it. Every change goes into the decision log with your name and role.')}
+        </p>
+        <CreateMissionChoices doc={choicesDoc} value={choiceValues} onChange={setChoices}
+          reasons={choiceReasons} onReason={setChoiceReasons} />
         {defErrors.length > 0 && (
           <ul className="m-0 pl-4 c-alarm t-12 mt-1" role="alert">
             {defErrors.map(e => <li key={e}>{t(e)}</li>)}
           </ul>
         )}
         <div className="flex wrap ai-e gap-2 mt-2">
-          <Field label={t('Team size (seats)')} hint={t('Each person takes a seat that owns its parameters. Changing another seat\u2019s value sends it to them for review.')}>
+          <Field label={t('Roles in the room')} hint={t('How many design roles the team uses. You then put any number of people in each role; one person may hold several.')}>
             <select className="c2o-select" value={teamSize} onChange={e => setTeamSize(e.target.value)} data-testid="wizard-team-size">
               <option value="solo">{t('Solo (no seats)')}</option>
               {(seatCatalogue?.presets ?? []).map(p => <option key={p.id} value={p.id}>{i18n.language.startsWith('fr') ? p.label.fr : p.label.en}</option>)}

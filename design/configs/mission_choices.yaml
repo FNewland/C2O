@@ -1,0 +1,107 @@
+# The three choices made on the "Create mission & start design" page (WP6, winter 2027).
+#
+# Owner's brief (11 Dec 2026): at that point a team can choose the spacecraft type, the orbit
+# type and the launch option; payload, communications link, lifetime, mass target and disposal
+# are chosen later in the flow. Each choice carries a short explanation, what it affects later,
+# the textbook section and the course video, and where it can be changed again.
+#
+# One source of truth: study.requirements (spacecraft_class, orbit.orbit_type, launch_option),
+# written only through PATCH /api/studies/{id}/mission (services/mission_definition.py). Every
+# change of one of these three is recorded in the study decision log (seats/decision_log.py)
+# with the person and the role, whichever screen made it.
+#
+# Links: book sections refer to the open textbook D1 "Concurrent Spacecraft Design" (published on
+# c2o.live/books as e-books, January 2027); videos to c2o.live/videos/<id lower case>/ (WP3).
+# SPACECDF_PUBLIC_BASE overrides https://c2o.live for both.
+
+version: 1
+
+choices:
+  - key: spacecraft_class
+    field: spacecraft_class
+    owner_seat: systems_engineer
+    label: {en: "Spacecraft type", fr: "Type d’engin spatial"}
+    question: {en: "What size of spacecraft fits the mission?", fr: "Quelle taille d’engin spatial convient à la mission ?"}
+    explain:
+      en: "The spacecraft type sets the size class: a CubeSat (nano, under 10 kg) or a larger platform. It fixes the starting mass, power and volume the design works within, and which parts in the catalogue fit."
+      fr: "Le type d’engin spatial fixe la classe de taille : un CubeSat (nano, moins de 10 kg) ou une plateforme plus grande. Il donne la masse, la puissance et le volume de départ dans lesquels la conception s’inscrit, et les pièces du catalogue qui conviennent."
+    affects:
+      en: ["Mass and power budgets and their margins", "Which catalogue parts fit (deployer, solar panels, reaction wheels)", "Cost model and launch options that accept it"]
+      fr: ["Bilans de masse et de puissance et leurs marges", "Pièces du catalogue qui conviennent (éjecteur, panneaux solaires, roues de réaction)", "Modèle de coûts et options de lancement qui l’acceptent"]
+    change_later:
+      en: "Traceability › Mission need › Edit, or the Systems role through a proposal."
+      fr: "Traçabilité › Besoin de mission › Modifier, ou le rôle Ingénierie système par une proposition."
+    book: [{volume: D1, section: "3.5.3", title: {en: "CDS Rev 14: form factors", fr: "CDS rév. 14 : formats"}},
+           {volume: D1, section: "8", title: {en: "Architecture, interfaces and budgets", fr: "Architecture, interfaces et bilans"}}]
+    videos: [{id: V-SCDF-08, title: {en: "Defining the mission from a proposal", fr: "Définir la mission à partir d’une proposition"}}]
+    default: nano
+    options:
+      - {value: nano, label: {en: "Nano (CubeSat, under 10 kg)", fr: "Nano (CubeSat, moins de 10 kg)"}, note: {en: "1U to 12U; the class the course designs", fr: "De 1U à 12U ; la classe conçue dans le cours"}}
+      - {value: micro, label: {en: "Micro (10 to 100 kg)", fr: "Micro (10 à 100 kg)"}, note: {en: "ESPA-class rideshare", fr: "Covoiturage de classe ESPA"}}
+      - {value: small, label: {en: "Small (100 to 500 kg)", fr: "Petit (100 à 500 kg)"}, note: {en: "", fr: ""}}
+      - {value: medium, label: {en: "Medium (500 to 1000 kg)", fr: "Moyen (500 à 1000 kg)"}, note: {en: "", fr: ""}}
+      - {value: large, label: {en: "Large (over 1000 kg)", fr: "Grand (plus de 1000 kg)"}, note: {en: "", fr: ""}}
+
+  - key: orbit_type
+    field: orbit.orbit_type
+    owner_seat: mission_analyst
+    label: {en: "Orbit type", fr: "Type d’orbite"}
+    question: {en: "Which family of orbits serves the need?", fr: "Quelle famille d’orbites répond au besoin ?"}
+    explain:
+      en: "The orbit type is the family of orbits: sun-synchronous, another low Earth orbit, or a higher one. The exact altitude and inclination come later, from the orbit trade at mission level."
+      fr: "Le type d’orbite est la famille d’orbites : héliosynchrone, autre orbite basse ou orbite plus haute. L’altitude et l’inclinaison exactes viennent plus tard, du compromis d’orbite au niveau mission."
+    affects:
+      en: ["Eclipse length, so the power and thermal design", "Ground contact time, so the data budget", "Radiation dose and orbital lifetime (debris rules)"]
+      fr: ["Durée des éclipses, donc la conception puissance et thermique", "Temps de contact avec le sol, donc le bilan de données", "Dose de rayonnement et durée de vie orbitale (règles sur les débris)"]
+    change_later:
+      en: "Decide › Orbit Trade Study (Apply), or Traceability › Mission need › Edit."
+      fr: "Décider › Étude de compromis d’orbite (Appliquer), ou Traçabilité › Besoin de mission › Modifier."
+    book: [{volume: D1, section: "7.3", title: {en: "Orbit selection trade-offs", fr: "Compromis de choix d’orbite"}},
+           {volume: D1, section: "7.3.2", title: {en: "Debris compliance rules", fr: "Règles de conformité sur les débris"}}]
+    videos: [{id: V-DES-05, title: {en: "Choosing an orbit", fr: "Choisir une orbite"}}]
+    default: sso
+    options:
+      - {value: sso, label: {en: "Sun-synchronous (SSO)", fr: "Héliosynchrone (SSO)"}, note: {en: "Same local time at each pass; most Earth-observation missions", fr: "Même heure locale à chaque passage ; la plupart des missions d’observation de la Terre"},
+         orbit: {altitude_km: 500, ltan: "10:30"}}
+      - {value: leo, label: {en: "Low Earth orbit (LEO), not sun-synchronous", fr: "Orbite basse (LEO), non héliosynchrone"}, note: {en: "For example the 51.6° orbit of an ISS deployment", fr: "Par exemple l’orbite à 51,6° d’un déploiement depuis l’ISS"},
+         orbit: {altitude_km: 420, inclination_deg: 51.6, ltan: null}}
+      - {value: meo, label: {en: "Medium Earth orbit (MEO)", fr: "Orbite moyenne (MEO)"}, note: {en: "Navigation constellations", fr: "Constellations de navigation"},
+         orbit: {altitude_km: 20200, inclination_deg: 55, ltan: null}}
+      - {value: geo, label: {en: "Geostationary (GEO)", fr: "Géostationnaire (GEO)"}, note: {en: "", fr: ""},
+         orbit: {altitude_km: 35786, inclination_deg: 0, ltan: null}}
+      - {value: heo, label: {en: "Highly elliptical (HEO)", fr: "Hautement elliptique (HEO)"}, note: {en: "Long dwell over the Arctic", fr: "Long séjour au-dessus de l’Arctique"},
+         orbit: {altitude_km: 20000, inclination_deg: 63.4, ltan: null}}
+
+  - key: launch_option
+    field: launch_option
+    owner_seat: mission_analyst
+    label: {en: "Launch option", fr: "Option de lancement"}
+    question: {en: "How does the spacecraft get to orbit?", fr: "Comment l’engin spatial rejoint-il son orbite ?"}
+    explain:
+      en: "The launch option is how the spacecraft reaches orbit: a shared ride with other satellites, a release from the space station, or a launcher of its own. It limits the orbits on offer and sets the loads and the deployer the structure must meet."
+      fr: "L’option de lancement est la façon dont l’engin spatial rejoint son orbite : un vol partagé avec d’autres satellites, un largage depuis la station spatiale ou un lanceur dédié. Elle limite les orbites possibles et fixe les charges et l’éjecteur auxquels la structure doit répondre."
+    affects:
+      en: ["The orbits on offer and the launch date", "Launch loads, the deployer and the structure", "Cost and the launch licensing steps"]
+      fr: ["Orbites possibles et date de lancement", "Charges au lancement, éjecteur et structure", "Coût et démarches de licence de lancement"]
+    change_later:
+      en: "Traceability › Mission need › Edit, or the Mission analysis role through a proposal."
+      fr: "Traçabilité › Besoin de mission › Modifier, ou le rôle Analyse de mission par une proposition."
+    book: [{volume: D1, section: "3.5.4", title: {en: "Rideshare launch interfaces", fr: "Interfaces de lancement en covoiturage"}},
+           {volume: D1, section: "7.5", title: {en: "Hohmann transfer and deorbit", fr: "Transfert de Hohmann et désorbitation"}}]
+    videos: [{id: V-SCDF-08, title: {en: "Defining the mission from a proposal", fr: "Définir la mission à partir d’une proposition"}}]
+    default: rideshare_sso
+    options:
+      - {value: rideshare_sso, label: {en: "Rideshare to sun-synchronous orbit", fr: "Covoiturage vers une orbite héliosynchrone"}, note: {en: "Several flights a year; the orbit is the one the main payload needs", fr: "Plusieurs vols par an ; l’orbite est celle de la charge principale"}, orbits: [sso], vehicle: "Rideshare to SSO (CubeSat deployer)"}
+      - {value: iss_deployment, label: {en: "Release from the space station", fr: "Largage depuis la station spatiale"}, note: {en: "About 420 km at 51.6°; a short orbital life", fr: "Environ 420 km à 51,6° ; une courte vie en orbite"}, orbits: [leo], vehicle: "ISS cargo flight, release from a CubeSat deployer"}
+      - {value: rideshare_leo, label: {en: "Rideshare to another low Earth orbit", fr: "Covoiturage vers une autre orbite basse"}, note: {en: "Fewer flights; the inclination is fixed by the main payload", fr: "Moins de vols ; l’inclinaison est fixée par la charge principale"}, orbits: [leo, sso], vehicle: "Rideshare to LEO (CubeSat deployer)"}
+      - {value: rideshare_tug, label: {en: "Rideshare, then an orbital transfer vehicle", fr: "Covoiturage, puis un véhicule de transfert orbital"}, note: {en: "The transfer vehicle places the spacecraft in its own orbit", fr: "Le véhicule de transfert place l’engin spatial sur sa propre orbite"}, orbits: [sso, leo], vehicle: "Rideshare with an orbital transfer vehicle"}
+      - {value: dedicated_small, label: {en: "Dedicated small launcher", fr: "Petit lanceur dédié"}, note: {en: "Any low orbit and date, at a much higher cost", fr: "N’importe quelle orbite basse et date, pour un coût bien plus élevé"}, orbits: [sso, leo], vehicle: "Dedicated small launcher"}
+      - {value: rideshare_gto, label: {en: "Rideshare to geostationary transfer orbit", fr: "Covoiturage vers l’orbite de transfert géostationnaire"}, note: {en: "For higher orbits; needs propulsion", fr: "Pour les orbites hautes ; demande une propulsion"}, orbits: [geo, heo, meo], vehicle: "Rideshare to GTO"}
+
+# Chosen later in the flow (WP7 places them; docs/plan_2027-01/SPACECDF_HANDOFF.md):
+later:
+  - {key: altitude_inclination, label: {en: "Altitude, inclination and LTAN", fr: "Altitude, inclinaison et HLNA"}, where: {en: "Mission level: Decide › Orbit Trade Study", fr: "Niveau mission : Décider › Étude de compromis d’orbite"}}
+  - {key: payload, label: {en: "Payload", fr: "Charge utile"}, where: {en: "Mission and system level: the payload role, Analyses › Payload sizing", fr: "Niveaux mission et système : le rôle Charge utile, Analyses › Dimensionnement de la charge utile"}}
+  - {key: link, label: {en: "Communication link", fr: "Liaison de communication"}, where: {en: "Segment level: Comms & OBDH, link budget", fr: "Niveau segment : Communications et OBDH, bilan de liaison"}}
+  - {key: lifetime_mass, label: {en: "Design lifetime and mass target", fr: "Durée de vie et masse visée"}, where: {en: "Mission level: requirements with the Customer", fr: "Niveau mission : exigences avec le Client"}}
+  - {key: disposal, label: {en: "Disposal method", fr: "Méthode de fin de vie"}, where: {en: "Mission level after the orbit trade (lifetime and debris rules)", fr: "Niveau mission après le compromis d’orbite (durée de vie et règles sur les débris)"}}

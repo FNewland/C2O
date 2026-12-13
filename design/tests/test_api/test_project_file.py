@@ -242,6 +242,23 @@ async def build_rich_study(c, monkeypatch) -> tuple[str, dict]:
         "applicant": {"legal_name": "Example applicant"},
         "filings": [{"id": "ised_preconsultation", "status": "submitted", "submitted": "2026-11-10"}]}))
 
+    # verification planning (winter 2027): a person's entry accepted from the offer (logged in the
+    # team decision log), a second entry in orbit, and the model philosophy (verification_plans)
+    req0 = (await _ok(await c.get(f"/api/requirements/tree?study_id={sid}")))[0]
+    await _ok(await c.post(f"/api/requirements/{req0['id']}/verification", json={
+        "method": "A", "level": "spacecraft", "stage": "development", "activity": "Budget analysis",
+        "acceptance_criterion": "Within the allocation", "role": "systems_engineer",
+        "offer": {"method": "A", "level": "spacecraft", "stage": "development"}}))
+    e2 = await _ok(await c.post(f"/api/requirements/{req0['id']}/verification", json={
+        "method": "T", "level": "in_orbit", "stage": "in_orbit", "activity": "Commissioning check",
+        "acceptance_criterion": "Measured in orbit", "role": "systems_engineer"}))
+    await _ok(await c.put(f"/api/studies/{sid}/test-plan/philosophy", json={
+        "philosophy": "protoflight", "rationale": "One flight model with a flat-sat; heritage units"}))
+    # the test entry in a campaign (an ait_tests row: campaign_id, agreements_json), agreed by its role
+    camp = (await _ok(await c.get(f"/api/studies/{sid}/test-plan")))["campaigns"][-1]
+    await _ok(await c.post(f"/api/test-plan/campaigns/{camp['id']}/entries", json={"add": [e2["entry"]["id"]]}))
+    await _ok(await c.post(f"/api/test-plan/campaigns/{camp['id']}/agree", json={"role": "systems_engineer"}))
+
     await _legacy_rows(sid, eps["id"])
     await _wave3_rows(sid, eps["id"])
 
@@ -348,7 +365,7 @@ async def test_every_table_is_classified():
 async def test_round_trip_is_exact(client, rich):
     sid, _ = rich
     a = await _export(client, sid)
-    assert a["format"] == "spacecdf-project" and a["version"] == 2
+    assert a["format"] == "spacecdf-project" and a["version"] == 3
     # the seed touched every study-owned table
     empty = [t for t, rows in a["tables"].items() if not rows]
     assert empty == [], f"seed left tables empty: {empty}"
@@ -379,6 +396,18 @@ async def test_round_trip_is_exact(client, rich):
     assert all(e["context"]["study_id"] == new for e in b["logbook"])
     # 4. study object
     assert b["study"]["name"] == a["study"]["name"] == "EOSAT-1"
+    # verification planning travels (format 3): the entries with their origin and campaign, the
+    # campaign's agreement, the model philosophy and the decision log that recorded them
+    vb = [r for r in b["tables"]["verification_items"] if r.get("origin") == "person"]
+    assert len(vb) == 2 and sum(1 for r in vb if r.get("campaign_id")) == 1
+    assert {r["id"] for r in b["tables"]["ait_tests"]} >= {r["campaign_id"] for r in vb if r.get("campaign_id")}
+    assert any(r.get("agreements_json") for r in b["tables"]["ait_tests"])
+    assert [r["philosophy"] for r in b["tables"]["verification_plans"]] == ["protoflight"]
+    assert b["tables"]["verification_plans"][0]["study_id"] == new
+    assert {r["kind"] for r in b["tables"]["decision_log"]} >= {"verification"}
+    assert all(r["study_id"] == new for r in b["tables"]["decision_log"])
+    tp = await _ok(await client.get(f"/api/studies/{new}/test-plan"))
+    assert tp["plan"]["philosophy"] == "protoflight"
     # W8a / W11a tables travel (models, tests, settings, milestones, work packages)
     assert [len(b["tables"][t]) for t in ("ait_models", "ait_tests", "project_settings")] == [3, 12, 1]
     assert b["tables"]["project_settings"][0]["launch_provided"] and len(b["tables"]["work_packages"]) >= 10
@@ -478,7 +507,9 @@ WORKBENCH = [
 ]
 
 
-PRESENCE_KEYS = frozenset({"active_seat", "last_action", "last_action_at", "status", "last_seen", "online"})
+#: (WP6 role cards: ``active_count``, ``here`` and ``editing`` are counted from the same presence)
+PRESENCE_KEYS = frozenset({"active_seat", "last_action", "last_action_at", "status", "last_seen", "online",
+                           "active_count", "here", "editing"})
 
 
 #: endpoints whose lists the server orders by keys that contain ids (``target_key``, mode id):
@@ -604,6 +635,45 @@ def _map_value(v, id_map):
     m = IdMap("", "")
     m.ids = dict(id_map)
     return m.value(v)
+
+
+#: what format 3 added to version-2 files (verification planning, December 2026)
+_V3_TABLES = ("verification_plans", "decision_log")
+_V3_COLUMNS = {
+    "verification_items": ("origin", "stage", "test_kind", "activity", "role", "item_model", "waiver_reason",
+                           "decided_by", "decided_at", "campaign_id"),
+    "ait_tests": ("group_key", "owner_role", "depends_on_json", "plan_json", "agreements_json"),
+}
+
+
+async def test_a_version_2_file_still_imports(client, rich):
+    """A file written before format 3 (no verification plan or decision log; verification rows with
+    no origin, campaign or stage) imports without warnings; its verification rows are the V&V
+    analysis' generated rows, offers that count for nothing, as they were when it was written."""
+    sid, _ = rich
+    doc = await _export(client, sid)
+    old = json.loads(json.dumps(doc))
+    old["version"] = 2
+    for t in _V3_TABLES:
+        old["tables"].pop(t, None)
+    for t, cols in _V3_COLUMNS.items():
+        for r in old["tables"][t]:
+            for col in cols:
+                r.pop(col, None)
+    res = await _import(client, old)
+    assert not res["warnings"], res["warnings"]
+    new = res["id"]
+    b = await _export(client, new)
+    assert b["version"] == 3 and b["tables"]["verification_plans"] == []
+    assert len(b["tables"]["verification_items"]) == len(doc["tables"]["verification_items"])
+    assert all(not r.get("origin") and not r.get("campaign_id") for r in b["tables"]["verification_items"])
+    tp = await _ok(await client.get(f"/api/studies/{new}/test-plan"))
+    assert not tp["plan"].get("philosophy")
+    summ = await _ok(await client.get(f"/api/studies/{new}/verification/summary"))
+    assert summ["philosophy"] is None and summ["complete_ids"] == []
+    # a newer format is refused with a message that says so
+    r = await client.post("/api/studies/import", json={**doc, "version": 4})
+    assert r.status_code == 400 and "newer SpaceCDF" in r.text
 
 
 async def test_v1_browser_save_file_is_converted_without_duplicates(client, db_factory):

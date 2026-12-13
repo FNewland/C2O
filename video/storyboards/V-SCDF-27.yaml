@@ -1,0 +1,202 @@
+# Winter 2027: verification planning in SpaceCDF (owner ruling 11 December 2026, question 4 of
+# docs/plan_2027-01/SPACECDF_VERIFICATION.md). Not a WP1 NEW-… video: the id is the next free
+# V-SCDF id (V-SCDF-16 is retired, design/docs/dev/RECORDING_NOTES.md). Week 2, where the first
+# verification task opens; the same screens serve weeks 3 to 5.
+#
+# The screens landed on 11 December (docs/plan_2027-01/spacecdf_verification/ has the walk's
+# screenshots; design/tests/e2e/walk_verification.py drives the same selectors). Check the capture
+# once with a silent take, then remove ``hold`` and render French first:
+#   python -m c2ovideo build V-SCDF-27 --tts silence --lang en
+id: V-SCDF-27
+week: 2
+length_min: 5
+audience: all
+hold: "check the capture once with a silent take: the verification screens landed on 11 December (docs/plan_2027-01/spacecdf_verification)"
+title:
+  en: "Saying how each requirement will be checked"
+  fr: "Dire comment chaque exigence sera vérifiée"
+summary:
+  en: "Each requirement says how it will be checked: by which method, at which level, at which stage, on which model and by whom. The video writes two checks on one requirement, reads the verification matrix and its gaps, and builds a first test plan that the team corrects and agrees."
+  fr: "Chaque exigence dit comment elle sera vérifiée : par quelle méthode, à quel niveau, à quelle étape, sur quel modèle et par qui. La vidéo écrit deux vérifications sur une exigence, lit la matrice de vérification et ses lacunes, et construit une première ébauche de plan d’essais que l’équipe corrige et accepte."
+outcome:
+  en: "After this video you can write the verification of a requirement, read the gaps in the verification matrix, and take part in building the team's test plan."
+  fr: "Après cette vidéo, vous savez écrire la vérification d’une exigence, lire les lacunes de la matrice de vérification et participer à la construction du plan d’essais de l’équipe."
+apps:
+  spacecdf: default
+ties:
+  decisions: [D-4.2-METHODS, D-4.2-TESTS]
+sources:
+  - docs/plan_2027-01/SPACECDF_VERIFICATION.md
+  - design/frontend/src/verification/VerificationEditor.tsx
+  - design/frontend/src/verification/VerificationMatrix.tsx
+  - design/frontend/src/verification/TestPlanBuilder.tsx
+  - books/D2-space-systems-engineering/chapters/13_verification.md
+  - books/V1-assembly-integration-test/chapters/02_verification_planning.md
+
+setup:
+  - goto: {app: spacecdf, path: "/?lang={lang}"}
+  - fill: {target: "input", text: {en: "Bea (Systems)", fr: "Bea (systèmes)"}}
+  - click: {target: {role: button, name: Join, exact: true}, instant: true}
+  - wait_for: {role: button, name: Create New Mission}
+
+steps:
+  - id: why
+    title: {en: "A requirement says how it will be checked", fr: "Une exigence dit comment elle sera vérifiée"}
+    capture: >-
+      The class mission at the mission level, Requirements tab, a short list of needs and mission
+      requirements of Northern Fire and Ice. Ring the chip "verification: how?" on two rows.
+    say:
+      en: >-
+        A requirement is a promise, and verification is how the team will show the promise is kept.
+        From week 2, every requirement you write says how it will be checked: the method, the level,
+        the stage, the model or item it is done on, and the role that produces the evidence. A row
+        that says "verification: how?" has not said it yet.
+      fr: >-
+        Une exigence est une promesse, et la vérification est la façon dont l’équipe montrera que la
+        promesse est tenue. Dès la semaine 2, chaque exigence que vous écrivez dit comment elle sera
+        vérifiée : la méthode, le niveau, l’étape, le modèle ou l’article sur lequel on la vérifie, et
+        le rôle qui produit la preuve. Une ligne qui affiche « vérification : comment ? » ne l’a pas
+        encore dit.
+    do:
+      - click: {target: {css: "#act-tab-requirements"}}
+      - highlight: {target: {css: "[data-testid=verification-chip]"}, seconds: 3}
+
+  - id: offer
+    title: {en: "A suggestion to accept or change", fr: "Une suggestion à accepter ou à modifier"}
+    capture: >-
+      A system requirement on pointing (boresight within 1.0 degree, 3 sigma) with its verification
+      open: the starting suggestion from its type and level. Ring "Nothing is decided until you
+      accept or change it", press Accept, then Edit entry and fill what will be done, the success
+      criterion and the responsible role (AOCS).
+    say:
+      en: >-
+        Open the row. The tool offers a starting suggestion from the requirement's type and level:
+        here, an analysis on the design, then a test on hardware. Nothing is decided until a person
+        accepts it or changes it, and that choice goes into the team's decision log. Then write what
+        will be done, in one sentence, and the success criterion, taken from the requirement's own
+        measure. A test with no success criterion is a gap.
+      fr: >-
+        Ouvrez la ligne. L’outil propose une suggestion de départ tirée du type et du niveau de
+        l’exigence : ici, une analyse de la conception, puis un essai sur le matériel. Rien n’est
+        décidé tant qu’une personne ne l’accepte pas ou ne la modifie pas, et ce choix entre dans le
+        journal des décisions de l’équipe. Écrivez ensuite ce qui sera fait, en une phrase, et le
+        critère de réussite, tiré de la mesure de l’exigence. Un essai sans critère de réussite est
+        une lacune.
+    do:
+      - click: {target: {css: "[data-testid=verification-chip]"}}
+      - wait_for: {css: "[data-testid=verification-offer]"}
+      - highlight: {target: {css: "[data-testid=verification-offer]"}, seconds: 3, point: false}
+      - click: {target: {role: button, name: Accept}}
+      - click: {target: {role: button, name: Edit entry}}
+      - highlight: {target: {css: "[data-testid=verification-form]"}, seconds: 2.5, point: false}
+    question:
+      type: multichoice
+      text:
+        en: "A teammate writes that the pointing requirement is “tested by analysis”. What is wrong?"
+        fr: "Une coéquipière écrit que l’exigence de pointage est « essayée par analyse ». Qu’est-ce qui ne va pas ?"
+      options:
+        - text: {en: "A test and an analysis are two methods with two kinds of evidence: one entry each.", fr: "Un essai et une analyse sont deux méthodes avec deux sortes de preuve : une entrée chacune."}
+          correct: true
+        - text: {en: "Nothing: an analysis is a kind of test.", fr: "Rien : une analyse est une sorte d’essai."}
+          why: {en: "An analysis shows it on a model; a test measures it on hardware. They close at different stages.", fr: "Une analyse le montre sur un modèle ; un essai le mesure sur le matériel. Ils se closent à des étapes différentes."}
+        - text: {en: "Pointing can only be checked in orbit.", fr: "Le pointage ne se vérifie qu’en orbite."}
+          why: {en: "In orbit is the last check; analysis and a flat-sat test come first.", fr: "L’orbite est la dernière vérification ; l’analyse et un essai sur banc à plat viennent avant."}
+
+  - id: levels
+    title: {en: "Several checks, several levels", fr: "Plusieurs vérifications, plusieurs niveaux"}
+    capture: >-
+      The same requirement with two entries: analysis at spacecraft level in development, and a
+      test in orbit in commissioning (point at a star field). Ring the roll-up line under the
+      entries (what the requirements under it reach).
+    say:
+      en: >-
+        One requirement is often checked in several places: an analysis at subsystem or spacecraft
+        level during development, a test on the flat-sat at qualification, a check in orbit during
+        commissioning. Add a second entry for each. Under the entries, the roll-up shows what the
+        requirements below this one already check, and at which levels.
+      fr: >-
+        Une exigence se vérifie souvent à plusieurs endroits : une analyse au niveau sous-système ou
+        véhicule pendant le développement, un essai sur le banc à plat en qualification, une
+        vérification en orbite pendant la recette en orbite. Ajoutez une seconde entrée pour chacune.
+        Sous les entrées, la remontée montre ce que les exigences en dessous vérifient déjà, et à
+        quels niveaux.
+    do:
+      - click: {target: {css: "[data-testid=verification-add]"}}
+      - wait_for: {css: "[data-testid=verification-form]"}
+      - highlight: {target: {css: "[data-testid=verification-entry]"}, seconds: 2.5, point: false}
+
+  - id: matrix
+    title: {en: "The verification matrix and its gaps", fr: "La matrice de vérification et ses lacunes"}
+    capture: >-
+      V&V › Verification matrix with about fifteen requirements: ring the line "Requirements with a
+      gap that stops the PDR", tick "Only requirements with gaps", ring a must-have need with no
+      verification yet.
+    say:
+      en: >-
+        The V&V view opens on the verification matrix: every requirement, level by level, with its
+        checks. Filter it by your role, by method or by stage. Red lines are the gaps that stop the
+        preliminary design review, the PDR: a requirement with no verification, one that cannot be
+        checked as written, or a must-have need or mission requirement whose checks never reach
+        acceptance or orbit. The PDR checklist reads this matrix.
+      fr: >-
+        La vue V&V s’ouvre sur la matrice de vérification : chaque exigence, niveau par niveau, avec
+        ses vérifications. Filtrez-la par rôle, par méthode ou par étape. Les lignes rouges sont les
+        lacunes qui bloquent la revue de conception préliminaire, la PDR : une exigence sans
+        vérification, une exigence impossible à vérifier telle qu’écrite, ou un besoin ou une exigence
+        de mission essentiels dont les vérifications n’atteignent jamais la recette ou l’orbite. La
+        liste de contrôle de la PDR lit cette matrice.
+    do:
+      - wait_for: {css: "[data-testid=verification-matrix]"}
+      - highlight: {target: {label: Only requirements with gaps}, seconds: 2.5}
+
+  - id: plan
+    title: {en: "Building the test plan together", fr: "Construire le plan d’essais ensemble"}
+    capture: >-
+      V&V › Test plan after "Propose groupings": the model philosophy box, the test flow, a
+      thermal-vacuum campaign shared by Thermal and Power with one role agreed and one not yet.
+    say:
+      en: >-
+        In week 5, Systems groups the entries into campaigns: the tool proposes groupings by method,
+        kind of test, level, stage and model, and puts them in order, unit before spacecraft,
+        qualification before acceptance, vibration before thermal vacuum. The team decides: rename,
+        move, split, merge, reorder. The model philosophy, for example a protoflight model that flies,
+        is recorded as a team decision with its reason. A campaign shared by several roles counts as
+        agreed when each of them has agreed.
+      fr: >-
+        En semaine 5, le rôle Systèmes regroupe les entrées en campagnes : l’outil propose des
+        regroupements par méthode, type d’essai, niveau, étape et modèle, et les met en ordre,
+        équipement avant véhicule, qualification avant recette, vibrations avant vide thermique.
+        L’équipe décide : renommer, déplacer, scinder, fusionner, réordonner. La philosophie des
+        modèles, par exemple un modèle protovol qui vole, est consignée comme décision d’équipe avec
+        sa raison. Une campagne partagée par plusieurs rôles est acceptée quand chacun a donné son
+        accord.
+    do:
+      - wait_for: {css: "[data-testid=test-plan-builder]"}
+      - highlight: {target: {css: "[data-testid=tp-philosophy]"}, seconds: 2.5, point: false}
+      - highlight: {target: {css: "[data-testid=tp-agreement]"}, seconds: 2.5, point: false}
+    question:
+      type: truefalse
+      text:
+        en: "The groupings the tool proposes are the team's test plan."
+        fr: "Les regroupements que l’outil propose sont le plan d’essais de l’équipe."
+      answer: false
+
+  - id: draft
+    title: {en: "The draft test plan for the PDR", fr: "L’ébauche du plan d’essais pour la PDR"}
+    capture: >-
+      The downloaded draft test plan (PDF), page 1: the banner "Draft for the team to review", the
+      model philosophy with who decided it, the test flow. Then its campaign pages with the parts
+      left for the team.
+    say:
+      en: >-
+        Download the draft test plan. It is marked as a draft on every page: the tool assembled and
+        ordered it, and the team reads it, corrects it and signs it. The parts only the team can
+        write, the set-up and the risks, are left open. The verification matrix and the corrected
+        plan go into the PDR report.
+      fr: >-
+        Téléchargez l’ébauche du plan d’essais. Elle est marquée comme ébauche sur chaque page :
+        l’outil l’a assemblée et ordonnée, et l’équipe la lit, la corrige et la signe. Les parties que
+        seule l’équipe peut écrire, le montage et les risques, restent ouvertes. La matrice de
+        vérification et le plan corrigé entrent dans le rapport de la PDR.
+    do:
+      - highlight: {target: {css: "[data-testid=tp-draft-pdf]"}, seconds: 2.5}

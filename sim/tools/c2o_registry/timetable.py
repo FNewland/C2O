@@ -131,9 +131,26 @@ def normalise(raw: dict, *, classes: dict[str, dict] | None = None) -> dict:
             b = _text(b, 120)
             if b and re.fullmatch(r"[A-Za-z0-9._ -]{1,120}", b) and b not in also:
                 also.append(b)
+        # per-position console plan (week 9's mixed crew): {position: team}; a position not listed
+        # follows on_console (or both teams). Read by mission control as the starting plan.
+        console = {}
+        for pos, team in (sim.get("console") or {}).items():
+            if not team:
+                continue
+            if pos not in catalog.POSITIONS:
+                raise SlotError("bad-position", f"console plan: unknown position {pos}", sid)
+            if team not in catalog.TEAMS:
+                raise SlotError("bad-team", "console plan: each position takes garnet or grey", sid)
+            console[pos] = team
+        # hold: freeze the simulator right after the agent loads the start point, until the
+        # instructor starts it (class sessions); a team's practice slot runs on from the load
+        hold = sim.get("hold")
+        hold = (aud == "class") if hold is None else bool(hold)
         s["sim"] = {"config": cfg, "start": {"type": st, "name": name if st != "cold" else None},
                     "scenario": scen, "voice": bool(sim.get("voice", True)),
-                    "on_console": on, "observing": obs, "others": others, "also": also[:20]}
+                    "on_console": on, "observing": obs, "others": others, "also": also[:20], "hold": hold}
+        if console:
+            s["sim"]["console"] = {k: console[k] for k in catalog.POSITIONS if k in console}
     note = _text(raw.get("note"), 400)
     if note:
         s["note"] = note
@@ -168,9 +185,34 @@ def check_all(slots: list[dict], zone, *, classes: dict[str, dict] | None = None
     return sorted(out, key=lambda s: (s["date"], s["start"], s["id"]))
 
 
-def view(p: Placed, now: datetime | None = None) -> dict:
-    """A slot as the API returns it: the stored fields plus ISO start and end and a state."""
+#: Fields of a slot's ``sim`` block that only the teaching team receives. ``scenario`` names the
+#: training scenario the slot starts with; for a graded simulation it would tell the observed team
+#: what is coming. (The instructor's private pick of failures is not in the slot at all: it is kept
+#: in its own file, store.picks, and only the teaching team's routes read it.)
+STAFF_ONLY_SIM = ("scenario",)
+
+
+def hold_of(slot: dict) -> bool:
+    """Whether the agent freezes the simulator after loading this slot's start point: the slot's
+    ``sim.hold``, else on for a class session and off for a team's practice."""
+    h = (slot.get("sim") or {}).get("hold")
+    return (slot.get("audience") == "class") if h is None else bool(h)
+
+
+def saved_name(class_id: str, slot_id: str) -> str:
+    """The breakpoint the registry agent saves at the end of a sim slot (and a later slot may
+    start from): ``<class>-<slot>-end``."""
+    return f"{class_id}-{slot_id}-end"[:100]
+
+
+def view(p: Placed, now: datetime | None = None, *, staff: bool = False) -> dict:
+    """A slot as the API returns it: the stored fields plus ISO start and end and a state.
+    ``staff=False`` (the default, and every student's answer) leaves out the teaching team's
+    fields (STAFF_ONLY_SIM)."""
     d = copy.deepcopy(p.slot)
+    if not staff and isinstance(d.get("sim"), dict):
+        for k in STAFF_ONLY_SIM:
+            d["sim"].pop(k, None)
     d["starts_at"], d["ends_at"] = tz.iso(p.start), tz.iso(p.end)
     if now is not None:
         d["state"] = "past" if p.end <= now else ("now" if p.start <= now else "later")
@@ -300,8 +342,18 @@ def from_schedule(doc: dict, class_id: str | None = None, zone=None) -> list[dic
             slot["id"] = sid
             if kind == "sim":
                 bp = sim.get("breakpoint") or (sim.get("start") if isinstance(sim.get("start"), str) else None)
+                if sim.get("start_saved"):
+                    # a later slot starts from the end state the agent saved after an earlier one
+                    # (weeks 10 and 11, practice 2: the class session's end)
+                    start = {"type": "saved", "name": saved_name(class_id, str(sim["start_saved"]))}
+                elif bp and bp != "cold":
+                    start = {"type": "breakpoint", "name": bp}
+                else:
+                    start = {"type": "cold"}
+                # failures, failures_menu and any pick of contingencies are never imported: the
+                # instructor's choice is kept on the server only (SIM_SESSIONS_SCHEDULE_PATCH §4)
                 slot["sim"] = {"config": sim.get("config") or "eosat1",
-                               "start": {"type": "breakpoint", "name": bp} if bp and bp != "cold" else {"type": "cold"},
+                               "start": start,
                                "scenario": sim.get("scenario"), "voice": True,
                                "on_console": on_console, "observing": observing, "others": "view",
                                "also": [b for b in sim.get("further_breakpoints") or [] if isinstance(b, str)]}

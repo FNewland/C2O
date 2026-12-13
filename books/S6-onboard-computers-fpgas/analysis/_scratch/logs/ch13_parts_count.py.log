@@ -1,0 +1,26 @@
+{
+ "lambda_per_1e6h": 2.5279039999999995,
+ "FIT": 2527.9039999999995,
+ "MTBF_years": 45.12715519675757,
+ "R_single_3y": 0.9356827339756508,
+ "R_single_2y": 0.9566485341484509,
+ "R_cold_pair_3y_d0.1": 0.9976795154884055,
+ "R_cold_pair_3y_d0.1_D4_1500FIT": 0.9991674326152775,
+ "R_cold_pair_3y_d0.1_S6_2000FIT": 0.9985333862660248,
+ "R_cold_pair_3y_c0.99": 0.997059547673278,
+ "MC_cold_pair_3y": 0.9976775,
+ "MC_sigma": 7.611021603158811e-05,
+ "lambda_memories": 0.5700000000000001,
+ "FIT_if_memories_classB": 2014.9039999999995,
+ "FIT_if_all_passives_ER_S": 1338.6922399999996,
+ "passives_share": 0.47518576654809686,
+ "n_parts": 274
+}
+Ceramic chip capacitor                        0.7140 0.282
+Chip resistor                                 0.4860 0.192
+SDRAM 1 Gbit x16 (3 devices: 32 data + 16 RS  0.3300 0.131
+TCXO (oscillator IC)                          0.1700 0.067
+NOR flash 16 MiB (images, config, S15 stores) 0.1200 0.047
+NAND flash 2 GB mass memory                   0.1200 0.047
+Power MOSFET (SEL switch, input protection)   0.1029 0.041
+Reflow solder joints                          0.0910 0.036

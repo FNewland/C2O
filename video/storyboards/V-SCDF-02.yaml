@@ -1,5 +1,5 @@
 # Week 5 — mass and power budgets with margins, power by mode and energy per orbit,
-# on an EOSAT-1-like study seeded through the API. Prepares LW-2.4 A, B, E and
+# on an EOSAT-1-like study seeded through the API. Prepares LW-4.2 A, B, E and
 # the decision records D-2.4-MASS / D-2.4-POWER.
 id: V-SCDF-02
 week: 4
@@ -13,7 +13,7 @@ summary:
 apps:
   spacecdf: default
 ties:
-  worksheets: [LW-2.4/A, LW-2.4/B, LW-2.4/E]
+  worksheets: [LW-5.1/B, LW-4.2/A, LW-5.1/C]
   decisions: [D-2.4-MASS, D-2.4-POWER]
 sources:
   - design/tests/test_api/diagram_seed.py (the EOSAT-1-like study)
@@ -36,16 +36,14 @@ steps:
         the mass. The hatched section is the maturity margin: each component carries a margin
         that reflects how well it is known, ranging from a catalogue item with flight heritage
         to a new design. In addition, there is a system margin held by the team as a whole, set
-        at twenty percent at the first review, the mission definition review, or MDR, as given
-        in Table 8.3 of the textbook.
+        at twenty percent at the first review, the mission definition review, or MDR, as given in Table 8.4 of Concurrent Spacecraft Design.
       fr: >-
         L’onglet Bilans présente le bilan de masse. La barre représente la meilleure estimation
         actuelle de la masse. La partie hachurée correspond à la marge de maturité : chaque
         composant porte une marge qui reflète son degré de connaissance, d’un article de
         catalogue ayant déjà volé à une conception nouvelle. S’y ajoute une marge système
         détenue par l’équipe dans son ensemble, fixée à vingt pour cent lors de la première
-        revue, la revue de définition de la mission, ou MDR, conformément au tableau 8.3 du
-        manuel.
+        revue, la revue de définition de la mission, ou MDR, conformément au tableau 8.4 de Conception concourante d’engins spatiaux.
     do:
       - click: {role: tab, name: Budget}
       - wait: 1.0
@@ -53,14 +51,14 @@ steps:
       - highlight: {target: {css: "main :text-matches('System margin at|Marge système à')"}, seconds: 3}
     question:
       type: multichoice
-      worksheet: LW-2.4/A
+      worksheet: LW-5.1/B
       text:
         en: "The system margin is 20 % at the mission definition review (MDR). What happens to it at later reviews?"
         fr: "La marge système est de 20 % à la revue de définition de la mission (MDR). Que devient-elle aux revues suivantes ?"
       options:
-        - text: {en: "It shrinks as the estimates mature: 15 % at the preliminary design review (PDR), 10 % at the critical design review (CDR).", fr: "Elle diminue à mesure que les estimations mûrissent : 15 % à la revue de conception préliminaire (PDR), 10 % à la revue critique de conception (CDR)."}
+        - text: {en: "It shrinks as the estimates mature: 10 % at the preliminary design review (PDR), 5 % at the critical design review (CDR).", fr: "Elle diminue à mesure que les estimations mûrissent : 10 % à la revue de conception préliminaire (PDR), 5 % à la revue critique de conception (CDR)."}
           correct: true
-          why: {en: "Table 8.3: 20 % in Phases 0 and A (MDR, PRR), 15 % in Phase B (SRR, PDR), 10 % at CDR, 5 % in Phase D.", fr: "Tableau 8.3 : 20 % en phases 0 et A (MDR, PRR), 15 % en phase B (SRR, PDR), 10 % à la CDR, 5 % en phase D."}
+          why: {en: "Table 8.4: 20 % in Phases 0 and A (MDR, PRR), 10 % in Phase B (SRR, PDR), 5 % at CDR, 0 % in Phase D.", fr: "Tableau 8.4 : 20 % en phases 0 et A (MDR, PRR), 10 % en phase B (SRR, PDR), 5 % à la CDR, 0 % en phase D."}
         - text: {en: "It stays at 20 % until launch.", fr: "Elle reste à 20 % jusqu’au lancement."}
           why: {en: "Margins are released as uncertainty falls.", fr: "Les marges sont libérées à mesure que l’incertitude baisse."}
         - text: {en: "It grows, because more equipment is added later.", fr: "Elle augmente, car on ajoute de l’équipement plus tard."}
@@ -153,7 +151,7 @@ steps:
       - highlight: {target: {css: "main table >> nth=0"}, seconds: 4, point: false}
     question:
       type: reflect
-      worksheet: LW-2.4/E
+      worksheet: LW-5.1/C
       text:
         en: "In your own design, which budget has the least margin today, and what is the first change you would try?"
         fr: "Dans votre propre conception, quel bilan a le moins de marge aujourd’hui, et quelle est la première modification que vous essaieriez ?"

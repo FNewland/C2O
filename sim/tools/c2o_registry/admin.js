@@ -10,6 +10,7 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const body = $("#ad-body");
 const statusEl = $("#ad-status");
 const LANG = B.lang === "fr" ? "fr" : "en";
+const C = LANG === "fr" ? " : " : ": ";   // French puts a space before the colon
 const LOC = LANG === "fr" ? "fr-CA" : "en-CA";
 const TZ = "America/Toronto";
 const CLS = B.cls;
@@ -64,6 +65,14 @@ const roleLabel = (key, cat) => key.split("+").map((s) => {
 }).join(" + ");
 const teamLabel = (t) => T(t === "garnet" ? "Garnet" : "Grey");
 const posLabel = (p, cat) => { const x = (cat.positions || []).find((y) => y.id === p); return x ? x[LANG] : p; };
+/** Links to the instructor's operations views (WP5): the class panel on mission control's seat page
+ * and the instructor console, whose Crew view holds the same panel. */
+function crewLinks() {
+  const L = B.links || {};
+  if (!L.seats && !L.crew) return "";
+  const a = (href, label) => href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(T(label))}</a>` : "";
+  return `<p class="ad-p">${esc(T("During an operations session, the class panel (teams on console per position, pause, breakpoints, observers' comments) is on:"))} ${[a(L.seats, "Mission control, seat page"), a(L.crew, "Instructor console, Crew view")].filter(Boolean).join(" · ")}</p>`;
+}
 
 function classPicker() {
   const host = $("#ad-classpick");
@@ -135,6 +144,58 @@ function chips(ids, people, label, removeTitle) {
   }).join("")}</ul>`;
 }
 
+/* ── Today: the landing page ─────────────────────────────────────────── */
+const ATTN = {
+  "controller-silent": "The timetable controller has not reported yet. Check with c2o schedule show.",
+  "controller-stale": "The controller's last report is old ({{at}}). Check with c2o schedule show.",
+  "controller-warning": "Controller: {{w}}",
+  "controller-paused": "The controller is paused: it starts and stops nothing. Resume with c2o schedule resume.",
+  "override-up": "Started by hand (c2o up) until {{until}}.",
+  "override-down": "Stopped by hand (c2o down) until {{until}}.",
+  "extended": "Extended until {{until}}.",
+  "drafts": "Draft slots in the next two weeks: {{n}}, the first on {{first}}. Students do not see them and nothing starts for them.",
+  "breakpoint-not-built": "{{date}}: the start point {{name}} is not built on the simulator yet. Run c2o breakpoints build outside class time (about 25 minutes).",
+  "breakpoint-unknown": "{{date}}: the start point {{name}} is not in the simulator's list.",
+  "breakpoints-never-read": "The simulator's breakpoint list has not been read yet. It is read while the simulator runs; c2o breakpoints check tests the course start points.",
+  "no-pick": "{{date}}: no failure scenario chosen for the graded simulation {{slot}} (instructor view).",
+  "clock-change": "The clocks change on {{date}}. Slots keep their Toronto clock time.",
+  "load-failed": "The start point {{name}} of {{slot}} did not load. Load it from the instructor view or the instructor console.",
+  "no-account": "People without an account yet: {{n}}. Accounts, Prepare a batch.",
+  "batch-waiting": "Accounts in a batch not applied yet: {{n}}. Run c2o users import on your computer.",
+  "account-missing": "Accounts no longer in the directory: {{n}}.",
+  "no-2sv": "Accounts without 2-step verification: {{n}}.",
+  "no-team": "People in no operations team, with simulator sessions coming: {{n}}.",
+  "no-role": "People in no design role: {{n}}.",
+};
+async function todaySection() {
+  const r = await api("GET", "/api/registry/admin/today");
+  if (!r.ok) return fail(r);
+  const d = r.data, L = B.links || {};
+  const line = (s) => `${esc(fmt.time(s.starts_at))}–${esc(fmt.time(s.ends_at))} · ${esc(T(s.kind))} · ${esc((s.title && s.title[LANG]) || s.id)}${s.draft ? ` · <span class="ad-badge warn">${esc(T("draft"))}</span>` : ""}${s.audience === "team" ? ` · ${esc(teamLabel(s.team))}` : s.sim && s.sim.on_console ? ` · ${esc(T("On console"))}${C}${esc(teamLabel(s.sim.on_console))}` : ""}`;
+  const onoff = (v) => `<span class="ad-badge ${v === "on" ? "ok" : ""}">${esc(T(v || "unknown"))}</span>`;
+  const item = (a) => { const v = { ...a }; for (const k of ["until", "at"]) if (v[k]) v[k] = fmt.stamp(v[k]); for (const k of ["date", "first"]) if (v[k]) v[k] = fmt.day(`${v[k]}T17:00:00Z`); if (a.warning) v.w = a.warning.vm ? `${a.warning.vm}: ${a.warning.code}` : JSON.stringify(a.warning); return `<li><span class="ad-badge ${a.level === "warn" ? "warn" : "info"}">${esc(T(a.level === "warn" ? "check" : "note"))}</span> ${esc(T(ATTN[a.code] || a.code, v))}${a.class && B.classes.length > 1 ? ` <span class="ad-sub">(${esc(a.class)})</span>` : ""}</li>`; };
+  const link = (href, label, ext = true) => href ? `<li><a href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ""}>${esc(T(label))}</a></li>` : "";
+  body.innerHTML = `<section class="ad-sec" aria-labelledby="h-td"><h3 id="h-td">${esc(T("Today, {{d}}", { d: fmt.day(`${d.date}T17:00:00Z`) }))}</h3>
+      ${d.today.length ? `<ul class="vw-plan">${d.today.map((s) => `<li>${line(s)}</li>`).join("")}</ul>` : `<p class="ad-p">${esc(T("No slot today."))}</p>`}
+      ${d.next ? `<p class="ad-p">${esc(T("Next session"))}${C}${esc(fmt.when(d.next.starts_at))} · ${esc((d.next.title && d.next.title[LANG]) || d.next.id)}</p>` : ""}
+      <p class="ad-sub">${esc(T("Times are Toronto time. A weekly copy keeps the same clock time across the change to summer time."))}</p></section>
+    <section class="ad-sec" aria-labelledby="h-att"><h3 id="h-att">${esc(T("Needs attention"))}</h3>
+      ${d.attention.length ? `<ul class="ad-attn">${d.attention.map(item).join("")}</ul>` : `<p class="ad-p">${esc(T("Nothing needs attention."))}</p>`}</section>
+    <section class="ad-sec" aria-labelledby="h-on"><h3 id="h-on">${esc(T("What runs now"))}</h3>
+      <div class="ad-tablewrap"><table class="ds-table"><thead><tr><th scope="col"><span class="ds-sr">VM</span></th><th scope="col">${esc(T("wanted"))}</th><th scope="col">${esc(T("actual"))}</th></tr></thead><tbody>
+      ${[["ground", "Ground (design, tools, mission control)"], ["sim", "Simulator"], ["voice", "Voice"]].map(([k, l]) => `<tr><th scope="row">${esc(T(l))}</th><td>${onoff(d.wanted[k])}</td><td>${esc(d.actual[k] || T("unknown"))}</td></tr>`).join("")}</tbody></table></div>
+      <dl class="ad-kv"><dt>${esc(T("Controller, last report"))}</dt><dd>${d.controller_at ? esc(fmt.stamp(d.controller_at)) : esc(T("none"))}</dd>
+        <dt>${esc(T("Simulator link"))}</dt><dd>${esc(T(d.link_up ? "connected" : "not connected"))}</dd>
+        <dt>${esc(T("Stops at"))}</dt><dd>${d.ground_off_at ? esc(fmt.stamp(d.ground_off_at)) : "–"}</dd></dl>
+      <p class="ad-sub"><a href="/admin/platform${qs()}">${esc(T("Platform"))}</a></p></section>
+    <section class="ad-sec" aria-labelledby="h-cl"><h3 id="h-cl">${esc(T("Your classes"))}</h3>
+      <div class="ad-tablewrap"><table class="ds-table"><thead><tr><th scope="col">${esc(T("Class"))}</th><th scope="col" class="n">${esc(T("People"))}</th><th scope="col" class="n">${esc(T("Course week"))}</th><th scope="col" class="n">${esc(T("Teaching team"))}</th></tr></thead><tbody>
+      ${d.classes.map((c) => `<tr><td><a href="/admin/classes${qs({ class: c.id })}">${esc(c.title[LANG] || c.id)}</a></td><td class="n">${c.people}</td><td class="n">${c.week ?? "–"}</td><td class="n">${c.staff}</td></tr>`).join("")}</tbody></table></div></section>
+    <section class="ad-sec" aria-labelledby="h-tl"><h3 id="h-tl">${esc(T("Instructor screens of each tool"))}</h3>
+      <ul class="vw-links">${link(`/teach${qs()}`, "Instructor view (today's session)", false)}${link(L.seats, "Mission control: class panel")}${link(L.crew, "Instructor console (Crew view)")}${link(L.design, "SpaceCDF: Seats and Roles")}</ul>
+      <p class="ad-sub">${esc(T("In the instructor console, choose Crew in the list of views."))}</p></section>`;
+}
+
 /* ── Classes ─────────────────────────────────────────────────────────── */
 async function classesSection() {
   const r = await api("GET", "/api/registry/admin/classes");
@@ -170,7 +231,54 @@ async function classesSection() {
     if (!r2.ok) return fail(r2);
     location.assign(`/admin/classes${qs({ class: r2.data.id })}`);
   });
-  if (CLS) { await roster(); uploadForm(); }
+  if (CLS) { await roster(); uploadForm(); await staffForm(); }
+}
+
+/** The teaching team (instructors and teaching assistants: the instructor view, no accounts) and
+ * the course week. */
+async function staffForm() {
+  const r = await api("GET", `/api/registry/classes/${CLS}`);
+  if (!r.ok) return;
+  let rev = r.rev;
+  const staff = (r.data.staff || []).map((m) => ({ ...m }));
+  const st = r.data.settings || {};
+  const sec = document.createElement("section");
+  sec.className = "ad-sec"; sec.setAttribute("aria-labelledby", "h-staff");
+  body.insertBefore(sec, body.children[1] || null);
+  const paint = () => {
+    sec.innerHTML = `<h3 id="h-staff">${esc(T("Teaching team"))}</h3>
+      <p class="ad-p">${esc(T("Instructors and teaching assistants of this class open the instructor view: today's plan, who is where, start points, failure scenarios, prepared sets. They have no rights over accounts, class lists, the timetable or the platform."))}</p>
+      <div class="ad-tablewrap"><table class="ds-table"><thead><tr><th scope="col">${esc(T("Given name"))}</th><th scope="col">${esc(T("Family name"))}</th><th scope="col">${esc(T("Account"))}</th><th scope="col">${esc(T("Role"))}</th><th scope="col"><span class="ds-sr">${esc(T("Remove"))}</span></th></tr></thead><tbody>
+      ${staff.map((m, i) => `<tr><td><label class="ds-sr" for="sf-g-${i}">${esc(T("Given name"))}</label><input id="sf-g-${i}" class="ds-input" data-sf="${i}" data-k="given" value="${esc(m.given)}"></td>
+        <td><label class="ds-sr" for="sf-f-${i}">${esc(T("Family name"))}</label><input id="sf-f-${i}" class="ds-input" data-sf="${i}" data-k="family" value="${esc(m.family)}"></td>
+        <td><label class="ds-sr" for="sf-a-${i}">${esc(T("Account"))}</label><input id="sf-a-${i}" class="ds-input" data-sf="${i}" data-k="account" value="${esc(m.account)}"></td>
+        <td><label class="ds-sr" for="sf-r-${i}">${esc(T("Role"))}</label><select id="sf-r-${i}" class="ds-select" data-sf="${i}" data-k="role"><option value="instructor"${m.role === "instructor" ? " selected" : ""}>${esc(T("instructor"))}</option><option value="ta"${m.role === "ta" ? " selected" : ""}>${esc(T("teaching assistant"))}</option></select></td>
+        <td><button type="button" class="ds-btn sm danger" data-sfrm="${i}">${esc(T("Remove"))}<span class="ds-sr"> ${esc(m.account)}</span></button></td></tr>`).join("")}</tbody></table></div>
+      <div class="ad-acts"><button type="button" class="ds-btn" id="sf-add">${esc(T("Add a member of the teaching team"))}</button><button type="button" class="ds-btn primary" id="sf-save">${esc(T("Save the teaching team"))}</button></div>
+      <p class="ad-sub">${esc(T("Give them a c2o.live account with c2o users add (role student is enough). For the instructor screens of the simulator and mission control, add them to the instructors with c2o users role NAME instructor."))}</p>
+      <h4 class="ds-h">${esc(T("Course week"))}</h4>
+      <div class="ad-form"><div class="ds-field"><label for="sf-week">${esc(T("Course week"))}</label><select id="sf-week" class="ds-select"><option value="">${esc(T("from the calendar"))}</option>${[...Array(12)].map((_, i) => `<option value="${i + 1}"${st.week === i + 1 ? " selected" : ""}>${i + 1}</option>`).join("")}</select></div>
+        <div class="ds-field"><label for="sf-breaks">${esc(T("Weeks without class (Mondays)"))}</label><input id="sf-breaks" class="ds-input" value="${esc((st.breaks || []).join(" "))}" aria-describedby="sf-breaks-h"><span class="hint" id="sf-breaks-h">${esc(T("Dates separated by spaces, for example 2027-02-15 2027-03-29."))}</span></div>
+        <div><button type="button" class="ds-btn" id="sf-wsave">${esc(T("Save the course week"))}</button></div></div>`;
+  };
+  paint();
+  sec.addEventListener("input", (e) => { const el = e.target.closest("[data-sf]"); if (el) { staff[Number(el.dataset.sf)][el.dataset.k] = el.value; dirty = true; } });
+  sec.addEventListener("change", (e) => { const el = e.target.closest("[data-sf]"); if (el) { staff[Number(el.dataset.sf)][el.dataset.k] = el.value; dirty = true; } });
+  sec.addEventListener("click", async (e) => {
+    if (e.target.closest("#sf-add")) { staff.push({ given: "", family: "", account: "", role: "ta" }); paint(); $(`#sf-g-${staff.length - 1}`).focus(); return; }
+    const rm = e.target.closest("[data-sfrm]"); if (rm) { staff.splice(Number(rm.dataset.sfrm), 1); dirty = true; paint(); return; }
+    if (e.target.closest("#sf-save")) {
+      const r2 = await api("PUT", `/api/registry/admin/classes/${CLS}/staff`, { staff }, { etag: rev });
+      if (!r2.ok) return fail(r2);
+      rev = r2.rev; dirty = false; say(T("Saved."), "ok"); return;
+    }
+    if (e.target.closest("#sf-wsave")) {
+      const w = $("#sf-week").value;
+      const r2 = await api("PUT", `/api/registry/classes/${CLS}/settings`, { week: w ? Number(w) : null, breaks: $("#sf-breaks").value.split(/\s+/).filter(Boolean) }, { etag: rev });
+      if (!r2.ok) return fail(r2);
+      rev = r2.rev; say(T("Saved. Course week now: {{n}}.", { n: r2.data.week ?? "–" }), "ok");
+    }
+  });
 }
 
 async function roster() {
@@ -408,6 +516,7 @@ async function rolesSection() {
             <label class="ds-sr" for="op-pp">${esc(T("Position"))}</label><select id="op-pp" class="ds-select" style="width:auto">${(cat.positions || []).map((p) => `<option value="${esc(p.id)}">${esc(p[LANG])}</option>`).join("")}</select>
             <label class="ds-sr" for="op-pk">${esc(T("Kind"))}</label><select id="op-pk" class="ds-select" style="width:auto"><option value="operators">${esc(T("as operator"))}</option><option value="observers">${esc(T("as observer"))}</option></select>
             <button type="button" class="ds-btn" id="op-add">${esc(T("Add"))}</button></div>
+          ${crewLinks()}
           <div class="ad-cards" id="op-teams"></div>
           <div id="op-pos"></div>
           <div class="ad-acts"><button type="button" class="ds-btn primary" id="op-save">${esc(T("Save the teams and positions"))}</button></div></div></div></section>
@@ -574,7 +683,8 @@ async function missionsSection() {
   const cfgs = new Set(acc.sim.configs || []);
   const accSel = (id, v, extra = "") => `<select id="${id}" class="ds-select" ${extra}>${extra.includes("team") ? `<option value="">${esc(T("same as the class"))}</option>` : ""}${["edit", "view", "none"].map((a) => `<option value="${a}"${a === v ? " selected" : ""}>${esc(T(a))}</option>`).join("")}</select>`;
   function paint() {
-    const cards = cat.start_points.filter((b) => b.kind === "card"), saved = cat.start_points.filter((b) => b.kind !== "card" && b.kind !== "cold");
+    const cards = cat.start_points.filter((b) => b.kind === "card"), course = cat.start_points.filter((b) => b.kind === "course"),
+      saved = cat.start_points.filter((b) => !["card", "cold", "course"].includes(b.kind));
     body.innerHTML = `<section class="ad-sec" aria-labelledby="h-m"><h3 id="h-m">${esc(T("Missions"))}</h3>
       <div class="ad-tablewrap"><table class="ds-table"><thead><tr><th scope="col">${esc(T("Id"))}</th><th scope="col">${esc(T("Title (English)"))}</th><th scope="col">${esc(T("Title (French)"))}</th>
       <th scope="col">${esc(T("Kind"))}</th><th scope="col">${esc(T("Starts from"))}</th><th scope="col">${esc(T("SpaceCDF study"))}</th><th scope="col">${esc(T("Class access"))}</th><th scope="col">${esc(T("Garnet"))}</th><th scope="col">${esc(T("Grey"))}</th><th scope="col"><span class="ds-sr">${esc(T("Remove"))}</span></th></tr></thead>
@@ -595,6 +705,8 @@ async function missionsSection() {
       <section class="ad-sec" aria-labelledby="h-sc"><h3 id="h-sc">${esc(T("Simulator configurations"))}</h3>
         <div class="ad-checks">${cat.sim_configs.map((c) => `<label><input type="checkbox" data-cfg="${esc(c.id)}"${cfgs.has(c.id) ? " checked" : ""}>${esc(c.id)}</label>`).join("")}</div></section>
       <section class="ad-sec" aria-labelledby="h-sp"><h3 id="h-sp">${esc(T("Start points the class may use"))}</h3>
+        ${course.length ? `<fieldset class="ad-fs"><legend>${esc(T("Course start points (weeks 7 to 11, built on the simulator by c2o breakpoints build)"))}</legend><div class="ad-checks">
+          ${course.map((b) => `<label><input type="checkbox" data-sp="${esc(b.name)}"${sp.has(b.name) ? " checked" : ""}><span class="ds-id">${esc(b.name)}</span>${b.built === false ? ` <span class="ad-badge warn">${esc(T("not built yet"))}</span>` : ""}</label>`).join("")}</div></fieldset>` : ""}
         <fieldset class="ad-fs"><legend>${esc(T("Card breakpoints (entry state of each LEOP and commissioning card)"))}</legend><div class="ad-checks">
           <label><input type="checkbox" data-sp="cold"${sp.has("cold") ? " checked" : ""}>${esc(T("cold boot"))}</label>
           ${cards.map((b) => `<label><input type="checkbox" data-sp="${esc(b.name)}"${sp.has(b.name) ? " checked" : ""}><span class="ds-id">${esc(b.name)}</span></label>`).join("")}</div></fieldset>
@@ -642,16 +754,28 @@ const mondayOf = (s) => { const d = new Date(`${s}T12:00:00`); const w = (d.getD
 const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 
 async function timetableSection() {
-  const [rt, rk] = await Promise.all([api("GET", "/api/registry/timetable"), api("GET", "/api/registry/catalog")]);
+  const [rt, rk, rp] = await Promise.all([api("GET", "/api/registry/timetable"), api("GET", "/api/registry/catalog"), api("GET", "/api/registry/admin/platform")]);
   if (!rt.ok) return fail(rt);
   const cat = rk.data;
   let tt = rt.data;
+  let cost = rp.ok ? rp.data.cost : null;
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(new Date());
   const params = new URLSearchParams(location.search);
   let week = mondayOf(params.get("week") || (tt.slots.find((s) => s.date >= today) || {}).date || today);
-  const reload = async () => { const r = await api("GET", "/api/registry/timetable"); if (r.ok) tt = r.data; paint(); };
+  const reload = async () => {
+    const [r, r2] = await Promise.all([api("GET", "/api/registry/timetable"), api("GET", "/api/registry/admin/platform")]);
+    if (r.ok) tt = r.data; if (r2.ok) cost = r2.data.cost; paint();
+  };
+  const money = (v) => T("CAD {{v}}", { v: LANG === "fr" ? v.toFixed(2).replace(".", ",") : v.toFixed(2) });
+  /** The date in this week (Mon..Sun) on which Toronto's UTC offset changes, if any. */
+  const clockChange = (days) => {
+    const off = (d) => { const p = new Intl.DateTimeFormat("en-US", { timeZone: TZ, timeZoneName: "shortOffset" }).formatToParts(new Date(`${d}T17:00:00Z`)).find((x) => x.type === "timeZoneName"); return p ? p.value : ""; };
+    for (let i = 1; i < days.length; i++) if (off(days[i]) !== off(days[i - 1])) return days[i];
+    const prev = isoDate(addDays(new Date(`${days[0]}T12:00:00`), -1));
+    return off(prev) !== off(days[0]) ? days[0] : null;
+  };
   function slotBtn(s) {
-    const team = s.team ? ` · ${teamLabel(s.team)}` : (s.sim && s.sim.on_console ? ` · ${T("On console")}: ${teamLabel(s.sim.on_console)}` : "");
+    const team = s.team ? ` · ${teamLabel(s.team)}` : (s.sim && s.sim.on_console ? ` · ${T("On console")}${C}${teamLabel(s.sim.on_console)}` : "");
     return `<button type="button" class="ad-slot k-${esc(s.kind)}" data-slot="${esc(s.id)}"><span class="t">${esc(s.start)}–${esc(s.end)}</span>
       <span>${esc((s.title && s.title[LANG]) || s.id)}</span><span class="k">${s.draft ? `${esc(T("draft"))} · ` : ""}${esc(T(s.kind))}${esc(team)}${s.audience === "instructors" ? ` · ${esc(T("instructors"))}` : ""}</span></button>`;
   }
@@ -659,12 +783,18 @@ async function timetableSection() {
     const days = [...Array(7)].map((_, i) => isoDate(addDays(week, i)));
     const nxt = tt.slots.find((s) => s.state === "now") || tt.slots.find((s) => s.state === "later");
     const weeks = [...Array(16)].map((_, i) => isoDate(addDays(week, 7 * (i + 1))));
+    const cc = clockChange(days);
+    const costHtml = cost && cost.months.length ? `<section class="ad-sec" aria-labelledby="h-tcost"><h3 id="h-tcost">${esc(T("Cost of this timetable"))}</h3>
+        <div class="ad-tablewrap"><table class="ds-table"><thead><tr><th scope="col">${esc(T("Month"))}</th><th scope="col" class="n">${esc(T("Machine hours (ground / simulator / voice)"))}</th><th scope="col" class="n">${esc(T("Total with fixed costs"))}</th></tr></thead>
+        <tbody>${cost.months.map((m) => `<tr><td>${esc(m.month)}</td><td class="n">${m.hours.ground} / ${m.hours.sim} / ${m.hours.voice}</td><td class="n">${esc(money(m.total_cad))}</td></tr>`).join("")}</tbody></table></div>
+        <p class="ad-sub">${esc(T("Term total: {{v}}. Drafts are not counted. Simulator days run until 23:00 and the machines stop at 23:10.", { v: money(cost.total_cad) }))}</p></section>` : "";
     body.innerHTML = `<section class="ad-sec" aria-labelledby="h-next"><h3 id="h-next">${esc(T("Next session"))}</h3>
         <p class="ad-p">${nxt ? `${esc(fmt.when(nxt.starts_at))}–${esc(fmt.time(nxt.ends_at))} · ${esc(T(nxt.kind))} · ${esc((nxt.title && nxt.title[LANG]) || "")}` : esc(T("No session planned."))}</p>
-        <p class="ad-sub">${esc(T("Times are Toronto time. A weekly copy keeps the same clock time across the change to summer time."))}</p></section>
+        <p class="ad-sub">${esc(T("Times are Toronto time. A weekly copy keeps the same clock time across the change to summer time."))}</p>${crewLinks()}</section>
       <section class="ad-sec" aria-labelledby="h-week"><div class="ad-acts"><h3 id="h-week" style="margin-right:auto">${esc(T("Week of {{d}}", { d: fmt.day(`${days[0]}T17:00:00Z`) }))}</h3>
         <button type="button" class="ds-btn" data-wk="-1">${esc(T("Previous week"))}</button><button type="button" class="ds-btn" data-wk="0">${esc(T("This week"))}</button>
         <button type="button" class="ds-btn" data-wk="1">${esc(T("Next week"))}</button><button type="button" class="ds-btn primary" id="tt-new">${esc(T("New slot"))}</button></div>
+        ${cc ? `<p class="ds-banner info" role="note">${esc(T("The clocks change on {{d}}. Slots keep their Toronto clock time; the machines follow it.", { d: fmt.day(`${cc}T17:00:00Z`) }))}</p>` : ""}
         <div class="ad-week">${days.map((d, i) => `<section class="ad-day${d === today ? " is-today" : ""}" aria-labelledby="d-${d}"><h4 id="d-${d}">${esc(T(DAYS[i]))} ${esc(d.slice(8))}/${esc(d.slice(5, 7))}</h4>
           ${tt.slots.filter((s) => s.date === d).map(slotBtn).join("")}</section>`).join("")}</div>
         <form id="tt-copy" class="ad-p"><fieldset class="ad-fs"><legend>${esc(T("Copy this week to"))}</legend><div class="ad-checks">${weeks.map((w) => `<label><input type="checkbox" value="${w}">${esc(fmt.day(`${w}T17:00:00Z`))}</label>`).join("")}</div>
@@ -672,10 +802,14 @@ async function timetableSection() {
       <section class="ad-sec" aria-labelledby="h-imp"><h3 id="h-imp">${esc(T("Import from the course schedule"))}</h3>
         <p class="ad-p">${esc(T("Reads design/docs/orbit_north/winter2027/schedule.yaml (written with the course plan). Slots with the same id are replaced; others are kept."))}</p>
         <div class="ad-acts"><button type="button" class="ds-btn" id="tt-dry">${esc(T("Show what would change"))}</button></div><div id="tt-impout"></div></section>
-      <section class="ad-sec" aria-labelledby="h-all"><h3 id="h-all">${esc(T("All slots"))}</h3><div class="ad-tablewrap"><table class="ds-table"><thead><tr><th scope="col">${esc(T("When"))}</th><th scope="col">${esc(T("What"))}</th><th scope="col">${esc(T("Who"))}</th><th scope="col">${esc(T("Runs"))}</th><th scope="col">${esc(T("Start point"))}</th></tr></thead>
+      <section class="ad-sec" aria-labelledby="h-all"><h3 id="h-all">${esc(T("All slots"))}</h3>
+        <p class="ad-sub">${esc(T("Failure scenarios for a simulator slot are chosen in the instructor view and kept on the server, never in the timetable."))} <a href="/teach${qs()}">${esc(T("Instructor view"))}</a></p>
+        <div class="ad-tablewrap"><table class="ds-table"><thead><tr><th scope="col">${esc(T("When"))}</th><th scope="col">${esc(T("What"))}</th><th scope="col">${esc(T("Who"))}</th><th scope="col">${esc(T("Runs"))}</th><th scope="col">${esc(T("Start point"))}</th><th scope="col"><span class="ds-sr">${esc(T("Publish"))}</span></th></tr></thead>
         <tbody>${tt.slots.map((s) => `<tr><td><button type="button" class="ds-btn sm ghost" data-slot="${esc(s.id)}">${esc(fmt.day(s.starts_at))} ${esc(s.start)}–${esc(s.end)}</button></td><td>${s.draft ? `<span class="ad-badge warn">${esc(T("draft"))}</span> ` : ""}${esc(T(s.kind))} · ${esc((s.title && s.title[LANG]) || s.id)}</td>
-          <td>${esc(s.audience === "team" ? teamLabel(s.team) : s.audience === "instructors" ? T("instructors") : T("the whole class"))}${s.sim && s.sim.on_console ? ` · ${esc(T("On console"))}: ${esc(teamLabel(s.sim.on_console))}` : ""}</td>
-          <td>${esc(s.runs.map((r) => T(r)).join(", "))}</td><td class="ds-id">${esc(s.sim ? (s.sim.start.name || T("cold boot")) : "")}</td></tr>`).join("")}</tbody></table></div></section>`;
+          <td>${esc(s.audience === "team" ? teamLabel(s.team) : s.audience === "instructors" ? T("instructors") : T("the whole class"))}${s.sim && s.sim.on_console ? ` · ${esc(T("On console"))}${C}${esc(teamLabel(s.sim.on_console))}` : ""}</td>
+          <td>${esc([...s.runs.map((r) => T(r)), ...(s.sim && s.sim.voice ? [T("voice")] : [])].join(", "))}</td><td class="ds-id">${esc(s.sim ? (s.sim.start.name || T("cold boot")) : "")}${s.sim && s.sim.start.type === "saved" ? ` <span class="ad-sub">(${esc(T("saved"))})</span>` : ""}</td>
+          <td>${s.draft ? `<button type="button" class="ds-btn sm" data-publish="${esc(s.id)}">${esc(T("Publish"))}<span class="ds-sr"> ${esc(s.id)}</span></button>` : ""}</td></tr>`).join("")}</tbody></table></div></section>
+      ${costHtml}`;
   }
   paint();
   const dlg = slotDialog(cat, async (slot, isNew, del) => {
@@ -689,13 +823,22 @@ async function timetableSection() {
   body.addEventListener("click", async (e) => {
     const wk = e.target.closest("[data-wk]");
     if (wk) { const n = Number(wk.dataset.wk); week = n === 0 ? mondayOf(today) : addDays(week, 7 * n); paint(); return; }
+    const pub = e.target.closest("[data-publish]");
+    if (pub) {
+      const s0 = tt.slots.find((s) => s.id === pub.dataset.publish);
+      const keep = { ...s0 }; for (const k of ["starts_at", "ends_at", "state"]) delete keep[k];
+      keep.draft = false;
+      const r = await api("PUT", `/api/registry/timetable/slots/${encodeURIComponent(s0.id)}`, keep, { etag: tt.rev });
+      if (!r.ok) return fail(r);
+      say(T("Published: {{id}}. Students see it and the machines start for it.", { id: s0.id }), "ok"); await reload(); return;
+    }
     const sb = e.target.closest("[data-slot]");
-    if (sb) { dlg.open(tt.slots.find((s) => s.id === sb.dataset.slot)); return; }
-    if (e.target.closest("#tt-new")) { dlg.open(null, isoDate(week)); return; }
+    if (sb) { dlg.open(tt.slots.find((s) => s.id === sb.dataset.slot), null, tt.slots); return; }
+    if (e.target.closest("#tt-new")) { dlg.open(null, isoDate(week), tt.slots); return; }
     if (e.target.closest("#tt-dry")) {
       const r = await api("POST", "/api/registry/timetable/import", {});
       if (!r.ok) return fail(r);
-      $("#tt-impout").innerHTML = `<p class="ad-p">${esc(T("{{n}} slots read; {{r}} replace existing slots.", { n: r.data.slots.length, r: r.data.replaces.length }))}</p>
+      $("#tt-impout").innerHTML = `<p class="ad-p">${esc(T("Dry run: nothing is saved yet. {{n}} slots read; {{r}} replace existing slots; {{d}} come in as drafts.", { n: r.data.slots.length, r: r.data.replaces.length, d: r.data.slots.filter((x) => x.draft).length }))}</p>
         <ul>${r.data.slots.map((s) => `<li>${esc(s.date)} ${esc(s.start)}–${esc(s.end)} · ${esc(T(s.kind))} · ${esc(s.title[LANG] || s.id)}${s.note ? ` <span class="ad-sub">(${esc(s.note.slice(0, 80))})</span>` : ""}</li>`).join("")}</ul>
         <div class="ad-acts"><button type="button" class="ds-btn primary" id="tt-apply">${esc(T("Import {{n}} slots", { n: r.data.slots.length }))}</button></div>`;
       return;
@@ -724,6 +867,23 @@ function slotDialog(cat, onSave) {
   const classes = B.classes;
   document.body.appendChild(dlg);
   let cur = null, opener = null;
+  /** Start points in groups: cold, course (crs-), cards, saved in the simulator, and the end state
+   * the registry saves after each earlier simulator slot (value "saved:<name>"). */
+  function startOptions(sim, s) {
+    const curv = sim.start.type === "cold" ? "cold" : sim.start.type === "saved" ? `saved:${sim.start.name}` : sim.start.name;
+    const g = (label, items) => items.length ? `<optgroup label="${esc(T(label))}">${items.join("")}</optgroup>` : "";
+    const sp = cat.start_points || [];
+    const course = sp.filter((b) => b.kind === "course").map((b) => opt(b.name, `${b.name} · ${(b.title || {})[LANG] || ""}${b.built === false ? ` (${T("not built yet")})` : ""}`, curv));
+    const cards = sp.filter((b) => b.kind === "card").map((b) => opt(b.name, b.name, curv));
+    const other = sp.filter((b) => b.kind === "saved" || b.kind === "auto").map((b) => opt(b.name, b.name, curv));
+    const cls = s ? s.class : B.cls;
+    const ends = (window.__ttSlots || []).filter((x) => x.kind === "sim" && x.class === cls && (!s || x.id !== s.id) && (!s || `${x.date} ${x.end}` <= `${s.date} ${s.start}`))
+      .map((x) => opt(`saved:${cls}-${x.id}-end`.slice(0, 106), T("End of {{id}} ({{d}})", { id: x.id, d: x.date }), curv));
+    const known = new Set([...sp.map((b) => b.name), ...ends.map(() => "")]);
+    const extra = curv && curv !== "cold" && !curv.startsWith("saved:") && !known.has(curv) ? opt(curv, curv, curv) : "";
+    const extraSaved = curv && curv.startsWith("saved:") && !ends.some((o) => o.includes(`value="${esc(curv)}"`)) ? opt(curv, curv.slice(6), curv) : "";
+    return opt("cold", T("cold boot"), curv) + g("Course start points", course) + g("Card breakpoints", cards) + g("Saved in the simulator", other) + g("End state of an earlier slot", ends) + extra + extraSaved;
+  }
   function render(s, date) {
     const sim = (s && s.sim) || { config: "eosat1", start: { type: "cold" }, voice: true, others: "view" };
     const kind = s ? s.kind : "class";
@@ -737,15 +897,21 @@ function slotDialog(cat, onSave) {
       <div class="ds-field"><label for="sd-c">${esc(T("Class"))}</label><select id="sd-c" class="ds-select">${classes.map((c) => opt(c.id, c.title[LANG] || c.id, s ? s.class : B.cls)).join("")}</select></div>
       <div class="ds-field"><label for="sd-au">${esc(T("Audience"))}</label><select id="sd-au" class="ds-select">${[["class", "the whole class"], ["team", "one team"], ["instructors", "instructors"]].map(([v, l]) => opt(v, T(l), s ? s.audience : "class")).join("")}</select></div>
       <div class="ds-field"><label for="sd-t">${esc(T("Team"))}</label><select id="sd-t" class="ds-select">${opt("", T("none"), s ? s.team || "" : "")}${opt("garnet", T("Garnet"), s ? s.team : "")}${opt("grey", T("Grey"), s ? s.team : "")}</select></div>
-      <fieldset class="ad-fs ad-wide"><legend>${esc(T("Runs"))}</legend><div class="ad-checks">${["design", "tools"].map((r) => `<label><input type="checkbox" data-run="${r}"${!s || s.runs.includes(r) ? " checked" : ""}>${esc(T(r))}</label>`).join("")}</div></fieldset>
+      <fieldset class="ad-fs ad-wide"><legend>${esc(T("Hosts on in this slot"))}</legend><div class="ad-checks">${["design", "tools"].map((r) => `<label><input type="checkbox" data-run="${r}"${!s || s.runs.includes(r) ? " checked" : ""}>${esc(T(r))}</label>`).join("")}</div></fieldset>
       <div class="ds-field"><label for="sd-en">${esc(T("Title in English"))}</label><input id="sd-en" class="ds-input" maxlength="160" value="${esc(s ? s.title.en : "")}"></div>
       <div class="ds-field"><label for="sd-fr">${esc(T("Title in French"))}</label><input id="sd-fr" class="ds-input" maxlength="160" value="${esc(s ? s.title.fr : "")}"></div>
       <fieldset class="ad-fs ad-wide" id="sd-sim"${kind === "sim" ? "" : " hidden"}><legend>${esc(T("Simulator"))}</legend><div class="ad-form" style="margin:0">
         <div class="ds-field"><label for="sd-cfg">${esc(T("Configuration"))}</label><select id="sd-cfg" class="ds-select">${cat.sim_configs.map((c) => opt(c.id, c.id, sim.config)).join("")}</select></div>
-        <div class="ds-field"><label for="sd-sp">${esc(T("Start point"))}</label><select id="sd-sp" class="ds-select">${cat.start_points.map((b) => opt(b.name, b.name === "cold" ? T("cold boot") : b.name, sim.start.type === "cold" ? "cold" : sim.start.name)).join("")}</select></div>
-        <div class="ds-field"><label for="sd-sc">${esc(T("Scenario"))}</label><select id="sd-sc" class="ds-select">${opt("", T("none"), sim.scenario || "")}${(cfg.scenarios || []).map((x) => opt(x, x, sim.scenario)).join("")}</select></div>
+        <div class="ds-field ad-wide"><label for="sd-sp">${esc(T("Start point"))}</label><select id="sd-sp" class="ds-select">${startOptions(sim, s)}</select>
+          <span class="hint">${esc(T("Course start points (crs-) are built on the simulator by c2o breakpoints build. An end state is saved by the registry 0 to 10 minutes after a simulator slot ends."))}</span></div>
+        <div class="ds-field"><label for="sd-sc">${esc(T("Scenario"))}</label><select id="sd-sc" class="ds-select" aria-describedby="sd-sc-h">${opt("", T("none"), sim.scenario || "")}${(cfg.scenarios || []).map((x) => opt(x, x, sim.scenario)).join("")}</select>
+          <span class="hint" id="sd-sc-h">${esc(T("Teaching team only. For the failures of a graded simulation, use the instructor view."))}</span></div>
+        <label class="ds-check ad-wide"><input type="checkbox" id="sd-hold"${(sim.hold ?? ((s ? s.audience : "class") === "class")) ? " checked" : ""}> ${esc(T("Hold: freeze after the start point loads, until the instructor starts the simulator"))}</label>
         <div class="ds-field"><label for="sd-on">${esc(T("On console"))}</label><select id="sd-on" class="ds-select">${opt("", T("both teams"), sim.on_console || "")}${opt("garnet", T("Garnet"), sim.on_console)}${opt("grey", T("Grey"), sim.on_console)}</select></div>
         <div class="ds-field"><label for="sd-ob">${esc(T("Observing"))}</label><select id="sd-ob" class="ds-select">${opt("", T("none"), sim.observing || "")}${opt("garnet", T("Garnet"), sim.observing)}${opt("grey", T("Grey"), sim.observing)}</select></div>
+        <fieldset class="ad-fs ad-wide"><legend>${esc(T("Console plan by position"))}</legend>
+          <p class="hint" id="sd-cp-h">${esc(T("Which team flies each position when the slot starts (a mixed crew, as in week 9). A position left on \"as the slot\" follows On console. The instructor can still switch a position during the slot."))}</p>
+          <div class="ad-form" style="margin:0">${(cat.positions || []).map((ps) => `<div class="ds-field"><label for="sd-cp-${esc(ps.id)}">${esc(ps[LANG] || ps.id)}</label><select id="sd-cp-${esc(ps.id)}" class="ds-select" data-cp="${esc(ps.id)}" aria-describedby="sd-cp-h">${opt("", T("as the slot"), (sim.console || {})[ps.id] || "")}${opt("garnet", T("Garnet"), (sim.console || {})[ps.id])}${opt("grey", T("Grey"), (sim.console || {})[ps.id])}</select></div>`).join("")}</div></fieldset>
         <div class="ds-field"><label for="sd-ot">${esc(T("People outside the slot"))}</label><select id="sd-ot" class="ds-select">${opt("view", T("watch the simulator screens"), sim.others)}${opt("blocked", T("not open them"), sim.others)}</select></div>
         <label class="ds-check"><input type="checkbox" id="sd-v"${sim.voice !== false ? " checked" : ""}> ${esc(T("Voice loops"))}</label></div></fieldset>
       <label class="ds-check ad-wide"><input type="checkbox" id="sd-draft"${s && s.draft ? " checked" : ""}> ${esc(T("Draft: only instructors see it and the machines ignore it"))}</label>
@@ -765,17 +931,19 @@ function slotDialog(cat, onSave) {
         kind, class: $("#sd-c", dlg).value, audience: $("#sd-au", dlg).value, team: $("#sd-t", dlg).value || null,
         runs: [...$$("[data-run]", dlg).filter((c) => c.checked).map((c) => c.dataset.run), ...(kind === "sim" ? ["sim"] : [])],
         title: { en: $("#sd-en", dlg).value, fr: $("#sd-fr", dlg).value }, note: $("#sd-n", dlg).value, draft: $("#sd-draft", dlg).checked };
-      if (kind === "sim") slot.sim = { config: $("#sd-cfg", dlg).value, start: sp === "cold" ? { type: "cold" } : { type: "breakpoint", name: sp },
+      if (kind === "sim") slot.sim = { config: $("#sd-cfg", dlg).value, start: sp === "cold" ? { type: "cold" } : sp.startsWith("saved:") ? { type: "saved", name: sp.slice(6) } : { type: "breakpoint", name: sp },
+        hold: $("#sd-hold", dlg).checked,
         scenario: $("#sd-sc", dlg).value || null, voice: $("#sd-v", dlg).checked, on_console: $("#sd-on", dlg).value || null,
         observing: $("#sd-ob", dlg).value || null, others: $("#sd-ot", dlg).value,
-        also: $("#sd-also", dlg).value.split(/\s+/).filter(Boolean) };
+        also: $("#sd-also", dlg).value.split(/\s+/).filter(Boolean),
+        console: Object.fromEntries($$("[data-cp]", dlg).filter((s) => s.value).map((s) => [s.dataset.cp, s.value])) };
       if (cur) slot._orig = cur.id;
       const ok = await onSave(v === "delete" ? cur : slot, cur ? false : true, v === "delete");
       if (!ok) { dlg.showModal(); return; }
     }
     if (opener) opener.focus();
   });
-  return { open(s, date) { opener = document.activeElement; cur = s; render(s, date || (s && s.date)); dlg.returnValue = ""; dlg.showModal(); $("#sd-id", dlg).focus(); } };
+  return { open(s, date, all) { if (all) window.__ttSlots = all; opener = document.activeElement; cur = s; render(s, date || (s && s.date)); dlg.returnValue = ""; dlg.showModal(); $("#sd-id", dlg).focus(); } };
 }
 
 /* ── Platform ────────────────────────────────────────────────────────── */
@@ -804,10 +972,15 @@ async function platformSection() {
     <section class="ad-sec" aria-labelledby="h-ctl"><h3 id="h-ctl">${esc(T("Controller"))}</h3>
       <p class="ad-p">${c ? esc(T("Last run: {{at}}", { at: fmt.stamp(c.at) })) : esc(T("The controller has not reported yet."))}</p>
       ${c && c.paused ? `<p class="ds-banner warn">${esc(T("Paused: it starts and stops nothing. Resume with c2o schedule resume."))}</p>` : ""}
+      <dl class="ad-kv"><dt>${esc(T("Started by hand until"))}</dt><dd>${p.control.up ? esc(fmt.stamp(p.control.up.until)) : "–"}</dd>
+        <dt>${esc(T("Stopped by hand until"))}</dt><dd>${p.control.down ? esc(fmt.stamp(p.control.down.until)) : "–"}</dd>
+        <dt>${esc(T("Extended until"))}</dt><dd>${p.control.extend ? esc(fmt.stamp(p.control.extend.until)) : "–"}</dd>
+        <dt>${esc(T("Paused"))}</dt><dd>${esc(T(p.control.paused ? "Yes" : "No"))}</dd></dl>
       <h4 class="ds-h">${esc(T("By hand, from your computer"))}</h4>
       <code class="ad-cmd">c2o up --for 3h      # ${esc(T("start everything now, for 3 hours"))}
 c2o down            # ${esc(T("stop everything until the next slot"))}
-c2o schedule show   # ${esc(T("what the controller plans"))}</code></section>
+c2o schedule show   # ${esc(T("what the controller plans"))}
+c2o breakpoints build   # ${esc(T("build the course start points on the simulator (outside class, about 25 minutes)"))}</code></section>
     <section class="ad-sec" aria-labelledby="h-cost"><h3 id="h-cost">${esc(T("Cost of this timetable"))}</h3>
       <div class="ad-tablewrap"><table class="ds-table"><thead><tr><th scope="col">${esc(T("Month"))}</th><th scope="col" class="n">${esc(T("Machine hours (ground / simulator / voice)"))}</th><th scope="col" class="n">${esc(T("Machines"))}</th><th scope="col" class="n">${esc(T("Total with fixed costs"))}</th></tr></thead>
       <tbody>${p.cost.months.map((m) => `<tr><td>${esc(m.month)}</td><td class="n">${m.hours.ground} / ${m.hours.sim} / ${m.hours.voice}</td><td class="n">${esc(money(m.vms_cad))}</td><td class="n">${esc(money(m.total_cad))}</td></tr>`).join("")}</tbody></table></div>
@@ -824,7 +997,7 @@ c2o schedule show   # ${esc(T("what the controller plans"))}</code></section>
   });
 }
 
-const SECTIONS = { classes: classesSection, accounts: accountsSection, roles: rolesSection, missions: missionsSection,
+const SECTIONS = { today: todaySection, classes: classesSection, accounts: accountsSection, roles: rolesSection, missions: missionsSection,
   timetable: timetableSection, platform: platformSection };
 classPicker();
-(SECTIONS[B.section] || classesSection)().catch((e) => say(String(e && e.message || e), "err"));
+(SECTIONS[B.section] || todaySection)().catch((e) => say(String(e && e.message || e), "err"));

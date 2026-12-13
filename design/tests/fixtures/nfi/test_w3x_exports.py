@@ -12,6 +12,7 @@ import zipfile
 import pytest
 
 from tests.fixtures.nfi import load, seed_nfi
+from tests.fixtures.nfi.seed import record_stage
 from tests.fixtures.nfi.w3x_support import counts_by_stage
 
 
@@ -91,8 +92,10 @@ async def test_se_diagram_set_from_the_model(client, monkeypatch):
     v = await _dgm(client, sid, "v_model")
     assert v["counts"]["by_stage"] == store
     vv = load("vv_plan")
+    # each team requirement closes where its verification entries put it (the plan's matrix and the
+    # must-have paths of owner ruling 1: seed.record_stage)
     for st in ("PDR", "CDR", "QR", "AR", "IOV"):
-        assert store[st] == sum(1 for r in vv["matrix"] if str(r.get("stage")).upper() == st), st
+        assert store[st] == sum(1 for r in vv["matrix"] if record_stage(r["id"]) == st), st
     assert v["counts"]["validation"] == len(vv["validation_plan"]) == 7
     assert v["counts"]["documents"]["srr"] >= 1
 

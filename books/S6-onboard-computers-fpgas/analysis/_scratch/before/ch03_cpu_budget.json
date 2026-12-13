@@ -1,0 +1,78 @@
+{
+ "cap": 100.0,
+ "yellow": 85.0,
+ "red": 98.0,
+ "target": 50.0,
+ "modes": {
+  "NOMINAL": {
+   "load_pct": 35.0,
+   "dmips": 35.0,
+   "margin_target": 15.0,
+   "margin_yellow": 50.0,
+   "headroom_yellow_pct": 142.85714285714286
+  },
+  "SAFE": {
+   "load_pct": 25.0,
+   "dmips": 25.0,
+   "margin_target": 25.0,
+   "margin_yellow": 60.0,
+   "headroom_yellow_pct": 240.0
+  },
+  "EMERGENCY": {
+   "load_pct": 55.0,
+   "dmips": 55.00000000000001,
+   "margin_target": -5.0,
+   "margin_yellow": 30.0,
+   "headroom_yellow_pct": 54.54545454545454
+  },
+  "BOOTLOADER": {
+   "load_pct": 15.0,
+   "dmips": 15.0,
+   "margin_target": 35.0,
+   "margin_yellow": 70.0,
+   "headroom_yellow_pct": 466.6666666666667
+  }
+ },
+ "tasks": [
+  [
+   "AOCS estimation and control (1 Hz)",
+   10.0,
+   1.0
+  ],
+  [
+   "TC reception, PUS services, verification",
+   6.0,
+   null
+  ],
+  [
+   "HK sampling and TM packet build",
+   4.0,
+   null
+  ],
+  [
+   "On-board monitoring and FDIR (S12)",
+   4.0,
+   null
+  ],
+  [
+   "CAN bus drivers and redundancy management",
+   3.0,
+   null
+  ],
+  [
+   "Packet stores and flash writes (S15)",
+   3.0,
+   null
+  ],
+  [
+   "Time management and clock discipline (S9)",
+   1.0,
+   null
+  ],
+  [
+   "RTOS kernel, interrupts, background tasks",
+   4.0,
+   null
+  ]
+ ]
+}

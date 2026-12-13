@@ -143,7 +143,7 @@ steps:
 - n: '1'
   title:
     en: Check propulsion; confirm the firing watchdog
-    fr: Contrôler la propulsion ; confirmer le chien de garde de poussée
+    fr: Contrôler la propulsion ; confirmer le chien de garde
   who: propulsion
   tc:
   - pus: TC[3,5]
@@ -153,7 +153,7 @@ steps:
   - pus: TC[8,1]
     name: PROP_SET_LIMITS
     args: att_err_max_deg=2.0, reservoir_min_c=75, reservoir_max_c=110, t_burn_max_s=1800 (defaults)
-    args_fr: att_err_max_deg=2,0, reservoir_min_c=75, reservoir_max_c=110, t_burn_max_s=1800 (valeurs par défaut)
+    args_fr: att_err_max_deg=2,0, reservoir_min_c=75, reservoir_max_c=110, t_burn_max_s=1800 (par défaut)
   expected:
   - en: '`prop.state` = 0; reservoir −20 to 60 °C; Δv ≥ 40 m/s'
     fr: '`prop.state` = 0 ; réservoir −20 à 60 °C ; Δv ≥ 40 m/s'
@@ -163,7 +163,7 @@ steps:
 - n: '2'
   title:
     en: Power and reservoir warm-up (T−15 min, every arc)
-    fr: Alimentation et chauffe du réservoir (T−15 min, à chaque arc)
+    fr: Alimentation et chauffe (T−15 min, à chaque arc)
   who: eps_tcs
   tc:
   - pus: TC[8,1]
@@ -174,11 +174,11 @@ steps:
     args: on=1
   - pus: TC[8,1]
     name: HEATER_AUTO_MODE
-    args: circuit=2 (thruster), once the reservoir passes 80 °C
-    args_fr: circuit=2 (propulseur), dès que le réservoir dépasse 80 °C
+    args: circuit=2, once above 80 °C
+    args_fr: circuit=2, dès 80 °C dépassés
   expected:
   - en: '`eps.pl_prop` = 1; `tcs.temp_thruster` ≥ 80 °C within 20 min; held at 85–95 °C'
-    fr: '`eps.pl_prop` = 1 ; `tcs.temp_thruster` ≥ 80 °C en moins de 20 min ; maintenu à 85–95 °C'
+    fr: '`eps.pl_prop` = 1 ; `tcs.temp_thruster` ≥ 80 °C en < 20 min ; puis 85–95 °C'
 - n: '3'
   title:
     en: Retrograde inertial hold
@@ -198,7 +198,7 @@ steps:
 - n: '4'
   title:
     en: Disposal arc (once per orbit, about 460 times)
-    fr: Arc de retrait (une fois par orbite, environ 460 fois)
+    fr: Arc de retrait (un par orbite, ≈ 460 fois)
   who: propulsion
   tc:
   - pus: TC[8,1]
@@ -221,14 +221,14 @@ steps:
     args: on=0
   expected:
   - en: Firing time within 10 % of FDYN; arc complete ≤ 1800 s; Δv ± 2 %; heater off after the arc
-    fr: Durée de poussée à 10 % près ; arc achevé ≤ 1800 s ; Δv ± 2 % ; réchauffeur coupé après l'arc
+    fr: Durée à 10 % près ; arc ≤ 1800 s ; Δv ± 2 % ; réchauffeur coupé ensuite
   if_not:
     en: >-
-      Return to NOMINAL for the eclipse and repeat 2–4 on the next orbit; load each day's arcs as time-tagged
-      sequences (NOM-004) and check arc count, Δv and GPS perigee once a day
+      NOMINAL for the eclipse; repeat 2–4 next orbit. Load each day's arcs as time-tagged sequences (NOM-004); check
+      arcs, Δv and GPS perigee daily
     fr: >-
-      Revenir en NOMINAL pour l'éclipse et reprendre 2–4 à l'orbite suivante ; charger les arcs de chaque jour en
-      séquences datées (NOM-004) et contrôler une fois par jour le nombre d'arcs, le Δv et le périgée GPS
+      NOMINAL pour l'éclipse ; reprendre 2–4 à l'orbite suivante. Charger les arcs du jour en séquences datées
+      (NOM-004) ; contrôler chaque jour arcs, Δv et périgée GPS
 - n: '5'
   title:
     en: Confirm the disposal orbit (one orbit of GPS)
@@ -249,11 +249,11 @@ steps:
   who: propulsion
   expected:
   - en: >-
-      `prop.propellant_mass` recorded (about 300 g). It stays as a solid in the unheated reservoir, with no pressure
-      and no stored energy; expelling it would take more than 1000 h of firing.
+      `prop.propellant_mass` recorded (≈ 300 g), solid in the unheated reservoir, no pressure, no stored energy;
+      expelling it would take over 1000 h of firing
     fr: >-
-      `prop.propellant_mass` consigné (environ 300 g). Il reste solide dans le réservoir non chauffé, sans pression ni
-      énergie stockée ; l'expulser demanderait plus de 1000 h de poussée.
+      `prop.propellant_mass` consigné (≈ 300 g), solide dans le réservoir froid, sans pression ni énergie stockée ;
+      plus de 1000 h de poussée pour l'expulser
 - n: '7'
   title:
     en: Safe and inhibit propulsion
@@ -273,7 +273,7 @@ steps:
     args: line_index=8 (prop)
   expected:
   - en: '`prop.state` = 0; inhibit latched; `eps.pl_prop` = 0, so the reservoir cannot be heated again'
-    fr: '`prop.state` = 0 ; inhibit verrouillé ; `eps.pl_prop` = 0, le réservoir ne peut donc plus être chauffé'
+    fr: '`prop.state` = 0 ; inhibit verrouillé ; `eps.pl_prop` = 0, le réservoir ne peut plus être chauffé'
 end_state:
 - en: Perigee ≈ 390 km; lifetime < 5 years at solar minimum
   fr: Périgée ≈ 390 km ; durée de vie < 5 ans au minimum solaire

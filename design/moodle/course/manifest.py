@@ -171,7 +171,7 @@ def _check_package(pkg: Path, lang: str) -> dict:
     return {"sha1": sha1(pkg), "size": pkg.stat().st_size, "lang": lang, "video": vpath}
 
 
-def video_items(vid: str, schedule_title: dict | None = None) -> list[dict]:
+def video_items(vid: str, schedule_title: dict | None = None, optional: bool = False) -> list[dict]:
     """One tracked H5P activity per language (mod_h5pactivity), idnumbers <VIDEO>-EN and <VIDEO>-FR.
     Attempts are recorded for the anonymous statistics; there is no grade item. A video whose
     storyboard or package is missing is listed in MISSING and left out (with --allow-missing)."""
@@ -193,8 +193,9 @@ def video_items(vid: str, schedule_title: dict | None = None) -> list[dict]:
         intro = mlh(p(esc(summ_en)) + f'<p class="small text-muted">{esc(PRACTICE[0])}</p>',
                     p(esc(summ_fr)) + f'<p class="small text-muted">{esc(fr(PRACTICE[1]))}</p>')
         ln_en, ln_fr = LANG_NAME[lang]
-        name = ml(f"Video · {tr(sb.title, 'en')} · {ln_en}", f"Vidéo · {tr(sb.title, 'fr')} · {ln_fr}")
-        out.append({"type": "h5pactivity", "name": name, "intro": intro, "lang": lang, "video": vid,
+        kind_en, kind_fr = ("Optional video", "Vidéo facultative") if optional else ("Video", "Vidéo")
+        name = ml(f"{kind_en} · {tr(sb.title, 'en')} · {ln_en}", f"{kind_fr} · {tr(sb.title, 'fr')} · {ln_fr}")
+        out.append({"type": "h5pactivity", "name": name, "intro": intro, "lang": lang, "video": vid, "optional": optional,
                     "graded": False,          # no grade item; completion = the video was opened
                     "file": {"name": pkg.name, "path": str(pkg)}, "package": info,
                     "idnumber": f"{vid}-{lang.upper()}"})
@@ -539,11 +540,11 @@ WELCOME_FR = """<p><strong>ORBIT NORTH</strong> est un cours de trois semaines e
 <p>Ce site rassemble le matériel du cours : diapositives, courtes vidéos avec questions d'entraînement, documents et deux manuels libres (conception, et exploitation des missions), organisés jour par jour. Passez de l'anglais au français avec le menu de langue en haut de la page ; tout le contenu existe dans les deux langues.</p>
 <p><strong>Rien sur ce site n'est noté, et aucun travail n'y est remis.</strong> Les livrables notés passent par les systèmes de l'université. L'espace d'équipe, à la fin du cours, sert à préparer ce que votre équipe choisit de partager publiquement.</p>"""
 
-WELCOME_TERM_EN = """<p><strong>ORBIT NORTH</strong> is a 12-week course in space mission design and operations. In weeks 1 to 5 the class designs a small spacecraft mission together in SpaceCDF, from the mission need to the subsystems; week 6 is the Preliminary Design Review. Weeks 7 to 9 are operations training on EOSAT-1 in a simulated mission control room, weeks 10 and 11 are full simulations with failures, and week 12 reviews the whole mission.</p>
+WELCOME_TERM_EN = """<p><strong>ORBIT NORTH</strong> is a 12-week course in space mission design and operations. In weeks 1 to 5 the class designs a small spacecraft mission together in SpaceCDF, from the mission need to the subsystems; week 6 is the Preliminary Design Review. Weeks 7 to 9 are operations training on EOSAT-1 in a simulated mission control room, weeks 10 and 11 are full simulations of a routine operations day, and week 12 reviews the whole mission. Each week's section shows first what is required before class (30 minutes of video at most, or a chapter), then optional resources.</p>
 <p>This site holds the course material: short videos with practice questions, handouts and templates, the assignment pages and two open textbooks. Each week's section opens on its own, at 20:45 on the evening of the previous class, together with that evening's notice. Switch between English and French with the language menu at the top of the page; everything here exists in both languages.</p>
 <p><strong>Nothing on this site is graded, and nothing is submitted here.</strong> Graded work goes to Brightspace; each assignment page ends with the Brightspace folder and file name to use.</p>"""
 
-WELCOME_TERM_FR = """<p><strong>ORBIT NORTH</strong> est un cours de 12 semaines en conception et exploitation de missions spatiales. Des semaines 1 à 5, la classe conçoit ensemble une petite mission spatiale dans SpaceCDF, du besoin de mission aux sous-systèmes ; la semaine 6 est la revue de conception préliminaire. Les semaines 7 à 9 sont consacrées à la formation à l'exploitation d'EOSAT-1 dans une salle de contrôle de mission simulée, les semaines 10 et 11 à des simulations complètes avec pannes, et la semaine 12 à la revue de toute la mission.</p>
+WELCOME_TERM_FR = """<p><strong>ORBIT NORTH</strong> est un cours de 12 semaines en conception et exploitation de missions spatiales. Des semaines 1 à 5, la classe conçoit ensemble une petite mission spatiale dans SpaceCDF, du besoin de mission aux sous-systèmes ; la semaine 6 est la revue de conception préliminaire. Les semaines 7 à 9 sont consacrées à la formation à l'exploitation d'EOSAT-1 dans une salle de contrôle de mission simulée, les semaines 10 et 11 à des simulations complètes d'une journée d'opérations de routine, et la semaine 12 à la revue de toute la mission. La section de chaque semaine présente d'abord ce qui est obligatoire avant le cours (au plus 30 minutes de vidéo, ou un chapitre), puis des ressources facultatives.</p>
 <p>Ce site rassemble le matériel du cours : courtes vidéos avec questions d'entraînement, documents et gabarits, pages des travaux et deux manuels libres. La section de chaque semaine s'ouvre d'elle-même, à 20 h 45 le soir du cours précédent, en même temps que l'avis de ce soir-là. Passez de l'anglais au français avec le menu de langue en haut de la page ; tout le contenu existe dans les deux langues.</p>
 <p><strong>Rien sur ce site n'est noté, et rien n'y est remis.</strong> Les travaux notés vont dans Brightspace ; chaque page de travail se termine par le dossier Brightspace et le nom de fichier à utiliser.</p>"""
 
@@ -598,7 +599,7 @@ def _lv(lang: str, n: int, rub: dict) -> str:
     return f"{n} · {rub['levels'][n][lang]}"
 
 
-def rubric_table(codes: list[str], lang: str) -> str:
+def rubric_table(codes: list[str], lang: str, note: str | None = None) -> str:
     """The CLO rubric rows an assessment is marked on, all five levels, target levels marked."""
     rub = _yaml(OUTCOMES / "mse_clo_rubrics.yaml")
     plos = _yaml(OUTCOMES / "orbit_north_outcomes.yaml")["plos"]
@@ -618,7 +619,7 @@ def rubric_table(codes: list[str], lang: str) -> str:
         rows.append(f'<tr><td><strong>{esc(code)} {esc(name)}</strong><br><span class="small">{esc(desc)}</span>'
                     f'<br><span class="small text-muted">→ {esc(plo)} {esc(plo_name)}</span></td>{cells}</tr>')
     tgt = _yaml(OUTCOMES / "orbit_north_outcomes.yaml")["targets"]
-    note = (f'<p class="small">{esc(tgt["GNG3100"][lang] if lang == "en" else fr(tgt["GNG3100"][lang]))} '
+    note = f'<p class="small">{esc(note)}</p>' if note else (f'<p class="small">{esc(tgt["GNG3100"][lang] if lang == "en" else fr(tgt["GNG3100"][lang]))} '
             f'{esc(tgt["SYS5186"][lang] if lang == "en" else fr(tgt["SYS5186"][lang]))} '
             + ("Levels 3 and 4 are outlined." if lang == "en" else fr("Les niveaux 3 et 4 sont encadrés."))
             + "</p>")
@@ -666,7 +667,7 @@ def assessment_items() -> list[dict]:
                                  + "<p>Declare AI use in every deliverable, in your logbooks when AI shaped a decision, "
                                    "and in the AI use field of every entry in the team documents library.</p>",
                                  fr(spec["ai_declaration"]["fr"])
-                                 + fr("<p>Déclarez l'utilisation de l'IA dans chaque livrable, dans vos carnets de bord quand "
+                                 + fr("<p>Déclarez l'utilisation de l'IA dans chaque livrable, dans vos journaux de bord quand "
                                       "l'IA a influencé une décision, et dans le champ Utilisation de l'IA de chaque entrée "
                                       "de la bibliothèque des documents d'équipe.</p>")),
                   "files": [], "idnumber": "AI-USE"})
@@ -741,7 +742,7 @@ KINDS = ["Decision record · Fiche de décision", "Trade study · Étude de comp
          "Operations record (pass plan, anomaly ticket, handover) · Trace d'exploitation (plan de passage, fiche d'anomalie, passation)",
          "Draft for the public site · Ébauche pour le site public", "Other · Autre"]
 SOURCES = ["SpaceCDF export · Export SpaceCDF", "C2O mission control (MCS, planner) · Contrôle de mission C2O (MCS, planificateur)",
-           "Simulator or logbook · Simulateur ou carnet de bord", "Made outside the tools · Fait hors des outils"]
+           "Simulator or logbook · Simulateur ou journal de bord", "Made outside the tools · Fait hors des outils"]
 
 
 def project_items() -> list[dict]:
@@ -959,14 +960,43 @@ def week_summary(S, wk) -> str:
             head = f"Cours le {CS.fmt_day(d, 'fr')}, de {t0} à {t1}."
         out = p(f"<strong>{esc(head)}</strong>") + p(esc(wk.theme[L]))
         v = wk.raw.get("videos") or {}
-        before = [x for x in S.expand(list(v.get("before_class") or [])) if x in wk.videos or S.placement.get(x)]
-        inclass = S.expand(list(v.get("in_class") or []))
-        if before:
-            out += p(esc("Watch before class:" if L == "en" else fr("À regarder avant le cours :")))
-            out += "<ul>" + "".join(f"<li>{_vlink(S, x, L)}</li>" for x in before) + "</ul>"
-        if inclass:
-            out += p(esc("Used in class:" if L == "en" else fr("Utilisées en classe :")))
-            out += "<ul>" + "".join(f"<li>{_vlink(S, x, L)}</li>" for x in inclass) + "</ul>"
+        mins = S.raw.get("video_minutes") or {}
+
+        def vline(x):
+            m = (mins.get(x) or {}).get("min")
+            return f"<li>{_vlink(S, x, L)}" + (f" ({m} min)" if m else "") + "</li>"
+        required = list(v.get("required") or [])
+        one = v.get("required_one_of") or None
+        reading = wk.raw.get("required_reading") or []
+        total = v.get("required_minutes") or 0
+        shown = set(required) | set(one["videos"] if one else [])
+        optional = [x for x in S.expand(list(v.get("before_class") or []) + list(v.get("in_class") or [])) if x not in shown]
+        if "required" not in v:                      # a schedule written before the required/optional split
+            required, optional = S.expand(list(v.get("before_class") or [])), S.expand(list(v.get("in_class") or []))
+        if L == "en":
+            head_req = (f"Required before class (about {total} minutes of video)" if total else "Required before class")
+        else:
+            head_req = fr(f"Obligatoire avant le cours (environ {total} minutes de vidéo)" if total else "Obligatoire avant le cours")
+        out += p(f"<strong>{esc(head_req)}</strong>") + "<ul>"
+        out += "".join(vline(x) for x in required)
+        if one:
+            lab = one["label"][L] if L == "en" else fr(one["label"][L])
+            m = max((mins.get(x) or {}).get("min", 0) for x in one["videos"])
+            sep = ": " if L == "en" else fr(" : ")
+            out += f"<li>{esc(lab)}" + (f" ({m} min)" if m else "") + sep + " · ".join(_vlink(S, x, L) for x in one["videos"]) + "</li>"
+        out += "".join(f"<li>{esc(r[L] if L == 'en' else fr(r[L]))}</li>" for r in reading)
+        if not (required or one or reading):
+            out += f"<li>{esc('Nothing this week.' if L == 'en' else 'Rien cette semaine.')}</li>"
+        out += "</ul>"
+        opt = wk.raw.get("optional_resources") or {}
+        opt_read, opt_links = opt.get("reading") or [], opt.get("links") or []
+        if optional or opt_read or opt_links:
+            out += p(f"<strong>{esc('Optional resources' if L == 'en' else 'Ressources facultatives')}</strong> "
+                     + esc("(for more depth; nothing is marked on these)" if L == "en" else fr("(pour approfondir ; rien n'est noté sur ces éléments)")))
+            out += "<ul>" + "".join(vline(x) for x in optional)
+            out += "".join(f"<li>{esc(r[L] if L == 'en' else fr(r[L]))}</li>" for r in opt_read)
+            out += "".join(f'<li><a href="{esc(x["url"])}">{esc(x["title"][L] if L == "en" else fr(x["title"][L]))}</a></li>' for x in opt_links)
+            out += "</ul>"
         if wk.homework:
             out += p(esc("Homework after this class (Brightspace, unless it says nothing to upload):" if L == "en"
                          else fr("Devoirs après ce cours (Brightspace, sauf mention « rien à déposer ») :")))
@@ -1107,12 +1137,16 @@ def assessment_items_2027(S) -> list[dict]:
                 "steps": "How to do it", "help": "Templates and videos", "rubric": "How it is marked",
                 "rubric_small": "Marked by the instructors against the brief (no program rubric).",
                 "ai": "AI use", "plo": "Program outcomes this assessment gives evidence for",
+                "differs": "What differs for graduate students", "work": "The work", "level": "Level expected",
+                "levels_note": "GNG 3100 work is expected at level 3; SYS 5186 work is expected at level 4. Levels 3 and 4 are outlined.",
                 "submit": "Where and when to submit", "cols": ("Deliverable", "Brightspace folder", "File name", "Due"),
                 "nothing": "nothing to upload"},
          "fr": {"meta": "Évaluation", "weight": "Pondération", "purpose": "Pourquoi", "produce": "Ce que vous produisez",
                 "steps": "Comment faire", "help": "Gabarits et vidéos", "rubric": "Comment c'est évalué",
                 "rubric_small": "Évalué par l'équipe pédagogique selon les consignes (sans grille du programme).",
                 "ai": "Utilisation de l'IA", "plo": "Résultats du programme dont cette évaluation fournit la preuve",
+                "differs": "Ce qui diffère aux cycles supérieurs", "work": "Le travail", "level": "Niveau attendu",
+                "levels_note": "Le travail de GNG 3100 est attendu au niveau 3 ; celui de SYS 5186, au niveau 4. Les niveaux 3 et 4 sont encadrés.",
                 "submit": "Où et quand remettre", "cols": ("Livrable", "Dossier Brightspace", "Nom du fichier", "Échéance"),
                 "nothing": "rien à déposer"}}
     items = [{"type": "page", "name": ml("Using generative AI: how to declare it", "Utiliser l'IA générative : comment le déclarer"),
@@ -1167,10 +1201,22 @@ def assessment_items_2027(S) -> list[dict]:
                 links.append(f"<li>{_vlink(S, vid, L)}</li>")
             if links:
                 body += f"<h4>{t['help']}</h4><ul>" + "".join(links) + "</ul>"
+            d = a.get("differs")
+            if d:
+                dd = {k: (v[L] if L == "en" else fr(v[L])) for k, v in d.items()}
+                adds = "" if dd["adds"] in ("Nothing.", "Rien.") else " " + dd["adds"]
+                lv = rub["levels"]
+                body += (f"<h4>{t['differs']}</h4>" + '<div style="overflow-x:auto"><table class="table table-bordered small">'
+                         f"<thead><tr><th></th><th>GNG 3100</th><th>SYS 5186</th></tr></thead><tbody>"
+                         f"<tr><th scope=\"row\">{t['weight']}</th><td>{a['weight']['GNG3100']} %</td><td>{a['weight']['SYS5186']} %</td></tr>"
+                         f"<tr><th scope=\"row\">{t['work']}</th><td>{esc(dd['same'])}</td><td>{esc(dd['same'] + adds)}</td></tr>"
+                         f"<tr><th scope=\"row\">{t['level']}</th><td>3 · {esc(lv[3][L])}. {esc(dd['l3'])}</td>"
+                         f"<td>4 · {esc(lv[4][L])}. {esc(dd['l4'])}</td></tr></tbody></table></div>")
             body += f"<h4>{t['rubric']}</h4>"
-            if oca.get("large"):
-                plo = sorted({rub["clos"][c]["plo"] for c in oca["rubrics"]})
-                body += p(f"<strong>{t['plo']}</strong>: " + esc(", ".join(plo))) + rubric_table(oca["rubrics"], L)
+            codes = pg.get("rubrics") or list(a.get("rubric_rows") or {}) or oca.get("rubrics") or []
+            if oca.get("large") and codes:
+                plo = sorted({rub["clos"][c]["plo"] for c in codes})
+                body += p(f"<strong>{t['plo']}</strong>: " + esc(", ".join(plo))) + rubric_table(codes, L, t["levels_note"])
             else:
                 body += p(esc(t["rubric_small"]))
             body += f"<h4>{t['ai']}</h4>" + (old["ai_declaration"][L] if L == "en" else fr(old["ai_declaration"][L]))
@@ -1202,8 +1248,11 @@ def term_sections(S) -> tuple[list[dict], list[dict]]:
             it = material_item(S, m, opens)
             if it:
                 items.append(it)
-        for vid in wk.videos:
-            items += video_items(vid)
+        v = wk.raw.get("videos") or {}
+        req = list(v.get("required") or []) + list((v.get("required_one_of") or {}).get("videos") or [])
+        split = "required" in v                       # required videos first, then the optional ones
+        for vid in ([x for x in wk.videos if x in req] + [x for x in wk.videos if x not in req]) if split else wk.videos:
+            items += video_items(vid, optional=split and vid not in req)
         d = wk.class_start.date()
         sections.append({
             "name": ml(f"Week {wk.n} · {CS.fmt_day(d, 'en', weekday=False)[:-5]}",

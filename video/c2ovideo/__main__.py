@@ -307,6 +307,9 @@ def main(argv=None) -> int:
     cg = sub.add_parser("catalog"); cg.add_argument("--dir")
     c = sub.add_parser("check"); c.add_argument("id"); c.add_argument("--lang"); c.add_argument("--model", default="small")
     sub.add_parser("reviews")
+    rt = sub.add_parser("retake", help="voice one sentence again with another seed (accent or delivery slipped)")
+    rt.add_argument("id"); rt.add_argument("match", help="words from the sentence, as written in the storyboard")
+    rt.add_argument("--lang", default="en")
     lg = sub.add_parser("langs", help="are both languages built and published?")
     lg.add_argument("ids", nargs="*"); lg.add_argument("--held", action="store_true", help="count held videos too")
     dr = sub.add_parser("draft", help="silent draft H5P packages from the storyboard alone")
@@ -375,6 +378,17 @@ def main(argv=None) -> int:
             sb = storyboard.load(vid)
             for lang in _langs(a.lang):
                 print(f"{sb.id} [{lang}] draft → {draft.build(sb, lang)}")
+    elif a.cmd == "retake":
+        sb = storyboard.load(a.id)
+        want = " ".join(a.match.lower().split())
+        hits = [sent for st in sb.steps for sent in tts.sentences(tr(st.say, a.lang)) if want in " ".join(sent.lower().split())]
+        if len(hits) != 1:
+            print(f"{len(hits)} sentences of {a.id} ({a.lang}) contain these words; give more of the sentence:")
+            for h in hits[:8]:
+                print("  " + h)
+            return 1
+        n = tts.set_retake(a.lang, hits[0])
+        print(f"take {n}: {hits[0]}\nNow: python -m c2ovideo build {a.id} --lang {a.lang}   (only this sentence is voiced again)")
     elif a.cmd == "reviews":
         from . import publish
         d = publish.video_dir() / "_review"

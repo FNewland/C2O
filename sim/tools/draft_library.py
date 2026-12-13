@@ -11,6 +11,13 @@ route, the files included, answers 403 to anyone else.
 * ``/api/drafts/notes.csv``            every note of every volume, for the author (instructors)
 * ``/media/drafts/<ID>/<file>``        the files listed in the catalogue, nothing else
 
+A published volume can also have a revision under review (``books/series.yaml``, ``revision:``).
+It is listed here beside the drafts under its own id (``O1R1`` = O1, revision 1), with
+``kind: "revision"``, the revision's label, date, base edition and note in English and French, and
+one e-book per language (``pdfs``). Its page shows the PDF in the reader's language; a note saved
+against it records which edition the page number refers to ("EN 212", "FR 230"). The published
+edition stays where it was (student downloads and the public site never read this folder).
+
 The folder ``SMO_DRAFTS_DIR`` (default ``workspace/drafts``) is made by
 ``books/kit/publish_drafts.py`` and shipped with ``c2o drafts push``. It holds ``catalog.json`` and
 one folder per volume. Review notes live in ``SMO_DRAFT_REVIEW_DIR`` (default
@@ -31,7 +38,7 @@ from pathlib import Path
 from aiohttp import web
 
 REPO = Path(__file__).resolve().parents[1]
-VID_RE = re.compile(r"^[A-Z][0-9]{1,2}$")
+VID_RE = re.compile(r"^[A-Z][0-9]{1,2}(?:R[0-9]{1,2})?$")     # D2, S3; O1R1 = O1, revision 1
 FILE_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$")
 KINDS = ("correction", "question", "ruling", "style", "other")
 STATUSES = ("open", "done", "wontfix")
@@ -63,6 +70,13 @@ def catalog() -> dict:
         return {"volumes": []}
 
 
+def files_of(v: dict) -> set[str]:
+    """The file names a catalogue entry may serve: its PDF(s), cover and review log."""
+    names = {v.get("pdf"), v.get("cover"), v.get("review")}
+    names |= {(f or {}).get("file") for f in (v.get("pdfs") or {}).values()}
+    return {n for n in names if n}
+
+
 def find(vid: str) -> dict | None:
     if not VID_RE.match(vid or ""):
         return None
@@ -85,6 +99,10 @@ PAGE_CSS = """
 .dl-meta{color:var(--ink-3);font-size:.82rem}
 .dl-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
 .dl-empty{padding:28px;border:1px dashed var(--line-2);border-radius:10px;color:var(--ink-2)}
+.dl-card.is-revision{border-color:var(--accent,#1b7f6b);border-width:2px}
+.dl-rev{display:inline-block;align-self:flex-start;background:#1b7f6b;color:#fff;border-radius:4px;padding:1px 7px;font-size:.78rem;font-weight:600}
+.dv-rev{background:var(--surface-1);border-left:4px solid var(--accent,#1b7f6b);padding:8px 12px;margin:0 0 10px;border-radius:4px}
+.dv-rev p{margin:2px 0}
 .dv-main{max-width:1500px;margin:0 auto;padding:14px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px}
 @media (max-width:1000px){.dv-main{grid-template-columns:1fr}}
 .dv-pdf{width:100%;height:calc(100vh - 120px);min-height:520px;border:1px solid var(--line-1);border-radius:8px;background:#fff}
@@ -128,21 +146,49 @@ import { esc } from "/static/shared/components.js";
 import I18n from "/static/shared/i18n.js";
 const T = (s, v) => I18n.tText(s, v);
 const B = JSON.parse(document.getElementById("vl-boot").textContent);
+// i18n-keys
 const STRANDS = { D: "Design and systems", S: "Spacecraft subsystems", P: "Payloads",
                   V: "Verification and launch", O: "Operations", L: "Law and sustainability" };
+// revisions of published books carry their own English and French text in the catalogue
+const L = (o) => (o && (o[I18n.lang] || o.en)) || "";
 function card(v) {
   const base = `/media/drafts/${v.id}/`;
-  let acts = `<a class="ds-btn is-primary" href="/drafts/${v.id}">${esc(T("Read and comment"))}</a>`
-    + `<a class="ds-btn" href="${base}${esc(v.pdf)}" download>${esc(T("PDF"))}</a>`;
+  const rev = v.kind === "revision";
+  let acts = `<a class="ds-btn is-primary" href="/drafts/${v.id}">${esc(T("Read and comment"))}</a>`;
+  if (rev && v.pdfs) {
+    for (const [lg, f] of Object.entries(v.pdfs)) acts += `<a class="ds-btn" href="${base}${esc(f.file)}" download lang="${esc(lg)}">${esc(T("PDF"))} ${esc(lg.toUpperCase())}</a>`;
+  } else {
+    acts += `<a class="ds-btn" href="${base}${esc(v.pdf)}" download>${esc(T("PDF"))}</a>`;
+  }
   if (v.review) acts += `<a class="ds-btn" href="${base}${esc(v.review)}" download>${esc(T("Review log"))}</a>`;
   const n = (B.counts || {})[v.id] || 0;
-  return `<article class="dl-card"><img src="${base}${esc(v.cover)}" alt="${esc(v.id)} ${esc(v.title)}" loading="lazy">`
-    + `<div class="dl-body"><h3>${esc(v.id)} · ${esc(v.title)}</h3><p>${esc(v.subtitle || "")}</p>`
-    + `<p class="dl-meta">${esc(T("{{n}} pages", { n: v.pages }))} · ${esc(T("{{n}} open notes", { n }))}</p>`
+  const id = rev ? v.base_id : v.id;
+  const title = rev ? L(v.titles) || v.title : v.title;
+  const sub = rev ? L(v.subtitles) || v.subtitle : v.subtitle;
+  const pages = rev && v.pdfs && v.pdfs[I18n.lang] ? v.pdfs[I18n.lang].pages : v.pages;
+  const tag = rev ? `<span class="dl-rev">${esc(L(v.revision.label))} · ${esc(L(v.revision.date))}</span>`
+    + `<p>${esc(L(v.revision.note))}</p>` : "";
+  return `<article class="dl-card${rev ? " is-revision" : ""}"><img src="${base}${esc(v.cover)}" alt="${esc(id)} ${esc(title)}" loading="lazy">`
+    + `<div class="dl-body"><h3>${esc(id)} · ${esc(title)}</h3>${tag}<p>${esc(sub || "")}</p>`
+    + `<p class="dl-meta">${esc(T("{{n}} pages", { n: pages }))} · ${esc(T("{{n}} open notes", { n }))}</p>`
     + `<div class="dl-acts">${acts}</div></div></article>`;
+}
+// one line per revision of a published book, in the reader's language (the catalogue carries both)
+function paintRevisions(vols) {
+  const el = document.getElementById("dl-revs");
+  const revs = vols.filter((v) => v.kind === "revision");
+  el.hidden = !revs.length;
+  el.innerHTML = revs.map((v) => {
+    const id = esc(v.base_id), title = esc(L(v.titles) || v.title);
+    const s = L(v.revision.short), short = esc(s.charAt(0).toLowerCase() + s.slice(1));
+    return I18n.lang === "fr"
+      ? `Cette page présente aussi la ${short} du volume ${id}, <em>${title}</em>, un livre déjà publié. Son édition publiée reste inchangée tant que la révision n’est pas acceptée.`
+      : `This page also lists ${short} of volume ${id}, <em>${title}</em>, a book already published. Its published edition stays unchanged until the revision is accepted.`;
+  }).join(" ");
 }
 function paint() {
   const vols = B.volumes || [];
+  paintRevisions(vols);
   const el = document.getElementById("dl-list");
   if (!vols.length) { el.innerHTML = `<p class="dl-empty">${esc(T("No drafts have been published yet."))}</p>`; return; }
   let out = "";
@@ -163,6 +209,24 @@ import I18n from "/static/shared/i18n.js";
 const T = (s, v) => I18n.tText(s, v);
 const B = JSON.parse(document.getElementById("vl-boot").textContent);
 let N = { notes: [] };
+const L = (o) => (o && (o[I18n.lang] || o.en)) || "";
+// a revision has one e-book per language: show the reader's, and say which one a page number refers to
+function edition() { return B.pdfs ? (B.pdfs[I18n.lang] ? I18n.lang : Object.keys(B.pdfs)[0]) : ""; }
+function paintRevision() {
+  if (!B.pdfs) return;
+  const lg = edition();
+  const f = document.getElementById("dv-pdf");
+  const src = `/media/drafts/${B.id}/${B.pdfs[lg].file}#view=FitH`;
+  if (f && f.getAttribute("src") !== src) f.setAttribute("src", src);
+  const r = document.getElementById("dv-rev");
+  if (r && B.revision) r.innerHTML = `<p><strong>${esc(L(B.revision.label))} · ${esc(L(B.revision.date))}</strong></p>`
+    + `<p>${esc(L(B.revision.revises) || L(B.revision.base))}</p><p>${esc(L(B.revision.note))}</p>`;
+  const h = document.getElementById("dv-title");
+  if (h && B.titles) h.textContent = `${B.base_id} · ${L(B.titles)}`;
+}
+// i18n-keys
+const STATUS = { open: "Open", done: "Done", wontfix: "Will not change" };
+// i18n-keys
 const KINDS = { correction: "Correction", question: "Question", ruling: "Needs a ruling", style: "Style", other: "Other" };
 async function load() {
   const r = await fetch(`/api/drafts/${B.id}/notes`, { credentials: "same-origin" });
@@ -177,10 +241,10 @@ function paint() {
     let st = "";
     if (B.instructor) {
       st = `<select data-st="${n.i}" aria-label="${esc(T("Status"))}">`
-        + ["open", "done", "wontfix"].map((s) => `<option value="${s}"${n.status === s ? " selected" : ""}>${esc(T(s === "open" ? "Open" : s === "done" ? "Done" : "Will not change"))}</option>`).join("")
+        + ["open", "done", "wontfix"].map((s) => `<option value="${s}"${n.status === s ? " selected" : ""}>${esc(T(STATUS[s]))}</option>`).join("")
         + `</select>`;
     } else {
-      st = esc(T(n.status === "open" ? "Open" : n.status === "done" ? "Done" : "Will not change"));
+      st = esc(T(STATUS[n.status] || STATUS.wontfix));
     }
     return `<div class="dv-note${n.status !== "open" ? " is-done" : ""}"><div class="h">${esc(T("p. {{p}}", { p: n.page || "?" }))} · ${esc(T(KINDS[n.kind] || "Other"))} · ${esc(n.by)} · ${esc(n.ts.slice(0, 10))} · ${st}</div>`
       + `<div>${esc(n.text)}</div></div>`;
@@ -193,7 +257,7 @@ document.getElementById("dv-form").addEventListener("submit", async (ev) => {
   if (!text) return;
   const r = await fetch(`/api/drafts/${B.id}/notes`, { method: "POST", credentials: "same-origin",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ page: f.page.value, kind: f.kind.value, text }) });
+    body: JSON.stringify({ page: (B.pdfs ? edition().toUpperCase() + " " : "") + f.page.value, kind: f.kind.value, text }) });
   if (r.ok) { N = await r.json(); f.text.value = ""; paint(); }
   document.getElementById("dv-status").textContent = r.ok ? T("Note saved.") : T("The note was not saved.");
 });
@@ -204,8 +268,8 @@ document.getElementById("dv-notes").addEventListener("change", async (ev) => {
     headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status: s.value }) });
   if (r.ok) { N = await r.json(); paint(); }
 });
-I18n.ready.then(load, load);
-I18n.onLangChange(paint);
+I18n.ready.then(() => { paintRevision(); load(); }, load);
+I18n.onLangChange(() => { paintRevision(); paint(); });
 </script>"""
 
 
@@ -220,24 +284,44 @@ def library_page(*, lang: str, instructor: bool) -> str:
             '<p class="dl-intro" data-i18n>First drafts of the open space book series, for the author, co-authors and '
             'reviewers only. Read a volume beside its notes, and leave a note against a page: a correction, a '
             'question, or a design-review finding that needs a ruling. Please do not share these files.</p>'
-            f'{export}<div id="dl-list"></div></main>')
+            f'<p class="dl-intro" id="dl-revs" hidden></p>{export}<div id="dl-list"></div></main>')
     boot = {"volumes": cat.get("volumes", []), "counts": counts, "instructor": instructor,
             "built": cat.get("built", "")}
     return _shell('<span data-i18n>Drafts for review</span>', body, boot, LIBRARY_JS, lang=lang)
+
+
+def _loc(d: dict | None, lang: str) -> str:
+    d = d or {}
+    return d.get(lang) or d.get("en") or ""
 
 
 def volume_page(v: dict, *, lang: str, instructor: bool) -> str:
     import html
     e = html.escape
     base = f'/media/drafts/{v["id"]}/'
+    rev = v.get("kind") == "revision"
+    pdf = v["pdf"]
+    if rev and v.get("pdfs"):
+        pdf = (v["pdfs"].get(lang) or v["pdfs"].get("en") or next(iter(v["pdfs"].values())))["file"]
+    heading = f'{e(v.get("base_id", v["id"]))} · {e(_loc(v.get("titles"), lang) or v["title"])}' if rev else \
+        f'{e(v["id"])} · {e(v["title"])}'
+    revbox = ""
+    if rev:
+        r = v.get("revision") or {}
+        revbox = (f'<div class="dv-rev" id="dv-rev"><p><strong>{e(_loc(r.get("label"), lang))} · '
+                  f'{e(_loc(r.get("date"), lang))}</strong></p><p>{e(_loc(r.get("revises") or r.get("base"), lang))}</p>'
+                  f'<p>{e(_loc(r.get("note"), lang))}</p></div>')
+    pdf_links = (f'<li><a href="{base}{e(pdf)}" download data-i18n>E-book PDF</a></li>' if not rev else
+                 "".join(f'<li><a href="{base}{e(f["file"])}" download lang="{e(lg)}"><span data-i18n>E-book PDF</span> '
+                         f'{e(lg.upper())}</a></li>' for lg, f in (v.get("pdfs") or {}).items()))
     kinds = "".join(f'<option value="{k}" data-i18n>{e(lbl)}</option>' for k, lbl in
                     (("correction", "Correction"), ("question", "Question"), ("ruling", "Needs a ruling"),
                      ("style", "Style"), ("other", "Other")))
     review = (f'<li><a href="{base}{e(v["review"])}" download data-i18n>Review log (REVIEW.md)</a></li>'
               if v.get("review") else "")
     body = (f'<main id="content" class="dv-main"><div>'
-            f'<h1 style="margin:0 0 8px">{e(v["id"])} · {e(v["title"])}</h1>'
-            f'<iframe class="dv-pdf" src="{base}{e(v["pdf"])}#view=FitH" title="{e(v["title"])}"></iframe></div>'
+            f'<h1 id="dv-title" style="margin:0 0 8px">{heading}</h1>{revbox}'
+            f'<iframe class="dv-pdf" id="dv-pdf" src="{base}{e(pdf)}#view=FitH" title="{e(v["title"])}"></iframe></div>'
             '<aside class="dv-side">'
             '<section><h2 data-i18n>Add a note</h2>'
             '<form id="dv-form"><div class="dv-row">'
@@ -250,10 +334,14 @@ def volume_page(v: dict, *, lang: str, instructor: bool) -> str:
             'your account name for the author.</p></form></section>'
             '<section><h2 data-i18n>Notes</h2><div id="dv-notes"></div></section>'
             '<section><h2 data-i18n>Files</h2><ul>'
-            f'<li><a href="{base}{e(v["pdf"])}" download data-i18n>E-book PDF</a></li>{review}</ul>'
+            f'{pdf_links}{review}</ul>'
             '<p><a href="/drafts" data-i18n>All drafts</a></p></section></aside></main>')
     boot = {"id": v["id"], "instructor": instructor}
-    return _shell(f'<span data-i18n>Drafts for review</span> · {e(v["id"])}', body, boot, VOLUME_JS, lang=lang)
+    if rev:
+        boot.update({"base_id": v.get("base_id"), "pdfs": v.get("pdfs"), "titles": v.get("titles"),
+                     "revision": v.get("revision")})
+    return _shell(f'<span data-i18n>Drafts for review</span> · {e(v.get("base_id", v["id"]) if rev else v["id"])}',
+                  body, boot, VOLUME_JS, lang=lang)
 
 
 # ------------------------------------------------------------------ notes
@@ -384,7 +472,7 @@ def register(app: web.Application, *, is_instructor, user_of) -> None:
         _need_reviewer(request)
         v = _vol(request)
         name = request.match_info["name"]
-        if not FILE_RE.match(name) or name not in {v.get("pdf"), v.get("cover"), v.get("review")}:
+        if not FILE_RE.match(name) or name not in files_of(v):
             raise web.HTTPNotFound()
         root = (drafts_dir() / v["id"]).resolve()
         f = (root / name).resolve()

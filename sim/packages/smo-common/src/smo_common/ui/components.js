@@ -623,8 +623,9 @@ const LANG_NAMES = { en: "English", fr: "Français" };
  * Compact segmented pill "EN | FR" for a console top bar. Pure. The pressed
  * segment (aria-pressed="true") is the current language; colour is not the
  * only cue (pressed = raised fill + underline). Codes are identifiers and
- * are never translated; each button carries its language's own name
- * (`lang` + aria-label) so screen readers pronounce it correctly.
+ * are never translated; each button carries its code and its language's own
+ * name (`lang` + aria-label "EN, English": the accessible name must contain
+ * the visible text, WCAG 2.5.3) so screen readers pronounce it correctly.
  *
  * @param {string} [current] — "en"|"fr" (default: i18n.js getLang()).
  * @param {string[]} [langs] — default i18n.js LANGS.
@@ -635,7 +636,7 @@ export function renderLangToggle(current, langs) {
   return `<div class="ds-lang" role="group" aria-label="${esc(tText("Language"))}">` +
     (langs || LANGS).map((l) =>
       `<button type="button" data-lang="${esc(l)}" lang="${esc(l)}" ` +
-      `aria-pressed="${l === cur}" aria-label="${esc(LANG_NAMES[l] || l)}" ` +
+      `aria-pressed="${l === cur}" aria-label="${esc(l.toUpperCase() + ", " + (LANG_NAMES[l] || l))}" ` +
       `title="${esc(LANG_NAMES[l] || l)}">${esc(l.toUpperCase())}</button>`).join("") +
     `</div>`;
 }

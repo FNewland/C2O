@@ -14,7 +14,7 @@ summary:
 apps:
   spacecdf: default
 ties:
-  worksheets: [LW-1.4/E]
+  worksheets: [LW-1.2/B]
   decisions: [D-3.4-TRADE]
 sources:
   - design/docs/dev/DESIGN_SCRIPT_V2.md (scenes 3.4, 3.4b, 3.6)

@@ -1,39 +1,97 @@
-# Partie 5 — Cahier d'exercices de la semaine 3 d'OrbitNorth
+# Cahier d'exploitation : semaines 7 à 12
 
-Cette partie du cahier d'exercices est le bloc-notes de l'opérateur pour la formation de cinq jours
-aux opérations satellite de la **semaine 3 d'OrbitNorth**. Elle se déroule
-du lundi 17 août au vendredi 21 août 2026 au Cyber Range de l'Université
-d'Ottawa.
+Cette partie du cahier est le bloc-notes de l'opérateur pour les semaines
+d'exploitation d'ORBIT NORTH : la formation sur EOSAT-1 en semaines 7 à 9, les
+deux simulations des semaines 10 et 11 et les revues de la semaine 12. Elle suit
+la partie 2 du manuel *Exploitation des missions spatiales*.
 
-Sa structure reprend la partie 2 du manuel. Pour chaque procédure nominale
-et de contingence exécutée pendant la semaine, il existe une
-fiche **à confirmer étape par étape** : vous cochez chaque étape une fois
-vérifiée, vous inscrivez la valeur de télémesure réelle dans la colonne *note*,
-et vous signalez tout élément hors nominal. Les fiches d'anomalie, les modèles de
-passation, les fiches d'observation et les pages de débriefing de fin de quart
-sont intercalés entre les fiches de chaque journée.
+La classe est répartie en deux équipes, **Grenat** et **Gris**. Chaque équipe
+tient les sept postes du centre de contrôle : directeur de vol, puissance et
+thermique, dynamique du vol, TT&C, opérations charge utile, FDIR / systèmes et
+propulsion. Un poste peut avoir plusieurs opérateurs ; l'un d'eux détient la clé
+de commande à un moment donné. L'autre équipe observe : chaque observateur est
+assis avec un poste, voit ce que voient ses opérateurs, ne peut pas commander et
+enregistre des commentaires horodatés avec une étiquette (P procédure, C
+communication, D décision, T travail d'équipe, A anomalie).
+
+Le centre de contrôle enregistre une bonne part de ce que contenait autrefois
+une main courante papier. Votre journal de console (**Mon journal de console**, dans la barre du haut) liste ce que vous avez commandé et quand ;
+le panneau de l'observateur (**Commenter**) garde vos commentaires et les imprime
+comme journal d'observation (**Journal d’observation, à imprimer ou en PDF**). Les
+fiches de ce cahier gardent ce que les écrans ne gardent pas : la valeur attendue
+avant une étape, la raison d'une décision, ce que vous feriez autrement.
+
+Pour chaque procédure exécutée en classe, il existe une fiche **à confirmer
+étape par étape** : cochez chaque étape une fois vérifiée, inscrivez la valeur
+de télémesure réelle dans la colonne *note* et signalez tout écart. Les mêmes
+fiches s'ouvrent dans le journal de bord à côté de la fiche de procédure. Les
+fiches d'anomalie, de passation, les grilles et les pages de débriefing se
+trouvent entre elles.
 
 **Comment utiliser ces fiches.**
 
-- Apportez la fiche imprimée à la console au début de
-  chaque quart.
-- Écrivez au stylo pour que les corrections restent visibles (barrez, ne
-  gommez pas).
-- Remplissez chaque case, même si la réponse est « nominal » ou
-  « s.o. — non exécuté ».
-- Remettez la fiche remplie à l'enseignant en fin de quart.
-  Le registre de retour d'expérience de la promotion s'en nourrit.
+- Ayez la fiche ouverte (sur papier ou dans le journal de bord) en console quand
+  la procédure commence.
+- Écrivez la valeur attendue avant d'envoyer une commande ; l'observateur note
+  si elle correspond.
+- Remplissez chaque case, même si la réponse est « nominal » ou « s.o., non
+  exécuté ».
+- Exportez votre journal de console et vos commentaires d'observateur avant de
+  partir.
 
-Les identifiants des fiches suivent le modèle `WB-5.X-NAME`, ce qui permet de
-les rapprocher sans ambiguïté des chapitres du manuel.
+Les identifiants des fiches s'écrivent `WB-<week>-<name>` (semaine, nom). Les pages de
+contingence sont dans l'annexe WB-A ; elles ne sont liées à aucune semaine, car
+l'enseignant n'annonce pas la panne qui vient.
 
 ---
 
-# Fiche WB-5.0 — Vérification des acquis préalables
+# Semaine 7 : la mission que nous exploitons, les outils et le premier passage
 
-**Usage :** à remplir *avant* d'arriver au Cyber Range le lundi
-matin. Elle vous amène au même niveau de départ que le reste de la
-promotion.
+**Lundi 1er mars 2027.**
+
+## En classe
+
+La classe passe de la conception d'une mission à son exploitation. EOSAT-1 est
+un petit satellite d'observation de la Terre ; l'enseignant montre ce qu'il
+partage avec la conception de la classe, ce qui diffère, et pourquoi. En
+binôme, vous cherchez huit éléments dans le centre de contrôle, le planificateur
+et le mur. Les équipes et les postes sont ensuite publiés : chaque poste a un ou
+plusieurs opérateurs et, issus de l'autre équipe, un ou plusieurs observateurs.
+Après la pause, la classe lit à voix haute la fiche LEOP-001 et s'exerce à un
+tour GO/NO-GO. Grenat exécute le premier passage pendant que Gris observe ;
+puis Gris exécute le même passage pendant que Grenat observe. Aucune panne n'est
+injectée cette semaine.
+
+## À quoi réfléchir, quoi décider
+
+- Quelle décision de votre conception vous attendez-vous à retrouver en
+  exploitation ?
+- À un poste partagé : qui commande (la clé de commande), qui lit, qui consigne ?
+  Convenez-en avant le passage et notez-le dans votre journal du premier passage.
+- En tant qu'observateur : qu'est-ce qui mérite un commentaire horodaté ? Écrivez
+  ce qui s'est passé et son effet, avec l'heure.
+- Quand la fiche donne une condition, comment jugez-vous, d'après la télémesure
+  en direct, qu'elle est remplie ?
+
+## Devoirs
+
+- Le journal du premier passage (gabarit sur le site du cours), dans Brightspace.
+- La deuxième série de vidéos d'introduction à l'exploitation.
+
+## Fiches de la semaine
+
+WB-7-ORIENT avant le cours ; WB-7-POSITIONS pendant la chasse aux outils ;
+WB-7-VL avant le premier passage ; WB-7-L001 pendant le passage. WB-7-PP et
+WB-7-FD servent d'entraînement à qui veut passer plus de temps avec le
+planificateur et les outils d'orbite.
+
+---
+
+# Fiche WB-7-ORIENT — Vérification des acquis préalables
+
+**Usage :** à remplir avant le cours du lundi 1er mars, à partir du manuel
+*Exploitation des missions spatiales* et du manuel d'EOSAT-1. Elle amène tout le
+monde au même point de départ.
 
 **Nom :** _________________________________   **Date :** ______________
 
@@ -64,15 +122,15 @@ Pour chaque poste, rédigez sa mission en une phrase, avec vos propres mots.
 | Poste | Mission (une phrase) |
 |----------|------------------------|
 | Directeur de vol | |
-| SPACON / FDIR et systèmes | |
-| Ingénieur SCAO | |
-| Ingénieur EPS | |
-| Ingénieur thermique | |
-| Ingénieur TT&C | |
+| Puissance et thermique | |
+| Dynamique du vol | |
+| TT&C | |
 | Opérations charge utile | |
-| FDS / analyste orbite | |
-| Ingénieur segment sol | |
-| Responsable de mission | |
+| FDIR / systèmes | |
+| Propulsion | |
+| Responsable de mission (l'enseignant) | |
+| Réseau de stations sol (l'enseignant) | |
+| Observateur (l'autre équipe) | |
 
 ### Section C — Réflexion avant la semaine
 
@@ -90,19 +148,19 @@ _____________________________________________________________
 
 ---
 
-# Fiche WB-5.1 — Cartes de score par poste (tour de rôle)
+# Fiche WB-7-POSITIONS — Cartes par poste (chasse aux outils)
 
-**Usage :** lundi après-midi, 13 h 00 – 15 h 00 : un briefing de 15 minutes, puis
-sept ateliers de 15 minutes, un par console MCS configurée
-(`configs/eosat1/mcs/positions.yaml`). Une carte par console. À la
-fin du créneau de 15 minutes de chaque atelier, inscrivez une observation d'une phrase
-sous « Enseignement » et une question d'une phrase sous
-« Question à poser ». Le responsable de mission et le segment sol sont des rôles
-de salle, et non des consoles ; les vérifications du segment sol figurent sur la carte TT&C.
+**Usage :** semaine 7, la chasse aux outils (18 h 00 à 18 h 35), en binôme,
+en changeant de conducteur à mi-parcours. Une carte pour chacun des sept postes
+du centre de contrôle (`configs/eosat1/mcs/positions.yaml`). Après chaque carte,
+inscrivez une observation d'une phrase sous « Enseignement » et une question
+d'une phrase sous « Question à poser ». Le responsable de mission et le réseau
+de stations sol sont joués par l'enseignant ; les vérifications des stations sol
+figurent sur la carte TT&C.
 
 **Nom :** _________________________________
 
-## 5.1.1 Directeur de vol
+## Directeur de vol
 
 - **Tâche :** conduire un tour de table GO/NO-GO depuis l'onglet **GO/NO-GO** du MCS (tiroir
   du bas). Interroger trois postes pour un *go for* `CONNECTION_TEST` (S17.1) — ce satellite
@@ -116,7 +174,7 @@ de salle, et non des consoles ; les vérifications du segment sol figurent sur
 - **Enseignement :** _________________________________________________
 - **Question à poser :** _________________________________________
 
-## 5.1.2 Puissance et thermique
+## Puissance et thermique
 
 - **Tâche :** prédire le SoC de la batterie à la sortie de la prochaine éclipse, puis
   identifier le réchauffeur dont le rapport cyclique est actuellement le plus élevé et
@@ -132,7 +190,7 @@ de salle, et non des consoles ; les vérifications du segment sol figurent sur
 - **Enseignement :** _________________________________________________
 - **Question à poser :** _________________________________________
 
-## 5.1.3 Dynamique du vol
+## Dynamique du vol
 
 - **Tâche :** lire `aocs.att_error` (0x0217) et vérifier qu'elle respecte
   le bilan du mode NOMINAL (mode 4, suivi du nadir), soit < 1.0°. En
@@ -150,7 +208,7 @@ de salle, et non des consoles ; les vérifications du segment sol figurent sur
 - **Enseignement :** _________________________________________________
 - **Question à poser :** _________________________________________
 
-## 5.1.4 TT&C
+## TT&C
 
 - **Tâche :** parcourir l'échelle de débits TM à l'AOS et confirmer quelle station
   sol assure le passage. L'échelle comporte trois
@@ -171,7 +229,7 @@ de salle, et non des consoles ; les vérifications du segment sol figurent sur
 - **Enseignement :** _________________________________________________
 - **Question à poser :** _________________________________________
 
-## 5.1.5 Opérations charge utile
+## Opérations charge utile
 
 - **Tâche :** programmer une séance de prise de vue dans le planificateur
   (**Opportunités de prise de vue → Planifier**). Confirmer que la température
@@ -183,7 +241,7 @@ de salle, et non des consoles ; les vérifications du segment sol figurent sur
 - **Enseignement :** _________________________________________________
 - **Question à poser :** _________________________________________
 
-## 5.1.6 FDIR / systèmes
+## FDIR / systèmes
 
 - **Tâche :** présenter une surveillance de bord dans le tableau **Surveillance bord (S12)**
   de la page FDIR ; expliquer son déclencheur, son seuil, sa persistance, sa gravité
@@ -195,7 +253,7 @@ de salle, et non des consoles ; les vérifications du segment sol figurent sur
 - **Enseignement :** _________________________________________________
 - **Question à poser :** _________________________________________
 
-## 5.1.7 Propulsion
+## Propulsion
 
 - **Tâche :** sans envoyer aucune commande, lire l'état de la propulsion et
   nommer le verrouillage qui empêche actuellement l'armement (page PRP,
@@ -213,9 +271,79 @@ de salle, et non des consoles ; les vérifications du segment sol figurent sur
 
 ---
 
-# Fiche WB-5.3-PP — Jour 1 : exercice d'équipe de plan de passage
+# Fiche WB-7-VL — Exercice d'entraînement aux annonces de boucle vocale
 
-**Équipe :** ☐ Borealis  ☐ Austral   **Responsable :** _______________
+**Usage :** semaine 7, avant le premier passage, ou à la maison avec un
+partenaire. L'un joue le FD, l'autre le poste nommé. Notez ce qui a été dit.
+
+| N° | Situation | Votre annonce (mot pour mot) | Réussi/Échoué |
+|---|----------|------------------------|-----------|
+| 1 | Le FD demande à l'AOCS un compte rendu de pointage | | ☐ ☐ |
+| 2 | L'AOCS annonce un pointage de 0.28°, nominal | | ☐ ☐ |
+| 3 | Le FD demande à l'EPS la prédiction d'entrée en éclipse | | ☐ ☐ |
+| 4 | L'EPS annonce une entrée en éclipse à T+04:12, SoC en sortie 78 % | | ☐ ☐ |
+| 5 | Le FD interroge 3 postes pour un GO de mise sous tension de la charge utile | | ☐ ☐ |
+| 6 | L'EPS répond : « no-go, payload line 3 already drawing 0.35 A with the line commanded OFF » | | ☐ ☐ |
+| 7 | Le FD annonce un HOLD sur la mise sous tension de la charge utile | | ☐ ☐ |
+| 8 | Le TT&C annonce une anomalie : TEB monté à 1e-3 | | ☐ ☐ |
+| 9 | Le FD demande un repli de débit | | ☐ ☐ |
+| 10 | Le TT&C annonce que le palier est descendu de HIGH→LOW, débit 16 kbit/s, TEB 1e-7 nominal | | ☐ ☐ |
+
+**Autoévaluation (sur 10) :** ______
+
+**Une annonce que je veux travailler davantage :** ____________________
+
+---
+
+# Fiche WB-7-L001 — LEOP-001 Première acquisition du signal et amorçage de l'OBC (confirmer chaque étape)
+
+**Opérateur (responsable TT&C) :** ___________________   **Début du passage :** ________
+
+État d'entrée : démarrage à froid — OBC dans le chargeur d'amorçage, seules les
+lignes `obc` et `ttc_rx` alimentées, horloge non réglée. Le passage est un
+passage **programmé** : le forçage de passage est une commande de
+l'enseignant, et aucune fiche ne demande à un opérateur de forcer le contact.
+
+| N° | Responsable | Action | Vérification attendue | ☐ fait | Note réelle |
+|---|-------|--------|----------------------|:------:|-------------|
+| 1 | TT&C | Configurer le récepteur d'Iqaluit pour le passage programmé : pointage sur l'AOS prévue, poursuite automatique, acquisition large (±40 kHz), démodulateur sur le palier **SAFE** (1 kBd BPSK, conv(7,1/2)+RS) | station TRACKING_READY à l'AOS prévue ; fenêtre de passage ouverte | ☐ | |
+| 2 | TT&C | Première TC montante, envoyée en aveugle dans la fenêtre : `CONNECTION_TEST` (S17.1) | acceptation S1.1 < 10 s ; rapport S17.2 < 10 s ; SID 11 de la balise reçu < 30 s — le maintien automatique de l'émetteur a alimenté la ligne `ttc_tx` | ☐ | |
+| 3 | TT&C | Vérifier le verrouillage de la porteuse et la qualité de la liaison | trames de balise décodées en continu < 30 s ; page TT&C (sol) : `ttc.rssi` (0x0502) > −126 dBm, `ttc.link_margin` (0x0503) > 3.0 dB. `ttc.link_status` est dans le SID 6, que le chargeur d'amorçage n'émet pas : il est vérifié à l'étape 5a | ☐ | Doppler : ____ |
+| 4 | FDIR / systèmes | Confirmer le chargeur d'amorçage : `HK_REQUEST(sid=11)` (S3.27) | paquet de balise reçu ; `obdh.sw_image` (0x0311) = 0 (BOOTLOADER) < 10 s | ☐ | |
+| 5 | FDIR / systèmes | Amorcer l'applicatif : `OBC_BOOT_APP` (S8.1 func 55) ; après son S1.7, `HK_ENABLE(sid=3)`, `HK_ENABLE(sid=4)`, `HK_ENABLE(sid=6)` (**S3.5**) | S1.1 + S1.3 < 5 s ; S1.7 < 15 s (événement 0x0310 BOOT_COMPLETE ; un échec de CRC donne un S1.8 et 0x0305 BOOT_FAILURE) ; `obdh.sw_image` = 1 < 15 s ; `obdh.boot_state` (0x0A15) = 2 ; seuls les SID 1 et 11 sont émis après l'amorçage, puis les SID 3 (60 s), 4 (8 s) et 6 (8 s) apparaissent | ☐ | |
+| 5a | TT&C | Lever le mode balise, puis sélectionner LOW : `TTC_SET_BEACON_MODE(on=0)` (S8.1 func 70), `TTC_SET_DATA_RATE(rate=0)` (func 65). Reconfigurer d'abord le démodulateur sol à 16 kBd | S1.1 + S1.7, et non S1.8, < 5 s chacune ; `ttc.beacon_mode` (0x0521) = 0 ; `ttc.link_status` (0x0501) = **2** (LOCKED) < 15 s ; `ttc.tm_data_rate` (0x0506) = 16000 bit/s, `ttc.tm_tier` (0x0539) = 1, `ttc.tm_symbol_rate` (0x053B) = 16000 Bd | ☐ | |
+| 6 | FDIR / systèmes | Noter que l'horloge n'est pas réglée — **ne pas synchroniser ici** : le temps relève de LEOP-006 | `obdh.time_ref` (0x0A13) = 0 (NONE) ; les horodatages indiquent l'an 2000 en CUC — comportement correct, pas un défaut | ☐ | |
+| 7 | FDIR / systèmes | Contrôle de cohérence de l'alimentation : `HK_REQUEST(sid=1)` (S3.27) | `eps.bus_voltage` (0x0105) de 29.6 à 34.6 V ; `eps.bat_soc` (0x0101) > 50 % ; `eps.pl_ttc_tx` (0x0112) = 1 (maintien automatique de l'émetteur) ; `eps.power_gen` (0x0107) remontée, faible pendant le culbutage | ☐ | |
+| 8 | TT&C | Consigner et rendre compte : AOS, première TC acceptée, amorçage applicatif, valeurs HK ; confirmer que le passage suffit pour LEOP-002 ou réserver le suivant | rapport de première acquisition diffusé ; feu vert pour LEOP-002 | ☐ | |
+
+**Valeurs consignées :**
+- Heure d'AOS (UTC) : ____________
+- Première TC acceptée : ____________
+- Amorçage applicatif terminé : ____________
+- `obdh.time_ref` (attendu : 0) : ____
+- `eps.bus_voltage` : ____ V    `eps.bat_soc` : ____ %
+
+**Erreurs fréquentes à éviter (récapitulatif de l'enseignant) :**
+- Envoyer, avant que l'applicatif ait amorcé, une télécommande absente de la
+  liste d'autorisation du chargeur d'amorçage (code d'échec S1.8 **0x0006**,
+  « Not permitted in bootloader »). Pendant la fenêtre de CRC, l'OBC est
+  encore le chargeur d'amorçage : attendre le S1.7 de `OBC_BOOT_APP`.
+- Synchroniser l'horloge dans cette fiche. `SET_TIME` relève de LEOP-006.
+- Laisser expirer en cours de procédure le maintien automatique de l'émetteur
+  (`auto_tx_hold_s` dans `simulation.yaml`, réarmé par chaque TC acceptée).
+- Tenter `TTC_SET_DATA_RATE` avant d'avoir levé le mode balise — refusée avec
+  0x0007 ; l'amorçage applicatif ne le lève **pas**.
+- S'attendre aux SID 2 et 5 après l'étape 5 (le SID 2 est activé dans LEOP-007
+  et le SID 5 dans COM-009, une fois leurs lignes alimentées), ou à tout SID
+  autre que 1 et 11 sans `HK_ENABLE` (S3.5) explicite.
+
+**Critère de sortie atteint ?** ☐ oui ☐ non   **Signature du FD :** _______________
+
+---
+
+# Fiche WB-7-PP — Exercice d'équipe de plan de passage
+
+**Équipe :** ☐ Grenat  ☐ Gris   **Responsable :** _______________
 
 | Champ | Saisie |
 |-------|-------|
@@ -247,124 +375,7 @@ Ce que nous avons défendu : _________________________________________________
 
 ---
 
-# Fiche WB-5.4-VL — Jour 2 : exercice d'entraînement aux annonces de boucle vocale
-
-**Usage :** mardi, 09 h 00 – 10 h 00. Exercice en binôme. L'un joue le FD,
-l'autre le sous-système désigné. Consignez ce qui a été dit.
-
-| N° | Situation | Votre annonce (mot pour mot) | Réussi/Échoué |
-|---|----------|------------------------|-----------|
-| 1 | Le FD demande à l'AOCS un compte rendu de pointage | | ☐ ☐ |
-| 2 | L'AOCS annonce un pointage de 0.28°, nominal | | ☐ ☐ |
-| 3 | Le FD demande à l'EPS la prédiction d'entrée en éclipse | | ☐ ☐ |
-| 4 | L'EPS annonce une entrée en éclipse à T+04:12, SoC en sortie 78 % | | ☐ ☐ |
-| 5 | Le FD interroge 3 postes pour un GO de mise sous tension de la charge utile | | ☐ ☐ |
-| 6 | L'EPS répond : « no-go, payload line 3 already drawing 0.35 A with the line commanded OFF » | | ☐ ☐ |
-| 7 | Le FD annonce un HOLD sur la mise sous tension de la charge utile | | ☐ ☐ |
-| 8 | Le TT&C annonce une anomalie : TEB monté à 1e-3 | | ☐ ☐ |
-| 9 | Le FD demande un repli de débit | | ☐ ☐ |
-| 10 | Le TT&C annonce que le palier est descendu de HIGH→LOW, débit 16 kbit/s, TEB 1e-7 nominal | | ☐ ☐ |
-
-**Autoévaluation (sur 10) :** ______
-
-**Une annonce que je veux travailler davantage :** ____________________
-
----
-
-# Fiche WB-5.4-N001 — NOM-001 Ouverture de passage (confirmer chaque étape)
-
-**Usage :** répétition à blanc du mardi après-midi, puis chaque passage nominal.
-
-**Opérateur :** ___________________   **Passage :** ___________________
-
-| N° | Responsable | Action | Vérification attendue | ☐ fait | Note / valeur réelle |
-|---|-------|--------|----------------------|:------:|---------------------|
-| 1 | SPACON | Vérifier l'état de l'OBC : `HK_REQUEST(sid=4)` (S3.27) | `obdh.mode` (0x0300) = 0 (NOMINAL) et `obdh.cpu_load` (0x0302) < 80 % en 10 s ; `obdh.uptime` (0x0308) cohérent avec la dernière valeur connue. `obdh.mode` ≠ 0 : interrompre le passage, exécuter CTG-010 | ☐ | |
-| 2 | EPS | Vérifier la santé de l'EPS : `HK_REQUEST(sid=1)` | `eps.bat_soc` (0x0101) > 50 % ; `eps.bus_voltage` (0x0105) > 30.9 V ; `eps.power_gen` (0x0107) > `eps.power_cons` (0x0106). Une des deux limites non tenue : CTG-005, aucune opération de charge utile | ☐ | |
-| 3 | AOCS | Vérifier le pointage AOCS : `HK_REQUEST(sid=2)` | `aocs.mode` (0x020F) dans {4, 8} (NOMINAL, ou ECLIPSE côté ombre) ; `aocs.att_error` (0x0217) < 1.0° (prévoir 400 s de reconvergence après une perturbation) ; `aocs.rate_roll` (0x0204) et `aocs.rate_yaw` (0x0206) à ±0.05°/s ; `aocs.rate_pitch` (0x0205) dans [0.043, 0.083]°/s — le suivi du nadir porte la vitesse orbitale, +0.063°/s | ☐ | |
-| 4 | TT&C | Établir la liaison ; pas de changement de transpondeur à un passage de routine (garder l'unité sélectionnée) | `ttc.link_status` (0x0501) = **2** (LOCKED) en 15 s ; page TT&C (sol) : `ttc.rssi` (0x0502) > −126 dBm, `ttc.link_margin` (0x0503) > 3.0 dB. Pas de liaison en 15 s : `TTC_SWITCH_REDUNDANT` et vérifier de nouveau ; échec des deux → anomalie TT&C | ☐ | |
-| 5 | SPACON | Collecte complète des données de servitude : `HK_REQUEST` (S3.27) des SID 1 EPS, 2 AOCS, 3 TCS, 4 OBDH, 5 charge utile, 6 TT&C | les six paquets en 30 s ; aucun paramètre hors limites signalé par le contrôle de limites du MCS | ☐ | |
-| 6 | Charge utile | Préparation de la charge utile, seulement si une prise de vue ou un vidage est prévu : `PAYLOAD_SET_MODE(mode=1)` STANDBY (S8.1 func 26) | `payload.mode` (0x0600) = 1 en 20 s ; `tcs.cooler_fpa` (0x040C) = 0 (le mode STANDBY ne fait pas fonctionner le refroidisseur ; il est mis en marche lors de la préparation de la prise de vue, étape 2 de NOM-002) ; `payload.store_used` (0x0604) < 90 % | ☐ | non prévu ☐ |
-| 7 | FD | Déclaration de disponibilité pour le passage : tour de table GO / NO-GO | EPS : SoC > 50 %, bus > 30.9 V, marge positive · AOCS : NOMINAL, erreur < 1°, vitesses de roulis et de lacet < 0.05°/s, tangage à la vitesse orbitale · TT&C : liaison établie, RSSI > −126 dBm, marge > 3 dB · TCS : chaque zone dans les limites de la page TCS · OBDH : NOMINAL, CPU < 80 % · Charge utile : STANDBY si nécessaire, mémoire < 90 %. Tout NO-GO : d'abord sa procédure hors nominal | ☐ | |
-
-Les lectures à la demande se font par `HK_REQUEST` (S3.27) ; l'émission
-périodique s'active par `HK_ENABLE` (S3.5). Seuls les SID 1 (EPS) et 11
-(balise) sont actifs à l'amorçage ; les autres sont activés par les fiches qui
-alimentent leur sous-système.
-
-Pas de liaison à l'étape 4 alors que le sol est nominal : la chaîne bande S
-n'émet que si `ttc.tx_active` (0x0525) = 1, et `ttc.tx_gate_status` (0x052B)
-indique l'autorisation manquante — c'est CTG-019, pas cette fiche.
-
-**Éléments hors nominal observés :** __________________________________
-
-___________________________________________________________________
-
-**Signature du FD :** ________________   **Heure de fin :** _________
-
----
-
-# Fiche WB-5.4-C003 — CTG-003 Rétablissement après perte de liaison TTC (confirmer chaque étape)
-
-**Opérateur :** ___________________   **Heure de déclenchement :** _________
-
-La perte de liaison est confirmée quand `ttc.link_status` = 0 plus de 30 s
-après l'AOS prévue, ou quand une liaison établie tombe en cours de passage.
-Toute commande après l'étape 1 est envoyée **en aveugle** : aucune télémesure
-n'est attendue avant le retour de la liaison.
-
-| N° | Responsable | Action | Vérification attendue | ☐ fait | Note / valeur réelle |
-|---|-------|--------|----------------------|:------:|---------------------|
-| 1 | Segment sol | Confirmer que la perte de liaison n'est pas un problème sol : poursuite de l'antenne, puissance de l'émetteur montant, verrouillage du récepteur, précompensation Doppler, brouillage local ou météo | défaut sol → le résoudre sur place ; sol confirmé nominal → reprise côté satellite | ☐ | |
-| 2 | TT&C | Réacquérir sur le transpondeur principal : `HK_REQUEST(sid=6)` (S3.27) en aveugle, attendre 30 s | `ttc.link_status` (0x0501) = **2** (LOCKED) en 30 s ; page TT&C (sol) : `ttc.rssi` (0x0502) > −126 dBm. Liaison revenue → étape 5 ; aucune réponse → étape 3 | ☐ | |
-| 3 | TT&C | Basculer sur le transpondeur redondant : `TTC_SWITCH_REDUNDANT` (S8.1 func 64) en aveugle, attendre 45 s | `ttc.link_status` = 2 en 45 s ; `ttc.mode` (0x0500) indique l'équipement redondant. Liaison revenue → étape 5 ; rien → étape 4 | ☐ | |
-| 4 | TT&C | Deuxième tentative sur le principal : `TTC_SWITCH_PRIMARY` (S8.1 func 63) en aveugle, attendre 45 s | `ttc.link_status` = 2 en 45 s. Liaison revenue → étape 5 ; toujours rien après les deux équipements → étape 6 | ☐ | |
-| 5 | TT&C | Vérifier la qualité de la liaison et la santé des sous-systèmes : `HK_REQUEST(sid=6)`, `HK_REQUEST(sid=1)`, `HK_REQUEST(sid=4)` | `ttc.link_status` = 2 ; page TT&C (sol) : `ttc.rssi` > −126 dBm, `ttc.link_margin` (0x0503) > 3.0 dB ; équipement actif `ttc.mode` (0x0500) consigné ; `eps.bus_voltage` (0x0105) > 30.9 V ; `obdh.mode` (0x0300) ni SAFE ni EMERGENCY. Marge > 3 dB et tout nominal → rétabli | ☐ | équipement : ____ |
-| 6 | TT&C | Escalade, pas de liaison : consigner chaque commande en aveugle avec son heure ; prévenir le directeur de mission et la dynamique du vol ; réserver le passage suivant ; noter l'heure de la dernière télécommande **acceptée** (dernier S1.1) | premiers passages prévus après T+24 h et T+48 h : la minuterie de perte de commande `ttc.time_since_last_tc` (0x053D, FDIR TTC-01) bascule sur l'AUTRE transpondeur 24 h après la dernière TC acceptée (événement CMD_LOSS_TIMEOUT 0x0514), puis toutes les 24 h suivantes. Sans liaison après deux passages consécutifs → **EMG-004** | ☐ | dernier S1.1 : ____ |
-
-Les commandes en aveugle qui ne sont pas reçues ne relancent pas la minuterie
-de perte de commande. Au retour de la liaison, envoyer aussitôt une
-télécommande, sinon la minuterie quitte l'équipement qui fonctionne 24 h plus
-tard. Avec les deux transpondeurs en panne, la liaison est réellement coupée —
-aucune télécommande n'est reçue et rien n'est émis, balise comprise — et rien
-depuis le sol ne peut la rétablir : passer à EMG-004 et rester à l'écoute.
-
-**Étape à laquelle la liaison a été rétablie (le cas échéant) :** ______
-
-**Numéro de la fiche d'anomalie :** ______
-
-**Signature du FD :** ________________   **Heure de fin :** _________
-
----
-
-# Fiche WB-5.4-N012 — NOM-012 Modèle de passation de consignes
-
-**Usage :** à chaque changement de quart. Le FD sortant lit chaque ligne ; le FD
-entrant collationne les points 3 et 7. Objectif : moins de 6 minutes.
-
-**FD sortant :** _____________   **FD entrant :** _____________
-**Fin du quart :** _______________   **Début de la passation :** _________
-
-| N° | Point | Ce que dit le FD sortant | Collationné par le FD entrant ? |
-|---|------|------------------|:----------------------:|
-| 1 | Phase et heure | | |
-| 2 | Dernier passage terminé | | |
-| 3 | **Anomalies ouvertes** (nom de la règle, état, étape de la procédure de reprise) | | ☐ |
-| 4 | Travaux en cours (procédures en cours d'exécution) | | |
-| 5 | Prochain passage (station, AOS, procédures prévues, opérateur désigné) | | |
-| 6 | Engagements client en cours (prises de vue et vidages réservés dans le planificateur) | | |
-| 7 | **Autorisations GO en suspens** | | ☐ |
-| 8 | Ambiance sur la boucle vocale (équipe reposée / tendue / etc.) | | |
-
-**Fin de la passation :** _________   **Durée :** ____ : ____ (objectif < 6:00)
-
-**Les deux FD signent ci-dessous pour attester que la passation est terminée.**
-
-Sortant : ____________________  Entrant : ____________________
-
----
-
-# Fiche WB-5.4-FD — Jour 2 : atelier de dynamique du vol
+# Fiche WB-7-FD — Atelier de dynamique du vol
 
 **Opérateur :** ___________________
 
@@ -400,52 +411,53 @@ Formule utilisée (à écrire ici) : _____________________________________
 
 ---
 
-# Fiche WB-5.4-Q — Jour 2 : feuille de réponses du quiz de formation aux opérations
+# Semaine 8 : la LEOP avec les deux équipes, et des contingences connues
 
-**Nom :** ___________________   **Heure de début :** _____________
+**Lundi 8 mars 2027.**
 
-Seuil de réussite : 11 sur 15. Corrigés au verso du dossier de l'enseignant.
+## En classe
 
-### Discipline de boucle vocale (3 questions)
+Toute la LEOP est exécutée dans l'ordre du vol, les équipes alternant par bloc :
+première acquisition et bilan de santé initial, vérification du générateur
+solaire et mise sous tension séquentielle, puis acquisition du Soleil,
+synchronisation temporelle et fin de la LEOP avec la restitution d'orbite
+initiale. Deux contingences connues suivent, une par équipe, sans annonce du
+moment.
 
-1. ____________________________________________________________
-2. ____________________________________________________________
-3. ____________________________________________________________
+## À quoi réfléchir, quoi décider
 
-### Navigation dans l'interface du MCS (3 questions)
+- Avant chaque commande : quelle valeur attendez-vous, et que ferez-vous si elle
+  n'arrive pas ?
+- Le satellite est-il en assez bonne santé pour alimenter la charge suivante ?
+  La fiche donne des limites ; la télémesure bouge.
+- Quand la télémesure s'arrête au début d'un passage : la panne est-elle au sol
+  ou à bord ? Écartez les causes dans l'ordre.
+- Sous-tension : délester tout de suite, ou confirmer d'abord la cause ? C'est
+  un compromis entre le temps et l'information.
+- Quand le directeur de vol peut-il déclarer la fin de la LEOP ? Lisez les
+  critères de sortie poste par poste.
 
-4. ____________________________________________________________
-5. ____________________________________________________________
-6. ____________________________________________________________
+## Devoirs
 
-### Interprétation de la télémesure — limites et SID (3 questions)
+- Votre journal des décisions d'exploitation (à partir de votre journal de
+  console et des fiches), dans Brightspace.
+- Votre journal d'observation (Journal d’observation, à imprimer ou en PDF),
+  dans Brightspace.
+- La vidéo de console de votre poste et les vidéos des fiches LEOP.
 
-7. ____________________________________________________________
-8. ____________________________________________________________
-9. ____________________________________________________________
+## Fiches de la semaine
 
-### Structure des procédures (2 questions)
-
-10. ____________________________________________________________
-11. ____________________________________________________________
-
-### Traitement des anomalies (2 questions)
-
-12. ____________________________________________________________
-13. ____________________________________________________________
-
-### Calculs d'horaires de passage (2 questions)
-
-14. ____________________________________________________________
-15. ____________________________________________________________
-
-**Note obtenue après correction :** ____ / 15   **Réussi ?** ☐ oui ☐ non
+WB-8-PB avant chaque bloc ; les fiches LEOP à confirmer étape par étape, dans
+l'ordre du vol (WB-7-L001, WB-8-L002, WB-8-L007, WB-8-L005, WB-8-L006,
+WB-8-L003) ; WB-8-AT pour chaque anomalie ; WB-8-HO au changement d'équipe ;
+WB-8-OBS avant d'observer ; WB-8-GO et WB-8-DB à la fin. Les fiches de
+contingence sont dans l'annexe WB-A.
 
 ---
 
-# Fiche WB-5.5-PB — Jour 3 : liste de vérification du briefing avant passage LEOP
+# Fiche WB-8-PB — Liste de vérification du briefing avant passage LEOP
 
-**Équipe :** ☐ Borealis ☐ Austral   **Passage :** ☐ Passage 1 ☐ Passage 2
+**Équipe en console :** ☐ Grenat ☐ Gris   **Bloc :** ______
 
 | Point | ☐ |
 |------|:--:|
@@ -454,12 +466,12 @@ Seuil de réussite : 11 sur 15. Corrigés au verso du dossier de l'enseignant.
 | BP-2 (`first_contact.yaml`) chargé ; satellite en phase 3 (BOOTLOADER) | ☐ |
 | Un vrai passage d'Iqaluit est programmé pour le premier contact (le forçage de passage est une commande de l'enseignant ; aucun opérateur ne force le contact) | ☐ |
 | Le FD a chargé le jeu de procédures LEOP dans le panneau de procédures | ☐ |
-| SPACON a passé en revue le jeu de règles FDIR dans le panneau FDIR (il n'existe **aucune** télécommande de chargement de table FDIR — le jeu de règles est `subsystems/fdir.yaml` + `monitoring/`) | ☐ |
-| L'AOCS a passé en revue les vitesses de culbutage résiduelles (environ 1–2 °/s par axe dues à l'impulsion de séparation) | ☐ |
-| L'EPS confirme un SoC d'environ 90 % (`eps.bat_soc` 0x0101) ; seules les lignes non commutables `obc` (ligne 0) et `ttc_rx` (ligne 1) sont sur ON — toutes les lignes commutables sont sur OFF par défaut | ☐ |
+| FDIR / systèmes a passé en revue le jeu de règles FDIR dans le panneau FDIR (il n'existe **aucune** télécommande de chargement de table FDIR — le jeu de règles est `subsystems/fdir.yaml` + `monitoring/`) | ☐ |
+| Dynamique du vol a passé en revue les vitesses de culbutage résiduelles (environ 1–2 °/s par axe dues à l'impulsion de séparation) | ☐ |
+| Puissance et thermique confirme un SoC d'environ 90 % (`eps.bat_soc` 0x0101) ; seules les lignes non commutables `obc` (ligne 0) et `ttc_rx` (ligne 1) sont sur ON — toutes les lignes commutables sont sur OFF par défaut | ☐ |
 | Le TT&C a confirmé la réception de la balise UHF : le SID 11 de la balise arrive (page PUS, S3 HK, colonne Observé) ; noter que la balise est une radio distincte de la chaîne principale bande S | ☐ |
-| Le segment sol a confirmé que l'antenne d'Iqaluit est sur la cible, démodulateur sur l'échelon **SAFE** (1 000 bit/s, BPSK, conv(7,1/2)+RS, 1 kBd) | ☐ |
-| La FDS a produit le planning des passages sur 24 h et l'a remis au FD, au TT&C et au segment sol | ☐ |
+| Le TT&C a confirmé auprès de la station que l'antenne d'Iqaluit est sur la cible, démodulateur sur l'échelon **SAFE** (1 000 bit/s, BPSK, conv(7,1/2)+RS, 1 kBd) | ☐ |
+| Dynamique du vol a produit le planning des passages sur 24 h et l'a remis au FD et au TT&C | ☐ |
 | Formulaires de fiche d'anomalie imprimés vierges et disponibles à chaque console | ☐ |
 | Langue de la boucle vocale déclarée (annonces en anglais) | ☐ |
 
@@ -469,83 +481,18 @@ Seuil de réussite : 11 sur 15. Corrigés au verso du dossier de l'enseignant.
 
 ---
 
-# Fiche WB-5.5-L001 — LEOP-001 Première acquisition du signal et amorçage de l'OBC (confirmer chaque étape)
+# Fiche WB-8-L002 — LEOP-002 Bilan de santé initial (confirmer chaque étape)
 
-**Opérateur (responsable TT&C) :** ___________________   **Début du passage :** ________
-
-État d'entrée : démarrage à froid — OBC dans le chargeur d'amorçage, seules les
-lignes `obc` et `ttc_rx` alimentées, horloge non réglée. Le passage est un
-passage **programmé** : le forçage de passage est une commande de
-l'enseignant, et aucune fiche ne demande à un opérateur de forcer le contact.
-
-| N° | Responsable | Action | Vérification attendue | ☐ fait | Note réelle |
-|---|-------|--------|----------------------|:------:|-------------|
-| 1 | Segment sol | Configurer le récepteur d'Iqaluit pour le passage programmé : pointage sur l'AOS prévue, poursuite automatique, acquisition large (±40 kHz), démodulateur sur le palier **SAFE** (1 kBd BPSK, conv(7,1/2)+RS) | station TRACKING_READY à l'AOS prévue ; fenêtre de passage ouverte | ☐ | |
-| 2 | TT&C | Première TC montante, envoyée en aveugle dans la fenêtre : `CONNECTION_TEST` (S17.1) | acceptation S1.1 < 10 s ; rapport S17.2 < 10 s ; SID 11 de la balise reçu < 30 s — le maintien automatique de l'émetteur a alimenté la ligne `ttc_tx` | ☐ | |
-| 3 | TT&C | Vérifier le verrouillage de la porteuse et la qualité de la liaison | trames de balise décodées en continu < 30 s ; page TT&C (sol) : `ttc.rssi` (0x0502) > −126 dBm, `ttc.link_margin` (0x0503) > 3.0 dB. `ttc.link_status` est dans le SID 6, que le chargeur d'amorçage n'émet pas : il est vérifié à l'étape 5a | ☐ | Doppler : ____ |
-| 4 | SPACON | Confirmer le chargeur d'amorçage : `HK_REQUEST(sid=11)` (S3.27) | paquet de balise reçu ; `obdh.sw_image` (0x0311) = 0 (BOOTLOADER) < 10 s | ☐ | |
-| 5 | SPACON | Amorcer l'applicatif : `OBC_BOOT_APP` (S8.1 func 55) ; après son S1.7, `HK_ENABLE(sid=3)`, `HK_ENABLE(sid=4)`, `HK_ENABLE(sid=6)` (**S3.5**) | S1.1 + S1.3 < 5 s ; S1.7 < 15 s (événement 0x0310 BOOT_COMPLETE ; un échec de CRC donne un S1.8 et 0x0305 BOOT_FAILURE) ; `obdh.sw_image` = 1 < 15 s ; `obdh.boot_state` (0x0A15) = 2 ; seuls les SID 1 et 11 sont émis après l'amorçage, puis les SID 3 (60 s), 4 (8 s) et 6 (8 s) apparaissent | ☐ | |
-| 5a | TT&C | Lever le mode balise, puis sélectionner LOW : `TTC_SET_BEACON_MODE(on=0)` (S8.1 func 70), `TTC_SET_DATA_RATE(rate=0)` (func 65). Reconfigurer d'abord le démodulateur sol à 16 kBd | S1.1 + S1.7, et non S1.8, < 5 s chacune ; `ttc.beacon_mode` (0x0521) = 0 ; `ttc.link_status` (0x0501) = **2** (LOCKED) < 15 s ; `ttc.tm_data_rate` (0x0506) = 16000 bit/s, `ttc.tm_tier` (0x0539) = 1, `ttc.tm_symbol_rate` (0x053B) = 16000 Bd | ☐ | |
-| 6 | SPACON | Noter que l'horloge n'est pas réglée — **ne pas synchroniser ici** : le temps relève de LEOP-006 | `obdh.time_ref` (0x0A13) = 0 (NONE) ; les horodatages indiquent l'an 2000 en CUC — comportement correct, pas un défaut | ☐ | |
-| 7 | SPACON | Contrôle de cohérence de l'alimentation : `HK_REQUEST(sid=1)` (S3.27) | `eps.bus_voltage` (0x0105) de 29.6 à 34.6 V ; `eps.bat_soc` (0x0101) > 50 % ; `eps.pl_ttc_tx` (0x0112) = 1 (maintien automatique de l'émetteur) ; `eps.power_gen` (0x0107) remontée, faible pendant le culbutage | ☐ | |
-| 8 | TT&C | Consigner et rendre compte : AOS, première TC acceptée, amorçage applicatif, valeurs HK ; confirmer que le passage suffit pour LEOP-002 ou réserver le suivant | rapport de première acquisition diffusé ; feu vert pour LEOP-002 | ☐ | |
-
-**Valeurs consignées :**
-- Heure d'AOS (UTC) : ____________
-- Première TC acceptée : ____________
-- Amorçage applicatif terminé : ____________
-- `obdh.time_ref` (attendu : 0) : ____
-- `eps.bus_voltage` : ____ V    `eps.bat_soc` : ____ %
-
-**Erreurs fréquentes à éviter (récapitulatif de l'enseignant) :**
-- Envoyer, avant que l'applicatif ait amorcé, une télécommande absente de la
-  liste d'autorisation du chargeur d'amorçage (code d'échec S1.8 **0x0006**,
-  « Not permitted in bootloader »). Pendant la fenêtre de CRC, l'OBC est
-  encore le chargeur d'amorçage : attendre le S1.7 de `OBC_BOOT_APP`.
-- Synchroniser l'horloge dans cette fiche. `SET_TIME` relève de LEOP-006.
-- Laisser expirer en cours de procédure le maintien automatique de l'émetteur
-  (`auto_tx_hold_s` dans `simulation.yaml`, réarmé par chaque TC acceptée).
-- Tenter `TTC_SET_DATA_RATE` avant d'avoir levé le mode balise — refusée avec
-  0x0007 ; l'amorçage applicatif ne le lève **pas**.
-- S'attendre aux SID 2 et 5 après l'étape 5 (le SID 2 est activé dans LEOP-007
-  et le SID 5 dans COM-009, une fois leurs lignes alimentées), ou à tout SID
-  autre que 1 et 11 sans `HK_ENABLE` (S3.5) explicite.
-
-**Critère de sortie atteint ?** ☐ oui ☐ non   **Signature du FD :** _______________
-
----
-
-# Fiche WB-5.5-L006 — LEOP-006 Synchronisation temporelle (confirmer chaque étape)
-
-**Opérateur (SPACON) :** ___________________
-
-| N° | Action | Vérification attendue | ☐ fait | Note |
-|---|--------|----------------------|:------:|------|
-| 1 | Vérifier l'état de l'OBC et la liaison : `HK_REQUEST(sid=4)`, `HK_REQUEST(sid=6)` (S3.27) | `obdh.mode` (0x0300) ≤ 1 (NOMINAL ou SAFE) ; `obdh.cpu_load` (0x0302) < 80 % ; page TT&C (sol) : `ttc.link_margin` (0x0503) > 3.0 dB | ☐ | |
-| 2 | Lire l'horloge, sa référence et la distance oblique : `REQUEST_TIME` (**S9.129**), `HK_REQUEST(sid=6)`, `HK_REQUEST(sid=4)` | TM(9,2) < 10 s. T_obc = `obdh.obc_time` (0x0309) + `obdh.obc_time_fine` (0x0A12) / 65536, en secondes CUC depuis J2000 ; `obdh.time_ref` (0x0A13), attendu 0 (NONE) ; `obdh.time_since_sync_s` (0x0A14), attendu 4294967295 (jamais synchronisée) ; T_sol ; OWLT = distance oblique / c, lu sur la page PUS, S9 TIME (temps de propagation aller, d'après la prédiction d'orbite du sol), attendu **3–22 ms** | ☐ | OWLT : ____ ms |
-| 3 | Calculer l'écart de temps : Δt = T_obc − (T_sol − OWLT) | un Δt négatif d'environ l'âge de la mission est la signature attendue en LEOP ; le FD approuve la correction | ☐ | Δt : ____ s |
-| 4 | Envoyer la mise à l'heure : `SET_TIME(cuc_seconds=T_corrected)` (**S9.128**), avec T_corrected = T_sol à l'envoi + OWLT + environ 50 ms, sur l'époque J2000 — un temps Unix est trop grand d'environ 9.5e8 s, et l'argument se place *à l'intérieur* des backticks : un `SET_TIME` nu envoie cuc_seconds = 0 | S1.1 < 5 s ; aucun rejet S1.2 | ☐ | T_corrected : ____ |
-| 5 | Vérifier l'exactitude du temps : `REQUEST_TIME` (S9.129), `HK_REQUEST(sid=4)` | `obdh.time_ref` = 1 (GROUND) < 15 s ; `obdh.mode` = 0 < 10 s ; résidu = T_obc_nouveau − (T_sol − OWLT) à ±1.0 s (seuil LEOP ; NOM-008 le resserre) | ☐ | résidu : ____ s |
-| 6 | Valider la dérive de l'horloge : un deuxième rapport de temps (S9.2) et un échantillon du SID 4 après un intervalle sol connu | rapport < 10 s ; dérive = ((T_obc2 − T_obc1) − (T_sol2 − T_sol1)) / intervalle × 1e6 < 100 ppm | ☐ | ____ ppm |
-| 6a | Voie B, asservissement temporel GPS, dès que le récepteur a un point : `HK_ENABLE(sid=12)` (S3.5), puis `OBC_GPS_TIME_SYNC` (S8.1 func **80**) — réglage sol d'abord, GPS ensuite | SID 12 périodique en 8 s ; `aocs.gps_fix` (0x0274) ≥ 2 (TTFF jusqu'à 15 min après LEOP-007 ; pas encore de point → synchroniser au contact suivant) ; S1.1 + S1.7 < 5 s ; `obdh.time_ref` = 2 (GPS) < 15 s, 3 (HOLDOVER) acceptable ; `obdh.time_since_sync_s` faible | ☐ | |
-| 7 | Confirmer l'horodatage et consigner : `HK_REQUEST(sid=4)` | `obdh.uptime` (0x0308) > 0 (pas de redémarrage) ; `obdh.time_ref` dans {1, 2, 3} ; les paquets HK portent des horodatages à la date de la mission. Consigner Δt, le saut de l'événement 0x030C, le résidu et la dérive | ☐ | |
-
-**Critère de sortie atteint ?** ☐ oui ☐ non
-
----
-
-# Fiche WB-5.5-L002 — LEOP-002 Bilan de santé initial (confirmer chaque étape)
-
-**Opérateur (SPACON consolide) :**  ___________________
+**Opérateur (FDIR / systèmes consolide) :**  ___________________
 
 | N° | Responsable | Action | Vérification attendue | ☐ fait | Note |
 |---|-------|--------|----------------------|:------:|------|
-| 1 | EPS | Données de servitude EPS complètes : `HK_REQUEST(sid=1)` (S3.27) | `eps.bus_voltage` (0x0105) de 29.6 à 34.6 V ; `eps.bat_voltage` (0x0100) remontée ; `eps.bat_soc` (0x0101) > 50 % ; `eps.power_gen` (0x0107) > 0 W au Soleil — 0 W est attendu avec `eps.eclipse_flag` (0x0108) = 1 : contrôler de nouveau après la sortie d'éclipse | ☐ | ☐ OK ☐ NOT-OK |
-| 2 | EPS | Confirmer que les sous-systèmes non alimentés sont éteints (même rapport SID 1) | `eps.pl_aocs_wheels` (0x0117) = 0 (jusqu'à LEOP-007) ; `eps.pl_payload` (0x0113) = 0 (jusqu'à COM-009) ; `eps.pl_fpa_cooler` (0x0114) = 0 (jusqu'à COM-010) ; `eps.pl_prop` (0x014A) = 0 | ☐ | ☐ éteint ☐ alimenté trop tôt |
+| 1 | Puissance et thermique | Données de servitude EPS complètes : `HK_REQUEST(sid=1)` (S3.27) | `eps.bus_voltage` (0x0105) de 29.6 à 34.6 V ; `eps.bat_voltage` (0x0100) remontée ; `eps.bat_soc` (0x0101) > 50 % ; `eps.power_gen` (0x0107) > 0 W au Soleil — 0 W est attendu avec `eps.eclipse_flag` (0x0108) = 1 : contrôler de nouveau après la sortie d'éclipse | ☐ | ☐ OK ☐ NOT-OK |
+| 2 | Puissance et thermique | Confirmer que les sous-systèmes non alimentés sont éteints (même rapport SID 1) | `eps.pl_aocs_wheels` (0x0117) = 0 (jusqu'à LEOP-007) ; `eps.pl_payload` (0x0113) = 0 (jusqu'à COM-009) ; `eps.pl_fpa_cooler` (0x0114) = 0 (jusqu'à COM-010) ; `eps.pl_prop` (0x014A) = 0 | ☐ | ☐ éteint ☐ alimenté trop tôt |
 | 3 | Thermique | Données de servitude thermiques : `HK_REQUEST(sid=3)` | `tcs.temp_obc` (0x0406) dans les limites OBC de la page TCS ; `tcs.temp_battery` (0x0407) de 0 à +35 °C ; `tcs.temp_fpa` (0x0408) remontée (charge utile non alimentée : ambiante) | ☐ | ☐ OK ☐ NOT-OK |
-| 4 | SPACON | Données de servitude OBDH : `HK_REQUEST(sid=4)` | `obdh.mode` (0x0300) = 0 (NOMINAL) ou 1 (SAFE) ; `obdh.cpu_load` (0x0302) < 70 % | ☐ | ☐ OK ☐ NOT-OK |
+| 4 | FDIR / systèmes | Données de servitude OBDH : `HK_REQUEST(sid=4)` | `obdh.mode` (0x0300) = 0 (NOMINAL) ou 1 (SAFE) ; `obdh.cpu_load` (0x0302) < 70 % | ☐ | ☐ OK ☐ NOT-OK |
 | 5 | TT&C | Données de servitude TT&C : `HK_REQUEST(sid=6)` | `ttc.link_status` (0x0501) = **2** (LOCKED) ; page TT&C (sol) : `ttc.rssi` (0x0502) > −126 dBm, `ttc.link_margin` (0x0503) > 3.0 dB | ☐ | ☐ OK ☐ NOT-OK |
-| 6 | SPACON | Établir la synthèse du bilan de santé pour le FD ; signaler toute valeur hors de sa plage post-séparation | tous les sous-systèmes alimentés nominaux → feu vert pour LEOP-004 | ☐ | |
+| 6 | FDIR / systèmes | Établir la synthèse du bilan de santé pour le FD ; signaler toute valeur hors de sa plage post-séparation | tous les sous-systèmes alimentés nominaux → feu vert pour LEOP-004 | ☐ | |
 
 **Bilan consolidé PASS / FAIL :** ☐ PASS ☐ FAIL
 
@@ -555,9 +502,9 @@ l'enseignant, et aucune fiche ne demande à un opérateur de forcer le contact.
 
 ---
 
-# Fiche WB-5.5-L007 — LEOP-007 Mise sous tension séquentielle (confirmer chaque étape)
+# Fiche WB-8-L007 — LEOP-007 Mise sous tension séquentielle (confirmer chaque étape)
 
-**Opérateur (responsable SPACON) :**  ___________________
+**Opérateur (responsable FDIR / systèmes) :**  ___________________
 
 LEOP-007 n'alimente que ce dont le reste de la LEOP a besoin — les réchauffeurs
 si leurs zones ont besoin de chaleur, la ligne de la suite AOCS, le
@@ -576,12 +523,12 @@ les trois gyroscopes sont les équipements S2 `S2_AOCS_GYROSCOPE_0/1/2`.
 
 | N° | Responsable | Action | Vérification | ☐ fait | Note |
 |---|-------|--------|--------------|:------:|------|
-| 1 | EPS | Vérifier l'état de référence de l'EPS : `HK_REQUEST(sid=1)` (S3.27) | `eps.bus_voltage` (0x0105) de 29.6 à 34.6 V ; `eps.bat_soc` (0x0101) > 60 % ; `eps.power_gen` (0x0107) > 20 W | ☐ | |
-| 2 | EPS | Lignes de réchauffeurs **seulement si nécessaire** : lire `tcs.temp_battery` (0x0407) et `tcs.temp_obc` (0x0406) dans le SID 3 ; `EPS_POWER_ON(line_index=5)` (S8.1 func **19**) seulement si la batterie est sous +5 °C ; `EPS_POWER_ON(line_index=6)` seulement si la zone OBC est sous −10 °C (seuil de mise en marche de son réchauffeur) | `eps.pl_htr_bat` (0x0115) / `eps.pl_htr_obc` (0x0116) = 1 en 5 s pour chaque ligne commandée ; les autres toujours éteintes. Consigner les lignes alimentées par cette fiche : COM-002 s'en sert comme état d'entrée | ☐ | lignes alimentées : ____ |
+| 1 | Puissance et thermique | Vérifier l'état de référence de l'EPS : `HK_REQUEST(sid=1)` (S3.27) | `eps.bus_voltage` (0x0105) de 29.6 à 34.6 V ; `eps.bat_soc` (0x0101) > 60 % ; `eps.power_gen` (0x0107) > 20 W | ☐ | |
+| 2 | Puissance et thermique | Lignes de réchauffeurs **seulement si nécessaire** : lire `tcs.temp_battery` (0x0407) et `tcs.temp_obc` (0x0406) dans le SID 3 ; `EPS_POWER_ON(line_index=5)` (S8.1 func **19**) seulement si la batterie est sous +5 °C ; `EPS_POWER_ON(line_index=6)` seulement si la zone OBC est sous −10 °C (seuil de mise en marche de son réchauffeur) | `eps.pl_htr_bat` (0x0115) / `eps.pl_htr_obc` (0x0116) = 1 en 5 s pour chaque ligne commandée ; les autres toujours éteintes. Consigner les lignes alimentées par cette fiche : COM-002 s'en sert comme état d'entrée | ☐ | lignes alimentées : ____ |
 | 3 | EPS / AOCS | Alimenter la ligne de la suite AOCS et activer sa HK : `EPS_POWER_ON(line_index=7)` (func 19), puis `HK_ENABLE(sid=2)` (**S3.5**) | `eps.pl_aocs_wheels` (0x0117) = 1 en 5 s ; SID 2 périodique en un intervalle de 4 s ; les roues restent désactivées jusqu'à COM-004 | ☐ | |
-| 4 | AOCS | Les deux éléments de DETUMBLE d'abord, et le récepteur GPS : `S2_AOCS_MAGNETOMETER(device_id=521, state=1)`, `MTQ_ENABLE(enable=1)` (S8.1 func_id **9**), `S2_AOCS_GPS_RECEIVER(device_id=527, state=1)` | `aocs.mtq_enabled` (0x025E) = 1 en 10 s | ☐ | |
-| 5 | AOCS | Commander DETUMBLE : `AOCS_SET_MODE(mode=2)` (S8.1 func_id **0**) — mode **2 = DETUMBLE** | S1.1 + S1.7 < 5 s ; `aocs.mode` (0x020F) = 2 ; `aocs.mag_enabled` (0x025C) = 1 ; `aocs.mag_field_total` (0x0277) de 5000 à 70000 nT ; `aocs.rate_roll`, `aocs.rate_pitch`, `aocs.rate_yaw` (0x0204–0x0206) en baisse en 60 s | ☐ | |
-| 6 | EPS | Confirmer l'état d'alimentation de sortie : `HK_REQUEST(sid=1)`, `GET_PARAM(param_id=0x0260)` (S20.1) | `eps.pl_payload` (0x0113), `eps.pl_fpa_cooler` (0x0114), `eps.pl_prop` (0x014A) = 0 ; `aocs.wheels_enabled` (0x0260) = 0 ; marge positive — `eps.power_gen` (0x0107) au-dessus de `eps.power_cons` (0x0106), ou SoC stable ou en hausse | ☐ | |
+| 4 | Dynamique du vol | Les deux éléments de DETUMBLE d'abord, et le récepteur GPS : `S2_AOCS_MAGNETOMETER(device_id=521, state=1)`, `MTQ_ENABLE(enable=1)` (S8.1 func_id **9**), `S2_AOCS_GPS_RECEIVER(device_id=527, state=1)` | `aocs.mtq_enabled` (0x025E) = 1 en 10 s | ☐ | |
+| 5 | Dynamique du vol | Commander DETUMBLE : `AOCS_SET_MODE(mode=2)` (S8.1 func_id **0**) — mode **2 = DETUMBLE** | S1.1 + S1.7 < 5 s ; `aocs.mode` (0x020F) = 2 ; `aocs.mag_enabled` (0x025C) = 1 ; `aocs.mag_field_total` (0x0277) de 5000 à 70000 nT ; `aocs.rate_roll`, `aocs.rate_pitch`, `aocs.rate_yaw` (0x0204–0x0206) en baisse en 60 s | ☐ | |
+| 6 | Puissance et thermique | Confirmer l'état d'alimentation de sortie : `HK_REQUEST(sid=1)`, `GET_PARAM(param_id=0x0260)` (S20.1) | `eps.pl_payload` (0x0113), `eps.pl_fpa_cooler` (0x0114), `eps.pl_prop` (0x014A) = 0 ; `aocs.wheels_enabled` (0x0260) = 0 ; marge positive — `eps.power_gen` (0x0107) au-dessus de `eps.power_cons` (0x0106), ou SoC stable ou en hausse | ☐ | |
 
 La commande DETUMBLE est refusée s'il manque un élément (0x0A20 pas de
 magnétomètre, 0x0A21 pas de magnétocoupleurs, 0x0004 ligne coupée) : c'est
@@ -598,9 +545,9 @@ pourquoi l'étape 4 passe en premier.
 
 ---
 
-# Fiche WB-5.5-L005 — LEOP-005 Acquisition du Soleil (observer, confirmer chaque étape)
+# Fiche WB-8-L005 — LEOP-005 Acquisition du Soleil (observer, confirmer chaque étape)
 
-**Opérateur (AOCS) :**  ___________________
+**Opérateur (Dynamique du vol) :**  ___________________
 
 Cette fiche ne commande **aucun** changement de mode : le passage de
 DETUMBLE à COARSE_SUN est automatique.
@@ -622,9 +569,28 @@ environ 3.5e3 s.
 
 ---
 
-# Fiche WB-5.5-L003 — LEOP-003 Restitution d'orbite initiale et fin de la LEOP (confirmer chaque étape)
+# Fiche WB-8-L006 — LEOP-006 Synchronisation temporelle (confirmer chaque étape)
 
-**Opérateur (FDS, avec le FD pour l'étape 7) :**  ___________________
+**Opérateur (FDIR / systèmes) :** ___________________
+
+| N° | Action | Vérification attendue | ☐ fait | Note |
+|---|--------|----------------------|:------:|------|
+| 1 | Vérifier l'état de l'OBC et la liaison : `HK_REQUEST(sid=4)`, `HK_REQUEST(sid=6)` (S3.27) | `obdh.mode` (0x0300) ≤ 1 (NOMINAL ou SAFE) ; `obdh.cpu_load` (0x0302) < 80 % ; page TT&C (sol) : `ttc.link_margin` (0x0503) > 3.0 dB | ☐ | |
+| 2 | Lire l'horloge, sa référence et la distance oblique : `REQUEST_TIME` (**S9.129**), `HK_REQUEST(sid=6)`, `HK_REQUEST(sid=4)` | TM(9,2) < 10 s. T_obc = `obdh.obc_time` (0x0309) + `obdh.obc_time_fine` (0x0A12) / 65536, en secondes CUC depuis J2000 ; `obdh.time_ref` (0x0A13), attendu 0 (NONE) ; `obdh.time_since_sync_s` (0x0A14), attendu 4294967295 (jamais synchronisée) ; T_sol ; OWLT = distance oblique / c, lu sur la page PUS, S9 TIME (temps de propagation aller, d'après la prédiction d'orbite du sol), attendu **3–22 ms** | ☐ | OWLT : ____ ms |
+| 3 | Calculer l'écart de temps : Δt = T_obc − (T_sol − OWLT) | un Δt négatif d'environ l'âge de la mission est la signature attendue en LEOP ; le FD approuve la correction | ☐ | Δt : ____ s |
+| 4 | Envoyer la mise à l'heure : `SET_TIME(cuc_seconds=T_corrected)` (**S9.128**), avec T_corrected = T_sol à l'envoi + OWLT + environ 50 ms, sur l'époque J2000 — un temps Unix est trop grand d'environ 9.5e8 s, et l'argument se place *à l'intérieur* des backticks : un `SET_TIME` nu envoie cuc_seconds = 0 | S1.1 < 5 s ; aucun rejet S1.2 | ☐ | T_corrected : ____ |
+| 5 | Vérifier l'exactitude du temps : `REQUEST_TIME` (S9.129), `HK_REQUEST(sid=4)` | `obdh.time_ref` = 1 (GROUND) < 15 s ; `obdh.mode` = 0 < 10 s ; résidu = T_obc_nouveau − (T_sol − OWLT) à ±1.0 s (seuil LEOP ; NOM-008 le resserre) | ☐ | résidu : ____ s |
+| 6 | Valider la dérive de l'horloge : un deuxième rapport de temps (S9.2) et un échantillon du SID 4 après un intervalle sol connu | rapport < 10 s ; dérive = ((T_obc2 − T_obc1) − (T_sol2 − T_sol1)) / intervalle × 1e6 < 100 ppm | ☐ | ____ ppm |
+| 6a | Voie B, asservissement temporel GPS, dès que le récepteur a un point : `HK_ENABLE(sid=12)` (S3.5), puis `OBC_GPS_TIME_SYNC` (S8.1 func **80**) — réglage sol d'abord, GPS ensuite | SID 12 périodique en 8 s ; `aocs.gps_fix` (0x0274) ≥ 2 (TTFF jusqu'à 15 min après LEOP-007 ; pas encore de point → synchroniser au contact suivant) ; S1.1 + S1.7 < 5 s ; `obdh.time_ref` = 2 (GPS) < 15 s, 3 (HOLDOVER) acceptable ; `obdh.time_since_sync_s` faible | ☐ | |
+| 7 | Confirmer l'horodatage et consigner : `HK_REQUEST(sid=4)` | `obdh.uptime` (0x0308) > 0 (pas de redémarrage) ; `obdh.time_ref` dans {1, 2, 3} ; les paquets HK portent des horodatages à la date de la mission. Consigner Δt, le saut de l'événement 0x030C, le résidu et la dérive | ☐ | |
+
+**Critère de sortie atteint ?** ☐ oui ☐ non
+
+---
+
+# Fiche WB-8-L003 — LEOP-003 Restitution d'orbite initiale et fin de la LEOP (confirmer chaque étape)
+
+**Opérateur (Dynamique du vol, avec le FD pour l'étape 7) :**  ___________________
 
 | N° | Action | Vérification | ☐ fait | Note |
 |---|--------|--------------|:------:|------|
@@ -640,7 +606,7 @@ environ 3.5e3 s.
 
 ---
 
-# Fiche WB-5.5-AT — Jour 3 : fiche d'anomalie (3 exemplaires)
+# Fiche WB-8-AT — Fiche d'anomalie (3 exemplaires)
 
 Imprimez-en trois. Utilisez-en une par anomalie observée (injections prévues ou
 non). Chaque fiche est signée par le FD.
@@ -704,9 +670,9 @@ non). Chaque fiche est signée par le FD.
 
 ---
 
-# Fiche WB-5.5-GO — Jour 3 : grille GO/NO-GO de fin de passage
+# Fiche WB-8-GO — Grille GO/NO-GO de fin de bloc
 
-**Évaluateur :** ______________   **Passage :** ☐ Passage 1 (équipe A) ☐ Passage 2 (équipe B)
+**Évaluateur :** ______________   **Équipe en console :** ☐ Grenat ☐ Gris
 
 | Critère | ☐ atteint |
 |-----------|:----------:|
@@ -718,64 +684,47 @@ non). Chaque fiche est signée par le FD.
 | Ligne des roues du SCAO sur ON, SCAO passé par DETUMBLE (2) jusqu'à COARSE_SUN (3) | ☐ |
 | Vitesses angulaires < 0.5°/s sur tous les axes ; `aocs.att_error` < 15° dans le maintien COARSE_SUN | ☐ |
 | Fiche d'anomalie remplie pour chaque injection | ☐ |
-| Phase passée à COMMISSIONING (5) avec `SYS_SET_MISSION_PHASE` (fonction 120) (passage 2 uniquement) | ☐ |
+| Phase passée à COMMISSIONING (5) avec `SYS_SET_MISSION_PHASE` (fonction 120) (fin de la LEOP uniquement) | ☐ |
 
-**Score :** ____ / 9 (passage 1) ou ____ / 9 (passage 2)
+**Score :** ____ / 9
 
 **Notes pour le débriefing :** _________________________________________
 
 ---
 
-# Fiche WB-5.5-OBS — Jour 3 : fiches d'observation (axes utilisés : Communications + Technique)
+# Fiche WB-8-OBS — Avant d'observer : LEOP
 
-(Imprimez les deux. Chaque observateur en remplit une par passage observé.)
+Les commentaires d'observateur sont enregistrés dans le centre de contrôle
+(**Commenter**, au bout de la barre) avec l'heure, la fiche et l'étape. Cette
+fiche est votre plan avant le bloc, et les questions auxquelles vous répondez à
+la fin.
 
-### Fiche d'observation — axe Communications
+**Poste observé :** _______________   **Équipe observée :** ☐ Grenat ☐ Gris
 
-**Observateur :** _____________  **Passage observé :** _____________
+### Avant le bloc
 
-| Élément | Note (horodatage + quoi + qui) |
-|------|-------------------------------|
-| Discipline de boucle vocale (annonces, micro ouvert) | |
-| Protocole GO/NO-GO respecté | |
-| Interférences de parole (nombre + horodatages) | |
-| Messagerie du MCS — utilisée pour quoi ? | |
-| Passation : moment, contenu, exhaustivité | |
-| Confusion silencieuse (un opérateur a fait une erreur parce que personne n'a rien dit) ? | |
+**Les étapes de la fiche qui comptent le plus à ce poste, et pourquoi :** _______________
 
-**Points forts :** _________________________________________________
+**À quoi ressemble un travail bien fait à ces étapes :** _______________
 
-**À améliorer :** ______________________________________________
+**L'étiquette que vous surveillerez d'abord (P, C, D, T ou A), et pourquoi :** _______________
 
-**Recommandation précise :** _____________________________________
+### Après le bloc
 
-### Fiche d'observation — axe Technique
+**Le moment dont vous avez le plus appris en observant :** _______________
 
-**Observateur :** _____________  **Passage observé :** _____________
+**Une chose que ce poste a faite et que vous reprendrez :** _______________
 
-| Élément | Note |
-|------|------|
-| Respect des procédures — des étapes sautées ou exécutées dans le désordre ? | |
-| Délai de détection des anomalies — du premier indice à la première action | |
-| Interprétation de la télémesure — des erreurs de lecture ? | |
-| Discipline de commande — des commandes non autorisées ? | |
-| Utilisation du panneau FDIR — quelqu'un le surveillait-il ? | |
-| Résultat par rapport aux critères de passage | |
-
-**Points forts :** _________________________________________________
-
-**À améliorer :** ______________________________________________
-
-**Recommandation précise :** _____________________________________
+**Une chose que vous leur suggéreriez d'essayer autrement, et pourquoi :** _______________
 
 ---
 
-# Fiche WB-5.5-HO — Jour 3 : fiche de passation entre passages
+# Fiche WB-8-HO — Passation entre équipes
 
-**Usage :** entre le passage 1 et le passage 2 (équipe A → équipe B). Une par
-poste ; l'opérateur sortant signe, l'opérateur entrant signe.
+**Usage :** au changement d'équipe entre deux blocs. Une par poste ;
+l'opérateur sortant signe, l'opérateur entrant signe.
 
-Imprimez 9 exemplaires (un par poste de console).
+Imprimez un exemplaire par poste.
 
 ### Passation — poste : ______________________
 
@@ -793,7 +742,7 @@ Imprimez 9 exemplaires (un par poste de console).
 
 ---
 
-# Fiche WB-5.5-DB — Jour 3 : réflexion de débriefing après le quart
+# Fiche WB-8-DB — Réflexion de débriefing, LEOP
 
 **Nom :** _____________________
 
@@ -818,30 +767,73 @@ Imprimez 9 exemplaires (un par poste de console).
 
    ___________________________________________________________
 
-5. Quelle chose précise ferez-vous différemment demain ?
+5. Quelle chose précise ferez-vous différemment la semaine prochaine ?
 
    ___________________________________________________________
 
 ---
 
-# Fiche WB-5.6-PB — Jour 4 : briefing avant la série de passages de recette en orbite
+# Semaine 9 : la recette en orbite avec les deux équipes, et des contingences connues
+
+**Lundi 15 mars 2027.**
+
+## En classe
+
+Recette en orbite : cinq fiches sont exécutées et les autres sont lues à partir
+de leurs états d'entrée et de sortie. Gris commence en console. Les blocs
+couvrent la vérification du sous-système de puissance, la vérification des
+actionneurs, les transitions de modes, la mise sous tension de la charge utile
+avec l'activation du refroidisseur, et la première lumière. Des anomalies
+surviennent en cours de fiche. Au dernier bloc, une équipe mixte est aux
+commandes, trois postes d'une équipe et quatre de l'autre.
+
+## À quoi réfléchir, quoi décider
+
+- Le sous-système est-il recetté ? Chaque fiche se termine par une déclaration
+  que quelqu'un doit faire et justifier d'après la télémesure.
+- Quand une anomalie survient en cours de fiche : continuer ou s'arrêter ?
+- Quand une température tend vers sa limite : agir ou attendre ? Lisez la
+  tendance au regard de la limite et du temps de passage restant.
+- Quand une commande est rejetée : la renvoyer, enquêter ou abandonner ? Lisez
+  d'abord le rapport de vérification.
+- Dans une équipe mixte : comment deux équipes s'accordent-elles sur leurs
+  annonces en deux minutes ?
+
+## Devoirs
+
+- Votre journal des décisions et votre journal d'observation, dans Brightspace.
+- Les vidéos de recette en orbite et la vidéo de briefing de la simulation. Les
+  consignes de la simulation et de la critique d'observateur sont publiées avec
+  l'avis.
+
+## Fiches de la semaine
+
+WB-9-PB avant le premier bloc ; les fiches de recette à confirmer étape par
+étape (WB-9-C001 à WB-9-C012) pour les fiches exécutées ; WB-9-FPA pendant
+l'activation du refroidisseur ; WB-9-FL à la première lumière ; WB-9-MA si des
+anomalies se chevauchent ; WB-9-HO au changement d'équipe ; WB-9-OBS avant
+d'observer ; WB-9-GO et WB-9-DB à la fin.
+
+---
+
+# Fiche WB-9-PB — Briefing avant la recette en orbite
 
 | Point | ☐ |
 |------|:-:|
 | Scénario BP-3 `commissioning_day_start.yaml` chargé (rédigé par l'enseignant — voir le guide de l'enseignant ; il ne fait pas partie du jeu livré `configs/eosat1/scenarios/`) | ☐ |
 | Satellite en phase 4 (LEOP), `eps.spacecraft_phase` (0x0129) = 4 — COMMISSIONING (5) est déclaré par LEOP-003 étape 7 | ☐ |
-| Affectations des postes affichées (équipe différente de la veille) | ☐ |
-| Chronologie de la série de passages comprise (4 passages simulés en 2,5 h de temps réel) | ☐ |
+| Équipes et postes affichés ; l'équipe en console pour chaque bloc connue | ☐ |
+| Chronologie des blocs comprise (blocs A à E ce soir) | ☐ |
 | Les 13 procédures de recette en orbite (COM-001…COM-013) chargées dans l'index des procédures | ☐ |
-| L'EPS confirme un SoC d'environ 90 %, `eps.pl_payload` (0x0113) = 0 | ☐ |
-| Le poste thermique confirme que le FPA est à son équilibre non refroidi, `payload.fpa_temp` (0x0601) d’environ −5 à +7 °C | ☐ |
+| Puissance et thermique confirme un SoC d'environ 90 %, `eps.pl_payload` (0x0113) = 0 | ☐ |
+| Puissance et thermique confirme que le FPA est à son équilibre non refroidi, `payload.fpa_temp` (0x0601) d’environ −5 à +7 °C | ☐ |
 | Les opérations charge utile ont étudié en détail COM-009/-010/-011/-012 | ☐ |
-| Cible candidate pour la première lumière choisie (FDS) | ☐ |
+| Cible candidate pour la première lumière choisie (Dynamique du vol) | ☐ |
 | Multiplicateur de vitesse du temps compressé réglé (enseignant) | ☐ |
 
 ---
 
-# Fiche WB-5.6-C001 — COM-001 Vérification de l'EPS (confirmer chaque étape)
+# Fiche WB-9-C001 — COM-001 Vérification de l'EPS (confirmer chaque étape)
 
 | N° | Action | Attendu | ☐ | Note |
 |---|--------|----------|:-:|------|
@@ -863,7 +855,7 @@ sur la batterie de **100 Wh**.
 
 ---
 
-# Fiche WB-5.6-C002 — COM-002 Vérification du TCS (confirmer chaque étape)
+# Fiche WB-9-C002 — COM-002 Vérification du TCS (confirmer chaque étape)
 
 | N° | Action | Attendu | ☐ | Note |
 |---|--------|----------|:-:|------|
@@ -872,7 +864,7 @@ sur la batterie de **100 Wh**.
 | 3 | Profil en éclipse — `HK_REQUEST(sid=3)` à l'entrée, à mi-éclipse et à la sortie | `tcs.temp_obc` au-dessus de la limite basse OBC de la page TCS pendant toute l'éclipse ; `tcs.temp_battery` > +5 °C pendant toute l'éclipse ; vitesses de refroidissement consignées (OBC environ 0.5 °C/min, batterie tamponnée) | ☐ | |
 | 4 | Circuit du réchauffeur batterie, ligne d'abord : consigner `eps.pl_htr_bat` (0x0115) ; `EPS_POWER_ON(line_index=5)` (S8.1 func 19) ; `HEATER_BATTERY(on=1)`, puis `HEATER_BATTERY(on=0)` (func **40**) ; `HEATER_AUTO_MODE(circuit=0)` (func **45**) | `eps.pl_htr_bat` = 1 en 5 s ; ON et OFF acquittés ; `tcs.temp_battery` (0x0407) en hausse ou stable sur 3 min ; la ligne **reste sur ON** sous la régulation du thermostat (marche sous +5 °C, arrêt au-dessus de +10 °C) | ☐ | entrée : ____ |
 | 5 | Circuit du réchauffeur OBC, ligne d'abord : consigner `eps.pl_htr_obc` (0x0116) ; `EPS_POWER_ON(line_index=6)` ; `HEATER_OBC(on=1)`, puis `HEATER_OBC(on=0)` (func **41** — et non 42, le réchauffeur du réservoir d'iode) ; `HEATER_AUTO_MODE(circuit=1)` | `eps.pl_htr_obc` = 1 en 5 s ; ON et OFF acquittés ; `tcs.temp_obc` (0x0406) stable ou en hausse sur 2 min ; la ligne **reste sur ON** sous son thermostat | ☐ | entrée : ____ |
-| 6 | Lire les seuils des thermostats des réchauffeurs — `GET_PARAM(param_id=0x0330)`, `GET_PARAM(param_id=0x0331)` (S20.1) | batterie : marche à +5 °C (arrêt à +10 °C), OBC : marche à −10 °C (arrêt à −5 °C) ; la fiche les lit, elle ne les modifie pas | ☐ | |
+| 6 | Lire les seuils des thermostats des réchauffeurs — `GET_PARAM(param_id=0x0330)`, `GET_PARAM(param_id=0x0331)` (S20.1) | batterie : marche à +5 °C (arrêt à +10 °C), OBC : marche à −10 °C (arrêt à −5 °C) ; la fiche les lit, elle ne les modifie pas | ☐ | |
 | 7 | Interface du refroidisseur du FPA avant activation — `GET_PARAM(param_id=0x040C)`, `GET_PARAM(param_id=0x0114)` | `tcs.cooler_fpa` (0x040C) = 0 ; `eps.pl_fpa_cooler` (0x0114) = 0 ; `tcs.temp_fpa` (0x0408) à l'équilibre non refroidi, d’environ −5 à +7 °C — consignée pour COM-010 | ☐ | T_fpa : ____ °C |
 | 8 | Établir le rapport thermique de référence : minimum, maximum et moyenne de chaque zone sur une orbite, comparés au modèle thermique | conforme à la prédiction du modèle à ± 5 °C | ☐ | |
 
@@ -885,7 +877,7 @@ c'est pourquoi chaque circuit commence par alimenter sa ligne.
 
 ---
 
-# Fiche WB-5.6-C005 — COM-005 Transitions de modes SCAO (confirmer chaque étape)
+# Fiche WB-9-C005 — COM-005 Transitions de modes SCAO (confirmer chaque étape)
 
 **Codes de mode** (`aocs/aocs_mode_codes.yaml`, référence) : 0 OFF,
 1 SAFE_BOOT, 2 DETUMBLE, 3 COARSE_SUN, 4 NOMINAL, 5 FINE_POINT,
@@ -911,7 +903,7 @@ signalé par `aocs.fine_degraded` (0x0299), et non refusé.
 
 ---
 
-# Fiche WB-5.6-C006 — COM-006 Vérification de la liaison TTC (confirmer chaque étape)
+# Fiche WB-9-C006 — COM-006 Vérification de la liaison TTC (confirmer chaque étape)
 
 L'échelle de débits TM comporte exactement trois paliers : **SAFE 1 kbit/s /
 LOW 16 kbit/s / HIGH 128 kbit/s** (SAFE s'appelait BEACON jusqu'en 2026-08c ;
@@ -943,7 +935,7 @@ l'élévation n'en fait jamais partie.
 
 ---
 
-# Fiche WB-5.6-C007 — COM-007 Vérification de l'OBDH (confirmer chaque étape)
+# Fiche WB-9-C007 — COM-007 Vérification de l'OBDH (confirmer chaque étape)
 
 | N° | Action | Attendu | ☐ | Note |
 |---|--------|----------|:-:|------|
@@ -964,7 +956,7 @@ lit dans la réponse de `OBC_DIAGNOSTIC`.
 
 ---
 
-# Fiche WB-5.6-C008 — COM-008 Configuration de la FDIR (confirmer chaque étape)
+# Fiche WB-9-C008 — COM-008 Configuration de la FDIR (confirmer chaque étape)
 
 Il n'existe **aucune** télécommande de chargement de table FDIR. Le jeu de règles est une
 configuration statique (`subsystems/fdir.yaml` plus les définitions de limites S12
@@ -991,7 +983,7 @@ de mémoire : les limites sont de la configuration, et elles changent.
 
 ---
 
-# Fiche WB-5.6-C009 — COM-009 Mise sous tension de la charge utile (confirmer chaque étape)
+# Fiche WB-9-C009 — COM-009 Mise sous tension de la charge utile (confirmer chaque étape)
 
 | N° | Action | Attendu | ☐ | Note |
 |---|--------|----------|:-:|------|
@@ -1012,7 +1004,7 @@ STANDBY consomme environ 0.08 A sous 32 V sur la ligne 3.
 
 ---
 
-# Fiche WB-5.6-C010 — COM-010 Activation du refroidisseur du FPA (confirmer chaque étape ; s'étend sur une éclipse)
+# Fiche WB-9-C010 — COM-010 Activation du refroidisseur du FPA (confirmer chaque étape ; s'étend sur une éclipse)
 
 Le refroidisseur du FPA est un **cryoréfrigérateur miniature de type Stirling** fonctionnant
 à environ 23 % du rendement de Carnot (`fpa_cooler_carnot_fraction` 0.23) — et non un
@@ -1028,7 +1020,7 @@ environ 10 minutes et ne dépasse jamais la consigne.
 | 1 | Consigner l'état avant activation, refroidisseur sur OFF (mise en froid T = 0) : `HK_REQUEST(sid=3)`, `HK_REQUEST(sid=6)`, `HK_REQUEST(sid=5)` (S3.27) | `payload.fpa_temp` (0x0601) ∈ [+8, +14] °C ; `tcs.temp_fpa` (0x0408) cohérente avec elle ; `payload.mode` (0x0600) = 1 | ☐ | T_fpa : ____ °C |
 | 2 | Activer le refroidisseur : `FPA_COOLER(on=1)` (S8.1 func_id **43**), puis `GET_PARAM(param_id=0x040C)`, `GET_PARAM(param_id=0x0114)` | `tcs.cooler_fpa` (0x040C) = 1 **et** `eps.pl_fpa_cooler` (0x0114) = 1 — les deux, sinon le refroidisseur ne fonctionne pas réellement | ☐ | |
 | 3 | Consommation du refroidisseur : `HK_REQUEST(sid=1)`, `GET_PARAM(param_id=0x0106)` (S20.1) | `eps.power_cons` (0x0106) en hausse de **14–16 W** sur la référence d'avant refroidissement en 30 s ; `eps.bus_voltage` (0x0105) > 30.9 V | ☐ | ____ W |
-| 4 | 5 premières minutes : `GET_PARAM(param_id=0x0601)` à T+2 et T+5 min (chaque minute sur WB-5.6-FPA) | `payload.fpa_temp` < +4 °C à T+2 et < −8 °C à T+5. La rampe est exponentielle : plus lente à T+5 qu'à T+2, c'est normal | ☐ | T+5 : __ °C |
+| 4 | 5 premières minutes : `GET_PARAM(param_id=0x0601)` à T+2 et T+5 min (chaque minute sur WB-9-FPA) | `payload.fpa_temp` < +4 °C à T+2 et < −8 °C à T+5. La rampe est exponentielle : plus lente à T+5 qu'à T+2, c'est normal | ☐ | T+5 : __ °C |
 | 5 | Stabilisation : `GET_PARAM(param_id=0x0601)` à T+10 et T+15 min | T+10 ∈ [−16.0, −14.0] °C ; T+15 ∈ [−16.0, −15.0] °C. Une lecture sous −16.5 °C est un **défaut de régulation**, pas un refroidisseur plus performant que prévu | ☐ | T+15 : __ °C |
 | 6 | Température opérationnelle : `GET_PARAM(param_id=0x0601)`, `GET_PARAM(param_id=0x0610)`, `GET_PARAM(param_id=0x0631)`, `GET_PARAM(param_id=0x064A)`, `GET_PARAM(param_id=0x064B)` | `payload.fpa_temp` ∈ [−16.5, −14.5] °C ; `payload.fpa_ready` (0x0610) = 1 en 60 s (hystérésis) ; `payload.fpa_setpoint` (0x0631) = −15.0 ; `payload.cooler_margin_k` (0x064B) > 0 (environ +5 K) ; plancher indiqué par `payload.cooler_floor_c` (0x064A) | ☐ | marge : ____ K |
 | 7 | Stabilité : `GET_PARAM(param_id=0x0601)` à T+35, T+40 et T+45 min | `payload.fpa_temp` ∈ [−16.5, −14.5] °C à chaque échantillon ; crête à crête < 1.0 °C sur 10 min (sous 0.5 °C, c'est la régulation normale) | ☐ | c-c : ____ °C |
@@ -1047,7 +1039,7 @@ qui autorise la prise de vue. La consommation propre du refroidisseur est
 
 ---
 
-# Fiche WB-5.6-FPA — Fiche de suivi de la mise en froid du FPA
+# Fiche WB-9-FPA — Fiche de suivi de la mise en froid du FPA
 
 **Usage :** pendant COM-010. La boucle se ferme en environ 10 minutes : relevez donc
 `payload.fpa_temp` (0x0601) toutes les minutes pendant les
@@ -1083,7 +1075,7 @@ qui autorise la prise de vue. La consommation propre du refroidisseur est
 
 ---
 
-# Fiche WB-5.6-C011 — COM-011 Étalonnage de la charge utile (confirmer chaque étape)
+# Fiche WB-9-C011 — COM-011 Étalonnage de la charge utile (confirmer chaque étape)
 
 L'étalonnage radiométrique est un mode à part entière de la charge utile : `payload.mode`
 (0x0600) = **3 (CALIBRATION)**. L'étalonnage d'obscurité n'exige plus
@@ -1112,7 +1104,7 @@ Un étalonnage terminé consigne aussi l'événement S5 0x060B CALIBRATION_COMPL
 
 ---
 
-# Fiche WB-5.6-C012 — COM-012 Première lumière (confirmer chaque étape)
+# Fiche WB-9-C012 — COM-012 Première lumière (confirmer chaque étape)
 
 | N° | Action | Attendu | ☐ | Note |
 |---|--------|----------|:-:|------|
@@ -1126,7 +1118,7 @@ Un étalonnage terminé consigne aussi l'événement S5 0x060B CALIBRATION_COMPL
 | 8 | Vidage par le service 13 : `TTC_SET_DOWNLINK_MODE(on=1)`, `TTC_SET_DATA_RATE(rate=1)` (HIGH), `S13_CREATE_TRANSFER(scene_id=1, size_mb=0)`, `S13_REPORT_STATUS(transfer_id=T)`, `S13_END_TRANSFER(transfer_id=T)`, `TTC_SET_DATA_RATE(rate=0)`, `TTC_SET_DOWNLINK_MODE(on=0)` | `ttc.tm_data_rate` (0x0506) = 128000 bit/s ; rapport d'ouverture TM(13,129) — identifiant du transfert, nombre de blocs et CRC-32 consignés ; `payload.transfer_active` (0x062D) = 1, `payload.transfer_progress` (0x062E) en hausse, puis 0x062D = 0 ; retour à 16000 bit/s avec `ttc.downlink_mode` (0x053C) = 0 ; CRC-32 correct au sol | ☐ | heure de réception : ______ |
 | 9 | Évaluation de la première lumière : `AOCS_SET_MODE(mode=4)`, `HK_REQUEST(sid=2)`, `HK_REQUEST(sid=5)` | `aocs.mode` = 4 en 30 s ; `payload.mode` = 1 ; `payload.cooler_pwr` (0x0602) = 0 (refroidisseur arrêté à l'étape 7) ; équipe charge utile : géométrie, quatre bandes présentes, aucun artefact, courant d'obscurité ; rapport de première lumière | ☐ | qualité : ____ |
 
-La qualité de l'image et le géoréférencement se notent sur WB-5.6-FL. Une
+La qualité de l'image et le géoréférencement se notent sur WB-9-FL. Une
 capture consigne aussi l'événement S5 0x0613 IMAGE_CAPTURED.
 
 **Sortie ?** ☐ oui ☐ non   **Première lumière déclarée ?** ☐ oui ☐ formellement reportée
@@ -1135,7 +1127,7 @@ capture consigne aussi l'événement S5 0x0613 IMAGE_CAPTURED.
 
 ---
 
-# Fiche WB-5.6-FL — Évaluation de l'image de première lumière
+# Fiche WB-9-FL — Évaluation de l'image de première lumière
 
 | Champ | Saisie |
 |-------|-------|
@@ -1156,7 +1148,7 @@ capture consigne aussi l'événement S5 0x0613 IMAGE_CAPTURED.
 
 ---
 
-# Fiche WB-5.6-MA — Jour 4 : formulaire de traitement d'anomalies multiples
+# Fiche WB-9-MA — Formulaire de traitement d'anomalies multiples
 
 **Usage :** si l'enseignant injecte plus d'une anomalie au cours d'une
 série de passages. Une ligne par anomalie ; signée par le FD à la fin de la reprise.
@@ -1177,9 +1169,9 @@ ___________________________________________________________________
 
 ---
 
-# Fiche WB-5.6-GO — Jour 4 : grille des critères de la série de passages
+# Fiche WB-9-GO — Grille des critères de recette en orbite
 
-**Évaluateur :** ______________   **Série de passages :** ☐ Série 1 (équipe A) ☐ Série 2 (équipe B)
+**Évaluateur :** ______________   **Équipe en console :** ☐ Grenat ☐ Gris
 
 | Critère | ☐ atteint |
 |-----------|:----------:|
@@ -1196,47 +1188,36 @@ ___________________________________________________________________
 
 ---
 
-# Fiche WB-5.6-OBS — Jour 4 : fiches d'observation (axes : Équipe + Occupation de l'espace)
+# Fiche WB-9-OBS — Avant d'observer : recette en orbite
 
-### Fiche d'observation — axe Équipe
+Les commentaires d'observateur sont enregistrés dans le centre de contrôle
+(**Commenter**, au bout de la barre) avec l'heure, la fiche et l'étape. Cette
+fiche est votre plan avant le bloc, et les questions auxquelles vous répondez à
+la fin.
 
-**Observateur :** _____________
+**Poste observé :** _______________   **Équipe observée :** ☐ Grenat ☐ Gris
 
-| Élément | Note |
-|------|------|
-| Chaque poste connaissait-il son rôle ? | |
-| Le FD faisait-il autorité ? | |
-| Quelqu'un était-il surchargé ou sous-employé ? | |
-| Quelqu'un a-t-il fait le travail d'un autre poste ? | |
-| La fatigue a-t-elle été gérée (pauses, eau) ? | |
-| Comment l'équipe a-t-elle géré les désaccords ? | |
+### Avant le bloc
 
-**Points forts :** ________________________   **À améliorer :** _______________________
+**Les étapes de la fiche qui comptent le plus à ce poste, et pourquoi :** _______________
 
-**Recommandation précise :** _________________________________________
+**À quoi ressemble un travail bien fait à ces étapes :** _______________
 
-### Fiche d'observation — axe Occupation de l'espace
+**L'étiquette que vous surveillerez d'abord (P, C, D, T ou A), et pourquoi :** _______________
 
-**Observateur :** _____________
+### Après le bloc
 
-| Élément | Note |
-|------|------|
-| Disposition des consoles — chaque poste voyait-il ce dont il avait besoin ? | |
-| Lignes de vue — le FD voyait-il tous les postes ? | |
-| Distractions (téléphones, apartés, musique) ? | |
-| Éclairage, température, bruit — des problèmes ? | |
-| Déplacements dans la salle (procédures, eau) | |
-| Confort physique — chaises, écrans, posture | |
+**Le moment dont vous avez le plus appris en observant :** _______________
 
-**Points forts :** ________________________   **À améliorer :** _______________________
+**Une chose que ce poste a faite et que vous reprendrez :** _______________
 
-**Recommandation précise :** _________________________________________
+**Une chose que vous leur suggéreriez d'essayer autrement, et pourquoi :** _______________
 
 ---
 
-# Fiche WB-5.6-HO — Jour 4 : fiche de passation entre passages
+# Fiche WB-9-HO — Passation entre équipes, recette en orbite
 
-(Même format que WB-5.5-HO ; imprimez 9 exemplaires, un par poste de
+(Même format que WB-8-HO ; imprimez 9 exemplaires, un par poste de
 console.)
 
 ### Passation — poste : ______________________
@@ -1256,9 +1237,9 @@ console.)
 
 ---
 
-# Fiche WB-5.6-DB — Jour 4 : réflexion de débriefing après le quart
+# Fiche WB-9-DB — Réflexion de débriefing, recette en orbite
 
-(Mêmes cinq questions que WB-5.5-DB.)
+(Les cinq mêmes questions que WB-8-DB.)
 
 1. Quelle décision avez-vous prise pendant le quart que, avec le recul,
    vous ne reprendriez pas ? Pourquoi ?
@@ -1286,34 +1267,235 @@ console.)
 
 ---
 
-# Fiche WB-5.7-SA — Jour 5 : autoévaluation personnelle
+# Semaines 10 et 11 : les simulations
 
-**Nom :** _____________________
+**Lundi 22 mars 2027 (Grenat en console, Gris en observation) et lundi 5 avril
+2027 (Gris en console, Grenat en observation).** Il n'y a pas de cours le 29 mars.
 
-Pour chaque ligne, attribuez-vous une note de 1–3 (1 = en progression, 2 = compétent,
-3 = solide). Soyez honnête — la moyenne de la promotion est de 2,0.
+## En classe
 
-| Ligne | Compétence | Note (1–3) | Éléments probants |
-|-----|------------|:-----------:|----------|
-| 1 | Discipline de boucle vocale | | |
-| 2 | Respect des procédures | | |
-| 3 | Interprétation de la télémesure | | |
-| 4 | Délai de traitement des anomalies | | |
-| 5 | Qualité de la passation | | |
-| 6 | Achèvement du tour des postes | | |
-| 7 | Qualité du plan de passage (exercice du jour 1) | | |
-| 8 | Note au quiz / 15 | | |
-| 9 | Contribution au débriefing | | |
+Chaque simulation est une séance d'exploitation de routine d'EOSAT-1, avec une
+contingence. Une équipe est en console pendant toute la séance ; l'autre
+observe, un ou plusieurs observateurs par poste. L'enseignant joue le réseau de
+stations sol et le responsable de mission, et ne répond que dans ces rôles. La
+panne n'est pas annoncée : ses symptômes apparaissent dans la télémesure. Le
+simulateur est mis en pause pendant la pause ; les opérateurs quittent les
+consoles et les équipes ne se parlent pas. À 20 h 00, le directeur de vol donne
+une note de passation. Un débriefing à chaud suit : les opérateurs d'abord, puis
+un observateur par poste.
 
-**Total :** ____ / 27   **Seuil de mention :** 22
+## À quoi réfléchir, quoi décider
 
-**Les trois choses dont je suis le plus fier cette semaine :**
+- En console : GO ou NO-GO à chaque passage et à chaque fiche, chaque poste
+  répondant avec une valeur.
+- Qu'est-ce qui ne va pas, et à quel point en sommes-nous sûrs ? Certains
+  symptômes correspondent à deux fiches ; laquelle s'applique ?
+- Agir tout de suite, ou recueillir plus d'informations ? Chaque panne a un coût
+  pour l'attente et un coût pour une action sur la mauvaise cause.
+- Que doit dire la note de passation pour qu'une autre équipe puisse continuer
+  sans poser de questions ?
+- En observation : quels éléments, avec leurs heures, appuient chaque point de
+  votre critique, et sur quoi les opérateurs pourraient-ils agir ?
+
+## Devoirs
+
+- En console : votre journal des décisions de la séance en direct avec votre
+  journal de console, dans Brightspace, avant le jeudi.
+- En observation : le rapport de critique d'observateur (consignes et gabarit
+  sur le site du cours), construit à partir de votre journal d'observation, dans
+  Brightspace, avant le jeudi.
+- Après la semaine 11 : chaque équipe prépare sa revue de mission de
+  15 minutes (consignes sur le site du cours) ; diapositives dans Brightspace au
+  plus tard le lundi 12 avril à 12 h.
+
+## Fiches de ces semaines
+
+WB-10-PLAN avant la séance ; WB-10-N001 au début de chaque passage ; WB-8-AT
+pour chaque anomalie (les pages à confirmer étape par étape des fiches de
+contingence sont dans l'annexe WB-A) ; WB-10-N012 pour la note de passation. Les
+observateurs utilisent la partie B de WB-10-PLAN et le panneau d'observation du
+centre de contrôle.
+
+---
+
+# Fiche WB-10-PLAN — Votre plan pour la simulation
+
+**Semaine :** ☐ 10  ☐ 11   **Équipe :** ☐ Grenat ☐ Gris   **Poste :** _______________
+
+### Partie A — En console
+
+**Comment votre équipe se partage le poste (qui détient la clé de commande, qui lit, qui consigne) :** _______________
+
+**Les trois paramètres que vous surveillerez le plus, et leurs limites :** _______________
+
+**Les fiches de contingence dont les symptômes apparaîtraient d'abord à votre poste :** _______________
+
+**Ce que vous direz sur la boucle quand vous verrez une anomalie (premiers mots) :** _______________
+
+### Partie B — En observation
+
+**Les opérateurs que vous observez, et ce que vous chercherez lors de leur premier passage :** _______________
+
+**L'étiquette que vous pensez utiliser le plus (P, C, D, T ou A), et pourquoi :** _______________
+
+**Comment vous garderez des heures assez précises pour la critique :** _______________
+
+### Partie C — Pour le débriefing à chaud
+
+**Ce que nous avons vu :** _______________
+
+**Ce que nous avons fait :** _______________
+
+**Ce que nous referions, ou ferions autrement :** _______________
+
+---
+
+# Fiche WB-10-N001 — NOM-001 Ouverture de passage (confirmer chaque étape)
+
+**Usage :** au début de chaque passage de routine des semaines 10 et 11,
+et chaque fois qu'un bloc commence par une nouvelle acquisition.
+
+**Opérateur :** ___________________   **Passage :** ___________________
+
+| N° | Responsable | Action | Vérification attendue | ☐ fait | Note / valeur réelle |
+|---|-------|--------|----------------------|:------:|---------------------|
+| 1 | FDIR / systèmes | Vérifier l'état de l'OBC : `HK_REQUEST(sid=4)` (S3.27) | `obdh.mode` (0x0300) = 0 (NOMINAL) et `obdh.cpu_load` (0x0302) < 80 % en 10 s ; `obdh.uptime` (0x0308) cohérent avec la dernière valeur connue. `obdh.mode` ≠ 0 : interrompre le passage, exécuter CTG-010 | ☐ | |
+| 2 | Puissance et thermique | Vérifier la santé de l'EPS : `HK_REQUEST(sid=1)` | `eps.bat_soc` (0x0101) > 50 % ; `eps.bus_voltage` (0x0105) > 30.9 V ; `eps.power_gen` (0x0107) > `eps.power_cons` (0x0106). Une des deux limites non tenue : CTG-005, aucune opération de charge utile | ☐ | |
+| 3 | Dynamique du vol | Vérifier le pointage AOCS : `HK_REQUEST(sid=2)` | `aocs.mode` (0x020F) dans {4, 8} (NOMINAL, ou ECLIPSE côté ombre) ; `aocs.att_error` (0x0217) < 1.0° (prévoir 400 s de reconvergence après une perturbation) ; `aocs.rate_roll` (0x0204) et `aocs.rate_yaw` (0x0206) à ±0.05°/s ; `aocs.rate_pitch` (0x0205) dans [0.043, 0.083]°/s — le suivi du nadir porte la vitesse orbitale, +0.063°/s | ☐ | |
+| 4 | TT&C | Établir la liaison ; pas de changement de transpondeur à un passage de routine (garder l'unité sélectionnée) | `ttc.link_status` (0x0501) = **2** (LOCKED) en 15 s ; page TT&C (sol) : `ttc.rssi` (0x0502) > −126 dBm, `ttc.link_margin` (0x0503) > 3.0 dB. Pas de liaison en 15 s : `TTC_SWITCH_REDUNDANT` et vérifier de nouveau ; échec des deux → anomalie TT&C | ☐ | |
+| 5 | FDIR / systèmes | Collecte complète des données de servitude : `HK_REQUEST` (S3.27) des SID 1 EPS, 2 AOCS, 3 TCS, 4 OBDH, 5 charge utile, 6 TT&C | les six paquets en 30 s ; aucun paramètre hors limites signalé par le contrôle de limites du MCS | ☐ | |
+| 6 | Charge utile | Préparation de la charge utile, seulement si une prise de vue ou un vidage est prévu : `PAYLOAD_SET_MODE(mode=1)` STANDBY (S8.1 func 26) | `payload.mode` (0x0600) = 1 en 20 s ; `tcs.cooler_fpa` (0x040C) = 0 (le mode STANDBY ne fait pas fonctionner le refroidisseur ; il est mis en marche lors de la préparation de la prise de vue, étape 2 de NOM-002) ; `payload.store_used` (0x0604) < 90 % | ☐ | non prévu ☐ |
+| 7 | FD | Déclaration de disponibilité pour le passage : tour de table GO / NO-GO | EPS : SoC > 50 %, bus > 30.9 V, marge positive · AOCS : NOMINAL, erreur < 1°, vitesses de roulis et de lacet < 0.05°/s, tangage à la vitesse orbitale · TT&C : liaison établie, RSSI > −126 dBm, marge > 3 dB · TCS : chaque zone dans les limites de la page TCS · OBDH : NOMINAL, CPU < 80 % · Charge utile : STANDBY si nécessaire, mémoire < 90 %. Tout NO-GO : d'abord sa procédure hors nominal | ☐ | |
+
+Les lectures à la demande se font par `HK_REQUEST` (S3.27) ; l'émission
+périodique s'active par `HK_ENABLE` (S3.5). Seuls les SID 1 (EPS) et 11
+(balise) sont actifs à l'amorçage ; les autres sont activés par les fiches qui
+alimentent leur sous-système.
+
+Pas de liaison à l'étape 4 alors que le sol est nominal : la chaîne bande S
+n'émet que si `ttc.tx_active` (0x0525) = 1, et `ttc.tx_gate_status` (0x052B)
+indique l'autorisation manquante — c'est CTG-019, pas cette fiche.
+
+**Éléments hors nominal observés :** __________________________________
+
+___________________________________________________________________
+
+**Signature du FD :** ________________   **Heure de fin :** _________
+
+---
+
+# Fiche WB-10-N012 — NOM-012 Modèle de passation de consignes
+
+**Usage :** à la fin de la simulation (20 h 00 à 20 h 05) et à tout
+changement d'équipe. Le FD sortant lit chaque ligne ; le FD entrant relit les
+points 3 et 7. Objectif : moins de 6 minutes.
+
+**FD sortant :** _____________   **FD entrant :** _____________
+**Fin du quart :** _______________   **Début de la passation :** _________
+
+| N° | Point | Ce que dit le FD sortant | Collationné par le FD entrant ? |
+|---|------|------------------|:----------------------:|
+| 1 | Phase et heure | | |
+| 2 | Dernier passage terminé | | |
+| 3 | **Anomalies ouvertes** (nom de la règle, état, étape de la procédure de reprise) | | ☐ |
+| 4 | Travaux en cours (procédures en cours d'exécution) | | |
+| 5 | Prochain passage (station, AOS, procédures prévues, opérateur désigné) | | |
+| 6 | Engagements client en cours (prises de vue et vidages réservés dans le planificateur) | | |
+| 7 | **Autorisations GO en suspens** | | ☐ |
+| 8 | Ambiance sur la boucle vocale (équipe reposée / tendue / etc.) | | |
+
+**Fin de la passation :** _________   **Durée :** ____ : ____ (objectif < 6:00)
+
+**Les deux FD signent ci-dessous pour attester que la passation est terminée.**
+
+Sortant : ____________________  Entrant : ____________________
+
+---
+
+# Semaine 12 : les revues de mission, le cours et le portfolio
+
+**Lundi 12 avril 2027.**
+
+## En classe
+
+Chaque équipe présente une revue de mission de 15 minutes sur la simulation
+qu'elle a menée, avec ce qui a bien ou mal fonctionné en équipe, et répond aux
+questions de l'autre équipe. En groupes mixtes, la classe fait ensuite le bilan
+du cours : ce qu'il faut garder, changer et ajouter, pour les semaines de
+conception, les semaines d'exploitation et les outils. Après la pause,
+l'enseignant présente la maîtrise en ingénierie des systèmes et ses résultats
+d'apprentissage ; vous vous situez sur les niveaux de ces résultats avec des
+preuves tirées de vos propres journaux, et commencez le plan de votre portfolio
+réflexif individuel.
+
+## À quoi réfléchir, quoi décider
+
+- Que dit votre équipe d'elle-même ? Les consignes demandent ce qui a mal
+  fonctionné autant que ce qui a bien fonctionné, avec des éléments tirés des
+  journaux et des rapports d'observateurs.
+- Où vous situez-vous sur chaque ligne de résultats, et quelle entrée de vos
+  journaux le montre ?
+- GNG 3100 : quelles décisions remises votre portfolio examinera-t-il, et
+  comment les regrouperez-vous ? SYS 5186 : quelle question votre revue critique
+  posera-t-elle, et de quelles trois sources partirez-vous (les manuels du cours
+  comptent) ?
+
+## Devoirs
+
+- Le portfolio réflexif individuel (consignes selon votre code de cours sur le
+  site du cours), dans Brightspace à la date indiquée.
+- Exportez des outils tout ce dont vous avez encore besoin avant la fermeture
+  des comptes.
+
+## Fiches de la semaine
+
+WB-12-FR avec votre équipe avant la revue ; WB-12-SA et WB-12-LL pendant le
+bilan du cours ; WB-12-PORT pour le plan du portfolio. La fiche
+d'autoévaluation des compétences utilisée en classe est sur le site du cours.
+
+---
+
+# Fiche WB-12-FR — Préparation de la revue de mission
+
+Chaque équipe présente une revue de mission de 15 minutes sur la simulation
+qu'elle a menée, suivie de 5 minutes de questions de l'autre équipe. Servez-vous
+de cette fiche pour rassembler le matériel avec votre équipe ; les consignes de
+la revue de mission, sur le site du cours, donnent la grille d'évaluation.
+
+### Section 1 — Ce que la simulation nous a demandé
+
+| Point | Ce qui s'est passé | Élément de preuve (journal, heure, commentaire d'observateur) |
+|------|---------------|----------------------------------------|
+| Passages de routine exécutés | | |
+| La contingence : premier symptôme et qui l'a vu | | |
+| La fiche choisie, et celle que nous avons failli choisir | | |
+| État au moment de la note de passation | | |
+
+### Section 2 — La télémesure surveillée
+
+Les trois paramètres les plus surveillés et leurs valeurs habituelles :
 
 1. ___________________________________________________________
 2. ___________________________________________________________
 3. ___________________________________________________________
 
-**Les trois choses sur lesquelles je veux continuer à travailler :**
+### Section 3 — Décisions sous la pression du temps
+
+| # | Heure | Décision | Qui l'a prise | Informations disponibles | Ce que nous avons appris ensuite |
+|---|------|----------|-------------|--------------------|----------------------------|
+| 1 | | | | | |
+| 2 | | | | | |
+| 3 | | | | | |
+
+### Section 4 — Ce qui a bien et mal fonctionné en équipe
+
+**A bien fonctionné, avec éléments de preuve :** _______________________________________________
+
+**A mal fonctionné, avec éléments de preuve :** _______________________________________________
+
+**Ce que les observateurs ont vu et que nous n'avons pas vu :** _______________________________________________
+
+### Section 5 — Recommandations
 
 1. ___________________________________________________________
 2. ___________________________________________________________
@@ -1321,12 +1503,48 @@ Pour chaque ligne, attribuez-vous une note de 1–3 (1 = en progression, 2 = com
 
 ---
 
-# Fiche WB-5.7-LL — Contribution au retour d'expérience de la promotion
+# Fiche WB-12-SA — Autoévaluation en exploitation
 
 **Nom :** _____________________
 
-Chaque membre de la promotion ajoute au moins trois enseignements au registre
-de la promotion. Le registre est lu par la promotion de l'année suivante.
+Pour chaque ligne, attribuez-vous une note de 1 à 3 (1 = en développement,
+2 = compétent, 3 = solide) et nommez l'élément de preuve : une entrée de votre
+journal de console, un commentaire d'un observateur sur votre poste, une fiche,
+un moment du débriefing.
+
+| Ligne | Compétence | Note (1–3) | Élément de preuve |
+|-----|------------|:-----------:|----------|
+| 1 | Discipline de la boucle vocale | | |
+| 2 | Respect des procédures (valeur attendue énoncée avant chaque commande) | | |
+| 3 | Interprétation de la télémesure | | |
+| 4 | Réponse aux anomalies (du premier indice à la première action) | | |
+| 5 | Partage d'un poste (clé de commande, lecture, consignation) | | |
+| 6 | Qualité de la passation | | |
+| 7 | Observation : commentaires avec heures et effets | | |
+| 8 | Critique d'observateur : éléments de preuve et recommandations | | |
+| 9 | Contribution au débriefing | | |
+
+**Trois choses dont je suis le plus fier ou la plus fière pendant les semaines d'exploitation :**
+
+1. ___________________________________________________________
+2. ___________________________________________________________
+3. ___________________________________________________________
+
+**Trois choses sur lesquelles je veux continuer à travailler :**
+
+1. ___________________________________________________________
+2. ___________________________________________________________
+3. ___________________________________________________________
+
+---
+
+# Fiche WB-12-LL — Retour d'expérience pour la prochaine classe
+
+**Nom :** _____________________
+
+Rédigez au moins trois enseignements pour la prochaine classe : sur les
+semaines de conception, les semaines d'exploitation ou les outils. L'enseignant
+les recueille pendant le bilan du cours et les transmet.
 
 ### Enseignement 1
 
@@ -1360,7 +1578,7 @@ de la promotion. Le registre est lu par la promotion de l'année suivante.
 
 ---
 
-# Fiche WB-5.7-WI — Réflexion sur la branche « Et si ? »
+# Fiche WB-12-WI — Réflexion sur la branche « Et si ? »
 
 Si l'enseignant a fait rejouer une branche, remplissez cette fiche.
 
@@ -1378,112 +1596,43 @@ ___________________________________________________________________
 
 ---
 
-# Fiche WB-5.7-FR — Préparation de la revue finale de mission
+# Fiche WB-12-PORT — Plan du portfolio
 
-La promotion produit un document CFMR (revue finale de mission) de 4–6 pages l'après-midi du jour 5.
-Utilisez cette fiche pour rassembler la matière.
+**Code de cours :** ☐ GNG 3100  ☐ SYS 5186
 
-### Section 1 — Objectifs de la mission
+### Partie A — GNG 3100 : les décisions que vous examinerez
 
-Les objectifs de la semaine 3 ont-ils été atteints ? (Jour 5, lister chacun avec PASS/FAIL.)
+| Décision (semaine, identifiant ou titre) | Groupe | Pourquoi elle a sa place dans le portfolio |
+|------------------------------|-------|---------------------------------|
+| | | |
+| | | |
+| | | |
+| | | |
 
-| Objectif | PASS / FAIL | Éléments probants |
-|-----------|:-----------:|----------|
-| Avoir tenu les 9 postes pendant au moins un passage complet | ☐ / ☐ | |
-| Avoir mené un cycle de planification de bout en bout | ☐ / ☐ | |
-| Avoir exécuté une procédure nominale en tant que responsable | ☐ / ☐ | |
-| Avoir exécuté une procédure de contingence en tant que responsable | ☐ / ☐ | |
-| Avoir critiqué le quart d'une équipe de pairs | ☐ / ☐ | |
-| Avoir produit une main courante et une fiche d'anomalie | ☐ / ☐ | |
+**Comment vous les avez regroupées, et ce que montre chaque groupe :** _______________
 
-### Section 2 — Synthèse de la télémesure sur la semaine
+### Partie B — SYS 5186 : votre question et vos sources
 
-Les trois paramètres les plus surveillés et leurs valeurs typiques :
+**La question que pose votre revue critique :** _______________
 
-1. ___________________________________________________________
-2. ___________________________________________________________
-3. ___________________________________________________________
+**Trois sources de départ (les manuels du cours comptent) :** _______________
 
-### Section 3 — Journal des anomalies
+**La partie de la conception ou de l'exploitation qu'elle examine :** _______________
 
-| Date | Anomalie | Procédure | Résultat | Cause première |
-|------|---------|-----------|---------|------------|
-| Mer. | | | | |
-| Mer. | | | | |
-| Jeu. | | | | |
-| Jeu. | | | | |
+### Partie C — Éléments de preuve et plan
 
-### Section 4 — Conformité à l'ECSS-E-ST-70-11C
+**Les éléments de vos journaux que vous utiliserez d'abord :** _______________
 
-Cochez chaque clause dont vous pouvez démontrer le respect à partir des
-mains courantes et des fiches de la promotion.
-
-| Domaine de clause | ☐ |
-|-------------|:-:|
-| 5.1 Principes d'opérabilité | ☐ |
-| 5.2 Préparation des opérations | ☐ |
-| 5.3 Conception des procédures | ☐ |
-| 5.4 Gestion des anomalies | ☐ |
-| 5.5 Comptes rendus et revue | ☐ |
-
-### Section 5 — Autoévaluation des performances de l'équipage
-
-(Agrégée à partir des fiches WB-5.7-SA de la promotion.)
-
-| Poste | Note moyenne de la promotion (1–3) |
-|----------|:-----------------------:|
-| FD | |
-| SPACON | |
-| AOCS | |
-| EPS | |
-| Thermique | |
-| TT&C | |
-| Charge utile | |
-| FDS | |
-| Segment sol | |
-| Responsable de mission | |
-
-### Section 6 — Recommandations pour le prochain cycle
-
-1. ___________________________________________________________
-2. ___________________________________________________________
-3. ___________________________________________________________
+**Ce que vous écrirez d'abord, et quand :** _______________
 
 ---
 
-# Fiche WB-5.7-CE — Évaluation du cours
+# Annexe WB-A — Contingences à confirmer étape par étape
 
-**Anonyme.** À déposer dans la boîte près de la porte.
-
-| Élément | 1 (médiocre) | 2 | 3 | 4 | 5 (excellent) |
-|------|:--------:|:-:|:-:|:-:|:-------------:|
-| Structure des séances (lun./mar.) | ☐ | ☐ | ☐ | ☐ | ☐ |
-| Réalisme du simulateur (mer./jeu.) | ☐ | ☐ | ☐ | ☐ | ☐ |
-| Accompagnement par l'enseignant | ☐ | ☐ | ☐ | ☐ | ☐ |
-| Installations du Cyber Range | ☐ | ☐ | ☐ | ☐ | ☐ |
-| Utilité du cahier d'exercices | ☐ | ☐ | ☐ | ☐ | ☐ |
-| Rythme (trop lent / adapté / trop rapide) | lent ☐ | ☐ | adapté ☐ | ☐ | rapide ☐ |
-| Confiance pour assurer dès maintenant un vrai quart | faible ☐ | ☐ | moyenne ☐ | ☐ | élevée ☐ |
-
-**Une chose que vous changeriez pour l'an prochain :**
-
-___________________________________________________________________
-
-___________________________________________________________________
-
-**Une chose que vous garderiez exactement telle quelle :**
-
-___________________________________________________________________
-
-___________________________________________________________________
-
----
-
-# Annexe WB-A — Contingences à confirmer étape par étape (probables en semaine 3)
-
-Les pages de confirmation des contingences ci-dessous servent de référence : elles figurent dans
-ce cahier pour que, si l'enseignant injecte un scénario, l'équipe dispose
-d'une page déjà imprimée à suivre en console.
+Les pages de confirmation des contingences ci-dessous servent de référence :
+elles figurent dans ce cahier pour que, lorsque l'enseignant injecte une panne
+pendant les semaines 8 à 11, l'équipe dispose d'une page à suivre en console.
+Les fiches elles-mêmes sont dans le centre de contrôle.
 
 ## CTG-001 Délestage sur sous-tension
 
@@ -1496,14 +1645,14 @@ rester à ce palier et passer directement à l'étape 6.
 
 | N° | Responsable | Action | Vérification | ☐ | Note |
 |---|-------|--------|--------------|:-:|------|
-| 1 | EPS | Détecter et confirmer, et lire ce que la FDIR a déjà délesté : `HK_REQUEST(sid=1)` (S3.27). Le FD autorise ; annoncer « UNDERVOLTAGE — completing load shed from the ground » | `eps.uv_flag` (0x010E) = 1 ; consigner `eps.bus_voltage` (0x0105, attendu < 28.4 V), `eps.bat_soc` (0x0101), `eps.bat_voltage` (0x0100), `eps.power_cons` (0x0106), `eps.power_gen` (0x0107), `eps.eclipse_flag` (0x0108), `eps.load_shed_stage` (0x0134), et `eps.pl_payload` (0x0113), `eps.pl_fpa_cooler` (0x0114), `eps.pl_ttc_tx` (0x0112), `eps.pl_aocs_wheels` (0x0117) : 1 = encore sur ON, 0 = déjà délestée | ☐ | étage : __ V : __ |
-| 2 | EPS | Priorité 1, charge utile sur OFF (ligne de la charge utile encore sur ON) : `PAYLOAD_SET_MODE(mode=0)` (S8.1 func **26**), `HK_REQUEST(sid=5)`, `HK_REQUEST(sid=1)` 30 s plus tard | `payload.mode` (0x0600) = 0 en 10 s ; `eps.power_cons` en baisse ; `eps.bus_voltage` consignée | ☐ | V : ____ |
-| 3 | EPS | Priorité 2, refroidisseur du FPA sur OFF (ligne du refroidisseur encore sur ON) : `FPA_COOLER(on=0)` (func **43**), `GET_PARAM(param_id=0x040C)`, `HK_REQUEST(sid=3)`, `HK_REQUEST(sid=1)` 30 s plus tard | `tcs.cooler_fpa` (0x040C) = 0 en 5 s ; `eps.power_cons` en baisse d'environ 15 W ; `eps.bus_voltage` consignée | ☐ | V : ____ |
-| 4 | EPS | Priorité 3, émetteur sur OFF (ligne `ttc_tx` encore sur ON) : `TTC_PA_OFF` (func **67**), `HK_REQUEST(sid=6)`, `HK_REQUEST(sid=1)` 30 s plus tard | `ttc.pa_on` (0x0516) = 0 en 5 s ; `eps.power_cons` en baisse d'environ 20 W ; `eps.bus_voltage` consignée. La liaison descendante bande S est perdue ; la liaison montante reste | ☐ | V : ____ |
-| 5 | EPS | Priorité 4, ligne des roues sur OFF (encore sur ON) : `EPS_POWER_OFF(line_index=7)` (func **20**), `HK_REQUEST(sid=1)` 30 s plus tard | `eps.pl_aocs_wheels` (0x0117) = 0 en 5 s ; `eps.bus_voltage` consignée. Le contrôle d'attitude actif est perdu | ☐ | V : ____ |
-| 5B | EPS | Dernier recours seulement, tous les paliers pris et le bus toujours en baisse — OBC en EMERGENCY : `OBC_SET_MODE(mode=2)` (func **50**), `HK_REQUEST(sid=4)` | `obdh.mode` (0x0300) = 2 en 15 s | ☐ | inutile ☐ |
-| 6 | EPS | Surveiller le rétablissement : `HK_REQUEST(sid=1)` toutes les 60 s | `eps.bus_voltage` et `eps.bat_soc` en hausse ; `eps.power_gen` > 0 W au Soleil ; `eps.bat_current` (0x0109) positif (en charge). Rétablir quand le bus > 32.1 V **et** le SoC > 40 % | ☐ | heure : ____ |
-| 7 | EPS | Rétablir dans l'ordre de priorité inverse, bus stable 5 min entre deux charges, chaque ligne alimentée avant son équipement : `EPS_POWER_ON(line_index=7)` (+ `AOCS_SET_MODE(mode=2)` seulement si `aocs.mode` (0x020F) = 0) ; `EPS_POWER_ON(line_index=2)` si `eps.pl_ttc_tx` = 0, puis `TTC_PA_ON` ; `EPS_POWER_ON(line_index=4)` si `eps.pl_fpa_cooler` = 0, le refroidisseur lui-même restant ARRÊTÉ (il ne fonctionne que pour préparer une prise de vue ; la commande STANDBY ci-dessous l'arrêterait) ; `EPS_POWER_ON(line_index=3)` si `eps.pl_payload` = 0, puis `PAYLOAD_SET_MODE(mode=1)` | `eps.pl_aocs_wheels` = 1 en 5 s ; après chaque charge, `eps.bus_voltage` > 31.5 V et `eps.bat_soc` > 35 % ; toutes les charges rétablies, bilan de puissance positif | ☐ | |
+| 1 | Puissance et thermique | Détecter et confirmer, et lire ce que la FDIR a déjà délesté : `HK_REQUEST(sid=1)` (S3.27). Le FD autorise ; annoncer « UNDERVOLTAGE — completing load shed from the ground » | `eps.uv_flag` (0x010E) = 1 ; consigner `eps.bus_voltage` (0x0105, attendu < 28.4 V), `eps.bat_soc` (0x0101), `eps.bat_voltage` (0x0100), `eps.power_cons` (0x0106), `eps.power_gen` (0x0107), `eps.eclipse_flag` (0x0108), `eps.load_shed_stage` (0x0134), et `eps.pl_payload` (0x0113), `eps.pl_fpa_cooler` (0x0114), `eps.pl_ttc_tx` (0x0112), `eps.pl_aocs_wheels` (0x0117) : 1 = encore sur ON, 0 = déjà délestée | ☐ | étage : __ V : __ |
+| 2 | Puissance et thermique | Priorité 1, charge utile sur OFF (ligne de la charge utile encore sur ON) : `PAYLOAD_SET_MODE(mode=0)` (S8.1 func **26**), `HK_REQUEST(sid=5)`, `HK_REQUEST(sid=1)` 30 s plus tard | `payload.mode` (0x0600) = 0 en 10 s ; `eps.power_cons` en baisse ; `eps.bus_voltage` consignée | ☐ | V : ____ |
+| 3 | Puissance et thermique | Priorité 2, refroidisseur du FPA sur OFF (ligne du refroidisseur encore sur ON) : `FPA_COOLER(on=0)` (func **43**), `GET_PARAM(param_id=0x040C)`, `HK_REQUEST(sid=3)`, `HK_REQUEST(sid=1)` 30 s plus tard | `tcs.cooler_fpa` (0x040C) = 0 en 5 s ; `eps.power_cons` en baisse d'environ 15 W ; `eps.bus_voltage` consignée | ☐ | V : ____ |
+| 4 | Puissance et thermique | Priorité 3, émetteur sur OFF (ligne `ttc_tx` encore sur ON) : `TTC_PA_OFF` (func **67**), `HK_REQUEST(sid=6)`, `HK_REQUEST(sid=1)` 30 s plus tard | `ttc.pa_on` (0x0516) = 0 en 5 s ; `eps.power_cons` en baisse d'environ 20 W ; `eps.bus_voltage` consignée. La liaison descendante bande S est perdue ; la liaison montante reste | ☐ | V : ____ |
+| 5 | Puissance et thermique | Priorité 4, ligne des roues sur OFF (encore sur ON) : `EPS_POWER_OFF(line_index=7)` (func **20**), `HK_REQUEST(sid=1)` 30 s plus tard | `eps.pl_aocs_wheels` (0x0117) = 0 en 5 s ; `eps.bus_voltage` consignée. Le contrôle d'attitude actif est perdu | ☐ | V : ____ |
+| 5B | Puissance et thermique | Dernier recours seulement, tous les paliers pris et le bus toujours en baisse — OBC en EMERGENCY : `OBC_SET_MODE(mode=2)` (func **50**), `HK_REQUEST(sid=4)` | `obdh.mode` (0x0300) = 2 en 15 s | ☐ | inutile ☐ |
+| 6 | Puissance et thermique | Surveiller le rétablissement : `HK_REQUEST(sid=1)` toutes les 60 s | `eps.bus_voltage` et `eps.bat_soc` en hausse ; `eps.power_gen` > 0 W au Soleil ; `eps.bat_current` (0x0109) positif (en charge). Rétablir quand le bus > 32.1 V **et** le SoC > 40 % | ☐ | heure : ____ |
+| 7 | Puissance et thermique | Rétablir dans l'ordre de priorité inverse, bus stable 5 min entre deux charges, chaque ligne alimentée avant son équipement : `EPS_POWER_ON(line_index=7)` (+ `AOCS_SET_MODE(mode=2)` seulement si `aocs.mode` (0x020F) = 0) ; `EPS_POWER_ON(line_index=2)` si `eps.pl_ttc_tx` = 0, puis `TTC_PA_ON` ; `EPS_POWER_ON(line_index=4)` si `eps.pl_fpa_cooler` = 0, le refroidisseur lui-même restant ARRÊTÉ (il ne fonctionne que pour préparer une prise de vue ; la commande STANDBY ci-dessous l'arrêterait) ; `EPS_POWER_ON(line_index=3)` si `eps.pl_payload` = 0, puis `PAYLOAD_SET_MODE(mode=1)` | `eps.pl_aocs_wheels` = 1 en 5 s ; après chaque charge, `eps.bus_voltage` > 31.5 V et `eps.bat_soc` > 35 % ; toutes les charges rétablies, bilan de puissance positif | ☐ | |
 
 Avec le PA bande S coupé, **la balise UHF subsiste** : c'est une radio
 distincte, et le SID 11 de HK continue d'arriver (page PUS, S3 HK, colonne Observé).
@@ -1525,6 +1674,29 @@ réalimente chaque ligne explicitement.
 Il n'existe pas de mode SAFE_POINT ; le mode 1 est SAFE_BOOT, un état de
 propagation seule après amorçage, et non une cible de reprise. Une panne de
 senseur stellaire relève de CTG-008.
+
+## CTG-003 Rétablissement après perte de liaison TTC
+
+La perte de liaison est confirmée quand `ttc.link_status` = 0 plus de 30 s
+après l'AOS prévue, ou quand une liaison établie tombe en cours de passage.
+Toute commande après l'étape 1 est envoyée **en aveugle** : aucune télémesure
+n'est attendue avant le retour de la liaison.
+
+| N° | Responsable | Action | Vérification attendue | ☐ fait | Note / valeur réelle |
+|---|-------|--------|----------------------|:------:|---------------------|
+| 1 | TT&C | Confirmer que la perte de liaison n'est pas un problème sol : poursuite de l'antenne, puissance de l'émetteur montant, verrouillage du récepteur, précompensation Doppler, brouillage local ou météo | défaut sol → le résoudre sur place ; sol confirmé nominal → reprise côté satellite | ☐ | |
+| 2 | TT&C | Réacquérir sur le transpondeur principal : `HK_REQUEST(sid=6)` (S3.27) en aveugle, attendre 30 s | `ttc.link_status` (0x0501) = **2** (LOCKED) en 30 s ; page TT&C (sol) : `ttc.rssi` (0x0502) > −126 dBm. Liaison revenue → étape 5 ; aucune réponse → étape 3 | ☐ | |
+| 3 | TT&C | Basculer sur le transpondeur redondant : `TTC_SWITCH_REDUNDANT` (S8.1 func 64) en aveugle, attendre 45 s | `ttc.link_status` = 2 en 45 s ; `ttc.mode` (0x0500) indique l'équipement redondant. Liaison revenue → étape 5 ; rien → étape 4 | ☐ | |
+| 4 | TT&C | Deuxième tentative sur le principal : `TTC_SWITCH_PRIMARY` (S8.1 func 63) en aveugle, attendre 45 s | `ttc.link_status` = 2 en 45 s. Liaison revenue → étape 5 ; toujours rien après les deux équipements → étape 6 | ☐ | |
+| 5 | TT&C | Vérifier la qualité de la liaison et la santé des sous-systèmes : `HK_REQUEST(sid=6)`, `HK_REQUEST(sid=1)`, `HK_REQUEST(sid=4)` | `ttc.link_status` = 2 ; page TT&C (sol) : `ttc.rssi` > −126 dBm, `ttc.link_margin` (0x0503) > 3.0 dB ; équipement actif `ttc.mode` (0x0500) consigné ; `eps.bus_voltage` (0x0105) > 30.9 V ; `obdh.mode` (0x0300) ni SAFE ni EMERGENCY. Marge > 3 dB et tout nominal → rétabli | ☐ | équipement : ____ |
+| 6 | TT&C | Escalade, pas de liaison : consigner chaque commande en aveugle avec son heure ; prévenir le directeur de mission et la dynamique du vol ; réserver le passage suivant ; noter l'heure de la dernière télécommande **acceptée** (dernier S1.1) | premiers passages prévus après T+24 h et T+48 h : la minuterie de perte de commande `ttc.time_since_last_tc` (0x053D, FDIR TTC-01) bascule sur l'AUTRE transpondeur 24 h après la dernière TC acceptée (événement CMD_LOSS_TIMEOUT 0x0514), puis toutes les 24 h suivantes. Sans liaison après deux passages consécutifs → **EMG-004** | ☐ | dernier S1.1 : ____ |
+
+Les commandes en aveugle qui ne sont pas reçues ne relancent pas la minuterie
+de perte de commande. Au retour de la liaison, envoyer aussitôt une
+télécommande, sinon la minuterie quitte l'équipement qui fonctionne 24 h plus
+tard. Avec les deux transpondeurs en panne, la liaison est réellement coupée —
+aucune télécommande n'est reçue et rien n'est émis, balise comprise — et rien
+depuis le sol ne peut la rétablir : passer à EMG-004 et rester à l'écoute.
 
 ## CTG-007 Anomalie de roue de réaction
 
@@ -1700,16 +1872,16 @@ continue d'émettre tout du long.
 
 ---
 
-# Annexe WB-B — Main courante de clôture de la semaine (exemplaire de la promotion)
+# Annexe WB-B — Main courante de fin de séance
 
-**Usage :** remplie par le FD à la fin de chaque quart. Une feuille par
-quart. Versée aux archives de la promotion.
+**Usage :** remplie par le FD à la fin de chaque séance en console. Une
+feuille par séance. Elle alimente la revue de mission de l'équipe.
 
 | Champ | Saisie |
 |-------|-------|
 | Date du quart | |
 | FD du quart | |
-| Équipe | ☐ Borealis ☐ Austral |
+| Équipe | ☐ Grenat ☐ Gris |
 | Passage(s) couvert(s) | |
 | Procédures exécutées | |
 | Anomalies (nombre + ID des fiches) | |
@@ -1723,41 +1895,29 @@ quart. Versée aux archives de la promotion.
 
 # Annexe WB-C — Autocontrôle du cahier
 
-À la fin de la semaine 3, le cahier doit contenir :
+À la fin de la semaine 11, la partie exploitation du cahier devrait contenir :
 
-- ☐ WB-5.0 vérification des acquis préalables (remplie avant lundi)
-- ☐ WB-5.1 sept cartes de score par poste (une par console MCS)
-- ☐ WB-5.3-PP résultat de l'exercice de plan de passage
-- ☐ WB-5.4-VL réponses à l'exercice de boucle vocale
-- ☐ WB-5.4-N001 NOM-001 à confirmer étape par étape (une par passage)
-- ☐ WB-5.4-C003 CTG-003 à confirmer étape par étape (si déclenchée)
-- ☐ WB-5.4-N012 passation NOM-012 (une par passation)
-- ☐ WB-5.4-FD résultat de l'atelier de dynamique du vol
-- ☐ WB-5.4-Q feuille de réponses du quiz (corrigée)
-- ☐ WB-5.5-PB liste de vérification du briefing avant passage LEOP (une par passage)
-- ☐ WB-5.5-L001 / -L006 / -L002 / -L007 / -L005 à confirmer étape par étape (une de chaque par passage exploité)
-- ☐ WB-5.5-AT fiches d'anomalie (≥ 1 par passage exploité)
-- ☐ WB-5.5-GO grille de fin de passage
-- ☐ WB-5.5-OBS fiche d'observation (une par passage observé)
-- ☐ WB-5.5-HO passation entre passages (une par poste)
-- ☐ WB-5.5-DB réflexion de débriefing
-- ☐ WB-5.6-PB briefing avant la série de passages
-- ☐ WB-5.6-C001 à WB-5.6-C012 à confirmer étape par étape (une de chaque)
-- ☐ WB-5.6-FPA fiche de suivi de la mise en froid
-- ☐ WB-5.6-FL évaluation de la première lumière
-- ☐ WB-5.6-MA formulaire d'anomalies multiples (le cas échéant)
-- ☐ WB-5.6-GO grille de la série de passages
-- ☐ WB-5.6-OBS fiche d'observation
-- ☐ WB-5.6-HO passation entre passages
-- ☐ WB-5.6-DB réflexion de débriefing
-- ☐ WB-5.7-SA autoévaluation personnelle
-- ☐ WB-5.7-LL ≥ 3 contributions au retour d'expérience de la promotion
-- ☐ WB-5.7-WI réflexion « Et si ? » (si une branche a été rejouée)
-- ☐ WB-5.7-FR préparation de la revue finale de mission (exemplaire de la promotion)
-- ☐ WB-5.7-CE évaluation du cours (anonyme ; dans la boîte)
-- ☐ WB-A pages de contingence à confirmer étape par étape, utilisées au besoin
-- ☐ WB-B main courante par quart
+- ☐ WB-7-ORIENT vérification des acquis préalables (avant la semaine 7)
+- ☐ WB-7-POSITIONS sept cartes par poste
+- ☐ WB-7-VL réponses à l'exercice de boucle vocale
+- ☐ WB-7-L001 LEOP-001 à confirmer étape par étape (une par passage exécuté)
+- ☐ WB-8-PB liste de briefing LEOP (une par bloc en console)
+- ☐ WB-8-L002 / -L007 / -L005 / -L006 / -L003 à confirmer étape par étape (une par fiche exécutée)
+- ☐ WB-8-AT fiches d'anomalie (une par anomalie, semaines 8 à 11)
+- ☐ WB-8-GO et WB-9-GO grilles
+- ☐ WB-8-OBS et WB-9-OBS plans d'observation
+- ☐ WB-8-HO et WB-9-HO passations entre équipes
+- ☐ WB-8-DB et WB-9-DB réflexions de débriefing
+- ☐ WB-9-PB briefing de recette en orbite
+- ☐ WB-9-C001 à WB-9-C012 à confirmer étape par étape (pour les fiches exécutées)
+- ☐ WB-9-FPA fiche de suivi de la mise en froid
+- ☐ WB-9-FL évaluation de la première lumière
+- ☐ WB-9-MA formulaire d'anomalies multiples (le cas échéant)
+- ☐ WB-10-PLAN plan pour chaque simulation
+- ☐ WB-10-N001 NOM-001 à confirmer étape par étape (une par passage en console)
+- ☐ WB-10-N012 note de passation (si vous étiez directeur de vol)
+- ☐ Pages de contingence WB-A utilisées
+- ☐ Main courante WB-B par séance en console
+- ☐ Journal de console et journal d'observation exportés après chaque séance
 
-**Signature du FD à la fin de la semaine 3 :** _______________________
-
-**Cahier remis à l'enseignant :** ____ : ____ (UTC)
+**Vérifié par (nom) :** _______________________

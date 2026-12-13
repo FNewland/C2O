@@ -60,7 +60,10 @@ Named step functions of the wave-3 agents (each fills only its own; append-only 
 never reorder; W0_SEAMS §9): S0 ``_s0_stakeholders`` (S); S1 ``_s1_functions``, ``_s1_bindings``
 (R); S2 ``_s2_allocations`` (A), ``_s2_readiness`` (L), ``_s2_conops_scenarios`` (D); S3
 ``_s3_trades``, ``_s3_risks``, ``_s3_open_items`` (D), ``_s3_changes`` (L), ``_s3_validation``,
-``_s3_assumptions`` (S), ``_s3_negotiations`` (H); S4 ``_s4_ait_v2`` (A).
+``_s3_assumptions`` (S), ``_s3_negotiations`` (H); S4 ``_s4_ait_v2`` (A), ``_s4_verification``
+(verification planning, winter 2027: one person's entry per requirement from ``vv_plan.yaml``
+``matrix``, each in the campaign of its event, and the model philosophy recorded with its reason,
+so the PDR checklist lines PDR-EC-09 and PDR-EC-10 read what the plan decided).
 """
 from __future__ import annotations
 
@@ -446,6 +449,7 @@ async def _s4(api: _Api, seed: NfiSeed) -> None:
     # cost carries no launch; milestones from the gate profile and the WBS from the product tree
     await api.post(f"/api/studies/{sid}/ait/propose")
     await _s4_ait_v2(api, seed)
+    await _s4_verification(api, seed)
     await api.call("PUT", f"/api/studies/{sid}/schedule/settings", {"launch_provided": True, "currency": "CAD"})
     await api.post(f"/api/studies/{sid}/schedule/propose")
     await _hk_sids(api, seed)
@@ -1206,6 +1210,189 @@ async def _s4_ait_v2(api: _Api, seed: NfiSeed) -> None:
     of ``ait/propose``); the requirement rows' ``verification_event`` names them."""
     res = await api.post(f"/api/studies/{seed.study_id}/ait/import", {"plan": load("vv_plan"), "replace_proposed": True})
     seed.report["ait_v2"] = {"models": len(res["models"]), "events": len(res["tests"])}
+
+
+#: vv_plan.yaml ``matrix`` stage (the review the check closes at) -> verification stage
+VV_STAGE = {"PRR": "development", "SRR": "development", "PDR": "development", "CDR": "development",
+            "QR": "qualification", "AR": "acceptance", "IOV": "in_orbit"}
+#: ... and the entry's close-out review (PRR and SRR checks close by the PDR at the latest)
+VV_PHASE = {"PRR": "PDR", "SRR": "PDR", "PDR": "PDR", "CDR": "CDR", "QR": "QR", "AR": "AR", "IOV": "IOV"}
+#: vv_plan.yaml models -> the model or item named on an entry
+VV_MODEL = {"design": "design files", "GS": "ground segment", "BB+EM": "BB, EM"}
+#: the model philosophy of vv_plan.yaml (BB, EM and flat-sat, PFM; no qualification model), as the team records it
+VV_PHILOSOPHY = {
+    "philosophy": "protoflight",
+    "rationale": "One flight spacecraft and no separate qualification model. The units with the least heritage, the "
+                 "payload camera chain and the disposal timer, retire their risk on breadboards (TRL 4 to 5, month 6) "
+                 "and on the engineering model and flat-sat (TRL 6 before CDR, month 18), where every subsystem also "
+                 "has its functional, interface and deployment tests and the software runs on the simulator. The "
+                 "protoflight model then takes qualification levels at acceptance durations (month 30), and the "
+                 "launch provider shakes the integrated deployer at acceptance level.",
+}
+
+
+def vv_entry(m: dict, ev: dict | None) -> dict:
+    """One ``vv_plan.yaml`` matrix row as a verification entry (method, level, stage, what will be
+    done, criterion, role, model). A mission-level check made in orbit (stage IOV or the flight
+    model) is at the in-orbit level; other mission-level checks look at the whole system."""
+    lv = m.get("verification_level") or m.get("level")
+    if lv == "mission":
+        lv = "in_orbit" if m.get("stage") == "IOV" or m.get("model") == "flight" else "segment"
+    elif lv == "system":
+        lv = "spacecraft"
+    what = str((ev or {}).get("description") or "").strip()
+    return {"method": m["method"], "level": lv, "stage": VV_STAGE[m["stage"]], "phase": VV_PHASE[m["stage"]],
+            "activity": f"{m['event']}: {what}" if what else m["event"],
+            "acceptance_criterion": m.get("acceptance") or "", "role": m.get("owner_seat"),
+            "item_model": VV_MODEL.get(m.get("model"), m.get("model"))}
+
+
+#: stakeholder needs (vv_plan.yaml ``need_validation``; the activities V1-V7 of ``validation_plan``,
+#: whose ``exit`` is the criterion): (validation activity or None, method, level, stage, review,
+#: what will be done, criterion when there is no activity, role)
+NEED_CHECKS: dict[str, list[tuple]] = {
+    "SN-01": [("V1", "R", "segment", "development", "PDR", "Sponsor review of the mission need and objectives", None, "customer"),
+              ("V7", "R", "in_orbit", "in_orbit", "IOV", "Mission results review at the end of year 1: the MOEs measured against the need", None, "customer")],
+    "SN-02": [("V1", "R", "segment", "development", "PDR", "Walkthrough of the need, objectives and MOEs with community representatives", None, "customer"),
+              ("V3", "R", "segment", "acceptance", "AR", "Simulated products for every site reviewed by the communities", None, "customer"),
+              ("V6", "R", "in_orbit", "in_orbit", "IOV", "Seasonal assessment by the site communities", None, "customer")],
+    "SN-03": [("V1", "R", "segment", "development", "PDR", "Science requirements review", None, "customer"),
+              ("V3", "R", "segment", "development", "CDR", "Simulated products from Sentinel-2 and Landsat reviewed by the science team", None, "customer"),
+              ("V5", "T", "in_orbit", "in_orbit", "IOV", "Same-day matchups with Sentinel-2 and Landsat before commissioning closes", None, "customer")],
+    "SN-04": [("V2", "R", "segment", "development", "PDR", "Each ConOps scenario traced through the requirements with the operators", None, "customer"),
+              ("V4", "T", "segment", "pre_launch", "FRR", "Operational rehearsals on the simulator and the flight model: cold start, nominal day, Safe entry and recovery, station outage, sail ARM/FIRE with two operators", None, "customer")],
+    "SN-05": [("V1", "R", "segment", "development", "PDR", "Review of the pre-consultation records", None, "team_leader"),
+              (None, "I", "segment", "pre_launch", "FRR", "Inspection of the licences granted", "Every licence granted at least 12 months before launch", "team_leader")],
+    "SN-06": [("V1", "R", "segment", "development", "PDR", "Team review of the interfaces and the schedule, with a role retrospective at each gate", None, "team_leader")],
+    "SN-07": [("V3", "T", "segment", "acceptance", "AR", "Catalogue test with an outside user: find, download without registration and read the products", None, "customer"),
+              ("V7", "R", "in_orbit", "in_orbit", "IOV", "Catalogue usage statistics reviewed in Phase E", None, "customer")],
+    "SN-08": [(None, "I", "segment", "development", "CDR", "Inspection of the launch ICD signed by both sides", "Launch ICD signed by the launch provider and the team", "team_leader"),
+              (None, "I", "segment", "acceptance", "AR", "Inspection of the acceptance data package accepted by the launch provider", "Acceptance data package accepted", "team_leader")],
+    "SN-09": [("V1", "R", "segment", "development", "CDR", "Site agreements drafted with each community's governance", None, "customer"),
+              ("V6", "R", "in_orbit", "in_orbit", "IOV", "Record of releases checked against each site agreement", None, "customer")],
+    "SN-10": [("V3", "R", "segment", "acceptance", "AR", "Simulated products reviewed in each community's language", None, "customer"),
+              ("V6", "R", "in_orbit", "in_orbit", "IOV", "Seasonal assessment (SEG-US-10)", None, "customer")],
+    "SN-11": [(None, "A", "segment", "development", "PDR", "Disposal analysis with ESA DRAMA or NASA DAS", "Re-entry within 5 years with probability >= 0.90; casualty risk <= 1 in 10 000", "mission_analyst"),
+              (None, "I", "segment", "pre_launch", "FRR", "Inspection of the registration with a conjunction-assessment service", "Registered at least 90 days before launch", "mission_analyst")],
+    "SN-12": [(None, "I", "segment", "pre_launch", "FRR", "Inspection of the siting consultation records of each station", "Consultation complete, or a documented exemption, for every station at least 12 months before launch", "comms_engineer")],
+}
+
+#: the must-have mission requirements whose ``vv_plan.yaml`` check closes at PDR or CDR get the check
+#: that reaches acceptance or orbit (owner ruling 1, 11 December 2026), from the plan's own in-orbit
+#: events (IOV-COM, IOV-OPS) and validation activities (V4, V6), and, for a filing, the inspection of
+#: the documents before shipment: (method, level, stage, review, what will be done, criterion, model)
+MUST_HAVE_PATHS: dict[str, tuple] = {
+    "MIS-COV-02": ("T", "in_orbit", "in_orbit", "IOV", "IOV-COM: first images at low sun elevation checked in commissioning", "A usable daytime image at >= 15 deg sun elevation", "flight"),
+    "MIS-COV-04": ("T", "in_orbit", "in_orbit", "IOV", "IOV-COM: orbit determination after injection, local time of the descending node", "Descending node between 09:30 and 13:30 local time", "flight"),
+    "MIS-DIS-01": ("A", "in_orbit", "in_orbit", "IOV", "IOV-OPS: orbit decay tracked after the sail deploys, compared with the predicted re-entry", "Decay consistent with re-entry within 5 years at probability >= 0.90", "flight"),
+    "MIS-DIS-03": ("T", "spacecraft", "acceptance", "AR", "Disposal timer and autonomous trigger run in the PFM functional test before shipment", "Disposal starts within 90 days of the end of life, also with no ground contact", "PFM"),
+    "MIS-DIS-04": ("T", "in_orbit", "in_orbit", "IOV", "IOV-OPS: after the sail deploys, the stations listen for the spacecraft", "No transmission received after passivation", "flight"),
+    "MIS-IF-06": ("R", "in_orbit", "in_orbit", "IOV", "V6: the record of releases checked against each site agreement", "Every release, embargo or withholding as the site agreement sets out", "flight"),
+    "MIS-LIF-01": ("R", "in_orbit", "in_orbit", "IOV", "IOV-OPS: operations records in Phase E", ">= 24 months of science operations after commissioning", "flight"),
+    "MIS-OPS-02": ("T", "in_orbit", "in_orbit", "IOV", "IOV-OPS: planned acquisitions through a planned 48 h gap in ground contact", "Acquisitions continue for >= 48 h without contact", "flight"),
+    "MIS-VAL-02": ("R", "segment", "acceptance", "AR", "V4: the ConOps scenarios rehearsed on the simulator and the flight model; the trace reviewed again before AR", "Every scenario covered and rehearsed; gaps raised as requirement changes", "flight"),
+    "REG-DEB-01": ("I", "segment", "acceptance", "AR", "Inspection of the debris mitigation assessment as filed, final issue", "DRAMA or DAS assessment on file, updated after CDR", "design files"),
+    "REG-DEB-03": ("I", "segment", "acceptance", "AR", "Inspection of the casualty risk in the filed debris mitigation assessment", "Casualty risk <= 1 in 10 000", "design files"),
+    "REG-DEB-04": ("I", "spacecraft", "acceptance", "AR", "Inspection of the PFM before shipment: covers, pins and the stowed sail retained", "No object larger than 1 mm can be released", "PFM"),
+    "REG-EXP-01": ("I", "segment", "acceptance", "AR", "Inspection of the export classification on file in the acceptance data package", "Written ECCN from the supplier on file", "design files"),
+    "REG-RSS-01": ("I", "segment", "acceptance", "AR", "Inspection of the RSSSA application record", "Submitted >= 24 months before launch, with the three plans", "design files"),
+    "REG-RSS-02": ("I", "segment", "acceptance", "AR", "Inspection of the transmittals of the PDR and CDR reports", "Each sent <= 45 days after its review", "design files"),
+    "REG-RSS-04": ("T", "in_orbit", "in_orbit", "IOV", "IOV-COM: payload data received encrypted; access to the ground store checked", "Encrypted on the link and access-controlled on the ground, as the Data Protection Plan sets out", "flight"),
+    "REG-SPC-01": ("I", "segment", "acceptance", "AR", "Inspection of the ISED pre-consultation record", "Held before 31 March 2027", "design files"),
+    "REG-SPC-02": ("I", "segment", "acceptance", "AR", "Inspection of the ITU advance publication and agreement-seeking record", "Submitted >= 30 months before launch", "design files"),
+    "REG-SPC-03": ("I", "segment", "acceptance", "AR", "Inspection of the ISED space station licence application record", "Submitted >= 24 months before launch, with the debris plan and the Annex C link budgets", "design files"),
+    "REG-SPC-05": ("I", "segment", "acceptance", "AR", "Inspection of the antenna-siting consultation records", "Complete, or exempted, for every station >= 12 months before launch", "design files"),
+    "REG-SPC-06": ("T", "in_orbit", "in_orbit", "IOV", "IOV-COM: downlink spectrum measured at a station against the licence", "Frequencies, bandwidths and powers within the ISED licences", "flight"),
+}
+
+#: the interface requirements the tool generates from the accepted interfaces (IR-…): the method
+#: their record names, done on the engineering model (tests, inspections) or the design (analyses)
+IR_CHECK = {"T": ("Integration test on the engineering model and flat-sat where the two sides meet", "EM"),
+            "I": ("Inspection of the engineering model against the ICD", "EM"),
+            "A": ("Analysis of the interface in the thermal model", "design files"),
+            "R": ("Review of both sides against the ICD", "design files")}
+
+
+_STAGE_RANK = {"development": 0, "qualification": 1, "acceptance": 2, "pre_launch": 3, "in_orbit": 4}
+_RECORD_REVIEW = {"qualification": "QR", "acceptance": "AR", "pre_launch": "AR", "in_orbit": "IOV"}
+
+
+def record_stage(code: str) -> str | None:
+    """The review the requirement record closes at once ``_s4_verification`` has written its entries
+    (the record follows the decided entries: the latest stage, routers/verification._sync_record).
+    A check of the plan that closes at PRR or SRR is recorded as closing by the PDR."""
+    plan = load("vv_plan")
+    m = next((r for r in plan["matrix"] if r["id"] == code), None)
+    es: list[tuple[str, str]] = []                          # (stage, review)
+    if m is not None:
+        es.append((VV_STAGE[m["stage"]], VV_PHASE[m["stage"]]))
+    if code in MUST_HAVE_PATHS:
+        es.append((MUST_HAVE_PATHS[code][2], MUST_HAVE_PATHS[code][3]))
+    es += [(c[3], c[4]) for c in NEED_CHECKS.get(code, [])]
+    if code.startswith("OBJ-"):
+        es.append(("in_orbit", "IOV"))
+    if code.startswith("IR-"):                              # the tool's interface requirements: IR_CHECK
+        es.append(("development", "CDR"))
+    if not es:
+        return None
+    st, rv = max(es, key=lambda e: _STAGE_RANK[e[0]])
+    return _RECORD_REVIEW.get(st) or ("PDR" if rv == "PDR" else "CDR")
+
+
+async def _s4_verification(api: _Api, seed: NfiSeed) -> None:
+    """Verification planning (winter 2027; owner rulings of 11 December 2026): every requirement
+    says how it will be verified, as ``vv_plan.yaml`` ``matrix`` decides it (one person's entry
+    each, in the campaign of its verification event), and the model philosophy of the plan is
+    recorded with its reason. The PDR checklist reads both (PDR-EC-09, PDR-EC-10)."""
+    sid = seed.study_id
+    plan = load("vv_plan")
+    events = {e["id"]: e for e in plan["events"]}
+    campaigns = {c["code"]: c["id"] for c in (await api.call("GET", f"/api/studies/{sid}/test-plan"))["campaigns"]}
+    by_campaign: dict[str, list[str]] = {}
+    n = 0
+    for m in plan["matrix"]:
+        rid = seed.requirements.get(m["id"])
+        if rid is None:
+            continue
+        res = await api.post(f"/api/requirements/{rid}/verification", vv_entry(m, events.get(m.get("event"))))
+        n += 1
+        cid = campaigns.get(m.get("event"))
+        if cid:
+            by_campaign.setdefault(cid, []).append(res["entry"]["id"])
+    for cid, ids in by_campaign.items():
+        await api.post(f"/api/test-plan/campaigns/{cid}/entries", {"add": ids})
+    rows = {m["id"]: m for m in plan["matrix"]}
+    for code, (meth, lv, st, rv, what, crit, model) in MUST_HAVE_PATHS.items():
+        if code in seed.requirements:
+            await api.post(f"/api/requirements/{seed.requirements[code]}/verification", {
+                "method": meth, "level": lv, "stage": st, "phase": rv, "activity": what, "acceptance_criterion": crit,
+                "role": rows[code]["owner_seat"], "item_model": model})
+            n += 1
+    # the needs, the objectives and the tool's own interface requirements (not in the plan's matrix)
+    exits = {v["id"]: v["exit"] for v in plan["validation_plan"]}
+    measures = {o["code"]: o["measure"] for o in load("requirements")["objectives"]}
+    for q in await api.call("GET", f"/api/requirements/tree?study_id={sid}"):
+        code = q.get("code") or ""
+        bodies = []
+        if code in NEED_CHECKS:
+            bodies = [{"method": meth, "level": lv, "stage": st, "phase": rv,
+                       "activity": f"{va}: {what}" if va else what, "acceptance_criterion": exits[va] if va else crit,
+                       "role": role, "item_model": "flight" if lv == "in_orbit" else "design files"}
+                      for va, meth, lv, st, rv, what, crit, role in NEED_CHECKS[code]]
+        elif code in measures:
+            bodies = [{"method": "R", "level": "in_orbit", "stage": "in_orbit", "phase": "IOV",
+                       "activity": "V7: mission results review, the objective's measures from the first year of operations",
+                       "acceptance_criterion": measures[code], "role": "customer", "item_model": "flight"}]
+        elif code.startswith("IR-") and q.get("verification_method"):
+            what, model = IR_CHECK[q["verification_method"][:1].upper()]
+            bodies = [{"method": q["verification_method"], "level": "spacecraft", "stage": "development",
+                       "activity": what, "acceptance_criterion": "Both sides as the requirement states and the ICD defines",
+                       "role": q.get("responsible_position"), "item_model": model}]
+        for b in bodies:
+            await api.post(f"/api/requirements/{q['id']}/verification", b)
+            n += 1
+    await api.call("PUT", f"/api/studies/{sid}/test-plan/philosophy", VV_PHILOSOPHY)
+    seed.report["verification"] = {"entries": n, "campaigns": len(by_campaign)}
 
 
 async def _s2_array_generation(api: _Api, seed: NfiSeed) -> None:

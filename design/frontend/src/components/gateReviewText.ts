@@ -295,6 +295,8 @@ export const EVIDENCE_KEYS_W3_6 = [
 // English text is the i18n key — what the Fix link opens (criterion `fix` in
 // configs/gate_exit_criteria.yaml: a workbench panel id, or vv:<section>).
 export const FIX_LABEL: Record<string, string> = {
+  'vv:matrix': 'Open the verification matrix',
+  'vv:testplan': 'Open the test plan',
   analyses: 'Open Analyses',
   budget: 'Open Budget',
   blocks: 'Open Blocks',
@@ -330,3 +332,16 @@ export function badgeKind(c: GateCriterion): string {
 export function evidenceText(c: GateCriterion, t: TFunction): string {
   return c.evidence_key ? String(t(c.evidence_key, c.evidence_params || {})) : c.evidence_found
 }
+
+// English text is the i18n key — verification at the PDR (owner ruling 11 Dec 2026): PDR-EC-09,
+// PDR-EC-10 questions and their evidence (gate_evaluator.py EVIDENCE_KEYS)
+export const GATE_TEXT_VERIFICATION = [
+  'Does every requirement say how it will be verified, with no gap that stops the PDR?',
+  'Is the model philosophy recorded as a team decision?',
+  'No requirements to verify yet',
+  '{{n}}/{{total}} requirement(s) with a verification gap that stops the PDR: {{codes}}',
+  'All {{total}} requirements say how they will be verified; no gap stops the PDR',
+  'The verification matrix is not available yet',
+  'No model philosophy recorded yet: decide it in V&V, Test plan',
+  '{{philosophy}} model philosophy recorded by {{by}}',
+]

@@ -1,0 +1,33 @@
+# Routine-day contingency RT-4 (SYS 5186 / GNG 3100 weeks 10-11 shortlist;
+# docs/plan_2027-01/SIM_SESSIONS.md §6). Start it from the instructor console on the
+# routine-day start point (crs-rout-01-day-start or later). It fires when the downlink goes to the HIGH rate: start it after the first dump if you do not want it on C1.
+# duration_s is long (8 h of sim time) because the session compresses time between passes
+# and a scenario that ends clears its failures: stop it yourself at the debrief.
+name: 'Routine day RT-4: ground station tracking loss during a downlink'
+difficulty: INTERMEDIATE
+duration_s: 28800
+briefing: 'The station loses antenna tracking during a high-rate dump: the link margin collapses
+  by about 40 dB, frames are lost and the transfer stalls. The spacecraft is healthy. The team must
+  tell ground from spacecraft, stop the dump cleanly, keep the product on board and replan it. The
+  station reports the fault cleared after 15 minutes.
+
+  '
+events:
+- condition: 1286 >= 128000
+  action: inject
+  params:
+    subsystem: ttc
+    failure: gs_tracking_loss
+    magnitude: 1.0
+    onset: step
+    db: 40.0
+    duration_s: 900
+expected_responses:
+- category: detect
+  description: Notice Eb/N0 and margin collapse, BER rise and the stalled transfer
+- category: isolate
+  description: Show the spacecraft transmitter is healthy and the station equipment status is not
+- category: recover
+  description: Stop the dump cleanly and return to the routine rate (NOM-003 branch, NOM-011)
+- category: plan
+  description: Keep the product on board and replan its downlink

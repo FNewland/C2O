@@ -139,7 +139,7 @@ INSTRUCTOR_ROUTES = [
     # (behind the GSG these are answered on the ground, never proxied).
     "/api/seats", "/api/seats/{tail:.*}", "/api/seats/{tail:.*}",
     # 2026-11-12 the VR streams on the HTTP port, for the space link
-    "/vr", "/vr/power",
+    "/vr", "/vr/power", "/vr2", "/vr2/power",
 ]
 
 # Shared one-implementation-many-hosts registrars (mounted under /dumps,
@@ -160,6 +160,14 @@ SEATS_ROUTES = ["/seats", "/api/seats", "/api/seats/connect", "/api/seats/heartb
                 "/api/seats/bench", "/api/seats/vacate", "/api/seats/lock",
                 "/api/seats/rotate", "/api/seats/pair", "/api/seats/events",
                 "/api/seats/activity"]
+# Class crews (WP5, winter 2027: smo_mcs/crew_http.py register_crew_routes,
+# mounted by register_seat_routes).
+CREW_API = REPO / "packages/smo-mcs/src/smo_mcs/crew_http.py"
+CREW_ROUTES = ["/api/seats/crew", "/api/seats/crew/console", "/api/seats/crew/policy",
+               "/api/seats/crew/pause", "/api/seats/crew/mark", "/api/seats/preparing",
+               "/api/seats/comments", "/api/seats/comments", "/api/seats/comments/delete",
+               "/api/seats/comments/release", "/api/seats/export/observation",
+               "/api/seats/export/console"]
 CONFEDIT_ROUTES = ["/files", "/file", "/schema", "/validate", "/diff",
                    "/history", "/revisions/{rev}", "/diff/{a}..{b}",
                    "/crosschecks", "/baselines", "/file", "/revert",
@@ -175,6 +183,7 @@ CONFEDIT_ROUTES = ["/files", "/file", "/schema", "/validate", "/diff",
     (CONFEDIT_API, CONFEDIT_ROUTES),
     (VOICE_API, VOICE_ROUTES),
     (SEATS_API, SEATS_ROUTES),
+    (CREW_API, CREW_ROUTES),
 ], ids=lambda p: p.name if isinstance(p, Path) else "")
 def test_no_pre_existing_route_disappears(src, snapshot):
     current = routes_in(src)
@@ -248,7 +257,7 @@ def test_logbook_routes_found():
 
 
 @pytest.mark.parametrize("js_dir,routes,foreign", [
-    (MCS_MODERN, MCS_ROUTES + LOGBOOK_ROUTES + VOICE_ROUTES + SEATS_ROUTES,
+    (MCS_MODERN, MCS_ROUTES + LOGBOOK_ROUTES + VOICE_ROUTES + SEATS_ROUTES + CREW_ROUTES,
      # documented cross-origin planner call through client-config planner_url
      {"/api/time-source"}),
     (PLANNER_MODERN, PLANNER_ROUTES, set()),

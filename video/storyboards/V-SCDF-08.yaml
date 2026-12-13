@@ -4,17 +4,19 @@
 # Lower-third captions: the script's Caption EN / FR, one per scene (window.__lt).
 id: V-SCDF-08
 week: 2
+hold: "step 4 rewritten for the create-mission page as built (three choices, roles in the room) and the mission definition moved to Traceability: check with a silent take"
+
 audience: all
 title:
   en: "Defining the mission from a proposal"
   fr: "Définir la mission à partir d’une proposition"
 summary:
-  en: "The Northern Fire and Ice team starts its study in SpaceCDF: the problem, the stakeholders and objectives with their measures, the alternatives, the starting architecture with nine seats plus Propulsion and Cost and risk, and the mission definition that every analysis starts from."
-  fr: "L’équipe de Northern Fire and Ice démarre son étude dans SpaceCDF : le problème, les parties prenantes et les objectifs avec leurs mesures, les solutions possibles, l’architecture de départ avec neuf postes plus la propulsion et le coût et risques, et la définition de mission dont partent toutes les analyses."
+  en: "The Northern Fire and Ice team starts its study in SpaceCDF: the problem, the stakeholders and objectives with their measures, the alternatives, the starting architecture with its three early choices and nine roles plus Propulsion and Cost and risk, and the mission definition that every analysis starts from."
+  fr: "L’équipe de Northern Fire and Ice démarre son étude dans SpaceCDF : le problème, les parties prenantes et les objectifs avec leurs mesures, les solutions possibles, l’architecture de départ avec ses trois choix précoces et neuf rôles plus la propulsion et le coût et risques, et la définition de mission dont partent toutes les analyses."
 apps:
   spacecdf: default
 ties:
-  worksheets: [LW-1.4/A, LW-1.4/B, LW-1.4/C, LW-1.4/E, LW-1.4/G]
+  worksheets: [LW-1.1/B, LW-1.1/C, LW-1.1/D, LW-1.2/B, LW-1.3/A]
   decisions: [D-1.4-PROBLEM, D-1.4-SPACE]
 sources:
   - design/docs/dev/DESIGN_SCRIPT_V2.md (§1, scenes 1.1–1.6)
@@ -237,53 +239,39 @@ steps:
       - wait: 1
 
   - id: architecture
-    title: {en: "Step 4: architecture and seats", fr: "Étape 4 : architecture et postes"}
+    title: {en: "Step 4: architecture, three choices and the roles", fr: "Étape 4 : architecture, trois choix et les rôles"}
     say:
       en: >-
         The fourth step chooses a starting architecture, a single spacecraft in low Earth orbit,
-        with a design lifetime of three years and a target mass of six kilograms, the limit of a 3U
-        CubeSat. The mission definition is entered here too: a sun-synchronous orbit at five hundred
-        and ninety kilometres, a rideshare launch from a 3U deployer, a drag sail for disposal, the first camera and the ultra-high frequency link, the UHF link. The team has nine people, one seat each, with the two
-        optional seats, Propulsion and Cost and risk. Propulsion is needed even without any change
-        of velocity, because it owns the drag sail. Creating the mission builds the first product
-        tree and divides ownership among the seats.
+        and makes three early choices, each with its reason: the spacecraft type, a nanosatellite;
+        the orbit type, sun-synchronous; and the launch option, a rideshare to a sun-synchronous
+        orbit. Each choice says what it affects later and where it can be changed. The altitude,
+        the payload, the link, the lifetime and the disposal are chosen later in the flow, where
+        the analyses that need them are. The team uses nine roles, with the two optional roles,
+        Propulsion and Cost and risk. Propulsion is needed even without any change of velocity,
+        because it owns the disposal device. Creating the mission builds the first product tree
+        and divides ownership among the roles.
       fr: >-
         La quatrième étape choisit une architecture de départ, un satellite unique en orbite basse,
-        avec une durée de vie de conception de trois ans et une masse visée de six kilogrammes, la
-        limite d’un CubeSat 3U. La définition de mission se saisit aussi ici : une orbite
-        héliosynchrone à cinq cent quatre-vingt-dix kilomètres, un lancement partagé depuis un
-        déployeur 3U, une voile de traînée pour le retrait de service, la première caméra et la liaison en ultra-haute fréquence, la liaison UHF. L’équipe compte neuf personnes, un poste chacune, avec les deux postes
-        optionnels, la propulsion et le coût et risques. La propulsion est nécessaire même sans
-        aucune variation de vitesse, car elle est responsable de la voile de traînée. La création
-        de la mission construit le premier arbre produit et répartit les responsabilités entre les
-        postes.
+        et fait trois choix précoces, chacun avec sa raison : le type d’engin spatial, un
+        nanosatellite ; le type d’orbite, héliosynchrone ; et l’option de lancement, un lancement
+        partagé vers une orbite héliosynchrone. Chaque choix indique ce qu’il influence ensuite et
+        où il peut être modifié. L’altitude, la charge utile, la liaison, la durée de vie et le
+        retrait de service se choisissent plus tard, là où se trouvent les analyses qui en ont
+        besoin. L’équipe utilise neuf rôles, avec les deux rôles optionnels, la propulsion et le
+        coût et risques. La propulsion est nécessaire même sans aucune variation de vitesse, car
+        elle est responsable du dispositif de retrait de service. La création de la mission
+        construit le premier arbre produit et répartit les responsabilités entre les rôles.
     do:
       - click: {role: button, name: "Next →"}
       - wait: 1
-      - js: {en: "__lt('Scene 1.5 · Team leader', 'Creating the mission builds the first product tree and divides ownership among the seats.')", fr: "__lt('Scène 1.5 · Chef d’équipe', 'La création de la mission construit le premier arbre produit et répartit les responsabilités entre les postes.')"}
+      - js: {en: "__lt('Scene 1.5 · Team leader', 'Creating the mission builds the first product tree and divides ownership among the roles.')", fr: "__lt('Scène 1.5 · Chef d’équipe', 'La création de la mission construit le premier arbre produit et répartit les responsabilités entre les rôles.')"}
       - click: {css: "button.c2o-choice-card:has-text('Single Spacecraft (LEO)'), button.c2o-choice-card:has-text('Satellite unique (LEO)')"}
-      - fill: {target: {label: "Design Lifetime (years)"}, text: "3"}
-      - fill: {target: {label: "Target Mass (kg)"}, text: "6"}
-      - select: {target: {label: "Orbit type"}, value: sso}
-      - fill: {target: {label: "Altitude (km)"}, text: "590"}
-      - fill: {target: {label: "LTAN (hh:mm)"}, text: "22:30"}
-      - fill: {target: {label: "Launch / deployer"}, text: "Rideshare to SSO, 3U deployer (injection 550-600 km)"}
-      - select: {target: {label: "Disposal"}, value: drag_sail}
-      - fill: {target: {label: "Payload name"}, text: "SWIR camera (Alvium C-530 VSWIR, 1610/90 nm)"}
-      - fill: {target: {label: "Mass (kg)", exact: true}, text: "0.19"}
-      - fill: {target: {label: "Average power (W)"}, text: "2.7"}
-      - fill: {target: {label: "Peak power (W)"}, text: "2.7"}
-      - fill: {target: {label: "Data rate (Mbit/s)"}, text: "4.5"}
-      - fill: {target: {label: "Duty cycle (%)"}, text: "5"}
-      - fill: {target: {label: "GSD (m)"}, text: "58.2"}
-      - fill: {target: {label: "Swath (km)"}, text: "150.7"}
-      - fill: {target: {label: "Wavelengths (nm)"}, text: "1610"}
-      - fill: {target: {label: "Band", exact: true}, text: "UHF"}
-      - fill: {target: {label: "Downlink frequency (MHz)"}, text: "401.5"}
-      - fill: {target: {label: "Downlink rate (bit/s)"}, text: "38400"}
-      - fill: {target: {label: "Uplink frequency (MHz)"}, text: "450"}
-      - fill: {target: {label: "Uplink rate (bit/s)"}, text: "9600"}
-      - fill: {target: {label: "TX power (W)"}, text: "1"}
+      - scroll: {target: {css: "[data-testid=create-mission-choices]"}}
+      - check: {target: {css: "input[name='choice-spacecraft_class'][value='nano']"}}
+      - check: {target: {css: "input[name='choice-orbit_type'][value='sso']"}}
+      - check: {target: {css: "input[name='choice-launch_option'][value='rideshare_sso']"}}
+      - highlight: {target: {css: "[data-testid=create-mission-choices]"}, seconds: 3, point: false}
       - select: {target: {css: "[data-testid=wizard-team-size]"}, value: "9"}
       - check: {target: {css: "label.c2o-check:has-text('Propulsion') input"}}
       - check: {target: {css: "label.c2o-check:has-text('Cost'), label.c2o-check:has-text('Coût') >> input"}}
@@ -292,20 +280,23 @@ steps:
       - wait: 4
 
   - id: seats
-    title: {en: "Claim the seats", fr: "Prendre les postes"}
+    title: {en: "Take the roles", fr: "Prendre les rôles"}
     say:
       en: >-
-        The Seats drawer opens with eleven seats, plus the Customer and the Observer. In a class,
-        each student claims one seat. For this recording one presenter claims them all, and switches
-        the active seat at the start of each scene, so that every change is recorded for the seat
-        that owns it. A value owned by another seat cannot simply be overwritten: it is sent to that
-        seat for review.
+        The Seats drawer opens with the eleven roles of the room, plus the Customer and the
+        Observer. In a class, several people can share one role, and one person can hold several.
+        For this recording one presenter takes them all, and switches the active seat at the start
+        of each scene, so that every change is recorded for the role that owns it. A value owned by
+        another role cannot simply be overwritten: it goes to that role as a proposal, which its
+        owner accepts or rejects.
       fr: >-
-        Le tiroir des postes s’ouvre avec onze postes, plus le client et l’observateur. En classe,
-        chaque étudiant prend un poste. Pour cet enregistrement, un seul présentateur les prend
-        tous, et change de poste actif au début de chaque scène, afin que chaque modification soit
-        enregistrée pour le poste qui en est responsable. Une valeur tenue par un autre poste ne
-        peut pas simplement être écrasée : elle est envoyée à ce poste pour examen.
+        Le tiroir des postes s’ouvre avec les onze rôles de la salle, plus le client et
+        l’observateur. En classe, plusieurs personnes peuvent partager un rôle, et une personne
+        peut en tenir plusieurs. Pour cet enregistrement, un seul présentateur les prend tous, et
+        change de poste actif au début de chaque scène, afin que chaque modification soit
+        enregistrée pour le rôle qui en est responsable. Une valeur tenue par un autre rôle ne peut
+        pas simplement être écrasée : elle part vers ce rôle sous forme de proposition, que son
+        responsable accepte ou rejette.
     do:
       - wait_for: {css: "button:text-matches('^(Claim|Prendre)$')"}
       - click: {target: {css: "button:text-matches('^(Claim|Prendre ce poste|Prendre)$') >> nth=0"}}
@@ -340,29 +331,62 @@ steps:
     title: {en: "The mission definition", fr: "La définition de mission"}
     say:
       en: >-
-        The mission definition is the set of values every analysis starts from. It stays editable in
-        Traceability, under Mission need. The team leader adds the near-infrared camera and the
-        payload controller, with its five-watt peak, and the concept of operations summary, from
-        launch and commissioning to the drag sail at the end of life. The node time is entered as
-        ten thirty in the evening, the ascending node, because the daylight pass is the descending
-        one, at half past ten in the morning. These researched values replace the wizard's
-        placeholders.
+        The mission definition is the set of values every analysis starts from. It is edited in
+        Traceability, under Mission need. In class these values arrive one at a time, from the
+        orbit trade, the payload role, the link budget and the Customer. For this recording the
+        team leader enters the researched values at once: a sun-synchronous orbit at five hundred
+        and ninety kilometres, with the node time entered as ten thirty in the evening, the
+        ascending node, because the daylight pass is the descending one, at half past ten in the
+        morning; a design life of three years and a six-kilogram target, the limit of a 3U CubeSat;
+        a rideshare from a 3U deployer and a drag sail for disposal; the short-wave and
+        near-infrared cameras and the payload controller, with its five-watt peak; the
+        ultra-high frequency link, the UHF link; and the concept of operations summary, from launch
+        and commissioning to the drag sail at the end of life.
       fr: >-
         La définition de mission est l’ensemble des valeurs dont partent toutes les analyses. Elle
-        reste modifiable dans Traçabilité, sous Besoin de mission. Le chef d’équipe ajoute la caméra
-        proche infrarouge et le contrôleur de charge utile, avec sa crête de cinq watts, ainsi que le
-        résumé du concept d’opérations, du lancement et de la mise en service jusqu’à la voile de
-        traînée en fin de vie. L’heure du nœud est saisie à vingt-deux heures trente, le nœud
-        ascendant, car le passage de jour est le passage descendant, à dix heures trente. Ces
-        valeurs étudiées remplacent les valeurs provisoires de l’assistant.
+        se modifie dans Traçabilité, sous Besoin de mission. En classe, ces valeurs arrivent une à
+        une, du compromis d’orbite, du rôle charge utile, du bilan de liaison et du client. Pour cet
+        enregistrement, le chef d’équipe saisit d’un coup les valeurs étudiées : une orbite
+        héliosynchrone à cinq cent quatre-vingt-dix kilomètres, avec l’heure du nœud saisie à
+        vingt-deux heures trente, le nœud ascendant, car le passage de jour est le passage
+        descendant, à dix heures trente ; une durée de vie de conception de trois ans et une masse
+        visée de six kilogrammes, la limite d’un CubeSat 3U ; un lancement partagé depuis un
+        déployeur 3U et une voile de traînée pour le retrait de service ; les caméras infrarouge à
+        ondes courtes et proche infrarouge et le contrôleur de charge utile, avec sa crête de cinq
+        watts ; la liaison en ultra-haute fréquence, la liaison UHF ; et le résumé du concept
+        d’opérations, du lancement et de la mise en service jusqu’à la voile de traînée en fin de
+        vie.
     do:
-      - js: {en: "__lt('Scene 1.6 · Team leader', 'The researched orbit and payload replace the wizard’s placeholders.')", fr: "__lt('Scène 1.6 · Chef d’équipe', 'L’orbite et la charge utile étudiées remplacent les valeurs provisoires de l’assistant.')"}
+      - js: {en: "__lt('Scene 1.6 · Team leader', 'The researched orbit, payload and link go into the mission definition.')", fr: "__lt('Scène 1.6 · Chef d’équipe', 'L’orbite, la charge utile et la liaison étudiées entrent dans la définition de mission.')"}
       - click: {css: ".c2o-appbar__levels .c2o-tab >> nth=0"}
       - wait: 1
       - click: {role: tab, name: Traceability, exact: true}
       - wait: 1.5
       - click: {css: "[data-testid=edit-mission]"}
       - wait: 1
+      - fill: {target: {label: "Design Lifetime (years)"}, text: "3"}
+      - fill: {target: {label: "Target Mass (kg)"}, text: "6"}
+      - select: {target: {label: "Orbit type"}, value: sso}
+      - fill: {target: {label: "Altitude (km)"}, text: "590"}
+      - fill: {target: {label: "LTAN (hh:mm)"}, text: "22:30"}
+      - fill: {target: {label: "Launch / deployer"}, text: "Rideshare to SSO, 3U deployer (injection 550-600 km)"}
+      - select: {target: {label: "Disposal"}, value: drag_sail}
+      - click: {role: button, name: "+ Add payload"}
+      - fill: {target: {label: "Payload name", nth: 0}, text: "SWIR camera (Alvium C-530 VSWIR, 1610/90 nm)"}
+      - fill: {target: {label: "Mass (kg)", exact: true, nth: 0}, text: "0.19"}
+      - fill: {target: {label: "Average power (W)", nth: 0}, text: "2.7"}
+      - fill: {target: {label: "Peak power (W)", nth: 0}, text: "2.7"}
+      - fill: {target: {label: "Data rate (Mbit/s)", nth: 0}, text: "4.5"}
+      - fill: {target: {label: "Duty cycle (%)", nth: 0}, text: "5"}
+      - fill: {target: {label: "GSD (m)", nth: 0}, text: "58.2"}
+      - fill: {target: {label: "Swath (km)", nth: 0}, text: "150.7"}
+      - fill: {target: {label: "Wavelengths (nm)", nth: 0}, text: "1610"}
+      - fill: {target: {label: "Band", exact: true}, text: "UHF"}
+      - fill: {target: {label: "Downlink frequency (MHz)"}, text: "401.5"}
+      - fill: {target: {label: "Downlink rate (bit/s)"}, text: "38400"}
+      - fill: {target: {label: "Uplink frequency (MHz)"}, text: "450"}
+      - fill: {target: {label: "Uplink rate (bit/s)"}, text: "9600"}
+      - fill: {target: {label: "TX power (W)"}, text: "1"}
       - click: {role: button, name: "+ Add payload"}
       - fill: {target: {label: "Payload name", nth: 1}, text: "VNIR camera (Alvium C-1620m, 875/50 nm)"}
       - fill: {target: {label: "Mass (kg)", exact: true, nth: 1}, text: "0.13"}

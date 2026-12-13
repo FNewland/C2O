@@ -120,66 +120,81 @@ assessments:
 # ── Instructor-only tags ───────────────────────────────────────────────────────────
 # Worksheets: design workbook (LW-*) and the week-3 operations workbook (WB-*).
 worksheets:
-  LW-1.1: {los: [LO1, LO2], clos: ["1.1"]}
-  LW-1.2: {los: [LO1, LO3], clos: ["7.4", "5.4"]}
-  LW-1.3: {los: [LO2], clos: ["5.1"]}
-  LW-1.4: {los: [LO2], clos: ["1.1", "4.1", "3.2"]}
-  LW-2.1: {los: [LO2], clos: ["1.2"]}
+  # keys renumbered to the winter 2027 workbooks (configs/worksheets/renumber_winter2027.yaml) at integration
+  # new in the winter 2027 workbooks, tagged at integration (owner to confirm)
+  LW-1.2: {los: [LO1, LO2], clos: ["1.1", "3.2"]}
+  LW-1.3: {los: [LO2], clos: ["3.2", "1.2"]}
+  LW-1.4: {los: [LO2, LO7], clos: ["1.1", "4.4"]}
+  LW-2.1: {los: [LO2, LO7], clos: ["1.1", "4.2"]}
+  LW-2.6: {los: [LO4, LOG1], clos: ["3.2", "3.1"]}
+  LW-4.3: {los: [LO7, LO4], clos: ["4.4", "4.2"]}
+  LW-5.1: {los: [LO4, LO7, LOG2], clos: ["3.3", "4.2", "2.4"]}
+  LW-6.1: {los: [LO4, LO7], clos: ["4.4", "3.4"]}
+  WB-10-PLAN: {los: [LO6, LO7], clos: ["1.4", "4.2"]}
+  WB-12-PORT: {los: [LO8, LOG4], clos: ["6.2", "6.3"]}
+  LW-1.1: {los: [LO2], clos: ["1.1", "4.1", "3.2"]}
+  LW-1.5: {los: [LO1, LO3], clos: ["7.4", "5.4"]}
   LW-2.2: {los: [LO2], clos: ["1.2"]}
-  LW-2.3: {los: [LO2, LO4], clos: ["3.2"]}
-  LW-2.4: {los: [LO2, LO4], clos: ["1.2", "3.1"]}
-  LW-3.1: {los: [LO4], clos: ["2.4", "3.1"]}
+  LW-2.3: {los: [LO2], clos: ["1.2"]}
+  LW-2.4: {los: [LO2, LO4], clos: ["3.2"]}
+  LW-2.5: {los: [LO6], clos: ["1.2"]}
+  LW-3.1: {los: [LO1, LO2], clos: ["1.1"]}
   LW-3.2: {los: [LO4], clos: ["2.4", "3.1"]}
   LW-3.3: {los: [LO4], clos: ["2.4", "3.1"]}
-  LW-3.4: {los: [LO4], clos: ["2.4", "3.2"]}
+  LW-3.4: {los: [LO4], clos: ["2.4", "3.1"]}
+  LW-3.5: {los: [LO4], clos: ["2.4", "3.2"]}
+  LW-3.6: {los: [LO2], clos: ["5.1"]}
+  LW-3.7: {los: [LO4, LO5, LOG1], clos: ["3.1", "4.4"]}
   LW-4.1: {los: [LO3, LO4], clos: ["3.2", "5.4"]}
-  LW-4.2: {los: [LO4], clos: ["1.3"]}
-  LW-4.3: {los: [LO5], clos: ["3.4", "1.2"]}
-  LW-4.4: {los: [LO4, LO5, LOG1], clos: ["3.1", "4.4"]}
-  LW-5.1: {los: [LO6], clos: ["1.2"]}
-  LW-5.2: {los: [LO6], clos: ["1.4"]}
-  LW-5.3: {los: [LO6, LO7], clos: ["1.4", "2.3"]}
+  LW-4.2: {los: [LO2, LO4], clos: ["1.2", "3.1"]}
+  LW-4.4: {los: [LO6], clos: ["1.4"]}
+  LW-5.2: {los: [LO5], clos: ["3.4", "1.2"]}
+  LW-5.3: {los: [LO4, LO6, LO7], clos: ["1.3", "1.4", "2.3"]}
   LW-5.4: {los: [LO7, LO8], clos: ["4.4", "6.2"]}
-  WB-5.0: {los: [LO6], clos: ["6.1"]}
-  WB-5.1: {los: [LO6, LO7], clos: ["6.1", "4.2"]}
-  WB-5.3-PP: {los: [LO6], clos: ["1.4", "2.3"]}
-  WB-5.4-N001: {los: [LO6], clos: ["1.4"]}
-  WB-5.4-C003: {los: [LO6], clos: ["1.4"]}
-  WB-5.4-N012: {los: [LO6, LO7], clos: ["4.4"]}
-  WB-5.4-FD: {los: [LO6], clos: ["2.3"]}
-  WB-5.4-VL: {los: [LO7], clos: ["4.4"]}
-  WB-5.5-PB: {los: [LO6, LO7], clos: ["4.4"]}
-  WB-5.5-L001: {los: [LO6], clos: ["1.4"]}
-  WB-5.5-L006: {los: [LO6], clos: ["1.4"]}
-  WB-5.5-L002: {los: [LO6], clos: ["1.4"]}
-  WB-5.5-L007: {los: [LO6], clos: ["1.4"]}
-  WB-5.5-L005: {los: [LO6], clos: ["2.3"]}
-  WB-5.5-L003: {los: [LO6], clos: ["1.4", "2.3"]}
-  WB-5.5-AT: {los: [LO6], clos: ["1.4"]}
-  WB-5.5-GO: {los: [LO6, LOG2], clos: ["1.4", "3.3"]}
-  WB-5.5-OBS: {los: [LO7], clos: ["4.4", "4.2"]}
-  WB-5.5-HO: {los: [LO6, LO7], clos: ["4.4"]}
-  WB-5.5-DB: {los: [LO8], clos: ["6.2"]}
-  WB-5.6-PB: {los: [LO6, LO7], clos: ["4.4"]}
-  WB-5.6-C001: {los: [LO6], clos: ["1.3"]}
-  WB-5.6-C002: {los: [LO6], clos: ["1.3"]}
-  WB-5.6-C005: {los: [LO6], clos: ["1.3", "2.3"]}
-  WB-5.6-C006: {los: [LO6], clos: ["1.3"]}
-  WB-5.6-C007: {los: [LO6], clos: ["1.3"]}
-  WB-5.6-C008: {los: [LO6], clos: ["1.3"]}
-  WB-5.6-C009: {los: [LO6], clos: ["1.3"]}
-  WB-5.6-C010: {los: [LO6], clos: ["1.3"]}
-  WB-5.6-FPA: {los: [LO6], clos: ["2.3"]}
-  WB-5.6-C011: {los: [LO6], clos: ["1.3"]}
-  WB-5.6-C012: {los: [LO6], clos: ["1.3"]}
-  WB-5.6-FL: {los: [LO6], clos: ["1.3", "1.4"]}
-  WB-5.6-MA: {los: [LO6, LOG2], clos: ["1.4", "3.3"]}
-  WB-5.6-GO: {los: [LO6, LOG2], clos: ["1.4", "3.3"]}
-  WB-5.6-OBS: {los: [LO7], clos: ["4.4", "4.2"]}
-  WB-5.6-HO: {los: [LO6, LO7], clos: ["4.4"]}
-  WB-5.6-DB: {los: [LO8], clos: ["6.2"]}
+  WB-7-FD: {los: [LO6], clos: ["2.3"]}
+  WB-7-L001: {los: [LO6], clos: ["1.4"]}
+  WB-7-ORIENT: {los: [LO6], clos: ["6.1"]}
+  WB-7-POSITIONS: {los: [LO6, LO7], clos: ["6.1", "4.2"]}
+  WB-7-PP: {los: [LO6], clos: ["1.4", "2.3"]}
+  WB-7-VL: {los: [LO7], clos: ["4.4"]}
+  WB-8-AT: {los: [LO6], clos: ["1.4"]}
+  WB-8-DB: {los: [LO8], clos: ["6.2"]}
+  WB-8-GO: {los: [LO6, LOG2], clos: ["1.4", "3.3"]}
+  WB-8-HO: {los: [LO6, LO7], clos: ["4.4"]}
+  WB-8-L002: {los: [LO6], clos: ["1.4"]}
+  WB-8-L003: {los: [LO6], clos: ["1.4", "2.3"]}
+  WB-8-L005: {los: [LO6], clos: ["2.3"]}
+  WB-8-L006: {los: [LO6], clos: ["1.4"]}
+  WB-8-L007: {los: [LO6], clos: ["1.4"]}
+  WB-8-OBS: {los: [LO7], clos: ["4.4", "4.2"]}
+  WB-8-PB: {los: [LO6, LO7], clos: ["4.4"]}
+  WB-9-C001: {los: [LO6], clos: ["1.3"]}
+  WB-9-C002: {los: [LO6], clos: ["1.3"]}
+  WB-9-C005: {los: [LO6], clos: ["1.3", "2.3"]}
+  WB-9-C006: {los: [LO6], clos: ["1.3"]}
+  WB-9-C007: {los: [LO6], clos: ["1.3"]}
+  WB-9-C008: {los: [LO6], clos: ["1.3"]}
+  WB-9-C009: {los: [LO6], clos: ["1.3"]}
+  WB-9-C010: {los: [LO6], clos: ["1.3"]}
+  WB-9-C011: {los: [LO6], clos: ["1.3"]}
+  WB-9-C012: {los: [LO6], clos: ["1.3"]}
+  WB-9-DB: {los: [LO8], clos: ["6.2"]}
+  WB-9-FL: {los: [LO6], clos: ["1.3", "1.4"]}
+  WB-9-FPA: {los: [LO6], clos: ["2.3"]}
+  WB-9-GO: {los: [LO6, LOG2], clos: ["1.4", "3.3"]}
+  WB-9-HO: {los: [LO6, LO7], clos: ["4.4"]}
+  WB-9-MA: {los: [LO6, LOG2], clos: ["1.4", "3.3"]}
+  WB-9-OBS: {los: [LO7], clos: ["4.4", "4.2"]}
+  WB-9-PB: {los: [LO6, LO7], clos: ["4.4"]}
+  WB-10-N001: {los: [LO6], clos: ["1.4"]}
+  WB-10-N012: {los: [LO6, LO7], clos: ["4.4"]}
+  WB-12-FR: {los: [LO4, LO6], clos: ["4.4"]}
+  WB-12-LL: {los: [LO8, LOG3], clos: ["6.2"]}
+  WB-12-SA: {los: [LO8], clos: ["6.2", "6.3"]}
+  WB-12-WI: {los: [LO8], clos: ["6.2", "1.4"]}
   WB-A-CTG-001: {los: [LO6], clos: ["1.4"]}
   WB-A-CTG-002: {los: [LO6], clos: ["1.4"]}
+  WB-A-CTG-003: {los: [LO6], clos: ["1.4"]}
   WB-A-CTG-007: {los: [LO6], clos: ["1.4"]}
   WB-A-CTG-008: {los: [LO6], clos: ["1.4"]}
   WB-A-CTG-009: {los: [LO6], clos: ["1.4"]}
@@ -189,10 +204,6 @@ worksheets:
   WB-A-CTG-017: {los: [LO6], clos: ["1.4"]}
   WB-A-CTG-019: {los: [LO6], clos: ["1.4"]}
   WB-A-CTG-020: {los: [LO6], clos: ["1.4"]}
-  WB-5.7-SA: {los: [LO8], clos: ["6.2", "6.3"]}
-  WB-5.7-LL: {los: [LO8, LOG3], clos: ["6.2"]}
-  WB-5.7-WI: {los: [LO8], clos: ["6.2", "1.4"]}
-  WB-5.7-FR: {los: [LO4, LO6], clos: ["4.4"]}
   WB-B: {los: [LO6], clos: ["6.3"]}
   WB-C: {los: [LO8], clos: ["6.3"]}
 
@@ -220,6 +231,36 @@ decision_groups:
 
 # Videos. Each embedded question (step id) inherits the video's tags unless listed.
 videos:
+  # the 28 winter 2027 videos, tagged at integration from their storyboards (owner to confirm)
+  V-CRS-01: {los: [LO7], clos: ["4.2"]}
+  V-CRS-02: {los: [LO2, LO7], clos: ["1.1", "4.4"]}
+  V-CRS-03: {los: [LO4, LO5], clos: ["3.4", "4.4"]}
+  V-CRS-04: {los: [LO6, LO7], clos: ["1.4", "4.2"]}
+  V-CRS-05: {los: [LO8, LOG4], clos: ["6.2", "6.3"]}
+  V-SCDF-25: {los: [LO8], clos: ["6.2"]}
+  V-SCDF-26: {los: [LO4, LO5], clos: ["3.4", "4.4"]}
+  V-SCDF-27: {los: [LO2, LO4], clos: ["1.2", "2.4"]}
+  V-OPS-14: {los: [LO6], clos: ["6.1"]}
+  V-OPS-15: {los: [LO6], clos: ["1.4"]}
+  V-OPS-16: {los: [LO6, LO7], clos: ["4.2", "4.4"]}
+  V-SEAT-01: {los: [LO4, LOG2], clos: ["3.3", "4.2"]}
+  V-SEAT-02: {los: [LO2, LO4, LOG2], clos: ["1.2", "3.3"]}
+  V-SEAT-03: {los: [LO4], clos: ["2.4", "4.2"]}
+  V-SEAT-04: {los: [LO4], clos: ["2.4", "4.2"]}
+  V-SEAT-05: {los: [LO4], clos: ["2.4", "4.2"]}
+  V-SEAT-06: {los: [LO4], clos: ["2.4", "4.2"]}
+  V-SEAT-07: {los: [LO4], clos: ["2.4", "4.2"]}
+  V-SEAT-08: {los: [LO4], clos: ["2.4", "4.2"]}
+  V-SEAT-09: {los: [LO4], clos: ["2.4", "4.2"]}
+  V-SEAT-10: {los: [LO4], clos: ["2.4", "4.2"]}
+  V-SEAT-11: {los: [LO5], clos: ["3.4", "3.1"]}
+  V-CNSL-01: {los: [LO6, LOG2], clos: ["2.3", "3.3"]}
+  V-CNSL-02: {los: [LO6], clos: ["1.4", "2.3"]}
+  V-CNSL-03: {los: [LO6], clos: ["1.4", "2.3"]}
+  V-CNSL-04: {los: [LO6], clos: ["1.4", "2.3"]}
+  V-CNSL-05: {los: [LO6], clos: ["1.4", "2.3"]}
+  V-CNSL-06: {los: [LO6], clos: ["1.4", "2.3"]}
+  V-CNSL-07: {los: [LO6], clos: ["1.4", "2.3"]}
   V-DES-01: {los: [LO1, LO3], clos: ["7.4"]}
   V-DES-02: {los: [LO2], clos: ["1.2", "2.4"]}
   V-DES-03: {los: [LO2], clos: ["1.1", "3.2"]}

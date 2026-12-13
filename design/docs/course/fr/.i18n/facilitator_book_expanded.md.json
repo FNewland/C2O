@@ -8,6 +8,11 @@
    "fr_hash": "836bff3c7629a085"
   },
   {
+   "id": "note-for-winter-2027-11-december-2026",
+   "en_hash": "50d3e8188458952e",
+   "fr_hash": "684cad1acda55698"
+  },
+  {
    "id": "how-to-use-this-book",
    "en_hash": "f1bf85e093f75dc6",
    "fr_hash": "8c74620455dc484e"
@@ -3353,5 +3358,5 @@
   "chapter-1-4-mission-needs-stakeholder-analysis-trade-studies/part-3-concept-of-operations/1u-worked-example-unisat-1: numbers: missing in FR ['3', '3', '3']  extra in FR []",
   "chapter-2-1-the-system-v-and-requirements-engineering/3-the-smart-framework/common-anti-patterns: numbers: missing in FR ['2']  extra in FR []"
  ],
- "en_commit": "8e9f66e"
+ "en_commit": "d9696e3"
 }

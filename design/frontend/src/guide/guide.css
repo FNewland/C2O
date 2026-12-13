@@ -1,0 +1,136 @@
+/*
+ * Guided use (WP7): the task rail beside the workbench, the analysis briefs, the candidate
+ * selection of a trade tool. Tokens from theme/tokens.css only; light and dark follow them.
+ */
+:root { --guide-width: 300px; }
+.c2o-guide-wrap { display: flex; height: 100%; min-height: 0; }
+.c2o-guide-wrap > .c2o-guide-main { flex: 1 1 auto; min-width: 0; min-height: 0; }
+
+.c2o-guide {
+  flex: none; width: var(--guide-width); min-height: 0; display: flex; flex-direction: column;
+  background: var(--surface-1); border-right: 1px solid var(--line-strong); color: var(--text);
+}
+.c2o-guide--strip { width: 40px; align-items: center; }
+.c2o-guide__head {
+  flex: none; display: flex; align-items: center; gap: var(--sp-2); min-height: 40px;
+  padding: 0 var(--sp-2) 0 var(--sp-3); border-bottom: 1px solid var(--line);
+}
+.c2o-guide__title { margin: 0; font-size: var(--fs-value); font-weight: 600; flex: 1 1 auto; min-width: 0; }
+.c2o-guide__body { flex: 1 1 auto; min-height: 0; overflow: auto; padding: var(--sp-3); display: flex; flex-direction: column; gap: var(--sp-3); }
+.c2o-guide__foot { flex: none; padding: var(--sp-2) var(--sp-3); border-top: 1px solid var(--line); display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; font-size: var(--fs-label); }
+.c2o-guide__stripbtn {
+  writing-mode: vertical-rl; transform: rotate(180deg); border: 0; background: none; color: var(--text); cursor: pointer;
+  padding: var(--sp-3) 0; font: inherit; font-weight: 600; display: flex; align-items: center; gap: var(--sp-2); min-width: 40px; min-height: 120px;
+}
+.c2o-guide__stripbtn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.c2o-guide__count { writing-mode: horizontal-tb; transform: rotate(180deg); font-family: var(--font-mono); font-size: var(--fs-label); color: var(--text-2); }
+
+.c2o-guide h3, .c2o-guide h4 { margin: 0; }
+.c2o-guide__h { font-size: var(--fs-label); font-weight: 600; color: var(--text-2); text-transform: none; margin: 0 0 var(--sp-1); }
+.c2o-guide p { margin: 0; }
+.c2o-guide ul, .c2o-guide ol { margin: 0; padding-left: 18px; }
+.c2o-guide li { margin: 2px 0; }
+
+/* the current task */
+.c2o-task {
+  border: 1px solid var(--line-strong); border-left: 4px solid var(--interactive); border-radius: var(--radius);
+  background: var(--surface-1); padding: var(--sp-3); display: flex; flex-direction: column; gap: var(--sp-2);
+}
+.c2o-task--recheck { border-left-color: var(--status-caution); }
+.c2o-task__tags { display: flex; flex-wrap: wrap; gap: var(--sp-1); align-items: center; }
+.c2o-task__title { font-size: var(--fs-value); font-weight: 600; line-height: 1.25; color: var(--text-value); }
+.c2o-task__why { color: var(--text-2); }
+.c2o-task dl { margin: 0; display: grid; gap: var(--sp-2); }
+.c2o-task dt { font-size: var(--fs-label); font-weight: 600; color: var(--text-2); }
+.c2o-task dd { margin: 0; }
+.c2o-task__needs { list-style: none; padding: 0 !important; display: grid; gap: 2px; }
+.c2o-task__needs li { display: flex; gap: var(--sp-1); align-items: baseline; flex-wrap: wrap; }
+.c2o-task__steps li { padding-left: 2px; }
+.c2o-task__steps .c2o-btn { margin-left: var(--sp-1); vertical-align: baseline; }
+.c2o-task__actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.c2o-task__progress { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-label); color: var(--text-2); }
+.c2o-task__bar { flex: 1 1 auto; height: 6px; background: var(--surface-3); border-radius: 3px; overflow: hidden; min-width: 60px; }
+.c2o-task__bar > span { display: block; height: 100%; background: var(--interactive); }
+.c2o-task__close { border-top: 1px solid var(--line); padding-top: var(--sp-2); display: grid; gap: var(--sp-2); }
+
+.c2o-guide-help { border-top: 1px solid var(--line); padding-top: var(--sp-2); display: grid; gap: var(--sp-2); }
+.c2o-guide-help__ex { background: var(--surface-2); border-radius: var(--radius); padding: var(--sp-2); color: var(--text); }
+.c2o-guide-help__ref { color: var(--text-2); font-size: var(--fs-label); }
+.c2o-guide-help kbd, .c2o-guide__foot kbd { font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--line-strong); border-radius: 2px; padding: 0 3px; background: var(--surface-2); }
+
+/* outline of the other tasks */
+.c2o-outline { list-style: none; padding: 0 !important; display: grid; gap: 1px; }
+.c2o-outline__row {
+  display: grid; grid-template-columns: 18px 1fr auto; gap: var(--sp-1); align-items: baseline; width: 100%;
+  padding: 3px var(--sp-1); border: 0; background: none; color: var(--text); font: inherit; text-align: left; border-radius: var(--radius-sm); cursor: pointer;
+}
+.c2o-outline__row:hover { background: var(--surface-2); }
+.c2o-outline__row:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.c2o-outline__row[aria-current='true'] { background: var(--interactive-wash); font-weight: 600; }
+.c2o-outline__row[aria-disabled='true'] { color: var(--text-3); cursor: default; }
+.c2o-outline__mark { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--text-2); }
+.c2o-outline__meta { font-size: var(--fs-label); color: var(--text-3); white-space: nowrap; }
+.c2o-outline__week { font-size: var(--fs-label); font-weight: 600; color: var(--text-2); margin-top: var(--sp-2); display: flex; justify-content: space-between; }
+
+/* week 4 coverage, week 5 conflict board */
+.c2o-cover { width: 100%; border-collapse: collapse; font-size: var(--fs-label); }
+.c2o-cover th { text-align: left; font-weight: 600; color: var(--text-2); padding: 2px 4px; border-bottom: 1px solid var(--line); }
+.c2o-cover td { padding: 3px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.c2o-cover select, .c2o-cover input { width: 100%; min-width: 0; }
+.c2o-cover__open { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 4px; }
+.c2o-board { list-style: none; padding: 0 !important; display: grid; gap: var(--sp-2); }
+.c2o-board li { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--sp-2); display: grid; gap: 2px; }
+.c2o-board__what { font-weight: 600; }
+.c2o-board__who { font-size: var(--fs-label); color: var(--text-2); }
+
+/* analysis brief */
+.c2o-brief { display: grid; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3) var(--sp-3) 28px; border-bottom: 1px solid var(--line); background: var(--surface-1); }
+.c2o-brief__grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--sp-4); }
+.c2o-brief h4 { margin: 0 0 2px; font-size: var(--fs-label); font-weight: 600; color: var(--text-2); }
+.c2o-brief p, .c2o-brief ul { margin: 0; }
+.c2o-brief ul { padding-left: 18px; }
+.c2o-inputs { list-style: none; padding: 0 !important; display: grid; gap: 1px; }
+.c2o-inputs li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-1) var(--sp-3); align-items: center; padding: 5px 0; border-top: 1px solid var(--line); }
+.c2o-inputs li:first-child { border-top: 0; }
+.c2o-inputs__name { font-weight: 500; }
+.c2o-inputs__meta { font-size: var(--fs-label); color: var(--text-2); display: flex; flex-wrap: wrap; gap: 2px var(--sp-2); align-items: center; }
+.c2o-inputs__acts { display: flex; flex-wrap: wrap; gap: var(--sp-1); justify-content: flex-end; }
+.c2o-brief__gate { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.c2o-brief__compare { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; border-top: 1px solid var(--line); padding-top: var(--sp-2); }
+
+/* candidates of a trade tool */
+.c2o-pick { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; margin: var(--sp-2) 0; }
+.c2o-pick__box { width: 18px; height: 18px; accent-color: var(--interactive); }
+tr.is-picked > td { background: var(--interactive-wash); }
+
+@media (max-width: 1099px) {
+  :root { --guide-width: 264px; }
+  .c2o-brief__grid { grid-template-columns: 1fr; gap: var(--sp-2); }
+}
+@media (max-width: 899px) {
+  /* no room beside the work: the rail sits above it, at its own height */
+  .c2o-guide-wrap { flex-direction: column; height: auto; }
+  .c2o-guide { width: auto; border-right: 0; border-bottom: 1px solid var(--line-strong); max-height: none; }
+  .c2o-guide--strip { width: auto; flex-direction: row; }
+  .c2o-guide__stripbtn { writing-mode: horizontal-tb; transform: none; min-height: 40px; padding: 0 var(--sp-3); }
+  .c2o-guide__count { transform: none; }
+  .c2o-guide__body { overflow: visible; }
+}
+@media (forced-colors: active) {
+  .c2o-task { border-left-width: 6px; }
+  .c2o-task__bar > span { background: Highlight; }
+}
+
+/* what a block does, under its name (Blocks tab) */
+.c2o-blocks__name { flex-wrap: wrap; }
+.c2o-blockdesc {
+  flex-basis: 100%; display: block; width: 100%; text-align: left; border: 0; background: none; padding: 1px 0; cursor: text;
+  font: inherit; font-size: var(--fs-label); color: var(--text-2); white-space: normal; border-radius: var(--radius-sm);
+}
+.c2o-blockdesc:hover:not(:disabled) { background: var(--surface-2); }
+.c2o-blockdesc:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.c2o-blockdesc--empty { color: var(--interactive); text-decoration: underline dotted; cursor: pointer; }
+.c2o-blockdesc__input { flex-basis: 100%; width: 100%; font-size: var(--fs-label); }
+
+/* WCAG 2.5.8: the week-ahead and "Show everything" boxes meet the 24 px target size with their spacing */
+.c2o-guide input[type="checkbox"] { inline-size: 18px; block-size: 18px; margin: 3px; flex: none; }

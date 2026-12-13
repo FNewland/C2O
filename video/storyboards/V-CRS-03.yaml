@@ -2,9 +2,10 @@
 # decides, the evening of 22 February, the team report, and the marking. Homework of week 3 (opens
 # with the week 3 notice, 25 January). Animated page video/explainers/pdr.html: renders now.
 id: V-CRS-03
+
 new_id: NEW-PDR
 week: 4
-length_min: 6
+length_min: 4
 audience: all
 waits_on: []
 title:
@@ -37,19 +38,12 @@ steps:
     say:
       en: >-
         A preliminary design review, or PDR, asks whether a design is complete and
-        consistent enough to move on to detailed design. Four things must hold: the
-        requirements are settled and traced; each subsystem has a design that meets them
-        with margin; the interfaces between subsystems are known and agreed by both
-        sides; and the main risks each have an owner. A review board asks questions and
+        consistent enough to move on to detailed design. For that, the requirements are settled and traced; each subsystem has a design that meets them with margin; the interfaces between subsystems are known and agreed by both sides; the main risks each have an owner; and every requirement says how it will be verified. A review board asks questions and
         ends with an outcome: go, go with actions, or no go. Every action has an owner
         and a date. Our PDR closes the design half of the course.
       fr: >-
         Une revue de conception préliminaire, la PDR, demande si une conception est
-        assez complète et cohérente pour passer à la conception détaillée. Quatre
-        conditions doivent tenir : les exigences sont arrêtées et tracées ; chaque
-        sous-système a une conception qui les tient avec marge ; les interfaces entre
-        sous-systèmes sont connues et acceptées des deux côtés ; et les principaux
-        risques ont chacun un responsable. Un comité de revue pose des questions et
+        assez complète et cohérente pour passer à la conception détaillée. Pour cela, les exigences sont arrêtées et tracées ; chaque sous-système a une conception qui les tient avec marge ; les interfaces entre sous-systèmes sont connues et acceptées des deux côtés ; les principaux risques ont chacun un responsable ; et chaque exigence dit comment elle sera vérifiée. Un comité de revue pose des questions et
         conclut : go, go avec actions, ou no go. Chaque action a un responsable et une
         date. Notre PDR clôt la moitié conception du cours.
     do:
@@ -135,22 +129,11 @@ steps:
     say:
       en: >-
         The report is one document for the class, due on Thursday 25 February at 23:59.
-        Section one, by the team leader and Systems, covers the mission as a whole.
-        Sections two to ten are one per subsystem, each written and named by its
-        subteam: what the subsystem must do, the design and one alternative considered,
-        the numbers and their assumptions, the interfaces, the open points and risks,
-        and the board's two actions with your answer to each. The annex is the review
-        package exported from SpaceCDF. The last section is one note on the use of AI
+        Section one, by the team leader and Systems, covers the mission as a whole, with the verification matrix in summary and the model philosophy. Sections two to ten are one per subsystem, each written and named by its subteam: what the subsystem must do, the design and one alternative considered, the numbers and their assumptions, the interfaces, how each requirement will be verified, the open points and risks, and the board's two actions with your answer to each. The annex is the review package exported from SpaceCDF, with the verification matrix and the test plan as the team corrected it. The last section is one note on the use of AI
         for the team.
       fr: >-
         Le rapport est un document unique pour la classe, à remettre le jeudi 25 février
-        à 23 h 59. La section un, par le chef d’équipe et l’ingénierie système, couvre
-        la mission dans son ensemble. Les sections deux à dix, une par sous-système,
-        sont rédigées et signées par chaque sous-équipe : ce que le sous-système doit
-        faire, la conception et une variante étudiée, les nombres et leurs hypothèses,
-        les interfaces, les points ouverts et les risques, et les deux actions du comité
-        avec votre réponse à chacune. L’annexe est le dossier de revue exporté de
-        SpaceCDF. La dernière section est une note unique sur l’usage de l’IA pour
+        à 23 h 59. La section un, par le chef d’équipe et l’ingénierie système, couvre la mission dans son ensemble, avec la matrice de vérification en résumé et la philosophie des modèles. Les sections deux à dix, une par sous-système, sont rédigées et signées par chaque sous-équipe : ce que le sous-système doit faire, la conception et une variante étudiée, les nombres et leurs hypothèses, les interfaces, la façon dont chaque exigence sera vérifiée, les points ouverts et les risques, et les deux actions du comité avec votre réponse à chacune. L’annexe est le dossier de revue exporté de SpaceCDF, avec la matrice de vérification et le plan d’essais tel que l’équipe l’a corrigé. La dernière section est une note unique sur l’usage de l’IA pour
         l’équipe.
     do:
       - {js: 'EX.play(''report'', ${say})'}
@@ -177,8 +160,7 @@ steps:
         and Systems. The report is ten percent: each subteam is marked on its own
         section and on the whole. Your individual reflection on the design process, the
         design tool and the course so far is five percent, with its own template, due
-        the same Thursday. The marks use six rows of the programme rubric, shown on the
-        screen. The brief, the report template and the rubric are on the course site.
+        the same Thursday. The marks use rows of the programme rubric, including row 1.3 on verification, shown on the screen. The brief, the report template and the rubric are on the course site.
       fr: >-
         La PDR compte pour un quart de la note du cours, en trois parties. La
         présentation vaut dix pour cent, notée par sous-équipe, le niveau supérieur
@@ -186,8 +168,7 @@ steps:
         pour cent : chaque sous-équipe est notée sur sa section et sur l’ensemble. Votre
         réflexion individuelle sur le processus de conception, l’outil et le cours
         jusqu’ici vaut cinq pour cent, avec son propre gabarit, à remettre le même
-        jeudi. La notation s’appuie sur six lignes de la grille du programme, affichées
-        à l’écran. Les consignes, le gabarit du rapport et la grille sont sur le site du
+        jeudi. La notation s’appuie sur des lignes de la grille du programme, dont la ligne 1.3 sur la vérification, affichées à l’écran. Les consignes, le gabarit du rapport et la grille sont sur le site du
         cours.
     do:
       - {js: 'EX.play(''marking'', ${say})'}

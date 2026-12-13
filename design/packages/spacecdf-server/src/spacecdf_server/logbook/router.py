@@ -116,8 +116,47 @@ def delete_logbook(request: Request, response: Response):
     return {"ok": True, "deleted": store.delete_all(ident.person_id)}
 
 
+async def _mirror_decision(request: Request, entry: Any) -> None:
+    """WP6: a decision recorded while a study is open is copied to the study decision log
+    (seats/decision_log.py) with the person and the active role, so the weekly decision-log
+    export does not depend on this logbook's 48-hour retention. Never fails the request."""
+    try:
+        if not isinstance(entry, dict) or entry.get("kind") != "decision":
+            return
+        sid = (entry.get("context") or {}).get("study_id")
+        if not sid:
+            return
+        from ..routers.studies import get_study_store
+        if get_study_store().get(sid) is None:
+            return
+        from ..seats import decision_log as dl
+        from ..seats.service import seat_ctx
+        ctx = await seat_ctx(request, sid)
+        if ctx.person.anonymous:
+            return
+        ref = f"logbook:{entry.get('id')}"
+        f = dl.from_logbook(entry)
+        existing = [e for e in await dl.list_entries(sid, person_id=ctx.person.id) if e["source_ref"] == ref]
+        if existing:
+            await dl.update_entry(existing[0]["id"], {k: f[k] for k in ("subject", "choice", "rationale", "ai_use",
+                                                                         "alternatives")})
+        else:
+            await dl.add_entry(sid, person=ctx.person, seat_id=ctx.active or "", kind="record", source_ref=ref,
+                               ts=parse_ts(entry.get("ts")), **f)
+    except Exception:  # noqa: BLE001
+        import logging
+        logging.getLogger(__name__).warning("decision not mirrored to the study log", exc_info=True)
+
+
 @router.post("/entries", status_code=201)
-def add_entry(request: Request, response: Response, body: Any = Body(...)):
+async def add_entry(request: Request, response: Response, body: Any = Body(...)):
+    from starlette.concurrency import run_in_threadpool
+    entry = await run_in_threadpool(_add_entry_sync, request, response, body)
+    await _mirror_decision(request, entry)
+    return entry
+
+
+def _add_entry_sync(request: Request, response: Response, body: Any):
     ident = identify(request)
     try:
         if isinstance(body, dict):
@@ -140,7 +179,15 @@ def add_entry(request: Request, response: Response, body: Any = Body(...)):
 
 
 @router.patch("/entries/{entry_id}")
-def edit_entry(entry_id: str, request: Request, response: Response, body: Any = Body(...)):
+async def edit_entry(entry_id: str, request: Request, response: Response, body: Any = Body(...)):
+    from starlette.concurrency import run_in_threadpool
+    entry = await run_in_threadpool(_edit_entry_sync, entry_id, request, response, body)
+    if isinstance(entry, dict):
+        await _mirror_decision(request, entry)
+    return entry
+
+
+def _edit_entry_sync(entry_id: str, request: Request, response: Response, body: Any):
     ident = identify(request)
     try:
         if not isinstance(body, dict):
@@ -192,7 +239,11 @@ _WS_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 @router.get("/export")
 def export_logbook(request: Request, format: str = Query("md"), lang: str | None = Query(None),
                    tz: str | None = Query(None), worksheet: str | None = Query(None),
-                   study_id: str | None = Query(None), inline: int = Query(0)):
+                   study_id: str | None = Query(None), inline: int = Query(0),
+                   frm: str | None = Query(None, alias="from"), to: str | None = Query(None)):
+    """WP6: ``from`` / ``to`` (YYYY-MM-DD, Toronto days, ``to`` inclusive) keep the entries of that
+    period (the weekly submission); with ``study_id`` the header names the person, their roles and
+    the mission, and the file is named by WP1's rule ``ON27_W<week>_DL_<Family>_<Given>.<fmt>``."""
     ident = identify(request)
     fmt = format if format in export_mod.RENDERERS else None
     if fmt is None:
@@ -203,19 +254,32 @@ def export_logbook(request: Request, format: str = Query("md"), lang: str | None
     now = now_utc()
     f = store.folded(ident.person_id)
     entries = list(f.entries.values())
+    rng = _range(frm, to)
+    if rng is None:
+        return _error(LogbookError(400, "from and to must be dates (YYYY-MM-DD)"), request, ident)
+    start, end = rng
+    if start or end:
+        entries = [e for e in entries if (not start or (parse_ts(e.get("ts")) or now) >= start)
+                   and (not end or (parse_ts(e.get("ts")) or now) <= end)]
+    who = _who(request, ident, study_id, lg)
     lookup = ws_mod.lookup()
     decisions = dec_mod.localised(lg, entries, study_id, lookup)
     render, media = export_mod.RENDERERS[fmt]
-    text = render(entries=entries, person_label=ident.label(lg), exported_at=now,
+    text = render(entries=entries, person_label=who["label"] or ident.label(lg), exported_at=now,
                   expires_at=store.expires_at(f), retention_h=store.retention_h, lang=lg,
                   lookup=lookup, tz=export_mod.zone(tz), decisions=decisions, worksheet=worksheet,
                   parts_of=ws_mod.parts())
     # Only the whole logbook counts as "downloaded": one worksheet (or a copy
     # to the clipboard) leaves the rest of it unsaved.
-    if f.entries and not worksheet:
+    if f.entries and not worksheet and not (start or end):
         store.mark_downloaded(ident.person_id, fmt, now=now)
     stem = f"c2o-{worksheet}" if worksheet else "c2o-logbook"
     name = f"{stem}-{now.strftime('%Y%m%d-%H%M')}.{fmt}"
+    if study_id and not worksheet and who["name"]:
+        from ..seats import decision_log as dl
+        fam, giv = dl.split_name(who["name"], who.get("roster"))
+        week = dl.week_of(((end or now).astimezone(dl.TZ)).date())
+        name = dl.file_name(scope="person", week=week, fmt=fmt, family=fam, given=giv)
     resp = Response(content=text.encode("utf-8"), media_type=media, headers={
         "Content-Disposition": f'{"inline" if inline else "attachment"}; filename="{name}"',
         "Cache-Control": "no-store",
@@ -224,20 +288,69 @@ def export_logbook(request: Request, format: str = Query("md"), lang: str | None
     return resp
 
 
+def _range(frm: str | None, to: str | None):
+    from datetime import date, datetime as _dt, time as _time, timezone as _tz
+    from zoneinfo import ZoneInfo
+    tz = ZoneInfo("America/Toronto")
+    try:
+        start = _dt.combine(date.fromisoformat(frm), _time(0, 0), tz).astimezone(_tz.utc) if frm else None
+        end = _dt.combine(date.fromisoformat(to), _time(23, 59, 59), tz).astimezone(_tz.utc) if to else None
+    except ValueError:
+        return None
+    return start, end
+
+
+def _who(request: Request, ident: Identity, study_id: str | None, lang: str) -> dict:
+    """Name, roles and mission for the export header (seat identity of the same request)."""
+    from ..seats import config as seat_cfg, roles as rl, store as seat_store
+    from ..seats.identity import person_from_headers
+    p = person_from_headers(request.headers)
+    out: dict = {"name": "" if p.anonymous or p.name == "Guest" else p.name, "label": "", "roster": None}
+    if not study_id:
+        return out          # the export keeps the account (or "this browser") as before
+    state = seat_store.peek_team(study_id) or {}
+    out["roster"] = (state.get("roster") or {}).get(p.id)
+    roles = [r for r in rl.roles(state) if r["key"] in rl.roles_of_person(state, p.id)] if state.get("enabled") else []
+    mission = ""
+    try:
+        from ..routers.studies import get_study_store
+        st = get_study_store().get(study_id)
+        mission = getattr(st, "name", "") or ""
+    except Exception:  # noqa: BLE001
+        pass
+    parts = [out["name"] or ident.label(lang)]
+    if roles:
+        parts.append(", ".join(r["label"].get(lang) or r["key"] for r in roles))
+    if mission:
+        parts.append(mission)
+    out["label"] = " · ".join(parts)
+    return out
+
+
 @router.get("/decisions")
 def get_decisions(request: Request, response: Response, study_id: str | None = Query(None),
-                  lang: str | None = Query(None), gate: str | None = Query(None)):
+                  lang: str | None = Query(None), gate: str | None = Query(None),
+                  level: str | None = Query(None), seat: str | None = Query(None)):
     """The decision catalogue in ``lang``, with this person's status for ``study_id``.
 
     ``gate`` (a UI gate id, ``mcr`` = MDR): adds ``due`` — the decisions that
     must be recorded by that review (cumulative), for the gate review panel.
+    WP6: every decision carries a ``level`` (from its owning seat: mission, system or subsystem);
+    ``level`` (mission … unit) and ``seat`` narrow the list to the level and role in work.
     """
+    from ..seats.roles import norm_level, seat_level
     ident = identify(request)
     _set_cookie(request, response, ident)
     lg = _lang(lang)
     entries = list(store.folded(ident.person_id).entries.values())
     profile = _study_gate_profile(study_id)
     out = dec_mod.localised(lg, entries, study_id, ws_mod.lookup(), profile=profile)
+    for d in out.get("decisions") or []:
+        d.setdefault("level", seat_level(d.get("seat")) or "mission")
+    lv = norm_level(level) if level else None
+    if lv or seat:
+        out["decisions"] = [d for d in out.get("decisions") or []
+                            if (not lv or d["level"] == lv) and (not seat or d.get("seat") == seat)]
     from ..services import gate_profiles as gp
     pg = gp.gate_of(profile, gate) if gate else None
     if pg:

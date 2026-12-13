@@ -84,32 +84,31 @@ def test_map_targets_exist():
 
 
 def test_procedure_worksheets_follow_the_id_convention():
-    """NOM-001 -> WB-5.4-N001, LEOP-00x -> WB-5.5-L00x, COM-0xx -> WB-5.6-C0xx."""
+    """NOM-0xx -> WB-<week>-N0xx, LEOP-00x -> WB-<week>-L00x, COM-0xx -> WB-9-C0xx (winter 2027 ids)."""
     mp = yaml.safe_load(MAP.read_text(encoding="utf-8"))["worksheets"]
     for wid, spec in mp.items():
-        m = re.fullmatch(r"WB-5\.\d-([NLC])(\d{3})", wid)
+        m = re.fullmatch(r"WB-\d+-([NLC])(\d{3})", wid)
         if not m:
             continue
         procs = spec.get("procedures") or []
         assert any(p.endswith(m.group(2)) for p in procs), (wid, procs)
-    assert mp["WB-5.4-N001"]["procedures"] == ["NOM-001"]
-    assert mp["WB-5.4-C003"]["procedures"] == ["CTG-003"]
-    assert mp["WB-5.4-N012"]["procedures"] == ["NOM-012"]
-    for n in ("1", "2", "3", "5", "6", "7"):
-        assert mp[f"WB-5.5-L00{n}"]["procedures"] == [f"LEOP-00{n}"]
+    assert mp["WB-10-N001"]["procedures"] == ["NOM-001"]
+    assert mp["WB-A-CTG-003"]["procedures"] == ["CTG-003"]
+    assert mp["WB-10-N012"]["procedures"] == ["NOM-012"]
+    for n, week in (("1", 7), ("2", 8), ("3", 8), ("5", 8), ("6", 8), ("7", 8)):
+        assert mp[f"WB-{week}-L00{n}"]["procedures"] == [f"LEOP-00{n}"]
 
 
 def test_appendix_sheets_checklists_and_log_grids_parse():
     """WB-B / WB-C are appendices without card sub-headings; WB-C is a ☐
-    checklist; WB-5.7-FR has a log grid whose bare row labels need columns."""
+    checklist; WB-12-FR has a log grid whose bare row labels need columns."""
     sheets = {w["id"]: w for w in yaml.safe_load(GENERATED.read_text(encoding="utf-8"))["worksheets"]}
-    for wid in ("WB-5.4-VL", "WB-5.7-WI", "WB-5.7-FR", "WB-B", "WB-C"):
+    for wid in ("WB-7-VL", "WB-12-WI", "WB-12-FR", "WB-B", "WB-C"):
         assert wid in sheets, wid
     c = sheets["WB-C"]["questions"]
-    assert sum(q["kind"] == "check" for q in c) >= 30
-    fr = [q["text"]["en"] for q in sheets["WB-5.7-FR"]["questions"]]
-    assert "Wed — Anomaly · Procedure · Outcome · Root cause" in fr
-    assert "Wed" not in fr
-    assert any(t.startswith("Section 6") for t in fr)
-    # the graded gate quiz and the anonymous evaluation never become records
-    assert "WB-5.4-Q" not in sheets and "WB-5.7-CE" not in sheets
+    assert sum(q["kind"] == "check" for q in c) >= 20
+    fr = [q["text"]["en"] for q in sheets["WB-12-FR"]["questions"]]
+    assert "Time · Decision · Who made it · Information we had · What we learned afterwards" in fr
+    assert any(t.startswith("Section 5") for t in fr)
+    # the November quiz sheet and the anonymous evaluation are gone from the winter 2027 workbook
+    assert not any(w.startswith("WB-5.") for w in sheets)

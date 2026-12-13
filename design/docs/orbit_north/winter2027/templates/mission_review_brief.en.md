@@ -6,14 +6,16 @@
 
 **Weight.** {{weight:A8}}.
 
+{{grad:A8}}
+
 ## What to cover
 
 The simulation you ran, and what worked well or badly as a team.
 
 | Part | Minutes | Content |
 |---|---|---|
-| The session | 3 | The phase you flew, the cards, the timeline of the evening in one picture. |
-| What happened | 5 | The two or three moments that mattered most: what you saw, what you decided, what resulted. Include the failures as you understood them at the time, then what they turned out to be. |
+| The session | 3 | The day you flew, the cards, the timeline of the evening in one picture. |
+| What happened | 5 | The two or three moments that mattered most: what you saw, what you decided, what resulted. Include what was unexpected as you understood it at the time, then what it turned out to be. |
 | The team | 5 | What worked well as a team and what worked badly, each with evidence from your logs and from the observers' critique reports. |
 | Next time | 2 | What you would change before flying again: in the team, in the procedures, in the spacecraft design. |
 

@@ -6,6 +6,8 @@ Semaine 8 : {{submit:HW08-OBS}}
 
 Semaine 9 : {{submit:HW09-OBS}}
 
+{{grad:A5}}
+
 **Nom :** ____________________  **Mon équipe :** Grenat / Gris  **Poste observé :** ____________________  **Opérateurs observés :** ____________________
 
 | Heure | Fiche et étape | Ce qui s'est passé (ce que la télémesure ou l'équipe a montré) | Ce que l'opérateur a fait ou dit | Effet | Étiquette |

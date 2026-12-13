@@ -12,7 +12,7 @@ week: 5
 length_min: 5
 audience: all
 waits_on: [WP6]
-hold: "capture after WP6 lands: review-package and decision-log exports"
+hold: "WP6 landed on 11 December: write the browser actions against Export › Design Reviews › PDR review data pack and the decision-log export, then check with a silent take"
 title:
   en: "Exporting content from SpaceCDF for the PDR"
   fr: "Exporter depuis SpaceCDF pour la PDR"
@@ -134,15 +134,13 @@ steps:
         Some parts of the report only your subteam can write: the argument that links
         the numbers together, why the rejected alternative lost, the story of an
         interface you negotiated, the open points in your own words, your answers to the
-        board's two actions after the review, and the note on the use of AI. Plan who
-        writes each part before the review, not after it.
+        board's two actions after the review, and the note on the use of AI. Agree who writes each part before the review.
       fr: >-
         Certaines parties du rapport, seule votre sous-équipe peut les rédiger : le
         raisonnement qui relie les nombres entre eux, la raison du rejet de la variante
         écartée, l’histoire d’une interface négociée, les points ouverts dans vos
         propres mots, vos réponses aux deux actions du comité après la revue, et la note
-        sur l’usage de l’IA. Prévoyez qui rédige chaque partie avant la revue, et non
-        après.
+        sur l’usage de l’IA. Convenez de qui rédige chaque partie avant la revue.
     do:
       - {wait: 1.0}
     question:
@@ -159,21 +157,18 @@ steps:
   - id: where
     title: {en: "Where each export goes", fr: "La place de chaque export"}
     capture: >-
-      Report template sections 2.3, 2.4, 2.5 and 11 with the matching export file beside
+      Report template sections 2.3 to 2.6 and 11 with the matching export file beside
       each (a still or an overlay).
     say:
       en: >-
         Each export has a place in the report template. Your subsystem's budget lines
-        and their assumptions go in section 2.3, the interfaces in 2.4, the open points
-        and risks in 2.5. The full review data pack is the annex. Save the exports where
+        and their assumptions go in section 2.3, the interfaces in 2.4, how each requirement will be verified in 2.5, the open points and risks in 2.6. The full review data pack is the annex, with the verification matrix and the test plan as the team corrected it. Save the exports where
         your subteam can reach them, with the subsystem in the file name, and give your
         slides to the team leader in time for the merged deck, which is due at noon on
         the day of the review.
       fr: >-
         Chaque export a sa place dans le gabarit du rapport. Les lignes de bilan de
-        votre sous-système et leurs hypothèses vont en section 2.3, les interfaces en
-        2.4, les points ouverts et les risques en 2.5. Le dossier de revue complet
-        constitue l’annexe. Enregistrez les exports là où votre sous-équipe peut les
+        votre sous-système et leurs hypothèses vont en section 2.3, les interfaces en 2.4, la vérification de chaque exigence en 2.5, les points ouverts et les risques en 2.6. Le dossier de revue complet constitue l’annexe, avec la matrice de vérification et le plan d’essais tel que l’équipe l’a corrigé. Enregistrez les exports là où votre sous-équipe peut les
         trouver, avec le sous-système dans le nom du fichier, et remettez vos
         diapositives au chef d’équipe à temps pour le diaporama commun, dû à midi le
         jour de la revue.

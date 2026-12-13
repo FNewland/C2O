@@ -181,16 +181,16 @@ Two consequences follow. First, by the time the ground sees an alarm at level 2,
 
 ### 17.3.2 On-board monitoring
 
-The on-board monitoring service (service 12 of the Packet Utilisation Standard, PUS) checks parameters against limits on every processing cycle, between contacts as well as during them. EOSAT-1 carries 41 monitoring definitions. Most are absolute bands with a warning level and an alarm level: battery state of charge, bus voltage, battery temperature, wheel speeds, attitude error, star tracker status, gyro bias, payload and focal-plane temperatures, power-amplifier temperature, computer load, reboot count, memory errors, storage fill. Propulsion is the exception that teaches the most: besides its bands, tank pressure has a *rate-of-change* check, because a leak shows up as a pressure that changes too fast long before it shows up as a pressure out of band.
+The on-board monitoring service (service 12 of the Packet Utilisation Standard, PUS) checks parameters against limits on every processing cycle, between contacts as well as during them. EOSAT-1 carries 38 monitoring definitions. Most are absolute bands with a warning level and an alarm level: battery state of charge, bus voltage, battery temperature, wheel speeds, attitude error, star tracker status, gyro bias, payload and focal-plane temperatures, power-amplifier temperature, computer load, reboot count, memory errors, storage fill. The thruster shows how two levels on one parameter share the work. The iodine reservoir temperature has a warning band of −20 to 105 °C and an alarm limit of 110 °C, a few kelvin below the 113.7 °C at which iodine melts, and an event-action rule watches both and aborts the arc. The other propulsion monitors watch the iodine remaining (warning below 40 g), the specific-impulse estimate (below 900 s, the sign of low thrust) and the velocity change left (below 40 m/s, the disposal reserve). An iodine loss has no monitor of its own. The ground finds it by comparing the iodine trend with the firing log.
 
 When a monitored parameter crosses a limit, the spacecraft sends a monitoring report and an event report. The ground's own limits on the same parameter may sit at the same value or deliberately ahead of it (Chapter 6 §6.6.2).
 
 Two things about on-board monitoring matter at the console.
 
-- **A monitor can drive an action.** An event-action rule can be armed by a monitor rather than by an event. Disabling a monitor, for a test or because it is noisy, therefore disables without notice any autonomy that hangs off it. On EOSAT-1 the rules for wheel over-speed, star tracker blinding, momentum saturation, the over-temperatures of the battery, computer, power amplifier and focal plane, repeated reboots, memory errors, computer overload, a full payload store, image checksum errors, and the burn aborts on attitude error and tank pressure all hang off monitors.
+- **A monitor can drive an action.** An event-action rule can be armed by a monitor rather than by an event. Disabling a monitor, for a test or because it is noisy, therefore disables without notice any autonomy that hangs off it. On EOSAT-1 the rules for wheel over-speed, star tracker blinding, momentum saturation, the over-temperatures of the battery, computer, power amplifier and focal plane, repeated reboots, memory errors, computer overload, a full payload store, image checksum errors, and the arc aborts on attitude error and on a reservoir out of band all hang off monitors.
 - **Persistence filters transients.** A definition can require the condition to persist for a number of checks before it reports. A parameter that crosses its limit for less than that will not trigger a response, which is why a short excursion seen on the ground may have no matching on-board event.
 
-*[Source: sim/configs/eosat1/monitoring/s12_definitions.yaml (41 definitions; check types; tank-pressure rate check); monitoring/s19_rules.yaml header (trigger kinds); manual/08_fdir.md §11]*
+*[Source: sim/configs/eosat1/monitoring/s12_definitions.yaml (38 definitions; check types; propulsion: reservoir band and over-temperature on 0x0B04, iodine, specific impulse, velocity change); monitoring/s19_rules.yaml header (trigger kinds) and rules 8001–8002; manual/08_fdir.md §11]*
 
 ### 17.3.3 Event-action rules
 
@@ -489,7 +489,7 @@ Mars Climate Orbiter was lost at Mars orbit insertion on 23 September 1999. NASA
 | Contingency and emergency | Defined by time: will the spacecraft be safe at the next contact if nothing more is done? If not, the FD takes direct control |
 | Severity | Green, yellow, orange, red, as in *Concurrent Spacecraft Design*; about consequences, declared by the FD |
 | Method | Detect, make safe, diagnose, recover, close out; safe before the cause is known, recovered only after |
-| Fault management | Four levels; by the time the ground sees an alarm the spacecraft has usually acted. EOSAT-1: 41 monitors, 30 event-action rules (29 enabled), a power ladder of 11 rungs, threshold rules at three levels, a 24 h command-loss switch |
+| Fault management | Four levels; by the time the ground sees an alarm the spacecraft has usually acted. EOSAT-1: 38 monitors, 30 event-action rules (29 enabled), a power ladder of 11 rungs, threshold rules at three levels, a 24 h command-loss switch |
 | Levels | Fault-management level, rule level, FDIR alert level and anomaly severity are different numbers: say which |
 | Ground or spacecraft | Rule out the ground first; EOSAT-1's UHF beacon is an independent witness; the database and the team's own commands are part of the ground |
 | Cascades | Find the first event, which may come before the first alarm; the spacecraft's own responses are links of the chain; look for a second fault in the transition |

@@ -139,7 +139,7 @@ def _rec(store, key, result, *, part=None, order=0, step="", values=None, note="
         check["part"] = part
     return store.add(P, {"kind": "worksheet", "tool": "mcs", "text": f"{key} — {result}",
                          "context": {"procedure": "COM-006", "step": step or key},
-                         "worksheet": {"id": "WB-5.6-C006", "q": key, "instance": "1",
+                         "worksheet": {"id": "WB-9-C006", "q": key, "instance": "1",
                                        "checked": result not in ("open", "fail", "skip", "nogo")},
                          "check": check})
 
@@ -185,7 +185,7 @@ def test_export_prints_the_filled_card(store):
     html = to_html(summary, P, now=NOW)
     assert "<h4>Decisions recorded on this card</h4>" in html
     # one sheet only ("This sheet"): the card's decisions stay with it
-    one = build_document(summary, P, now=NOW, sheet="WB-5.6-C006")
+    one = build_document(summary, P, now=NOW, sheet="WB-9-C006")
     assert one["sheets"][0]["runs"][0]["decisions"] and not one["log"]
 
 

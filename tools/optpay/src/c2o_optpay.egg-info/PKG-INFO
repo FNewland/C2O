@@ -1,0 +1,19 @@
+Metadata-Version: 2.4
+Name: c2o-optpay
+Version: 0.1.0
+Summary: C2O tool T15: optical payload budgets (imaging geometry, along-track sampling, radiometry and SNR, MTF at Nyquist, data rate and volume) for volume P1 and volumes S4 and S6.
+Author: Franz Newland
+License: MIT
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: c2o-core
+Requires-Dist: numpy
+Requires-Dist: scipy
+Requires-Dist: pyyaml
+Requires-Dist: matplotlib
+Provides-Extra: test
+Requires-Dist: pytest; extra == "test"
+Provides-Extra: mtf
+Requires-Dist: prysm; extra == "mtf"
+Provides-Extra: optics
+Requires-Dist: rayoptics; extra == "optics"

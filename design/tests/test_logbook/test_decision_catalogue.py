@@ -21,6 +21,9 @@ CAT = DESIGN / "configs" / "worksheets" / "decision_catalogue.yaml"
 WB = DESIGN / "configs" / "worksheets" / "learner_workbook.yaml"
 FRONTEND = DESIGN / "frontend" / "src"
 NNBSP = " "
+#: Worksheets of the November 2026 workbook, whose numbers the decision ids keep.
+NOVEMBER_WORKSHEETS = {"1.2", "1.3", "1.4", "2.1", "2.2", "2.3", "2.4", "3.1", "3.2", "3.3", "3.4",
+                       "4.1", "4.2", "4.3", "4.4", "5.1", "5.2"}
 
 
 def _cat() -> dict:
@@ -61,7 +64,9 @@ def test_ids_unique_and_well_formed():
         assert re.fullmatch(r"D-(\d\.\d|GATE|CDR)-[A-Z]+", d["id"]), d["id"]
         if d["id"].startswith(("D-GATE", "D-CDR")):
             continue
-        assert d["part"].startswith(f"LW-{d['id'].split('-')[1]}/"), f"{d['id']} id says its worksheet: {d['part']}"
+        # The number in an id is the worksheet of the November 2026 workbook and stays as it was (ids are
+        # stored in logbooks and named in the frontend); `part` gives the winter 2027 worksheet.
+        assert d["id"].split("-")[1] in NOVEMBER_WORKSHEETS, d["id"]
 
 
 def test_bilingual_and_french_typography():
@@ -133,10 +138,11 @@ def test_capture_points_exist_in_the_frontend_and_back():
 
 
 def test_every_decision_worksheet_is_covered():
-    """Each design worksheet that asks for decisions (1.2 … 5.2) has at least one in the catalogue."""
+    """Each design worksheet that asks for decisions (winter 2027 numbering) has at least one in the catalogue."""
     covered = {d["part"].split("/")[0] for d in _cat()["decisions"] if d["part"]}
-    expected = {"LW-1.2", "LW-1.3", "LW-1.4", "LW-2.1", "LW-2.2", "LW-2.3", "LW-2.4", "LW-3.1", "LW-3.2",
-                "LW-3.3", "LW-3.4", "LW-4.1", "LW-4.2", "LW-4.3", "LW-4.4", "LW-5.1", "LW-5.2"}
+    expected = {"LW-1.1", "LW-1.2", "LW-1.3", "LW-1.5", "LW-2.1", "LW-2.2", "LW-2.3", "LW-2.4", "LW-2.5",
+                "LW-3.2", "LW-3.3", "LW-3.4", "LW-3.5", "LW-3.6", "LW-3.7", "LW-4.1", "LW-4.2", "LW-4.4",
+                "LW-5.1", "LW-5.2", "LW-5.3", "LW-5.4"}
     assert expected <= covered, expected - covered
 
 

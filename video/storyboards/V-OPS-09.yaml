@@ -1,6 +1,6 @@
 # Week 5 — LEOP-003: check the GPS fix, read the position and altitude against
 # the check band, and declare the end of LEOP. From card-LEOP-003. Nominal card.
-# Prepares WB-5.5-L003 steps 1, 2 and 7.
+# Prepares WB-8-L003 steps 1, 2 and 7.
 id: V-OPS-09
 week: 9
 audience: all
@@ -14,7 +14,7 @@ apps:
   mcs: default
 fresh_stack: sim
 ties:
-  worksheets: [WB-5.5-L003, WB-5.5-L003/q1, WB-5.5-L003/q2, WB-5.5-L003/q7]
+  worksheets: [WB-8-L003, WB-8-L003/q1, WB-8-L003/q2, WB-8-L003/q7]
   cards: [LEOP-003]
 sources:
   - sim/configs/eosat1/procedures/leop/initial_orbit_determination.md (LEOP-003)
@@ -93,7 +93,7 @@ steps:
       - highlight: {target: {css: "#page-aocs tr[data-param='0x0212']"}, seconds: 3}
     question:
       type: multichoice
-      worksheet: WB-5.5-L003/q2
+      worksheet: WB-8-L003/q2
       text:
         en: "The GPS altitude reads 552 km. What do you do?"
         fr: "L’altitude GPS affiche 552 km. Que faites-vous ?"
@@ -156,7 +156,7 @@ steps:
       - highlight: {target: {css: "#proc-doc section[data-pc-step='s7']"}, seconds: 3.5, point: false}
     question:
       type: reflect
-      worksheet: WB-5.5-L003/q7
+      worksheet: WB-8-L003/q7
       text:
         en: "Before you poll for the end of LEOP, which position would you ask first, and what would make you say NO-GO?"
         fr: "Avant le tour de GO pour la fin de la LEOP, quel poste interrogeriez-vous en premier, et qu’est-ce qui vous ferait dire NO-GO ?"

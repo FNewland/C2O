@@ -14,6 +14,7 @@ import io
 from collections import Counter
 
 from tests.fixtures.nfi import load, seed_nfi
+from tests.fixtures.nfi.seed import record_stage
 
 
 STAGES = ("PRR", "SRR", "PDR", "CDR", "QR", "AR", "IOV")
@@ -51,7 +52,8 @@ async def test_vp_lists_models_tests_and_every_item_by_stage(client):
     assert len(ait["tests"]) == len(plan["events"]) == 75
     by_code = {t["code"]: t for t in ait["tests"]}
     an_bud = next(e for e in plan["events"] if e["id"] == "AN-BUD")
-    assert by_code["AN-BUD"]["requirement_codes"] == an_bud["requirements"] and len(an_bud["requirements"]) == 28
+    # the campaign's codes follow its entries, sorted (test_plan_store.sync_requirement_codes)
+    assert by_code["AN-BUD"]["requirement_codes"] == sorted(an_bud["requirements"]) and len(an_bud["requirements"]) == 28
     assert by_code["AN-BUD"]["category"] == "analysis"
     assert by_code["TS-PFM-VIB"]["models"] == ["PFM"] and by_code["TS-PFM-VIB"]["category"] == "environmental"
     assert by_code["IOV-SCI"]["models"] == ["flight"]
@@ -65,8 +67,11 @@ async def test_vp_lists_models_tests_and_every_item_by_stage(client):
     assert total == len(base["requirements"]) + len(base["objectives"]) + len(base["stakeholder_needs"])
     exp = _expected_stages(rows)
     assert vp["counts"]["by_stage"] == {st: exp[st] for st in STAGES if exp[st] or st not in ("PRR", "SRR")}
-    # the v2 matrix rows close at the stage the store holds (PDR 72, CDR 109 … PRR 1, SRR 1)
-    v2_stage = Counter(r["stage"] for r in plan["matrix"])
+    # the v2 matrix rows close at the stage the store holds: the plan's (PDR 72, CDR 109 … PRR 1, SRR 1)
+    # as the verification entries record it (PRR and SRR by the PDR; the must-have mission
+    # requirements' added check at acceptance or in orbit, owner ruling 1)
+    assert Counter(r["stage"] for r in plan["matrix"])["PDR"] == 72
+    v2_stage = Counter(record_stage(r["id"]) for r in plan["matrix"])
     in_matrix = {r["id"] for r in plan["matrix"]}
     got = Counter(i["stage"] for i in vp["items"] if i["code"] in in_matrix)
     assert got == v2_stage and len(plan["matrix"]) == 302

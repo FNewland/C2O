@@ -1,0 +1,72 @@
+1 Gy in rad                                      100    
+charge per um for LET 1 MeV cm2/mg in Si         0.0103652 pC/um   D3 Ch 4: 96.48 MeV cm2/mg per pC/um
+LET per pC/um                                    96.4767 MeV cm2/mg   
+D3 sector dose at OBC, 3 yr 95%                  2.90671 krad(Si)   
+solid-sphere dose 1.0 mm Al, 3 yr 95%            24.4853 krad(Si)   
+solid-sphere dose 1.0 mm Al, 2 yr 95%            17.0767 krad(Si)   
+part rating for RDM 2 at 1.0 mm                  48.9706 krad(Si)   
+GR712RC RDM at 1.0 mm                            12.2522    
+RDM of 10 krad part at 1.0 mm                    0.408408    
+RDM of 20 krad part at 1.0 mm                    0.816817    
+RDM of 50 krad part at 1.0 mm                    2.04204    
+solid-sphere dose 2.5 mm Al, 3 yr 95%            6.82102 krad(Si)   
+solid-sphere dose 2.5 mm Al, 2 yr 95%            4.84599 krad(Si)   
+part rating for RDM 2 at 2.5 mm                  13.642 krad(Si)   
+GR712RC RDM at 2.5 mm                            43.9817    
+RDM of 10 krad part at 2.5 mm                    1.46606    
+RDM of 20 krad part at 2.5 mm                    2.93211    
+RDM of 50 krad part at 2.5 mm                    7.33028    
+solid-sphere dose 4.0 mm Al, 3 yr 95%            3.15357 krad(Si)   
+solid-sphere dose 4.0 mm Al, 2 yr 95%            2.30747 krad(Si)   
+part rating for RDM 2 at 4.0 mm                  6.30714 krad(Si)   
+GR712RC RDM at 4.0 mm                            95.1303    
+RDM of 10 krad part at 4.0 mm                    3.17101    
+RDM of 20 krad part at 4.0 mm                    6.34202    
+RDM of 50 krad part at 4.0 mm                    15.8551    
+GR712RC RDM, sector dose                         103.209    
+part rating for RDM 2, sector dose               5.81342 krad(Si)   
+RDM of 20 krad part, sector dose                 6.88063    
+E4 interim requirement vs RDM2 at 2.5 mm         0.879634    
+D1 rule range over 3 yr                          3-9 krad(Si)   D3 2.5 mm value 6.82 inside
+dose share electrons at 2.5 mm                   72.1872 %   
+dose share solar protons at 2.5 mm               23.444 %   
+dose ratio 1 mm / 4 mm                           7.76431    
+check: D3 SDRAM GCR LIS rate reproduced          3.25489e-09 /bit/day   D3 value 3.2549e-09
+GR712RC SRAM GCR rate L0=0.5 LIS                 5.20783e-07 /bit/day   
+GR712RC SRAM upsets/day L0=0.5 LIS               0.225045 /day   
+GR712RC SRAM GCR rate L0=0.5 FF400               1.12992e-07 /bit/day   
+GR712RC SRAM upsets/day L0=0.5 FF400             0.048827 /day   
+GR712RC SRAM GCR rate L0=1.0 LIS                 4.1478e-07 /bit/day   
+GR712RC SRAM upsets/day L0=1.0 LIS               0.179238 /day   
+GR712RC SRAM GCR rate L0=1.0 FF400               8.53218e-08 /bit/day   
+GR712RC SRAM upsets/day L0=1.0 FF400             0.03687 /day   
+GR712RC SRAM GCR rate L0=3.0 LIS                 2.36093e-07 /bit/day   
+GR712RC SRAM upsets/day L0=3.0 LIS               0.102023 /day   
+GR712RC SRAM GCR rate L0=3.0 FF400               4.17271e-08 /bit/day   
+GR712RC SRAM upsets/day L0=3.0 FF400             0.0180315 /day   
+upper bound step sigma L0=1 LIS                  6.76443e-06 /bit/day   must exceed Weibull value
+Weibull/step ratio L0=1 LIS                      0.0613177    
+omni flux LET>1 at OBC LIS                       0.00474844 cm^-2 s^-1   
+omni flux LET>10 at OBC LIS                      7.34773e-05 cm^-2 s^-1   
+GR712RC device upsets per year L0=1 LIS          65.4666 /yr   
+Qcrit from L0=1 over 0.35 um                     3.62782 fC   
+Qcrit from L0=1 over 1.35 um                     13.993 fC   
+D3 quiet_upsets_per_day_256MB_LIS (data bits)    10.6651 /day   
+quiet_upsets_per_day_256MB_LIS incl. check bits x39/32 12.9981 /day   
+D3 quiet_upsets_per_day_256MB_FF400 (data bits)  5.19183 /day   
+quiet_upsets_per_day_256MB_FF400 incl. check bits x39/32 6.32754 /day   
+D3 sep_ww_upsets_per_day_256MB (data bits)       248.381 /day   
+sep_ww_upsets_per_day_256MB incl. check bits x39/32 302.715 /day   
+simulator upsets/day                             12.96 /day   
+simulator / physics LIS (codeword bits)          0.997069    
+simulator / physics FF400 (codeword bits)        2.04819    
+worst week / quiet LIS                           23.2892    
+trapped share of quiet LIS rate                  34.4607 %   
+trapped peak over mean along track               116.316    
+GCR polar over orbit mean                        2.8575    
+1-day series: share of >10 MeV flux in SAA box   99.8811 %   D3 7-day value 99.8 %
+1-day series: time with >10 MeV flux > 1 /cm2/s  6.52778 %   D3 7-day value 6.8 %
+1-day series: SAA passes (contiguous >1)         10 passes/day   
+COTS SDRAM SEL P(>=1) over 2 yr (2 devices, D3 assumption) 4.42197 %   
+COTS SDRAM SEL P(>=1) over 3 yr (2 devices, D3 assumption) 6.55908 %   
+GR712RC SEL test LET (no SEL)                    118 MeV cm2/mg   Sturesson 2011, 125 C

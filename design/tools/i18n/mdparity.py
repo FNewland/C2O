@@ -58,7 +58,15 @@ def norm_num(s, en=False):
 NUM_RE = re.compile(r'(?<![\w.,])\d{1,3}(?:,\d{3}){2,}(?:\.\d+)?|(?<![\w.,])\d{1,3}(?:[\u202f\u00a0 ]\d{3})+(?:[.,]\d+)?|(?<![\w])\d+(?:[.,]\d+)?')
 
 
+# Clock times and round-the-clock spans are written differently in the two languages without
+# changing their numbers: "17:00" / "17 h" (minutes ":00" and "h 00" dropped), "24/7" / "24 h/24".
+_TIME_00 = re.compile(r'(?<![\w.,:])(\d{1,2})(?::00|[\u202f\u00a0 ]?h[\u202f\u00a0 ]?00)(?![\d])')
+_ROUND_CLOCK = re.compile(r'(?<![\w.,])24[\u202f\u00a0 ]?(?:/[\u202f\u00a0 ]?7|h[\u202f\u00a0 ]?/[\u202f\u00a0 ]?24'
+                          r'(?:,?[\u202f\u00a0 ](?:et[\u202f\u00a0 ])?7[\u202f\u00a0 ]?j[\u202f\u00a0 ]?/[\u202f\u00a0 ]?7)?)(?![\d])')
+
+
 def numbers(text):
+    text = _ROUND_CLOCK.sub(' 24/24 ', _TIME_00.sub(r'\1', text))
     return Counter(norm_num(n) for n in NUM_RE.findall(text))
 
 

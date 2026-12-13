@@ -1,8 +1,16 @@
 # Mission need worksheet
 
-Week 1, in class, one per table. Each person also records the table's choices in their own logbook, with the reason.
+Week 1, in class, one per table. Each person also records the table's choices, with the reason, in the Now box of their own logbook once the class mission is open (about 20:05): entries saved inside the mission go into the decision log.
 
 **Table:** ______  **Names:** ____________________________________________
+
+## The need the class chose
+
+From the sheet of candidate needs and the needs the tables added.
+
+**The class chose:** ____________________  **Count of the vote:** ______  **Runner-up:** ____________________
+
+**I would have chosen:** ____________________ because ____________________
 
 ## 1. The need, in one sentence
 

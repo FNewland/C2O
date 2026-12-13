@@ -1,0 +1,674 @@
+{
+ "admin_today_en_1366": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 2,
+   "nodes": [
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"true\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"false\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "admin_today_en_1366|focus": [],
+ "admin_today_fr_1366": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 2,
+   "nodes": [
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"true\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "admin_classes_en_1366": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 2,
+   "nodes": [
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"true\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"false\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "admin_classes_en_1366|focus": [],
+ "admin_classes_fr_1366": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 2,
+   "nodes": [
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"true\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "admin_timetable_en_1366": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 2,
+   "nodes": [
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"true\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"false\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "admin_timetable_en_1366|focus": [],
+ "admin_timetable_fr_1366": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 2,
+   "nodes": [
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"true\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "admin_slot_dialog_en_1366": [],
+ "admin_slot_dialog_fr_1366": [],
+ "admin_missions_en_1366": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 2,
+   "nodes": [
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"true\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"false\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "admin_missions_en_1366|focus": [],
+ "admin_missions_fr_1366": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 2,
+   "nodes": [
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"true\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "admin_platform_en_1366": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 2,
+   "nodes": [
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"true\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"false\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "admin_platform_en_1366|focus": [],
+ "admin_platform_fr_1366": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 2,
+   "nodes": [
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"true\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "teach_en_1366": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 2,
+   "nodes": [
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"true\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"false\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "teach_en_1366|focus": [],
+ "teach_fr_1366": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 2,
+   "nodes": [
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"true\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "class_en_1366": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 2,
+   "nodes": [
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"true\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"false\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "class_en_1366|focus": [],
+ "class_fr_1366": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 2,
+   "nodes": [
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"true\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "welcome_en_1366": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 3,
+   "nodes": [
+    {
+     "target": ".ds-btn",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" class=\"ds-btn ghost lb-btn\" aria-controls=\"c2o-logbook\" aria-expanded=\"false\" aria-label=\"Logbook, 0 entries\" title=\"Logbook, 0 entries\">"
+    },
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"true\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"false\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "welcome_en_1366|focus": [],
+ "welcome_fr_1366": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 3,
+   "nodes": [
+    {
+     "target": ".ds-btn",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" class=\"ds-btn ghost lb-btn\" aria-controls=\"c2o-logbook\" aria-expanded=\"false\" aria-label=\"Journal de bord, 0 entrée\" title=\"Journal de bord, 0 entrée\">"
+    },
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"true\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "admin_today_en_1024": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 2,
+   "nodes": [
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"true\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"false\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "admin_today_fr_1024": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 2,
+   "nodes": [
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"true\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "admin_classes_en_1024": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 2,
+   "nodes": [
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"true\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"false\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "admin_classes_fr_1024": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 2,
+   "nodes": [
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"true\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "admin_timetable_en_1024": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 2,
+   "nodes": [
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"true\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"false\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "admin_timetable_fr_1024": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 2,
+   "nodes": [
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"true\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "admin_slot_dialog_en_1024": [],
+ "admin_slot_dialog_fr_1024": [],
+ "admin_missions_en_1024": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 2,
+   "nodes": [
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"true\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"false\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "admin_missions_fr_1024": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 2,
+   "nodes": [
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"true\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "admin_platform_en_1024": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 2,
+   "nodes": [
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"true\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"false\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "admin_platform_fr_1024": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 2,
+   "nodes": [
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"true\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "teach_en_1024": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 2,
+   "nodes": [
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"true\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"false\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "teach_fr_1024": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 2,
+   "nodes": [
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"true\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "class_en_1024": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 2,
+   "nodes": [
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"true\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"false\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "class_fr_1024": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 2,
+   "nodes": [
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"true\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "welcome_en_1024": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 3,
+   "nodes": [
+    {
+     "target": ".ds-btn",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" class=\"ds-btn ghost lb-btn\" aria-controls=\"c2o-logbook\" aria-expanded=\"false\" aria-label=\"Logbook, 0 entries\" title=\"Logbook, 0 entries\">"
+    },
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"true\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"false\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ],
+ "welcome_fr_1024": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "count": 3,
+   "nodes": [
+    {
+     "target": ".ds-btn",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" class=\"ds-btn ghost lb-btn\" aria-controls=\"c2o-logbook\" aria-expanded=\"false\" aria-label=\"Journal de bord, 0 entrée\" title=\"Journal de bord, 0 entrée\">"
+    },
+    {
+     "target": "button[data-lang=\"en\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"en\" lang=\"en\" aria-pressed=\"false\" aria-label=\"English\" title=\"English\">EN</button>"
+    },
+    {
+     "target": "button[data-lang=\"fr\"]",
+     "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name",
+     "html": "<button type=\"button\" data-lang=\"fr\" lang=\"fr\" aria-pressed=\"true\" aria-label=\"Français\" title=\"Français\">FR</button>"
+    }
+   ]
+  }
+ ]
+}

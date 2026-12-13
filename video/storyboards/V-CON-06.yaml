@@ -4,6 +4,7 @@
 # `stack up viz`). Team audience: every seat sends commands and reads S1.
 # Avoids the WB-5.4-Q categories (no limits/SID or pass-timing questions).
 id: V-CON-06
+
 week: 7
 audience: all
 title:
@@ -171,16 +172,14 @@ steps:
       en: >-
         The final example shows why telemetry verification is required. The operator commands
         DETUMBLE, the report one comma seven is received, and the mode reads DETUMBLE, so the
-        command has done what was requested. However, if the magnetometer is off, the measured
-        field is zero and the control law has no effect. For this reason the procedure checks
+        command has done what was requested. However, if the magnetometer drops out after the command, the measured field reads zero and the control law has no effect. For this reason the procedure checks
         the magnetic field rather than the report. Acceptance means that the command was
         admitted, and completion means that it was executed; only telemetry confirms that the
         spacecraft is behaving as intended.
       fr: >-
         Le dernier exemple montre pourquoi la vérification en télémesure est nécessaire.
         L’opérateur commande DETUMBLE, le rapport un virgule sept est reçu et le mode indique
-        DETUMBLE : la commande a donc fait ce qui était demandé. Cependant, si le magnétomètre
-        est éteint, le champ mesuré est nul et la loi de commande n’a aucun effet. C’est
+        DETUMBLE : la commande a donc fait ce qui était demandé. Cependant, si le magnétomètre cesse de fournir des mesures après la commande, le champ mesuré est nul et la loi de commande n’a aucun effet. C’est
         pourquoi la procédure vérifie le champ magnétique plutôt que le rapport. L’acceptation
         signifie que la commande a été admise, et la fin d’exécution qu’elle a été exécutée ;
         seule la télémesure confirme que le satellite se comporte comme prévu.

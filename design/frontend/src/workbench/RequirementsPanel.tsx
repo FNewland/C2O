@@ -4,7 +4,9 @@
  * Requirements can be:
  * - Assigned to the parent element (mission-level) OR any child element (segment-level)
  * - Typed: functional, performance, interface, regulatory, process
- * - Verified: T (test, incl. demonstration), A (analysis), R (review), I (inspection)
+ * - Verified (winter 2027): each row carries its verification entries (src/verification/): method,
+ *   level, stage, what, criterion, role, model, facility, status. The add form no longer chooses a
+ *   method: the row opens its verification after the requirement is written.
  * - Levels (W2.01): stakeholder need, mission, segment, system, subsystem, interface
  *
  * Two views: "By level" (the requirements of the focused element and its children) and
@@ -12,6 +14,7 @@
  * requirement changes arrive on the study socket (W2.08).
  */
 import { useEffect, useState } from 'react'
+import { useWhereSection } from '../where/where'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { useUIStore } from '../stores/uiStore'
@@ -21,6 +24,8 @@ import { askText, showAlert } from '../components/ui/Dialog'
 import { RecordDecision } from '../logbook'
 import { RequirementIrInfo } from './irParts'
 import { LEVEL_LABELS, LEVEL_ORDER, RequirementEditor, RequirementsTable, treeOptions, useStudyContext, type Req } from './RequirementsTable'
+import { VerificationChip, VerificationEditor } from '../verification/VerificationEditor'
+import { useMatrix } from '../verification/api'
 
 const API = '/api'
 
@@ -50,6 +55,7 @@ const SMART_CODES: Record<string, string> = {
   relevant: 'not relevant (no objective, parent or rationale)',
   traceable: 'not traceable (no objective, function or parent)',
   how: 'says HOW, not WHAT',
+  verifiable: 'verifiable: how? (no verification said, or not verifiable as written)',
   orphan: 'orphan (no parent)',
 }
 
@@ -90,6 +96,8 @@ export function RequirementsPanel() {
   })
   const chooseView = (v: 'level' | 'table') => { setView(v); try { localStorage.setItem('c2o.req.view', v) } catch { /* ignore */ } }
   const [levelFilter, setLevelFilter] = useState('')
+  // A task or a "Where in SpaceCDF" link asks for one level (requirements:stakeholder, requirements:mission …)
+  useWhereSection('requirements', sec => { if (['stakeholder', 'mission', 'segment', 'system', 'subsystem', 'interface'].includes(sec)) setLevelFilter(sec) })
   const ctx = useStudyContext(studyId)
   const seatLabel = (id?: string | null) => {
     const s = ctx.seats.find((x: any) => x.id === id)
@@ -115,7 +123,14 @@ export function RequirementsPanel() {
   const [showAdd, setShowAdd] = useState(false)
   const [newText, setNewText] = useState('')
   const [newCode, setNewCode] = useState('')
-  const [newMethod, setNewMethod] = useState('A')
+  // winter 2027: verification is written on the row after the requirement exists (VerificationEditor)
+  const [vvOpen, setVvOpen] = useState<string | null>(null)
+  const { data: matrix } = useMatrix(studyId)
+  const vvOf = (id: string) => {
+    const r = matrix?.rows.find(x => x.id === id)
+    return r ? { entries: r.entries.filter(e => e.method).length, complete: r.complete,
+      alarm: r.gaps.some(g => ['none', 'unverifiable', 'must_have_no_path'].includes(g)), unverifiable: r.verifiable === false } : undefined
+  }
   const [newReqType, setNewReqType] = useState('functional')
   const [newElementId, setNewElementId] = useState<string>(focusElementId || '')
 
@@ -136,7 +151,6 @@ export function RequirementsPanel() {
             element_id: newElementId || focusElementId || undefined,
             code: newCode || undefined,
             req_type: newReqType,
-            verification_method: newMethod,
           }),
         })
         if (!res.ok) throw new Error(await res.text())
@@ -148,19 +162,20 @@ export function RequirementsPanel() {
         body: JSON.stringify({
           study_id: studyId,
           element_id: newElementId || focusElementId || undefined,
-          level: newLevel || levelName,
+          level: newLevel || levelFilter || levelName,
           code: newCode || undefined,
           text: newText,
           req_type: newReqType,
-          verification_method: newMethod,
           status: 'draft',
         }),
       })
       if (!res.ok) throw new Error(await res.text())
       return res.json()
     },
-    onSuccess: () => {
+    onSuccess: (made: any) => {
       qc.invalidateQueries({ queryKey: ['requirements', studyId] })
+      qc.invalidateQueries({ queryKey: ['verification-matrix', studyId] })
+      if (made?.id) setVvOpen(made.id)          // say how it will be checked, next
       setNewText('')
       setNewCode('')
       setDeriveFromId(null)
@@ -190,7 +205,6 @@ export function RequirementsPanel() {
   const startDerive = (parentReq: any) => {
     setNewText(t('[Derived from {{code}}] ', { code: parentReq.code || t('parent') }))
     setNewReqType(parentReq.req_type || 'performance')
-    setNewMethod(parentReq.verification_method || 'A')
     setNewElementId(focusElementId || '')
     // A child's code extends its parent's: SR-002 → SR-002.1, SR-002.2 …
     if (parentReq.code) {
@@ -303,9 +317,7 @@ export function RequirementsPanel() {
                   <Tag title={t(reqType.label)}>{t(reqType.label)[0]}</Tag>
                   {req.level === 'interface' ? <RequirementIrInfo req={req} /> : <span className="c2o-reqs__text">{req.text}</span>}
                   <span className="c2o-reqs__meta">
-                    {req.verification_method && (
-                      <Tag title={t('Verification method')}>{VERIFICATION_METHODS[req.verification_method] ? t(VERIFICATION_METHODS[req.verification_method]) : req.verification_method}</Tag>
-                    )}
+                    <VerificationChip row={vvOf(req.id)} open={vvOpen === req.id} onOpen={() => setVvOpen(o => (o === req.id ? null : req.id))} />
                     <span className="iflex ai-c gap-1">
                       <StatusBadge status={REQ_STATUS[req.status] ?? 'neutral'}><span className="sr-only">{t('Status')}</span></StatusBadge>
                       <Select dense className="c2o-reqs__status" aria-label={t('Status of {{code}}', { code: req.code })}
@@ -340,6 +352,7 @@ export function RequirementsPanel() {
                     {t('SMART: {{list}}', { list: findings.map(c => t(SMART_CODES[c] ?? c)).join(' · ') })}
                   </div>
                 )}
+                {vvOpen === req.id && studyId && <VerificationEditor requirementId={req.id} studyId={studyId} />}
                 {editId === req.id && studyId && (
                   <RequirementEditor studyId={studyId} req={req as Req} requirements={allRequirements as Req[]}
                     elements={allElements} study={ctx.study} seats={ctx.seats} seatLabel={seatLabel}
@@ -364,7 +377,7 @@ export function RequirementsPanel() {
             </Select>
           </Field>
           <Field label={t('Level')}>
-            <Select dense value={newLevel || levelName} onChange={e => setNewLevel(e.target.value)}>
+            <Select dense value={newLevel || levelFilter || levelName} onChange={e => setNewLevel(e.target.value)}>
               {LEVEL_ORDER.map(l => <option key={l} value={l}>{t(LEVEL_LABELS[l])}</option>)}
             </Select>
           </Field>
@@ -379,11 +392,7 @@ export function RequirementsPanel() {
           <Field label={t('Requirement text')} className="grow c2o-reqs__textfield">
             <Input dense value={newText} onChange={e => setNewText(e.target.value)} autoFocus />
           </Field>
-          <Field label={t('Verification method')}>
-            <Select dense value={newMethod} onChange={e => setNewMethod(e.target.value)}>
-              {Object.entries(VERIFICATION_METHODS).map(([k, v]) => <option key={k} value={k}>{t(v)}</option>)}
-            </Select>
-          </Field>
+          <p className="t-12 c-2 m-0">{t('After you add it, the row opens its verification: say how it will be checked.')}</p>
           <span className="row gap-2">
             <Button type="submit" variant="primary" size="sm" disabledReason={!newText ? t('Write the requirement text first') : undefined}>{t('Add')}</Button>
             <Button size="sm" onClick={() => setShowAdd(false)}>{t('Cancel')}</Button>
@@ -397,7 +406,6 @@ export function RequirementsPanel() {
         onUseTemplate={(template) => {
           setNewText(template.text)
           setNewReqType(template.type)
-          setNewMethod(template.method)
           setNewElementId(focusElementId || '')
           setShowAdd(true)
         }}

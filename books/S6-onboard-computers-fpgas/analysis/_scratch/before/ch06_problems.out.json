@@ -1,0 +1,82 @@
+{
+ "P6.1 worst bits s=0..8": {
+  "value": [
+   55,
+   65,
+   75,
+   85,
+   95,
+   105,
+   115,
+   125,
+   135
+  ],
+  "unit": "",
+  "check": ""
+ },
+ "P6.1 check vs formula s=3": {
+  "value": 85,
+  "unit": "",
+  "check": ""
+ },
+ "P6.2 Lmax 1000k": {
+  "value": 20.0,
+  "unit": "m",
+  "check": ""
+ },
+ "P6.2 Lmax 500k": {
+  "value": 70.0,
+  "unit": "m",
+  "check": ""
+ },
+ "P6.3 Rp max fast 200 pF": {
+  "value": 1770.3292812463114,
+  "unit": "ohm",
+  "check": ""
+ },
+ "P6.3 Rp min": {
+  "value": 966.6666666666666,
+  "unit": "ohm",
+  "check": ""
+ },
+ "P6.3 rise time with 1.5 kohm": {
+  "value": 254.19000000000003,
+  "unit": "ns",
+  "check": ""
+ },
+ "P6.5 SpW data rate, 4-byte header + 64 B + EOP": {
+  "value": 9.35672514619883,
+  "unit": "MB/s",
+  "check": ""
+ },
+ "P6.6 bits P F d0..d7": {
+  "value": "1001011010",
+  "unit": "",
+  "check": ""
+ },
+ "P6.6 D": {
+  "value": "1001011010",
+  "unit": "",
+  "check": ""
+ },
+ "P6.6 S": {
+  "value": "0011110000",
+  "unit": "",
+  "check": ""
+ },
+ "P6.7 babbling frames/s range": {
+  "value": "7407-9009",
+  "unit": "",
+  "check": ""
+ },
+ "P6.8 RS-422 byte time 8N1 2 Mbit/s": {
+  "value": 5.0,
+  "unit": "us",
+  "check": ""
+ },
+ "P6.8 4 KiB transfer time": {
+  "value": 20.48,
+  "unit": "ms",
+  "check": ""
+ }
+}

@@ -8,7 +8,7 @@
 #   links      external open-access references (https only; hosts on the allow-list in
 #              frontend/src/where/links.ts). Each was opened and checked on `checked`.
 #              docs/plan_2026-11/EXTERNAL_LINKS_DESIGN.md is generated from this list.
-#   parts      one entry per worksheet question (learner_workbook.yaml id "LW-x.y/q"):
+#   parts      one entry per worksheet question (learner_workbook.yaml id "LW-x.y/q"; winter 2027 numbering):
 #                before   audit status before the Nov 2026 fixes
 #                status   audit status now
 #                where    target ids (shown as "Where in SpaceCDF" links, in this order)
@@ -243,416 +243,838 @@ links:
     checked: 2026-11-04
 
 parts:
-  # ── 1.1 Introduction ─────────────────────────────────────────────────────────
+  # Keyed by the winter 2027 worksheet numbers (LW-<week>.<n>). An entry carried over from the
+  # November workbook names it in `moved_from` and keeps the Nov 2026 audit (before/status/gap/fix);
+  # `replaces` marks a part rewritten for winter 2027 in place of the November part named.
+  # ── 1.1 The Mission Need ──
   LW-1.1/A:
-    before: partial
-    status: screen+book
-    where: [guide, requirements.l0, functions, interfaces, decide.pugh, analyses.design_loop, vv.gates, vv.risks]
-    book: ["1.3", "1.6"]
-    links: [nasa-seh]
-    gap: Nothing maps the 17 processes to SpaceCDF; students had to explore blind.
-    fix: Where-links to the screens that carry most processes; textbook §1.6 walks the lifecycle in the tool.
+    before: team
+    status: team
+    book: ['4.1']
   LW-1.1/B:
-    before: book
-    status: screen+book
-    where: [vv.gates]
-    book: ["1.4"]
-    links: [nasa-seh]
-    fix: V&V › Review Gates shows the gate sequence of the study's profile (MDR → PRR → SRR → PDR → CDR, NASA names selectable).
-  LW-1.1/C:
-    before: book
-    status: book
-    book: ["1.5", "21"]
-    links: [esa-cdf]
-    fix: Textbook §1.5 and the position reference (chapter 21); ESA CDF page for the real facility.
-  LW-1.1/D:
-    before: gap
-    status: screen
-    where: [readiness, vv.gates, wizard.architecture, guide]
-    gap: Asked for a "Design Dashboard" with KPI cards, a "Gate Review tab" with MCR criteria, a "Positions tab"; none exist under those names.
-    fix: Reworded (EN+FR) to the readiness checklist, V&V › Review Gates (MDR), Team size (seats) and the Guide.
-  LW-1.1/E: {before: team, status: team, book: ["1.2"]}
-  LW-1.1/notes: {before: team, status: team}
-  # ── 1.2 Canadian ecosystem & regulation ──────────────────────────────────────
-  LW-1.2/A:
-    before: book
-    status: screen+book
-    where: [equipment]
-    book: ["2.1", "2.2"]
-    links: [csa-industry, csa-funding]
-    fix: The Equipment Catalog names each part's manufacturer; CSA pages for the sector map and funding.
-  LW-1.2/B:
-    before: book
-    status: screen+book
-    where: [export]
-    book: ["2.6"]
-    links: [rsssa-act, rsssa-guide]
-    fix: Export › RSSSA Licence Application (DOCX) drafts the filing from the study; Act and guide linked.
-  LW-1.2/C:
-    before: book
-    status: screen+book
-    where: [decide.arch, analyses.ground]
-    book: ["2.7", "11.5"]
-    links: [ised-space, itu-smallsat]
-    fix: Decide › Architecture Trades (TTC) lists the bands by data rate; Analyses › Ground segment shows the band each station supports.
-  LW-1.2/D:
-    before: book
-    status: screen+book
-    where: [vv.bom, equipment]
-    book: ["2.8", "13.1"]
-    links: [ecl-guide]
-    fix: V&V › BOM lists manufacturer per component (country of origin is a lookup); export-control guide linked.
-  LW-1.2/E: {before: book, status: book, book: ["2.5"], links: [ised-space]}
-  LW-1.2/notes: {before: team, status: team}
-  # ── 1.3 Standards ────────────────────────────────────────────────────────────
-  LW-1.3/A:
-    before: book
-    status: screen+book
-    where: [export, interfaces, diagrams]
-    book: ["3.2", "3.3", "3.4"]
-    links: [ecss]
-    fix: Export › ECSS Compliance Matrix; each screen cites the ECSS standard it follows (Interfaces, Diagrams).
-  LW-1.3/B:
-    before: partial
-    status: screen+book
-    where: [spacecraft]
-    book: ["3.5", "12.1"]
-    links: [cds]
-    gap: Form factor and CDS mass limit are on the Spacecraft tab; rails, RBF and dimensions are not.
-    fix: CDS 14.1 linked; textbook §3.5 for the items the tool does not check.
-  LW-1.3/C:
-    before: partial
-    status: screen+book
-    where: [decide.orbit_trade, analyses.dl_dv, export]
-    book: ["3.6", "7.5"]
-    links: [fcc-5yr, copuos-debris, esa-debris]
-    gap: The orbit trade showed the 25-year check only; the FCC 5-year rule (returned by the server) was not displayed.
-    fix: Orbit trade table now shows natural lifetime, a 25-yr column and an FCC 5-yr column; Design loop shows the deorbit delta-v.
-  LW-1.3/D: {before: book, status: book, book: ["12.1"], fix: "Hand calculation (worked example in the workbook); the tool has no stress analysis."}
-  LW-1.3/E:
-    before: gap
-    status: screen
-    where: [decide.orbit_trade, export, analyses.conflicts]
-    gap: Named a "Compliance panel" with an orbital lifetime calculator; no such panel exists. The MDR debris criterion (MDR-EC-10) stays "not available" after a design loop because the debris agent never runs (see Deferred).
-    fix: Reworded (EN+FR) to the Orbit Trade Study lifetimes and rule columns, Export › Deorbit & Debris Compliance and ECSS Compliance Matrix, and Analyses › Conflicts.
-  LW-1.3/notes: {before: team, status: team}
-  # ── 1.4 Mission needs, trades, ConOps ────────────────────────────────────────
-  LW-1.4/A:
     before: partial
     status: screen+book
     where: [wizard.stakeholders, trace.need]
-    book: ["4.2"]
+    book: ['4.2']
     gap: Stakeholders entered in the wizard could not be seen again once the study existed.
     fix: New read-only Mission need card on the Traceability tab (problem, stakeholders, objectives, chosen alternative).
-  LW-1.4/B:
+    moved_from: LW-1.4/A
+  LW-1.1/C:
     before: partial
     status: screen+book
     where: [wizard.problem, trace.need, vv.gates]
-    book: ["4.1"]
+    book: ['4.1']
     fix: Mission need card shows the committed problem statement; MDR criterion MDR-EC-01 checks it.
-  LW-1.4/C:
+    moved_from: LW-1.4/B
+  LW-1.1/D:
     before: screen
     status: screen+book
     where: [wizard.stakeholders, trace, trace.need]
-    book: ["4.3"]
-  LW-1.4/D: {before: book, status: book, book: ["4.3"], links: [nasa-seh]}
-  LW-1.4/E:
+    book: ['4.3']
+    moved_from: LW-1.4/C
+  LW-1.1/notes: {before: team, status: team}
+  # ── 1.2 Ways of Meeting the Need ──
+  LW-1.2/A:
+    before: team
+    status: team
+    book: ['4.6']
+  LW-1.2/B:
     before: screen
     status: screen+book
     where: [wizard.alternatives, decide.mission_trade, decide.pairwise, decide.pugh, trace.need]
-    book: ["4.5", "4.6", "4.7"]
-  LW-1.4/F:
+    book: ['4.5', '4.6', '4.7']
+    moved_from: LW-1.4/E
+  LW-1.2/C:
+    before: screen
+    status: screen
+    where: [wizard.alternatives, decide.mission_trade]
+    book: ['4.6']
+  LW-1.2/notes: {before: team, status: team}
+  # ── 1.3 Three Choices at Create Mission ──
+  LW-1.3/A:
+    before: screen+book
+    status: screen+book
+    where: [wizard.architecture]
+    book: ['12.1']
+  LW-1.3/B:
+    before: screen+book
+    status: screen+book
+    where: [wizard.architecture]
+    book: ['7.3']
+  LW-1.3/C:
+    before: screen+book
+    status: screen+book
+    where: [wizard.architecture]
+    book: ['3.5']
+  LW-1.3/D:
+    before: screen
+    status: screen
+    where: [wizard.architecture, trace.need]
+  LW-1.3/notes: {before: team, status: team}
+  # ── 1.4 Preparing Your Mission Concept Review ──
+  LW-1.4/A:
+    before: team
+    status: team
+    book: ['4.1', '4.2']
+  LW-1.4/B: {before: team, status: team}
+  LW-1.4/notes: {before: team, status: team}
+  # ── 1.5 Canada in Space and the Rules That Apply ──
+  LW-1.5/A:
+    before: book
+    status: screen+book
+    where: [equipment]
+    book: ['2.1', '2.2']
+    links: [csa-industry, csa-funding]
+    fix: The Equipment Catalog names each part's manufacturer; CSA pages for the sector map and funding.
+    moved_from: LW-1.2/A
+  LW-1.5/B:
+    before: book
+    status: screen+book
+    where: [export]
+    book: ['2.6']
+    links: [rsssa-act, rsssa-guide]
+    fix: Export › RSSSA Licence Application (DOCX) drafts the filing from the study; Act and guide linked.
+    moved_from: LW-1.2/B
+  LW-1.5/C:
+    before: book
+    status: screen+book
+    where: [decide.arch, analyses.ground]
+    book: ['2.7', '11.5']
+    links: [ised-space, itu-smallsat]
+    fix: Decide › Architecture Trades (TTC) lists the bands by data rate; Analyses › Ground segment shows the band
+      each station supports.
+    moved_from: LW-1.2/C
+  LW-1.5/D:
+    before: book
+    status: screen+book
+    where: [vv.bom, equipment]
+    book: ['2.8', '13.1']
+    links: [ecl-guide]
+    fix: V&V › BOM lists manufacturer per component (country of origin is a lookup); export-control guide linked.
+    moved_from: LW-1.2/D
+  LW-1.5/E:
+    before: book
+    status: book
+    book: ['2.5']
+    links: [ised-space]
+    moved_from: LW-1.2/E
+  LW-1.5/notes: {before: team, status: team, moved_from: LW-1.2/notes}
+  # ── 2.1 Listening at the MCR, and the Needs of Your Group ──
+  LW-2.1/A:
+    before: team
+    status: team
+    book: ['4.2']
+  LW-2.1/B:
+    before: screen
+    status: screen
+    where: [requirements.l0, trace.need]
+    book: ['4.2', '5.3']
+  LW-2.1/C:
+    before: book
+    status: book
+    book: ['4.3']
+    links: [nasa-seh]
+    moved_from: LW-1.4/D
+  LW-2.1/notes: {before: team, status: team}
+  # ── 2.2 Requirements ──
+  LW-2.2/A:
+    before: screen
+    status: screen+book
+    where: [blocks.l0, blocks.l1, spacecraft, vv.reqs]
+    book: ['1.2', '5.1']
+    moved_from: LW-2.1/A
+  LW-2.2/B:
+    before: screen
+    status: screen+book
+    where: [requirements.l0]
+    book: ['5.3']
+    fix: Requirements › SMART Check scores each requirement.
+    moved_from: LW-2.1/B
+  LW-2.2/C:
+    before: screen
+    status: screen+book
+    where: [requirements.l0, trace, vv.reqs]
+    book: ['5.4']
+    moved_from: LW-2.1/C
+  LW-2.2/D:
+    before: book
+    status: book
+    book: ['5.6']
+    moved_from: LW-2.1/D
+  LW-2.2/E:
+    before: screen
+    status: screen
+    where: [requirements.l0, trace.need, vv.reqs]
+    book: ['5.2', '5.5']
+    replaces: LW-2.1/E
+  LW-2.2/notes: {before: team, status: team, moved_from: LW-2.1/notes}
+  # ── 2.3 Functions, Segments and Modes ──
+  LW-2.3/A:
+    before: screen
+    status: screen+book
+    where: [functions]
+    book: ['6.1', '6.2', '6.5']
+    moved_from: LW-2.2/A
+  LW-2.3/B:
+    before: partial
+    status: screen+book
+    where: [functions, requirements.l2, trace]
+    book: ['6.3']
+    gap: Functions show their allocation, not the requirements derived from them.
+    fix: Where-links to Functions, Requirements and Traceability (element and function per requirement).
+    moved_from: LW-2.2/B
+  LW-2.3/C:
+    before: screen
+    status: screen+book
+    where: [functions, interfaces]
+    book: ['6.3']
+    moved_from: LW-2.2/C
+  LW-2.3/D:
+    before: book
+    status: book
+    book: ['6.4']
+    moved_from: LW-2.2/D
+  LW-2.3/E:
     before: partial
     status: screen+book
     where: [modes.machine, modes.energy, modes.data, diagrams]
-    book: ["4.8"]
+    book: ['4.8']
     links: [nasa-seh]
     gap: The worksheet's "ConOps" sits on the Modes tab (mode machine, power and data per mode) under another name.
-    fix: Where-links to Modes › Mode machine, Energy per orbit and Data chain; the mission phase timeline is under Diagrams.
-  LW-1.4/G:
-    before: gap
-    status: screen
-    where: [wizard.problem, wizard.alternatives, blocks.l1, decide.orbit_trade]
-    gap: Asked for mission-type auto-detection, a "ConOps tab" and a "Trade Studies tab"; the wizard step numbers were wrong.
-    fix: Reworded (EN+FR) to Mission Definition steps 1 and 3, the Blocks tab and Decide › Orbit Trade Study.
-  LW-1.4/notes: {before: team, status: team}
-  # ── 2.1 System-V and requirements ────────────────────────────────────────────
-  LW-2.1/A: {before: screen, status: screen+book, where: [blocks.l0, blocks.l1, spacecraft, vv.reqs], book: ["1.2", "5.1"]}
-  LW-2.1/B: {before: screen, status: screen+book, where: [requirements.l0], book: ["5.3"], fix: "Requirements › SMART Check scores each requirement."}
-  LW-2.1/C: {before: screen, status: screen+book, where: [requirements.l0, trace, vv.reqs], book: ["5.4"]}
-  LW-2.1/D: {before: book, status: book, book: ["5.6"]}
-  LW-2.1/E:
-    before: gap
-    status: screen
-    where: [requirements.l0, vv.reqs, requirements.l2]
-    gap: Named a "Generate from Objectives" button and a "Level filter"; the tool creates the mission requirements from the objectives at study creation and shows counts per level under V&V › Requirements.
-    fix: Reworded (EN+FR) to the Requirements tab (suggested templates, status, verification method) and V&V › Requirements counts.
-  LW-2.1/notes: {before: team, status: team}
-  # ── 2.2 Functions ────────────────────────────────────────────────────────────
-  LW-2.2/A: {before: screen, status: screen+book, where: [functions], book: ["6.1", "6.2", "6.5"]}
-  LW-2.2/B: {before: partial, status: screen+book, where: [functions, requirements.l2, trace], book: ["6.3"], gap: "Functions show their allocation, not the requirements derived from them.", fix: "Where-links to Functions, Requirements and Traceability (element and function per requirement)."}
-  LW-2.2/C: {before: screen, status: screen+book, where: [functions, interfaces], book: ["6.3"]}
-  LW-2.2/D: {before: book, status: book, book: ["6.4"]}
-  LW-2.2/E:
-    before: gap
-    status: screen
-    where: [functions, trace]
-    gap: Asked for an "amber badge" on leaf functions without requirements; the Functions tab flags unallocated functions instead.
-    fix: Reworded (EN+FR) to the "unallocated" tag and the Traceability tab.
-  LW-2.2/notes: {before: team, status: team}
-  # ── 2.3 Orbit ────────────────────────────────────────────────────────────────
-  LW-2.3/A:
+    fix: Where-links to Modes › Mode machine, Energy per orbit and Data chain; the mission phase timeline is under
+      Diagrams.
+    moved_from: LW-1.4/F
+  LW-2.3/F:
+    before: screen+book
+    status: screen+book
+    where: [blocks.l1, ops]
+    book: ['8.1', '17.1', '18.1']
+  LW-2.3/notes: {before: team, status: team, moved_from: LW-2.2/notes}
+  # ── 2.4 The Operational Orbit Trade ──
+  LW-2.4/A:
     before: partial
     status: screen+book
     where: [analyses.dl_orbit, spacecraft, modes.energy]
-    book: ["7.1", "7.2"]
+    book: ['7.1', '7.2']
     links: [esa-orbits, celestrak]
-    gap: Only period and eclipse length were on screen; semi-major axis, velocity, eclipse fraction and the sun-synchronous inclination were not.
-    fix: New Design loop › Orbit table (semi-major axis, period, velocity, eclipse and sunlight minutes, eclipse fraction, SSO inclination for the altitude) to check the hand calculation.
-  LW-2.3/B:
-    before: partial
+    gap: Only period and eclipse length were on screen; semi-major axis, velocity, eclipse fraction and the sun-synchronous
+      inclination were not.
+    fix: New Design loop › Orbit table (semi-major axis, period, velocity, eclipse and sunlight minutes, eclipse fraction,
+      SSO inclination for the altitude) to check the hand calculation.
+    moved_from: LW-2.3/A
+  LW-2.4/B:
+    before: screen
     status: screen
     where: [decide.orbit_trade]
-    gap: 'The worksheet says "Orbit Trade Advisor"; the screen is "Orbit Trade Study", and its table had no rank and no FCC 5-yr column.'
-    fix: Orbit trade table now has Rank, Period, Eclipse, Lifetime, 25-yr and FCC 5-yr columns. Reworded (EN+FR) to the screen name.
-  LW-2.3/C:
+    book: ['7.3', '7.4']
+    replaces: LW-2.3/B
+  LW-2.4/C:
     before: partial
     status: screen+book
     where: [decide.orbit_trade, analyses.dl_dv]
-    book: ["3.6", "7.5"]
+    book: ['3.6', '7.5']
     links: [fcc-5yr]
     fix: Deorbit delta-v now shown under Analyses › Design loop › Delta-v and propulsion.
-  LW-2.3/D: {before: book, status: screen+book, where: [analyses.design_loop, modes.energy, analyses.ground], book: ["7.3"], fix: "Apply the orbit, re-run the analyses and compare."}
-  LW-2.3/E: {before: team, status: screen+book, where: [decide.orbit_trade], book: ["7.3"]}
-  LW-2.3/notes: {before: team, status: team}
-  # ── 2.4 Architecture, interfaces, budgets ────────────────────────────────────
-  LW-2.4/A:
+    moved_from: LW-2.3/C
+  LW-2.4/D:
+    before: book
+    status: screen+book
+    where: [analyses.design_loop, modes.energy, analyses.ground]
+    book: ['7.3']
+    fix: Apply the orbit, re-run the analyses and compare.
+    moved_from: LW-2.3/D
+  LW-2.4/E:
+    before: team
+    status: screen+book
+    where: [decide.orbit_trade]
+    book: ['7.3']
+    moved_from: LW-2.3/E
+  LW-2.4/notes: {before: team, status: team, moved_from: LW-2.3/notes}
+  # ── 2.5 The Ground Segment and Contact Time ──
+  LW-2.5/A:
     before: screen
     status: screen+book
-    where: [budget.mass, vv.budget]
-    book: ["8.4"]
-    fix: Reworded (EN+FR) prompt names the tool's margins (maturity margin per unit, 25 % system margin) next to the worksheet's 20 % equipment margin.
-  LW-2.4/B:
-    before: partial
+    where: [analyses.ground, decide.contacts]
+    book: ['11.7', '17.2']
+    links: [esa-estrack]
+    moved_from: LW-5.1/A
+  LW-2.5/B:
+    before: screen
+    status: screen
+    where: [analyses.ground, modes.data]
+    moved_from: LW-5.1/B
+  LW-2.5/C:
+    before: screen
     status: screen+book
-    where: [modes.power, modes.energy, budget.power]
-    book: ["8.4", "9.1"]
-    gap: The worksheet's mode columns (Safe, Idle, Imaging, Downlink, Eclipse) differ from the tool's modes.
-    fix: Reworded (EN+FR) prompt maps the worksheet's columns to the tool's modes (Nominal for Idle; eclipse is a case, not a mode).
-  LW-2.4/C: {before: screen, status: screen+book, where: [interfaces, icd, diagrams, requirements.l2], book: ["8.3"]}
-  LW-2.4/D:
-    before: gap
+    where: [analyses.ground, decide.ground_trade]
+    book: ['17.1', '17.5']
+    links: [esa-estrack]
+    moved_from: LW-5.1/C
+  LW-2.5/D:
+    before: book
+    status: screen+book
+    where: [modes.machine, diagrams, ops]
+    book: ['17.4', '18.1']
+    moved_from: LW-5.1/D
+  LW-2.5/notes: {before: team, status: team, moved_from: LW-5.1/notes}
+  # ── 2.6 A Simple Trade Study of Your Own ──
+  LW-2.6/A:
+    before: screen
     status: screen
-    where: [analyses.conflicts, spacecraft, electrical]
-    gap: Named an "Interface Matrix" with red borders; conflicts are listed under Analyses › Conflicts and show as amber blocks on the Spacecraft tab.
-    fix: Reworded (EN+FR).
-  LW-2.4/E:
-    before: gap
+    where: [decide.pugh]
+    book: ['4.5']
+  LW-2.6/B:
+    before: screen
     status: screen
-    where: [budget.mass, budget.power, budget.data, budget.cost, vv.budget]
-    gap: Named a "Dashboard" with KPIs.
-    fix: Reworded (EN+FR) to the Budget tab and V&V › Budget Rollup.
-  LW-2.4/notes: {before: team, status: team}
-  # ── 3.1 Power and thermal ────────────────────────────────────────────────────
+    where: [decide.pugh, decide.pairwise]
+    book: ['4.5']
+  LW-2.6/C:
+    before: screen
+    status: screen
+    where: [decide.pugh]
+    book: ['4.5']
+  LW-2.6/notes: {before: team, status: team}
+  # ── 3.1 Working in Your Role ──
   LW-3.1/A:
+    before: screen
+    status: screen
+    where: [requirements.l2, trace]
+    book: ['5.4']
+  LW-3.1/B:
+    before: screen
+    status: screen
+    where: [blocks.params, analyses.design_loop]
+  LW-3.1/C:
+    before: screen
+    status: screen
+    where: [analyses.design_loop, blocks.params]
+    book: ['8.4']
+  LW-3.1/D: {before: team, status: team}
+  LW-3.1/E:
+    before: book
+    status: book
+    book: ['1.5', '21']
+    links: [esa-cdf]
+    fix: Textbook §1.5 and the position reference (chapter 21); ESA CDF page for the real facility.
+    moved_from: LW-1.1/C
+  LW-3.1/F:
+    before: screen
+    status: screen
+    where: [budget.mass, budget.power, vv.budget]
+    book: ['8.4']
+  LW-3.1/notes: {before: team, status: team, moved_from: LW-1.1/notes}
+  # ── 3.2 Power System and Thermal Control Design ──
+  LW-3.2/A:
     before: gap
     status: screen+book
     where: [analyses.dl_power, modes.energy, spacecraft]
-    book: ["9.2"]
+    book: ['9.2']
     links: [nasa-soa]
     gap: Array area and BOL/EOL power were computed by the design loop but not shown anywhere.
-    fix: New Design loop › Power sizing table (sunlit and eclipse loads, array area, BOL and EOL power, battery capacity and depth of discharge).
-  LW-3.1/B:
+    fix: New Design loop › Power sizing table (sunlit and eclipse loads, array area, BOL and EOL power, battery capacity
+      and depth of discharge).
+    moved_from: LW-3.1/A
+  LW-3.2/B:
     before: partial
     status: screen+book
     where: [analyses.dl_power, modes.energy, analyses.mission_sim]
-    book: ["9.3"]
-    fix: Battery capacity and depth of discharge in Design loop › Power sizing; minimum state of charge in Mission simulation.
-  LW-3.1/C:
+    book: ['9.3']
+    fix: Battery capacity and depth of discharge in Design loop › Power sizing; minimum state of charge in Mission
+      simulation.
+    moved_from: LW-3.1/B
+  LW-3.2/C:
     before: gap
     status: screen+book
     where: [analyses.physics_thermal, decide.arch]
-    book: ["9.4"]
-    gap: '"From SpaceCDF Dashboard, record thermal predictions": the predictions are under Analyses › Physics (thermal network).'
+    book: ['9.4']
+    gap: '"From SpaceCDF Dashboard, record thermal predictions": the predictions are under Analyses › Physics (thermal
+      network).'
     fix: Reworded (EN+FR); where-link to the thermal network table (hot/cold temperature and margin per node).
-  LW-3.1/D:
+    moved_from: LW-3.1/C
+  LW-3.2/D:
     before: gap
     status: screen
     where: [analyses.dl_power, analyses.physics_thermal]
     gap: The values to compare with were not displayed.
     fix: Design loop › Power sizing and Physics › Thermal network give the SpaceCDF column.
-  LW-3.1/justification: {before: team, status: screen+book, where: [decide.arch], book: ["9.1", "9.4"]}
-  LW-3.1/notes: {before: team, status: team}
-  # ── 3.2 AOCS ─────────────────────────────────────────────────────────────────
-  LW-3.2/A: {before: screen, status: screen+book, where: [decide.arch, analyses.physics_aocs, budget.mass], book: ["10.1"], links: [nasa-soa]}
-  LW-3.2/B: {before: screen, status: screen+book, where: [analyses.physics_aocs], book: ["10.2"]}
-  LW-3.2/C: {before: screen, status: screen+book, where: [analyses.physics_aocs, equipment.aocs], book: ["10.3", "10.5"]}
-  LW-3.2/D: {before: screen, status: screen+book, where: [analyses.physics_aocs], book: ["10.4"]}
-  LW-3.2/E:
+    replaces: LW-3.1/D
+  LW-3.2/justification:
+    before: team
+    status: screen+book
+    where: [decide.arch]
+    book: ['9.1', '9.4']
+    moved_from: LW-3.1/justification
+  LW-3.2/notes: {before: team, status: team, moved_from: LW-3.1/notes}
+  # ── 3.3 Attitude and Orbit Control System (AOCS) ──
+  LW-3.3/A:
+    before: screen
+    status: screen+book
+    where: [decide.arch, analyses.physics_aocs, budget.mass]
+    book: ['10.1']
+    links: [nasa-soa]
+    moved_from: LW-3.2/A
+  LW-3.3/B:
+    before: screen
+    status: screen+book
+    where: [analyses.physics_aocs]
+    book: ['10.2']
+    moved_from: LW-3.2/B
+  LW-3.3/C:
+    before: screen
+    status: screen+book
+    where: [analyses.physics_aocs, equipment.aocs]
+    book: ['10.3', '10.5']
+    moved_from: LW-3.2/C
+  LW-3.3/D:
+    before: screen
+    status: screen+book
+    where: [analyses.physics_aocs]
+    book: ['10.4']
+    moved_from: LW-3.2/D
+  LW-3.3/E:
     before: gap
     status: screen
     where: [analyses.physics_aocs]
     gap: Named a "Pointing Budget display".
     fix: Reworded (EN+FR) to Analyses › Physics (mass / AOCS / thermal), AOCS section.
-  LW-3.2/justification: {before: team, status: screen+book, where: [decide.arch], book: ["10.1"]}
-  LW-3.2/notes: {before: team, status: team}
-  # ── 3.3 Communications ───────────────────────────────────────────────────────
-  LW-3.3/A: {before: partial, status: screen+book, where: [decide.arch, analyses.ground], book: ["11.5", "2.7"], links: [ised-space, itu-smallsat], gap: "Bands are on screen; licence type, filing and cost are not.", fix: "Licensing from textbook §2.7 and the ISED and ITU pages."}
-  LW-3.3/B:
+    replaces: LW-3.2/E
+  LW-3.3/justification:
+    before: team
+    status: screen+book
+    where: [decide.arch]
+    book: ['10.1']
+    moved_from: LW-3.2/justification
+  LW-3.3/notes: {before: team, status: team, moved_from: LW-3.2/notes}
+  # ── 3.4 Communications and Link Budget Design ──
+  LW-3.4/A:
+    before: partial
+    status: screen+book
+    where: [decide.arch, analyses.ground]
+    book: ['11.5', '2.7']
+    links: [ised-space, itu-smallsat]
+    gap: Bands are on screen; licence type, filing and cost are not.
+    fix: Licensing from textbook §2.7 and the ISED and ITU pages.
+    moved_from: LW-3.3/A
+  LW-3.4/B:
     before: partial
     status: screen+book
     where: [analyses.link_budget, analyses.dl_link, analyses.ground]
-    book: ["11.2", "11.4", "11.8"]
-    gap: Only per-station G/T and margin were visible; downlink, TT&C and uplink margins from the design loop were hidden.
-    fix: Design loop › Link and data shows the three margins and the downlink rate; Analyses › Link budget (2026-11) lays the budget out term by term, downlink and uplink, so students can check their own calculation against it.
-  LW-3.3/C: {before: screen, status: screen+book, where: [modes.data, analyses.ground, analyses.dl_link, budget.data], book: ["11.9"]}
-  LW-3.3/D:
+    book: ['11.2', '11.4', '11.8']
+    gap: Only per-station G/T and margin were visible; downlink, TT&C and uplink margins from the design loop were
+      hidden.
+    fix: Design loop › Link and data shows the three margins and the downlink rate; Analyses › Link budget (2026-11)
+      lays the budget out term by term, downlink and uplink, so students can check their own calculation against it.
+    moved_from: LW-3.3/B
+  LW-3.4/C:
+    before: screen
+    status: screen+book
+    where: [modes.data, analyses.ground, analyses.dl_link, budget.data]
+    book: ['11.9']
+    moved_from: LW-3.3/C
+  LW-3.4/D:
     before: gap
     status: screen
     where: [analyses.dl_link, analyses.ground]
     gap: Named a "Link Budget tab".
     fix: Reworded (EN+FR) to Analyses › Design loop (link and data) and Analyses › Ground segment.
-  LW-3.3/E: {before: book, status: screen+book, where: [tmtc.ladder], book: ["11.6"], links: [ccsds], fix: "TM/TC › Rate ladder lists modulation and coding per tier once the database is proposed."}
-  LW-3.3/justification: {before: team, status: screen+book, where: [decide.arch, tmtc.ladder], book: ["11.3", "11.6"]}
-  LW-3.3/notes: {before: team, status: team}
-  # ── 3.4 Structure, propulsion, equipment ─────────────────────────────────────
-  LW-3.4/A: {before: partial, status: screen+book, where: [spacecraft], book: ["12.1", "3.5"], links: [cds], gap: "Mass and form factor are checked on screen; dimensions, rails and inhibits are not.", fix: "CDS 14.1 linked for the items the tool does not check."}
-  LW-3.4/B: {before: book, status: book, book: ["12.1"]}
-  LW-3.4/C: {before: partial, status: screen+book, where: [decide.arch, analyses.dl_dv, decide.orbit_trade, equipment.propulsion], book: ["12.2", "7.5"], gap: "The delta-v the design loop computed was not shown.", fix: "Design loop › Delta-v and propulsion shows deorbit and maintenance delta-v, Isp and propellant."}
-  LW-3.4/D:
-    before: gap
-    status: screen
-    where: [equipment, budget.mass, electrical, databus]
-    gap: Named an "Equipment Browser"; it is the Equipment Catalog on the Blocks tab inside a subsystem (level 3).
-    fix: Reworded (EN+FR); incompatibilities show as Electrical and Data findings.
-  LW-3.4/E: {before: screen, status: screen+book, where: [decide.pairwise, decide.pugh, equipment], book: ["4.5", "12.4"]}
-  LW-3.4/F: {before: screen, status: screen, where: [budget.mass, budget.power, vv.budget, analyses.conflicts]}
-  LW-3.4/justification: {before: team, status: screen+book, where: [spacecraft, decide.arch], book: ["12.1", "12.2"]}
-  LW-3.4/notes: {before: team, status: team}
-  # ── 4.1 Equipment and BOM ────────────────────────────────────────────────────
-  LW-4.1/A: {before: book, status: screen+book, where: [equipment, vv.maturity], book: ["13.1", "13.2"], links: [nasa-trl]}
-  LW-4.1/B:
-    before: gap
-    status: screen+book
-    where: [vv.bom]
-    book: ["13.3"]
-    gap: '"From the SpaceCDF Equipment Browser selections": the BOM is under V&V › BOM; part number and ECCN are not in the tool.'
-    fix: Reworded (EN+FR); ECCN from the export-control guide (Part D).
-  LW-4.1/C:
-    before: gap
-    status: screen
-    where: [budget.mass, budget.power, vv.bom]
-    gap: Named a "SpaceCDF Dashboard".
-    fix: Reworded (EN+FR) to the Budget tab and the V&V › BOM totals.
-  LW-4.1/D: {before: book, status: screen+book, where: [vv.bom], book: ["2.8", "13.4"], links: [ecl-guide]}
-  LW-4.1/E: {before: partial, status: screen+book, where: [electrical, databus, interfaces, analyses.ground], book: ["13.5"], fix: "Voltage and protocol checks are Electrical and Data findings; connectors stay a datasheet check."}
-  LW-4.1/F: {before: screen, status: screen, where: [electrical, databus, analyses.conflicts]}
-  LW-4.1/notes: {before: team, status: team}
-  # ── 4.2 V&V planning ─────────────────────────────────────────────────────────
-  LW-4.2/A: {before: screen, status: screen+book, where: [vv.reqs, requirements.l0, analyses.vv, export], book: ["5.5", "14.2", "14.4"]}
-  LW-4.2/B: {before: book, status: book, book: ["14.2"]}
-  LW-4.2/C:
+    replaces: LW-3.3/D
+  LW-3.4/E:
     before: book
-    status: deferred
-    book: ["14.3"]
-    links: [gevs]
-    reason: The server can draft a test campaign (lifecycle/test/environmental) but no screen shows it yet; the worksheet relies on the textbook and GEVS. Candidate for a later V&V screen.
-  LW-4.2/D:
+    status: screen+book
+    where: [tmtc.ladder]
+    book: ['11.6']
+    links: [ccsds]
+    fix: TM/TC › Rate ladder lists modulation and coding per tier once the database is proposed.
+    moved_from: LW-3.3/E
+  LW-3.4/justification:
+    before: team
+    status: screen+book
+    where: [decide.arch, tmtc.ladder]
+    book: ['11.3', '11.6']
+    moved_from: LW-3.3/justification
+  LW-3.4/notes: {before: team, status: team, moved_from: LW-3.3/notes}
+  # ── 3.5 Structure and Propulsion ──
+  LW-3.5/A:
+    before: partial
+    status: screen+book
+    where: [spacecraft]
+    book: ['12.1', '3.5']
+    links: [cds]
+    gap: Mass and form factor are checked on screen; dimensions, rails and inhibits are not.
+    fix: CDS 14.1 linked for the items the tool does not check.
+    moved_from: LW-3.4/A
+  LW-3.5/B:
     before: book
     status: book
-    book: ["14.3"]
-    links: [rideshare-pug, gevs]
-    fix: Launcher PUG linked; vibration levels come from the PUG, not from SpaceCDF.
-  LW-4.2/E: {before: book, status: book, book: ["14.3"], links: [gevs]}
-  LW-4.2/F: {before: book, status: screen+book, where: [analyses.vv, vv.reqs], book: ["14.4"]}
-  LW-4.2/notes: {before: team, status: team}
-  # ── 4.3 Risk, interfaces, FMECA ──────────────────────────────────────────────
-  LW-4.3/A: {before: screen, status: screen+book, where: [vv.risks], book: ["15.1", "15.2"], links: [nasa-risk]}
-  LW-4.3/B: {before: screen, status: screen, where: [vv.risks, diagrams]}
-  LW-4.3/C: {before: screen, status: screen+book, where: [diagrams, interfaces, icd, analyses.conflicts], book: ["8.3", "15.3"]}
-  LW-4.3/D: {before: screen, status: screen+book, where: [analyses.fmeca, vv.fmeca, fdir.fmeca], book: ["15.4"]}
-  LW-4.3/E: {before: screen, status: screen, where: [analyses.fmeca, analyses.conflicts]}
-  LW-4.3/F: {before: book, status: book, book: ["15.4"]}
-  LW-4.3/G: {before: team, status: screen+book, where: [vv.risks], book: ["15.1", "15.5"]}
-  LW-4.3/notes: {before: team, status: team}
-  # ── 4.4 Cost and reviews ─────────────────────────────────────────────────────
-  LW-4.4/A:
+    book: ['12.1']
+    moved_from: LW-3.4/B
+  LW-3.5/C:
+    before: partial
+    status: screen+book
+    where: [decide.arch, analyses.dl_dv, decide.orbit_trade, equipment.propulsion]
+    book: ['12.2', '7.5']
+    gap: The delta-v the design loop computed was not shown.
+    fix: Design loop › Delta-v and propulsion shows deorbit and maintenance delta-v, Isp and propellant.
+    moved_from: LW-3.4/C
+  LW-3.5/justification:
+    before: team
+    status: screen+book
+    where: [spacecraft, decide.arch]
+    book: ['12.1', '12.2']
+    moved_from: LW-3.4/justification
+  LW-3.5/notes: {before: team, status: team, moved_from: LW-3.4/notes}
+  # ── 3.6 Standards That Apply to Your Subsystem ──
+  LW-3.6/A:
+    before: book
+    status: screen+book
+    where: [export, interfaces, diagrams]
+    book: ['3.2', '3.3', '3.4']
+    links: [ecss]
+    fix: Export › ECSS Compliance Matrix; each screen cites the ECSS standard it follows (Interfaces, Diagrams).
+    moved_from: LW-1.3/A
+  LW-3.6/B:
+    before: partial
+    status: screen+book
+    where: [spacecraft]
+    book: ['3.5', '12.1']
+    links: [cds]
+    gap: Form factor and CDS mass limit are on the Spacecraft tab; rails, RBF and dimensions are not.
+    fix: CDS 14.1 linked; textbook §3.5 for the items the tool does not check.
+    moved_from: LW-1.3/B
+  LW-3.6/C:
+    before: partial
+    status: screen+book
+    where: [decide.orbit_trade, analyses.dl_dv, export]
+    book: ['3.6', '7.5']
+    links: [fcc-5yr, copuos-debris, esa-debris]
+    gap: The orbit trade showed the 25-year check only; the FCC 5-year rule (returned by the server) was not displayed.
+    fix: Orbit trade table now shows natural lifetime, a 25-yr column and an FCC 5-yr column; Design loop shows the
+      deorbit delta-v.
+    moved_from: LW-1.3/C
+  LW-3.6/D:
+    before: book
+    status: book
+    book: ['12.1']
+    fix: Hand calculation (worked example in the workbook); the tool has no stress analysis.
+    moved_from: LW-1.3/D
+  LW-3.6/notes: {before: team, status: team, moved_from: LW-1.3/notes}
+  # ── 3.7 Cost Estimate ──
+  LW-3.7/A:
     before: gap
     status: screen+book
     where: [budget.cost, analyses.dl_cost]
-    book: ["16.1", "16.2"]
+    book: ['16.1', '16.2']
     links: [nasa-ceh]
-    gap: Named a "Cost tab"; the parametric split (hardware, launch, development, operations) was computed but not shown.
+    gap: Named a "Cost tab"; the parametric split (hardware, launch, development, operations) was computed but not
+      shown.
     fix: Reworded (EN+FR); new Design loop › Cost by element table.
-  LW-4.4/B: {before: book, status: book, book: ["16.4"], links: [nasa-ceh]}
-  LW-4.4/C: {before: screen, status: screen+book, where: [decide.learning, decide.constellation], book: ["16.3"]}
-  LW-4.4/D:
+    moved_from: LW-4.4/A
+  LW-3.7/B:
+    before: book
+    status: book
+    book: ['16.4']
+    links: [nasa-ceh]
+    moved_from: LW-4.4/B
+  LW-3.7/C:
+    before: screen
+    status: screen+book
+    where: [decide.learning, decide.constellation]
+    book: ['16.3']
+    moved_from: LW-4.4/C
+  LW-3.7/D:
     before: gap
     status: screen
     where: [budget.cost, analyses.dl_cost]
     gap: Named a "Cost Breakdown".
     fix: Reworded (EN+FR) to Budget › Cost and the Design loop cost table.
-  LW-4.4/E:
+    moved_from: LW-4.4/D
+  LW-3.7/notes: {before: team, status: team, moved_from: LW-4.4/notes}
+  # ── 4.1 Every Part of Your Subsystem ──
+  LW-4.1/A:
+    before: screen
+    status: screen
+    where: [blocks.params, equipment]
+    book: ['13.1']
+  LW-4.1/B:
     before: gap
     status: screen
-    where: [vv.gates]
-    gap: Named a "Gate Review tab".
-    fix: Reworded (EN+FR) to V&V › Review Gates.
-  LW-4.4/F: {before: team, status: team, where: [export], book: ["16.5", "16.6"]}
-  LW-4.4/notes: {before: team, status: team}
-  # ── 5.1 Ground segment ───────────────────────────────────────────────────────
-  LW-5.1/A: {before: screen, status: screen+book, where: [analyses.ground, decide.contacts], book: ["11.7", "17.2"], links: [esa-estrack]}
-  LW-5.1/B: {before: screen, status: screen, where: [analyses.ground, modes.data]}
-  LW-5.1/C: {before: screen, status: screen+book, where: [analyses.ground, decide.ground_trade], book: ["17.1", "17.5"], links: [esa-estrack]}
-  LW-5.1/D: {before: book, status: screen+book, where: [modes.machine, diagrams, ops], book: ["17.4", "18.1"]}
-  LW-5.1/E: {before: team, status: screen+book, where: [diagrams], book: ["17.4"]}
-  LW-5.1/notes: {before: team, status: team}
-  # ── 5.2 Operations concepts ──────────────────────────────────────────────────
-  LW-5.2/A:
+    where: [equipment, budget.mass, electrical, databus]
+    gap: Named an "Equipment Browser"; it is the Equipment Catalog on the Blocks tab inside a subsystem (level 3).
+    fix: Reworded (EN+FR); incompatibilities show as Electrical and Data findings.
+    moved_from: LW-3.4/D
+  LW-4.1/C:
+    before: screen
+    status: screen+book
+    where: [decide.pairwise, decide.pugh, equipment]
+    book: ['4.5', '12.4']
+    moved_from: LW-3.4/E
+  LW-4.1/D:
+    before: book
+    status: screen+book
+    where: [equipment, vv.maturity]
+    book: ['13.1', '13.2']
+    links: [nasa-trl]
+    moved_from: LW-4.1/A
+  LW-4.1/E:
+    before: gap
+    status: screen+book
+    where: [vv.bom]
+    book: ['13.3']
+    gap: '"From the SpaceCDF Equipment Browser selections": the BOM is under V&V › BOM; part number and ECCN are not
+      in the tool.'
+    fix: Reworded (EN+FR); ECCN from the export-control guide (Part D).
+    moved_from: LW-4.1/B
+  LW-4.1/F:
+    before: book
+    status: screen+book
+    where: [vv.bom]
+    book: ['2.8', '13.4']
+    links: [ecl-guide]
+    moved_from: LW-4.1/D
+  LW-4.1/notes: {before: team, status: team, moved_from: LW-4.1/notes}
+  # ── 4.2 Interfaces and Power by Mode ──
+  LW-4.2/A:
+    before: partial
+    status: screen+book
+    where: [modes.power, modes.energy, budget.power]
+    book: ['8.4', '9.1']
+    gap: The worksheet's mode columns (Safe, Idle, Imaging, Downlink, Eclipse) differ from the tool's modes.
+    fix: Reworded (EN+FR) prompt maps the worksheet's columns to the tool's modes (Nominal for Idle; eclipse is a
+      case, not a mode).
+    moved_from: LW-2.4/B
+  LW-4.2/B:
+    before: screen
+    status: screen+book
+    where: [interfaces, icd, diagrams, requirements.l2]
+    book: ['8.3']
+    moved_from: LW-2.4/C
+  LW-4.2/C:
+    before: screen
+    status: screen+book
+    where: [diagrams, interfaces, icd, analyses.conflicts]
+    book: ['8.3', '15.3']
+    moved_from: LW-4.3/C
+  LW-4.2/D:
+    before: partial
+    status: screen+book
+    where: [electrical, databus, interfaces, analyses.ground]
+    book: ['13.5']
+    fix: Voltage and protocol checks are Electrical and Data findings; connectors stay a datasheet check.
+    moved_from: LW-4.1/E
+  LW-4.2/E:
+    before: screen
+    status: screen
+    where: [electrical, databus, analyses.conflicts]
+    moved_from: LW-4.1/F
+  LW-4.2/notes: {before: team, status: team, moved_from: LW-2.4/notes}
+  # ── 4.3 Peer Walk-Through ──
+  LW-4.3/A:
+    before: team
+    status: team
+    where: [interfaces, blocks.params]
+  LW-4.3/B: {before: team, status: team}
+  LW-4.3/C:
+    before: screen
+    status: screen
+    where: [blocks.params]
+  LW-4.3/notes: {before: team, status: team}
+  # ── 4.4 Operations Concepts for the Design ──
+  LW-4.4/A:
     before: gap
     status: screen
     where: [modes.machine, modes.power, modes.energy]
     gap: Named a "ConOps Editor"; modes, their entry and exit transitions and per-mode power are on the Modes tab.
     fix: Reworded (EN+FR).
-  LW-5.2/B: {before: partial, status: screen+book, where: [fdir.monitors, fdir.actions, fdir.levels, fdir.shed, modes.energy], book: ["18.3"], gap: "FDIR rules sit on the FDIR tab (after Propose from design), which the worksheet did not name.", fix: "Where-links to the FDIR sub-tabs and to Modes › Energy per orbit (is safe mode sustainable?)."}
-  LW-5.2/C: {before: book, status: book, book: ["18.4"], fix: "Procedures are written by hand here and flown in the ops simulator in week 3."}
-  LW-5.2/D: {before: book, status: screen+book, where: [fdir.levels, ops], book: ["18.4", "18.5"]}
-  LW-5.2/E: {before: book, status: screen+book, where: [ops], book: ["17.5", "18.1"]}
-  LW-5.2/F: {before: partial, status: screen+book, where: [modes.energy, analyses.mission_sim, analyses.physics_thermal, fdir.shed], book: ["18.5"], gap: "Survival over 40 h needs the safe-mode energy balance and the cold case, on two screens.", fix: "Where-links to both, plus the mission simulation."}
-  LW-5.2/notes: {before: team, status: team}
-  # ── 5.3 Simulation day (ops simulator) ───────────────────────────────────────
-  LW-5.3/simulation-event-log: {before: ops, status: ops, book: ["19.2"]}
-  LW-5.3/leop-checklist: {before: ops, status: ops}
-  LW-5.3/anomaly-response-form-1: {before: ops, status: ops, book: ["18.5"]}
-  LW-5.3/anomaly-response-form-2: {before: ops, status: ops}
-  LW-5.3/anomaly-response-form-3: {before: ops, status: ops}
-  LW-5.3/commissioning-status: {before: ops, status: ops}
-  LW-5.3/nominal-operations-summary: {before: ops, status: ops}
-  LW-5.3/what-went-well: {before: team, status: team}
-  LW-5.3/what-could-be-improved: {before: team, status: team}
-  LW-5.3/design-weaknesses-revealed-by-simulation: {before: team, status: screen, where: [analyses.conflicts, modes.energy, fdir.fmeca]}
-  LW-5.3/procedure-changes-needed: {before: team, status: team}
-  LW-5.3/fdir-gaps-identified: {before: team, status: screen, where: [fdir.fmeca, fdir.monitors]}
-  LW-5.3/notes: {before: team, status: team}
-  # ── 5.4 Final review ─────────────────────────────────────────────────────────
+    moved_from: LW-5.2/A
+  LW-4.4/B:
+    before: partial
+    status: screen+book
+    where: [fdir.monitors, fdir.actions, fdir.levels, fdir.shed, modes.energy]
+    book: ['18.3']
+    gap: FDIR rules sit on the FDIR tab (after Propose from design), which the worksheet did not name.
+    fix: Where-links to the FDIR sub-tabs and to Modes › Energy per orbit (is safe mode sustainable?).
+    moved_from: LW-5.2/B
+  LW-4.4/C:
+    before: book
+    status: book
+    book: ['18.4']
+    fix: Procedures are written by hand here and flown in the ops simulator in week 3.
+    moved_from: LW-5.2/C
+  LW-4.4/D:
+    before: book
+    status: screen+book
+    where: [fdir.levels, ops]
+    book: ['18.4', '18.5']
+    moved_from: LW-5.2/D
+  LW-4.4/E:
+    before: book
+    status: screen+book
+    where: [ops]
+    book: ['17.5', '18.1']
+    moved_from: LW-5.2/E
+  LW-4.4/F:
+    before: partial
+    status: screen+book
+    where: [modes.energy, analyses.mission_sim, analyses.physics_thermal, fdir.shed]
+    book: ['18.5']
+    gap: Survival over 40 h needs the safe-mode energy balance and the cold case, on two screens.
+    fix: Where-links to both, plus the mission simulation.
+    moved_from: LW-5.2/F
+  LW-4.4/notes: {before: team, status: team, moved_from: LW-5.2/notes}
+  # ── 5.1 Conflicts Between Subsystems ──
+  LW-5.1/A:
+    before: screen
+    status: screen
+    where: [analyses.conflicts, budget.mass, interfaces]
+    book: ['8.4', '12.5']
+  LW-5.1/B:
+    before: screen
+    status: screen+book
+    where: [budget.mass, vv.budget]
+    book: ['8.4']
+    fix: Reworded (EN+FR) prompt names the tool's margins (maturity margin per unit, 25 % system margin) next to the
+      worksheet's 20 % equipment margin.
+    moved_from: LW-2.4/A
+  LW-5.1/C:
+    before: gap
+    status: screen
+    where: [budget.mass, budget.power, budget.data, budget.cost, vv.budget]
+    gap: Named a "Dashboard" with KPIs.
+    fix: Reworded (EN+FR) to the Budget tab and V&V › Budget Rollup.
+    moved_from: LW-2.4/E
+  LW-5.1/D:
+    before: screen
+    status: screen
+    where: [analyses.conflicts, spacecraft, electrical]
+    book: ['8.4', '12.5']
+    replaces: LW-2.4/D
+  LW-5.1/notes: {before: team, status: team, moved_from: LW-2.4/notes}
+  # ── 5.2 Risk and Failure Modes ──
+  LW-5.2/A:
+    before: screen
+    status: screen+book
+    where: [vv.risks]
+    book: ['15.1', '15.2']
+    links: [nasa-risk]
+    moved_from: LW-4.3/A
+  LW-5.2/B:
+    before: screen
+    status: screen
+    where: [vv.risks, diagrams]
+    moved_from: LW-4.3/B
+  LW-5.2/C:
+    before: screen
+    status: screen+book
+    where: [analyses.fmeca, vv.fmeca, fdir.fmeca]
+    book: ['15.4']
+    moved_from: LW-4.3/D
+  LW-5.2/D:
+    before: screen
+    status: screen
+    where: [analyses.fmeca, analyses.conflicts]
+    moved_from: LW-4.3/E
+  LW-5.2/E:
+    before: book
+    status: book
+    book: ['15.4']
+    moved_from: LW-4.3/F
+  LW-5.2/F:
+    before: team
+    status: screen+book
+    where: [vv.risks]
+    book: ['15.1', '15.5']
+    moved_from: LW-4.3/G
+  LW-5.2/notes: {before: team, status: team, moved_from: LW-4.3/notes}
+  # ── 5.3 Verification Planning ──
+  LW-5.3/A:
+    before: screen
+    status: screen+book
+    where: [vv.reqs, requirements.l0, analyses.vv, export]
+    book: ['5.5', '14.2', '14.4']
+    moved_from: LW-4.2/A
+  LW-5.3/B:
+    before: book
+    status: book
+    book: ['14.2']
+    moved_from: LW-4.2/B
+  LW-5.3/C:
+    before: book
+    status: deferred
+    book: ['14.3']
+    links: [gevs]
+    reason: The server can draft a test campaign (lifecycle/test/environmental) but no screen shows it yet; the worksheet
+      relies on the textbook and GEVS. Candidate for a later V&V screen.
+    moved_from: LW-4.2/C
+  LW-5.3/D:
+    before: book
+    status: book
+    book: ['14.3']
+    links: [rideshare-pug, gevs]
+    fix: Launcher PUG linked; vibration levels come from the PUG, not from SpaceCDF.
+    moved_from: LW-4.2/D
+  LW-5.3/E:
+    before: book
+    status: book
+    book: ['14.3']
+    links: [gevs]
+    moved_from: LW-4.2/E
+  LW-5.3/F:
+    before: book
+    status: screen+book
+    where: [analyses.vv, vv.reqs]
+    book: ['14.4']
+    moved_from: LW-4.2/F
+  LW-5.3/notes: {before: team, status: team, moved_from: LW-4.2/notes}
+  # ── 5.4 Preparing the PDR ──
   LW-5.4/A:
+    before: gap
+    status: screen
+    where: [vv.gates]
+    gap: Named a "Gate Review tab".
+    fix: Reworded (EN+FR) to V&V › Review Gates.
+    moved_from: LW-4.4/E
+  LW-5.4/B:
+    before: team
+    status: team
+    book: ['16.5']
+  LW-5.4/C:
     before: gap
     status: screen
     where: [vv.budget, budget.mass, analyses.conflicts]
     gap: Named a "SpaceCDF Dashboard".
     fix: Reworded (EN+FR) to V&V › Budget Rollup, the Budget tab and Analyses › Conflicts.
-  LW-5.4/B:
-    before: gap
-    status: screen
+    moved_from: LW-5.4/A
+  LW-5.4/D:
+    before: team
+    status: team
     where: [export]
-    gap: Named an "Exports tab"; documents come from Export on the toolbar.
-    fix: Reworded (EN+FR).
-  LW-5.4/C: {before: team, status: team}
-  LW-5.4/D: {before: team, status: team}
-  LW-5.4/E: {before: team, status: team}
-  LW-5.4/F: {before: team, status: team}
-  LW-5.4/notes: {before: team, status: team}
-
+    book: ['16.5', '16.6']
+    moved_from: LW-4.4/F
+  LW-5.4/notes: {before: team, status: team, moved_from: LW-4.4/notes}
+  # ── 6.1 At the PDR ──
+  LW-6.1/A:
+    before: team
+    status: team
+    book: ['16.5']
+  LW-6.1/B:
+    before: screen
+    status: screen
+    where: [vv.gates]
+    book: ['16.5']
+  LW-6.1/C:
+    before: team
+    status: team
+    book: ['16.5']
+  LW-6.1/D:
+    before: book
+    status: screen+book
+    where: [vv.gates]
+    book: ['1.4']
+    links: [nasa-seh]
+    fix: V&V › Review Gates shows the gate sequence of the study's profile (MDR → PRR → SRR → PDR → CDR, NASA names
+      selectable).
+    moved_from: LW-1.1/B
+  LW-6.1/notes: {before: team, status: team}
 decisions:
   # Only where a decision is taken somewhere other than its workbook part's screens.
   D-1.2-SUPPLIERS: {where: [equipment, vv.bom]}

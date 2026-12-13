@@ -234,7 +234,7 @@ def test_components_english_unchanged_french_translated(tmp_path):
       return [...en, C.renderParam({name: 'V', hex: '0x0001'}, 1), C.renderLangToggle()];
     """)
     assert '<span class="nolimit">no limit defined</span>' in out[0]
-    assert 'aria-pressed="true" aria-label="English"' in out[1]
+    assert 'aria-pressed="true" aria-label="EN, English"' in out[1]
     assert '>EN</button>' in out[1] and '>FR</button>' in out[1]
     assert 'role="group" aria-label="Language"' in out[1]
     assert "aucune limite définie" in out[2]

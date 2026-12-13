@@ -15,6 +15,27 @@ Contents:
 3. Multi-anomaly composition
 4. Coaching protocols and pass-criteria scoring
 
+
+## Note for winter 2027 (11 December 2026)
+
+In winter 2027 the operations of ORBIT NORTH are weeks 7 to 11 of a twelve-week course: week 7
+the first pass, week 8 LEOP, week 9 commissioning, weeks 10 and 11 two simulations of routine
+operations with one contingency each, one team on console and the other observing. The session
+plans, the instructor runbook, the failure menus and the timetable are in the winter 2027 course
+pack, `design/docs/orbit_north/winter2027/` (`sessions/`, `INSTRUCTOR_RUNBOOK.md`,
+`schedule.yaml`). For that course they supersede the day-by-day placing in this book ("Day 3"
+reads week 8, "Day 4" week 9) and Chapter 2, Mission Simulation Day, whose roles and timeline
+belong to the 2026 intensive.
+
+Mission control has changed since this book was written. It has two teams, Garnet and Grey;
+several operators per position, one of whom holds the command key; observers from the other team
+who save timed comments with a tag (exported as their observation log); a console-log export per
+operator; a class panel with a pause for the break; and simulator sessions that run only in the
+timetabled slots (the simulator is off outside them). The scenario catalogue, the
+multi-anomaly rules and the cue cards still apply. EOSAT-1 now carries an iodine gridded-ion
+thruster (`docs/compliance/EOSAT1_IODINE_BASELINE.md`); the passages of this book that the
+winter course uses were corrected for it on the same date.
+
 ---
 
 # Chapter 5.10 — Scenario Catalogue
@@ -175,19 +196,20 @@ durations are the `duration_s` in the file.
 | `ttc_pa_overheat.yaml` | Medium | gradual | S-band power amplifier overheating | CTG-003 | Day 3 or 4 |
 | `debris_impact_hermes3.yaml` | Hard | one-shot | Conjunction / debris-impact case study | CTG-028 / NOM-004 | Day 3 or 4 |
 | `scenario_2_cerise_adcs_fault.yaml` | Hard | continuous | Cerise-style ADCS fault case study | CTG-002 | Day 4 |
-| `prop_slow_leak.yaml` | Medium | gradual | Propellant slow leak, tank pressure decaying | CTG-028 | Day 3 or 4 |
+| `prop_slow_leak.yaml` | Medium | gradual | Slow iodine loss from a degraded reservoir seal; the iodine mass (0x0B02) falls across passes | CTG-028 | Day 3 or 4 |
 | `prop_underperformance.yaml` | Medium | one-shot | Burn delivers less Δv than planned | CTG-028 → NOM-004 replan | Day 3 or 4 |
-| `prop_valve_stuck_open.yaml` | Hard | continuous | Isolation valve stuck open | CTG-028 | Day 4 |
+| `prop_neutraliser_failure.yaml` | Hard | one-shot | Neutraliser A fails open before a drag make-up arc; arming refused until B is selected | CTG-028 | Day 4 |
 | `prop_burn_eclipse_power.yaml` | Hard | one-shot | Manoeuvre attempted into an eclipse power hole | CTG-028 / CTG-001 | Day 4 |
 | `prop_attitude_loss_mid_burn.yaml` | Very hard | one-shot | Attitude error exceeds the burn limit mid-firing; on-board abort | CTG-028 → CTG-002 | Day 4 |
 
-**EOSAT-1 flies propulsion.** A 1U green monoprop, 66.9 m/s total,
-for debris avoidance, limited orbit maintenance and the 34.3 m/s
-end-of-life perigee-lowering burn (NOM-014: perigee 513 → 390 km,
+**EOSAT-1 flies propulsion.** An iodine gridded-ion thruster (NPT30-I2 class, 0.80 mN,
+60 W firing, 378 g of solid iodine, about 327 m/s usable after residual and start-up losses),
+for debris avoidance, drag make-up and the end-of-life perigee lowering, flown as about 460
+arcs of 20 min over about 30 days (NOM-014: perigee 513 → 390 km,
 re-entry in 1.5 years at mean solar activity, 4.2 at solar minimum;
 natural decay alone would take 5.0 and 14.2 years). Propulsion telecommands are S8 funcs 108–118, telemetry
 base 0x0B00, HK SID **9**. A burn re-fits the SGP4 element set, so
-passes and eclipses genuinely move afterwards (1 m/s gives Δa
+passes and eclipses move afterwards (1 m/s gives Δa
 +1.800 km and −33.5 s at +24 h), and time acceleration is clamped
 to ≤ 10× while a burn is firing. Do not describe this mission as
 having no propulsion.
@@ -262,7 +284,7 @@ This session is a **hands-on simulation** of mission operations. The facilitator
 | **Spacecraft Controller (SC)** | Sends commands; monitors housekeeping telemetry | ConOps Editor, mode control |
 | **Ground Station Operator (GSO)** | Manages antenna scheduling; link acquisition | Data Budget, Link Budget |
 | **Payload Operator (PO)** | Plans and executes science observations | Payload parameters, data budget |
-| **Flight Dynamics (FD-nav)** | Monitors orbit; plans and calls the manoeuvres (EOSAT-1 has a 1U green monoprop, 66.9 m/s) | Orbit parameters, PROP tab, sustainability |
+| **Flight Dynamics (FD-nav)** | Monitors orbit; plans and calls the manoeuvres (EOSAT-1 has an iodine ion thruster) | Orbit parameters, PROP tab, sustainability |
 | **Anomaly Logger** | Documents all events, anomalies, and decisions | Worksheet 5.3 |
 
 *For smaller teams, combine roles: SC+GSO and PO+FD-nav are natural pairings.*
@@ -449,7 +471,7 @@ Teams report:
 - Total data downlinked in 30 days vs plan
 - Number of science observations completed vs plan
 - Any anomalies encountered (from injection exercise)
-- Current budget status: power margin (nominal orbit-average load ≈ 22.7 W against ≈ 45.1 W generation at the worst-generation beta, β = −31.2°), data margin, propellant remaining out of the 66.9 m/s total
+- Current budget status: power margin (nominal orbit-average load ≈ 22.7 W against ≈ 45.1 W generation at the worst-generation beta, β = −31.2°), data margin, iodine and Δv remaining (`prop.dv_remaining`, 0x0B0C)
 - Orbit status: any conjunction alerts? Debris compliance on track?
 
 ### Debrief
@@ -557,7 +579,7 @@ Card format:
   command. The spacecraft is in BOOTLOADER_OPS; the beacon is
   present but the OBC will not produce full HK even after
   OBC_BOOT_APP.
-- **First indicator.** SPACON sees `obdh.sw_image` (0x0311)
+- **First indicator.** FDIR / Systems sees `obdh.sw_image` (0x0311)
   correctly flip to 1 after step 5, but no SID 1 packets arrive
   in the 1-second interval that follows, and the SIDs the operator
   then commands on with `HK_ENABLE` (**S3.5**) — 3 (TCS, 60 s),
@@ -573,7 +595,7 @@ Card format:
   missing TM; they continue the procedure with blind commanding
   (using S1 acks only as confirmation).
 - **Debrief Qs.**
-  1. How did SPACON realise full HK wasn't arriving (other than
+  1. How did FDIR / Systems realise full HK wasn't arriving (other than
      waiting for it)?
   2. Did the team correctly distinguish *no TM* from *no
      commanding*?
@@ -700,7 +722,7 @@ Card format:
   (`SET_TIME` S9.128); re-clears beacon mode and re-selects the LOW
   tier; logs every step lost; files anomaly ticket.
 - **Debrief Qs.**
-  1. Did SPACON immediately recognise the bootloader beacon
+  1. Did FDIR / Systems immediately recognise the bootloader beacon
      pattern?
   2. Did the team avoid panic-commanding while the OBC was
      mid-reboot?
@@ -720,13 +742,13 @@ Card format:
   (SID 4) shows `obdh.bus_a_status` (0x030F) = 1 (ERROR) with
   `obdh.active_bus` (0x030E) = 0 (A).
 - **Recovery procedure.** CTG-017 Bus Failure Switchover.
-- **Pass criterion.** SPACON recognises bus A failure within
+- **Pass criterion.** FDIR / Systems recognises bus A failure within
   30 s; commands **`OBC_SELECT_BUS(bus=1)` (S8 func_id 54)** —
   *not* `OBC_SWITCH_UNIT` (func 53), which fails over the OBC
   unit and is CTG-011; verifies `obdh.active_bus` = 1, bus B
   healthy and AOCS HK resumed; files ticket.
 - **Debrief Qs.**
-  1. How did SPACON distinguish *no AOCS HK* from *bus A
+  1. How did FDIR / Systems distinguish *no AOCS HK* from *bus A
      failure*?
   2. Was the FD GO for switchover authorised cleanly?
   3. Was the recovery faster than the watchdog recovery? Why

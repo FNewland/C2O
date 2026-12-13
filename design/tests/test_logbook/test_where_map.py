@@ -31,7 +31,7 @@ from spacecdf_server.logbook import worksheets as wsmod
 DESIGN = Path(__file__).resolve().parents[2]
 WS = DESIGN / "configs" / "worksheets"
 FE = DESIGN / "frontend" / "src"
-OER = DESIGN / "docs" / "oer" / "chapters"
+OER = DESIGN.parent / "books" / "D1-concurrent-spacecraft-design" / "chapters"   # the books moved to books/ in ef80e57
 
 STATUSES_NOW = {"screen", "screen+book", "book", "team", "ops", "deferred"}
 STATUSES_BEFORE = STATUSES_NOW | {"partial", "gap"}
@@ -290,11 +290,11 @@ def test_server_drops_non_https_links(tmp_path):
 
 def test_worksheet_questions_carry_where_book_and_links():
     sheets = {w["id"]: w for w in wsmod.for_context("design", {}, "fr", include_all=True)}
-    q = next(q for q in sheets["LW-2.3"]["questions"] if q["id"] == "A")
+    q = next(q for q in sheets["LW-2.4"]["questions"] if q["id"] == "A")
     assert q["where"][0]["id"] == "analyses.dl_orbit"
     assert q["where"][0]["label"].startswith("Analyses › Boucle de conception")
     assert q["book"] == ["7.1", "7.2"] and {ln["id"] for ln in q["links"]} >= {"esa-orbits"}
-    notes = next(q for q in sheets["LW-2.3"]["questions"] if q["id"] == "notes")
+    notes = next(q for q in sheets["LW-2.4"]["questions"] if q["id"] == "notes")
     assert notes["where"] == [] and notes["links"] == []
 
 

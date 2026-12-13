@@ -8,7 +8,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { useUIStore, type Level } from '../stores/uiStore'
 import { StatusBadge } from '../components/ui/StatusBadge'
-import { post, seatLabel, pick, useSeatStore, type TeamView } from './api'
+import { api, post, seatLabel, pick, useSeatStore, LEVELS, LEVEL_LABELS, type Level as DesignLevel, type TeamView } from './api'
 import { useNextCard, usePending, useSeatBootstrap, useTeam } from './hooks'
 
 const enc = encodeURIComponent
@@ -73,6 +73,7 @@ export function SeatBar() {
           </select>
         </label>
       )}
+      {team?.enabled && !shadow && <LevelControl team={team} />}
       {team?.enabled && !shadow && (
         <button type="button" className="c2o-btn c2o-btn--sm" onClick={() => setDrawer(mine ? 'review' : 'seats')}
           aria-label={mine ? t('Seats — {{count}} changes to review', { count: mine, defaultValue_one: 'Seats — {{count}} change to review' }) : t('Seats')}>
@@ -239,3 +240,32 @@ export function SeatNext() {
   )
 }
 
+
+
+/** WP6: the level the team works at (mission … unit). Lists, issues and proposals follow it;
+ * the instructor, the session owner, the Team leader and Systems change it. */
+function LevelControl({ team }: { team: TeamView }) {
+  const { t } = useTranslation()
+  const studyId = useUIStore(s => s.studyId)
+  const toast = useSeatStore(s => s.toast)
+  const qc = useQueryClient()
+  const cur = (team.level?.current ?? 'mission') as DesignLevel
+  const held = team.me?.held ?? []
+  const may = !!team.me?.instructor || !!team.can_assign || held.includes('team_leader') || held.includes('systems_engineer')
+  if (!may) return <span className="c2o-seatbar__lbl" data-testid="level-now">{t('Level')} {t(LEVEL_LABELS[cur])}</span>
+  const set = async (lv: string) => {
+    try {
+      await api(`/api/studies/${enc(studyId!)}/team/level`, { method: 'PUT', body: JSON.stringify({ level: lv }) })
+      await qc.invalidateQueries({ queryKey: ['team'] })
+    } catch (e) { toast((e as Error).message, 'alarm') }
+  }
+  return (
+    <label className="c2o-seatbar__switch">
+      <span className="c2o-seatbar__lbl">{t('Level')}</span>
+      <select className="c2o-select c2o-select--sm" value={cur} onChange={e => set(e.target.value)} data-testid="level-select"
+        aria-label={t('Level the team works at')}>
+        {LEVELS.map(l => <option key={l} value={l}>{t(LEVEL_LABELS[l])}</option>)}
+      </select>
+    </label>
+  )
+}

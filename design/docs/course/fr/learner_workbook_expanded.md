@@ -1,91 +1,173 @@
 ---
 title: "SpaceCDF — Cahier d'exercices du cours"
-subtitle: "Fiches et exercices du stage intensif de 40 heures en centre de conception concourante"
-version: "v6 — 2026-05-10"
+subtitle: "ORBIT NORTH, hiver 2027 : fiches des douze séances du lundi"
+term: "2027"
+version: "v7 — 2026-12-11"
 language: fr
 ---
 
-
 # Note aux apprenants et apprenantes
 
-Ce cahier d'exercices accompagne le *Manuel du cours SpaceCDF*. Il est conçu pour
-que vous l'utilisiez seul ou en équipe d'étude, à votre rythme : aucun
-animateur ni enseignant n'est nécessaire. Chaque chapitre comporte des
-fiches d'exercices, des calculs à effectuer et des réflexions à rédiger.
-Des indices vous renvoient au chapitre du manuel qui présente la théorie
-correspondante.
+Ce cahier accompagne le cours ORBIT NORTH (GNG 3100 et SYS 5186) à l’hiver 2027. Il suit dans l’ordre
+les douze séances du lundi. Les semaines 1 à 6 portent sur la conception de la mission de la classe
+dans SpaceCDF (design.c2o.live) ; les semaines 7 à 12, sur l’exploitation d’EOSAT-1 dans le
+simulateur et le centre de contrôle, puis sur les revues de fin de session.
 
-Lorsque le cahier fait référence à l'outil SpaceCDF, vous devez disposer
-d'une installation fonctionnelle (voir le *Guide d'installation de SpaceCDF*).
-L'outil s'exécute entièrement sur votre propre ordinateur ; les consignes
-de navigation sont rédigées pour que vous puissiez effectuer les étapes sans encadrement.
+Chaque semaine commence par une page qui dit ce qui se passe en classe, ce à quoi vous devez réfléchir
+et ce que vous devez décider, et quels sont les devoirs. Les fiches de la semaine suivent. Elles
+demandent votre raisonnement : les options pesées, les valeurs utilisées, les personnes dont vous
+aviez besoin et ce qui vous ferait changer d’avis.
 
-Les espaces marqués d'un trait fin au crayon sont destinés à vos propres notes.
-Ce volume ne contient aucune grille d'évaluation.
+SpaceCDF présente à chaque rôle la liste des tâches de la semaine, dans l’ordre, avec une aide pour
+chaque tâche (Alt+T ouvre la liste, Alt+H l’aide de la tâche en cours). La liste des tâches indique où
+cliquer. Ce cahier ne la répète pas. Quand une fiche nomme un écran, c’est pour dire où se trouve une
+valeur.
+
+Le journal de bord reste ouvert à droite de SpaceCDF (Alt+L). Son onglet **Actuel** affiche les
+décisions de la tâche en cours, une zone de trois lignes pour consigner une décision pendant que les
+raisons sont fraîches, et la fiche qui correspond à l’écran où vous êtes. Vous pouvez répondre aux
+questions des fiches dans le journal de bord ou sur papier. Les questions sont les mêmes.
+
+**Chaque semaine, avant le jeudi 23 h 59.** Dans SpaceCDF, ouvrez **Postes › Journal des décisions**,
+choisissez **Les miennes** et les dates de la semaine, ajoutez la ligne sur l’usage de l’IA sous
+chaque décision, puis **Télécharger le PDF**. Gardez le nom de fichier proposé et déposez le fichier
+dans le dossier Brightspace de la semaine. Les journaux de bord restent sur le serveur jusqu’au
+14 mai 2027 ; téléchargez-le tout de même chaque semaine, car c’est le fichier hebdomadaire que vous remettez. Pendant les semaines d’exploitation, le journal
+de console et le journal d’observation s’exportent depuis le centre de contrôle (page de la semaine 7).
+
+**Où trouver quoi.** Le site du cours (Moodle sur communiversity.studio) contient les vidéos, les
+consignes, les gabarits et les avis hebdomadaires. Brightspace reçoit tous les travaux remis et
+contient toutes les notes. Les gabarits cités dans ce cahier (formulaire de préparation, consignes et
+gabarit de diapositives de la MCR, réflexion, consignes et gabarit de rapport de la PDR, journal du
+premier passage, journal d’observation, critique d’observateur, consignes de la revue de mission,
+consignes du portfolio) sont sur le site du cours, en anglais et en français. Chaque section
+hebdomadaire du site du cours présente d’abord ce qui est obligatoire avant le cours (au plus
+30 minutes de vidéo, ou un chapitre), puis des ressources facultatives.
+
+Écrivez dans les espaces prévus ou dans le journal de bord. Ce cahier n’est pas noté en lui-même. Les
+décisions que vous y consignez, et dans le journal de bord, sont les preuves sur lesquelles s’appuie
+votre portfolio en semaine 12.
 
 # Déclaration — IA générative (AIG)
 
-Ce cahier d'exercices a été produit avec l'aide de l'IA générative dans le cadre
-du flux de travail du centre de conception concourante SpaceCDF. Le contenu des
-fiches, les énoncés de calcul, les fiches d'équations et les figures intégrées
-sont générés par la chaîne d'outils SpaceCDF (Python · matplotlib · python-docx),
-guidée par les références ECSS, NASA SEH et SMAD-4. Le cadrage éditorial et les
-commentaires pédagogiques restent la propriété de l'équipe pédagogique SpaceCDF.
+Ce cahier a été produit avec l'aide de l'IA générative, dans le cadre du
+flux de travail du centre de conception concourante SpaceCDF. Le contenu
+des fiches, les consignes de calcul, les aide-mémoire d'équations et les
+figures intégrées sont générés par la chaîne d'outils SpaceCDF (Python ·
+matplotlib · python-docx), guidée par les références ECSS, NASA SEH et
+SMAD-4. Le cadrage éditorial et le commentaire pédagogique restent la
+propriété de l'équipe pédagogique SpaceCDF.
 
-*L'attribution suit le cadre AIG (*Assisted by Generative AI*) —
+*L'attribution suit le cadre AIG (Assisté par l'IA générative) —
 Peters (2023), Logos IA-EN, CC BY-NC-SA 4.0 —
 https://mpeters.uqo.ca/en/logos-ia-en-peters-2023/*
 
-Tout livrable de cours que vous produisez à partir de ce cahier — ou
-tout document exporté par SpaceCDF — doit porter le badge AIG et une
-courte note décrivant l'usage qui a été fait de l'IA générative. Vous pouvez
-refuser d'utiliser l'IA lorsqu'elle est autorisée ; ce qui n'est pas acceptable,
-c'est de l'utiliser sans le dire.
+Tout livrable du cours que vous produisez à partir de ce cahier, ou
+tout document exporté par SpaceCDF, doit porter le badge AIG et une
+courte note décrivant l'usage qui a été fait de l'IA générative. Le
+journal des décisions demande cette note sous chaque décision (la ligne
+sur l’usage de l’IA). Refuser d'utiliser l'IA là où elle est permise ne
+pose aucun problème ; l'utiliser sans le dire n'est pas acceptable.
 
 ---
 
-# Fiche 1.1 : Introduction à la conception de missions spatiales
+# Les douze semaines
+
+| Semaine | Lundi | En classe | Devoirs (jeudi 23 h 59, sauf mention contraire) |
+|---|---|---|---|
+| 1 | 11 janvier | Présentations ; le Canada dans l’espace ; mise en route ; la classe choisit le besoin de mission ; les solutions de rechange ; Créer et commencer | Formulaire de préparation ; journal des décisions ; diapositives de la MCR ; visionnement obligatoire pour la semaine 2 (environ 24 minutes) |
+| 2 | 18 janvier | Revue de concept de mission (30 minutes) ; toute la classe en Client ; la vérification de chaque besoin ; niveaux mission et segment ; le compromis d’orbite | Journal des décisions ; visionnement obligatoire pour la semaine 3 (environ 16 minutes, avec la vidéo de votre propre rôle) |
+| 3 | 25 janvier | Sous-équipes, partie 1 : exigences et leur vérification, premier dimensionnement avec deux options, premier bilan, les licences | Journal des décisions ; visionnement obligatoire pour la semaine 4 (environ 22 minutes) |
+| 4 | 1er février | Sous-équipes, partie 2 : chaque partie du sous-système examinée ; revue croisée ; débris, lancement, immatriculation et règles d’exportation | Journal des décisions ; visionnement obligatoire pour la semaine 5 (environ 22 minutes) |
+| 5 | 8 février | Conflits entre sous-systèmes ; le plan d’essais ; préparation de la PDR | Journal des décisions ; conflits résolus ; lacunes de vérification comblées ; diapositives et rapport de la PDR en cours ; visionnement obligatoire pour la semaine 6 (environ 26 minutes) |
+| | 15 février | Semaine de lecture, pas de cours | |
+| 6 | 22 février | Revue de conception préliminaire (PDR) | Présentation de la PDR (lundi 12 h) ; rapport de la PDR ; réflexion individuelle ; visionnement obligatoire pour la semaine 7 (environ 25 minutes) |
+| 7 | 1er mars | La mission que nous exploitons ; les outils ; équipes et postes ; le premier passage, sur un passage réel | Journal du premier passage ; visionnement obligatoire pour la semaine 8 (environ 19 minutes) |
+| 8 | 8 mars | LEOP avec les deux équipes, sur des passages réels ; contingences connues | Journal des décisions (exploitation) ; journal d’observation ; visionnement obligatoire pour la semaine 9 (environ 20 minutes, avec la vidéo de votre propre console) |
+| 9 | 15 mars | Mise en service avec les deux équipes ; contingences connues | Journal des décisions ; journal d’observation ; la vidéo sur le jour de simulation (5 minutes) et le chapitre 16 du livre 2 |
+| 10 | 22 mars | Simulation d’une journée d’opérations de routine : Grenat en console, Gris en observation | En console : journal des décisions avec le journal de console. En observation : critique d’observateur. Chapitre 17 du livre 2, sections 17.4 à 17.7 |
+| | 29 mars | Congé de Pâques, pas de cours | |
+| 11 | 5 avril | Simulation d’une journée d’opérations de routine : Gris en console, Grenat en observation | Comme en semaine 10 ; diapositives de la revue de mission (lundi 12 avril, 12 h) ; la vidéo sur le portfolio (5 minutes) |
+| 12 | 12 avril | Revues de mission ; bilan du cours ; compétences et résultats d’apprentissage ; le portfolio | Portfolio (jeudi 22 avril, 23 h 59) |
+
+L’avis envoyé après chaque cours, à 20 h 45, donne les devoirs et l’échéance exacts. Là où il
+diffère de ce tableau, c’est l’avis qui fait foi.
+
+---
+
+# Semaine 1 : le besoin de mission, les solutions de rechange et la création de la mission
+
+**Lundi 11 janvier 2027.**
+
+## En classe
+
+Vous faites connaissance avec la classe, découvrez comment le Canada travaille dans l’espace et vous
+connectez au site du cours, à c2o.live et à Brightspace. La classe établit ensuite le besoin auquel sa
+mission répondra. Une feuille de besoins proposés est sur le site du cours à l’avance ; les tables peuvent en ajouter
+un, une voix défend chacun, chaque personne place deux pastilles, et la classe vote entre les deux
+derniers.
+Chaque table défend ensuite une façon de répondre au besoin (un satellite, une constellation, des
+aéronefs ou des drones, des capteurs au sol, des données achetées) et la classe vote. En fin de
+soirée, la mission de la classe est créée dans SpaceCDF avec trois choix : type d’engin spatial, type
+d’orbite et option de lancement. Tout le reste de l’engin spatial reste ouvert, à dessein.
+
+## À quoi réfléchir, quoi décider
+
+- Qui remarquerait l’absence de cette mission, et que perdrait-il ? Un besoin qui nomme un satellite,
+  une caméra ou une orbite a déjà choisi la réponse.
+- Quelle partie prenante pourrait arrêter la mission (un organisme de réglementation, un bailleur de
+  fonds, un propriétaire foncier, une communauté) ?
+- Pour la solution que défend votre table : quel est son meilleur argument, et où est-elle la plus
+  faible ?
+- Pour chacun des trois choix de la création de la mission : quel besoin le motive, ce qu’il fixe pour
+  les autres rôles, et ce qui amènerait la classe à y revenir.
+
+## Devoirs
+
+- Le formulaire de préparation au cours (PDF à remplir sur le site du cours), dans Brightspace.
+- Votre journal des décisions de la semaine 1 (besoin, solution, les trois choix), dans Brightspace.
+- Vos diapositives de la revue de concept de mission : cinq diapositives, une minute, votre propre
+  compréhension de la mission (fiche 1.4 et consignes de la MCR). L’enseignant construit le
+  diaporama de la classe à partir des dépôts.
+- Les vidéos obligatoires pour la semaine 2 (environ 24 minutes), en tête de sa section du site du
+  cours.
+
+## Fiches de la semaine
+
+Fiches 1.1 à 1.3 en classe ; 1.4 à la maison ; 1.5 à lire avant la semaine 3 si vous tenez le rôle
+Communications et OBDH, Propulsion ou Coûts et risques.
+
+---
+
+# Fiche 1.1 : Le besoin de mission
 
 | | |
 |---|---|
 | **Nom :** | __________________________________________ |
-| **Date :** | __________________________________________ |
-| **Équipe :** | __________________________________________ |
-| **Séance :** | 1.1 -- Introduction à la conception de missions spatiales |
+| **Semaine :** | 1 (lundi 11 janvier 2027) |
+| **Table :** | __________________________________________ |
 
 ---
 
-## Partie A : Les 17 processus d'ingénierie système -- correspondance avec SpaceCDF
+## Partie A : Exemples de missions
 
-Pour chaque processus d'ingénierie système de la NASA (NPR 7123.1D), identifiez la fonctionnalité de SpaceCDF qui le met en œuvre. Indiquez le nom de l'onglet, du bouton ou du panneau. Si le processus exige un jugement humain que l'outil ne peut pas automatiser, inscrivez « Manuel » dans la dernière colonne.
+L’enseignant présente des exemples de missions. Pour chacune de celles dont la classe discute, notez
+qui en a besoin et de quoi, en termes qui ne nomment aucune solution.
 
-*Indice : commencez par le Guide de la barre d'outils : niveau par niveau, il indique quoi faire et dans quel onglet. Parcourez ensuite les onglets de niveau (0 Mission, 1 Segment, 2 Système / élément, 3 Sous-système, V&V) et les onglets d'activité (Blocs, Exigences, Fonctions, Interfaces, Décider, Analyses…). De nombreux processus correspondent à plus d'une fonctionnalité ; les liens « Où dans SpaceCDF » sous cette partie, dans le journal de bord, ouvrent les principaux.*
+| # | Exemple de mission | Qui en a besoin | De quoi (sans termes de solution) | Termes de solution entendus |
+|---|--------------------|-----------------|-----------------------------------|-----------------------------|
+| 1 | ____________ | ____________ | ________________________ | ________________________ |
+| 2 | ____________ | ____________ | ________________________ | ________________________ |
+| 3 | ____________ | ____________ | ________________________ | ________________________ |
+| 4 | ____________ | ____________ | ________________________ | ________________________ |
 
-| # | Processus d'ingénierie système | Fonctionnalité(s) de SpaceCDF | Manuel ? |
-|---|-----------|---------------------|---------|
-| 1 | Définition des attentes des parties prenantes | __________________________________________ | ______ |
-| 2 | Définition des exigences techniques | __________________________________________ | ______ |
-| 3 | Décomposition logique | __________________________________________ | ______ |
-| 4 | Définition de la solution de conception | __________________________________________ | ______ |
-| 5 | Réalisation du produit | __________________________________________ | ______ |
-| 6 | Intégration du produit | __________________________________________ | ______ |
-| 7 | Vérification du produit | __________________________________________ | ______ |
-| 8 | Validation du produit | __________________________________________ | ______ |
-| 9 | Transfert du produit | __________________________________________ | ______ |
-| 10 | Planification technique | __________________________________________ | ______ |
-| 11 | Gestion des exigences | __________________________________________ | ______ |
-| 12 | Gestion des interfaces | __________________________________________ | ______ |
-| 13 | Gestion des risques techniques | __________________________________________ | ______ |
-| 14 | Gestion de configuration | __________________________________________ | ______ |
-| 15 | Gestion des données techniques | __________________________________________ | ______ |
-| 16 | Évaluation technique | __________________________________________ | ______ |
-| 17 | Analyse de décision | __________________________________________ | ______ |
-
-**Réflexion :** quels processus l'outil prend-il bien en charge ? Lesquels exigent fondamentalement un jugement humain et ne peuvent pas être entièrement automatisés ? Rédigez votre réponse ci-dessous :
+**La mission choisie par la classe, et les raisons données dans la salle :**
 
 _______________________________________________
 
 _______________________________________________
+
+**Celle que vous auriez choisie, et pourquoi :**
 
 _______________________________________________
 
@@ -93,140 +175,105 @@ _______________________________________________
 
 ---
 
-## Partie B : Identification des phases du cycle de vie
+## Partie B : Matrice d'analyse des parties prenantes
 
-Pour chacune des activités ci-dessous, indiquez à quelle phase du cycle de vie NASA (de pré-A à F) elle appartient et quel jalon de revue marque la fin de cette phase :
+Identifiez au moins 4 parties prenantes de la mission de votre équipe. Pour chacune, relevez ses besoins, ses contraintes, sa priorité et son niveau d'influence.
 
-| Activité | Phase NASA | Jalon de revue |
-|----------|-----------|-------------|
-| « Nous devons surveiller l'épaisseur de la glace de mer dans l'Arctique canadien » | __________ | __________ |
-| Rédiger des exigences système en « doit », avec leurs méthodes de vérification | __________ | __________ |
-| Choisir un fournisseur précis de roues de réaction après avoir évalué 3 options | __________ | __________ |
-| Réaliser les essais de qualification en vide thermique sur le modèle de vol | __________ | __________ |
-| Exploiter le satellite et produire des produits de données quotidiens | __________ | __________ |
-| Retirer le satellite du service et procéder à sa passivation | __________ | __________ |
-| Étude de compromis préliminaire sur l'orbite comparant SSO, orbite de l'ISS et orbite polaire | __________ | __________ |
-| Analyse détaillée par éléments finis de la structure primaire | __________ | __________ |
+| # | Partie prenante | Rôle | Besoins clés | Contraintes imposées | Priorité (P/S/T) | Influence (É/M/F) |
+|---|-------------|------|-----------|--------------------|--------------------|-------------------|
+| 1 | ____________ | ____________ | ________________________ | ________________________ | ______ | ______ |
+| 2 | ____________ | ____________ | ________________________ | ________________________ | ______ | ______ |
+| 3 | ____________ | ____________ | ________________________ | ________________________ | ______ | ______ |
+| 4 | ____________ | ____________ | ________________________ | ________________________ | ______ | ______ |
+| 5 | ____________ | ____________ | ________________________ | ________________________ | ______ | ______ |
+| 6 | ____________ | ____________ | ________________________ | ________________________ | ______ | ______ |
 
-*Indice : reportez-vous au tableau des phases du cycle de vie de la séance 1.1, section 4.3. Demandez-vous quel niveau de détail de conception cette activité exige.*
+*P = primaire (doit être satisfaite), S = secondaire (devrait être satisfaite), T = tertiaire (souhaitable)*
+*É = influence élevée, M = moyenne, F = faible*
 
----
-
-## Partie C : Analyse des interactions entre postes du CDF
-
-Pour chacun des conflits de conception ci-dessous, identifiez les postes d'ingénierie qui doivent interagir pour le résoudre. Décrivez ensuite brièvement comment vous aborderiez sa résolution.
-
-**Conflit 1 :** la charge utile demande 50 W, mais le générateur solaire ne peut fournir que 30 W.
-
-Postes concernés : _______________________________________________
-
-Démarche de résolution : _______________________________________________
+**Question :** quelle partie prenante a le plus d'influence sur votre mission ? Certaines parties prenantes ont-elles des besoins contradictoires ? Si oui, comment pourriez-vous résoudre ce conflit ?
 
 _______________________________________________
 
-**Conflit 2 :** les vibrations des roues de réaction dépassent l'exigence de stabilité de pointage de la charge utile.
-
-Postes concernés : _______________________________________________
-
-Démarche de résolution : _______________________________________________
-
 _______________________________________________
 
-**Conflit 3 :** l'orbite retenue (700 km) impose une désorbitation propulsive pour respecter les règles relatives aux débris, mais il ne reste aucune marge dans le bilan de masse pour un système propulsif.
-
-Postes concernés : _______________________________________________
-
-Démarche de résolution : _______________________________________________
-
 _______________________________________________
-
-**Conflit 4 :** le diagramme de rayonnement de l'antenne de liaison descendante en bande X interfère avec le récepteur optique sensible de la charge utile.
-
-Postes concernés : _______________________________________________
-
-Démarche de résolution : _______________________________________________
 
 _______________________________________________
 
 ---
 
-## Partie D : Exploration de l'outil SpaceCDF
+## Partie C : Énoncé du problème et du besoin
 
-Parcourez l'outil SpaceCDF et répondez à chaque question :
+Rédigez l'énoncé du problème de la mission de votre équipe. Il doit répondre aux quatre questions suivantes : quel est le problème ? Qui est concerné ? Quel est l'impact ? Quelles contraintes existent ?
 
-1. Ouvrez la liste de maturité de la barre d'état (« Maturité du niveau 0 : n/m »). Quelles vérifications énumère-t-elle pour votre niveau, et lesquelles ne sont pas encore satisfaites ?
+**Énoncé du problème :**
 
-   _______________________________________________
+_______________________________________________
 
-   _______________________________________________
+_______________________________________________
 
-   _______________________________________________
+_______________________________________________
 
-2. Dans V&V › Jalons de revue, quels sont les critères de sortie de la MDR ? Lesquels sont obligatoires, et lesquels l'outil évalue-t-il automatiquement plutôt que de vous les laisser (manuels) ?
+_______________________________________________
 
-   _______________________________________________
+_______________________________________________
 
-   _______________________________________________
+_______________________________________________
 
-   _______________________________________________
+**Liste de vérification pour l'évaluation par les pairs** (à échanger avec une autre équipe) :
 
-3. Quels postes d'ingénierie une équipe peut-elle choisir sous Taille de l’équipe (postes), à la dernière étape de Définition de la mission ?
-
-   _______________________________________________
-
-   _______________________________________________
-
-4. Par quelles étapes SpaceCDF vous guide-t-il, de gauche à droite (les étapes de Définition de la mission, puis les onglets de niveau) ?
-
-   _______________________________________________
-
-5. Ouvrez le Guide (barre d'outils) à votre niveau : quels objectifs d'apprentissage et conseils énumère-t-il ? Dans V&V › Jalons de revue, quels critères relèvent de votre poste ?
-
-   _______________________________________________
-
-   _______________________________________________
-
-   _______________________________________________
+| Critère | Validé ? | Commentaires |
+|-----------|-------|---------|
+| Décrit-il CE QUI est nécessaire, et non COMMENT y parvenir ? | ______ | _________________________________ |
+| Identifie-t-il le manque de capacité ? | ______ | _________________________________ |
+| Nomme-t-il précisément les parties prenantes concernées ? | ______ | _________________________________ |
+| Quantifie-t-il l'impact d'une absence de solution ? | ______ | _________________________________ |
+| Énonce-t-il les contraintes (budget, calendrier, réglementation) ? | ______ | _________________________________ |
+| Est-il exempt de formulation de solution ? (Aucun type de satellite, orbite ou composant précis n'est nommé) | ______ | _________________________________ |
 
 ---
 
-## Partie E : Esquisse du cycle en V
+## Partie D : Les besoins qui comptent le plus
 
-Dans l'espace ci-dessous, esquissez de mémoire le cycle en V. Nommez chaque niveau sur la branche gauche (décomposition) et sur la branche droite (intégration). Tracez les flèches de traçabilité horizontale et nommez-les.
+Rédigez 2 à 3 objectifs de mission. Évaluez chacun d'eux au regard de la liste de critères de qualité.
 
-*Utilisez cet espace pour votre esquisse :*
+**Objectif 1 :** _______________________________________________
 
-|   |
-|---|
-|   |
-|   |
-|   |
-|   |
-|   |
-|   |
-|   |
-|   |
-|   |
-|   |
-|   |
-|   |
-|   |
-|   |
-|   |
+_______________________________________________
+
+| Critère de qualité | Oui/Non | Notes |
+|-------------------|--------|-------|
+| Énonce-t-il le QUOI, et non le COMMENT ? | ______ | _________________________________ |
+| Comporte-t-il un critère mesurable avec un nombre et une unité ? | ______ | _________________________________ |
+| Est-il réalisable avec la technologie actuelle (TRL $\geq$ 4) ? | ______ | _________________________________ |
+| Est-il pertinent au regard de l'énoncé du problème ? | ______ | _________________________________ |
+| Est-il traçable jusqu'à un besoin précis d'une partie prenante ? | ______ | _________________________________ |
+| Est-il classé comme primaire ou secondaire ? | ______ | _________________________________ |
+
+**Objectif 2 :** _______________________________________________
+
+_______________________________________________
+
+| Critère de qualité | Oui/Non | Notes |
+|-------------------|--------|-------|
+| Énonce-t-il le QUOI, et non le COMMENT ? | ______ | _________________________________ |
+| Comporte-t-il un critère mesurable avec un nombre et une unité ? | ______ | _________________________________ |
+| Est-il réalisable avec la technologie actuelle (TRL $\geq$ 4) ? | ______ | _________________________________ |
+| Est-il pertinent au regard de l'énoncé du problème ? | ______ | _________________________________ |
+| Est-il traçable jusqu'à un besoin précis d'une partie prenante ? | ______ | _________________________________ |
+| Est-il classé comme primaire ou secondaire ? | ______ | _________________________________ |
+
+**Objectif 3 (facultatif) :** _______________________________________________
+
+_______________________________________________
 
 ---
 
 ## Notes et réflexions
 
-Notez ci-dessous les points clés, les questions que vous souhaitez approfondir et les liens avec votre concept de mission :
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
+Consignez les décisions prises aujourd’hui, les questions ouvertes et ce que vous voulez approfondir
+avant la semaine 2 :
 
 _______________________________________________
 
@@ -238,14 +285,292 @@ _______________________________________________
 
 ---
 
-# Fiche 1.2 : Écosystème spatial canadien et environnement réglementaire
+# Fiche 1.2 : Les façons de répondre au besoin
 
 | | |
 |---|---|
 | **Nom :** | __________________________________________ |
-| **Date :** | __________________________________________ |
-| **Équipe :** | __________________________________________ |
-| **Séance :** | 1.2 -- Écosystème spatial canadien et environnement réglementaire |
+| **Semaine :** | 1 (lundi 11 janvier 2027) |
+| **Table :** | __________________________________________ |
+
+---
+
+## Partie A : La solution que défend votre table
+
+**Solution confiée à votre table :** _______________________________________________
+
+**Son meilleur argument (le besoin qu’elle sert le mieux, et dans quelle mesure) :**
+
+_______________________________________________
+
+_______________________________________________
+
+**Son point le plus faible, tel qu’une autre table le formulerait :**
+
+_______________________________________________
+
+_______________________________________________
+
+**Ce qui devrait être vrai pour que cette solution l’emporte :**
+
+_______________________________________________
+
+---
+
+## Partie B : Étude de compromis -- solution spatiale ou non spatiale
+
+Réalisez une étude de compromis pour déterminer si un satellite dédié est la bonne solution au besoin de votre mission.
+
+**Énoncé de la décision :** _______________________________________________
+
+**Solutions envisagées :**
+
+| # | Solution | Description |
+|---|------------|-------------|
+| 1 | __________________________ | ________________________________________________ |
+| 2 | __________________________ | ________________________________________________ |
+| 3 | __________________________ | ________________________________________________ |
+| 4 | Ne rien faire / statu quo | ________________________________________________ |
+
+**Critères et pondérations** (leur somme doit valoir 1,0) :
+
+*Utilisez la comparaison par paires ou l'attribution directe. Montrez ci-dessous comment vous avez obtenu les pondérations.*
+
+| Critère | Pondération | Sens (plus élevé / plus faible = meilleur) |
+|-----------|--------|-----------------------------------|
+| __________________________ | ______ | __________ |
+| __________________________ | ______ | __________ |
+| __________________________ | ______ | __________ |
+| __________________________ | ______ | __________ |
+| __________________________ | ______ | __________ |
+| **Total** | **1,00** | |
+
+*Obtention des pondérations (tableau de comparaison par paires ou notes) :*
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+**Matrice de notation** (normalisée de 0 à 1) :
+
+| Solution | Critère 1 | Critère 2 | Critère 3 | Critère 4 | Critère 5 | **Total pondéré** |
+|------------|:-----------:|:-----------:|:-----------:|:-----------:|:-----------:|:-----------------:|
+| 1 : ____________ | ______ | ______ | ______ | ______ | ______ | ______ |
+| 2 : ____________ | ______ | ______ | ______ | ______ | ______ | ______ |
+| 3 : ____________ | ______ | ______ | ______ | ______ | ______ | ______ |
+| 4 : Ne rien faire | ______ | ______ | ______ | ______ | ______ | ______ |
+
+*Rappel : total pondéré = $\sum w_c \times s(a,c)$*
+
+**Résultat :** la solution qui obtient le meilleur score est : _______________________________________________
+
+**Énoncé de la décision** (1 paragraphe -- présentez les 2 meilleures solutions et expliquez pourquoi l'une a été préférée à l'autre) :
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+**Contrôle de sensibilité :** si vous augmentez de 20 % la pondération de votre deuxième critère le plus important (puis renormalisez), le classement change-t-il ?
+
+_______________________________________________
+
+_______________________________________________
+
+---
+
+## Partie C : La décision de la classe
+
+**La solution choisie par la classe :** _______________________________________________
+
+**Les raisons données par deux votants :**
+
+1. _______________________________________________
+
+2. _______________________________________________
+
+**La solution que vous auriez choisie vous-même, et pourquoi :**
+
+_______________________________________________
+
+_______________________________________________
+
+**Quels éléments amèneraient la classe à rouvrir cette décision ?**
+
+_______________________________________________
+
+## Notes et réflexions
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+---
+
+# Fiche 1.3 : Trois choix à la création de la mission
+
+| | |
+|---|---|
+| **Nom :** | __________________________________________ |
+| **Semaine :** | 1 (lundi 11 janvier 2027) |
+| **Table :** | __________________________________________ |
+
+La page de création de la mission (étape 4, « Choisir l'architecture de départ ») ne demande que trois
+choix : type d’engin spatial, type d’orbite et option de lancement. Chacun est accompagné d’une courte
+explication, de ce sur quoi il agit ensuite, d’une section du manuel et d’une vidéo. Chacun peut être
+modifié plus tard par le rôle qui en est responsable ; les autres rédigent une proposition. Deux
+tables proposent chaque choix à la classe.
+
+---
+
+## Partie A : Type d’engin spatial
+
+**Options de la page examinées par votre table :** _______________________________________________
+
+**Le besoin qui motive le choix :** _______________________________________________
+
+**Ce que ce choix fixe pour les autres rôles (limite de masse, volume, puissance, lancement) :**
+
+_______________________________________________
+
+_______________________________________________
+
+**Ce qui amènerait la classe à y revenir :** _______________________________________________
+
+---
+
+## Partie B : Type d’orbite
+
+**Options de la page examinées par votre table :** _______________________________________________
+
+**Le besoin qui motive le choix (revisite, latitudes couvertes, éclairage, résolution) :**
+
+_______________________________________________
+
+**Ce qu’il coûte à un autre choix (lancement, puissance, télécommunications, durée de vie) :**
+
+_______________________________________________
+
+_______________________________________________
+
+**Ce qui amènerait la classe à y revenir :** _______________________________________________
+
+---
+
+## Partie C : Option de lancement
+
+**Options de la page examinées par votre table :** _______________________________________________
+
+**Ce que l’option fixe pour Structures et pour le calendrier :**
+
+_______________________________________________
+
+_______________________________________________
+
+**Le risque qu’elle comporte, et qui en serait responsable :**
+
+_______________________________________________
+
+**Ce qui amènerait la classe à y revenir :** _______________________________________________
+
+---
+
+## Partie D : Ce qui n’est pas encore décidé
+
+La page laisse pour les semaines suivantes la charge utile, la liaison de télécommunications,
+l’altitude et l’inclinaison, les stations sol, la durée de vie et la masse cible. Pour trois de ces
+points, indiquez la semaine et le rôle qui, selon vous, en décidera, et ce dont ce rôle aura besoin
+d’abord.
+
+| Point laissé ouvert | Semaine | Rôle qui décide | Ce dont il a besoin d’abord |
+|---------------------|---------|-----------------|------------------------------|
+| __________ | ____ | __________ | ________________________ |
+| __________ | ____ | __________ | ________________________ |
+| __________ | ____ | __________ | ________________________ |
+
+## Notes et réflexions
+
+_______________________________________________
+
+_______________________________________________
+
+---
+
+# Fiche 1.4 : Préparer votre revue de concept de mission
+
+| | |
+|---|---|
+| **Nom :** | __________________________________________ |
+| **Semaine :** | 1, devoir pour le lundi 18 janvier 2027 |
+| **Diapositives à remettre :** | jeudi 14 janvier 2027, 23 h 59, dans Brightspace |
+
+Notre revue de concept de mission présente le concept de mission choisi par la classe, tel que chaque
+personne le comprend. Vous présentez seul ou seule, cinq diapositives en une minute ; les
+diapositives défilent d’elles-mêmes. Les consignes de la MCR et le gabarit de diapositives sont sur le
+site du cours.
+
+---
+
+## Partie A : Cinq diapositives
+
+Prévoyez un message par diapositive. Écrivez la phrase que vous direz, puis ce que montre la
+diapositive.
+
+| Diapositive | Titre | Ce que vous direz (une phrase) | Ce que montre la diapositive |
+|-------------|-------|--------------------------------|------------------------------|
+| 1 | But de la mission | ________________________ | ________________ |
+| 2 | Qui en a besoin | ________________________ | ________________ |
+| 3 | Les besoins clés | ________________________ | ________________ |
+| 4 | Les parties prenantes clés | ________________________ | ________________ |
+| 5 | Comment l’assembler (architecture de très haut niveau) | ________________________ | ________________ |
+
+---
+
+## Partie B : Une minute
+
+**Durée de votre premier essai :** _____ s. **Du deuxième :** _____ s.
+
+**Ce que vous avez coupé pour tenir dans le temps, et pourquoi cela pouvait partir :**
+
+_______________________________________________
+
+**Le point que vous voulez que la classe retienne :**
+
+_______________________________________________
+
+**Là où votre compréhension diffère de celle de la salle, le cas échéant :**
+
+_______________________________________________
+
+## Notes et réflexions
+
+_______________________________________________
+
+_______________________________________________
+
+---
+
+# Fiche 1.5 : Le Canada dans l’espace et les règles applicables
+
+| | |
+|---|---|
+| **Nom :** | __________________________________________ |
+| **Semaine :** | 1, à garder ouverte jusqu’à la PDR |
+| **Rôle :** | __________________________________________ |
+
+Commencez la partie A après l’exposé de la semaine 1. Les autres parties reviennent aux rôles qui
+rencontrent ces règles : Communications et OBDH (spectre, partie C), Propulsion et Analyse de mission
+(licence de télédétection, débris, partie B), Coûts et risques (contrôle des exportations et
+calendrier, parties D et E). Chacun y répond pour la mission de la classe en semaines 3 et 4.
 
 ---
 
@@ -393,293 +718,102 @@ _______________________________________________
 
 ---
 
-# Fiche 1.3 : Normes internationales pour les systèmes spatiaux
+# Semaine 2 : la revue de concept de mission, les besoins, les niveaux mission et segment
+
+**Lundi 18 janvier 2027.**
+
+## En classe
+
+La soirée s’ouvre sur la revue de concept de mission, pendant les 30 premières minutes : chaque
+personne présente pendant une minute, dans un ordre de passage affiché la veille. Pendant les autres présentations, vous remplissez une
+fiche d’écoute. Ensuite toute la classe travaille en Client : chaque table parle pour un groupe de
+parties prenantes, saisit ses besoins dans SpaceCDF, chacun avec une mesure, en marque trois au plus
+comme indispensables, et dit comment chaque besoin sera vérifié. Après la pause, votre rôle pour les semaines 3 à 5 s’affiche dans la barre des
+postes. Vous vous asseyez à une table de segment (spatial, sol, lancement, utilisateurs et
+exploitation) et suivez les tâches de votre rôle aux niveaux mission et segment. Le cours se termine
+par le compromis d’orbite opérationnelle sur l’écran de la salle, sur les options proposées par les
+tables.
+
+## À quoi réfléchir, quoi décider
+
+- Quelle mesure indique qu’un besoin est satisfait ? Un besoin sans valeur chiffrée est renvoyé lors
+  de la fusion.
+- Quels sont les trois besoins indispensables de votre groupe, et à quel besoin d’une autre table
+  vous opposeriez-vous ?
+- Que doit faire chaque segment ? Les segments sol, lancement, utilisateurs et exploitation sont
+  définis ce soir, par toutes les personnes assises à ces tables, et aucune sous-équipe n’en est
+  responsable ensuite.
+- Pour le compromis d’orbite : quelles options valent la comparaison, quel critère compte pour votre
+  groupe, et êtes-vous d’accord avec le score une fois que vous le voyez ?
+
+## Devoirs
+
+- Votre journal des décisions de la semaine 2, dans Brightspace.
+- Les vidéos obligatoires pour la semaine 3 (environ 16 minutes) : deux sur les exigences et
+  l’introduction à votre propre rôle. Les introductions aux autres rôles sont facultatives.
+
+## Fiches de la semaine
+
+Fiche 2.1 pendant et après la MCR ; 2.2 à 2.5 à votre table de segment, selon votre rôle ; 2.6 si vous
+menez votre propre compromis.
+
+---
+
+# Fiche 2.1 : Écouter la MCR, et les besoins de votre groupe
 
 | | |
 |---|---|
 | **Nom :** | __________________________________________ |
-| **Date :** | __________________________________________ |
-| **Équipe :** | __________________________________________ |
-| **Séance :** | 1.3 -- Normes internationales pour les systèmes spatiaux |
+| **Semaine :** | 2 (lundi 18 janvier 2027) |
+| **Groupe de parties prenantes :** | __________________________________________ |
 
 ---
 
-## Partie A : Matrice d'applicabilité des normes
+## Partie A : Fiche d’écoute
 
-Pour le concept de mission de votre équipe, déterminez quelles normes ECSS et NASA s'appliquent. Pour chaque norme, décidez si elle est entièrement applicable, partiellement applicable (avec adaptation) ou non applicable. Justifiez votre décision.
+Pendant les autres présentations, notez les besoins entendus.
 
-| Norme | Branche | Applicabilité | Notes d'adaptation / justification |
-|----------|--------|--------------|-------------------------------|
-| ECSS-M-ST-10C (gestion de projet) | M | __________ | _____________________________________ |
-| ECSS-M-ST-40C (gestion de configuration) | M | __________ | _____________________________________ |
-| ECSS-M-ST-80C (gestion des risques) | M | __________ | _____________________________________ |
-| ECSS-E-ST-10C (ingénierie système) | E | __________ | _____________________________________ |
-| ECSS-E-ST-20C (électricité et électronique) | E | __________ | _____________________________________ |
-| ECSS-E-ST-32C (structures) | E | __________ | _____________________________________ |
-| ECSS-E-ST-40C (logiciel) | E | __________ | _____________________________________ |
-| ECSS-E-ST-50C (communications) | E | __________ | _____________________________________ |
-| ECSS-Q-ST-10C (assurance produit) | Q | __________ | _____________________________________ |
-| ECSS-U-AS-10C (atténuation des débris) | U | __________ | _____________________________________ |
-| ISO 24113 (atténuation des débris) | -- | __________ | _____________________________________ |
-| NPR 7123.1D (processus d'ingénierie système) | -- | __________ | _____________________________________ |
+| Besoins que j’avais aussi | Besoins que je n’avais pas |
+|---------------------------|----------------------------|
+| ________________________ | ________________________ |
+| ________________________ | ________________________ |
+| ________________________ | ________________________ |
+| ________________________ | ________________________ |
 
-*Indice : une mission CubeSat universitaire invoquerait typiquement ECSS-E-ST-10C avec une adaptation poussée, ECSS-U-AS-10C intégralement, et pourrait déroger à ECSS-Q-ST-10C (assurance produit) pour des raisons de coût. Une mission financée par l'ASC exigerait généralement une conformité ECSS plus complète.*
+**Parties prenantes que personne n’a mentionnées :** _______________________________________________
 
-**Question :** quel est l'ensemble minimal de normes que votre mission DOIT respecter, quelle que soit sa classe ?
+---
+
+## Partie B : Les besoins de votre groupe de parties prenantes
+
+Écrivez chaque besoin comme votre groupe le formulerait, avec la mesure qui indique qu’il est
+satisfait. Marquez-en trois au plus comme indispensables.
+
+| # | Besoin | Mesure (valeur et unité) | Indispensable ? |
+|---|--------|--------------------------|-----------------|
+| 1 | ________________________ | ________________ | ______ |
+| 2 | ________________________ | ________________ | ______ |
+| 3 | ________________________ | ________________ | ______ |
+| 4 | ________________________ | ________________ | ______ |
+| 5 | ________________________ | ________________ | ______ |
+
+**Pourquoi ces trois-là sont indispensables, et ce à quoi votre groupe renonce pour les autres :**
 
 _______________________________________________
 
 _______________________________________________
 
-_______________________________________________
-
----
-
-## Partie B : Liste de vérification de conformité à la CDS rév. 14
-
-Si votre mission utilise un format CubeSat, remplissez cette liste de vérification de conformité. Sinon, passez à la partie C.
-
-| Exigence de la CDS | Valeur de votre conception | Conforme ? | Notes |
-|----------------|------------------|-----------|-------|
-| Dimensions de l'unité (100 x 100 x 113,5 mm par U) | __________ | __________ | __________ |
-| Masse par U ($\leq$ 2,0 kg) | __________ | __________ | __________ |
-| Masse totale (pour votre format) | __________ | __________ | __________ |
-| Matériau des rails (Al anodisé dur) | __________ | __________ | __________ |
-| Centre de gravité à moins de 2 cm du centre géométrique | __________ | __________ | __________ |
-| Aucune saillie hors de l'enveloppe pendant le lancement | __________ | __________ | __________ |
-| Silence RF pendant 30 min après le déploiement | __________ | __________ | __________ |
-| Interrupteurs de déploiement sur tous les éléments déployables | __________ | __________ | __________ |
-| Inhibitions de la propulsion (3 indépendantes, le cas échéant) | __________ | __________ | __________ |
-
-*Indice : l'onglet Satellite (niveau 2) affiche le format que SpaceCDF déduit et la limite de masse du tableau 1 de la CDS 14.1, comparée à la masse de conception plus la marge. Vérifiez les rails, les dimensions, la goupille RBF et les interrupteurs de déploiement dans la CDS elle-même (lien dans le journal de bord).*
-
----
-
-## Partie C : Conformité en matière d'atténuation des débris
-
-Effectuez l'évaluation suivante de l'atténuation des débris pour l'orbite de votre mission :
-
-1. **Altitude d'orbite prévue :** __________ km
-
-2. **Durée de vie orbitale naturelle estimée** (sans propulsion) :
-
-   *Utilisez la règle empirique $\tau_{years} \approx \frac{h - 200}{30} \times \frac{m/A}{50}$ où $h$ est l'altitude (km), $m$ la masse (kg) et $A$ la section efficace (m$^2$)*
-
-   $h$ = __________ km, $m$ = __________ kg, $A$ = __________ m$^2$
-
-   $m/A$ = __________ kg/m$^2$
-
-   $\tau$ = __________ ans (approximation)
-
-3. **Évaluation de la conformité :**
-
-   | Exigence | Limite | Votre mission | Conforme ? |
-   |-------------|-------|-------------|-----------|
-   | Durée de vie post-mission IADC | $\leq$ 25 ans | __________ | __________ |
-   | Durée de vie post-mission FCC (2024+) | $\leq$ 5 ans | __________ | __________ |
-   | Fiabilité du retrait de service ISO 24113 | $\geq$ 90 % | __________ | __________ |
-
-4. **Si la mission n'est pas conforme à la règle FCC des 5 ans, quelles options s'offrent à vous ?**
-
-   _______________________________________________
-
-   _______________________________________________
-
-   _______________________________________________
-
-5. **Plan de passivation** (énumérez toutes les sources d'énergie stockée et la manière dont vous les épuiserez en fin de vie) :
-
-   | Source d'énergie | Méthode de passivation |
-   |-------------|-------------------|
-   | Batterie | __________________________________________ |
-   | Réservoirs sous pression (le cas échéant) | __________________________________________ |
-   | Roues de réaction | __________________________________________ |
-   | Émetteur RF | __________________________________________ |
-   | Autre : __________ | __________________________________________ |
-
----
-
-## Partie D : Marges de dimensionnement structural
-
-Si vous disposez d'informations préliminaires sur la conception structurale de votre mission, calculez la marge de sécurité :
-
-*Utilisez la formule $MoS = \frac{\sigma_{allowable}}{FoS \times \sigma_{applied}} - 1$*
-
-**Exemple résolu :** pour l'Al 7075-T6 ($\sigma_{yield}$ = 503 MPa), contrainte appliquée = 200 MPa, FoS (limite d'élasticité) = 1,25 :
-
-$MoS = \frac{503}{1.25 \times 200} - 1 = \frac{503}{250} - 1 = 1.012$
-
-La marge est positive (conforme).
-
-**Votre calcul :**
-
-Matériau : __________ , $\sigma_{allowable}$ = __________ MPa
-
-$\sigma_{applied}$ = __________ MPa, FoS = __________
-
-$MoS$ = __________ (détaillez le calcul ci-dessous)
+**Le besoin d’une autre table auquel vous vous êtes opposé, et pourquoi :**
 
 _______________________________________________
+
+**Ce que la classe a classé en premier après la fusion, et si vous êtes d’accord :**
 
 _______________________________________________
 
 ---
 
-## Partie E : Vérifications de conformité dans SpaceCDF
-
-SpaceCDF n'a pas de panneau de conformité unique : chaque vérification se trouve là où se fait cette partie de la conception. Trouvez-les et répondez :
-
-1. Quel est l'état de votre mission en matière d'atténuation des débris ? (Décider › Étude de compromis d'orbite, colonnes Durée de vie, 25 ans et FCC 5 ans ; Exporter › Conformité désorbitation et débris)
-
-   _______________________________________________
-
-2. Quelle altitude orbitale faudrait-il pour respecter la règle FCC des 5 ans SANS propulsion ? (Comparez la durée de vie naturelle des candidates dans Décider › Étude de compromis d'orbite.)
-
-   _______________________________________________
-
-3. Quelles normes SpaceCDF cite-t-il pour votre conception ? (Exporter › Matrice de conformité ECSS ; des écrans comme Interfaces et Schémas nomment la norme qu'ils suivent)
-
-   _______________________________________________
-
-   _______________________________________________
-
-4. Votre conception actuelle présente-t-elle des signalements de conformité (avertissements ou erreurs) ? (Analyses › Conflits)
-
-   _______________________________________________
-
-   _______________________________________________
-
----
-
-## Notes et réflexions
-
-Notez les points clés concernant l'applicabilité des normes, les difficultés de conformité et les conséquences sur la conception de votre mission :
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
----
-
-# Fiche 1.4 : Besoins de mission, études de compromis et concept d'opérations
-
-| | |
-|---|---|
-| **Nom :** | __________________________________________ |
-| **Date :** | __________________________________________ |
-| **Équipe :** | __________________________________________ |
-| **Séance :** | 1.4 -- Besoins de mission, études de compromis et ConOps |
-
----
-
-## Partie A : Matrice d'analyse des parties prenantes
-
-Identifiez au moins 4 parties prenantes de la mission de votre équipe. Pour chacune, relevez ses besoins, ses contraintes, sa priorité et son niveau d'influence.
-
-| # | Partie prenante | Rôle | Besoins clés | Contraintes imposées | Priorité (P/S/T) | Influence (É/M/F) |
-|---|-------------|------|-----------|--------------------|--------------------|-------------------|
-| 1 | ____________ | ____________ | ________________________ | ________________________ | ______ | ______ |
-| 2 | ____________ | ____________ | ________________________ | ________________________ | ______ | ______ |
-| 3 | ____________ | ____________ | ________________________ | ________________________ | ______ | ______ |
-| 4 | ____________ | ____________ | ________________________ | ________________________ | ______ | ______ |
-| 5 | ____________ | ____________ | ________________________ | ________________________ | ______ | ______ |
-| 6 | ____________ | ____________ | ________________________ | ________________________ | ______ | ______ |
-
-*P = primaire (doit être satisfaite), S = secondaire (devrait être satisfaite), T = tertiaire (souhaitable)*
-*É = influence élevée, M = moyenne, F = faible*
-
-**Question :** quelle partie prenante a le plus d'influence sur votre mission ? Certaines parties prenantes ont-elles des besoins contradictoires ? Si oui, comment pourriez-vous résoudre ce conflit ?
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
----
-
-## Partie B : Énoncé du problème
-
-Rédigez l'énoncé du problème de la mission de votre équipe. Il doit répondre aux quatre questions suivantes : quel est le problème ? Qui est concerné ? Quel est l'impact ? Quelles contraintes existent ?
-
-**Énoncé du problème :**
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-**Liste de vérification pour l'évaluation par les pairs** (à échanger avec une autre équipe) :
-
-| Critère | Validé ? | Commentaires |
-|-----------|-------|---------|
-| Décrit-il CE QUI est nécessaire, et non COMMENT y parvenir ? | ______ | _________________________________ |
-| Identifie-t-il le manque de capacité ? | ______ | _________________________________ |
-| Nomme-t-il précisément les parties prenantes concernées ? | ______ | _________________________________ |
-| Quantifie-t-il l'impact d'une absence de solution ? | ______ | _________________________________ |
-| Énonce-t-il les contraintes (budget, calendrier, réglementation) ? | ______ | _________________________________ |
-| Est-il exempt de formulation de solution ? (Aucun type de satellite, orbite ou composant précis n'est nommé) | ______ | _________________________________ |
-
----
-
-## Partie C : Objectifs de mission
-
-Rédigez 2 à 3 objectifs de mission. Évaluez chacun d'eux au regard de la liste de critères de qualité.
-
-**Objectif 1 :** _______________________________________________
-
-_______________________________________________
-
-| Critère de qualité | Oui/Non | Notes |
-|-------------------|--------|-------|
-| Énonce-t-il le QUOI, et non le COMMENT ? | ______ | _________________________________ |
-| Comporte-t-il un critère mesurable avec un nombre et une unité ? | ______ | _________________________________ |
-| Est-il réalisable avec la technologie actuelle (TRL $\geq$ 4) ? | ______ | _________________________________ |
-| Est-il pertinent au regard de l'énoncé du problème ? | ______ | _________________________________ |
-| Est-il traçable jusqu'à un besoin précis d'une partie prenante ? | ______ | _________________________________ |
-| Est-il classé comme primaire ou secondaire ? | ______ | _________________________________ |
-
-**Objectif 2 :** _______________________________________________
-
-_______________________________________________
-
-| Critère de qualité | Oui/Non | Notes |
-|-------------------|--------|-------|
-| Énonce-t-il le QUOI, et non le COMMENT ? | ______ | _________________________________ |
-| Comporte-t-il un critère mesurable avec un nombre et une unité ? | ______ | _________________________________ |
-| Est-il réalisable avec la technologie actuelle (TRL $\geq$ 4) ? | ______ | _________________________________ |
-| Est-il pertinent au regard de l'énoncé du problème ? | ______ | _________________________________ |
-| Est-il traçable jusqu'à un besoin précis d'une partie prenante ? | ______ | _________________________________ |
-| Est-il classé comme primaire ou secondaire ? | ______ | _________________________________ |
-
-**Objectif 3 (facultatif) :** _______________________________________________
-
-_______________________________________________
-
----
-
-## Partie D : Traçabilité MoE / MoP / TPM
+## Partie C : Traçabilité MoE / MoP / TPM
 
 Pour votre objectif primaire, retracez la hiérarchie des mesures :
 
@@ -710,181 +844,21 @@ _______________________________________________
 
 ---
 
-## Partie E : Étude de compromis -- solution spatiale ou non spatiale
-
-Réalisez une étude de compromis pour déterminer si un satellite dédié est la bonne solution au besoin de votre mission.
-
-**Énoncé de la décision :** _______________________________________________
-
-**Solutions envisagées :**
-
-| # | Solution | Description |
-|---|------------|-------------|
-| 1 | __________________________ | ________________________________________________ |
-| 2 | __________________________ | ________________________________________________ |
-| 3 | __________________________ | ________________________________________________ |
-| 4 | Ne rien faire / statu quo | ________________________________________________ |
-
-**Critères et pondérations** (leur somme doit valoir 1,0) :
-
-*Utilisez la comparaison par paires ou l'attribution directe. Montrez ci-dessous comment vous avez obtenu les pondérations.*
-
-| Critère | Pondération | Sens (plus élevé / plus faible = meilleur) |
-|-----------|--------|-----------------------------------|
-| __________________________ | ______ | __________ |
-| __________________________ | ______ | __________ |
-| __________________________ | ______ | __________ |
-| __________________________ | ______ | __________ |
-| __________________________ | ______ | __________ |
-| **Total** | **1,00** | |
-
-*Obtention des pondérations (tableau de comparaison par paires ou notes) :*
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-**Matrice de notation** (normalisée de 0 à 1) :
-
-| Solution | Critère 1 | Critère 2 | Critère 3 | Critère 4 | Critère 5 | **Total pondéré** |
-|------------|:-----------:|:-----------:|:-----------:|:-----------:|:-----------:|:-----------------:|
-| 1 : ____________ | ______ | ______ | ______ | ______ | ______ | ______ |
-| 2 : ____________ | ______ | ______ | ______ | ______ | ______ | ______ |
-| 3 : ____________ | ______ | ______ | ______ | ______ | ______ | ______ |
-| 4 : Ne rien faire | ______ | ______ | ______ | ______ | ______ | ______ |
-
-*Rappel : total pondéré = $\sum w_c \times s(a,c)$*
-
-**Résultat :** la solution qui obtient le meilleur score est : _______________________________________________
-
-**Énoncé de la décision** (1 paragraphe -- présentez les 2 meilleures solutions et expliquez pourquoi l'une a été préférée à l'autre) :
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-**Contrôle de sensibilité :** si vous augmentez de 20 % la pondération de votre deuxième critère le plus important (puis renormalisez), le classement change-t-il ?
-
-_______________________________________________
-
-_______________________________________________
-
----
-
-## Partie F : Plan du concept d'opérations
-
-Documentez votre ConOps préliminaire en suivant la structure de l'annexe S du NASA SEH :
-
-**1. Architecture de la mission :**
-
-Segment spatial : _______________________________________________
-
-Segment sol : _______________________________________________
-
-Segment utilisateur : _______________________________________________
-
-**2. Bilan de puissance moyenne sur l'orbite :**
-
-*Calculez avec : $P_{avg} = \sum P_{mode,i} \times DC_i$*
-
-| Mode | Puissance (W) | Rapport cyclique (fraction de l'orbite) | P x DC (W) |
-|------|-----------|-------------------------------|-----------|
-| Veille / servitude | __________ | __________ | __________ |
-| Science / prise de vue | __________ | __________ | __________ |
-| Liaison descendante | __________ | __________ | __________ |
-| Éclipse | __________ | __________ | __________ |
-| | | **Puissance moyenne sur l'orbite :** | **__________ W** |
-
-Besoin du générateur solaire : $P_{SA}$ = __________ W
-
-*Détaillez votre calcul :*
-
-_______________________________________________
-
-_______________________________________________
-
-**3. Bilan de données :**
-
-Volume de données produit par jour : __________ Go/jour
-
-Capacité de liaison descendante par passage : __________ Go/passage
-
-Passages par jour : __________
-
-Capacité quotidienne de liaison descendante : __________ Go/jour
-
-Équilibre (liaison descendante $\geq$ production) ? __________
-
----
-
-## Partie G : Saisie dans l'outil SpaceCDF
-
-Dans SpaceCDF, saisissez votre besoin de mission dans Définition de la mission (étapes 1 Problème, 2 Parties prenantes, 3 Solutions de rechange, 4 Architecture). Répondez ensuite aux questions suivantes :
-
-1. À l'étape 1 (Problème), quel type de mission avez-vous choisi, et comment modifie-t-il les solutions de rechange proposées à l'étape 3 ?
-
-   _______________________________________________
-
-2. À l'étape 3 (Solutions de rechange), SpaceCDF analyse les solutions de rechange. Son classement correspond-il au résultat de l'étude de compromis manuelle de la partie E ?
-
-   _______________________________________________
-
-   _______________________________________________
-
-3. Dans l'onglet Blocs, aux niveaux 0 et 1, combien de segments et de systèmes votre architecture comporte-t-elle ?
-
-   _______________________________________________
-
-4. Dans Décider › Étude de compromis d'orbite (niveau 0), évaluez les options d'orbite (au moins 3 candidates). Quelle orbite arrive en tête, et pourquoi ?
-
-   _______________________________________________
-
----
-
 ## Notes et réflexions
 
-Notez les décisions clés prises aujourd'hui, les questions en suspens et ce que vous souhaitez approfondir :
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
 _______________________________________________
 
 _______________________________________________
 
 ---
 
-# Fiche 2.1 : Le cycle en V et l'ingénierie des exigences
+# Fiche 2.2 : Les exigences
 
 | | |
 |---|---|
-| **Nom :** | _______________________________________ |
-| **Date :** | _______________________________________ |
-| **Équipe / mission :** | _______________________________________ |
-| **Rôle / poste :** | _______________________________________ |
-
-**Onglet SpaceCDF :** Exigences (Requirements)
+| **Nom :** | __________________________________________ |
+| **Semaine :** | 2, puis en semaine 3 pour votre sous-système |
+| **Rôle :** | __________________________________________ |
 
 ---
 
@@ -997,50 +971,35 @@ _____________________________________________________________________
 
 ---
 
-## Partie E : Génération des exigences dans SpaceCDF
+## Partie E : Vos exigences de mission
 
-1. À la création de l'étude, SpaceCDF a rédigé une exigence de mission par objectif (onglet Exigences, niveau 0). Combien y en a-t-il, et combien de Modèles suggérés l'onglet propose-t-il ? ____
+Ingénierie système et le chef d’équipe transforment avec les Clients les besoins fusionnés en
+exigences de mission. Répondez pour les exigences que votre table a rédigées ou revues.
 
-2. Comptez les exigences à chaque niveau (V&V › Exigences donne les totaux) :
-   - Mission : ____     Système : ____     Sous-système : ____
+1. Quel besoin chaque exigence de mission couvre-t-elle ? Nommez un besoin qu’aucune exigence ne
+   couvre encore, s’il y en a un, et qui la rédigera.
 
-3. Classez 5 exigences par type :
+   _______________________________________________
 
-| ID exig. | Texte de l'exigence (abrégé) | Type (fonctionnelle / performance / interface / contrainte / environnement) |
-|--------|-------------------------------|-------------------------------------------------------------------------|
-| | | |
-| | | |
-| | | |
-| | | |
-| | | |
+2. Quelles valeurs (durée de vie, masse cible, autres) restent à décider, qui en est responsable, et
+   pour quelle semaine ?
 
-4. Trouvez une exigence qui énonce le COMMENT (mise en œuvre) et non le QUOI. Recopiez-la avec votre correction :
+   | Valeur encore ouverte | Rôle responsable | Pour la semaine |
+   |-----------------------|------------------|-----------------|
+   | __________ | __________ | ____ |
+   | __________ | __________ | ____ |
 
-   - **Originale :** _______________________________________________
-   - **Corrigée :** _______________________________________________
+3. Pour trois exigences, la méthode de vérification choisie, et pourquoi celle-là et pas une autre :
 
-5. Passez au moins 5 exigences à l'état Approuvée et rejetez-en au moins 1 (supprimez-la ou réécrivez-la). Consignez vos décisions :
+   | Exigence | Méthode (A/T/I/R) | Pourquoi |
+   |----------|-------------------|----------|
+   | __________ | ____ | ________________________ |
+   | __________ | ____ | ________________________ |
+   | __________ | ____ | ________________________ |
 
-| ID exig. | Action (accepter/modifier/rejeter) | Justification |
-|--------|----------------------------|-----------|
-| | | |
-| | | |
-| | | |
-| | | |
-| | | |
-| | | |
+4. Une exigence que vous avez rejetée ou réécrite, et la raison :
 
-6. Pour 5 exigences clés, choisissez la méthode de vérification dans l'onglet Exigences et indiquez la phase :
-
-| ID exig. | Méthode de vérification (A/T/I/D) | Phase (B/C/D/E) | Justification de la méthode |
-|--------|-------------------------------|-----------------|---------------------|
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-
----
+   _______________________________________________
 
 ## Notes et réflexions
 
@@ -1062,16 +1021,13 @@ _____________________________________________________________________
 
 ---
 
-# Fiche 2.2 : Décomposition fonctionnelle et allocation
+# Fiche 2.3 : Fonctions, segments et modes
 
 | | |
 |---|---|
-| **Nom :** | _______________________________________ |
-| **Date :** | _______________________________________ |
-| **Équipe / mission :** | _______________________________________ |
-| **Rôle / poste :** | _______________________________________ |
-
-**Onglet SpaceCDF :** Fonctions (Functions)
+| **Nom :** | __________________________________________ |
+| **Semaine :** | 2 (lundi 18 janvier 2027) |
+| **Table de segment :** | __________________________________________ |
 
 ---
 
@@ -1192,33 +1148,78 @@ Pour 4 fonctions clés, définissez des critères de performance quantitatifs :
 
 ---
 
-## Partie E : Vérification de la couverture dans SpaceCDF
+## Partie E : Plan du concept d'opérations
 
-Après avoir saisi les fonctions dans SpaceCDF :
+Documentez votre ConOps préliminaire en suivant la structure de l'annexe S du NASA SEH :
 
-1. Combien de fonctions votre arbre compte-t-il au total ? ____
+**1. Architecture de la mission :**
 
-2. Combien de fonctions terminales ? ____
+Segment spatial : _______________________________________________
 
-3. Combien de fonctions sont encore non allouées (étiquette « non allouée »), et quelles fonctions terminales ne sont reliées à aucune exigence (onglet Traçabilité) ? ____
+Segment sol : _______________________________________________
 
-4. Énumérez les fonctions non couvertes et dérivez-en des exigences :
+Segment utilisateur : _______________________________________________
 
-| ID de la fonction | Nom de la fonction | Exigence dérivée |
-|-------------|--------------|-------------------|
-| | | |
-| | | |
-| | | |
+**2. Bilan de puissance moyenne sur l'orbite :**
 
-5. L'outil a-t-il généré des fonctions qui ne conviennent PAS à votre mission ? Énumérez-les et expliquez pourquoi vous les avez supprimées :
+*Calculez avec : $P_{avg} = \sum P_{mode,i} \times DC_i$*
 
-_____________________________________________________________________
+| Mode | Puissance (W) | Rapport cyclique (fraction de l'orbite) | P x DC (W) |
+|------|-----------|-------------------------------|-----------|
+| Veille / servitude | __________ | __________ | __________ |
+| Science / prise de vue | __________ | __________ | __________ |
+| Liaison descendante | __________ | __________ | __________ |
+| Éclipse | __________ | __________ | __________ |
+| | | **Puissance moyenne sur l'orbite :** | **__________ W** |
 
-_____________________________________________________________________
+Besoin du générateur solaire : $P_{SA}$ = __________ W
 
-_____________________________________________________________________
+*Détaillez votre calcul :*
+
+_______________________________________________
+
+_______________________________________________
+
+**3. Bilan de données :**
+
+Volume de données produit par jour : __________ Go/jour
+
+Capacité de liaison descendante par passage : __________ Go/passage
+
+Passages par jour : __________
+
+Capacité quotidienne de liaison descendante : __________ Go/jour
+
+Équilibre (liaison descendante $\geq$ production) ? __________
 
 ---
+
+## Partie F : Les segments non spatiaux
+
+Les segments sol, lancement, utilisateurs et exploitation sont définis en classe par les personnes
+assises à ces tables. Pour votre segment :
+
+**Ce que le segment doit faire (trois fonctions) :**
+
+1. _______________________________________________
+
+2. _______________________________________________
+
+3. _______________________________________________
+
+**Ses interfaces avec le segment spatial, et ce qui traverse chacune :**
+
+_______________________________________________
+
+_______________________________________________
+
+**Ce qui a été décidé ensemble, et qui n’était pas d’accord :**
+
+_______________________________________________
+
+**Ce qui reste ouvert, son responsable, et quand ce sera réglé :**
+
+_______________________________________________
 
 ## Notes et réflexions
 
@@ -1240,16 +1241,17 @@ _____________________________________________________________________
 
 ---
 
-# Fiche 2.3 : Choix de l'orbite et architecture de la mission
+# Fiche 2.4 : Le compromis d’orbite opérationnelle
 
 | | |
 |---|---|
-| **Nom :** | _______________________________________ |
-| **Date :** | _______________________________________ |
-| **Équipe / mission :** | _______________________________________ |
-| **Rôle / poste :** | _______________________________________ |
+| **Nom :** | __________________________________________ |
+| **Semaine :** | 2 (lundi 18 janvier 2027) |
+| **Rôle :** | __________________________________________ |
 
-**Onglets SpaceCDF :** Blocs (niveaux 0–1), Décider › Étude de compromis d'orbite, Analyses › Boucle de conception
+Le compromis d’orbite compare les options proposées par les tables, de deux à huit des candidates que
+l’outil énumère (A à H), sur des critères et des poids fixés dans la salle. Il s’ouvre une fois que
+Charge utile et les Clients ont confirmé les entrées sur lesquelles il repose.
 
 ---
 
@@ -1319,23 +1321,44 @@ _____________________________________________________________________
 
 ---
 
-## Partie B : Matrice de compromis d'orbite
+## Partie B : Les options et les critères
 
-Relevez dans Décider › Étude de compromis d'orbite (niveau 0) les 3 meilleures orbites candidates :
+**Options proposées par votre table, et pourquoi chacune mérite d’être comparée :**
 
-| Rang | Type d'orbite | Alt. (km) | Inc. (°) | GSD (m) | Revisite (j) | Durée de vie naturelle (ans) | FCC 5 ans ? | Score |
-|------|-----------|---------|---------|---------|-------------|----------------------|-----------|-------|
-| 1 | | | | | | | | |
-| 2 | | | | | | | | |
-| 3 | | | | | | | | |
+| Lettre | Orbite (altitude, inclinaison, type) | Pourquoi la comparer |
+|--------|---------------------------------------|----------------------|
+| ____ | ________________________ | ________________________ |
+| ____ | ________________________ | ________________________ |
+| ____ | ________________________ | ________________________ |
 
-**Orbite retenue :** ___________ **Justification :** ___________________________________
+**Le critère proposé par votre table, et le besoin qu’il sert :**
 
-_____________________________________________________________________
+_______________________________________________
 
-_____________________________________________________________________
+**Critères et poids fixés dans la salle :**
 
----
+| Critère | Poids | Besoin servi |
+|---------|-------|--------------|
+| __________ | ______ | ________________ |
+| __________ | ______ | ________________ |
+| __________ | ______ | ________________ |
+| __________ | ______ | ________________ |
+
+**Les entrées sur lesquelles reposent les scores, et qui a confirmé chacune (ou accepté une valeur par défaut) :**
+
+_______________________________________________
+
+**Résultat :** _______________________________________________
+
+**Êtes-vous d’accord avec le score ? Pourquoi ?**
+
+_______________________________________________
+
+_______________________________________________
+
+**Qu’est-ce qui changerait le classement (un poids, une entrée, une option manquante) ?**
+
+_______________________________________________
 
 ## Partie C : Conformité en matière de débris
 
@@ -1416,200 +1439,410 @@ _____________________________________________________________________
 
 ---
 
-# Fiche 2.4 : Architecture de la mission -- segments, interfaces et bilans
+# Fiche 2.5 : Le segment sol et le temps de contact
 
 | | |
 |---|---|
-| **Nom :** | _______________________________________ |
-| **Date :** | _______________________________________ |
-| **Équipe / mission :** | _______________________________________ |
-| **Rôle / poste :** | _______________________________________ |
+| **Nom :** | __________________________________________ |
+| **Semaine :** | 2, complétée par Analyse de mission et Communications en semaine 3 |
+| **Rôle :** | __________________________________________ |
 
-**Onglets SpaceCDF :** Blocs, Interfaces, Bilans, Modes, V&V › Bilans consolidés
-
----
-
-## Rappel des équations clés
-
-> **Marge de masse :** $\text{Marge}_\% = \frac{M_{\text{alloc}} - M_{\text{MEV}}}{M_{\text{alloc}}} \times 100\%$
->    Vert : > 20 % | Orange : 10--20 % | Rouge : < 10 %
->
-> **MEV :** $M_{\text{MEV}} = M_{\text{CBE}} + \text{marge équipement} + \text{marge système}$
->
-> **Puissance moyenne sur l'orbite :** $P_{\text{avg}} = \sum (P_{\text{mode}} \times f_{\text{duty}})$
->
-> **Puissance du générateur solaire :** $P_{\text{SA}} = P_{\text{peak}} + \frac{P_{\text{ecl}} \times t_{\text{ecl}}}{t_{\text{sun}} \times \eta_{\text{charge}}}$
->
-> **Marges ECSS en phase A :** équipement 20 % + système 20 % = env. 44 % en cumulé
+Le segment sol est défini ensemble en semaine 2. L’analyse du temps de contact attend que l’orbite
+soit confirmée et que des stations soient choisies ; aucun de ses résultats ne compte tant que ces
+entrées ne sont pas les vôtres.
 
 ---
 
-## Partie A : Bilan de masse
+## Partie A : Analyse des contacts avec la station sol
 
-Complétez à partir de votre conception SpaceCDF (ou par estimation si l'outil n'a pas encore été utilisé). Bilans › Masse affiche la valeur nominale (meilleure estimation actuelle) et la marge de maturité de chaque élément, puis la marge système de 25 % ; comparez-les à la marge d'équipement de 20 % utilisée ici :
+**Calculez la durée de contact et le volume de données par passage pour votre mission.**
 
-| Sous-système | Masse CBE (kg) | % de la masse sèche | Marge équip. (20 %) | MEV (kg) |
-|-----------|--------------|----------|---------------------|---------|
-| Charge utile | | | | |
-| EPS | | | | |
-| SCAO | | | | |
-| Télécom (TTC) | | | | |
-| OBC | | | | |
-| Thermique | | | | |
-| Structure | | | | |
-| Harnais | | | | |
-| Propulsion | | | | |
-| **Total sec (CBE)** | | 100 % | | |
-| **Marge système (20 %)** | | | | |
-| **MEV sèche** | | | | |
-| Ergols | | | | |
-| **Masse humide** | | | | |
-| **Allocation lanceur** | | | | |
-| **Marge de masse** | | | | |
-| **Marge de masse (%)** | | | V / O / R | |
+### Paramètres d'entrée
 
-**Détaillez le calcul de la marge :**
+| Paramètre | Valeur | Source |
+|-----------|-------|--------|
+| Altitude orbitale (h) | _____ km | Choix d'orbite dans SpaceCDF |
+| Angle d'élévation minimal (epsilon) | _____° | Spécification de la station sol (typiquement 5-10) |
+| Débit de la liaison descendante (R) | _____ Mbit/s | Bilan de liaison SpaceCDF |
+| Efficacité protocolaire (eta) | _____ (typiquement 0,85-0,95) | Estimation du surdébit CCSDS |
+| Latitude de la station sol | _____° | Station retenue |
+| Rayon terrestre (R_E) | 6371 km | Constante |
 
-_____________________________________________________________________
+### Calculs
 
-_____________________________________________________________________
+**Distance oblique maximale :**
 
----
+rho = R_E x (sqrt((h/R_E + 1)^2 - cos^2(epsilon)) - sin(epsilon))
 
-## Partie B : Bilan de puissance par mode
+rho = 6371 x (sqrt((_____/6371 + 1)^2 - cos^2(_____)) - sin(_____))
 
-Modes › Puissance par mode donne la puissance de chaque unité dans les modes de l'outil (LEOP, mise en service, nominal, prise de vue, liaison descendante, survie, survie extrême) ; utilisez le mode nominal pour la veille. L'éclipse est un cas, pas un mode : Modes › Énergie par orbite montre comment chaque mode traverse l'éclipse.
+rho = _____ km
 
-| Sous-système | Survie (W) | Veille (W) | Prise de vue (W) | Liaison desc. (W) | Éclipse (W) |
-|-----------|---------|---------|-------------|-------------|-------------|
-| OBC | | | | | |
-| SCAO | | | | | |
-| Charge utile | | | | | |
-| Télécom (TX) | | | | | |
-| Thermique | | | | | |
-| **Total** | | | | | |
-| **Rapport cyclique (%)** | | | | | |
+**Durée moyenne d'un passage (approximative) :**
 
-**Calcul de la puissance moyenne sur l'orbite (détaillez) :**
+T_avg ~ _____ minutes (d’après l’analyse du segment sol une fois l’orbite et les stations confirmées, ou estimé à la main)
 
-$P_{\text{avg}} = $ _____ $\times$ _____ $+$ _____ $\times$ _____ $+$ _____ $\times$ _____ $+$ _____ $\times$ _____ $= $ _____ W
+**Volume de données par passage :**
 
-_____________________________________________________________________
-
-**Puissance requise du générateur solaire :**
-
-$P_{\text{recharge}} = \frac{P_{\text{ecl}} \times t_{\text{ecl}}}{t_{\text{sun}} \times \eta_{\text{charge}}} = \frac{\ \ \ \ \times \ \ \ \ }{\ \ \ \ \times 0.9} = $ _____ W
-
-$P_{\text{SA,EOL}} = P_{\text{peak}} + P_{\text{recharge}} = $ _____ $+$ _____ $= $ _____ W
-
-$P_{\text{SA,BOL}} = P_{\text{SA,EOL}} / (1 - 0.025)^n = $ _____ $/ $ _____ $= $ _____ W
-
-_____________________________________________________________________
+V_data = R x T x eta = _____ Mbit/s x _____ s x _____ = _____ Mbit = _____ Mo
 
 ---
 
-## Partie C : Identification des interfaces
+## Partie B : Bouclage du bilan de données
 
-Énumérez les 5 interfaces les plus critiques de votre conception :
+| Paramètre | Valeur | Unité |
+|-----------|------:|------|
+| Données produites par jour (charge utile) | | Mo/jour |
+| Données produites par jour (servitude) | | Mo/jour |
+| **Production quotidienne totale** | | **Mo/jour** |
+| | | |
+| Passages par jour (station 1 : _____________) | | passages |
+| Données par passage (station 1) | | Mo |
+| Sous-total liaison descendante (station 1) | | Mo/jour |
+| | | |
+| Passages par jour (station 2 : _____________) | | passages |
+| Données par passage (station 2) | | Mo |
+| Sous-total liaison descendante (station 2) | | Mo/jour |
+| | | |
+| **Capacité quotidienne totale de liaison descendante** | | **Mo/jour** |
+| | | |
+| **Marge du bilan de données** | | **Mo/jour** |
+| **Marge en pourcentage** | | **%** |
 
-| # | Sous-système A | Sous-système B | Types d'interface (M/E/T/D/R/O) | Préoccupation principale |
-|---|-------------|-------------|-------------------------------|-------------|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
+**Le bilan de données est-il bouclé ?** O / N
 
-**Rédigez 2 exigences d'interface formelles** pour votre paire la plus critique :
+Sinon, quelles modifications permettraient de le boucler ? (cochez toutes celles qui s'appliquent)
 
-Interface : ____________ <-> ____________
-
-**IR-001 :** _______________________________________________
-
-_____________________________________________________________________
-
-**IR-002 :** _______________________________________________
-
-_____________________________________________________________________
-
-Méthode de vérification pour IR-001 : _____   IR-002 : _____
-
----
-
-## Partie D : Résolution de conflit
-
-Dans Analyses › Conflits (ou d'après un bloc orange de l'onglet Satellite), identifiez un conflit :
-
-**Description du conflit :** _______________________________________________
-
-_____________________________________________________________________
-
-**Gravité :** critique / majeure / mineure
-
-**Options de résolution envisagées :**
-
-| # | Option | Avantages | Inconvénients |
-|---|--------|------|------|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Résolution retenue :** _______________________________________________
-
-**Justification :** _______________________________________________
+- [ ] Ajouter une autre station sol à : _______________
+- [ ] Porter le débit à : _____ Mbit/s (nécessite : _______________)
+- [ ] Réduire la production de données de la charge utile à : _____ Mo/jour (incidence : _______________)
+- [ ] Ajouter une compression à bord (taux : _____:1)
+- [ ] Utiliser le réseau SatNOGS pour des passages supplémentaires
+- [ ] Autre : _______________________________________________
 
 ---
 
-## Partie E : Contrôle de l'état des bilans
+## Partie C : Conception du réseau de stations sol
 
-Dans l'onglet Bilans (Masse, Puissance, Données, Coût) et dans V&V › Bilans consolidés, relevez chaque bilan :
+| Station n° | Lieu | Latitude | Antenne | Bande | Débit | Passages/jour | Rôle |
+|:-:|---------|:--------:|---------|:----:|:---------:|:----------:|------|
+| 1 | | | | | | | TTC principale |
+| 2 | | | | | | | Liaison descendante charge utile |
+| 3 | | | | | | | Secours/SatNOGS |
 
-| Bilan | Valeur | Marge | État (V/O/R) |
-|--------|-------|--------|----------------|
-| Masse | _____ kg (humide) vs _____ kg (allocation) | _____ % | |
-| Puissance (mode le plus défavorable) | _____ W vs _____ W (générateur solaire) | _____ % | |
-| Liaison | marge de _____ dB | >= 3 dB ? | |
-| Coût | _____ M€ vs _____ (plafond) | _____ % | |
-| Pointage | _____° vs _____° (exigence) | _____ % | |
+**Estimation du coût total du segment sol :** _____ k€
 
-**Quel bilan est le plus tendu ?** _______________________________________________
+| Élément de coût | Coût annuel (k€) | Notes |
+|-------------|-------------------:|-------|
+| Location / propriété des antennes | | |
+| Licence du logiciel MCS | | |
+| Connectivité réseau | | |
+| Personnel d'exploitation (_____ ETP) | | |
+| **Total annuel** | | |
+| **Durée de vie de la mission (_____ ans)** | | |
 
-**Quelle modification de conception unique l'améliorerait ?** ____________________________
+---
 
-_____________________________________________________________________
+## Partie D : Chronologie de la LEOP
+
+Construisez la chronologie de la LEOP pour les 72 premières heures après la séparation :
+
+| Heure (UTC) | Temps SIM | Activité | Critère de réussite | État |
+|-----------|----------|---------|-------------------|:------:|
+| T+0 | Séparation | Libération des interrupteurs de déploiement | | [ ] |
+| T+30 min | Expiration de la minuterie | Commande du déploiement de l'antenne | | [ ] |
+| T+_____ | | Acquisition de la balise | Verrouillage de la porteuse | [ ] |
+| T+_____ | | Première télémesure de servitude (HK) | Données décodées | [ ] |
+| T+_____ | | Première télécommande envoyée | ACK reçu | [ ] |
+| T+_____ | | Déploiement du générateur solaire (s'il est distinct) | Production de puissance confirmée | [ ] |
+| T+_____ | | Initialisation du SCAO | Détermination d'attitude active | [ ] |
+| T+_____ | | Étalonnage du SCAO | Pointage < _____° | [ ] |
+| T+_____ | | Validation du duplex intégral | Liaisons montante et descendante au débit opérationnel | [ ] |
+| T+_____ | | Évaluation de l'état de santé terminée | Tous les sous-systèmes nominaux | [ ] |
 
 ---
 
 ## Notes et réflexions
 
-_____________________________________________________________________
+Quel est l'aspect le plus difficile de la conception de votre segment sol ? Que feriez-vous différemment avec un budget plus important ?
 
-_____________________________________________________________________
+_______________________________________________
 
-_____________________________________________________________________
+_______________________________________________
 
-_____________________________________________________________________
+_______________________________________________
 
-_____________________________________________________________________
+_______________________________________________
 
-_____________________________________________________________________
+_______________________________________________
 
-_____________________________________________________________________
+_______________________________________________
 
-_____________________________________________________________________
+_______________________________________________
+
+_______________________________________________
 
 ---
 
-# Fiche 3.1 : Conception du sous-système d'alimentation électrique et du contrôle thermique
+# Fiche 2.6 : Une étude de compromis simple
 
 | | |
 |---|---|
-| **Nom :** | _______________________________________ |
-| **Date :** | _______________________________________ |
-| **Équipe / mission :** | _______________________________________ |
-| **Rôle / poste :** | _______________________________________ |
+| **Nom :** | __________________________________________ |
+| **Semaine :** | 2, et toute semaine suivante |
+| **Rôle :** | __________________________________________ |
 
-**Onglets SpaceCDF :** Analyses › Boucle de conception (dimensionnement électrique), Modes › Énergie par orbite, Analyses › Physique (réseau thermique), Bilans › Puissance
+Un nouveau compromis dans SpaceCDF commence vide : c’est vous qui nommez les options, les critères et
+les poids. Servez-vous de cette fiche pour les préparer.
+
+---
+
+## Partie A : La décision
+
+**L’énoncé de la décision (ce qui est choisi, pour quel besoin) :**
+
+_______________________________________________
+
+**Options (au moins deux, dont éventuellement la référence actuelle) :**
+
+| # | Option | Pourquoi c’est une vraie candidate |
+|---|--------|------------------------------------|
+| 1 | ____________ | ________________________ |
+| 2 | ____________ | ________________________ |
+| 3 | ____________ | ________________________ |
+
+---
+
+## Partie B : Critères et poids
+
+| Critère | Poids | Plus haut ou plus bas est meilleur | D’où vient la valeur |
+|---------|-------|------------------------------------|----------------------|
+| __________ | ______ | ______ | ________________ |
+| __________ | ______ | ______ | ________________ |
+| __________ | ______ | ______ | ________________ |
+| **Total** | **1,00** | | |
+
+**Comment vous avez fixé les poids :**
+
+_______________________________________________
+
+---
+
+## Partie C : Résultat et sensibilité
+
+**Option la mieux notée :** _______________________________________________
+
+**Une variation de 20 % du poids de votre deuxième critère change-t-elle le classement ?**
+
+_______________________________________________
+
+**La décision, avec l’option classée deuxième et la raison de son échec :**
+
+_______________________________________________
+
+_______________________________________________
+
+## Notes et réflexions
+
+_______________________________________________
+
+---
+
+# Semaine 3 : sous-équipes du segment spatial, partie 1
+
+**Lundi 25 janvier 2027.**
+
+## En classe
+
+Vous travaillez dans votre sous-équipe, sur les tâches de votre rôle, dans l’ordre : lire ce que votre
+sous-système doit faire et rédiger les deux exigences manquantes, saisir vos propres valeurs, choisir
+l’architecture du sous-système, puis le dimensionner et comparer une deuxième option. Une analyse
+indique à quoi elle sert, ce qu’elle lit et ce qu’elle produit, et ne s’exécute qu’une fois ses entrées
+confirmées par les rôles qui en sont responsables. Une valeur par défaut que vous acceptez est
+consignée comme décision et comme hypothèse ouverte. Quand il vous faut une valeur qui appartient à un
+autre rôle, vous rédigez une proposition ou vous allez la demander. Après un point d’une minute par
+sous-équipe, vous dites comment chacune de vos exigences sera vérifiée (méthode, niveau, étape, et un
+critère de réussite tiré de sa mesure) et vous répondez à ce que les autres vous ont envoyé.
+Communications et Charge utile, avec le chef d’équipe, traitent les licences de spectre et de
+télédétection et rédigent chaque obligation comme une exigence. Ingénierie système présente le
+premier bilan consolidé à la fin ; personne ne le corrige ce soir.
+
+## À quoi réfléchir, quoi décider
+
+- Quelle valeur attendez-vous, et de qui ?
+- Quelles entrées confirmez-vous comme les vôtres, et quelles valeurs par défaut acceptez-vous ?
+  Chaque valeur par défaut acceptée est une décision qui porte votre nom.
+- De vos deux options, laquelle retenez-vous, et qu’est-ce qui vous ferait changer ?
+- Pour chaque proposition reçue : accepter, rejeter ou contre-proposer, avec une raison.
+
+## Devoirs
+
+- Votre journal des décisions de la semaine 3, dans Brightspace.
+- Les vidéos obligatoires pour la semaine 4 (environ 22 minutes), dont la vidéo sur la PDR. Les
+  vidéos des autres sous-systèmes sont facultatives. Les consignes de la PDR sont publiées avec
+  l’avis.
+
+## Fiches de la semaine
+
+Fiche 3.1 pour tous les rôles. Puis la fiche de votre rôle : 3.2 Puissance et Thermique, 3.3 SCAO,
+3.4 Communications et OBDH, 3.5 Structures et Propulsion, 3.6 pour les normes qui s’appliquent à votre
+sous-système, 3.7 Coûts et risques. Analyse de mission poursuit les fiches 2.4 et 2.5 ; Charge utile
+poursuit la fiche 2.1, partie C, avec les Clients.
+
+---
+
+# Fiche 3.1 : Travailler dans votre rôle
+
+| | |
+|---|---|
+| **Nom :** | __________________________________________ |
+| **Semaine :** | 3 (lundi 25 janvier 2027), à garder jusqu’à la semaine 5 |
+| **Rôle :** | __________________________________________ |
+
+---
+
+## Partie A : Ce que votre sous-système doit faire
+
+**Exigences déjà portées par votre sous-système (codes) :** _______________________________________________
+
+**Deux exigences manquantes, chacune reliée à un besoin :**
+
+| # | Exigence | Reliée à (besoin ou exigence de mission) | Vérification |
+|---|----------|-------------------------------------------|--------------|
+| 1 | ________________________ | ________________ | ______ |
+| 2 | ________________________ | ________________ | ______ |
+
+---
+
+## Partie B : Les valeurs dont vous avez besoin, et de qui
+
+| Entrée | Rôle responsable | Demandée comment (proposition, en personne) | Réponse attendue pour | Reçue |
+|--------|------------------|----------------------------------------------|-----------------------|-------|
+| __________ | __________ | __________ | ______ | ______ |
+| __________ | __________ | __________ | ______ | ______ |
+| __________ | __________ | __________ | ______ | ______ |
+
+**Valeurs par défaut acceptées, et pourquoi chacune vous convient pour l’instant :**
+
+_______________________________________________
+
+_______________________________________________
+
+---
+
+## Partie C : Deux options comparées
+
+| | Option 1 | Option 2 |
+|---|----------|----------|
+| Description | ________________ | ________________ |
+| Masse (kg) | ______ | ______ |
+| Puissance (W) | ______ | ______ |
+| Autre valeur qui compte | ______ | ______ |
+| Ce qu’elle demande aux autres rôles | ________________ | ________________ |
+
+**L’option retenue, et ce qui vous ferait changer :**
+
+_______________________________________________
+
+_______________________________________________
+
+---
+
+## Partie D : Propositions envoyées et reçues
+
+**Envoyées :**
+
+| À quel rôle | Valeur proposée | Raison | Résultat |
+|-------------|-----------------|--------|----------|
+| __________ | __________ | ________________ | __________ |
+| __________ | __________ | ________________ | __________ |
+
+**Reçues :**
+
+| De quel rôle | Valeur proposée | Accepter, rejeter ou contre-proposer | Raison |
+|--------------|-----------------|--------------------------------------|--------|
+| __________ | __________ | __________ | ________________ |
+| __________ | __________ | __________ | ________________ |
+
+---
+
+## Partie E : Analyse des interactions entre postes du CDF
+
+Pour chacun des conflits de conception ci-dessous, identifiez les postes d'ingénierie qui doivent interagir pour le résoudre. Décrivez ensuite brièvement comment vous aborderiez sa résolution.
+
+**Conflit 1 :** la charge utile demande 50 W, mais le générateur solaire ne peut fournir que 30 W.
+
+Postes concernés : _______________________________________________
+
+Démarche de résolution : _______________________________________________
+
+_______________________________________________
+
+**Conflit 2 :** les vibrations des roues de réaction dépassent l'exigence de stabilité de pointage de la charge utile.
+
+Postes concernés : _______________________________________________
+
+Démarche de résolution : _______________________________________________
+
+_______________________________________________
+
+**Conflit 3 :** l'orbite retenue (700 km) impose une désorbitation propulsive pour respecter les règles relatives aux débris, mais il ne reste aucune marge dans le bilan de masse pour un système propulsif.
+
+Postes concernés : _______________________________________________
+
+Démarche de résolution : _______________________________________________
+
+_______________________________________________
+
+**Conflit 4 :** le diagramme de rayonnement de l'antenne de liaison descendante en bande X interfère avec le récepteur optique sensible de la charge utile.
+
+Postes concernés : _______________________________________________
+
+Démarche de résolution : _______________________________________________
+
+_______________________________________________
+
+---
+
+## Partie F : Le premier bilan consolidé
+
+**Là où la conception dépasse ses limites, et de combien :**
+
+_______________________________________________
+
+**Le dépassement qui touche votre sous-système, et ce que vous pourriez rendre :**
+
+_______________________________________________
+
+## Notes et réflexions
+
+Notez ci-dessous les points clés, les questions que vous souhaitez approfondir et les liens avec votre concept de mission :
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+---
+
+# Fiche 3.2 : Conception du sous-système d'alimentation électrique et du contrôle thermique
+
+| | |
+|---|---|
+| **Nom :** | __________________________________________ |
+| **Semaine :** | 3 et 4 |
+| **Rôle :** | Puissance, Thermique |
 
 ---
 
@@ -1675,7 +1908,7 @@ Le sous-système d'alimentation électrique (EPS) est le fournisseur d'énergie 
 
 Dans l'espace, il n'y a pas d'air permettant la convection. Les transferts de chaleur se font uniquement par **rayonnement** et par **conduction**. Un engin spatial atteint l'équilibre thermique lorsque la chaleur absorbée (flux solaire, albédo terrestre, rayonnement infrarouge terrestre, chaleur dissipée par l'électronique interne) est égale à la chaleur rayonnée (vers l'espace profond, à ~3 K).
 
-**Marges thermiques (convention pédagogique du manuel, tableau 3.1.11 ; le TVAC de protovol se fait à la prévision $\pm$10 °C selon le GSFC-STD-7000B) :** fonctionnement $\pm$5 °C, recette $\pm$10 °C, qualification $\pm$15 °C. Si la température prévue d'un composant se situe à moins de 5 °C de sa limite de fonctionnement, vous devez ajouter un moyen de contrôle thermique (réchauffeur, modification du revêtement ou radiateur).
+**Marges thermiques (convention pédagogique du manuel, tableau 3.1.11 ; le TVAC de protovol se fait à la prévision $\pm$10 °C selon le GSFC-STD-7000B) :** fonctionnement $\pm$5 °C, recette $\pm$10 °C, qualification $\pm$15 °C. Si la température prévue d'un composant se situe à moins de 5 °C de sa limite de fonctionnement, vous devez ajouter un moyen de contrôle thermique (réchauffeur, modification du revêtement ou radiateur).
 
 ---
 
@@ -1691,7 +1924,7 @@ Dans l'espace, il n'y a pas d'air permettant la convection. Les transferts de ch
 >
 > **Équilibre thermique :** $T = \left(\frac{Q_{\text{abs}} + Q_{\text{int}}}{\varepsilon \sigma A_{\text{rad}}}\right)^{1/4}$    ($\sigma = 5.67 \times 10^{-8}$ W/m$^2$/K$^4$)
 >
-> **Marges thermiques (convention du manuel) :** fonctionnement +/-5 °C, recette +/-10 °C, qualification +/-15 °C
+> **Marges thermiques (convention du manuel) :** fonctionnement +/-5 °C, recette +/-10 °C, qualification +/-15 °C
 
 ---
 
@@ -1857,24 +2090,24 @@ _____________________________________________________________________
 
 ---
 
-## Partie D : Vérification avec SpaceCDF
+## Partie D : Votre résultat manuel comparé à l’analyse
 
-Comparez vos calculs manuels aux valeurs de SpaceCDF :
+Simulation de mission et Physique s’exécutent une fois leurs entrées confirmées. Comparez vos
+résultats manuels aux leurs.
 
-| Paramètre | Calcul manuel | Valeur SpaceCDF | Écart |
-|-----------|-----------------|---------------|------------|
-| Puissance requise du générateur solaire (BOL) | _____ W | _____ W | _____ W |
-| Capacité de la batterie | _____ Wh | _____ Wh | _____ Wh |
-| Puissance moyenne sur l'orbite | _____ W | _____ W | _____ W |
-| Durée d'éclipse | _____ min | _____ min | _____ min |
+| Grandeur | Votre résultat manuel | Résultat de l’analyse | Écart (%) |
+|----------|-----------------------|-----------------------|-----------|
+| Puissance moyenne sur l’orbite (W) | ______ | ______ | ______ |
+| État de charge minimal de la batterie (%) | ______ | ______ | ______ |
+| Bilan énergétique par orbite (Wh) | ______ | ______ | ______ |
+| Pire marge thermique (°C) | ______ | ______ | ______ |
 
-En cas d'écarts importants, expliquez-en la raison :
+**Quelles entrées l’analyse a-t-elle utilisées que vous n’avez pas utilisées (ou l’inverse) ? À quel
+résultat vous fiez-vous, et pourquoi ?**
 
-_____________________________________________________________________
+_______________________________________________
 
-_____________________________________________________________________
-
----
+_______________________________________________
 
 ## Justification des décisions
 
@@ -1930,16 +2163,13 @@ _____________________________________________________________________
 
 ---
 
-# Fiche 3.2 : Système de contrôle d'attitude et d'orbite (SCAO)
+# Fiche 3.3 : Système de contrôle d'attitude et d'orbite (SCAO)
 
 | | |
 |---|---|
-| **Nom :** | _______________________________________ |
-| **Date :** | _______________________________________ |
-| **Équipe / mission :** | _______________________________________ |
-| **Rôle / poste :** | _______________________________________ |
-
-**Onglets SpaceCDF :** Analyses › Physique (section SCAO), Décider › Compromis d'architecture (AOCS), Bilans › Masse
+| **Nom :** | __________________________________________ |
+| **Semaine :** | 3 et 4 |
+| **Rôle :** | SCAO |
 
 ---
 
@@ -2188,23 +2418,22 @@ _____________________________________________________________________
 
 ---
 
-## Partie E : Vérification avec SpaceCDF
+## Partie E : Votre résultat manuel comparé à l’analyse
 
-Comparez vos calculs manuels à la section SCAO d'Analyses › Physique (masse / AOCS / thermique) :
+L’analyse Physique calcule les couples perturbateurs et la marge des roues une fois confirmés les
+masses et positions des composants et l’exigence de pointage.
 
-| Paramètre | Calcul manuel | SpaceCDF | Concordance ? |
-|-----------|-----------------|----------|--------|
-| Erreur de pointage RSS | _____° | _____° | |
-| Contributeur dominant | ____________ | ____________ | |
-| Marge par rapport à l'exigence | _____ % | _____ % | |
+| Grandeur | Votre résultat manuel | Résultat de l’analyse | Écart (%) |
+|----------|-----------------------|-----------------------|-----------|
+| Couple perturbateur total (N m) | ______ | ______ | ______ |
+| Moment cinétique par orbite (N m s) | ______ | ______ | ______ |
+| Marge des roues (%) | ______ | ______ | ______ |
 
-En cas d'écarts, expliquez-les :
+**Quelles entrées expliquent l’écart, et quel résultat reportez-vous dans le bilan ?**
 
-_____________________________________________________________________
+_______________________________________________
 
-_____________________________________________________________________
-
----
+_______________________________________________
 
 ## Justification des décisions
 
@@ -2258,16 +2487,13 @@ _____________________________________________________________________
 
 ---
 
-# Fiche 3.3 : Conception des télécommunications et bilan de liaison
+# Fiche 3.4 : Conception des télécommunications et bilan de liaison
 
 | | |
 |---|---|
-| **Nom :** | _______________________________________ |
-| **Date :** | _______________________________________ |
-| **Équipe / mission :** | _______________________________________ |
-| **Rôle / poste :** | _______________________________________ |
-
-**Onglets SpaceCDF :** Analyses › Boucle de conception (liaison et données), Analyses › Segment sol, Décider › Compromis d'architecture (TTC), Catalogue des équipements (Communications), TM/TC › Échelle de débits
+| **Nom :** | __________________________________________ |
+| **Semaine :** | 3 et 4 |
+| **Rôle :** | Communications et OBDH |
 
 ---
 
@@ -2523,24 +2749,22 @@ _____________________________________________________________________
 
 ---
 
-## Partie D : Comparaison avec SpaceCDF
+## Partie D : Votre résultat manuel comparé à l’analyse
 
-Ouvrez Analyses › Boucle de conception (liaison et données) et Analyses › Segment sol, puis comparez :
+L’analyse Segment sol donne le temps de contact et les données rapatriées une fois l’orbite, les
+stations et les débits confirmés.
 
-| Paramètre | Calcul manuel | SpaceCDF | Écart |
-|-----------|-----------------|----------|------------|
-| PIRE (dBW) | | | |
-| Affaiblissement en espace libre (dB) | | | |
-| C/N$_0$ (dBHz) | | | |
-| Marge de liaison (dB) | | | |
+| Grandeur | Votre résultat manuel | Résultat de l’analyse | Écart |
+|----------|-----------------------|-----------------------|-------|
+| Marge de liaison à 10° d’élévation (dB) | ______ | ______ | ______ |
+| Temps de contact par jour (min) | ______ | ______ | ______ |
+| Données rapatriées par jour (Mo) | ______ | ______ | ______ |
 
-En cas d'écarts, expliquez-les :
+**Où les deux divergent-ils, et que vous apprend l’écart sur vos hypothèses ?**
 
-_____________________________________________________________________
+_______________________________________________
 
-_____________________________________________________________________
-
----
+_______________________________________________
 
 ## Partie E : Choix de la modulation et du codage
 
@@ -2614,16 +2838,13 @@ _____________________________________________________________________
 
 ---
 
-# Fiche 3.4 : Structure, propulsion et choix des équipements
+# Fiche 3.5 : Structure et propulsion
 
 | | |
 |---|---|
-| **Nom :** | _______________________________________ |
-| **Date :** | _______________________________________ |
-| **Équipe / mission :** | _______________________________________ |
-| **Rôle / poste :** | _______________________________________ |
-
-**Onglets SpaceCDF :** Catalogue des équipements (Blocs, niveau 3), Satellite, Bilans, Décider › Matrice de Pugh
+| **Nom :** | __________________________________________ |
+| **Semaine :** | 3 et 4 |
+| **Rôle :** | Structures, Propulsion |
 
 ---
 
@@ -2876,89 +3097,6 @@ _____________________________________________________________________
 
 ---
 
-## Partie D : Journal de choix des équipements
-
-À l'aide du Catalogue des équipements (onglet Blocs dans un sous-système, niveau 3), choisissez les composants de chaque catégorie :
-
-| Catégorie | Composant retenu | Fabricant | Masse (kg) | Puissance (W) | Coût (k€) | Qté | Masse totale |
-|----------|-------------------|-------------|-----------|-----------|-------------|-----|-----------|
-| Carte EPS | | | | | | 1 | |
-| Batterie | | | | | | 1 | |
-| Panneaux solaires | | | | | | | |
-| OBC | | | | | | 1 | |
-| Roue de réaction | | | | | | x | |
-| Magnétocoupleur | | | | | | x | |
-| Senseur stellaire | | | | | | | |
-| Senseur solaire | | | | | | x | |
-| Transpondeur | | | | | | 1 | |
-| Antenne | | | | | | | |
-| Charge utile | | | | | | 1 | |
-| Structure | | | | | | 1 | |
-| Harnais | | | | | | 1 | |
-| Propulsion | | | | | | | |
-| **TOTAL** | | | **_____** | | **_____** | | |
-
-**Estimation paramétrique (séance 2.4) :** _____ kg
-
-**Total fondé sur les équipements :** _____ kg
-
-**Écart :** _____ kg ( _____ %)
-
-**Des incompatibilités ont-elles été détectées ?** (bande RF, tension ou interface incompatibles)
-
-_____________________________________________________________________
-
-_____________________________________________________________________
-
----
-
-## Partie E : Étude de compromis sur un composant
-
-**Sous-système étudié :** _____________    **Options comparées :** 3
-
-| Critère | Pondération | Option A : _________ | Note | Option B : _________ | Note | Option C : _________ | Note |
-|-----------|--------|---------------------|-------|---------------------|-------|---------------------|-------|
-| Masse | 0,20 | | | | | | |
-| Puissance | 0,15 | | | | | | |
-| Coût | 0,20 | | | | | | |
-| TRL | 0,15 | | | | | | |
-| Héritage en vol | 0,15 | | | | | | |
-| Performances | 0,15 | | | | | | |
-| **Total pondéré** | **1,00** | | **_____** | | **_____** | | **_____** |
-
-**Option retenue :** _____________    **Note :** _____
-
-**Justification (au-delà des chiffres) :**
-
-_____________________________________________________________________
-
-_____________________________________________________________________
-
-_____________________________________________________________________
-
----
-
-## Partie F : Contrôle final de l'état des bilans
-
-Après le choix des équipements, consignez l'état final des bilans :
-
-| Bilan | Valeur | Marge | État |
-|--------|-------|--------|--------|
-| Masse (humide vs allocation) | _____ / _____ kg | _____ % | V / O / R |
-| Puissance (mode le plus défavorable vs générateur solaire) | _____ / _____ W | _____ % | V / O / R |
-| Marge de liaison | _____ dB | >= 3 dB ? | V / O / R |
-| Coût vs plafond | _____ / _____ M€ | _____ % | V / O / R |
-| Pointage (RSS vs exigence) | _____ / _____° | _____ % | V / O / R |
-| Données (liaison descendante vs production) | _____ / _____ Go/jour | _____ % | V / O / R |
-
-**Un bilan n'est-il pas bouclé ?** _______________________________________________
-
-**Correction proposée :** _______________________________________________
-
-_____________________________________________________________________
-
----
-
 ## Justification des décisions
 
 Expliquez POURQUOI vous avez pris chacune des décisions clés relatives à la structure et à la propulsion.
@@ -3013,143 +3151,41 @@ _____________________________________________________________________
 
 ---
 
-# Fiche 4.1 : Choix des équipements et nomenclature
+# Fiche 3.6 : Les normes qui s’appliquent à votre sous-système
 
-**Nom :** ___________________________  **Date :** ___________  **Équipe :** ___________
+| | |
+|---|---|
+| **Nom :** | __________________________________________ |
+| **Semaine :** | 3 et 4 |
+| **Rôle :** | __________________________________________ |
 
-**Nom de la mission :** ___________________________  **Format :** ______U
-
----
-
-## Partie A : Décisions faire, acheter ou réutiliser
-
-Pour chaque sous-système, documentez la décision d'approvisionnement et sa justification :
-
-| Sous-système | Décision (acheter/réutiliser/faire) | Justification | Délai d'approvisionnement |
-|-----------|--------------------------|-----------|-----------|
-| Structure | | | |
-| EPS (générateur solaire) | | | |
-| EPS (batterie) | | | |
-| EPS (distribution) | | | |
-| OBC | | | |
-| SCAO (capteurs) | | | |
-| SCAO (actionneurs) | | | |
-| TTC (émetteur-récepteur) | | | |
-| TTC (antenne) | | | |
-| Thermique | | | |
-| Charge utile | | | |
-| Propulsion (le cas échéant) | | | |
+Structures prend les parties B et D, Propulsion et Analyse de mission la partie C, Ingénierie système
+la partie A. Chaque rôle lit la partie A pour son propre sous-système.
 
 ---
 
-## Partie B : Nomenclature (BOM)
+## Partie A : Matrice d'applicabilité des normes
 
-Complétez la nomenclature à partir de V&V › Nomenclature (vos choix dans le Catalogue des équipements ; la référence et l'ECCN ne figurent pas dans SpaceCDF) :
+Pour le concept de mission de votre équipe, déterminez quelles normes ECSS et NASA s'appliquent. Pour chaque norme, décidez si elle est entièrement applicable, partiellement applicable (avec adaptation) ou non applicable. Justifiez votre décision.
 
-| ID de l'article | Composant | Fabricant | Référence | Qté | Masse (g) | Puissance (W) | Coût (k€) | TRL | ECCN |
-|---------|-----------|-------------|-------------|-----|----------|-----------|-------------|-----|------|
-| STR-001 | | | | | | | | | |
-| EPS-001 | | | | | | | | | |
-| EPS-002 | | | | | | | | | |
-| EPS-003 | | | | | | | | | |
-| OBC-001 | | | | | | | | | |
-| AOCS-001 | | | | | | | | | |
-| AOCS-002 | | | | | | | | | |
-| AOCS-003 | | | | | | | | | |
-| TTC-001 | | | | | | | | | |
-| TTC-002 | | | | | | | | | |
-| THM-001 | | | | | | | | | |
-| PLD-001 | | | | | | | | | |
-| HRN-001 | | | | | | | | | |
-| | | | | | | | | | |
-| | | | | | | | | | |
+| Norme | Branche | Applicabilité | Notes d'adaptation / justification |
+|----------|--------|--------------|-------------------------------|
+| ECSS-M-ST-10C (gestion de projet) | M | __________ | _____________________________________ |
+| ECSS-M-ST-40C (gestion de configuration) | M | __________ | _____________________________________ |
+| ECSS-M-ST-80C (gestion des risques) | M | __________ | _____________________________________ |
+| ECSS-E-ST-10C (ingénierie système) | E | __________ | _____________________________________ |
+| ECSS-E-ST-20C (électricité et électronique) | E | __________ | _____________________________________ |
+| ECSS-E-ST-32C (structures) | E | __________ | _____________________________________ |
+| ECSS-E-ST-40C (logiciel) | E | __________ | _____________________________________ |
+| ECSS-E-ST-50C (communications) | E | __________ | _____________________________________ |
+| ECSS-Q-ST-10C (assurance produit) | Q | __________ | _____________________________________ |
+| ECSS-U-AS-10C (atténuation des débris) | U | __________ | _____________________________________ |
+| ISO 24113 (atténuation des débris) | -- | __________ | _____________________________________ |
+| NPR 7123.1D (processus d'ingénierie système) | -- | __________ | _____________________________________ |
 
----
+*Indice : une mission CubeSat universitaire invoquerait typiquement ECSS-E-ST-10C avec une adaptation poussée, ECSS-U-AS-10C intégralement, et pourrait déroger à ECSS-Q-ST-10C (assurance produit) pour des raisons de coût. Une mission financée par l'ASC exigerait généralement une conformité ECSS plus complète.*
 
-## Partie C : Suivi des bilans
-
-Une fois tous les choix effectués, relevez les valeurs des bilans en temps réel dans l'onglet Bilans et les totaux de V&V › Nomenclature :
-
-| Bilan | Total de la nomenclature | Estimation paramétrique | Allocation | Marge | Marge (%) |
-|--------|-----------|--------------------|-----------:|-------:|---------:|
-| Masse sèche | _____ g | _____ g | _____ g | _____ g | _____ % |
-| Puissance crête | _____ W | _____ W | _____ W | _____ W | _____ % |
-| Coût total | _____ k€ | _____ k€ | _____ k€ | _____ k€ | _____ % |
-| Volume | _____ % de ___U | | 100 % | _____ % | |
-
-Tout tient-il dans les allocations ? O / N
-
-Sinon, que modifieriez-vous ? _______________________________________________
-
-_______________________________________________
-
----
-
-## Partie D : Évaluation au titre du contrôle des exportations
-
-Énumérez les composants susceptibles d'exiger une licence d'exportation :
-
-| Composant | ECCN / catégorie USML | Contrôlé ? | Licence requise ? | Action nécessaire |
-|-----------|---------------------|-------------|-------------------|--------------|
-| | | O / N | O / N | |
-| | | O / N | O / N | |
-| | | O / N | O / N | |
-| | | O / N | O / N | |
-
-Y a-t-il des articles soumis aux ITAR ? O / N
-
-Si oui, quel accord TAA (*Technical Assistance Agreement*) ou quelle licence DSP-5 faut-il ?
-
-_______________________________________________
-
----
-
-## Partie E : Vérification de la compatibilité des interfaces
-
-Pour chaque composant retenu, vérifiez la compatibilité des interfaces :
-
-| Composant | Tension du bus OK ? | Protocole de données OK ? | Bande RF compatible ? | Connecteur OK ? | Notes |
-|-----------|:-:|:-:|:-:|:-:|-------|
-| | O / N | O / N | O / N / S.O. | O / N | |
-| | O / N | O / N | O / N / S.O. | O / N | |
-| | O / N | O / N | O / N / S.O. | O / N | |
-| | O / N | O / N | O / N / S.O. | O / N | |
-| | O / N | O / N | O / N / S.O. | O / N | |
-| | O / N | O / N | O / N / S.O. | O / N | |
-
----
-
-## Partie F : Résolution d'une incompatibilité d'interface
-
-Décrivez une incompatibilité d'interface constatée lors du choix des équipements et la manière dont vous l'avez résolue :
-
-**Problème :** _______________________________________________
-
-_______________________________________________
-
-**Composants concernés :** _______________________________________________
-
-**Cause première :** _______________________________________________
-
-**Résolution retenue :** _______________________________________________
-
-**Incidence sur les bilans :** _______________________________________________
-
----
-
-## Notes et réflexions
-
-Quelle a été la décision de choix d'équipement la plus difficile ? Pourquoi ?
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
+**Question :** quel est l'ensemble minimal de normes que votre mission DOIT respecter, quelle que soit sa classe ?
 
 _______________________________________________
 
@@ -3159,291 +3195,89 @@ _______________________________________________
 
 ---
 
-# Fiche 4.2 : Planification de la vérification et de la validation
+## Partie B : Liste de vérification de conformité à la CDS rév. 14
 
-**Nom :** ___________________________  **Date :** ___________  **Équipe :** ___________
+Si votre mission utilise un format CubeSat, remplissez cette liste de vérification de conformité. Sinon, passez à la partie C.
 
-**Nom de la mission :** ___________________________
+| Exigence de la CDS | Valeur de votre conception | Conforme ? | Notes |
+|----------------|------------------|-----------|-------|
+| Dimensions de l'unité (100 x 100 x 113,5 mm par U) | __________ | __________ | __________ |
+| Masse par U ($\leq$ 2,0 kg) | __________ | __________ | __________ |
+| Masse totale (pour votre format) | __________ | __________ | __________ |
+| Matériau des rails (Al anodisé dur) | __________ | __________ | __________ |
+| Centre de gravité à moins de 2 cm du centre géométrique | __________ | __________ | __________ |
+| Aucune saillie hors de l'enveloppe pendant le lancement | __________ | __________ | __________ |
+| Silence RF pendant 30 min après le déploiement | __________ | __________ | __________ |
+| Interrupteurs de déploiement sur tous les éléments déployables | __________ | __________ | __________ |
+| Inhibitions de la propulsion (3 indépendantes, le cas échéant) | __________ | __________ | __________ |
 
----
-
-## Partie A : Attribution des méthodes ATIR(D)
-
-Pour 10 exigences clés de votre Matrice V&V (V&V Matrix) dans SpaceCDF, attribuez la méthode de vérification et justifiez-la :
-
-| # | ID exig. | Texte de l'exigence (abrégé) | Méthode (A/T/I/R/D) | Phase (B/C/D) | Niveau (équip./sous-syst./syst.) | Justification |
-|---|--------|-------------------------------|:-:|:-:|:-:|--------------|
-| 1 | | | | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
-| 4 | | | | | | |
-| 5 | | | | | | |
-| 6 | | | | | | |
-| 7 | | | | | | |
-| 8 | | | | | | |
-| 9 | | | | | | |
-| 10 | | | | | | |
-
-**Décompte :** analyse : ___ / essai (test) : ___ / inspection : ___ / revue de conception : ___ / démonstration : ___
+*Indice : l'onglet Satellite (niveau 2) affiche le format que SpaceCDF déduit et la limite de masse du tableau 1 de la CDS 14.1, comparée à la masse de conception plus la marge. Vérifiez les rails, les dimensions, la goupille RBF et les interrupteurs de déploiement dans la CDS elle-même (lien dans le journal de bord).*
 
 ---
 
-## Partie B : Exigences à double méthode
+## Partie C : Conformité en matière d'atténuation des débris
 
-Identifiez 3 exigences qui nécessitent À LA FOIS une analyse (confiance précoce) ET un essai (preuve finale) :
+Effectuez l'évaluation suivante de l'atténuation des débris pour l'orbite de votre mission :
 
-| ID de l'exigence | Texte de l'exigence | Analyse (phase B) | Essai (phase C/D) | Pourquoi les deux ? |
-|---------------|-----------------|-------------------|------------------|-----------------|
-| | | | | |
-| | | | | |
-| | | | | |
+1. **Altitude d'orbite prévue :** __________ km
 
----
+2. **Durée de vie orbitale naturelle estimée** (sans propulsion) :
 
-## Partie C : Séquence d'essais d'environnement
+   *Utilisez la règle empirique $\tau_{years} \approx \frac{h - 200}{30} \times \frac{m/A}{50}$ où $h$ est l'altitude (km), $m$ la masse (kg) et $A$ la section efficace (m$^2$)*
 
-Pour le lanceur retenu, spécifiez la séquence complète d'essais protovol :
+   $h$ = __________ km, $m$ = __________ kg, $A$ = __________ m$^2$
 
-**Lanceur :** _______________  **Référence du manuel utilisateur (PUG) :** _______________
+   $m/A$ = __________ kg/m$^2$
 
-| Étape | Essai | Spécification | Durée | Critères de réussite |
-|:----:|------|--------------|----------|--------------|
-| 1 | Essai fonctionnel initial | Référence complète des performances | _____ h | Tous les paramètres nominaux |
-| 2 | Vibrations sinusoïdales | _____ g, _____ - _____ Hz | _____ min/axe x 3 | Aucun décalage de résonance > 5 % |
-| 3 | Vibrations aléatoires | _____ gRMS global | _____ min/axe x 3 | Aucun dommage structural |
-| 4 | Essai fonctionnel après vibrations | Identique à l'étape 1 | _____ h | Comparaison avec la référence |
-| 5 | Vide thermique -- chaud | + _____ °C (max. prévu + 10 °C) | _____ cycles | Fonctionnel à l'extrême chaud |
-| 6 | Vide thermique -- froid | - _____ °C (min. prévu - 10 °C) | _____ cycles | Fonctionnel à l'extrême froid |
-| 7 | Essai fonctionnel après TVAC | Identique à l'étape 1 | _____ h | Comparaison avec la référence |
-| 8 | Essai de CEM | Requis ? O / N | _____ jour | Aucune interférence |
-| 9 | Mesure de la masse | Balance étalonnée (+/- 0,01 kg) | 30 min | M <= _____ kg |
-| 10 | Vérification de l'insertion dans le déployeur | Déployeur _____ | 2 h | S'insère ; coulisse librement |
+   $\tau$ = __________ ans (approximation)
 
-**Durée totale estimée de la campagne d'essais :** _____ semaines
+3. **Évaluation de la conformité :**
 
----
+   | Exigence | Limite | Votre mission | Conforme ? |
+   |-------------|-------|-------------|-----------|
+   | Durée de vie post-mission IADC | $\leq$ 25 ans | __________ | __________ |
+   | Durée de vie post-mission FCC (2024+) | $\leq$ 5 ans | __________ | __________ |
+   | Fiabilité du retrait de service ISO 24113 | $\geq$ 90 % | __________ | __________ |
 
-## Partie D : Profil de l'essai de vibrations
+4. **Si la mission n'est pas conforme à la règle FCC des 5 ans, quelles options s'offrent à vous ?**
 
-Relevez le profil de DSP des vibrations aléatoires dans le manuel utilisateur (PUG) de votre lanceur :
+   _______________________________________________
 
-| Fréquence (Hz) | Niveau de DSP (g^2/Hz) | Pente |
-|:-:|:-:|:-:|
-| 20 | | Début |
-| 20 - _____ | | + _____ dB/oct |
-| _____ - _____ | | Plat |
-| _____ - 2000 | | - _____ dB/oct |
-| 2000 | | Fin |
+   _______________________________________________
 
-**gRMS global (calculé) :** _____ gRMS
+   _______________________________________________
 
-**Détaillez votre calcul :**
+5. **Plan de passivation** (énumérez toutes les sources d'énergie stockée et la manière dont vous les épuiserez en fin de vie) :
 
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
+   | Source d'énergie | Méthode de passivation |
+   |-------------|-------------------|
+   | Batterie | __________________________________________ |
+   | Réservoirs sous pression (le cas échéant) | __________________________________________ |
+   | Roues de réaction | __________________________________________ |
+   | Émetteur RF | __________________________________________ |
+   | Autre : __________ | __________________________________________ |
 
 ---
 
-## Partie E : Profil d'un cycle TVAC
+## Partie D : Marges de dimensionnement structural
 
-Esquissez ou décrivez un cycle TVAC :
+Si vous disposez d'informations préliminaires sur la conception structurale de votre mission, calculez la marge de sécurité :
 
-**Extrême chaud :** + _____ °C    **Extrême froid :** - _____ °C
+*Utilisez la formule $MoS = \frac{\sigma_{allowable}}{FoS \times \sigma_{applied}} - 1$*
 
-**Vitesse de rampe :** _____ °C/min    **Durée de palier aux extrêmes :** _____ h
+**Exemple résolu :** pour l'Al 7075-T6 ($\sigma_{yield}$ = 503 MPa), contrainte appliquée = 200 MPa, FoS (limite d'élasticité) = 1,25 :
 
-**Essai fonctionnel à chaque extrême ?** O / N    **Durée de l'essai fonctionnel :** _____ h
+$MoS = \frac{503}{1.25 \times 200} - 1 = \frac{503}{250} - 1 = 1.012$
 
-**Calculez la durée d'un cycle :**
+La marge est positive (conforme).
 
-t_cycle = _______________________________________________
+**Votre calcul :**
 
-= _____ heures
+Matériau : __________ , $\sigma_{allowable}$ = __________ MPa
 
-**Campagne TVAC totale :** _____ cycles x _____ h + _____ h de mise en place = _____ h = _____ jours
+$\sigma_{applied}$ = __________ MPa, FoS = __________
 
----
-
-## Partie F : Identification des dérogations
-
-Certaines exigences ne peuvent-elles pas être vérifiées par la méthode standard ? Documentez les dérogations potentielles :
-
-| ID exig. | Méthode standard | Solution de remplacement proposée | Justification | Risque |
-|--------|:-:|:-:|--------------|------|
-| | | | | |
-| | | | | |
-
----
-
-## Notes et réflexions
-
-Quel essai d'environnement jugez-vous le plus critique pour votre mission ? Pourquoi ?
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
----
-
-# Fiche 4.3 : Risques, interfaces et AMDEC
-
-**Nom :** ___________________________  **Date :** ___________  **Équipe :** ___________
-
-**Nom de la mission :** ___________________________
-
----
-
-## Partie A : Registre des risques
-
-Identifiez au moins 5 risques techniques pour la conception de votre mission. Attribuez à chacun un score sur la matrice 5 x 5.
-
-**Rappel du calcul :** L x C = score (L = vraisemblance, *likelihood* ; C = conséquence). Faible (1-4), moyen (5-9), élevé (10-15), critique (16-25).
-
-| # | Description du risque | L (1-5) | C (1-5) | Score | Catégorie (F/M/É/C) | Stratégie de réduction | Responsable (poste) | Score après réduction |
-|:-:|-----------------|:-:|:-:|:-:|:-:|-------------------|:-:|:-:|
-| 1 | | | | | | | | |
-| 2 | | | | | | | | |
-| 3 | | | | | | | | |
-| 4 | | | | | | | | |
-| 5 | | | | | | | | |
-| 6 | | | | | | | | |
-| 7 | | | | | | | | |
-
-**Combien de risques sont élevés ou critiques (avant réduction) ?** _____
-
-**Combien restent élevés ou critiques après réduction ?** _____
-
----
-
-## Partie B : Report sur la matrice des risques 5 x 5
-
-Reportez vos risques sur la matrice ci-dessous. Inscrivez le numéro du risque dans la case appropriée.
-
-```
-             Conséquence ->
-             1       2       3       4       5
-  P   5 |       |       |       |       |       |
-  r   4 |       |       |       |       |       |
-  o   3 |       |       |       |       |       |
-  b   2 |       |       |       |       |       |
-  a   1 |       |       |       |       |       |
-```
-
----
-
-## Partie C : Matrice d'interfaces N-carré (N^2)
-
-Remplissez la matrice d'interfaces des sous-systèmes de votre mission. Utilisez les abréviations suivantes :
-- **P** = puissance (électrique)
-- **D** = données (I2C, SPI, UART, CAN, RS-422)
-- **R** = RF (coaxial)
-- **M** = mécanique (fixation, alignement)
-- **T** = thermique (conductif/radiatif)
-
-|  | EPS | OBC | SCAO | TTC | Charge utile | Structure |
-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| **EPS** | --- | | | | | |
-| **OBC** | | --- | | | | |
-| **SCAO** | | | --- | | | |
-| **TTC** | | | | --- | | |
-| **Charge utile** | | | | | --- | |
-| **Structure** | | | | | | --- |
-
-**Nombre total d'interfaces identifiées :** _____
-
-**Conflits d'interface détectés :** (décrivez-en au moins 2)
-
-1. Conflit : _______________________________________________
-
-   Résolution : _______________________________________________
-
-2. Conflit : _______________________________________________
-
-   Résolution : _______________________________________________
-
----
-
-## Partie D : Tableau d'AMDEC (FMECA)
-
-Remplissez le tableau pour 4 composants critiques :
-
-| Composant | Fonction | Mode de défaillance | Cause | Effet local | Effet système | Gravité (1-5) | Méthode de détection | Disposition compensatoire |
-|-----------|----------|-------------|-------|-------------|---------------|:-:|:-:|:-:|
-| | | | | | | | | |
-| | | | | | | | | |
-| | | | | | | | | |
-| | | | | | | | | |
-
----
-
-## Partie E : Analyse des points de défaillance unique
-
-Énumérez tous les points de défaillance unique (SPF) de votre conception :
-
-| # | Composant | Mode de défaillance | Effet sur la mission | SPF ? | Acceptable ? | Réduction (si non acceptable) |
-|:-:|-----------|-------------|-------------------|:-:|:-:|:-:|
-| 1 | | | | O/N | O/N | |
-| 2 | | | | O/N | O/N | |
-| 3 | | | | O/N | O/N | |
-| 4 | | | | O/N | O/N | |
-| 5 | | | | O/N | O/N | |
-
-**Nombre total de SPF identifiés :** _____    **Acceptés :** _____    **Réduits :** _____
-
----
-
-## Partie F : Calcul de fiabilité
-
-Calculez la fiabilité série de la chaîne critique de votre mission (composants qui doivent tous fonctionner pour que la mission réussisse) :
-
-| Composant | Fiabilité individuelle (R_i) | Durée de mission considérée |
-|-----------|:--:|:-:|
-| | | |
-| | | |
-| | | |
-| | | |
-| | | |
-
-**R_series = R_1 x R_2 x ... x R_n = _____________________________**
-
-**R_series = ___________**
-
-Si vous ajoutiez de la redondance sur un composant (p. ex. double mécanisme de déploiement), refaites le calcul :
-
-**R_redundant = 1 - (1 - R)^2 = 1 - (1 - _____)^2 = _____**
-
-**Nouvelle R_series (avec redondance) = _____**
-
-**Amélioration : de _____ à _____ (+ _____ points de pourcentage)**
-
----
-
-## Partie G : Discussion sur les risques
-
-Quel est l'élément le plus risqué de votre conception ? Que faudrait-il (coût, masse, délais) pour ramener ce risque à un niveau acceptable ?
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
+$MoS$ = __________ (détaillez le calcul ci-dessous)
 
 _______________________________________________
 
@@ -3453,7 +3287,7 @@ _______________________________________________
 
 ## Notes et réflexions
 
-Quel point de défaillance unique vous inquiète le plus ? L'accepteriez-vous, ou sa réduction est-elle indispensable ?
+Notez les points clés concernant l'applicabilité des normes, les difficultés de conformité et les conséquences sur la conception de votre mission :
 
 _______________________________________________
 
@@ -3473,11 +3307,13 @@ _______________________________________________
 
 ---
 
-# Fiche 4.4 : Estimation des coûts et revue de conception
+# Fiche 3.7 : Estimation des coûts
 
-**Nom :** ___________________________  **Date :** ___________  **Équipe :** ___________
-
-**Nom de la mission :** ___________________________
+| | |
+|---|---|
+| **Nom :** | __________________________________________ |
+| **Semaine :** | 3 à 5 |
+| **Rôle :** | Coûts et risques |
 
 ---
 
@@ -3583,52 +3419,6 @@ _______________________________________________
 
 ---
 
-## Partie E : État de préparation à la revue de conception
-
-Dans V&V › Jalons de revue, évaluez votre état de préparation à la SRR ou à la PDR :
-
-| # | Critère de jalon | État (réussi/échoué/manuel) | Emplacement des preuves | En cas d'échec : action nécessaire |
-|:-:|---------------|:------------------------:|:-:|:-:|
-| 1 | Besoin de mission justifié | | | |
-| 2 | Exigences complètes et traçables | | | |
-| 3 | Tous les bilans bouclés avec marge | | | |
-| 4 | Équipements choisis (nomenclature complète) | | | |
-| 5 | Interfaces définies, conflits résolus | | | |
-| 6 | Démarche de V&V définie | | | |
-| 7 | Risques identifiés avec mesures de réduction | | | |
-| 8 | Estimation des coûts avec WBS | | | |
-| 9 | ConOps défini | | | |
-| 10 | Conformité en matière de durabilité | | | |
-
-**Critères obligatoires satisfaits :** _____ / _____
-
-**État de préparation global :** PRÊT / NON PRÊT
-
-**Actions à mener pour être prêt :**
-
-1. _______________________________________________
-
-2. _______________________________________________
-
-3. _______________________________________________
-
----
-
-## Partie F : Préparation de la présentation
-
-Établissez le plan de votre présentation de revue de conception de 12 minutes :
-
-| Section | Durée | Message clé | Preuves / données à montrer |
-|---------|:--------:|------------|---------------------|
-| 1. Besoin de mission | 2 min | | |
-| 2. Pourquoi l'espace ? | 2 min | | |
-| 3. Conception du système | 3 min | | |
-| 4. Équipements et V&V | 2 min | | |
-| 5. Risques et coûts | 2 min | | |
-| 6. Exploitation et retour d'expérience | 1 min | | |
-
----
-
 ## Notes et réflexions
 
 Quel est l'élément le plus incertain de votre estimation des coûts ? Comment réduiriez-vous cette incertitude ?
@@ -3651,148 +3441,205 @@ _______________________________________________
 
 ---
 
-# Fiche 5.1 : Segment sol et architecture des opérations
+# Semaine 4 : sous-équipes du segment spatial, partie 2 : chaque partie examinée
 
-**Nom :** ___________________________  **Date :** ___________  **Équipe :** ___________
+**Lundi 1er février 2027.**
 
-**Nom de la mission :** ___________________________  **Orbite :** _____ km, inclinaison de _____°
+## En classe
 
----
+À 20 h 10, chaque élément de chaque sous-système a été ouvert et est dimensionné, décidé, ou marqué
+ouvert avec un responsable et une date. La tâche « Examiner chaque partie de votre sous-système »
+contient cette liste pour votre sous-équipe ; le chef d’équipe en recueille les décomptes. Après la
+pause, chaque sous-équipe fait parcourir son sous-système, élément par élément, à une sous-équipe
+jumelée, et les relecteurs envoient deux propositions au rôle responsable : l’une sur une interface
+qu’ils jugent non réglée, l’autre sur une valeur à laquelle ils ne croient pas. Vous répondez ensuite à
+ce qui vous a été envoyé, arrêtez les interfaces avec vos voisins et fixez la puissance par mode avec
+Puissance. Propulsion et Analyse de mission traitent la réduction des débris ; le chef d’équipe prend
+le lancement, l’immatriculation et le contrôle des exportations ; chaque exigence réglementaire reçoit
+sa vérification. La soirée se termine par un point sur la couverture de chaque sous-équipe.
 
-## Partie A : Analyse des contacts avec la station sol
+## À quoi réfléchir, quoi décider
 
-**Calculez la durée de contact et le volume de données par passage pour votre mission.**
+- Pour chaque élément : dimensionné, décidé ou ouvert ? Que changerait-il s’il pesait deux fois plus
+  ou consommait deux fois plus ?
+- Quels équipements candidats avez-vous comparés, et pourquoi celui que vous avez choisi ?
+- Quelles charges sont les vôtres dans chaque mode ? Puissance est responsable du total ; vous l’êtes
+  de vos charges.
+- En tant que relecteur : quelle interface de l’autre sous-système n’est pas réglée, et à quelle
+  valeur ne croyez-vous pas ?
 
-### Paramètres d'entrée
+## Devoirs
 
-| Paramètre | Valeur | Source |
-|-----------|-------|--------|
-| Altitude orbitale (h) | _____ km | Choix d'orbite dans SpaceCDF |
-| Angle d'élévation minimal (epsilon) | _____° | Spécification de la station sol (typiquement 5-10) |
-| Débit de la liaison descendante (R) | _____ Mbit/s | Bilan de liaison SpaceCDF |
-| Efficacité protocolaire (eta) | _____ (typiquement 0,85-0,95) | Estimation du surdébit CCSDS |
-| Latitude de la station sol | _____° | Station retenue |
-| Rayon terrestre (R_E) | 6371 km | Constante |
+- Votre journal des décisions de la semaine 4, dans Brightspace.
+- Les vidéos obligatoires pour la semaine 5 (environ 22 minutes), dont la vidéo sur l’export du
+  contenu. Les autres vidéos des sous-systèmes sont facultatives.
 
-### Calculs
+## Fiches de la semaine
 
-**Distance oblique maximale :**
-
-rho = R_E x (sqrt((h/R_E + 1)^2 - cos^2(epsilon)) - sin(epsilon))
-
-rho = 6371 x (sqrt((_____/6371 + 1)^2 - cos^2(_____)) - sin(_____))
-
-rho = _____ km
-
-**Durée moyenne d'un passage (approximative) :**
-
-T_avg ~ _____ minutes (d'après STK/SpaceCDF ou par estimation : ~6 min pour une SSO à 500 km)
-
-**Volume de données par passage :**
-
-V_data = R x T x eta = _____ Mbit/s x _____ s x _____ = _____ Mbit = _____ Mo
+Fiches 4.1 et 4.2 pour chaque sous-équipe ; 4.3 pendant la revue croisée ; 4.4 pour Analyse de mission
+et opérations, avec Ingénierie système.
 
 ---
 
-## Partie B : Bouclage du bilan de données
+# Fiche 4.1 : Chaque partie de votre sous-système
 
-| Paramètre | Valeur | Unité |
-|-----------|------:|------|
-| Données produites par jour (charge utile) | | Mo/jour |
-| Données produites par jour (servitude) | | Mo/jour |
-| **Production quotidienne totale** | | **Mo/jour** |
-| | | |
-| Passages par jour (station 1 : _____________) | | passages |
-| Données par passage (station 1) | | Mo |
-| Sous-total liaison descendante (station 1) | | Mo/jour |
-| | | |
-| Passages par jour (station 2 : _____________) | | passages |
-| Données par passage (station 2) | | Mo |
-| Sous-total liaison descendante (station 2) | | Mo/jour |
-| | | |
-| **Capacité quotidienne totale de liaison descendante** | | **Mo/jour** |
-| | | |
-| **Marge du bilan de données** | | **Mo/jour** |
-| **Marge en pourcentage** | | **%** |
-
-**Le bilan de données est-il bouclé ?** O / N
-
-Sinon, quelles modifications permettraient de le boucler ? (cochez toutes celles qui s'appliquent)
-
-- [ ] Ajouter une autre station sol à : _______________
-- [ ] Porter le débit à : _____ Mbit/s (nécessite : _______________)
-- [ ] Réduire la production de données de la charge utile à : _____ Mo/jour (incidence : _______________)
-- [ ] Ajouter une compression à bord (taux : _____:1)
-- [ ] Utiliser le réseau SatNOGS pour des passages supplémentaires
-- [ ] Autre : _______________________________________________
+| | |
+|---|---|
+| **Nom :** | __________________________________________ |
+| **Semaine :** | 4 (lundi 1er février 2027) |
+| **Rôle :** | __________________________________________ |
 
 ---
 
-## Partie C : Conception du réseau de stations sol
+## Partie A : Dimensionné, décidé ou ouvert
 
-| Station n° | Lieu | Latitude | Antenne | Bande | Débit | Passages/jour | Rôle |
-|:-:|---------|:--------:|---------|:----:|:---------:|:----------:|------|
-| 1 | | | | | | | TTC principale |
-| 2 | | | | | | | Liaison descendante charge utile |
-| 3 | | | | | | | Secours/SatNOGS |
+Pour les éléments qui ont demandé le plus de réflexion, indiquez l’état choisi et pourquoi.
 
-**Estimation du coût total du segment sol :** _____ k€
+| Élément | État (dimensionné, décidé, ouvert) | Pourquoi | Si ouvert : responsable et date |
+|---------|------------------------------------|----------|---------------------------------|
+| __________ | __________ | ________________ | __________ |
+| __________ | __________ | ________________ | __________ |
+| __________ | __________ | ________________ | __________ |
+| __________ | __________ | ________________ | __________ |
 
-| Élément de coût | Coût annuel (k€) | Notes |
-|-------------|-------------------:|-------|
-| Location / propriété des antennes | | |
-| Licence du logiciel MCS | | |
-| Connectivité réseau | | |
-| Personnel d'exploitation (_____ ETP) | | |
-| **Total annuel** | | |
-| **Durée de vie de la mission (_____ ans)** | | |
+**Un élément pour lequel vous vous êtes demandé « et s’il pesait deux fois plus, ou consommait deux
+fois plus ? », et la réponse :**
 
----
+_______________________________________________
 
-## Partie D : Chronologie de la LEOP
-
-Construisez la chronologie de la LEOP pour les 72 premières heures après la séparation :
-
-| Heure (UTC) | Temps SIM | Activité | Critère de réussite | État |
-|-----------|----------|---------|-------------------|:------:|
-| T+0 | Séparation | Libération des interrupteurs de déploiement | | [ ] |
-| T+30 min | Expiration de la minuterie | Commande du déploiement de l'antenne | | [ ] |
-| T+_____ | | Acquisition de la balise | Verrouillage de la porteuse | [ ] |
-| T+_____ | | Première télémesure de servitude (HK) | Données décodées | [ ] |
-| T+_____ | | Première télécommande envoyée | ACK reçu | [ ] |
-| T+_____ | | Déploiement du générateur solaire (s'il est distinct) | Production de puissance confirmée | [ ] |
-| T+_____ | | Initialisation du SCAO | Détermination d'attitude active | [ ] |
-| T+_____ | | Étalonnage du SCAO | Pointage < _____° | [ ] |
-| T+_____ | | Validation du duplex intégral | Liaisons montante et descendante au débit opérationnel | [ ] |
-| T+_____ | | Évaluation de l'état de santé terminée | Tous les sous-systèmes nominaux | [ ] |
+_______________________________________________
 
 ---
 
-## Partie E : Chronologie des opérations de la mission (diagramme de Gantt)
+## Partie B : Journal de choix des équipements
 
-Esquissez la chronologie des opérations, du lancement à la fin de vie :
+À l'aide du Catalogue des équipements (onglet Blocs dans un sous-système, niveau 3), choisissez les composants de chaque catégorie :
 
-```
-Phase :      LEOP  Recette     Début expl.  Opérations nominales       EOL
-Semaine : 1  2  3  4  5  6  7  8  9  ... 26 ... 52 ... 104 ... 156
-          |  |  |  |  |  |  |  |  |       |      |       |       |
-Effectifs : ______________________________________________
-          24/7     16/7        8/5         8/5 ou automatisé   8/5
+| Catégorie | Composant retenu | Fabricant | Masse (kg) | Puissance (W) | Coût (k€) | Qté | Masse totale |
+|----------|-------------------|-------------|-----------|-----------|-------------|-----|-----------|
+| Carte EPS | | | | | | 1 | |
+| Batterie | | | | | | 1 | |
+| Panneaux solaires | | | | | | | |
+| OBC | | | | | | 1 | |
+| Roue de réaction | | | | | | x | |
+| Magnétocoupleur | | | | | | x | |
+| Senseur stellaire | | | | | | | |
+| Senseur solaire | | | | | | x | |
+| Transpondeur | | | | | | 1 | |
+| Antenne | | | | | | | |
+| Charge utile | | | | | | 1 | |
+| Structure | | | | | | 1 | |
+| Harnais | | | | | | 1 | |
+| Propulsion | | | | | | | |
+| **TOTAL** | | | **_____** | | **_____** | | |
 
-Jalons clés :
-  L+___ : première lumière
-  L+___ : fin de la recette en orbite
-  L+___ : manœuvre de maintien d'orbite (le cas échéant)
-  L+___ : fin de la mission nominale
-  L+___ : mission prolongée (le cas échéant)
-  L+___ : passivation et désorbitation
-```
+**Estimation paramétrique (votre premier dimensionnement, semaine 3) :** _____ kg
+
+**Total fondé sur les équipements :** _____ kg
+
+**Écart :** _____ kg ( _____ %)
+
+**Des incompatibilités ont-elles été détectées ?** (bande RF, tension ou interface incompatibles)
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+---
+
+## Partie C : Étude de compromis sur un composant
+
+**Sous-système étudié :** _____________    **Options comparées :** 3
+
+| Critère | Pondération | Option A : _________ | Note | Option B : _________ | Note | Option C : _________ | Note |
+|-----------|--------|---------------------|-------|---------------------|-------|---------------------|-------|
+| Masse | 0,20 | | | | | | |
+| Puissance | 0,15 | | | | | | |
+| Coût | 0,20 | | | | | | |
+| TRL | 0,15 | | | | | | |
+| Héritage en vol | 0,15 | | | | | | |
+| Performances | 0,15 | | | | | | |
+| **Total pondéré** | **1,00** | | **_____** | | **_____** | | **_____** |
+
+**Option retenue :** _____________    **Note :** _____
+
+**Justification (au-delà des chiffres) :**
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+---
+
+## Partie D : Décisions faire, acheter ou réutiliser
+
+Pour chaque sous-système, documentez la décision d'approvisionnement et sa justification :
+
+| Sous-système | Décision (acheter/réutiliser/faire) | Justification | Délai d'approvisionnement |
+|-----------|--------------------------|-----------|-----------|
+| Structure | | | |
+| EPS (générateur solaire) | | | |
+| EPS (batterie) | | | |
+| EPS (distribution) | | | |
+| OBC | | | |
+| SCAO (capteurs) | | | |
+| SCAO (actionneurs) | | | |
+| TTC (émetteur-récepteur) | | | |
+| TTC (antenne) | | | |
+| Thermique | | | |
+| Charge utile | | | |
+| Propulsion (le cas échéant) | | | |
+
+---
+
+## Partie E : Nomenclature (BOM)
+
+Complétez la nomenclature à partir de V&V › Nomenclature (vos choix dans le Catalogue des équipements ; la référence et l'ECCN ne figurent pas dans SpaceCDF) :
+
+| ID de l'article | Composant | Fabricant | Référence | Qté | Masse (g) | Puissance (W) | Coût (k€) | TRL | ECCN |
+|---------|-----------|-------------|-------------|-----|----------|-----------|-------------|-----|------|
+| STR-001 | | | | | | | | | |
+| EPS-001 | | | | | | | | | |
+| EPS-002 | | | | | | | | | |
+| EPS-003 | | | | | | | | | |
+| OBC-001 | | | | | | | | | |
+| AOCS-001 | | | | | | | | | |
+| AOCS-002 | | | | | | | | | |
+| AOCS-003 | | | | | | | | | |
+| TTC-001 | | | | | | | | | |
+| TTC-002 | | | | | | | | | |
+| THM-001 | | | | | | | | | |
+| PLD-001 | | | | | | | | | |
+| HRN-001 | | | | | | | | | |
+| | | | | | | | | | |
+| | | | | | | | | | |
+
+---
+
+## Partie F : Évaluation au titre du contrôle des exportations
+
+Énumérez les composants susceptibles d'exiger une licence d'exportation :
+
+| Composant | ECCN / catégorie USML | Contrôlé ? | Licence requise ? | Action nécessaire |
+|-----------|---------------------|-------------|-------------------|--------------|
+| | | O / N | O / N | |
+| | | O / N | O / N | |
+| | | O / N | O / N | |
+| | | O / N | O / N | |
+
+Y a-t-il des articles soumis aux ITAR ? O / N
+
+Si oui, quel accord TAA (*Technical Assistance Agreement*) ou quelle licence DSP-5 faut-il ?
+
+_______________________________________________
 
 ---
 
 ## Notes et réflexions
 
-Quel est l'aspect le plus difficile de la conception de votre segment sol ? Que feriez-vous différemment avec un budget plus important ?
+Quelle a été la décision de choix d'équipement la plus difficile ? Pourquoi ?
 
 _______________________________________________
 
@@ -3812,11 +3659,246 @@ _______________________________________________
 
 ---
 
-# Fiche 5.2 : Concepts d'opérations de mission
+# Fiche 4.2 : Interfaces et puissance par mode
 
-**Nom :** ___________________________  **Date :** ___________  **Équipe :** ___________
+| | |
+|---|---|
+| **Nom :** | __________________________________________ |
+| **Semaine :** | 4 (lundi 1er février 2027) |
+| **Rôle :** | __________________________________________ |
 
-**Nom de la mission :** ___________________________
+---
+
+## Rappel des équations clés
+
+> **Marge de masse :** $\text{Marge}_\% = \frac{M_{\text{alloc}} - M_{\text{MEV}}}{M_{\text{alloc}}} \times 100\%$
+>    Vert : > 20 % | Orange : 10--20 % | Rouge : < 10 %
+>
+> **MEV :** $M_{\text{MEV}} = M_{\text{CBE}} + \text{marge équipement} + \text{marge système}$
+>
+> **Puissance moyenne sur l'orbite :** $P_{\text{avg}} = \sum (P_{\text{mode}} \times f_{\text{duty}})$
+>
+> **Puissance du générateur solaire :** $P_{\text{SA}} = P_{\text{peak}} + \frac{P_{\text{ecl}} \times t_{\text{ecl}}}{t_{\text{sun}} \times \eta_{\text{charge}}}$
+>
+> **Marges ECSS en phase A :** équipement 20 % + système 20 % = env. 44 % en cumulé
+
+---
+
+## Partie A : Bilan de puissance par mode
+
+Modes › Puissance par mode donne la puissance de chaque unité dans les modes de l'outil (LEOP, mise en service, nominal, prise de vue, liaison descendante, survie, survie extrême) ; utilisez le mode nominal pour la veille. L'éclipse est un cas, pas un mode : Modes › Énergie par orbite montre comment chaque mode traverse l'éclipse.
+
+| Sous-système | Survie (W) | Veille (W) | Prise de vue (W) | Liaison desc. (W) | Éclipse (W) |
+|-----------|---------|---------|-------------|-------------|-------------|
+| OBC | | | | | |
+| SCAO | | | | | |
+| Charge utile | | | | | |
+| Télécom (TX) | | | | | |
+| Thermique | | | | | |
+| **Total** | | | | | |
+| **Rapport cyclique (%)** | | | | | |
+
+**Calcul de la puissance moyenne sur l'orbite (détaillez) :**
+
+$P_{\text{avg}} = $ _____ $\times$ _____ $+$ _____ $\times$ _____ $+$ _____ $\times$ _____ $+$ _____ $\times$ _____ $= $ _____ W
+
+_____________________________________________________________________
+
+**Puissance requise du générateur solaire :**
+
+$P_{\text{recharge}} = \frac{P_{\text{ecl}} \times t_{\text{ecl}}}{t_{\text{sun}} \times \eta_{\text{charge}}} = \frac{\ \ \ \ \times \ \ \ \ }{\ \ \ \ \times 0.9} = $ _____ W
+
+$P_{\text{SA,EOL}} = P_{\text{peak}} + P_{\text{recharge}} = $ _____ $+$ _____ $= $ _____ W
+
+$P_{\text{SA,BOL}} = P_{\text{SA,EOL}} / (1 - 0.025)^n = $ _____ $/ $ _____ $= $ _____ W
+
+_____________________________________________________________________
+
+---
+
+## Partie B : Identification des interfaces
+
+Énumérez les 5 interfaces les plus critiques de votre conception :
+
+| # | Sous-système A | Sous-système B | Types d'interface (M/E/T/D/R/O) | Préoccupation principale |
+|---|-------------|-------------|-------------------------------|-------------|
+| 1 | | | | |
+| 2 | | | | |
+| 3 | | | | |
+| 4 | | | | |
+| 5 | | | | |
+
+**Rédigez 2 exigences d'interface formelles** pour votre paire la plus critique :
+
+Interface : ____________ <-> ____________
+
+**IR-001 :** _______________________________________________
+
+_____________________________________________________________________
+
+**IR-002 :** _______________________________________________
+
+_____________________________________________________________________
+
+Méthode de vérification pour IR-001 : _____   IR-002 : _____
+
+---
+
+## Partie C : Matrice d'interfaces N-carré (N^2)
+
+Remplissez la matrice d'interfaces des sous-systèmes de votre mission. Utilisez les abréviations suivantes :
+- **P** = puissance (électrique)
+- **D** = données (I2C, SPI, UART, CAN, RS-422)
+- **R** = RF (coaxial)
+- **M** = mécanique (fixation, alignement)
+- **T** = thermique (conductif/radiatif)
+
+|  | EPS | OBC | SCAO | TTC | Charge utile | Structure |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| **EPS** | --- | | | | | |
+| **OBC** | | --- | | | | |
+| **SCAO** | | | --- | | | |
+| **TTC** | | | | --- | | |
+| **Charge utile** | | | | | --- | |
+| **Structure** | | | | | | --- |
+
+**Nombre total d'interfaces identifiées :** _____
+
+**Conflits d'interface détectés :** (décrivez-en au moins 2)
+
+1. Conflit : _______________________________________________
+
+   Résolution : _______________________________________________
+
+2. Conflit : _______________________________________________
+
+   Résolution : _______________________________________________
+
+---
+
+## Partie D : Vérification de la compatibilité des interfaces
+
+Pour chaque composant retenu, vérifiez la compatibilité des interfaces :
+
+| Composant | Tension du bus OK ? | Protocole de données OK ? | Bande RF compatible ? | Connecteur OK ? | Notes |
+|-----------|:-:|:-:|:-:|:-:|-------|
+| | O / N | O / N | O / N / S.O. | O / N | |
+| | O / N | O / N | O / N / S.O. | O / N | |
+| | O / N | O / N | O / N / S.O. | O / N | |
+| | O / N | O / N | O / N / S.O. | O / N | |
+| | O / N | O / N | O / N / S.O. | O / N | |
+| | O / N | O / N | O / N / S.O. | O / N | |
+
+---
+
+## Partie E : Résolution d'une incompatibilité d'interface
+
+Décrivez une incompatibilité d'interface constatée lors du choix des équipements et la manière dont vous l'avez résolue :
+
+**Problème :** _______________________________________________
+
+_______________________________________________
+
+**Composants concernés :** _______________________________________________
+
+**Cause première :** _______________________________________________
+
+**Résolution retenue :** _______________________________________________
+
+**Incidence sur les bilans :** _______________________________________________
+
+---
+
+## Notes et réflexions
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+---
+
+# Fiche 4.3 : Revue croisée
+
+| | |
+|---|---|
+| **Nom :** | __________________________________________ |
+| **Semaine :** | 4 (lundi 1er février 2027) |
+| **Sous-équipe jumelée :** | __________________________________________ |
+
+---
+
+## Partie A : En tant que relecteur
+
+**Le sous-système que vous avez relu :** _______________________________________________
+
+**Une interface que vous jugez non réglée, et pourquoi :**
+
+_______________________________________________
+
+**Une valeur à laquelle vous ne croyez pas, et ce que vous attendriez à la place :**
+
+_______________________________________________
+
+**Les deux propositions envoyées (à quel rôle, quelle valeur, quelle raison) :**
+
+1. _______________________________________________
+
+2. _______________________________________________
+
+---
+
+## Partie B : En tant que responsable
+
+| Proposition reçue | De | Accepter, rejeter ou contre-proposer | Raison |
+|-------------------|----|--------------------------------------|--------|
+| ________________ | ______ | __________ | ________________ |
+| ________________ | ______ | __________ | ________________ |
+
+**La question des relecteurs à laquelle il a été le plus difficile de répondre :**
+
+_______________________________________________
+
+---
+
+## Partie C : Point sur la couverture
+
+**Éléments faits :** _____ **Éléments ouverts :** _____
+
+**L’élément ouvert qui vous inquiète le plus, et pourquoi :**
+
+_______________________________________________
+
+## Notes et réflexions
+
+_______________________________________________
+
+_______________________________________________
+
+---
+
+# Fiche 4.4 : Concepts d’exploitation pour la conception
+
+| | |
+|---|---|
+| **Nom :** | __________________________________________ |
+| **Semaine :** | 4 et 5 |
+| **Rôle :** | Analyse de mission et opérations, Ingénierie système |
+
+Les modes et les règles que vous écrivez ici sont ceux que la conception doit permettre. Des semaines
+7 à 11, vous verrez comment une équipe d’exploitation travaille avec les modes et les règles d’un autre
+engin spatial.
 
 ---
 
@@ -3996,267 +4078,271 @@ _______________________________________________
 
 ---
 
-# Fiche 5.3 : Journée de simulation de mission
+# Semaine 5 : les conflits entre sous-systèmes, et la préparation de la PDR
 
-**Nom :** ___________________________  **Date :** ___________  **Équipe :** ___________
+**Lundi 8 février 2027.**
 
-**Nom de la mission :** ___________________________
+## En classe
 
-**Votre rôle :** ___________________________  (FD / SC / GSO / PO / FD-nav / Logger)
+Les sous-équipes se réunissent. Ingénierie système et le chef d’équipe affichent la liste « Non réglé
+entre sous-systèmes » sur l’écran de la salle : dépassements de bilan, propositions ouvertes, valeurs
+modifiées après leur confirmation. Chaque sous-équipe affiche au tableau trois conflits au plus. Aux
+tables mixtes, le responsable de chaque valeur s’assoit avec chaque rôle concerné et un président issu
+d’un rôle non concerné ; une résolution est refusée si elle ne dit pas ce qu’elle coûte et à qui. Le
+rôle responsable accepte la valeur convenue dans l’outil. Après la pause, le chef d’équipe déroule la
+liste de contrôle de la PDR et donne un responsable à chaque point en échec. La classe construit
+ensuite le plan d’essais : Ingénierie système propose les campagnes, chaque rôle accepte celles
+auxquelles il participe, la philosophie des modèles est consignée, et chaque lacune de vérification
+est confiée à un rôle. Le reste de la soirée est consacré à la préparation de la PDR à partir des
+exports de l’outil.
 
----
+## À quoi réfléchir, quoi décider
 
-## Journal des événements de la simulation
+- Quels sont les trois conflits qui comptent le plus pour votre sous-équipe ?
+- Pour chaque option à votre table de conflit : que coûte-t-elle à chaque rôle ? Qui rend de la marge ?
+- La conception est-elle prête pour le jalon de la PDR ? Quel point en échec est le vôtre ?
+- Laquelle de vos décisions aimeriez-vous le moins défendre à la PDR ? C’est celle-là qui va dans les
+  diapositives.
 
-Consignez TOUS les événements, décisions et actions en temps réel pendant la simulation :
+## Devoirs
 
-| # | Temps SIM | Heure réelle | Événement / observation | Action menée | Résultat | Consigné par |
-|:-:|----------|:---------:|--------------------:|-------------|--------|:---------:|
-| 1 | T+0 | | Séparation | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
-| 4 | | | | | | |
-| 5 | | | | | | |
-| 6 | | | | | | |
-| 7 | | | | | | |
-| 8 | | | | | | |
-| 9 | | | | | | |
-| 10 | | | | | | |
-| 11 | | | | | | |
-| 12 | | | | | | |
-| 13 | | | | | | |
-| 14 | | | | | | |
-| 15 | | | | | | |
-| 16 | | | | | | |
-| 17 | | | | | | |
-| 18 | | | | | | |
-| 19 | | | | | | |
-| 20 | | | | | | |
+- Votre journal des décisions de la semaine 5, dans Brightspace.
+- Chaque conflit résolu, ou doté d’un responsable et d’une date avant le 22 février.
+- Diapositives et rapport de la PDR en cours. La présentation fusionnée est à déposer dans Brightspace
+  le lundi 22 février à 12 h. Il n’y a pas de cours le 15 février (semaine de lecture).
+- Chaque lacune de vérification confiée à votre rôle comblée, ou assortie d’une dérogation avec son
+  risque.
+- Les vidéos obligatoires pour la semaine 6 (environ 26 minutes).
 
----
+## Fiches de la semaine
 
-## Liste de vérification de la LEOP
-
-Cochez chaque jalon de la LEOP dès qu'il est atteint pendant la simulation :
-
-| # | Jalon | Heure d'atteinte | État | Notes |
-|:-:|-----------|:-------------:|:------:|-------|
-| 1 | Séparation confirmée | | [ ] | |
-| 2 | Minuterie de 30 min expirée | | [ ] | |
-| 3 | Antenne déployée | | [ ] | |
-| 4 | Balise acquise | | [ ] | |
-| 5 | Première télémesure de servitude (HK) décodée | | [ ] | |
-| 6 | Première télécommande acquittée (ACK) | | [ ] | |
-| 7 | Générateur solaire déployé (si distinct) | | [ ] | |
-| 8 | Amortissement (detumbling) du SCAO terminé | | [ ] | |
-| 9 | Étalonnage du SCAO terminé | | [ ] | |
-| 10 | Duplex intégral validé | | [ ] | |
-| 11 | Tous les sous-systèmes nominaux | | [ ] | |
+Fiche 5.1 aux tables de conflit ; 5.2 et 5.3 pour Ingénierie système, Coûts et risques, et la partie
+de la PDR de chaque sous-équipe ; 5.4 pour tout le monde.
 
 ---
 
-## Fiche de traitement d'anomalie 1
+# Fiche 5.1 : Les conflits entre sous-systèmes
 
-Remplissez cette fiche pour chaque anomalie injectée pendant la simulation.
-
-| Champ | Saisie |
-|-------|-------|
-| **ID de l'anomalie** | ANO-SIM-001 |
-| **Temps SIM** | |
-| **Heure réelle** | |
-| **Gravité** | vert / jaune / orange / rouge |
-| **Sous-système concerné** | |
-
-**Observation** (valeurs de télémesure exactes et symptômes) :
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-**Évaluation initiale** (que s'est-il passé selon vous ?) :
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-**Diagnostic** (cause première après investigation) :
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-**Actions menées** (télécommandes envoyées, procédures exécutées) :
-
-| Étape | Heure | Action | Résultat attendu | Résultat obtenu |
-|:----:|:----:|--------|----------------|:-------------:|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
-
-**Résultat final** (état du système après traitement) :
-
-_______________________________________________
-
-_______________________________________________
-
-**Suivi nécessaire :**
-
-_______________________________________________
-
-**Procédure utilisée :** _______________  **A-t-elle fonctionné telle que rédigée ?** O / N / en partie
-
-Sinon, quelles modifications sont nécessaires ? _______________________________________________
+| | |
+|---|---|
+| **Nom :** | __________________________________________ |
+| **Semaine :** | 5 (lundi 8 février 2027) |
+| **Rôle :** | __________________________________________ |
 
 ---
 
-## Fiche de traitement d'anomalie 2
+## Partie A : Les conflits affichés par votre sous-équipe
 
-| Champ | Saisie |
-|-------|-------|
-| **ID de l'anomalie** | ANO-SIM-002 |
-| **Temps SIM** | |
-| **Heure réelle** | |
-| **Gravité** | vert / jaune / orange / rouge |
-| **Sous-système concerné** | |
-
-**Observation** (valeurs de télémesure exactes et symptômes) :
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-**Évaluation initiale** (que s'est-il passé selon vous ?) :
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-**Diagnostic** (cause première après investigation) :
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-**Actions menées** (télécommandes envoyées, procédures exécutées) :
-
-| Étape | Heure | Action | Résultat attendu | Résultat obtenu |
-|:----:|:----:|--------|----------------|:-------------:|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
-
-**Résultat final** (état du système après traitement) :
-
-_______________________________________________
-
-_______________________________________________
-
-**Suivi nécessaire :**
-
-_______________________________________________
-
-**Procédure utilisée :** _______________  **A-t-elle fonctionné telle que rédigée ?** O / N / en partie
-
-Sinon, quelles modifications sont nécessaires ? _______________________________________________
+| # | Valeur partagée ou interface | Rôle responsable | Rôles concernés | Pourquoi cela compte pour vous |
+|---|------------------------------|------------------|-----------------|--------------------------------|
+| 1 | ________________ | __________ | __________ | ________________ |
+| 2 | ________________ | __________ | __________ | ________________ |
+| 3 | ________________ | __________ | __________ | ________________ |
 
 ---
 
-## Fiche de traitement d'anomalie 3
+## Partie B : Bilan de masse
 
-| Champ | Saisie |
-|-------|-------|
-| **ID de l'anomalie** | ANO-SIM-003 |
-| **Temps SIM** | |
-| **Heure réelle** | |
-| **Gravité** | vert / jaune / orange / rouge |
-| **Sous-système concerné** | |
+Complétez à partir de votre conception SpaceCDF (ou par estimation si l'outil n'a pas encore été utilisé). Bilans › Masse affiche la valeur nominale (meilleure estimation actuelle) et la marge de maturité de chaque élément, puis la marge système de 25 % ; comparez-les à la marge d'équipement de 20 % utilisée ici :
 
-**Observation** (valeurs de télémesure exactes et symptômes) :
+| Sous-système | Masse CBE (kg) | % de la masse sèche | Marge équip. (20 %) | MEV (kg) |
+|-----------|--------------|----------|---------------------|---------|
+| Charge utile | | | | |
+| EPS | | | | |
+| SCAO | | | | |
+| Télécom (TTC) | | | | |
+| OBC | | | | |
+| Thermique | | | | |
+| Structure | | | | |
+| Harnais | | | | |
+| Propulsion | | | | |
+| **Total sec (CBE)** | | 100 % | | |
+| **Marge système (20 %)** | | | | |
+| **MEV sèche** | | | | |
+| Ergols | | | | |
+| **Masse humide** | | | | |
+| **Allocation lanceur** | | | | |
+| **Marge de masse** | | | | |
+| **Marge de masse (%)** | | | V / O / R | |
 
-_______________________________________________
+**Détaillez le calcul de la marge :**
 
-_______________________________________________
+_____________________________________________________________________
 
-_______________________________________________
-
-**Évaluation initiale :**
-
-_______________________________________________
-
-_______________________________________________
-
-**Diagnostic :**
-
-_______________________________________________
-
-_______________________________________________
-
-**Actions menées :**
-
-| Étape | Heure | Action | Résultat attendu | Résultat obtenu |
-|:----:|:----:|--------|----------------|:-------------:|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-
-**Résultat final :**
-
-_______________________________________________
-
-**Procédure utilisée :** _______________  **A-t-elle fonctionné telle que rédigée ?** O / N / en partie
+_____________________________________________________________________
 
 ---
 
-## État de la recette en orbite
+## Partie C : Contrôle de l'état des bilans
 
-À l'issue de la phase de recette en orbite de la simulation, consignez l'état de vérification de chaque sous-système :
+Dans l'onglet Bilans (Masse, Puissance, Données, Coût) et dans V&V › Bilans consolidés, relevez chaque bilan :
 
-| Sous-système | Vérification terminée ? | Performances vs spécification | Problèmes constatés |
-|-----------|:-:|:-:|:-:|
-| EPS | [ ] | Nominal / dégradé / défaillant | |
-| OBC | [ ] | Nominal / dégradé / défaillant | |
-| SCAO | [ ] | Nominal / dégradé / défaillant | |
-| TTC | [ ] | Nominal / dégradé / défaillant | |
-| Thermique | [ ] | Nominal / dégradé / défaillant | |
-| Charge utile | [ ] | Nominal / dégradé / défaillant | |
-| Propulsion | [ ] | Nominal / dégradé / défaillant / S.O. | |
+| Bilan | Valeur | Marge | État (V/O/R) |
+|--------|-------|--------|----------------|
+| Masse | _____ kg (humide) vs _____ kg (allocation) | _____ % | |
+| Puissance (mode le plus défavorable) | _____ W vs _____ W (générateur solaire) | _____ % | |
+| Liaison | marge de _____ dB | >= 3 dB ? | |
+| Coût | _____ M€ vs _____ (plafond) | _____ % | |
+| Pointage | _____° vs _____° (exigence) | _____ % | |
 
----
+**Quel bilan est le plus tendu ?** _______________________________________________
 
-## Synthèse des opérations nominales
+**Quelle modification de conception unique l'améliorerait ?** ____________________________
 
-À l'issue de la phase d'opérations nominales, consignez :
-
-| Indicateur | Prévu | Réel (simulé) | Écart |
-|--------|--------:|-------------------:|---------:|
-| Observations scientifiques réalisées | | | |
-| Données transmises au sol (Mo) | | | |
-| Anomalies rencontrées | | | |
-| Contacts sol établis | | | |
-| Passages en mode survie | | | |
+_____________________________________________________________________
 
 ---
 
-## Débriefing de la simulation
+## Partie D : Résolution d’un conflit
 
-### Qu'est-ce qui a bien fonctionné ?
+Pour le conflit traité à votre table :
+
+**La valeur partagée ou l’interface :** _______________________________________________
+
+**Rôle responsable :** __________ **Président (rôle non concerné) :** __________
+
+| # | Option | Ce qu’elle coûte à chaque rôle | Qui rend de la marge |
+|---|--------|--------------------------------|----------------------|
+| 1 | ________________ | ________________________ | __________ |
+| 2 | ________________ | ________________________ | __________ |
+| 3 | ________________ | ________________________ | __________ |
+
+**Résolution convenue, et son coût :**
+
+_______________________________________________
+
+_______________________________________________
+
+**Qui a donné son accord, et qui l’a acceptée dans l’outil :** _______________________________________________
+
+**Si non résolu : responsable et date avant la PDR :** _______________________________________________
+
+## Notes et réflexions
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+_____________________________________________________________________
+
+---
+
+# Fiche 5.2 : Risques et modes de défaillance
+
+| | |
+|---|---|
+| **Nom :** | __________________________________________ |
+| **Semaine :** | 5 (lundi 8 février 2027) |
+| **Rôle :** | __________________________________________ |
+
+---
+
+## Partie A : Registre des risques
+
+Identifiez au moins 5 risques techniques pour la conception de votre mission. Attribuez à chacun un score sur la matrice 5 x 5.
+
+**Rappel du calcul :** L x C = score (L = vraisemblance, *likelihood* ; C = conséquence). Faible (1-4), moyen (5-9), élevé (10-15), critique (16-25).
+
+| # | Description du risque | L (1-5) | C (1-5) | Score | Catégorie (F/M/É/C) | Stratégie de réduction | Responsable (poste) | Score après réduction |
+|:-:|-----------------|:-:|:-:|:-:|:-:|-------------------|:-:|:-:|
+| 1 | | | | | | | | |
+| 2 | | | | | | | | |
+| 3 | | | | | | | | |
+| 4 | | | | | | | | |
+| 5 | | | | | | | | |
+| 6 | | | | | | | | |
+| 7 | | | | | | | | |
+
+**Combien de risques sont élevés ou critiques (avant réduction) ?** _____
+
+**Combien restent élevés ou critiques après réduction ?** _____
+
+---
+
+## Partie B : Report sur la matrice des risques 5 x 5
+
+Reportez vos risques sur la matrice ci-dessous. Inscrivez le numéro du risque dans la case appropriée.
+
+```
+             Conséquence ->
+             1       2       3       4       5
+  P   5 |       |       |       |       |       |
+  r   4 |       |       |       |       |       |
+  o   3 |       |       |       |       |       |
+  b   2 |       |       |       |       |       |
+  a   1 |       |       |       |       |       |
+```
+
+---
+
+## Partie C : Tableau d'AMDEC (FMECA)
+
+Remplissez le tableau pour 4 composants critiques :
+
+| Composant | Fonction | Mode de défaillance | Cause | Effet local | Effet système | Gravité (1-5) | Méthode de détection | Disposition compensatoire |
+|-----------|----------|-------------|-------|-------------|---------------|:-:|:-:|:-:|
+| | | | | | | | | |
+| | | | | | | | | |
+| | | | | | | | | |
+| | | | | | | | | |
+
+---
+
+## Partie D : Analyse des points de défaillance unique
+
+Énumérez tous les points de défaillance unique (SPF) de votre conception :
+
+| # | Composant | Mode de défaillance | Effet sur la mission | SPF ? | Acceptable ? | Réduction (si non acceptable) |
+|:-:|-----------|-------------|-------------------|:-:|:-:|:-:|
+| 1 | | | | O/N | O/N | |
+| 2 | | | | O/N | O/N | |
+| 3 | | | | O/N | O/N | |
+| 4 | | | | O/N | O/N | |
+| 5 | | | | O/N | O/N | |
+
+**Nombre total de SPF identifiés :** _____    **Acceptés :** _____    **Réduits :** _____
+
+---
+
+## Partie E : Calcul de fiabilité
+
+Calculez la fiabilité série de la chaîne critique de votre mission (composants qui doivent tous fonctionner pour que la mission réussisse) :
+
+| Composant | Fiabilité individuelle (R_i) | Durée de mission considérée |
+|-----------|:--:|:-:|
+| | | |
+| | | |
+| | | |
+| | | |
+| | | |
+
+**R_series = R_1 x R_2 x ... x R_n = _____________________________**
+
+**R_series = ___________**
+
+Si vous ajoutiez de la redondance sur un composant (p. ex. double mécanisme de déploiement), refaites le calcul :
+
+**R_redundant = 1 - (1 - R)^2 = 1 - (1 - _____)^2 = _____**
+
+**Nouvelle R_series (avec redondance) = _____**
+
+**Amélioration : de _____ à _____ (+ _____ points de pourcentage)**
+
+---
+
+## Partie F : Discussion sur les risques
+
+Quel est l'élément le plus risqué de votre conception ? Que faudrait-il (coût, masse, délais) pour ramener ce risque à un niveau acceptable ?
 
 _______________________________________________
 
@@ -4264,31 +4350,7 @@ _______________________________________________
 
 _______________________________________________
 
-### Qu'est-ce qui pourrait être amélioré ?
-
 _______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-### Faiblesses de conception révélées par la simulation :
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-### Modifications de procédures nécessaires :
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-### Lacunes FDIR identifiées :
 
 _______________________________________________
 
@@ -4298,7 +4360,7 @@ _______________________________________________
 
 ## Notes et réflexions
 
-Quel a été le moment le plus stressant de la simulation ? Que vous a-t-il appris sur les opérations ?
+Quel point de défaillance unique vous inquiète le plus ? L'accepteriez-vous, ou sa réduction est-elle indispensable ?
 
 _______________________________________________
 
@@ -4318,15 +4380,207 @@ _______________________________________________
 
 ---
 
-# Fiche 5.4 : Revue finale et présentations
+# Fiche 5.3 : Planification de la vérification
 
-**Nom :** ___________________________  **Date :** ___________  **Équipe :** ___________
-
-**Nom de la mission :** ___________________________
+| | |
+|---|---|
+| **Nom :** | __________________________________________ |
+| **Semaine :** | 5 (lundi 8 février 2027) |
+| **Rôle :** | __________________________________________ |
 
 ---
 
-## Partie A : Synthèse de la conception finale
+## Partie A : Attribution des méthodes ATIR(D)
+
+Pour 10 exigences clés de votre Matrice V&V (V&V Matrix) dans SpaceCDF, attribuez la méthode de vérification et justifiez-la :
+
+| # | ID exig. | Texte de l'exigence (abrégé) | Méthode (A/T/I/R/D) | Phase (B/C/D) | Niveau (équip./sous-syst./syst.) | Justification |
+|---|--------|-------------------------------|:-:|:-:|:-:|--------------|
+| 1 | | | | | | |
+| 2 | | | | | | |
+| 3 | | | | | | |
+| 4 | | | | | | |
+| 5 | | | | | | |
+| 6 | | | | | | |
+| 7 | | | | | | |
+| 8 | | | | | | |
+| 9 | | | | | | |
+| 10 | | | | | | |
+
+**Décompte :** analyse : ___ / essai (test) : ___ / inspection : ___ / revue de conception : ___ / démonstration : ___
+
+---
+
+## Partie B : Exigences à double méthode
+
+Identifiez 3 exigences qui nécessitent À LA FOIS une analyse (confiance précoce) ET un essai (preuve finale) :
+
+| ID de l'exigence | Texte de l'exigence | Analyse (phase B) | Essai (phase C/D) | Pourquoi les deux ? |
+|---------------|-----------------|-------------------|------------------|-----------------|
+| | | | | |
+| | | | | |
+| | | | | |
+
+---
+
+## Partie C : Séquence d'essais d'environnement
+
+Pour le lanceur retenu, spécifiez la séquence complète d'essais protovol :
+
+**Lanceur :** _______________  **Référence du manuel utilisateur (PUG) :** _______________
+
+| Étape | Essai | Spécification | Durée | Critères de réussite |
+|:----:|------|--------------|----------|--------------|
+| 1 | Essai fonctionnel initial | Référence complète des performances | _____ h | Tous les paramètres nominaux |
+| 2 | Vibrations sinusoïdales | _____ g, _____ - _____ Hz | _____ min/axe x 3 | Aucun décalage de résonance > 5 % |
+| 3 | Vibrations aléatoires | _____ gRMS global | _____ min/axe x 3 | Aucun dommage structural |
+| 4 | Essai fonctionnel après vibrations | Identique à l'étape 1 | _____ h | Comparaison avec la référence |
+| 5 | Vide thermique -- chaud | + _____ °C (max. prévu + 10 °C) | _____ cycles | Fonctionnel à l'extrême chaud |
+| 6 | Vide thermique -- froid | - _____ °C (min. prévu - 10 °C) | _____ cycles | Fonctionnel à l'extrême froid |
+| 7 | Essai fonctionnel après TVAC | Identique à l'étape 1 | _____ h | Comparaison avec la référence |
+| 8 | Essai de CEM | Requis ? O / N | _____ jour | Aucune interférence |
+| 9 | Mesure de la masse | Balance étalonnée (+/- 0,01 kg) | 30 min | M <= _____ kg |
+| 10 | Vérification de l'insertion dans le déployeur | Déployeur _____ | 2 h | S'insère ; coulisse librement |
+
+**Durée totale estimée de la campagne d'essais :** _____ semaines
+
+---
+
+## Partie D : Profil de l'essai de vibrations
+
+Relevez le profil de DSP des vibrations aléatoires dans le manuel utilisateur (PUG) de votre lanceur :
+
+| Fréquence (Hz) | Niveau de DSP (g^2/Hz) | Pente |
+|:-:|:-:|:-:|
+| 20 | | Début |
+| 20 - _____ | | + _____ dB/oct |
+| _____ - _____ | | Plat |
+| _____ - 2000 | | - _____ dB/oct |
+| 2000 | | Fin |
+
+**gRMS global (calculé) :** _____ gRMS
+
+**Détaillez votre calcul :**
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+---
+
+## Partie E : Profil d'un cycle TVAC
+
+Esquissez ou décrivez un cycle TVAC :
+
+**Extrême chaud :** + _____ °C    **Extrême froid :** - _____ °C
+
+**Vitesse de rampe :** _____ °C/min    **Durée de palier aux extrêmes :** _____ h
+
+**Essai fonctionnel à chaque extrême ?** O / N    **Durée de l'essai fonctionnel :** _____ h
+
+**Calculez la durée d'un cycle :**
+
+t_cycle = _______________________________________________
+
+= _____ heures
+
+**Campagne TVAC totale :** _____ cycles x _____ h + _____ h de mise en place = _____ h = _____ jours
+
+---
+
+## Partie F : Identification des dérogations
+
+Certaines exigences ne peuvent-elles pas être vérifiées par la méthode standard ? Documentez les dérogations potentielles :
+
+| ID exig. | Méthode standard | Solution de remplacement proposée | Justification | Risque |
+|--------|:-:|:-:|--------------|------|
+| | | | | |
+| | | | | |
+
+---
+
+## Notes et réflexions
+
+Quel essai d'environnement jugez-vous le plus critique pour votre mission ? Pourquoi ?
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+---
+
+# Fiche 5.4 : Préparer la PDR
+
+| | |
+|---|---|
+| **Nom :** | __________________________________________ |
+| **Semaine :** | 5, pour le lundi 22 février 2027 |
+| **Rôle :** | __________________________________________ |
+
+---
+
+## Partie A : État de préparation à la revue de conception
+
+Dans V&V › Jalons de revue, évaluez votre état de préparation à la SRR ou à la PDR :
+
+| # | Critère de jalon | État (réussi/échoué/manuel) | Emplacement des preuves | En cas d'échec : action nécessaire |
+|:-:|---------------|:------------------------:|:-:|:-:|
+| 1 | Besoin de mission justifié | | | |
+| 2 | Exigences complètes et traçables | | | |
+| 3 | Tous les bilans bouclés avec marge | | | |
+| 4 | Équipements choisis (nomenclature complète) | | | |
+| 5 | Interfaces définies, conflits résolus | | | |
+| 6 | Démarche de V&V définie | | | |
+| 7 | Risques identifiés avec mesures de réduction | | | |
+| 8 | Estimation des coûts avec WBS | | | |
+| 9 | ConOps défini | | | |
+| 10 | Conformité en matière de durabilité | | | |
+
+**Critères obligatoires satisfaits :** _____ / _____
+
+**État de préparation global :** PRÊT / NON PRÊT
+
+**Actions à mener pour être prêt :**
+
+1. _______________________________________________
+
+2. _______________________________________________
+
+3. _______________________________________________
+
+---
+
+## Partie B : La décision que vous aimeriez le moins défendre
+
+**La décision :** _______________________________________________
+
+**Les solutions pesées, et pourquoi vous avez choisi celle-ci :**
+
+_______________________________________________
+
+_______________________________________________
+
+**Les éléments que vous montrerez :** _______________________________________________
+
+**La question que vous attendez, et votre réponse :**
+
+_______________________________________________
+
+## Partie C : Synthèse de la conception finale
 
 Relevez l'état final de votre conception dans V&V › Bilans consolidés, l'onglet Bilans et Analyses › Conflits :
 
@@ -4350,37 +4604,12 @@ Relevez l'état final de votre conception dans V&V › Bilans consolidés, l'ong
 
 ---
 
-## Partie B : Liste de vérification de la documentation
+## Partie D : Préparation de la présentation
 
-Cochez chaque document généré depuis Exporter (barre d'outils) :
+Établissez le plan de votre présentation de revue de conception de 12 minutes :
 
-| Document | Généré ? | Complet ? | Notes |
-|----------|:----------:|:---------:|-------|
-| MRD (document des exigences de mission) | [ ] | [ ] | |
-| Spécification technique | [ ] | [ ] | |
-| Plan de vérification | [ ] | [ ] | |
-| Document ConOps | [ ] | [ ] | |
-| SEMP (plan de management de l'ingénierie système) | [ ] | [ ] | |
-| IRD (document des exigences d'interface) | [ ] | [ ] | |
-| Plan de gestion des risques | [ ] | [ ] | |
-| Plan d'essais | [ ] | [ ] | |
-| Nomenclature | [ ] | [ ] | |
-| Modèle de notification UIT | [ ] | [ ] | |
-| Dossier LSTS (RSSSA) | [ ] | [ ] | |
-| Évaluation au titre du contrôle des exportations | [ ] | [ ] | |
-| Rapport de fin de vie | [ ] | [ ] | |
-| Immatriculation auprès du CUPEEA (COPUOS) | [ ] | [ ] | |
-
-**Nombre total de documents générés :** _____ / 14
-
----
-
-## Partie C : Plan de la présentation
-
-Préparez votre présentation de revue de conception finale de 12 minutes :
-
-| Section | Durée | Points clés à aborder | Preuves / données à montrer |
-|---------|:----:|--------------------|-----------------------|
+| Section | Durée | Message clé | Preuves / données à montrer |
+|---------|:--------:|------------|---------------------|
 | 1. Besoin de mission | 2 min | | |
 | 2. Pourquoi l'espace ? | 2 min | | |
 | 3. Conception du système | 3 min | | |
@@ -4388,435 +4617,131 @@ Préparez votre présentation de revue de conception finale de 12 minutes :
 | 5. Risques et coûts | 2 min | | |
 | 6. Exploitation et retour d'expérience | 1 min | | |
 
-**Présentateur(s) ou présentatrice(s) :** _______________________________________________
-
-**Diapositives de secours préparées sur :** _______________________________________________
-
 ---
 
-## Partie D : Évaluation par les pairs
+## Notes et réflexions
 
-*Remplissez cette partie pendant que vous évaluez la présentation d'une autre équipe.*
-
-**Équipe évaluée :** ___________________________
-
-**Évaluateurs :** ___________________________
-
-| # | Critère | Note (0-2) | Commentaires / questions |
-|:-:|-----------|:----------:|---------------------|
-| 1 | Besoin de mission clairement justifié | | |
-| 2 | Exigences complètes et traçables | | |
-| 3 | Tous les bilans bouclés avec marge | | |
-| 4 | Équipements choisis au moyen de compromis justifiés | | |
-| 5 | Interfaces définies, conflits résolus | | |
-| 6 | Démarche de V&V définie | | |
-| 7 | Risques identifiés avec mesures de réduction | | |
-| 8 | Estimation des coûts avec WBS et P80 | | |
-| 9 | ConOps et segment sol conçus | | |
-| 10 | Conformité en matière de durabilité | | |
-| | **TOTAL** | **/ 20** | |
-
-**Qualité de la présentation :**
-
-| Critère | Note (1-5) | Commentaires |
-|-----------|:----------:|---------|
-| Clarté de la communication | | |
-| Recours aux preuves (des données, pas des affirmations) | | |
-| Capacité à répondre aux questions | | |
-| Gestion du temps | | |
-
-**Recommandation du comité :** GO / NO GO / GO AVEC ACTIONS
-
-**Actions pour l'équipe qui présente :**
-
-| # | Action | Responsable | Échéance |
-|:-:|--------|:-----------:|:--------:|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-
-**Point fort principal de la conception de cette équipe :**
+Quel est l'élément le plus incertain de votre estimation des coûts ? Comment réduiriez-vous cette incertitude ?
 
 _______________________________________________
 
-**Principal axe d'amélioration :**
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
+
+_______________________________________________
 
 _______________________________________________
 
 ---
 
-## Partie E : Retour d'expérience
+# Semaine 6 : la revue de conception préliminaire
 
-1. **Quelle a été la décision de conception la plus difficile pour votre équipe ?**
+**Lundi 22 février 2027.**
 
-   _______________________________________________
+## En classe
 
-   _______________________________________________
+La conception est figée à 17 h 30 : l’écran de la salle ouvre un instantané en lecture seule de la
+mission de la classe pour les questions du comité. Le chef d’équipe et Ingénierie système présentent
+le niveau supérieur pendant 15 minutes ; chaque sous-équipe dispose ensuite de 7 minutes et de 3 minutes
+de questions. Chaque sous-équipe sert de comité de revue pour une autre. Après les présentations,
+chaque comité convient de deux actions pour la sous-équipe qu’il a relue et les saisit dans l’outil
+comme points ouverts au niveau de ce sous-système. Chaque sous-équipe répond ensuite aux actions qui la
+visent : corriger tout de suite, ou consigner le plan et son responsable.
 
-   _______________________________________________
+## À quoi réfléchir, quoi décider
 
-2. **Que feriez-vous différemment si vous recommenciez le cours ?**
+- En tant que présentateur : ce qu’il faut montrer en sept minutes. La grille d’évaluation valorise
+  une décision défendue avec ses solutions de rechange plutôt qu’une visite de tous les écrans.
+- En tant que comité : quelles deux actions, chacune avec ses éléments de preuve ?
+- Pour chaque action qui vise votre sous-équipe : corriger maintenant ou planifier, et pourquoi.
 
-   _______________________________________________
+## Devoirs
 
-   _______________________________________________
+- La présentation fusionnée de la PDR (une par classe), lundi 22 février à 12 h, dans Brightspace.
+- Le rapport de la PDR (un document d’équipe, d’après les consignes et le gabarit de rapport de la
+  PDR), jeudi 25 février.
+- Votre réflexion individuelle sur le processus de conception, l’outil de conception et le cours
+  jusqu’ici (gabarit de réflexion), jeudi 25 février.
+- Les vidéos obligatoires pour la semaine 7 (environ 25 minutes).
+- Téléchargez votre journal des décisions pour vos dossiers : c’est une preuve pour le portfolio.
 
-   _______________________________________________
+## Fiches de la semaine
 
-3. **De quoi la conception a-t-elle besoin maintenant (activités de phase B) ?**
-
-   _______________________________________________
-
-   _______________________________________________
-
-   _______________________________________________
-
-4. **Quelle fonctionnalité de SpaceCDF vous a été la plus utile ?**
-
-   _______________________________________________
-
-   _______________________________________________
-
-5. **Quelle fonctionnalité vous a manqué ?**
-
-   _______________________________________________
-
-   _______________________________________________
-
-6. **Quelle notion de ce cours appliquerez-vous dans votre travail futur ?**
-
-   _______________________________________________
-
-   _______________________________________________
-
-   _______________________________________________
+Fiche 6.1 pendant la revue.
 
 ---
 
-## Partie F : Grille d'autoévaluation
+# Fiche 6.1 : À la PDR
 
-Évaluez vos propres apprentissages au cours des trois semaines du cours. Soyez honnête -- cette grille sert à votre propre réflexion et n'est pas notée.
+| | |
+|---|---|
+| **Nom :** | __________________________________________ |
+| **Semaine :** | 6 (lundi 22 février 2027) |
+| **Comité pour :** | __________________________________________ |
 
-| Compétence | Début de la semaine 1 (1-5) | Maintenant (1-5) | Preuves de progression |
-|-----------|:------------------:|:---------:|-------------------|
-| Définir une mission spatiale en partant du problème, et non de la solution | | | |
-| Rédiger des exigences vérifiables et traçables (format SMART) | | | |
-| Mener une étude de compromis structurée avec des critères pondérés | | | |
-| Dimensionner des sous-systèmes à l'aide de modèles paramétriques et de bilans d'ingénierie | | | |
-| Choisir des équipements COTS et vérifier la compatibilité des interfaces | | | |
-| Construire une matrice de vérification avec les méthodes ATIR(D) | | | |
-| Évaluer les risques à l'aide d'une matrice 5 x 5 et définir des mesures de réduction | | | |
-| Estimer le coût d'une mission par des méthodes paramétriques et ascendantes | | | |
-| Concevoir un segment sol et calculer un bilan de données | | | |
-| Définir des modes opérationnels, des règles FDIR et des procédures | | | |
-| Traiter des anomalies selon une démarche systématique | | | |
-| Présenter une conception à un comité de revue, preuves à l'appui | | | |
+---
 
-**Échelle :** 1 = aucune connaissance, 2 = notions de base, 3 = capable d'appliquer avec un accompagnement, 4 = capable d'appliquer en autonomie, 5 = capable d'enseigner à d'autres
+## Partie A : Les questions que vous attendez
 
-**Autoévaluation globale :**
+| Question attendue | Qui y répond (rôle responsable de la valeur) |
+|-------------------|----------------------------------------------|
+| ________________________ | __________ |
+| ________________________ | __________ |
+| ________________________ | __________ |
 
-Au début de ce cours, j'aurais décrit mes compétences en ingénierie système comme suit :
+---
 
-_______________________________________________
+## Partie B : En tant que comité
 
-Aujourd'hui, je les décrirais comme suit :
+| # | Action pour la sous-équipe relue | Éléments de preuve (diapositive, valeur, exigence) | Saisie comme point ouvert au niveau |
+|---|----------------------------------|----------------------------------------------------|-------------------------------------|
+| 1 | ________________________ | ________________ | __________ |
+| 2 | ________________________ | ________________ | __________ |
 
-_______________________________________________
+---
 
-**Ce dont je suis le plus fier ou la plus fière dans ce cours :**
+## Partie C : Les actions qui visent votre sous-équipe
 
-_______________________________________________
+| Action | Corriger maintenant ou planifier | Raison | Responsable |
+|--------|----------------------------------|--------|-------------|
+| ________________ | __________ | ________________ | __________ |
+| ________________ | __________ | ________________ | __________ |
 
-_______________________________________________
+---
+
+## Partie D : Identification des phases du cycle de vie
+
+Pour chacune des activités ci-dessous, indiquez à quelle phase du cycle de vie NASA (de pré-A à F) elle appartient et quel jalon de revue marque la fin de cette phase :
+
+| Activité | Phase NASA | Jalon de revue |
+|----------|-----------|-------------|
+| « Nous devons surveiller l'épaisseur de la glace de mer dans l'Arctique canadien » | __________ | __________ |
+| Rédiger des exigences système en « doit », avec leurs méthodes de vérification | __________ | __________ |
+| Choisir un fournisseur précis de roues de réaction après avoir évalué 3 options | __________ | __________ |
+| Réaliser les essais de qualification en vide thermique sur le modèle de vol | __________ | __________ |
+| Exploiter le satellite et produire des produits de données quotidiens | __________ | __________ |
+| Retirer le satellite du service et procéder à sa passivation | __________ | __________ |
+| Étude de compromis préliminaire sur l'orbite comparant SSO, orbite de l'ISS et orbite polaire | __________ | __________ |
+| Analyse détaillée par éléments finis de la structure primaire | __________ | __________ |
+
+*Indice : reportez-vous au tableau des phases du cycle de vie de la section 1.4 de *Conception concourante d’engins spatiaux*. Demandez-vous quel niveau de détail de conception cette activité exige.*
 
 ---
 
 ## Notes et réflexions
 
-Dernières réflexions sur le cours, sur le processus de conception et sur la suite :
+Notez ici ce que vous voulez dire dans votre réflexion sur le processus de conception, l’outil et le
+cours jusqu’ici :
 
 _______________________________________________
 
 _______________________________________________
 
 _______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
-_______________________________________________
-
----
-
-# Revue finale et présentations
-
-*Déplacé de la conclusion de la partie 2 du manuel vers le cahier d'exercices, afin de figurer avec les fiches dont il dépend.*
-
-
-> **Lectures attendues avant cette séance.** SMAD4, chap. 22 (optimisation) ; Wertz et al., SME, chap. 9.
-
-
-
-**Prérequis :** toutes les séances précédentes (conception complète jusqu'à la simulation)
-**Références :** ECSS-M-ST-10C Rev.1, section 6 (revues) ; NPR 7123.1D, annexe G ; NASA SEH Rev 2, section 3.7 ; ECSS-E-ST-10C, section 4 (dossier technique)
-
----
-
-## Objectifs d'apprentissage
-
-À la fin de cette séance, les personnes participantes seront en mesure de :
-1. préparer un dossier complet de documentation de conception en vue de la revue ;
-2. mener une présentation de revue de conception fondée sur des arguments étayés par des preuves ;
-3. évaluer la conception d'une équipe de pairs au regard des critères de jalon ;
-4. formuler des retours techniques constructifs à l'aide d'une grille d'évaluation structurée ;
-5. dégager un retour d'expérience et formuler les prochaines étapes de la phase B.
-
----
-
-## 1. Revue de la documentation de conception
-Avant de présenter, chaque équipe doit vérifier que sa documentation de conception est complète et cohérente en interne.
-
-### Liste de vérification de la documentation
-
-| Document | Source dans SpaceCDF | Point de contrôle |
-|----------|-------------------|-------------|
-| Document des exigences de mission (MRD) | Exporter -> Ingénierie système | Toutes les exigences sont-elles intégrées au référentiel ? |
-| Spécification technique (TS) | Exporter -> Revues de conception (dossier SRR / PDR) | Tous les bilans sont-ils repris ? |
-| Concept d'opérations (ConOps) | Exporter -> Ingénierie système | Toutes les phases sont-elles définies ? |
-| Plan de vérification (VP) | Onglet Matrice V&V | Toutes les exigences ont-elles une méthode ? |
-| Nomenclature (BOM) | Exporter -> Ingénierie système ; V&V › Nomenclature | Tous les équipements sont-ils listés avec leur TRL ? |
-| Registre des risques | Fiche 4.3 | Tous les risques sont-ils notés et réduits ? |
-| Matrice d'interfaces (N^2) | Fiche 4.3 | Interfaces identifiées ? Conflits résolus ? |
-| Estimation des coûts | Fiche 4.4 | WBS complet ? P80 calculé ? |
-| Concept d'opérations | Onglets Modes et FDIR | Modes, FDIR et procédures définis ? |
-| Évaluation de la durabilité | Carte Durabilité (Sustainability Card) | Score de conformité en matière de débris ? |
-
-### Contrôles de cohérence interne
-
-Avant de présenter, vérifiez :
-
-| Contrôle | Comment vérifier | Erreur fréquente |
-|-------|-------------|-------------|
-| Le bilan de masse est bouclé | Bilans › Masse : marge > 0 % | Équipements ajoutés sans mise à jour du bilan |
-| Le bilan de puissance est bouclé | Modes › Énergie par orbite : chaque mode est tenable | Puissance en mode éclipse non vérifiée |
-| Le bilan de liaison est bouclé | Analyses › Segment sol : marge >= 3 dB | Affaiblissement dû à la pluie non pris en compte |
-| Le bilan de données est bouclé | Modes › Chaîne de données : liaison descendante quotidienne >= production quotidienne | Nombre de passages par jour surestimé |
-| Le coût respecte le plafond | Bilans › Coût : total <= budget alloué | Coût de lancement ou d'exploitation oublié |
-| Les exigences sont traçables | Chaque exigence est rattachée à un objectif | Exigences orphelines (sans objectif parent) |
-| La V&V est complète | Chaque exigence a une méthode attribuée | Entrées « TBD » (à déterminer) restantes |
-| Aucun conflit non résolu | Analyses › Conflits : aucun ouvert | Incompatibilités d'interface non traitées |
-
-### Génération des documents dans SpaceCDF
-
-Ouvrez **Exporter** dans la barre d'outils et générez tous les documents :
-1. Documents ECSS : MRD, TS, VP, ConOps, SEMP, IRD
-2. Données de conception : BOM, données du modèle paramétrique
-3. Dossiers réglementaires : API UIT, LSTS (RSSSA), évaluation au titre du contrôle des exportations, CUPEEA (COPUOS), rapport de fin de vie (EOL)
-4. Présentation : données de la diapositive de synthèse (remplies automatiquement)
-
----
-
-## 2. Structure de la présentation
-Chaque équipe présente une revue de conception de 12 minutes, suivie de 5 minutes de questions-réponses avec le comité d'évaluation par les pairs.
-
-*[Source : ECSS-M-ST-10C Rev.1, section 6 ; NPR 7123.1D, annexe G (processus de revue)]*
-
-### Plan de la présentation
-| Section | Durée | Contenu | Preuves |
-|---------|----------|---------|----------|
-| **1. Besoin de mission** | 2 min | Énoncé du problème ; parties prenantes ; objectifs avec MoP | Étape Besoin de mission |
-| **2. Pourquoi l'espace ?** | 2 min | Résultats de l'étude de compromis ; pourquoi la solution spatiale l'emporte sur les autres | Résultats du compromis de mission |
-| **3. Conception du système** | 3 min | Architecture ; orbite ; paramètres clés ; état des bilans | Onglet Bilans, V&V › Bilans consolidés |
-| **4. Équipements et vérification** | 2 min | Équipements clés ; synthèse de la nomenclature ; démarche de V&V ; plan d'essais | Nomenclature, matrice V&V |
-| **5. Risques et coûts** | 2 min | 5 principaux risques ; estimation des coûts (P50/P80) ; calendrier | Registre des risques, onglet Coûts |
-| **6. Exploitation et retour d'expérience** | 1 min | Synthèse du ConOps ; FDIR ; ce que vous changeriez | ConOps, débriefing de la simulation |
-
-### Bonnes pratiques de présentation
-
-**Conception des diapositives :**
-- un seul message clé par diapositive ;
-- des données, pas de prose (bilans, tableaux de compromis, pas de paragraphes) ;
-- des diapositives de secours avec les analyses détaillées pour les questions-réponses.
-
-**Prise de parole :**
-- Commencez par les conclusions : « Notre bilan de masse est bouclé avec une marge de 22 % »
-- Étayez chaque affirmation : « L'analyse du bilan de liaison montre une marge de 4,2 dB dans le cas le plus défavorable »
-- Reconnaissez honnêtement les risques : « Le déploiement de l'antenne est notre risque le plus élevé, avec un score de 12 (L3 x C4) »
-- Face à une question à laquelle vous ne savez pas répondre : « Bonne question -- nous la prenons comme action »
-
-**Écueils fréquents à éviter :**
-- lire les diapositives mot pour mot ;
-- dissimuler les problèmes connus (les comités de revue les trouvent toujours) ;
-- présenter une analyse sans en énoncer les hypothèses ;
-- s'attarder sur la description de la mission et survoler les résultats techniques.
-
----
-
-## 3. Processus d'évaluation par les pairs
-Chaque équipe joue le rôle de comité de revue pour une autre équipe. Ce dispositif reproduit le processus réel de revue de conception, dans lequel un comité indépendant évalue le projet.
-
-### Rôles au sein du comité de revue
-
-| Rôle | Responsabilité | Questions clés à poser |
-|------|---------------|---------------------|
-| **Président** | Conduit la revue ; veille à ce que tous les critères soient couverts | « Vérifions méthodiquement chaque critère de jalon » |
-| **Évaluateur système** | Évalue l'architecture d'ensemble et les bilans | « Tous les bilans sont-ils bouclés ? Quelle est la marge minimale ? » |
-| **Évaluateur technique** | Évalue les décisions de conception des sous-systèmes | « Pourquoi avez-vous choisi ce composant plutôt que les autres solutions ? » |
-| **Évaluateur risques** | Évalue la gestion des risques et la V&V | « Quel est votre risque le plus élevé ? La mesure de réduction est-elle adaptée ? » |
-| **Évaluateur opérations** | Évalue le ConOps, le segment sol et les aspects réglementaires | « Que se passe-t-il si vous perdez le contact pendant 48 heures ? » |
-
-### Évaluation au regard des critères de jalon
-
-Le comité de revue évalue l'équipe qui présente au regard des critères de jalon de niveau PDR :
-
-| # | Critère | Note (0-2) | Notes |
-|---|-----------|------------|-------|
-| 1 | Besoin de mission clairement justifié | 0 = absent, 1 = partiel, 2 = solide | Le problème est-il réel ? L'espace est-il la bonne réponse ? |
-| 2 | Exigences complètes et traçables | 0/1/2 | Toutes les exigences sont-elles rattachées à des objectifs ? Vérifiables ? |
-| 3 | Tous les bilans bouclés avec une marge suffisante | 0/1/2 | Masse, puissance, liaison, données, pointage -- tous positifs ? |
-| 4 | Équipements choisis au moyen de compromis justifiés | 0/1/2 | Nomenclature complète ? TRL suffisant ? Études de compromis documentées ? |
-| 5 | Interfaces définies et conflits résolus | 0/1/2 | Matrice N^2 ? Aucun conflit non résolu ? |
-| 6 | Démarche de V&V définie pour toutes les exigences | 0/1/2 | Méthodes attribuées ? Plan d'essais esquissé ? |
-| 7 | Risques identifiés avec mesures de réduction | 0/1/2 | Registre des risques avec scores ? Principaux risques réduits ? |
-| 8 | Estimation des coûts avec WBS et P80 | 0/1/2 | Paramétrique et ascendante ? Courbe d'apprentissage appliquée ? |
-| 9 | ConOps et segment sol conçus | 0/1/2 | Modes définis ? Architecture FDIR ? Stations sol ? |
-| 10 | Conformité en matière de durabilité | 0/1/2 | Conformité en matière de débris ? Règle des 5 ans de la FCC ? Plan de passivation ? |
-
-### Banque de questions pour le comité de revue
-
-Questions types que le comité de revue peut poser :
-
-- « Pourquoi l'espace est-il la bonne réponse ? Quelles autres solutions ont été envisagées ? »
-- « Quelle est votre marge de masse ? Qu'est-ce qui la détermine ? Et si la charge utile pesait 20 % de plus que prévu ? »
-- « Présentez-moi votre bilan de liaison dans le cas le plus défavorable. Quelle est la marge minimale ? »
-- « Quels sont vos 3 principaux risques ? Quel est le risque résiduel après réduction ? »
-- « Montrez-moi votre bilan de données. Est-il bouclé avec une seule station sol ? »
-- « Que se passe-t-il lors d'un passage en mode survie en éclipse ? Le bilan thermique tient-il ? »
-- « Quel composant a le TRL le plus bas ? Quel est votre plan de qualification ? »
-- « Avez-vous engagé la démarche de licence de spectre ? Qu'y a-t-il sur le chemin critique ? »
-- « Quelle est votre liste de points de défaillance unique ? Lesquels avez-vous acceptés ? »
-- « Si vous disposiez de 6 mois et de 20 % de budget supplémentaires, que changeriez-vous ? »
-
----
-
-## 4. Présentations des équipes
-### Consignes
-
-**Déroulement des présentations :** 12 minutes de présentation + 5 minutes de questions-réponses par équipe.
-
-Pour 4 équipes, prévoyez 17 min x 4 = 68 min. Adaptez le minutage au nombre réel d'équipes. S'il y a moins de 4 équipes, accordez 15 min de présentation + 8 min de questions-réponses.
-
-**Pour l'équipe qui présente :**
-1. Présentez le plan en 6 sections ci-dessus.
-2. Utilisez SpaceCDF en direct pour des démonstrations lorsque c'est utile (montrez l'onglet Bilans et V&V › Bilans consolidés).
-3. Répondez aux questions du comité preuves à l'appui.
-
-**Pour le comité de revue :**
-1. Remplissez le formulaire d'évaluation des critères de jalon de la fiche 5.4.
-2. Posez au moins 3 questions de fond.
-3. Formulez une recommandation GO / NO GO / GO AVEC ACTIONS.
-4. Documentez les actions avec une personne responsable et une échéance.
-
-**Après chaque présentation :**
-- la présidence annonce la recommandation du comité ;
-- les actions sont consignées ;
-- brefs applaudissements et passage à l'équipe suivante.
-
----
-
-## 5. Clôture du cours et retour d'expérience
-### Réflexion individuelle
-Chaque personne participante remplit la grille d'autoévaluation de la fiche 5.4, en réfléchissant à ses apprentissages au cours des trois semaines.
-
-### Retour d'expérience de l'équipe
-Chaque équipe discute des points suivants et en rend compte :
-
-1. **Décision de conception la plus difficile :** quel compromis a été le plus difficile à trancher ? Pourquoi ?
-2. **Plus grande surprise :** quel aspect de la conception de mission s'est le plus éloigné de vos attentes ?
-3. **Retours sur l'outil :** quelle fonctionnalité de SpaceCDF a été la plus utile ? Qu'est-ce qui manquait ?
-4. **Enseignement sur le processus :** en quoi la conception concourante a-t-elle changé votre approche de l'ingénierie ?
-5. **Si c'était à refaire :** que feriez-vous différemment en semaine 1 ?
-
-### Points clés à retenir du cours
-| Semaine | Thème | Leçon essentielle |
-|------|-------|------------|
-| **Semaine 1** | Exigences et architecture | Partez du problème, pas de la solution. Les exigences définissent le QUOI, pas le COMMENT. |
-| **Semaine 2** | Conception des sous-systèmes et bilans | Les bilans d'ingénierie sont le langage de l'ingénierie système. Tout se négocie contre tout. |
-| **Semaine 3** | Intégration, vérification et opérations | Bien construire le produit (vérification) et construire le bon produit (validation) comptent autant que sa conception. Les opérations révèlent ce que l'analyse ne peut pas montrer. |
-
-### Le cycle en V de l'ingénierie système -- parcouru
-
-```
-Point de départ :                          Point d'arrivée :
-
-  Besoin de mission                          Mission validée
-     |                                              ^
-     v                                              |
-  Exigences                                 Exigences vérifiées
-     |                                              ^
-     v                                              |
-  Conception système                        Système intégré (simulation)
-     |                                              ^
-     v                                              |
-  Conception sous-système                   V&V sous-système planifiées
-     |                                              ^
-     v                                              |
-  Équipements choisis  ------>  Équipements vérifiés (BOM + conformité)
-
-  Semaines 1-2 (branche gauche)    Semaine 3 (branche droite)
-```
-
-*Vous avez parcouru l'intégralité du cycle en V : du besoin de mission à une conception vérifiée et validée.*
-
-### Prochaines étapes pour les personnes participantes
-
-- **L'accès à SpaceCDF** est maintenu après le cours
-- **Appliquez la méthode** à vos propres missions ou projets
-- **Utilisez l'outil** pour des études de type CDF avec votre équipe
-- **Reportez-vous au manuel du cours** pour les plans de séance et les annexes
-- **Faites part de vos retours** pour améliorer le cours au profit des prochaines promotions
-
-### Évaluation du cours
-
-Distribuez le formulaire d'évaluation du cours. Questions clés :
-- Quelle séance a été la plus utile ? La moins utile ?
-- Quels contenus faudrait-il ajouter ? Supprimer ?
-- Quelle a été l'efficacité de la journée de simulation ?
-- Recommanderiez-vous ce cours à des collègues ?
-- Quelle est la chose que vous ferez différemment dans votre pratique de l'ingénierie à la suite de ce cours ?
-
----
-
-## Références citées
-
-| # | Référence | URL |
-|---|-----------|-----|
-| 1 | ECSS-M-ST-10C Rev.1 (*Project Planning and Implementation*) | https://ecss.nl/standard/ecss-m-st-10c-rev-1-project-planning-and-implementation/ |
-| 2 | NPR 7123.1D, annexe G (*Review Process*) | https://nodis3.gsfc.nasa.gov/displayDir.cfm?t=NPR&c=7123&s=1D |
-| 3 | NASA SEH Rev 2, section 3.7 (*Technical Reviews*) | https://www.nasa.gov/reference/systems-engineering-handbook/ |
-| 4 | ECSS-E-ST-10C (*System Engineering*) | https://ecss.nl/standard/ecss-e-st-10c-rev-1-system-engineering-general-requirements/ |
-
----
-
-## Synthèse de la séance
-
-| Thème | Point clé |
-|-------|-------------|
-| Documentation | Dossier complet : MRD, TS, ConOps, VP, nomenclature, registre des risques, coûts, aspects réglementaires |
-| Cohérence | Tous les bilans doivent être bouclés ; aucun conflit non résolu ; exigences entièrement traçables |
-| Présentation | 6 sections : besoin, justification, conception, V&V, risques + coûts, exploitation + retour d'expérience |
-| Évaluation par les pairs | Un comité indépendant évalue au regard des critères de jalon ; GO/NO GO/GO avec actions |
-| Bonnes pratiques | Commencer par les conclusions, montrer les preuves, reconnaître les risques, répondre directement |
-| Cycle en V | Le cours parcourt l'intégralité du V : besoins -> exigences -> conception -> V&V -> validation |
-| Retour d'expérience | Documenter ce qui a fonctionné, ce qui a échoué et ce qu'il faut changer -- c'est le véritable résultat |
-

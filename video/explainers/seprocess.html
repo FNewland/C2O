@@ -45,14 +45,14 @@ EX.labels({
     v_cv: "Component tests", v_sv: "Subsystem tests", v_int: "Integration", v_sys: "System verification", v_val: "Mission validation",
     v_left: "decompose: what must be done?", v_right: "integrate and verify: did we do it?",
     p0: "0 · need", pA: "A · feasibility", pB: "B · preliminary", pC: "C · detailed", pD: "D · build, test", pE: "E · operate", pF: "F · dispose",
-    marg: "system margin", margins: "System margin by phase (textbook Table 8.3)",
+    marg: "system margin", margins: "System margin by phase (textbook Table 8.4)",
     model: "Shared model", model_s: "one set of parameters, each owned by one position",
     sys: "Systems engineer", conflict: "conflict flagged: mass over target",
     n1a: "Sequential design finds problems late, when they cost the most.", n1b: "Interfaces mismatch at integration; budgets overrun at the review, not the day they break.",
     n2a: "The V is a map, not a timeline: every row on the left has its check on the right.", n2b: "That pairing is traceability: each requirement has a verification method, analysis, test, inspection or review.",
-    n3a: "Each phase ends at a review gate: the board decides go, or not yet.", n3b: "Margins are released as the design matures: 20 % early, 15 % in Phase B, 10 % at CDR, 5 % in Phase D.",
+    n3a: "Each phase ends at a review gate: the board decides go, or not yet.", n3b: "Margins are released as the design matures: 20 % early, 10 % in Phase B (PDR), 5 % at CDR, none in Phase D (masses measured).",
     n4a: "Concurrent design: everyone works on one model at the same time.", n4b: "A change shows its effect on every budget at once, and the systems engineer arbitrates. SpaceCDF works this way.",
-    foot: "Concurrent Spacecraft Design (CC BY 4.0) ch. 1 (§ 1.1–1.5) and ch. 8 Table 8.3 · ECSS-M-ST-10C phases",
+    foot: "Concurrent Spacecraft Design (CC BY 4.0) ch. 1 (§ 1.1–1.5) and ch. 8 Table 8.4 · ECSS-M-ST-10C phases",
   },
   fr: {
     kicker: "Notion", title: "Le processus d’ingénierie système",
@@ -64,14 +64,14 @@ EX.labels({
     v_cv: "Essais composants", v_sv: "Essais sous-systèmes", v_int: "Intégration", v_sys: "Vérification système", v_val: "Validation de mission",
     v_left: "décomposer : que faut-il faire ?", v_right: "intégrer et vérifier : l’a-t-on fait ?",
     p0: "0 · besoin", pA: "A · faisabilité", pB: "B · préliminaire", pC: "C · détaillée", pD: "D · production", pE: "E · exploitation", pF: "F · retrait",
-    marg: "marge système", margins: "Marge système par phase (manuel, tableau 8.3)",
+    marg: "marge système", margins: "Marge système par phase (manuel, tableau 8.4)",
     model: "Modèle partagé", model_s: "un seul jeu de paramètres, chacun détenu par un poste",
     sys: "Ingénieur système", conflict: "conflit signalé : masse au-dessus de la cible",
     n1a: "La conception séquentielle découvre les problèmes tard, quand ils coûtent le plus.", n1b: "Les interfaces divergent à l’intégration ; les bilans débordent à la revue, pas le jour où ils cassent.",
     n2a: "Le V est une carte, pas un calendrier : chaque ligne de gauche a sa vérification à droite.", n2b: "Ce couplage, c’est la traçabilité : chaque exigence a sa méthode de vérification, analyse, essai, inspection ou revue.",
-    n3a: "Chaque phase se termine par une revue : le comité dit go, ou pas encore.", n3b: "Les marges sont libérées à mesure que la conception mûrit : 20 % au début, 15 % en phase B, 10 % à la CDR, 5 % en phase D.",
+    n3a: "Chaque phase se termine par une revue : le comité dit go, ou pas encore.", n3b: "Les marges sont libérées à mesure que la conception mûrit : 20 % au début, 10 % en phase B (PDR), 5 % à la CDR, aucune en phase D (masses mesurées).",
     n4a: "Conception concourante : tout le monde travaille sur un seul modèle, en même temps.", n4b: "Une modification montre aussitôt son effet sur chaque bilan, et l’ingénieur système arbitre. SpaceCDF fonctionne ainsi.",
-    foot: "Concurrent Spacecraft Design (CC BY 4.0) ch. 1 (§ 1.1–1.5) et ch. 8 tableau 8.3 · phases ECSS-M-ST-10C",
+    foot: "Concurrent Spacecraft Design (CC BY 4.0) ch. 1 (§ 1.1–1.5) et ch. 8 tableau 8.4 · phases ECSS-M-ST-10C",
   },
 });
 const D = ["d_payload", "d_power", "d_aocs", "d_comms", "d_thermal", "d_struct"];
@@ -107,7 +107,7 @@ R.forEach((k, i) => {
 EX.el("text", { x: 40, y: 44, class: "small", style: "fill:var(--accent)", label: "v_left" }, "vee");
 EX.el("text", { x: 1240, y: 44, class: "small", "text-anchor": "end", style: "fill:var(--accent)", label: "v_right" }, "vee");
 // 4. phases, gates, margins
-const P = [["p0", ["MDR"], 20], ["pA", ["PRR"], 20], ["pB", ["SRR", "PDR"], 15], ["pC", ["CDR"], 10], ["pD", ["QR", "AR"], 5], ["pE", [], null], ["pF", [], null]];
+const P = [["p0", ["MDR"], 20], ["pA", ["PRR"], 20], ["pB", ["SRR", "PDR"], 10], ["pC", ["CDR"], 5], ["pD", ["QR", "AR"], 0], ["pE", [], null], ["pF", [], null]];
 P.forEach(([k, gates, m], i) => {
   const x = 40 + i * 175;
   const g = EX.el("g", { id: "ph-" + k, class: "blk ex-hidden" }, "phases");

@@ -32,6 +32,8 @@ import { DiagramsView } from '../diagrams/DiagramsView'
 import { LicensingPanel } from './LicensingPanel'
 import { useSeatView } from '../seats/view'
 import { useSeatStore } from '../seats/api'
+import { useGuide } from '../guide/useFacts'
+import { useGuideView } from '../guide/api'
 
 const PANELS: ActivityPanel[] = ['blocks', 'spacecraft', 'modes', 'budget', 'requirements', 'functions', 'interfaces', 'electrical', 'data', 'icd', 'tmtc', 'fdir', 'aocs', 'ops', 'trace', 'decide', 'analyses', 'licensing', 'diagrams']
 
@@ -83,11 +85,20 @@ export function LevelWorkbench() {
   // Seats (WP9): the tabs of the active seat's domain; "Show all" adds the others read-only.
   const seat = useSeatView()
   const setShowAll = useSeatStore(s => s.setShowAll)
-  const visiblePanels = PANELS.filter(p => seat.visible(p))
+  // Guided use (WP7): while a task is in work, only the tabs it uses are shown (read-only where
+  // the role does not own them); "Show everything" brings the rest back.
+  const guide = useGuide()
+  const setShowEverything = useGuideView(s => s.setShowEverything)
+  const focusTabs = guide.focus && guide.current && guide.current.def.tabs.length ? guide.current.def.tabs : null
+  const everything = useGuideView(s => s.showEverything)
+  const visiblePanels = focusTabs ? PANELS.filter(p => focusTabs.includes(p)) : everything ? PANELS : PANELS.filter(p => seat.visible(p))
+  const hiddenCount = focusTabs ? PANELS.length - visiblePanels.length : 0
   useEffect(() => {
     if (visiblePanels.length && !visiblePanels.includes(activePanel)) setActivePanel(visiblePanels[0])
   }, [visiblePanels.join(','), activePanel, setActivePanel])  // eslint-disable-line react-hooks/exhaustive-deps
-  const readOnly = seat.readOnly(activePanel)
+  // Analyses stays live for every role: an input is confirmed there by the role that owns it
+  // (a Customer confirms the design life); the server refuses the writes a role may not make.
+  const readOnly = seat.readOnly(activePanel) && activePanel !== 'analyses'
 
   // Persist per user (the name entered at sign-in).
   useEffect(() => { setPanelHeight(readHeight(userName)) }, [userName])
@@ -203,7 +214,13 @@ export function LevelWorkbench() {
             )
           })}
         </div>
-        {seat.ownTabs && (
+        {focusTabs && (
+          <button type="button" className="c2o-btn c2o-btn--sm c2o-btn--quiet" onClick={() => setShowEverything(true)} data-testid="tabs-show-everything"
+            title={t('The other tabs are hidden while you work on this task')}>
+            {t('Show everything ({{n}} more tabs)', { n: hiddenCount })}
+          </button>
+        )}
+        {seat.ownTabs && !focusTabs && (
           <button type="button" className="c2o-btn c2o-btn--sm c2o-btn--quiet" aria-pressed={seat.showAll}
             onClick={() => setShowAll(!seat.showAll)} data-testid="show-all"
             title={t('Tabs outside your seat open read-only')}>
@@ -220,7 +237,7 @@ export function LevelWorkbench() {
         </div>
 
         {/* Panel content */}
-        <div id="act-panel" role="tabpanel" aria-labelledby={`act-tab-${activePanel}`} className="c2o-wb__panel">
+        <div id="act-panel" role="tabpanel" aria-labelledby={`act-tab-${activePanel}`} className="c2o-wb__panel" tabIndex={0}>
           {readOnly && <p className="c2o-roset__note t-12">{t('Read-only for your seat.')}</p>}
           <fieldset disabled={readOnly} className="c2o-roset">
           {activePanel === 'blocks' && <BlocksPanel />}

@@ -13,7 +13,7 @@ summary:
 apps:
   spacecdf: default
 ties:
-  worksheets: [LW-3.3/D]
+  worksheets: [LW-3.4/D]
   decisions: [D-3.3-DATA]
 sources:
   - design/docs/dev/DESIGN_SCRIPT_V2.md (scenes 2.5, 4.4, 4.11, 4.12, 4.13)

@@ -30,6 +30,12 @@ async def purge_loop(interval_s: float = PURGE_INTERVAL_S) -> None:
             stats = await asyncio.to_thread(logbook_store.purge)
             if stats.get("deleted") or stats.get("trimmed"):
                 logger.info("logbook purge: %s", stats)
+            # WP6: personal decision records copied to the study decision log follow the same
+            # rule: kept to the course hold date, then deleted with the logbook
+            from ..seats.decision_log import purge_private
+            n = await purge_private()
+            if n:
+                logger.info("decision log: %d personal records deleted after the course hold", n)
         except Exception as e:  # noqa: BLE001 - a purge failure must not stop the server
             logger.warning("logbook purge failed: %s", e)
         await asyncio.sleep(interval_s)

@@ -142,3 +142,16 @@ async def test_ground_station_picker_takes_over_the_default_station(client, stud
     r = await client.post(f"/api/studies/{study}/ground-stations", json={"kb_station_id": "kiruna"})
     assert r.status_code == 200
     assert len([e for e in await _tree(client, study) if e.get("parent_id") == gseg["id"]]) == 2
+
+
+async def test_default_tree_without_estimates_leaves_subsystems_unsized(client, study_obj, study):
+    """WP7 (winter 2027): the course's wizard asks for blocks with no mass and power of the tool's choosing."""
+    r = await client.post(f"/api/studies/{study}/product-tree/default",
+                          json={"architecture": "single-leo", "mission_name": "Empty", "with_estimates": False})
+    assert r.status_code == 200, r.text
+    subs = [e for e in await _tree(client, study) if e["element_type"] == "subsystem"]
+    assert len(subs) == 9
+    assert all(e["mass_kg"] is None and e["power_avg_w"] is None for e in subs)
+    # it survives a reload from the database
+    r = await client.get(f"/api/elements/{subs[0]['id']}")
+    assert r.status_code == 200 and r.json()["mass_kg"] is None

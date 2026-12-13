@@ -1,0 +1,113 @@
+T_orbit_s                          5669.29 s  
+life_days                          1095.75 day  
+Le_per_day_D1_low                  0.00125 1/day  
+mean_days_between_D1_low           800 day  
+P_interrupt_per_orbit_D1_low       8.20176e-05 -  
+interrupts_life_D1_low             1.36969 -  
+P_no_interrupt_life_D1_low         0.254186 -  
+Le_per_day_D1_high                 0.0125 1/day  
+mean_days_between_D1_high          80 day  
+P_interrupt_per_orbit_D1_high      0.000819874 -  
+interrupts_life_D1_high            13.6969 -  
+P_no_interrupt_life_D1_high        1.12596e-06 -  
+Le_per_day_simulator               0.0495 1/day  
+mean_days_between_simulator        20.202 day  
+P_interrupt_per_orbit_simulator    0.00324276 -  
+interrupts_life_simulator          54.2396 -  
+P_no_interrupt_life_simulator      2.77991e-24 -  
+U_simplex_T1                       7.2338e-08 -  unavailability
+outage_per_year_T1_s               2.28281 s/yr  
+tmr_fail_rate_T1_G1                6.97704e-15 1/s  
+P_tmr_fail_life_T1_G1              6.60536e-07 -  
+P_tmr_fail_orbit_T1_G1             3.95549e-11 -  
+tmr_fail_rate_T1_G100              6.97704e-17 1/s  
+P_tmr_fail_life_T1_G100            6.60536e-09 -  
+P_tmr_fail_orbit_T1_G100           3.95572e-13 -  
+U_simplex_T10                      7.2338e-07 -  unavailability
+outage_per_year_T10_s              22.8281 s/yr  
+tmr_fail_rate_T10_G1               6.97704e-14 1/s  
+P_tmr_fail_life_T10_G1             6.60534e-06 -  
+P_tmr_fail_orbit_T10_G1            3.95549e-10 -  
+tmr_fail_rate_T10_G100             6.97704e-16 1/s  
+P_tmr_fail_life_T10_G100           6.60536e-08 -  
+P_tmr_fail_orbit_T10_G100          3.9555e-12 -  
+U_simplex_T60                      4.34028e-06 -  unavailability
+outage_per_year_T60_s              136.969 s/yr  
+tmr_fail_rate_T60_G1               4.18622e-13 1/s  
+P_tmr_fail_life_T60_G1             3.96314e-05 -  
+P_tmr_fail_orbit_T60_G1            2.37329e-09 -  
+tmr_fail_rate_T60_G100             4.18622e-15 1/s  
+P_tmr_fail_life_T60_G100           3.96322e-07 -  
+P_tmr_fail_orbit_T60_G100          2.37329e-11 -  
+U_simplex_T600                     4.34028e-05 -  unavailability
+outage_per_year_T600_s             1369.69 s/yr  
+tmr_fail_rate_T600_G1              4.18622e-12 1/s  
+P_tmr_fail_life_T600_G1            0.000396243 -  
+P_tmr_fail_orbit_T600_G1           2.37329e-08 -  
+tmr_fail_rate_T600_G100            4.18622e-14 1/s  
+P_tmr_fail_life_T600_G100          3.96321e-06 -  
+P_tmr_fail_orbit_T600_G100         2.37329e-10 -  
+U_simplex_T3600                    0.000260417 -  unavailability
+outage_per_year_T3600_s            8218.12 s/yr  
+tmr_fail_rate_T3600_G1             2.51173e-11 1/s  
+P_tmr_fail_life_T3600_G1           0.0023751 -  
+P_tmr_fail_orbit_T3600_G1          1.42398e-07 -  
+tmr_fail_rate_T3600_G100           2.51173e-13 1/s  
+P_tmr_fail_life_T3600_G100         2.3779e-05 -  
+P_tmr_fail_orbit_T3600_G100        1.42398e-09 -  
+U_simplex_T86400                   0.00625 -  unavailability
+outage_per_year_T86400_s           197235 s/yr  
+tmr_fail_rate_T86400_G1            6.02816e-10 1/s  
+P_tmr_fail_life_T86400_G1          0.0554723 -  
+P_tmr_fail_orbit_T86400_G1         3.41754e-06 -  
+tmr_fail_rate_T86400_G100          6.02816e-12 1/s  
+P_tmr_fail_life_T86400_G100        0.00057054 -  
+P_tmr_fail_orbit_T86400_G100       3.41754e-08 -  
+Le_per_day_fe0.05                  0.00625 1/day  
+Le_per_day_fe0.3                   0.0375 1/day  
+T_for_U1e-05                       138.24 s  
+T_for_U1e-06                       13.824 s  
+T_for_Ptmr1e-3_G1_h                0.420744 h  
+mc_tmr_P                           0.07755 -  L=0.001/s T=50.0s G=4 horizon=20000.0s, 20000 runs
+mc_tmr_P_analytic                  0.0799556 -  
+mc_tmr_ratio                       0.969913 -  expected close to 1 (first-order formula)
+mc_tmr_LeT                         0.05 -  small-parameter check: L*T/(3G) << 1
+cfg_port_MB_s                      400 MB/s  
+cfg_bytes_MB                       12.5 MB  
+t_full_readback_ms                 31.25 ms  
+port_duty_T1_pct                   3.125 %  
+port_duty_T10_pct                  0.3125 %  
+port_duty_T60_pct                  0.0520833 %  
+t_blind_spi_quad_s                 0.5 s  
+n_zero_fail_95_p0.01               299 injections  
+n_zero_fail_95_p0.001              2995 injections  
+n_prop_1pct                        9604 injections  
+n_inject_per_s_emulated            1000 1/s  [ASSUMPTION A11.4] emulator rate
+t_exhaustive_ess_h                 2.77778 h  one injection per essential bit
+beam_events_10pct                  100 events  
+beam_fluence_bit_cm2               62.5 ions/cm^2  configuration-bit cross section at saturation
+beam_upsets_per_unit_fluence       1.6 upsets per ion/cm^2  
+beam_flux_max                      2 ions/(cm^2 s)  0.1 upset per 31.25 ms readback
+beam_time_bit_s                    31.25 s  
+beam_sigma_design_cm2              1e-06 cm^2  [ASSUMPTION A11.5]
+beam_fluence_design_cm2            1e+08 ions/cm^2  
+beam_time_design_days              578.704 day  at the accumulation-limited flux
+poisson_upper95_k0                 2.99573 events  check: = 2.996
+poisson_upper95_k7                 13.1481 events  
+Le_per_day_ch7_sdram               0.032549 1/day  
+U_simplex_T60_ch7_sdram            1.13017e-05 -  
+P_tmr_life_T60_G1_ch7_sdram        0.000268686 -  
+T_for_Ptmr1e-3_G1_ch7_sdram_s      223.391 s  
+Le_per_day_ch7_gr712_sram          4.15 1/day  
+U_simplex_T60_ch7_gr712_sram       0.00144097 -  
+P_tmr_life_T60_G1_ch7_gr712_sram   0.987329 -  
+T_for_Ptmr1e-3_G1_ch7_gr712_sram_s 0.0137418 s  
+p1_Le_per_day                      0.02 1/day  Problem 11.1
+p1_interval_day                    50 day  
+p2_pass_s                          0.125 s  Problem 11.2: 16-bit port at 50 MHz
+p2_duty_pct                        2.5 %  
+p5_secded_kbit                     43.875 kbit  Problem 11.5
+p7_sigma_cm2                       1.4e-06 cm^2  Problem 11.7
+p7_upper_cm2                       2.62962e-06 cm^2  
+p7_fluence_100                     7.14286e+07 ions/cm^2  
+fi_halfwidth_4000                  0.0154952 -  95 % half-width at n = 4000, p = 0.5

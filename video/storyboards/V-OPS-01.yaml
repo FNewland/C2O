@@ -1,5 +1,5 @@
 # Week 2–3 — NOM-001 Pass Startup in the MCS, with the procedure card as the workbook.
-# Prepares WB-5.4-N001 (confirm each step) before the first scored pass.
+# Prepares WB-10-N001 (confirm each step) before the first scored pass.
 id: V-OPS-01
 week: 7
 audience: all
@@ -14,11 +14,11 @@ apps:
 # restart simulator + MCS before each take (python -m c2ovideo stack)
 fresh_stack: sim
 ties:
-  worksheets: [WB-5.4-N001, WB-5.4-N001/q1, WB-5.4-N001/q2, WB-5.4-N001/q8]
+  worksheets: [WB-10-N001, WB-10-N001/q1, WB-10-N001/q2, WB-10-N001/q8]
   cards: [NOM-001]
 sources:
   - sim/configs/eosat1/procedures/nominal/startup.md (NOM-001)
-  - sim/configs/eosat1/worksheets/ops_week3.yaml (WB-5.4-N001)
+  - sim/configs/eosat1/worksheets/ops_week3.yaml (WB-10-N001)
 
 setup:
   # the class starts at the next pass: run the simulator fast to AOS, then real time;
@@ -111,7 +111,7 @@ steps:
       - click: {css: "#proc-doc section[data-pc-step='s1'] [data-pc='tick'][data-r='go']"}
     question:
       type: multichoice
-      worksheet: WB-5.4-N001/q1
+      worksheet: WB-10-N001/q1
       text:
         en: "At Step 1, obdh.mode reads 1 instead of 0. What does the card tell the Flight Director to do?"
         fr: "À l’étape 1, obdh.mode vaut 1 au lieu de 0. Que la fiche demande-t-elle au directeur de vol ?"
@@ -152,7 +152,7 @@ steps:
       - highlight: {target: {css: "#proc-doc section[data-pc-step='s2'] [data-pc='decision']"}, seconds: 2.5}
     question:
       type: truefalse
-      worksheet: WB-5.4-N001/q2
+      worksheet: WB-10-N001/q2
       answer: false
       text:
         en: "If a check fails but the pass must go on, it is better to leave the step blank than to record a NO-GO."
@@ -164,14 +164,11 @@ steps:
       en: >-
         The Workbook tab of the logbook shows worksheet N001 with the same steps, the same GO
         and NO-GO results and the same notes, because the procedure card and the worksheet are a
-        single record. At the end of the session, download the logbook in Markdown or as
-        printable HTML. It is deleted from the server forty-eight hours after the last entry.
+        single record. At the end of the session, download the logbook in Markdown or as printable HTML. The logbook shows the date on which the server deletes it; for this course it is kept until 14 May 2027.
       fr: >-
         L’onglet Cahier de travail du journal de bord présente la fiche N001 avec les mêmes
         étapes, les mêmes résultats GO et NO-GO et les mêmes notes, car la fiche de procédure et
-        la fiche du cahier forment un seul enregistrement. En fin de séance, téléchargez le
-        journal en Markdown ou en HTML imprimable. Il est supprimé du serveur quarante-huit
-        heures après la dernière saisie.
+        la fiche du cahier forment un seul enregistrement. En fin de séance, téléchargez le journal en Markdown ou en HTML imprimable. Le journal indique la date à laquelle le serveur le supprime ; pour ce cours, il est conservé jusqu’au 14 mai 2027.
     do:
       - click: {css: "#proc-doc [data-pc='workbook']"}
       - wait: 2.0
@@ -179,7 +176,7 @@ steps:
       - highlight: {target: {css: "#c2o-logbook [data-lb='dl-md']"}, seconds: 2.5}
     question:
       type: reflect
-      worksheet: WB-5.4-N001/q8
+      worksheet: WB-10-N001/q8
       text:
         en: "In your own words: what would the next shift need from your Step 2 note to carry on safely? Keep it to two lines, then copy it under “Off-nominal items observed”."
         fr: "Avec vos mots : de quoi l’équipe suivante aurait-elle besoin dans votre note de l’étape 2 pour continuer en sécurité ? Deux lignes au plus, puis reportez-les sous « Anomalies observées »."

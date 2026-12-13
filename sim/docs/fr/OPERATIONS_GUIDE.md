@@ -1517,7 +1517,7 @@ La chronologie suivante suppose un lancement depuis Chennai/Sriharikota sur une 
 | 9 | S3.27 demande du SID 1 (EPS) | — | bat_soc > 70 %, bus_voltage > 30,9 V |
 | 10 | S3.27 demande du SID 4 (OBDH) | — | Mode OBC=0 (nominal), reboot_cnt=0 |
 
-**GO/NO-GO :** OBC en mode applicatif, EPS sain (SoC > 60 %, bus > 30,9 V).
+**GO/NO-GO :** OBC en mode applicatif, EPS sain (SoC > 60 %, bus ≈ 29,8 V en contrôle croisé).
 **Contingence :** si l'amorçage de l'OBC échoue — S8.1 func_id=56 (BOOT_INHIBIT, inhibit=0), puis nouvelle tentative avec func_id=55. En cas d'échecs répétés, rester en chargeur d'amorçage et faire remonter l'anomalie.
 
 #### Passage 3 — recette de l'EPS et déploiement de l'antenne (Troll, T+03:25)

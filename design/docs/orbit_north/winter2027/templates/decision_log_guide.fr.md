@@ -2,17 +2,32 @@
 
 Vous remettez un journal des décisions chaque semaine où vous concevez ou exploitez : les semaines 1 à 5, les semaines 8 et 9, et la semaine de simulation (10 ou 11) où votre équipe est aux consoles. Cela fait huit journaux. C'est votre trace de ce que vous avez décidé, dans quel rôle, et pourquoi. Les journaux comptent pour {{weight:A3}} de la note, et ils fournissent la matière de votre portfolio à la fin du cours.
 
-## Quoi exporter
+{{grad:A3}}
 
-**Semaines de conception (SpaceCDF).** Ouvrez le carnet de bord (il reste ouvert à côté de votre travail). Choisissez Exporter, les entrées de la semaine, et la page prête à imprimer ; enregistrez-la ensuite en PDF depuis la boîte d'impression du navigateur. L'export contient votre nom, la mission, les dates, chaque fiche de décision que vous avez créée (la question, les options, les critères, votre choix, votre raison, les éléments de preuve, les conséquences) et vos notes libres.
+## Consigner au fil du travail
 
-**Semaines d'exploitation (contrôle de mission).** Exportez de la même façon le carnet de bord d'exploitation depuis votre console. Les opérateurs ajoutent le journal de console de la séance. Les observateurs exportent leurs commentaires horodatés sous forme de journal d'observation, qui fait l'objet d'une remise distincte.
+Le journal de bord reste ouvert à droite de SpaceCDF en permanence (Alt+L l'ouvre s'il est replié en bandeau). Son onglet **Actuel** montre la tâche en cours et les décisions qu'elle demande, avec un encadré de trois lignes : **Ce qui a été décidé ou modifié**, **Ce qui a aussi été envisagé**, **Pourquoi ce choix, et ce qui vous ferait changer d'avis**. Remplissez les trois lignes et cliquez sur **Enregistrer l'entrée** (ou Ctrl+Entrée) au moment où la décision est prise. **Fiche complète**, à côté d'une décision, ouvre la fiche de décision entière (options, critères, éléments de preuve, conséquences, et un champ **Usage de l'IA**). Tout ce que vous enregistrez comme décision dans une étude entre dans votre journal des décisions.
 
-Exportez à la fin de chaque cours, avant de quitter la salle. Le serveur conserve un carnet de bord pendant une durée limitée après votre dernière entrée, et un export fait le jeudi soir risque de ne plus contenir le travail du lundi.
+![L'onglet Actuel du journal de bord avec l'encadré de trois lignes](img/decision_log_now_box.fr.png)
 
-## Nom du fichier et lieu de remise
+## Quoi télécharger
 
-`ON27_W03_DL_Familyname_Givenname.pdf`, avec votre nom de famille et votre prénom (le numéro de semaine change). Déposez-le dans le dossier Brightspace « W03 Decision log » au plus tard le jeudi à 23 h 59. Rien n'est remis sur le site du cours.
+**Semaines de conception (SpaceCDF).** Ouvrez **Postes** dans la barre en haut de l'atelier, puis l'onglet **Journal des décisions**.
+
+1. **Décisions de qui** : laissez **Les miennes**.
+2. **Du** et **Au** : du lundi du cours à aujourd'hui. L'onglet s'ouvre sur la semaine en cours ; vérifiez les dates si vous téléchargez un autre jour.
+3. Relisez la liste. Sous chacune de vos décisions, le champ **Comment vous avez utilisé l'IA pour cette décision (ou « aucun »)** est la note sur l'usage de l'IA pour cette décision ; écrivez « aucun » ou ce que vous avez fait, puis **Enregistrer**.
+4. Cliquez sur **Télécharger le PDF**. Le fichier porte déjà le bon nom, `ON27_W03_DL_Familyname_Givenname.pdf` (numéro de semaine, nom de famille, prénom), et un en-tête avec votre nom, votre rôle et la mission.
+
+![Postes, onglet Journal des décisions, avec les dates et Télécharger le PDF](img/decision_log_download.fr.png)
+
+**Semaines d'exploitation (contrôle de mission).** Sur votre console, la barre du haut indique votre équipe, votre poste et votre rôle. Les opérateurs y ouvrent **Mon journal de console** : il donne les commandes envoyées, les étapes de procédure, les alarmes acquittées, les réponses aux tours de table, et les décisions et notes de votre journal de bord. Imprimez-le en PDF depuis le navigateur et nommez-le `ON27_W08_DL_Familyname_Givenname.pdf` (le numéro de semaine change). Les observateurs exportent leurs commentaires horodatés avec **Journal d'observation, à imprimer ou en PDF** dans le panneau des commentaires ; c'est une remise distincte (`ON27_W08_OBS_…`).
+
+Téléchargez à la fin de chaque cours, avant de quitter la salle. Le journal est conservé avec l'étude jusqu'à la fin de la session, mais un journal téléchargé le jeudi soir manque souvent des raisons que vous auriez écrites le lundi.
+
+## Lieu de remise
+
+Déposez le PDF dans le dossier Brightspace « W03 Decision log » (le numéro de semaine change) au plus tard le jeudi à 23 h 59. Rien n'est remis sur le site du cours.
 
 ## À quoi ressemble une bonne entrée
 

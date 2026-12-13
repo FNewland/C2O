@@ -20,6 +20,10 @@
 #   LANG_ONLY=en   one language only (en or fr)     e.g.  LANG_ONLY=en FORCE=1 bash video/scripts/render_all.sh sim
 #   DRY=1      print what would be rendered, render nothing
 #   INCLUDE_HELD=1   also render storyboards marked hold: (their screens wait on another work package)
+#   RESUME_STAMP=file   with FORCE=1: skip a video whose asked languages were rendered after this
+#                       file was made (render_campaign.sh uses it to carry on after a stop)
+#   MEM_FREE_MIN=15  before each video, wait until macOS reports at least this percentage of
+#                    memory free (0 = do not wait); MEM_WAIT_MAX=900 seconds at most, then go on
 #
 # Safe to stop and restart: finished videos are skipped, and every narrated
 # sentence is cached, so an interrupted video resumes where its narration stopped.
@@ -104,6 +108,30 @@ stack_of() {  # sim for the videos that film mission control or the planner; Spa
 
 python3 -m c2ovideo validate >/dev/null || { echo "storyboard validation failed: python3 -m c2ovideo validate"; exit 1; }
 
+wait_for_memory() {  # macOS only: do not start a video while the machine is short of memory
+  local min=${MEM_FREE_MIN:-15} max=${MEM_WAIT_MAX:-900} waited=0 free
+  [ "$min" -gt 0 ] 2>/dev/null || return 0
+  command -v memory_pressure >/dev/null 2>&1 || return 0
+  while :; do
+    free=$(memory_pressure -Q 2>/dev/null | sed -n 's/.*free percentage: *\([0-9]*\)%.*/\1/p')
+    [ -n "$free" ] || return 0
+    [ "$free" -ge "$min" ] && return 0
+    [ $waited -ge "$max" ] && { echo "   memory still at ${free}% free after ${max}s: going on" | tee -a "$log"; return 0; }
+    [ $waited -eq 0 ] && echo "   waiting for memory (${free}% free, want ${min}%): close other applications to speed this up"
+    sleep 30; waited=$((waited + 30))
+  done
+}
+
+want_langs=(en fr); [ -n "${LANG_ONLY:-}" ] && want_langs=("$LANG_ONLY")
+rendered_since_stamp() {  # $1 = out dir, $2 = storyboard: every asked language done after the stamp and the storyboard
+  local l
+  [ -n "${RESUME_STAMP:-}" ] && [ -f "$RESUME_STAMP" ] || return 1
+  for l in "${want_langs[@]}"; do
+    [ -f "$1/.done-$l" ] && [ "$1/.done-$l" -nt "$RESUME_STAMP" ] && [ "$1/.done-$l" -nt "$2" ] || return 1
+  done
+  return 0
+}
+
 failed=()
 sim_up=0
 start=$(date +%s)
@@ -113,18 +141,23 @@ for id in "${ids[@]}"; do
   if [ -z "${FORCE:-}" ] && [ -f "$mark" ] && [ "$mark" -nt "storyboards/$id.yaml" ]; then
     echo "skip $id (done)"; continue
   fi
+  if rendered_since_stamp "out/$low" "storyboards/$id.yaml"; then
+    echo "skip $id (${want_langs[*]} rendered in this campaign)"; continue
+  fi
   if grep -q '^hold:' "storyboards/$id.yaml" && [ -z "${INCLUDE_HELD:-}" ]; then
     echo "skip $id (held until its screens are ready: see its hold: line; INCLUDE_HELD=1 to render anyway)"; continue
   fi
   if [ "$(stack_of "$id")" = sim ] && [ $sim_up = 0 ]; then
     python3 -m c2ovideo stack up sim >>"$log" 2>&1 && sim_up=1
   fi
+  wait_for_memory
   echo "== $id  $(date +%H:%M)" | tee -a "$log"
   # Narration first, on its own, so the voice model is not competing with the browser for memory.
   if python3 -m c2ovideo narrate "$id" ${lang_args[@]+"${lang_args[@]}"} >>"$log" 2>&1 \
      && python3 -m c2ovideo build "$id" ${lang_args[@]+"${lang_args[@]}"} --publish >>"$log" 2>&1; then
     # a single-language run does not mark the video done, so the other language is still rendered later
     [ ${#lang_args[@]} -eq 0 ] && touch "$mark"
+    for l in "${want_langs[@]}"; do touch "out/$low/.done-$l"; done
     echo "   ok"
   else
     failed+=("$id"); echo "   FAILED (see $log)"

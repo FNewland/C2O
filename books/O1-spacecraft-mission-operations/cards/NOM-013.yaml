@@ -137,12 +137,13 @@ steps:
 - n: '1'
   title:
     en: Power and reservoir warm-up (T−15 min)
-    fr: Alimentation et chauffe du réservoir (T−15 min)
+    fr: Alimentation et chauffe (T−15 min)
   who: eps_tcs
   tc:
   - pus: TC[8,1]
     name: EPS_POWER_ON
     args: line_index=8 (prop)
+    args_fr: line_index=8
   - pus: TC[8,1]
     name: HEATER_THRUSTER
     args: on=1
@@ -151,19 +152,14 @@ steps:
     args: tcs.temp_thruster
   - pus: TC[8,1]
     name: HEATER_AUTO_MODE
-    args: circuit=2 (thruster), once the reservoir passes 80 °C
-    args_fr: circuit=2 (propulseur), dès que le réservoir dépasse 80 °C
+    args: circuit=2, once above 80 °C
+    args_fr: circuit=2, à 80 °C
   expected:
-  - en: '`eps.pl_prop` = 1; reservoir rising (≈ 12 min, 4 Wh to 80 °C), then held at 85–95 °C'
-    fr: '`eps.pl_prop` = 1 ; réservoir en chauffe (≈ 12 min, 4 Wh jusqu''à 80 °C), puis maintenu à 85–95 °C'
+  - en: '`eps.pl_prop` = 1; 80 °C in ≈ 12 min (4 Wh), then 85–95 °C'
+    fr: '`eps.pl_prop` = 1 ; 80 °C en ≈ 12 min (4 Wh), puis 85–95 °C'
   caution:
-  - en: >-
-      Left in manual ON, the 20 W heater takes the reservoir past the 110 °C abort limit within the arc (iodine melts
-      at 113.7 °C). A warm reservoir leaks iodine vapour: do not warm up early.
-    fr: >-
-      Laissé en marche manuelle, le réchauffeur de 20 W porte le réservoir au-delà de la limite d'abandon de 110 °C
-      pendant l'arc (l'iode fond à 113,7 °C). Un réservoir chaud laisse fuir de la vapeur d'iode : ne pas chauffer
-      trop tôt.
+  - en: In manual ON the heater passes the 110 °C abort limit within the arc. Do not warm up early.
+    fr: En manuel, le réchauffeur dépasse 110 °C (abandon) pendant l'arc. Ne pas chauffer trop tôt.
 - n: '2'
   title:
     en: Burn attitude
@@ -187,10 +183,10 @@ steps:
     criticality: critical
   expected:
   - en: '`prop.burn_dv_cmd` = plan; `prop.burn_time_cmd` within 10 % of FDYN'
-    fr: '`prop.burn_dv_cmd` = plan ; `prop.burn_time_cmd` à 10 % près de FDYN'
+    fr: '`prop.burn_dv_cmd` = plan ; `prop.burn_time_cmd` = FDYN à 10 % près'
   if_not:
     en: Stop; resolve the mass or thrust-mode disagreement
-    fr: Arrêter ; résoudre le désaccord sur la masse ou le mode de poussée
+    fr: Arrêter ; lever le désaccord masse / mode
 - row: hold
   text:
     en: FD gives GO to arm.
@@ -204,7 +200,7 @@ steps:
   - pus: TC[8,1]
     name: PROP_ARM
     args: arm_code=<arm key>
-    args_fr: arm_code=<clé d'armement>
+    args_fr: arm_code=<clé>
     criticality: critical
   expected:
   - en: Reservoir 80–110 °C; `prop.arm_inhibit_mask` = 0
@@ -213,7 +209,7 @@ steps:
     fr: '`prop.state` = 1 ; événement d''armement'
   if_not:
     en: Read the inhibit mask before any retry
-    fr: Lire le masque d'inhibition avant toute nouvelle tentative
+    fr: Lire le masque avant de réessayer
 - n: '5'
   title:
     en: Execute and monitor
@@ -225,12 +221,12 @@ steps:
     criticality: critical
   expected:
   - en: '`prop.state` = 4 (IGNITION), then 2 (FIRING) after ≈ 60 s; beam-on event'
-    fr: '`prop.state` = 4 (IGNITION), puis 2 (FIRING) après ≈ 60 s ; événement de faisceau établi'
+    fr: '`prop.state` = 4 (IGNITION), puis 2 (FIRING) à ≈ 60 s ; faisceau établi'
   - en: Thrust ≈ 0.80 mN; beam ≈ 12 mA; reservoir 80–110 °C; elapsed vs commanded time; error < 1°
-    fr: Poussée ≈ 0,80 mN ; faisceau ≈ 12 mA ; réservoir 80–110 °C ; temps écoulé / commandé ; erreur < 1°
+    fr: Poussée ≈ 0,80 mN ; faisceau ≈ 12 mA ; réservoir 80–110 °C ; temps / commandé ; erreur < 1°
   if_not:
     en: 'Abort criteria met: `PROP_ABORT`'
-    fr: 'Critères d''abandon atteints : `PROP_ABORT`'
+    fr: 'Critère atteint : `PROP_ABORT`'
 - n: '6'
   title:
     en: Post-burn orbit determination
@@ -238,11 +234,9 @@ steps:
   who: aocs
   expected:
   - en: Achieved Δv within 2 % of commanded
-    fr: Δv obtenu à 2 % près du commandé
-  - en: SMA moved ≈ 1.80 km per m/s (≈ 0.14 km for one 0.078 m/s arc); next AOS shift ≈ 34 s/day per m/s
-    fr: >-
-      Demi-grand axe déplacé ≈ 1,80 km par m/s (≈ 0,14 km pour un arc de 0,078 m/s) ; décalage d'AOS ≈ 34 s/jour par
-      m/s
+    fr: Δv obtenu = commandé à 2 % près
+  - en: SMA ≈ 1.80 km per m/s (0.14 km per arc); AOS ≈ 34 s/day per m/s
+    fr: Demi-grand axe ≈ 1,80 km par m/s (0,14 km par arc) ; AOS ≈ 34 s/jour par m/s
 - n: '7'
   title:
     en: Safe and close out
@@ -257,16 +251,15 @@ steps:
   - pus: TC[8,1]
     name: EPS_POWER_OFF
     args: line_index=8 (prop)
+    args_fr: line_index=8
   expected:
   - en: '`prop.state` = 0; `eps.pl_prop` = 0'
     fr: '`prop.state` = 0 ; `eps.pl_prop` = 0'
   - en: '`aocs.total_momentum` < 0.018 N·m·s, else NOM-007'
     fr: '`aocs.total_momentum` < 0,018 N·m·s, sinon NOM-007'
   caution:
-  - en: In a campaign of consecutive arcs (NOM-014) the line may stay on; the heater still goes off after every arc.
-    fr: >-
-      Dans une campagne d'arcs consécutifs (NOM-014), la ligne peut rester alimentée ; le réchauffeur est coupé après
-      chaque arc.
+  - en: In a NOM-014 campaign the line may stay on; the heater goes off after every arc.
+    fr: En campagne NOM-014, la ligne peut rester sous tension ; réchauffeur coupé après chaque arc.
 end_state:
 - en: Propulsion SAFED, heater and line off; Δv budget log updated
   fr: Propulsion SAFED, réchauffeur et ligne coupés ; bilan de Δv mis à jour

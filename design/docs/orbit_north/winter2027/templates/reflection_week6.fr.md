@@ -4,6 +4,8 @@ Travail individuel. Environ deux pages en tout. {{submit:HW06-REFLECT}}
 
 Elle compte pour 5 % de la note du cours, dans le cadre de l'évaluation de la PDR. Les parties B et C sont lues comme des commentaires et leur contenu n'est pas noté : une critique ne vous coûte rien.
 
+La réflexion est la même pour GNG 3100 et SYS 5186 et est notée sur la ligne 6.2 de la grille. Ce qui diffère pour les étudiantes et étudiants des cycles supérieurs dans le reste de l'évaluation de la PDR figure dans les consignes de la PDR.
+
 **Nom :** ____________________  **Cote du cours :** GNG 3100 / SYS 5186  **Rôle de conception :** ____________________
 
 ## Partie A. Le processus de conception (environ une page)

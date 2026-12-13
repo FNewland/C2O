@@ -119,6 +119,9 @@ def _row_to_dict(row: RequirementRow) -> dict:
     # Before Nov 2026 the Requirements panel stored the type in ``rationale``; move it.
     if not d.get("req_type") and d.get("rationale") in REQ_TYPES:
         d["req_type"], d["rationale"] = d["rationale"], None
+    # WP6: the need's measure and must-have flag, read from the acceptance criterion and priority
+    d["measure"] = d.get("acceptance")
+    d["must_have"] = d.get("priority") == 1
     return d
 
 

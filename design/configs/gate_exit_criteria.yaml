@@ -531,6 +531,28 @@ phases:
         step: B2
         fix: requirements
 
+      # owner ruling, 11 Dec 2026 (docs/plan_2027-01/SPACECDF_VERIFICATION.md): the verification
+      # matrix and the model philosophy (routers/verification.gate_evidence)
+      - id: PDR-EC-09
+        question: "Does every requirement say how it will be verified, with no gap that stops the PDR?"
+        category: verification
+        evidence: "Verification matrix: every requirement has a verification entry or a recorded reason, none is recorded as not verifiable as written, and every must-have need and mission requirement has a check that reaches acceptance or in-orbit commissioning, on itself or through the requirements under it"
+        status: auto
+        priority: must_pass
+        owner_seat: systems_engineer
+        step: C3
+        fix: "vv:matrix"
+
+      - id: PDR-EC-10
+        question: "Is the model philosophy recorded as a team decision?"
+        category: verification
+        evidence: "Test plan: the model philosophy (protoflight, prototype or hybrid) recorded with its reason by a person of the team"
+        status: auto
+        priority: must_pass
+        owner_seat: systems_engineer
+        step: C3
+        fix: "vv:testplan"
+
       # wave 3 (3.R4): the SE deliverables of the phase (services/se_deliverables, agent S); a
       # warning by default (PI ruling), blocking when the instructor sets the deliverable checks to
       # block; the instructor may sign it off
@@ -548,7 +570,7 @@ phases:
   # to verify): the detailed design is justified and meets the requirements, the ICDs are
   # baselined, the TM/TC database, FDIR design and AOCS design are complete and consistent, the
   # operations products exist in draft, the AIV programme is ready and the budgets close with the
-  # CDR system margin (10 %, C2O ladder). The CDR products live in the CDR model (routers/cdr.py);
+  # CDR system margin (5 %, D1 Table 8.4 Phase C). The CDR products live in the CDR model (routers/cdr.py);
   # the evidence thresholds are C2O defaults (configs/cdr_rules.yaml cdr_gate).
   phase_c:
     gate: CDR

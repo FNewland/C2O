@@ -115,6 +115,13 @@ EVIDENCE_KEYS: tuple[str, ...] = (
     "{{tiers}} rate tier(s), command-loss timer {{hours}} h; {{alarms}} alarm finding(s)",
     "{{positions}} position(s), {{gonogo}} GO/NO-GO situation(s), {{rules}} flight rule(s); {{uncovered}} critical telecommand(s) without a GO/NO-GO entry",
     "{{ok}}/{{total}} requirements have a verification method",
+    # owner ruling 11 Dec 2026: the verification matrix and the model philosophy at the PDR
+    "No requirements to verify yet",
+    "{{n}}/{{total}} requirement(s) with a verification gap that stops the PDR: {{codes}}",
+    "All {{total}} requirements say how they will be verified; no gap stops the PDR",
+    "The verification matrix is not available yet",
+    "No model philosophy recorded yet: decide it in V&V, Test plan",
+    "{{philosophy}} model philosophy recorded by {{by}}",
     # Nov 2026 (W2.03, W2.05, W1.08): requirement baseline fields and the one roll-up
     "{{ok}}/{{total}} requirements have a verification method and a threshold or an acceptance criterion",
     "{{n}} requirement(s) below mission level without a parent",
@@ -836,6 +843,12 @@ def _auto(cid: str, result: dict, ctx: dict) -> None:  # noqa: C901 — one bran
     elif cid == "PDR-EC-07":
         _allocation_criterion(result, ctx)
 
+    elif cid == "PDR-EC-09":
+        _verification_criterion(result, ctx)
+
+    elif cid == "PDR-EC-10":
+        _philosophy_criterion(result, ctx)
+
     elif cid == "SRR-EC-13":
         _validation_criterion(result, ctx)
 
@@ -1494,6 +1507,11 @@ async def collect_evidence(study_id: str, gates: tuple[str, ...] | list[str] | N
     except Exception:  # noqa: BLE001
         ev["element_codes"] = {}
     ev["panel_decisions"] = _panel_decisions(study_id)
+    try:
+        from ..routers.verification import gate_evidence as _vv_gate
+        ev["verification"] = await _maybe(_vv_gate, study_id)
+    except Exception:  # noqa: BLE001
+        ev["verification"] = None
     try:                                   # S (3.S2): the SE deliverables per gate
         from . import se_deliverables as sd
         want = [g for g in SE_GATES if gates is None or g in gates]
@@ -1575,6 +1593,38 @@ def _se_criterion(cid: str, result: dict, ctx: dict) -> None:
         miss = [name(i) for i in items if i not in ok]
         _set(result, "fail", "{{ok}}/{{total}} deliverables of the gate ready; missing: {{names}}",
              ok=len(ok), total=len(items), names=", ".join(miss[:8]) + (" …" if len(miss) > 8 else ""))
+
+
+def _verification_criterion(result: dict, ctx: dict) -> None:
+    """PDR-EC-09: no requirement in the verification matrix with a gap that stops the PDR (no
+    verification, not verifiable as written, a must-have need or mission requirement with no path
+    to acceptance or in orbit)."""
+    v = _ev(ctx).get("verification")
+    if v is None:
+        _set(result, "not_evaluated", "The verification matrix is not available yet")
+        return
+    total = v.get("requirements") or 0
+    if not total:
+        _set(result, "fail", "No requirements to verify yet")
+        return
+    stop = list(v.get("stop") or [])
+    if stop:
+        _set(result, "fail", "{{n}}/{{total}} requirement(s) with a verification gap that stops the PDR: {{codes}}",
+             n=len(stop), total=total, codes=", ".join(stop[:10]) + (" …" if len(stop) > 10 else ""))
+    else:
+        _set(result, "pass", "All {{total}} requirements say how they will be verified; no gap stops the PDR", total=total)
+
+
+def _philosophy_criterion(result: dict, ctx: dict) -> None:
+    """PDR-EC-10: the model philosophy recorded as a team decision (V&V, Test plan)."""
+    v = _ev(ctx).get("verification")
+    if v is None:
+        _set(result, "not_evaluated", "The verification matrix is not available yet")
+    elif not v.get("philosophy"):
+        _set(result, "fail", "No model philosophy recorded yet: decide it in V&V, Test plan")
+    else:
+        _set(result, "pass", "{{philosophy}} model philosophy recorded by {{by}}",
+             philosophy=str(v["philosophy"]).capitalize(), by=v.get("decided_by") or "-")
 
 
 def _coverage_criterion(result: dict, ctx: dict) -> None:

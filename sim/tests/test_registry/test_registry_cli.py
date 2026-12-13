@@ -216,3 +216,56 @@ def test_setup_creates_a_narrow_controller_and_the_asleep_fallback(tmp_path):
     assert pol["errorResponseRules"][0]["path"] == "/asleep/index.html"
     r = S.run(["bash", str(ROOT / "deploy/gcp/teardown.sh")], dict(e, STUB_HAVE="bucket"), input="c2o-test\n")
     assert r.returncode == 0, r.stderr[-2000:]
+
+
+# ── c2o breakpoints build|check (the course start points on the simulator VM) ──
+
+def _bp_ssh(env):
+    out = []
+    for e in env.log("gcloud.log"):
+        a = e["argv"]
+        cmd = next((x for x in a if x.startswith("--command=")), "")
+        if a[:2] == ["compute", "ssh"] and "breakpoints" in cmd:
+            out.append((a[2], cmd))
+    return out
+
+
+def test_breakpoints_build_runs_on_the_simulator_vm_outside_class(env):
+    r = env.run("breakpoints", "build")
+    assert r.returncode == 0, H._out(r)
+    calls = _bp_ssh(env)
+    assert [vm for vm, _ in calls] == ["c2o-sim-vm"] and 'sudo bash "$t" breakpoints ensure' in calls[0][1]
+    r = env.run("breakpoints", "check")
+    assert r.returncode == 0 and 'breakpoints check' in _bp_ssh(env)[-1][1]
+    assert env.run("breakpoints", "nonsense").returncode != 0
+    assert "c2o breakpoints build" in env.run("breakpoints", "--help").stdout
+
+
+def test_breakpoints_build_is_refused_during_a_slot_unless_forced(tmp_path):
+    from datetime import datetime, timedelta, timezone
+    now = datetime.now(timezone.utc).astimezone(__import__("zoneinfo").ZoneInfo("America/Toronto"))
+    slot = {"id": "now-slot", "date": now.date().isoformat(), "start": (now - timedelta(minutes=5)).strftime("%H:%M"),
+            "end": "23:59", "kind": "class", "class": fixture.CLASS_ID, "audience": "class", "runs": ["design"],
+            "title": {"en": "Now", "fr": "Maintenant"}}
+    if slot["start"] >= slot["end"] or now.hour == 0:
+        pytest.skip("too close to midnight in Toronto for a same-day slot")
+    env = Env(tmp_path, bucket={"timetable.json": json.dumps({"c2o_registry": 1, "kind": "timetable", "rev": 1,
+                                                              "time_zone": "America/Toronto", "slots": [slot]})})
+    r = env.run("breakpoints", "build")
+    assert r.returncode != 0 and "now-slot" in H._out(r) and _bp_ssh(env) == []
+    r = env.run("breakpoints", "build", "--force")
+    assert r.returncode == 0, H._out(r)
+    assert len(_bp_ssh(env)) == 1
+
+
+def test_breakpoints_need_the_simulator_vm_running(tmp_path):
+    env = Env(tmp_path, vms={"c2o-ground-vm": "RUNNING", "c2o-sim-vm": "TERMINATED"})
+    r = env.run("breakpoints", "build")
+    assert r.returncode != 0 and "c2o up --sim=cloud --for 1h" in H._out(r) and _bp_ssh(env) == []
+
+
+def test_vm_bootstrap_builds_inside_the_sim_container_and_restarts_it():
+    text = (ROOT / "deploy/gcp/vm-bootstrap.sh").read_text()
+    body = text.split("breakpoints() {", 1)[1].split("\n}\n", 1)[0]
+    assert 'compose run --rm --no-deps -T sim python tools/make_course_breakpoints.py "--$mode"' in body
+    assert "compose restart sim" in body and '[ "$ROLE" = sim ]' in body

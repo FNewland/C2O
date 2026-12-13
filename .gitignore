@@ -44,3 +44,7 @@ books/O1-spacecraft-mission-operations/review/prose_2026-11/
 
 # Class registry: class lists, accounts, roles, timetable (ground VM only; never committed)
 **/workspace/registry/
+
+# revisions of published volumes for review (kit/build_revision.py): rebuilt from the sources and
+# shipped only to the drafts library; untracked, so they are never a download or on the public site
+books/*/pdf/*_REVISION*.pdf

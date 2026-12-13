@@ -1,0 +1,11 @@
+Screen: TID >= 12.0 krad(Si) with RDM 2 (E4)
+  A Cortex-M7 COTS           30 krad  estimated, not tested (Table 8-4, Andes OBC)  RDM = 5
+  B GR712RC                 300 krad  device data [GR712RC]  RDM = 50
+  C NOEL-V in flash FPGA         TBD  depends on the FPGA chosen; GPL core excludes FT features [NOEL-V]
+Weighted score A Cortex-M7 COTS         3.80
+Weighted score B GR712RC                3.95
+Weighted score C NOEL-V in flash FPGA   3.25
+Leader: B GR712RC; lead over second 0.15
+B leads A when the radiation weight is >= 0.211
++/-20 % one at a time: leader changes in 1 of 12 cases: [('Radiation (TID, SEL, SEU evidence)', 0.8, 'A Cortex-M7 COTS')]
+Dirichlet (conc. 50) win shares: {'A Cortex-M7 COTS': '32.4 %', 'B GR712RC': '67.6 %', 'C NOEL-V in flash FPGA': '0.0 %'}

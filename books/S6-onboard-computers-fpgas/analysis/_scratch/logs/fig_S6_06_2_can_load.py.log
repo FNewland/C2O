@@ -1,0 +1,48 @@
+standard frame bits s=0 none/worst               47/55    
+standard frame bits s=1 none/worst               55/65    
+standard frame bits s=4 none/worst               79/95    
+standard frame bits s=8 none/worst               111/135    
+extended frame bits s=8 none/worst               131/160    
+random/structured search max stuffed bits, s=8   129 bits   bound 135; search cannot exceed bound
+all-zero frame s=8 stuffed bits                  127 bits   
+CAN bits/s default SIDs stuffing none            1257.8 bit/s   
+CAN load at 1 Mbit/s default SIDs stuffing none  0.12578 %   
+CAN bits/s default SIDs stuffing worst           1527 bit/s   
+CAN load at 1 Mbit/s default SIDs stuffing worst 0.1527 %   
+CAN frames/s default SIDs                        12.0667 1/s   
+HK payload bytes/s default SIDs                  86.3333 B/s   direct sum; efficiency check
+CAN efficiency worst default SIDs                0.452303    
+CAN bits/s all SIDs stuffing none                2516.57 bit/s   
+CAN load at 1 Mbit/s all SIDs stuffing none      0.251657 %   
+CAN bits/s all SIDs stuffing worst               3057.08 bit/s   
+CAN load at 1 Mbit/s all SIDs stuffing worst     0.305708 %   
+CAN frames/s all SIDs                            23.6333 1/s   
+HK payload bytes/s all SIDs                      175.725 B/s   direct sum; efficiency check
+CAN efficiency worst all SIDs                    0.45985    
+CAN load all SIDs worst at 125 kbit/s            2.44567 %   
+CAN load all SIDs worst at 250 kbit/s            1.22283 %   
+CAN load all SIDs worst at 500 kbit/s            0.611417 %   
+CAN load all SIDs worst at 1000 kbit/s           0.305708 %   
+payload efficiency limit 8-byte worst frame      0.474074    
+one worst 8-byte frame time at 1 Mbit/s          135 us   
+CAN max bus length at 1000 kbit/s                20 m   Prop_Seg 5 tq of 10, tq 100 ns
+CAN max bus length at 500 kbit/s                 70 m   Prop_Seg 5 tq of 10, tq 200 ns
+CAN max bus length at 250 kbit/s                 170 m   Prop_Seg 5 tq of 10, tq 400 ns
+CAN sample point (1+5+2)/10                      80 %   
+GR712RC clocks per bit at 80 MHz, 1 Mbit/s       80    prescaler 8 -> 10 tq
+SpW max data rate at 100 Mbit/s                  10 MB/s   10-bit data characters
+RMAP read 256 B: command bits                    164    
+RMAP read 256 B: reply bits                      2694    
+RMAP read 256 B: link time (no latency)          28.58 us   
+RMAP read 256 B: efficiency                      71.6585 %   payload bits / line bits both directions
+RMAP read 256 B: reply-path efficiency           95.026 %   
+SpW link start-up rate                           10 Mbit/s   ECSS-E-ST-50-12C
+I2C Rp max standard 100 kbit/s Cb=100 pF         11802.2 ohm   
+I2C Rp max standard 100 kbit/s Cb=400 pF         2950.55 ohm   
+I2C Rp max fast 400 kbit/s Cb=100 pF             3540.66 ohm   
+I2C Rp max fast 400 kbit/s Cb=400 pF             885.165 ohm   
+I2C Rp min 3.3 V, VOL 0.4 V at 3 mA              966.667 ohm   
+I2C rise time 2.2 kohm 100 pF                    186.406 ns   
+I2C bus-clear clocks                             9    UM10204 bus clear
+RS-422 2 Mbit/s 8N1 byte rate                    200 kB/s   
+wrote /home/claude/fnewland/c2o/books/S6-onboard-computers-fpgas/figures/out/fig_S6_06_2_can_load.png

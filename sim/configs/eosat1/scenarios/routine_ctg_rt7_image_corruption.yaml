@@ -1,0 +1,29 @@
+# Routine-day contingency RT-7 (SYS 5186 / GNG 3100 weeks 10-11 shortlist;
+# docs/plan_2027-01/SIM_SESSIONS.md §6). Start it from the instructor console on the
+# routine-day start point (crs-rout-01-day-start or later). It fires 30 s of sim time after start; it shows only at the next captures and their downlink.
+# duration_s is long (8 h of sim time) because the session compresses time between passes
+# and a scenario that ends clears its failures: stop it yourself at the debrief.
+name: 'Routine day RT-7: corrupted images'
+difficulty: INTERMEDIATE
+duration_s: 28800
+briefing: 'The next three captures are corrupted: the checksum error count rises at capture and the
+  downlinked product fails its check. The team has to rule out the detector temperature and the memory
+  before re-imaging.
+
+  '
+events:
+- time_offset_s: 30
+  action: inject
+  params:
+    subsystem: payload
+    failure: image_corrupt
+    magnitude: 1.0
+    onset: step
+    count: 3
+expected_responses:
+- category: detect
+  description: Notice the checksum error count and the failed product check
+- category: isolate
+  description: Rule out FPA temperature and a bad memory segment (CTG-015, CTG-016)
+- category: recover
+  description: Delete the bad product and replan the capture

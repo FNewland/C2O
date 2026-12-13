@@ -244,7 +244,7 @@ def _shipped() -> dict:
 async def test_example_project_is_listed_and_reloads_to_the_shipped_file(client):
     from tests.test_api.test_project_file import _int_cols
     shipped = _shipped()
-    assert shipped["format"] == "spacecdf-project" and shipped["version"] == 2
+    assert shipped["format"] == "spacecdf-project" and shipped["version"] == 3
     assert shipped["study"]["name"] == "Northern Fire and Ice"
     assert shipped["tables"]["licensing_records"], "the example carries the licensing record"
     listed = {m["id"]: m for m in (await _ok(await client.get("/api/lifecycle/example-missions")))["missions"]}

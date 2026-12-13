@@ -689,6 +689,20 @@ class VerificationItemRow(Base):
     evidence_ref: Mapped[str | None] = mapped_column(String(255), nullable=True)
     edited_by_user: Mapped[bool] = mapped_column(default=False)
     notes: Mapped[str] = mapped_column(Text, default="")
+    # Verification planning (winter 2027, SPACECDF_VERIFICATION.md): a requirement carries any
+    # number of entries. ``origin``: person (written or accepted by a person) or generated (the V&V
+    # analysis' plan, shown as an offer). NULL is a pre-2027 generated row. Only ``person``
+    # entries count as decided.
+    origin: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    stage: Mapped[str | None] = mapped_column(String(24), nullable=True)   # development qualification acceptance pre_launch in_orbit
+    test_kind: Mapped[str | None] = mapped_column(String(24), nullable=True)   # unit_test integration_test system_test
+    activity: Mapped[str] = mapped_column(Text, default="")                 # what will be done, one sentence
+    role: Mapped[str | None] = mapped_column(String(40), nullable=True)     # responsible role (seat id)
+    item_model: Mapped[str | None] = mapped_column(String(64), nullable=True)   # model or item: EM, PFM, flat-sat, design files
+    waiver_reason: Mapped[str] = mapped_column(Text, default="")
+    decided_by: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    campaign_id: Mapped[str | None] = mapped_column(String(32), nullable=True, index=True)   # ait_tests.id
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=_utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=_utcnow, onupdate=_utcnow)
@@ -772,6 +786,43 @@ class PendingChangeRow(Base):
     reviewed_seat: Mapped[str] = mapped_column(String(40), default="")
     reviewed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     comment: Mapped[str] = mapped_column(Text, default="")
+    # WP6 (winter 2027): a proposal written by a person (target parameter, requirement or choice)
+    source: Mapped[str] = mapped_column(String(16), default="edit")       # edit | proposal
+    target_type: Mapped[str] = mapped_column(String(16), default="")      # parameter | requirement | choice
+    title: Mapped[str] = mapped_column(String(240), default="")
+    rationale: Mapped[str] = mapped_column(Text, default="")
+    level: Mapped[str] = mapped_column(String(16), default="")
+    affected_seats: Mapped[list] = mapped_column(JSON, default=list)
+    evidence_json: Mapped[list] = mapped_column(JSON, default=list)
+    comments_json: Mapped[list] = mapped_column(JSON, default=list)
+
+
+class DecisionLogRow(Base):
+    """The study decision log (WP6): every design decision made in SpaceCDF, by a person in a
+    role, at a level. Kept with the study (no 48-hour purge), so the weekly decision-log
+    submission never depends on the private logbook's retention."""
+
+    __tablename__ = "decision_log"
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    study_id: Mapped[str] = mapped_column(String(32), index=True)
+    ts: Mapped[datetime] = mapped_column(DateTime, default=_utcnow, index=True)
+    person_id: Mapped[str] = mapped_column(String(255), default="", index=True)
+    person_name: Mapped[str] = mapped_column(String(255), default="")
+    seat_id: Mapped[str] = mapped_column(String(40), default="")
+    role_key: Mapped[str] = mapped_column(String(120), default="")
+    level: Mapped[str] = mapped_column(String(16), default="")
+    kind: Mapped[str] = mapped_column(String(24), default="record")   # record | mission_choice | proposal | review
+    decision_id: Mapped[str] = mapped_column(String(40), default="")  # catalogue id (D-2.3-ORBIT) when known
+    subject: Mapped[str] = mapped_column(String(240), default="")
+    choice: Mapped[str] = mapped_column(Text, default="")
+    alternatives_json: Mapped[list] = mapped_column(JSON, default=list)
+    rationale: Mapped[str] = mapped_column(Text, default="")
+    links_json: Mapped[list] = mapped_column(JSON, default=list)
+    ai_use: Mapped[str] = mapped_column(Text, default="")
+    source_ref: Mapped[str] = mapped_column(String(64), default="", index=True)
+    data_json: Mapped[dict] = mapped_column(JSON, default=dict)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=_utcnow, onupdate=_utcnow)
 
 
 class StackLayoutRow(Base):

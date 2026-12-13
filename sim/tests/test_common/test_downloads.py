@@ -64,10 +64,13 @@ def test_pairs_are_symmetric_and_bilingual():
             o = BY_ID[d["pair"]]
             assert o["pair"] == d["id"] and {o["lang"], d["lang"]} == {"en", "fr"}
     # the bilingual student core is complete
-    for base in ("oer-textbook", "spacecdf-textbook", "spacecdf-workbook",
-                 "on-w3-tool-reference", "on-w3-procedure-quickref"):
+    for base in ("oer-textbook", "ops-textbook", "spacecdf-workbook",
+                 "on27-syllabus", "on27-decision-log-guide", "on27-readiness-form"):
         assert BY_ID[f"{base}-en"]["audience"] == "student"
         assert BY_ID[f"{base}-fr"]["audience"] == "student"
+    # exactly the two published books, in both languages; the old course textbook is withdrawn
+    assert sorted(d["id"] for d in DOCS if d["category"] == "textbook") == [
+        "oer-textbook-en", "oer-textbook-fr", "ops-textbook-en", "ops-textbook-fr"]
 
 
 def test_no_instructor_only_or_excluded_file_is_offered_to_students():
@@ -107,6 +110,51 @@ def test_every_pdf_in_the_repository_is_listed_or_excluded():
         f"(classify them): {unclassified}")
     stale = sorted(excluded - tracked)
     assert not stale, f"excluded entries for files that are gone: {stale}"
+
+
+def test_published_editions_are_offered_and_revisions_never():
+    """A revision under review (books/series.yaml revision:, e.g. O1 revision 1) goes only to the
+    reviewers' drafts library: students keep the published e-books, and no revision file is listed."""
+    import yaml
+    series = yaml.safe_load((C2O / "books" / "series.yaml").read_text(encoding="utf-8"))
+    rev_stems = {stem for v in series["volumes"] for stem in ((v.get("revision") or {}).get("pdf") or {}).values()}
+    assert rev_stems, "no revision in books/series.yaml"
+    for d in DOCS:
+        stem = Path(d["source"]).stem.removesuffix("_print")
+        assert "REVISION" not in d["source"].upper() and stem not in rev_stems, d["id"]
+    o1 = next(v for v in series["volumes"] if v["id"] == "O1")
+    assert BY_ID["ops-textbook-en"]["source"] == f"design/docs/pdf/{o1['pdf']['en']}.pdf"
+    assert BY_ID["ops-textbook-fr"]["source"] == f"design/docs/pdf/{o1['pdf']['fr']}.pdf"
+    assert BY_ID["ops-textbook-en"]["audience"] == BY_ID["ops-textbook-fr"]["audience"] == "student"
+
+
+def test_winter_2027_course_pack_for_students_and_2026_items_retired():
+    """The course pack's student documents are offered in both languages from a tracked folder
+    (design/docs/pdf/course, filled by design/docs/sync_course_pack_pdfs.py); the 2026 syllabi and the
+    three-week intensive's student material are excluded, files kept; instructor material stays out."""
+    pack = {d["id"] for d in DOCS if d["id"].startswith("on27-")}
+    for key in ("syllabus", "setup-guide", "readiness-form", "decision-log-guide", "mcr-brief",
+                "reflection-template", "pdr-brief", "first-pass-log", "observation-log", "observer-critique",
+                "mission-review-brief", "portfolio-brief-ug", "portfolio-brief-grad"):
+        for lang in ("en", "fr"):
+            d = BY_ID[f"on27-{key}-{lang}"]
+            assert d["audience"] == "student" and d["source"].startswith(f"design/docs/pdf/course/{lang}/"), d["id"]
+            pack.discard(d["id"])
+    assert not pack, f"unexpected course-pack entries: {sorted(pack)}"
+    excluded = {x["source"] for x in MAN["excluded"]}
+    for old in ("ORBIT_NORTH_Syllabus_EN", "ORBIT_NORTH_Syllabus_12wk_FR", "en/ORBIT_NORTH_W3_Training_Day1",
+                "fr/ORBIT_NORTH_W3_Student_Tool_Reference_FR", "en/ORBIT_NORTH_W3_Peer_Review_Worksheets"):
+        assert f"design/docs/pdf/{old}.pdf" in excluded, old
+        assert (C2O / f"design/docs/pdf/{old}.pdf").is_file(), f"{old}: retired, but the file is kept"
+    for d in DOCS:   # session plans, runbook, weights and open questions are never offered
+        assert not re.search(r"session|runbook|weights|open_questions", d["source"], re.I), d["id"]
+    for x in MAN["excluded"]:   # a pack source kept where the pack builds it: same bytes as its listed copy
+        if x.get("copy_of"):
+            d = BY_ID[x["copy_of"]]
+            assert d["audience"] == "student"
+            assert (C2O / x["source"]).read_bytes() == (C2O / d["source"]).read_bytes(), x["source"]
+    sync = C2O / "design/docs/sync_course_pack_pdfs.py"
+    assert sync.is_file() and "design/docs/pdf/course" not in (C2O / "design/.gitignore").read_text(encoding="utf-8")
 
 
 def test_validate_catches_bad_entries():
@@ -163,18 +211,18 @@ async def test_student_listing_has_students_only():
 async def test_student_server_serves_a_pdf_as_attachment_or_inline():
     c = await _client("student")
     try:
-        r = await c.get("/api/downloads/on-w3-tool-reference-fr")
+        r = await c.get("/api/downloads/on27-decision-log-guide-fr")
         assert r.status == 200
         assert r.headers["Content-Type"] == "application/pdf"
         cd = r.headers["Content-Disposition"]
         assert cd.startswith("attachment;")
-        assert 'filename="ORBIT_NORTH_W3_Student_Tool_Reference_FR.pdf"' in cd
+        assert 'filename="ORBIT_NORTH_2027W_Decision_Log_Guide_FR.pdf"' in cd
         assert r.headers["X-Content-Type-Options"] == "nosniff"
         body = await r.read()
-        assert body[:5] == b"%PDF-" and len(body) == BY_ID["on-w3-tool-reference-fr"]["size"]
-        r = await c.get("/api/downloads/on-w3-tool-reference-fr?inline=1")
+        assert body[:5] == b"%PDF-" and len(body) == BY_ID["on27-decision-log-guide-fr"]["size"]
+        r = await c.get("/api/downloads/on27-decision-log-guide-fr?inline=1")
         assert r.headers["Content-Disposition"].startswith("inline;")
-        r = await c.head("/api/downloads/on-syllabus-en")
+        r = await c.head("/api/downloads/on27-syllabus-en")
         assert r.status == 200
     finally:
         await c.close()
@@ -220,7 +268,7 @@ async def test_files_missing_on_this_host_are_left_out(tmp_path):
 
 
 async def test_image_directory_wins_over_the_checkout(tmp_path, monkeypatch):
-    d = BY_ID["on-syllabus-en"]
+    d = BY_ID["on27-syllabus-en"]
     p = tmp_path / d["source"]
     p.parent.mkdir(parents=True)
     p.write_bytes(b"%PDF-1.4 image copy")

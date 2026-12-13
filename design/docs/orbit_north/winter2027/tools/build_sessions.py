@@ -42,9 +42,12 @@ def main() -> int:
                f"Together: {round(100 * (hands + led) / 180)} %.", ""]
         if hands < 90:
             out += [f"The hands-on share is under half this week. {s['notes'][0]}", ""]
-        vb = w["videos"]["before_class"]
+        vr, one, rd = w["videos"]["required"], w["videos"]["required_one_of"], w["required_reading"]
+        req = ", ".join("`" + v + "`" for v in vr)
+        if one:
+            req += (", and " if req else "") + f"one of `{one['videos'][0]}` to `{one['videos'][-1]}` ({one['label']['en'].lower()})"
         out += ["## Before class", ""] + [f"- {b}" for b in s["before"]]
-        out += [f"- Students have watched: {', '.join('`' + v + '`' for v in vb) if vb else 'nothing new this week'}.",
+        out += [f"- Required of students before class ({w['videos']['required_minutes']} minutes of video): {req or 'no video'}" + ("; reading: " + "; ".join(r["en"] for r in rd) if rd else "") + ". Everything else in the section is optional.",
                 f"- This week's section opened on the course site at {datetime.fromisoformat(w['release']['opens_at']).strftime('%H:%M on %A %-d %B')}.", ""]
         out += ["## Timetable", "", "| Time | Min | Mode | What | The instructor | The students |", "|---|---|---|---|---|---|"]
         for mins, mode, what, ins, stu in s["rows"]:
@@ -52,6 +55,14 @@ def main() -> int:
             out.append(f"| {t.strftime('%H:%M')}–{end.strftime('%H:%M')} | {mins} | {mode} | {what} | {ins} | {stu} |")
             t = end
         assert t == datetime.fromisoformat(w["class"]["end"]), n
+        for mins, mode, what, *_ in s["rows"]:
+            if mode == "hands-on":
+                assert any(what.startswith(blk) for blk, *_x in s["scale"]), f"week {n}: no class-size line for \"{what}\""
+        out += ["", "## Class size: 10, 20 or 40", ""]
+        if s.get("scale_rule"):
+            out += [s["scale_rule"], ""]
+        out += ["| Block | 10 students | 20 students | 40 students |", "|---|---|---|---|"]
+        out += [f"| {blk} | {a10} | {a20} | {a40} |" for blk, a10, a20, a40 in s["scale"]]
         out += ["", "## Decisions the students make", "",
                 "Classes as in the learner-journey study: trivial (a default or a lookup), judgement (one role weighing a trade), collaborative (several roles needed at once).", "",
                 "| Decision | Class | Who | What keeps it from being a click-through |", "|---|---|---|---|"]

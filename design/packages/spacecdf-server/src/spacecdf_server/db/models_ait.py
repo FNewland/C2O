@@ -68,5 +68,30 @@ class AitTestRow(Base):
     notes: Mapped[str] = mapped_column(Text, default="")
     origin: Mapped[str] = mapped_column(String(16), default="user")            # proposed | user
     order: Mapped[int] = mapped_column(Integer, default=0)
+    # Test plan builder (winter 2027): a row is also a campaign that groups verification entries
+    # (verification_items.campaign_id). ``group_key`` is the proposer's key (NULL for rows written
+    # by hand or by services/ait.propose); ``plan_json`` holds the verification stage, objectives,
+    # set-up, success criteria, risks and duration; ``agreements_json`` {role: {by, at}} is cleared
+    # by any change, so a campaign shared by several roles is agreed by all of them again.
+    group_key: Mapped[str | None] = mapped_column(String(96), nullable=True)
+    owner_role: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    depends_on_json: Mapped[list | None] = mapped_column(JSON, nullable=True)
+    plan_json: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    agreements_json: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=_utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=_utcnow, onupdate=_utcnow)
+
+
+class VerificationPlanRow(Base):
+    """The team's decisions about the test plan as a whole (winter 2027): model philosophy and
+    who decided it, one row per study. Campaigns are ``ait_tests`` rows."""
+    __tablename__ = "verification_plans"
+
+    study_id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    philosophy: Mapped[str | None] = mapped_column(String(24), nullable=True)   # protoflight | prototype | hybrid
+    rationale: Mapped[str] = mapped_column(Text, default="")
+    decided_by: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    decided_role: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    data_json: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=_utcnow, onupdate=_utcnow)

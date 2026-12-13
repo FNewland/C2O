@@ -37,7 +37,7 @@ Le chapitre consacré au segment sol de *Conception concourante d'engins spatiau
 | Archivage et restitution | Stocke chaque paquet, paramètre, événement, alarme et commande pour analyse ultérieure | Chapitre 11 |
 | Journalisation et interfaces | Consigne les actions des opérateurs ; échange des données avec la planification, la dynamique du vol et les stations | Chapitres 5, 8, 9, 10 |
 
-Pour EOSAT-1, l'ampleur de la tâche est fixée par sa base de données : 458 paramètres de télémesure, portés par 11 structures de rapport de servitude ; 220 définitions de télécommandes ; 49 plages de limites sol vérifiées par le MCS ; 41 définitions de surveillance bord et 30 règles événement-action à bord du satellite ; et les 73 fiches du jeu de procédures. Une mission plus grande compte dix ou cent fois plus de paramètres, mais les fonctions sont les mêmes.
+Pour EOSAT-1, l'ampleur de la tâche est fixée par sa base de données : 459 paramètres de télémesure, portés par 11 structures de rapport de servitude ; 220 définitions de télécommandes ; 48 plages de limites sol vérifiées par le MCS ; 38 définitions de surveillance bord et 30 règles événement-action à bord du satellite ; et les 73 fiches du jeu de procédures. Une mission plus grande compte dix ou cent fois plus de paramètres, mais les fonctions sont les mêmes.
 
 ### 6.1.1 Le MCS ne montre que ce que sait le sol
 
@@ -268,8 +268,8 @@ Une **limite** est une plage hors de laquelle la valeur d'un paramètre appelle 
 
 Un satellite est généralement surveillé deux fois : par le sol, sur chaque échantillon reçu, et par le satellite lui-même, en continu, au moyen de son service de surveillance bord. Les deux ensembles de contrôles sont volontairement différents.
 
-- Les **surveillances bord** fonctionnent en permanence, y compris entre les contacts, et peuvent déclencher des actions à bord au moyen de règles événement-action. EOSAT-1 embarque 41 définitions de surveillance, dont deux exigent que le dépassement de limite persiste pendant 30 contrôles consécutifs avant d'être signalé (les surveillances du rendement des générateurs solaires), et 30 règles événement-action.
-- Les **limites sol** ne fonctionnent que pendant la réception de la télémesure, ne peuvent rien déclencher à bord et peuvent couvrir des paramètres que le satellite ne surveille pas du tout. Le MCS d'EOSAT-1 vérifie 49 plages de limites sol.
+- Les **surveillances bord** fonctionnent en permanence, y compris entre les contacts, et peuvent déclencher des actions à bord au moyen de règles événement-action. EOSAT-1 embarque 38 définitions de surveillance, dont deux exigent que le dépassement de limite persiste pendant 30 contrôles consécutifs avant d'être signalé (les surveillances du rendement des générateurs solaires), et 30 règles événement-action.
+- Les **limites sol** ne fonctionnent que pendant la réception de la télémesure, ne peuvent rien déclencher à bord et peuvent couvrir des paramètres que le satellite ne surveille pas du tout. Le MCS d'EOSAT-1 vérifie 48 plages de limites sol.
 
 Les deux ensembles ne se recouvrent que partiellement. Parmi les paramètres d'EOSAT-1 dotés de limites sol, 30 n'ont pas de surveillance bord (entre autres les courants par ligne, la température du gyromètre, la dilution de précision de position du récepteur du système de positionnement GPS, les taux de remplissage des tampons de bord et les paramètres de débit de télémesure), et 15 paramètres surveillés à bord n'ont pas de limite sol. Là où les deux existent, leurs seuils sont choisis ensemble. Le tableau 6.6 en donne deux exemples.
 

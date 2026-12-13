@@ -27,6 +27,8 @@ import { useLogbookUI, type PanelTab } from './store'
 import { BookGlyph } from './parts'
 import { deletionText, fmtWhen, KIND_LABEL } from './format'
 import { WhereLinks } from '../where/WhereLinks'
+import { NowTab } from './NowTab'
+import { useGuide } from '../guide/useFacts'
 
 const QUICK_KINDS: EntryKind[] = ['decision', 'thought', 'observation', 'reflection']
 // English text is the i18n key: other tools that share the logbook.
@@ -59,7 +61,7 @@ export function LogbookPanel() {
   const sheetsQ = useWorksheets(matchContext(auto), false, open)
   const matched = sheetsQ.data?.worksheets.length ?? 0
   const studyId = useUIStore(s => s.studyId)
-  const decQ = useDecisions(studyId, null, open)
+  const decQ = useDecisions(studyId, null, true)
   const openDecisions = decQ.data?.decisions.filter(d => d.status === 'open').length
 
   // The decision record needs room for its options table: the panel widens on that tab.
@@ -67,21 +69,39 @@ export function LogbookPanel() {
     document.body.classList.toggle('c2o-logbook-wide', open && tab === 'decisions')
     return () => document.body.classList.remove('c2o-logbook-wide')
   }, [open, tab])
+  // WP7: decisions of the task in work with no record yet (shown on the strip and the Now tab)
+  const guide = useGuide()
+  const taskDecisions = guide.current?.def.decisions ?? []
+  const toRecord = (decQ.data?.decisions ?? []).filter(d => taskDecisions.includes(d.id) && d.status === 'open').length
 
-  if (!open) return null
+  // Collapsed: a strip at the edge. The logbook is never out of reach.
+  if (!open) {
+    return (
+      <aside id="c2o-logbook" className="c2o-logbook c2o-logbook--strip" aria-label={t('Logbook')}>
+        <button type="button" className="c2o-logbook__stripbtn" onClick={() => setOpen(true)} aria-expanded={false} data-testid="logbook-strip"
+          title={t('Open your logbook: decisions, thoughts and worksheet answers')}>
+          <BookGlyph size={16} />
+          <span>{t('Logbook')}</span>
+          <span className="c2o-lb-badge mono">{data?.count ?? 0}</span>
+          {toRecord > 0 && <span className="c2o-logbook__due">{t('{{count}} to record', { count: toRecord })}</span>}
+        </button>
+      </aside>
+    )
+  }
   return (
     <aside id="c2o-logbook" className={`c2o-logbook${tab === 'decisions' ? ' is-wide' : ''}`} aria-labelledby="c2o-logbook-title"
       onKeyDown={e => { if (e.key === 'Escape' && !(e.target as HTMLElement).closest('textarea')) setOpen(false) }}>
       <header className="c2o-logbook__head">
         <BookGlyph size={16} />
-        <h2 id="c2o-logbook-title" className="c2o-logbook__title">{t('Logbook')}</h2>
+        <h2 id="c2o-logbook-title" tabIndex={-1} className="c2o-logbook__title">{t('Logbook')}</h2>
         <span className="c2o-logbook__who t-12 c-3 ellipsis" title={data?.person.id_label}>
           {data ? (data.person.local ? t('Kept for this browser') : data.person.id_label) : ''}
         </span>
-        <Button variant="icon" aria-label={t('Close the logbook')} onClick={() => setOpen(false)}>×</Button>
+        <Button variant="icon" aria-label={t('Collapse the logbook to a strip')} aria-expanded onClick={() => setOpen(false)} data-testid="logbook-collapse">›</Button>
       </header>
       <Tabs<PanelTab> idBase="lb" label={t('Logbook')} value={tab} onChange={setTab} className="c2o-logbook__tabs"
         items={[
+          { id: 'now', label: t('Now'), meta: toRecord > 0 ? <span className="mono" title={t('Decisions of this task not recorded yet')}>{toRecord}</span> : undefined },
           { id: 'entries', label: t('Entries'), meta: <span className="mono">{data?.count ?? 0}</span> },
           { id: 'decisions', label: t('Decisions'),
             meta: <span className="mono" title={t('Decisions from the workbook not recorded yet')}>{openDecisions ?? '–'}</span> },
@@ -89,7 +109,8 @@ export function LogbookPanel() {
         ]} />
       <div className="c2o-logbook__body" {...tabPanelProps('lb', tab)}>
         {isError && <p className="c2o-note c2o-note--alarm m-0 mb-2" role="alert">{t('The logbook service is unreachable. Nothing you type here is saved until it is back.')}</p>}
-        {tab === 'entries' ? <EntriesTab auto={auto} entries={data?.entries ?? []} />
+        {tab === 'now' ? <NowTab auto={auto} />
+          : tab === 'entries' ? <EntriesTab auto={auto} entries={data?.entries ?? []} />
           : tab === 'decisions' ? <DecisionsTab /> : <WorksheetsTab auto={auto} />}
       </div>
       <LogbookFooter />

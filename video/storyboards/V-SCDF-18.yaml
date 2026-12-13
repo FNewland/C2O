@@ -43,16 +43,12 @@ steps:
         Systems opens the budget of the spacecraft. The allocation is the full six kilograms, the
         limit of a 3U CubeSat in the deployer. The current best estimate is a little over four
         kilograms with the maturity margins, and the study holds a system margin of twenty percent
-        on top until the preliminary design review, the PDR. The ladder of the European standards,
-        twenty, then fifteen, then ten percent, is quoted beside it, but the team keeps the twenty
-        percent through the PDR.
+        on top until the preliminary design review, the PDR. The ladder of the textbook, twenty percent, then ten at the PDR and five at the critical design review, is quoted beside it, and the team chooses to keep the twenty percent through the PDR.
       fr: >-
         L’ingénierie système ouvre le bilan du satellite. L’allocation est de six kilogrammes, la
         limite d’un CubeSat 3U dans le déployeur. La meilleure estimation actuelle dépasse un peu
         quatre kilogrammes avec les marges de maturité, et l’étude garde une marge système de vingt
-        pour cent en plus jusqu’à la revue de conception préliminaire, la PDR. L’échelle des normes
-        européennes, vingt, puis quinze, puis dix pour cent, est citée à côté, mais l’équipe garde
-        les vingt pour cent jusqu’à la PDR.
+        pour cent en plus jusqu’à la revue de conception préliminaire, la PDR. L’échelle du manuel, vingt pour cent, puis dix à la PDR et cinq à la revue critique de conception, est citée à côté, et l’équipe choisit de garder les vingt pour cent jusqu’à la PDR.
     do:
       - js: {en: "__lt('Scene 2.4 · Systems', 'We allocate the full six kilograms and hold a 20 % system margin until the PDR.')", fr: "__lt('Scène 2.4 · Systèmes', 'On alloue les six kilogrammes et l’on garde une marge système de 20 % jusqu’à la PDR.')"}
       - select: {target: {css: "[data-testid=active-seat]"}, value: systems_engineer}
@@ -114,15 +110,13 @@ steps:
     say:
       en: >-
         The margin itself is a negotiation, because every subsystem lives inside it. The N7 record
-        computes two options: hold the twenty percent system margin through the PDR, or use the
-        fifteen percent of the ladder and give the difference to the subsystems. The team holds the
+        computes two options: hold the twenty percent system margin through the PDR, or use the ten percent of the ladder and give the difference to the subsystems. The team holds the
         twenty percent. Systems signs, and so does every subsystem seat, from Payload to
         Propulsion. The reserve to the six-kilogram limit stays with Systems, and the record reopens
         if the margin to the limit falls below three hundred grams.
       fr: >-
         La marge elle-même est une négociation, car chaque sous-système vit à l’intérieur. La fiche
-        N7 calcule deux options : tenir la marge système de vingt pour cent jusqu’à la PDR, ou
-        prendre les quinze pour cent de l’échelle et donner la différence aux sous-systèmes.
+        N7 calcule deux options : tenir la marge système de vingt pour cent jusqu’à la PDR, ou prendre les dix pour cent de l’échelle et donner la différence aux sous-systèmes.
         L’équipe garde les vingt pour cent. L’ingénierie système signe, ainsi que chaque poste de
         sous-système, de la charge utile à la propulsion. La réserve jusqu’à la limite de six
         kilogrammes reste à l’ingénierie système, et la fiche se rouvre si la marge à la limite

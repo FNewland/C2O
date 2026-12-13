@@ -130,10 +130,12 @@ def strip_js_comments(text: str) -> str:
     return "".join(out)
 
 
-def scan_js(text: str, functions=DEFAULT_FUNCTIONS) -> dict[str, set]:
-    """{key: flags}; flags: 'plural', 'ctx:<name>', 'pl:<english other form>'."""
+def scan_js(text: str, functions=DEFAULT_FUNCTIONS, *, strip_comments: bool = True) -> dict[str, set]:
+    """{key: flags}; flags: 'plural', 'ctx:<name>', 'pl:<english other form>'.
+    ``strip_comments=False`` for Python sources: a path such as ``tools/*.py`` in a docstring would
+    otherwise open a JS block comment and hide every key after it."""
     found: dict[str, set] = {}
-    raw, text = text, strip_js_comments(text)
+    raw, text = text, (strip_js_comments(text) if strip_comments else text)
     for m in _call_re(functions).finditer(text):
         k = m.group("k")
         if m.group("q") == "`" and "${" in k:
@@ -262,6 +264,9 @@ def scan_html(text: str, functions=DEFAULT_FUNCTIONS) -> dict[str, set]:
     return found
 
 
+_PY_TEXT_NODE = re.compile(r"""<(\w+)\b[^<>]*?\bdata-i18n(?:=(?:""|''))?(?=[\s>/])[^<>]*>([^<>{}$]+)</\1>""")
+
+
 def scan_file(path: str, functions=DEFAULT_FUNCTIONS) -> dict[str, set]:
     with open(path, encoding="utf-8") as f:
         text = f.read()
@@ -270,9 +275,17 @@ def scan_file(path: str, functions=DEFAULT_FUNCTIONS) -> dict[str, set]:
     if path.endswith(".py"):
         # Python servers that inline their HTML (sim/tools/*.py): read both the
         # markup (data-i18n text nodes) and any t('…') / data-i18n="…" in JS.
-        found = scan_js(text, functions)
+        found = scan_js(text, functions, strip_comments=False)
         for k, flags in scan_html(text, functions).items():
             found.setdefault(k, set()).update(flags)
+        # The HTML parser loses its place in Python code (a comparison such as ``a < b`` opens a
+        # tag), so the text nodes of ``<x data-i18n>text</x>`` written in Python strings are read
+        # here as well (same collapsing as the HTML scanner).
+        joined = re.sub(r"""(['"])[ \t]*\n[ \t]*(?:\+[ \t]*)?f?\1""", "", text)   # 'a '\n  'b' -> 'a b'
+        for m in _PY_TEXT_NODE.finditer(joined):
+            k = collapse(html.unescape(m.group(2)))
+            if k:
+                found.setdefault(k, set()).add("plain")
         return found
     return scan_js(text, functions)
 

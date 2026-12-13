@@ -21,6 +21,6 @@ En semaine 2, tout le monde tient d'abord le rôle de Client, qui possède les b
 ## Travailler dans un rôle
 
 - Ouvrez la liste de tâches de votre rôle. Les tâches sont dans l'ordre.
-- Le carnet de bord reste ouvert. Consignez chaque décision au moment où vous la prenez.
+- Le journal de bord reste ouvert. Consignez chaque décision au moment où vous la prenez.
 - Les étudiantes et étudiants des cycles supérieurs coordonnent les interfaces de leur sous-système avec les rôles voisins.
 - Regardez la vidéo d'introduction de votre rôle avant la semaine 3, et les autres d'ici la semaine 4.

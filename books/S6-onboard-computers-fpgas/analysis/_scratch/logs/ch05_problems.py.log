@@ -1,0 +1,10 @@
+P5.1 syndrome                                    7    
+P5.1 corrected                                   1011010    
+P5.1 data d1d2d3d4                               1010    
+P5.4 CRC 2F 11                                   0x09C7    
+P5.5 rate                                        1.53333 1/s   
+P5.5 retention                                   3.26087 h   
+P5.6 rate                                        0.950643 1/s   
+P5.7 overlap                                     Configuration 131072 B    
+P5.8 dumps                                       5065    
+region starts aligned to min(size,64 KiB)        True    

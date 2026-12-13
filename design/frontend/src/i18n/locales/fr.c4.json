@@ -207,7 +207,6 @@
   "mission sim": "simulation de mission",
   "modes": "modes",
   "name (e.g. peak_power_w)": "nom (p. ex. peak_power_w)",
-  "needs: {{needs}}": "requiert : {{needs}}",
   "never run": "jamais exécuté",
   "never run in this option": "jamais exécuté dans cette option",
   "no": "non",

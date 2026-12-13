@@ -96,12 +96,13 @@ def test_rollup_counts_leaves_only_and_applies_margins():
     ru = rollup_elements(els, gate="pdr", orbit_average_w=4.0, orbit_average_source="test")
     assert ru.mass.cbe_kg == pytest.approx(0.25 + 0.5 + 0.5)
     assert ru.mass.with_maturity_kg == pytest.approx(0.25 * 1.05 + 0.5 * 1.10 + 0.5 * 1.20, abs=1e-3)
-    assert ru.mass.system_margin_percent == 15.0                      # PDR on the ladder
-    assert ru.mass.with_system_margin_kg == pytest.approx(ru.mass.with_maturity_kg * 1.15, abs=1e-3)
+    # PDR on the ladder: 10 % (configs/margin_policy.yaml = D1 Table 8.4, Phase B; CDR 5 %, Phase C)
+    assert ru.mass.system_margin_percent == 10.0
+    assert ru.mass.with_system_margin_kg == pytest.approx(ru.mass.with_maturity_kg * 1.10, abs=1e-3)
     assert ru.mass.ladder["mdr"] == pytest.approx(ru.mass.with_maturity_kg * 1.20, abs=1e-3)
-    assert ru.mass.ladder["cdr"] == pytest.approx(ru.mass.with_maturity_kg * 1.10, abs=1e-3)
+    assert ru.mass.ladder["cdr"] == pytest.approx(ru.mass.with_maturity_kg * 1.05, abs=1e-3)
     assert ru.power.sum_on_power_w == pytest.approx(0.3 + 3.0)
-    assert ru.power.orbit_average_with_margin_w == pytest.approx(4.0 * 1.15)
+    assert ru.power.orbit_average_with_margin_w == pytest.approx(4.0 * 1.10)
     assert ru.form_factor_source == "mass_estimate" and ru.form_factor == "1U"
     d = ru.as_dict()
     assert set(d) >= {"mass", "power", "form_factor", "form_factor_source", "warnings"}
@@ -166,7 +167,7 @@ async def test_collect_on_the_eosat_seed_and_the_exports_use_the_rollup(client, 
     out = await seed_eosat(client, study_obj.id)
     sx = await collect(study_obj.id, gate="pdr")
     assert sx.errors == {}
-    assert sx.gate == "pdr" and sx.rollup["mass"]["system_margin_percent"] == 15.0
+    assert sx.gate == "pdr" and sx.rollup["mass"]["system_margin_percent"] == 10.0
     assert sx.requirements["counts"]["total"] == 6 and sx.requirements["items"][0]["level"] == "mission"
     assert sx.risks["counts"]["total"] == 3 and sx.risks["items"][0]["score"] == 16   # sorted L x C
     assert len(sx.verification["items"]) == 6

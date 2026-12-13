@@ -1,5 +1,5 @@
 # Week 3 — the mission planner: passes, eclipses, ground track, an imaging
-# activity and the constraint check. Prepares WB-5.3-PP (Day 1 pass plan).
+# activity and the constraint check. Prepares WB-7-PP (Day 1 pass plan).
 id: V-PLN-01
 week: 8
 audience: all
@@ -14,9 +14,9 @@ apps:
 # the planner's 24 h starts at the simulator's epoch: same passes in both takes
 fresh_stack: sim
 ties:
-  worksheets: [WB-5.3-PP, WB-5.3-PP/q1, WB-5.3-PP/q3, WB-5.3-PP/q7]
+  worksheets: [WB-7-PP, WB-7-PP/q1, WB-7-PP/q3, WB-7-PP/q7]
 sources:
-  - sim/configs/eosat1/worksheets/ops_week3.yaml (WB-5.3-PP)
+  - sim/configs/eosat1/worksheets/ops_week3.yaml (WB-7-PP)
   - sim/configs/eosat1/planning/ (activity types, imaging_pass)
 
 setup:
@@ -64,7 +64,7 @@ steps:
       - highlight: {target: {css: "#contactsBody tr >> nth=0"}, seconds: 3}
     question:
       type: blanks
-      worksheet: WB-5.3-PP/q3
+      worksheet: WB-7-PP/q3
       intro:
         en: "The next pass over Iqaluit starts at about 12:14 UTC (coordinated universal time) and lasts 8 minutes."
         fr: "Le prochain passage au-dessus d’Iqaluit commence vers 12:14 UTC (temps universel coordonné) et dure 8 minutes."
@@ -117,7 +117,7 @@ steps:
       - wait: 1.5
     question:
       type: multichoice
-      worksheet: WB-5.3-PP/q7
+      worksheet: WB-7-PP/q7
       text:
         en: "Why does the imaging activity start several minutes before the capture time?"
         fr: "Pourquoi l’activité d’imagerie commence-t-elle plusieurs minutes avant l’heure de prise de vue ?"

@@ -4,6 +4,8 @@ Individual. One to two pages. {{submit:HW07-FPL}}
 
 Fill it in from what you saw and did on {{class:7}}, when each team flew the first pass (card LEOP-001) once and observed it once. It counts towards the operations training logs ({{weight:A5}}).
 
+{{grad:A5}}
+
 **Name:** ____________________  **Team:** Garnet / Grey  **Position:** ____________________  **Shared with:** ____________________
 
 ## 1. Before the pass

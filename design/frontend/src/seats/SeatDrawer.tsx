@@ -15,6 +15,9 @@ import { fmtDate } from '../i18n'
 import { ImpactPreview } from '../components/ImpactPreview'
 import { api, pick, post, seatLabel, useSeatStore, type DrawerTab, type PendingChange, type SeatView } from './api'
 import { useLedger, usePending, useSeatEvents, useSubscriptions } from './hooks'
+import { RolesPanel } from './RolesPanel'
+import { ProposalsTab } from './ProposalsTab'
+import { DecisionLogTab } from './DecisionLogTab'
 
 const enc = encodeURIComponent
 
@@ -34,9 +37,11 @@ export function SeatDrawer() {
   const held = team?.me?.held ?? []
   const isSys = held.includes('systems_engineer') || held.includes('team_leader') || !!team?.me?.instructor
   const items: { id: DrawerTab; label: string }[] = [
-    { id: 'seats', label: t('Seats') },
+    { id: 'seats', label: team?.multi ? t('Roles') : t('Seats') },
     ...(team?.enabled ? [
       { id: 'review' as DrawerTab, label: t('Review') },
+      { id: 'proposals' as DrawerTab, label: t('Proposals') },
+      { id: 'decisions' as DrawerTab, label: t('Decision log') },
       { id: 'subs' as DrawerTab, label: t('Subscriptions') },
       ...(isSys ? [{ id: 'ledger' as DrawerTab, label: t('Wanted / provided') }] : []),
       { id: 'activity' as DrawerTab, label: t('Activity') },
@@ -56,6 +61,8 @@ export function SeatDrawer() {
       <div className="c2o-logbook__body" {...tabPanelProps('seat', drawer)}>
         {drawer === 'seats' && <SeatBoard />}
         {drawer === 'review' && <ReviewTab />}
+        {drawer === 'proposals' && <ProposalsTab />}
+        {drawer === 'decisions' && <DecisionLogTab />}
         {drawer === 'subs' && <SubsTab />}
         {drawer === 'ledger' && <LedgerTab />}
         {drawer === 'activity' && <ActivityTab />}
@@ -120,11 +127,11 @@ function SeatBoard() {
   return (
     <div className="stack gap-3">
       <section className="c2o-seatsec" aria-labelledby="seat-size-h">
-        <h3 id="seat-size-h" className="c2o-logbook__h">{t('Team size')}</h3>
+        <h3 id="seat-size-h" className="c2o-logbook__h">{team?.multi ? t('Roles in the room') : t('Team size')}</h3>
         {!team?.enabled && <p className="t-12 c-2 m-0">{t('This study has no seats: everyone may edit everything. Choose a team size to give each person a seat with its own parameters.')}</p>}
         <div className="flex wrap ai-e gap-2">
           <label className="c2o-field">
-            <span className="c2o-field__label">{t('People in the team')}</span>
+            <span className="c2o-field__label">{team?.multi || !team?.enabled ? t('Roles in the room') : t('People in the team')}</span>
             <select className="c2o-select" value={team?.enabled ? size : 'solo'} disabled={!canPreset}
               onChange={e => setSize(e.target.value)} data-testid="team-size">
               <option value="solo">{t('Solo (no seats)')}</option>
@@ -146,7 +153,9 @@ function SeatBoard() {
         {!canPreset && <p className="t-12 c-3 m-0">{t('Only the Team leader or the instructor changes the team size.')}</p>}
       </section>
 
-      {team?.enabled && (
+      {team?.enabled && team.multi && <RolesPanel />}
+
+      {team?.enabled && !team.multi && (
         <section className="c2o-seatsec" aria-labelledby="seat-grid-h">
           <h3 id="seat-grid-h" className="c2o-logbook__h">{t('Seats')}</h3>
           <p className="t-12 c-2 m-0">{t('Claim a free seat. A held seat can be requested from its holder (they have 60 s to answer); an idle seat can be claimed after 5 minutes. Your data stays with the seat, not with you.')}</p>

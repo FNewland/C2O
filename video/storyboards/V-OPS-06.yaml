@@ -1,6 +1,6 @@
 # Week 5 — LEOP-007: power the AOCS suite in order and command DETUMBLE.
 # From card-LEOP-007 (the card's real entry state) in a pass. Nominal card.
-# Prepares WB-5.5-L007 (steps 3, 4, 5).
+# Prepares WB-8-L007 (steps 3, 4, 5).
 id: V-OPS-06
 week: 9
 audience: all
@@ -14,7 +14,7 @@ apps:
   mcs: default
 fresh_stack: sim
 ties:
-  worksheets: [WB-5.5-L007, WB-5.5-L007/q3, WB-5.5-L007/q4, WB-5.5-L007/q5]
+  worksheets: [WB-8-L007, WB-8-L007/q3, WB-8-L007/q4, WB-8-L007/q5]
   cards: [LEOP-007]
 sources:
   - sim/configs/eosat1/procedures/leop/sequential_power_on.md (LEOP-007)
@@ -127,14 +127,14 @@ steps:
       - wait: 2.0
     question:
       type: multichoice
-      worksheet: WB-5.5-L007/q4
+      worksheet: WB-8-L007/q4
       text:
         en: "What happens if you command DETUMBLE before the magnetometer is on?"
         fr: "Que se passe-t-il si vous commandez DETUMBLE avant d’allumer le magnétomètre ?"
       options:
-        - text: {en: "The mode is entered but B-dot has no field to work from: the rates do not come down.", fr: "Le mode est pris mais B-dot n’a pas de champ sur lequel travailler : les vitesses ne baissent pas."}
+        - text: {en: "The command is refused with a failure notice: DETUMBLE needs both the magnetometer and the magnetorquers on.", fr: "La commande est refusée avec un avis d’échec : DETUMBLE exige le magnétomètre et les magnétocoupleurs allumés."}
           correct: true
-          why: {en: "That is why the card checks the mode against a live field reading, not just the mode number.", fr: "C’est pourquoi la fiche vérifie le mode sur une mesure réelle du champ, pas seulement sur le numéro du mode."}
+          why: {en: "The mode command checks both legs first. Once in DETUMBLE the card still checks a live field reading, in case the magnetometer drops out.", fr: "La commande de mode vérifie d’abord les deux éléments. Une fois en DETUMBLE, la fiche vérifie encore une mesure réelle du champ, au cas où le magnétomètre cesserait de fournir des mesures."}
         - text: {en: "Nothing: the AOCS switches the magnetometer on by itself.", fr: "Rien : le SCAO allume lui-même le magnétomètre."}
           why: {en: "Units are switched on by command, never by a mode change here.", fr: "Les unités s’allument par commande, jamais par un changement de mode ici."}
         - text: {en: "The reaction wheels take over.", fr: "Les roues de réaction prennent le relais."}
@@ -172,7 +172,7 @@ steps:
       - highlight: {target: {css: "#page-aocs tr[data-param='0x0204']"}, seconds: 2.5}
     question:
       type: truefalse
-      worksheet: WB-5.5-L007/q5
+      worksheet: WB-8-L007/q5
       answer: false
       text:
         en: "aocs.mode reads 2 (DETUMBLE), so Step 5 is GO."

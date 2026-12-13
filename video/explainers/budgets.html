@@ -62,12 +62,12 @@ EX.labels({
     n2a: "The N² matrix lists every interface once: row delivers to column.",
     n2b: "Compare both sides of each cell: voltage, protocol, band, location. A mismatch is a conflict.",
     n3a: "The design closes, but only just: 0.70 kg is 11.7 % of the allocation.",
-    n3b: "Margins sit on top of the best estimate, at equipment level and at system level (Table 8.3).",
-    n4a: "The two margins compound: about 44 % in Phase A, 16 % in Phase C, 5 % in Phase D.",
+    n3b: "Margins sit on top of the best estimate, at equipment level and at system level (Table 8.4).",
+    n4a: "The two margins compound: about 44 % in Phase A, 10 % in Phase C; Phase D keeps margin ≥ 0.",
     n4b: "Release margin only as estimates become measurements.",
     n5a: "Orbit average: 4.63 W. The 10 W downlink and the 3.5 W eclipse load size array and battery.",
     n5b: "The budget is per mode, because not everything is on at once (§ 8.4.3–8.4.4).",
-    foot: "Concurrent Spacecraft Design (CC BY 4.0) ch. 8 · EOSat-3U example (Tables 8.1, 8.3, 8.4) · products named in the textbook are examples",
+    foot: "Concurrent Spacecraft Design (CC BY 4.0) ch. 8 · EOSat-3U example (Tables 8.1, 8.4, 8.5) · products named in the textbook are examples",
   },
   fr: {
     kicker: "Notion", title: "Architecture, interfaces et bilans",
@@ -93,12 +93,12 @@ EX.labels({
     n2a: "La matrice N² liste chaque interface une fois : la ligne fournit à la colonne.",
     n2b: "Comparez les deux côtés de chaque case : tension, protocole, bande, position. Un écart est un conflit.",
     n3a: "La conception se ferme, de justesse : 0,70 kg, c’est 11,7 % de l’allocation.",
-    n3b: "Les marges s’ajoutent à la meilleure estimation, au niveau équipement et au niveau système (tableau 8.3).",
-    n4a: "Les deux marges se cumulent : environ 44 % en phase A, 16 % en phase C, 5 % en phase D.",
+    n3b: "Les marges s’ajoutent à la meilleure estimation, au niveau équipement et au niveau système (tableau 8.4).",
+    n4a: "Les deux marges se cumulent : environ 44 % en phase A, 10 % en phase C ; en phase D, marge ≥ 0.",
     n4b: "On ne libère la marge qu’à mesure que les estimations deviennent des mesures.",
     n5a: "Moyenne orbitale : 4,63 W. Les 10 W de transmission et les 3,5 W d’éclipse dimensionnent panneaux et batterie.",
     n5b: "Le bilan se fait par mode, car tout n’est pas allumé en même temps (§ 8.4.3–8.4.4).",
-    foot: "Concurrent Spacecraft Design (CC BY 4.0) ch. 8 · exemple EOSat-3U (tableaux 8.1, 8.3, 8.4) · les produits cités dans le manuel sont des exemples",
+    foot: "Concurrent Spacecraft Design (CC BY 4.0) ch. 8 · exemple EOSat-3U (tableaux 8.1, 8.4, 8.5) · les produits cités dans le manuel sont des exemples",
   },
 });
 const op = (id, v) => { const n = EX.$(id); n.style.transition = "opacity .6s"; n.setAttribute("opacity", v); };
@@ -185,12 +185,12 @@ EX.el("text", { id: "m-thr", x: 40, y: 456, class: "small muted ex-hidden", labe
 
 // 4. compound margins
 EX.el("text", { x: 40, y: 60, class: "small muted", label: "c_cap" }, "comp");
-[["cA", "1.20 × 1.20", 44, "bad"], ["cC", "1.05 × 1.10", 16, "warn"], ["cD", "≈ 1.05", 5, "ok"]].forEach(([k, f, p, cls], i) => {
+[["cA", "1.20 × 1.20", 44, "bad", "44 %"], ["cC", "1.05 × 1.05", 10, "warn", "10 %"], ["cD", "1.00", 0, "ok", "≥ 0 %"]].forEach(([k, f, p, cls, shown], i) => {
   const y = 90 + i * 120, g = EX.el("g", { id: "cp-" + i, class: "ex-hidden" }, "comp");
   EX.el("text", { x: 40, y: y + 34, label: k }, g);
   EX.el("text", { x: 40, y: y + 64, class: "small mono muted", text: f }, g);
   EX.el("rect", { id: "cpb-" + i, x: 400, y: y + 10, width: 0, height: 56, rx: 4, class: cls, opacity: 0.8 }, g);
-  EX.el("text", { x: 410 + p * 16, y: y + 50, class: "huge mono", text: p + " %" }, g);
+  EX.el("text", { x: 410 + p * 16, y: y + 50, class: "huge mono", text: shown }, g);
 });
 
 // 5. power by mode
@@ -244,7 +244,7 @@ EX.scene("mass", (beat) => {
 });
 EX.scene("compound", (beat) => {
   only("comp");
-  [44, 16, 5].forEach((p, i) => beat(0.05 + i * 0.18, () => { EX.show("cp-" + i); grow("cpb-" + i, p * 16, 900); }));
+  [44, 10, 0].forEach((p, i) => beat(0.05 + i * 0.18, () => { EX.show("cp-" + i); grow("cpb-" + i, p * 16, 900); }));
   beat(0.7, () => note("n4a", "n4b"));
 });
 EX.scene("power", (beat) => {

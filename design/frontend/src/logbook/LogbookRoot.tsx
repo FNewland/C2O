@@ -28,7 +28,8 @@ export function LogbookRoot() {
   // Dock: the page narrows by the panel width (CSS on the body class).
   useEffect(() => {
     document.body.classList.toggle('c2o-logbook-docked', open)
-    return () => document.body.classList.remove('c2o-logbook-docked')
+    document.body.classList.toggle('c2o-logbook-stripped', !open)
+    return () => { document.body.classList.remove('c2o-logbook-docked'); document.body.classList.remove('c2o-logbook-stripped') }
   }, [open])
 
   // Browser's generic confirm when entries were written since the last download.

@@ -1,8 +1,10 @@
 """The admin pages at ``https://app.<domain>/admin`` (instructors only).
 
-Six sections, one address each: classes and class lists, accounts and 2-step verification,
-design roles and operations teams, missions and simulator access, the timetable, and the
-platform (what runs, extend, costs). The server renders the frame and the navigation in the
+Seven sections, one address each: today (the landing page: today's slots, what runs, what needs
+attention, links to each tool's instructor screens), classes and class lists (with the teaching
+team and the course week), accounts and 2-step verification, design roles and operations teams,
+missions and simulator access, the timetable (the scheduling interface), and the platform (what
+runs, overrides, extend, costs). The teaching team's own page is ``/teach`` (views.py). The server renders the frame and the navigation in the
 language of ``?lang=``; the section content is drawn by ``admin.js`` from the registry API with
 the same strings. WCAG 2.2 AA: every control is labelled and keyboard operable; drag and drop
 has a select-then-add alternative; status messages go to a live region; nothing relies on
@@ -19,7 +21,7 @@ from aiohttp import web
 from . import admin_strings
 from .api import REG_KEY, ApiError
 
-SECTIONS = (("classes", "Classes"), ("accounts", "Accounts"), ("roles", "Roles"),
+SECTIONS = (("today", "Today"), ("classes", "Classes"), ("accounts", "Accounts"), ("roles", "Roles"),
             ("missions", "Missions and simulator"), ("timetable", "Timetable"), ("platform", "Platform"))
 JS_FILE = Path(__file__).with_name("admin.js")
 
@@ -104,6 +106,10 @@ PAGE_CSS = """
 dialog.ad-dlg{ border:1px solid var(--line-2); border-radius:var(--radius-lg); background:var(--bg); color:var(--tx);
   padding:var(--sp-4); width:min(760px,94vw); max-height:90vh; overflow:auto; }
 dialog.ad-dlg::backdrop{ background:rgba(0,0,0,.5); }
+dialog.ad-dlg{ margin:auto; inset:0; }
+dialog.ad-dlg .ds-field, dialog.ad-dlg fieldset{ min-width:0; }
+dialog.ad-dlg select, dialog.ad-dlg input:not([type=checkbox]):not([type=radio]){ max-width:100%; width:100%; box-sizing:border-box; }
+dialog.ad-dlg .hint{ overflow-wrap:anywhere; }
 dialog.ad-dlg h3{ font-size:var(--fs-value); font-weight:600; margin-bottom:var(--sp-3); }
 fieldset.ad-fs{ border:1px solid var(--line); border-radius:var(--radius); padding:var(--sp-2) var(--sp-3); }
 fieldset.ad-fs legend{ font-size:var(--fs-label); color:var(--tx2); padding:0 var(--sp-1); }
@@ -112,6 +118,24 @@ fieldset.ad-fs legend{ font-size:var(--fs-label); color:var(--tx2); padding:0 va
 .ad-grid2{ display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:var(--sp-3); }
 .ad-kv{ display:grid; grid-template-columns:auto 1fr; gap:var(--sp-1) var(--sp-3); }
 .ad-kv dt{ color:var(--tx2); } .ad-kv dd{ color:var(--tx); margin:0; }
+.ad-attn{ list-style:none; margin:0; padding:0; display:grid; gap:var(--sp-2); max-width:100ch; }
+.ad-attn li{ display:flex; gap:var(--sp-2); align-items:baseline; }
+/* views shared with /teach and /class (views.py) */
+.vw-now{ border:1px solid var(--line-2); border-left:4px solid var(--accent); border-radius:var(--radius-lg);
+  background:var(--s1); padding:var(--sp-3) var(--sp-4); margin:0 0 var(--sp-4); max-width:900px; }
+.vw-now.is-off{ border-left-color:var(--tx3); }
+.vw-now h3{ font-size:var(--fs-value); font-weight:600; margin:0 0 var(--sp-1); color:var(--tx); }
+.vw-now p{ margin:var(--sp-1) 0; color:var(--tx2); }
+.vw-big{ font-size:var(--fs-title); color:var(--tx); font-weight:600; }
+.vw-links{ list-style:none; display:flex; flex-wrap:wrap; gap:var(--sp-2); margin:var(--sp-2) 0; padding:0; }
+.vw-links a{ display:inline-flex; align-items:center; min-height:44px; padding:0 var(--sp-3); border:1px solid var(--line-2);
+  border-radius:var(--radius); color:var(--tx); text-decoration:none; background:var(--s2); }
+.vw-links a:hover{ background:var(--s3); }
+.vw-links a:focus-visible, .vw-now a:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+.vw-plan{ list-style:none; margin:0; padding:0; display:grid; gap:var(--sp-1); }
+.vw-plan li{ display:grid; grid-template-columns:minmax(110px,auto) 1fr; gap:var(--sp-2); }
+.vw-plan .t{ font-family:var(--mono); color:var(--tx2); }
+.vw-row{ display:flex; flex-wrap:wrap; gap:var(--sp-2); align-items:center; }
 """
 
 
@@ -131,7 +155,8 @@ def page(section: str, *, lang: str, boot: dict) -> str:
         f'<li><a href="/admin/{k}{qc}"{cur if k == section else ""}>{e(T(label))}</a></li>'
         for k, label in SECTIONS)
     bar = tool_frame.bar(f'<span>{e(T("Administration"))}</span>',
-                         meta_html=f'<a href="/{q}">{e(T("Welcome page"))}</a> · {e(T("Instructors only"))}')
+                         meta_html=(f'<a href="/{q}">{e(T("Welcome page"))}</a> · <a href="/teach{qc}">{e(T("Instructor view"))}</a>'
+                                    f' · {e(T("Instructors only"))}'))
     data = json.dumps(boot, ensure_ascii=False).replace("</", "<\\/")
     title = next(T(lbl) for k, lbl in SECTIONS if k == section)
     return f"""<!DOCTYPE html>
@@ -175,13 +200,15 @@ def refused(lang: str, contact: str) -> str:
             f'<p><a href="/">{e(T("Welcome page"))}</a></p></main></body></html>')
 
 
-def register(app: web.Application, *, contact: str) -> None:
+def register(app: web.Application, *, contact: str, links=None) -> None:
+    """``links(request)`` gives {"seats", "crew"}: the instructor's operations views (WP5), shown on
+    the Roles and Timetable sections."""
     from smo_common.web.http import tool_html_response
 
     async def section(request):
         reg = app[REG_KEY]
         lang = _lang(request)
-        sec = request.match_info.get("section") or "classes"
+        sec = request.match_info.get("section") or "today"
         if sec not in dict(SECTIONS):
             raise web.HTTPNotFound()
         try:
@@ -197,7 +224,8 @@ def register(app: web.Application, *, contact: str) -> None:
         cls = want if any(c["id"] == want for c in classes) else (classes[0]["id"] if classes else None)
         boot = {"section": sec, "lang": lang, "csrf": reg.csrf_token(ident), "cls": cls, "classes": classes,
                 "domain": reg.domain or reg.store.domain, "read_only": reg.store.read_only,
-                "account": ident.account, "S": admin_strings.table(lang)}
+                "account": ident.account, "S": admin_strings.table(lang),
+                "links": links(request) if links else {}}
         r = tool_html_response(page(sec, lang=lang, boot=boot), app)
         r.headers["Cache-Control"] = "no-store"
         return r
@@ -207,7 +235,7 @@ def register(app: web.Application, *, contact: str) -> None:
                             headers={"Cache-Control": "no-cache"})
 
     async def root(request):
-        raise web.HTTPFound("/admin/classes" + (f"?{request.query_string}" if request.query_string else ""))
+        raise web.HTTPFound("/admin/today" + (f"?{request.query_string}" if request.query_string else ""))
 
     app.router.add_get("/admin", root)
     app.router.add_get("/admin/", root)

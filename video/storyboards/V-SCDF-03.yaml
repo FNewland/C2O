@@ -1,7 +1,7 @@
 # Week 6 — the SpaceCDF link budget tool (Analyses › Link budget): the
 # downlink term by term at the worst-case slant range, margin traded for data
 # rate, a smaller ground dish, the uplink, and Apply to Design. Prepares
-# LW-3.3/B and the decision record D-3.3-LINK. Follows the concept video
+# LW-3.4/B and the decision record D-3.3-LINK. Follows the concept video
 # V-DES-10 (same S-band numbers: margin 17.5 dB at 1 Mbit/s, 1695 km).
 id: V-SCDF-03
 week: 5
@@ -15,7 +15,7 @@ summary:
 apps:
   spacecdf: default
 ties:
-  worksheets: [LW-3.3/B]
+  worksheets: [LW-3.4/B]
   decisions: [D-3.3-LINK]
 sources:
   - design/frontend/src/components/LinkBudgetTool.tsx
@@ -98,7 +98,7 @@ steps:
       - highlight: {target: {css: "tr:has-text('LINK MARGIN'), tr:has-text('MARGE DE LIAISON')"}, seconds: 3}
     question:
       type: multichoice
-      worksheet: LW-3.3/B
+      worksheet: LW-3.4/B
       text:
         en: "At 5 Mbit/s the margin is about 10.5 dB. Roughly what is it at 10 Mbit/s?"
         fr: "À 5 Mbit/s, la marge est d’environ 10,5 dB. Que vaut-elle à peu près à 10 Mbit/s ?"
@@ -180,7 +180,7 @@ steps:
       - wait: 1.5
     question:
       type: reflect
-      worksheet: LW-3.3/B
+      worksheet: LW-3.4/B
       text:
         en: "Which ground station will your mission use, and what margin does your downlink have at 10° elevation with it?"
         fr: "Quelle station sol votre mission utilisera-t-elle, et quelle marge votre liaison descendante a-t-elle avec elle à 10° d’élévation ?"

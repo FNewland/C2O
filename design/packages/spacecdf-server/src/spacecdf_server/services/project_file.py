@@ -1,8 +1,8 @@
 """Complete project file: export one study as a JSON document and import it as a new study.
 
-Format (``FORMAT`` / ``VERSION`` 2)::
+Format (``FORMAT`` / ``VERSION`` 3)::
 
-    {"format": "spacecdf-project", "version": 2, "exported_at": "...",
+    {"format": "spacecdf-project", "version": 3, "exported_at": "...",
      "generator": {"app": "SpaceCDF", "version": "2.0.0"},
      "study":   {"id": "<old id>", "name": "..."},
      "tables":  {"<table>": [ {<column>: <value>, ...}, ... ], ...},   # every study-owned row
@@ -35,9 +35,20 @@ allocations, seats) are then filled for the new study.
 Hashes over ids are re-stamped where the source was current: interface agreements, electrical
 and CDR rule hashes, and analysis runs that were fresh when exported (``state``).
 
+**Version 3** (December 2026) has the same shape as version 2 and adds the verification planning
+of winter 2027 (docs/plan_2027-01/SPACECDF_VERIFICATION.md): several ``verification_items`` per
+requirement with ``origin``, stage, level, criterion, role and ``campaign_id``; the campaign columns
+of ``ait_tests`` (owner role, dependencies, plan, agreements); ``verification_plans`` (the model
+philosophy the team recorded); and the team ``decision_log`` that records those choices. The number
+changed so that a server older than this work refuses a new file ("written by a newer SpaceCDF")
+instead of importing it with the decided entries silently turned back into offers (it drops the
+columns it does not know and skips ``verification_plans``). **Version 2** files still import: the
+tables they lack stay empty, and their verification rows (no ``origin``) are the V&V analysis'
+generated rows, shown as offers, as they were when the file was written.
+
 **Version 1** (the old browser-built Save file ``{studyId, elements, interfaces, requirements,
 allocations, studyMetadata, riskRegister, pughMatrix, uiState}`` and the old "Full Study Export"
-``{studyId, elements, interfaces, requirements}``) is converted to version 2 and imported the same
+``{studyId, elements, interfaces, requirements}``) is converted to the current version and imported the same
 way, so old files still open — without duplicates and with requirement parents remapped (links
 to rows that are not in the file are dropped). It restores what those files held, nothing more.
 """
@@ -60,7 +71,9 @@ from ..db.models import Base
 logger = logging.getLogger(__name__)
 
 FORMAT = "spacecdf-project"
-VERSION = 2
+VERSION = 3
+#: the oldest version-2-shaped file the importer reads (version 1 is converted first)
+MIN_VERSION = 2
 
 #: Tables shared by every study. Rows the study references are exported under ``globals`` and
 #: matched by their natural key on import (never duplicated, never remapped).
@@ -573,7 +586,7 @@ def _check_doc(doc: Any) -> dict:
     if doc.get("format") != FORMAT:
         raise ProjectFileError("This is not a SpaceCDF project file.")
     v = doc.get("version")
-    if not isinstance(v, int) or v < 2:
+    if not isinstance(v, int) or v < MIN_VERSION:
         raise ProjectFileError(f"Unsupported project file version {v!r}.")
     if v > VERSION:
         raise ProjectFileError(f"This project file was written by a newer SpaceCDF (format version {v}); "

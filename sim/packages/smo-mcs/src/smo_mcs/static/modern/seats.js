@@ -21,7 +21,7 @@
  * Seats off: nothing is shown and nothing changes.
  * ============================================================================ */
 
-import { tText, tdb, onLangChange } from "/static/shared/i18n.js";
+import { I18n, tText, tdb, onLangChange } from "/static/shared/i18n.js";
 import { esc } from "/static/shared/components.js";
 
 const SS_CONN = "c2o.seat.conn";
@@ -153,9 +153,13 @@ function paint() {
   b.classList.toggle("has-desk", mine.length > 0);
   b.classList.toggle("has-req", reqs.length > 0);
   const sv = me.screen && me.screen.view ? me.screen.view.kind : "";
+  // Class crews (WP5): the desk is the command key; an observer holds none and needs none.
+  const crew = me.crew && me.crew.mode === "registry";
+  const observerOnly = crew && !(me.operate_positions || []).length;
   b.innerHTML = `<span class="sd" aria-hidden="true"></span> ` + esc(mine.length
-    ? tText("Desk: {{list}}", { list: mine.map(posLabel).join(" + ") })
-    : tText("No desk")) + (sv === "wall" ? ` · ${esc(tText("wall view"))}` : sv === "tile" ? ` · ${esc(tText("tile view"))}` : "") +
+    ? (crew ? tText("Command key: {{list}}", { list: mine.map(posLabel).join(" + ") })
+      : tText("Desk: {{list}}", { list: mine.map(posLabel).join(" + ") }))
+    : (observerOnly ? tText("Seats") : crew ? tText("No command key") : tText("No desk"))) + (sv === "wall" ? ` · ${esc(tText("wall view"))}` : sv === "tile" ? ` · ${esc(tText("tile view"))}` : "") +
     (reqs.length ? ` · ${esc(tText("request"))}` : "");
   b.title = mine.length ? tText("Your desks: you command from these positions")
     : tText("You hold no desk: claim one to command");
@@ -299,6 +303,7 @@ async function boot() {
   // a refused WS/HTTP action may mean the desk moved: refresh
   document.addEventListener("c2o:seats-refresh", () => guarded(beat));
   onLangChange(() => paint());
+  I18n.ready.then(() => paint());
 }
 
 export const seats = { state: SEAT, refresh: () => guarded(beat) };

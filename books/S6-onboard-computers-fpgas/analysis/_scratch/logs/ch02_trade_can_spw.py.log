@@ -1,0 +1,25 @@
+CAN 8-byte frame: 111 bits no stuffing, 135 bits worst-case stuffing; payload efficiency 0.474-0.577
+CAN payload capacity at 1 Mbit/s: 474-577 kbit/s
+All HK on one CAN bus: 1737 bit/s of packets -> 3041-3698 bit/s on the wire, bus load 0.30-0.37 %
+Check: packet bits x (135/64) = 3664 bit/s (approximation: every frame full; short last frames carry more overhead, so the exact figure is a little higher)
+SpaceWire 100 Mbit/s link: data capacity 80 Mbit/s; HK load 0.0022 %
+Signal conductors along the stack: dual CAN 4 (multidrop) vs SpaceWire 112 (7 nodes x 8 wires x 2 for redundancy)
+SpaceWire ports needed with redundancy: 14 vs 6 on the GR712RC -> router required
+
+Weighted scores (1-5 scale): {'CAN': 3.95, 'SpaceWire': 2.85}
+  Throughput margin          w=0.10  CAN 4  SpW 5
+  Power                      w=0.20  CAN 5  SpW 2
+  Harness mass and routing   w=0.15  CAN 5  SpW 2
+  Fault containment          w=0.20  CAN 2  SpW 4
+  Subsystem availability     w=0.20  CAN 4  SpW 2
+  Integration effort         w=0.15  CAN 4  SpW 3
+
+One-at-a-time +/-20 % weight changes:
+  winner changes in 0 of 12 cases; smallest CAN lead 0.98
+SpaceWire wins only if fault containment weight >= 0.48
+Random weights (Dirichlet, concentration 50, 1e5 draws): CAN wins 100.0 %
+Uniform random weights (1e5 draws): CAN wins 90.3 %
+
+Problems
+P2.4 SpaceWire signal conductors, 7 nodes, no redundancy: 56; with redundancy 112
+P2.6 all HK on CAN at 500 kbit/s: load 0.61-0.74 %

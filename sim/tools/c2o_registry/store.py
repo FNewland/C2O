@@ -287,6 +287,26 @@ class Store:
     def get_json(self, rel: str, default=None):
         return self._read(rel, default)
 
+    # ── the instructor's private pick (CLASS_REGISTRY.md §3.7) ──────────
+    def picks(self) -> dict:
+        """{slot id: {"failures": [...], "note": str, "at", "by"}}: the failure scenarios the
+        teaching team chose for a simulator slot. Its own file, never in timetable.json (which the
+        controller bucket receives and every timetable answer is built from)."""
+        d = self._read("picks.json", {}) or {}
+        return {k: v for k, v in d.items() if k not in ("c2o_registry", "kind") and isinstance(v, dict)}
+
+    def set_pick(self, sid: str, pick: dict | None, *, by: str | None, cls: str | None) -> dict | None:
+        with self.locked():
+            d = self.picks()
+            if pick:
+                d[sid] = {**pick, "at": tz.utc_iso(tz.now_utc()), "by": acct_ref(by)}
+            else:
+                d.pop(sid, None)
+            self._write("picks.json", {"c2o_registry": 1, "kind": "picks", **d})
+            # the audit names the slot only, never what was chosen
+            self.audit(by, "timetable.pick", cls=cls, detail={"slot": sid, "set": bool(pick)})
+            return d.get(sid)
+
     def batch(self, bid: str) -> dict | None:
         if not re.fullmatch(r"b-[0-9]{8}-[0-9]{4}-[0-9a-f]{4}", bid or ""):
             return None

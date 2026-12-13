@@ -6,6 +6,8 @@ Week 8: {{submit:HW08-OBS}}
 
 Week 9: {{submit:HW09-OBS}}
 
+{{grad:A5}}
+
 **Name:** ____________________  **My team:** Garnet / Grey  **Position observed:** ____________________  **Operators observed:** ____________________
 
 | Time | Card and step | What happened (what the telemetry or the team showed) | What the operator did or said | Effect | Tag |

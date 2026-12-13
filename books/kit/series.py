@@ -58,6 +58,32 @@ def t(d: dict, lang: str) -> str:
     return d.get(lang) or d["en"]
 
 
+def revision(vid: str) -> dict | None:
+    """The revision under review of a published volume (its `revision:` block), or None."""
+    return volume(vid).get("revision")
+
+
+def revisions() -> list[dict]:
+    """Published volumes that carry a revision under review, in register order."""
+    return [v for v in register()["volumes"] if v.get("revision") and v.get("status") != "draft"]
+
+
+def revision_id(vid: str) -> str:
+    """The drafts-library id of a volume's revision: O1 revision 1 -> O1R1."""
+    return f"{vid}R{int(revision(vid)['number'])}"
+
+
+def published_pdf_stems() -> set[str]:
+    """The file stems of every published edition (the `pdf` names). A revision never writes these."""
+    out = set()
+    for v in register()["volumes"]:
+        if v.get("status") == "draft":
+            continue
+        for stem in (v.get("pdf") or {}).values():
+            out |= {stem, f"{stem}_print"}
+    return out
+
+
 def isbn(vid: str, lang: str, fmt: str) -> str | None:
     return volume(vid)["isbn"].get(lang, {}).get(fmt)
 
@@ -176,7 +202,19 @@ def check() -> int:
                     print(f"duplicate ISBN {num}")
                     bad += 1
                 seen.add(num)
-    print(f"{len(seen)} ISBNs, {bad} problems")
+    published = published_pdf_stems()
+    for v in revisions():
+        r = v["revision"]
+        for key in ("label", "date", "base", "note", "pdf"):
+            for lg in v["languages"]:
+                if not (r.get(key) or {}).get(lg):
+                    print(f"{v['id']} revision: no {key} in {lg}")
+                    bad += 1
+        for lg, stem in (r.get("pdf") or {}).items():
+            if stem in published or f"{stem}_print" in published or "REVISION" not in stem:
+                print(f"{v['id']} revision: pdf name {stem!r} must differ from every published name and contain REVISION")
+                bad += 1
+    print(f"{len(seen)} ISBNs, {len(revisions())} revisions under review, {bad} problems")
     return bad
 
 

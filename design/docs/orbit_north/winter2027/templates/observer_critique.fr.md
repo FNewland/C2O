@@ -7,13 +7,15 @@ Travail individuel, 2 à 3 pages, avec votre journal d'observation en annexe. Vo
 
 **Pondération.** {{weight:A7}}.
 
+{{grad:A7}}
+
 ## But
 
 Les opérateurs ne peuvent pas se voir travailler. Vous, si. Le rapport leur donne quelque chose dont ils peuvent se servir, et il montre ce que vous avez compris de l'exploitation d'un satellite en regardant de près.
 
 ## Gabarit
 
-**1. Ce que j'ai observé.** Le poste, les opérateurs, la phase de la mission et les fiches déroulées. Trois ou quatre lignes.
+**1. Ce que j'ai observé.** Le poste, les opérateurs, la journée pilotée et les fiches utilisées. Trois ou quatre lignes.
 
 **2. Chronologie des moments importants.** Cinq à huit entrées tirées de votre journal d'observation, chacune avec l'heure, ce qui s'est passé, ce que les opérateurs ont fait, et l'effet.
 
