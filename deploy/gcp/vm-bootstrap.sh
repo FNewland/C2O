@@ -398,7 +398,12 @@ breakpoints() {
     [ "$ROLE" = sim ] || die "breakpoints: run on the simulator VM (role sim)"
     case "$mode" in ensure|check) ;; *) die "breakpoints: ensure or check" ;; esac
     say "course breakpoints: --$mode in the sim container (workspace volume space-workspace)"
-    compose run --rm --no-deps -T sim python tools/make_course_breakpoints.py "--$mode" </dev/null
+    # The builder flies the LEOP and commissioning cards with the acceptance fly-through, which lives
+    # in tests/ and is left out of the image. Mount that one folder from the checkout, read-only.
+    local fly="$SIM_DIR/tests/test_acceptance"
+    [ -f "$fly/test_leop_commissioning_flythrough.py" ] || die "breakpoints: $fly/test_leop_commissioning_flythrough.py is missing (c2o update sim)"
+    compose run --rm --no-deps -T -v "$fly:/opt/smo/tests/test_acceptance:ro" sim \
+        python tools/make_course_breakpoints.py "--$mode" </dev/null
     if [ "$mode" = ensure ]; then
         say "restarting the simulator so that it lists the breakpoints"
         compose restart sim

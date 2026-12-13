@@ -117,12 +117,13 @@ SLIP = {
                      "Imprimez ou enregistrez vos codes de secours (compte Google, Sécurité, Validation en deux étapes)."],
            "keep": "Ce coupon est le seul exemplaire du premier mot de passe. Il cesse de fonctionner dès que vous choisissez le vôtre."},
 }
-SHEET_CSS = """@page{size:letter;margin:12mm}body{font:11pt/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;color:#000;margin:0}
-.slip{border:1px dashed #555;padding:8mm 9mm;margin:0 0 6mm;break-inside:avoid;page-break-inside:avoid}
-h2{font-size:13pt;margin:0 0 3mm}.kv{display:grid;grid-template-columns:auto 1fr;gap:1mm 4mm;margin:0 0 3mm}
-.kv dt{font-weight:600}.kv dd{margin:0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12pt}
-ol{margin:0 0 2mm 5mm;padding:0}.other{border-top:1px solid #aaa;margin-top:3mm;padding-top:2mm;font-size:9.5pt}
-.other h2{font-size:10.5pt}.keep{font-size:9pt;margin:2mm 0 0}.name{font-weight:600}
+# Two slips to a Letter page, with a dashed border to cut along.
+SHEET_CSS = """@page{size:letter;margin:9mm 12mm}body{font:10pt/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;color:#000;margin:0}
+.slip{border:1px dashed #555;padding:5mm 7mm;margin:0 0 4mm;height:118mm;box-sizing:border-box;overflow:hidden;break-inside:avoid;page-break-inside:avoid}
+h2{font-size:12pt;margin:0 0 1.5mm}p{margin:0 0 1.5mm}.kv{display:grid;grid-template-columns:auto 1fr;gap:.6mm 4mm;margin:0 0 2mm}
+.kv dt{font-weight:600}.kv dd{margin:0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5pt}
+ol{margin:0 0 1.5mm 5mm;padding:0}.other{border-top:1px solid #aaa;margin-top:2.5mm;padding-top:2mm;font-size:9pt}
+.other h2{font-size:10pt}.other .kv dd{font-size:10.5pt}.keep{font-size:8.5pt;margin:1.5mm 0 0}.name{font-weight:600}
 @media screen{body{max-width:190mm;margin:10mm auto}}"""
 
 

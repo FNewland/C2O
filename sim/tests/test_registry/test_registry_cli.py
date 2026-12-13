@@ -267,5 +267,7 @@ def test_breakpoints_need_the_simulator_vm_running(tmp_path):
 def test_vm_bootstrap_builds_inside_the_sim_container_and_restarts_it():
     text = (ROOT / "deploy/gcp/vm-bootstrap.sh").read_text()
     body = text.split("breakpoints() {", 1)[1].split("\n}\n", 1)[0]
-    assert 'compose run --rm --no-deps -T sim python tools/make_course_breakpoints.py "--$mode"' in body
+    assert "compose run --rm --no-deps -T " in body and 'python tools/make_course_breakpoints.py "--$mode"' in body
+    # the image leaves tests/ out, and the builder needs the acceptance fly-through (failed on the VM, 12 Dec 2026)
+    assert ':/opt/smo/tests/test_acceptance:ro" sim' in body and "test_leop_commissioning_flythrough.py" in body
     assert "compose restart sim" in body and '[ "$ROLE" = sim ]' in body
