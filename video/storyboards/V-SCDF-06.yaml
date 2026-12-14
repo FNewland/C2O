@@ -24,6 +24,7 @@ sources:
 
 setup:
   - python: {call: "video/c2ovideo/helpers.py:seed_spacecdf_eosat", app: spacecdf, save: study}
+  - python: {call: "video/c2ovideo/nfi_seed.py:define_inputs", app: spacecdf, args: [client, "${study}", fmeca]}
   - goto: {app: spacecdf, path: "/?study=${study}&lang={lang}", settle: 2}
   - fill: {target: "input", text: {en: "Ava (Systems)", fr: "Ava (Systèmes)"}}
   - click: {target: {role: button, name: Join, exact: true}, instant: true}
@@ -140,6 +141,7 @@ steps:
     do:
       - click: {css: ".c2o-appbar__levels button:first-child"}
       - wait: 1.2
+      - show_everything: {}
       - click: {role: tab, name: Analyses, exact: true}
       - wait: 1.2
       - click: {css: "button:has-text('FMECA')"}

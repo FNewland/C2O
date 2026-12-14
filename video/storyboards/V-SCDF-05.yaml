@@ -45,6 +45,7 @@ steps:
         sous-systèmes sont maintenant les blocs, et les traits qui les relient sont les liens :
         énergie, données, mécanique, thermique et synchronisation.
     do:
+      - show_everything: {}
       - click: {role: tab, name: Blocks, exact: true}
       - wait: 1
       - dblclick: {text: {en: "EOSAT mission", fr: "EOSAT mission"}, exact: true}

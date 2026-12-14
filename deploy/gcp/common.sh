@@ -159,6 +159,13 @@ SA_CTL_EMAIL="$SA_CTL@$PROJECT.iam.gserviceaccount.com"
 CTL_FN="$PREFIX-controller"                  # Cloud Run function (2nd gen), in REGION
 CTL_JOB="$PREFIX-controller-tick"            # Cloud Scheduler job, every 5 minutes, in REGION
 CTL_ROLE="c2oController"                     # custom role: get, list, start, stop VMs; nothing else
+# The wake page (README "Wake page"): https://app.$DOMAIN/wake, served by the controller's
+# function behind the load balancer's sign-in, so it answers while every VM is off.
+# WAKE_USERS: the accounts that may use it, separated by spaces (accounts of this
+# organisation; the Google-managed sign-in admits no others). Empty: no wake page.
+WAKE_USERS="${WAKE_USERS:-}"
+BE_WAKE="$PREFIX-be-wake"                    # backend service (sign-in on) in front of the function
+NEG_WAKE="$PREFIX-neg-wake"                  # serverless network endpoint group, in REGION
 # LiveKit's documented single-VM ports: 443 (WSS signalling + TURN/TLS, split
 # by SNI in Caddy), 80 (Let's Encrypt), 7881/tcp (ICE over TCP), 3478/udp
 # (TURN/UDP), 50000-60000/udp (ICE over UDP).
@@ -285,6 +292,20 @@ deploy_controller() {
     envs="$envs,C2O_CONTROL_BUCKET=$CONTROL_BUCKET,C2O_SIM_MODE=$SIM_MODE,C2O_DOMAIN=$DOMAIN,C2O_CONTACT=$CONTACT_EMAIL"
     envs="$envs,C2O_VOICE=$CREATE_VOICE_VM"
     [ "$PUBLIC_SITE" = yes ] && envs="$envs,C2O_SITE_BUCKET=$SITE_BUCKET"
+    # The wake page is on only when WAKE_USERS is set and its backend service exists (setup.sh
+    # creates it): the function checks the sign-in header against that backend's audience.
+    # "^;^": gcloud's way to use ";" between variables, because the user list may hold commas.
+    local wake_bid=""
+    if [ -n "$WAKE_USERS" ]; then
+        wake_bid="$(gcloud compute backend-services describe "$BE_WAKE" --global --format='value(id)' 2>/dev/null || true)"
+    fi
+    if [ -n "$wake_bid" ]; then
+        local pn
+        pn="$(gcloud projects describe "$PROJECT" --format='value(projectNumber)')"
+        envs="$envs,C2O_WAKE_AUDIENCE=/projects/$pn/global/backendServices/$wake_bid,C2O_WAKE_ORIGIN=https://$HOST_APP"
+        envs="$envs,C2O_WAKE_USERS=$(printf '%s' "$WAKE_USERS" | tr ',;' '  ' | xargs)"
+    fi
+    envs="^;^$(printf '%s' "$envs" | tr ',' ';')"
     info "deploying the function $CTL_FN in $REGION (a minute or two)"
     gcloud functions deploy "$CTL_FN" --gen2 --region="$REGION" --runtime=python312 \
         --source="$stage" --entry-point=tick --trigger-http --no-allow-unauthenticated \

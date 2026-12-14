@@ -1,18 +1,16 @@
 # Winter 2027 (WP3), NEW-SEAT-COST. Introduces the Cost and risk role (SpaceCDF seat `cost_engineer`) before the
 # subteam weeks. Homework of week 2 for the people who hold the role; everyone by week 4.
 #
-# CAPTURE AFTER WP6 AND WP7 LAND: the role model (several people per role) and the guided task
-# list with the always-open logbook are being built now. Each step's ``capture`` says what must be
-# on screen; the ``do`` actions are placeholders until then. When both have landed: write the
-# actions against the real screens, run ``python -m c2ovideo validate V-SEAT-11``, a silent take
-# (``build V-SEAT-11 --tts silence --lang en``), and remove ``hold``.
+# Filmed in a class room seeded off camera by video/c2ovideo/room_seed.py: the Northern Fire and Ice
+# study at stage S3, invented people only (the filmed person shares this role with a classmate),
+# the instructor's week set to 3. Silent takes in English and French passed on 13 December 2026
+# with stills checked against the narration (video/HELD_TAKES_2026-12-13.md).
 id: V-SEAT-11
 new_id: NEW-SEAT-COST
 week: 3
 length_min: 5
 audience: all
-waits_on: [WP6, WP7]
-hold: "capture after WP6 (roles in the room, several people per role) and WP7 (guided task list, logbook) land"
+waits_on: []
 title:
   en: "Your subteam: Cost and risk"
   fr: "Votre sous-équipe : Coûts et risques"
@@ -33,7 +31,12 @@ sources:
   - design/docs/orbit_north/winter2027/templates/design_roles.en.md
 
 setup:
-  - {goto: {app: spacecdf, path: '/?lang={lang}'}}
+  - python: {call: "video/c2ovideo/room_seed.py:room", app: spacecdf, save: study, kwargs: {role: cost_engineer, stage: S3, week: 3}}
+  - goto: {app: spacecdf, path: "/?lang={lang}", settle: 0.5}
+  - storage: {key: scdf.client_id, value: vidana}
+  - storage: {key: spacecdf-username, value: Ana Testperson}
+  - goto: {app: spacecdf, path: "/?study=${study}&lang={lang}", settle: 3}
+  - wait_for: {css: "[data-testid=guide-current]"}
 
 steps:
   - id: owns
@@ -53,7 +56,13 @@ steps:
         risques. Dans SpaceCDF, le rôle s’ouvre sur le bilan, dans sa vue des coûts, à
         côté de l’analyse des modes de défaillance.
     do:
-      - {wait: 1.0}
+      - click: {target: {role: tab, name: Budget}}
+      - click: {target: {role: tab, name: Cost, exact: true}}
+      - wait: 1
+      - highlight: {target: {css: "dl.c2o-stats:has-text('P50')"}, seconds: 3}
+      - click: {target: {role: tab, name: Analyses}}
+      - click: {target: {role: button, name: FMECA}}
+      - highlight: {target: {css: "[data-testid=brief-fmeca] .c2o-brief__grid >> nth=0"}, seconds: 3}
 
   - id: write
     title: {en: "Writing a risk someone can act on", fr: "Rédiger un risque sur lequel on peut agir"}
@@ -72,7 +81,12 @@ steps:
         créneau de lancement. Un risque écrit en un mot, comme calendrier, ne donne rien
         à faire à personne.
     do:
-      - {wait: 1.0}
+      - click: {target: {css: ".c2o-appbar__levels [role=tab] >> nth=4"}, settle: 1.5}
+      - show_everything: {}
+      - click: {target: {role: tab, name: Risk Register}}
+      - click: {target: {role: button, name: + Add Risk}}
+      - fill: {target: {label: Risk description}, text: {en: "Because the detector is a new part, its delivery may slip by two months, which would delay integration and the launch slot", fr: "Le détecteur étant une pièce nouvelle, sa livraison peut glisser de deux mois, ce qui retarderait l’intégration et le créneau de lancement"}, typed: true, delay_ms: 22}
+      - highlight: {target: {label: Risk description}, seconds: 3}
     question:
       type: multichoice
       text:
@@ -105,7 +119,12 @@ steps:
         d’une atténuation, d’un responsable et d’une date. Vous tenez le registre à jour
         ; vous ne portez pas vous-même chaque risque.
     do:
-      - {wait: 1.0}
+      - select: {target: {label: Likelihood, exact: true}, value: "3"}
+      - select: {target: {label: Consequence, exact: true}, value: "4"}
+      - fill: {target: {label: Mitigation action}, text: {en: "Order the detector now; qualify a second supplier by PDR", fr: "Commander le détecteur maintenant ; qualifier un second fournisseur avant la PDR"}, typed: true, delay_ms: 22}
+      - fill: {target: {label: Owner, exact: true}, text: {en: "Payload", fr: "Charge utile"}}
+      - click: {target: {within: "form.c2o-blocks__add", role: button, name: Add Risk}, settle: 1.2}
+      - highlight: {target: {css: "[data-testid=risk-matrix-inherent]"}, seconds: 3, point: false}
     question:
       type: truefalse
       text:
@@ -130,7 +149,11 @@ steps:
         Attendez-vous à la question : quel est votre premier risque, et que faites-vous
         à son sujet ?
     do:
-      - {wait: 1.0}
+      - click: {target: {css: ".c2o-appbar__levels [role=tab] >> nth=0"}, settle: 1.5}
+      - click: {target: {role: tab, name: Budget}}
+      - click: {target: {role: tab, name: Cost, exact: true}}
+      - wait: 1
+      - highlight: {target: {css: "dl.c2o-stats:has-text('P50') div:has(> dt:has-text('P50'))"}, seconds: 3}
 
   - id: tasks
     title: {en: "Your first three tasks in week 3", fr: "Vos trois premières tâches de la semaine 3"}
@@ -141,18 +164,23 @@ steps:
       en: >-
         Your first three tasks are at the top of your task list. First, estimate the
         cost and its confidence: open the cost view, read the model with each subteam's
-        equipment, and record the estimate you will defend. Second, walk the tables with
-        the team leader and enter each subteam's top risks with its owner. Third, answer
-        what other roles sent you.
+        equipment, and record the estimate you will defend. Second, answer what other
+        roles sent you. Third, check and download your decision log. Alongside them, walk
+        the tables with the team leader and enter each subteam's top risks with its owner.
       fr: >-
         Vos trois premières tâches sont en tête de votre liste. D’abord, estimez le coût
         et son niveau de confiance : ouvrez la vue des coûts, lisez le modèle avec les
         équipements de chaque sous-équipe, et consignez l’estimation que vous défendrez.
-        Ensuite, faites le tour des tables avec le chef d’équipe et saisissez les
-        principaux risques de chaque sous-équipe avec leur responsable. Enfin, répondez
-        à ce que les autres rôles vous ont envoyé.
+        Ensuite, répondez à ce que les autres rôles vous ont envoyé. Enfin, vérifiez et
+        téléchargez votre journal des décisions. En parallèle, faites le tour des tables
+        avec le chef d’équipe et saisissez les principaux risques de chaque sous-équipe
+        avec leur responsable.
     do:
-      - {wait: 1.0}
+      - click: {target: {css: {en: "button.c2o-outline__row:has-text('Estimate the cost and its confidence')", fr: "button.c2o-outline__row:has-text('Estimer le coût et son niveau de confiance')"}}}
+      - click: {target: {css: "[data-testid=guide-open]"}}
+      - wait: 2.5
+      - highlight: {target: {css: {en: "button.c2o-outline__row:has-text('Answer what other roles sent you') >> nth=-1", fr: "button.c2o-outline__row:has-text('Répondre à ce que les autres rôles vous ont envoyé') >> nth=-1"}}, seconds: 2.5}
+      - highlight: {target: {css: {en: "button.c2o-outline__row:has-text('Check and download your decision log') >> nth=-1", fr: "button.c2o-outline__row:has-text('Vérifier et télécharger votre journal des décisions') >> nth=-1"}}, seconds: 2.5}
 
   - id: people
     title: {en: "Who to talk to in the first hour", fr: "À qui parler pendant la première heure"}
@@ -166,4 +194,5 @@ steps:
         Pendant la première heure, parlez au chef d’équipe des risques déjà connus, puis
         à chaque sous-équipe de son premier risque et de son équipement le plus coûteux.
     do:
-      - {wait: 1.0}
+      - click: {target: {role: button, name: Seats, exact: true}}
+      - highlight: {target: {css: "[data-testid=role-team_leader]"}, seconds: 3}

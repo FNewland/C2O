@@ -59,7 +59,7 @@ del compute addresses describe "$LB_IP" --global -- compute addresses delete "$L
 log "Load balancer back end"
 tool_keys="$(awk 'NF{print $1}' <<<"$TOOLS")"
 # shellcheck disable=SC2086  # tool_keys is a plain word list
-for b in "$BE_PORTAL" "$BE_OPS" "$BE_PLAN" "$BE_SIM" "$BE_LINK" $(printf "$PREFIX-be-%s " $tool_keys); do
+for b in "$BE_PORTAL" "$BE_OPS" "$BE_PLAN" "$BE_SIM" "$BE_LINK" "$BE_WAKE" $(printf "$PREFIX-be-%s " $tool_keys); do
     del compute backend-services describe "$b" --global -- compute backend-services delete "$b" --global
 done
 # shellcheck disable=SC2086
@@ -68,6 +68,7 @@ for h in "$HC_PORTAL" "$HC_OPS" "$HC_PLAN" "$HC_SIM" "$HC_LINK" $(printf "$PREFI
 done
 del compute security-policies describe "$ARMOR" -- compute security-policies delete "$ARMOR"
 # The public site: its backend bucket, then the bucket and every file in it.
+del compute network-endpoint-groups describe "$NEG_WAKE" --region="$REGION" -- compute network-endpoint-groups delete "$NEG_WAKE" --region="$REGION"
 del compute backend-buckets describe "$BE_SITE" -- compute backend-buckets delete "$BE_SITE"
 if gcloud storage buckets describe "gs://$SITE_BUCKET" --format='value(name)' >/dev/null 2>&1; then
     info "deleting: gs://$SITE_BUCKET and its files (the public site; rebuild with c2o site build)"

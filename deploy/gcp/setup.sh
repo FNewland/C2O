@@ -644,9 +644,46 @@ if [ "$CONTROLLER" = yes ]; then
     ctl_build_sa="$(gcloud projects describe "$PROJECT" --format='value(projectNumber)')-compute@developer.gserviceaccount.com"
     retry gcloud projects add-iam-policy-binding "$PROJECT" --member="serviceAccount:$ctl_build_sa" \
         --role=roles/cloudbuild.builds.builder --condition=None --quiet >/dev/null
+    # The wake page's backend service is created before the function is deployed, because the
+    # function is told that backend's sign-in audience (deploy_controller reads its id).
+    if [ -n "$WAKE_USERS" ]; then
+        if ! exists compute backend-services describe "$BE_WAKE" --global; then
+            gcloud compute backend-services create "$BE_WAKE" --global --load-balancing-scheme=EXTERNAL_MANAGED >/dev/null
+        fi
+    fi
     deploy_controller
     retry gcloud functions add-invoker-policy-binding "$CTL_FN" --region="$REGION" \
         --member="serviceAccount:$SA_CTL_EMAIL" >/dev/null
+    # Wake page (README "Wake page"): https://$HOST_APP/wake reaches the same function through
+    # the load balancer, with sign-in (IAP) on and only WAKE_USERS admitted. The function still
+    # refuses unauthenticated calls: IAP's own service agent is the only new invoker, and the
+    # function checks IAP's signed header and the account's name itself.
+    if [ -n "$WAKE_USERS" ]; then
+        log "Wake page: https://$HOST_APP/wake for $WAKE_USERS"
+        if ! gcloud compute network-endpoint-groups describe "$NEG_WAKE" --region="$REGION" --format='value(name)' >/dev/null 2>&1; then
+            gcloud compute network-endpoint-groups create "$NEG_WAKE" --region="$REGION" \
+                --network-endpoint-type=serverless --cloud-run-service="$CTL_FN" >/dev/null
+        fi
+        if ! gcloud compute backend-services describe "$BE_WAKE" --global --format='value(backends[].group)' \
+                | grep -q "$NEG_WAKE"; then
+            gcloud compute backend-services add-backend "$BE_WAKE" --global \
+                --network-endpoint-group="$NEG_WAKE" --network-endpoint-group-region="$REGION" >/dev/null
+        fi
+        gcloud compute backend-services update "$BE_WAKE" --global --iap=enabled >/dev/null
+        gcloud beta services identity create --service=iap.googleapis.com --project="$PROJECT" >/dev/null 2>&1 \
+            || warn "could not confirm IAP's service agent (gcloud beta missing?). If https://$HOST_APP/wake answers 'access denied' after sign-in, run: gcloud components install beta, then this script again."
+        iap_agent="service-$(gcloud projects describe "$PROJECT" --format='value(projectNumber)')@gcp-sa-iap.iam.gserviceaccount.com"
+        retry gcloud run services add-iam-policy-binding "$CTL_FN" --region="$REGION" \
+            --member="serviceAccount:$iap_agent" --role=roles/run.invoker >/dev/null
+        for u in $(printf '%s' "$WAKE_USERS" | tr ',;' '  '); do
+            case "$u" in *@"$DOMAIN") ;; *) warn "wake page: $u is not an @$DOMAIN account; the sign-in will refuse it." ;; esac
+            gcloud iap web add-iam-policy-binding --resource-type=backend-services --service="$BE_WAKE" \
+                --member="user:$u" --role=roles/iap.httpsResourceAccessor --condition=None >/dev/null
+        done
+        info "wake page ready once the URL map below is imported"
+    elif exists compute backend-services describe "$BE_WAKE" --global; then
+        warn "WAKE_USERS is empty but $BE_WAKE exists: the function now answers 404 on /wake. Set WAKE_USERS again, or leave it."
+    fi
     ctl_uri="$(gcloud functions describe "$CTL_FN" --region="$REGION" --format='value(serviceConfig.uri)')"
     [ -n "$ctl_uri" ] || die "the function $CTL_FN has no URL (deploy failed?)"
     sched_args=(--location="$REGION" --schedule="*/5 * * * *" --time-zone=Etc/UTC --uri="$ctl_uri"
@@ -729,6 +766,15 @@ if [ "$CONTROLLER" = yes ] && [ "$PUBLIC_SITE" = yes ]; then
     path: /asleep/index.html
     overrideResponseCode: 503"
 fi
+# The wake page lives on the welcome page's host, so the owner's sign-in there covers it.
+wake_rule=""
+if [ "$CONTROLLER" = yes ] && [ -n "$WAKE_USERS" ]; then
+    wake_rule="    pathRules:
+      - paths:
+        - /wake
+        - /wake/*
+        service: $(bs "$BE_WAKE")"
+fi
 cat > "$tmp/urlmap.yaml" <<EOF
 name: $URLMAP
 defaultUrlRedirect:
@@ -760,6 +806,7 @@ pathMatchers:
 $apex_matcher
   - name: portal
     defaultService: $(bs "$BE_PORTAL")
+$wake_rule
   - name: ops
     defaultService: $(bs "$BE_OPS")
     pathRules:

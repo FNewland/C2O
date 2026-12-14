@@ -2,17 +2,16 @@
 # what the tool does not export, and where each goes in the report template. Homework of week 4
 # (opens with the week 4 notice, 1 February). V-SCDF-15 goes deeper into the review package.
 #
-# CAPTURE AFTER WP6 LANDS: the decision-log export (person, date range) and the review-package
-# export are being reworked; WP7's task "Export what the PDR needs" points at Export › Design
-# reviews › PDR review data pack (ZIP). The ``do`` actions are placeholders; each step's ``capture``
-# says what must be on screen. Then validate, a silent take, and remove ``hold``.
+# Filmed as Systems at the end of week 5 (room_seed.py, stage S4). A headless browser cannot open a
+# ZIP or a PDF: the document panel (video/c2ovideo/doc_seed.py) shows the real pack's INDEX.md and
+# docs/pdr.md, and the report template's own lines (templates/pdr_brief.<lang>.md). Silent takes EN
+# and FR passed on 13 December 2026 (video/HELD_TAKES_2026-12-13.md).
 id: V-SCDF-26
 new_id: NEW-EXPORT-02
 week: 5
 length_min: 5
 audience: all
-waits_on: [WP6]
-hold: "WP6 landed on 11 December: write the browser actions against Export › Design Reviews › PDR review data pack and the decision-log export, then check with a silent take"
+waits_on: []
 title:
   en: "Exporting content from SpaceCDF for the PDR"
   fr: "Exporter depuis SpaceCDF pour la PDR"
@@ -31,7 +30,22 @@ sources:
   - design/frontend/src/components/ExportsPanel.tsx
 
 setup:
-  - {goto: {app: spacecdf, path: '/?lang={lang}'}}
+  - python: {call: "video/c2ovideo/room_seed.py:room", app: spacecdf, save: study, kwargs: {role: systems_engineer, stage: S4, week: 5, after: "licensing ledger negotiations price"}}
+  - goto: {app: spacecdf, path: "/?lang={lang}", settle: 0.5}
+  - storage: {key: scdf.client_id, value: vidana}
+  - storage: {key: spacecdf-username, value: Ana Testperson}
+  - goto: {app: spacecdf, path: "/?study=${study}&lang={lang}", settle: 3}
+  # the filmed person's own decision records in this browser's logbook (room_seed.CLASS1_RECORDS)
+  - python: {call: "video/c2ovideo/room_seed.py:records_b64", args: ["${lang}"], save: recs}
+  - js: "(async () => { const recs = JSON.parse(decodeURIComponent(escape(atob('${recs}')))); for (const r of recs) { await fetch('/api/logbook/entries', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json', 'X-C2O-Client': 'vidana', 'X-C2O-Name': encodeURIComponent('Ana Testperson')}, body: JSON.stringify({kind: 'decision', tool: 'design', lang: '${lang}', text: '-', record: r, context: {study_id: '${study}', level: 0}})}); } })()"
+  # what the headless browser downloads but cannot open: read off camera, shown in the document panel
+  - python: {call: "video/c2ovideo/doc_seed.py:pack_file", app: spacecdf, save: index, args: [client, "${study}", pdr, "${lang}", INDEX.md]}
+  - python: {call: "video/c2ovideo/doc_seed.py:pack_file", app: spacecdf, save: records, args: [client, "${study}", pdr, "${lang}", docs/pdr.md, {en: "### Decision records", fr: "### Registre des décisions"}, "## 6."]}
+  - python: {call: "video/c2ovideo/doc_seed.py:template", save: report, args: [pdr_brief, "${lang}", "**2.", "## "]}
+  - python: {call: "video/c2ovideo/doc_seed.py:doc_js", args: [], save: docjs}
+  - reload: 2.5
+  - wait_for: {css: "[data-testid=guide-current]"}
+  - js: "${docjs}"
 
 steps:
   - id: pack
@@ -57,7 +71,13 @@ steps:
         encore, ce qui vous fait une liste de contrôle pour la dernière semaine avant la
         revue.
     do:
-      - {wait: 1.0}
+      - click: {target: {role: button, name: Export, exact: true}}
+      - highlight: {target: {role: button, name: {en: "PDR review data pack: ZIP", fr: "Dossier de revue PDR: ZIP"}}, seconds: 2.5}
+      - click: {target: {role: button, name: {en: "PDR review data pack: ZIP", fr: "Dossier de revue PDR: ZIP"}}, settle: 2}
+      - js: {en: "__vdoc('PDR_${study}.zip  ›  INDEX.md', '${index}')", fr: "__vdoc('PDR_${study}.zip  ›  INDEX.md', '${index}')"}
+      - wait: 1
+      - highlight: {target: {css: "#vdoc [data-t*='docs/pdr.docx']"}, seconds: 2.5, point: false}
+      - highlight: {target: {css: {en: "#vdoc [data-t^='## Open items']", fr: "#vdoc [data-t^='## Points ouverts']"}}, seconds: 3, point: false}
     question:
       type: multichoice
       text:
@@ -93,7 +113,10 @@ steps:
         notes. Utilisez ces tableaux exportés dans le rapport. Une capture d’écran de
         l’outil se lit mal et devient fausse dès qu’un nombre change.
     do:
-      - {wait: 1.0}
+      - highlight: {target: {css: "#vdoc [data-t*='master_budget.xlsx']"}, seconds: 2.4, point: false}
+      - highlight: {target: {css: "#vdoc [data-t*='data/requirements.csv']"}, seconds: 2.4, point: false}
+      - highlight: {target: {css: "#vdoc [data-t*='documents/Diagrams.docx']"}, seconds: 2.4, point: false}
+      - highlight: {target: {css: "#vdoc [data-t*='Trade_off_report.docx']"}, seconds: 2.4, point: false}
     question:
       type: truefalse
       text:
@@ -110,19 +133,27 @@ steps:
     say:
       en: >-
         The decision records carry the reasons behind your design: the question, the
-        options, the criteria, the choice and why. The pack lists the team's records by
-        review and by role. Your own records come from your logbook, exported as you do
+        options, the criteria, the choice and why. The pack lists the team's records, each
+        with its reason. Your own records come from your logbook, exported as you do
         every week. When the report says why you chose an option, quote the record, so
         the reason on paper is the one you gave at the time.
       fr: >-
         Les fiches de décision portent les raisons de votre conception : la question,
         les options, les critères, le choix et sa raison. Le dossier énumère les fiches
-        de l’équipe par revue et par rôle. Les vôtres viennent de votre journal de bord,
+        de l’équipe, chacune avec sa raison. Les vôtres viennent de votre journal de bord,
         exporté comme chaque semaine. Quand le rapport explique pourquoi vous avez
         choisi une option, citez la fiche : la raison écrite est alors celle que vous
         avez donnée sur le moment.
     do:
-      - {wait: 1.0}
+      - js: "__vdoc('PDR_${study}.zip  ›  docs/pdr.md', '${records}')"
+      - wait: 1
+      - highlight: {target: {css: "#vdoc [data-t^='### ']"}, seconds: 3, point: false}
+      - wait: 11
+      - js: "__vdocClose()"
+      - press: Escape
+      - click: {target: {role: button, name: Seats, exact: true}}
+      - click: {target: {role: tab, name: Decision log}}
+      - highlight: {target: {css: "li.c2o-card >> nth=0"}, seconds: 3}
 
   - id: write
     title: {en: "What the tool does not export", fr: "Ce que l’outil n’exporte pas"}
@@ -142,7 +173,14 @@ steps:
         propres mots, vos réponses aux deux actions du comité après la revue, et la note
         sur l’usage de l’IA. Convenez de qui rédige chaque partie avant la revue.
     do:
-      - {wait: 1.0}
+      - click: {target: {role: button, name: Close, exact: true}}
+      - js: {en: "__vdoc('PDR brief: report template (pdr_brief)', '${report}')", fr: "__vdoc('Consignes de la PDR : gabarit du rapport (pdr_brief)', '${report}')"}
+      - wait: 1
+      - highlight: {target: {css: "#vdoc [data-t^='- 2.2']"}, seconds: 2.2, point: false}
+      - highlight: {target: {css: "#vdoc [data-t^='- 2.4']"}, seconds: 2.2, point: false}
+      - highlight: {target: {css: "#vdoc [data-t^='- 2.6']"}, seconds: 2.2, point: false}
+      - highlight: {target: {css: "#vdoc [data-t^='- 2.7']"}, seconds: 2.2, point: false}
+      - highlight: {target: {css: "#vdoc [data-t^='12.']"}, seconds: 2.2, point: false}
     question:
       type: multichoice
       text:
@@ -173,4 +211,8 @@ steps:
         diapositives au chef d’équipe à temps pour le diaporama commun, dû à midi le
         jour de la revue.
     do:
-      - {wait: 1.0}
+      - highlight: {target: {css: "#vdoc [data-t^='- 2.3']"}, seconds: 2.4, point: false}
+      - highlight: {target: {css: "#vdoc [data-t^='- 2.4']"}, seconds: 2.2, point: false}
+      - highlight: {target: {css: "#vdoc [data-t^='- 2.5']"}, seconds: 2.4, point: false}
+      - highlight: {target: {css: "#vdoc [data-t^='- 2.6']"}, seconds: 2.4, point: false}
+      - highlight: {target: {css: "#vdoc [data-t^='11.']"}, seconds: 3, point: false}

@@ -282,12 +282,13 @@ def when_text(start: datetime, end: datetime, lang: str) -> str:
 ASLEEP_CSS = """body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#0f1115;color:#e8eaed}
 main{max-width:40rem;margin:0 auto;padding:3rem 1.25rem}
 h1{font-size:1.5rem;margin:0 0 1rem}section+section{margin-top:2.5rem;padding-top:2rem;border-top:1px solid #3a3f4b}
-a{color:#8ab4f8}p{margin:.5rem 0}.next{font-weight:600}
+a{color:#8ab4f8}p{margin:.5rem 0}.next{font-weight:600}.staff{font-size:.875rem;margin-top:1.25rem}
 @media (prefers-color-scheme:light){body{background:#fff;color:#1b1d22}a{color:#1a56c4}section+section{border-color:#c9ccd3}}
 """
 
 
-def asleep_html(next_slot: tuple[datetime, datetime, str] | None, *, site: str, contact: str) -> str:
+def asleep_html(next_slot: tuple[datetime, datetime, str] | None, *, site: str, contact: str,
+                wake_url: str | None = None) -> str:
     """The plain page shown on the signed-in hosts while every VM is off. No script, no inline
     style (the site's Content-Security-Policy), English then French."""
     e = escape
@@ -311,6 +312,9 @@ def asleep_html(next_slot: tuple[datetime, datetime, str] | None, *, site: str, 
                     f'<a href="https://{e(site)}/">{e(site)}</a>.</p>'
                     f'<p>Pour utiliser la plateforme en dehors d’une séance, écrivez à Franz Newland : '
                     f'<a href="mailto:{e(contact)}">{e(contact)}</a>.</p>')
+        if wake_url:   # sign-in and a named account are needed past this link (the wake page)
+            more += (f'<p class="staff"><a href="{e(wake_url)}">'
+                     f'{"Course staff: start the platform" if lang == "en" else "Équipe du cours : démarrer la plateforme"}</a></p>')
         parts.append(f'<section lang="{lang}"><h1>{h}</h1><p>{intro}</p>{nxt}{more}</section>')
     return ("<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
             "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"

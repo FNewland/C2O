@@ -16,16 +16,25 @@ Everything it needs comes from environment variables set at deploy time (common.
 ``deploy_controller``). It uses only the standard library and the metadata server's token.
 ``c2o_registry/`` is copied next to this file when it is deployed.
 
+The same function serves the wake page (README "Wake page"): ``https://app.<domain>/wake``,
+reached only through the load balancer and Google sign-in (IAP), for the accounts named in
+``C2O_WAKE_USERS``. It writes the same ``override.json`` entry as ``c2o up --for`` and runs the
+controller at once, so the platform can be started from a browser while every VM is off.
+
 Local use (no Google): ``python3 main.py --dry-run --timetable t.json [--control c.json]
 [--actual ground=RUNNING,sim=TERMINATED] [--now 2027-03-22T21:40:00Z]`` prints the decision.
 """
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
+import html
 import json
 import os
 import sys
+import time
+from datetime import timedelta
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -55,6 +64,9 @@ def cfg_from_env(env=None) -> dict:
         "control_bucket": env.get("C2O_CONTROL_BUCKET", ""), "site_bucket": env.get("C2O_SITE_BUCKET", ""),
         "sim_mode": env.get("C2O_SIM_MODE", "cloud"), "voice": env.get("C2O_VOICE", "yes") == "yes",
         "domain": env.get("C2O_DOMAIN", "c2o.live"), "contact": env.get("C2O_CONTACT", "franz.newland@gmail.com"),
+        # The wake page: off unless all three are set (setup.sh sets them when WAKE_USERS is not empty).
+        "wake_users": [u.strip().lower() for u in env.get("C2O_WAKE_USERS", "").replace(";", " ").split() if u.strip()],
+        "wake_audience": env.get("C2O_WAKE_AUDIENCE", ""), "wake_origin": env.get("C2O_WAKE_ORIGIN", ""),
     }
 
 
@@ -166,7 +178,7 @@ def run_once(io, now, cfg: dict, *, dry_run: bool = False) -> dict:
     asleep_hash = (prev or {}).get("asleep_hash")
     if cfg.get("site_bucket") and not dry_run:
         page = controller.asleep_html(controller.next_public_slot(placed, now), site=cfg["domain"],
-                                      contact=cfg["contact"]).encode()
+                                      contact=cfg["contact"], wake_url=wake_url(cfg)).encode()
         h = hashlib.sha256(page).hexdigest()[:16]
         if h != asleep_hash:
             try:
@@ -187,9 +199,208 @@ def run_once(io, now, cfg: dict, *, dry_run: bool = False) -> dict:
     return status
 
 
+# ── the wake page ─────────────────────────────────────────────────────
+IAP_KEYS_URL = "https://www.gstatic.com/iap/verify/public_key-jwk"
+IAP_ISSUER = "https://cloud.google.com/iap"
+WAKE_HOURS = (1, 3)
+_iap_keys: dict = {"at": 0.0, "keys": {}}
+
+
+def wake_enabled(cfg: dict) -> bool:
+    return bool(cfg.get("wake_users") and cfg.get("wake_audience") and cfg.get("wake_origin"))
+
+
+def wake_url(cfg: dict) -> str | None:
+    return f"{cfg['wake_origin']}/wake" if wake_enabled(cfg) else None
+
+
+def _b64(part: str) -> bytes:
+    return base64.urlsafe_b64decode(part + "=" * (-len(part) % 4))
+
+
+def iap_keys(max_age: float = 3600.0) -> dict:
+    """Google's public keys for IAP's signed header, by key id (cached for an hour)."""
+    if time.time() - _iap_keys["at"] > max_age or not _iap_keys["keys"]:
+        with urllib.request.urlopen(IAP_KEYS_URL, timeout=10) as r:
+            _iap_keys.update(at=time.time(), keys={k["kid"]: k for k in json.load(r).get("keys", [])})
+    return _iap_keys["keys"]
+
+
+def iap_email(token: str, audience: str, keys: dict, now: float | None = None) -> str:
+    """The signed-in e-mail address from IAP's header (X-Goog-IAP-JWT-Assertion), after checking
+    its ES256 signature, audience, issuer and times. Raises ValueError when anything is wrong."""
+    from cryptography.exceptions import InvalidSignature
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.asymmetric import ec
+    from cryptography.hazmat.primitives.asymmetric.utils import encode_dss_signature
+
+    try:
+        h64, p64, s64 = token.split(".")
+        head, claims, sig = json.loads(_b64(h64)), json.loads(_b64(p64)), _b64(s64)
+    except (ValueError, AttributeError) as e:
+        raise ValueError("not a signed header") from e
+    jwk = keys.get(head.get("kid"))
+    if head.get("alg") != "ES256" or not jwk or jwk.get("crv") != "P-256" or len(sig) != 64:
+        raise ValueError("unknown key or algorithm")
+    pub = ec.EllipticCurvePublicNumbers(int.from_bytes(_b64(jwk["x"]), "big"), int.from_bytes(_b64(jwk["y"]), "big"),
+                                        ec.SECP256R1()).public_key()
+    der = encode_dss_signature(int.from_bytes(sig[:32], "big"), int.from_bytes(sig[32:], "big"))
+    try:
+        pub.verify(der, f"{h64}.{p64}".encode(), ec.ECDSA(hashes.SHA256()))
+    except InvalidSignature as e:
+        raise ValueError("bad signature") from e
+    now = time.time() if now is None else now
+    if claims.get("aud") != audience or claims.get("iss") != IAP_ISSUER:
+        raise ValueError("wrong audience or issuer")
+    if not (float(claims.get("iat", 0)) - 60 <= now <= float(claims.get("exp", 0)) + 60):
+        raise ValueError("expired")
+    email = str(claims.get("email", "")).strip().lower()
+    if not email:
+        raise ValueError("no e-mail address")
+    return email
+
+
+def wake_override(cur: dict | None, now, *, hours: int, sim: bool, by: str) -> dict:
+    """override.json after "wake for N hours": what ``c2o up --for Nh [--sim]`` writes."""
+    out = {k: v for k, v in (cur or {}).items() if k in ("up", "down", "paused")}
+    out.pop("down", None)
+    out["up"] = {"until": tz.utc_iso(now + timedelta(hours=hours)), "sim": bool(sim), "by": by}
+    return {"c2o_registry": 1, "kind": "override", **out}
+
+
+def wake_release(cur: dict | None) -> dict:
+    """override.json after "back to the timetable": the wake is dropped, nothing else changes."""
+    out = {k: v for k, v in (cur or {}).items() if k in ("down", "paused")}
+    return {"c2o_registry": 1, "kind": "override", **out}
+
+
+WAKE_CSS = """body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#0f1115;color:#e8eaed}
+main{max-width:42rem;margin:0 auto;padding:2.5rem 1.25rem}h1{font-size:1.5rem;margin:0 0 1rem}h2{font-size:1.1rem;margin:2rem 0 .5rem}
+table{border-collapse:collapse}td,th{padding:.25rem 1rem .25rem 0;text-align:left}a{color:#8ab4f8}
+button{font:inherit;padding:.55rem 1rem;margin:.25rem .5rem .25rem 0;border-radius:6px;border:1px solid #8ab4f8;background:#1a2b4a;color:#e8eaed;cursor:pointer}
+button.quiet{background:transparent;border-color:#5f6673}label{display:block;margin:.5rem 0}.note{color:#aab0bb}.msg{padding:.5rem .75rem;border-left:3px solid #8ab4f8;background:#161a22}
+@media (prefers-color-scheme:light){body{background:#fff;color:#1b1d22}a{color:#1a56c4}button{background:#e8f0fe;color:#1b1d22;border-color:#1a56c4}
+button.quiet{background:transparent;border-color:#8a8f99}.note{color:#555b66}.msg{background:#f2f5fa;border-color:#1a56c4}}
+"""
+_VM_NAMES = {"ground": "Welcome page, mission control, SpaceCDF and the tools", "sim": "Simulator", "voice": "Voice loops"}
+_STATE = {"RUNNING": "on", "PROVISIONING": "starting", "STAGING": "starting", "STOPPING": "stopping",
+          "SUSPENDING": "stopping", "TERMINATED": "off", "STOPPED": "off", "SUSPENDED": "off", "NONE": "not created"}
+
+
+def wake_html(cfg: dict, email: str, now, *, actual: dict, override: dict | None, tt: dict | None,
+              message: str = "") -> str:
+    e = html.escape
+    zone = tz.zone((tt or {}).get("time_zone"))
+
+    def local(t) -> str:
+        return t.astimezone(zone).strftime("%H:%M on %A %-d %B")
+
+    rows = "".join(f"<tr><th scope=\"row\">{e(_VM_NAMES[vm])}</th><td>{e(_STATE.get(actual.get(vm, ''), 'unknown'))}</td></tr>"
+                   for vm in controller.VMS if vm != "voice" or cfg["voice"])
+    up = (override or {}).get("up") or {}
+    until = None
+    try:
+        until = tz.parse(up["until"]) if up.get("until") else None
+    except ValueError:
+        pass
+    if until and now < until:
+        held = (f"<p>Kept awake until <strong>{e(local(until))}</strong>"
+                f"{', with the simulator' if up.get('sim') else ''}. After that the timetable decides.</p>"
+                "<form method=\"post\" action=\"/wake\"><button class=\"quiet\" name=\"do\" value=\"release\">"
+                "Back to the timetable now</button></form>")
+    else:
+        held = "<p>No wake is in force: the timetable decides what runs.</p>"
+    nxt = None
+    try:
+        nxt = controller.next_public_slot(timetable.placed((tt or {}).get("slots") or [], zone), now)
+    except Exception:  # noqa: BLE001 -- a bad timetable must not hide the buttons
+        pass
+    nxt_p = (f"<p class=\"note\">Next timetabled session: {e(controller.when_text(nxt[0], nxt[1], 'en'))}.</p>" if nxt else
+             "<p class=\"note\">No timetabled session is planned.</p>")
+    paused = ("<p class=\"msg\">The timetable is paused (c2o schedule pause): nothing starts or stops until "
+              "<code>c2o schedule resume</code>, and the buttons below have no effect.</p>" if (override or {}).get("paused") else "")
+    buttons = "".join(f"<button name=\"hours\" value=\"{h}\">Wake for {h} hour{'s' if h > 1 else ''}</button>" for h in WAKE_HOURS)
+    sim_box = ("<label><input type=\"checkbox\" name=\"sim\" value=\"1\"> Start the simulator as well "
+               "(needed to build or check breakpoints and to practise a session)</label>" if cfg["sim_mode"] == "cloud" else "")
+    msg = f"<p class=\"msg\" role=\"status\">{e(message)}</p>" if message else ""
+    app = e(cfg["wake_origin"])
+    return ("<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
+            "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
+            "<meta name=\"robots\" content=\"noindex\"><title>C2O: wake the platform</title>"
+            f"<style>{WAKE_CSS}</style></head><body><main><h1>Wake the platform</h1>{msg}{paused}"
+            f"<table>{rows}</table>{held}{nxt_p}"
+            f"<h2>Start it now</h2><form method=\"post\" action=\"/wake\"><input type=\"hidden\" name=\"do\" value=\"up\">"
+            f"{sim_box}{buttons}</form>"
+            "<p class=\"note\">The pages answer three to five minutes after a wake. It ends by itself at the time shown; "
+            "a timetabled session that is running then carries on.</p>"
+            f"<h2>Once it is awake</h2><p><a href=\"{app}/admin\">Today</a> · <a href=\"{app}/teach\">Instructor view</a> · "
+            f"<a href=\"{app}/wake\">Refresh this page</a></p>"
+            f"<p class=\"note\">Signed in as {e(email)}.</p></main></body></html>\n")
+
+
+def _resp(body: str, code: int = 200, ctype: str = "text/html; charset=utf-8", extra: dict | None = None):
+    return (body, code, {"Content-Type": ctype, "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff",
+                         "X-Frame-Options": "DENY", "Referrer-Policy": "same-origin", **(extra or {})})
+
+
+def wake(request, cfg: dict, io, now, keys=None):
+    """GET /wake shows the page; POST /wake wakes (do=up, hours=1|3, sim=1) or releases (do=release).
+    Only an address in C2O_WAKE_USERS, proven by IAP's signed header, gets past the first lines."""
+    if not wake_enabled(cfg):
+        return _resp("Not found\n", 404, "text/plain; charset=utf-8")
+    try:
+        email = iap_email(request.headers.get("X-Goog-IAP-JWT-Assertion", ""), cfg["wake_audience"],
+                          iap_keys() if keys is None else keys)
+    except Exception:  # noqa: BLE001 -- whatever is wrong with the header, the answer is the same
+        return _resp("Sign in through the load balancer\n", 403, "text/plain; charset=utf-8")
+    if email not in cfg["wake_users"]:
+        return _resp("This account may not wake the platform\n", 403, "text/plain; charset=utf-8")
+    cb = cfg["control_bucket"]
+    message = ""
+    if request.method == "POST":
+        # A form on another site cannot do this with the owner's sign-in cookie.
+        if request.headers.get("Origin", "") != cfg["wake_origin"]:
+            return _resp("Use the buttons on the wake page\n", 403, "text/plain; charset=utf-8")
+        form = request.form
+        cur = io.read(cb, "override.json")
+        if form.get("do") == "release":
+            new = wake_release(cur)
+        elif form.get("do") == "up" and form.get("hours") in {str(h) for h in WAKE_HOURS}:
+            new = wake_override(cur, now, hours=int(form["hours"]), sim=form.get("sim") == "1" and cfg["sim_mode"] == "cloud",
+                                by=f"wake-page:{email}")
+        else:
+            return _resp("Unknown request\n", 400, "text/plain; charset=utf-8")
+        io.write(cb, "override.json", json.dumps(new).encode(), "application/json")
+        run_once(io, now, cfg)                      # start (or stop) now, not at the next five-minute run
+        return _resp("", 303, extra={"Location": "/wake?done=" + ("release" if form.get("do") == "release" else "up")})
+    elif request.method != "GET":
+        return _resp("Method not allowed\n", 405, "text/plain; charset=utf-8")
+    done = request.args.get("done", "")
+    if done == "up":
+        message = "Wake recorded. The machines are starting; the pages answer in three to five minutes."
+    elif done == "release":
+        message = "The wake is dropped. Anything the timetable does not want now is stopping."
+    actual = {}
+    for vm, name in cfg["vms"].items():
+        try:
+            actual[vm] = io.status(name)
+        except Exception:  # noqa: BLE001
+            actual[vm] = "UNKNOWN"
+    ovr = tt = None
+    try:
+        ovr, tt = io.read(cb, "override.json"), io.read(cb, "timetable.json")
+    except Exception:  # noqa: BLE001
+        message = message or "The control bucket could not be read; the states below may be out of date."
+    return _resp(wake_html(cfg, email, now, actual=actual, override=ovr, tt=tt, message=message))
+
+
 def tick(request=None):
-    """The HTTP entry point (Cloud Run functions, functions-framework)."""
+    """The HTTP entry point (Cloud Run functions, functions-framework): Cloud Scheduler's call
+    every five minutes, and the wake page under /wake."""
     cfg = cfg_from_env()
+    path = getattr(request, "path", "/") or "/"
+    if path == "/wake" or path.startswith("/wake/"):
+        return wake(request, cfg, GoogleIO(cfg), tz.now_utc())
     status = run_once(GoogleIO(cfg), tz.now_utc(), cfg)
     body = json.dumps({k: status[k] for k in ("at", "wanted", "actual", "done", "warnings", "reason")})
     return (body, 200, {"Content-Type": "application/json", "Cache-Control": "no-store"})

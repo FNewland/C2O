@@ -24,6 +24,8 @@ sources:
 
 setup:
   - python: {call: "video/c2ovideo/helpers.py:seed_spacecdf_eosat", app: spacecdf, save: study}
+  # the team's S-band link (V-DES-10's numbers); without a band the tool opens on the UHF preset of a nano class
+  - api: {app: spacecdf, method: PATCH, path: "/api/studies/${study}/mission", json: {link: {band: S}}}
   - goto: {app: spacecdf, path: "/?study=${study}&lang={lang}", settle: 2}
   - fill: {target: "input", text: {en: "Kai (Communications)", fr: "Kai (Télécommunications)"}}
   - click: {target: {role: button, name: Join, exact: true}, instant: true}
@@ -48,6 +50,7 @@ steps:
         distance jusqu’à une station sol à dix degrés d’élévation : environ dix-sept cents
         kilomètres depuis une orbite à cinq cents kilomètres.
     do:
+      - show_everything: {}
       - click: {role: tab, name: Analyses}
       - wait: 1.0
       - click: {css: "[data-where='analyses:link_budget']"}

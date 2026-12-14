@@ -13,7 +13,7 @@ week: 9
 length_min: 6
 audience: [flight_director]
 waits_on: [WP5]
-hold: "WP5 landed on 11 December: write the browser actions against mission control with a class registry (crew bar, command key, observer view), then check with a silent take"
+hold: "not filmed: the capture pipeline cannot yet film mission control with a class registry. Every take is one anonymous browser, while the crew bar, the command key and the observer view need each browser to carry an invented person's IAP e-mail (SMO_SEATS=iap), and 'stack up sim' starts the MCS without SMO_REGISTRY_FIXTURE and SMO_REGISTRY_NOW. Needs: identity headers per take in capture.py and a registry mode in stack.py, then write the do actions (they are placeholders) and take EN and FR (HELD_TAKES_2026-12-13.md) The voice loops panel also needs a LiveKit server (LIVEKIT_URL), which the capture stack does not run."
 title:
   en: "At the console: Flight Director"
   fr: "À la console : Directeur de vol"

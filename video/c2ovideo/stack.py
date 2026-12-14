@@ -162,10 +162,16 @@ def up_spacecdf() -> dict:
     (d / "data").mkdir(parents=True)
     dist = frontend / "dist"
     pkgs = DESIGN_PACKAGES
-    env = dict(os.environ,
+    # the course's logbook hold (INSTRUCTOR_RUNBOOK.md, ground.env): the logbook footer the videos
+    # film says "kept until 14 May 2027", as V-SCDF-01 narrates, not "48 h after your last entry"
+    keep = os.environ.get("SMO_LOGBOOK_KEEP_UNTIL", "2027-05-14")
+    # an instructor list, as on the course server: nobody in the filmed browser is instructor and
+    # nobody can become one, but the video seeds (room_seed.py) set the class's week as the
+    # invented instructor of the fixtures, through the IAP header, as the course instructor does
+    env = dict(os.environ, SMO_LOGBOOK_KEEP_UNTIL=keep,
                PYTHONPATH=os.pathsep.join([str(DESIGN / "packages" / p / "src") for p in pkgs] + [str(DESIGN)]),
                DATABASE_URL=f"sqlite+aiosqlite:///{d / 'video.db'}", SPACECDF_STATIC_DIR=str(dist),
-               SPACECDF_DATA_DIR=str(d / "data"), SMO_LOGBOOK_DIR=str(d / "logbook"), SPACECDF_INSTRUCTORS="")
+               SPACECDF_DATA_DIR=str(d / "data"), SMO_LOGBOOK_DIR=str(d / "logbook"), SPACECDF_INSTRUCTORS=INSTRUCTOR)
     pid = _spawn("spacecdf", [py, "-m", "uvicorn", "spacecdf_server.app:app", "--host", "127.0.0.1",
                               "--port", str(port), "--log-level", "warning"], env, DESIGN)
     ok = _wait(f"http://127.0.0.1:{port}/api/health", 90) or _wait(f"http://127.0.0.1:{port}/", 30)
@@ -227,6 +233,9 @@ def up_sim() -> dict:
                 pass
     return out
 
+
+#: the invented instructor of the video seeds (the fixture account of sim/tests/test_e2e_browser)
+INSTRUCTOR = "instructor.demo@c2o.live"
 
 SIM_PACKAGES = ["smo-common", "smo-simulator", "smo-mcs", "smo-planner", "smo-rfsim", "smo-link", "smo-gateway"]
 DESIGN_PACKAGES = ["spacecdf-common", "spacecdf-kb", "spacecdf-agents", "spacecdf-ai", "spacecdf-server"]

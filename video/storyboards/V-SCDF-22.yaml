@@ -89,7 +89,7 @@ steps:
           text: {en: "GO. Every must-pass criterion passes; cost judged on the priced project. Actions from the open-item register: MOE-04 and MOE-10 to co-define with the communities.", fr: "GO. Tous les critères obligatoires passent ; coût jugé sur le projet chiffré. Actions tirées du registre des points ouverts : MOE-04 et MOE-10 à co-définir avec les communautés."}
       - click: {role: button, name: Save decision record}
       - wait: 0.8
-      - click: {role: button, name: Close the logbook}
+      - click: {role: button, name: Collapse the logbook to a strip}
 
   - id: prr
     title: {en: "The PRR", fr: "La PRR"}

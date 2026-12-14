@@ -1,21 +1,17 @@
 # Winter 2027 (WP3), NEW-EXPORT-01. The weekly decision-log export, once, slowly. Homework of
 # week 1 (opens 11 January, 20:45); the log is submitted every design and operations week.
 #
-# WP6 LANDED ON 11 DECEMBER (commit 059e3e4): the export is Seats (Roles in a multi-person room)
-# › Decision log: Whose decisions (Mine), From and To (Monday of this week to today), Download
-# PDF, which arrives named ON27_Wnn_DL_Familyname_Givenname.pdf; each record has a field for the
-# use of AI. The script below follows that screen (docs/plan_2027-01/spacecdf_wp6/05_decision_log.png).
-# The ``do`` actions are written against it but not yet run: the setup needs a seeded study with
-# three or four decision records of an invented student. Check with a silent take
-#   python -m c2ovideo build V-SCDF-25 --tts silence --lang en
-# then remove ``hold`` and render French first (RENDER_AND_PUBLISH_2027.md).
+# Filmed in a class room seeded by video/c2ovideo/room_seed.py (Customer role, week 2), with three
+# class-1 decision records posted to this browser's logbook before the take. A headless browser
+# shows no download bar, so the file name and the Brightspace folder are shown on a card built from
+# the real export's file name. Silent takes EN and FR passed on 13 December 2026
+# (video/HELD_TAKES_2026-12-13.md).
 id: V-SCDF-25
 new_id: NEW-EXPORT-01
 week: 2
 length_min: 3
 audience: all
-waits_on: [WP6]
-hold: "check the capture once with a silent take: WP6's decision-log export (Seats › Decision log) landed on 11 December"
+waits_on: []
 title:
   en: "Exporting your decision log"
   fr: "Exporter votre journal des décisions"
@@ -35,10 +31,16 @@ sources:
   - design/frontend/src/seats/DecisionLogTab.tsx
 
 setup:
-  - goto: {app: spacecdf, path: "/?lang={lang}"}
-  - fill: {target: "input", text: {en: "Ava (Customer)", fr: "Ava (cliente)"}}
-  - click: {target: {role: button, name: Join, exact: true}, instant: true}
-  - wait_for: {role: button, name: Create New Mission}
+  - python: {call: "video/c2ovideo/room_seed.py:room", app: spacecdf, save: study, kwargs: {role: customer, stage: S1, week: 2}}
+  - goto: {app: spacecdf, path: "/?lang={lang}", settle: 0.5}
+  - storage: {key: scdf.client_id, value: vidana}
+  - storage: {key: spacecdf-username, value: Ana Testperson}
+  - goto: {app: spacecdf, path: "/?study=${study}&lang={lang}", settle: 3}
+  # three decision records of class 1 in this browser's logbook (room_seed.CLASS1_RECORDS, LOGBOOK_JS)
+  - python: {call: "video/c2ovideo/room_seed.py:records_b64", args: ["${lang}"], save: recs}
+  - js: "(async () => { const recs = JSON.parse(decodeURIComponent(escape(atob('${recs}')))); for (const r of recs) { await fetch('/api/logbook/entries', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json', 'X-C2O-Client': 'vidana', 'X-C2O-Name': encodeURIComponent('Ana Testperson')}, body: JSON.stringify({kind: 'decision', tool: 'design', lang: '${lang}', text: '-', record: r, context: {study_id: '${study}', level: 0}})}); } })()"
+  - reload: 2.5
+  - wait_for: {css: "[data-testid=guide-current]"}
 
 steps:
   - id: yours
@@ -59,8 +61,9 @@ steps:
         semaines 1 à 5, les semaines 8 et 9, et la semaine de simulation où votre équipe est aux
         consoles. À la fin du cours, ces journaux sont la matière première de votre portfolio.
     do:
-      - click: {role: button, name: Logbook}
+      - click: {target: {role: button, name: Logbook}}
       - wait_for: {css: "#c2o-logbook"}
+      - click: {target: {role: tab, name: Entries}}
       - highlight: {target: {css: "#c2o-logbook"}, seconds: 3, point: false}
 
   - id: export
@@ -81,10 +84,12 @@ steps:
         lundi à aujourd’hui. Appuyez sur Télécharger le PDF. Le fichier arrive déjà nommé comme le
         demande le guide.
     do:
-      - click: {target: {text: Seats, exact: true}}
+      - click: {target: {role: button, name: Seats, exact: true}}
       - click: {target: {role: tab, name: Decision log}}
-      - highlight: {target: {label: Whose decisions}, seconds: 2.4}
-      - highlight: {target: {role: button, name: Download PDF}, seconds: 2.5}
+      - highlight: {target: {css: "[data-testid=dl-scope]"}, seconds: 2.4}
+      - highlight: {target: {css: "label.c2o-field:has(input[type=date]) >> nth=0"}, seconds: 1.6}
+      - highlight: {target: {css: "label.c2o-field:has(input[type=date]) >> nth=1"}, seconds: 1.6}
+      - click: {target: {css: "[data-testid=dl-pdf]"}, settle: 1.5}
 
   - id: check
     title: {en: "Check it before you upload", fr: "Vérifier avant de déposer"}
@@ -107,7 +112,15 @@ steps:
         écrivez-la maintenant dans l’encadré Actuel du journal de bord, tant que vous vous en
         souvenez, et téléchargez de nouveau.
     do:
-      - highlight: {target: {label: "How you used AI for this decision (or \"none\")"}, seconds: 2.5}
+      - highlight: {target: {css: "li.c2o-card >> nth=0"}, seconds: 3}
+      - highlight: {target: {css: "li.c2o-card >> nth=1"}, seconds: 3}
+      - wait: 4
+      - fill: {target: {label: "How you used AI for this decision (or \"none\")"}, text: {en: "none", fr: "aucun"}, typed: true}
+      - click: {target: {css: "li.c2o-card >> nth=0 >> button"}}
+      - wait: 6
+      - click: {target: {role: button, name: Close, exact: true}}
+      - click: {target: {role: tab, name: Now}}
+      - highlight: {target: {label: What was decided or changed}, seconds: 2.5}
     question:
       type: multichoice
       text:
@@ -140,7 +153,9 @@ steps:
         reste avec l’étude, mais téléchargez-le quand même à la fin de chaque cours, avant de
         quitter la salle, pendant que chaque raison est fraîche.
     do:
-      - wait: 1.0
+      - js: "(async () => { const r = await fetch('/api/studies/${study}/team/decisions/export?scope=me&format=pdf&lang=${lang}', {headers: {'X-C2O-Client': 'vidana', 'X-C2O-Name': encodeURIComponent('Ana Testperson')}}); const m = /filename=\"([^\"]+)\"/.exec(r.headers.get('content-disposition') || ''); const name = m ? m[1] : ''; const w = (/_W([0-9]+)_/.exec(name) || [])[1] || '01'; const fr = '${lang}' === 'fr'; const d = document.createElement('div'); d.id = 'v25card'; d.style.cssText = 'position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);z-index:2147483640;background:#fff;color:#13181f;border:1px solid #c8ccd2;border-left:6px solid #ffb000;border-radius:6px;box-shadow:0 8px 28px rgba(0,0,0,.28);padding:18px 26px;font:500 17px/1.6 \"IBM Plex Sans\",system-ui,sans-serif;min-width:520px;opacity:0;transition:opacity .4s'; const row = (k, v, mono) => { const p = document.createElement('div'); const b = document.createElement('span'); b.textContent = k + ' '; b.style.cssText = 'color:#5b6470;font-weight:400'; const s = document.createElement('span'); s.textContent = v; if (mono) s.style.fontFamily = '\"IBM Plex Mono\",monospace'; p.append(b, s); return p; }; const h = document.createElement('div'); h.textContent = 'Brightspace'; h.style.cssText = 'font:600 12px/1.8 \"IBM Plex Mono\",monospace;letter-spacing:.08em;text-transform:uppercase;color:#6a4b00'; d.append(h, row(fr ? 'Fichier' : 'File', name, true), row(fr ? 'Dossier' : 'Folder', 'W' + w + ' Decision log', false), row(fr ? 'Échéance' : 'Due', fr ? 'jeudi, 23 h 59' : 'Thursday, 23:59', false)); document.body.appendChild(d); requestAnimationFrame(() => { d.style.opacity = 1; }); })()"
+      - wait: 2
+      - highlight: {target: {css: "#v25card"}, seconds: 4, point: false}
     question:
       type: truefalse
       text:

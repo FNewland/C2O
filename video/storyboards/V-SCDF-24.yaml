@@ -243,7 +243,7 @@ steps:
           text: {en: "GO. Every must-pass criterion passes. Actions: the conditional decision on T-A01 (reopen before CDR on the filter quote and the breadboard measurement), D-PI-01, the TBC launch ICD values.", fr: "GO. Tous les critères obligatoires passent. Actions : la décision conditionnelle sur T-A01 (à rouvrir avant la CDR sur le devis du filtre et la mesure sur maquette), D-PI-01, les valeurs à confirmer de l’ICD lanceur."}
       - click: {role: button, name: Save decision record}
       - wait: 0.8
-      - click: {role: button, name: Close the logbook}
+      - click: {role: button, name: Collapse the logbook to a strip}
       - wait: 1
       - click: {role: tab, name: SRR}
       - wait: 1.5

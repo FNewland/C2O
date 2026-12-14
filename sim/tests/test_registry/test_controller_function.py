@@ -153,3 +153,139 @@ async def test_agent_does_nothing_with_the_simulator_while_it_is_unlinked(tmp_pa
     ag = agent_mod.Agent(st, http=http, link_state=down, sim_base="http://x", sim_host=None, bucket=None,
                          clock=lambda: tz.parse("2027-03-22T21:20:00Z"))
     assert await ag.tick() == [] and http.calls == []
+
+
+# ── the wake page (/wake behind the load balancer's sign-in) ──────────
+import base64  # noqa: E402
+import time  # noqa: E402
+
+import pytest  # noqa: E402
+
+AUD = "/projects/1/global/backendServices/2"
+OWNER = "owner@c2o.live"
+
+
+class Req:
+    def __init__(self, method="GET", path="/wake", headers=None, form=None, args=None):
+        self.method, self.path, self.headers, self.form, self.args = method, path, headers or {}, form or {}, args or {}
+
+
+def _b64u(b: bytes) -> str:
+    return base64.urlsafe_b64encode(b).rstrip(b"=").decode()
+
+
+@pytest.fixture(scope="module")
+def signer():
+    pytest.importorskip("cryptography")
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.asymmetric import ec
+    from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
+
+    key = ec.generate_private_key(ec.SECP256R1())
+    n = key.public_key().public_numbers()
+    keys = {"k1": {"kid": "k1", "kty": "EC", "crv": "P-256", "alg": "ES256",
+                   "x": _b64u(n.x.to_bytes(32, "big")), "y": _b64u(n.y.to_bytes(32, "big"))}}
+
+    def sign(email=OWNER, aud=AUD, iss=main.IAP_ISSUER, exp_in=600, kid="k1", with_key=key):
+        now = int(time.time())
+        head = _b64u(json.dumps({"alg": "ES256", "typ": "JWT", "kid": kid}).encode())
+        body = _b64u(json.dumps({"aud": aud, "iss": iss, "email": email, "iat": now, "exp": now + exp_in}).encode())
+        r, s = decode_dss_signature(with_key.sign(f"{head}.{body}".encode(), ec.ECDSA(hashes.SHA256())))
+        return f"{head}.{body}." + _b64u(r.to_bytes(32, "big") + s.to_bytes(32, "big"))
+
+    sign.other_key = ec.generate_private_key(ec.SECP256R1())
+    return keys, sign
+
+
+def wcfg():
+    c = cfg()
+    c.update(wake_users=[OWNER], wake_audience=AUD, wake_origin="https://app.c2o.live")
+    return c
+
+
+def _google():
+    return FakeGoogle({"c2o-ground-vm": "TERMINATED", "c2o-sim-vm": "TERMINATED", "c2o-voice-vm": "TERMINATED"},
+                      {("ctl", "timetable.json"): TT})
+
+
+NIGHT = tz.parse("2027-01-06T03:00:00Z")          # nothing timetabled
+
+
+def test_wake_page_is_off_unless_configured_and_the_asleep_page_then_has_no_link(signer):
+    keys, sign = signer
+    g = _google()
+    r = main.wake(Req(headers={"X-Goog-IAP-JWT-Assertion": sign()}), cfg(), g, NIGHT, keys)
+    assert r[1] == 404
+    main.run_once(g, NIGHT, cfg())
+    assert "/wake" not in g.writes[("site", "asleep/index.html")].decode()
+    g2 = _google()
+    main.run_once(g2, NIGHT, wcfg())
+    page = g2.writes[("site", "asleep/index.html")].decode()
+    assert 'href="https://app.c2o.live/wake"' in page and "Équipe du cours" in page
+
+
+def test_wake_page_refuses_everything_but_a_named_account_with_a_good_signed_header(signer):
+    keys, sign = signer
+    g = _google()
+    bad = [{}, {"X-Goog-IAP-JWT-Assertion": "a.b.c"},
+           {"X-Goog-Authenticated-User-Email": "accounts.google.com:" + OWNER},      # the plain header is not proof
+           {"X-Goog-IAP-JWT-Assertion": sign(aud="/projects/1/global/backendServices/9")},
+           {"X-Goog-IAP-JWT-Assertion": sign(iss="https://example.org")},
+           {"X-Goog-IAP-JWT-Assertion": sign(exp_in=-3600)},
+           {"X-Goog-IAP-JWT-Assertion": sign(with_key=sign.other_key)},
+           {"X-Goog-IAP-JWT-Assertion": sign(kid="k2")},
+           {"X-Goog-IAP-JWT-Assertion": sign(email="student@c2o.live")}]
+    for h in bad:
+        for method in ("GET", "POST"):
+            r = main.wake(Req(method, headers={**h, "Origin": "https://app.c2o.live"}, form={"do": "up", "hours": "3"}),
+                          wcfg(), g, NIGHT, keys)
+            assert r[1] == 403, h
+    assert g.calls == [] and ("ctl", "override.json") not in g.files
+
+
+def test_wake_post_needs_the_pages_own_origin_and_a_known_duration(signer):
+    keys, sign = signer
+    g = _google()
+    h = {"X-Goog-IAP-JWT-Assertion": sign()}
+    assert main.wake(Req("POST", headers=h, form={"do": "up", "hours": "3"}), wcfg(), g, NIGHT, keys)[1] == 403
+    assert main.wake(Req("POST", headers={**h, "Origin": "https://evil.example"}, form={"do": "up", "hours": "3"}),
+                     wcfg(), g, NIGHT, keys)[1] == 403
+    assert main.wake(Req("POST", headers={**h, "Origin": "https://app.c2o.live"}, form={"do": "up", "hours": "48"}),
+                     wcfg(), g, NIGHT, keys)[1] == 400
+    assert g.calls == [] and ("ctl", "override.json") not in g.files
+
+
+def test_wake_starts_ground_and_voice_at_once_and_the_simulator_only_when_asked(signer):
+    keys, sign = signer
+    h = {"X-Goog-IAP-JWT-Assertion": sign(), "Origin": "https://app.c2o.live"}
+    g = _google()
+    g.files[("ctl", "override.json")] = {"paused": False, "down": {"until": "2027-01-06T04:00:00Z"}}
+    r = main.wake(Req("POST", headers=h, form={"do": "up", "hours": "1"}), wcfg(), g, NIGHT, keys)
+    assert r[1] == 303 and r[2]["Location"] == "/wake?done=up"
+    assert sorted(g.calls) == [("c2o-ground-vm", "start"), ("c2o-voice-vm", "start")]
+    ovr = g.files[("ctl", "override.json")]
+    assert ovr["up"] == {"until": "2027-01-06T04:00:00Z", "sim": False, "by": "wake-page:" + OWNER} and "down" not in ovr
+    page = main.wake(Req(headers=h, args={"done": "up"}), wcfg(), g, NIGHT, keys)
+    assert page[1] == 200 and "Kept awake until" in page[0] and "23:00 on Tuesday 5 January" in page[0]
+    assert "Signed in as " + OWNER in page[0] and page[2]["Cache-Control"] == "no-store"
+    # the same decision as `c2o up --for 1h`: an hour later the controller stops them again
+    g.calls.clear()
+    main.run_once(g, tz.parse("2027-01-06T04:05:00Z"), wcfg())
+    assert sorted(g.calls) == [("c2o-ground-vm", "stop"), ("c2o-voice-vm", "stop")]
+
+    g = _google()
+    main.wake(Req("POST", headers=h, form={"do": "up", "hours": "3", "sim": "1"}), wcfg(), g, NIGHT, keys)
+    assert ("c2o-sim-vm", "start") in g.calls and g.files[("ctl", "override.json")]["up"]["sim"] is True
+    g.calls.clear()
+    r = main.wake(Req("POST", headers=h, form={"do": "release"}), wcfg(), g, NIGHT, keys)
+    assert r[2]["Location"] == "/wake?done=release" and "up" not in g.files[("ctl", "override.json")]
+    assert sorted(g.calls) == [("c2o-ground-vm", "stop"), ("c2o-sim-vm", "stop"), ("c2o-voice-vm", "stop")]
+
+
+def test_the_scheduler_call_is_untouched_and_wake_paths_never_reach_it(monkeypatch):
+    seen = []
+    monkeypatch.setattr(main, "run_once", lambda io, now, c, **k: seen.append("tick") or
+                        {"at": "", "wanted": {}, "actual": {}, "done": [], "warnings": [], "reason": ""})
+    assert main.tick(Req("POST", path="/"))[1] == 200 and seen == ["tick"]
+    assert main.tick(Req("GET", path="/wake"))[1] == 404 and main.tick(Req("POST", path="/wake/x"))[1] == 404
+    assert seen == ["tick"]

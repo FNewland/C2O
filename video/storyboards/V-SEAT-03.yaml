@@ -1,18 +1,16 @@
 # Winter 2027 (WP3), NEW-SEAT-MA. Introduces the Mission analysis and operations role (SpaceCDF seat `mission_analyst`) before the
 # subteam weeks. Homework of week 2 for the people who hold the role; everyone by week 4.
 #
-# CAPTURE AFTER WP6 AND WP7 LAND: the role model (several people per role) and the guided task
-# list with the always-open logbook are being built now. Each step's ``capture`` says what must be
-# on screen; the ``do`` actions are placeholders until then. When both have landed: write the
-# actions against the real screens, run ``python -m c2ovideo validate V-SEAT-03``, a silent take
-# (``build V-SEAT-03 --tts silence --lang en``), and remove ``hold``.
+# Filmed in a class room seeded off camera by video/c2ovideo/room_seed.py: the Northern Fire and Ice
+# study at stage S2, invented people only (the filmed person shares this role with a classmate),
+# the instructor's week set to 3. Silent takes in English and French passed on 13 December 2026
+# with stills checked against the narration (video/HELD_TAKES_2026-12-13.md).
 id: V-SEAT-03
 new_id: NEW-SEAT-MA
 week: 3
 length_min: 5
 audience: all
-waits_on: [WP6, WP7]
-hold: "capture after WP6 (roles in the room, several people per role) and WP7 (guided task list, logbook) land"
+waits_on: []
 title:
   en: "Your subteam: Mission analysis and operations"
   fr: "Votre sous-équipe : Analyse de mission et opérations"
@@ -33,7 +31,12 @@ sources:
   - design/docs/orbit_north/winter2027/templates/design_roles.en.md
 
 setup:
-  - {goto: {app: spacecdf, path: '/?lang={lang}'}}
+  - python: {call: "video/c2ovideo/room_seed.py:room", app: spacecdf, save: study, kwargs: {role: mission_analyst, stage: S2, week: 3}}
+  - goto: {app: spacecdf, path: "/?lang={lang}", settle: 0.5}
+  - storage: {key: scdf.client_id, value: vidana}
+  - storage: {key: spacecdf-username, value: Ana Testperson}
+  - goto: {app: spacecdf, path: "/?study=${study}&lang={lang}", settle: 3}
+  - wait_for: {css: "[data-testid=guide-current]"}
 
 steps:
   - id: owns
@@ -56,7 +59,12 @@ steps:
         compromis d’orbite, les éclipses et la visibilité, le concept d’opérations et
         les débris.
     do:
-      - {wait: 1.0}
+      - show_everything: {}
+      - click: {target: {role: tab, name: Decide}}
+      - click: {target: {role: button, name: Orbit Trade Study}}
+      - click: {target: {role: button, name: Evaluate Orbit Options}, settle: 3}
+      - highlight: {target: {css: "table:has(input[type=checkbox]) >> nth=0"}, seconds: 3, point: false}
+      - wait: 2
 
   - id: orbit
     title: {en: "The orbit trade", fr: "Le compromis d’orbite"}
@@ -65,33 +73,40 @@ steps:
       the trade table with the agreed criteria.
     say:
       en: >-
-        The orbit tool offers eight candidate orbits, labelled A to H. You do not have
-        to compare all eight. Choose the ones the need makes plausible, usually three to
-        five, and record why the others are out: an altitude that decays too fast, an
-        inclination that never passes over the area of interest. Then compare the
-        remaining ones on the criteria the team agreed, such as revisit time, coverage,
+        The orbit tool ranks a list of candidate orbits. You do not have to compare them
+        all. Tick the ones the need makes plausible, usually three to five: the tool
+        letters them A, B, C in that order. Record why the others are out: an altitude
+        that decays too fast, an inclination that never passes over the area of
+        interest. Then compare the ticked ones on the criteria the team agreed, such as revisit time, coverage,
         lifetime and launch availability. Almost every other role takes the chosen orbit
         as an input.
       fr: >-
-        L’outil d’orbite propose huit orbites candidates, notées de A à H. Il n’est pas
-        nécessaire de comparer les huit. Retenez celles que le besoin rend plausibles,
-        en général trois à cinq, et consignez pourquoi les autres sont écartées : une
-        altitude qui décroît trop vite, une inclinaison qui ne survole jamais la zone
-        d’intérêt. Comparez ensuite les candidates restantes sur les critères convenus
+        L’outil d’orbite classe une liste d’orbites candidates. Il n’est pas nécessaire
+        de toutes les comparer. Cochez celles que le besoin rend plausibles, en général
+        trois à cinq : l’outil les nomme A, B, C dans cet ordre. Consignez pourquoi les
+        autres sont écartées : une altitude qui décroît trop vite, une inclinaison qui
+        ne survole jamais la zone d’intérêt. Comparez ensuite les candidates cochées sur les critères convenus
         par l’équipe, comme le délai de revisite, la couverture, la durée de vie et la
         disponibilité des lancements. Presque tous les autres rôles prennent l’orbite
         choisie comme entrée.
     do:
-      - {wait: 1.0}
+      - highlight: {target: {css: "table:has(input[type=checkbox]) >> nth=0"}, seconds: 2.5, point: false}
+      - check: {target: {css: "table:has(input[type=checkbox]) tbody tr >> nth=0 >> input[type=checkbox]"}}
+      - check: {target: {css: "table:has(input[type=checkbox]) tbody tr >> nth=2 >> input[type=checkbox]"}}
+      - check: {target: {css: "table:has(input[type=checkbox]) tbody tr >> nth=4 >> input[type=checkbox]"}}
+      - check: {target: {css: "table:has(input[type=checkbox]) tbody tr >> nth=5 >> input[type=checkbox]"}}
+      - wait: 1
+      - highlight: {target: {css: "table:has(input[type=checkbox]) tbody tr >> nth=11"}, seconds: 2.5, point: false}
+      - highlight: {target: {role: button, name: Compare these in a trade}, seconds: 3}
     question:
       type: multichoice
       text:
-        en: "The orbit tool offers orbits A to H. What should your trade compare?"
-        fr: "L’outil d’orbite propose les orbites A à H. Que doit comparer votre compromis ?"
+        en: "The orbit tool ranks many candidate orbits. What should your trade compare?"
+        fr: "L’outil d’orbite classe de nombreuses orbites candidates. Que doit comparer votre compromis ?"
       options:
         - text: {en: "The candidates the need makes plausible, with a recorded reason for each one left out.", fr: "Les candidates que le besoin rend plausibles, avec une raison consignée pour chaque orbite écartée."}
           correct: true
-        - text: {en: "All eight, always, to be complete.", fr: "Les huit, toujours, pour être complet."}
+        - text: {en: "All of them, always, to be complete.", fr: "Toutes, toujours, pour être exhaustif."}
           why: {en: "Comparing orbits the need rules out adds work and no information.", fr: "Comparer des orbites que le besoin exclut ajoute du travail sans information."}
         - text: {en: "Only the one the team leader prefers.", fr: "Seulement celle que préfère le chef d’équipe."}
           why: {en: "A trade needs at least two candidates and the reason the runner-up lost.", fr: "Un compromis demande au moins deux candidates et la raison du rejet de la suivante."}
@@ -116,7 +131,10 @@ steps:
         passages courts par jour signifient des commandes préparées d’avance et
         davantage d’autonomie à bord.
     do:
-      - {wait: 1.0}
+      - click: {target: {role: tab, name: Modes}}
+      - click: {target: {role: tab, name: Data chain}}
+      - wait: 1.5
+      - highlight: {target: {css: "[data-testid=data-panel], [role=tabpanel] section >> nth=0"}, seconds: 3, point: false}
     question:
       type: truefalse
       text:
@@ -142,7 +160,13 @@ steps:
         durée de vie, pour le bilan de vitesse et le retrait de service. Charge utile
         reçoit le délai de revisite et l’éclairement sur la cible.
     do:
-      - {wait: 1.0}
+      - click: {target: {role: tab, name: Decide}}
+      - click: {target: {role: button, name: Orbit Trade Study}}
+      - click: {target: {role: button, name: Evaluate Orbit Options}, settle: 3}
+      - highlight: {target: {css: "table:has(input[type=checkbox]) thead th >> nth=6"}, seconds: 2.4, point: false}
+      - highlight: {target: {css: "table:has(input[type=checkbox]) thead th >> nth=4"}, seconds: 2.4, point: false}
+      - highlight: {target: {css: "table:has(input[type=checkbox]) thead th >> nth=9"}, seconds: 2.4, point: false}
+      - highlight: {target: {css: "table:has(input[type=checkbox]) thead th >> nth=8"}, seconds: 2.4, point: false}
 
   - id: tasks
     title: {en: "Your first three tasks in week 3", fr: "Vos trois premières tâches de la semaine 3"}
@@ -166,7 +190,10 @@ steps:
         temps de contact et les premiers jours en orbite avec Communications et le chef
         d’équipe.
     do:
-      - {wait: 1.0}
+      - click: {target: {css: {en: "button.c2o-outline__row:has-text('Fly the modes through a day')", fr: "button.c2o-outline__row:has-text('Dérouler les modes sur une journée')"}}}
+      - click: {target: {css: "[data-testid=guide-open]"}}
+      - wait: 2.5
+      - highlight: {target: {css: {en: "button.c2o-outline__row:has-text('Answer what other roles sent you') >> nth=-1", fr: "button.c2o-outline__row:has-text('Répondre à ce que les autres rôles vous ont envoyé') >> nth=-1"}}, seconds: 2.5}
 
   - id: people
     title: {en: "Who to talk to in the first hour", fr: "À qui parler pendant la première heure"}
@@ -182,4 +209,8 @@ steps:
         éclipses, à Charge utile du moment et du lieu de ses prises de vue, et à
         Communications des stations sol.
     do:
-      - {wait: 1.0}
+      - click: {target: {role: button, name: Seats, exact: true}}
+      - highlight: {target: {css: "[data-testid=role-power_engineer]"}, seconds: 2}
+      - highlight: {target: {css: "[data-testid=role-thermal_engineer]"}, seconds: 2}
+      - highlight: {target: {css: "[data-testid=role-payload_lead]"}, seconds: 2}
+      - highlight: {target: {css: "[data-testid=role-comms_engineer]"}, seconds: 2}

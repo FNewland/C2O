@@ -4,14 +4,15 @@
 # verification task opens; the same screens serve weeks 3 to 5.
 #
 # The screens landed on 11 December (docs/plan_2027-01/spacecdf_verification/ has the walk's
-# screenshots; design/tests/e2e/walk_verification.py drives the same selectors). Check the capture
-# once with a silent take, then remove ``hold`` and render French first:
-#   python -m c2ovideo build V-SCDF-27 --tts silence --lang en
+# screenshots). Filmed on the walk's own study (video/c2ovideo/vv_seed.py reads
+# design/tests/e2e/walk_verification.py) with the pointing requirement left for the camera. A
+# headless browser cannot show the downloaded PDF: the last step shows the same draft from its
+# Markdown download. Silent takes EN and FR passed on 13 December 2026
+# (video/HELD_TAKES_2026-12-13.md).
 id: V-SCDF-27
 week: 2
 length_min: 5
 audience: all
-hold: "check the capture once with a silent take: the verification screens landed on 11 December (docs/plan_2027-01/spacecdf_verification)"
 title:
   en: "Saying how each requirement will be checked"
   fr: "Dire comment chaque exigence sera vérifiée"
@@ -34,10 +35,13 @@ sources:
   - books/V1-assembly-integration-test/chapters/02_verification_planning.md
 
 setup:
-  - goto: {app: spacecdf, path: "/?lang={lang}"}
-  - fill: {target: "input", text: {en: "Bea (Systems)", fr: "Bea (systèmes)"}}
-  - click: {target: {role: button, name: Join, exact: true}, instant: true}
-  - wait_for: {role: button, name: Create New Mission}
+  - python: {call: "video/c2ovideo/vv_seed.py:study", app: spacecdf, save: study}
+  - goto: {app: spacecdf, path: "/?lang={lang}", settle: 0.5}
+  - storage: {key: scdf.client_id, value: walk-verification}
+  - storage: {key: spacecdf-username, value: Bea Testperson}
+  - storage: {key: c2o.req.view, value: level}
+  - goto: {app: spacecdf, path: "/?study=${study}&lang={lang}", settle: 3}
+  - wait_for: {css: "[data-testid=guide-current]"}
 
 steps:
   - id: why
@@ -58,8 +62,11 @@ steps:
         le rôle qui produit la preuve. Une ligne qui affiche « vérification : comment ? » ne l’a pas
         encore dit.
     do:
+      - show_everything: {}
       - click: {target: {css: "#act-tab-requirements"}}
-      - highlight: {target: {css: "[data-testid=verification-chip]"}, seconds: 3}
+      - wait: 1
+      - highlight: {target: {css: ".c2o-reqs__row:has(.c2o-reqs__code:text-is('SN-05')) [data-testid=verification-chip]"}, seconds: 2.6}
+      - highlight: {target: {css: ".c2o-reqs__row:has(.c2o-reqs__code:text-is('SYS-PNT-02')) [data-testid=verification-chip]"}, seconds: 2.6}
 
   - id: offer
     title: {en: "A suggestion to accept or change", fr: "Une suggestion à accepter ou à modifier"}
@@ -83,12 +90,15 @@ steps:
         critère de réussite, tiré de la mesure de l’exigence. Un essai sans critère de réussite est
         une lacune.
     do:
-      - click: {target: {css: "[data-testid=verification-chip]"}}
+      - click: {target: {css: ".c2o-reqs__row:has(.c2o-reqs__code:text-is('SYS-PNT-02')) [data-testid=verification-chip]"}}
       - wait_for: {css: "[data-testid=verification-offer]"}
-      - highlight: {target: {css: "[data-testid=verification-offer]"}, seconds: 3, point: false}
-      - click: {target: {role: button, name: Accept}}
-      - click: {target: {role: button, name: Edit entry}}
-      - highlight: {target: {css: "[data-testid=verification-form]"}, seconds: 2.5, point: false}
+      - highlight: {target: {css: "[data-testid=verification-offer]"}, seconds: 3.5, point: false}
+      - click: {target: {css: "[data-testid=verification-offer] button", has_text: Accept}, settle: 1}
+      - click: {target: {within: "[data-testid=verification-editor]", role: button, name: Edit entry}}
+      - fill: {target: {within: "[data-testid=verification-form]", label: "What will be done (one sentence)"}, text: {en: "Pointing budget from the ADCS simulation, worst case of the year", fr: "Bilan de pointage tiré de la simulation du SCAO, pire cas de l’année"}, typed: true, delay_ms: 18}
+      - fill: {target: {within: "[data-testid=verification-form]", label: Success criterion}, text: {en: "<= 1.0 deg, 3 sigma", fr: "<= 1,0 deg, 3 sigma"}, typed: true}
+      - select: {target: {within: "[data-testid=verification-form]", label: Responsible role}, value: aocs_engineer}
+      - click: {target: {within: "[data-testid=verification-form]", role: button, name: Save entry}, settle: 1}
     question:
       type: multichoice
       text:
@@ -123,7 +133,16 @@ steps:
     do:
       - click: {target: {css: "[data-testid=verification-add]"}}
       - wait_for: {css: "[data-testid=verification-form]"}
-      - highlight: {target: {css: "[data-testid=verification-entry]"}, seconds: 2.5, point: false}
+      - select: {target: {within: "[data-testid=verification-form]", label: Method}, value: T}
+      - select: {target: {within: "[data-testid=verification-form]", label: Level where it is done}, value: in_orbit}
+      - select: {target: {within: "[data-testid=verification-form]", label: Stage}, value: in_orbit}
+      - select: {target: {within: "[data-testid=verification-form]", label: Responsible role}, value: aocs_engineer}
+      - fill: {target: {within: "[data-testid=verification-form]", label: Model or item}, text: flight}
+      - fill: {target: {within: "[data-testid=verification-form]", label: "What will be done (one sentence)"}, text: {en: "Point at a star field in commissioning and compare with the catalogue", fr: "Pointer un champ d’étoiles pendant la mise en service et comparer au catalogue"}, typed: true, delay_ms: 18}
+      - fill: {target: {within: "[data-testid=verification-form]", label: Success criterion}, text: {en: "<= 1.0 deg, 3 sigma, over 10 targets", fr: "<= 1,0 deg, 3 sigma, sur 10 cibles"}}
+      - click: {target: {within: "[data-testid=verification-form]", role: button, name: Save entry}, settle: 1}
+      - highlight: {target: {css: "[data-testid=verification-editor] [data-testid=verification-entry] >> nth=1"}, seconds: 2.4}
+      - highlight: {target: {css: "[data-testid=verification-rollup]"}, seconds: 3}
 
   - id: matrix
     title: {en: "The verification matrix and its gaps", fr: "La matrice de vérification et ses lacunes"}
@@ -146,8 +165,14 @@ steps:
         de mission essentiels dont les vérifications n’atteignent jamais la recette ou l’orbite. La
         liste de contrôle de la PDR lit cette matrice.
     do:
+      - click: {target: {css: ".c2o-appbar__levels [role=tab] >> nth=4"}, settle: 1.5}
+      - show_everything: {}
+      - click: {target: {role: tab, name: Verification matrix}}
       - wait_for: {css: "[data-testid=verification-matrix]"}
-      - highlight: {target: {label: Only requirements with gaps}, seconds: 2.5}
+      - highlight: {target: {css: "[data-testid=verification-matrix] .c2o-status >> nth=0"}, seconds: 2.5}
+      - check: {target: {within: "[data-testid=verification-matrix]", label: Only requirements with gaps}}
+      - wait: 0.8
+      - highlight: {target: {css: "[data-testid=matrix-row][data-code='SN-05']"}, seconds: 3}
 
   - id: plan
     title: {en: "Building the test plan together", fr: "Construire le plan d’essais ensemble"}
@@ -171,9 +196,18 @@ steps:
         sa raison. Une campagne partagée par plusieurs rôles est acceptée quand chacun a donné son
         accord.
     do:
+      - click: {target: {role: tab, name: Test plan}}
       - wait_for: {css: "[data-testid=test-plan-builder]"}
-      - highlight: {target: {css: "[data-testid=tp-philosophy]"}, seconds: 2.5, point: false}
-      - highlight: {target: {css: "[data-testid=tp-agreement]"}, seconds: 2.5, point: false}
+      - click: {target: {css: "[data-testid=tp-propose]"}, settle: 2}
+      - highlight: {target: {css: "[data-testid=tp-campaign] >> nth=0"}, seconds: 2.5}
+      - check: {target: {within: "[data-testid=test-plan-builder]", label: Protoflight}}
+      - fill: {target: {within: "[data-testid=test-plan-builder]", label: "Why this philosophy (cost, risk, schedule, heritage)"}, text: {en: "One flight model fits the budget; the flat-sat engineering model carries the software and FDIR tests.", fr: "Un seul modèle de vol tient dans le budget ; le modèle d’ingénierie sur banc porte les essais du logiciel et de la FDIR."}}
+      - click: {target: {within: "[data-testid=test-plan-builder]", role: button, name: Record the decision}, settle: 1.2}
+      - highlight: {target: {css: "[data-testid=tp-philosophy]"}, seconds: 2.5}
+      - js: "(() => { const c = Array.from(document.querySelectorAll('[data-testid=tp-campaign]')).find(e => e.querySelector('option[value=thermal_engineer]') && e.querySelector('option[value=power_engineer]')); if (c) c.setAttribute('data-vid', 'shared'); })()"
+      - select: {target: {css: "[data-vid=shared] [data-testid=tp-agreement] select"}, value: thermal_engineer}
+      - click: {target: {css: "[data-vid=shared] [data-testid=tp-agreement] button"}, settle: 1.2}
+      - highlight: {target: {css: "[data-vid=shared] [data-testid=tp-agreement]"}, seconds: 3}
     question:
       type: truefalse
       text:
@@ -199,4 +233,12 @@ steps:
         seule l’équipe peut écrire, le montage et les risques, restent ouvertes. La matrice de
         vérification et le plan corrigé entrent dans le rapport de la PDR.
     do:
-      - highlight: {target: {css: "[data-testid=tp-draft-pdf]"}, seconds: 2.5}
+      - highlight: {target: {css: "[data-testid=tp-draft-pdf]"}, seconds: 2.2}
+      - click: {target: {css: "[data-testid=tp-draft-pdf]"}, settle: 1}
+      # a headless browser cannot show a PDF: the same draft is shown from its Markdown download
+      - js: "(async () => { const r = await fetch('/api/studies/${study}/test-plan/draft?fmt=md&lang=${lang}'); const name = (/filename=\"([^\"]+)\"/.exec(r.headers.get('content-disposition') || '') || [])[1] || ''; const md = await r.text(); const d = document.createElement('div'); d.id = 'v27draft'; d.style.cssText = 'position:fixed;left:7%;top:5%;width:86%;height:88%;z-index:2147483640;background:#fff;color:#13181f;border:1px solid #c8ccd2;border-radius:6px;box-shadow:0 10px 32px rgba(0,0,0,.3);display:flex;flex-direction:column;opacity:0;transition:opacity .4s'; const h = document.createElement('div'); h.textContent = name; h.style.cssText = 'font:600 13px/2.4 \"IBM Plex Mono\",monospace;padding:0 16px;background:#eef1f4;border-bottom:1px solid #c8ccd2;border-radius:6px 6px 0 0'; const b = document.createElement('div'); b.id = 'v27body'; b.style.cssText = 'overflow:auto;flex:1;padding:14px 22px;font:13.5px/1.55 \"IBM Plex Mono\",monospace;white-space:pre-wrap'; for (const ln of md.split('\\n')) { const e = document.createElement('div'); e.textContent = ln || ' '; if (ln.startsWith('> ')) { e.className = 'v27-banner'; e.style.fontWeight = '600'; } if (ln.includes('[TO BE WRITTEN') || ln.includes('[À RÉDIGER')) e.className = 'v27-open'; if (ln.startsWith('#')) e.style.fontWeight = '700'; b.appendChild(e); } d.append(h, b); document.body.appendChild(d); requestAnimationFrame(() => { d.style.opacity = 1; }); })()"
+      - wait: 1.2
+      - highlight: {target: {css: "#v27draft .v27-banner"}, seconds: 3.5, point: false}
+      - wait: 1
+      - highlight: {target: {css: "#v27draft .v27-open >> nth=0"}, seconds: 2.5, point: false}
+      - highlight: {target: {css: "#v27draft .v27-open >> nth=2"}, seconds: 2.5, point: false}

@@ -43,6 +43,7 @@ steps:
         Cette étude comprend une exigence de mission, trois exigences système et deux exigences
         de sous-système. L’ingénieur système est responsable de cette liste.
     do:
+      - show_everything: {}
       - click: {role: tab, name: Requirements, exact: true}
       - wait: 1.2
       - highlight: {target: {css: ".c2o-reqs__row:has-text('SR-002')"}, seconds: 3}
@@ -153,9 +154,10 @@ steps:
             en: "The AOCS shall know the attitude to 0.02° (3σ)."
             fr: "Le SCAO doit connaître l’attitude à 0,02° (3σ)."
           typed: true
-      - select: {target: {label: "Verification method", exact: true, within: "form[aria-label='Add requirement'], form[aria-label='Ajouter une exigence']"}, value: "T"}
       - click: {role: button, name: Add, exact: true, within: "form[aria-label='Add requirement'], form[aria-label='Ajouter une exigence']"}
       - wait: 2
+      - click: {target: {role: button, name: Accept, exact: true, within: "[data-testid=verification-offer] li:has(strong:text-matches('^(Test|Essai)'))"}}
+      - wait: 1.5
 
   - id: trace
     title: {en: "Tracing the requirement chain", fr: "Suivre la chaîne des exigences"}

@@ -45,6 +45,7 @@ steps:
         détenue par l’équipe dans son ensemble, fixée à vingt pour cent lors de la première
         revue, la revue de définition de la mission, ou MDR, conformément au tableau 8.4 de Conception concourante d’engins spatiaux.
     do:
+      - show_everything: {}
       - click: {role: tab, name: Budget}
       - wait: 1.0
       - highlight: {target: {css: "main [class*='bar'] >> nth=0"}, seconds: 3, point: false}

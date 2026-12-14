@@ -12,7 +12,7 @@ week: 3
 length_min: 5
 audience: all
 waits_on: [WP6, WP7]
-hold: "capture after WP6 (roles in the room, several people per role) and WP7 (guided task list, logbook) land"
+hold: "narration names screens SpaceCDF does not have: a pointing budget and actuator sizing among the analyses ('owns', 'pointing'); the AOCS modes tab names NOMINAL where the capture expects FINE_POINT. The physics analysis gives disturbance torques and the wheel momentum margin. Owner to choose the wording; then write the do actions (placeholders) and take EN and FR (HELD_TAKES_2026-12-13.md)"
 title:
   en: "Your subteam: Attitude and orbit control"
   fr: "Votre sous-équipe : Contrôle d’attitude et d’orbite"
@@ -152,7 +152,7 @@ steps:
         Your first three tasks in week 3 are at the top of your task list, in order, and
         each one opens the place in the tool where it is done. First, read what your
         subsystem must do: the requirements Systems flowed down to you, at the subsystem
-        level. Second, put your own numbers in: in the budget, your subsystem's mass and
+        level. Second, put your own numbers in: in Blocks at spacecraft level, your subsystem's mass and
         average power, since your block starts with none. Third, choose the architecture of
         your subsystem as a trade in Decide, with at least two candidates and the reason
         the runner-up lost. Sizing, with a second option to compare, comes next.
@@ -161,7 +161,7 @@ steps:
         tâches, dans l’ordre, et chacune ouvre l’endroit de l’outil où elle se fait.
         D’abord, lisez ce que votre sous-système doit faire : les exigences que
         l’ingénierie système vous a attribuées, au niveau du sous-système. Ensuite,
-        saisissez vos propres valeurs : dans le bilan, la masse et la puissance moyenne
+        saisissez vos propres valeurs : dans Blocs au niveau satellite, la masse et la puissance moyenne
         de votre sous-système, car votre bloc démarre sans aucune des deux. Enfin, choisissez
         l’architecture de votre sous-système par un compromis dans Décider, avec au
         moins deux candidates et la raison du rejet de la suivante. Le dimensionnement,

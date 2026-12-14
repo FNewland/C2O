@@ -2,8 +2,8 @@
 # Render every course video with the new English voice (December 2026), one video at a time,
 # in the order of video/STORYBOARD_AUDIT_2026-12.md, without filling the Mac's memory.
 #
-#   bash video/scripts/render_campaign.sh              # everything that is ready: 16 in both languages, then 44 in English
-#   bash video/scripts/render_campaign.sh both         # only the 16 corrected or new videos (English and French)
+#   bash video/scripts/render_campaign.sh              # everything that is ready: 26 in both languages, then 44 in English
+#   bash video/scripts/render_campaign.sh both         # only the 26 corrected or new videos (English and French)
 #   bash video/scripts/render_campaign.sh en           # only the 44 unchanged videos (English; their French is kept)
 #   bash video/scripts/render_campaign.sh status       # what is done and what is left; renders nothing
 #   bash video/scripts/render_campaign.sh restart      # forget what this campaign has done and begin again
@@ -20,16 +20,23 @@
 #     (MEM_FREE_MIN); closing browsers and other large applications makes that wait short
 #   - the Mac is kept awake while it runs (caffeinate), so an overnight run is not cut by sleep
 #
-# Held videos (24, waiting on a silent take of their screens) are skipped. A video that fails is
-# listed at the end and does not stop the others.
+# Held videos (a hold: line in the storyboard; see HELD_TAKES_2026-12-13.md) are skipped. A video
+# that fails is listed at the end and does not stop the others.
+#
+# 13 December 2026: the videos whose hold was lifted after a silent take in both languages
+# (HELD_TAKES_2026-12-13.md) joined the both-languages list, in week order. A video already
+# rendered in this campaign keeps its .done-<lang> markers and is not redone.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p out
 stamp=out/.campaign-2026-12-voice
 mode="${1:-all}"
 
-# In week order, from STORYBOARD_AUDIT_2026-12.md section (b). The first two are needed first.
-BOTH=(V-DES-02 V-CON-06 V-CRS-01 V-CRS-02 V-SCDF-01 V-DES-06 V-SCDF-02 V-SCDF-18 V-DES-07 V-CRS-03
+# In week order, from STORYBOARD_AUDIT_2026-12.md section (b). The first two are needed first;
+# V-SCDF-25 is in the batch of 11 January. The held videos lifted on 13 December are marked (h).
+BOTH=(V-DES-02 V-CON-06 V-CRS-01 V-SCDF-25 V-CRS-02 V-SCDF-01 V-SCDF-08 V-SCDF-27       # (h): 25, 08, 27
+      V-SEAT-01 V-SEAT-02 V-SEAT-03 V-SEAT-05 V-SEAT-07 V-SEAT-11                    # (h): week 3
+      V-DES-06 V-SCDF-02 V-SCDF-18 V-DES-07 V-CRS-03 V-SCDF-26                             # (h): 26
       V-OPS-14 V-OPS-01 V-OPS-04 V-OPS-06 V-CRS-04 V-CRS-05)
 EN_ONLY=(V-DES-01
          V-DES-03 V-SCDF-14 V-SCDF-10 V-DES-05 V-SCDF-11
@@ -63,7 +70,7 @@ status() {
   for id in "${BOTH[@]}"; do is_done "$id" en fr || left+=("$id"); done
   for id in "${EN_ONLY[@]}"; do is_done "$id" en || left+=("$id"); done
   [ ${#left[@]} -gt 0 ] && echo "Left: ${left[*]}"
-  echo "Held (not in this campaign): $(grep -l '^hold:' storyboards/*.yaml | wc -l | tr -d ' ') videos; see STORYBOARD_AUDIT_2026-12.md section (b) 4"
+  echo "Held (not in this campaign): $(grep -l '^hold:' storyboards/*.yaml | wc -l | tr -d ' ') videos; see HELD_TAKES_2026-12-13.md"
 }
 
 case "$mode" in

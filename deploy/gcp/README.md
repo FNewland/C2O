@@ -896,6 +896,43 @@ calculator.
 Cloud Scheduler, Cloud Functions, Cloud Run, Cloud Build and Artifact Registry, and creates the
 bucket, service account, role, function and job), then `c2o schedule show` after five minutes.
 
+### Wake page
+
+`https://app.c2o.live/wake` starts the platform from a browser while every VM is off, for one
+or three hours, with or without the simulator. It is the same decision as `c2o up --for 3h`:
+the page writes the `up` entry in `override.json` and runs the controller at once, and the
+wake ends by itself. "Back to the timetable now" drops it early. The asleep page carries a
+small "Course staff: start the platform" link to it.
+
+Turn it on by naming the accounts in `c2o.env`, then run the set-up script again:
+
+```bash
+WAKE_USERS="you@c2o.live"          # spaces between several accounts
+bash deploy/gcp/setup.sh
+```
+
+How it is protected:
+
+- The page is served by the controller's function through the load balancer, with Google
+  sign-in (IAP) on its own backend service, `c2o-be-wake`. Only the accounts in `WAKE_USERS`
+  hold the access role on that backend.
+- The function still refuses unauthenticated calls. Its only invokers are the scheduler's
+  service account and IAP's service agent.
+- The function checks IAP's signed header itself (signature, audience, issuer, expiry) and
+  then the account's name against `WAKE_USERS`, so a mistake in the access list alone does
+  not open it.
+- A wake or release is accepted only from the page's own form (the request's origin must be
+  `https://app.c2o.live`).
+- The page can do two things: keep the VMs on for at most three hours, and drop that again.
+  It cannot pause the timetable, change it, or reach any class data.
+
+Each use is recorded in `override.json` as `by: wake-page:<account>` and shows in
+`c2o schedule show`. Accounts are still created from your computer (`c2o` on the Mac); the
+wake page is for the things the web pages can do once the platform is up: timetable, classes,
+simulator sessions.
+
+Not yet checked on Google Cloud: see "What was checked offline and what was not".
+
 ## Voice loops
 
 Mission-control voice loops in the browser (WP-4 prototype; Franz's rulings V1-V4 of 2026-11-02 in
@@ -1468,3 +1505,9 @@ results, the certificate, Secret Manager from the VM, instance schedules firing,
 with gcloud's sign-in client, script transfer over `gcloud compute ssh` stdin, the Docker image build and first-boot time on
 Debian 12, the Cloud Identity / Admin console / Squarespace click paths, and prices. All are marked
 **[verify]**, or covered by the smoke test in step 10.
+
+- **Wake page** (2026-12-13): the function's page, sign-in header check, origin check and
+  override logic are tested offline with a locally signed header
+  (`sim/tests/test_registry/test_controller_function.py`). Not checked on Google Cloud: the
+  serverless network endpoint group, IAP in front of the function (IAP's service agent as
+  invoker), the `/wake` path rule, and the `^;^` form of `--set-env-vars`.

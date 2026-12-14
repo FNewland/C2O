@@ -4,7 +4,6 @@
 # Lower-third captions: the script's Caption EN / FR, one per scene (window.__lt).
 id: V-SCDF-08
 week: 2
-hold: "step 4 rewritten for the create-mission page as built (three choices, roles in the room) and the mission definition moved to Traceability: check with a silent take"
 
 audience: all
 title:
@@ -87,7 +86,7 @@ steps:
           text: "Northern Fire and Ice addresses landscape-scale, seasonal observation of wildfire and river/lake ice for northern communities, and tests whether a low-cost student instrument reproduces Sentinel-2/Landsat measurements within known limits. Not emergency response; not active fire, FRP, smoke or ice thickness."
       - click: {role: button, name: Save decision record}
       - wait: 0.8
-      - click: {role: button, name: Close the logbook}
+      - click: {role: button, name: Collapse the logbook to a strip}
 
   - id: stakeholders
     title: {en: "Step 2: the stakeholders", fr: "Étape 2 : les parties prenantes"}
@@ -194,7 +193,7 @@ steps:
           text: "Sponsor: a funding agency's student CubeSat programme; users: the northern communities that select the sites; science PI team; operator: mission control in Ottawa; regulators ISED and Global Affairs Canada (RSSSA); partner: the student engineering team. Communities choose the sites."
       - click: {role: button, name: Save decision record}
       - wait: 0.6
-      - click: {role: button, name: Close the logbook}
+      - click: {role: button, name: Collapse the logbook to a strip}
       - click: {css: "[data-decision='D-1.4-OBJECTIVES']"}
       - wait_for: {css: "#c2o-logbook"}
       - fill:
@@ -202,7 +201,7 @@ steps:
           text: "Primary O1 burn scars, O3 ice phenology, O4 reproduction of reference measurements with published uncertainty; O2 overwintering fires is an exploratory test that may give a null result (a 10 m2 hotspot gives about 7 % of a daytime signal); constraint C1 regulatory compliance."
       - click: {role: button, name: Save decision record}
       - wait: 0.6
-      - click: {role: button, name: Close the logbook}
+      - click: {role: button, name: Collapse the logbook to a strip}
 
   - id: alternatives
     title: {en: "Step 3: the alternatives", fr: "Étape 3 : les solutions possibles"}
@@ -235,7 +234,7 @@ steps:
           text: "New dedicated CubeSat selected. Sentinel-2 and Landsat rank well and stay as the calibration reference, but cannot be tasked by communities, take no night SWIR and cannot answer O4."
       - click: {role: button, name: Save decision record}
       - wait: 0.6
-      - click: {role: button, name: Close the logbook}
+      - click: {role: button, name: Collapse the logbook to a strip}
       - wait: 1
 
   - id: architecture
@@ -298,33 +297,35 @@ steps:
         pas simplement être écrasée : elle part vers ce rôle sous forme de proposition, que son
         responsable accepte ou rejette.
     do:
-      - wait_for: {css: "button:text-matches('^(Claim|Prendre)$')"}
-      - click: {target: {css: "button:text-matches('^(Claim|Prendre ce poste|Prendre)$') >> nth=0"}}
+      - wait_for: {css: "[data-testid=join-team_leader]"}
+      - highlight: {target: {css: "[data-testid=role-team_leader]"}, seconds: 1.6, point: false}
+      - click: {target: {css: "[data-testid=join-team_leader]"}}
       - wait: 0.6
-      - click: {target: {css: "button:text-matches('^(Claim|Prendre ce poste|Prendre)$') >> nth=0"}}
+      - click: {target: {css: "[data-testid=join-systems_engineer]"}}
       - wait: 0.6
-      - click: {target: {css: "button:text-matches('^(Claim|Prendre ce poste|Prendre)$') >> nth=0"}}
+      - click: {target: {css: "[data-testid=join-mission_analyst]"}}
       - wait: 0.4
-      - click: {target: {css: "button:text-matches('^(Claim|Prendre ce poste|Prendre)$') >> nth=0"}, instant: true}
+      - click: {target: {css: "[data-testid=join-payload_lead]"}, instant: true}
       - wait: 0.4
-      - click: {target: {css: "button:text-matches('^(Claim|Prendre ce poste|Prendre)$') >> nth=0"}, instant: true}
+      - click: {target: {css: "[data-testid=join-power_engineer]"}, instant: true}
       - wait: 0.4
-      - click: {target: {css: "button:text-matches('^(Claim|Prendre ce poste|Prendre)$') >> nth=0"}, instant: true}
+      - click: {target: {css: "[data-testid=join-aocs_engineer]"}, instant: true}
       - wait: 0.4
-      - click: {target: {css: "button:text-matches('^(Claim|Prendre ce poste|Prendre)$') >> nth=0"}, instant: true}
+      - click: {target: {css: "[data-testid=join-comms_engineer]"}, instant: true}
       - wait: 0.4
-      - click: {target: {css: "button:text-matches('^(Claim|Prendre ce poste|Prendre)$') >> nth=0"}, instant: true}
+      - click: {target: {css: "[data-testid=join-thermal_engineer]"}, instant: true}
       - wait: 0.4
-      - click: {target: {css: "button:text-matches('^(Claim|Prendre ce poste|Prendre)$') >> nth=0"}, instant: true}
+      - click: {target: {css: "[data-testid=join-structures_engineer]"}, instant: true}
       - wait: 0.4
-      - click: {target: {css: "button:text-matches('^(Claim|Prendre ce poste|Prendre)$') >> nth=0"}, instant: true}
+      - click: {target: {css: "[data-testid=join-propulsion_engineer]"}, instant: true}
       - wait: 0.4
-      - click: {target: {css: "button:text-matches('^(Claim|Prendre ce poste|Prendre)$') >> nth=0"}, instant: true}
-      - wait: 0.4
-      - click: {target: {css: "button:text-matches('^(Join|Rejoindre)$') >> nth=0"}}
+      - click: {target: {css: "[data-testid=join-cost_engineer]"}}
       - wait: 0.6
+      - highlight: {target: {css: "[data-testid=role-customer]"}, seconds: 1.8, point: false}
+      - highlight: {target: {css: "[data-testid=role-observer]"}, seconds: 1.8, point: false}
       - click: {role: button, name: Close, exact: true}
       - wait: 0.6
+      - select: {target: {css: "[data-testid=active-seat]"}, value: team_leader}
       - highlight: {target: {css: "[data-testid=active-seat]"}, seconds: 3}
 
   - id: missiondef
@@ -371,7 +372,7 @@ steps:
       - fill: {target: {label: "LTAN (hh:mm)"}, text: "22:30"}
       - fill: {target: {label: "Launch / deployer"}, text: "Rideshare to SSO, 3U deployer (injection 550-600 km)"}
       - select: {target: {label: "Disposal"}, value: drag_sail}
-      - click: {role: button, name: "+ Add payload"}
+      # the wizard's starting payload is the first row: it becomes the SWIR camera
       - fill: {target: {label: "Payload name", nth: 0}, text: "SWIR camera (Alvium C-530 VSWIR, 1610/90 nm)"}
       - fill: {target: {label: "Mass (kg)", exact: true, nth: 0}, text: "0.19"}
       - fill: {target: {label: "Average power (W)", nth: 0}, text: "2.7"}

@@ -131,7 +131,6 @@ steps:
       - highlight: {target: {css: "#c2o-logbook .c2o-logbook__foot"}, seconds: 3}
       - click: {target: {within: "#c2o-logbook", role: tab, name: Worksheets}}
       - wait: 1.5
-      - click: {role: button, name: Close the logbook}
 
   - id: stakeholders
     title: {en: "Step 2: stakeholders and objectives", fr: "Étape 2 : parties prenantes et objectifs"}
@@ -149,6 +148,7 @@ steps:
         objectifs, chacun avec une priorité et, surtout, un moyen de mesure. Un objectif qui ne
         peut pas être mesuré ne peut pas être vérifié lors de la revue.
     do:
+      - click: {role: button, name: Collapse the logbook to a strip}
       - click: {role: button, name: "Next →"}
       - fill: {target: {label: "Stakeholder 1: name / organisation"}, text: {en: "Canadian Space Agency", fr: "Agence spatiale canadienne"}}
       - select: {target: {label: "Stakeholder 1: role"}, value: sponsor}

@@ -1439,6 +1439,7 @@ def bundle(m: dict, dest: Path) -> Path:
             old.unlink()
     for name in SERVER_SCRIPTS:
         shutil.copy2(Path(__file__).with_name(name), dest / name)
+        (dest / name).chmod(0o644)       # the web server's account must be able to read them, whatever the checkout's modes
     out = dest / "manifest.json"
     out.write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding="utf-8")
     return out

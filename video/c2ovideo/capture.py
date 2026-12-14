@@ -226,6 +226,40 @@ async def _ring(page, loc, secs: float) -> None:
                             [box["x"], box["y"], box["width"], box["height"], secs])
 
 
+#: SpaceCDF's guided view (design/frontend/src/workbench/LevelWorkbench.tsx, guide/GuideRail.tsx):
+#: the tab bar's "Show everything (N more tabs)" while a task is in work, and the rail's checkbox.
+SHOW_EVERYTHING_BUTTON = "[data-testid=tabs-show-everything]"
+SHOW_EVERYTHING_BOX = "[data-testid=show-everything]"
+
+
+async def _show_everything(page, a: dict) -> None:
+    """Press "Show everything" the way a student would, on camera.
+
+    While a guided task is in work SpaceCDF shows only that task's tabs (and only its sections of
+    Decide and Analyses); a seat shows only its own tabs. Storyboards written for the whole
+    workbench start with this action. It clicks the tab bar's "Show everything (N more tabs)" when
+    it is there, else ticks the rail's "Show everything" box, and does nothing when everything is
+    already shown (the choice is kept for the browser, ``scdf.guide.view``).
+    """
+    either = page.locator(f"{SHOW_EVERYTHING_BUTTON}, {SHOW_EVERYTHING_BOX}").first
+    try:   # the guide derives the task once the study has loaded: give it a moment
+        await either.wait_for(state="visible", timeout=int(a.get("timeout", 8) * 1000))
+    except Exception:
+        return                     # no guided view here (wizard, V&V level): nothing hidden
+    btn = page.locator(SHOW_EVERYTHING_BUTTON).first
+    box = page.locator(SHOW_EVERYTHING_BOX).first
+    if await btn.is_visible():
+        target = btn
+    elif await box.is_visible() and not await box.is_checked():
+        target = box
+    else:
+        return
+    await _point_at(page, target)
+    await page.evaluate("() => window.__c2oCursor && window.__c2oCursor.click()")
+    await target.click(timeout=15000)
+    await page.wait_for_timeout(int(a.get("settle", 0.8) * 1000))
+
+
 async def run_action(page, act: dict, c: Ctx) -> None:
     if not isinstance(act, dict) or len(act) < 1:
         raise CaptureError(f"bad action {act!r}")
@@ -330,6 +364,8 @@ async def run_action(page, act: dict, c: Ctx) -> None:
             c.vars[arg["save"]] = res
     elif kind == "shot":
         await page.screenshot(path=str(c.vars["_take"] / f"shot_{arg}.png"))
+    elif kind == "show_everything":
+        await _show_everything(page, arg if isinstance(arg, dict) else {})
     elif kind == "storage":
         await page.evaluate("([k,v]) => { try { localStorage.setItem(k, v); } catch (e) {} }", [arg["key"], c.sub(arg["value"])])
     else:

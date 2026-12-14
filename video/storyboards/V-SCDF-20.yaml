@@ -23,7 +23,7 @@ sources:
 x-caption-js: &ltjs "window.__lt=function(k,t){var d=document.getElementById('nfi-lt');if(!d){var s=document.createElement('style');s.textContent='#nfi-lt{position:fixed;left:14px;bottom:12px;max-width:60%;z-index:2147483640;pointer-events:none;background:rgba(11,22,38,.9);color:#fff;border-left:4px solid #ffb000;border-radius:4px;padding:6px 14px 7px;font:500 15px/1.35 \"IBM Plex Sans\",system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.3);transition:opacity .35s}#nfi-lt b{display:block;font:600 10.5px/1.5 \"IBM Plex Mono\",monospace;letter-spacing:.08em;color:#ffd27a;text-transform:uppercase}#nfi-lt.nfi-dim{opacity:.12!important}';document.head.appendChild(s);d=document.createElement('div');d.id='nfi-lt';d.style.opacity=0;document.body.appendChild(d);new MutationObserver(function(){var c=d.getBoundingClientRect(),hit=false;document.querySelectorAll('.c2o-vring').forEach(function(r){var b=r.getBoundingClientRect();if(b.bottom>c.top-4&&b.top<c.bottom&&b.left<c.right&&b.right>c.left)hit=true;});d.classList.toggle('nfi-dim',hit);}).observe(document.body,{childList:true});}d.innerHTML='<b></b><span></span>';d.firstChild.textContent=k;d.lastChild.textContent=t;requestAnimationFrame(function(){d.style.opacity=t?1:0;});}"
 
 setup:
-  - python: {call: "video/c2ovideo/nfi_seed.py:seed", app: spacecdf, save: study, kwargs: {stage: S4, after: "licensing ledger negotiations price"}}
+  - python: {call: "video/c2ovideo/nfi_seed.py:seed", app: spacecdf, save: study, kwargs: {stage: S4, after: "licensing ledger negotiations price", inputs: "design_loop mission_simulation ground_segment physics vv fmeca"}}
   - goto: {app: spacecdf, path: "/?lang={lang}", settle: 0.5}
   - storage: {key: scdf.client_id, value: nfirec}
   - goto: {app: spacecdf, path: "/?study=${study}&lang={lang}", settle: 2}
@@ -226,8 +226,16 @@ steps:
       - wait: 1.5
       - click: {role: tab, name: Analyses, exact: true}
       - wait: 2
-      - click: {target: {css: "button:text-matches('^(Re-run|Relancer)$') >> nth=4"}}
+      - click: {target: {css: "[data-testid=run-design_loop]"}}
       - wait: 4
-      - click: {target: {css: "button:text-matches('^(Re-run|Relancer)$') >> nth=5"}}
+      - click: {target: {css: "[data-testid=run-mission_simulation]"}}
+      - wait: 3
+      - click: {target: {css: "[data-testid=run-ground_segment]"}}
+      - wait: 3
+      - click: {target: {css: "[data-testid=run-physics]"}}
+      - wait: 4
+      - click: {target: {css: "[data-testid=run-vv]"}}
+      - wait: 4
+      - click: {target: {css: "[data-testid=run-fmeca]"}}
       - wait: 4
       - highlight: {target: {css: "main :text-matches('FMECA|AMDEC') >> nth=0"}, seconds: 3}
