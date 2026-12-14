@@ -10,7 +10,10 @@ from functools import lru_cache
 from typing import Any, Iterable
 
 NON_HARDWARE_TYPES = frozenset({"mission", "segment", "mode", "logical", "software"})
-GROUND_SEGMENTS = frozenset({"ground", "operations", "user"})
+#: Segments whose elements are not spacecraft hardware. The launch segment is one of them
+#: (logic audit 2026-12-14): a deployer or an adapter modelled under it has a mass and a power
+#: of its own and was being added to the spacecraft's.
+GROUND_SEGMENTS = frozenset({"ground", "operations", "user", "launch"})
 
 
 def live(elements: Iterable[dict]) -> list[dict]:
@@ -83,6 +86,22 @@ def qty(e: dict) -> int:
         return max(1, int(e.get("quantity") or 1))
     except (TypeError, ValueError):
         return 1
+
+
+def instances(e: dict, index: dict[str, dict]) -> int:
+    """How many of ``e`` one spacecraft carries: its own quantity × the quantity of every
+    subsystem or assembly above it, up to (not including) the spacecraft. A battery pack of
+    quantity 2 holding 4 cells counts 8 cells. The spacecraft's own quantity (a constellation)
+    is left out: the roll-up is per spacecraft."""
+    n = qty(e)
+    cur = index.get(e.get("parent_id") or "")
+    seen = 0
+    while cur is not None and seen < 50:
+        if cur.get("element_type") in ("subsystem", "component", "equipment"):
+            n *= qty(cur)
+        cur = index.get(cur.get("parent_id") or "")
+        seen += 1
+    return n
 
 
 @lru_cache(maxsize=1)

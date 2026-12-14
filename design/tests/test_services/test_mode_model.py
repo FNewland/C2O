@@ -338,3 +338,30 @@ def test_equipment_budgets(sat):
     assert res["system_margin"]["gate"] == "pdr" and res["system_margin"]["power_percent"] == 10
     assert res["system_margin"]["convention"]["id"] == "percent_of_nominal"
     assert t["cost_keur"] == pytest.approx(15 + 28)
+
+
+def test_orbit_average_array_figure_is_not_discounted_twice():
+    """Logic audit 2026-12-14: an orbit-average generation (eclipse and cosine losses already in
+    it) is the energy per orbit ÷ period. Read as a sun-pointed figure it lost the sunlit
+    fraction and the nadir factor a second time and a closing design showed a failed balance."""
+    sat = [
+        {"id": "sc", "element_type": "system", "segment": "space"},
+        {"id": "wing", "element_type": "component", "parent_id": "sc", "subsystem_domain": "power",
+         "performance": {"orbit_average_eol_w": 6.1}, "quantity": 2},
+        {"id": "obc", "element_type": "component", "parent_id": "sc", "power_avg_w": 5.0,
+         "performance": {"maturity_category": "A"}},
+    ]
+    modes = [{"id": "nom", "name": "Nominal", "kind": "nominal", "pointing": "nadir", "orbit_fraction": 1.0,
+              "members": [{"element_id": "obc", "power_w": 5.0, "duty": 1.0, "data_rate_bps": 0.0, "state": "on"}],
+              "data_rate_bps": 0.0}]
+    assert mm.array_power_basis(sat) == "orbit_average"
+    T, e = 5788.8, 0.36
+    res = mm.energy_balance(modes, sat, period_s=T, eclipse_fraction=e, sa_power_eol_w=12.2, battery_wh=43.0,
+                            system_margin_percent=20.0)
+    assert res["inputs"]["sa_power_basis"] == "orbit_average"
+    (nom,) = res["modes"]
+    assert nom["energy_generated_wh"] == pytest.approx(12.2 * T / 3600, abs=0.02)      # 19.6 Wh, not 7.9
+    # the same number read as a sun-pointed panel figure keeps the old arithmetic
+    old = mm.energy_balance(modes, sat, period_s=T, eclipse_fraction=e, sa_power_eol_w=12.2, battery_wh=43.0,
+                            system_margin_percent=20.0, sa_basis="sun_pointed")
+    assert old["modes"][0]["energy_generated_wh"] == pytest.approx(12.2 * 0.65 * (1 - e) * T / 3600, abs=0.02)

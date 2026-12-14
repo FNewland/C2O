@@ -308,6 +308,7 @@ export const FIX_LABEL: Record<string, string> = {
   fdir: 'Open FDIR',
   aocs: 'Open AOCS modes',
   ops: 'Open Operations',
+  licensing: 'Open Licensing',
   'vv:risks': 'Open the risk register',
 }
 

@@ -251,12 +251,21 @@ async def auto_place(study_id: str, request: Request, body: AutoPlaceBody | None
 
 @router.put("/studies/{study_id}/stack/proposal")
 async def put_proposal(study_id: str, body: SpecBody, request: Request) -> dict:
+    from ._locking import object_lock
+    async with object_lock("stack", study_id):   # the base_version check and the save in one step
+        return await _put_proposal_locked(study_id, body, request)
+
+
+async def _put_proposal_locked(study_id: str, body: SpecBody, request: Request) -> dict:
     ctx = await _context(study_id, body.form_factor)
     if not _applicable(ctx["ff"]):
         raise HTTPException(409, {"code": "not_a_cubesat", "message": "Not a CubeSat form factor"})
     lay = dict(ctx["layout"])
     if body.base_version is not None and body.base_version != lay.get("version", 0):
-        raise HTTPException(409, {"code": "version_conflict", "current_version": lay.get("version", 0)})
+        from ._locking import conflict
+        if ((lay.get("proposal") or {}).get("spec") or {}) == body.spec:
+            return await _payload(study_id, request, body.form_factor)   # asked twice: already so
+        raise conflict(body.base_version, lay.get("version", 0), await _payload(study_id, request, body.form_factor))
     env = sb.envelope(ctx["ff"])
     units = sb.collect_units(ctx["elements"])
     spec, notes = sb.normalise_spec(body.spec, units, env)

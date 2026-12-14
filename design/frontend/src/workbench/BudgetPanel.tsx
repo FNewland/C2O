@@ -9,22 +9,32 @@
  * estimate; maturity margin = the per-element margin for design maturity;
  * allocation = the value apportioned from the level above; margin to
  * allocation = (allocation − nominal with margin) / allocation.
+ *
+ * Where a budget applies (logic audit 2026-12-14; the server holds the rule in
+ * services/budget_levels.py and says so in `applicable_kinds`): mass and power
+ * belong to the space segment and the levels below it; cost is carried at every
+ * level; data is read end to end (mission, space, ground, user, operations).
+ * At a level where a kind does not apply its tab is not offered. A value stored
+ * there by an earlier version is shown as "set aside" and can be moved to the
+ * space segment or removed; it is never deleted without the person's action.
  */
-import { useState, useCallback, useMemo } from 'react'
+import { useState, useCallback, useEffect, useMemo } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import i18n from '../i18n'
 import { useUIStore } from '../stores/uiStore'
 import { useWhereSection } from '../where/where'
 import { displayElementName } from './BlocksPanel'
+import { isSpaceSegment } from './blockLevels'
 import { RecordDecision } from '../logbook'
+import { alreadyShown, apiErrorFrom, refusalText } from '../seats/api'
 import { Button, DataTable, Disclosure, MarginBar, MarginBarKey, Note, NoData, Panel, Tabs, fmtNum, tabPanelProps, type Column } from '../components/ui'
 import { ProjectPanel } from './ProjectPanel'
 import { AllocationLedger } from './AllocationLedger'
 
 const API = '/api'
 
-/** System line: caution below the ECSS 20 % system margin. Element lines: caution when within 5 % of their allocation. */
+/** System line: caution below the system margin of the gate in preparation (20 % when the server names none). Element lines: caution when within 5 % of their allocation. */
 const ELEMENT_CAUTION_PCT = 5
 
 /** Budget → the workbook decision it backs (decision_catalogue.yaml). */
@@ -49,6 +59,8 @@ interface BudgetLine {
   element_id: string; name: string; nominal: number; with_margin: number; margin_pct: number
   maturity_category?: string | null
   quantity: number; per_unit: number; allocation: number | null; allocation_per_unit: number | null
+  /** false on a line that is shown and not added (data carried onward by a ground or user segment) */
+  counts_in_total?: boolean
   power_avg_w?: number; power_peak_w?: number; duty_cycle?: number | null
   data_rate_mbps?: number; volume_per_orbit_mb?: number; data_volume_gb_per_day?: number
 }
@@ -68,6 +80,7 @@ export function BudgetPanel() {
     enabled: !!studyId, structuralSharing: false, refetchInterval: 3000,
   })
   const targetId = focusElementId || allElements.find((e: any) => !e.parent_id)?.id
+  const drillInto = useUIStore(s => s.drillInto)
 
   // Constellation context: an ancestor with quantity > 1 means per-spacecraft values.
   const constellationQty = useMemo(() => {
@@ -90,34 +103,96 @@ export function BudgetPanel() {
 
   // W1.08: the study roll-up (services/rollup.py) gives the two power figures side by side —
   // the sum of the units' ON powers and the orbit average from the Modes energy balance.
+  // The mass limit (CubeSat Design Specification or the study's mass target) comes from the same roll-up.
   const { data: rollup } = useQuery({
     queryKey: ['rollup', studyId],
     queryFn: () => fetch(`${API}/studies/${studyId}/rollup`).then(r => (r.ok ? r.json() : null)),
-    enabled: !!studyId && activeBudget === 'power',
+    enabled: !!studyId && (activeBudget === 'power' || activeBudget === 'mass'),
     refetchInterval: 5000,
   })
+  const ruMass: { limit_kg?: number | null; limit_source?: string | null; total_dry_kg?: number; system_margin_percent?: number } | null = rollup?.mass ?? null
+
+  // Kinds the server offers at this element; an older server sends none and every tab stays.
+  const applicableKinds: BudgetKind[] | null = Array.isArray(budget?.applicable_kinds)
+    ? BUDGET_TYPES.map(b => b.id).filter(k => (budget.applicable_kinds as string[]).includes(k)) : null
+  useEffect(() => {
+    if (applicableKinds && applicableKinds.length && !applicableKinds.includes(activeBudget)) setActiveBudget(applicableKinds[0])
+  }, [applicableKinds?.join(','), activeBudget])  // eslint-disable-line react-hooks/exhaustive-deps
+  const shownTypes = applicableKinds && applicableKinds.length ? BUDGET_TYPES.filter(b => applicableKinds.includes(b.id)) : BUDGET_TYPES
+  const hiddenKinds = BUDGET_TYPES.filter(b => !shownTypes.includes(b))
+
+  // Allocations kept from before the level rule: on record, checked against nothing.
+  const { data: studyAllocations = [] } = useQuery({
+    queryKey: ['budget', 'allocations', studyId],
+    queryFn: () => fetch(`${API}/studies/${studyId}/allocations`).then(r => (r.ok ? r.json() : [])),
+    enabled: !!studyId, refetchInterval: 10000,
+  })
+  const setAside: Array<{ budget_type: string; allocation_value: number; unit?: string }> =
+    (Array.isArray(studyAllocations) ? studyAllocations : []).filter((a: any) => a.applicable === false && a.element_id === targetId)
+  // Where mass and power budgets start: the server's list (space segments, or the spacecraft of an
+  // older tree without segments); an older server sends none and the space segments are found here.
+  const spaceSegments: Array<{ id: string; name: string; element_type?: string }> = useMemo(
+    () => (Array.isArray(budget?.space_roots)
+      ? (budget.space_roots as any[]).map(r => ({ id: r.element_id, name: r.name, element_type: r.element_type }))
+      : allElements.filter((e: any) => !e.deleted_at && e.element_type === 'segment' && isSpaceSegment(allElements, e.id))),
+    [allElements, budget?.space_roots])
+  const [asideBusy, setAsideBusy] = useState(false)
+  const [asideError, setAsideError] = useState<string | null>(null)
+  const actOnSetAside = useCallback(async (kind: string, action: 'move' | 'remove') => {
+    setAsideBusy(true); setAsideError(null)
+    try {
+      const res = action === 'move'
+        ? await fetch(`${API}/elements/${targetId}/allocations/${kind}/move`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ to_element_id: spaceSegments[0]?.id }),
+          })
+        : await fetch(`${API}/elements/${targetId}/allocations/${kind}`, { method: 'DELETE' })
+      if (!res.ok) {
+        const body = await res.json().catch(() => null)
+        const msg = body?.detail?.message
+        setAsideError((msg && typeof msg === 'object' && (msg[i18n.language === 'fr' ? 'fr' : 'en'] ?? msg.en))
+          || (body ? refusalText(res.status, body) : i18n.t('The change was not saved.')))
+      }
+    } finally {
+      // UI audit: busy until the lists are fetched again, so a second click sees the new state
+      await qc.invalidateQueries({ queryKey: ['budget'] })
+      setAsideBusy(false)
+    }
+  }, [targetId, spaceSegments, qc])
   const ruPower: { sum_on_power_w?: number; orbit_average_w?: number | null; orbit_average_with_margin_w?: number | null; system_margin_percent?: number } | null = rollup?.power ?? null
 
   const bt = BUDGET_TYPES.find(b => b.id === activeBudget)!
 
+  const [allocError, setAllocError] = useState<string | null>(null)
   const setAllocation = useCallback(async (elementId: string, value: number) => {
-    await fetch(`${API}/elements/${elementId}/allocations`, {
+    setAllocError(null)
+    const res = await fetch(`${API}/elements/${elementId}/allocations`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ budget_type: activeBudget, allocation_value: value, unit: bt.unit, source: 'manual', rationale: '' }),
     })
-    qc.invalidateQueries({ queryKey: ['budget'] })
-  }, [activeBudget, bt.unit, qc])
+    // UI audit: a refused allocation used to leave the old value with no word
+    if (!res.ok && res.status !== 202) {
+      const e = await apiErrorFrom(res)
+      if (!alreadyShown(e)) setAllocError(t('The allocation was not saved: {{message}}', { message: e.message }))
+    }
+    await qc.invalidateQueries({ queryKey: ['budget'] })
+  }, [activeBudget, bt.unit, qc, t])
 
   if (!targetId) {
     return <div className="c2o-pane c2o-pane--empty c-2">{t('Add a mission element first.')}</div>
   }
 
   const lines: BudgetLine[] = budget?.lines || []
-  const totalChildAlloc = lines.reduce((s, l) => s + (l.allocation || 0), 0)
+  const counted = lines.filter(l => l.counts_in_total !== false)
+  const totalChildAlloc = counted.reduce((s, l) => s + (l.allocation || 0), 0)
   const parentAlloc: number | null = budget?.allocation ?? null
   const unallocated = parentAlloc != null && totalChildAlloc > 0 ? parentAlloc - totalChildAlloc : null
-  const unallocatedLines = lines.filter(l => l.nominal > 0 && l.allocation == null)
+  const unallocatedLines = counted.filter(l => l.nominal > 0 && l.allocation == null)
+  const targetEl = allElements.find((e: any) => e.id === targetId)
+  const notApplicable = budget?.applicable === false
+  const sysMargin: { gate?: string | null; percent?: number } | null = budget?.system_margin ?? null
+  const kindWord = (k: string) => t(BUDGET_TYPES.find(b => b.id === k)?.label ?? k).toLowerCase()
   const scaleMax = Math.max(0, ...lines.map(l => Math.max(l.allocation ?? 0, l.with_margin ?? 0)))
   const parentName = budget?.element_name ? displayElementName(budget.element_name, t) : t('Parent')
   const kindLabel = t(bt.label)
@@ -136,7 +211,7 @@ export function BudgetPanel() {
     <div className="c2o-pane stack gap-4">
       <div className="row wrap gap-3">
         <Tabs idBase="budget" variant="segmented" label={t('Budget type')} value={activeBudget} onChange={setActiveBudget}
-          items={BUDGET_TYPES.map(b => ({ id: b.id, label: t(b.label) }))} />
+          items={shownTypes.map(b => ({ id: b.id, label: t(b.label) }))} />
         {constellationQty > 1 && (
           <span className="t-12 c-2">{t('Per spacecraft, ×{{qty}} in the constellation', { qty: constellationQty })}</span>
         )}
@@ -167,7 +242,9 @@ export function BudgetPanel() {
                 ...(activeBudget === 'data' && budget?.total_data_volume_gb_per_day != null ? [{ label: t('Volume per day'), value: budget.total_data_volume_gb_per_day, unit: 'GB' }] : []),
               ],
               margin_impact: marginPct != null
-                ? t('{{kind}} margin to allocation: {{pct}} % (C2O default system margin: 25 % at MDR, 20 % at PRR, SRR and PDR, 10 % at CDR, added to the nominal value)', { kind: kindLabel, pct: marginPct })
+                ? (sysMargin?.percent != null
+                  ? t('{{kind}} margin to allocation: {{pct}} % (system margin at {{gate}}: {{sys}} %, added to the nominal value)', { kind: kindLabel, pct: marginPct, gate: String(sysMargin.gate ?? '').toUpperCase() || '—', sys: sysMargin.percent })
+                  : t('{{kind}} margin to allocation: {{pct}} %', { kind: kindLabel, pct: marginPct }))
                 : t('{{kind}}: no allocation set, so no margin to allocation yet', { kind: kindLabel }),
             }
           }} />
@@ -179,11 +256,47 @@ export function BudgetPanel() {
         )}
       </div>
 
+      {/* Kinds that do not apply at this level, and where they are held */}
+      {hiddenKinds.length > 0 && (
+        <div className="row wrap gap-3 t-12 c-2" data-testid="budget-level-note">
+          <span className="measure">
+            {hiddenKinds.some(b => b.id === 'mass' || b.id === 'power')
+              && t('Mass and power budgets belong to the space segment and the levels below it. The launch capacity is a limit on the space segment; no other segment takes a share of it.')}
+            {/* UI audit: at the launch segment both apply; the data sentence was not shown there */}
+            {hiddenKinds.some(b => b.id === 'data') && <>{' '}{t('The launch segment carries no mission data, so it has no data budget.')}</>}
+          </span>
+          {spaceSegments.length > 0 && targetEl?.element_type === 'mission' && spaceSegments.map(seg => (
+            <Button key={seg.id} size="sm" onClick={() => drillInto(seg.id, seg.name, seg.element_type)}>
+              {t('Open {{name}}', { name: displayElementName(seg.name, t) })}
+            </Button>
+          ))}
+        </div>
+      )}
+      {setAside.map(a => (
+        <Note key={a.budget_type} tone="caution">
+          <span data-testid={`budget-set-aside-${a.budget_type}`}>
+            {t('An allocation of {{value}} {{unit}} ({{kind}}) was recorded on {{name}} before budgets were limited to the levels where they apply. It is kept on record and is compared with nothing.', {
+              value: fmtNum(a.allocation_value, 2), unit: a.unit || '', kind: kindWord(a.budget_type), name: parentName })}
+          </span>{' '}
+          {spaceSegments.length === 1 && a.budget_type !== 'data' && (
+            <Button size="sm" busy={asideBusy} onClick={() => actOnSetAside(a.budget_type, 'move')}>
+              {t('Move it to {{name}}', { name: displayElementName(spaceSegments[0].name, t) })}
+            </Button>
+          )}{' '}
+          <Button size="sm" busy={asideBusy} onClick={() => actOnSetAside(a.budget_type, 'remove')}>{t('Remove it')}</Button>
+        </Note>
+      ))}
+      {asideError && <Note tone="alarm" role="alert">{asideError}</Note>}
+      {allocError && <Note tone="alarm" role="alert">{allocError}</Note>}
+
+      {notApplicable ? (
+        <Note>{budget?.reason?.[i18n.language === 'fr' ? 'fr' : 'en'] ?? ''}</Note>
+      ) : (
       <div {...tabPanelProps('budget', activeBudget)} className="stack gap-4">
         {/* Level 1: the parent against its allocation */}
         <section aria-label={t('{{name}}: {{kind}} budget', { name: parentName, kind: kindLabel })} className="stack gap-2">
           <MarginBar lead label={parentName} nominal={budget?.sum_nominal ?? null} withMargin={budget?.sum_with_margin ?? null}
-            allocation={parentAlloc} unit={bt.unit} digits={bt.digits} />
+            allocation={parentAlloc} unit={bt.unit} digits={bt.digits} cautionBelowPct={sysMargin?.percent ?? 20} />
           <div className="row wrap gap-4 t-12 c-3">
             <span className="row gap-1">
               {t('Allocation')}
@@ -215,7 +328,21 @@ export function BudgetPanel() {
           {activeBudget === 'data' && budget?.total_data_rate_mbps != null && (
             <div className="row wrap gap-4 t-12 c-3">
               <span>{t('Volume per day')} <span className="mono c-v t-13">{fmtNum(budget.total_data_volume_gb_per_day, 3)}</span> GB</span>
+              {lines.some(l => l.counts_in_total === false) && (
+                <span>{t('The total is the data produced on board; the other segments carry the same data onward and are not added.')}</span>
+              )}
             </div>
+          )}
+          {/* The launch limit constrains the spacecraft; nothing shares it out between segments. */}
+          {activeBudget === 'mass' && ruMass?.limit_kg != null && (targetEl?.element_type === 'segment' || targetEl?.element_type === 'system') && (
+            <p className="t-12 c-3 m-0 measure" data-testid="budget-mass-limit">
+              {t('Mass limit {{limit}} kg ({{source}}). The launch sets this limit on each spacecraft; it is compared with the spacecraft dry mass with maturity, harness and system margins, {{total}} kg.', {
+                limit: fmtNum(ruMass.limit_kg, 2),
+                source: String(ruMass.limit_source ?? '').startsWith('cds:')
+                  ? t('CubeSat Design Specification, {{ff}}', { ff: String(ruMass.limit_source).slice(4) })
+                  : t('mass target of the study'),
+                total: fmtNum(ruMass.total_dry_kg ?? 0, 2) })}
+            </p>
           )}
           {budget?.system_margin && (
             <p className="t-12 c-3 m-0 measure" data-testid="budget-system-margin">
@@ -241,7 +368,8 @@ export function BudgetPanel() {
             <div className="c2o-mbar-list">
               {lines.map(l => (
                 <MarginBar key={l.element_id}
-                  label={l.quantity > 1 ? `${displayElementName(l.name, t)} ×${l.quantity}` : displayElementName(l.name, t)}
+                  label={(l.quantity > 1 ? `${displayElementName(l.name, t)} ×${l.quantity}` : displayElementName(l.name, t))
+                    + (l.counts_in_total === false ? ` (${t('carried onward; left out of the total')})` : '')}
                   nominal={l.nominal} withMargin={l.with_margin} allocation={l.allocation}
                   unit={bt.unit} digits={bt.digits} scaleMax={scaleMax} cautionBelowPct={ELEMENT_CAUTION_PCT} />
               ))}
@@ -267,6 +395,7 @@ export function BudgetPanel() {
         {/* W11a: the project view (schedule, WBS, long-lead items, bottom-up cost) under Cost */}
         {activeBudget === 'cost' && <ProjectPanel studyId={studyId} />}
       </div>
+      )}
     </div>
   )
 }

@@ -264,6 +264,14 @@
   .c2o-blocks__kind { grid-column: 1 / -1; }
   .c2o-blocks__ctl { grid-column: 1 / -1; justify-content: flex-start; }
 }
+/* UI audit: the pane is ~690 px at 1366 with both side panels docked; Frozen and Delete fell
+   off the right edge. Stack by the list's own width too. */
+.c2o-blocks { container-type: inline-size; }
+@container (max-width: 760px) {
+  .c2o-blocks__row { grid-template-columns: 1fr auto auto; row-gap: 2px; padding: var(--sp-1) var(--sp-2); }
+  .c2o-blocks__kind { grid-column: 1 / -1; }
+  .c2o-blocks__ctl { grid-column: 1 / -1; justify-content: flex-start; }
+}
 .c2o-form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--sp-2) var(--sp-3); }
 .c2o-preset-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--sp-2); }
 
@@ -443,6 +451,14 @@ fieldset.c2o-wfield > .c2o-wfield__hint { display: block; }
 .c2o-an__metric { display: inline-flex; flex-direction: column; gap: 0; }
 .c2o-an__act { display: inline-flex; align-items: center; gap: var(--sp-2); justify-content: flex-end; }
 @media (max-width: 1099px) {
+  .c2o-an__row { grid-template-columns: 1fr auto; }
+  .c2o-an__state, .c2o-an__when, .c2o-an__metrics { grid-column: 1 / -1; }
+  .c2o-an__act { grid-column: 2; grid-row: 1; }
+}
+/* UI audit: with the task list and the logbook docked the pane is ~690 px wide at 1366, and
+   the five columns overlapped the Run button. Stack by the list's own width too. */
+.c2o-an { container-type: inline-size; }
+@container (max-width: 820px) {
   .c2o-an__row { grid-template-columns: 1fr auto; }
   .c2o-an__state, .c2o-an__when, .c2o-an__metrics { grid-column: 1 / -1; }
   .c2o-an__act { grid-column: 2; grid-row: 1; }

@@ -95,11 +95,20 @@ async def get_exchange_item(item_id: str) -> dict:
 
 @router.patch("/exchange-items/{item_id}")
 async def update_exchange_item(item_id: str, body: ExchangeItemUpdate) -> dict:
+    from ._locking import already_true, conflict, is_stale, object_lock
     updates = body.model_dump(exclude_unset=True, exclude={"version"})
-    try:
-        item = await repo.update_exchange_item(item_id, updates, expected_version=body.version)
-    except ValueError as exc:
-        raise _map_error(exc)
+    async with object_lock("exchange_item", item_id):
+        cur = await repo.get_exchange_item(item_id)
+        if cur is None:
+            raise HTTPException(404, f"Exchange item {item_id} not found")
+        if is_stale(body.version, cur.get("version")):
+            if already_true(cur, updates):
+                return cur
+            raise conflict(body.version, cur.get("version"), cur)
+        try:
+            item = await repo.update_exchange_item(item_id, updates, expected_version=body.version)
+        except ValueError as exc:
+            raise _map_error(exc)
     await broadcast_mutation(item["study_id"], "exchange_item_updated", "exchange_item", item_id, item)
     return item
 

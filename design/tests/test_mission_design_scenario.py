@@ -279,8 +279,8 @@ class TestBudgetPhysics:
             "parent_id": mission["id"],
         }).json()
 
-        # Set mission mass allocation
-        client.post(f"/api/elements/{mission['id']}/allocations", json={
+        # Set the mass allocation on the space segment (mass belongs to the space segment and below)
+        client.post(f"/api/elements/{space['id']}/allocations", json={
             "budget_type": "mass", "allocation_value": 6.0, "unit": "kg",
             "source": "requirement", "rationale": "3U CubeSat limit",
         })

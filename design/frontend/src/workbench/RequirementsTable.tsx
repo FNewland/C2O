@@ -23,6 +23,7 @@ import { useTranslation } from 'react-i18next'
 import { Button, Field, Input, Select, Textarea, StatusBadge, Tag, Disclosure, type Status } from '../components/ui'
 import { showAlert } from '../components/ui/Dialog'
 import './RequirementsTable.css'
+import { refusalText } from '../seats/api'
 
 const API = '/api'
 const ROW_H = 34
@@ -120,7 +121,7 @@ export function thresholdText(r: Pick<Req, 'threshold_op' | 'threshold_value' | 
 async function send(url: string, method: string, body: unknown): Promise<any> {
   const r = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
   const data = await r.json().catch(() => null)
-  if (!r.ok) throw new Error(typeof data?.detail === 'string' ? data.detail : JSON.stringify(data?.detail ?? data))
+  if (!r.ok) throw new Error(refusalText(r.status, data))
   return data
 }
 

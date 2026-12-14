@@ -76,7 +76,7 @@ export function CdrFrame({ ctx, group, title, owners, children, testId }: {
           {' '}<span className="c-3">{owners}</span>
         </p>
         {lastRun && <p className="t-12 c-3 m-0 pb-2" role="status">{t('Last run: {{summary}}', { summary: lastRun })}</p>}
-        {error && <Note tone="alarm" role="alert">{t('The server refused the change: {{message}}', { message: error })}</Note>}
+        {error && <Note tone="alarm" role="alert">{error}</Note>}
         <FindingsList findings={findings} empty={t('No finding in this part of the CDR model.')} />
         {children(view)}
       </Panel>

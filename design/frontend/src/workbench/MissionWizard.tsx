@@ -266,7 +266,8 @@ export function MissionWizard() {
             study_id: studyId, element_id: missionEl.id, level: 'mission',
             code: `OBJ-${obj.id}`, objective_id: obj.id, req_type: 'functional', category: 'objective',
             priority: obj.priority === 'secondary' ? 2 : 1,
-            text: `The mission shall ${obj.text}`,
+            // "The mission shall detect …", not "shall Detect"; an acronym ("SAR …") keeps its capitals
+            text: `The mission shall ${/^[A-Z][a-z]/.test(obj.text) ? obj.text[0].toLowerCase() + obj.text.slice(1) : obj.text}`,
             rationale: obj.measurable_criterion || null,
             verification_method: 'A', status: 'draft',
           }),
@@ -769,7 +770,7 @@ function ActiveStudies({ onJoin }: { onJoin: (studyId: string) => void }) {
       ) : (
         <>
           <div className="t-12 c-2 mb-1">
-            {t('{{count}} studies — most recent first', { count: studies.length, defaultValue_one: '{{count}} studies — most recent first' })}
+            {t('{{count}} studies — most recent first', { count: studies.length, defaultValue_one: '{{count}} study — most recent first' })}
           </div>
           <ul className="list-reset c2o-studies__list">
             {studies.slice().reverse().map((s: any) => (

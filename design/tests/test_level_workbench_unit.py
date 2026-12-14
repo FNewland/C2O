@@ -61,14 +61,19 @@ class TestLevel0:
         assert r.json()["in_scope"] is False
 
     def test_set_budget_allocation(self, client, study):
-        r = client.post(f"/api/elements/{study['mission_id']}/allocations", json={
-            "budget_type": "mass", "allocation_value": 6.0, "unit": "kg",
-            "source": "requirement", "rationale": "6U CubeSat",
-        })
+        # Mass belongs to the space segment and below: the mission level refuses it (logic audit 2026-12-14).
+        body = {"budget_type": "mass", "allocation_value": 6.0, "unit": "kg",
+                "source": "requirement", "rationale": "6U CubeSat"}
+        r = client.post(f"/api/elements/{study['mission_id']}/allocations", json=body)
+        assert r.status_code == 422 and r.json()["detail"]["code"] == "budget_not_applicable"
+        r = client.post(f"/api/elements/{study['seg']['space']}/allocations", json=body)
         assert r.status_code == 200
 
     def test_read_budget(self, client, study):
         r = client.get(f"/api/elements/{study['mission_id']}/budget/mass")
+        assert r.status_code == 200
+        assert r.json()["applicable"] is False and r.json()["allocation"] is None
+        r = client.get(f"/api/elements/{study['seg']['space']}/budget/mass")
         assert r.status_code == 200
         assert r.json()["allocation"] == 6.0
 

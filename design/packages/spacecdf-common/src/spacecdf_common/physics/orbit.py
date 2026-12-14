@@ -85,13 +85,14 @@ def compute_orbit_params(
     rho = math.asin(r_body / a)  # Body angular radius from orbit
     cos_beta = math.cos(beta_rad)
 
-    if abs(beta_angle_deg) >= (90 - math.degrees(rho)):
-        eclipse_fraction = 0.0  # No eclipse (polar summer / high beta)
+    if abs(beta_angle_deg) >= math.degrees(rho):
+        eclipse_fraction = 0.0  # No eclipse: the Sun is further from the orbit plane than the body's angular radius
     else:
-        # Cylindrical shadow approximation
-        eclipse_half_angle = math.acos(math.sqrt(
-            max(0, a**2 * cos_beta**2 - r_body**2)
-        ) / (a * abs(cos_beta) + 1e-9))
+        # Cylindrical shadow: cos(half angle) = sqrt(a² − R²) / (a cos β)
+        # (logic audit 2026-12-14: the test was |β| ≥ 90° − ρ and the root held a² cos² β − R²,
+        # which gave no eclipse above β ≈ 22° at 500 km and too long an eclipse below it)
+        x = math.sqrt(max(0.0, a**2 - r_body**2)) / (a * abs(cos_beta) + 1e-12)
+        eclipse_half_angle = math.acos(min(1.0, x))
         eclipse_fraction = eclipse_half_angle / math.pi
         eclipse_fraction = min(eclipse_fraction, 0.5)
 
@@ -183,20 +184,13 @@ def delta_v_station_keeping(
     if altitude_km > 800:
         return 0.0  # Negligible drag above 800 km
 
-    # Simplified exponential atmosphere
+    # Mean-solar-activity density from the same band table as the lifetime model
+    # (physics/debris.py, NRLMSISE-00 at F10.7 = 120). Logic audit 2026-12-14: the table that
+    # stood here was discontinuous at each band edge and 10 to 100 times too thin above 300 km
+    # (6.6e-15 kg/m³ at 500 km against about 5e-13), so the drag make-up ΔV came out 100 times low.
+    from .debris import _atmospheric_density
     h = altitude_km
-    if h < 200:
-        rho = 2.53e-10
-    elif h < 300:
-        rho = 2.53e-10 * math.exp(-(h - 200) / 58.5)
-    elif h < 400:
-        rho = 6.24e-12 * math.exp(-(h - 300) / 53.6)
-    elif h < 500:
-        rho = 1.95e-13 * math.exp(-(h - 400) / 53.3)
-    elif h < 600:
-        rho = 6.57e-15 * math.exp(-(h - 500) / 54.0)
-    else:
-        rho = 2.39e-16 * math.exp(-(h - 600) / 56.0)
+    rho, _scale_height = _atmospheric_density(max(h, 150.0))
 
     v = math.sqrt(MU_EARTH / (R_EARTH + h * 1e3))
     a_drag = 0.5 * rho * v**2 * drag_coefficient * area_to_mass_ratio

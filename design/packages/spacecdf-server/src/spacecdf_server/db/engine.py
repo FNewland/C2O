@@ -51,11 +51,16 @@ def _install_sqlite_pragma_listener() -> None:
 def get_engine() -> AsyncEngine:
     global _engine
     if _engine is None:
+        # SQLite: wait up to 30 s for another writer's lock (the driver's default is 5 s). With a
+        # class writing at once on a busy machine, 5 s ran out and "database is locked" reached
+        # the repositories, several of which log the error and keep only the cached change
+        # (API audit 2026-12-14).
         _engine = create_async_engine(
             DATABASE_URL,
             echo=False,
             pool_pre_ping=True,
             future=True,
+            connect_args={"timeout": 30} if DATABASE_URL.startswith("sqlite") else {},
         )
         if DATABASE_URL.startswith("sqlite"):
             _install_sqlite_pragma_listener()

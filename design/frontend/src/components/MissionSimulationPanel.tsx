@@ -21,6 +21,7 @@ import { SVGLineChart, type Band, type LineSeries } from '../charts/SVGLineChart
 import type { AnalysisConflict, MissionSimRun, MissionSimRunResponse, MissionSimSeries, RunSeriesResponse } from '../types/analyses'
 import { fs } from '../theme/tokens'
 import { serverText } from '../i18n/serverText'
+import { refusalText } from '../seats/api'
 
 const API = '/api'
 const ANALYSIS = 'mission_simulation'
@@ -36,11 +37,10 @@ const MODE_PALETTE = ['var(--interactive)', 'var(--status-ok)', 'var(--status-ca
 
 async function jsonOrThrow(res: Response) {
   if (!res.ok) {
-    let msg = `${res.status}`
+    let msg = refusalText(res.status, null)
     try {
       const b = await res.json()
-      const d = b.detail
-      msg = typeof d === 'string' ? d : JSON.stringify(d ?? b)
+      msg = refusalText(res.status, b)
     } catch { /* noop */ }
     throw new Error(msg)
   }

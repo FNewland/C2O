@@ -140,4 +140,4 @@ thermal:
 rollup:
   source: c2o_default
   element_types: [system, subsystem, component]
-  exclude_segments: [ground, operations, user]
+  exclude_segments: [ground, operations, user, launch]

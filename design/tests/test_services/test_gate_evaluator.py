@@ -63,7 +63,7 @@ def test_every_criterion_names_an_owner_seat_and_a_step():
     seats = {s["id"] for s in catalogue().get("seats") or []}
     steps = set(gp.load()["steps"])
     panels = {"analyses", "budget", "blocks", "requirements", "functions", "interfaces", "decide", "vv:risks",
-              "tmtc", "fdir", "aocs", "ops", "vv:matrix", "vv:testplan"}
+              "tmtc", "fdir", "aocs", "ops", "vv:matrix", "vv:testplan", "licensing"}
     data = yaml.safe_load(ge._criteria_file().read_text(encoding="utf-8"))
     for g in data["phases"].values():
         for c in g["exit_criteria"]:

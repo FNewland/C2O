@@ -320,8 +320,10 @@ def compute_debris_compliance(
     # NASA limit: Ec < 1:10000 = 0.0001
     surviving_area = result.surviving_mass_kg * 0.01  # ~0.01 m²/kg for debris
     casualty_area = surviving_area + 0.36  # Human cross-section 0.36 m²
-    world_pop_density = 15.0  # people per km² (land average)
-    result.casualty_risk = casualty_area * world_pop_density / 5.1e8  # Earth surface 5.1e8 km²
+    world_pop_density = 15.0  # people per km², averaged over the whole surface (8e9 / 5.1e8 km²)
+    # Ec = casualty area [m²] × people per m². Logic audit 2026-12-14: the density was divided by
+    # the Earth's surface a second time, which made Ec about 500 times too small.
+    result.casualty_risk = casualty_area * world_pop_density * 1e-6
     result.casualty_compliant = result.casualty_risk < 0.0001
 
     # --- Passivation assessment ---

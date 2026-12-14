@@ -10,6 +10,7 @@
  * rail capacity, EPS output channels, rail voltage vs the unit's input) sit above.
  */
 import { useMemo, useState } from 'react'
+import { useSerialRun } from './useSerialRun'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import i18n from '../i18n'
@@ -17,7 +18,7 @@ import { useUIStore } from '../stores/uiStore'
 import { Button, DataTable, Field, Input, NoData, Note, Panel, Select, Tag, type Column } from '../components/ui'
 import { displayElementName } from './BlocksPanel'
 import {
-  createRow, deleteRow, patchRow, proposeElectrical, useElectrical, useInvalidateElectrical,
+  createRow, deleteRow, withVersion, patchRow, proposeElectrical, useElectrical, useInvalidateElectrical,
   type ElementLite, type Kind, type PowerLine, type Rail,
 } from './electricalApi'
 import { DiagramFigure } from '../diagrams/DiagramFigure'
@@ -55,14 +56,11 @@ export function ElectricalPanel() {
   const els = useMemo(() => new Map<string, ElementLite>(elements.map(e => [e.id, e])), [elements])
   const nameOf = (id: string | null | undefined) => (id && els.get(id) ? displayElementName(els.get(id)!.name, t) : t('(unknown element)'))
 
-  const [busy, setBusy] = useState<string | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  // one change at a time; busy until the lists are fetched again (useSerialRun.ts)
+  const { busy, error, run } = useSerialRun(invalidate)
   const [lastRun, setLastRun] = useState<string | null>(null)
-  const run = async (key: string, fn: () => Promise<unknown>) => {
-    setBusy(key); setError(null)
-    try { await fn(); invalidate() } catch (e) { setError(String((e as Error).message || e)) } finally { setBusy(null) }
-  }
-  const patch = (kind: Kind, id: string, body: Record<string, unknown>) => run(id, () => patchRow(studyId!, kind, id, body))
+  const versionOf = (kind: Kind, id: string) => (view?.[kind] as { id: string; version: number }[] | undefined)?.find(r => r.id === id)?.version
+  const patch = (kind: Kind, id: string, body: Record<string, unknown>) => run(id, () => patchRow(studyId!, kind, id, withVersion(body, versionOf(kind, id))))
   const remove = (kind: Kind, id: string) => run(id, () => deleteRow(studyId!, kind, id))
   const propose = () => run('propose', async () => {
     const r = await proposeElectrical(studyId!)
@@ -175,7 +173,7 @@ export function ElectricalPanel() {
         </>}>
         <ProfileNote view={view} />
         {lastRun && <p className="t-12 c-3 m-0 pb-2" role="status">{t('Rules run: {{summary}}', { summary: lastRun })}</p>}
-        {error && <Note tone="alarm" role="alert">{t('The server refused the change: {{message}}', { message: error })}</Note>}
+        {error && <Note tone="alarm" role="alert">{error}</Note>}
         <FindingsList findings={powerChecks} empty={t('No power distribution finding.')} />
 
         {showAdd && (

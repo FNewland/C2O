@@ -94,10 +94,16 @@ async def put_licensing(study_id: str, body: dict[str, Any], request: Request) -
     errs = lic.validate_record(body)
     if errs:
         raise HTTPException(422, "; ".join(errs))
-    try:
-        record, ver = await lic.save_record(study_id, body, version=version, actor=actor)
-    except lic.VersionConflict as exc:
-        raise HTTPException(409, detail={"code": "version_conflict", "current_version": exc.current}) from None
+    from ._locking import already_true, conflict, object_lock, parse_version
+    version = parse_version(version)
+    async with object_lock("licensing", study_id):
+        try:
+            record, ver = await lic.save_record(study_id, body, version=version, actor=actor)
+        except lic.VersionConflict as exc:
+            current, cur_ver = await lic.load_record(study_id)
+            if already_true(current, body):   # asked twice: already so
+                return {"study_id": study_id, "version": cur_ver, "record": current}
+            raise conflict(version, exc.current, {"study_id": study_id, "version": cur_ver, "record": current}) from None
     try:
         from ._arcadia_events import broadcast_mutation
         await broadcast_mutation(study_id, "licensing_updated", "licensing", study_id, {"version": ver})

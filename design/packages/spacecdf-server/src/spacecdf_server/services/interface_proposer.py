@@ -379,6 +379,15 @@ class Context:
             u.facts = self._facts(u)
 
     # -- tree helpers --------------------------------------------------------
+    def segment_of(self, e: dict) -> str:
+        """The element's segment, inherited from the nearest ancestor that sets one. The column
+        defaults to ``space``, so equipment added under a ground station or the launch segment
+        carries ``space`` itself; read alone it was held to the spacecraft's rules (a ground
+        radio asked for a power link to the EPS, a mount and a thermal path; logic audit
+        2026-12-14)."""
+        from .rule_inputs import effective_segment
+        return effective_segment(e, self.els)
+
     def ancestors(self, eid: str) -> list[dict]:
         out, seen = [], set()
         cur = self.els.get(eid)
@@ -425,7 +434,7 @@ class Context:
 
     # -- classification ------------------------------------------------------
     def _classify(self, u: Unit) -> str | None:
-        if u.level != "component" or (u.el.get("segment") or "space") != "space":
+        if u.level != "component" or self.segment_of(u.el) != "space":
             return None
         roles = self.config["roles"]
         cat = (u.kb or {}).get("category")
@@ -508,7 +517,7 @@ class Context:
             deployable = True
         return {
             "powered": bool(powered), "data": bool(data), "needs_heater": needs_heater,
-            "deployable": deployable, "space": (e.get("segment") or "space") == "space",
+            "deployable": deployable, "space": self.segment_of(e) == "space",
             "protocols": protos, "rails": component_rails_v(kb) if kb else [],
             "adcs_unit": bool(spec.get("adcs_unit")),
         }
@@ -526,7 +535,7 @@ class Context:
             if u.level == "component" or dom not in sel["domains"]:
                 return False
         if sel.get("segments"):
-            if (e.get("segment") or "space") not in sel["segments"]:
+            if self.segment_of(e) not in sel["segments"]:
                 return False
         if sel.get("exclude_roles") and u.role in sel["exclude_roles"]:
             return False

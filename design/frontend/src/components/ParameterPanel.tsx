@@ -22,6 +22,7 @@ import {
 import { optionQuery, useActiveOptionId } from '../stores/optionStore'
 import { useOptions } from './OptionSwitcher'
 import { fs } from '../theme/tokens'
+import { refusalText } from '../seats/api'
 
 const API = '/api'
 
@@ -40,11 +41,11 @@ const PROV_TITLES: Record<Provenance, string> = {
 
 async function jsonOrThrow(res: Response) {
   if (!res.ok) {
-    let msg = `${res.status}`
+    let msg = refusalText(res.status, null)
     try {
       const b = await res.json()
       const d = b.detail
-      msg = typeof d === 'string' ? d : d?.details ? (Array.isArray(d.details) ? d.details.join('; ') : String(d.details)) : JSON.stringify(d ?? b)
+      msg = typeof d === 'string' ? d : d?.details ? (Array.isArray(d.details) ? d.details.join('; ') : String(d.details)) : refusalText(res.status, b)
     } catch { /* noop */ }
     throw new Error(msg)
   }

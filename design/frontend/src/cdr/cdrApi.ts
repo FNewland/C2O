@@ -16,6 +16,7 @@
  */
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import type { Bilingual } from '../types/interfaces'
+import { apiErrorFrom } from '../seats/api'
 import type { Finding, RowStatus } from '../workbench/electricalApi'
 
 const API = '/api'
@@ -72,11 +73,7 @@ export interface CdrView {
 }
 
 async function json<T>(res: Response): Promise<T> {
-  if (!res.ok) {
-    let msg = res.statusText
-    try { const j = await res.json(); msg = typeof j.detail === 'string' ? j.detail : (j.detail?.message ?? JSON.stringify(j.detail ?? j)) } catch { /* not JSON */ }
-    throw new Error(msg)
-  }
+  if (!res.ok) throw await apiErrorFrom(res)          // plain words, with status and code (never JSON)
   return res.json() as Promise<T>
 }
 
@@ -90,7 +87,8 @@ export function useCdr(studyId: string | null) {
 
 export function useInvalidateCdr(studyId: string | null) {
   const qc = useQueryClient()
-  return () => { for (const k of ['cdr', 'gates', 'data-budget']) qc.invalidateQueries({ queryKey: [k, studyId] }) }
+  // resolves once the lists are fetched again (useSerialRun keeps the panel busy until then)
+  return () => Promise.all(['cdr', 'gates', 'data-budget'].map(k => qc.invalidateQueries({ queryKey: [k, studyId] }))).then(() => undefined)
 }
 
 export interface ProposeResult { created: number; updated: number; removed: number; unchanged: number; skipped_rejected: number }

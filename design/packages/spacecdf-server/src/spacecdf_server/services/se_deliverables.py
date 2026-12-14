@@ -41,7 +41,20 @@ CATEGORY_LABEL = {"decision_authority": ("decision authority", "autorité de dé
 
 
 def E(en: str, fr: str) -> dict[str, str]:
+    """Evidence text in both languages. French takes a no-break space before a colon and a narrow
+    one before a semicolon (API audit 2026-12-14)."""
+    fr = fr.replace(" :", "\u00a0:").replace(" ;", "\u202f;")
     return {"en": en, "fr": fr}
+
+
+def ne(n: int, one: str, many: str) -> str:
+    """English count: 1 stakeholder, 2 stakeholders, 0 stakeholders."""
+    return f"{n} {one if n == 1 else many}"
+
+
+def nf(n: int, one: str, many: str) -> str:
+    """French count: 0 et 1 au singulier (0 partie prenante, 1 partie prenante, 2 parties prenantes)."""
+    return f"{n} {one if n <= 1 else many}"
 
 
 class Ctx:
@@ -148,8 +161,8 @@ async def q_stakeholder_register(ctx: Ctx, spec: dict) -> R:
     uncl = [s.name for s in stk if not s.categories]
     no_auth = [s.name for s in stk if not str(s.authority or "").strip()]
     n_cat = len(cats)
-    en = f"{len(stk)} stakeholders in {n_cat} categories"
-    fr = f"{len(stk)} parties prenantes en {n_cat} catégories"
+    en = f"{ne(len(stk), 'stakeholder', 'stakeholders')} in {ne(n_cat, 'category', 'categories')}"
+    fr = f"{nf(len(stk), 'partie prenante', 'parties prenantes')} en {nf(n_cat, 'catégorie', 'catégories')}"
     if uncl or "decision_authority" not in cats:
         why_en = f"; {len(uncl)} not classified" if uncl else "; no decision authority named"
         why_fr = f"; {len(uncl)} non classées" if uncl else "; aucune autorité de décision nommée"
@@ -169,10 +182,10 @@ async def q_objectives_moes(ctx: Ctx, spec: dict) -> R:
     no_measure = [o.id for o in objs if not str(o.measurable_criterion or "").strip()]
     no_moe = [o.id for o in objs if not any(o.id in (m.get("objectives") or []) for m in moes)]
     ph = [m["code"] for m in moes if m.get("placeholder")]
-    base_en = f"{len(objs)} primary objectives, {len(moes)} MOEs"
-    base_fr = f"{len(objs)} objectifs principaux, {len(moes)} MOE"
+    base_en = f"{ne(len(objs), 'primary objective', 'primary objectives')}, {ne(len(moes), 'MOE', 'MOEs')}"
+    base_fr = f"{nf(len(objs), 'objectif principal', 'objectifs principaux')}, {len(moes)} MOE"
     if not moes:
-        return "missing", E(f"{len(objs)} primary objectives, no MOE yet.", f"{len(objs)} objectifs principaux, aucune MOE."), []
+        return "missing", E(f"{ne(len(objs), 'primary objective', 'primary objectives')}, no MOE yet.", f"{nf(len(objs), 'objectif principal', 'objectifs principaux')}, aucune MOE."), []
     if no_measure or no_moe:
         miss = sorted(set(no_measure + no_moe))
         return "warn", E(f"{base_en}; no measure for {', '.join(miss)}.",
@@ -187,7 +200,7 @@ async def q_alternatives(ctx: Ctx, spec: dict) -> R:
     need = _need(ctx.study)
     alts = list(getattr(need, "alternatives_considered", None) or [])
     if len(alts) < 2:
-        return "missing", E(f"{len(alts)} alternative considered.", f"{len(alts)} solution envisagée."), []
+        return "missing", E(f"{ne(len(alts), 'alternative', 'alternatives')} considered.", f"{nf(len(alts), 'solution envisagée', 'solutions envisagées')}."), []
     non_space = bool(getattr(need, "has_non_space_alternative", False))
     sel = getattr(need, "selected_alternative_id", None)
     en = f"{len(alts)} alternatives" + (", one without a new spacecraft" if non_space else ", all need a new spacecraft")
@@ -257,8 +270,8 @@ async def q_requirements_at_level(ctx: Ctx, spec: dict) -> R:
     rows = [r for r in await ctx.requirements() if _level(r) == lv and not str(r.get("code") or "").startswith("OBJ-")]
     n = len(rows)
     if n < mn:
-        return "missing", E(f"{n} {lv} requirements.", f"{n} exigences de niveau {lv}."), []
-    return "ok", E(f"{n} {lv} requirements.", f"{n} exigences de niveau {lv}."), []
+        return "missing", E(f"{ne(n, lv + ' requirement', lv + ' requirements')}.", f"{nf(n, 'exigence', 'exigences')} de niveau {lv}."), []
+    return "ok", E(f"{ne(n, lv + ' requirement', lv + ' requirements')}.", f"{nf(n, 'exigence', 'exigences')} de niveau {lv}."), []
 
 
 def _has_method(r: dict) -> bool:
@@ -316,9 +329,9 @@ async def q_trades_decided(ctx: Ctx, spec: dict) -> R:
     dec = [t["id"] for t in ts if t["decided"]]
     mn = int(spec.get("min") or 1)
     if len(dec) >= mn:
-        return "ok", E(f"{len(dec)} decided: {', '.join(dec)}.", f"{len(dec)} décidés : {', '.join(dec)}."), dec
+        return "ok", E(f"{len(dec)} decided: {', '.join(dec)}.", f"{nf(len(dec), 'décidé', 'décidés')} : {', '.join(dec)}."), dec
     if ts:
-        return "warn", E(f"{len(ts)} trades, {len(dec)} decided.", f"{len(ts)} compromis, {len(dec)} décidés."), [t["id"] for t in ts]
+        return "warn", E(f"{ne(len(ts), 'trade', 'trades')}, {len(dec)} decided.", f"{len(ts)} compromis, {nf(len(dec), 'décidé', 'décidés')}."), [t["id"] for t in ts]
     return "missing", E("No trade recorded at mission, system or architecture level.",
                         "Aucun compromis consigné au niveau mission, système ou architecture."), []
 
@@ -341,7 +354,7 @@ async def q_ait_models(ctx: Ctx, spec: dict) -> R:
     if len(ms) < mn:
         return "missing", E("No model philosophy yet.", "Pas encore de philosophie des modèles."), []
     codes = [m["code"] for m in ms]
-    return "ok", E(f"{len(ms)} models: {', '.join(codes)}.", f"{len(ms)} modèles : {', '.join(codes)}."), codes
+    return "ok", E(f"{ne(len(ms), 'model', 'models')}: {', '.join(codes)}.", f"{nf(len(ms), 'modèle', 'modèles')} : {', '.join(codes)}."), codes
 
 
 async def q_assumptions_register(ctx: Ctx, spec: dict) -> R:
@@ -369,7 +382,7 @@ async def q_functions(ctx: Ctx, spec: dict) -> R:
     if n < int(spec.get("min") or 1):
         return "missing", E("No function yet.", "Aucune fonction pour l’instant."), []
     alloc = len(getattr(d, "allocations", None) or []) if d else 0
-    return "ok", E(f"{n} functions, {alloc} allocations.", f"{n} fonctions, {alloc} allocations."), []
+    return "ok", E(f"{ne(n, 'function', 'functions')}, {ne(alloc, 'allocation', 'allocations')}.", f"{nf(n, 'fonction', 'fonctions')}, {nf(alloc, 'allocation', 'allocations')}."), []
 
 
 async def q_risks(ctx: Ctx, spec: dict) -> R:
@@ -377,7 +390,7 @@ async def q_risks(ctx: Ctx, spec: dict) -> R:
     if len(rs) < int(spec.get("min") or 1):
         return "missing", E("No risk registered.", "Aucun risque enregistré."), []
     res = sum(1 for r in rs if (r.get("residual_likelihood") if isinstance(r, dict) else None))
-    return "ok", E(f"{len(rs)} risks ({res} with residual risk).", f"{len(rs)} risques ({res} avec risque résiduel)."), []
+    return "ok", E(f"{ne(len(rs), 'risk', 'risks')} ({res} with residual risk).", f"{nf(len(rs), 'risque', 'risques')} ({res} avec risque résiduel)."), []
 
 
 async def q_conops(ctx: Ctx, spec: dict) -> R:
@@ -386,7 +399,7 @@ async def q_conops(ctx: Ctx, spec: dict) -> R:
     phases = len(getattr(getattr(ctx.study, "conops", None), "phases", None) or [])
     if not modes and not phases:
         return "missing", E("No mode or mission phase yet.", "Aucun mode ni phase de mission."), []
-    return "ok", E(f"{phases} mission phases, {modes} modes.", f"{phases} phases de mission, {modes} modes."), []
+    return "ok", E(f"{ne(phases, 'mission phase', 'mission phases')}, {ne(modes, 'mode', 'modes')}.", f"{nf(phases, 'phase', 'phases')} de mission, {nf(modes, 'mode', 'modes')}."), []
 
 
 async def q_mission_analysis(ctx: Ctx, spec: dict) -> R:
@@ -403,7 +416,7 @@ async def q_product_tree(ctx: Ctx, spec: dict) -> R:
     els = [e for e in (getattr(d, "elements", None) or []) if e.get("element_type") not in ("mode",)] if d else []
     if not els:
         return "missing", E("No element in the product tree.", "Aucun élément dans l’arbre produit."), []
-    return "ok", E(f"{len(els)} elements.", f"{len(els)} éléments."), []
+    return "ok", E(f"{ne(len(els), 'element', 'elements')}.", f"{nf(len(els), 'élément', 'éléments')}."), []
 
 
 async def q_interfaces(ctx: Ctx, spec: dict) -> R:

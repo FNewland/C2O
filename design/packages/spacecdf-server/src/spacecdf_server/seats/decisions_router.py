@@ -39,6 +39,19 @@ async def _ctx(request: Request, study_id: str) -> SeatCtx:
     return await seat_ctx(request, study_id)
 
 
+def _writable(ctx: SeatCtx) -> None:
+    """The team routes are outside the seat guard; a decision is still a write (API audit
+    2026-12-14): refused on a review snapshot, in a frozen study and for an Observer."""
+    if ctx.instructor:
+        return
+    if ctx.state.get("snapshot_of"):
+        raise HTTPException(423, {"code": "snapshot_read_only", "message": "This is a read-only review snapshot"})
+    if ctx.state.get("frozen"):
+        raise HTTPException(423, {"code": "study_frozen", "message": "The instructor froze this study"})
+    if ctx.enabled and ctx.held and ctx.active_kind == "observer":
+        raise HTTPException(403, {"code": "observer_read_only", "message": "Observers have read-only access"})
+
+
 def _when(v: str | None, end: bool) -> datetime | None:
     if not v:
         return None
@@ -135,6 +148,7 @@ async def post_decision(study_id: str, body: DecisionIn, request: Request) -> di
         raise HTTPException(401, {"code": "anonymous", "message": "Sign in or enter a name first"})
     if ctx.enabled and not (ctx.held or ctx.instructor):
         raise HTTPException(403, {"code": "no_seat", "message": "Join a role to record a decision"})
+    _writable(ctx)
     e = await dl.add_entry(study_id, person=ctx.person, seat_id=ctx.active or ("instructor" if ctx.instructor else ""),
                            kind="record", subject=body.subject, choice=body.choice,
                            alternatives=[a.model_dump() for a in body.alternatives], rationale=body.rationale,
@@ -159,6 +173,7 @@ async def patch_decision(study_id: str, entry_id: str, body: DecisionPatch, requ
         raise HTTPException(404, "Decision not found")
     if e["person_id"] != ctx.person.id:
         raise HTTPException(403, {"code": "not_author", "message": "Only the person who made the decision edits it"})
+    _writable(ctx)
     fields = body.model_dump(exclude_none=True)
     if body.links is not None:
         fields["links"] = [lk.model_dump() for lk in body.links]
@@ -178,6 +193,7 @@ async def import_logbook(study_id: str, request: Request) -> dict:
     ctx = await _ctx(request, study_id)
     if ctx.person.anonymous:
         raise HTTPException(401, {"code": "anonymous", "message": "Sign in or enter a name first"})
+    _writable(ctx)
     ident = identify(request)
     cutoff = datetime.now(timezone.utc) - timedelta(days=7)
     copied = 0

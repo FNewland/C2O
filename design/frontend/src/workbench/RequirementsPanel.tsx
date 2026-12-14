@@ -19,7 +19,8 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { useUIStore } from '../stores/uiStore'
 import { SUGGESTED_REQS } from './suggestedReqs'
-import { ArmButton, Button, Disclosure, Field, Input, Panel, Select, StatusBadge, Tag, type Status } from '../components/ui'
+import { ArmButton, Button, Disclosure, Field, Input, Note, Panel, Select, StatusBadge, Tag, type Status } from '../components/ui'
+import { alreadyShown, apiErrorFrom } from '../seats/api'
 import { askText, showAlert } from '../components/ui/Dialog'
 import { RecordDecision } from '../logbook'
 import { RequirementIrInfo } from './irParts'
@@ -153,7 +154,7 @@ export function RequirementsPanel() {
             req_type: newReqType,
           }),
         })
-        if (!res.ok) throw new Error(await res.text())
+        if (!res.ok) throw await apiErrorFrom(res)
         return res.json()
       }
       const res = await fetch(`${API}/requirements/`, {
@@ -169,7 +170,7 @@ export function RequirementsPanel() {
           status: 'draft',
         }),
       })
-      if (!res.ok) throw new Error(await res.text())
+      if (!res.ok) throw await apiErrorFrom(res)
       return res.json()
     },
     onSuccess: (made: any) => {
@@ -185,18 +186,21 @@ export function RequirementsPanel() {
 
   const updateStatus = useMutation({
     mutationFn: async ({ reqId, status }: { reqId: string; status: string }) => {
-      await fetch(`${API}/requirements/${reqId}`, {
+      const res = await fetch(`${API}/requirements/${reqId}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status }),
       })
+      if (!res.ok && res.status !== 202) throw await apiErrorFrom(res)
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['requirements', studyId] }),
+    // the select shows the server's value again either way
+    onSettled: () => qc.invalidateQueries({ queryKey: ['requirements', studyId] }),
   })
 
   const deleteMutation = useMutation({
     mutationFn: async (reqId: string) => {
-      await fetch(`${API}/requirements/${reqId}`, { method: 'DELETE' })
+      const res = await fetch(`${API}/requirements/${reqId}`, { method: 'DELETE' })
+      if (!res.ok) throw await apiErrorFrom(res)
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['requirements', studyId] }),
   })
@@ -254,6 +258,8 @@ export function RequirementsPanel() {
 
   return (
     <div className="c2o-pane">
+      {[updateStatus.error, deleteMutation.error].filter(e => e && !alreadyShown(e)).slice(0, 1).map(e => (
+        <Note key="err" tone="alarm" role="alert">{t('The server refused the change: {{message}}', { message: (e as Error).message })}</Note>))}
       <Panel
         title={t('Requirements ({{n}})', { n: requirements.length })}
         actions={<>
@@ -393,8 +399,10 @@ export function RequirementsPanel() {
             <Input dense value={newText} onChange={e => setNewText(e.target.value)} autoFocus />
           </Field>
           <p className="t-12 c-2 m-0">{t('After you add it, the row opens its verification: say how it will be checked.')}</p>
+          {addMutation.error && !alreadyShown(addMutation.error) && (
+            <Note tone="alarm" role="alert">{t('The requirement was not added: {{message}}', { message: addMutation.error.message })}</Note>)}
           <span className="row gap-2">
-            <Button type="submit" variant="primary" size="sm" disabledReason={!newText ? t('Write the requirement text first') : undefined}>{t('Add')}</Button>
+            <Button type="submit" variant="primary" size="sm" busy={addMutation.isPending} disabledReason={!newText ? t('Write the requirement text first') : undefined}>{t('Add')}</Button>
             <Button size="sm" onClick={() => setShowAdd(false)}>{t('Cancel')}</Button>
           </span>
         </form>

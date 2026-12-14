@@ -6,7 +6,8 @@ import { useState } from 'react'
 import i18n from '../i18n'
 import { useUIStore } from '../stores/uiStore'
 import { pickLang } from '../types/interfaces'
-import type { Finding } from '../workbench/electricalApi'
+import { withVersion, type Finding } from '../workbench/electricalApi'
+import { useSerialRun } from '../workbench/useSerialRun'
 import { deleteCdr, patchCdr, useCdr, useInvalidateCdr, type CdrGroup, type CdrKind, type CdrRow, type CdrView } from './cdrApi'
 
 /** Locale number (decimal comma in French), no grouping. */
@@ -24,18 +25,15 @@ export function useCdrPanel() {
   const studyId = useUIStore(s => s.studyId)
   const q = useCdr(studyId)
   const invalidate = useInvalidateCdr(studyId)
-  const [busy, setBusy] = useState<string | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  // one change at a time; busy until the lists are fetched again (workbench/useSerialRun.ts)
+  const { busy, error, run } = useSerialRun(invalidate)
   const [lastRun, setLastRun] = useState<string | null>(null)
-  const run = async (key: string, fn: () => Promise<unknown>) => {
-    setBusy(key); setError(null)
-    try { await fn(); invalidate() } catch (e) { setError(String((e as Error).message || e)) } finally { setBusy(null) }
-  }
+  const versionOf = (kind: CdrKind, id: string) => q.data?.rows[kind]?.find(r => r.id === id)?.version
   return {
     studyId, view: q.data, isLoading: q.isLoading, loadError: q.error as Error | null,
     busy, error, lastRun, setLastRun, run,
-    patch: (kind: CdrKind, id: string, body: Record<string, unknown>) => run(id, () => patchCdr(studyId!, kind, id, body)),
-    patchData: (kind: CdrKind, id: string, data: Record<string, unknown>) => run(id, () => patchCdr(studyId!, kind, id, { data })),
+    patch: (kind: CdrKind, id: string, body: Record<string, unknown>) => run(id, () => patchCdr(studyId!, kind, id, withVersion(body, versionOf(kind, id)))),
+    patchData: (kind: CdrKind, id: string, data: Record<string, unknown>) => run(id, () => patchCdr(studyId!, kind, id, { data, version: versionOf(kind, id) })),
     remove: (kind: CdrKind, id: string) => run(id, () => deleteCdr(studyId!, kind, id)),
   }
 }

@@ -5,11 +5,13 @@
  * rejects or counter-proposes, always with a reason. Accepted proposals change the design and,
  * like every review, go into the decision log.
  */
+import { carriesSpacecraftResources } from '../workbench/budgetLevels'
 import { useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { useUIStore } from '../stores/uiStore'
 import { StatusBadge, Tag } from '../components/ui/StatusBadge'
+import { Button } from '../components/ui'
 import { fmtDate } from '../i18n'
 import { api, pick, post, seatLabel, useSeatStore, LEVEL_LABELS, type Level, type Proposal } from './api'
 import { useMissionChoices } from '../workbench/missionChoices'
@@ -108,6 +110,13 @@ function ProposalForm({ onDone }: { onDone: () => void }) {
   const ready = title.trim().length >= 3 && rationale.trim().length >= 3 && (
     type === 'parameter' ? !!elementId && value !== '' && Number.isFinite(Number(String(value).replace(',', '.')))
       : type === 'requirement' ? reqText.trim().length > 0 : !!value)
+  // what still stops the send, in the order of the form
+  const missingReason = type === 'parameter' && !elementId ? t('Choose a block first')
+    : type === 'parameter' && !(value !== '' && Number.isFinite(Number(String(value).replace(',', '.')))) ? t('Enter the proposed value as a number')
+      : type === 'requirement' && !reqText.trim() ? t('Write the proposed text')
+        : type === 'choice' && !value ? t('Choose the proposed option')
+          : title.trim().length < 3 ? t('Give the proposal a title (3 characters or more)')
+            : rationale.trim().length < 3 ? t('Say why (3 characters or more)') : undefined
   const send = async () => {
     setBusy(true)
     try {
@@ -134,11 +143,15 @@ function ProposalForm({ onDone }: { onDone: () => void }) {
       </fieldset>
       {type === 'parameter' && (
         <div className="flex gap-2 wrap ai-e">
-          <label className="c2o-field"><span className="c2o-field__label">{t('Block')}</span>
+          <label className="c2o-field"><span className="c2o-field__label">{t('Block', { context: 'element' })}</span>
             <select className="c2o-select" value={elementId} onChange={e => setElementId(e.target.value)} data-testid="proposal-element">
               <option value="">{t('Choose…')}</option>
-              {(els.data ?? []).map(e => <option key={e.id} value={e.id}>{e.name}</option>)}
-            </select></label>
+              {(els.data ?? []).filter(e => (e as Row & { element_type?: string }).element_type !== 'mode')
+                // mass, power and volume are spacecraft resources: space segment and below only
+                .filter(e => carriesSpacecraftResources(e as never, (els.data ?? []) as never))
+                .map(e => <option key={e.id} value={e.id}>{e.name}</option>)}
+            </select>
+            <span className="t-12 c-3">{t('Mass, power and volume belong to the space segment and the levels below it.')}</span></label>
           <label className="c2o-field"><span className="c2o-field__label">{t('Value')}</span>
             <select className="c2o-select" value={field} onChange={e => setField(e.target.value)}>
               {Object.entries(FIELDS).map(([k, l]) => <option key={k} value={k}>{t(l)}</option>)}
@@ -192,7 +205,9 @@ function ProposalForm({ onDone }: { onDone: () => void }) {
         </div>
       </fieldset>
       <div className="flex gap-2">
-        <button type="submit" className="c2o-btn c2o-btn--primary c2o-btn--sm" aria-disabled={!ready || undefined} disabled={busy || !ready} data-testid="proposal-send">{t('Send the proposal')}</button>
+        {/* UI audit: the button was disabled with nothing to say what was missing */}
+        <Button type="submit" variant="primary" size="sm" busy={busy} data-testid="proposal-send"
+          disabledReason={ready ? undefined : missingReason}>{t('Send the proposal')}</Button>
         <button type="button" className="c2o-btn c2o-btn--sm c2o-btn--quiet" onClick={onDone}>{t('Cancel')}</button>
       </div>
     </form>

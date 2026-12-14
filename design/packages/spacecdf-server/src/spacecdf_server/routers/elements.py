@@ -95,7 +95,7 @@ class ElementCreate(BaseModel):
 
 
 class ElementUpdate(BaseModel):
-    version: int  # Required for optimistic locking
+    version: int | None = None  # optimistic locking (routers/_locking.py): checked when sent
     name: str | None = None
     in_scope: bool | None = None
     frozen: bool | None = None
@@ -248,23 +248,26 @@ async def update_element(element_id: str, body: ElementUpdate, request: Request)
     unchanged element plus ``pending_change`` (REDESIGN_DECISIONS.md ruling 5). Layout fields
     (diagram position) are applied at once.
     """
+    from ._locking import object_lock
+    async with object_lock("element", element_id):   # the check and the change in one step
+        return await _update_element_locked(element_id, body, request)
+
+
+async def _update_element_locked(element_id: str, body: ElementUpdate, request: Request):
+    from ._locking import already_true, conflict, is_stale
     el = _elements.get(element_id)
     if not el or el.get("deleted_at"):
         raise HTTPException(404, f"Element {element_id} not found")
 
+    updates = {k: v for k, v in body.model_dump(exclude_unset=True, exclude={"version"}).items() if v is not None}
     # Optimistic lock check
-    if el["version"] != body.version:
+    if is_stale(body.version, el.get("version")):
+        if already_true(el, updates):
+            return el   # asked twice: what it asks for is already so
         # WP6: several people in one role edit the same element; say who changed it first
         from ..seats.store import last_change
-        raise HTTPException(409, {
-            "error": "version_conflict",
-            "your_version": body.version,
-            "current_version": el["version"],
-            "current_state": el,
-            "last_change": last_change(el["study_id"], element_id),
-        })
+        raise conflict(body.version, el["version"], el, last_change=last_change(el["study_id"], element_id))
 
-    updates = {k: v for k, v in body.model_dump(exclude_unset=True, exclude={"version"}).items() if v is not None}
     if updates.get("parent_id") and updates["parent_id"] != el.get("parent_id"):
         # moving a block keeps the product tree valid (services/product_tree.py)
         from ..services.product_tree import placement_error
@@ -517,332 +520,81 @@ def _system_margin_info(study_id: str | None, budget_type: str) -> dict | None:
 
 @router.get("/elements/{element_id}/budget/{budget_type}")
 async def compute_budget(element_id: str, budget_type: str) -> dict:
-    """Compute budget by summing child elements recursively."""
+    """Budget view of an element: its product children with margins and allocations.
+
+    The rules (levels a kind applies at, most detailed level wins, quantity, margins) are in
+    ``services/element_budget.py`` and ``services/budget_levels.py``. A kind that does not
+    apply at this element answers ``applicable: false`` with the reason (mass, power and volume
+    belong to the space segment and below)."""
     el = _elements.get(element_id)
     if not el:
         raise HTTPException(404)
-
-    prop_map = {
-        "mass": "mass_kg",
-        "power": "power_avg_w",
-        "power_peak": "power_peak_w",
-        "cost": "cost_recurring_keur",
-        "volume": "volume_cm3",
-        "data": "_data",  # sentinel — handled specially below
-    }
-    prop = prop_map.get(budget_type)
-    if not prop:
+    from ..services import element_budget as eb
+    if budget_type not in eb.PROP:
         raise HTTPException(400, f"Unknown budget type: {budget_type}")
-
-    is_power_budget = budget_type == "power"
-    is_data_budget = budget_type == "data"
-
-    # ── Constellation awareness: walk up the parent chain to find
-    #    the highest ancestor with quantity > 1.  When present, budget
-    #    values are reported *per spacecraft* so the user sees what one
-    #    satellite costs, not the whole constellation total.
-    def _find_constellation_qty(eid: str) -> int:
-        """Walk up parent_id chain; return the product of all ancestor
-        quantities > 1 (constellation multiplier).  Returns 1 when the
-        element is not inside a constellation."""
-        qty = 1
-        cur = _elements.get(eid)
-        while cur:
-            eq = cur.get("quantity", 1)
-            if eq > 1:
-                qty *= eq
-            pid = cur.get("parent_id")
-            cur = _elements.get(pid) if pid else None
-        return qty
-
-    constellation_qty = _find_constellation_qty(element_id)
-    is_constellation = constellation_qty > 1
-
-    # Find allocation if set
-    allocation = None
-    for alloc in _budget_allocations:
-        if alloc["element_id"] == element_id and alloc["budget_type"] == budget_type:
-            allocation = alloc["allocation_value"]
-            break
-
-    # Build per-element allocation lookup
-    child_allocations: dict[str, float] = {}
-    for alloc in _budget_allocations:
-        if alloc["budget_type"] == budget_type:
-            child_allocations[alloc["element_id"]] = alloc["allocation_value"]
-
-    # Recursive rollup helper: sum leaf (component) values through the tree.
-    # Returns the total for ONE spacecraft (divides by the constellation
-    # ancestor quantity, not by the child's own quantity).
-    def _rollup(eid: str) -> float:
-        """Recursively sum property values from leaf elements (components).
-
-        The returned value is the *per-spacecraft* total: leaf values are
-        multiplied by their own quantity (units within the subsystem) but
-        NOT by any constellation-level quantity from an ancestor.
-        """
-        total = 0.0
-        has_children = False
-        for ch in _elements.values():
-            if ch.get("parent_id") == eid and not ch.get("deleted_at"):
-                has_children = True
-                total += _rollup(ch["id"])
-        if not has_children:
-            # Leaf element — use its direct value * local quantity
-            leaf = _elements.get(eid)
-            if leaf:
-                total = (leaf.get(prop) or 0) * leaf.get("quantity", 1)
-        return total
-
-    # ── F3: maturity margin (margin_policy) of an element, weighted over its leaves ──
     from ..services.margin_policy import maturity as _maturity
+    altitude = None
+    try:
+        from .studies import get_study_store
+        st = get_study_store().get(el.get("study_id")) if el.get("study_id") else None
+        altitude = getattr(getattr(getattr(st, "requirements", None), "orbit", None), "altitude_km", None)
+    except Exception:  # noqa: BLE001 — informative only (volume per orbit falls back to 95 min)
+        altitude = None
+    return eb.compute(element_id, budget_type, _elements, _budget_allocations, maturity=_maturity,
+                      system_margin=_system_margin_info(el.get("study_id"), budget_type),
+                      altitude_km=altitude)
 
-    def _maturity_of(x: dict) -> dict:
-        try:
-            return _maturity(x)
-        except Exception:  # noqa: BLE001 — unreadable policy: category D
-            return {"category": "D", "percent": 20.0}
 
-    def _maturity_pct_below(eid: str, field: str) -> float:
-        leaves: list[dict] = []
+def _budget_not_applicable(budget_type: str, el: dict) -> HTTPException:
+    from ..services import budget_levels as bl
+    return HTTPException(422, {
+        "code": "budget_not_applicable", "budget_type": budget_type, "element_id": el.get("id"),
+        "message": bl.reason(budget_type, el, _elements),
+        "applies_at": [{"element_id": s["id"], "name": s.get("name", "")}
+                       for s in bl.space_segments(_elements, el.get("study_id"))]
+        if budget_type in bl.SPACE_ONLY else [],
+    })
 
-        def walk(xid: str, depth: int = 0) -> None:
-            kids = [c for c in _elements.values() if c.get("parent_id") == xid and not c.get("deleted_at")]
-            if not kids or depth > 30:
-                x = _elements.get(xid)
-                if x:
-                    leaves.append(x)
-                return
-            for c in kids:
-                walk(c["id"], depth + 1)
-        walk(eid)
-        num = den = 0.0
-        for x in leaves:
-            v = float(x.get(field) or 0) * float(x.get("quantity") or 1)
-            pct = _maturity_of(x)["percent"]
-            num += v * pct
-            den += v
-        if den > 0:
-            return num / den
-        return _maturity_of(_elements.get(eid) or {})["percent"]
 
-    # ── Power-specific rollup: returns (avg_total, peak_total) tuples ──
-    def _rollup_power(eid: str) -> tuple[float, float]:
-        """Recursively sum power values from leaf elements.
-        Returns (average_power, peak_power) per-spacecraft."""
-        avg_total = 0.0
-        peak_total = 0.0
-        has_children = False
-        for ch in _elements.values():
-            if ch.get("parent_id") == eid and not ch.get("deleted_at"):
-                has_children = True
-                a, p = _rollup_power(ch["id"])
-                avg_total += a
-                peak_total += p
-        if not has_children:
-            leaf = _elements.get(eid)
-            if leaf:
-                qty = leaf.get("quantity", 1)
-                perf = leaf.get("performance") or {}
-                duty_cycle = perf.get("duty_cycle", 1.0)
-                power_avg = leaf.get("power_avg_w") or 0
-                power_peak = leaf.get("power_peak_w") or power_avg
-                avg_total = power_avg * duty_cycle * qty
-                peak_total = power_peak * qty
-        return avg_total, peak_total
-
-    # ── Data-specific rollup: returns (data_rate_mbps, volume_gb_per_day) tuples ──
-    def _rollup_data(eid: str) -> tuple[float, float]:
-        """Recursively sum data values from leaf elements.
-        Returns (data_rate_mbps, data_volume_gb_per_day) per-spacecraft."""
-        rate_total = 0.0
-        vol_total = 0.0
-        has_children = False
-        for ch in _elements.values():
-            if ch.get("parent_id") == eid and not ch.get("deleted_at"):
-                has_children = True
-                r, v = _rollup_data(ch["id"])
-                rate_total += r
-                vol_total += v
-        if not has_children:
-            leaf = _elements.get(eid)
-            if leaf:
-                qty = leaf.get("quantity", 1)
-                perf = leaf.get("performance") or {}
-                duty_cycle = perf.get("duty_cycle", 1.0)
-                data_rate = perf.get("data_rate_mbps") or 0
-                data_vol = perf.get("data_volume_gb_per_day") or 0
-                rate_total = data_rate * duty_cycle * qty
-                vol_total = data_vol * qty
-        return rate_total, vol_total
-
-    # Sum children — actuals come from recursive rollup of components
-    lines = []
-    total_nominal = 0
-    # Power budget extra totals
-    total_avg_power = 0.0
-    total_peak_power = 0.0
-    # Data budget extra totals
-    total_data_rate = 0.0
-    total_data_volume = 0.0
-
-    for e in _elements.values():
-        if e.get("parent_id") == element_id and not e.get("deleted_at"):
-            qty = e.get("quantity", 1)
-            perf = e.get("performance") or {}
-            duty_cycle = perf.get("duty_cycle", 1.0)
-
-            if is_power_budget:
-                # ── Power budget: compute avg and peak separately ──
-                if e.get("element_type") == "component":
-                    power_avg = e.get("power_avg_w") or 0
-                    power_peak = e.get("power_peak_w") or power_avg
-                    avg_per_unit = power_avg * duty_cycle
-                    peak_per_unit = power_peak
-                else:
-                    a, p = _rollup_power(e["id"])
-                    avg_per_unit = a / qty if qty > 0 else 0
-                    peak_per_unit = p / qty if qty > 0 else 0
-
-                avg_total = avg_per_unit * qty
-                peak_total = peak_per_unit * qty
-                # "nominal" for power budget = average power (duty-cycle-aware)
-                per_unit = avg_per_unit
-                val_total = avg_total
-                total_avg_power += avg_total
-                total_peak_power += peak_total
-
-            elif is_data_budget:
-                # ── Data budget: data rates and volumes ──
-                if e.get("element_type") == "component":
-                    data_rate = perf.get("data_rate_mbps") or 0
-                    data_vol = perf.get("data_volume_gb_per_day") or 0
-                    rate_per_unit = data_rate * duty_cycle
-                    vol_per_unit = data_vol
-                else:
-                    r, v = _rollup_data(e["id"])
-                    rate_per_unit = r / qty if qty > 0 else 0
-                    vol_per_unit = v / qty if qty > 0 else 0
-
-                rate_total = rate_per_unit * qty
-                vol_total_val = vol_per_unit * qty
-                # "nominal" for data budget = data rate (Mbps)
-                per_unit = rate_per_unit
-                val_total = rate_total
-                total_data_rate += rate_total
-                total_data_volume += vol_total_val
-
-            else:
-                # ── Standard budget (mass, cost, volume) ──
-                if e.get("element_type") == "component":
-                    per_unit = e.get(prop) or 0
-                else:
-                    per_unit = _rollup(e["id"]) / qty if qty > 0 else 0
-                val_total = per_unit * qty
-
-            # F3: maturity margin from the margin policy (category A–D), weighted over the
-            # leaves below a subsystem — never the stored/default margin_percent column.
-            mat_pct = _maturity_pct_below(e["id"], prop if prop != "_data" else "mass_kg")
-            margin = mat_pct / 100
-            val_with_margin = val_total * (1 + margin)
-            total_nominal += val_total
-            child_alloc = child_allocations.get(e["id"])
-            # For allocation: if set on this element, it's the total allocation
-            # Per-instance allocation = total allocation / quantity
-            alloc_per_unit = round(child_alloc / qty, 3) if child_alloc and qty > 1 else child_alloc
-            line: dict[str, Any] = {
-                "element_id": e["id"],
-                "name": e["name"],
-                "per_unit": round(per_unit, 3),
-                "nominal": round(val_total, 3),
-                "margin_pct": round(mat_pct, 1),
-                "maturity_category": _maturity_of(e)["category"] if e.get("element_type") == "component" else None,
-                "with_margin": round(val_with_margin, 3),
-                "quantity": qty,
-                "allocation": child_alloc,
-                "allocation_per_unit": alloc_per_unit,
-            }
-
-            # Add power-specific fields
-            if is_power_budget:
-                line["power_avg_w"] = round(avg_total, 3)
-                line["power_peak_w"] = round(peak_total, 3)
-                line["duty_cycle"] = duty_cycle
-
-            # Add data-specific fields
-            if is_data_budget:
-                line["data_rate_mbps"] = round(rate_total, 3)
-                line["data_volume_gb_per_day"] = round(vol_total_val, 3)
-                line["duty_cycle"] = duty_cycle
-                # Volume per orbit (assume ~95 min LEO orbit)
-                # rate_total already includes duty_cycle from rollup, so no extra multiply
-                orbit_period_min = 95.0
-                volume_per_orbit_mb = (rate_total * orbit_period_min * 60) / 8  # Mbps * seconds / 8 = MB
-                line["volume_per_orbit_mb"] = round(volume_per_orbit_mb, 3)
-
-            lines.append(line)
-
-    total_with_margin = sum(l["with_margin"] for l in lines)
-
-    # Allocation is per-spacecraft when inside a constellation
-    allocation_per_sc = round(allocation / constellation_qty, 3) if allocation and is_constellation else allocation
-    effective_alloc = allocation_per_sc if is_constellation else allocation
-
-    remaining = (effective_alloc - total_with_margin) if effective_alloc else None
-    margin_pct = ((effective_alloc - total_with_margin) / effective_alloc * 100) if effective_alloc and effective_alloc > 0 else None
-    status = "green" if (margin_pct and margin_pct > 20) else "amber" if (margin_pct and margin_pct > 0) else "red" if margin_pct is not None else "undefined"
-
-    # Determine unit label
-    if is_data_budget:
-        unit_label = "Mbps"
-    elif "_" in prop:
-        unit_label = prop_map[budget_type].split("_")[-1]
-    else:
-        unit_label = ""
-
-    result: dict[str, Any] = {
-        "element_id": element_id,
-        "element_name": el["name"],
-        "budget_type": budget_type,
-        "context": "per_spacecraft" if is_constellation else "total",
-        "allocation": allocation,
-        "unit": unit_label,
-        "sum_nominal": round(total_nominal, 3),
-        "sum_with_margin": round(total_with_margin, 3),
-        "remaining": round(remaining, 3) if remaining is not None else None,
-        "margin_pct": round(margin_pct, 1) if margin_pct is not None else None,
-        "status": status,
-        "lines": lines,
-        "system_margin": _system_margin_info(el.get("study_id"), budget_type),
-    }
-
-    # Add power-specific summary fields
-    if is_power_budget:
-        result["total_avg_power"] = round(total_avg_power, 3)
-        result["total_peak_power"] = round(total_peak_power, 3)
-
-    # Add data-specific summary fields
-    if is_data_budget:
-        result["total_data_rate_mbps"] = round(total_data_rate, 3)
-        result["total_data_volume_gb_per_day"] = round(total_data_volume, 3)
-
-    # Add constellation-specific fields when applicable
-    if is_constellation:
-        result["constellation_quantity"] = constellation_qty
-        result["per_spacecraft_nominal"] = round(total_nominal, 3)
-        result["per_spacecraft_with_margin"] = round(total_with_margin, 3)
-        result["total_nominal"] = round(total_nominal * constellation_qty, 3)
-        result["total_with_margin"] = round(total_with_margin * constellation_qty, 3)
-        result["allocation_per_spacecraft"] = allocation_per_sc
-
-    return result
+async def _allocation_allowed(request: Request, el: dict) -> None:
+    """An allocation is a write on the element (API audit 2026-12-14, logic audit P17: any seat
+    could set any allocation). In a study with seats: the seat that owns the element, the Team
+    leader, Systems (who flow allocations down) and the instructor; anyone else gets 409
+    ``owned_by_other_seat`` naming the owner, as for the element's own fields."""
+    from ..seats import config as seat_cfg
+    from ..seats.service import _http, owner_of_element, seat_ctx
+    ctx = await seat_ctx(request, el["study_id"])
+    if not ctx.enabled or ctx.instructor or ctx.holds("team_leader") or ctx.holds("systems_engineer"):
+        return
+    owner = owner_of_element(ctx.state, el, _elements)
+    if owner is None or ctx.holds(owner):
+        return
+    raise _http(409, "owned_by_other_seat", f"Owned by {seat_cfg.label(owner)['en']}: ask that seat or Systems",
+                owner_seat=owner, owner_label=seat_cfg.label(owner), fields=["allocation"],
+                element_name=el.get("name", ""))
 
 
 @router.post("/elements/{element_id}/allocations")
-async def set_allocation(element_id: str, body: BudgetAllocationCreate) -> dict:
-    """Set a budget allocation constraint on an element."""
+async def set_allocation(element_id: str, body: BudgetAllocationCreate, request: Request) -> dict:
+    """Set a budget allocation constraint on an element.
+
+    Refused with 422 ``budget_not_applicable`` where the kind has no meaning (mass, power, volume
+    and delta-v above the space segment or outside it; data on the launch segment), and with 422
+    ``allocation_value`` for a value that is negative or not a finite number."""
     if element_id not in _elements:
         raise HTTPException(404)
+    await _allocation_allowed(request, _elements[element_id])
+    import math as _math
+    from ..services import budget_levels as bl
+    if not bl.known(body.budget_type):
+        raise HTTPException(422, {"code": "budget_type", "message": {
+            "en": f"Unknown budget type: {body.budget_type}", "fr": f"Type de bilan inconnu : {body.budget_type}"}})
+    if not _math.isfinite(body.allocation_value) or body.allocation_value < 0:
+        raise HTTPException(422, {"code": "allocation_value", "message": {
+            "en": "An allocation is a finite number, zero or above.",
+            "fr": "Une allocation est un nombre fini, positif ou nul."}})
+    if not bl.applies(body.budget_type, _elements[element_id], _elements):
+        raise _budget_not_applicable(body.budget_type, _elements[element_id])
     alloc = {
         "element_id": element_id,
         "study_id": _elements[element_id]["study_id"],
@@ -857,10 +609,76 @@ async def set_allocation(element_id: str, body: BudgetAllocationCreate) -> dict:
     return alloc
 
 
+@router.delete("/elements/{element_id}/allocations/{budget_type}")
+async def delete_allocation(element_id: str, budget_type: str, request: Request) -> dict:
+    """Remove an allocation (a person's explicit action; the server never removes one itself)."""
+    if element_id not in _elements:
+        raise HTTPException(404)
+    await _allocation_allowed(request, _elements[element_id])
+    old = next((a for a in _budget_allocations
+                if a["element_id"] == element_id and a["budget_type"] == budget_type), None)
+    if old is None:
+        raise HTTPException(404, {"code": "no_allocation", "message": {
+            "en": "No allocation of this kind on this element.",
+            "fr": "Aucune allocation de ce type sur cet élément."}})
+    _budget_allocations[:] = [a for a in _budget_allocations if a is not old]
+    from ..db.element_repo import db_delete_budget_allocation
+    await db_delete_budget_allocation(element_id, budget_type)
+    return {"removed": old}
+
+
+@router.post("/elements/{element_id}/allocations/{budget_type}/move")
+async def move_allocation(element_id: str, budget_type: str, body: dict[str, Any], request: Request) -> dict:
+    """Move an allocation to another element of the same study: ``{"to_element_id": ...}``.
+
+    For a value recorded at a level where the kind no longer applies (a mass allocation on the
+    mission): it goes to the space segment with a note of where it came from. Refused with 409
+    ``target_has_allocation`` when the target already holds one, so nothing is overwritten."""
+    if element_id not in _elements:
+        raise HTTPException(404)
+    target_id = str((body or {}).get("to_element_id") or "")
+    target = _elements.get(target_id)
+    if not target or target.get("deleted_at") or target.get("study_id") != _elements[element_id].get("study_id"):
+        raise HTTPException(404, {"code": "no_target", "message": {
+            "en": "The target element is not in this study.", "fr": "L’élément cible n’appartient pas à cette étude."}})
+    old = next((a for a in _budget_allocations
+                if a["element_id"] == element_id and a["budget_type"] == budget_type), None)
+    if old is None:
+        raise HTTPException(404, {"code": "no_allocation", "message": {
+            "en": "No allocation of this kind on this element.",
+            "fr": "Aucune allocation de ce type sur cet élément."}})
+    from ..services import budget_levels as bl
+    if not bl.applies(budget_type, target, _elements):
+        raise _budget_not_applicable(budget_type, target)
+    await _allocation_allowed(request, _elements[element_id])
+    await _allocation_allowed(request, target)
+    if any(a["element_id"] == target_id and a["budget_type"] == budget_type for a in _budget_allocations):
+        raise HTTPException(409, {"code": "target_has_allocation", "message": {
+            "en": "The target already has an allocation of this kind; nothing was moved.",
+            "fr": "La cible possède déjà une allocation de ce type ; rien n’a été déplacé."}})
+    note = f"moved from {_elements[element_id].get('name', '')}"
+    moved = {**old, "element_id": target_id,
+             "rationale": (f"{old.get('rationale')} ({note})" if old.get("rationale") else note)}
+    _budget_allocations[:] = [a for a in _budget_allocations if a is not old]
+    _budget_allocations.append(moved)
+    from ..db.element_repo import db_delete_budget_allocation, db_upsert_budget_allocation
+    await db_upsert_budget_allocation(moved)
+    await db_delete_budget_allocation(element_id, budget_type)
+    return {"moved": moved, "from_element_id": element_id}
+
+
 @router.get("/studies/{study_id}/allocations")
 async def list_allocations(study_id: str) -> list[dict]:
-    """List all budget allocations for a study."""
-    return [a for a in _budget_allocations if a.get("study_id") == study_id]
+    """List all budget allocations for a study. ``applicable`` is false on a value kept from
+    before the level rule (``services/budget_levels.py``): it is on record and checked against nothing."""
+    from ..services import budget_levels as bl
+    out = []
+    for a in _budget_allocations:
+        if a.get("study_id") != study_id:
+            continue
+        el = _elements.get(a.get("element_id") or "")
+        out.append({**a, "applicable": bool(el) and bl.applies(a.get("budget_type") or "", el, _elements)})
+    return out
 
 
 # ─── Interfaces ───
@@ -1003,31 +821,34 @@ _EDIT_FIELDS = ("name", "interface_type", "subtype", "direction", "properties",
 
 def _already_true(iface: dict, body: dict[str, Any]) -> bool:
     """Whether everything the request asks for already holds (accept an accepted link, ...)."""
-    asked = {k: v for k, v in body.items() if k != "version"}
-    if not asked:
-        return False
-    for key, val in asked.items():
-        if key == "type":
-            key = "interface_type"
-        if key == "properties":
-            cur = iface.get("properties") or {}
-            if not isinstance(val, dict) or any((k in cur) if v is None else (cur.get(k) != v) for k, v in val.items()):
-                return False
-        elif iface.get(key) != val:
-            return False
-    return True
+    from ._locking import already_true
+    return already_true(iface, body, merge_keys=("properties",), aliases={"type": "interface_type"})
 
 
 async def _patch_interface(iface: dict, body: dict[str, Any]) -> dict:
-    stale = "version" in body and body["version"] is not None and int(body["version"]) != int(iface.get("version") or 1)
-    # A request that arrives twice (a second click before the list refreshed, two people accepting
-    # the same suggestion) asks for what is already so: answer with the link as it is, no conflict.
-    if stale and _already_true(iface, body):
-        return iface
-    if stale:
-        raise HTTPException(409, {"error": "version_conflict", "your_version": body["version"],
-                                  "current_version": iface.get("version"), "current_state": iface})
+    from ._locking import conflict, is_stale, object_lock, parse_version
+    asked = parse_version(body.get("version"))
+    async with object_lock("interface", iface["id"]):
+        stale = is_stale(asked, iface.get("version"))
+        # A request that arrives twice (a second click before the list refreshed, two people accepting
+        # the same suggestion) asks for what is already so: answer with the link as it is, no conflict.
+        if stale and _already_true(iface, body):
+            return iface
+        if stale:
+            raise conflict(asked, iface.get("version"), iface)
+        return await _apply_interface_patch(iface, body)
+
+
+async def _apply_interface_patch(iface: dict, body: dict[str, Any]) -> dict:
     body = dict(body)
+    if "properties" in body and not isinstance(body["properties"], dict):
+        # checked before anything is changed: a refused patch leaves the cached link as it was
+        raise HTTPException(400, "properties must be an object")
+    for key in ("name", "type", "interface_type", "subtype", "direction", "status", "criticality", "diagram_label",
+                "from_element_id", "to_element_id", "rationale", "standard_ref", "origin"):
+        if body.get(key) is not None and not isinstance(body[key], str):
+            # the database would refuse it after the cache had taken it (a silent divergence)
+            raise HTTPException(422, {"error": "bad_input", "code": "bad_input", "message": f"{key} must be text"})
     if "type" in body:
         body["interface_type"] = body.pop("type")
     if "interface_type" in body:

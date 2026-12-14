@@ -37,6 +37,7 @@ import { DesignLoopResults } from './DesignLoopResults'
 import { AnalysisBrief, GateSummary, ResultsWithheld, useAnalysisGate } from '../guide/AnalysisBrief'
 import { useFocusSections, useGuide } from '../guide/useFacts'
 import { Disclosure } from '../components/ui'
+import { refusalText } from '../seats/api'
 
 const API = '/api'
 
@@ -150,8 +151,8 @@ export const ANALYSIS_CARDS: CardDef[] = [
 
 async function jsonOrThrow(res: Response) {
   if (!res.ok) {
-    let msg = `${res.status}`
-    try { const b = await res.json(); msg = typeof b.detail === 'string' ? b.detail : JSON.stringify(b.detail ?? b) } catch { /* noop */ }
+    let msg = refusalText(res.status, null)
+    try { const b = await res.json(); msg = refusalText(res.status, b) } catch { /* noop */ }
     throw new Error(msg)
   }
   return res.json()

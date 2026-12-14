@@ -299,16 +299,44 @@ def _gen_factor(pointing: str | None, c: dict) -> float:
     return float(vals.get(str(pointing or "nadir"), vals.get("nadir", 0.65)))
 
 
+def array_power_basis(elements: list[dict]) -> str:
+    """What the study's array figure means (the order of ``analysis_context.power_sources_from``).
+
+    ``orbit_average``: the parts carry ``performance.orbit_average_eol_w`` (or the EPS block an
+    ``eol_generation_w``): the Power role's end-of-life generation averaged over the whole orbit
+    for its geometry, eclipse and cosine losses already in it. ``sun_pointed``: a panel figure
+    (``power_eol_w``) or the design loop's sizing, the power delivered while sunlit and
+    sun-pointed."""
+    for e in space_hardware(elements):
+        v = perf(e).get("orbit_average_eol_w")
+        if isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0:
+            return "orbit_average"
+    for e in space_hardware(elements):
+        if e.get("element_type") == "subsystem" and e.get("subsystem_domain") == "power":
+            g = perf(e).get("eol_generation_w")
+            if isinstance(g, (int, float)) and not isinstance(g, bool) and g > 0:
+                return "orbit_average"
+    return "sun_pointed"
+
+
 def energy_balance(modes: list[Any], elements: list[dict], *, period_s: float, eclipse_fraction: float,
                    sa_power_eol_w: float | None, battery_wh: float | None, system_margin_percent: float,
                    battery_efficiency: float | None = None, max_dod_percent: float | None = None,
-                   c: dict | None = None) -> dict[str, Any]:
+                   c: dict | None = None, sa_basis: str | None = None) -> dict[str, Any]:
     """Per-mode power and energy per orbit, battery DoD, the operational orbit and short-mode duty.
 
     Power per mode = Σ unit power × duty × (1 + maturity) × (1 + system margin) — the convention of
-    margin_policy (percent added to the nominal). Generation = sun-pointed EOL array power ×
-    the attitude factor of the mode's pointing, over the sunlit arc. Eclipse energy comes from
-    the battery through the round-trip efficiency.
+    margin_policy (percent added to the nominal). Generation over the sunlit arc, by the basis of
+    the array figure (``sa_basis``, default :func:`array_power_basis`):
+
+    * ``sun_pointed``: sun-pointed EOL array power × the attitude factor of the mode's pointing;
+    * ``orbit_average``: the figure already holds the eclipse and the cosine losses of the
+      nominal (nadir) attitude, so the sunlit power is figure × period / sunlit time, reduced only
+      for a pointing worse than nadir (factor ÷ nadir factor, never above 1). Before the logic
+      audit of 2026-12-14 an orbit-average figure was discounted a second time by the sunlit
+      fraction and the attitude factor (12.2 W read as 7.9 Wh per orbit, not 19.6 Wh).
+
+    Eclipse energy comes from the battery through the round-trip efficiency.
     """
     c = c or cfg()
     en = c["energy"]
@@ -320,6 +348,16 @@ def energy_balance(modes: list[Any], elements: list[dict], *, period_s: float, e
     by_id = {x["id"]: x for x in elements}
     sysf = 1 + float(system_margin_percent) / 100
     warnings: list[str] = []
+    basis = sa_basis or array_power_basis(elements)
+    f_ref = _gen_factor("nadir", c) or 1.0
+
+    def gen_w(pointing: str | None) -> float:
+        """Array power while sunlit, in the attitude of this pointing."""
+        if not sa_power_eol_w:
+            return 0.0
+        if basis == "orbit_average":
+            return float(sa_power_eol_w) * (T / t_sun if t_sun > 0 else 0.0) * min(1.0, _gen_factor(pointing, c) / f_ref)
+        return float(sa_power_eol_w) * _gen_factor(pointing, c)
     if not sa_power_eol_w:
         warnings.append("no EOL array power (power.sa_power_eol_w or a solar array part): generation unknown")
     if not battery_wh:
@@ -334,7 +372,7 @@ def energy_balance(modes: list[Any], elements: list[dict], *, period_s: float, e
         load_w[_attr(m, "id")] = p_tot
         cbe_w[_attr(m, "id")] = pw["cbe_w"]
         f = _gen_factor(_attr(m, "pointing"), c)
-        gen = (sa_power_eol_w or 0.0) * f
+        gen = gen_w(_attr(m, "pointing"))
         e_gen = gen * t_sun / 3600
         e_load = p_tot * T / 3600
         e_need = p_tot * t_sun / 3600 + p_tot * t_ecl / 3600 / eta
@@ -373,12 +411,12 @@ def energy_balance(modes: list[Any], elements: list[dict], *, period_s: float, e
         r = sum(t for _, t in others) or 1.0
         e_gen = e_need = e_batt = 0.0
         for m, t in sun_only:
-            e_gen += (sa_power_eol_w or 0.0) * _gen_factor(_attr(m, "pointing"), c) * t / 3600
+            e_gen += gen_w(_attr(m, "pointing")) * t / 3600
             e_need += load_w[_attr(m, "id")] * t / 3600
         for m, t in others:
             ts = t * s_rem / r
             te = t - ts
-            e_gen += (sa_power_eol_w or 0.0) * _gen_factor(_attr(m, "pointing"), c) * ts / 3600
+            e_gen += gen_w(_attr(m, "pointing")) * ts / 3600
             e_need += load_w[_attr(m, "id")] * (ts + te / eta) / 3600
             e_batt += load_w[_attr(m, "id")] * te / 3600
         return {"generated_wh": e_gen, "needed_wh": e_need, "battery_drawn_wh": e_batt, "balance_wh": e_gen - e_need}
@@ -427,7 +465,7 @@ def energy_balance(modes: list[Any], elements: list[dict], *, period_s: float, e
 
     return {
         "orbit": {"period_s": T, "eclipse_fraction": e, "sunlit_s": round(t_sun, 1), "eclipse_s": round(t_ecl, 1)},
-        "inputs": {"sa_power_eol_w": sa_power_eol_w, "battery_capacity_wh": battery_wh,
+        "inputs": {"sa_power_eol_w": sa_power_eol_w, "sa_power_basis": basis, "battery_capacity_wh": battery_wh,
                    "battery_efficiency": eta, "max_dod_percent": dod_lim,
                    "system_margin_percent": float(system_margin_percent),
                    **{f"{k}_ref": ref(en[k], c) for k in ("battery_round_trip_efficiency", "max_dod_percent")},

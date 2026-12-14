@@ -483,9 +483,22 @@ async def patch_row(study_id: str, kind: str, row_id: str, body: dict[str, Any],
     if row is None or row.get("deleted_at") or row.get("study_id") != study_id or row.get("kind") != kind:
         raise HTTPException(404, f"{kind} {row_id} not found")
     _read_only(row)
-    if body.get("version") is not None and int(body["version"]) != int(row.get("version") or 1):
-        raise HTTPException(409, {"error": "version_conflict", "your_version": body["version"],
-                                  "current_version": row.get("version"), "current_state": jsonable_encoder(row)})
+    from ._locking import object_lock, parse_version
+    asked = parse_version(body.get("version"))
+    async with object_lock("cdr", row_id):   # the version check and the change in one step
+        return await _patch_row_locked(study_id, kind, row_id, body, request, asked)
+
+
+async def _patch_row_locked(study_id: str, kind: str, row_id: str, body: dict[str, Any], request: Request,
+                            asked: int | None) -> Any:
+    from ._locking import already_true, conflict, is_stale
+    row = await repo.get_row(row_id) or {}
+    if row.get("deleted_at") or row.get("study_id") != study_id:
+        raise HTTPException(404, f"{kind} {row_id} not found")
+    if is_stale(asked, row.get("version")):
+        if already_true(row, body, merge_keys=("data",)):
+            return row
+        raise conflict(asked, row.get("version"), row)
     changes = {k: v for k, v in body.items() if k != "version"}
     review_only = set(changes) <= {"status", "accept_update", "dismiss_update"}
     decision = await _decide(request, study_id, row.get("owner_seat") or cm.owner_seat(kind, row.get("data") or {}),

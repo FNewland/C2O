@@ -324,3 +324,21 @@ async def db_upsert_budget_allocation(alloc: dict) -> None:
         logger.info("Persisted budget allocation %s/%s", alloc["element_id"], alloc["budget_type"])
     except Exception:
         logger.exception("db_upsert_budget_allocation failed")
+
+
+async def db_delete_budget_allocation(element_id: str, budget_type: str) -> None:
+    """Remove a budget allocation row (an explicit user action: delete or move)."""
+    from .models import BudgetAllocationRow
+    try:
+        factory = get_session_factory()
+        async with factory() as session:
+            from sqlalchemy import delete
+            await session.execute(
+                delete(BudgetAllocationRow).where(
+                    BudgetAllocationRow.element_id == element_id,
+                    BudgetAllocationRow.budget_type == budget_type,
+                )
+            )
+            await session.commit()
+    except Exception:
+        logger.exception("db_delete_budget_allocation failed")

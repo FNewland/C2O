@@ -194,7 +194,13 @@ def check_text(text: str, language: str | None = None) -> dict[str, Any]:
             if n_modal > 1:
                 add(c)
         elif kind == "words":
-            for term in _word_hits(text, c["words"].get(lang, [])):
+            # ``except``: established terms in which a listed word is a name, not a judgement
+            # ("low Earth orbit", "normal mode", "high-gain antenna"); they are taken out before
+            # the word search (logic audit 2026-12-14)
+            scan = text
+            for phrase in ((c.get("except") or {}).get(lang) or []):
+                scan = re.sub(re.escape(str(phrase)), " ", scan, flags=re.I)
+            for term in _word_hits(scan, c["words"].get(lang, [])):
                 add(c, term)
         elif kind == "regex":
             pat = c.get(f"pattern_{lang}") or c.get("pattern")

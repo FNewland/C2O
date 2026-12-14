@@ -4,8 +4,9 @@
  * All mutations go through the server API. React Query invalidation
  * causes BlockDiagram to re-render with fresh data.
  */
+import { carriesSpacecraftResources } from './budgetLevels'
 import i18n from '../i18n'
-import { useSeatStore } from '../seats/api'
+import { alreadyShown, apiErrorFrom, useSeatStore } from '../seats/api'
 import { BlockDescription } from '../guide/BlockDescription'
 import { useState, useCallback, useRef, useEffect } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
@@ -19,7 +20,7 @@ import { useCollaboration } from './useCollaboration'
 import { ParameterSection } from '../components/ParameterPanel'
 import { subsystemStyle } from '../theme/tokens'
 import { askText } from '../components/ui/Dialog'
-import { ArmButton, Button, Disclosure, Field, Input, Panel, Select, StatusBadge, Tag } from '../components/ui'
+import { ArmButton, Button, Disclosure, Field, Input, Note, Panel, Select, StatusBadge, Tag } from '../components/ui'
 
 import { canAddSpacecraft, placement, segmentOf, showQuickStart, structuralLevel } from './blockLevels'
 
@@ -160,8 +161,9 @@ export function BlocksPanel() {
     structuralSharing: false, refetchInterval: 3000,
   })
 
-  const children = allElements.filter((el: any) =>
-    focusElementId ? el.parent_id === focusElementId : !el.parent_id
+  // operating modes are elements too (routers/modes.py) but not blocks: the Modes tab shows them
+  const children = allElements.filter((el: any) => el.element_type !== 'mode' &&
+    (focusElementId ? el.parent_id === focusElementId : !el.parent_id)
   )
   const place = placement(allElements, focusElementId)
   const blockLevel = structuralLevel(place.childType)
@@ -191,7 +193,7 @@ export function BlocksPanel() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
       })
-      if (!res.ok) throw new Error(await res.text())
+      if (!res.ok) throw await apiErrorFrom(res)
       return res.json()
     },
     onSuccess: () => {
@@ -204,10 +206,14 @@ export function BlocksPanel() {
   const deleteMutation = useMutation({
     mutationFn: async (elementId: string) => {
       const res = await fetch(`${API}/elements/${elementId}`, { method: 'DELETE' })
-      if (!res.ok) throw new Error(await res.text())
+      if (!res.ok) throw await apiErrorFrom(res)
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['elements', studyId] }),
   })
+  // UI audit: a refused add, delete or edit used to leave the screen unchanged with no word said
+  const [refused, setRefused] = useState<string | null>(null)
+  const failure = [addMutation.error, deleteMutation.error].find(e => e && !alreadyShown(e)) as Error | undefined
+  const shownError = refused ?? (failure ? failure.message : null)
 
   const getVersion = (elementId: string) => {
     const el = allElements.find((e: any) => e.id === elementId)
@@ -232,26 +238,17 @@ export function BlocksPanel() {
           : i18n.t('Someone changed this block a moment ago. It has been reloaded: make your change again.'), 'caution')
         qc.invalidateQueries({ queryKey: ['elements', studyId] })
       }
+    } else if (res.status !== 202) {
+      const e = await apiErrorFrom(res.clone())
+      if (!alreadyShown(e)) setRefused(e.message)
+      qc.invalidateQueries({ queryKey: ['elements', studyId] })
     }
+    if (res.ok) setRefused(null)
   }, [studyId, qc, allElements])
 
-  const toggleScope = useCallback(async (elementId: string, currentScope: boolean) => {
-    await fetch(`${API}/elements/${elementId}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ in_scope: !currentScope, version: getVersion(elementId) }),
-    })
-    qc.invalidateQueries({ queryKey: ['elements', studyId] })
-  }, [studyId, qc, allElements])
-
-  const toggleFreeze = useCallback(async (elementId: string, currentFrozen: boolean) => {
-    await fetch(`${API}/elements/${elementId}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ frozen: !currentFrozen, version: getVersion(elementId) }),
-    })
-    qc.invalidateQueries({ queryKey: ['elements', studyId] })
-  }, [studyId, qc, allElements])
+  // same path as every other edit: a conflict or a refusal is said, not swallowed
+  const toggleScope = useCallback((elementId: string, currentScope: boolean) => patchElement(elementId, { in_scope: !currentScope }), [patchElement])
+  const toggleFreeze = useCallback((elementId: string, currentFrozen: boolean) => patchElement(elementId, { frozen: !currentFrozen }), [patchElement])
 
   const focusSegment = segmentOf(allElements, focusElementId)
   const typeOptions = elementTypesByLevel(t, focusSegment)[blockLevel] || []
@@ -259,16 +256,12 @@ export function BlocksPanel() {
 
   const setQuantity = async (el: any) => {
     const q = await askText(t('Quantity for "{{name}}":', { name: displayElementName(el.name, t) }), String(el.quantity || 1))
-    if (q && !isNaN(Number(q)) && Number(q) >= 1) {
-      fetch(`${API}/elements/${el.id}`, {
-        method: 'PATCH', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ quantity: Number(q), version: getVersion(el.id) }),
-      }).then(() => qc.invalidateQueries({ queryKey: ['elements', studyId] }))
-    }
+    if (q && !isNaN(Number(q)) && Number(q) >= 1) void patchElement(el.id, { quantity: Number(q) })
   }
 
   return (
     <div className="c2o-pane">
+      {shownError && <Note tone="alarm" role="alert">{t('The server refused the change: {{message}}', { message: shownError })}</Note>}
       {/* Element list */}
       <div className="c2o-blocks" role="list" aria-label={t('Elements at this level')}>
         {children.length === 0 && !showAdd && (
@@ -299,7 +292,9 @@ export function BlocksPanel() {
                 <BlockDescription value={el.description || ''} name={name} readOnly={locked} onCommit={(v) => patchElement(el.id, { description: v })} />
               </span>
               <span className="c2o-blocks__val">
-                {el.mass_kg != null ? (
+                {!carriesSpacecraftResources(el, allElements) && el.mass_kg == null ? (
+                  <span className="c2o-nodata" title={t('Mass and power belong to the space segment and the levels below it.')}>{t('not here')}</span>
+                ) : el.mass_kg != null ? (
                   <><InlineEdit value={el.mass_kg.toFixed(1)} label={t('Mass (kg)')} className="mono c2o-blocks__num" inputClassName="c2o-input--num c2o-blocks__numinput"
                     onCommit={(v) => { const n = parseFloat(v); if (!isNaN(n)) patchElement(el.id, { mass_kg: n }) }} /><span className="c2o-blocks__unit">kg</span></>
                 ) : locked ? <span className="c2o-nodata">{t('no mass')}</span>
@@ -307,7 +302,9 @@ export function BlocksPanel() {
                     onCommit={(v) => { const n = parseFloat(v); if (!isNaN(n)) patchElement(el.id, { mass_kg: n }) }} />}
               </span>
               <span className="c2o-blocks__val">
-                {el.power_avg_w != null ? (
+                {!carriesSpacecraftResources(el, allElements) && el.power_avg_w == null ? (
+                  <span className="c2o-nodata" title={t('Mass and power belong to the space segment and the levels below it.')}>{t('not here')}</span>
+                ) : el.power_avg_w != null ? (
                   <><InlineEdit value={el.power_avg_w.toFixed(1)} label={t('Average power (W)')} className="mono c2o-blocks__num" inputClassName="c2o-input--num c2o-blocks__numinput"
                     onCommit={(v) => { const n = parseFloat(v); if (!isNaN(n)) patchElement(el.id, { power_avg_w: n }) }} /><span className="c2o-blocks__unit">W</span></>
                 ) : locked ? <span className="c2o-nodata">{t('no power')}</span>

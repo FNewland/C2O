@@ -17,6 +17,7 @@ import i18n from '../i18n'
 import { askConfirm } from '../components/ui/Dialog'
 import { useUIStore } from '../stores/uiStore'
 import { clientId } from '../workbench/useCollaboration'
+import { apiErrorText, errorCode } from '../workbench/apiError'
 
 export type Lang2 = { en: string; fr: string }
 export type ActivityTab = 'blocks' | 'spacecraft' | 'budget' | 'requirements' | 'functions' | 'interfaces' | 'icd' | 'trace' | 'decide' | 'analyses' | 'modes' | 'electrical' | 'data' | 'tmtc' | 'fdir' | 'aocs' | 'ops' | 'licensing' | 'diagrams'
@@ -251,9 +252,49 @@ export function seatErrorText(detail: any, status?: number): string {
     case 'not_affected': return i18n.t('The affected roles, the owning role and Systems comment on this proposal.')
     case 'not_in_role': return i18n.t('You are not in this role.')
   }
-  if (detail && typeof detail === 'object' && detail.message) return String(detail.message)
-  if (typeof detail === 'string') return detail
-  return i18n.t('Request failed ({{status}})', { status: status ?? '?' })
+  // anything else in one sentence, never JSON (workbench/apiError.ts)
+  return apiErrorText(status ?? 0, { detail }, (k, o) => i18n.t(k, o) as string)
+}
+
+/** Seat codes seatErrorText words itself. */
+const SEAT_CODES = new Set(['no_seat', 'observer_read_only', 'customer_requirements_only', 'read_only_seat', 'study_frozen',
+  'lead_only', 'instructor_only', 'delete_not_allowed', 'seat_held', 'seat_locked', 'not_owner', 'comment_required', 'no_request',
+  'instructor_taken', 'instructor_list', 'anonymous', 'assign_not_allowed', 'assigned_roles_only', 'snapshot_read_only',
+  'not_affected', 'not_in_role'])
+
+/** A refused request as an Error a panel can show: plain words in the UI language, with the status and code kept. */
+export class ApiError extends Error {
+  status: number
+  /** The server's error code when it sent one (e.g. "version_conflict"). */
+  code?: string
+  constructor(status: number, message: string, code?: string) { super(message); this.status = status; this.code = code }
+}
+
+/** One sentence for any refused API answer (UI audit, Dec 2026): seat codes in the UI language, no JSON. */
+export function refusalText(status: number, body: unknown): string {
+  return apiErrorText(status, body, (k, o) => i18n.t(k, o) as string, d => {
+    const code = typeof d.code === 'string' ? d.code : null
+    if (code === 'owned_by_other_seat') {
+      return i18n.t('{{seat}} owns this, so nothing was changed. To change it, send it to them for review.', { seat: seatLabel(d.owner_seat as string) || '?' })
+    }
+    if (code === 'reference_read_only') return i18n.t('The EOSAT-1 reference database is read-only. Remove the reference to design your own.')
+    if (code && SEAT_CODES.has(code)) return seatErrorText(d, status)
+    return null
+  })
+}
+
+/** Read a failed Response into an ApiError (call only when !res.ok). */
+export async function apiErrorFrom(res: Response): Promise<ApiError> {
+  let body: unknown = null
+  try { body = await res.json() } catch { /* not JSON */ }
+  return new ApiError(res.status, body == null ? i18n.t('Request failed ({{status}})', { status: res.status }) : refusalText(res.status, body),
+    errorCode(body))
+}
+
+/** The seat-aware fetch below already told the person (a toast, or the review dialog they answered). */
+export function alreadyShown(e: unknown): boolean {
+  const code = (e as ApiError | null)?.code
+  return !!code && (code === 'owned_by_other_seat' || (TOAST_CODES.has(code) && !QUIET_CODES.has(code)))
 }
 
 const QUIET_CODES = new Set(['owned_by_other_seat'])
@@ -313,7 +354,9 @@ export function installSeatFetch(): void {
       }
       return again
     }
-    if (code && TOAST_CODES.has(code) && !QUIET_CODES.has(code)) {
+    // a dry run (the Interfaces tab's polled preview) is a read: a seat refusal of it is not news
+    const dry = typeof init?.body === 'string' && /"dry_run"\s*:\s*true/.test(init.body)
+    if (code && TOAST_CODES.has(code) && !QUIET_CODES.has(code) && !dry) {
       useSeatStore.getState().toast(seatErrorText(detail, res.status), code === 'study_frozen' ? 'caution' : 'alarm')
     }
     return res

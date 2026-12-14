@@ -1244,15 +1244,23 @@ def _data_budget_criterion(result: dict, ctx: dict) -> None:
 
 
 def _rollup_power(ctx: dict) -> tuple[float, float, float] | None:
-    """(orbit average, with the gate's system margin, margin %) from the roll-up, or None."""
+    """(orbit average with the units' maturity margins, that plus the gate's system margin,
+    margin %) from the roll-up, or None.
+
+    The same convention as the mass line and the Budget tab (margin_policy ladder: the system
+    margin is added to the nominal value, which holds the maturity margins). Before the logic
+    audit of 2026-12-14 the system margin was put on the bare estimate, so the gate quoted
+    5.00 W where the roll-up and the textbook give 5.47 W for the teaching mission."""
     ru = ctx.get("rollup") or {}
     p = ru.get("power") or {}
     avg = p.get("orbit_average_w")
     if avg is None:
         return None
+    mat = p.get("orbit_average_with_maturity_w")
+    base = float(mat) if mat is not None else float(avg)
     from .margin_policy import system_margin_percent
     pct = system_margin_percent(ctx["margin_gate"], "power")
-    return float(avg), float(avg) * (1 + pct / 100), pct
+    return base, base * (1 + pct / 100), pct
 
 
 def _ladder_budget(result: dict, ctx: dict) -> None:

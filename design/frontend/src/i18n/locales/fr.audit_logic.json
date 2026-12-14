@@ -1,0 +1,19 @@
+{
+  "An allocation of {{value}} {{unit}} ({{kind}}) was recorded on {{name}} before budgets were limited to the levels where they apply. It is kept on record and is compared with nothing.": "Une allocation de {{value}} {{unit}} ({{kind}}) a été enregistrée sur {{name}} avant que les bilans soient limités aux niveaux où ils s’appliquent. Elle est conservée et n’est comparée à rien.",
+  "CubeSat Design Specification, {{ff}}": "CubeSat Design Specification, {{ff}}",
+  "Mass and power budgets belong to the space segment and the levels below it. The launch capacity is a limit on the space segment; no other segment takes a share of it.": "Les bilans de masse et de puissance appartiennent au segment spatial et aux niveaux inférieurs. La capacité de lancement est une limite imposée au segment spatial ; aucun autre segment n’en reçoit une part.",
+  "Mass limit {{limit}} kg ({{source}}). The launch sets this limit on each spacecraft; it is compared with the spacecraft dry mass with maturity, harness and system margins, {{total}} kg.": "Limite de masse {{limit}} kg ({{source}}). Le lancement impose cette limite à chaque satellite ; elle est comparée à la masse sèche du satellite avec les marges de maturité, de harnais et système, soit {{total}} kg.",
+  "Move it to {{name}}": "La déplacer vers {{name}}",
+  "Open Licensing": "Ouvrir les licences",
+  "Open {{name}}": "Ouvrir {{name}}",
+  "Remove it": "La supprimer",
+  "Set the cost allocation before freezing; mass and power are allocated from the space segment down": "Fixez l’allocation de coût avant de figer ; la masse et la puissance s’allouent à partir du segment spatial",
+  "Set the mission cost budget; mass and power budgets start at the space segment, one level down": "Fixer le bilan de coût de la mission ; les bilans de masse et de puissance commencent au segment spatial, un niveau plus bas",
+  "The change was not saved.": "La modification n’a pas été enregistrée.",
+  "The launch segment carries no mission data, so it has no data budget.": "Le segment lancement ne transporte aucune donnée de mission : il n’a pas de bilan de données.",
+  "The total is the data produced on board; the other segments carry the same data onward and are not added.": "Le total est le volume de données produit à bord ; les autres segments acheminent ces mêmes données et ne sont pas additionnés.",
+  "carried onward; left out of the total": "données acheminées ; hors total",
+  "mass target of the study": "masse cible de l’étude",
+  "{{kind}} margin to allocation: {{pct}} %": "Marge par rapport à l’allocation ({{kind}}) : {{pct}} %",
+  "{{kind}} margin to allocation: {{pct}} % (system margin at {{gate}}: {{sys}} %, added to the nominal value)": "Marge par rapport à l’allocation ({{kind}}) : {{pct}} % (marge système à la {{gate}} : {{sys}} %, ajoutée à la valeur nominale)"
+}

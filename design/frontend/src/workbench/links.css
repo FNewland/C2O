@@ -59,6 +59,19 @@
   .c2o-links__gref { flex-basis: 100%; order: 3; }
   .c2o-links__origin { display: none; }
 }
+/* UI audit: at 1366 with the task list and the logbook docked the pane is ~690 px and the
+   five columns overlapped the Accept buttons. Stack by the pane's own width too. */
+.c2o-links { container-type: inline-size; }
+@container (max-width: 860px) {
+  .c2o-links__row { grid-template-columns: 16px minmax(0, 1fr) auto; }
+  .c2o-links__sum { grid-column: 2 / -1; }
+  .c2o-links__why { grid-column: 2 / -1; }
+  .c2o-links__acts { grid-column: 2 / -1; justify-content: flex-start; flex-wrap: wrap; }
+  .c2o-links__row.is-rejected { grid-template-columns: auto minmax(0, 1fr); }
+  .c2o-links__row.is-rejected .c2o-links__why, .c2o-links__row.is-rejected .c2o-links__acts { grid-column: 1 / -1; }
+  .c2o-links__gref { flex-basis: 100%; order: 3; }
+  .c2o-links__origin { display: none; }
+}
 
 /* Editor */
 .c2o-ledit { display: flex; flex-direction: column; gap: var(--sp-2); }

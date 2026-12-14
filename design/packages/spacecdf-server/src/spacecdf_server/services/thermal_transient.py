@@ -39,11 +39,10 @@ def _eclipse_fraction(altitude_km: float, inclination_deg: float) -> float:
     rho = math.asin(EARTH_RADIUS_KM / r_orbit)
     # Fraction of orbit in shadow (cylindrical approximation)
     frac = rho / math.pi
-    # Beta-angle modulation (simple model — worst-case zero beta)
-    beta_deg = abs(90.0 - inclination_deg) if inclination_deg <= 90 else abs(inclination_deg - 90.0)
-    if beta_deg > math.degrees(rho):
-        # Full sun — no eclipse (e.g. dawn-dusk SSO)
-        return 0.0
+    # Worst case, the Sun in the orbit plane (beta = 0). Logic audit 2026-12-14: beta was taken as
+    # |90° − inclination|, which is the angle between the orbit normal and the pole, so every orbit
+    # below about 22° inclination was given no eclipse at all. Beta depends on the node and the
+    # season (services/orbit_season.py); without them the longest eclipse is the sizing case.
     return float(frac)
 
 

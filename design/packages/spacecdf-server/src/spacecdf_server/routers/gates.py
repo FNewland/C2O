@@ -1016,7 +1016,9 @@ async def baseline_diff(study_id: str, a: str | None = Query(None), b: str | Non
             latest[r["gate"]] = r
         prev = [g for g in order[: order.index(pg["id"])] if g in latest]
         if pg["id"] not in latest or not prev:
-            raise HTTPException(404, "No two baselines to compare")
+            # the normal state before a second gate is baselined: an answer, not an error (the
+            # review record shows "no baseline pair yet" when ``changes`` is empty)
+            return {"a": None, "b": None, "changes": None, "reason": "no_baseline_pair"}
         a, b = latest[prev[-1]]["id"], latest[pg["id"]]["id"]
     if not a or not b:
         raise HTTPException(422, "Give two baseline ids (a, b) or a gate")

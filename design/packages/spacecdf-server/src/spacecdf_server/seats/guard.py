@@ -53,6 +53,10 @@ _IFACE_PATH = re.compile(r"^/api/interfaces/([^/?]+)")
 _REQ_PATH = re.compile(r"^/api/requirements/([^/?]+)")
 _REQ_ROUTE = re.compile(r"^/api/requirements(/|$)")
 _TEAM_READ = re.compile(r"^/api/studies/([^/]+)/team/?$")
+#: Proposal routes that honour ``{"dry_run": true}`` (plan and report, write nothing): a dry run is
+#: a read, open to whoever may read the study (API audit 2026-12-14; was 403 ``no_seat`` and a
+#: console error on every Interfaces visit of a person without a seat).
+_DRY_RUN_PATHS = re.compile(r"^/api/studies/[^/]+/(interfaces|electrical|cdr)/propose/?$")
 
 
 # ─── required seats (PI decision: Propulsion owns disposal) ───────────────────
@@ -119,14 +123,69 @@ async def _body_json(request: Request) -> dict[str, Any]:
         return {}
 
 
+#: Write routes whose path names a row of another table and no study (API audit 2026-12-14): the
+#: guard reads the study from the row, so a frozen study, a snapshot, an Observer or a person with
+#: no seat is refused there as everywhere else. ``(path, table, column holding the study)``;
+#: function ports carry no study and are read through their function.
+_ROW_PATHS = (
+    (re.compile(r"^/api/functions/([^/?]+)"), "functions", "study_id"),
+    (re.compile(r"^/api/function-ports/([^/?]+)"), "function_ports", "function_id"),
+    (re.compile(r"^/api/functional-exchanges/([^/?]+)"), "functional_exchanges", "study_id"),
+    (re.compile(r"^/api/realizations/([^/?]+)"), "realizations", "study_id"),
+    (re.compile(r"^/api/exchange-items/([^/?]+)"), "exchange_items", "study_id"),
+    (re.compile(r"^/api/relations/([^/?]+)"), "requirement_relations", "study_id"),
+    (re.compile(r"^/api/options/([^/?]+)"), "options", "study_id"),
+    (re.compile(r"^/api/conflicts/([^/?]+)"), "analysis_conflicts", "study_id"),
+    (re.compile(r"^/api/verification-items/([^/?]+)"), "verification_items", "study_id"),
+    (re.compile(r"^/api/verification-entries/([^/?]+)"), "verification_items", "study_id"),
+    (re.compile(r"^/api/test-plan/campaigns/([^/?]+)"), "ait_tests", "study_id"),
+)
+_LICENSING_PATH = re.compile(r"^/api/lifecycle/licensing/([^/?]+)")
+#: Routes that apply the Customer rule themselves (an entry on a mission requirement is the
+#: Customer's to write: routers/verification.py ``_who``).
+_CUSTOMER_IN_ROUTE = (re.compile(r"^/api/verification-entries/"), re.compile(r"^/api/test-plan/campaigns/"))
+
+
+async def _row_study(table: str, column: str, row_id: str) -> str | None:
+    from sqlalchemy import text
+    from ..db.engine import get_session_factory
+    try:
+        async with get_session_factory()() as s:
+            got = (await s.execute(text(f"SELECT {column} FROM {table} WHERE id = :i"), {"i": row_id})).first()
+            if got is None or not got[0]:
+                return None
+            if table == "function_ports":
+                got = (await s.execute(text("SELECT study_id FROM functions WHERE id = :i"), {"i": got[0]})).first()
+            return str(got[0]) if got and got[0] else None
+    except Exception:  # noqa: BLE001 — an unknown id is the route's 404 to give
+        return None
+
+
 async def study_of(request: Request, body: dict[str, Any]) -> str | None:
+    """The study a write touches. A row named in the path wins over ``?study_id=`` and the body,
+    so naming one's own study in the query cannot open a row of another study."""
     path = request.url.path
     m = _STUDY_PATH.match(path)
     if m and m.group(1) not in ("", "local"):
         return m.group(1)
+    sid = await _path_object_study(path)
+    if sid:
+        return sid
     q = request.query_params.get("study_id")
     if q:
         return q
+    sid = body.get("study_id")
+    return sid if isinstance(sid, str) and sid else None
+
+
+async def _path_object_study(path: str) -> str | None:
+    m = _LICENSING_PATH.match(path)
+    if m:
+        return m.group(1)
+    for rx, table, column in _ROW_PATHS:
+        m = rx.match(path)
+        if m:
+            return await _row_study(table, column, m.group(1))
     from ..routers import elements as el_router
     m = _ELEMENT_PATH.match(path)
     if m and m.group(1) in el_router._elements:
@@ -140,8 +199,7 @@ async def study_of(request: Request, body: dict[str, Any]) -> str | None:
         r = req_router._requirements.get(m.group(1))
         if r:
             return r.get("study_id")
-    sid = body.get("study_id")
-    return sid if isinstance(sid, str) and sid else None
+    return None
 
 
 #: Requirement levels the Customer writes: stakeholder needs (week 2 of the course: everyone
@@ -187,6 +245,8 @@ class SeatGuard(BaseHTTPMiddleware):
                 await _ensure(m.group(1))
             return await call_next(request)
         body = await _body_json(request) if request.method in ("POST", "PUT", "PATCH") else {}
+        if body.get("dry_run") is True and _DRY_RUN_PATHS.match(path):
+            return await call_next(request)
         sid = await study_of(request, body)
         if not sid:
             return await call_next(request)
@@ -209,7 +269,8 @@ class SeatGuard(BaseHTTPMiddleware):
         kind = ctx.active_kind
         if kind == "observer":
             return _deny(403, "observer_read_only", "Observers have read-only access")
-        if kind == "customer" and not _customer_may(request, body):
+        if kind == "customer" and not _customer_may(request, body) \
+                and not any(rx.match(path) for rx in _CUSTOMER_IN_ROUTE):
             return _deny(403, "customer_requirements_only", "The Customer writes mission requirements only")
         if kind not in (*cfg.EDITING_KINDS, "customer"):
             return _deny(403, "read_only_seat", "This seat cannot edit")

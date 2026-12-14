@@ -21,30 +21,17 @@ import {
   type Bilingual, type DesignInterface, type InterfaceStatus, type InterfaceType, type TypeField,
 } from '../types/interfaces'
 
+import { ApiError, apiErrorFrom } from '../seats/api'
+
 const API = '/api'
 
 // ─── Fetch helpers ───
 
-export class ApiError extends Error {
-  status: number
-  /** The server's error code when it sent one (e.g. "version_conflict"). */
-  code?: string
-  constructor(status: number, message: string) { super(message); this.status = status }
-}
+// one error type for every panel: plain words in the UI language, status and code kept (seats/api.ts)
+export { ApiError }
 
 async function json<T>(res: Response): Promise<T> {
-  if (!res.ok) {
-    let msg = res.statusText
-    let code: string | undefined
-    try {
-      const j = await res.json()
-      code = typeof j?.detail?.error === 'string' ? j.detail.error : undefined
-      msg = typeof j.detail === 'string' ? j.detail : JSON.stringify(j.detail ?? j)
-    } catch { /* not JSON */ }
-    const err = new ApiError(res.status, msg)
-    err.code = code
-    throw err
-  }
+  if (!res.ok) throw await apiErrorFrom(res)
   return res.json() as Promise<T>
 }
 const missing = (e: unknown) => e instanceof ApiError && (e.status === 404 || e.status === 405)

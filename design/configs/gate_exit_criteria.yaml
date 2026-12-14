@@ -393,9 +393,13 @@ phases:
         evidence: "Debris assessment (lifetime, casualty risk, collision probability) run on the current design and accepted at or before the SRR; else sustainability.score >= 55 AND debris.casualty_compliant == 1"
         status: auto
         priority: must_pass
-        owner_seat: mission_analyst
+        # Logic audit 2026-12-14: the assessment is run in the Licensing tab by the Propulsion seat
+        # (it owns the disposal function, PI decision Nov 2026), the Team leader or Comms, and
+        # accepted by Propulsion, the Team leader or Systems (routers/debris_assessment.py). The
+        # item named Mission analysis, which may do neither, and sent it to Analyses.
+        owner_seat: propulsion_engineer
         step: A1
-        fix: analyses
+        fix: licensing
 
       - id: SRR-EC-11
         question: "Does every requirement below mission level flow down from a parent requirement?"

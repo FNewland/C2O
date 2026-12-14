@@ -343,10 +343,17 @@ def _estimate_ttc_mass(freq_ghz: float, tx_power_w: float, gs_diameter_m: float)
 
 
 def frequency_band_name(freq_ghz: float) -> str:
-    """Return the ITU frequency band name."""
+    """Return the band letter (IEEE letters above 1 GHz; VHF and UHF below).
+
+    Logic audit 2026-12-14: 0.3 to 3 GHz was all called "S" and everything below "UHF", so a
+    401 MHz CubeSat link was reported as S-band and a 146 MHz one as UHF."""
     if freq_ghz < 0.3:
+        return "VHF"
+    elif freq_ghz < 1:
         return "UHF"
-    elif freq_ghz < 3:
+    elif freq_ghz < 2:
+        return "L"
+    elif freq_ghz < 4:
         return "S"
     elif freq_ghz < 8:
         return "C"

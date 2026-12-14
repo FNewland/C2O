@@ -18,6 +18,7 @@ import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import { Button, Dialog, Field, Input, Note, Select, StatusBadge, Tabs, Textarea, tabPanelProps } from '../components/ui'
 import { useSeatView } from '../seats/view'
+import { refusalText } from '../seats/api'
 
 const API = '/api'
 const GRID = { gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))' } as const
@@ -262,7 +263,7 @@ export function LicensingPanel({ studyId }: { studyId: string }) {
       method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
     setBusy(false)
     if (r.status === 409) { setMsg({ tone: 'alarm', text: t('Someone else saved the licensing record first: reloaded.') }); await load(); return }
-    if (!r.ok) { const j = await r.json().catch(() => ({})); setMsg({ tone: 'alarm', text: typeof j.detail === 'string' ? j.detail : (j.detail?.message ?? `${r.status}`) }); return }
+    if (!r.ok) { const j = await r.json().catch(() => null); setMsg({ tone: 'alarm', text: refusalText(r.status, j) }); return }
     setMsg({ tone: 'ok', text: t('Licensing record saved') })
     await load()
   }

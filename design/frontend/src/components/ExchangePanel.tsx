@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import type { ImportResult } from '../types/arcadia'
 import { fs } from '../theme/tokens'
+import { refusalText } from '../seats/api'
 
 const API = '/api'
 
@@ -35,8 +36,8 @@ async function download(url: string, filename: string, setErr: (m: string | null
   try {
     const res = await fetch(url)
     if (!res.ok) {
-      let msg = `${res.status}`
-      try { const b = await res.json(); msg = typeof b.detail === 'string' ? b.detail : JSON.stringify(b.detail ?? b) } catch { /* noop */ }
+      let msg = refusalText(res.status, null)
+      try { const b = await res.json(); msg = refusalText(res.status, b) } catch { /* noop */ }
       throw new Error(msg)
     }
     const blob = await res.blob()
@@ -59,8 +60,8 @@ function ImportZone({ label, accept, endpoint, color, blurb, onDone }: {
       const fd = new FormData(); fd.append('file', file, file.name)
       const res = await fetch(endpoint, { method: 'POST', body: fd })
       if (!res.ok) {
-        let msg = `${res.status}`
-        try { const b = await res.json(); msg = typeof b.detail === 'string' ? b.detail : JSON.stringify(b.detail ?? b) } catch { /* noop */ }
+        let msg = refusalText(res.status, null)
+        try { const b = await res.json(); msg = refusalText(res.status, b) } catch { /* noop */ }
         throw new Error(msg)
       }
       onDone(await res.json(), null)
@@ -131,7 +132,7 @@ export function ExchangePanel({ studyId, title }: { studyId: string | null; titl
       const res = await fetch(`${base}/push/comet`, { method: 'POST' })
       const body = await res.json().catch(() => ({}))
       if (res.status === 501) setCometMsg(t('Not available: {{detail}}. Set COMET_URL (and COMET_USER / COMET_PASSWORD) on the server to enable Annex C.2 push.', { detail: body.detail || t('COMET push not configured') }))
-      else if (!res.ok) setCometMsg(t('Push failed ({{status}}): {{detail}}', { status: res.status, detail: typeof body.detail === 'string' ? body.detail : JSON.stringify(body.detail ?? body) }))
+      else if (!res.ok) setCometMsg(t('Push failed ({{status}}): {{detail}}', { status: res.status, detail: refusalText(res.status, body) }))
       else { setCometMsg(t('Pushed to COMET: {{result}}', { result: JSON.stringify(body) })); setCometOk(true) }
     } catch (e) { setCometMsg(t('Push failed: {{message}}', { message: (e as Error).message })) }
     finally { setPushing(false) }
@@ -171,7 +172,7 @@ export function ExchangePanel({ studyId, title }: { studyId: string | null; titl
           blurb={t('ReqIF from DOORS / Polarion / Jama. Requirements and their parent/child relations are created or updated.')} onDone={onImportDone} />
       </div>
       {result && <ImportSummary r={result} />}
-      {err && <div className="c-alarm t-12 mt-2">{err}</div>}
+      {err && <div className="c-alarm t-12 mt-2" role="alert">{err}</div>}
     </div>
   )
 }

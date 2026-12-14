@@ -139,7 +139,10 @@ def enabled_of(h: dict) -> dict[str, bool]:
 
 
 def mode_keys(m: dict) -> list[str]:
-    """Keys a per-mode interval map may use for a mode: id, template key, kind, name slug."""
+    """Keys a per-mode interval map may use for a mode: id, template key, kind, name slug.
+    No mode (a study with TM/TC rows and no modes yet): no keys, so the SID's own period applies."""
+    if not isinstance(m, dict):
+        return []
     out = [str(m.get("id") or "")]
     for k in (m.get("template_key"), m.get("key"), m.get("kind"), _slug(m.get("name"))):
         if k and str(k) not in out:

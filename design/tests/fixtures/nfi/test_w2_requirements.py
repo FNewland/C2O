@@ -253,10 +253,14 @@ async def test_w1_08_prr_budget_quotes_the_orbit_average(client):
     res = evaluate_gate("PRR", design_params={"power.sa_power_eol_w": eol}, rollup=ru,
                         target_mass_kg=ru["mass"]["limit_kg"])
     c = {x["id"]: x for x in res["criteria"]}["PRR-EC-05"]
-    avg = ru["power"]["orbit_average_w"]
+    # logic audit 2026-12-14: the system margin is added to the orbit average WITH the units'
+    # maturity margins (NUMBERS: 4.55 W, 5.47 W with 20 %), as the roll-up and the Budget tab do
+    avg = ru["power"]["orbit_average_with_maturity_w"]
+    assert avg > ru["power"]["orbit_average_w"]
     assert c["status"] == "pass", c["evidence_found"]
     assert c["evidence_params"]["power"] == f"{avg:.2f}" and c["evidence_params"]["avail"] == f"{eol:.1f}"
     assert c["evidence_params"]["ptotal"] == f"{avg * 1.2:.2f}"
+    assert float(c["evidence_params"]["ptotal"]) == pytest.approx(n["power"]["orbit_average_w"]["with_20pct"], abs=0.02)
     mdr = {x["id"]: x for x in evaluate_gate("MDR", design_params={"power.sa_power_eol_w": eol},
                                               rollup=ru)["criteria"]}["MDR-EC-07"]
     assert mdr["status"] == "pass", mdr["evidence_found"]

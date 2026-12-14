@@ -103,6 +103,13 @@ checks:
            flexible, robuste, fiable, élevé, élevée, faible, grand, grande, petit, petite, plusieurs, nombreux,
            environ, approximativement, optimal, optimale, minimiser, maximiser, significatif, normal, typique,
            raisonnable, meilleur]
+    # Established terms in which a listed word names something (not flagged). Extend freely.
+    except:
+      en: [low Earth orbit, low-Earth orbit, medium Earth orbit, highly elliptical, high-gain, low-gain,
+           low-noise, high-rate, low-rate, high rate tier, low rate tier, high-power, low-power mode,
+           normal mode, nominal mode, normal operations, small satellite, large format]
+      fr: [orbite basse, orbite terrestre basse, orbite moyenne, grand gain, faible gain, faible bruit,
+           haut débit, bas débit, mode normal, mode nominal, petit satellite]
     message: {en: "Vague term “{term}”: replace it with a measurable value.",
               fr: "Terme vague « {term} » : le remplacer par une valeur mesurable."}
   - id: R8-ESCAPE
@@ -140,7 +147,8 @@ checks:
     rule: "INCOSE R17 (oblique /)"
     source: incose_gtwr
     kind: regex
-    pattern: '(?<![\d\s])/(?![\d\s])(?<!m/s)'
+    # not a unit (kbit/s, deg/s, MB/day, W/K, per orbit) and not TM/TC (logic audit 2026-12-14)
+    pattern: '(?<![\d\s])/(?![\d\s])(?!(?:s|h|d|day|min|orbit|pass|year|yr|K|kg|m|m2|m²|m3|m³|Hz|sr|px|TC)\b)'
     severity: info
     message: {en: "Oblique “/” between words: say “and” or “or”.",
               fr: "Barre oblique « / » entre des mots : écrire « et » ou « ou »."}

@@ -247,7 +247,17 @@ async def upsert_element_parameter(d: dict) -> dict:
     Accepts ``definition_name`` instead of ``definition_id``; the definition is
     created on the fly (unit-less) if it does not exist yet.
     """
-    d = dict(d)
+    from sqlalchemy.exc import IntegrityError
+    try:
+        return await _upsert_element_parameter_once(dict(d))
+    except IntegrityError:
+        # Two runs at once (two people pressing Run) both found the definition or the row
+        # missing and both inserted it; the one that lost reads the winner's row and updates it
+        # (API audit 2026-12-14: before, the parameter was dropped from the losing run).
+        return await _upsert_element_parameter_once(dict(d))
+
+
+async def _upsert_element_parameter_once(d: dict) -> dict:
     factory = get_session_factory()
     async with factory() as session:
         if not d.get("definition_id") and d.get("definition_name"):

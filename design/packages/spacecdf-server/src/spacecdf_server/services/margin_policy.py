@@ -21,7 +21,7 @@ from __future__ import annotations
 from typing import Any
 
 from . import rule_config as rc
-from .rule_inputs import kb_component, leaves_with, param, perf, qty
+from .rule_inputs import by_id, instances, kb_component, leaves_with, param, perf, qty
 
 CONFIG = "margin_policy"
 
@@ -123,11 +123,14 @@ def convention(cfg: dict | None = None) -> dict[str, Any]:
 def _units(elements: list[dict], field: str, cfg: dict) -> list[dict]:
     cats = cfg["maturity_margins"]["categories"]
     rows = []
+    idx = by_id(elements)
     for e in leaves_with(elements, field):
         cat, how = _category(e, cfg, "power" if field.startswith("power") else "mass")
-        cbe = float(e.get(field) or 0) * qty(e)
+        # per spacecraft: the unit's quantity × the quantity of each subsystem above it
+        n = instances(e, idx)
+        cbe = float(e.get(field) or 0) * n
         pct = float(cats[cat]["percent"])
-        rows.append({"element_id": e["id"], "name": e.get("name", ""), "quantity": qty(e),
+        rows.append({"element_id": e["id"], "name": e.get("name", ""), "quantity": n,
                      "cbe": round(cbe, 4), "category": cat, "category_from": how,
                      "margin_percent": pct, "with_margin": round(cbe * (1 + pct / 100), 4)})
     rows.sort(key=lambda r: -r["cbe"])

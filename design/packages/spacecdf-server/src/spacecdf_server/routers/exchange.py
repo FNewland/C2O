@@ -89,10 +89,24 @@ def _wrap(exc: Exception, what: str) -> HTTPException:
 
 # ── exports ─────────────────────────────────────────────────────────────
 
+def _exporter(module: str, *names: str):
+    """Import an exporter that needs an optional package (``capellambse``). When the package is
+    not installed the route answers 501 ``exporter_unavailable`` (API audit 2026-12-14; was a
+    bare 500), naming the missing package; the frontend words the message."""
+    import importlib
+    try:
+        mod = importlib.import_module(module)
+    except ImportError as exc:
+        missing = getattr(exc, "name", None) or str(exc)
+        raise HTTPException(501, {"error": "exporter_unavailable", "code": "exporter_unavailable",
+                                  "missing": missing, "exporter": module.rsplit(".", 1)[-1]}) from None
+    return [getattr(mod, n) for n in names]
+
+
 @router.get("/studies/{study_id}/export/capella.zip")
 async def export_capella(study_id: str, record_ids: bool = True):
     _require_study(study_id)
-    from spacecdf_agents.exporters.capella import export_study_to_capella
+    export_study_to_capella, = _exporter("spacecdf_agents.exporters.capella", "export_study_to_capella")
     try:
         result = await export_study_to_capella(study_id, record_ids=record_ids)
     except Exception as exc:
@@ -103,7 +117,8 @@ async def export_capella(study_id: str, record_ids: bool = True):
 @router.get("/studies/{study_id}/export/capella/summary")
 async def export_capella_summary(study_id: str) -> dict:
     _require_study(study_id)
-    from spacecdf_agents.exporters.capella import export_study_to_capella, read_model_summary
+    export_study_to_capella, read_model_summary = _exporter("spacecdf_agents.exporters.capella",
+                                                            "export_study_to_capella", "read_model_summary")
     try:
         result = await export_study_to_capella(study_id, record_ids=False)
         summary = read_model_summary(result.zip_bytes)
@@ -116,7 +131,7 @@ async def export_capella_summary(study_id: str) -> dict:
 @router.get("/studies/{study_id}/export/ecss-10-25.zip")
 async def export_ecss_10_25(study_id: str):
     _require_study(study_id)
-    from spacecdf_agents.exporters.ecss_10_25 import export_study_to_10_25
+    export_study_to_10_25, = _exporter("spacecdf_agents.exporters.ecss_10_25", "export_study_to_10_25")
     try:
         data = await export_study_to_10_25(study_id)
     except Exception as exc:
@@ -138,7 +153,7 @@ async def export_reqif(study_id: str):
 @router.get("/studies/{study_id}/export/model.sysml")
 async def export_sysml(study_id: str):
     _require_study(study_id)
-    from spacecdf_agents.exporters.sysmlv2 import export_study_sysml
+    export_study_sysml, = _exporter("spacecdf_agents.exporters.sysmlv2", "export_study_sysml")
     try:
         text = await export_study_sysml(study_id)
     except Exception as exc:
@@ -194,7 +209,7 @@ async def _read_upload(file: UploadFile, max_bytes: int = 200 * 1024 * 1024) -> 
 async def import_capella(study_id: str, file: UploadFile = File(...)) -> dict:
     _require_study(study_id)
     data = await _read_upload(file)
-    from spacecdf_agents.exporters.capella import import_capella_model
+    import_capella_model, = _exporter("spacecdf_agents.exporters.capella", "import_capella_model")
     try:
         result = await import_capella_model(study_id, data)
     except HTTPException:
@@ -235,7 +250,7 @@ async def push_comet(study_id: str) -> dict:
     if not base_url:
         raise HTTPException(status_code=501, detail="COMET push not configured (set COMET_URL)")
     _require_study(study_id)
-    from spacecdf_agents.exporters.ecss_10_25 import AnnexCClient, push_study
+    AnnexCClient, push_study = _exporter("spacecdf_agents.exporters.ecss_10_25", "AnnexCClient", "push_study")
     user, pwd = os.environ.get("COMET_USER"), os.environ.get("COMET_PASSWORD")
     client = AnnexCClient(base_url, (user, pwd) if user else None)
     try:

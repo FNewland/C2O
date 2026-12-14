@@ -16,6 +16,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { RecordDecision } from '../logbook'
+import { alreadyShown } from '../seats/api'
 import { useTranslation } from 'react-i18next'
 import { useUIStore } from '../stores/uiStore'
 import { ArmButton, Button, Chevron, Disclosure, Field, Input, Note, Panel, Select, StatusBadge } from '../components/ui'
@@ -80,9 +81,9 @@ export function InterfacesPanel() {
     setBusy(key); setError(null)
     try { await fn() } catch (e) {
       // Someone (or an earlier click) changed the link first: the fresh list below shows it.
-      setError((e as ApiError).code === 'version_conflict'
-        ? t('This link was changed a moment ago, by you or by someone else. The list is now up to date: check it and try again.')
-        : t('The server refused the change: {{message}}', { message: String((e as Error).message || e) }))
+      // A seat refusal the fetch wrapper already showed (toast, review dialog) is not repeated.
+      if ((e as ApiError).code === 'version_conflict') setError(t('This link was changed a moment ago, by you or by someone else. The list is now up to date: check it and try again.'))
+      else if (!alreadyShown(e)) setError(t('The server refused the change: {{message}}', { message: String((e as Error).message || e) }))
     } finally {
       try { await invalidate() } catch { /* the poll will catch up */ }
       running.current = false

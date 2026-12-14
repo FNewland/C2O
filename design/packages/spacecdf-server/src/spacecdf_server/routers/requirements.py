@@ -225,6 +225,17 @@ def normalise_fields(body: dict[str, Any]) -> dict[str, Any]:
     return body
 
 
+def _store_http_error(exc: Exception) -> HTTPException:
+    """A value the database refused (an object where text belongs, an unknown parent) is the
+    caller's: 422 ``bad_input`` (API audit 2026-12-14). Anything else stays a 500."""
+    from sqlalchemy.exc import OperationalError, StatementError
+    cause = exc.__cause__
+    if isinstance(cause, (TypeError, ValueError)) or (isinstance(cause, StatementError)
+                                                       and not isinstance(cause, OperationalError)):
+        return HTTPException(422, {"error": "bad_input", "code": "bad_input", "message": str(exc)[:300]})
+    return HTTPException(500, str(exc))
+
+
 def _keep_methods_in_step(req: dict) -> None:
     """``verification_method`` is the first of ``verification_methods``."""
     ms = list(req.get("verification_methods") or [])
@@ -407,10 +418,21 @@ async def bulk_update(body: dict[str, Any]) -> dict:
         r = _requirements.get(rid)
         if not r or r.get("study_id") != sid:
             raise HTTPException(404, f"Requirement {rid} not found in study {sid}")
+    failed: list[dict[str, Any]] = []
     for rid in ids:
-        out.append(await update_requirement(rid, dict(changes), broadcast=False))
-    await _broadcast(sid, "requirement_updated", ids[0], {"ids": ids, "fields": sorted(changes)})
-    return {"updated": len(out), "ids": ids}
+        try:
+            out.append(await update_requirement(rid, dict(changes), broadcast=False))
+        except HTTPException as exc:
+            # each requirement is saved on its own: say which ones were not, and still announce
+            # the ones that were (API audit 2026-12-14: before, a failure midway left the earlier
+            # ones changed, unannounced and unreported)
+            failed.append({"id": rid, "status": exc.status_code, "detail": exc.detail})
+    done = [r["id"] for r in out]
+    if done:
+        await _broadcast(sid, "requirement_updated", done[0], {"ids": done, "fields": sorted(changes)})
+    if failed and not done:
+        raise HTTPException(failed[0]["status"], failed[0]["detail"])
+    return {"updated": len(out), "ids": done, **({"failed": failed} if failed else {})}
 
 
 @router.get("/{req_id}")
@@ -494,7 +516,7 @@ async def create_requirement(body: dict[str, Any]) -> dict:
     except DuplicateCodeError as exc:
         raise HTTPException(409, str(exc))
     except RequirementStoreError as exc:
-        raise HTTPException(500, str(exc))
+        raise _store_http_error(exc)
     _requirements[req_id] = req
     if sid and len(parent_ids) > 1:
         await set_extra_links(sid, req_id, "derives", "requirement", [p for p in parent_ids if p != parent_id])
@@ -587,7 +609,7 @@ async def update_requirement(req_id: str, body: dict[str, Any], broadcast: bool 
     except RequirementStoreError as exc:
         req.clear()
         req.update(before)
-        raise HTTPException(500, str(exc))
+        raise _store_http_error(exc)
     if sid and parent_ids is not None:
         await set_extra_links(sid, req_id, "derives", "requirement", parent_ids[1:])
     if sid and objective_ids is not None:

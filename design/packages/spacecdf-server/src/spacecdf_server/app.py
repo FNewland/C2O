@@ -182,6 +182,43 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+
+def _free_form_body(route) -> bool:
+    """Whether a route takes its JSON body as a plain ``dict`` / ``list`` (no schema checks it)."""
+    import typing
+    dependant = getattr(route, "dependant", None)
+    for b in getattr(dependant, "body_params", None) or []:
+        ann = getattr(b.field_info, "annotation", None)
+        if ann in (dict, list, typing.Any) or typing.get_origin(ann) in (dict, list):
+            return True
+    return False
+
+
+async def _bad_body(request: Request, exc: Exception):
+    """API audit 2026-12-14: a route that reads a free-form body and trips over a value of the
+    wrong type (a name sent as an object, ``"version": "abc"``) answers 422 ``bad_input`` with
+    the reason instead of a bare 500. Any other route keeps the 500: the error is ours."""
+    from sqlalchemy.exc import OperationalError
+    if isinstance(exc, OperationalError) or not _free_form_body(request.scope.get("route")):
+        raise exc   # a database that is locked or gone is ours too
+    # the reason without the row: a database error's text carries the values the request sent
+    reason = str(getattr(exc, "orig", None) or exc).split("\n[SQL:", 1)[0]
+    log = logging.getLogger("spacecdf.api")
+    log.warning("bad input on %s %s: %s", request.method, request.url.path, type(exc).__name__)
+    log.debug("bad input detail", exc_info=exc)
+    from fastapi.responses import JSONResponse
+    return JSONResponse({"detail": {"error": "bad_input", "code": "bad_input",
+                                    "message": f"{type(exc).__name__}: {reason}"[:300]}}, status_code=422)
+
+
+def _register_bad_body() -> None:
+    from sqlalchemy.exc import StatementError   # a value the database cannot bind (a dict as a name)
+    for exc_type in (TypeError, ValueError, KeyError, AttributeError, StatementError):
+        app.add_exception_handler(exc_type, _bad_body)
+
+
+_register_bad_body()
+
 # CORS for frontend development (the hosted deployment serves the built
 # frontend from this same origin, so it needs no CORS entry).
 app.add_middleware(

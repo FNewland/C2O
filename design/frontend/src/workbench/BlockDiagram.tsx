@@ -41,7 +41,9 @@ import { askChoice, askText } from '../components/ui/Dialog'
 import { Button } from '../components/ui'
 import { INTERFACE_TYPES, TYPE_META, pickLang, type DesignInterface, type InterfaceType } from '../types/interfaces'
 import { InterfaceGlyph } from './InterfaceGlyph'
-import { createInterface, patchInterface, useInterfaces, useInvalidateLinks } from './interfaceApi'
+import { ApiError, createInterface, patchInterface, useInterfaces, useInvalidateLinks } from './interfaceApi'
+import { alreadyShown } from '../seats/api'
+import { CONFLICT_TEXT } from './apiError'
 import { LinkEditor, LinkStatusChip, TypeLabel, linkDecision, originText, propsSummary, type EndpointOption } from './linkParts'
 
 const API = '/api'
@@ -255,8 +257,11 @@ function EdgePopover({ iface, x, y, nameOf, endpoints, onClose, studyId }: {
   useEffect(() => { ref.current?.querySelector<HTMLElement>('button, select, input')?.focus() }, [editing])
   const act = async (patch: Parameters<typeof patchInterface>[2]) => {
     setBusy(true); setErr(null)
-    try { await patchInterface(studyId, iface.id, { version: iface.version, ...patch }); invalidate(); onClose() }
-    catch (e) { setErr(String((e as Error).message || e)) } finally { setBusy(false) }
+    try { await patchInterface(studyId, iface.id, { version: iface.version, ...patch }); await invalidate(); onClose() }
+    catch (e) {
+      if ((e as ApiError).code === 'version_conflict') { setErr(t(CONFLICT_TEXT)); await invalidate() }
+      else if (!alreadyShown(e)) setErr(t('The server refused the change: {{message}}', { message: String((e as Error).message || e) }))
+    } finally { setBusy(false) }
   }
   const why = pickLang(iface.rationale, i18n.language)
   const sum = propsSummary(iface, t)
@@ -273,7 +278,7 @@ function EdgePopover({ iface, x, y, nameOf, endpoints, onClose, studyId }: {
         {sum && <span className="mono t-12 c-2"> · {sum}</span>}</p>
       {why && <p className="c2o-epop__why">{why}</p>}
       <p className="c2o-epop__ref">{[iface.standard_ref, originText(iface, t)].filter(Boolean).join(' · ')}</p>
-      {err && <p className="t-12 c-alarm m-0 mb-2" role="alert">{t('The server refused the change: {{message}}', { message: err })}</p>}
+      {err && <p className="t-12 c-alarm m-0 mb-2" role="alert">{err}</p>}
       {editing
         ? <LinkEditor compact iface={iface} endpoints={endpoints} saving={busy} onCancel={() => setEditing(false)} onSave={p => act(p)} />
         : (
@@ -317,8 +322,9 @@ export function BlockDiagram() {
   const wrapRef = useRef<HTMLDivElement>(null)
   useEffect(() => { setPicked(null) }, [focusElementId])
 
-  const children = useMemo(() => allElements.filter((el: any) =>
-    focusElementId ? el.parent_id === focusElementId : !el.parent_id
+  // operating modes are elements too (routers/modes.py) but not blocks: the Modes tab shows them
+  const children = useMemo(() => allElements.filter((el: any) => el.element_type !== 'mode' &&
+    (focusElementId ? el.parent_id === focusElementId : !el.parent_id)
   ), [allElements, focusElementId])
   const visibleIds = useMemo(() => new Set(children.map((el: any) => el.id)), [children])
   const live = useMemo(() => allInterfaces.filter(i => i.status !== 'rejected'), [allInterfaces])
@@ -437,13 +443,21 @@ export function BlockDiagram() {
     }
   }, [drillInto])
 
+  // UI audit: a second drag before the list is fetched again sent the old version and the block
+  // jumped back (409, swallowed). The version the server answered is kept until the list catches up.
+  const dragVersion = useRef<Record<string, number>>({})
   const onNodeDragStop = useCallback((_event: any, node: Node) => {
     const el = allElements.find((e: any) => e.id === node.id)
+    const version = Math.max(el?.version || 1, dragVersion.current[node.id] ?? 0)
     fetch(`${API}/elements/${node.id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ diagram_x: Math.round(node.position.x), diagram_y: Math.round(node.position.y), version: el?.version || 1 }),
-    }).then(() => qc.invalidateQueries({ queryKey: ['elements', studyId] })).catch(() => {})
+      body: JSON.stringify({ diagram_x: Math.round(node.position.x), diagram_y: Math.round(node.position.y), version }),
+    }).then(async r => {
+      const saved = r.ok ? await r.json().catch(() => null) : null
+      if (saved?.version) dragVersion.current[node.id] = saved.version
+      return qc.invalidateQueries({ queryKey: ['elements', studyId] })
+    }).catch(() => {})
   }, [allElements, studyId, qc])
 
   // New connections — element-to-element or external-port-to-element

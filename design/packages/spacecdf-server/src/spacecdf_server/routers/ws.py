@@ -99,18 +99,34 @@ def _study_users(study_id: str) -> list[dict[str, Any]]:
 _heartbeat_task: asyncio.Task | None = None
 
 
+#: Longest a broadcast waits for one browser (API audit 2026-12-14). The write that triggered the
+#: broadcast awaits it: before, one stalled connection held every writer of the study, and a
+#: closed one stayed in the list and failed on every later broadcast.
+SEND_TIMEOUT_S = 2.0
+
+
 async def _broadcast_study(study_id: str, message: dict, exclude: str | None = None) -> None:
-    """Broadcast to all connected users in a study, optionally excluding one."""
+    """Broadcast to all connected users in a study, optionally excluding one. Sends go out
+    together; a connection that fails or does not take the message in time is dropped."""
     conns = _study_connections.get(study_id, {})
-    logger.info("Broadcasting %s to study %s (%d connections, exclude=%s)",
-                message.get("type"), study_id, len(conns), exclude)
-    for name, ws in list(conns.items()):   # name = connection id
-        if name != exclude:
-            try:
-                await ws.send_json(message)
-                logger.info("  → sent to %s", name)
-            except Exception as exc:
-                logger.warning("  → failed to send to %s: %s", name, exc)
+    targets = [(cid, ws) for cid, ws in list(conns.items()) if cid != exclude]   # cid = connection id
+    logger.debug("Broadcasting %s to study %s (%d connections)", message.get("type"), study_id, len(targets))
+    if not targets:
+        return
+
+    async def one(ws: Any) -> bool:
+        try:
+            await asyncio.wait_for(ws.send_json(message), SEND_TIMEOUT_S)
+            return True
+        except Exception:  # noqa: BLE001 — closed, broken or too slow
+            return False
+
+    results = await asyncio.gather(*(one(ws) for _, ws in targets))
+    for (cid, ws), ok in zip(targets, results):
+        if not ok and conns.get(cid) is ws:
+            conns.pop(cid, None)
+            _study_members.get(study_id, {}).pop(cid, None)
+            logger.warning("study %s: dropped a websocket connection that did not take a message", study_id)
 
 
 async def _heartbeat_checker() -> None:
@@ -341,53 +357,13 @@ async def websocket_session(
                     "triggered_by": position_id,
                 })
 
-            # ─── Model-centric element mutations (broadcast to all clients) ───
-            elif msg_type == "element_create":
-                from .elements import _elements
-                from uuid import uuid4
-                el_data = msg.get("element", {})
-                el_id = uuid4().hex
-                element = {"id": el_id, "study_id": msg.get("study_id", ""), **el_data, "version": 1, "deleted_at": None}
-                _elements[el_id] = element
-                await _broadcast(session_id, {
-                    "type": "element_created", "element": element,
-                    "actor": position_id, "timestamp": datetime.now(timezone.utc).isoformat(),
-                })
-
-            elif msg_type == "element_update":
-                from .elements import _elements
-                el_id = msg.get("element_id")
-                changes = msg.get("changes", {})
-                version = msg.get("version", 0)
-                el = _elements.get(el_id)
-                if el and el["version"] == version:
-                    old_values = {}
-                    for k, v in changes.items():
-                        old_values[k] = el.get(k)
-                        el[k] = v
-                    el["version"] += 1
-                    await _broadcast(session_id, {
-                        "type": "element_updated", "element_id": el_id,
-                        "changes": {k: [old_values.get(k), v] for k, v in changes.items()},
-                        "actor": position_id, "timestamp": datetime.now(timezone.utc).isoformat(),
-                    })
-                elif el:
-                    await _send(websocket, {
-                        "type": "conflict_rejected", "element_id": el_id,
-                        "your_version": version, "current_version": el["version"],
-                        "current_state": el,
-                    })
-
-            elif msg_type == "element_delete":
-                from .elements import _elements
-                el_id = msg.get("element_id")
-                el = _elements.get(el_id)
-                if el:
-                    el["deleted_at"] = datetime.now(timezone.utc).isoformat()
-                    await _broadcast(session_id, {
-                        "type": "element_deleted", "element_id": el_id,
-                        "actor": position_id, "timestamp": datetime.now(timezone.utc).isoformat(),
-                    })
+            # ─── Element mutations go through REST (API audit 2026-12-14) ───
+            # These messages changed the element cache only: nothing reached the database (lost at
+            # the next restart), the seat guard and the version check never ran, and the client
+            # chose the study. No browser sends them; they are refused.
+            elif msg_type in ("element_create", "element_update", "element_delete"):
+                await _send(websocket, {"type": "error", "code": "use_rest",
+                                        "message": f"{msg_type}: use the /api/elements routes"})
 
             elif msg_type == "interface_create":
                 # Persisted and announced on the study WebSocket like the REST path
@@ -488,7 +464,7 @@ async def study_websocket(
     await _send(websocket, {"type": "welcome", "you": {"id": me, "name": name}})
     # Broadcast updated user list
     users = _study_users(study_id)
-    logger.info("Study %s: %s (%s) connected. Active users: %s", study_id, name, me, [u["name"] for u in users])
+    logger.info("Study %s: a connection joined (%d connected)", study_id, len(users))   # no names in logs
     await _broadcast_study(study_id, {
         "type": "users_update",
         "users": users,
@@ -580,9 +556,9 @@ async def study_websocket(
                 await _send(websocket, {"type": "error", "message": f"Unknown message type: {msg_type}"})
 
     except WebSocketDisconnect:
-        logger.info("User %s disconnected from study %s", name, study_id)
+        logger.info("Study %s: a connection closed", study_id)
     except Exception as e:
-        logger.error("Study WebSocket error for %s in %s: %s", name, study_id, e)
+        logger.error("Study WebSocket error in %s: %s", study_id, e)
     finally:
         # Remove connection
         _study_connections.get(study_id, {}).pop(conn_id, None)
@@ -604,7 +580,7 @@ async def study_websocket(
 
         # Broadcast updated user list
         users = _study_users(study_id)
-        logger.info("Study %s: %s disconnected. Remaining: %s", study_id, name, [u["name"] for u in users])
+        logger.info("Study %s: %d still connected", study_id, len(users))
         await _broadcast_study(study_id, {
             "type": "users_update",
             "users": users,

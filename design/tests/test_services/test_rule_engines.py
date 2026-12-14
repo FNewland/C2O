@@ -300,3 +300,21 @@ def test_ai_output_is_rule_checked():
     assert extract_statements(prose) == ["The OBC shall boot within 10 s.", "The radio shall be robust."]
     res = check_ai_output("critique_need", {"content": prose})
     assert res["rule_checks"]["summary"]["needs_revision"] == 1 and res["rule_checks"]["summary"]["open_items"] == 1
+
+
+def test_vague_word_check_spares_established_terms_and_units():
+    """Logic audit 2026-12-14: "low Earth orbit", "normal mode" and "kbit/s" were reported as
+    vague terms or word pairs; a real vague word in the same sentence is still reported."""
+    from spacecdf_server.services import requirement_quality as rq
+    rq.reload()
+    ok = ["The spacecraft shall operate in a low Earth orbit of 590 km ± 10 km for at least 2 years.",
+          "The EPS shall keep the battery depth of discharge below 30 % in normal mode.",
+          "The transmitter shall send telemetry at 38.4 kbit/s or more in the high rate tier."]
+    for text in ok:
+        ids = {f["id"] for f in rq.check_text(text)["findings"]}
+        assert not ({"R7-VAGUE", "R17-SLASH"} & ids), (text, ids)
+    bad = rq.check_text("The spacecraft in low Earth orbit shall have a high data rate and/or a fast OBC.")
+    terms = {f.get("term") for f in bad["findings"] if f["id"] == "R7-VAGUE"}
+    assert {"high", "fast"} <= terms and "low" not in terms
+    fr = rq.check_text("Le satellite en orbite basse doit fonctionner en mode normal pendant au moins 2 ans.", language="fr")
+    assert "R7-VAGUE" not in {f["id"] for f in fr["findings"]}

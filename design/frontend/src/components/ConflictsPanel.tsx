@@ -16,6 +16,7 @@ import { optionQuery } from '../stores/optionStore'
 import type { AnalysisConflict } from '../types/analyses'
 import { fs } from '../theme/tokens'
 import { serverText } from '../i18n/serverText'
+import { refusalText } from '../seats/api'
 
 const API = '/api'
 
@@ -38,8 +39,8 @@ const SEVERITY_LABELS: Record<string, string> = {
 
 async function jsonOrThrow(res: Response) {
   if (!res.ok) {
-    let msg = `${res.status}`
-    try { const b = await res.json(); msg = typeof b.detail === 'string' ? b.detail : JSON.stringify(b.detail ?? b) } catch { /* noop */ }
+    let msg = refusalText(res.status, null)
+    try { const b = await res.json(); msg = refusalText(res.status, b) } catch { /* noop */ }
     throw new Error(msg)
   }
   return res.json()

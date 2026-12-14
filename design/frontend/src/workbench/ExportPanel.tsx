@@ -10,6 +10,7 @@ import { getLang } from '../i18n'
 import { Button, Dialog, Note } from '../components/ui'
 import { SimConfigExportDialog } from './SimConfigExportDialog'
 import { saveProjectFile } from './projectFile'
+import { apiErrorFrom } from '../seats/api'
 import { LicensingDialog, licensingExportCategory } from './LicensingPanel'
 
 const API = '/api'
@@ -25,13 +26,13 @@ interface DocCategory { name: string; color: string; docs: DocExport[] }
 
 async function dl(url: string, filename: string, method = 'POST') {
   const res = await fetch(url, { method })
-  if (!res.ok) throw new Error(`${res.status}`)
+  if (!res.ok) throw await apiErrorFrom(res)
   const blob = await res.blob()
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click(); URL.revokeObjectURL(a.href)
 }
 async function dlJson(url: string, filename: string, method = 'POST') {
   const res = await fetch(url, { method })
-  if (!res.ok) throw new Error(`${res.status}`)
+  if (!res.ok) throw await apiErrorFrom(res)
   const data = await res.json()
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click(); URL.revokeObjectURL(a.href)

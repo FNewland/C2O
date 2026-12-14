@@ -54,7 +54,7 @@ class FunctionCreate(BaseModel):
 
 
 class FunctionUpdate(BaseModel):
-    version: int
+    version: int | None = None   # optimistic locking (routers/_locking.py): checked when sent
     name: str | None = None
     description: str | None = None
     parent_id: str | None = None
@@ -206,8 +206,19 @@ async def get_function(function_id: str) -> dict:
 
 @router.patch("/functions/{function_id}")
 async def update_function(function_id: str, body: FunctionUpdate) -> dict:
+    from ._locking import object_lock
+    async with object_lock("function", function_id):
+        return await _update_function_locked(function_id, body)
+
+
+async def _update_function_locked(function_id: str, body: FunctionUpdate) -> dict:
+    from ._locking import already_true, conflict, is_stale
     fn = await _get_or_404(function_id)
     updates = body.model_dump(exclude_unset=True, exclude={"version"})
+    if is_stale(body.version, fn.get("version")):
+        if already_true(fn, updates):
+            return fn
+        raise conflict(body.version, fn.get("version"), fn)
     _check_layer(updates.get("layer"))
     if "parent_id" in updates:
         await _assert_parent(fn["study_id"], updates["parent_id"], self_id=function_id)
@@ -215,10 +226,8 @@ async def update_function(function_id: str, body: FunctionUpdate) -> dict:
         updated = await repo.update_function(function_id, updates, expected_version=body.version)
     except ValueError as exc:
         if "Version conflict" in str(exc):
-            raise HTTPException(409, {
-                "error": "version_conflict", "your_version": body.version,
-                "current_version": fn["version"], "current_state": fn,
-            })
+            cur = await _get_or_404(function_id)
+            raise conflict(body.version, cur.get("version"), cur)
         raise _map_error(exc)
     await broadcast_mutation(fn["study_id"], "function_updated", "function", function_id, updated)
     return updated
@@ -461,11 +470,18 @@ async def get_functional_exchange(exchange_id: str) -> dict:
 
 @router.patch("/functional-exchanges/{exchange_id}")
 async def update_functional_exchange(exchange_id: str, body: FunctionalExchangeUpdate) -> dict:
+    from ._locking import already_true, conflict, is_stale, object_lock
     updates = body.model_dump(exclude_unset=True, exclude={"version"})
-    try:
-        fx = await repo.update_functional_exchange(exchange_id, updates, expected_version=body.version)
-    except ValueError as exc:
-        raise _map_error(exc)
+    async with object_lock("functional_exchange", exchange_id):
+        cur = await get_functional_exchange(exchange_id)   # 404 when unknown
+        if is_stale(body.version, cur.get("version")):
+            if already_true(cur, updates):
+                return cur
+            raise conflict(body.version, cur.get("version"), cur)
+        try:
+            fx = await repo.update_functional_exchange(exchange_id, updates, expected_version=body.version)
+        except ValueError as exc:
+            raise _map_error(exc)
     await broadcast_mutation(fx["study_id"], "functional_exchange_updated", "functional_exchange", exchange_id, fx)
     return fx
 

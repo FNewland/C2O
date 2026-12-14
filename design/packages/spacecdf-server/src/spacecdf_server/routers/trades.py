@@ -254,7 +254,14 @@ async def put_trade(study_id: str, trade_id: str, body: TradeBody) -> dict:
     recs = _records(study)
     cur = recs.get(tid) or {"version": 0, "state": {}}
     if body.version is not None and body.version != int(cur.get("version") or 0):
-        raise HTTPException(409, {"code": "stale", "current": _public(tid, cur) if cur.get("state") else cur})
+        from ._locking import already_true, conflict
+        current = _public(tid, cur) if cur.get("state") else cur
+        if cur.get("state") and already_true(cur.get("state") or {}, body.state):
+            return current   # asked twice: already so
+        # one shape for every stale write (routers/_locking.py); "current" kept for older readers
+        exc = conflict(body.version, int(cur.get("version") or 0), current, current=current)
+        exc.detail["code"] = "stale"   # this route's code since wave 3; detail.error is version_conflict
+        raise exc
     _check_size(body.state)
     if tid not in recs and len(recs) >= MAX_TRADES:
         raise HTTPException(413, "Too many trades in this study")

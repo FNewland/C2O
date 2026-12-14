@@ -255,7 +255,15 @@ async def _budget(elements: list[dict], kind: str, lang: str) -> dict:
     if root is None:
         return {}
     try:
-        from ..routers.elements import compute_budget
+        from ..routers.elements import _elements as _cache, compute_budget
+        from ..services import budget_levels as bl
+        # Mass and power belong to the space segment and below: quote the space segment's
+        # budget when the root (the mission) carries none.
+        if root["id"] in _cache and not bl.applies(kind, _cache[root["id"]], _cache):
+            segs = bl.space_segments(_cache, root.get("study_id"))
+            if not segs:
+                return {}
+            root = segs[0]
         b = await compute_budget(root["id"], kind)
     except Exception as e:  # noqa: BLE001
         logger.debug("prefill: budget %s: %s", kind, e)

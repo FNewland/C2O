@@ -13,6 +13,8 @@ const SKIP = /^\/api\/(logbook|guide|seats|instructor|whoami)|\/team(\/|$)|\/ana
 /** Kind of change from the request (English text is the i18n key, translated at display). */
 export function classify(method: string, path: string, body: unknown): ChangeNote | null {
   if (method === 'GET' || SKIP.test(path) || !path.startsWith('/api/')) return null
+  // a dry run (the interface rules' preview, polled by the Interfaces tab) is a read, not a change
+  if (isDryRun(body)) return null
   const keys = body && typeof body === 'object' ? Object.keys(body as object).filter(k => !['version', 'study_id', 'id', 'seat'].includes(k)) : []
   if (/\/studies\/[^/]+\/mission$/.test(path)) {
     const b = (body ?? {}) as Record<string, unknown>
@@ -30,6 +32,10 @@ export function classify(method: string, path: string, body: unknown): ChangeNot
   if (/\/allocation-ledger/.test(path)) return { kind: 'A budget allocation', fields: [] }
   if (/\/negotiations/.test(path)) return { kind: 'A negotiation', fields: [] }
   return null
+}
+
+export function isDryRun(body: unknown): boolean {
+  return !!body && typeof body === 'object' && (body as Record<string, unknown>).dry_run === true
 }
 
 // English text is the i18n key
@@ -58,7 +64,7 @@ export function installChangeObserver(): void {
           // only while a study is open: the wizard's own writes at creation are not the person's changes
           const note = useUIStore.getState().studyId ? classify(method, url.pathname, body) : null
           if (note) useGuideView.getState().noteChange({ at: Date.now(), what: note.kind, detail: note.fields.join(', ') })
-          if (!/^\/api\/(logbook|guide)/.test(url.pathname)) onWrite?.()
+          if (!/^\/api\/(logbook|guide)/.test(url.pathname) && !isDryRun(body)) onWrite?.()
         }
       }
     } catch { /* never in the way of the request */ }

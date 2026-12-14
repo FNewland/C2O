@@ -16,6 +16,7 @@
  */
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { pickLang, type Bilingual } from '../types/interfaces'
+import { apiErrorFrom } from '../seats/api'
 
 const API = '/api'
 
@@ -71,11 +72,7 @@ export interface ElectricalView {
 }
 
 async function json<T>(res: Response): Promise<T> {
-  if (!res.ok) {
-    let msg = res.statusText
-    try { const j = await res.json(); msg = typeof j.detail === 'string' ? j.detail : (j.detail?.message ?? JSON.stringify(j.detail ?? j)) } catch { /* not JSON */ }
-    throw new Error(msg)
-  }
+  if (!res.ok) throw await apiErrorFrom(res)          // plain words, with status and code (never JSON)
   return res.json() as Promise<T>
 }
 
@@ -91,6 +88,16 @@ export async function proposeElectrical(studyId: string): Promise<{ created: num
   return json(await fetch(`${API}/studies/${studyId}/electrical/propose`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}',
   }))
+}
+
+/** Review actions (accept / reject / take or keep the rule's values) are the same whoever sends them first. */
+const REVIEW_KEYS = new Set(['status', 'accept_update', 'dismiss_update'])
+
+/** An edit of a row's values carries the version on screen, so the server refuses it when someone
+ *  changed the row first (409 version_conflict) instead of silently overwriting their value. */
+export function withVersion(body: Record<string, unknown>, version: number | undefined): Record<string, unknown> {
+  if (version == null || 'version' in body || Object.keys(body).every(k => REVIEW_KEYS.has(k))) return body
+  return { ...body, version }
 }
 
 export async function patchRow(studyId: string, kind: Kind, id: string, body: Record<string, unknown>): Promise<unknown> {
@@ -155,9 +162,9 @@ export async function setAgreement(studyId: string, iid: string, side: 'provider
 /** Invalidate everything an electrical or IR change can move. */
 export function useInvalidateElectrical(studyId: string | null) {
   const qc = useQueryClient()
-  return () => {
-    for (const k of ['electrical', 'interface-requirements', 'requirements', 'interfaces']) qc.invalidateQueries({ queryKey: [k, studyId] })
-  }
+  // resolves once the lists are fetched again (useSerialRun keeps the panel busy until then)
+  return () => Promise.all(['electrical', 'interface-requirements', 'requirements', 'interfaces']
+    .map(k => qc.invalidateQueries({ queryKey: [k, studyId] }))).then(() => undefined)
 }
 
 export const hex = (n: number | null | undefined, width = 2) =>

@@ -13,6 +13,7 @@ import { useDesignStore } from '../stores/designStore'
 import { useUIStore } from '../stores/uiStore'
 import type { TraceabilityTreeResponse, TraceRequirementNode } from '../types/arcadia'
 import { fs } from '../theme/tokens'
+import { irText, useInterfaceRequirements } from '../workbench/electricalApi'
 
 const API = '/api'
 
@@ -39,7 +40,7 @@ export function StatusPill({ value, prefix }: { value: string | null | undefined
   )
 }
 
-function ReqNode({ node, depth, collapsed, toggle }: { node: TraceRequirementNode; depth: number; collapsed: Set<string>; toggle: (id: string) => void }) {
+function ReqNode({ node, depth, collapsed, toggle, textOf }: { node: TraceRequirementNode; depth: number; collapsed: Set<string>; toggle: (id: string) => void; textOf: (n: TraceRequirementNode) => string }) {
   const { t } = useTranslation()
   const lc = LEVEL_COLORS[node.level || ''] || 'var(--interactive)'
   const isCollapsed = collapsed.has(node.id)
@@ -56,8 +57,8 @@ function ReqNode({ node, depth, collapsed, toggle }: { node: TraceRequirementNod
         <span className="c-accent w-600">{node.code || node.id.slice(0, 8)}</span>
         {node.level && <span style={{ fontSize: fs.label, color: lc }}>{LEVEL_LABEL[node.level] ? t(LEVEL_LABEL[node.level]) : node.level}</span>}
         <StatusPill value={node.status} />
-        <span className="c-1" title={node.text || ''}>
-          {(node.text || '').slice(0, 100)}{(node.text || '').length > 100 ? '…' : ''}
+        <span className="c-1" title={textOf(node)}>
+          {textOf(node).slice(0, 100)}{textOf(node).length > 100 ? '…' : ''}
         </span>
       </div>
       {(node.elements.length > 0 || node.functions.length > 0 || v?.method || v?.status) && (
@@ -79,16 +80,20 @@ function ReqNode({ node, depth, collapsed, toggle }: { node: TraceRequirementNod
           )}
         </div>
       )}
-      {!isCollapsed && kids.map(c => <ReqNode key={c.id} node={c} depth={depth + 1} collapsed={collapsed} toggle={toggle} />)}
+      {!isCollapsed && kids.map(c => <ReqNode key={c.id} node={c} depth={depth + 1} collapsed={collapsed} toggle={toggle} textOf={textOf} />)}
     </div>
   )
 }
 
 export function TraceabilityTree({ studyId: studyIdProp }: { studyId?: string | null } = {}) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const uiStudyId = useUIStore(s => s.studyId)
   const designStudyId = useDesignStore(s => s.studyId)
   const studyId = studyIdProp ?? uiStudyId ?? designStudyId
+  // UI audit: interface requirements carry their text in both languages; the tree has only English
+  const { data: ird } = useInterfaceRequirements(studyId ?? null)
+  const irById = new Map((ird?.requirements ?? []).map(r => [r.id, r]))
+  const textOf = (n: TraceRequirementNode) => { const ir = irById.get(n.id); return ir ? irText(ir, i18n.language) : (n.text || '') }
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set())
   const toggle = (id: string) => setCollapsed(prev => { const n = new Set(prev); if (n.has(id)) n.delete(id); else n.add(id); return n })
 
@@ -127,7 +132,7 @@ export function TraceabilityTree({ studyId: studyIdProp }: { studyId?: string | 
           </div>
           {obj.measurable_criterion && <div className="t-12 c-2">{t('criterion: {{criterion}}', { criterion: obj.measurable_criterion })}</div>}
           {obj.requirements.length > 0 ? (
-            obj.requirements.map(r => <ReqNode key={r.id} node={r} depth={1} collapsed={collapsed} toggle={toggle} />)
+            obj.requirements.map(r => <ReqNode key={r.id} node={r} depth={1} collapsed={collapsed} toggle={toggle} textOf={textOf} />)
           ) : (
             <div className="ml-3 t-12 c-3 ital">{t('No requirements linked to this objective')}</div>
           )}
@@ -139,7 +144,7 @@ export function TraceabilityTree({ studyId: studyIdProp }: { studyId?: string | 
           <div className="t-12 c-caution mb-1">
             {t('{{count}} top-level requirements not linked to an objective', { count: data.unlinked_requirements.length, defaultValue_one: '{{count}} top-level requirement not linked to an objective' })}
           </div>
-          {data.unlinked_requirements.map(r => <ReqNode key={r.id} node={r} depth={0} collapsed={collapsed} toggle={toggle} />)}
+          {data.unlinked_requirements.map(r => <ReqNode key={r.id} node={r} depth={0} collapsed={collapsed} toggle={toggle} textOf={textOf} />)}
         </div>
       )}
     </div>

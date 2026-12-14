@@ -155,7 +155,7 @@ class SessionManager:
         participant = session.add_participant(position_id, display_name)
         if session.state == SessionState.LOBBY and len(session.active_participants) >= 1:
             session.state = SessionState.ACTIVE
-        logger.info("Position %s joined session %s (%s)", position_id, session_id, display_name)
+        logger.info("Position %s joined session %s", position_id, session_id)   # no names in logs
         return participant
 
     def leave_session(self, session_id: str, position_id: str) -> None:

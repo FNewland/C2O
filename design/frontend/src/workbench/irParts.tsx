@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next'
 import { Button, StatusBadge, Tag, type Status } from '../components/ui'
 import { pickLang } from '../types/interfaces'
 import { useUIStore } from '../stores/uiStore'
+import { alreadyShown, useSeatStore } from '../seats/api'
 import { useInterfaces } from './interfaceApi'
 import {
   irText, irUpdate, setAgreement, useInterfaceRequirements, useInvalidateElectrical,
@@ -32,6 +33,11 @@ const SEAT_LABEL: Record<string, string> = {
   systems_engineer: 'Systems', team_leader: 'Team leader', mission_analyst: 'Mission analysis & ops',
 }
 
+/** A refused agreement or review, said once (the seat-aware fetch already toasts seat refusals). */
+function toastRefusal(e: unknown) {
+  if (!alreadyShown(e)) useSeatStore.getState().toast(String((e as Error).message || e), 'alarm')
+}
+
 /** Requirements + agreement under one accepted interface. */
 export function InterfaceIrLinks({ interfaceId }: { interfaceId: string }) {
   const { t, i18n } = useTranslation()
@@ -48,7 +54,7 @@ export function InterfaceIrLinks({ interfaceId }: { interfaceId: string }) {
   const seat = (s: string | null) => (s ? t(SEAT_LABEL[s] ?? s) : t('no seat'))
   const agree = async (side: 'provider' | 'consumer', on: boolean) => {
     setBusy(true)
-    try { await setAgreement(studyId!, interfaceId, side, on); invalidate() } finally { setBusy(false) }
+    try { await setAgreement(studyId!, interfaceId, side, on) } catch (e) { toastRefusal(e) } finally { await invalidate(); setBusy(false) }
   }
   return (
     <div className="c2o-irlinks" data-testid={`ir-links-${interfaceId}`}>
@@ -96,7 +102,7 @@ export function RequirementIrInfo({ req }: { req: Pick<InterfaceRequirement, 'id
   const iface = interfaces.find(i => i.id === ir?.interface_id)
   const act = async (a: 'accept-update' | 'dismiss-update') => {
     setBusy(true)
-    try { await irUpdate(studyId!, req.id, a); invalidate() } finally { setBusy(false) }
+    try { await irUpdate(studyId!, req.id, a) } catch (e) { toastRefusal(e) } finally { await invalidate(); setBusy(false) }
   }
   return (
     <span className="c2o-reqs__text">

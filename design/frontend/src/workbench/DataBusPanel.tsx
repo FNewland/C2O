@@ -8,13 +8,14 @@
  * margin and units that do not speak the bus protocol.
  */
 import { useMemo, useState } from 'react'
+import { useSerialRun } from './useSerialRun'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { useUIStore } from '../stores/uiStore'
 import { Button, DataTable, Field, Note, Panel, Select, StatusBadge, type Column } from '../components/ui'
 import { displayElementName } from './BlocksPanel'
 import {
-  createRow, deleteRow, hex, parseAddress, patchRow, proposeElectrical, useElectrical, useInvalidateElectrical,
+  createRow, deleteRow, withVersion, hex, parseAddress, patchRow, proposeElectrical, useElectrical, useInvalidateElectrical,
   type BusNode, type DataBus, type ElementLite, type Kind,
 } from './electricalApi'
 import { DiagramFigure } from '../diagrams/DiagramFigure'
@@ -36,16 +37,13 @@ export function DataBusPanel() {
   const els = useMemo(() => new Map<string, ElementLite>(elements.map(e => [e.id, e])), [elements])
   const nameOf = (id: string | null | undefined) => (id && els.get(id) ? displayElementName(els.get(id)!.name, t) : t('(unknown element)'))
 
-  const [busy, setBusy] = useState<string | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  // one change at a time; busy until the lists are fetched again (useSerialRun.ts)
+  const { busy, error, run } = useSerialRun(invalidate)
   const [lastRun, setLastRun] = useState<string | null>(null)
   const [addFor, setAddFor] = useState<string | null>(null)
   const [addEl, setAddEl] = useState('')
-  const run = async (key: string, fn: () => Promise<unknown>) => {
-    setBusy(key); setError(null)
-    try { await fn(); invalidate() } catch (e) { setError(String((e as Error).message || e)) } finally { setBusy(null) }
-  }
-  const patch = (kind: Kind, id: string, body: Record<string, unknown>) => run(id, () => patchRow(studyId!, kind, id, body))
+  const versionOf = (kind: Kind, id: string) => (view?.[kind] as { id: string; version: number }[] | undefined)?.find(r => r.id === id)?.version
+  const patch = (kind: Kind, id: string, body: Record<string, unknown>) => run(id, () => patchRow(studyId!, kind, id, withVersion(body, versionOf(kind, id))))
   const remove = (kind: Kind, id: string) => run(id, () => deleteRow(studyId!, kind, id))
   const propose = () => run('propose', async () => {
     const r = await proposeElectrical(studyId!)
@@ -124,7 +122,7 @@ export function DataBusPanel() {
           title={t('Run the data bus rules. Rejected and edited rows are kept.')}>{t('Propose from links')}</Button>}>
         <ProfileNote view={view} />
         {lastRun && <p className="t-12 c-3 m-0 pb-2" role="status">{t('Rules run: {{summary}}', { summary: lastRun })}</p>}
-        {error && <Note tone="alarm" role="alert">{t('The server refused the change: {{message}}', { message: error })}</Note>}
+        {error && <Note tone="alarm" role="alert">{error}</Note>}
         <FindingsList findings={dataChecks} empty={t('No data bus finding.')} />
 
         <section className="c2o-el__sec" aria-labelledby="el-buses">

@@ -186,7 +186,10 @@ async def test_wp0_9_pugh_trade_is_per_study_with_versions(client, study_obj):
              "comparisons": {"Mass|Cost": 1}}
     r = await client.put(f"/api/studies/{sid}/trades/pugh", json={"state": state, "version": 0})
     assert r.status_code == 200 and r.json()["version"] == 1
-    stale = await client.put(f"/api/studies/{sid}/trades/pugh", json={"state": state, "version": 0})
+    # API audit 2026-12-14: a stale repeat of the same state is answered with the record as it is
+    assert (await client.put(f"/api/studies/{sid}/trades/pugh", json={"state": state, "version": 0})).status_code == 200
+    stale = await client.put(f"/api/studies/{sid}/trades/pugh",
+                             json={"state": {**state, "scores": {"B": {"Mass": -1}}}, "version": 0})
     assert stale.status_code == 409, "a stale editor cannot overwrite a teammate's edit"
     assert (await client.get(f"/api/studies/{sid}/trades/pugh")).json()["state"]["scores"] == {"B": {"Mass": 1}}
     assert (await client.get(f"/api/studies/{sid}/trades/other")).status_code == 404

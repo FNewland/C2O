@@ -20,14 +20,15 @@ import { EXCHANGE_ITEM_KINDS, type ExchangeItem, type ICDRow } from '../types/ar
 import { askConfirm } from './ui/Dialog'
 import { canonicalType } from '../types/interfaces'
 import { LinkStatusChip, TypeLabel } from '../workbench/linkParts'
+import { refusalText } from '../seats/api'
 
 const API = '/api'
 
 
 async function jsonOrThrow(res: Response) {
   if (!res.ok) {
-    let msg = `${res.status}`
-    try { const b = await res.json(); msg = typeof b.detail === 'string' ? b.detail : JSON.stringify(b.detail ?? b) } catch { /* noop */ }
+    let msg = refusalText(res.status, null)
+    try { const b = await res.json(); msg = refusalText(res.status, b) } catch { /* noop */ }
     throw new Error(msg)
   }
   return res.status === 204 ? null : res.json()
@@ -327,7 +328,7 @@ export function IcdIssues({ studyId, onError }: { studyId: string; onError: (m: 
           <option value="">{t('Put an ICD under issue control…')}</option>
           {free.map(i => <option key={i.icd_ref} value={i.icd_ref}>{i.icd_ref} ({i.codes.join(', ')})</option>)}
         </select>
-        <button className="c2o-btn c2o-btn--sm" disabled={!pick}
+        <button className="c2o-btn c2o-btn--sm" disabled={!pick} title={!pick ? t('Choose an ICD in the list first') : undefined}
           onClick={() => { void post(`${API}/studies/${studyId}/icds/inventory`, { icd_refs: [pick], required_at: 'pdr' }); setPick('') }}>
           {t('Add to the PDR inventory')}</button>
       </div>

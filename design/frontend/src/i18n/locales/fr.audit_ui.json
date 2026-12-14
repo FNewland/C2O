@@ -1,0 +1,21 @@
+{
+  "Block_element": "Bloc",
+  "Check the values: {{list}}": "Vérifiez les valeurs : {{list}}",
+  "Choose a block first": "Choisissez d'abord un bloc",
+  "Choose an ICD in the list first": "Choisissez d'abord un ICD dans la liste",
+  "Choose the proposed option": "Choisissez l'option proposée",
+  "Enter the proposed value as a number": "Saisissez la valeur proposée sous forme de nombre",
+  "Give the proposal a title (3 characters or more)": "Donnez un titre à la proposition (3 caractères ou plus)",
+  "Say why (3 characters or more)": "Expliquez pourquoi (3 caractères ou plus)",
+  "Someone saved this trade a moment ago. Their version is shown now: make your last change again.": "Quelqu'un vient d'enregistrer cette étude de compromis. Sa version est affichée : refaites votre dernière modification.",
+  "The EOSAT-1 reference database is read-only. Remove the reference to design your own.": "La base de référence EOSAT-1 est en lecture seule. Retirez la référence pour concevoir la vôtre.",
+  "The allocation was not saved: {{message}}": "L'allocation n'a pas été enregistrée : {{message}}",
+  "The requirement was not added: {{message}}": "L'exigence n'a pas été ajoutée : {{message}}",
+  "The trade was not saved: {{message}}": "L'étude de compromis n'a pas été enregistrée : {{message}}",
+  "This was changed a moment ago, by you or by someone else. The list is now up to date: check it and try again.": "Cet élément vient d'être modifié, par vous ou par quelqu'un d'autre. La liste est maintenant à jour : vérifiez-la, puis réessayez.",
+  "Write the proposed text": "Rédigez le texte proposé",
+  "{{seat}} owns this, so nothing was changed. To change it, send it to them for review.": "Cet élément appartient au rôle {{seat}} ; rien n'a été modifié. Pour le modifier, envoyez-lui la modification pour examen.",
+  "Mass and power belong to the space segment and the levels below it.": "La masse et la puissance appartiennent au segment spatial et aux niveaux inférieurs.",
+  "Mass, power and volume belong to the space segment and the levels below it.": "La masse, la puissance et le volume appartiennent au segment spatial et aux niveaux inférieurs.",
+  "not here": "sans objet ici"
+}

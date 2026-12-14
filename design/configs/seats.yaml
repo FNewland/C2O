@@ -48,7 +48,9 @@ seats:
       prefixes: [systems]
       element_types: [segment, system]
       element_domains: [system, systems, integration, harness, avionics]
-    sees_first: {view: top, panel: budget, focus: {en: "Budgets with margins, requirement tree, link review", fr: "Bilans avec marges, arborescence des exigences, revue des liaisons"}}
+    # view: spacecraft since the logic audit of 2026-12-14: mass and power budgets belong to the
+    # space segment and below, so the mission level (view: top) shows only cost and data
+    sees_first: {view: spacecraft, panel: budget, focus: {en: "Budgets with margins, requirement tree, link review", fr: "Bilans avec marges, arborescence des exigences, revue des liaisons"}}
     tabs: [blocks, spacecraft, modes, budget, requirements, functions, interfaces, electrical, data, icd, tmtc, fdir, aocs, ops, trace, decide, analyses]
 
   - id: mission_analyst

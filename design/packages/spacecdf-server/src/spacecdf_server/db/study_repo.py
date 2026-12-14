@@ -67,8 +67,13 @@ async def db_load_all_studies() -> dict:
             result = await session.execute(select(StudyRow))
             for row in result.scalars():
                 try:
-                    study = Study(**row.meta_json)
-                    studies[study.id] = study
+                    # the row's id is the study's id: a row whose stored document lacks it (a
+                    # row made by the session write queue keeps {}) loaded as study "" before
+                    meta = dict(row.meta_json or {})
+                    meta["id"] = row.id
+                    meta.setdefault("name", row.name or row.id)
+                    study = Study(**meta)
+                    studies[row.id] = study
                 except Exception as e:
                     logger.warning(
                         "Failed to deserialize study %s: %s", row.id, e

@@ -36,7 +36,6 @@
   "Passed": "Franchi",
   "Reopened": "Rouvert",
   "C2O — from Concept to Orbit": "C2O — du Concept à l’Orbite",
-  "{{kind}} margin to allocation: {{pct}} % (C2O default system margin: 25 % at MDR, 20 % at PRR, SRR and PDR, 10 % at CDR, added to the nominal value)": "Marge {{kind}} par rapport à l’allocation : {{pct}} % (marge système par défaut C2O : 25 % à la MDR, 20 % à la PRR, à la SRR et à la PDR, 10 % à la CDR, ajoutée à la valeur nominale)",
   "— from Concept to Orbit. All documents carry the C2O branding.": "— du Concept à l’Orbite. Tous les documents portent l’identité C2O.",
   "Not every must-pass item passes yet.": "Certains critères obligatoires ne sont pas encore satisfaits.",
   "The gate could not change state ({{code}}).": "Le jalon n’a pas pu changer d’état ({{code}}).",

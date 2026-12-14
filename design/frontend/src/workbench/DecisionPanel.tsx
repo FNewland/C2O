@@ -22,7 +22,7 @@ import { pairKey, pairwiseWeights } from './pairwise'
 import { fs } from '../theme/tokens'
 import { askConfirm, askText, showAlert } from '../components/ui/Dialog'
 import { Button, Disclosure, Input, Note, Select, Tag, Textarea } from '../components/ui'
-import { useSeatStore } from '../seats/api'
+import { alreadyShown, apiErrorFrom, useSeatStore } from '../seats/api'
 import { useWhereSection } from '../where/where'
 import { AbsoluteScaleMatrix, ChangeControlCard, ConditionFields, GATES, LEVEL_LABEL, LEVELS, OpenItemsPanel,
   TradeGateSummary, TradeSensitivityPm20, type ConditionValue, type TradeEvaluationV2, type TradeStateV2 } from './DecideV2'
@@ -138,8 +138,14 @@ function useTrades(studyId: string | null) {
       versions.current[tid] = saved.version
       qc.setQueryData<{ items: TradeItem[] }>(key, old => old ? { ...old, items: old.items.map(x => (x.id === tid ? saved : x)) } : old)
     } else if (res.status === 409) {
+      // UI audit: the person's last edits are replaced by the newer trade; say so instead of
+      // letting the typed values vanish
       setLocal(l => { const n = { ...l }; delete n[tid]; return n })
       void qc.invalidateQueries({ queryKey: key })
+      useSeatStore.getState().toast(i18n.t('Someone saved this trade a moment ago. Their version is shown now: make your last change again.'), 'caution')
+    } else if (res.status !== 202) {
+      const e = await apiErrorFrom(res)
+      if (!alreadyShown(e)) useSeatStore.getState().toast(i18n.t('The trade was not saved: {{message}}', { message: e.message }), 'alarm')
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [studyId, qc])

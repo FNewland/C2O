@@ -103,7 +103,7 @@ const levelGuidance = (t: TFunction): Record<Level, { title: string; sessions: s
       t('Select mission architecture through systematic trade study'),
       t('Define segments: Space, Ground, Launch, Operations'),
       t('Mark in-scope vs out-of-scope segments'),
-      t('Set top-level budgets (mass, power, cost)'),
+      t('Set the mission cost budget; mass and power budgets start at the space segment, one level down'),
       t('Define mission-level requirements (functional, performance, interface, regulatory, process)'),
       t('Define segment-to-segment interfaces'),
       t('Freeze when all checks pass'),
@@ -113,7 +113,7 @@ const levelGuidance = (t: TFunction): Record<Level, { title: string; sessions: s
       t('Use the "Decide" tab for systematic mission trade analysis'),
       t('Consider orbit trade early — it drives many downstream decisions'),
       t('Mark external segments (Launch) as OUT-OF-SCOPE — define interfaces only'),
-      t('Set budget allocations before freezing — they become constraints for Level 1'),
+      t('Set the cost allocation before freezing; mass and power are allocated from the space segment down'),
     ],
   },
   1: {
