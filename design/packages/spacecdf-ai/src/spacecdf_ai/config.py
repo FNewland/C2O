@@ -85,6 +85,12 @@ def load_genai_config(path: str | Path | None = None) -> GenAIConfig:
     else:
         _config = GenAIConfig()  # All defaults — disabled
 
+    # The deployment's switch (`c2o ai on|off` writes SPACECDF_AI) wins over the file, so the
+    # advisor can be turned on and off without a code change. Anything else: the file decides.
+    switch = os.environ.get("SPACECDF_AI", "").strip().lower()
+    if switch in ("on", "off"):
+        _config = _config.model_copy(update={"enabled": switch == "on"})
+
     return _config
 
 

@@ -27,14 +27,23 @@ const API = '/api'
 
 export class ApiError extends Error {
   status: number
+  /** The server's error code when it sent one (e.g. "version_conflict"). */
+  code?: string
   constructor(status: number, message: string) { super(message); this.status = status }
 }
 
 async function json<T>(res: Response): Promise<T> {
   if (!res.ok) {
     let msg = res.statusText
-    try { const j = await res.json(); msg = typeof j.detail === 'string' ? j.detail : JSON.stringify(j.detail ?? j) } catch { /* not JSON */ }
-    throw new ApiError(res.status, msg)
+    let code: string | undefined
+    try {
+      const j = await res.json()
+      code = typeof j?.detail?.error === 'string' ? j.detail.error : undefined
+      msg = typeof j.detail === 'string' ? j.detail : JSON.stringify(j.detail ?? j)
+    } catch { /* not JSON */ }
+    const err = new ApiError(res.status, msg)
+    err.code = code
+    throw err
   }
   return res.json() as Promise<T>
 }
@@ -188,9 +197,10 @@ export async function deleteInterface(id: string): Promise<void> {
 /** Invalidate everything an interface change can move. */
 export function useInvalidateLinks(studyId: string | null) {
   const qc = useQueryClient()
-  return () => {
-    for (const k of ['interfaces', 'interface-proposal', 'readiness', 'icd']) qc.invalidateQueries({ queryKey: [k, studyId] })
-  }
+  // Resolves once the lists are fetched again, so a caller can keep its buttons busy until
+  // the rows on screen carry the new versions.
+  return () => Promise.all(['interfaces', 'interface-proposal', 'readiness', 'icd']
+    .map(k => qc.invalidateQueries({ queryKey: [k, studyId] }))).then(() => undefined)
 }
 
 // ─── Readiness ───

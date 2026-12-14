@@ -62,7 +62,7 @@ Users (accounts name@c2o.live; run `c2o users login` once first)
 Data (recordings on the VMs; scenarios, breakpoints and designs are kept)
   c2o data list                  size of each store, plus disk snapshots
   c2o data clean --telemetry --dumps --reports | --all   [--logbooks] [--snapshot]
-  c2o data snapshot | snapshots | prune --keep 3
+  c2o data snapshot | snapshots | prune --keep 3          c2o ai on | off | status | key  (AI advisor)
 
 Code and content (the welcome page is https://app.DOMAIN/)
   c2o update [ground|sim|both]   new code on the VMs, rebuilt; then c2o breakpoints build|check
@@ -200,6 +200,29 @@ start a little early. The simulator VM is included when SIM_MODE=cloud
 (--ground-only / --with-sim override); the voice loops VM always follows the
 ground VM. The load balancer is billed whether or
 not the VMs run: between terms use `c2o down --all` as well.
+EOF
+}
+
+help_ai() {
+    cat <<'EOF'
+c2o ai on | off | status | key
+
+SpaceCDF's AI advisor (https://design.DOMAIN): critique of stakeholder and mission-need text,
+objectives turned into "shall" statements, narrative text for documents. Off unless you turn
+it on. The analyses and review gates do not use it.
+
+  status  whether it is asked to be on, and whether a key is stored
+  key     store an Anthropic API key (you are asked for it; it is not shown, and it goes
+          straight into the secret c2o-anthropic-key in Toronto)
+  on      turn the advisor on for every signed-in user
+  off     turn it off: the key stays stored, but SpaceCDF no longer receives it
+
+on and off restart SpaceCDF (about a minute; people in the tool reload the page) when the
+platform is up, and otherwise take effect at the next start.
+
+While it is on: every user spends from your key (set a spend limit on the key in the Anthropic
+console; design/configs/genai.yaml holds the per-session limits), and each request sends the
+text asked about and up to 200 elements of the design to Anthropic's API, outside Canada.
 EOF
 }
 
@@ -1144,6 +1167,75 @@ cmd_update() {
     esac
 }
 
+# ── ai ────────────────────────────────────────────────────────────────────
+# SpaceCDF's AI advisor. The switch is the ground VM's attribute c2o-ai (on|off), which
+# vm-bootstrap.sh turns into sim/docker/design.env; the key lives in Secret Manager only.
+ai_key_state() {  # stored | disabled | none
+    local n
+    n="$(gcloud secrets versions list "$SECRET_AI" --filter='state=ENABLED' --limit=1 --format='value(name)' 2>/dev/null || true)"
+    if [ -n "$n" ]; then echo stored; return; fi
+    n="$(gcloud secrets versions list "$SECRET_AI" --limit=1 --format='value(name)' 2>/dev/null || true)"
+    if [ -n "$n" ]; then echo disabled; else echo none; fi
+}
+ai_switch() {  # on | off | "" (never set)
+    gcloud compute instances describe "$VM_GROUND" --zone="$ZONE" \
+        --format='value(metadata.items.c2o-ai)' 2>/dev/null || true
+}
+ai_apply() {  # ai_apply on|off
+    gcloud compute instances add-metadata "$VM_GROUND" --zone="$ZONE" --metadata="c2o-ai=$1" >/dev/null
+    if [ "$(vm_status "$VM_GROUND")" = RUNNING ]; then
+        log "Restarting SpaceCDF with the advisor $1 (about a minute)"
+        run_bootstrap "$VM_GROUND" refresh
+    else
+        log "The platform is off: the advisor will be $1 at the next start."
+    fi
+}
+cmd_ai() {
+    local sub="${1:-status}" key state sw
+    require_gcloud_login
+    vm_exists "$VM_GROUND" || die "no ground VM yet: bash deploy/gcp/setup.sh"
+    case "$sub" in
+        status)
+            sw="$(ai_switch)"; state="$(ai_key_state)"
+            case "$sw" in
+                on)  echo "Switch:  on (c2o ai on)" ;;
+                off) echo "Switch:  off (c2o ai off)" ;;
+                *)   echo "Switch:  never set: design/configs/genai.yaml decides (it ships with the advisor off)" ;;
+            esac
+            case "$state" in
+                stored)   echo "Key:     stored in the secret $SECRET_AI" ;;
+                disabled) echo "Key:     stored, but every version is disabled (c2o ai key stores a new one)" ;;
+                none)     echo "Key:     none yet (c2o ai key)" ;;
+            esac
+            if [ "$sw" = on ] && [ "$state" = stored ]; then
+                echo "Advisor: on for every signed-in user of https://design.$DOMAIN"
+            else
+                echo "Advisor: off"
+            fi ;;
+        key)
+            printf 'Anthropic API key (sk-ant-..., not shown as you paste): ' >&2
+            IFS= read -rs key; echo >&2
+            case "$key" in
+                sk-ant-*) ;;
+                *) die "that does not look like an Anthropic key (it starts with sk-ant-): nothing stored" ;;
+            esac
+            printf %s "$key" | gcloud secrets versions add "$SECRET_AI" --data-file=- >/dev/null
+            key=""
+            log "Key stored in $SECRET_AI. Turn the advisor on with: c2o ai on" ;;
+        on)
+            state="$(ai_key_state)"
+            [ "$state" = stored ] || die "no usable key in $SECRET_AI ($state): run c2o ai key first"
+            warn "Every signed-in user will spend from your key, and requests go to Anthropic's API, outside Canada."
+            confirm "Turn SpaceCDF's AI advisor on?"
+            ai_apply on
+            log "Advisor on. Turn it off with: c2o ai off" ;;
+        off)
+            ai_apply off
+            log "Advisor off. The key stays stored; c2o ai on turns it back on." ;;
+        *) die "usage: c2o ai on | off | status | key" ;;
+    esac
+}
+
 # ── breakpoints ───────────────────────────────────────────────────────────
 # The course start points (sim/tools/make_course_breakpoints.py) are built inside the sim
 # container on the simulator VM (vm-bootstrap.sh breakpoints ensure|check).
@@ -1946,13 +2038,13 @@ main() {
         case "$cmd" in
             status) help_status ;; up) help_up ;; down) help_down ;; check) help_check ;;
             schedule) help_schedule ;; data) help_data ;; users) help_users ;; site) help_site ;;
-            breakpoints) help_breakpoints ;;
+            breakpoints) help_breakpoints ;; ai) help_ai ;;
             *) help_main ;;
         esac
         return 0
     fi
     case "$cmd" in
-        status|up|down|schedule|data|users|class|videos|drafts|update|check|site|breakpoints) ;;
+        status|up|down|schedule|data|users|class|videos|drafts|update|check|site|breakpoints|ai) ;;
         *) printf 'c2o: unknown command "%s"\n\n' "$cmd" >&2; help_main >&2; return 2 ;;
     esac
     # up/down hand over to start.sh / stop.sh, which load the settings themselves.
@@ -1975,6 +2067,7 @@ main() {
         check)    cmd_check ${args[@]+"${args[@]}"} ;;
         site)     cmd_site ${args[@]+"${args[@]}"} ;;
         breakpoints) cmd_breakpoints ${args[@]+"${args[@]}"} ;;
+        ai)       cmd_ai ${args[@]+"${args[@]}"} ;;
     esac
 }
 

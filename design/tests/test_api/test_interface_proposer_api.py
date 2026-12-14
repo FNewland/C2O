@@ -397,3 +397,18 @@ async def test_pdr_gate_and_consistency_use_interfaces(client, study_obj, study,
     issue = next(i for i in rep.issues if i.id == "CON-IF-01")
     assert obc in issue.affected_items
     assert gate()["status"] == "fail"
+
+
+async def test_a_repeated_accept_with_a_stale_version_is_not_a_conflict(client, study_obj, study):
+    """Reported 2026-12-14: a second click before the list refreshed (or two people accepting
+    the same suggestion) asked for what was already so and got a raw 409."""
+    await _populated(client, study, include_equipment=False)
+    link = next(i for i in await _ifaces(client, study, status="suggested") if i["origin"] == "rule:sub-power-distribution")
+    v = link["version"]
+    first = await client.patch(f"/api/studies/{study}/interfaces/{link['id']}", json={"status": "accepted", "version": v})
+    assert first.status_code == 200 and first.json()["status"] == "accepted" and first.json()["version"] != v
+    again = await client.patch(f"/api/studies/{study}/interfaces/{link['id']}", json={"status": "accepted", "version": v})
+    assert again.status_code == 200 and again.json()["version"] == first.json()["version"]
+    # a stale request that would change something is still refused
+    other = await client.patch(f"/api/studies/{study}/interfaces/{link['id']}", json={"status": "rejected", "version": v})
+    assert other.status_code == 409 and other.json()["detail"]["error"] == "version_conflict"

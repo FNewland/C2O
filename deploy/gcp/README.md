@@ -341,18 +341,24 @@ first and creates only what is missing.
 
 ### 5b. SpaceCDF's AI advisor key (optional, 2 min)
 
-SpaceCDF (https://design.c2o.live) works without it, in manual mode. To turn on its AI advisor, store an
-Anthropic API key in the secret `setup.sh` created, then refresh the ground VM:
+SpaceCDF (https://design.c2o.live) works without it, in manual mode. The advisor is off unless you
+turn it on:
 
 ```bash
-printf %s 'sk-ant-…' | gcloud secrets versions add c2o-anthropic-key --data-file=-
-gcloud compute ssh c2o-ground-vm --zone=northamerica-northeast2-a --tunnel-through-iap \
-    --command='sudo bash /opt/c2o/deploy/gcp/vm-bootstrap.sh refresh'
+c2o ai key        # once: paste an Anthropic API key (not shown; stored in the secret c2o-anthropic-key)
+c2o ai on         # on for every signed-in user; restarts SpaceCDF (about a minute)
+c2o ai off        # off again; the key stays stored but SpaceCDF no longer receives it
+c2o ai status     # the switch, the key, and the result
 ```
 
-Every signed-in user then spends from that key; `design/configs/genai.yaml` sets the per-session token
-limit. To turn the advisor off again, disable the secret's versions
-(`gcloud secrets versions disable latest --secret=c2o-anthropic-key`) and refresh.
+With the platform off, `on` and `off` take effect at the next start. The switch is the ground VM's
+attribute `c2o-ai`; it overrides the master switch in `design/configs/genai.yaml` (which ships as
+`enabled: false`), so no code change or push is needed.
+
+While it is on, every signed-in user spends from that key. `design/configs/genai.yaml` sets the limits:
+100 000 tokens per session, 30 requests a minute, 4 096 tokens per answer; set a spend limit on the key
+in the Anthropic console as well. Requests go to Anthropic's API, outside Canada, and carry the text the
+student asks about plus up to 200 elements of the design tree.
 
 ## 6. DNS A records at Squarespace (10 min)
 

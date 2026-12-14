@@ -328,5 +328,6 @@
   "−Y wing": "aile −Y",
   "All {{required}} expected subsystem links present and reviewed": "Les {{required}} liaisons attendues entre sous-systèmes sont présentes et examinées",
   "{{met}}/{{required}} expected subsystem links present; {{suggested}} suggested link(s) not reviewed": "{{met}}/{{required}} liaisons attendues entre sous-systèmes présentes ; {{suggested}} liaison(s) suggérée(s) non examinée(s)",
-  "Interface rules are invalid": "Les règles d'interface sont invalides"
+  "Interface rules are invalid": "Les règles d'interface sont invalides",
+  "This link was changed a moment ago, by you or by someone else. The list is now up to date: check it and try again.": "Ce lien vient d'être modifié, par vous ou par quelqu'un d'autre. La liste est maintenant à jour : vérifiez-la, puis réessayez."
 }

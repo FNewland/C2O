@@ -13,7 +13,7 @@
  *      and type, until restored here.
  * Unmet needs and conflicts from a dry-run proposal sit above the lists.
  */
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { RecordDecision } from '../logbook'
 import { useTranslation } from 'react-i18next'
@@ -25,7 +25,7 @@ import {
 } from '../types/interfaces'
 import { displayElementName } from './BlocksPanel'
 import { InterfaceGlyph } from './InterfaceGlyph'
-import {
+import { ApiError,
   createInterface, deleteInterface, patchInterface, proposeLinks, useInterfaces, useInvalidateLinks,
   useProposalCheck, type InterfacePatch, type ProposeResult,
 } from './interfaceApi'
@@ -73,15 +73,32 @@ export function InterfacesPanel() {
   const [busy, setBusy] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [lastRun, setLastRun] = useState<string | null>(null)
+  const running = useRef(false)
   const run = async (key: string, fn: () => Promise<unknown>) => {
+    if (running.current) return          // one change at a time: the rows carry versions
+    running.current = true
     setBusy(key); setError(null)
-    try { await fn(); invalidate() } catch (e) { setError(String((e as Error).message || e)) } finally { setBusy(null) }
+    try { await fn() } catch (e) {
+      // Someone (or an earlier click) changed the link first: the fresh list below shows it.
+      setError((e as ApiError).code === 'version_conflict'
+        ? t('This link was changed a moment ago, by you or by someone else. The list is now up to date: check it and try again.')
+        : t('The server refused the change: {{message}}', { message: String((e as Error).message || e) }))
+    } finally {
+      try { await invalidate() } catch { /* the poll will catch up */ }
+      running.current = false
+      setBusy(null)
+    }
   }
   const setStatus = (i: DesignInterface, status: DesignInterface['status']) =>
     run(i.id, () => patchInterface(studyId!, i.id, { status, version: i.version }))
   const savePatch = (i: DesignInterface, patch: InterfacePatch) => run(i.id, () => patchInterface(studyId!, i.id, patch))
   const acceptAll = (list: DesignInterface[], type: InterfaceType) =>
-    run(`all:${type}`, () => Promise.all(list.map(i => patchInterface(studyId!, i.id, { status: 'accepted', version: i.version }))))
+    run(`all:${type}`, async () => {
+      // Every link is tried; one refusal does not leave the others half done and unreported.
+      const done = await Promise.allSettled(list.map(i => patchInterface(studyId!, i.id, { status: 'accepted', version: i.version })))
+      const failed = done.find(d => d.status === 'rejected') as PromiseRejectedResult | undefined
+      if (failed) throw failed.reason
+    })
   const propose = () => run('propose', async () => {
     const r = await proposeLinks(studyId!, { level: currentLevel, element_id: focusElementId })
     if (r) setLastRun(t('{{created}} new, {{updated}} updated, {{unchanged}} unchanged', { created: r.created.length, updated: r.updated.length, unchanged: r.unchanged }))
@@ -126,7 +143,7 @@ export function InterfacesPanel() {
             disabledReason={showAdd ? t('The add form is already open below') : undefined}>{t('+ Add Interface')}</Button>
         </>}>
         {lastRun && <p className="t-12 c-3 m-0 pb-2" role="status">{t('Rules run: {{summary}}', { summary: lastRun })}</p>}
-        {error && <Note tone="alarm" role="alert">{t('The server refused the change: {{message}}', { message: error })}</Note>}
+        {error && <Note tone="alarm" role="alert">{error}</Note>}
 
         {showAdd && (
           <form className="c2o-blocks__add mb-3" aria-label={t('Add interface')}

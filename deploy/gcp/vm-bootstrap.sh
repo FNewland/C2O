@@ -223,7 +223,19 @@ write_env() {
 # never fatal, because SpaceCDF works without it.
 write_design_env() {
     [ "$ROLE" = ground ] || return 0
-    local file="$SIM_DIR/docker/design.env" body code tmp key=""
+    local file="$SIM_DIR/docker/design.env" body code tmp key="" ai
+    # c2o ai on|off sets the instance attribute c2o-ai. on: the key is passed and SPACECDF_AI=on
+    # overrides the master switch of design/configs/genai.yaml. off: no key reaches SpaceCDF at
+    # all. Unset (the state before c2o ai existed): the key is passed and the file decides.
+    ai="$(attr c2o-ai)"
+    if [ "$ai" = off ]; then
+        tmp="$(mktemp "$file.XXXX")"; chmod 600 "$tmp"
+        echo "SPACECDF_AI=off" > "$tmp"
+        echo "SPACECDF_INSTRUCTORS=$(printf '%s' "$(attr c2o-instructors)" | tr -cd 'A-Za-z0-9._%+@ -')" >> "$tmp"
+        mv -f "$tmp" "$file"
+        say "wrote $file (AI advisor off: c2o ai off)"
+        return 0
+    fi
     body="$(mktemp)"
     code="$(curl -sS -o "$body" -w '%{http_code}' -H "Authorization: Bearer $(token)" \
         "https://secretmanager.googleapis.com/v1/projects/$PROJECT/secrets/$AI_SECRET/versions/latest:access" \
@@ -235,8 +247,14 @@ write_design_env() {
     tmp="$(mktemp "$file.XXXX")"; chmod 600 "$tmp"
     if [[ "$key" =~ ^sk-ant-[A-Za-z0-9_-]{20,}$ ]]; then
         printf 'ANTHROPIC_API_KEY=%s\n' "$key" > "$tmp"
-        say "wrote $file (AI advisor on)"
+        if [ "$ai" = on ]; then
+            echo "SPACECDF_AI=on" >> "$tmp"
+            say "wrote $file (AI advisor on: c2o ai on)"
+        else
+            say "wrote $file (key present; design/configs/genai.yaml decides whether the advisor is on)"
+        fi
     else
+        [ "$ai" = on ] && say "c2o ai on was asked for, but there is no usable key: run c2o ai key"
         [ -n "$key" ] && say "secret $AI_SECRET does not look like an Anthropic key (sk-ant-...): AI advisor off"
         [ -z "$key" ] && say "no version in secret $AI_SECRET (HTTP $code): SpaceCDF runs without the AI advisor"
         : > "$tmp"

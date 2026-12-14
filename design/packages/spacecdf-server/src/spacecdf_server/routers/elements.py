@@ -1001,8 +1001,30 @@ _EDIT_FIELDS = ("name", "interface_type", "subtype", "direction", "properties",
                 "from_element_id", "to_element_id")
 
 
+def _already_true(iface: dict, body: dict[str, Any]) -> bool:
+    """Whether everything the request asks for already holds (accept an accepted link, ...)."""
+    asked = {k: v for k, v in body.items() if k != "version"}
+    if not asked:
+        return False
+    for key, val in asked.items():
+        if key == "type":
+            key = "interface_type"
+        if key == "properties":
+            cur = iface.get("properties") or {}
+            if not isinstance(val, dict) or any((k in cur) if v is None else (cur.get(k) != v) for k, v in val.items()):
+                return False
+        elif iface.get(key) != val:
+            return False
+    return True
+
+
 async def _patch_interface(iface: dict, body: dict[str, Any]) -> dict:
-    if "version" in body and body["version"] is not None and int(body["version"]) != int(iface.get("version") or 1):
+    stale = "version" in body and body["version"] is not None and int(body["version"]) != int(iface.get("version") or 1)
+    # A request that arrives twice (a second click before the list refreshed, two people accepting
+    # the same suggestion) asks for what is already so: answer with the link as it is, no conflict.
+    if stale and _already_true(iface, body):
+        return iface
+    if stale:
         raise HTTPException(409, {"error": "version_conflict", "your_version": body["version"],
                                   "current_version": iface.get("version"), "current_state": iface})
     body = dict(body)
