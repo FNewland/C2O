@@ -229,7 +229,7 @@ REG = [
 EXT = [
     ("IF-SC-LV-01", "S/C", "Dispenser", "M", f"wet mass {wet:.3f} kg vs 12.00 kg CDS figure", "prop.yaml; CDS"),
     ("IF-SC-LV-02", "S/C", "Dispenser", "M", "envelope 100 x 226 x 366 mm (6U)", "eps.yaml comment; CDS"),
-    ("IF-SC-LV-03", "S/C", "Dispenser", "E", "separation switch; quiet period 1800 s", "simulation.yaml"),
+    ("IF-SC-LV-03", "S/C", "Dispenser", "E", "three separation switches and RBF pin (series inhibit chain, V2); quiet period 1800 s configured against 2700 s in CDS 2.4.5: non-compliant, finding owned by V2 and V1", "simulation.yaml; CDS; V2 Ch 10"),
     ("IF-SC-GS-01", "S/C", "Ground", "R", "2025.0 MHz up / 2200.0 MHz down", "ttc.yaml"),
     ("IF-SC-GS-02", "S/C", "Ground", "R", "G/T 18.5-22.0 dB/K, 5 stations, 5 deg mask", "ground_stations.yaml"),
     ("IF-SC-GS-03", "S/C", "Ground", "S", "PUS packets, XTCE database", "xtce/eosat1.xml"),

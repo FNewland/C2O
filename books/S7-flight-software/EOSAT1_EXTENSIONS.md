@@ -291,17 +291,16 @@ These complete extension E-8 (SDLS telecommand authentication), whose field leng
 
 ## Chapter 4 (added 2026-12-15)
 
-### CANopen higher layer on the CAN buses: taken from S6 E6, not a new extension
+### CANopen higher layer on the CAN buses: withdrawn from the baseline
 
-S6 extension E6 gives EOSAT-1's dual CAN bus the CANopen-based higher layer of ECSS-E-ST-50-15C at 1 Mbit/s, with
-SYNC-triggered PDOs for housekeeping and SDOs for single dictionary entries. The configuration names only a dual
-CAN bus (`manual/04_obdh.md` §3.6) and the error counters `can_a_errors` and `can_b_errors`; it names no
-higher-layer protocol. S7 adopts S6 E6 unchanged and marks it `[EXTENSION, S6 E6]` in §4.4.2. What S7 adds is the
-software allocation only: the OBC's CAN driver is the CANopen master (SYNC producer, heartbeat consumer, bus
-selection); PDO mappings are tables generated from the database of Chapter 6; SDO transfers carry PUS service 2
-device access. No configuration value is changed and no number is introduced.
+Owner decision of 15 December 2026: CANopen is not part of the EOSAT-1 baseline. The configuration names only a
+dual CAN bus (`manual/04_obdh.md` §3.6) and the error counters `can_a_errors` and `can_b_errors`; it names no
+higher-layer protocol, and S6 has withdrawn the CANopen proposal of its extension E6. An earlier state of this
+file adopted S6 E6; that adoption is withdrawn. §4.4.2 now states that the baseline has no higher layer, and
+keeps the software allocation (OBC as CANopen master, PDO tables generated from the database of Chapter 6, SDO
+transfers under PUS service 2) as an optional extension, labelled as such, for a project that builds its own
+CANopen boards. No configuration value is changed and no number is introduced.
 
 **Open point.** Whether ECSS-E-ST-50-15C requires its CANopen layer or offers it as an option was not read in the
-body of the standard; §4.4.2 carries a to-be-confirmed marker. If the owner decides that EOSAT-1's units do not
-implement an object dictionary, S6 E6 and S7 §4.4.2 change together.
+body of the standard; §4.4.2 carries a to-be-confirmed marker.
 

@@ -376,8 +376,8 @@
     "S/C",
     "Dispenser",
     "E",
-    "separation switch; quiet period 1800 s",
-    "simulation.yaml"
+    "three separation switches and RBF pin (series inhibit chain, V2); quiet period 1800 s configured against 2700 s in CDS 2.4.5: non-compliant, finding owned by V2 and V1",
+    "simulation.yaml; CDS; V2 Ch 10"
    ],
    [
     "IF-SC-GS-01",

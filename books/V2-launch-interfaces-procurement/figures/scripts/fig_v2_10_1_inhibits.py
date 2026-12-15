@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fig 10.1 -- EOSAT-1 inhibit schematic (X2 with the array-path correction of
-V2-DR-12, X4 propellant path). Drawn from the architecture in
+V2-DR-12, iodine thruster on the propulsion line). Drawn from the architecture in
 analysis/ch10_inhibits.py; no data."""
 import pathlib
 import sys
@@ -64,32 +64,23 @@ for y, name, swname, s in loads:
     else:
         line([46, 60], [y, y])
     box(60, y - 3, 17, 6, name, fs=7)
-# propellant path
+# iodine thruster (prop.yaml since 2026-12-04): no tank under pressure and no valve
 line([46, 46], [26, 10], lw=2.4)
-line([46, 51], [12, 12]); sw(53, 12, "prop line", c=COLORS["accent"]); line([55, 58], [12, 12])
-box(58, 9, 9, 6, "valve\ndrivers", fs=7.5)
-box(80, 46, 17, 10, "Tank 560 cm$^3$\nN$_2$ 22.0 bar\nLMP-103S 0.400 kg", fc=COLORS["band_2"], fs=7.5)
-line([88.5, 88.5], [46, 40], c=COLORS["accent_2"], lw=2)
-line([84, 93], [40, 40], c=COLORS["accent_2"], lw=2)
-for x, lab in ((84, "LV-A"), (93, "LV-B")):
-    line([x, x], [40, 34], c=COLORS["accent_2"], lw=2)
-    box(x - 3, 29, 6, 5, lab, fs=7)
-    line([x, x], [29, 25], c=COLORS["accent_2"], lw=2)
-line([84, 93], [25, 25], c=COLORS["accent_2"], lw=2)
-line([88.5, 88.5], [25, 21], c=COLORS["accent_2"], lw=2)
-box(85.5, 16, 6, 5, "FCV", fs=7)
-line([88.5, 88.5], [16, 11], c=COLORS["accent_2"], lw=2)
-ax.add_patch(plt.Polygon([[86.5, 11], [90.5, 11], [88.5, 6.5]], fc=COLORS["grey_light"], ec=COLORS["ink"]))
-ax.text(92, 8.2, "thruster", fontsize=7.5)
-line([67, 79], [12, 12], ls=":"); line([79, 79], [12, 31.5], ls=":"); line([79, 81], [31.5, 31.5], ls=":")
-line([79, 85.5], [18.5, 18.5], ls=":")
-ax.text(68, 13, "latch cmd, FCV cmd", fontsize=7, color=COLORS["grey"])
-ax.text(92.5, 19.5, "latch stage\nA ∥ B counts\nas one", ha="left", va="center", fontsize=7, color=COLORS["accent_2"])
+line([46, 51], [12, 12]); sw(53, 12, "prop line", c=COLORS["accent"]); line([55, 60], [12, 12])
+box(60, 9, 17, 6, "Thruster power unit\n(grids, RF, neutraliser)", fs=7)
+line([57, 57], [12, 20]); line([57, 62], [20, 20]); sw(64, 20, "heater cmd", c=COLORS["accent"]); line([66, 88.5], [20, 20]); line([88.5, 88.5], [20, 33])
+box(80, 33, 17, 10, "Iodine reservoir\n0.378 kg, solid\nheater 20 W", fc=COLORS["band_2"], fs=7.5)
+line([77, 94], [12, 12], ls=":"); line([94, 94], [12, 33], ls=":")
+ax.text(60.5, 5.6, "firing also needs the two-step arm (300 s window)", fontsize=7, color=COLORS["grey"])
+line([88.5, 88.5], [43, 48], c=COLORS["accent_2"], lw=2)
+ax.add_patch(plt.Polygon([[86.5, 48], [90.5, 48], [88.5, 52.5]], fc=COLORS["grey_light"], ec=COLORS["ink"]))
+ax.text(91.2, 49.6, "grids", fontsize=7.5)
+ax.text(88, 59.5, "vapour only when hot:\n0.041 kPa at 25 °C, 1.95 kPa at 80 °C", ha="center", va="center", fontsize=7, color=COLORS["accent_2"])
 # legend notes
 ax.text(2, 4, "Orange: separation switches (inhibits, held open by the dispenser)\n"
         "Grey: RBF pin (ground only, removed at close-out)\n"
         "Blue: software-commanded switches (not counted as inhibits)\n"
-        "Valve seats in series on the flow path: latch, FCV",
+        "Iodine thruster: no valve; release needs the propulsion line and the reservoir heater",
         fontsize=7.5, va="top", color=COLORS["ink"])
 fig.savefig(VOL / "figures/out/fig_v2_10_1_inhibits.png", dpi=200, bbox_inches="tight")
 print("wrote fig_v2_10_1_inhibits.png")

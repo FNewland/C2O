@@ -17,7 +17,14 @@ def main():
         hollow = "(decided)" in name or "(adopted)" in name
         ax.plot(yr, lim, "o", ms=8, mfc="white" if hollow else c, mec=c, mew=1.6)
         dy = 1.2 if lim == 25 else 1.0
-        ax.text(yr, lim + dy, name.replace(" (", "\n("), ha="center", va="bottom" if dy > 0 else "top",
+        label = name.replace(" (", "\n(")
+        if "D19" in name and "fig13_2_d19_late_year" in d:
+            # D19 has two candidate dates (L1 section 12.2.4): bar from 1 April to 23 June 2028
+            late = d["fig13_2_d19_late_year"]
+            ax.plot([yr, late], [lim, lim], "-", color=c, lw=1.6, zorder=1)
+            ax.plot(late, lim, "o", ms=8, mfc=c, mec=c, mew=1.6)
+            label += "\n1 April or 23 June 2028"
+        ax.text(yr, lim + dy, label, ha="center", va="bottom" if dy > 0 else "top",
                 fontsize=6.8)
     L = d["lifetimes_yr"]
     for val, lab, ls in [(L["natural_solmin"], "EOSAT-1 natural decay, solar minimum", "--"),

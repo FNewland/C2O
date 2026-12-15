@@ -255,9 +255,30 @@ Notes for the editor: unguided tip-off bound 30.2°/s for the 5.1 mm CG offset v
 - **Records.** NUMBERS.md and the per-chapter number files for Chapters 1, 3, 4, 11 and the appendices synchronised
   with the results; a table of quoted values with reading status added. SOURCES.md: ten entries added, four items
   moved off the pending list. No French copy of this volume exists; English only. PDFs and figures not rebuilt.
-- **Not converted, for the owner.** Chapter 10 §10.5 and Table 10.1 (latch valves and flow-control valve, V2-DR-14)
-  and the Chapter 11 VCD line L-15 (tank proof and burst) still describe the monopropellant module; Chapter 9
-  §9.6 and problem 9.5 teach with the former tank and two sentences there are not labelled as former; PLAN.md and
-  two per-chapter number files (Chapters 5 and 6) still carry 12.40 kg as dated records. Figures 1.3, 4.2 and 10.1
-  were not redrawn. The wet CG (0.0, −5.1, +0.4) mm and the propellant position z = +52 mm come from S1 E-10 and
-  predate the iodine thruster; V1 quotes (0.0, −5.2, −1.1) mm.
+- **Second pass, 15 December: the items listed below as not converted.**
+  - Chapter 10: Table 10.1 has three iodine rows (reservoir heating under the counting rule, order 3; with
+    commanded switches, order 5; firing, order 6) and keeps the former module's three valve rows, labelled, as the
+    parallel-branch and shared-command cases. §10.5.1 is now the iodine thruster (cut sets, the more conservative
+    count that Chapter 7 claims, the state after separation, the cold reservoir at the 69 °C boundary: 1.0 kPa
+    from the `prop.yaml` fit). §10.5.2 keeps V2-DR-14 as the former module's finding, closed for EOSAT-1, with the
+    severity question passed to H-03. Table 10.4, §10.8.5 and the summary follow. `analysis/ch10_inhibits.py`
+    gains the iodine paths and the vapour-pressure values and was rerun (exit 0; the earlier keys are unchanged).
+    Figure 10.1 redrawn with the iodine thruster on the propulsion line (script and caption).
+  - Chapter 11: VCD lines L-14 to L-17 converted, since L-15 could not change alone: L-14 evidence is the power
+    schematic; L-15 the classification of the reservoir as not a pressure vessel (analysis, closed); L-16 the
+    stowed thruster against the 69 °C hot boundary (analysis, open; replaces the MEOP derivation); L-17 the
+    propulsion line and heater held off through environments (test, closed). Counts are now 13 T, 5 A, 4 I, 1 R;
+    16 closed, 3 open, 1 waiver, as before. §11.3 (mass after fuelling), the L-16 disposition, the summary and
+    problem 11.1(c) follow. `analysis/ch11_vcd.py` rerun (exit 0). The supplier's non-operating temperature
+    limit for the thruster is not published; L-16 says so.
+  - Chapter 9: §9.6.1 to §9.6.3 and problem 9.5 with its answer now say "the former EOSAT-1 tank" throughout.
+  - Appendix F rows V2-DR-14 and the pressure-and-propellant paragraph; `EOSAT1_EXTENSIONS.md` X4 note.
+  - `PLAN.md`: 12.378 kg, 3.622 kg margin, the pressure-vessel headline, open question 5, the S2 and S5 interface
+    rows, finding range to V2-DR-21. `analysis/NUMBERS_ch05.md` and `NUMBERS_ch06.md` synchronised with
+    `NUMBERS.md` (12.378 kg, P5.3, 86 600 USD). `NUMBERS.md` and `analysis/NUMBERS_ch10.md`, `NUMBERS_ch11.md`:
+    iodine rows added, VCD method counts updated.
+  - Figures 1.3 and 4.2: scripts rerun; the images are pixel-identical to the committed ones, so they were
+    already current and their captions stand.
+- **Still open, for the owner.** The wet CG (0.0, −5.1, +0.4) mm and the propellant position z = +52 mm come from
+  S1 E-10 and predate the iodine thruster; V1 quotes (0.0, −5.2, −1.1) mm. Chapter 10's order-5 and order-6 counts
+  include commanded switches; the hazard report claims Chapter 7's count (fault tolerance 1 and 2).

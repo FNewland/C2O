@@ -24,10 +24,10 @@ Assumptions (A): λ = 2 000 FIT active; dormant factor k = 0.1; coverage c = 0.9
 | P2.3 cold coverage matching hot (c = 0.99) at 3 yr | 0.9670 | — | A | bisection on closed form |
 | CAN 8-byte frame bits, no stuffing / worst | 111 / 135 | bit | C | stuffable 98 bits, ⌊97/4⌋ = 24 stuff bits; Chapter 6 derives |
 | CAN payload efficiency; capacity at 1 Mbit/s | 0.474–0.577; 474–577 kbit/s | — | C/X (E6) | 64/135, 64/111 |
-| HK on CAN wire rate; load | 3 041–3 698 bit/s; 0.30–0.37 % | — | C/X | full-frame approximation 3 664 bit/s (exact slightly higher, short frames) |
+| HK on CAN wire rate; load | 3 122–3 794 bit/s; 0.31–0.38 % | — | C/X | full-frame approximation 3 711 bit/s (exact slightly higher, short frames) |
 | HK load on 100 Mbit/s SpaceWire | 0.0022 % | — | C | 10-bit data characters (ECSS-E-ST-50-12C) |
 | Conductors: dual CAN / SpW 7 nodes redundant | 4 / 112 (56 non-redundant) | — | C/A (7 nodes) | 7 × 8 × 2 |
 | SpW ports needed / available | 14 / 6 | — | C | [GR712RC] |
 | Weighted scores CAN / SpW | 3.95 / 2.85 | — | A (weights, scores) | ±20 % one-at-a-time: 0 of 12 flips, min lead 0.98; FC weight break-even 0.48; Dirichlet(50) 100 % CAN; uniform 90.3 % |
-| P2.6 HK load at 500 kbit/s | 0.61–0.74 % | — | C | ×2 of 1 Mbit/s case |
+| P2.6 HK load at 500 kbit/s | 0.62–0.76 % | — | C | ×2 of 1 Mbit/s case |
 | Bus switchover check (simulator) | CAN-A failed, active bus stays A, can_bus_status = 0 after 30 s; OBC_SELECT_BUS 1 restores 1 | — | C (model run) | reading of `obdh_basic.py` 0x0A11 definition agrees; S6-DR-02 |

@@ -57,10 +57,10 @@ Several findings share a root and should be decided together. D2-DR-02, D2-DR-11
 | Module temperature 50.6 °C against +50 °C in an arc | S2 (S2-DR-19), S5 (S5-DR-18) | Ch 6, 12, 13 |
 | 113 mm thruster in the 100 mm body depth | S1 (S1-DR-11), V2 (V2-DR-20) | Ch 6, 8 |
 | 82 W propulsion line on 24 AWG pairs; PDM J1 at 1.19 of rating | S3 (S3-DR-27), D4 (D4-DR-16) | Ch 6 |
-| Thruster supply range 12 to 28 V on the 24.0 to 33.6 V bus | S5 with S3 (D2-DR-21 is D2's side; D4-DR-17) | Ch 5, 17 |
-| S-band transceiver supply range 11 to 28 V on the same bus | S8 with S3 (D2-DR-22 is D2's side; D4-DR-18) | Ch 5, 17 |
-| Stack conductance 0.6 W/K against measured joint values | S2 (D2-DR-23 is D2's side) | Ch 5, 17 |
-| Battery nameplate 100.8 Wh against the 100 Wh figure of the 6U specification | S3 (D4-DR-19) | not developed in D2 |
+| Thruster supply range 12 to 28 V on the 24.0 to 33.6 V bus | S5 (S5-DR-20) with S3 (S3-DR-28); D2-DR-21 is D2's side; D4-DR-17 | Ch 5, 17 |
+| S-band transceiver supply range 11 to 28 V on the same bus | S8 (S8-DR-24) with S3 (S3-DR-29); D2-DR-22 is D2's side; D4-DR-18 | Ch 5, 17 |
+| Stack conductance 0.6 W/K against measured joint values | S2 (S2-DR-20); D2-DR-23 is D2's side; S6-DR-23 | Ch 5, 17 |
+| Battery nameplate 100.8 Wh against the 100 Wh figure of the 6U specification | S3 (S3-DR-30), with V2-DR-21, V1-DR-20 and D4-DR-19 | not developed in D2 |
 
 *[Source: EOSAT1_SERIES_BASELINE.md; chapters as listed]*
 

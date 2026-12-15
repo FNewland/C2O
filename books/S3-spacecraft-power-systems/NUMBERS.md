@@ -497,7 +497,7 @@ P6 28.8 V, 33.6 V, 5.21 / 14.16 Wh; P7 2.65 / 3.95.
 
 #### Assumptions in force (Chapter 8)
 
-- `[ASSUMPTION]` converter efficiencies other than the simulator's 0.97; judgement scores of Table 8.2 (reasons in text);
+- `[ASSUMPTION]` converter efficiencies other than the simulator's 0.97; judgement scores of Table 8.3 (reasons in text);
   drops 0.75 V; wing temperature history from the simulator thermal network (provisional, pending S2).
 
 #### Added 2026-12-15 (review against bought-unit data)
@@ -512,7 +512,7 @@ Rerun: `python3 ch08_rail_users.py` (reads `simulation.yaml` load-shed levels; w
 | N8.24 | Transmitter line powered and in range: volts; state of charge | 27.2–28.0; 33.33–41.67 | V; % | C | shed level `ttc_tx` 27.2 V | (27.2 − 24)/9.6 = 33.3 % |
 | N8.25 | 28.0 V terminal crossing on nominal discharge (0.795 A × 0.32 Ω = 0.254 V) | 44.3 | % | C | ch08_rail_users.py; EXT-S3-05 | (28.254 − 24)/9.6 |
 | N8.26 | Published input ranges: thruster; S-band transceiver; wheel; tracker (wide-input build); GNSS board | 12–28; 11–28; 3.5–6.0 (abs. max 7); 9–34; 3.3 ± 5 % | V | R | [THRUSTME-NPT30] (S5); eps.yaml comment and [ES-SBAND]; [RL-RW-ICD]; [RL-ST16-ICD]; [NOVATEL-OEM719]; read by text extraction in the research pass, not re-opened | to be confirmed against the current datasheet of the unit selected |
-| N8.27 | Battery rails of catalogue power units by class | 2S about 6.4–8.4; 4S about 12.8–17.5; 8S 24.0–33.6 | V | R | Table 8.5 sources, read by text extraction | 2 × and 4 × (3.2 to 4.2 V) = 6.4–8.4, 12.8–16.8 |
+| N8.27 | Battery rails of catalogue power units by class | 2S about 6.4–8.4; 4S about 12.8–17.5; 8S 24.0–33.6 | V | R | Table 8.2 sources, read by text extraction | 2 × and 4 × (3.2 to 4.2 V) = 6.4–8.4, 12.8–16.8 |
 | P8.8 | 82 W line on a 12.8 V rail; ratio to 3.417 A | 6.41 A; 1.9 | | C | 82/12.8 | — |
 
 ### S3 — Number log, chapter 9 (Power conditioning and charge control)

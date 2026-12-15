@@ -8,7 +8,7 @@ The status of every entry is **open, awaiting the author's ruling**. "Owner" is 
 
 | ID | Chapter | Finding | Recommended option | Owner, affects |
 |---|---|---|---|---|
-| S6-DR-01 | 1 §1.3.2 | Bootloader beacon: manual 04 says 0.01 Hz and 64 octets; the configuration sends SID 11 every 30 s with 28 octets | correct manual 04 to the configuration | manual 04; O1 pass plans |
+| S6-DR-01 | 1 §1.3.2 | Bootloader beacon: manual 04 says 0.01 Hz and 64 octets; the configuration sends SID 11 every 30 s with 29 octets | correct manual 04 to the configuration | manual 04; O1 pass plans |
 | S6-DR-02 | 2 §2.3.2, 6, 8, 14 §14.5.3 | A single CAN bus failure triggers a spacecraft emergency (FDIR `can_bus_status < 1`) instead of the automatic switch to CAN-B described in manual 04 §3.6; confirmed by model runs in Chapters 2 and 14 | autonomous switch-over (event–action rule or OBC firmware), emergency only on loss of both buses | `fdir.yaml`, S19 rules; S7, O1 CTG-017 |
 | S6-DR-03 | 3 §3.5.1 | EMERGENCY-mode CPU load of 55 % exceeds the assumed 50 % design target | mode-specific 70 % target with workload shedding as an S7 rule | author's margin policy; S7 |
 | S6-DR-04 | 4 §4.1, 13 §13.3.2 | OBC heat-dissipation telemetry 0x031F reads 22.0 W (NOMINAL), 17.5 W (SAFE), 29.0 W (EMERGENCY) against the 3 W board of the thermal and power models; measured on the simulator in Chapter 13 | rescale the model to the 3 W board (about 2.9 W NOMINAL) | `obdh_basic.py`; S2, S3 |

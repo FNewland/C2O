@@ -257,3 +257,4 @@ Applied the S8 rows of `15c_books_S5_S6_S7_S8.md` under the change brief of 15 D
 - **Sources.** Section J of `SOURCES.md`: seven entries with status "GenCube note".
 - **Not changed.** S8-13 (PFD, fine); S8-21 (0.366 m is the settled 366.0 mm rail length; no 6.8 kg or J-SSOD value occurs in S8). The SID 11 packet is 28 bytes in S8 (the `ttc.yaml` comment) and 29 octets in S7 (from the structures); left for the owner.
 
+- **CANopen (owner decision, second pass).** §6.7.2 paragraph on the reference radio no longer says that S6 gives EOSAT-1's buses a CANopen layer: the baseline defines no higher layer on the CAN buses (S6 §6.2.3), so the sentence now sends the radio's CSP variant to the interface control document.

@@ -42,8 +42,8 @@ Run 2026-12-03, Python 3 with numpy, scipy, PyYAML; inputs read from `sim/config
 | `P5_rss_with_2mm` | 2.01 | mm | `ch11_vcd.py` |  |
 | `P1a_margin_16kg` | 3.62 | kg | `ch11_vcd.py` |  |
 | `cg_guideline_y` | 20.0 | mm | `ch11_vcd.py` | EXONOVA Table 2, 6U/6UXL Y |
-| `leak_test_band` | [24.86, 26.1] | bar | `ch11_vcd.py` | MEOP +5/-0 % |
+| `leak_test_band` | [24.86, 26.1] | bar | `ch11_vcd.py` | MEOP +5/-0 %; former tank, problem 11.1(c) only |
 | `vcd_n` | 20 | requirements | `ch11_vcd.py` |  |
-| `vcd_methods` | {'T': 14, 'I': 4, 'A': 4, 'R': 1} | - | `ch11_vcd.py` | ECSS-E-ST-10-02: T test, A analysis, R review of design, I inspection |
+| `vcd_methods` | {'T': 13, 'I': 4, 'A': 5, 'R': 1} | - | `ch11_vcd.py` | ECSS-E-ST-10-02: T test, A analysis, R review of design, I inspection |
 | `vcd_status` | {'C': 16, 'W': 1, 'O': 3} | - | `ch11_vcd.py` | C closed, O open, W waiver |
 | `vcd_closed_pct` | 80.0 | % | `ch11_vcd.py` |  |

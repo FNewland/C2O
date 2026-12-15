@@ -16,7 +16,7 @@ Terms are given as this volume uses them, with the ECSS term first and the NASA 
 | Boot loader | The small program in protected memory that starts after every reset, accepts a restricted command set and boots the application. Ch. 4 | Boot ROM / safe-mode software |
 | Category (software criticality) | ECSS-Q-ST-80C class A to D, assigned by the consequence of failure, that sets the rigour of development and verification. Ch. 2 | Software class (NPR 7150.2D) plus safety-critical determination (NASA-STD-8739.8B) |
 | CADU | Channel access data unit: ASM plus codeblock; 1 279 octets on EOSAT-1. Ch. 5 | — |
-| CANopen | A higher-layer protocol for CAN in which each node exposes an object dictionary, read and written through service data objects (SDOs) and reported cyclically through process data objects (PDOs). S6 gives EOSAT-1's buses the CANopen-based layer of ECSS-E-ST-50-15C as its extension E6. Ch. 4 | — |
+| CANopen | A higher-layer protocol for CAN in which each node exposes an object dictionary, read and written through service data objects (SDOs) and reported cyclically through process data objects (PDOs). ECSS-E-ST-50-15C offers a layer based on it. Not part of the EOSAT-1 baseline; an optional extension in Ch. 4 | — |
 | CDC | Clock-domain crossing: a signal passing between logic driven by different clocks. Ch. 12 | — |
 | CDR | Critical design review. Ch. 2 | CDR |
 | cFS | NASA's core Flight System framework: cFE, OSAL, PSP and applications. Ch. 4, App. E | — |

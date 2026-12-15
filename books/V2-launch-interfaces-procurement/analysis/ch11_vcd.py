@@ -126,6 +126,7 @@ rec("P1a_margin_16kg", round(16.0 - 12.38, 2), "kg", "")
 rec("cg_guideline_y", 20.0, "mm", "EXONOVA Table 2, 6U/6UXL Y")
 
 # ------------------------------------------------------------- leak and pressure evidence
+# Former monopropellant tank (Chapter 9); used by problem 11.1(c) only since the iodine thruster.
 p_meop = 24.86
 rec("leak_test_band", [p_meop, round(1.05 * p_meop, 2)], "bar", "MEOP +5/-0 %")
 
@@ -145,10 +146,10 @@ REQS = [
     ("L-11", "Deployables no earlier than 30 min", "CDS14 2.4.4", "T", "DITL", "Timer measurement, worst-case tolerance", "C"),
     ("L-12", "No RF earlier than 45 min", "CDS14 2.4.5", "T", "DITL", "Timer measurement", "O"),
     ("L-13", "Switch toggle resets timers", "CDS14 2.3.2.4", "T", "DITL", "Toggle test record", "C"),
-    ("L-14", "Propulsion: three inhibits to activation", "CDS14 2.1.4", "A,I", "Inhibit analysis, P&ID inspection", "Cut-set analysis, P&ID", "C"),
-    ("L-15", "Pressure vessel proof 1.5 / burst 2.0 x MEOP", "SXRPUG T5-6", "T", "Tank qualification and acceptance", "Vendor qualification and proof reports", "C"),
-    ("L-16", "MEOP derivation covers ground and flight cases", "SXRPUG 6.8.1", "A", "MEOP analysis", "MEOP report (Ch 9)", "O"),
-    ("L-17", "Integrated leak test at MEOP after environments", "SXRPUG 6.8.4", "T", "Post-vibration leak test", "Leak test report", "C"),
+    ("L-14", "Propulsion: three inhibits to activation", "CDS14 2.1.4", "A,I", "Inhibit analysis, power schematic inspection", "Cut-set analysis (Ch 10), power schematic", "C"),
+    ("L-15", "Iodine reservoir is not a pressure vessel (vapour <= 12.1 kPa at 113.7 °C)", "SXRPUG 5.5.2", "A", "Vapour-pressure analysis", "Classification note in the safety data package (Ch 7)", "C"),
+    ("L-16", "Stowed thruster within the supplier's non-operating limit at the 69 °C hot boundary", "SXRPUG T4-11", "A", "Thermal analysis of the stowed unit", "Thermal analysis report (S2), supplier data", "O"),
+    ("L-17", "Propulsion line and reservoir heater stay off through environments (H-03)", "HR-EOSAT-02", "T", "DITL and functional tests around vibration", "Line and heater state records", "C"),
     ("L-18", "Low outgassing materials (TML <= 1.0 %, CVCM <= 0.1 %)", "CDS14 2.1.7", "I", "Materials list review", "Declared materials list", "C"),
     ("L-19", "Thermal vacuum bakeout", "CDS14 3.2", "T", "TVAC bakeout", "Bakeout report", "C"),
     ("L-20", "No propulsive manoeuvre before 7 days", "SXRPUG 3.3.4", "R", "LEOP plan and procedure review", "Operations constraint OC-01", "O"),

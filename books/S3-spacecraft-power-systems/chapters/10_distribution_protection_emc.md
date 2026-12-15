@@ -172,7 +172,7 @@ A PDU's line LCLs protect what is downstream of them. A short on the bus bar, in
 
 ![Figure 10.1](figures/out/fig_s3_10_1_pdm.png)
 
-**Figure 10.1** — EOSAT-1 power distribution: the MPPT channels (a buck per 18-cell string, boost for the short body strings), the battery with the proposed fuse and main-bus limiter (ratings as for the former module; open for the iodine line, §10.3.4), and the nine PDM lines with their configured trip levels and the ratio of each trip to the worst-case line current at 24.0 V. Lines in orange sit outside the 1.4 to 4 band discussed in §10.2.3.
+**Figure 10.1** — EOSAT-1 power distribution: the MPPT channels (a buck per 18-cell string, boost for the short body strings), the battery with the proposed fuse and main-bus limiter (drawn without ratings; those for the 82 W iodine line are worked in §10.3.4 and stay open with S3-DR-27), and the nine PDM lines with their configured trip levels and the ratio of each trip to the worst-case line current at 24.0 V. Lines in orange sit outside the 1.4 to 4 band discussed in §10.2.3.
 
 ![Figure 10.2](figures/out/fig_s3_10_2_trip.png)
 
@@ -204,9 +204,9 @@ Bonding connects conductive parts to the structure so that they share a potentia
 
 Sections 10.4.1 to 10.4.3 describe a spacecraft whose units the project designs, so that each unit's isolation can be specified. A CubeSat assembled from catalogue boards is in a different position. On the stack connector the power return and the signal reference share the same ground pins, so there is no isolation between primary and secondary to specify, and each vendor has already decided what its mounting holes do. The design question that remains is where, and how many times, the 0 V of the stack meets the structure.
 
-Vendors' public option sheets and interface documents show the practices of Table 10.4 `[values read by text extraction from the documents cited; to be confirmed against each vendor's current option sheet before use]`.
+Vendors' public option sheets and interface documents show the practices of Table 10.3 `[values read by text extraction from the documents cited; to be confirmed against each vendor's current option sheet before use]`.
 
-**Table 10.4** — What bought boards and units do at their mounting holes or case, from public vendor documents.
+**Table 10.3** — What bought boards and units do at their mounting holes or case, from public vendor documents.
 
 | Practice | Public example | Effect in a stack on conductive spacers |
 |---|---|---|
@@ -265,9 +265,9 @@ The cure is routing. Supply and return run as a twisted pair, or adjacent tracks
 
 ## 10.6 EOSAT-1's PDM
 
-Collecting the chapter's results, Table 10.3 states EOSAT-1's distribution design as the configuration defines it and as this chapter proposes to change it.
+Collecting the chapter's results, Table 10.4 states EOSAT-1's distribution design as the configuration defines it and as this chapter proposes to change it.
 
-**Table 10.3** — EOSAT-1 power distribution: configuration and proposed changes.
+**Table 10.4** — EOSAT-1 power distribution: configuration and proposed changes.
 
 | Item | Configuration | This chapter |
 |---|---|---|

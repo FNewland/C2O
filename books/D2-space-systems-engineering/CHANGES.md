@@ -42,6 +42,17 @@ this volume exists yet.
   `analysis/ch03_tailoring.py --json ch03_results.json`; `figures/scripts/fig_d2_03_1_ecss_tree.py`. Other scripts
   and figures were not rerun; Figure 5.1 is unchanged.
 
+- **Second pass, 15 December: register lines.** Appendix G, Table G.2: the four series rows added earlier now
+  carry the owners' finding numbers, assigned the same day in the other volumes (thruster range S5-DR-20 and
+  S3-DR-28; transceiver range S8-DR-24 and S3-DR-29; stack conductance S2-DR-20 and S6-DR-23; battery energy
+  S3-DR-30 with V2-DR-21 and V1-DR-20). External register line IF-SC-LV-03 in `analysis/ch05_interfaces.py` now
+  states the three-switch inhibit chain and marks the 1800 s quiet period non-compliant against 2700 s, as §5.4.1
+  and answer 5.4 already do (rerun, exit 0; only that line of `ch05_results.json` and the log changed; the line is
+  not printed in a chapter table). `PLAN.md`: finding range to D2-DR-23. Appendix A's tables were compared with
+  `analysis/appA_tables.md` line by line and agree. Left for the owner: IF-EPS-PL-01 and §5.2 to §5.6 give the
+  imager a regulated 5.0 V rail from the `eps.yaml` datasheet comment, while P1-DR-18 says the configuration
+  defines no payload rail; the two volumes should say the same thing.
+
 ## 2026-12-04 — Iodine propulsion baseline (revision pass, prose and scripts)
 
 EOSAT-1 replaced the LMP-103S monopropellant module with an NPT30-I2-class iodine gridded-ion thruster

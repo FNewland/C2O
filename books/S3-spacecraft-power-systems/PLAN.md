@@ -59,7 +59,7 @@ This section records the chapters as drafted and reviewed. Where it and the chap
 
 **Deviations from the chapter plan below** (from the drafting logs in `analysis/CHANGES_*.md` and the review):
 
-- Appendix E, *Design-review findings*, added: one register of 26 findings, S3-DR-01 to S3-DR-26, used throughout the chapters.
+- Appendix E, *Design-review findings*, added: one register of findings used throughout the chapters, S3-DR-01 to S3-DR-26 at the review of 3 December 2026 and S3-DR-01 to S3-DR-30 since 15 December 2026.
 - Script names follow `analysis/chNN_<topic>.py` (and `A_`, `B_`, `C_` for the appendices) instead of the plan's `NN_<topic>.py`; `R_review_checks.py` holds the reviewer's independent recomputations.
 - Figures renumbered in the review so that each chapter's figures are numbered in order of first reference: 1.2 failures / 1.3 topology; 3.2 cell comparison / 3.4 I–V curves; 4.2 coverglass / 4.3 arcing / 4.4 remaining factors; 5.3 nomograph / 5.4 SADA cases; 6.2 ECM response / 6.3 OCV. File names follow the new numbers.
 - Figure 2.1 uses the Willson (1985) AM0 composite as tabulated in Anspaugh (1996) instead of the ASTM E-490 file; Figure 2.4 overlays the simulator's orbit averages, not a time trace.

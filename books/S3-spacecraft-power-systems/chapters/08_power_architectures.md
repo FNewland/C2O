@@ -118,7 +118,7 @@ Whatever the main bus, the electronics need low voltages: 5 V, 3.3 V, 1.8 V and 
 
 A team that buys its power unit does not choose a bus voltage freely. It chooses a product, and the product fixes the battery rail. The public datasheets of catalogue CubeSat power units sort by the number of lithium-ion cells in series `[values read by text extraction from the datasheets cited; to be confirmed against each vendor's current datasheet before use]`.
 
-**Table 8.5** — Battery voltage classes of catalogue CubeSat power units, from public datasheets.
+**Table 8.2** — Battery voltage classes of catalogue CubeSat power units, from public datasheets.
 
 | Class | Battery rail (V) | Public examples | Regulated rails offered beside it |
 |---|---|---|---|
@@ -163,9 +163,9 @@ The weights total 1.0 and were set from the requirement priorities before any op
 
 *Energy scores.* Energy per cell per orbit (`analysis/ch08_trade.py`) uses the Worked example 8.1 results with converter efficiencies of 0.97 (buck, simulator), 0.95 (boost) and 0.94 (buck-boost), and 0.95 each for the BCR and BDR on the 37 % share of load energy that passes through the battery `[ASSUMPTION: typical CubeSat-class efficiencies, to replace with datasheet values]`. The values are 0.796 Wh (A), 0.907 Wh (B), 0.888 Wh (C), 0.878 Wh (D) and 0.874 Wh (E), scaled linearly to scores from 1 (lowest) to 5 (highest).
 
-*Other scores.* Engineering judgements on a 1–5 scale, with the reason for each in Table 8.2.
+*Other scores.* Engineering judgements on a 1–5 scale, with the reason for each in Table 8.3.
 
-**Table 8.2** — Evaluation matrix for the EOSAT-1 EPS architecture (weights in the header; scores 1–5, higher is better).
+**Table 8.3** — Evaluation matrix for the EOSAT-1 EPS architecture (weights in the header; scores 1–5, higher is better).
 
 | Option | Energy (0.25) | Mass (0.15) | Parts (0.15) | Fault tolerance (0.20) | User rails (0.15) | EMC (0.10) | Weighted total |
 |---|---|---|---|---|---|---|---|
@@ -209,9 +209,9 @@ The choice has five consequences that later chapters work out.
 
 ### 8.4.2 String voltage and converter topology
 
-Table 8.3 brings together the string voltages that tie string length to converter topology.
+Table 8.4 brings together the string voltages that tie string length to converter topology.
 
-**Table 8.3** — String voltages by length and the converter each length requires on EOSAT-1's 24.0–33.6 V bus (cell model of Chapter 5).
+**Table 8.4** — String voltages by length and the converter each length requires on EOSAT-1's 24.0–33.6 V bus (cell model of Chapter 5).
 
 | Cells | Vmp hot EOL (V) | Vmp hot BOL (V) | Vmp cold (V) | Voc cold (V) | Converter that can track over the whole range |
 |---|---|---|---|---|---|
@@ -232,7 +232,7 @@ Consequence 3 of §8.4.1 is a requirement on other people's hardware, and requir
 
 **Worked example 8.3: EOSAT-1's rail users.** *Inputs.* The bus window 24.0–33.6 V and the linear open-circuit voltage 24.0 + 9.6 SoC V (eps.yaml; Chapter 9); the 33.4 V bus cap of the simulator; the load-shed levels of `simulation.yaml` (`ttc_tx` 27.2 V, `prop` 26.1 V, under-voltage flag 28.4 V); the published input ranges of the two units the configuration names as reference parts, and of representative catalogue units of the classes EOSAT-1 carries. *Method.* `analysis/ch08_rail_users.py` compares each range with the window and, where the range ends inside the window, computes the state of charge at which the open-circuit bus crosses it.
 
-**Table 8.6** — EOSAT-1's bus against the published input ranges of its reference parts and of representative units of its other classes.
+**Table 8.5** — EOSAT-1's bus against the published input ranges of its reference parts and of representative units of its other classes.
 
 | Unit | Published input range (V) | Against 24.0–33.6 V | Source |
 |---|---|---|---|
@@ -248,7 +248,7 @@ Consequence 3 of §8.4.1 is a requirement on other people's hardware, and requir
 
 *Sanity check.* On discharge the terminal voltage is below the open-circuit value by $I R_0$, 0.25 V at the nominal 0.80 A with EXT-S3-05, which moves the 28.0 V crossing to 44.3 % and changes nothing in the conclusion. A sagging bus helps a unit with a low maximum only in a state the protection ladder exists to leave.
 
-**Finding S3-DR-28: the thruster's input range.** The iodine thruster on which `prop.yaml` is anchored is published with an input range of 12 to 28 V. EOSAT-1's `prop` line feeds it from the 24.0–33.6 V bus. As written, EPS-R5 is not met on that line: the unit is not stated to perform at 33.6 V, and the test of Chapter 14 (the unit on a bench supply at 24.0 V and 33.6 V) would take it above its stated maximum. *Evidence.* Table 8.6. *What a review would ask.* Whether the 28 V is an operating limit or an absolute maximum; what the unit does above it (regulate, shut down, or be damaged); whether the supplier offers another input build; and whether the line was meant to have a regulator that the configuration does not show. *Status.* Taught as found. The configuration is not changed and this volume proposes no design fix; the answers come from the supplier's interface control document, which is the primary document for the range `[to be confirmed against the supplier's current datasheet or ICD]`. S5, *Orbit Determination, Orbit Control and Propulsion*, owns the unit.
+**Finding S3-DR-28: the thruster's input range.** The iodine thruster on which `prop.yaml` is anchored is published with an input range of 12 to 28 V. EOSAT-1's `prop` line feeds it from the 24.0–33.6 V bus. As written, EPS-R5 is not met on that line: the unit is not stated to perform at 33.6 V, and the test of Chapter 14 (the unit on a bench supply at 24.0 V and 33.6 V) would take it above its stated maximum. *Evidence.* Table 8.5. *What a review would ask.* Whether the 28 V is an operating limit or an absolute maximum; what the unit does above it (regulate, shut down, or be damaged); whether the supplier offers another input build; and whether the line was meant to have a regulator that the configuration does not show. *Status.* Taught as found. The configuration is not changed and this volume proposes no design fix; the answers come from the supplier's interface control document, which is the primary document for the range `[to be confirmed against the supplier's current datasheet or ICD]`. S5, *Orbit Determination, Orbit Control and Propulsion*, owns the unit.
 
 **Finding S3-DR-29: the S-band transceiver's input range.** The transceiver named as the reference part in `eps.yaml` is published with an input range of 11 to 28 V, and the `ttc_tx` line feeds it from the same bus. The case is the same as S3-DR-28 with a narrower in-range band, 27.2 to 28.0 V. *Status.* Taught as found, with no design fix proposed `[to be confirmed against the supplier's current datasheet or ICD]`. S8, *Spacecraft Communications*, owns the unit.
 
@@ -258,7 +258,7 @@ The findings say something about method. Chapter 1 wrote EPS-R5 from the battery
 
 ## Summary
 
-**Table 8.4** — Chapter 8 in brief.
+**Table 8.6** — Chapter 8 in brief.
 
 | Topic | Main points |
 |---|---|
@@ -287,7 +287,7 @@ The findings say something about method. Chapter 1 wrote EPS-R5 from the battery
 
 6. **DET with a short string.** A DET string of 14 cells, the best length at a low bus, operates on EOSAT-1's simulator bus near 33.3 V. What happens to its power, and why? *Answer:* 14 cells give a hot end-of-life Vmp of 28.8 V and an open-circuit voltage of 33.6 V at 57 °C; with its terminals near 34 V the warm string is at or beyond open circuit and delivers almost nothing, so its orbit energy is 5.21 Wh against 14.16 Wh for 16 cells.
 
-7. **Sensitivity to weights.** In Table 8.2, raise the weight on energy to 0.35 and lower mass and parts to 0.10 each (others unchanged). Recompute the totals for A and B. *Answer:* A: 0.35 × 1 + 0.10 × 5 + 0.10 × 5 + 0.20 × 3 + 0.15 × 2 + 0.10 × 4 = 2.65; B: 0.35 × 5 + 0.10 × 4 + 0.10 × 4 + 0.20 × 4 + 0.15 × 2 + 0.10 × 3 = 3.95. B's lead grows.
+7. **Sensitivity to weights.** In Table 8.3, raise the weight on energy to 0.35 and lower mass and parts to 0.10 each (others unchanged). Recompute the totals for A and B. *Answer:* A: 0.35 × 1 + 0.10 × 5 + 0.10 × 5 + 0.20 × 3 + 0.15 × 2 + 0.10 × 4 = 2.65; B: 0.35 × 5 + 0.10 × 4 + 0.10 × 4 + 0.20 × 4 + 0.15 × 2 + 0.10 × 3 = 3.95. B's lead grows.
 
 8. **Rail users on another bus.** A team keeps EOSAT-1's thruster (12 to 28 V) and S-band transceiver (11 to 28 V) and moves to a bought power unit of the 4S class with a 12.8 to 16.8 V battery rail and the same linear voltage model. (a) Are the two units inside their stated ranges across the whole rail? (b) What current does the 82 W thruster line draw at the bottom of the rail, and how does it compare with the 3.417 A of the 8S bus? (c) Name one consequence for Chapter 10. *Answer:* (a) yes, 12.8 > 12 and 16.8 < 28, with 0.8 V of room at the bottom before any harness drop or battery sag; (b) 82/12.8 = 6.41 A, 1.9 times; (c) the harness, the connector contacts and the trip level of that line are all sized for nearly twice the current, and the thruster's 12 V minimum is reached after 0.8 V of drop and sag.
 

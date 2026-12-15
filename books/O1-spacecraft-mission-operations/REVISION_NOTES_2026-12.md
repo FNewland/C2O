@@ -93,7 +93,14 @@ No change. The "usually takes six months" statement is attributed to its source 
 - after the sentence "The bus is unregulated: it follows the battery, capped at 33.4 V.", add: "Two units, the thruster and the S-band transceiver, are specified by their makers for supply ranges that end at 28 V, below the top of this bus; the design volumes teach the mismatch as a design-review finding, and it changes nothing in the procedures of this book.";
 - no change to the propulsion paragraph.
 
-The finding identifiers are to be taken from the volumes that own them once the other change passes have assigned them: S5, *Orbit Determination, Control and Propulsion*, and S3, *Spacecraft Power Systems*, for the thruster; S8, *Spacecraft Communications*, or S3 for the transceiver. They were not checked by this pass, so the sentence names no identifier.
+The finding identifiers were assigned by the other change passes of 15 December 2026 and were read in each volume's findings register on that day:
+
+| Unit | Stated supply range | Owning findings | Also recorded as |
+|---|---|---|---|
+| Iodine thruster (`prop` line) | 12 to 28 V | S5-DR-20 (S5, *Orbit Determination, Control and Propulsion*); S3-DR-28 (S3, *Spacecraft Power Systems*) | D2-DR-21; D4-DR-17 |
+| S-band transceiver (`ttc_tx` line) | 11 to 28 V | S8-DR-24 (S8, *Spacecraft Communications*); S3-DR-29 (S3) | D2-DR-22; D4-DR-18 |
+
+S3 §8.4.4 holds the worked check for both units (the bus is above 28.0 V at every state of charge above 41.7 %). O1's chapters cite no finding number of another volume, so the sentence above stays as written. If the owner wants the pointer to be exact, end it with "(S3, *Spacecraft Power Systems*, §8.4.4, findings S3-DR-28 and S3-DR-29)", and in French « (S3, §8.4.4, constats S3-DR-28 et S3-DR-29) ».
 
 **Change, French.** `fr/chapters/02_flight_example.md`, same place:
 

@@ -55,6 +55,36 @@ Run 2026-12-03, Python 3 with numpy, scipy, PyYAML; inputs read from `sim/config
 | `cut[PROP_single_command_variant].lowest_order_sets` | [['ONE_CMD', 'PROP_LINE', 'SWA', 'SWB', 'SWC']] | - | `ch10_inhibits.py` |  |
 | `X4_stage_count` | 3 | inhibits | `ch10_inhibits.py` | power line, latch stage (A||B counted once), FCV |
 | `X4_mechanical_seals_in_series` | 2 | seals | `ch10_inhibits.py` | latch seat (either branch) + FCV seat |
+| `cut[IODINE_heating].min_order` | 5 | events | `ch10_inhibits.py` | reservoir heated in the dispenser, commanded switches included |
+| `cut[IODINE_heating].fault_tolerance` | 4 | failures | `ch10_inhibits.py` | min order - 1 |
+| `cut[IODINE_heating].n_min_cuts` | 1 | sets | `ch10_inhibits.py` |  |
+| `cut[IODINE_heating].lowest_order_sets` | [['HTR_CMD', 'PROP_LINE', 'SWA', 'SWB', 'SWC']] | - | `ch10_inhibits.py` |  |
+| `cut[IODINE_firing].min_order` | 6 | events | `ch10_inhibits.py` | thruster fired in the dispenser, commanded switches included |
+| `cut[IODINE_firing].fault_tolerance` | 5 | failures | `ch10_inhibits.py` | min order - 1 |
+| `cut[IODINE_firing].n_min_cuts` | 1 | sets | `ch10_inhibits.py` |  |
+| `cut[IODINE_firing].lowest_order_sets` | [['ARM_CMD', 'HTR_CMD', 'PROP_LINE', 'SWA', 'SWB', 'SWC']] | - | `ch10_inhibits.py` |  |
+| `cut[IODINE_heating_CDScount].min_order` | 3 | events | `ch10_inhibits.py` | prop line and heater assumed commanded on (software is not an inhibit) |
+| `cut[IODINE_heating_CDScount].fault_tolerance` | 2 | failures | `ch10_inhibits.py` | min order - 1 |
+| `cut[IODINE_heating_CDScount].n_min_cuts` | 1 | sets | `ch10_inhibits.py` |  |
+| `cut[IODINE_heating_CDScount].lowest_order_sets` | [['SWA', 'SWB', 'SWC']] | - | `ch10_inhibits.py` |  |
+| `cut[IODINE_heating_after_separation].min_order` | 2 | events | `ch10_inhibits.py` | switches released: commanded switches only |
+| `cut[IODINE_heating_after_separation].fault_tolerance` | 1 | failures | `ch10_inhibits.py` | min order - 1 |
+| `cut[IODINE_heating_after_separation].n_min_cuts` | 1 | sets | `ch10_inhibits.py` |  |
+| `cut[IODINE_heating_after_separation].lowest_order_sets` | [['HTR_CMD', 'PROP_LINE']] | - | `ch10_inhibits.py` |  |
+| `cut[IODINE_firing_after_separation].min_order` | 3 | events | `ch10_inhibits.py` | switches released: commanded switches only |
+| `cut[IODINE_firing_after_separation].fault_tolerance` | 2 | failures | `ch10_inhibits.py` | min order - 1 |
+| `cut[IODINE_firing_after_separation].n_min_cuts` | 1 | sets | `ch10_inhibits.py` |  |
+| `cut[IODINE_firing_after_separation].lowest_order_sets` | [['ARM_CMD', 'HTR_CMD', 'PROP_LINE']] | - | `ch10_inhibits.py` |  |
+| `X4_iodine_stage_count_heating` | 2 | inhibits | `ch10_inhibits.py` | prop line (held off by the switches, default OFF), heater command; as Ch 7 H-03 |
+| `X4_iodine_stage_count_firing` | 3 | inhibits | `ch10_inhibits.py` | as heating plus the two-step arm; as Ch 7 H-03a |
+| `iodine_vapour_kPa[25C]` | 0.041 | kPa | `ch10_inhibits.py` | room temperature |
+| `iodine_vapour_kPa[50C]` | 0.281 | kPa | `ch10_inhibits.py` | module +50 C operating limit quoted in S2-DR-19 |
+| `iodine_vapour_kPa[69C]` | 1.0 | kPa | `ch10_inhibits.py` | rideshare guide hot boundary used in Ch 9 |
+| `iodine_vapour_kPa[80C]` | 1.95 | kPa | `ch10_inhibits.py` | arm interlock reservoir_min_c |
+| `iodine_vapour_kPa[110C]` | 10.04 | kPa | `ch10_inhibits.py` | arm interlock reservoir_max_c |
+| `iodine_load_kg` | 0.378 | kg | `ch10_inhibits.py` | prop.yaml propellant_mass_kg |
+| `iodine_heater_W` | 20.0 | W | `ch10_inhibits.py` | prop.yaml reservoir_heater_w |
+| `iodine_arm_window_s` | 300.0 | s | `ch10_inhibits.py` | prop.yaml arm_window_s |
 | `t_antenna` | 30.0 | min | `ch10_inhibits.py` | H4a |
 | `t_first_RF` | 31.67 | min | `ch10_inhibits.py` | H4b |
 | `RF_shortfall` | 13.33 | min | `ch10_inhibits.py` | H4c |

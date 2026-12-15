@@ -562,6 +562,12 @@ was changed, and the PDF was not rebuilt.
 - **CANopen (S7-10).** §4.4.2 now says where S6's CANopen layer (S6 extension E6) lands in the software: OBC as
   master, PDO tables generated from the database, SDO under service 2; recorded in `EOSAT1_EXTENSIONS.md`. The
   configuration names no higher-layer protocol. Marker: whether ECSS-E-ST-50-15C requires or offers the layer.
+- **CANopen withdrawn from the baseline (owner decision, 15 December, second pass).** The item above is
+  superseded. §4.4.2 now says that EOSAT-1's baseline has no higher-layer protocol on its CAN buses, as S6 §6.2.3
+  does, and keeps the master, PDO and SDO allocation as a paragraph headed "Optional extension: a CANopen layer
+  (not part of the EOSAT-1 baseline)". §4.6 (opening paragraph and the paragraph after Table 4.4), the Chapter 4
+  summary, the further-reading line, the glossary entry and the Chapter 4 entry of `EOSAT1_EXTENSIONS.md` follow.
+  Table 4.4's CANopen row is a survey result and stays.
 - **Framework versions (S7-06, S7-07, S7-03, S7-04).** F Prime: v4 series, v4.4.2 on the releases page on
   12 November 2026; every component name of §4.2.3 and Table 4.2 checked against a clone at the commit of
   14 December 2026. cFS: v7.0.1 kept as the last full release, v7.0.2rc1 noted. Zephyr 4.5.0 and F Prime's Zephyr

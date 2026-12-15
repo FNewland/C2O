@@ -1,6 +1,6 @@
 # Numbers — Chapter 6 (Procurement and contracts)
 
-Script: `analysis/ch06_procurement.py` (run 2026-12-03; output `ch06_results.json`; Monte Carlo seed 20261201, N = 200 000).
+Script: `analysis/ch06_procurement.py` (run 2026-12-03, rerun 2026-12-15 on the 12.378 kg wet mass; output `ch06_results.json`; Monte Carlo seed 20261201, N = 200 000).
 
 Assumptions: **A6-1** 6UXL slot price triangular 200k/300k/400k USD (no open source; replace with quotation).
 **A6-2** payment fractions 10/20/30/30/10 % at L-15, L-12, L-6, L-2, L-0 months. **A6-3** readiness planned at L-4 M;
@@ -11,9 +11,9 @@ are illustrative.
 | Quantity | Value | Unit | Label | Inputs | Independent check |
 |---|---|---|---|---|---|
 | Price per kg, SOA26 point | 7000 | USD/kg | C | 350k / 50 kg [SOA26] | hand division |
-| Pro-rata 12.40 kg / 16.0 kg | 86 800 / 112 000 | USD | C | 7000 × m | hand |
+| Pro-rata 12.378 kg / 16.0 kg | 86 600 / 112 000 | USD | C | 7000 × m | hand (86 646 before rounding to hundreds) |
 | Slot price mean | 300 000 | USD | A | A6-1 | (200+300+400)/3 |
-| Slot / pro-rata (mode) | 3.5 | × | C | 300k / 86.8k | hand 3.46 |
+| Slot / pro-rata (mode) | 3.5 | × | C | 300k / 86.6k | hand 3.46 |
 | Payments | 30k, 60k, 90k, 90k, 30k (cum. 30k, 90k, 180k, 270k, 300k) | USD | C | A6-1, A6-2 | sums to 300k (assert) |
 | Paid before shipment (L-2 M) | 180 000 | USD | C | first three payments | 60 % × 300k |
 | Margin readiness → delivery | 2.03 | months | C | 4.0 − 60/30.44 | hand |

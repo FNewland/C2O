@@ -139,7 +139,7 @@ For three cells at 120° on a circle of radius $r$ with the CG at the centre, th
 
 *[Source: analysis/ch11_vcd.py, weigh_W, sigma_cg_*; assumption A12 (cell radius 0.20 m, σ_F = 0.05 N)]*
 
-Moments of inertia are usually computed from the CAD mass model rather than measured on CubeSats, and the rideshare guide's ±1 % tolerance on them is met by a model whose total mass and CG have been corrected to the measured values. For EOSAT-1 the propellant load also enters: the as-measured mass is taken after fuelling, or the dry mass is measured and the weighed propellant load of §9.6.3 added, with the fill mass reported because it sets MEOP.
+Moments of inertia are usually computed from the CAD mass model rather than measured on CubeSats, and the rideshare guide's ±1 % tolerance on them is met by a model whose total mass and CG have been corrected to the measured values. EOSAT-1's thruster arrives loaded with its 0.378 kg of iodine, so the as-measured mass is the wet mass and needs no fuelling correction. A spacecraft fuelled at the launch site reports the dry mass and the weighed propellant load of §9.6.3, with the fill mass stated because it sets MEOP.
 
 ### 11.3.3 The mass line and the CDS limit
 
@@ -233,10 +233,10 @@ The requirements come from the compliance matrix of Chapter 2 and the analyses o
 | L-11 | Deployables no earlier than 30 min | CDS14 2.4.4 | T | DITL | Timer measurement, worst-case tolerance | closed |
 | L-12 | No RF earlier than 45 min | CDS14 2.4.5 | T | DITL | Timer measurement | open |
 | L-13 | Switch toggle resets timers | CDS14 2.3.2.4 | T | DITL | Toggle test record | closed |
-| L-14 | Propulsion: three inhibits to activation | CDS14 2.1.4 | A,I | Inhibit analysis, P&ID inspection | Cut-set analysis, P&ID | closed |
-| L-15 | Pressure vessel proof 1.5 / burst 2.0 x MEOP | SXRPUG T5-6 | T | Tank qualification and acceptance | Vendor qualification and proof reports | closed |
-| L-16 | MEOP derivation covers ground and flight cases | SXRPUG 6.8.1 | A | MEOP analysis | MEOP report (Ch 9) | open |
-| L-17 | Integrated leak test at MEOP after environments | SXRPUG 6.8.4 | T | Post-vibration leak test | Leak test report | closed |
+| L-14 | Propulsion: three inhibits to activation | CDS14 2.1.4 | A,I | Inhibit analysis, power schematic inspection | Cut-set analysis (Ch 10), power schematic | closed |
+| L-15 | Iodine reservoir is not a pressure vessel (vapour <= 12.1 kPa at 113.7 °C) | SXRPUG 5.5.2 | A | Vapour-pressure analysis | Classification note in the safety data package (Ch 7) | closed |
+| L-16 | Stowed thruster within the supplier's non-operating limit at the 69 °C hot boundary | SXRPUG T4-11 | A | Thermal analysis of the stowed unit | Thermal analysis report (S2), supplier data | open |
+| L-17 | Propulsion line and reservoir heater stay off through environments (H-03) | HR-EOSAT-02 | T | DITL and functional tests around vibration | Line and heater state records | closed |
 | L-18 | Low outgassing materials (TML <= 1.0 %, CVCM <= 0.1 %) | CDS14 2.1.7 | I | Materials list review | Declared materials list | closed |
 | L-19 | Thermal vacuum bakeout | CDS14 3.2 | T | TVAC bakeout | Bakeout report | closed |
 | L-20 | No propulsive manoeuvre before 7 days | SXRPUG 3.3.4 | R | LEOP plan and procedure review | Operations constraint OC-01 | open |
@@ -245,10 +245,10 @@ The requirements come from the compliance matrix of Chapter 2 and the analyses o
 
 ### 11.7.3 Results
 
-Of the twenty lines, test is used on 14, analysis on 4, inspection on 4 and review of design on 1 (four lines use two methods). At the FRR, 16 lines are closed, 3 open and 1 accepted by waiver, so 80 % close on evidence alone. The open lines are those the design-review findings of Chapters 2, 9 and 10 leave open, and each has a disposition that the FRR can act on.
+Of the twenty lines, test is used on 13, analysis on 5, inspection on 4 and review of design on 1 (four lines use two methods). At the FRR, 16 lines are closed, 3 open and 1 accepted by waiver, so 80 % close on evidence alone. The open lines are those the design-review findings of Chapters 2, 9 and 10 leave open, and each has a disposition that the FRR can act on.
 
 - **L-12, first RF at 31.67 min against 45 min.** Finding V2-DR-16 of Chapter 10 (13.33 min early). Disposition: implement X8 or the X8b timer pair of V2-DR-15 and repeat the DITL, which closes the line; or request a waiver from the dispenser provider and the integrator, giving the rideshare guide's interpolated minimum of 4.5 s for the beacon as evidence that the launch vehicle is not at risk. The first is the clean route and costs a DITL; the waiver route depends on the integrator's flow-down of the CDS. This item blocks integration under rule 2 of §11.6.2 until one route is complete.
-- **L-16, MEOP derivation.** Open on V2-DR-11 (Chapter 9) until S2's analysis bounds the tank temperature against the guide's 69 °C hot boundary. Disposition: complete the analysis; if the tank exceeds 50 °C, raise MEOP and confirm the tank's proof and burst records cover it. Blocks launch under rule 1 if unresolved, because MEOP underlies the pressure-vessel safety case.
+- **L-16, stowed temperature of the thruster.** V2-DR-11 was raised on the former tank's MEOP and is closed for EOSAT-1, but the guide's 69 °C hot boundary that prompted it now bears on the iodine thruster. The unit's published operating range ends at +50 °C (S2-DR-19), no storage limit is published, and at 69 °C the configured fit gives an iodine vapour pressure of 1.0 kPa (§10.5.1). Disposition: obtain the supplier's non-operating limit and its data on release from a cold reservoir, and bound the unit's temperature in the dispenser with S2's analysis. Blocks launch under rule 1 if unresolved, because hazard report HR-EOSAT-02 rests on a reservoir that stays cold.
 - **L-20, seven-day propulsion rule.** The finding of Chapters 2 and 10. Disposition: operations constraint OC-01 in the LEOP and commissioning plans and on the manoeuvre card, with an on-board time-since-separation interlock as the preferred long-term fix. Closes by review of design once the documents are released; may stay open through launch under rule 4.
 
 Two further findings sit behind lines marked closed. Line L-09 is closed on the assumption that the switch placement of V2-DR-12 is implemented; with X2 as written it would be a failed safety verification. And line L-06 is closed with the 8.19 grms baseline test, which satisfies the guide whatever the answer to V2-DR-18.
@@ -272,7 +272,7 @@ The waiver is easy to grant because the requirement it departs from is a generic
 
 ### 11.7.5 Checks
 
-- **Table against script.** Table 11.2 is printed by `ch11_vcd.py --table`; the counts (14 T, 4 A, 4 I, 1 R; 16 closed, 3 open, 1 waiver) are computed from the same list.
+- **Table against script.** Table 11.2 is printed by `ch11_vcd.py --table`; the counts (13 T, 5 A, 4 I, 1 R; 16 closed, 3 open, 1 waiver) are computed from the same list.
 - **grms by two methods.** The closed-form log-log integral gives 5.57, 6.78 and 7.87 grms; the `testlevels` tool gives 5.568 and 6.784 grms and the exact envelope 8.189 grms; a 20 001-point trapezoidal integration of the envelope gives 8.19 grms. The rideshare guide publishes 5.57 grms for the MPE and GEVS quotes 6.8 grms for workmanship.
 - **CG uncertainty by two methods.** Closed form 0.101 mm, Monte Carlo 0.10 mm.
 - **Mass by hand.** 12.378 × 0.99 = 12.254 kg; 16.0 − 12.378 × 1.01 = 3.498 kg; (12.378 − 12.00)/12.00 = 3.2 %.
@@ -283,13 +283,13 @@ The waiver is easy to grant because the requirement it departs from is a generic
 
 Launch verification closes the interface built in the earlier chapters of this volume. The verification control document records, for every requirement the launch provider, dispenser provider, range and licensing authorities placed on the spacecraft, the method, the event, the evidence and the status, and a rideshare provider receives its content as a sequence of deliverables from kick-off to two months before launch. A CubeSat's evidence comes from fit checks, inhibit tests, pressure tests, mass-properties measurement, environmental tests and a short list of documents; the rideshare guide's random level for a CubeSat depends on whether its dispenser is fully containerised, and a workmanship test must be compared with the required level frequency by frequency, because overall grms hides the 800–925 Hz peak of the rideshare MPE. Mass properties are measured to the provider's tolerance, ±1 % for a spacecraft over 10 kg, and the accuracy of a CG measured by weighing is set by fixturing and non-flight items, with load-cell noise a minor term. The mission readiness review or its commercial equivalent presents the evidence with open items and closure plans; by the flight readiness review every item is closed, waived or written into operations; and two readiness letters convert the close-out and the whole VCD into signed statements.
 
-For EOSAT-1 the twenty-line extract closes sixteen lines, accepts the 0.378 kg CDS mass excess by a waiver that rests on the 16.0 kg slot allowance, and leaves three lines open with dispositions: the first transmission at 31.67 min (fixed by X8 or X8b and a repeated DITL), the MEOP derivation (V2-DR-11) and the seven-day propulsion rule (an operations constraint). The protoflight random test at the series baseline level of 8.19 grms closes the vibration line whichever test table the dispenser falls under (V2-DR-18).
+For EOSAT-1 the twenty-line extract closes sixteen lines, accepts the 0.378 kg CDS mass excess by a waiver that rests on the 16.0 kg slot allowance, and leaves three lines open with dispositions: the first transmission at 31.67 min (fixed by X8 or X8b and a repeated DITL), the stowed temperature of the iodine thruster (the line that held the former tank's MEOP derivation, V2-DR-11) and the seven-day propulsion rule (an operations constraint). The protoflight random test at the series baseline level of 8.19 grms closes the vibration line whichever test table the dispenser falls under (V2-DR-18).
 
 ---
 
 ## Problems
 
-**11.1** Close the following VCD lines, giving method, status and the one item of evidence you would cite: (a) a measured mass of 12.38 kg on a scale calibrated to ±0.01 kg; (b) a DITL log showing first burn-wire current at 31.02 min and first RF at 46.01 min; (c) a submersion leak test with 70 minutes of video at 25.5 bar and no bubbles; (d) a declared materials list with one adhesive at TML 1.3 %; (e) a random vibration test at 6.94 grms (GEVS–MPE envelope) for a slot later confirmed not to be containerised.
+**11.1** Close the following VCD lines, giving method, status and the one item of evidence you would cite: (a) a measured mass of 12.38 kg on a scale calibrated to ±0.01 kg; (b) a DITL log showing first burn-wire current at 31.02 min and first RF at 46.01 min; (c) for a spacecraft that carries the former module's tank (MEOP 24.86 bar, Chapter 9), a submersion leak test with 70 minutes of video at 25.5 bar and no bubbles; (d) a declared materials list with one adhesive at TML 1.3 %; (e) a random vibration test at 6.94 grms (GEVS–MPE envelope) for a slot later confirmed not to be containerised.
 
 **11.2** Write the waiver for the CDS mass exceedance (L-02) for a hypothetical EOSAT-1 variant at 14.5 kg wet in a 6U Nova slot (14.0 kg allowance), and explain why it is a different request from W-01.
 
@@ -303,7 +303,7 @@ For EOSAT-1 the twenty-line extract closes sixteen lines, accepts the 0.378 kg C
 
 ### Answers
 
-11.1 (a) T, closed for L-01 (margin 3.62 kg to 16.0 kg) and still a waiver for L-02; evidence: mass report with the calibration certificate. (b) T, closed for L-11 and L-12 (X8b timers); evidence: DITL report. (c) T, closed for the vessel leak test at MEOP +5/−0 % (24.86–26.10 bar) for at least 1 h; evidence: leak test report and video. (d) I, nonconformance: the adhesive exceeds 1.0 % TML; disposition by replacement, by bakeout and retest of the material, or by a deviation accepted by the provider. (e) T, not closed: Table 6-1 requires MPE + 3 dB; the envelope at 6.94 grms is below MPE + 3 dB at most frequencies; retest at 8.19 grms or obtain acceptance.
+11.1 (a) T, closed for L-01 (margin 3.62 kg to 16.0 kg) and still a waiver for L-02; evidence: mass report with the calibration certificate. (b) T, closed for L-11 and L-12 (X8b timers); evidence: DITL report. (c) T, closed for that spacecraft's vessel leak test at MEOP +5/−0 % (24.86–26.10 bar) for at least 1 h; evidence: leak test report and video. EOSAT-1 has no such line since the iodine thruster. (d) I, nonconformance: the adhesive exceeds 1.0 % TML; disposition by replacement, by bakeout and retest of the material, or by a deviation accepted by the provider. (e) T, not closed: Table 6-1 requires MPE + 3 dB; the envelope at 6.94 grms is below MPE + 3 dB at most frequencies; retest at 8.19 grms or obtain acceptance.
 11.2 Open answer. It differs because 14.5 kg exceeds the slot's own qualified allowance of 14.0 kg by 0.5 kg, so the departure is from the hardware's qualified capability and must be approved by the dispenser provider on new analysis or test, or the spacecraft must move to a 6UXL slot.
 11.3 Open answer following §11.4.1.
 11.4 It blocks integration until dispositioned (rule 1 or 2 of §11.6.2): the NCR records the pulses, the switch states and the configuration; closure needs root cause (switch chatter or harness), evidence that no load could have powered (pulse energy against the loads' turn-on thresholds), a corrective action if needed, and a repeat of the inhibit monitoring.
