@@ -552,25 +552,29 @@ VIDEO_HELP_TERM_EN = """<p>Each video comes in English and in French: open eithe
 <p>The videos of a week open with that week's section. The week's page lists which ones to watch before class and which are homework; within a week you can watch them in any order.</p>
 <ul><li>Captions are on by default; use the CC button to turn them off.</li>
 <li>Chapters (the bookmark button) jump to each step.</li>
-<li>A check mark appears next to a video once you have opened it.</li></ul>"""
+<li>A check mark appears next to a video once you have opened it.</li>
+<li>In the SpaceCDF videos, the tabs for the spacecraft (Modes, Electrical, Data and others) appear once the spacecraft is selected. If a video opens a tab you cannot see, use the button "tabs not offered here": it says where the tab lives and opens it there.</li></ul>"""
 
 VIDEO_HELP_TERM_FR = """<p>Chaque vidéo existe en anglais et en français : ouvrez l'une ou l'autre. La vidéo s'arrête sur quelques questions : répondez pour vérifier votre compréhension, puis continuez. Vos réponses ne sont conservées sur ce site que pour des statistiques anonymes du cours ; elles ne sont jamais notées.</p>
 <p>Les vidéos d'une semaine s'ouvrent avec la section de cette semaine. La page de la semaine indique lesquelles regarder avant le cours et lesquelles sont à faire en devoir ; dans une même semaine, vous pouvez les regarder dans l'ordre de votre choix.</p>
 <ul><li>Les sous-titres sont activés par défaut ; le bouton CC permet de les désactiver.</li>
 <li>Les chapitres (bouton signet) mènent à chaque étape.</li>
-<li>Une coche apparaît à côté d'une vidéo dès que vous l'avez ouverte.</li></ul>"""
+<li>Une coche apparaît à côté d'une vidéo dès que vous l'avez ouverte.</li>
+<li>Dans les vidéos sur SpaceCDF, les onglets du satellite (Modes, Électrique, Données et d'autres) apparaissent une fois le satellite sélectionné. Si une vidéo ouvre un onglet que vous ne voyez pas, utilisez le bouton « onglets non proposés ici » : il indique où se trouve l'onglet et l'y ouvre.</li></ul>"""
 
 VIDEO_HELP_EN = """<p>Each video comes in English and in French: open either one. The video pauses at a few questions: answer them to check your understanding, then carry on. At the end, press <strong>Submit</strong>: that marks the video as done and unlocks the next video or handout. Your answers are kept on this site only for that and for anonymous course statistics; they are never graded.</p>
 <p>All videos are listed from the start so you can see what is coming. They open one after the other, in the order of the course; you can go at your own pace.</p>
 <ul><li>Captions are on by default; use the CC button to turn them off.</li>
 <li>Chapters (the bookmark button) jump to each step.</li>
-<li>The video follows the course language: switch the site to French for the French version.</li></ul>"""
+<li>The video follows the course language: switch the site to French for the French version.</li>
+<li>In the SpaceCDF videos, the tabs for the spacecraft (Modes, Electrical, Data and others) appear once the spacecraft is selected. If a video opens a tab you cannot see, use the button "tabs not offered here": it says where the tab lives and opens it there.</li></ul>"""
 
 VIDEO_HELP_FR = """<p>Chaque vidéo existe en anglais et en français : ouvrez l'une ou l'autre. La vidéo s'arrête sur quelques questions : répondez pour vérifier votre compréhension, puis continuez. À la fin, appuyez sur <strong>Soumettre</strong> : la vidéo est alors terminée et la vidéo ou le document suivant se débloque. Vos réponses ne sont conservées sur ce site que pour cela et pour des statistiques anonymes du cours ; elles ne sont jamais notées.</p>
 <p>Toutes les vidéos sont affichées dès le début pour que vous voyiez la suite. Elles s'ouvrent l'une après l'autre, dans l'ordre du cours ; vous avancez à votre rythme.</p>
 <ul><li>Les sous-titres sont activés par défaut ; le bouton CC permet de les désactiver.</li>
 <li>Les chapitres (bouton signet) mènent à chaque étape.</li>
-<li>La vidéo suit la langue du cours : passez le site en français pour la version française.</li></ul>"""
+<li>La vidéo suit la langue du cours : passez le site en français pour la version française.</li>
+<li>Dans les vidéos sur SpaceCDF, les onglets du satellite (Modes, Électrique, Données et d'autres) apparaissent une fois le satellite sélectionné. Si une vidéo ouvre un onglet que vous ne voyez pas, utilisez le bouton « onglets non proposés ici » : il indique où se trouve l'onglet et l'y ouvre.</li></ul>"""
 
 WORKSPACE_EN = """<p>This is your team's space to work together on material you want to share publicly about your mission: a summary of the concept, figures, a short video, lessons learned.</p>
 <ul><li>Use the <strong>team room</strong> forum to discuss and to share drafts.</li>

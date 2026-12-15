@@ -22,6 +22,8 @@ Nous sommes allés aussi loin que prévu : la classe a choisi son besoin de mis
 - **Diapositives de la MCR.** Préparez votre propre revue de concept de mission : 5 diapositives, 1 minute, votre compréhension de la mission. Les consignes et le gabarit de diapositives sont maintenant sur le site du cours. Déposez un PDF dans « W01 MCR slides » ; je construis le diaporama de la classe à partir des dépôts.
 - **Avant le prochain cours (obligatoire, environ 24 minutes de vidéo).** À regarder : Notre revue de concept de mission : cinq diapositives, une minute (5 min) ; Du besoin au concept d’opérations (6 min) ; Du besoin de mission à la fiche de décision (5 min) ; Exporter votre journal des décisions (3 min) ; Dire comment chaque exigence sera vérifiée (5 min). Ces éléments figurent en premier dans la section de la semaine 2 du site du cours ; tout ce qui se trouve sous « Ressources facultatives » est un complément. Rien à déposer.
 
+Une remarque pour les vidéos sur SpaceCDF : les onglets du satellite (Modes, Électrique, Données et d'autres) apparaissent une fois le satellite sélectionné. Si une vidéo ouvre un onglet que vous ne voyez pas, utilisez le bouton « onglets non proposés ici » ; il indique où se trouve l'onglet et l'y ouvre.
+
 Tout se remet dans Brightspace, dans le dossier indiqué pour chaque élément. Ajoutez votre note sur l'utilisation de l'IA à chaque fichier.
 
 ## 3. La semaine prochaine

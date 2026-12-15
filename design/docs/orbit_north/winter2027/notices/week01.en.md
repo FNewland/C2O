@@ -22,6 +22,8 @@ Due **Thursday 14 January at 23:59** (Toronto time).
 - **MCR slides.** Prepare your own Mission Concept Review: 5 slides, 1 minute, your understanding of the mission. The brief and the slide template are now on the course site. Upload a PDF to "W01 MCR slides"; I build the class deck from the uploads.
 - **Before next class (required, about 24 minutes of video).** Watch: Our Mission Concept Review: five slides, one minute (5 min); From need to concept of operations (6 min); From mission need to decision record (5 min); Exporting your decision log (3 min); Saying how each requirement will be checked (5 min). These are listed first in the week 2 section of the course site; everything under "Optional resources" is a bonus. Nothing to upload.
 
+A note for the SpaceCDF videos: the tabs for the spacecraft (Modes, Electrical, Data and others) appear once the spacecraft is selected. If a video opens a tab you cannot see, use the button "tabs not offered here"; it says where the tab lives and opens it there.
+
 Everything is submitted in Brightspace, in the folder named in each item. Add your AI-use note to each file.
 
 ## 3. Next week
