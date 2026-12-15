@@ -510,3 +510,40 @@ accepted as engineering estimates; panel-to-panel exchange (23–49 % of panel-t
 
 - New finding S2-DR-19 (Appendix F): the iodine thruster reaches 50.6 °C in a 20-minute arc against its +50 °C operating limit (raised in S5 as S5-DR-18; S2 owns it).
 - Not yet revised: `analysis/ch06_network.py` and the heater scripts still run but now read the iodine `tcs.yaml` propulsion nodes (prop 600 J/K, reservoir 200 J/K, links 1.0 and 0.057 W/K, heater 20 W at 85/95 °C), so their printed book numbers no longer reproduce; they need a rerun and the Chapter 6 and heater passages listed in `docs/compliance/EOSAT1_IODINE_PASSAGES.md` (S2 section) a revision. Draft PDF not rebuilt.
+
+## 2026-12-15 — GenCube research review (findings S2-R2-01 to S2-R2-15)
+
+Applied the round-2 review of 15 December 2026 (`15b_books_S1_S2_S3_S4.md`) under the change brief of the same day. `sim/configs/eosat1/subsystems/tcs.yaml` is unchanged: the OBC conductor stays at 0.6 W/K.
+
+- **Front matter.** Series legal notice between `legal-notice:v1` markers.
+- **Stack conductance example reworked (S2-R2-02, -03, -04; inconsistent, missing, finding).** §5.5.3 now closes the 0.6 W/K reading on the node's own mass (3.5 boards of 0.100 kg in 0.35 kg, 0.443 W/K with handbook joints, against the 4.7 boards the reading needed) and points to the new §5.6. `analysis/ch05_conductance.py` has a new section WE5.2d: the parallel readings, and a ladder model of four boards in series on rods, tied at one or both ends, with handbook and measured contacts; two limiting-case checks pass (ratio 1.000). Results in the new Table 5.3: 0.600, 0.443, 0.130 W/K in parallel; 0.284, 0.143, 0.072, 0.029 W/K in series; rises 4.59 to 36.1 K at 3 W. Problem 5.8 added.
+- **New finding S2-DR-20 (S2-R2-01; owner ruling 1 of the review brief).** The gap between the configured 0.6 W/K, the handbook 0.26 W/K per screw and the measured 0.0125 to 0.05 W/K, taught in §5.6.1 and registered in Appendix F; the former observation in F.3 is replaced. Extension X6 carries a note. Chapter 11's uncertainty paragraph and Chapter 14 (text and new Problem 14.8) point to it.
+- **New §5.6 "Thermal interface classes for a stack, and the 0.6 W/K gap" (S2-R2-15; missing).** Classes T0 to T4 in Table 5.4, every capacity marked as an estimate to be measured, with the measurement that would confirm it; EOSAT-1 sorted by class; Table 5.5 of interface materials per unit area with outgassing where retrieved (S2-R2-07; missing). About 1 950 words with its three tables.
+- **Citation updated (S2-R2-06; outdated).** Chapter 5 cites the 2026 edition of the NASA report for the joint and filler data: §7.2.3 and Table 7-6 (was §7.2.4 and Table 7-3 of the 2022 chapter), §7.2.4 and Table 7-7 for interface materials. The section and table numbers and the 2-56 and 4-40 values were read on the NASA web edition on 15 December 2026.
+- **Battery joint (S2-R2-05; check).** §5.5.3 says where the handbook joint value holds and gives the heater power and the rise per watt at a fifth of the configured coupling, marked to be confirmed; no number of the configuration or of Chapter 9 changes.
+- **Straps (S2-R2-08; missing).** §8.2: the three efficiency factors and a measured strap as the check; Problem 8.2 extended (764 mm², 0.684 kg at an overall efficiency of 0.5).
+- **Uncertainty before test (S2-R2-09; check).** Chapter 11 §11.2 wording with the MinXSS example, marked; Chapter 14 notes that a ±30 % start is mild and adds Problem 14.8. The correlation exercise itself was not rerun from a second starting set.
+- **Unit temperature limits (S2-R2-13; missing).** New Table A.7: operating ranges by unit type from ten published datasheets, marked representative and to be confirmed; Table A.6 and §1.4.3 point to it. Observation recorded in F.3: representative trackers are rated to +40 °C, below the AOCS node's +43.6 °C hot-case maximum.
+- **Iodine baseline (S2-R2-14; inconsistent).** §1.4.2 mass accounting, answer 1.7, F.2 and Table A.5 now give the iodine figures (node sum 10.90 kg, 1.10 kg unmodelled, 12.378 kg wet) beside the former module's.
+- **Fine, no change:** S2-R2-10 (bus rejection), S2-R2-12 (thermostat and duty rule). **No change proposed by the review:** S2-R2-11 (BPX heater); see below.
+- **Logs.** `NUMBERS.md` and `analysis/NUMBERS_ch05.md` (J1, J8, new J10–J17, P5.8), `analysis/NUMBERS_ch08.md` (P8.2b); `SOURCES.md` (section of 15 December); `EOSAT1_EXTENSIONS.md` and `analysis/EXTENSIONS_ch05.md`.
+
+**For the owner.**
+- `analysis/ch05_conductance.json` was written with the new keys only (`WE5_2d`, `battery_low_G`). A full rerun also changes the stored time constants of the −X panel, the propulsion module and the reservoir (161 → 124 s, 2467 → 412 s, 1199 → 3509 s), because the script now reads the iodine `tcs.yaml`; §5.4 and Figure 5.3 still print the former values. That refresh was left for the iodine pass.
+- `analysis/ch01_aft_bands.py` still hard-codes the 1.15 kg module; the iodine figures in §1.4.2 are hand arithmetic.
+- S2-R2-11: if the BPX manual's low-voltage heater cut-off is confirmed, it belongs in S2-DR-08. Not added.
+- To be confirmed against primary documents and marked in the text: the TU Delft and MinXSS values, AFRL Table 3.22, the strap chapter, the outgassing list, and the ten datasheets of Table A.7.
+- The class capacities of Table 5.4 are estimates from the GenCube research; two vacuum measurements (one stack joint, one bracket) would replace the first two.
+- No French copy of this volume exists; English only. Figures were not regenerated.
+
+Nothing outside `books/S2-spacecraft-thermal-control/` was changed. No git commit.
+
+## 2026-12-15 — Owner rulings of 15 December 2026: findings recorded between volumes
+
+- **OBC hot limit (ruling).** `tcs.yaml` owns it: +50 °C warning, +60 °C limit. New finding **S2-DR-21** in Appendix F with the files and values that disagree (`mcs/limits.yaml` yellow +60 / red +70 °C; `fdir.yaml` `obdh.temp > 65`; S12 and S19 agree at +60 °C; card CTG-004 +55 °C); S2-DR-01's recommended option now carries the ruled values. One sentence each in §1.2.5 (S2-DR-01 paragraph), §12.5.2 and the S2-DR-01 paragraph of Chapter 15; answer to problem 12.5 now proposes yellow +50 °C. No script changed or rerun; `ch15_limits_audit.py` and Table 15.1 keep the rule's +55 °C as the rule's result. Nothing under `sim/` changed.
+
+## 2026-12-15 — Third pass: stale body heat capacity recorded (finding S2-DR-22)
+
+- **New finding S2-DR-22** in Appendix F. The stored `analysis/00_baseline_check.json` holds a body heat capacity of 9013.2 J/K; the present `tcs.yaml` gives 7933.2 J/K. The 1080 J/K is the change of the `prop` node from 1830 to 600 J/K and of the `thruster` node from 50 to 200 J/K with the iodine baseline of 4 December 2026 (read in `sim/configs/eosat1/subsystems/tcs.yaml`, which was not edited). The entry names where the former value is printed: Chapter 1 §1.4.2 and answer 1.7 (both already labelled), Chapter 2 Table 2.1, Figure 2.3, §2.2.3 and the body table of WE 2.3, Chapter 5 §5.4, Chapter 6 WE 6.1, Appendix D opening paragraph and Table D.1; and the stored files that hold it (`00_baseline_check.json`, `ch01_aft_bands.json`, `ch02_environment_cases.json`, `appD_model_tables.json`).
+- **Not done, by instruction.** No analysis was rerun; the stored JSON files are as committed; no chapter text, table, figure or NUMBERS row was changed. `NUMBERS.md` H4 and `analysis/NUMBERS_ch01.md`, `NUMBERS_ch13.md` still carry 9013 J/K and change with the rerun that the finding recommends.
+- No French copy of this volume exists; English only.

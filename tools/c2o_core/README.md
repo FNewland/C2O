@@ -35,9 +35,31 @@ tools, CalculiX, Gmsh...) are run as separate processes through
 | `i18n` | `t(key, lang=None, /, **kw)` (key and lang positional-only, so a placeholder may be named `key`; an old-style `lang=` keyword is still taken as the language when the text has no `{lang}` placeholder) with English fallback, `status()`, `register(dir)`; catalogues in `src/c2o_core/i18n/{en,fr}.yaml` |
 | `external` | `run_external(cmd_list, inputs={name: text}, timeout)` → `RunResult` (stdout, stderr, new files, program path and version); never uses a shell |
 | `data` | `table(name)`, `load_yaml(name)` with SHA-256 check against `data/MANIFEST.yaml`, `verify_all()`, `refresh(name)` for generated tables only. For a tool's own folder: `verify_manifest(data_dir, name=None) -> {entry: ok}` and `Manifest(data_dir)` with `verify`, `verify_all`, `load_yaml(name, schema)`, `table`, `read_text`, `unlisted()`; entries under `tables:` or `files:` (mapping or list), found by name or file name |
-| `casefile` | `load_case(path, schema, allowed, dims, eosat1)` resolving `{eosat1: aocs.mass_properties.mass_kg}` (unchanged); `read_case(...)` → `Case` keeping `.raw`, `.refs` (key path → loader `Value` with provenance) and `.q("article.mass", "mass")`; `quantity(value, raw, dim, key)` (resolved reference taken as SI, string parsed, list summed, bare number refused unless dimensionless); `QuantityReader` (`sub`, `items`, `unknown`); `is_ref`, `has_ref`; `dump_result` |
+| `casefile` | `load_case(path, schema, allowed, dims, eosat1, mission)` resolving `{eosat1: aocs.mass_properties.mass_kg}` (unchanged), its general spelling `{config: ...}` (root from `$C2O_EOSAT1`, then `$C2O_CONFIG`), and `{part: "eps#mechanical.mass"}`, `{profile: "electrical.rails.VBAT.max"}`, `{mission: "orbit.altitude_km"}` through `parts`; `read_case(...)` → `Case` keeping `.raw`, `.refs` (key path → loader `Value` with provenance) and `.q("article.mass", "mass")`; `quantity(value, raw, dim, key)` (resolved reference taken as SI, string parsed, list summed, bare number refused unless dimensionless); `QuantityReader` (`sub`, `items`, `unknown`); `is_ref`, `has_ref`; `dump_result` |
 | `result` | shared `Check`, `CaseResult` (`check`, `table`, `note`, `number`, `passed`, `exit_code`, `as_dict`, `dump`) and `render_md(res, lang, table_prefix, header_prefix)` with en/fr catalogue keys `result.*`; for tools to adopt later (no existing tool changed) |
 | `cli` | `c2o-core eosat1 get/summary/check`, `orbit sso/eclipse/beta/beta-year`, `validate`, `data list/verify/refresh`, `i18n status`, `constants` |
+
+## The GenCube bridge (`parts`)
+
+`c2o_core.parts` reads GenCube part records, backbone profiles and mission files through
+`gencube.core`, which is optional. When GenCube is not installed every function raises
+`PartsUnavailable` with the install line, a case that uses `{part: ...}`, `{profile: ...}` or
+`{mission: ...}` stops with the same message, and every other case runs as before.
+
+| Call | Gives |
+|---|---|
+| `load_catalogue(root=None, private=None)` | the GenCube catalogue; root from `$GENCUBE_CATALOGUE`, private store from `$GENCUBE_PRIVATE`; nothing is copied into C2O |
+| `load_mission(path)` | `MissionView`: `.project`, `.profile`, `.parts[designator]`, `.stack(name)`, `.harness`, `.stack_check(name)`, `.completeness(groups)` |
+| `PartView.get(path)` | a `PartValue`: SI value through `units`, raw value and unit, `Provenance(file, key, blob_sha)` of the record file, tag `[CATALOGUE <confidence>]` or `[PRIVATE <confidence>]`; also `.mass`, `.size`, `.supply(name)`, `.supply_range()`, `.loads`, `.ports`, `.connector(key)`, `.pins(key)`, `.buses`, `.thermal_class`, `.grounding_class`, `.export_status`, `.completeness(groups)` |
+| `resolve(ref, mission)` | the value of a case-file reference; the mission defaults to the file named by `$C2O_MISSION` |
+
+Confidence maps to the status letters of the tools: confirmed gives V, every other known value gives
+C and `[TO CONFIRM]`. A value the record does not hold raises `PartValueMissing`, which names what to
+upload, so a check that rests on it stays open. A private-tier value is used in a calculation and is
+not printed: `describe(value)` gives the field, tier and confidence without the value.
+
+`seed` and `mission` accept the source kinds `catalogue` and `mission` for a seed taken from a
+catalogue record or a GenCube mission file. A second, buildable example built with GenCube is planned.
 
 ## EOSAT-1 loader rules
 

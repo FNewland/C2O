@@ -64,7 +64,7 @@
     "note": "1 min per axis x 3 axes (Tables 6-1, 6-2)"
   },
   "m_wet": {
-    "value": 12.4,
+    "value": 12.378,
     "unit": "kg",
     "note": "H1a"
   },
@@ -79,27 +79,27 @@
     "note": "+-15 % CBE"
   },
   "m_wet_low_1pct": {
-    "value": 12.276,
+    "value": 12.254,
     "unit": "kg",
     "note": "still above CDS 12.00 kg"
   },
   "CDS_excess_at_low_bound": {
-    "value": 0.276,
+    "value": 0.254,
     "unit": "kg",
     "note": ""
   },
   "EXONOVA_margin_at_high_bound": {
-    "value": 3.476,
+    "value": 3.498,
     "unit": "kg",
     "note": ""
   },
   "CDS_needed_meas_error": {
-    "value": 3.2,
+    "value": 3.1,
     "unit": "%",
     "note": "error that would hide the exceedance"
   },
   "weigh_W": {
-    "value": 121.6,
+    "value": 121.4,
     "unit": "N",
     "note": ""
   },
@@ -114,7 +114,7 @@
     "note": ""
   },
   "sigma_cg_x_MC": {
-    "value": 0.1,
+    "value": 0.101,
     "unit": "mm",
     "note": "200 000 draws"
   },
@@ -153,9 +153,9 @@
   },
   "vcd_methods": {
     "value": {
-      "T": 14,
+      "T": 13,
       "I": 4,
-      "A": 4,
+      "A": 5,
       "R": 1
     },
     "unit": "-",

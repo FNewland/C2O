@@ -97,7 +97,7 @@ The propulsion module swings much further than any other internal node: 23.3 K o
 
 A prediction's uncertainty is the range within which the real temperature is expected to fall, given the inputs used. Its sources fall into four groups:
 
-1. **Physical properties**: optical properties (measured to ±0.02 at best, Chapter 3), conductances (contact conductance is rarely known to better than a factor of two before test, Chapter 5), capacitances.
+1. **Physical properties**: optical properties (measured to ±0.02 at best, Chapter 3), conductances (the contact conductance of a metal joint is rarely known to better than a factor of two before test; for boards on spacers and for spring clips, correlated models have moved by one to two orders of magnitude, as when a daughterboard-to-card-guide joint on one flown CubeSat was tuned from 1.07 to 0.02 W/K [MASON-MINXSS; to be confirmed against the paper]; Chapter 5 §5.6 and finding S2-DR-20), capacitances.
 2. **Environment**: the residual uncertainty of albedo and OLR around the case values, and the variability of β and solar flux within a season.
 3. **Dissipation**: the difference between the budgeted and the real power of each unit, and its distribution inside the unit.
 4. **Modelling**: node breakdown, the lumping of gradients, view-factor approximations, the attitude law, and choices such as the array convention.

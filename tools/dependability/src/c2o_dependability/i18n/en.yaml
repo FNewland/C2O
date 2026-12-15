@@ -101,3 +101,17 @@ dep.axis.pn: Probability number PN
 dep.axis.severity: Severity category
 dep.legend.redundant: Redundant architecture
 dep.legend.single_string: Single string
+dep.title.supply: "Unit supply ranges against the bus"
+dep.col.unit: "Unit"
+dep.col.input_range_v: "Input range (V)"
+dep.col.bus_range_v: "Bus range (V)"
+dep.col.bus_above_max_v: "Bus above input maximum (V)"
+dep.col.bus_below_min_v: "Bus below input minimum (V)"
+dep.col.verdict: "Verdict"
+dep.supply.verdict.inside: "inside"
+dep.supply.verdict.finding: "design-review finding"
+dep.supply.verdict.open: "open"
+dep.supply.over: "the bus reaches {bus} V, {d} V above the unit's {lim} V maximum"
+dep.supply.under: "the bus falls to {bus} V, {d} V below the unit's {lim} V minimum"
+dep.supply.finding: "{unit}: stated input range {lo} to {hi} V against a bus of {blo} to {bhi} V: {what}. Design-review finding; no fix is proposed here."
+dep.supply.open: "{unit}: no input range stated, so the row is open ({source})."

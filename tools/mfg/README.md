@@ -84,7 +84,7 @@ to integrate, a benchmark not reproduced.
 
 | Schema | Keys |
 |---|---|
-| `c2o.mfg.parts/1` | `currency`, `source`, `parts [{pn, rev, name, kind, ci, supplier, supplier_pn, mass, mass_added, cost, nre, lead, heritage A-D, trl, eccn, source, basis, uom, serialised, inspection, note}]` |
+| `c2o.mfg.parts/1` | `currency`, `source`, `parts [{pn, rev, name, kind, ci, supplier, supplier_pn, mass, mass_added, cost, nre, lead, heritage A-D, trl, export_class (eccn accepted), source, basis, uom, serialised, inspection, note}]` |
 | `c2o.mfg.bom/1` | `top`, `model`, `baseline`, `currency`, `parts [files]`, `part_list`, `structure {parent: [{pn, qty, refdes, find, note}]}`, `imports [{kicad_csv or kicad_xml or harness or parts, parent, prefix, pn_field, mass_field, cost_field, lead, kind, basis, qty, exclude_dnp, source}]`, `allocation {mass, source}` |
 | `c2o.mfg.harness/1` | `prefix`, `service_loop`, `wire_types {id: {pn, name, mass_per_m, cost_per_m, lead, supplier, source}}`, `wires [{id, type, from, to, length}]`, `connectors [{ref, pn, name, mass, lead}]`, `contacts [{pn, qty, mass, lead}]` |
 | `c2o.mfg.cost/1` | `currency`, `bom`, `bom_wbs_level`, `lines [{name, wbs, basis, est, dist, sigma or o/m/p or low/mode/high}]`, `draws`, `seed`, `percentiles`, `correlation`, `checks {budget, at}` |
@@ -149,6 +149,26 @@ No network access at run time.
 `VALIDATION.md` (written by `c2o-mfg validate --document`) lists the 9 benchmarks (Wikipedia
 PERT example, read 2026-12-04; D1 §13.3.4 BOM totals; D2 cost percentiles and moments; V1 AIT
 duration; EOSAT-1 dry mass), the 14 independent-route checks and the EOSAT-1 results.
+
+## Legal notice
+
+Parts lists, procurement sheets and hand-over packs carry supplier, export and licensing content.
+Every case output prints a general notice between the markers `<!-- legal-notice:v1 -->` and
+`<!-- /legal-notice:v1 -->` (and under `notice` in JSON and YAML results): the content is provided
+for education, is no legal advice, has not been reviewed by a legal or export-control office, and
+must be checked against the current text and with the authority concerned. The wording is held
+once, in `i18n/en.yaml` and `i18n/fr.yaml` under `mfg.legal_notice`.
+
+## The two harness descriptions
+
+`examples/eosat1/eosat1_harness.yaml` here is a manufacturing wire list (84 wires, 20 connectors,
+195.2 g). `tools/harness/examples/eosat1/eosat1_harness.yaml` is the routed design case (0.158 kg).
+They differ in scope, and the wire list now says so in `design_reference`: the BOM run prints a
+`harness-reference` finding with both figures, the difference and the scope note, and a test keeps
+the reference equal to the harness tool's result. The EOSAT-1 configuration holds no harness mass
+of its own (the harness is inside the 3.2 kg structure node of `tcs.yaml`), so the BOM check is
+that structure plus harness reproduces that node. Importing the routed wiring list directly is
+still to be built.
 
 ## Not yet built
 

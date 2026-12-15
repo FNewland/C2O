@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """V2 Chapter 4 -- Dispensers and separation systems: EOSAT-1 fit check.
 
-  1. Mass against CDS Rev 14.1, EXOpod Nova 6U/6UXL and J-SSOD limits (H1).
+  1. Mass against CDS Rev 14.1, EXOpod Nova 6U/6UXL and J-SSOD limits (H1). J-SSOD W6U limits
+     are 10.2 kg (340.5 mm) and 10.8 kg (366.0 mm), JAXA JX-ESPC-101133 Rev E clause 2.1.5.
   2. Envelope: Z length against the 6U (340.5 mm) and 6UXL (365.9 mm) rails;
      rail section against the EXOpod nominal 100.0 x 226.3 mm.
   3. CG (S1 E-10) against the CDS 6U and EXOpod CG boxes, mapped to EOSAT-1 axes;
@@ -32,14 +33,17 @@ def rec(k, v, unit, note=""):
 
 
 m = prop["sc_dry_mass_kg"] + prop["propellant_mass_kg"]
-rec("mass.wet", round(m, 2), "kg", "prop.yaml")
+rec("mass.wet", round(m, 3), "kg", "prop.yaml")
 for nm, lim in (("CDS 6U", 12.00), ("EXOpod Nova 6U", 14.0), ("EXOpod Nova 6UXL", 16.0),
-                ("J-SSOD W6U", 6.8), ("J-SSOD 1.33 kg/U x 6", 1.33 * 6)):
-    rec(f"mass.margin[{nm}]", round(lim - m, 2), "kg", f"{100*(lim-m)/lim:+.1f} % of {lim} kg")
+                # JAXA JX-ESPC-101133 Rev E clause 2.1.5(1); 6.8 kg (used before 2026-12-15) is in no revision read
+                ("J-SSOD W6U 366.0 mm", 10.8), ("J-SSOD W6U 340.5 mm", 10.2),
+                ("J-SSOD in-line 6U, 1.33 kg/U x 6", 1.33 * 6)):
+    rec(f"mass.margin[{nm}]", round(lim - m, 3), "kg", f"{100*(lim-m)/lim:+.1f} % of {lim:g} kg")
 
 X, Y, Z = (1000 * s for s in geom["bus"]["size_m"])
 rec("env.size", [round(X, 1), round(Y, 1), round(Z, 1)], "mm", "geometry.yaml")
-rec("env.Z_minus_6U_rail", round(Z - 340.5, 1), "mm", "EXOpod 6U rail 340.5 mm")
+rec("env.Z_minus_6U_rail", round(Z - 340.5, 1), "mm", "EXOpod 6U rail 340.5 mm (Exolaunch naming; CDS Rev 14.1 6U is 366.0 mm)")
+rec("env.Z_minus_CDS_6U", round(Z - 366.0, 1), "mm", "CDS Rev 14.1 Appendix B drawing CDS-14-007: 6U rail 366.0 mm")
 rec("env.Z_minus_6UXL_rail", round(Z - 365.9, 1), "mm", "6UXL 365.9 mm, tolerance +-0.5 mm")
 rec("env.Y_minus_rail_width", round(Y - 226.3, 1), "mm", "EXOpod rail width 226.3 +-0.1 mm (geometry.yaml value rounded)")
 rec("env.rail_standoff_Y", round((226.3 - 213.5) / 2, 2), "mm", "(226.3 - 213.5)/2, rail width seen from the +-Y faces")
@@ -56,7 +60,7 @@ rec("cg.wet", list(cg), "mm", "S1 E-10")
 rec("cg.box_EOSAT_axes", list(box), "mm", "CDS Table 2 and EXOpod Table 2 mapped")
 rec("cg.utilisation", [round(abs(c) / b * 100, 1) for c, b in zip(cg, box)], "%", "")
 m_bat, d_move = 0.60, 30.0
-rec("prob.cg_shift_battery_30mm", round(m_bat * d_move / m, 2), "mm", "0.60 kg x 30 mm / 12.40 kg")
+rec("prob.cg_shift_battery_30mm", round(m_bat * d_move / m, 2), "mm", "0.60 kg x 30 mm / 12.378 kg")
 rec("cg.dry_z_shift", round(-prop["propellant_mass_kg"] * 52.0 / prop["sc_dry_mass_kg"], 2), "mm",
     "propellant at z = +52 mm (S1 E-10) removed; S1 H1b.2 gives -1.7 mm")
 # inertia check
@@ -69,7 +73,7 @@ rec("I.uniform_box", [round(v, 3) for v in box_I], "kg m2", "m/12 (b^2 + c^2), 1
 # ejection
 v = 1.5
 p_lin = m * v
-rec("ej.momentum", round(p_lin, 1), "kg m/s", "12.40 kg x 1.5 m/s")
+rec("ej.momentum", round(p_lin, 1), "kg m/s", "12.378 kg x 1.5 m/s")
 rec("ej.kinetic_energy", round(0.5 * m * v ** 2, 2), "J", "")
 rec("ej.distance_120s", round(v * 120), "m", "straight-line, before orbital effects")
 rec("ej.distance_1800s_straight", round(v * 1800), "m", "straight-line; Ch 13 CW gives 4 962 m along-track")

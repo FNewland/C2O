@@ -53,6 +53,8 @@ Three conventions apply throughout. EIRP is quoted with the 3.0 dBi budget gain 
 | Transmitter DC, lower level / NOMINAL | 5.0 / 11.0 | W | `eps.yaml` |
 | Receiver DC (always on, incl. beacon RX) | 1.5 | W | `eps.yaml`: `transponder_rx_power_w` |
 | Bus voltage, nominal | 28.8 | V | `eps.yaml`: `battery.voltage_nom` |
+| Bus voltage range, 0 to 100 % state of charge | 24.0 to 33.6 | V | `eps.yaml`: `battery.soc_0_v`, `battery.soc_100_v` |
+| Reference S-band transceiver, stated supply range | 11 to 28 | V | `eps.yaml` comment on the reference part; vendor product page [ES_SBAND]; ends below the top of the bus range (finding S8-DR-24) |
 | Heat fraction of `ttc_tx` into node `ttc` | 0.85 | — | `tcs.yaml`: `network.dissipation.ttc_tx` |
 | Command-loss switch timeout | 86400 | s | `ttc.yaml` |
 | RSSI degradation threshold | -105.0 | dBm | `ttc.yaml` (finding S8-DR-22) |
@@ -88,7 +90,7 @@ The values below are proposed by S8 in EOSAT1_EXTENSIONS.md and marked `[EXTENSI
 | E3 | Two-patch feed | SPDT switch, 0.5 dB, OBC selects patch from attitude |
 | E4 | Implementation-loss breakdown | 0.5 coax/SMA + 0.5 switch + 0.3 mismatch + 0.7 modem = 2.0 dB |
 | E5 | Receiver | NF 3.5 dB, T_ant 290 K, 0.5 dB front-end loss → T_sys 649 K; sensitivity -124.9 dBm at 4 kbit/s; max input −50 dBm; acquisition ±60 kHz; TCXO ±2 ppm |
-| E6 | Transponder mode | non-coherent; range from GPS-based orbit determination |
+| E6 | Transponder mode | non-coherent transceiver with a ranging channel: two-way range through the transponder, no two-way Doppler; `range_km` is the ground's product |
 | E7 | Modem and coding | CCSDS BPSK/QPSK, conv r = 1/2 K = 7, RS(255,223), randomiser; TC BCH(63,56) |
 | E8 | UHF dipole | half-wave tape-spring dipole, arm 0.170 m, 0.343 m tip to tip, balun, linear (impedance on body: S8-DR-11) |
 | E9 | PA operating point | budgets at 2.0 W; 18.2 % DC-to-RF; 9.0 W heat while transmitting |

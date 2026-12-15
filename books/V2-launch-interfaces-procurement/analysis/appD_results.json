@@ -24,13 +24,24 @@
   },
   {
    "module": "dispenser",
-   "case": "EOSAT-1 margin to J-SSOD W6U (6.8 kg)",
-   "source": "JSSOD; H1d",
-   "expected": -5.578,
-   "obtained": -5.578,
+   "case": "EOSAT-1 margin to J-SSOD W6U, 366.0 mm (10.8 kg)",
+   "source": "JSSOD-ICD 2.1.5; H1d",
+   "expected": -1.578,
+   "obtained": -1.578,
    "tol": 0.005,
    "unit": "kg",
    "method": "00_baseline_check",
+   "pass": true
+  },
+  {
+   "module": "dispenser",
+   "case": "J-SSOD W6U 366.0 mm limit from the 115 kg/m2 ballistic number, truncated",
+   "source": "JSSOD-ICD 2.1.5(2)",
+   "expected": 10.8,
+   "obtained": 10.8,
+   "tol": 0.001,
+   "unit": "kg",
+   "method": "00_baseline_check (independent of the clause value)",
    "pass": true
   },
   {
@@ -221,8 +232,8 @@
    "pass": true
   }
  ],
- "n": 20,
- "n_pass": 20,
+ "n": 21,
+ "n_pass": 21,
  "n_fail": 0,
  "n_not_run": 0
 }

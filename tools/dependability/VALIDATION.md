@@ -39,6 +39,7 @@ A method with no passing benchmark is labelled "engineering estimate" in every o
 | Parts count: 10 x 1 FIT + 2 x 20 FIT x pi_Q 2 = 90 FIT | 90 | 90 | ±1e-09 | pass | closed form: sum of N lambda pi (MIL-HDBK-217F Notice 2 section 5 form) (closed form, 2026-12-04) |
 | Cold standby 1+2, no dormant failures: Markov chain vs e^-x (1 + x + x^2/2), 1500 FIT, 26 298 h | 0.99999 | 0.99999 | ±1e-12 | pass | closed form: Poisson count of failures, P(N(t) <= 2) (closed form, 2026-12-04) |
 | Cold pair with dormant ratio 1 equals hot parallel 1 - (1 - e^-x)^2, 1500 FIT, 26 298 h | 0.998504 | 0.998504 | ±1e-12 | pass | closed-form identity (D4 Appendix C, C-RBD-4) (closed form, 2026-12-04) |
+| Bus maximum above a unit's input maximum, 33.6 V bus against a 28 V unit | 5.6 | 5.6 | ±1e-12 | pass | closed form: max(0, bus maximum - input maximum) (closed form, 2026-12-15) |
 | Rate uncertainty, one unit 1500 FIT, error factor 3, 26 298 h: median of R equals R at the median rate | 0.961321 | 0.96133 | ±0.002 | pass | closed form: R is monotone in lambda, so a quantile of R is R at the opposite quantile of the lognormal rate (EF = q95/q50); tolerance covers the 100 000-sample quantile error (closed form, 2026-12-04) |
 | Rate uncertainty, one unit 1500 FIT, error factor 3, 26 298 h: 5th percentile of R equals R at the 95th percentile rate | 0.888393 | 0.88775 | ±0.002 | pass | closed form: R is monotone in lambda, so a quantile of R is R at the opposite quantile of the lognormal rate (EF = q95/q50); tolerance covers the 100 000-sample quantile error (closed form, 2026-12-04) |
 
@@ -46,6 +47,7 @@ A method with no passing benchmark is labelled "engineering estimate" in every o
 
 | Method | Description | Benchmarks | Status |
 |---|---|---|---|
+| `supply_range` | unit input voltage range against the bus voltage range (interval comparison; a finding, no margin rule) | supply-range-closed-form | benchmarked |
 | `rbd` | series, parallel and k-of-n blocks, one-shots, exponential life | d1-wheels-series-0p941, d1-wheels-3of4-0p9977, d4-eosat1-mission-r3y-0p830295 | benchmarked |
 | `standby` | cold standby with dormant ratio and coverage (closed form n = 2, Markov chain n > 2) | standby-d0-erlang-n3, standby-d1-equals-hot, d4-obc-cold-pair-0p999167 | benchmarked |
 | `ccf_beta` | beta-factor common cause on redundant groups | d4-star-hot-beta005-u0p00332 | benchmarked |
@@ -162,8 +164,10 @@ monitor fails EEE-INST-002 at 34.0 V (stress 0.944 against 0.80), as D4 Table 10
 | `eosat1_rbd_wheels.yaml` | R@3 yr | 0.99148 | 0.9914798 | 5e-06 | pass | D4 NUMBERS 3.12 (unreliability 0.0085) and 6 (0.00852) |
 | `eosat1_rbd_wheels.yaml` | R_single_string@3 yr | 0.8884 | 0.8883931 | 5e-05 | pass | D4 NUMBERS 3.12 (series unreliability 0.1116) |
 | `eosat1_rbd_wheels.yaml` | variant:beta 0.10@3 yr | 0.98913 | 0.989126 | 5e-06 | pass | D4 NUMBERS ch. 6 (Q 0.01087 with beta 0.10) |
+| `eosat1_supply_ranges.yaml` | over:S-band transceiver (reference part) | 5.6 | 5.6 | 1e-09 | pass | 33.6 V - 28 V |
+| `eosat1_supply_ranges.yaml` | over:Iodine thruster unit (NPT30-I2 class) | 5.6 | 5.6 | 1e-09 | pass | 33.6 V - 28 V |
 
-95 of 95 D4 values reproduced.
+97 of 97 D4 values reproduced.
 
 ## 4. Independent-route checks (tests)
 

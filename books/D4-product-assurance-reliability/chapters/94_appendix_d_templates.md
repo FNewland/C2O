@@ -104,12 +104,31 @@ Gaps against EOSAT-1 (one line each, with closure):
   life (hours, cycles):
   workmanship standard and part grades:
   interfaces (electrical, data, mechanical):
+As-ordered configuration:
+  option sheet (issue, date) and each option chosen:
+  firmware version as delivered / as flown:
+  vendor ICD revision the options refer to:
+Electrical fit to the bus:
+  stated supply range against the bus range (min-max, incl. over-voltage flag): inside / outside
+  bus role and address on each shared bus:
+  pull-ups fitted (bus, value):            terminations fitted (bus, value):
+  mounting holes to 0 V: direct / R-C (values) / open   as ordered:      as measured:
+  inhibit or kill-switch options ordered (section 8.3.3):
+Radiation statement (figure, document, revision), local dose and margin (section 11.4):
+Materials: outgassing statement (standard, limits), coating type, bake limit,
+  finish and plating declaration (no cadmium, zinc plating, mercury or pure tin):
+Data completeness by group (electrical / data / mechanical / thermal): complete / partial / missing,
+  and the vendor document that holds what is missing (and whether it is under non-disclosure):
+Export classification as stated by the supplier (regime, entry, date of statement):
+Incoming inspection record (section 15.5.1): date, result, logbook reference
 Delta qualification planned:
 Data required at delivery (name in the purchase order):
   certificate of conformity; NCR list and major NCRs; waivers; as-built list;
   logbook; test reports; user manual and operating software; handling procedures
 CIL entry if a gap is accepted:
 ```
+
+The fields from "As-ordered configuration" to "Incoming inspection record" were added in December 2026. They hold what catches stack-level hazards at delivery: an option that differs from the order, a supply range that does not contain the bus (D4-DR-17, D4-DR-18), a duplicated termination or address, an undefined ground tie. The export classification is recorded as the supplier states it, with the date; the project's own determination is made with its institution's export office and is outside this template (see the Notice at the front of this book).
 
 ## D.6 Software problem report
 

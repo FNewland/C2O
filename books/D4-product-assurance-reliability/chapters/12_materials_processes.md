@@ -41,6 +41,8 @@ Three habits make the lists useful on a small team.
 2. **A data reference on every line.** An outgassing value without a record identifier or test report cannot be checked. The worked example keeps the database record number with every value.
 3. **Masses, even rough ones.** Contamination is a question of how much condensable material there is and where it sits, so a DML without masses cannot answer the question it exists for.
 
+A board bought from a catalogue does not fit these habits, because the vendor does not release its materials list. Its DML entry is a single line for the board as an item: the vendor's outgassing statement, with the test standard and the limits it claims and the document and revision that carries it; the type of conformal coating; the board's mass; and the highest bake temperature the vendor permits. The line states plainly that the content is the vendor's declaration and that the project has not screened the materials itself. Where the board sits near a cold or optical surface, or where the vendor gives no statement, the project either bakes the board at the vendor's limit with a witness plate (§12.4) or enters the gap in the critical items list.
+
 ## 12.3 Outgassing
 
 ### 12.3.1 The test
@@ -109,6 +111,19 @@ Some high-strength alloys crack under sustained tensile stress in a mildly corro
 
 Fasteners are mechanical parts on the DMPL, and their materials appear in the DML. Corrosion protection applies to fasteners and inserts as it does to any part [ECSS-Q-ST-70C-R2]. Galvanic compatibility applies to the fastener, the insert and the panel together, and the worst couple decides. Threaded joints in aluminium need inserts for repeated assembly, and the insert material is part of the couple. Locking features (thread-locking compounds, locking inserts) are materials and processes too: a thread-locking adhesive is a polymer that outgasses and must appear on the DML with its data. S1 owns the preload and joint analysis.
 
+### 12.5.4 Materials a launch provider prohibits
+
+Beyond the outgassing limits, launch providers exclude some materials outright, and the declared lists are checked against the provider's own list before the design is frozen. The rideshare user's guide of the baseline launch is understood to exclude four, listed here with the reason usually given and the place each tends to turn up on a CubeSat. Each is to be confirmed against the guide's materials clause in the revision the launch contract names.
+
+- **Cadmium plating** sublimes in vacuum and redeposits; it is found on commercial connectors and fasteners.
+- **Zinc plating** sublimes in vacuum and grows whiskers; it is found on commercial fasteners, brackets and some connector shells.
+- **Mercury** is toxic and attacks aluminium; it is found in some switches and lamps of ground equipment that travels with the spacecraft.
+- **Pure tin finish** grows whiskers that can short adjacent conductors (Chapter 9); it is found on the leads and terminations of commercial parts and on connector contacts.
+
+*[Source: SpaceX Rideshare Payload User's Guide, clause 5.3, as read for the GenCube launch survey of December 2026; to be confirmed against the guide in force. Reasons from ECSS-Q-ST-70C Rev.2 and Chapter 9 of this book]*
+
+A deployment from the International Space Station adds flammability, offgassing and restricted-materials rules of its own. For a bought board the project cannot inspect every finish, so the dossier of Appendix D.5 asks the vendor for a finish and plating declaration covering these four.
+
 ## 12.6 EOSAT-1: declared materials list and the cooled focal plane
 
 ### 12.6.1 Worked example: screening the payload DML
@@ -156,7 +171,7 @@ The two materials that fail on CVCM (M10 and M15) are replaced, since a condensa
 
 ### 12.6.2 What the review does with the result
 
-**The CDS-only failures** (M11, M14) need a waiver from the launch provider, which applies the CDS, supported by the ECSS argument that the excess mass loss is water: the WVR values are 0.19 % and 1.02 %, the RML values pass, and EOSAT-1 has no equipment below −100 °C and no high voltage, which are two of the ECSS conditions for accepting such materials. The other two conditions (fast desorption, dry purge until launch) become requirements on the integration plan. The Vespel standoffs sit next to the focal plane, so the payload team may prefer to bake them and test after baking, as ECSS suggests, rather than rely on the waiver.
+**The CDS-only failures** (M11, M14) depend on which criterion the launch provider applies, and that is to be confirmed against the provider's documents. The CubeSat Design Specification states its limit on total mass loss. The rideshare user's guide of the baseline launch is understood to state its limit on recovered mass loss (RML at most 1.0 %, CVCM at most 0.1 %, by ASTM E595), and on that criterion M11 and M14 pass without a waiver. If the provider applies the CDS limit as written, the two materials need a waiver, supported by the ECSS argument that the excess mass loss is water: the WVR values are 0.19 % and 1.02 %, the RML values pass, and EOSAT-1 has no equipment below −100 °C and no high voltage, which are two of the ECSS conditions for accepting such materials. The other two conditions (fast desorption, dry purge until launch) become requirements on the integration plan. The Vespel standoffs sit next to the focal plane, so the payload team may prefer to bake them and test after baking, as ECSS suggests, rather than rely on the waiver.
 
 **The coatings** are a design matter, because the thermal design already names them. The thermal model gives the −Z radiator a white coating of solar absorptance 0.17 and emittance 0.92, described as Z-93 (`tcs.yaml: network.surfaces`), and the aperture and baffle an absorptance of 0.90. The closest database records found are a dissipative silicate variant for the white and an Aeroglaze black over epoxy primer for the black.
 

@@ -224,6 +224,8 @@ A pointing requirement must name its index, window, confidence and statistical i
 
 **11.8** Halve the wheel-jitter allocation to 1″. What dynamic and static imbalances may the wheel have?
 
+**11.9** A catalogue star tracker is published at 30″ across the boresight (3σ), coarser than the 20″ figure of the export-control entry discussed in Chapter 6 §6.6.3. Take its 1σ noise as 10″, scale the estimator line of Table 11.1 in proportion to the noise as an upper bound, and leave every other line unchanged. Does the AKE still meet 0.05°? Which lines would you revisit before relying on the answer?
+
 ### Answers
 
 **11.1** Over 8.4 s: NEA random; low-frequency error periodic, effectively bias; misalignment bias; imager alignment bias; thermoelastic periodic, effectively bias; ARW after the filter random; GPS random, slowly varying (bias within a scene); time tag bias; control error random; deadband drift random with a correlation time of seconds. Over an orbit the low-frequency and thermoelastic terms become periodic and the GPS error random.
@@ -241,3 +243,5 @@ A pointing requirement must name its index, window, confidence and statistical i
 **11.7** The remaining lines (4.81, 3.00, 15.00 and 17.8″) have an RSS of 23.97″ per axis; radial 3σ = 0.0283°. The simulator's 0.0166° is lower because its misalignment is one fixed vector (about 15″ about X and smaller about Y) rather than a 15″ 1σ random draw on each axis, and its 99.73rd percentile over one run is a temporal statistic of one realisation.
 
 **11.8** $U_d$ ≤ 727 g mm², $U_s$ ≤ 14.5 g mm.
+
+**11.9** Estimator line 4.81 × 10/6 = 8.02″; RSS 23.50″ (1σ); 0.0196° per axis and 0.0277° radially (3σ), a margin of 45 % against 0.05°, down from 47 %. The alignment lines dominate, so the coarser tracker costs little. Revisit the low-frequency error and the mounting misalignment, which were set for the anchor tracker, the about-boresight noise (200″, 3σ, for this unit against 40″, 1σ) wherever ST2's weak axis projects onto the line of sight, and the estimator line itself by rerunning the filter.

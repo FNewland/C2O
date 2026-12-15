@@ -135,15 +135,15 @@ The third coordinate comes from a second weighing with the spacecraft rotated on
 
 $$\sigma_{x_{cg}} = \frac{\sigma_F}{W}\sqrt{\sum_i (x_i - x_{cg})^2}.$$
 
-For three cells at 120° on a circle of radius $r$ with the CG at the centre, the sum is $1.5 r^2$ in each axis. With EOSAT-1's weight of 121.6 N, cells on a 0.20 m radius and a cell noise of 0.05 N (both assumptions, typical of a laboratory weighing platform), the formula gives 0.101 mm, and a Monte Carlo simulation of 200 000 weighings gives 0.10 mm. Load-cell noise is therefore not what limits the measurement. The dominant errors are in locating the spacecraft on the platform (the fixture's datum against the spacecraft's rails) and in the non-flight items present (RBF pin, protective covers, test harness), each of which must be either removed or accounted for by mass and position. A measurement budget for the CG line of the VCD should list those terms and show a total well inside the dispenser guideline; for EOSAT-1, a few millimetres of total uncertainty against the ±20 mm Y guideline leaves ample room.
+For three cells at 120° on a circle of radius $r$ with the CG at the centre, the sum is $1.5 r^2$ in each axis. With EOSAT-1's weight of 121.4 N, cells on a 0.20 m radius and a cell noise of 0.05 N (both assumptions, typical of a laboratory weighing platform), the formula gives 0.101 mm, and a Monte Carlo simulation of 200 000 weighings gives 0.10 mm. Load-cell noise is therefore not what limits the measurement. The dominant errors are in locating the spacecraft on the platform (the fixture's datum against the spacecraft's rails) and in the non-flight items present (RBF pin, protective covers, test harness), each of which must be either removed or accounted for by mass and position. A measurement budget for the CG line of the VCD should list those terms and show a total well inside the dispenser guideline; for EOSAT-1, a few millimetres of total uncertainty against the ±20 mm Y guideline leaves ample room.
 
 *[Source: analysis/ch11_vcd.py, weigh_W, sigma_cg_*; assumption A12 (cell radius 0.20 m, σ_F = 0.05 N)]*
 
-Moments of inertia are usually computed from the CAD mass model rather than measured on CubeSats, and the rideshare guide's ±1 % tolerance on them is met by a model whose total mass and CG have been corrected to the measured values. For EOSAT-1 the propellant load also enters: the as-measured mass is taken after fuelling, or the dry mass is measured and the weighed propellant load of §9.6.3 added, with the fill mass reported because it sets MEOP.
+Moments of inertia are usually computed from the CAD mass model rather than measured on CubeSats, and the rideshare guide's ±1 % tolerance on them is met by a model whose total mass and CG have been corrected to the measured values. EOSAT-1's thruster arrives loaded with its 0.378 kg of iodine, so the as-measured mass is the wet mass and needs no fuelling correction. A spacecraft fuelled at the launch site reports the dry mass and the weighed propellant load of §9.6.3, with the fill mass stated because it sets MEOP.
 
 ### 11.3.3 The mass line and the CDS limit
 
-EOSAT-1's wet mass of 12.378 kg is 0.378 kg (3.2 %) above the CubeSat Design Specification's 6U limit of 12.00 kg and 3.622 kg below the EXOpod Nova 6UXL slot allowance of 16.0 kg (H1). The measurement tolerance cannot change the conclusion either way. At the low end of the ±1 % band the spacecraft would weigh 12.254 kg, still 0.254 kg over the CDS limit; at the high end, 12.502 kg, leaving 3.498 kg of margin to the slot allowance. A measurement error of 3.2 % would be needed to hide the CDS exceedance, which is more than three times the provider's tolerance. Line L-01 (slot allowance) closes by test; line L-02 (CDS limit) can close only by waiver (§11.6.3).
+EOSAT-1's wet mass of 12.378 kg is 0.378 kg (3.2 %) above the CubeSat Design Specification's 6U limit of 12.00 kg and 3.622 kg below the EXOpod Nova 6UXL slot allowance of 16.0 kg (H1). The measurement tolerance cannot change the conclusion either way. At the low end of the ±1 % band the spacecraft would weigh 12.254 kg, still 0.254 kg over the CDS limit; at the high end, 12.502 kg, leaving 3.498 kg of margin to the slot allowance. A measurement error of 3.2 % would be needed to hide the CDS exceedance, which is more than three times the provider's tolerance. Line VC-01 (slot allowance) closes by test; line VC-02 (CDS limit) can close only by waiver (§11.6.3).
 
 *[Source: analysis/ch11_vcd.py, mass_tol_*, m_wet_low_1pct, CDS_excess_at_low_bound, EXONOVA_margin_at_high_bound, CDS_needed_meas_error]*
 
@@ -214,56 +214,56 @@ The requirements come from the compliance matrix of Chapter 2 and the analyses o
 
 ### 11.7.2 Method
 
-`analysis/ch11_vcd.py` holds the twenty lines as data, counts methods and statuses, and prints Table 11.2, so that the table in the text cannot drift from the script. The same script computes the vibration margins of §11.2.3 and the mass and CG numbers of §11.3.
+`analysis/ch11_vcd.py` holds the twenty lines as data, counts methods and statuses, and prints Table 11.2, so that the table in the text cannot drift from the script. The lines are numbered VC-01 to VC-20. They are a different list from the compliance lines L-01 to L-20 of Table 2.1 and Appendix A: a compliance line records whether the design meets a clause of the guide, a VCD line records how one requirement is verified and with what evidence, and the same number in the two lists does not mean the same requirement. The same script computes the vibration margins of §11.2.3 and the mass and CG numbers of §11.3.
 
 **Table 11.2** — Extract of EOSAT-1's launch verification control document: twenty requirements with method (ECSS-E-ST-10-02 codes: T test, A analysis, R review of design, I inspection), verification event, evidence, and expected status at the flight readiness review.
 
 | ID | Requirement | Source | Method | Event | Evidence | Status at FRR |
 |---|---|---|---|---|---|---|
-| L-01 | Wet mass within dispenser slot allowance (16.0 kg) | EXONOVA T1 | T | Mass properties measurement | Mass report, calibrated scale | closed |
-| L-02 | Wet mass within CDS 6U limit (12.00 kg) | CDS14 T1 | T | Mass properties measurement | Waiver W-01 (12.378 kg) | waiver |
-| L-03 | CG within dispenser guideline box | EXONOVA T2 | T | Mass properties measurement | CG report, three-point weighing | closed |
-| L-04 | Rail dimensions and envelope | EXONOVA 2.3.1 | I | Fit check | Rail measurement sheet, fit-check record | closed |
-| L-05 | Protrusions within 25.0 / 39.5 mm | EXONOVA T1 | I | Fit check | Dimensional inspection | closed |
-| L-06 | Random vibration at the provider's level | SXRPUG 6.6 | T | Protoflight random vibration | Environmental verification report | closed |
-| L-07 | Power inhibits hold during random vibration | SXRPUG 6.7.7 | T | Protoflight random vibration | Oscilloscope/boot log, flight-like SoC | closed |
-| L-08 | Separation detection verified before and after dynamics | SXRPUG 6.1.2 | T | Functional tests around vibration | Switch continuity records | closed |
-| L-09 | Three independent RF inhibits | CDS14 2.3.7 | A,T | Inhibit analysis + DITL | Cut-set analysis, DITL report | closed |
-| L-10 | Three inhibits to deployables | CDS14 2.3.8 | A,T | Inhibit analysis + DITL | Cut-set analysis, DITL report | closed |
-| L-11 | Deployables no earlier than 30 min | CDS14 2.4.4 | T | DITL | Timer measurement, worst-case tolerance | closed |
-| L-12 | No RF earlier than 45 min | CDS14 2.4.5 | T | DITL | Timer measurement | open |
-| L-13 | Switch toggle resets timers | CDS14 2.3.2.4 | T | DITL | Toggle test record | closed |
-| L-14 | Propulsion: three inhibits to activation | CDS14 2.1.4 | A,I | Inhibit analysis, P&ID inspection | Cut-set analysis, P&ID | closed |
-| L-15 | Pressure vessel proof 1.5 / burst 2.0 x MEOP | SXRPUG T5-6 | T | Tank qualification and acceptance | Vendor qualification and proof reports | closed |
-| L-16 | MEOP derivation covers ground and flight cases | SXRPUG 6.8.1 | A | MEOP analysis | MEOP report (Ch 9) | open |
-| L-17 | Integrated leak test at MEOP after environments | SXRPUG 6.8.4 | T | Post-vibration leak test | Leak test report | closed |
-| L-18 | Low outgassing materials (TML <= 1.0 %, CVCM <= 0.1 %) | CDS14 2.1.7 | I | Materials list review | Declared materials list | closed |
-| L-19 | Thermal vacuum bakeout | CDS14 3.2 | T | TVAC bakeout | Bakeout report | closed |
-| L-20 | No propulsive manoeuvre before 7 days | SXRPUG 3.3.4 | R | LEOP plan and procedure review | Operations constraint OC-01 | open |
+| VC-01 | Wet mass within dispenser slot allowance (16.0 kg) | EXONOVA T1 | T | Mass properties measurement | Mass report, calibrated scale | closed |
+| VC-02 | Wet mass within CDS 6U limit (12.00 kg) | CDS14 T1 | T | Mass properties measurement | Waiver W-01 (12.378 kg) | waiver |
+| VC-03 | CG within dispenser guideline box | EXONOVA T2 | T | Mass properties measurement | CG report, three-point weighing | closed |
+| VC-04 | Rail dimensions and envelope | EXONOVA 2.3.1 | I | Fit check | Rail measurement sheet, fit-check record | closed |
+| VC-05 | Protrusions within 25.0 / 39.5 mm | EXONOVA T1 | I | Fit check | Dimensional inspection | closed |
+| VC-06 | Random vibration at the provider's level | SXRPUG 6.6 | T | Protoflight random vibration | Environmental verification report | closed |
+| VC-07 | Power inhibits hold during random vibration | SXRPUG 6.7.7 | T | Protoflight random vibration | Oscilloscope/boot log, flight-like SoC | closed |
+| VC-08 | Separation detection verified before and after dynamics | SXRPUG 6.1.2 | T | Functional tests around vibration | Switch continuity records | closed |
+| VC-09 | Three independent RF inhibits | CDS14 2.3.7 | A,T | Inhibit analysis + DITL | Cut-set analysis, DITL report | closed |
+| VC-10 | Three inhibits to deployables | CDS14 2.3.8 | A,T | Inhibit analysis + DITL | Cut-set analysis, DITL report | closed |
+| VC-11 | Deployables no earlier than 30 min | CDS14 2.4.4 | T | DITL | Timer measurement, worst-case tolerance | closed |
+| VC-12 | No RF earlier than 45 min | CDS14 2.4.5 | T | DITL | Timer measurement | open |
+| VC-13 | Switch toggle resets timers | CDS14 2.3.2.4 | T | DITL | Toggle test record | closed |
+| VC-14 | Propulsion: three inhibits to activation | CDS14 2.1.4 | A,I | Inhibit analysis, power schematic inspection | Cut-set analysis (Ch 10), power schematic | closed |
+| VC-15 | Iodine reservoir is not a pressure vessel (vapour <= 12.1 kPa at 113.7 °C) | SXRPUG 5.5.2 | A | Vapour-pressure analysis | Classification note in the safety data package (Ch 7) | closed |
+| VC-16 | Stowed thruster within the supplier's non-operating limit at the 69 °C hot boundary | SXRPUG T4-11 | A | Thermal analysis of the stowed unit | Thermal analysis report (S2), supplier data | open |
+| VC-17 | Propulsion line and reservoir heater stay off through environments (H-03) | HR-EOSAT-02 | T | DITL and functional tests around vibration | Line and heater state records | closed |
+| VC-18 | Low outgassing materials (TML <= 1.0 %, CVCM <= 0.1 %) | CDS14 2.1.7 | I | Materials list review | Declared materials list | closed |
+| VC-19 | Thermal vacuum bakeout | CDS14 3.2 | T | TVAC bakeout | Bakeout report | closed |
+| VC-20 | No propulsive manoeuvre before 7 days | SXRPUG 3.3.4 | R | LEOP plan and procedure review | Operations constraint OC-01 | open |
 
 *[Source: analysis/ch11_vcd.py (REQS, printed with --table)]*
 
 ### 11.7.3 Results
 
-Of the twenty lines, test is used on 14, analysis on 4, inspection on 4 and review of design on 1 (four lines use two methods). At the FRR, 16 lines are closed, 3 open and 1 accepted by waiver, so 80 % close on evidence alone. The open lines are those the design-review findings of Chapters 2, 9 and 10 leave open, and each has a disposition that the FRR can act on.
+Of the twenty lines, test is used on 13, analysis on 5, inspection on 4 and review of design on 1 (four lines use two methods). At the FRR, 16 lines are closed, 3 open and 1 accepted by waiver, so 80 % close on evidence alone. The open lines are those the design-review findings of Chapters 2, 9 and 10 leave open, and each has a disposition that the FRR can act on.
 
-- **L-12, first RF at 31.67 min against 45 min.** Finding V2-DR-16 of Chapter 10 (13.33 min early). Disposition: implement X8 or the X8b timer pair of V2-DR-15 and repeat the DITL, which closes the line; or request a waiver from the dispenser provider and the integrator, giving the rideshare guide's interpolated minimum of 4.5 s for the beacon as evidence that the launch vehicle is not at risk. The first is the clean route and costs a DITL; the waiver route depends on the integrator's flow-down of the CDS. This item blocks integration under rule 2 of §11.6.2 until one route is complete.
-- **L-16, MEOP derivation.** Open on V2-DR-11 (Chapter 9) until S2's analysis bounds the tank temperature against the guide's 69 °C hot boundary. Disposition: complete the analysis; if the tank exceeds 50 °C, raise MEOP and confirm the tank's proof and burst records cover it. Blocks launch under rule 1 if unresolved, because MEOP underlies the pressure-vessel safety case.
-- **L-20, seven-day propulsion rule.** The finding of Chapters 2 and 10. Disposition: operations constraint OC-01 in the LEOP and commissioning plans and on the manoeuvre card, with an on-board time-since-separation interlock as the preferred long-term fix. Closes by review of design once the documents are released; may stay open through launch under rule 4.
+- **VC-12, first RF at 31.67 min against 45 min.** Finding V2-DR-16 of Chapter 10 (13.33 min early). Disposition: implement X8 or the X8b timer pair of V2-DR-15 and repeat the DITL, which closes the line; or request a waiver from the dispenser provider and the integrator, giving the rideshare guide's interpolated minimum of 4.5 s for the beacon as evidence that the launch vehicle is not at risk. The first is the clean route and costs a DITL; the waiver route depends on the integrator's flow-down of the CDS. This item blocks integration under rule 2 of §11.6.2 until one route is complete.
+- **VC-16, stowed temperature of the thruster.** V2-DR-11 was raised on the former tank's MEOP and is closed for EOSAT-1, but the guide's 69 °C hot boundary that prompted it now bears on the iodine thruster. The unit's published operating range ends at +50 °C (S2-DR-19), no storage limit is published, and at 69 °C the configured fit gives an iodine vapour pressure of 1.0 kPa (§10.5.1). Disposition: obtain the supplier's non-operating limit and its data on release from a cold reservoir, and bound the unit's temperature in the dispenser with S2's analysis. Blocks launch under rule 1 if unresolved, because hazard report HR-EOSAT-02 rests on a reservoir that stays cold.
+- **VC-20, seven-day propulsion rule.** The finding of Chapters 2 and 10. Disposition: operations constraint OC-01 in the LEOP and commissioning plans and on the manoeuvre card, with an on-board time-since-separation interlock as the preferred long-term fix. Closes by review of design once the documents are released; may stay open through launch under rule 4.
 
-Two further findings sit behind lines marked closed. Line L-09 is closed on the assumption that the switch placement of V2-DR-12 is implemented; with X2 as written it would be a failed safety verification. And line L-06 is closed with the 8.19 grms baseline test, which satisfies the guide whatever the answer to V2-DR-18.
+Two further findings sit behind lines marked closed. Line VC-09 is closed on the assumption that the switch placement of V2-DR-12 is implemented; with X2 as written it would be a failed safety verification. And line VC-06 is closed with the 8.19 grms baseline test, which satisfies the guide whatever the answer to V2-DR-18.
 
-The vibration evidence for L-06 compares as follows. The GEVS workmanship spectrum alone would have fallen 1.42 dB below the MPE and 4.43 dB below MPE + 3 dB at 925 Hz. The baseline envelope test at 8.19 grms covers both protoflight levels of the guide at every frequency and includes the workmanship minimum. A 1-minute run per axis, 3 minutes in total, meets the protoflight duration of both tables.
+The vibration evidence for VC-06 compares as follows. The GEVS workmanship spectrum alone would have fallen 1.42 dB below the MPE and 4.43 dB below MPE + 3 dB at 925 Hz. The baseline envelope test at 8.19 grms covers both protoflight levels of the guide at every frequency and includes the workmanship minimum. A 1-minute run per axis, 3 minutes in total, meets the protoflight duration of both tables.
 
-### 11.7.4 The waiver for L-02
+### 11.7.4 The waiver for VC-02
 
 **Waiver W-01: EOSAT-1 wet mass above the CubeSat Design Specification 6U limit.**
 
 - *Requirement.* CDS Rev. 14.1, Table 1: 6U maximum mass 12.00 kg.
-- *Actual condition.* Wet mass 12.378 kg (dry 12.0 kg plus 0.378 kg of iodine), measured with a tolerance of ±0.124 kg; the excess is 0.40 kg (3.3 %), and at least 0.276 kg at the low end of the measurement tolerance.
-- *Cause.* The propulsion module and its disposal propellant (34.3 m/s of the 64.1 m/s budget in `prop.yaml`) were added after the mass baseline; removing them would forfeit the disposal capability on which the mission's debris-mitigation case rests.
-- *Effect on the interface the requirement protects.* The CDS mass limit exists to keep CubeSats within the qualified capability of generic dispensers. EOSAT-1 flies in an EXOpod Nova 6UXL slot whose allowance is 16.0 kg, qualified primarily on Falcon 9 environments [EXONOVA Table 1]; the spacecraft is 3.476 kg below that allowance at the top of its measurement tolerance. The higher mass raises the rail loads and lowers the ejection velocity slightly; both are inside the dispenser provider's qualified envelope for the slot, and the ejection velocity is set in the mission ICD.
-- *Controls and evidence.* Measured mass properties (L-01, L-03); fit check in the flight dispenser type (L-04, L-05); protoflight random vibration at the baseline level in a TestPod configured for the 6UXL slot (L-06); quasi-static loads at 10 g axial and 17 g lateral analysed with the measured mass (Chapter 3).
+- *Actual condition.* Wet mass 12.378 kg (dry 12.0 kg plus 0.378 kg of iodine), measured with a tolerance of ±0.124 kg; the excess is 0.378 kg (3.2 %), and at least 0.254 kg at the low end of the measurement tolerance.
+- *Cause.* The propulsion module and its disposal propellant (35.60 m/s of the 65.76 m/s budget in `prop.yaml`) were added after the mass baseline; removing them would forfeit the disposal capability on which the mission's debris-mitigation case rests.
+- *Effect on the interface the requirement protects.* The CDS mass limit exists to keep CubeSats within the qualified capability of generic dispensers. EOSAT-1 flies in an EXOpod Nova 6UXL slot whose allowance is 16.0 kg, qualified primarily on Falcon 9 environments [EXONOVA Table 1]; the spacecraft is 3.498 kg below that allowance at the top of its measurement tolerance. The higher mass raises the rail loads and lowers the ejection velocity slightly; both are inside the dispenser provider's qualified envelope for the slot, and the ejection velocity is set in the mission ICD.
+- *Controls and evidence.* Measured mass properties (VC-01, VC-03); fit check in the flight dispenser type (VC-04, VC-05); protoflight random vibration at the baseline level in a TestPod configured for the 6UXL slot (VC-06); quasi-static loads at 10 g axial and 17 g lateral analysed with the measured mass (Chapter 3).
 - *Approval.* Exolaunch as dispenser provider and integrator; SpaceX through the ICD compliance matrix.
 
 The waiver is easy to grant because the requirement it departs from is a generic specification and the controlling limit, the slot allowance, is met with margin. Such a request is the normal case of a CubeSat flying in a dispenser built for heavier spacecraft. It would be a different request entirely if the spacecraft exceeded the slot allowance, because then the departure would be from the qualified capability of the hardware carrying it.
@@ -272,10 +272,10 @@ The waiver is easy to grant because the requirement it departs from is a generic
 
 ### 11.7.5 Checks
 
-- **Table against script.** Table 11.2 is printed by `ch11_vcd.py --table`; the counts (14 T, 4 A, 4 I, 1 R; 16 closed, 3 open, 1 waiver) are computed from the same list.
+- **Table against script.** Table 11.2 is printed by `ch11_vcd.py --table`; the counts (13 T, 5 A, 4 I, 1 R; 16 closed, 3 open, 1 waiver) are computed from the same list.
 - **grms by two methods.** The closed-form log-log integral gives 5.57, 6.78 and 7.87 grms; the `testlevels` tool gives 5.568 and 6.784 grms and the exact envelope 8.189 grms; a 20 001-point trapezoidal integration of the envelope gives 8.19 grms. The rideshare guide publishes 5.57 grms for the MPE and GEVS quotes 6.8 grms for workmanship.
 - **CG uncertainty by two methods.** Closed form 0.101 mm, Monte Carlo 0.10 mm.
-- **Mass by hand.** 12.40 × 0.99 = 12.276 kg; 16.0 − 12.40 × 1.01 = 3.476 kg; (12.40 − 12.00)/12.40 = 3.2 %.
+- **Mass by hand.** 12.378 × 0.99 = 12.254 kg; 16.0 − 12.378 × 1.01 = 3.498 kg; (12.378 − 12.00)/12.00 = 3.2 %.
 
 ---
 
@@ -283,15 +283,15 @@ The waiver is easy to grant because the requirement it departs from is a generic
 
 Launch verification closes the interface built in the earlier chapters of this volume. The verification control document records, for every requirement the launch provider, dispenser provider, range and licensing authorities placed on the spacecraft, the method, the event, the evidence and the status, and a rideshare provider receives its content as a sequence of deliverables from kick-off to two months before launch. A CubeSat's evidence comes from fit checks, inhibit tests, pressure tests, mass-properties measurement, environmental tests and a short list of documents; the rideshare guide's random level for a CubeSat depends on whether its dispenser is fully containerised, and a workmanship test must be compared with the required level frequency by frequency, because overall grms hides the 800–925 Hz peak of the rideshare MPE. Mass properties are measured to the provider's tolerance, ±1 % for a spacecraft over 10 kg, and the accuracy of a CG measured by weighing is set by fixturing and non-flight items, with load-cell noise a minor term. The mission readiness review or its commercial equivalent presents the evidence with open items and closure plans; by the flight readiness review every item is closed, waived or written into operations; and two readiness letters convert the close-out and the whole VCD into signed statements.
 
-For EOSAT-1 the twenty-line extract closes sixteen lines, accepts the 0.40 kg CDS mass excess by a waiver that rests on the 16.0 kg slot allowance, and leaves three lines open with dispositions: the first transmission at 31.67 min (fixed by X8 or X8b and a repeated DITL), the MEOP derivation (V2-DR-11) and the seven-day propulsion rule (an operations constraint). The protoflight random test at the series baseline level of 8.19 grms closes the vibration line whichever test table the dispenser falls under (V2-DR-18).
+For EOSAT-1 the twenty-line extract closes sixteen lines, accepts the 0.378 kg CDS mass excess by a waiver that rests on the 16.0 kg slot allowance, and leaves three lines open with dispositions: the first transmission at 31.67 min (fixed by X8 or X8b and a repeated DITL), the stowed temperature of the iodine thruster (the line that held the former tank's MEOP derivation, V2-DR-11) and the seven-day propulsion rule (an operations constraint). The protoflight random test at the series baseline level of 8.19 grms closes the vibration line whichever test table the dispenser falls under (V2-DR-18).
 
 ---
 
 ## Problems
 
-**11.1** Close the following VCD lines, giving method, status and the one item of evidence you would cite: (a) a measured mass of 12.38 kg on a scale calibrated to ±0.01 kg; (b) a DITL log showing first burn-wire current at 31.02 min and first RF at 46.01 min; (c) a submersion leak test with 70 minutes of video at 25.5 bar and no bubbles; (d) a declared materials list with one adhesive at TML 1.3 %; (e) a random vibration test at 6.94 grms (GEVS–MPE envelope) for a slot later confirmed not to be containerised.
+**11.1** Close the following VCD lines, giving method, status and the one item of evidence you would cite: (a) a measured mass of 12.38 kg on a scale calibrated to ±0.01 kg; (b) a DITL log showing first burn-wire current at 31.02 min and first RF at 46.01 min; (c) for a spacecraft that carries the former module's tank (MEOP 24.86 bar, Chapter 9), a submersion leak test with 70 minutes of video at 25.5 bar and no bubbles; (d) a declared materials list with one adhesive at TML 1.3 %; (e) a random vibration test at 6.94 grms (GEVS–MPE envelope) for a slot later confirmed not to be containerised.
 
-**11.2** Write the waiver for the CDS mass exceedance (L-02) for a hypothetical EOSAT-1 variant at 14.5 kg wet in a 6U Nova slot (14.0 kg allowance), and explain why it is a different request from W-01.
+**11.2** Write the waiver for the CDS mass exceedance (VC-02) for a hypothetical EOSAT-1 variant at 14.5 kg wet in a 6U Nova slot (14.0 kg allowance), and explain why it is a different request from W-01.
 
 **11.3** Draft the agenda and the speaker list for an MRR presented by a three-person university team, with the time allocated to each item in a half-day review.
 
@@ -303,11 +303,11 @@ For EOSAT-1 the twenty-line extract closes sixteen lines, accepts the 0.40 kg CD
 
 ### Answers
 
-11.1 (a) T, closed for L-01 (margin 3.62 kg to 16.0 kg) and still a waiver for L-02; evidence: mass report with the calibration certificate. (b) T, closed for L-11 and L-12 (X8b timers); evidence: DITL report. (c) T, closed for the vessel leak test at MEOP +5/−0 % (24.86–26.10 bar) for at least 1 h; evidence: leak test report and video. (d) I, nonconformance: the adhesive exceeds 1.0 % TML; disposition by replacement, by bakeout and retest of the material, or by a deviation accepted by the provider. (e) T, not closed: Table 6-1 requires MPE + 3 dB; the envelope at 6.94 grms is below MPE + 3 dB at most frequencies; retest at 8.19 grms or obtain acceptance.
+11.1 (a) T, closed for VC-01 (margin 3.62 kg to 16.0 kg) and still a waiver for VC-02; evidence: mass report with the calibration certificate. (b) T, closed for VC-11 and VC-12 (X8b timers); evidence: DITL report. (c) T, closed for that spacecraft's vessel leak test at MEOP +5/−0 % (24.86–26.10 bar) for at least 1 h; evidence: leak test report and video. EOSAT-1 has no such line since the iodine thruster. (d) I, nonconformance: the adhesive exceeds 1.0 % TML; disposition by replacement, by bakeout and retest of the material, or by a deviation accepted by the provider. (e) T, not closed: Table 6-1 requires MPE + 3 dB; the envelope at 6.94 grms is below MPE + 3 dB at most frequencies; retest at 8.19 grms or obtain acceptance.
 11.2 Open answer. It differs because 14.5 kg exceeds the slot's own qualified allowance of 14.0 kg by 0.5 kg, so the departure is from the hardware's qualified capability and must be approved by the dispenser provider on new analysis or test, or the spacecraft must move to a 6UXL slot.
 11.3 Open answer following §11.4.1.
 11.4 It blocks integration until dispositioned (rule 1 or 2 of §11.6.2): the NCR records the pulses, the switch states and the configuration; closure needs root cause (switch chatter or harness), evidence that no load could have powered (pulse energy against the loads' turn-on thresholds), a corrective action if needed, and a repeat of the inhibit monitoring.
-11.5 0.151 mm from the cells (0.15 × √1.5 × 0.1 / 121.6 m); total about 2.0 mm, dominated by the fixture.
+11.5 0.151 mm from the cells (0.15 × √1.5 × 0.1 / 121.4 m); total about 2.0 mm, dominated by the fixture.
 11.6 The overall grms does not decide coverage; GEVS workmanship is 1.42 dB below the MPE at 925 Hz and below it from 777 to 1 285 Hz, so the test does not cover the MPE.
 
 *[Source: analysis/ch11_vcd.py; answer 11.5 computed in the same script (P5_*)]*

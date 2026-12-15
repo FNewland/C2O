@@ -144,6 +144,33 @@ The process has three stages. In the first, the supplier issues a preliminary eq
 
 For a CubeSat team buying a radio, this means writing down what the vendor's datasheet and heritage claims actually demonstrate for EOSAT-1's environment and life, identifying the gaps (radiation data, thermal range, vibration levels, workmanship standard, part grades), and closing each gap by delta test, analysis, or an accepted risk entered in the CIL. The vendor's data that the project needs on delivery (certificate of conformity, test reports, logbook, user manual, list of known nonconformances) are named in the purchase order, because they will not arrive otherwise. Problem 15.4 asks for the end item data package of a bought transceiver.
 
+### 15.5.1 Incoming inspection and acceptance of a catalogue board
+
+A bought board is accepted by the project in a fixed sequence, written as a procedure and signed step by step in the unit's logbook. The sequence is ordered so that every check that can be made without power is made first, because the faults it finds (a wrong option, an extra termination, a rail on the wrong pin) are the ones that damage other boards at first mating. The board stays in its ESD packaging until the bench is ready (§13.5).
+
+**Before power.**
+
+1. *Identity.* Part number, serial number and revision against the purchase order; certificate of conformity present and for this serial number.
+2. *Option sheet.* The option sheet as delivered against the option sheet as ordered, line by line. A difference is a nonconformance, whichever way it goes.
+3. *Mechanical.* Mass on a calibrated balance against the datasheet; connector types, their heights and keying; hole pattern and board outline against the drawing; component height against the stack pitch.
+4. *Visual.* Workmanship under magnification to the criteria of Chapter 13: solder joints, coating coverage, staking, damage in transport.
+5. *Unpowered electrical measurements,* each recorded as a value:
+   - resistance and capacitance from each mounting hole to the board's 0 V, which shows whether the holes are tied directly, through a resistor and capacitor, or left open, and sets the board's grounding class (§13.8);
+   - resistance between the two lines of each CAN bus, which shows a fitted termination (about 120 Ω for one; a stack with two reads about 60 Ω and with three about 40 Ω);
+   - resistance from each I²C line to its supply rail, which shows fitted pull-ups;
+   - resistance from each supply pin of the stack connector to 0 V, to catch a short before power is applied;
+   - continuity of any inhibit or kill-switch path the option sheet declares, in both switch states (§8.3.3).
+
+**First power.** The board is powered alone, from a bench supply with its current limit set just above the datasheet's quiescent current, through an adapter or a test motherboard that connects only the pins the board's documents declare. It is never powered for the first time in the stack. Supply current is recorded at switch-on and after it settles, and each output rail is measured against its tolerance before anything is connected to it.
+
+**Function.** The vendor's acceptance test report is repeated as far as the project's equipment allows: communication on each bus at the declared address, each telemetry channel read back, each switchable output exercised. The firmware version is read back and recorded. Results are compared with the vendor's report for this serial number, and a difference outside the vendor's stated tolerance is a nonconformance.
+
+**Record and decision.** The measurements go into the logbook and the dossier (Appendix D.5), and the board receives an acceptance tag only when every step is closed. A board fails acceptance if its identity or options differ from the order, if any unpowered measurement contradicts its documents, if its supply current or rails are out of tolerance, or if a function of the acceptance report cannot be repeated. A failed board is segregated and goes to the nonconformance review board (§15.1); returning it to the vendor is a disposition like any other and is recorded.
+
+The whole sequence takes a few hours per board. It is the mandatory inspection point "at board delivery" of the PA plan (Chapter 1), and it is the only point at which several stack-level hazards can be found on one board at a time.
+
+*[Source: sequence is this book's, built on ECSS-Q-ST-20-10C clause 5 (acceptance of OTS items) and the workmanship criteria of Chapter 13; the stack hazards it screens for (hole ties, multiple terminations, pull-ups, pin conflicts) are those reported in the GenCube survey of vendor option sheets, December 2026; termination arithmetic 120/2 = 60 Ω and 120/3 = 40 Ω]*
+
 ---
 
 ## 15.6 Quality records and the end item data package
@@ -296,7 +323,7 @@ One choice changes the curve. If the project adopted a second magnetometer at CD
 
 ## Summary
 
-Nonconformance control turns found defects into decisions and records. Under ECSS-Q-ST-10-09C Rev.1 the item is marked, segregated and made safe, the NCR is written so that an outsider can understand it, the internal NRB investigates cause and consequence and classifies the nonconformance by the severity of its consequences (major when in doubt), and majors go to the customer within five working days. The five dispositions dispose of the item; corrective and preventive actions dispose of the cause, and an NCR closes only when both are done and verified. The critical-item list runs from a preliminary list at PDR to close-out at AR, with retained items closed by a documented rationale. Alerts carry non-random failures to other users. The NASA Inspector General found that only 16 of 28 surveyed project managers used NASA's lessons database, which argues for capturing lessons at NCR closure and reading them as a review entry criterion. Bought units are controlled through ECSS-Q-ST-20-10C, and every flight item travels with an end item data package. On EOSAT-1, two configuration defects recorded in its own files become worked NCRs, and the 20-item critical-item list (17 from the FMECA, plus a harness item and two limited-life items) is planned to burn down from 20 at PDR to 0 at AR.
+Nonconformance control turns found defects into decisions and records. Under ECSS-Q-ST-10-09C Rev.1 the item is marked, segregated and made safe, the NCR is written so that an outsider can understand it, the internal NRB investigates cause and consequence and classifies the nonconformance by the severity of its consequences (major when in doubt), and majors go to the customer within five working days. The five dispositions dispose of the item; corrective and preventive actions dispose of the cause, and an NCR closes only when both are done and verified. The critical-item list runs from a preliminary list at PDR to close-out at AR, with retained items closed by a documented rationale. Alerts carry non-random failures to other users. The NASA Inspector General found that only 16 of 28 surveyed project managers used NASA's lessons database, which argues for capturing lessons at NCR closure and reading them as a review entry criterion. Bought units are controlled through ECSS-Q-ST-20-10C, and every flight item travels with an end item data package. On EOSAT-1, two configuration defects recorded in its own files become worked NCRs, and the 20-item critical-item list (17 from the FMECA, plus a harness item and two limited-life items) is planned to burn down from 20 at PDR to 0 at AR. A catalogue board is accepted through a written incoming inspection: identity and options against the order, unpowered measurements of hole ties, terminations and pull-ups, first power alone on a current-limited supply, and the vendor's acceptance test repeated, with the results in the logbook and the dossier.
 
 ---
 

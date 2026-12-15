@@ -108,6 +108,7 @@ def generate_bom_from_elements(
         line.update({
             "export_control": ec["summary"], "eccn": ec["eccn"], "origin": ec["origin"],
             "permit": ec["permit"], "export_controlled": ec["controlled"], "export_rules": ec["rules"],
+            "export_permit_check": ec["permit_check"],
             "cgp": ec["cgp"]["status"], "cgp_basis": "; ".join(x for x in (ec["cgp"]["schedule"], ec["cgp"]["ecl"]) if x),
             "lead_time_weeks": lt["max_weeks"], "lead_time_min_weeks": lt["min_weeks"],
             "lead_time_source": lt["source"], "allowance": False,
@@ -210,6 +211,13 @@ def generate_bom_from_elements(
         "export_control": [{"line": l["line"], "name": l["name"], "manufacturer": l["manufacturer"],
                             "eccn": l["eccn"], "origin": l["origin"], "permit": l["permit"],
                             "rules": l["export_rules"]} for l in controlled],
+        # ruling 7: parts that need a permit check (star tracker, propulsion, GNSS), listed apart
+        # from the controlled parts because the check is not a classification
+        "export_permit_check": [{"line": l["line"], "name": l["name"], "manufacturer": l["manufacturer"],
+                                 "eccn": l["eccn"], "permit": l["permit"],
+                                 "rules": [r for r in l["export_rules"] if r in PERMIT_CHECK_RULES]}
+                                for l in lines if l.get("export_permit_check")],
+        "legal_notice": legal_notice_for_bom(),
         "long_lead": [{"line": l["line"], "name": l["name"], "item_id": l["item_id"],
                        "min_weeks": l["lead_time_min_weeks"], "max_weeks": l["lead_time_weeks"],
                        "source": l["lead_time_source"]} for l in long_lead],
@@ -401,6 +409,7 @@ def generate_bom(
             "mean_trl": round(sum(l["trl"] for l in lines) / max(len(lines), 1), 1),
         },
         "procurement_notes": _procurement_notes(lines, categories_missing, itar_items),
+        "legal_notice": legal_notice_for_bom(),
     }
 
 
@@ -531,7 +540,13 @@ def _standard_hardware(form_factor: str) -> list[dict]:
 
 def _procurement_notes(lines: list, missing: list, itar: list, controlled: list | None = None,
                        cgp: list | None = None) -> list[str]:
+    from spacecdf_common.legal_notice import LEGAL_NOTICE_EN
     notes = []
+    rules = {r["id"]: r for r in EXPORT_RULES}
+    for l in lines:
+        for rid in l.get("export_rules") or []:
+            if rid in ("EC-STARTRACKER", "EC-PROPULSION-EXPORT"):
+                notes.append(f"EXPORT PERMIT CHECK: {l['name']} — {rules[rid]['label']}; {rules[rid]['permit']}")
     if missing:
         notes.append(f"WARNING: {len(missing)} categories not yet selected: {', '.join(missing)}")
     if itar:
@@ -555,6 +570,7 @@ def _procurement_notes(lines: list, missing: list, itar: list, controlled: list 
         notes.append(f"TRL RISK: {len(low_trl)} component(s) below TRL 7: {', '.join(names)} — qualification needed")
     notes.append("All prices are estimates. Request formal quotations from vendors before commitment.")
     notes.append("Lead times are typical — confirm with vendor for current availability.")
+    notes.append(LEGAL_NOTICE_EN)
     return notes
 
 
@@ -568,9 +584,44 @@ EXPORT_RULES: list[dict[str, Any]] = [
     {"id": "EC-5A002", "eccn": "5A002",
      "label": "Radio with encryption of more than 56 bits (AES): Wassenaar 5A002 / Canada ECL 1-5.A.2",
      "permit": "check the cryptography note (5A002 Note 3) or a general authorisation"},
-    {"id": "EC-GNSS", "eccn": "7A994 / 7A105",
-     "label": "GNSS receiver: 7A105 (MTCR) when the COCOM speed and altitude limits are removed, else 7A994",
-     "permit": "confirm the firmware limits with the vendor; space use needs the limits removed"},
+    {"id": "EC-GNSS", "eccn": "7A994 / 7A105 / 7A005 (to verify)",
+     "label": ("GNSS receiver: Canada ECL Group 5, item 5504(a)(i), which points to 1-7.A.5 (Wassenaar 7A005: "
+               "government decryption or adaptive antennas); 7A105 (MTCR) covers launch-vehicle and "
+               "high-speed airborne receivers; else 7A994. Which entry applies to a receiver with the "
+               "speed and altitude limits removed is to verify with the vendor and the Guide"),
+     "label_fr": ("Récepteur GNSS : LMTEC du Canada, groupe 5, article 5504(a)(i), qui renvoie à 1-7.A.5 "
+                  "(Wassenaar 7A005 : déchiffrement gouvernemental ou antennes adaptatives) ; 7A105 (RCTM) "
+                  "vise les récepteurs de lanceurs et les récepteurs aéroportés rapides ; sinon 7A994. La "
+                  "rubrique applicable à un récepteur dont les limites de vitesse et d’altitude sont levées "
+                  "est à vérifier auprès du fournisseur et dans le Guide"),
+     "permit": "confirm the firmware limits and the entry with the vendor; space use needs the limits removed",
+     "permit_fr": ("confirmer les limites du micrologiciel et la rubrique auprès du fournisseur ; l’utilisation "
+                   "en orbite exige la levée des limites")},
+    # Ruling 7 of 15 December 2026 (findings K-12, K-13, E-01): a permit check, never a classification.
+    # The text names the entry only; no technical data. To be confirmed against the current Guide.
+    {"id": "EC-STARTRACKER", "eccn": "7A004 / ECL 1-7.A.4 (permit check)",
+     "label": ("Star tracker with a stated accuracy of 20 arc seconds or better: Canada ECL 1-7.A.4 "
+               "(Wassenaar 7A004); to be confirmed against the current Guide"),
+     "label_fr": ("Viseur d’étoiles dont la précision annoncée est de 20 secondes d’arc ou mieux : LMTEC du "
+                  "Canada 1-7.A.4 (Wassenaar 7A004) ; à confirmer dans le Guide en vigueur"),
+     "permit": ("permit check before any export or transfer abroad; get the supplier's classification in "
+                "writing and review design detail before it is published"),
+     "permit_fr": ("vérification de licence avant toute exportation ou tout transfert à l’étranger ; obtenir "
+                   "par écrit le classement du fournisseur et faire examiner les détails de conception avant "
+                   "publication"),
+     "severity": "MEDIUM"},
+    {"id": "EC-PROPULSION-EXPORT", "eccn": "ECL Group 5, 5504(a)(ii) (permit check)",
+     "label": ("Spacecraft propulsion unit, electric or chemical: Canada ECL Group 5, item 5504(a)(ii) "
+               "(Guide 1-9.A.4 to 1-9.A.11), permit for every destination but the United States; whether "
+               "this unit is caught needs the text of the entry"),
+     "label_fr": ("Unité de propulsion d’engin spatial, électrique ou chimique : LMTEC du Canada, groupe 5, "
+                  "article 5504(a)(ii) (Guide 1-9.A.4 à 1-9.A.11), licence pour toute destination sauf les "
+                  "États-Unis ; il faut lire le texte de la rubrique pour savoir si cette unité est visée"),
+     "permit": ("permit check before any export or transfer abroad; get the supplier's classification in "
+                "writing"),
+     "permit_fr": ("vérification de licence avant toute exportation ou tout transfert à l’étranger ; obtenir "
+                   "par écrit le classement du fournisseur"),
+     "severity": "MEDIUM"},
     # Controlled Goods Program (Canada): the Defence Production Act schedule, read as in L1 §8.3.4 and
     # docs/compliance/CGP_EXPORT_REVIEW.md (services/cgp.py). A hit is a controlled good in Canada.
     {"id": "EC-CGP-PROP", "eccn": "",
@@ -599,6 +650,9 @@ EXPORT_RULES: list[dict[str, Any]] = [
      "us_regime": "USML (ITAR, 22 CFR 121.1)",
      "canadian_regime": "Defence Production Act schedule s. 2 (Controlled Goods Program)", "severity": "HIGH"},
 ]
+
+#: Rules that ask for a permit check without stating that the part is controlled.
+PERMIT_CHECK_RULES = ("EC-STARTRACKER", "EC-PROPULSION-EXPORT", "EC-GNSS")
 
 _CGP_RULES = ("EC-CGP-PROP", "EC-CGP-PROPELLANT", "EC-CGP-5504G", "EC-CGP-ITAR")
 
@@ -701,6 +755,11 @@ def export_control_of(comp: dict, parent: dict | None = None) -> dict[str, Any]:
         rules.append("EC-5A002")
     if cat in ("gps_receiver", "gps_receivers") or any(w in text for w in ("gnss", "gps")):
         rules.append("EC-GNSS")
+    # Export flags of the KB (ruling 7): star trackers of 20 arc seconds or better and propulsion
+    # units. The KB record's own ``export`` block wins; else the rule is applied to the element.
+    flag = _export_flag(comp, kb, cat)
+    if flag and flag.get("rule") in ("EC-STARTRACKER", "EC-PROPULSION-EXPORT") and flag["rule"] not in rules:
+        rules.append(flag["rule"])
     cgp = cgp_of(comp, kb)
     rules += [r for r in cgp.pop("rules") if r not in rules]
 
@@ -722,7 +781,30 @@ def export_control_of(comp: dict, parent: dict | None = None) -> dict[str, Any]:
     summary = (eccn or "to classify") if (controlled or [r for r in rules if r != "EC-US-ORIGIN"]) \
         else ("EAR" if us else "none")
     return {"eccn": eccn, "origin": origin, "permit": permit, "controlled": controlled, "rules": rules,
-            "summary": summary, "cgp": cgp, "cgp_controlled": cgp["status"] == "controlled_good"}
+            "summary": summary, "cgp": cgp, "cgp_controlled": cgp["status"] == "controlled_good",
+            "permit_check": any(r in PERMIT_CHECK_RULES for r in rules), "export_flag": flag}
+
+
+def _export_flag(comp: dict, kb: dict, cat: str) -> dict | None:
+    """The KB export block of a part (``spacecdf_kb.status.export_flag``), from the KB record or,
+    for a part with no KB record, from the element's own category, type and performance."""
+    try:
+        from spacecdf_kb.status import export_flag
+    except ImportError:  # pragma: no cover — the KB package is installed with the server
+        return None
+    if isinstance(kb.get("export"), dict) and kb["export"]:
+        return kb["export"]
+    probe = {"category": cat or str(comp.get("category") or ""), "type": kb.get("type") or comp.get("type") or "",
+             "performance": {**_perf(kb), **_perf(comp)}}
+    if isinstance(_perf(comp).get("export"), dict):
+        probe["export"] = _perf(comp)["export"]
+    return export_flag(probe)
+
+
+def legal_notice_for_bom() -> dict[str, str]:
+    """The shared legal notice (both languages) attached to every BOM and export listing."""
+    from spacecdf_common.legal_notice import legal_notice_block
+    return legal_notice_block()
 
 
 def lead_time_of(comp: dict) -> dict[str, Any]:
@@ -786,10 +868,12 @@ def export_assessment_flags(elements: list[dict]) -> list[dict[str, Any]]:
         out.append({
             "flag": rid.replace("EC-", "PART_").replace("-", "_"),
             "severity": r.get("severity") or ("MEDIUM" if rid in ("EC-6A003", "EC-5A002") else "LOW"),
+            "permit_check": rid in PERMIT_CHECK_RULES,
             "parameter": f"{len(comps)} part(s): " + ", ".join(c["component"] for c in comps),
             "detail": r["label"],
             "us_regime": r.get("us_regime") or (f"ECCN {r['eccn']}" if r.get("eccn") and rid not in _CGP_RULES else ""),
             "canadian_regime": r.get("canadian_regime") or "Export Control List (Canada), same Wassenaar category",
             "action": r["permit"], "components": comps, "auto_populated": True,
+            "detail_fr": r.get("label_fr") or "", "action_fr": r.get("permit_fr") or "",
         })
     return out

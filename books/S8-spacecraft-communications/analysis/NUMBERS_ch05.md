@@ -4,7 +4,7 @@ Every computed number in `chapters/05_coding_and_framing.md`. Scripts run 2026-1
 
 ## Frame and expansion — `ch05_frame_expansion.py`
 
-Inputs: `rfsim.yaml` `ccsds.tm_frame_length` 1115, `fecf_present`, `rs_enabled`; `ttc.yaml` `tm_rate_tiers`; SRRC 0.35 (`rfsim.yaml` `rrc_rolloff`); 6-byte header, 2-byte FECF, 4-byte ASM (CCSDS132/131); 1378.5 bit/s HK packets (`ttc.yaml` comment).
+Inputs: `rfsim.yaml` `ccsds.tm_frame_length` 1115, `fecf_present`, `rs_enabled`; `ttc.yaml` `tm_rate_tiers`; SRRC 0.35 (`rfsim.yaml` `rrc_rolloff`); 6-byte header, 2-byte FECF, 4-byte ASM (CCSDS132/131); 1759.4 bit/s HK packets (summed from `telemetry/hk_structures.yaml`; changed 2026-12-15 from the 1378.5 of the `ttc.yaml` comment).
 
 | Quantity | Value | Unit | Label | Independent check |
 |---|---|---|---|---|
@@ -17,7 +17,7 @@ Inputs: `rfsim.yaml` `ccsds.tm_frame_length` 1115, `fecf_present`, `rs_enabled`;
 | Symbol rate SAFE / LOW / HIGH | 2310.7 / 36 972.0 / 73 944.0 | sym/s | C | S1 2303.5 / 36 856.4 / 73 712.7 × 1.00314 |
 | Occupied BW SAFE / LOW / HIGH | 3.12 / 49.91 / 99.82 | kHz | C | manual §2.4 3.1 / 49.8 / 99.5 (no ASM) |
 | Frame period SAFE / LOW / HIGH | 8.856 / 0.553 / 0.069 | s | C | 1107 × 8 / rate |
-| HK channel rate (S1 factor / with ASM) | 1587.7 / 1592.7 | bit/s | C | manual's 1588 bit/s |
+| HK channel rate (S1 factor / with ASM) | 2026.4 / 2032.8 | bit/s | C | S7 H1c 2026.4 and Table 5.4 2032.8 |
 | Transition density idle / randomised | 0.040 / 0.498 | — | C | random data limit 0.5 |
 | Header+FECF overhead 1115 B / 223 B | 0.72 / 3.59 | % | C | 8/1115, 8/223 |
 

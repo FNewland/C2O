@@ -361,7 +361,8 @@ Script: `analysis/ch08_safety.py` (run 2026-12-01; numpy, PyYAML). Rerun: `pytho
 | 2 L at 10 bar: iso / adi He | 4579 / 1799 (pV 2000 J; 2.85 × EOSAT-1 iso) | J | [C] | Problem 8.3 | – |
 | Inadvertent operation, q = 1e-3 [A] | 1e-3 / 1e-6 / 1e-9 (1, 2, 3 inhibits) | – | [C] | independent | – |
 | With β = 0.05 [A] | 2: 5.09e-5; 3: 5.00e-5 | – | [C] | β-factor | common term βq = 5e-5 dominates |
-| Independent hardware inhibits in dispenser | S-band TX 3; UHF beacon 2; deployables 3; propulsion 5 | – | [C] | eps.yaml, ttc.yaml, prop.yaml, X8 | CDS 2.3.7/2.3.8/2.1.4 require 3 |
+| Independent hardware inhibits in dispenser | S-band TX 3 (4 listed); UHF beacon 3; deployables 3 (4 listed); propulsion 3 (6 listed). Rerun 2026-12-15 on the series chain of three separation switches, one in the return (before: beacon 2 with two switches) | – | [C] | eps.yaml, ttc.yaml, prop.yaml, X8 | CDS 2.3.7/2.3.8/2.1.4 require 3 |
+| Battery nameplate energy against the 100 Wh figure (added 2026-12-15) | 100.8 Wh nameplate (S3: 3.5 Ah × 3.6 V × 8); 100.0 Wh configured; excess 0.8 Wh | Wh | [K] | S3 Chapter 6; `eps.yaml` `capacity_wh` | 3.5 × 3.6 × 8 = 100.8 by hand. The 6U specification clause (3.1.5) is to be read and confirmed with the launch provider |
 | Separation timer vs CDS 2.4.5 | 30 vs 45 (shortfall 15) | min | [C] | `simulation.yaml` 1800 s | series-baseline finding (V1/V2) |
 
 ### D4 — Number log, Chapter 9 (EEE parts)
@@ -459,7 +460,8 @@ Scripts: `analysis/ch10_derating.py`, `analysis/ch10_wca.py` (run 2026-12-01). L
 | Heater trip voltage (P10.8) | 51.8 | V | [C] | 0.5 × 103.68 |
 | MOSFET VDS stress; loss (heater) | 0.34; 1.62 mW | — | [C] | 0.328² × 0.0151 |
 | Cooler line: I, loss, stress (P10.2) | 0.540 A, 4.4 mW, 0.34 | — | [C] | 15.0/27.8 |
-| Line currents vs trips | Table 10.2; min margin 1.49 (prop) | — | [C] | Constant-power I = P/V checked at 24 V gives larger currents, all still below trips |
+| Line currents vs trips | Table 10.2; min margin 1.27 (prop, 82 W iodine line; 1.49 was the former 14 W line) | — | [C] | Constant-power I = P/V checked at 24 V gives larger currents, all still below trips |
+| Unit input range against the bus, `prop` (thruster 12–28 V) and `ttc_tx` (transceiver 11–28 V); added 2026-12-15 | stress ratio on the stated maximum 1.214 at the 34.0 V flag, 1.200 at 33.6 V, 1.029 at 28.8 V; bus ≤ 28.0 V only below 41.7 % SoC; lines closed above 26.1 V (21.9 %) and 27.2 V (33.3 %) | — | [C] | 34.0/28 = 1.214 by hand; (28.0 − 24.0)/0.096 = 41.7 %. Ranges: NPT30-I2 product sheet 2021 and the `eps.yaml` comment, both to be confirmed against the documents in force |
 | Divider k; full scale; LSB | 0.069767; 35.83 V; 8.75 mV | — | [C] | 25.5/365.5 |
 | Resistor / reference worst tolerance | 0.3125 % / 0.295 % | — | [C] | Hand sums |
 | WCA @ 26.1 V: EVA | −0.250 / +0.252 | V | [C] | Hand estimate 0.251 V |
@@ -507,6 +509,9 @@ Script: `analysis/ch11_rha.py` (run 2026-12-01), which imports the SpaceCDF scre
 | RDM screening: same parts | 55.56 / 9.26 / 3.70 | — | [C] | 20/5.4 |
 | TIDS needed for RDM 2 / 1.2 at upper bound | 33.4 / 20.1 | krad(Si) | [C] | 2 × 16.71; 1.2 × 16.71 |
 | Max 3-y dose for X-4 to give RDM 2 | 10.0 (3.33 krad/y) | krad(Si) | [C] | 20/2 |
+| D3's computed 3-y doses (read from D3 result files; added 2026-12-15) | 6.82 solid sphere 2.5 mm; 2.91 sector at OBC; 10.61 solid sphere at the 1.88 mm minimum | krad(Si) | [K] D3 | D3 Table 6.5 prints 6.82, 2.91, 10.6 |
+| RDM on D3's doses: GR712RC / INA901-SP / COTS 20 krad | 43.98 / 7.33 / 2.93 (2.5 mm); 103.21 / 17.20 / 6.88 (sector); 28.27 / 4.71 / 1.88 (minimum) | — | [C] | 20/6.82 = 2.93; 20/10.61 = 1.88; D3 prints 6.9 for the sector case |
+| D4-DR-09 condition (3-y dose ≤ 10 krad(Si)) | met at 2.5 mm (6.82); not met at the 1.88 mm minimum (10.61) | — | [C] | — |
 | Panel Al-equivalent px / py / pz / mz | 1.88 / 1.92 / 1.97 / 2.46 | mm | [C] | 0.508 g/cm² ÷ 2.70 g/cm³; baseline 0.675 g/cm² |
 | SEL: ΔI bus; rail power | 0.040 A; 0.99 W | — | [C] | 3.3 × 0.3 / (0.85 × 28.8) |
 | Payload I nominal; headroom; fraction | 0.191 A; 2.309 A; 0.018 | — | [C] | 5.5/28.8 |
@@ -589,7 +594,7 @@ Labels: [C] calculated, [P] published value, [A] assumption.
 |---|---|---|---|---|
 | Worst-case and 28 V line currents | Table 13.4 | A | [C] | Identical to `ch10_derating.py` line table (independent implementation) |
 | Worst line current | 0.540 (fpa_cooler at 27.8 V) | A | [C] | 15/27.8 by hand |
-| Trip / current at 28 V | 1.60 (prop) to 12.73 (payload); trip / worst 1.49 (prop) to 12.91 (payload) | — | [C] | 2.5/(5.5/28) = 12.73 by hand |
+| Trip / current at 28 V | 1.37 (prop) to 12.73 (payload); trip / worst 1.27 (prop) to 12.91 (payload) (values of Tables 10.2 and 13.x since the iodine baseline; 1.60 and 1.49 were the former module's) | — | [C] | 2.5/(5.5/28) = 12.73 by hand |
 | 24 AWG derated, N = 18, 200 °C | 2.35 | A | [C] | 4.7 × 0.5 |
 | 24 AWG derated, N = 18, 150 °C | 1.53 (1.5275) | A | [C] | 4.7 × 0.65 × 0.5 |
 | 22 AWG derated, N = 18, 200 / 150 °C | 3.25 / 2.11 | A | [C] | 6.5 × 0.5; × 0.65 |

@@ -84,7 +84,7 @@ whose diagonal gives each parameter's standard uncertainty and whose normalised 
 
 *Measurements.* Steady temperatures at 14 thermocouple nodes (six panels, structure, OBC, battery, transceiver, imager, AOCS, propulsion module, iodine reservoir) plus the battery heater duty, with Gaussian noise σ_T = 0.25 K (X5, ±0.5 K read as two standard deviations) and a fixed random seed. The true heater duties are 0 % (hot), 9.99 % (cold) and 45.54 % (survival).
 
-*Book model.* The independent code `analysis/ch13_netlib.py`, with 12 parameter multipliers: ten conductance groups, the internal radiative couplings as one group, and the external emittance of the six body faces. Started from a deliberately wrong set: each conductance multiplier 0.7 or 1.3 (±30 %), the internal radiation ×1.3, and the external emittance ×0.92 (an 8 % error, which is already large for a measured coating).
+*Book model.* The independent code `analysis/ch13_netlib.py`, with 12 parameter multipliers: ten conductance groups, the internal radiative couplings as one group, and the external emittance of the six body faces. Started from a deliberately wrong set: each conductance multiplier 0.7 or 1.3 (±30 %), the internal radiation ×1.3, and the external emittance ×0.92 (an 8 % error, which is already large for a measured coating). A start of ±30 % is mild for joints. Section 5.6 shows that the conductance of a board stack, and perhaps of a battery mount, can be wrong by a factor of ten before test, and the bounds of ×0.3 to ×3 used in the adjustment below would not contain such an error. Problem 14.8 follows that case through.
 
 *Step 1, code check.* At the true parameters the two codes agree to 2.8 × 10⁻¹² K in temperature and 2.2 × 10⁻¹³ W in heater power. The test article and the model solve the same physics; any disagreement below is parameter error.
 
@@ -238,6 +238,8 @@ Correlation adjusts a thermal model's uncertain parameters until its predictions
 
 **14.7** Propose a balance case that would separate the battery's +Y mount from its structure mount, and explain which sensor carries the information.
 
+**14.8** Suppose the real OBC-to-structure conductance were 0.06 W/K, a tenth of the 0.6 W/K the model starts from (finding S2-DR-20). (a) Could the adjustment of Worked example 14.1, with its bounds of ×0.3 to ×3, reach the true value? (b) Which measurement would show the error before any fitting, and how large would it be with the OBC dissipating 3 W and a radiative coupling of 0.0543 W/K?
+
 ### Answers
 
 **14.1** Mean +1.39 K (fails ±1.0 °C); standard deviation 2.08 K (passes < 2.5 °C); one error above 5 K (5.6 K, must be justified); duty error 5 points (at the limit; fails "within 5 %" if read strictly).
@@ -247,6 +249,7 @@ Correlation adjusts a thermal model's uncertain parameters until its predictions
 **14.5** 94.5 samples per orbit, about 33 in eclipse. In sunlight a conductance error looks like an absorptance error; the eclipse cooling rate depends on C/(G + 4εσAT³) alone.
 **14.6** A factor of 2.05 either way. The internal-radiation column of the sensitivity matrix is small for every sensor, while the emittance column moves every node by 5–7 K per 10 %.
 **14.7** One possible answer: repeat a stable cold case with an extra heater on the +Y face. The +Y mount then carries more heat than the structure mount, and the battery heater duty (not the battery temperature, which is held) carries the information.
+**14.8** (a) No. A factor of 0.1 lies outside the lower bound of 0.3, so the fit would stop at 0.18 W/K and spread the remaining error over other parameters; the bounds must cover the range of the finding, 0.03 to 0.6 W/K, a factor of 0.05. (b) The OBC thermocouple in any case with the OBC powered: its rise above the structure would be 3/(0.06 + 0.0543) = 26.2 K against the 4.59 K predicted, an error of 21.7 K that no other parameter of the model can produce at that sensor alone.
 
 ## References
 

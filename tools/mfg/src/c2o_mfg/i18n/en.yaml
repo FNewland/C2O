@@ -116,3 +116,8 @@ mfg.check.discrepancies: every discrepancy is covered by an NCR or an approved R
 mfg.check.measured_mass: measured mass agrees with the as-built roll-up
 mfg.check.ci_ready: configuration items ready to integrate
 mfg.check.abcl_covered: ABCL discrepancies covered
+# Shared legal notice (owner ruling 2; wording approved by the owner on 15 December 2026).
+# The text sits between the markers so a script can replace it.
+# <!-- legal-notice:v1 -->
+mfg.legal_notice: "Notice. This material is provided for education. Its statements about law, licensing, spectrum, export control and other regulatory matters give the author's understanding on the date of writing. They are not legal advice, they are not guaranteed to be correct or current, and no legal or export-control office has reviewed them. Before acting on any of them, read the current text of the law or procedure and confirm with the authority concerned."
+# <!-- /legal-notice:v1 -->

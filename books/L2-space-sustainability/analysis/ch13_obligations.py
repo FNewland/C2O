@@ -51,7 +51,10 @@ def main():
     campaign_days = 31      # [ASSUMPTION: NOM-014 ~460 arcs over 30.1 days + a GPS orbit check]
     passivation_days = 2    # [ASSUMPTION: EOL-001 and EOL-002 in one or two days of passes]
     decom = eool + timedelta(days=campaign_days + passivation_days)
-    ised_d19_applies_from = date(2028, 4, 1)   # SMSE-009-26 April 2026 + 2 yr (D19; O1 Ch 19)
+    # SMSE-009-26 D19: two years after publication. L1 section 12.2.4 carries two candidate dates,
+    # 1 April 2028 (header date) and 23 June 2028 (page-modified date); both are kept here.
+    ised_d19_applies_from = date(2028, 4, 1)
+    ised_d19_applies_from_late = date(2028, 6, 23)
     fcc_applies_from = date(2024, 9, 29)       # FCC 22-74: launched after 29 Sep 2024
 
     timeline = {
@@ -80,6 +83,9 @@ def main():
         "timeline": {k: str(v) for k, v in timeline.items()},
         "ised_d19_applies_to_launches_from": str(ised_d19_applies_from),
         "eosat1_launch_months_before_d19": months_before_d19,
+        "ised_d19_applies_to_launches_from_late": str(ised_d19_applies_from_late),
+        "eosat1_launch_months_before_d19_late": (ised_d19_applies_from_late.year - t0.year) * 12 +
+        (ised_d19_applies_from_late.month - t0.month),
         "fcc_5yr_applies_to_launches_after": str(fcc_applies_from),
         "eosat1_after_fcc_date": t0 > fcc_applies_from,
         "margin_to_5yr_deadline_solmin_days": margin_solmin_days,
@@ -94,8 +100,10 @@ def main():
             ["ECSS-U-AS-10C Rev.2 (ISO 24113:2023)", 2024.11, 25, "9 Feb 2024"],
             ["IADC-02-01 Rev. 4", 2025.04, 25, "16 Jan 2025"],
             ["ISED SMSE-009-26 (decided)", 2026.29, 5, "April 2026"],
-            ["ISED SMSE-009-26 (applies, D19)", 2028.25, 5, "launches from about April 2028"],
+            ["ISED SMSE-009-26 (applies, D19)", 2028.25, 5, "launches from 1 April or 23 June 2028 (L1 12.2.4)"],
         ],
+        # second candidate date of D19, drawn as the end of a bar from the first: 23 June 2028
+        "fig13_2_d19_late_year": round(2028 + (date(2028, 6, 23) - date(2028, 1, 1)).days / 366.0, 2),
     }
     # ---- Zero Debris Charter 99 % target vs the Chapter 6 series model (X-6, WE 6.5)
     import math

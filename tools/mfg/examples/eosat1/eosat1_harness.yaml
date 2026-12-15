@@ -3,6 +3,18 @@ title: EOSAT-1 PFM main harness (power distribution, data, heaters, thermistors,
 source: '[ASSUMPTION] wire list and lengths are engineering estimates for the 6U layout (geometry.yaml bus 100 x 226 x 366
   mm); C2O T25 example'
 prefix: EO1-1190
+# Reconciliation with the routed harness of tools/harness (examples/eosat1/eosat1_harness.yaml,
+# `c2o-harness mass`). The configuration states no harness mass: tcs.yaml carries the harness
+# inside the 3.2 kg structure node, and the parts list takes the structure as that node less this
+# wire list. A test in tools/mfg/tests keeps the figure below equal to the harness tool's result.
+design_reference:
+  mass: 0.1580 kg
+  source: "tools/harness examples/eosat1/eosat1_harness.yaml, mass roll-up total (routed net list, engineering estimate)"
+  scope: >
+    this wire list also holds the battery-to-PCDU wires, the wing harness, the separation-switch,
+    heater and thermistor wiring, 20 connectors with crimp contacts and a 10 % service loop on
+    estimated lengths; the routed case omits the array, SADA and battery-to-PDM harness (its
+    finding H-F9), takes lengths from the trunk graph and adds shields, coax and ties
 service_loop: 0.1
 wire_types:
   W22:

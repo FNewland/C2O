@@ -1,5 +1,29 @@
 # S6 — Change log
 
+## 2026-12-15 — Owner rulings of 15 December 2026: findings recorded between volumes
+
+- **OBC hot limit.** §1.3.3 (Worked example 1.1, step 6) and the paragraph of Appendix E on series findings state that the +70 °C red and 65 °C FDIR values quoted from `mcs/limits.yaml` and `fdir.yaml` disagree with `tcs.yaml`, which owns the limit at +50 / +60 °C (S2-DR-21). R-OBC-06 is unchanged.
+- **Chapters 5 and 6 rerun.** `ch05_memory_map.py`, `ch05_problems.py`, `ch05_secded.py`, `ch06_can_load.py`, `ch06_problems.py` rerun, all exit 0. SID 9 is 44/63 octets; all-structures figures changed: 219.925 B/s (text: 220), 1 241 cycles (was 1 238), 23.8 frames/s (23.6), 2 526 to 3 069 bit/s (2 517 to 3 057), 176.2 data bytes/s (175.7), 2.5 % at 125 kbit/s (2.4 %). `analysis/NUMBERS_ch05.md`, `NUMBERS_ch06.md` regenerated (hand-added note of 15 December kept) and the same rows replaced in `NUMBERS.md`. Default-structure values and problem answers unchanged. Figures 5.3 and 6.2 not redrawn.
+
+## 2026-12-15 — Review against the GenCube research and the owner rulings of 15 December
+
+Findings of `15c_books_S5_S6_S7_S8.md` (S6 rows) applied. English only: no French copy of this volume exists.
+
+- **Legal notice (S6-15).** Series notice added to `00_front_matter.md` between the `legal-notice:v1` markers, under `# Notice`; pointer in §10.2.2.
+- **Export statements (S6-13, S6-14).** §10.2.2: the item 5504.2.g paragraph number and thresholds marked to be confirmed against SOR/89-202; new paragraph on the EU export side of the GR712RC, marked to be confirmed with the seller.
+- **Wet mass (S6-18).** 12.378 kg in the front matter and §1.3.1 (`prop.yaml`).
+- **Command sets (S6-11).** §2.1.2 reworded: the command set is the maker's own and often available only under its terms.
+- **CANopen (S6-12).** Removed from the EOSAT-1 baseline, following the configuration, which names a dual CAN bus and no higher layer (nothing in `sim/` or S7 implements an object dictionary). §6.2.3 keeps CANopen as the optional higher layer of ECSS-E-ST-50-15C and says where it fits; Table 6.3, Appendix A and extension E6 no longer specify it. The status of the layer in the standard is marked to be confirmed against its body.
+- **Stack mounting (S6-10).** §13.4.1, Figure 13.3 (caption and script label, figure regenerated), Appendix A and extensions E10/E10-d now say four corner standoffs, as S1 Chapter 6 and S2 Chapter 5 do; card-edge clamps are named as a different design that EOSAT-1 does not use.
+- **Stack conductance (S6-05), new finding S6-DR-23.** §13.3.1 and Appendix E: the 5.0 K rise against published measurements near 0.05 W/K; rise at 0.6, 0.30 and 0.05 W/K (5, 10, 60 K) from a new block in `analysis/ch13_junction_temp.py` (rerun); the measurement that would settle it. `tcs.yaml` unchanged (owner ruling). Appendix A row annotated; review checklist row extended.
+- **Grounding (S6-06).** §13.5.2: the mounting-hole tie as an order option and an incoming measurement; classes in new §6.9.5, with V1 Chapter 8 for readings and criteria.
+- **Supply of a bought computer (S6-07).** One sentence in §4.1.
+- **New sections.** §6.8 The stack connector and vendor compatibility (what PC/104 means on a CubeSat; why boards may not stack, by function class; the neutral backbone profile with the GC-A pins and the ISO 17981 common pins in Table 6.5, LibreCube and OreSat as open examples; a pin-by-pin check). §6.9 Bus rules for mixed stacks (CAN terminations, I²C pull-ups, masters and addresses, CSP and makers' protocols, voltage classes, grounding classes). §14.2.1 Adapter and test-bench boards, with a first power-up sequence for bought boards. §3.6.2 and Table 3.6, what arrives with a bought computer (S6-16). Problems 6.9 and 6.10; learning outcome 6 of Chapter 6; pointers from §2.1.2 and §2.5. No maker's pin table is printed.
+- **Not changed.** S6-17 (fine). S6-09: chapters 10 to 12 were not compared, as the research has nothing to test them against. S6-19: see the next item. `sim/` untouched.
+- **Housekeeping rate (S6-19, second pass).** 1 759.4 bit/s with all eleven structures enabled, as S7. The earlier 1 737.0 bit/s counted the SID as one octet (the simulator packs two, as Chapter 5 already said) and predated the four octets added to SID 9. Scripts `analysis/ch01_hk_data_rate.py` (overhead 19 octets; its check now expects 153 octets for SID 2) and `analysis/ch02_trade_can_spw.py` corrected and rerun, exit 0. Text: §1.3.2 (overhead sentence, Table 1.2, 19.00 MB/day, mean 95.6 octets, boot set 847.7 bit/s, manual NOMINAL 16 % higher, beacon 29 octets and size ratio 2.2, S6-DR-01), Worked example 1.1 (1.64 MiB used, 153-octet worst case 2.75 MB), Chapter 1 summary and answers 1.1 and 1.3; §2.4 (3 122 to 3 794 bit/s on the wire, 0.31 to 0.38 %, full-frame estimate 3 711 bit/s) and answer 2.6 (0.62 to 0.76 %); Appendix E row S6-DR-01; `NUMBERS.md`, `analysis/NUMBERS_ch01.md`, `analysis/NUMBERS_ch02.md`. Unchanged: store history (2.17 h, 130 min, factor 1.64), packets per second, answer 1.4, the trade scores. Not rerun: `ch05_*` and `ch06_*` scripts, whose payload figures predate the SID 9 change (see the note at the end of `NUMBERS.md`).
+- **Outline points left for a later pass.** §6.8: an exercise mapping a fictitious board's option sheet onto the profile; a figure of the two headers with the core pins marked. §6.9: a worked CSP address plan. §14.2.1: a drawing of a bench-board position.
+- **To be confirmed (markers in the text).** ISO 17981 full text; status of the CANopen layer in ECSS-E-ST-50-15C; item 5504.2.g paragraph and thresholds; EU general export authorisation exclusions; adapter height; licence terms of makers' development kits; the sources of SOURCES.md §12, which were not re-opened.
+
 ## 2026-12-01 — Planning pass (issue 1)
 
 Research plan prepared; no chapters drafted.

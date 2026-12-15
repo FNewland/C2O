@@ -169,7 +169,7 @@ components:
     operating_temp_c: [-20, 65]
     heritage_missions: []
     performance:
-      export_control: {eccn: not listed (silicon CMOS, verify with vendor), origin: DE}
+      export_control: {eccn: "not listed (silicon CMOS, verify with vendor)", origin: DE}
       sensor: Sony IMX542 CMOS (Pregius S), monochrome, global shutter, type 1.1 (16.8 mm diag)
       spectral_range_nm: [300, 1100]
       bands: [{name: NIR865, center_nm: 875, fwhm_nm: 50, filter: Edmund 86-958}]
@@ -199,7 +199,7 @@ components:
       face: mz
       boresight: [0, 0, -1]
       fov_deg: 16.61
-    estimated: [mass_kg (filter part), cost_keur (CSI-2 variant, lens), trl]
+    estimated: ["mass_kg (filter part)", "cost_keur (CSI-2 variant, lens)", trl]
     notes: >-
       EMVA values from the Allied Vision datasheet. QE at 865 nm is read from the plot and is
       only ~15%, so a two-camera 3U payload meets its SNR targets only after 2x2 binning to the 60 m grid; see

@@ -16,5 +16,5 @@ Script: `analysis/ch08_safety.py` (run 2026-12-01; numpy, PyYAML). Rerun: `pytho
 | 2 L at 10 bar: iso / adi He | 4579 / 1799 (pV 2000 J; 2.85 × EOSAT-1 iso) | J | [C] | Problem 8.3 | – |
 | Inadvertent operation, q = 1e-3 [A] | 1e-3 / 1e-6 / 1e-9 (1, 2, 3 inhibits) | – | [C] | independent | – |
 | With β = 0.05 [A] | 2: 5.09e-5; 3: 5.00e-5 | – | [C] | β-factor | common term βq = 5e-5 dominates |
-| Independent hardware inhibits in dispenser | S-band TX 3; UHF beacon 2; deployables 3; propulsion 5 | – | [C] | eps.yaml, ttc.yaml, prop.yaml, X8 | CDS 2.3.7/2.3.8/2.1.4 require 3 |
+| Independent hardware inhibits in dispenser | S-band TX 3 (4 listed); UHF beacon 3; deployables 3 (4 listed); propulsion 3 (6 listed). Rerun 2026-12-15 on the series chain of three separation switches, one in the return (before: beacon 2 with two switches) | – | [C] | eps.yaml, ttc.yaml, prop.yaml, X8 | CDS 2.3.7/2.3.8/2.1.4 require 3 |
 | Separation timer vs CDS 2.4.5 | 30 vs 45 (shortfall 15) | min | [C] | `simulation.yaml` 1800 s | series-baseline finding (V1/V2) |

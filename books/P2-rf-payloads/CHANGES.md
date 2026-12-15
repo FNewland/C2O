@@ -355,3 +355,18 @@ Drafting logs of the chapter passes, appended by chapter. Provisional finding nu
   provisional numbers in their text: the editor should replace them (not edited here; files owned by another agent).
 - Editor notes: chapter titles of 5–8 are in sentence case, 1–4 and 9–15 in title case; NUMBERS.md H5 HIGH figure and
   assumption A3 to be updated (P2-DR-06; A3 closed by WE14.3); PLAN.md open questions unchanged.
+
+## 2026-12-15 — GenCube review, findings P2-101 to P2-107 and the shared legal notice
+
+Applied from `research/15d_books_V1_V2_L1_L2_P1_P2_O1.md` under the change brief of 15 December 2026. English only (no French copy of this draft volume exists). No number in the volume changed and no script was touched.
+
+- **Notice (P2-107, ruling 2).** Front matter: new "Regulatory statements" paragraph with the shared legal notice between `<!-- legal-notice:v1 -->` markers.
+- **P2-101 (missing).** §1.4.2: receive-only payloads and the filings (the bus licence and ITU filing remain; a passive sensor or receiving assignment can be recorded; ISED's expectation to be confirmed).
+- **Receive-only rules for AIS and ADS-B (owner question 8).** New §1.4.3 "Receiving and using other people's signals": sections 2, 4 and 9 of the *Radiocommunication Act* as read on 15 December 2026, with the application to AIS and ADS-B marked to be confirmed with ISED. The former §1.4.3 is now §1.4.4 (Problem 1.6 reference updated). Appendix D opening, §6.8 and §8.8 point to it.
+- **P2-102 (check).** §1.4.4: the licensing periods given as figures (126 days, 180 days, IARU panel interval, 186 to 547 days before launch) with pointers to L1.
+- **P2-105.** §1.4.4: the microwave radiometer and the GNSS reflectometer placed against the RSSSA definition, with GAC as the decider.
+- **P2-104.** §1.3.1: a free PC/104 slot does not show electrical fit; pointer to S6 and §5.5.1.
+- **P2-103 (missing).** New §5.5.1 "A bought SDR as the payload": the questions to put to the vendor and the status recorded for each answer; no vendor pin table.
+- **P2-106.** New §10.5.4 "Export status of the receiver", with a pointer to L1 Chapter 8; it names Chapter 11's receiver as the same case.
+
+To be confirmed: see SOURCES.md §J. Not done: Chapter 11 has no export paragraph of its own (covered by the last sentence of §10.5.4); Chapter 15 §15.8 was not changed; the second, GenCube-built example (ruling 8).

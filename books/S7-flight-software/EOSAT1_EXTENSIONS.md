@@ -207,7 +207,7 @@ covers the 18 frames needed to keep a 4 kbit/s uplink busy while the downlink is
 | TM operational control field | Present in every frame (OCF flag 1), carrying the CLCW written by the FARM-1 software |
 | TM data field | 1103 octets (1115 − 6 − 4 − 2) |
 
-**Reasoning.** COP-1 needs a CLCW on the downlink. Cost: all-SID housekeeping channel rate 2028.1 → 2035.5 bit/s
+**Reasoning.** COP-1 needs a CLCW on the downlink. Cost: all-SID housekeeping channel rate 2032.8 → 2040.1 bit/s
 (+0.36 %); boot set at SAFE 97.9 % → 98.3 %. Replaces the NUMBERS.md assumption "no OCF, data field 1107" for chapters
 that adopt COP-1. Owner of the radio-side consequences: S8.
 
@@ -288,3 +288,19 @@ These complete extension E-8 (SDLS telecommand authentication), whose field leng
 | X-ch16-2 | Anti-replay window | 8 frames | Tolerates 7 consecutive lost frames; P(run of 8 losses) = 10^-16 at 1 % frame loss | [ASSUMPTION] |
 | X-ch16-3 | Keys | active and standby operational keys, a master key for key change, in protected non-volatile memory with no S6 access; a separate boot-loader key in the boot PROM | Recovery path independent of operational keys (WE16.3) | proposed |
 | X-ch16-4 | Boot-loader channel | unauthenticated set narrowed to TC[17,1], TC[3,27] (SID 11), TC[20,1], OBC_BOOT_APP, OBC_DIAGNOSTIC; the rest of the present boot-loader set authenticated with the PROM key, with an unauthenticated fallback only after a recovery timer of several days without a valid command | WE16.3: 15 of 22 present entries usable for denial, integrity, resource or irreversible attacks | proposed as design-review finding; affects O1 recovery cards |
+
+## Chapter 4 (added 2026-12-15)
+
+### CANopen higher layer on the CAN buses: withdrawn from the baseline
+
+Owner decision of 15 December 2026: CANopen is not part of the EOSAT-1 baseline. The configuration names only a
+dual CAN bus (`manual/04_obdh.md` §3.6) and the error counters `can_a_errors` and `can_b_errors`; it names no
+higher-layer protocol, and S6 has withdrawn the CANopen proposal of its extension E6. An earlier state of this
+file adopted S6 E6; that adoption is withdrawn. §4.4.2 now states that the baseline has no higher layer, and
+keeps the software allocation (OBC as CANopen master, PDO tables generated from the database of Chapter 6, SDO
+transfers under PUS service 2) as an optional extension, labelled as such, for a project that builds its own
+CANopen boards. No configuration value is changed and no number is introduced.
+
+**Open point.** Whether ECSS-E-ST-50-15C requires its CANopen layer or offers it as an option was not read in the
+body of the standard; §4.4.2 carries a to-be-confirmed marker.
+

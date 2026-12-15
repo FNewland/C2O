@@ -257,3 +257,57 @@ def via_skidl(board: Board) -> str:
         finally:
             logging.disable(logging.NOTSET)
             os.chdir(cwd)
+
+
+# ------------------------------------------------------------------ serial buses (added 2026-12-15)
+def bus_types() -> dict:
+    """The bus type rows of ``data/bus_types.yaml`` (i2c, uart, spi, can, rs422)."""
+    import yaml
+    from pathlib import Path
+    doc = yaml.safe_load((Path(__file__).resolve().parent / "data" / "bus_types.yaml").read_text(encoding="utf-8"))
+    if doc.get("schema") != "c2o.pcb.bus_types/1":
+        raise ValueError("data/bus_types.yaml: schema must be c2o.pcb.bus_types/1")
+    return doc["types"]
+
+
+def check_buses(board: "Board", buses: list[dict]) -> list[dict]:
+    """Findings for the declared buses of a board: ``{name, type, nets: {role: net}}``.
+
+    Reported: an unknown type or role (error), a role of the type with no net (error), a net
+    that is not on the board (error), a bus net with fewer than two nodes (warning)."""
+    types = bus_types()
+    nets = board.nets()
+    out = []
+    for i, b in enumerate(buses or []):
+        name = str(b.get("name", f"buses[{i}]"))
+        bad = set(b) - {"name", "type", "nets", "note"}
+        if bad:
+            out.append({"code": "bus_keys", "severity": "error", "message": f"{name}: unknown keys {sorted(bad)}"})
+            continue
+        typ = b.get("type")
+        if typ not in types:
+            out.append({"code": "bus_type", "severity": "error",
+                        "message": f"{name}: unknown bus type {typ!r}; known: {sorted(types)}"})
+            continue
+        t = types[typ]
+        given = dict(b.get("nets") or {})
+        allowed = set(t["roles"]) | set(t.get("optional_roles", []))
+        rep = tuple(t.get("repeated_roles", []))
+        for role in t["roles"]:
+            if role not in given:
+                out.append({"code": "bus_role_missing", "severity": "error",
+                            "message": f"{name} ({typ}): no net for {role}"})
+        if rep and not any(r.rstrip("0123456789") in rep for r in given):
+            out.append({"code": "bus_role_missing", "severity": "error",
+                        "message": f"{name} ({typ}): no net for {rep[0]}"})
+        for role, net in given.items():
+            if role not in allowed and role.rstrip("0123456789") not in rep:
+                out.append({"code": "bus_role", "severity": "error",
+                            "message": f"{name} ({typ}): {role} is not a role of the type"})
+            elif net not in nets:
+                out.append({"code": "bus_net", "severity": "error",
+                            "message": f"{name} ({typ}): net {net} for {role} is not on the board"})
+            elif len(nets[net]) < 2:
+                out.append({"code": "bus_single_node", "severity": "warning",
+                            "message": f"{name} ({typ}): net {net} for {role} has one node"})
+    return out

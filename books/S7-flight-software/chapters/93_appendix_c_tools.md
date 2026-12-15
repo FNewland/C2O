@@ -17,9 +17,9 @@ The benchmark cases therefore exist as checks in the volume's analysis scripts, 
 | TC[17,1] CLTU length | closed form $2 + 8\lceil F/7\rceil + 8$, $F = 18$ | 34 octets | 34 | `ch05_link_overheads.py`, `ch16_sdls_overhead.py` |
 | MEM_LOAD 512 CLTU length (H4b) | closed form, $F = 535$ | 626 octets | 626 | `00_baseline_check.py`, `ch11_patch_uplink.py` |
 | Full-image upload, back to back (H4c) | line-rate bound 1 048.6 s × overhead factor 1.223 | 1 282 s | 1 282.0 s | `ch11_patch_uplink.py`, `ch16_sdls_overhead.py` |
-| HK generation, all SIDs (H1a) | second route: simulator `TMBuilder` packet lengths | 1 755.4 bit/s | 1 755.4 bit/s | `00_baseline_check.py` |
-| Channel rate for H1a (H1c) | identity $(1115/1107)(255/223) = 1.1518$ | 2 021.8 bit/s | 2 021.8 bit/s | `00_baseline_check.py`, `ch05_link_overheads.py` |
-| Same with ASM and CLCW | second method by frame counting | 2 035.5 bit/s | 2 035.5 bit/s | `ch05_link_overheads.py` |
+| HK generation, all SIDs (H1a) | second route: simulator `TMBuilder` packet lengths | 1 759.4 bit/s | 1 759.4 bit/s | `00_baseline_check.py` |
+| Channel rate for H1a (H1c) | identity $(1115/1107)(255/223) = 1.1518$ | 2 026.4 bit/s | 2 026.4 bit/s | `00_baseline_check.py`, `ch05_link_overheads.py` |
+| Same with ASM and CLCW | second method by frame counting | 2 040.1 bit/s | 2 040.1 bit/s | `ch05_link_overheads.py` |
 | SDLS-authenticated MEM_LOAD frame stays within 1 024 octets | CCSDS 232.0-B-4, CCSDS 355.0-B-2 | ≤ 1 024 | 557 | `ch16_sdls_overhead.py` |
 
 *[Source: scripts in `analysis/`, run 2026-12-01; NUMBERS.md and NUMBERS_chNN.md.]*

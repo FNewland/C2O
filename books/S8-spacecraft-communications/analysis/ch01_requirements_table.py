@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import struct
 from pathlib import Path
 
 import yaml
@@ -34,6 +35,15 @@ def load(rel: str) -> dict:
 
 def db(x: float) -> float:
     return 10.0 * math.log10(x)
+
+
+def hk_packet_bps(structures) -> float:
+    """Sum of 8 L/T over the housekeeping structures (S7 NUMBERS H1a method)."""
+    total = 0.0
+    for st in structures:
+        params = sum(struct.calcsize(">" + p["pack_format"]) for p in st["parameters"])
+        total += 8.0 * (6 + 9 + 2 + params + 2) / st["interval_s"]
+    return total
 
 
 def main() -> dict:
@@ -77,8 +87,13 @@ def main() -> dict:
     # ── derived numbers ───────────────────────────────────────────────────
     eirp = ttc["eirp_dbw"] + ttc["sc_gain_dbi"]
     pa_dbw = db(ttc["pa_ref_power_w"])
-    # housekeeping channel rate (ttc.yaml comment: 1378.5 bit/s of PUS packets)
-    hk_bps = 1378.5
+    # housekeeping generation from telemetry/hk_structures.yaml (owner ruling of
+    # 2026-12-15: the configuration data are the truth). Packet = 6 primary +
+    # 9 PUS TM secondary + 2 SID + parameters + 2 CRC octets, the S7 H1a method.
+    # The ttc.yaml comment still quotes 1378.5 bit/s of packets (1588 bit/s of
+    # channel, 9.9 % of LOW), which predates growth of the structures.
+    hk_bps = hk_packet_bps(load("telemetry/hk_structures.yaml")["structures"])
+    hk_comment_bps = 1378.5
     hk_channel = hk_bps * 255 / 223 * 1115 / 1107
     sid11_bps = 28 * 8 / 30.0
     beacon_on_s = 28 * 8 / b["bps"]
@@ -127,7 +142,8 @@ def main() -> dict:
     # ── checks ───────────────────────────────────────────────────────────
     out["checks"] = {
         "eirp_config_minus_exact_10log2_plus_3_db": eirp - (db(2.0) + 3.0),
-        "hk_channel_vs_ttc_comment_1588": round(hk_channel),
+        "hk_generation_vs_S7_H1a_1759p4": round(hk_bps, 1),
+        "ttc_comment_channel_bps_stale": round(hk_comment_bps * 255 / 223 * 1115 / 1107),
         "beacon_avg_vs_ttc_comment_0p013_tx": (b["dc_power_w"] - b["standby_dc_power_w"]
                                                + b["standby_dc_power_w"]) * beacon_duty,
         "dump_vs_ttc_comment_262p1": round(dump_s, 1),

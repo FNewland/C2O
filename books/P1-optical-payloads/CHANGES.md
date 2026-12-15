@@ -518,3 +518,21 @@ per-chapter NUMBERS, SOURCES, EXTENSIONS and CHANGES merged; PLAN.md updated to 
 ## 2026-12-04 — Cooler technology specified (closes L1-DR-10)
 
 `sim/configs/eosat1/subsystems/payload.yaml` now states `fpa_cooler_type: thermoelectric` (edit E8 of `docs/compliance/CGP_EXPORT_REVIEW.md`). This adopts the cooler class of P1-DR-15 option (b) for the hardware and keeps the 15 W, 23 %-of-Carnot law of `tcs.yaml` as the simulator's teaching abstraction. A US-origin mechanical cryocooler would have been USML XV(e)(4) and so a controlled good in Canada. Edited: Chapter 5 §5.4.2 (one paragraph), Chapter 12 P1-DR-15 (status line), Appendix A (new row), Appendix F (P1-DR-15 status). No number changed; `book.md` was not rebuilt.
+
+## 2026-12-15 — GenCube review, findings P1-101 to P1-106 and the shared legal notice
+
+Applied from `research/15d_books_V1_V2_L1_L2_P1_P2_O1.md` under the change brief of 15 December 2026. English only (no French copy of this draft volume exists).
+
+- **Notice (P1-105, ruling 2).** Front matter: new "Regulatory statements" paragraph with the shared legal notice between `<!-- legal-notice:v1 -->` markers.
+- **P1-105, P1-106.** §1.5.4 extended: no size or resolution threshold, 180 days, dependence on the ITU and ISED filings, the question of any Earth-sensing camera put to GAC; the payload's own export entry (ECL 5504.2.d) and what it means for datasheets and shipments, with pointers to L1 Chapters 7 and 8.
+- **P1-101 (missing).** New §1.5.5 "The camera as a purchased unit": supply, control, data and mounting interfaces, document status, no vendor pin table.
+- **P1-102 (check, taught as a finding).** `eps.yaml` and `payload.yaml` state no voltage for the payload line. New finding **P1-DR-18** (§1.5.5, Appendix F): the imager's supply rail is not defined. The 5 V figure comes from a sister product's 2020 datasheet and is marked to be confirmed for the TriScape100. Configuration unchanged.
+- **P1-103 (check).** §11.1.2: SpaceWire no longer called the usual choice for this class; LVDS as the catalogue default and the camera-and-sink pairing rule added.
+- **P1-104 (missing).** §2.6: the star tracker accuracy assumption stated with its export status (ECL 1-7.A.4; L1-DR-11); new Table 2.6 with a 30/200 arcsec tracker and with no tracker; registration to ground control as the alternative; caution on vendors' pointing figures. `analysis/ch02_geometry.py` gains the variants block; rerun (existing values unchanged apart from last-digit floating-point differences in the JSON). NUMBERS.md and `analysis/NUMBERS_ch02.md` updated.
+
+To be confirmed: the TriScape100's supply voltage and interface options against its own datasheet; the sigma level and axis convention of any tracker figure used in place of the Table 2.6 assumptions. Not done: Chapter 7's stability budget for a bought attitude unit; the Chapter 12 ICD has no supply-rail row yet (P1-DR-18 points to it); the second, GenCube-built example (ruling 8).
+- **Second pass, 15 December: the supply-rail row.** Table 12.5 gains ICD-EL-01 (payload to EPS: the regulated 5 V rail the camera of the reference family asks for, to be confirmed for the TriScape100, against a configuration that defines no payload rail), with a paragraph after the table that explains the open entry and names the two parallel findings of the series taught under ruling 1 (S-band transceiver 11 to 28 V, thruster 12 to 28 V, against the 24.0 to 33.6 V bus; S8-DR-24, S3-DR-28, S3-DR-29). Appendix F row P1-DR-18 points to the entry. No number added; no script changed.
+
+## 2026-12-15 — Owner rulings of 15 December 2026: findings recorded between volumes
+
+- **P1-DR-19.** Appendix F: D2 carries a 5.0 V imager rail as a registered interface value while P1-DR-18 finds none defined (with D2-DR-24). Chapter text unchanged.

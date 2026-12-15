@@ -32,7 +32,7 @@ English terms as used in this volume, with the chapter where each is defined or 
 
 **Catalyst bed.** The heated bed in a monopropellant thruster on which the propellant decomposes. Ch 13.
 
-**Controlled goods.** In Canada, goods listed in the schedule to the *Defence Production Act*, whose examination, possession or transfer needs registration with the Controlled Goods Program; a liquid monopropellant module with propellant management, ADN and hydrazine are among them. Ch 13.
+**Controlled goods.** In Canada, goods listed in the schedule to the *Defence Production Act*, whose examination, possession or transfer needs registration with the Controlled Goods Program; on the screening's reading of Chapter 13, a liquid monopropellant module with propellant management, ADN and hydrazine are among them. Ch 13.
 
 **Characteristic velocity (c\*).** Chamber pressure times throat area divided by mass flow; a measure of combustion or decomposition performance. Ch 12.
 

@@ -690,7 +690,7 @@ def run_thermal(path, eosat1_root=None, lang=None) -> CaseResult:
 
 
 # ------------------------------------------------------------------ board
-BOARD_KEYS = {"name", "parts", "single_node_ok", "powertree", "dcl", "traces"}
+BOARD_KEYS = {"name", "parts", "single_node_ok", "powertree", "dcl", "traces", "buses"}
 
 
 def run_board(path, eosat1_root=None, lang=None) -> CaseResult:
@@ -707,6 +707,8 @@ def run_board(path, eosat1_root=None, lang=None) -> CaseResult:
         tree = load_tree((base / doc["powertree"]).resolve(), eosat1_root)
         power_nets = tree.nets()[1:]          # the source net is off the board
     findings = board.check(power_nets)
+    if doc.get("buses"):
+        findings += NL.check_buses(board, doc["buses"])
     nets = board.nets()
     res.data.update(name=board.name, parts=len(board.parts), nets=len(nets), findings=findings,
                     bom=NL.bom_rows(board))

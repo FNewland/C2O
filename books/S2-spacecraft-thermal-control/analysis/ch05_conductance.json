@@ -277,5 +277,68 @@
    "c_al_bracket": 0.08325679111935357
   },
   "P5_7_total_W_per_K": 0.10018499055982195
+ },
+ "WE5_2d": {
+  "n_boards_from_mass": 3.4999999999999996,
+  "parallel": {
+   "handbook_4p7_boards": {
+    "n": 4.738424875283074,
+    "mass_kg": 0.4738424875283074,
+    "G_W_per_K": 0.6,
+    "rise_K": 4.585291182434246
+   },
+   "handbook_mass_boards": {
+    "n": 3.4999999999999996,
+    "G_W_per_K": 0.4431852472652203,
+    "rise_K": 6.030742058300758
+   },
+   "measured_mass_boards": {
+    "n": 3.4999999999999996,
+    "g_board_W_per_K": 0.03712526270676686,
+    "G_W_per_K": 0.12993841947368398,
+    "rise_K": 16.286256526939123
+   },
+   "boards_for_0p6_measured": 16.16150179836
+  },
+  "series": {
+   "n_boards": 4,
+   "g_spacer_W_per_K": 0.13119434241941919,
+   "g_level_W_per_K": {
+    "handbook": 0.3487834595775148,
+    "measured": 0.05
+   },
+   "handbook": {
+    "both_ends": {
+     "rise_mean_K": 8.865621882628496,
+     "rise_max_K": 9.676317228406203,
+     "G_cond_equiv_W_per_K": 0.284119763933755
+    },
+    "one_end": {
+     "rise_mean_K": 15.192705201569165,
+     "rise_max_K": 18.529423846202132,
+     "G_cond_equiv_W_per_K": 0.1431972141109879
+    }
+   },
+   "measured": {
+    "both_ends": {
+     "rise_mean_K": 23.82680082553881,
+     "rise_max_K": 27.297021795499166,
+     "G_cond_equiv_W_per_K": 0.07164266266570618
+    },
+    "one_end": {
+     "rise_mean_K": 36.06994919549498,
+     "rise_max_K": 44.08703271126681,
+     "G_cond_equiv_W_per_K": 0.028905754241842198
+    }
+   }
+  },
+  "check_rigid_levels_ratio": 0.9999999996395533,
+  "check_single_board_ratio": 1.0000000000000002,
+  "configured_rise_K": 4.585291182434246
+ },
+ "battery_low_G": {
+  "G_cfg_W_per_K": 0.3,
+  "G_low_W_per_K": 0.06,
+  "note": "MinXSS battery board to cells 0.03 W/K, non-plate joints 0.02 W/K"
  }
 }

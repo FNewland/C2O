@@ -129,7 +129,7 @@ The tape's properties set three design parameters. Its length is the electrical 
 Something must hold the stowed elements against the launch loads and let them go on command. Three mechanisms dominate.
 
 - **Burn wire.** A loop of high-strength polymer line (ultra-high-molecular-weight polyethylene is common) restrains the elements and is wrapped around a resistor or a nichrome wire. Current through the resistor melts the line. The EnduroSat UHF antenna uses this principle with three redundant burn-wire circuits and feedback switches [ES_UHFANT].
-- **Thermal knife.** A heated element cuts the restraint line; ISIS's antenna system uses redundant heaters of this kind and states a deployment power of 2 W [ISIS_ANT].
+- **Thermal knife.** A heated element cuts the restraint line; ISIS's antenna system uses redundant heaters of this kind and states a deployment power of 2 W [ISIS_ANT]. As a purchased unit it also has a supply and a control bus of its own (3.3 V and I2C in its 2020 datasheet), listed with the radios in Chapter 6, Table 6.3.
 - **Spring hinge and latch.** For rigid elements (a helix base, a patch panel, a boom) a torsion-spring hinge drives the deployment and a latch holds the end position. S1, *Spacecraft Structures*, sizes the spring torque with the motorisation factors of ECSS.
 
 The release is electrically simple: a switched current through a resistor of a few ohms for some tens of seconds. With a 5 Ω heater `[ASSUMPTION]` and the 2 W of ISIS_ANT, the current is 0.63 A at 3.16 V.
@@ -286,11 +286,11 @@ The worst entry is 14.9 dB, with the wings at 0° and the station at the mask. T
 
 ### 9.6.5 Worked example 9.4: deployment energy and timing
 
-**Inputs.** Deployment power 2 W per circuit (ISIS_ANT class of release); about 60 s per attempt and a redundant circuit fired after a 60 s timeout (`manual/09_leop.md` §3.4); battery 100 Wh at 28.8 V nominal (`eps.yaml` `battery.capacity_wh`); wing deployment about 2 A for 30 s per wing (`manual/09_leop.md` §6A.1); separation timer 30 min; first transmission about 70 s after the timer expires (deployment about 60 s, beacon start about 10 s after confirmation); CDS limits of 30 min for deployables and 45 min for transmitters [CDS].
+**Inputs.** Deployment power 2 W per circuit (ISIS_ANT class of release); about 60 s per attempt and a redundant circuit fired after a 60 s timeout (`manual/09_leop.md` §3.4); battery 100 Wh at 28.8 V nominal (`eps.yaml` `battery.capacity_wh`); wing deployment about 2 A for 30 s per wing (`manual/09_leop.md` §6A.1); separation timer 30 min; first transmission 1900 s after separation, the sum of the manual's state durations (1800 s timer, about 30 s power-up, about 60 s deployment, about 10 s to beacon start), as V2 counts it; CDS limits of 30 min for deployables and 45 min for transmitters [CDS].
 
 **Method.** Energy $E = Pt$ for one and two attempts; comparison with the wing deployments and the battery; timeline arithmetic.
 
-**Result.** One attempt uses 120 J and the worst case of two attempts 240 J, 0.067 Wh, or 0.067 % of the battery. The two wing deployments use 1728 J each, so the antenna release is 7 % of the energy of the wing releases. The deployment at T+30 min meets the CDS 30-minute rule with no margin; the first transmission at T+31.2 min is 13.8 minutes earlier than the CDS 45-minute rule allows.
+**Result.** One attempt uses 120 J and the worst case of two attempts 240 J, 0.067 Wh, or 0.067 % of the battery. The two wing deployments use 1728 J each, so the antenna release is 7 % of the energy of the wing releases. The deployment at T+30 min meets the CDS 30-minute rule with no margin; the first transmission at T+31.67 min is 13.33 minutes earlier than the CDS 45-minute rule allows.
 
 **Sanity check.** A 2 W heater raising a few milligrams of polymer line to its melting point in seconds is plausible; the 60 s allowance is generous and covers the cold case. Energy is never the issue for a deployment; timing and inhibits are.
 
@@ -306,7 +306,7 @@ The analysis exposes three issues in the baseline. They are listed here with opt
 
 **S8-DR-01 — which antenna does the burn wire release?** The configuration and the manual give EOSAT-1 one burn-wire step, `TTC_DEPLOY_ANTENNA` (flag 0x0520), and describe it as releasing the S-band patches, while `ttc.yaml` also describes the UHF element as a deployable tape spring. A tape spring needs a release; body-mounted patches do not. Options: (a) treat the burn wire as releasing the UHF dipole and keep 0x0520 as the HIGH-rung commissioning gate (the reading this chapter and Chapter 11 use for the physics; author question Q1); (b) keep deployable patches and add a second release and sensor for the UHF dipole; (c) model both releases separately in the simulator so that a partial deployment of either can be trained.
 
-The early first transmission at T+31.2 min against the CDS 45-minute rule is a series-level finding owned by V2 and recorded in the series baseline; this chapter only computes the 13.8-minute shortfall.
+The early first transmission at T+31.67 min against the CDS 45-minute rule is a series-level finding owned by V2 (V2-DR-16) and recorded in the series baseline; this chapter uses V2's timeline and its 13.33-minute shortfall, and Chapter 1 (§1.3.5) sets it beside the inhibit count.
 
 ### 9.6.7 How the antenna is verified
 
@@ -352,7 +352,7 @@ On EOSAT-1 the configured 0.170 m arm is a half-wave dipole that is 9.3 mm per a
 
 9.6 $R_{rad}$ = 1.05 Ω; efficiency 34.5 %, −4.6 dB.
 
-9.7 Measurements: release-circuit continuity (before and after), heater current per circuit, microswitch state per element, deployment-sensor state (stowed, deployed, partial), time stamps, and RF observables (beacon received level, S-band receive level). States: not fired, firing primary, firing redundant, deployed, partial or jammed, unknown. A partial deployment shows as a step in received level or a change in reflected power (VSWR) at the transmitter. Extra wait: 13.8 min.
+9.7 Measurements: release-circuit continuity (before and after), heater current per circuit, microswitch state per element, deployment-sensor state (stowed, deployed, partial), time stamps, and RF observables (beacon received level, S-band receive level). States: not fired, firing primary, firing redundant, deployed, partial or jammed, unknown. A partial deployment shows as a step in received level or a change in reflected power (VSWR) at the transmitter. Extra wait: 13.33 min.
 
 *[Source: `analysis/ch09_problems.py`]*
 

@@ -6,6 +6,8 @@ A structure is tested because analysis leaves doubt and the launcher will not ta
 
 This chapter derives EOSAT-1's protoflight random level from the launcher's spectrum under three rule sets and shows where they differ. It then writes the test specification, predicts the responses before the test, decides whether the input must be notched, and sets the criteria by which the signature sweeps after each run are judged. The sweeps turn out to be weaker evidence than the standard's criterion suggests, and the chapter ends with what EOSAT-1's campaign does about that.
 
+> **Computed for the former module.** The EOSAT-1 results of this chapter were computed before 4 December 2026 with the former monopropellant module (1.15 kg dry and 0.400 kg of propellant at z = +52 mm, 0.77 kg unallocated, 12.40 kg wet). The iodine unit of Table 1.1 is 0.82 kg dry with 0.378 kg of iodine at the same position, 1.10 kg is unallocated and the wet mass is 12.378 kg. The results concerned are WE 13.2 (sine burst), WE 13.3 with Figure 13.2, WE 13.4 with Table 13.3 and Figure 13.3, and the lines of Table 13.4 that quote them. They have not been rerun for the iodine unit and are to be read as results for the former module (finding S1-DR-14, Appendix E).
+
 ## Learning objectives
 
 By the end of this chapter, you will be able to:
@@ -40,7 +42,7 @@ A test level is derived from the maximum predicted environment (MPE, or maximum 
 |---|---|---|---|
 | ECSS-E-ST-10-03C Rev.1, Tables 6-2, 6-4, 6-6 | MPE + 3 dB, 2 min per axis | MPE + 0 dB, 1 min per axis | MPE + 3 dB, 1 min per axis |
 | GEVS, GSFC-STD-7000B, Table 2.2-2 | Limit level + 3 dB, 2 min per axis | Limit level, 1 min per axis | Limit level + 3 dB, 1 min per axis; never below the workmanship spectrum |
-| SpaceX Rideshare Payload User's Guide v11, Tables 6-1 and 6-2, containerised CubeSat | As the guide's qualification row | As the guide's acceptance row | MPE, 1 min per axis |
+| SpaceX Rideshare Payload User's Guide v11, Tables 6-1 and 6-2, containerised CubeSat | MPE + 3 dB, 2 min per axis [to be confirmed against Table 6-2] | MPE, 1 min per axis [to be confirmed against Table 6-2] | MPE, 1 min per axis |
 
 *[Source: ECSS-E-ST-10-03; GEVS; SPX-RPUG. Table entries paraphrased from the standards, which should be read for the full conditions.]*
 
@@ -161,7 +163,7 @@ which tends to 1 as $r \to 0$. Requiring the overshoot to stay within the +10 % 
 
 **Worked example 13.2 — Sine burst for EOSAT-1's quasi-static strength**
 
-*Inputs.* Limit loads 10 g axial and 17 g lateral (E-02); $K_Q$ = 1.25 (ECSS-E-ST-32-10); first lateral mode 122.5 Hz (Chapter 8, WE 8.1); for the axial direction the lowest unit mode is taken as the imager mount's 300 Hz (E-13), since Chapter 8 models only the lateral planes; Q = 10 (E-12); spacecraft 12.40 kg; test pod and adapter 8 kg (assumed); burst frequency 25 Hz (chosen).
+*Inputs.* Limit loads 10 g axial and 17 g lateral (E-02); $K_Q$ = 1.25 (ECSS-E-ST-32-10); first lateral mode 122.5 Hz (Chapter 8, WE 8.1); for the axial direction the lowest unit mode is taken as the imager mount's 300 Hz (E-13), since Chapter 8 models only the lateral planes; Q = 10 (E-12); spacecraft 12.40 kg (former module); test pod and adapter 8 kg (assumed); burst frequency 25 Hz (chosen).
 
 *Levels.* Axial: 1.25 × 10 = 12.5 g. Lateral: 1.25 × 17 = 21.25 g.
 
@@ -179,7 +181,7 @@ A sine burst loads the spacecraft through its rail interface exactly as the disp
 
 ## 13.7 Shock testing and when to skip it
 
-Shock is verified for EOSAT-1 by analysis and similarity (E-05). The dispenser and the launcher's separation systems produce the shock environment of the RPUG interface SRS, which the dispenser attenuates on its way to the CubeSat, and EOSAT-1's own burn-wire releases generate negligible shock. ECSS treats system-level shock at protoflight as actuation of the shock-producing device without margin (Table 6-6), and NASA-STD-7003A applies 3 dB over the maximum expected flight environment for externally induced shock at protoflight [ECSS-E-ST-10-03; NASA-STD-7003]. Neither requires a CubeSat with no pyrotechnics of its own to be shock-tested at system level, and the CDS confirms the usual practice [CDS-14.1, 3.3.1.1]. Units that are sensitive to shock, such as a reaction wheel with preloaded bearings or a star tracker, carry their supplier's shock qualification, and the structural verification reviews it against the attenuated interface spectrum of Chapter 9.
+EOSAT-1 runs no system-level shock test (E-05). The launcher's guide lists shock for a containerised CubeSat as an advised test, at the MPE plus 3 dB with two hits per axis for a protoflight unit, and its verification approach does not accept analysis alone or similarity as qualification [SPX-RPUG, §6.1 and Table 6-2; to be checked against the guide]. The basis for EOSAT-1 is therefore stated as a decision not to run an advised test, agreed with the launch provider and recorded with its evidence: the analysis of Chapter 9, the shock qualification of each sensitive unit, and the dispenser data that finding S1-DR-02 still asks for. The reasons are these. The dispenser and the launcher's separation systems produce the shock environment of the RPUG interface SRS, which the dispenser attenuates on its way to the CubeSat, and EOSAT-1's own burn-wire releases generate negligible shock. ECSS treats system-level shock at protoflight as actuation of the shock-producing device without margin (Table 6-6), and NASA-STD-7003A applies 3 dB over the maximum expected flight environment for externally induced shock at protoflight [ECSS-E-ST-10-03; NASA-STD-7003]. Neither requires a CubeSat with no pyrotechnics of its own to be shock-tested at system level, and the CDS confirms the usual practice [CDS-14.1, 3.3.1.1]. Units that are sensitive to shock, such as a reaction wheel with preloaded bearings or a star tracker, carry their supplier's shock qualification, and the structural verification reviews it against the attenuated interface spectrum of Chapter 9.
 
 ---
 
@@ -237,7 +239,7 @@ Before the test, the expected interface force of the random run is compared with
 
 **Worked example 13.4 — Do EOSAT-1's random runs need a notch?**
 
-*Inputs.* The lateral modes and effective masses of Chapter 8, WE 8.1: along X, 122.5 Hz (3.16 kg), 268.8 Hz (4.70 kg), 327.3 Hz (1.89 kg), 567.4 Hz (0.95 kg) and smaller modes, with 1.14 kg of residual mass; along Y, 290.8 Hz (2.38 kg), 391.6 Hz (4.41 kg), 649.2 Hz (3.50 kg) and smaller, with 1.51 kg residual. The adopted envelope (WE 13.1). Q = 10 (E-12) and Q = 25 as a sensitivity. Design force: the strength test level, $K_Q$ × 17 g × 12.40 kg = 2 584 N.
+*Inputs.* The lateral modes and effective masses of Chapter 8, WE 8.1: along X, 122.5 Hz (3.16 kg), 268.8 Hz (4.70 kg), 327.3 Hz (1.89 kg), 567.4 Hz (0.95 kg) and smaller modes, with 1.14 kg of residual mass; along Y, 290.8 Hz (2.38 kg), 391.6 Hz (4.41 kg), 649.2 Hz (3.50 kg) and smaller, with 1.51 kg residual. The adopted envelope (WE 13.1). Q = 10 (E-12) and Q = 25 as a sensitivity. Design force: the strength test level, $K_Q$ × 17 g × 12.40 kg = 2 584 N (former module).
 
 *Method.* Miles' equation for each mode at its envelope level, $\ddot{x}_{rms} = \sqrt{(\pi/2) f_r Q P(f_r)}$; 3σ modal force $3\, m_{eff,r}\, \ddot{x}_{rms}\, g_0$; residual force $3 \times 8.19\, g_0\, m_{res}$; root sum square.
 
@@ -278,7 +280,7 @@ Table 13.4 collects the structural content of the specification.
 
 | Item | Specification |
 |---|---|
-| Test article | EOSAT-1 protoflight model, flight configuration, wings stowed, propellant tank empty with a mass simulant of 0.40 kg, remove-before-flight items as for launch |
+| Test article | EOSAT-1 protoflight model, flight configuration, wings stowed, propellant tank empty with a mass simulant of 0.40 kg (written for the former module; the iodine unit has no tank and the line is to be rewritten, S1-DR-14), remove-before-flight items as for launch |
 | Fixture | Test pod to the EXOpod Nova 6UXL internal geometry, rail preload as the flight dispenser; input defined at the pod base |
 | Control | Average of two accelerometers on the pod base plate |
 | Axes | X, Y, Z, in that order |
@@ -344,4 +346,4 @@ Each axis runs survey, random ramp and full level, survey: 2 × 4.32 + 2.5 = 11.
 - [GEVS] NASA GSFC, *General Environmental Verification Standard*, GSFC-STD-7000B, 28 April 2021, Tables 2.2-2, 2.4-4. https://standards.nasa.gov/sites/default/files/standards/GSFC/B/0/gsfc-std-7000b_signature_cycle_04_28_2021_fixed_links.pdf
 - [NASA-STD-7003] NASA, *Pyroshock Test Criteria*, NASA-STD-7003A, 20 December 2011, Table 1. https://mechanical-engineering.gsfc.nasa.gov/NASA-STD-7003A%20Pyroshock%20Standards.pdf
 - [NASA-CUBESAT101] NASA CubeSat Launch Initiative, *CubeSat 101*, October 2017, §6.9.2 (further reading on dynamic testing of CubeSats). https://www.nasa.gov/wp-content/uploads/2017/03/nasa_csli_cubesat_101_508.pdf
-- [SPX-RPUG] SpaceX, *Rideshare Payload User's Guide*, Version 11, August 2026, Tables 4-2, 4-6, 6-1, 6-2. https://storage.googleapis.com/rideshare-static/Rideshare_Payload_Users_Guide.pdf
+- [SPX-RPUG] SpaceX, *Rideshare Payload User's Guide*, Version 11, August 2026, Tables 4-2, 4-6, 6-1, 6-2 and §6.1. https://storage.googleapis.com/rideshare-static/Rideshare_Payload_Users_Guide.pdf

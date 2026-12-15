@@ -8,22 +8,29 @@ files:
     kind: dispenser
     description: "CubeSat Design Specification Rev. 14.1 (Cal Poly, Feb 2022): mass, CG, protrusion and the inhibit/timer rules, with clause and status per row"
     licence: "Values are facts cited from the named documents with their clause; file MIT"
-    sha256: 800dd5864d0e9c72e97c8ee8f664ef28f99c28a0bc48033e7445c33c5ef41b86
-    date: 2026-12-04
+    sha256: 947dd068e58fb4ab14174f76e7a34b081e3db3d3a3b82a14de727baf0bb6352c
+    date: 2026-12-15
   exopod-nova:
     file: exopod_nova_rev1_2.yaml
     kind: dispenser
-    description: "EXOpod Nova User Manual Rev. 1.2 (Exolaunch, June 2024): 6U/6UXL/12U slot limits, CG guideline, tip-off and ejection band"
+    description: "EXOpod Nova User Manual Rev. 1.2 (Exolaunch, June 2024): 1U/2U/3U/6U/6UXL/12U slot limits, CG guideline, tip-off and ejection band"
     licence: "Values are facts cited from the named documents with their clause; file MIT"
-    sha256: 0f7800fd71fad05ba95a584f17a1af8aadf31e64a97b5058c9931b033a3a0fb6
-    date: 2026-12-04
+    sha256: 0b21cffc6c3b36844322bd17e8d2a63a9487ea616bd9bdd5e90456fa3a4032da
+    date: 2026-12-15
   jssod:
     file: jssod.yaml
     kind: dispenser
-    description: "JAXA J-SSOD specifications web page: per-U and W6U mass limits, envelopes, release inclination"
+    description: "JAXA JX-ESPC-101133-E (Rev. E, April 2023): per-U mass limit, the two W6U mass limits (10.2 kg at 340.5 mm, 10.8 kg at 366.0 mm), envelopes, ballistic number"
     licence: "Values are facts cited from the named documents with their clause; file MIT"
-    sha256: b60d1410dc5120cc97d329da34a6c3f57afc7b88a713b2a4dd6e62281385447e
-    date: 2026-12-04
+    sha256: 13eb4e077fb85ac3114b5a1e722559daf99b8651993aeb8d43f01561098a3f78
+    date: 2026-12-15
+  nrcsd:
+    file: nrcsd_s0003.yaml
+    kind: dispenser
+    description: "Nanoracks NRCSD IDD NR-NRCSD-S0003 (29 May 2018): 1U to 6U mass and CG limits, three switches with one inhibit in the ground leg, wire run to the first inhibit (all rows status C)"
+    licence: "Values are facts cited from the named documents with their clause; file MIT"
+    sha256: 0bdf2747be35235cf53537e4577402a6a423c3d0596e6d16cda6acee2356e2ef
+    date: 2026-12-15
   lsp-317:
     file: lsp_req_317_01b.yaml
     kind: dispenser

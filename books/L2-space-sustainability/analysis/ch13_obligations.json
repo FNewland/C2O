@@ -28,6 +28,8 @@
   },
   "ised_d19_applies_to_launches_from": "2028-04-01",
   "eosat1_launch_months_before_d19": 20,
+  "ised_d19_applies_to_launches_from_late": "2028-06-23",
+  "eosat1_launch_months_before_d19_late": 22,
   "fcc_5yr_applies_to_launches_after": "2024-09-29",
   "eosat1_after_fcc_date": true,
   "margin_to_5yr_deadline_solmin_days": 303,
@@ -74,9 +76,10 @@
       "ISED SMSE-009-26 (applies, D19)",
       2028.25,
       5,
-      "launches from about April 2028"
+      "launches from 1 April or 23 June 2028 (L1 12.2.4)"
     ]
   ],
+  "fig13_2_d19_late_year": 2028.48,
   "zero_debris": {
     "P_disposal_series_model": 0.92,
     "unreliability_reduction_factor_all_units": 8.2,

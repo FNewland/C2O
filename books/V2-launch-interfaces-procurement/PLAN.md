@@ -1,6 +1,6 @@
 # V2 — Launch: Interfaces and Procurement — Plan
 
-Plan date 2026-12-01; **updated 2026-12-03 by the independent reviewer to match the chapters as written** (14 chapters, appendices A–F, front and back matter, about 105 000 words). Sources are keyed to `SOURCES.md`, numbers to `NUMBERS.md` (headline H1–H6, then each chapter's log), extensions to `EOSAT1_EXTENSIONS.md` (X1–X10 and the chapter amendments), findings to Appendix F (V2-DR-01 to V2-DR-19), tools to `TOOLS.md`. The review log is `REVIEW.md`.
+Plan date 2026-12-01; **updated 2026-12-03 by the independent reviewer to match the chapters as written, and on 2026-12-15 for the iodine thruster and the 12.378 kg wet mass** (14 chapters, appendices A–F, front and back matter, about 105 000 words). Sources are keyed to `SOURCES.md`, numbers to `NUMBERS.md` (headline H1–H6, then each chapter's log), extensions to `EOSAT1_EXTENSIONS.md` (X1–X10 and the chapter amendments), findings to Appendix F (V2-DR-01 to V2-DR-21), tools to `TOOLS.md`. The review log is `REVIEW.md`.
 
 ## Purpose and audience
 
@@ -15,8 +15,8 @@ systems engineer or project manager who signs the launch contract.
 
 Every chapter works an EOSAT-1 example with configured or extension values. The headline results, with their final finding numbers:
 
-- 12.40 kg wet mass is 0.40 kg over the CDS 6U limit and 25.5 mm too long for a 340.5 mm rail; it fits the EXOpod Nova 6UXL slot (16.0 kg, 365.9 mm) with 3.60 kg margin (H1, X1; V2-DR-04).
-- The tank is a pressure vessel by the 100 psid criterion: MEOP 24.86 bar at the 50 °C hot case, nitrogen stored energy 863 J, proof 37.3 bar and burst 49.7 bar (H2, X3); the hot case is not yet bounded against the guide's 69 °C boundary (V2-DR-11).
+- 12.378 kg wet mass is 0.378 kg over the CDS 6U limit and 25.5 mm too long for a 340.5 mm rail; it fits the EXOpod Nova 6UXL slot (16.0 kg, 365.9 mm) with 3.622 kg margin (H1, X1; V2-DR-04).
+- EOSAT-1 has no pressure vessel since the iodine thruster of 4 December 2026 (0.378 kg of solid iodine, vapour at most 12.1 kPa at the melting point). The former module's tank is kept as the worked example of Chapter 9: a pressure vessel by the 100 psid criterion, MEOP 24.86 bar at the 50 °C hot case, nitrogen stored energy 863 J, proof 37.3 bar and burst 49.7 bar (H2, X3). V2-DR-11 (hot case against the guide's 69 °C boundary) is closed for EOSAT-1 and the boundary now bears on the stowed thruster (Chapter 11, line L-16).
 - The stowed, uniformly tumbling spacecraft is power-neutral in beacon mode (−0.25 W, or −0.44 W with charge efficiency), with 4.75 h of battery-only endurance to the load-shed level; a major-axis flat spin can reach −4.76 W (H3; V2-DR-10).
 - First RF at 31.67 min is 13.33 min earlier than CDS Rev 14.1 allows (H4, X8; V2-DR-16); both timers have zero tolerance margin (V2-DR-15, X8b).
 - EOSAT-1 is 4–5 km from its upper stage when its antenna deploys at 30 min (H5).
@@ -124,9 +124,9 @@ Findings: V2-DR-06, V2-DR-09, V2-DR-10.
 
 *File `chapters/09_pressure_systems_propellants.md`, about 7 400 words; 8 problems with answers.*
 
-Sections: 9.1 Pressure as stored energy; 9.2 MEOP for a blowdown tank; 9.3 Classification: pressure vessels, pressure systems, other pressurised equipment; 9.4 Design and test factors; 9.5 Propellants on a rideshare: toxicity, compatibility, loading; 9.6 Leak testing and the launch-site fuelling sequence; 9.7 Worked example: the EOSAT-1 tank from loading to separation; 9.8 Verification, and what operations inherits.
+Sections: 9.1 Pressure as stored energy; 9.2 MEOP for a blowdown tank; 9.3 Classification: pressure vessels, pressure systems, other pressurised equipment; 9.4 Design and test factors; 9.5 Propellants on a rideshare: toxicity, compatibility, loading; 9.6 Leak testing and the launch-site fuelling sequence; 9.7 Worked example: the former EOSAT-1 tank from loading to separation; 9.8 Verification, and what operations inherits.
 
-Figures: Figure 9.1 EOSAT-1 tank pressure against tank temperature for four propellant loads, all pressurised to 22; Figure 9.2 Stored pneumatic energy of EOSAT-1's ullage (231.
+Figures: Figure 9.1 Former EOSAT-1 tank pressure against tank temperature for four propellant loads, all pressurised to 22; Figure 9.2 Stored pneumatic energy of the former EOSAT-1 tank's ullage (231.
 
 Scripts: `analysis/ch09_pressure.py`.
 
@@ -200,7 +200,7 @@ Findings: V2-DR-19.
 - Appendix C (`93_…`) derivations (Clohessy–Wiltshire; stored energy of a gas; grms of a log–log spectrum; mean projected area of a convex body), checked by `analysis/appC_checks.py`.
 - Appendix D (`94_…`) launchkit validation cases (20/20 pass with `analysis/appD_validation.py`).
 - Appendix E (`95_…`) glossary (English; French to follow).
-- Appendix F (`96_…`) register of design-review findings V2-DR-01 to V2-DR-19, with the map from the drafting numbers.
+- Appendix F (`96_…`) register of design-review findings V2-DR-01 to V2-DR-21, with the map from the drafting numbers.
 - `99_back_matter.md`: About This Book, Licence, Acknowledgement of Generative AI, Colophon.
 
 ## Deviations from the 2026-12-01 research plan
@@ -223,10 +223,10 @@ Findings: V2-DR-19.
 | D3 Space Environment | Pre-launch and launch thermal/pressure environment context | — |
 | D4 Product Assurance and Reliability | Hazard analysis method, FMECA, PA sign-off for the safety data package | Launch-safety hazard reports and inhibit fault-tolerance cases |
 | S1 Spacecraft Structures | Rail allowables, first frequencies, stowed geometry, shock response | Launch environments (MPE, QSL, shock limits) as structural inputs; H6 test levels |
-| S2 Spacecraft Thermal Control | Maximum predicted tank and battery temperatures on the pad and in the dispenser (X3, X5) | Pad and dispenser thermal boundary conditions |
+| S2 Spacecraft Thermal Control | Maximum predicted thruster (iodine reservoir) and battery temperatures on the pad and in the dispenser (X5; X3 for the former tank) | Pad and dispenser thermal boundary conditions |
 | S3 Spacecraft Power Systems | BPX pack data, protection, self-discharge | Launch SoC and dormancy, beacon-mode balance (H3) |
 | S4 Attitude Determination and Control | Detumble performance from tip-off rates | Tip-off envelope from dispensers (X6) |
-| S5 Orbit Determination, Control and Propulsion | Tank and valve design, propellant data, disposal Δv | MEOP, classification, propellant inhibits (H2, X3, X4); 7-day rule constraint |
+| S5 Orbit Determination, Control and Propulsion | Iodine thruster design and limits, propellant data, disposal Δv (tank and valve design for the former module) | Hazard classification and heating inhibits of the iodine thruster (Chapters 7 and 10); MEOP, classification and propellant inhibits for the former module (H2, X3, X4); 7-day rule constraint |
 | S6 On-board Computers and FPGAs | Hardware timers and switch-sensing circuits | Timer and reset requirements (CDS 2.3.2.4) |
 | S7 Flight Software | Separation sequence software, phase gating | Timer rules and the X8 proposal |
 | S8 Spacecraft Communications | Transmitter EIRPs and bands | Transmitter turn-on rules and RF inhibits |
@@ -244,10 +244,10 @@ Findings: V2-DR-19.
 The original eight questions stand (below). The findings of Appendix F add rulings on the final-charge value (V2-DR-09), the switch placement (V2-DR-08, V2-DR-12), the timer pair X8/X8b (V2-DR-15, V2-DR-16), the LEOP station network (V2-DR-10) and the simulator beacon gate (V2-DR-17).
 
 1. **Reference launch.** Adopt X1 (SSO rideshare, EXOpod Nova 6UXL) as EOSAT-1's launch for the whole series?
-2. **Mass.** EOSAT-1 at 12.40 kg is 0.40 kg over CDS Rev 14.1's 6U limit. Teach it as a dispenser-specific allowance with a waiver, or trim the configured mass?
+2. **Mass.** EOSAT-1 at 12.378 kg is 0.378 kg over CDS Rev 14.1's 6U limit. Teach it as a dispenser-specific allowance with a waiver, or trim the configured mass?
 3. **RF timer.** First RF at 31.67 min breaks CDS 2.4.5 (45 min). Change the simulator (X8: 2700 s TX timer or 2600 s separation timer) or keep the deviation as a taught waiver case, as O1 does?
 4. **Separation sequence.** The simulator keeps everything off for the 30-min timer; `manual/09_leop.md` powers the OBC and receiver at separation. Which is the reference (X9)?
-5. **Pressure system.** Confirm pressurant (nitrogen proposed), all-metal tank and the 50 °C hot case for MEOP (X3), with S2 and S5.
+5. **Pressure system.** Settled by the iodine thruster of 4 December 2026: EOSAT-1 has no pressure system. The question stood for the former module (pressurant, all-metal tank and the 50 °C hot case for MEOP, X3). What remains is the stowed temperature limit of the thruster, with S2 and S5.
 6. **Launch SoC.** `simulation.yaml` starts at 90 %, `engine.configure_separation_state()` at 95 %. Which value is the separation state (X5)?
 7. **Jurisdiction.** Treat EOSAT-1 as Canadian-licensed and Canadian-registered for the licensing worked examples (X10)?
 8. **Prices and insurance.** Use only published price points (SOA26) and leave contract prices and premiums as labelled assumptions in problems, given that no open source on insurance rates has been verified yet?

@@ -4,6 +4,8 @@ Every computed or assumed number the volume rests on. Values are produced by the
 rerun them to reproduce. Baseline: `sim/configs/eosat1/` at C2O commit 2373ae0 (the O1 freeze recorded in
 `books/O1-spacecraft-mission-operations/NUMBER_LOG.md`), read on 2026-12-01.
 
+**Re-read of 15 December 2026.** The housekeeping rows (H1a, H1c to H1e and every row derived from them in chapters 1, 5 and 10) were recomputed against `sim/configs/eosat1/` as it stood on 2026-12-15, in which the PROP structure (SID 9) is 63 octets (59 at the 1 December read) and the parameter list holds 459 parameters. H1a moved from 1755.4 to 1759.4 bit/s. Scripts rerun: `00_baseline_check.py`, `ch01_budgets.py`, `ch05_link_overheads.py`, `ch10_store_fill.py`. The other rows keep the 1 December read; the inventory counts that have since moved are listed in `CHANGES.md`.
+
 Labels: **C** calculated from configuration; **E** estimated (basis given); **A** assumed (`[ASSUMPTION: …]`).
 
 Script: `analysis/00_baseline_check.py` (run 2026-12-01, Python 3, PyYAML; also imports the simulator's
@@ -13,11 +15,11 @@ Script: `analysis/00_baseline_check.py` (run 2026-12-01, Python 3, PyYAML; also 
 
 | # | Quantity | Value | Unit | Label | Inputs (config path: key = value) | Independent check | Result |
 |---|---|---|---|---|---|---|---|
-| H1a | Real-time HK generation, all 11 SIDs enabled | 1755.4 | bit/s | C | `telemetry/hk_structures.yaml` pack formats and `interval_s`; packet = 6 primary + 9 PUS TM secondary (3 + 6-octet CUC) + 2 SID + parameters + 2 CRC octets | Second route: each structure packed by the simulator's own `TMBuilder.build_hk_packet` and the emitted octets counted: 1755.4 bit/s | Agree to 0.1 bit/s. **Discrepancy with the configuration's own comments** (`simulation.yaml` l.68, `ttc.yaml` l.72), which state 1378.5 bit/s: the parameter octets alone come to 1405.8 bit/s, so the comment predates growth of the HK structures. Reported to the editor (Q2); this volume uses 1755.4. |
+| H1a | Real-time HK generation, all 11 SIDs enabled | 1759.4 | bit/s | C | `telemetry/hk_structures.yaml` pack formats and `interval_s`; packet = 6 primary + 9 PUS TM secondary (3 + 6-octet CUC) + 2 SID + parameters + 2 CRC octets | Second route: each structure packed by the simulator's own `TMBuilder.build_hk_packet` and the emitted octets counted: 1759.4 bit/s | Agree to 0.1 bit/s. **Discrepancy with the configuration's own comments** (`simulation.yaml` l.68, `ttc.yaml` l.72), which state 1378.5 bit/s: the parameter octets alone come to 1409.8 bit/s, so the comment predates growth of the HK structures. Reported to the editor (Q2); this volume uses 1759.4. |
 | H1b | HK generation of the application boot set (SIDs 1, 11) | 847.7 | bit/s | C | `simulation.yaml` `default_enabled_sids = [1, 11]` | Channel equivalent 976.4 bit/s = 97.6 % of the 1000 bit/s SAFE rung | Boot set just fits SAFE. Review correction (S7-DR-09, Ch. 5): SID 3 (50 octets every 60 s) still fits; every other SID does not. Limiting case worth a worked example in Ch. 5. |
-| H1c | Channel rate needed for H1a after framing and RS | 2021.8 | bit/s | C | `rfsim.yaml` `tm_frame_length = 1115`, data field 1107 (6-octet header + 2-octet FECF, no OCF; `ttc.yaml` "1115/1107"), RS(255,223) per CCSDS 131.0-B-5 | Ratio 2021.8/1755.4 = 1.1518 = (1115/1107)(255/223); the configuration's stale pair 1588/1378.5 = 1.1520 gives the same overhead factor | Overhead model confirmed; only the input rate differs. The ASM (4 octets per 1279-octet CADU) is not included: with it the rate is 2028.1 bit/s (Ch. 5, Table 5.4). |
-| H1d | Duty of the LOW rung (16 kbit/s) for real-time HK | 12.64 | % | C | `ttc.yaml` `tm_rate_tiers[LOW].bps = 16000` | HIGH duty 1.58 % = LOW duty / 8 (rung ratio 128/16) | OK. Stale comment says 9.9 %. |
-| H1e | Duty of the SAFE rung (1 kbit/s) for all HK | 202.2 | % | C | `tm_rate_tiers[SAFE].bps = 1000` | Limiting case: above 100 % the backlog grows (O1 Ch. 3 states the oldest packets drop) | Consistent with O1. |
+| H1c | Channel rate needed for H1a after framing and RS | 2026.4 | bit/s | C | `rfsim.yaml` `tm_frame_length = 1115`, data field 1107 (6-octet header + 2-octet FECF, no OCF; `ttc.yaml` "1115/1107"), RS(255,223) per CCSDS 131.0-B-5 | Ratio 2026.4/1759.4 = 1.1518 = (1115/1107)(255/223); the configuration's stale pair 1588/1378.5 = 1.1520 gives the same overhead factor | Overhead model confirmed; only the input rate differs. The ASM (4 octets per 1279-octet CADU) is not included: with it the rate is 2032.8 bit/s (Ch. 5, Table 5.4). |
+| H1d | Duty of the LOW rung (16 kbit/s) for real-time HK | 12.67 | % | C | `ttc.yaml` `tm_rate_tiers[LOW].bps = 16000` | HIGH duty 1.58 % = LOW duty / 8 (rung ratio 128/16) | OK. Stale comment says 9.9 %. |
+| H1e | Duty of the SAFE rung (1 kbit/s) for all HK | 202.6 | % | C | `tm_rate_tiers[SAFE].bps = 1000` | Limiting case: above 100 % the backlog grows (O1 Ch. 3 states the oldest packets drop) | Consistent with O1. |
 | H2 | Endurance of the circular HK packet store with all SIDs enabled | 2.17 | h | C | `mcs/pus_services.yaml` S15 store 1 `capacity_packets = 18000`; 2.3000 packets/s from H1a structures (sum of 1/interval; the first pass wrote 2.3083, corrected in review) | 1.38 orbits at 94.49 min (O1 NUMBER_LOG); byte check 18 000 × 153 octets (largest packet, SID 2) = 2.63 MiB ≤ 4 MiB `capacity_bytes` | OK. The store covers one orbit gap but not two: a Ch. 10 design point. |
 | H3a | Nominal clock drift | 1.037 | s/day | C | `subsystems/obdh.yaml` `clock_drift_ppm_nominal = 12.0` | O1 Ch. 3 and the obdh.yaml comment say "about 1 s/day" | OK. **Manual inconsistency:** `manual/04_obdh.md` §8.1 says drift "less than 1 ms/day" (Q2). |
 | H3b | Drift at +3σ unit spread | 2.074 | s/day | C | `clock_drift_sigma_ppm = 4.0` | Below 2.1 s/day bound used for NOM-008 cadence | OK |
@@ -81,20 +83,20 @@ A assumed (`[ASSUMPTION: …]`), E estimated.
 | CPU load NOMINAL / SAFE / EMERGENCY | 35 / 25 / 55 | % | C | `obdh.yaml` `cpu_baseline_pct`; `obdh_basic.py` mode offsets 0, −10, +20 | margin to yellow 85 − 35 = 50 points = NUMBERS H5b |
 | CPU load at +3σ, by mode | 41 / 31 / 61 | % | C | model noise σ = 2 points (`obdh_basic.py`) | — |
 | CPU margin at +3σ, by mode | 59 / 69 / 39 | % | C | E-9 policy [ASSUMPTION: 50/25/10 % at PDR/CDR/launch] | EMERGENCY fails PDR step (S7-DR-02) |
-| RAM consumers total | 4 227 968 (4.03 MiB) | octet | C + A | Table 1.6; stored-TC slot 1025 octets = 1017 (CCSDS 232.0-B-4 max TC packet in a 1024-octet frame) + 8 [ASSUMPTION]; kernel 2 MiB, 12 × 32 KiB stacks, 64-octet S12/S5 records, 16-octet parameter entries, 64-frame TM queue, 16-frame TC buffer [ASSUMPTIONS] | calculated part alone (stored-TC tables) = 820 000 octets; with all assumed items doubled 2.55 % of RAM |
+| RAM consumers total | 4 227 984 (4.03 MiB) | octet | C + A | Table 1.6; stored-TC slot 1025 octets = 1017 (CCSDS 232.0-B-4 max TC packet in a 1024-octet frame) + 8 [ASSUMPTION]; kernel 2 MiB, 12 × 32 KiB stacks, 64-octet S12/S5 records, 16-octet parameter entries, 64-frame TM queue, 16-frame TC buffer [ASSUMPTIONS] | calculated part alone (stored-TC tables) = 820 000 octets; with all assumed items doubled 2.55 % of RAM |
 | RAM used / margin | 1.58 / 98.42 | % of 256 MiB | C + A | — | assumed share of total 62.0 % |
 | Kernel growth factor to reach 50 % PDR limit | 63.0 | — | C + A | (0.5 × 256 MiB − non-kernel) / 2 MiB | — |
 | Non-volatile total | 14 548 992 (13.88 MiB) | octet | C | `memory_map.yaml` app_a, app_b, config; `pus_services.yaml` s15 capacity_bytes | stores alone 12.75 MiB |
 | NV share of flash | 0.677 (0.727 if 2 × 10⁹ octets) | % | C | 2 GiB (`manual/04_obdh.md` §2.1 "2 GB") | both readings stated |
 | Boot PROM | 128 | KiB | C | `boot_rom` + `boot_backup` | — |
-| HK generation, all SIDs | 1755.4 | bit/s | C | = NUMBERS H1a | route 2: Σ 8 L/T recomputed = 1755.4; baseline script TMBuilder route = 1755.4 |
-| Channel rate / overhead factor | 2021.8 / 1.1518 | bit/s / — | C | (1115/1107)(255/223) | = H1c |
-| Duty SAFE / LOW / HIGH | 202.2 / 12.64 / 1.58 | % | C | rungs 1/16/128 kbit/s (`ttc.yaml`) | HIGH = LOW / 8 |
+| HK generation, all SIDs | 1759.4 | bit/s | C | = NUMBERS H1a | route 2: Σ 8 L/T recomputed = 1759.4; baseline script TMBuilder route = 1759.4 |
+| Channel rate / overhead factor | 2026.4 / 1.1518 | bit/s / — | C | (1115/1107)(255/223) | = H1c |
+| Duty SAFE / LOW / HIGH | 202.6 / 12.67 / 1.58 | % | C | rungs 1/16/128 kbit/s (`ttc.yaml`) | HIGH = LOW / 8 |
 | Boot set generation / channel / SAFE duty | 847.7 / 976.4 / 97.6 | bit/s, bit/s, % | C | SIDs 1, 11 (`simulation.yaml`) | = H1b |
-| SID 1 share of total | 47.9 | % | C | 840 / 1755.4 | — |
-| P1.3: SID 2 at 1 s | 2673.4 / 3079.1 / 19.24 | bit/s, bit/s, % LOW | C | SID 2 153 octets | difference = 153 × 8 × (1 − 1/4) = 918 bit/s added |
+| SID 1 share of total | 47.7 | % | C | 840 / 1759.4 | — |
+| P1.3: SID 2 at 1 s | 2677.4 / 3083.7 / 19.27 | bit/s, bit/s, % LOW | C | SID 2 153 octets | difference = 153 × 8 × (1 − 1/4) = 918 bit/s added |
 | P1.4: spare generation at SAFE with boot set | 20.5 | bit/s | C | (1000 − 976.4)/1.1518 | only SID 3 (6.67 bit/s) fits; duty then 98.4 % |
-| S7-DR-01: manual §5 rates | 2048 / 102.4 / 5.12 | bit/s | C | 256 B @1 Hz, 128 B @0.1 Hz, 64 B @0.01 Hz | config beacon SID 11: 29 octets / 30 s = 7.73 bit/s; NOMINAL +16.7 % vs config |
+| S7-DR-01: manual §5 rates | 2048 / 102.4 / 5.12 | bit/s | C | 256 B @1 Hz, 128 B @0.1 Hz, 64 B @0.01 Hz | config beacon SID 11: 29 octets / 30 s = 7.73 bit/s; NOMINAL +16.4 % vs config |
 | P1.6: max NOMINAL baseline for EMERGENCY to meet PDR | 24 | % | C | 100 − 50 − 20 − 3 × 2 | — |
 | P1.7: stored-command slots / saving | 800 / 762 400 (18.0 % of RAM total) | — / octet | C | 256 + 512 + 32 slots; 1025 vs 72 octets | 800 × 1025 = 820 000 = stored-TC total above |
 | Full-image upload | 1282 s; 2.25 passes of 570 s | s | C | = NUMBERS H4c (not recomputed here); pass length corrected in review from the 514 s `ttc.yaml` comment to the 570 s propagator value (Ch. 10, 11) | 1282/570 = 2.249 |
@@ -193,10 +195,10 @@ Labels: C calculated from configuration; A assumed.
 | 5-6 | BCH parity octets (CCSDS) | 0xC2, 0xEC, 0x58 | — | C | g(x)=x^7+x^6+x^2+1, complemented, filler 0 | Simulator gives 0x3D, 0x12, 0xA6: bits 7–1 complementary (S7-DR-05) |
 | 5-7 | CLTU time at 4000 bit/s; efficiency | 68.0 ms; 0.324 | ms; — | C | `ttc.yaml tc_uplink_rate_bps` | 34×8/4000 |
 | 5-8 | Simulator bridge CLTU of bare packet | 26 | octets | C | `bridge.py` passes the packet | 2+2×8+8 |
-| 5-9 | HK packets / parameters / header share | 1755.4 / 1405.8 / 19.9 % | bit/s | C | `hk_structures.yaml` | H1a; TMBuilder route in 00_baseline_check |
+| 5-9 | HK packets / parameters / header share | 1759.4 / 1409.8 / 19.9 % | bit/s | C | `hk_structures.yaml` | H1a; TMBuilder route in 00_baseline_check |
 | 5-10 | RS interleave depth; CADU | 5; 1279 | —; octets | C | 1115 = 5×223; ASM 4 | Exact division asserted in script |
-| 5-11 | Channel rate: H1c / +ASM / +ASM+OCF | 2021.8 / 2028.1 / 2035.5 | bit/s | C | factors 1.1518 / 1.1554 / 1.1596 | Frame-count method 0.1989 frame/s × 1279 × 8 = 2035.5 |
-| 5-12 | Duty SAFE / LOW / HIGH (ASM+OCF) | 203.55 / 12.72 / 1.59 | % | C | rungs 1/16/128 kbit/s | HIGH = LOW/8 |
+| 5-11 | Channel rate: H1c / +ASM / +ASM+OCF | 2026.4 / 2032.8 / 2040.1 | bit/s | C | factors 1.1518 / 1.1554 / 1.1596 | Frame-count method 0.1994 frame/s × 1279 × 8 = 2040.1 |
+| 5-12 | Duty SAFE / LOW / HIGH (ASM+OCF) | 204.01 / 12.75 / 1.59 | % | C | rungs 1/16/128 kbit/s | HIGH = LOW/8 |
 | 5-13 | Packets per frame (avg) | 11.56 | — | C | 1103-octet data field | — |
 | 5-14 | Boot set SAFE duty: baseline / +ASM / +ASM+OCF | 97.6 / 97.9 / 98.3 | % | C | 847.7 bit/s (H1b) | 847.7/862.4 = 98.3 % |
 | 5-15 | SAFE packet capacity (ASM+OCF); spare | 862.4; 14.7 (17.8 no OCF) | bit/s | C | | SID 3 at 6.7 bit/s fits (H1b note too strict) |
@@ -350,21 +352,21 @@ Run 2026-12-01: `python3 ch10_contacts.py`, `python3 ch10_store_fill.py`, `pytho
 | Quantity | Value | Unit | Label | Script | Inputs / note | Independent check |
 |---|---|---|---|---|---|---|
 | HK packet rate, all SIDs | 2.3 | packet/s | C | `ch10_store_fill.py` | sum 1/interval over 11 SIDs | sum of 1/interval = 2.3000 exactly; NUMBERS.md H2 inputs say 2.3083 (typo, endurance unchanged) |
-| HK octet rate | 219.43 | octet/s | C | `ch10_store_fill.py` | = H1a/8 | x 8 = 1755.4 bit/s (H1a, two routes in 00_baseline_check) |
-| HK store endurance, all SIDs | 2.17 | h | C | `ch10_store_fill.py` | 18000 packets / packet rate | = H2; byte route 219.43 B/s x 7826 s |
+| HK octet rate | 219.93 | octet/s | C | `ch10_store_fill.py` | = H1a/8 | x 8 = 1759.4 bit/s (H1a, two routes in 00_baseline_check) |
+| HK store endurance, all SIDs | 2.17 | h | C | `ch10_store_fill.py` | 18000 packets / packet rate | = H2; byte route 219.93 B/s x 7826 s |
 | in orbits | 1.38 | orbits | C | `ch10_store_fill.py` |  | 94.49 min period (O1) |
 | HK store endurance, boot set | 4.84 | h | C | `ch10_store_fill.py` | boot set [1, 11] | 18000 / (1 + 1/30) |
 | 18000 x largest packet | 2.63 | MiB | C | `ch10_store_fill.py` | 18000 x largest packet | <= 4 MiB partition (pus_services comment agrees: 2.7 MB) |
-| Endurance if byte-limited | 5.31 | h | C | `ch10_store_fill.py` | if the store were limited by bytes instead of packet count | 4 MiB / 219.43 B/s |
+| Endurance if byte-limited | 5.30 | h | C | `ch10_store_fill.py` | if the store were limited by bytes instead of packet count | 4 MiB / 219.93 B/s |
 | Packet octets per channel octet incl. ASM | 0.8655 | - | C | `ch10_store_fill.py` | 1107/1279 | 1107/1279 |
 | ASM overhead not in H1c | 0.31 | % | C | `ch10_store_fill.py` | ASM not in H1c overhead | 4/1275 |
-| Net playback at LOW | 1511.6 | octet/s | C | `ch10_store_fill.py` | minus real-time HK | 16000/8 x 0.8655 - 219.43 |
-| Net playback at HIGH | 13628.9 | octet/s | C | `ch10_store_fill.py` | minus real-time HK | = 8 x LOW capacity - HK |
-| Drain ratio LOW | 6.9 | - | C | `ch10_store_fill.py` | store seconds emptied per pass second | 1511.6 / 219.43 |
+| Net playback at LOW | 1511.1 | octet/s | C | `ch10_store_fill.py` | minus real-time HK | 16000/8 x 0.8655 - 219.93 |
+| Net playback at HIGH | 13628.4 | octet/s | C | `ch10_store_fill.py` | minus real-time HK | = 8 x LOW capacity - HK |
+| Drain ratio LOW | 6.9 | - | C | `ch10_store_fill.py` | store seconds emptied per pass second | 1511.1 / 219.93 |
 | Orbits of HK played in 570 s pass at LOW | 0.62 | orbits | C | `ch10_store_fill.py` | A10.1: 60 s set-up | 510 s x 6.9 / 5669 s |
 | Peak fill, routine, all SIDs | 60.9 | % of 18000 | C | `ch10_store_fill.py` | 48 h, A10.1-A10.3 | below 100 %: consistent with max gap 1.31 h < 2.17 h |
 | Peak fill, LEOP, all SIDs | 100.0 | % of 18000 | C | `ch10_store_fill.py` | 48 h, A10.1-A10.3 | limiting case: max gap 2.44 h > 2.17 h endurance, so 100 % expected |
-| HK overwritten, LEOP, all SIDs, 48 h | 4.727 | h of HK overwritten | C | `ch10_store_fill.py` |  |  |
+| HK overwritten, LEOP, all SIDs, 48 h | 4.733 | h of HK overwritten | C | `ch10_store_fill.py` |  |  |
 | Peak fill, LEOP, boot set | 61.8 | % of 18000 | C | `ch10_store_fill.py` | 48 h, A10.1-A10.3 | 2.44 h < 4.84 h endurance |
 | Packets in longest LEOP gap | 20240 | packet | C | `ch10_store_fill.py` | > 18000: circular store overwrites during the longest LEOP gap with all SIDs on | 2.44 h x 3600 x 2.3 |
 | TM(13,131) packet | 1045 | octet | C | `ch10_store_fill.py` | TM(13,131) packet | 6+9+2+2+1024+2 from service_dispatch.py |
@@ -393,7 +395,7 @@ Run 2026-12-01: `python3 ch10_contacts.py`, `python3 ch10_store_fill.py`, `pytho
 | TM(6,10) CRC, gains 1,10,1 | 0x5BE8 |  | C | `ch10_edac_scrub.py` | TM(6,10) CRC of gains 1,10,1 |  |
 | P10.1 capacity with 25 % margin | 25300 | packet | C | `ch10_store_fill.py` | with 25 % margin |  |
 | P10.1 worst bytes | 3.69 | MiB | C | `ch10_store_fill.py` | x largest packet | < 4 MiB |
-| P10.2 full store dump at LOW | 1136.0 | s | C | `ch10_store_fill.py` | net playback at LOW |  |
+| P10.2 full store dump at LOW | 1139.0 | s | C | `ch10_store_fill.py` | net playback at LOW |  |
 | P10.2 at HIGH | 126.0 | s | C | `ch10_store_fill.py` | net playback at HIGH |  |
 | Passes in 48 h, routine | 103 | pass | C | `ch10_contacts.py` | smo_common OrbitPropagator, 48 h, 10 s | O1 NUMBER_LOG 103 |
 | Mean pass, routine | 7.49 | min | C | `ch10_contacts.py` | smo_common OrbitPropagator, 48 h, 10 s | O1 7.5 |

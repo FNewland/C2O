@@ -140,6 +140,18 @@ L.add("C8.18b", "Extra vacuum hours to reach the GEVS 200 h share", 200 - 0.9 * 
 for j, step in ((2, 2), (3, 3)):
     pass
 I_steps = [round(p["I_nom_A"], 3) for p in profile[:4]]
+# ------------------------------------------------------------------ grounding classes, bus terminations, battery energy (2026-12-15)
+def parallel(*r):
+    return 1.0 / sum(1.0 / x for x in r)
+L.add("C8.20", "Return to structure, link open, three RC-tied boards (510 kΩ, 510 kΩ, 1 MΩ)", parallel(510.0, 510.0, 1000.0), "kΩ",
+      "published option-sheet examples [ISIS-EPS-OS, RL-RW-ICD]; illustrative stack", "limits: one board alone 510 kΩ; n equal boards R/n", fmt="{:.0f}")
+L.add("C8.21", "CAN bus resistance, power off, two 120 Ω terminations", parallel(120.0, 120.0), "Ω", "120 Ω per termination (ISO 11898-2)",
+      "three terminations would read 40 Ω", fmt="{:.0f}")
+E_S3 = 3.5 * V_nom
+L.add("C8.22", "Pack energy by S3's arithmetic / excess over the 100 Wh figure", f"{E_S3:.1f} / {E_S3 - 100.0:.1f}", "Wh",
+      "3.5 Ah cell capacity (S3 Ch. 6) x eps.yaml voltage_nom; CP-6UCDS-1.0 §3.1.5 figure", f"eps.yaml capacity_wh {eps['battery']['capacity_wh']:.0f} Wh", "calculated")
+L.add("C8.23", "State of charge at which 100.8 Wh stores 100 Wh", 100.0 / E_S3 * 100.0, "%", "C8.22", "below 100 %", fmt="{:.1f}")
+
 L.add("P8.2", "Bus current after steps 0–3 at 28.8 V", " / ".join(f"{x:.3f}" for x in I_steps), "A", "C8.1", "–", "calculated")
 b3 = profile[3]["I_nom_A"]
 L.add("P8.2b", "Step-3 pass band at ±10 %", f"{b3*0.9:.3f} – {b3*1.1:.3f}", "A", "C8.1.3", "–", "calculated")

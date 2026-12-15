@@ -15,10 +15,10 @@ Labels: C calculated from configuration; A assumed.
 | 5-6 | BCH parity octets (CCSDS) | 0xC2, 0xEC, 0x58 | — | C | g(x)=x^7+x^6+x^2+1, complemented, filler 0 | Simulator gives 0x3D, 0x12, 0xA6: bits 7–1 complementary (S7-DR-51) |
 | 5-7 | CLTU time at 4000 bit/s; efficiency | 68.0 ms; 0.324 | ms; — | C | `ttc.yaml tc_uplink_rate_bps` | 34×8/4000 |
 | 5-8 | Simulator bridge CLTU of bare packet | 26 | octets | C | `bridge.py` passes the packet | 2+2×8+8 |
-| 5-9 | HK packets / parameters / header share | 1755.4 / 1405.8 / 19.9 % | bit/s | C | `hk_structures.yaml` | H1a; TMBuilder route in 00_baseline_check |
+| 5-9 | HK packets / parameters / header share | 1759.4 / 1409.8 / 19.9 % | bit/s | C | `hk_structures.yaml` | H1a; TMBuilder route in 00_baseline_check |
 | 5-10 | RS interleave depth; CADU | 5; 1279 | —; octets | C | 1115 = 5×223; ASM 4 | Exact division asserted in script |
-| 5-11 | Channel rate: H1c / +ASM / +ASM+OCF | 2021.8 / 2028.1 / 2035.5 | bit/s | C | factors 1.1518 / 1.1554 / 1.1596 | Frame-count method 0.1989 frame/s × 1279 × 8 = 2035.5 |
-| 5-12 | Duty SAFE / LOW / HIGH (ASM+OCF) | 203.55 / 12.72 / 1.59 | % | C | rungs 1/16/128 kbit/s | HIGH = LOW/8 |
+| 5-11 | Channel rate: H1c / +ASM / +ASM+OCF | 2026.4 / 2032.8 / 2040.1 | bit/s | C | factors 1.1518 / 1.1554 / 1.1596 | Frame-count method 0.1994 frame/s × 1279 × 8 = 2040.1 |
+| 5-12 | Duty SAFE / LOW / HIGH (ASM+OCF) | 204.01 / 12.75 / 1.59 | % | C | rungs 1/16/128 kbit/s | HIGH = LOW/8 |
 | 5-13 | Packets per frame (avg) | 11.56 | — | C | 1103-octet data field | — |
 | 5-14 | Boot set SAFE duty: baseline / +ASM / +ASM+OCF | 97.6 / 97.9 / 98.3 | % | C | 847.7 bit/s (H1b) | 847.7/862.4 = 98.3 % |
 | 5-15 | SAFE packet capacity (ASM+OCF); spare | 862.4; 14.7 (17.8 no OCF) | bit/s | C | | SID 3 at 6.7 bit/s fits (H1b note too strict) |

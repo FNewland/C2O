@@ -147,7 +147,7 @@ where k is the torsional stiffness, calibrated with a reference body of known in
 
 ### 12.2.2 Dispenser limits and the EOSAT-1 mass case
 
-The CubeSat Design Specification gives 12.00 kg as the typical maximum mass of a 6U, notes that larger masses may be evaluated mission by mission and that acceptable masses depend on the dispenser's capabilities, and requires the CG to lie within ±4.5 cm, ±2 cm and ±7 cm of the geometric centre along the CubeSat X, Y and Z axes [CDS-14.1, §2.2.10–2.2.11, Tables 1 and 2]. EOSAT-1's body axes map to the CubeSat axes as body Y (226 mm) to CDS X, body X (100 mm) to CDS Y, and body Z (366 mm) to CDS Z (V1-X12). The 6U Design Specification sets the dispenser interface and its acceptance checklists [CDS-6U].
+The CubeSat Design Specification gives 12.00 kg as the typical maximum mass of a 6U, notes that larger masses may be evaluated mission by mission and that acceptable masses depend on the dispenser's capabilities, and requires the CG to lie within ±4.5 cm, ±2 cm and ±7 cm of the geometric centre along the CubeSat X, Y and Z axes [CDS-14.1, §2.2.10–2.2.11, Tables 1 and 2]. EOSAT-1's body axes map to the CubeSat axes as body Y (226 mm) to CDS X, body X (100 mm) to CDS Y, and body Z (366 mm) to CDS Z (V1-X12). The 6U Design Specification sets the dispenser interface and its acceptance checklists [CDS-6U]. The same document carries a ceiling of 100 Wh on stored chemical energy (its clause 3.1.5, as read for this edition), which EOSAT-1's battery meets or misses by 0.8 Wh according to how its energy is stated; Chapter 8 raises this as V1-DR-20.
 
 **Worked example 12.3.** *The EOSAT-1 mass case.*
 

@@ -1,6 +1,8 @@
 # D4 — Tools
 
-What *Product Assurance and Reliability* needs from software: the simulator and SpaceCDF capabilities that already exist in this repository, and three new C2O tools. `tools/TOOL_MAP.md` does not exist yet (checked 2026-12-01; `tools/` holds only `LICENSE`), so ownership of the new tools is an open question for the author (PLAN.md, question 7). No tool code was written in this pass.
+What *Product Assurance and Reliability* needs from software: the simulator and SpaceCDF capabilities that already exist in this repository, and three new C2O tools. When this file was written (2026-12-01) `tools/TOOL_MAP.md` did not exist and `tools/` held only `LICENSE`.
+
+**Status, 15 December 2026.** The tool map now exists and assigns this volume one package, T13 `tools/dependability`, which joins the three proposals of section 2 (`c2o-rbd`, `c2o-fmeca`, `c2o-derate`). It is built, with source, tests, a README and a VALIDATION file. Section 2 is kept as the record of what the volume asked for; the tool's README governs names, commands and file formats.
 
 ## 1. Existing capabilities used by the volume
 

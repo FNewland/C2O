@@ -105,9 +105,9 @@
   "check": "TMBuilder 46 interval 8.0 s"
  },
  "HK SID 9 PROP: payload/packet": {
-  "value": "40/59",
+  "value": "44/63",
   "unit": "octets",
-  "check": "TMBuilder 59 interval 8.0 s"
+  "check": "TMBuilder 63 interval 8.0 s"
  },
  "HK SID 11 Beacon: payload/packet": {
   "value": "10/29",
@@ -205,7 +205,7 @@
   "check": ""
  },
  "HK bytes/s, all SIDs": {
-  "value": 219.425,
+  "value": 219.925,
   "unit": "B/s",
   "check": ""
  },
@@ -265,7 +265,7 @@
   "check": ""
  },
  "cycles if HK wear levelled over 16 MiB (all SIDs, bytes model)": {
-  "value": 1238.201805353165,
+  "value": 1241.0232746601107,
   "unit": "cycles",
   "check": ""
  }

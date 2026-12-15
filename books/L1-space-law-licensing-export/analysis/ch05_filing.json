@@ -109,6 +109,19 @@
       "bound_by_D19": true
     }
   },
+  "C5.7": {
+    "fee_year": "2026-27",
+    "breakeven_MHz": 2.403,
+    "per_MHz_fee_100kHz": 13.61,
+    "band_fee_100kHz": 327.13,
+    "band_fee_500kHz": 327.13,
+    "band_fee_5MHz": 680.65,
+    "ratio_5MHz_to_minimum": 2.08,
+    "space_station_3_bands": 981.39,
+    "space_station_2_bands": 654.26,
+    "earth_station_per_MHz_fee_100kHz": 10.9,
+    "earth_station_minimum": 174.47
+  },
   "API_PFD": {
     "max_pfd_nominal_SAFE_nadir_dBWm2_4kHz": -119.2,
     "E5_caps_W": {

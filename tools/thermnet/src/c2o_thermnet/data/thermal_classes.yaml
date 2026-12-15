@@ -1,0 +1,51 @@
+schema: c2o.thermnet.thermal_classes/1
+# Thermal interface classes T0 to T4 for the joint between a board or unit and the structure
+# (GenCube classes; research file 11 section A6, 15 December 2026). A case names the class of a
+# link in its joints map. Where a class has a measured conductance range, a configured value
+# above it is reported as a design-review finding (never a failed check).
+#
+# capacity: what the class carries in the research's worked examples. Every capacity is an
+# ESTIMATE (status estimate): the product line has to measure its own joint before a design
+# relies on one. measured_range: published measured or test-correlated conductances.
+source: "research file 11 (thermal, grounding and EMC), sections A1, A1.2 and A6"
+classes:
+  T0:
+    definition: "low-power board; conduction through the stack rods and spacers and radiation only"
+    measured_range_w_per_k: [0.0125, 0.05]
+    range_note: "0.0125 W/K per spacer path and 0.05 W/K for a whole board path, measured in vacuum on a two-board stack (TU Delft, Patadia) and correlated in flight for a motherboard-to-panel path (MinXSS); a handbook estimate of 0.26 W/K per small screw gives 1.04 W/K for four corners (AFRL guide Table 3.22)"
+    range_status: C
+    capacity: "1 W orbit average per board"
+    capacity_w: 1.0
+    capacity_status: estimate
+  T1:
+    definition: "board or small unit with one dedicated bracket or strap to a side panel"
+    measured_range_w_per_k: null
+    range_note: "0.21 W/K for one bracket in the research's worked example (computed, not measured)"
+    range_status: estimate
+    capacity: "4 W continuous with one bracket"
+    capacity_w: 4.0
+    capacity_status: estimate
+  T2:
+    definition: "unit bolted metal to metal to a radiating face with an interface material"
+    measured_range_w_per_k: [0.21, 1.04]
+    range_note: "a unit on four small screws, 0.21 to 1.04 W/K (research file 11 section A1.2)"
+    range_status: C
+    capacity: "about 4 W continuous per U of radiating face at 40 degC; the interface is not limiting"
+    capacity_w: null
+    capacity_status: estimate
+  T3:
+    definition: "battery with heater on low-conductance mounts"
+    measured_range_w_per_k: null
+    range_note: "loss conductance 0.07 W/K in the research's worked example (computed)"
+    range_status: estimate
+    capacity: "heater of about 2 W for a single 1U to 3U pack"
+    capacity_w: 2.0
+    capacity_status: estimate
+  T4:
+    definition: "anything else (above about 25 W continuous, deployable radiator, heat pipe, cryocooler): full thermal analysis and a thermal balance test"
+    measured_range_w_per_k: null
+    range_note: "none"
+    range_status: estimate
+    capacity: "none standard"
+    capacity_w: null
+    capacity_status: estimate

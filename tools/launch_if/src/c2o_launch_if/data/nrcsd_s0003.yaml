@@ -1,0 +1,32 @@
+schema: c2o.launch_if.dispenser/1
+id: nrcsd
+title: Nanoracks CubeSat Deployer (NRCSD), ISS deployment
+document: "Nanoracks, NanoRacks CubeSat Deployer (NRCSD) Interface Definition Document, NR-NRCSD-S0003, initial release, 29 May 2018"
+url: https://s3vi.ndc.nasa.gov/ssri-kb/static/resources/Nanoracks-CubeSat-Deployer-NRCSD-IDD.pdf
+licence: "Public PDF; values cited, tables not reproduced"
+checked: "2026-12-15 (text extraction for research file 03 section 2.7; no row has been read in the PDF by a person, so every row has status C; a later Voyager reissue may exist)"
+axes: "NRCSD frame: Z along the rails (deployment direction)"
+note: >
+  The mass limits follow from the ISS ballistic-number rule and are lower than the CubeSat Design
+  Specification for 2U and above. The ground-leg rule is the reason a hazard path may state which
+  leg each inhibit opens (inhibits case, key events).
+slots:
+  1U:
+    mass_max_kg: {value: 2.40, clause: "mass table, as extracted in research file 03 section 2.7", status: C}
+    cg_box_mm: {value: {x: 20.0, y: 20.0, z: 20.0}, clause: "centre of gravity table, as extracted in research file 03 section 2.7", status: C}
+  2U:
+    mass_max_kg: {value: 3.60, clause: "mass table, as extracted in research file 03 section 2.7", status: C}
+    cg_box_mm: {value: {x: 20.0, y: 20.0, z: 40.0}, clause: "centre of gravity table, as extracted in research file 03 section 2.7", status: C}
+  3U:
+    mass_max_kg: {value: 4.80, clause: "mass table, as extracted in research file 03 section 2.7", status: C}
+    cg_box_mm: {value: {x: 20.0, y: 20.0, z: 60.0}, clause: "centre of gravity table, as extracted in research file 03 section 2.7", status: C}
+  6U:
+    mass_max_kg: {value: 8.40, clause: "mass table (1 x 6U in line), as extracted in research file 03 section 2.7", status: C}
+    cg_box_mm: {value: {x: 20.0, y: 20.0, z: 120.0}, clause: "centre of gravity table, as extracted in research file 03 section 2.7", status: C}
+rules:
+  deployment_switches_min: {value: 3, clause: "electrical interfaces (at least three deployment switches, each tied to an independent power inhibit)", status: C}
+  ground_leg_inhibits_min: {value: 1, clause: "electrical interfaces (one of the three power inhibits opens the ground leg)", status: C}
+  battery_to_first_inhibit_wire_max_mm: {value: 152.4, clause: "electrical interfaces (at most 6 in of 26 AWG or larger wire between battery and first inhibit; 6 x 25.4 mm)", status: C}
+  deploy_delay_min_s: {value: 1800, clause: "deployables and hazardous operations delayed at least 30 min by a fault-tolerant timer", status: C}
+  tml_max_pct: {value: 1.0, clause: "materials (TML <= 1.0 %)", status: C}
+  cvcm_max_pct: {value: 0.1, clause: "materials (CVCM <= 0.1 %)", status: C}

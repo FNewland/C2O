@@ -315,3 +315,22 @@ Copied from `analysis/CHANGES_chNN.md`, which remain in place. Finding numbers i
 - S4-DR-05 closed (Chapter 4 §4.6.1 status paragraph, Appendix register); the former analysis is kept as a worked finding. S4-DR-25 re-scoped: Worked Example 13.5 was run with the former module and must be rerun on the current configuration (not done here; it is a simulator run).
 - Second pass (2026-12-04): Table 4.x thrust-misalignment row (4.0 µN m, 4.8 mN m s per arc; former values kept), problem and answer 4.6 (former module labelled; 10.7 arcs to the 70 % trigger), §6.4 momentum per millimetre (70.1 mN m s per former burn, 0.96 mN m s per iodine arc), §9 momentum-management paragraph (iodine thruster, dump within the orbit), register introduction (S4-DR-05 closed, S4-DR-25 closes on the WE 13.5 rerun), NUMBERS one-wing-failed torque (23.0 µN m). No 12.40 kg mass-property passage remained in the chapters. Draft PDF rebuilt 2026-12-04.
 - **To rerun** (marked in Chapter 13): Worked Example 13.5 in the simulator on the iodine configuration.
+
+## 2026-12-15 — Review against the GenCube research (round 2, findings S4-R2-01 to S4-R2-11)
+
+Owner rulings of 15 December 2026 applied. The configuration (`sim/`) is untouched; no analysis script changed, since every added number is a published value or one line of arithmetic recorded in `NUMBERS.md`. No French copy of this volume exists, so the changes are in English only.
+
+- **Legal notice.** `chapters/00_front_matter.md`: series notice under `## Notice`, between the `legal-notice:v1` markers, before the preface.
+- **S4-R2-01 (missing).** The anchor tracker's published 6″ against the 20″ figure of the export-list entry is stated in §1.3.3 and in the new Table 6.6 (§6.6.3), with its status, the United States origin of the anchor unit marked unconfirmed as to classification, and pointers to L1 Chapter 8 and L1-DR-11. Table 5.3 points to it. PLAN's promised list of controlled AOCS items for L1 is Table 6.6 as far as this volume can state it.
+- **S4-R2-02 (missing).** Paragraph "What the trade did not score" after Worked example 1.2 (procurement criterion; a 30″ catalogue tracker); new Problem 11.9 with its answer (AKE 0.0277° radial, 45 % margin).
+- **S4-R2-03 (missing).** New §5.6.3 "Receivers as bought: speed and altitude limits"; Canadian status of a receiver with its limits removed recorded as unconfirmed; GNSS-simulator unit test added to §14.2.4.
+- **S4-R2-04, S4-R2-11 (missing).** New §6.6 "Attitude-control units as purchased items": §6.6.1 what is sold (Table 6.5), §6.6.2 what the buyer checks (supply range, driver, heat and grounding at the feet, mounting, magnetic behaviour, option sheet), §6.6.3 export and availability (Table 6.6), §6.6.4 mass check. No pin table or command set is printed. Problem 6.9 added.
+- **S4-R2-05 (inconsistent, raised as a finding).** **S4-DR-30**: trackers and wheels 1.44 kg against the 0.90 kg AOCS node. §1.4.1, §6.6.4, Appendix B §B.9, Appendix F (row and F.3). S1 owns the mass budget.
+- **S4-R2-06 (check, missing).** §4.5: measured dipoles of two nanosatellites and what they say about the configured 0.0112 A m². §14.3.2: deperm step before the measurement, as-delivered and post-deperm values both recorded, and a repeat after each rod is pulsed. The configured value is unchanged.
+- **S4-R2-07 (fine, data points added).** §5.2.2: two vendor statements.
+- **S4-R2-08 (check).** §6.3.2 and Appendix B §B.9: the 1.6 A m² rod figure marked "to be confirmed against the current NewSpace Systems rod datasheet"; the number is not changed.
+- **S4-R2-09 (inconsistent, minor).** Table 4.5 and Appendix B name the offset behind each thrust-misalignment figure (5.0 mm here, 5.26 mm in S1).
+- **S4-R2-10 (fine).** No change.
+- **Sources.** `SOURCES.md` section 14: 17 entries read by text extraction in the research pass and not re-opened here, plus notes on NSS-MTQ and MDA-NST.
+- **For the editor.** Draft PDF not rebuilt. `PLAN.md` not edited.
+- **For the owner.** (1) Is it acceptable to print that the anchor tracker is supplied from the United States with its classification marked unconfirmed (review question 11)? It is printed that way now. (2) S4-DR-30 needs S1's ruling. (3) The rod anchor (NCTR-M016, 1.6 A m²) still has no datasheet row.

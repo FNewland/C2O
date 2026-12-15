@@ -133,6 +133,28 @@ Table 5.3 shows a process FMECA for crimping a harness contact on EOSAT-1's powe
 
 The fourth row shows why the rule set has several triggers. An unseated contact has a low criticality number because a pull-back test after insertion finds it reliably, but its severity is high enough that the step is critical anyway, and the control (the pull-back test) must be written into the procedure and recorded.
 
+### 5.3.1 FMECA of a bought unit
+
+The piece-part route is closed for a board bought from a catalogue: the project has no schematic and no parts list. The unit is analysed as a black box, and the black box still has failure modes that can be written down, because they appear at its interfaces. Four kinds recur in stacks of bought boards.
+
+- **It holds a shared bus.** A unit that locks up while driving a line of a shared bus low stops every unit on that bus. A published survey of CubeSat electrical interfaces reports that I²C, the most common stack bus, has caused lock-ups in orbit [BOUWMEESTER-2017]. The end effect is at system level, loss of the bus, although the fault is inside one unit.
+- **It back-feeds a rail.** A unit with its own regulator or a second supply input can drive a rail that the power system has switched off, defeating a line switch that the FDIR, or an inhibit argument, relies on.
+- **It starts in the wrong default state.** A transmitter enabled at power-on, an output that floats high during boot or a bus address that changes after a reset is a failure mode of the configuration and can occur with no part failed.
+- **Its options do not match the stack.** A termination or pull-up fitted where the stack already has one, or a pin that carries a supply on one board and a signal on its neighbour, is present from first mating. Incoming inspection (§15.5.1) is the detection method, which is why the row belongs in the FMECA: it shows what the inspection is for.
+
+Detection for the first three is at bus level, by a monitor that belongs to another unit: a bus watchdog on the controller, a current reading on the line that feeds the unit, a rail voltage read while the line is commanded off. The compensating provision is nearly always the same, removal of power from the unit through its own line switch, which is credible only if the unit is on a switchable line and cannot be back-fed. Table 5.3a gives two example rows in the worksheet's form. They are examples of the pattern and are not part of the 27-row EOSAT-1 worksheet of §5.7, whose counts are unchanged.
+
+**Table 5.3a** — Example FMECA rows for a bought unit treated as a black box (illustrative; severity by the categories of §5.2.1, probability not scored).
+
+| Item: failure mode | Local effect | End effect | SN | Detection | Compensating provision |
+|---|---|---|---|---|---|
+| Bought unit on a shared I²C bus: holds the data line low after a functional interrupt | No traffic on the bus | Loss of every function commanded over that bus until the unit is reset | 3 | Bus time-out on the controller; unit's line current unchanged | Power-cycle the unit through its line switch; bus buffer or isolator at the unit if the line is not switchable |
+| Bought unit with a second supply input: back-feeds its rail when its line is commanded off | Rail stays up with the line switch open | Line switch no longer removes power; a latch-up or inhibit argument that relies on the switch fails | 3 | Rail voltage read with the line off, at incoming inspection and in the system functional test | Series diode or ideal-diode stage on the second input; option-sheet choice that removes the second input |
+
+The supplier data to ask for are the unit's own failure-mode list if one exists, its behaviour on each interface at power-on, at reset and with the supply below its minimum, and the state of every output while unpowered. Where the vendor gives no failure-mode data, the fractions used to split a unit's failure rate between modes are assumptions and are marked as such in the worksheet, as §5.7.1 does for EOSAT-1, to be replaced when supplier data arrive.
+
+*[Source: failure-mode pattern from ECSS-Q-ST-30-02C (interface failure modes in a hardware FMEA); bus lock-up record from Bouwmeester et al.; the two example rows are this book's]*
+
 ## 5.4 Detection and compensation: FMECA meets FDIR
 
 ### 5.4.1 From failure mode to monitored parameter
@@ -374,3 +396,4 @@ Each family also enters the risk register (Chapter 1) as a risk with likelihood 
 4. ECSS, *ECSS Standardization Level 2 — Q30 Dependability* (training slides), September 2023. [ECSS-L2-Q30-2023] https://ecss.nl/wp-content/uploads/2023/09/ECSS-Standardization-Level2-Q30-Dependability-(2023).pdf
 5. JAXA, *Hitomi Experience Report: Investigation of Anomalies Affecting the X-ray Astronomy Satellite "Hitomi" (ASTRO-H)*, 24 May 2016. [JAXA-HITOMI-2016] https://global.jaxa.jp/projects/sat/astro_h/files/topics_20160524.pdf
 6. Newland, F., *Concurrent Spacecraft Design* (D1), open textbook (CC BY 4.0), Chapter 15.
+7. Bouwmeester, J., Langer, M. & Gill, E., "Survey on the implementation and reliability of CubeSat electrical bus interfaces", *CEAS Space Journal* 9, 2017. [BOUWMEESTER-2017] https://link.springer.com/article/10.1007/s12567-016-0138-0 (as cited in the GenCube parts survey, December 2026; authors and issue to be re-verified).

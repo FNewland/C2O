@@ -133,7 +133,7 @@ def harness_parts(path: Path, imp: dict, where: str, eosat1_root=None):
     from .bom import Line, Part, parse_part
     from .quantities import mass_kg, units
     doc = load(path, HARNESS_SCHEMA, {"prefix", "wire_types", "wires", "connectors", "contacts",
-                                      "service_loop", "source", "currency"}, eosat1_root)
+                                      "service_loop", "source", "currency", "design_reference"}, eosat1_root)
     parent = imp.get("parent")
     if not parent:
         raise SchemaError(f"{where}: give parent (the PN of the harness assembly)")
@@ -178,7 +178,28 @@ def harness_parts(path: Path, imp: dict, where: str, eosat1_root=None):
                             if v is not None}, f"{path.name}: {key}.{pn}")
             parts.append(p)
             lines.append(Line(str(parent), pn, float(n)))
-    return parts, lines
+    return parts, lines, _harness_reference(doc, parts, lines, path)
+
+
+def _harness_reference(doc: dict, parts, lines, path: Path) -> list:
+    """A finding that sets the wire-list mass beside a design figure from another description of
+    the same harness (``design_reference: {mass, source, scope}``). It never fails a BOM: the two
+    may differ in scope, and the finding says by how much and why."""
+    from .bom import Finding
+    from .quantities import mass_kg
+    ref = doc.get("design_reference")
+    if ref is None:
+        return []
+    where = f"{path.name}: design_reference"
+    check_keys(ref, {"mass", "source", "scope"}, where, ("mass",))
+    unit = {p.pn: p.mass_kg or 0.0 for p in parts}
+    total = sum(unit[ln.pn] * ln.qty for ln in lines)
+    ref_kg = mass_kg(ref["mass"], f"{where}.mass")
+    text = (f"wire list {1e3 * total:.1f} g against the design reference {1e3 * ref_kg:.1f} g "
+            f"({1e3 * (total - ref_kg):+.1f} g); reference: {ref.get('source', 'not stated')}")
+    if ref.get("scope"):
+        text += "; scope: " + " ".join(str(ref["scope"]).split())
+    return [Finding("warning", "harness-reference", text)]
 
 
 def run_import(imp: dict, base: Path, where: str, eosat1_root=None):
@@ -194,7 +215,8 @@ def run_import(imp: dict, base: Path, where: str, eosat1_root=None):
     elif kind == "kicad_xml":
         parts, lines = _group_rows(read_kicad_xml(p), imp, where)
     elif kind == "harness":
-        parts, lines = harness_parts(p, imp, where, eosat1_root)
+        parts, lines, finds = harness_parts(p, imp, where, eosat1_root)
+        return parts, lines, finds
     else:
         parts, _ = load_parts(p, eosat1_root)
         lines = []

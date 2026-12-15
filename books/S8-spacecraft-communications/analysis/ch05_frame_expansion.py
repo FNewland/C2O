@@ -37,7 +37,19 @@ from smo_rfsim.ccsds import reed_solomon, scrambler, asm, convolutional  # noqa:
 OUT = HERE.with_suffix(".json")
 ALPHA = 0.35
 HDR, FECF, ASM_LEN = 6, 2, 4
-HK_PACKET_BPS = 1378.5        # ttc.yaml comment / manual 05 2.4
+HK_COMMENT_BPS = 1378.5       # ttc.yaml comment / manual 05 2.4 (stale: predates growth of the structures)
+
+
+def hk_packet_bps() -> float:
+    """HK generation from telemetry/hk_structures.yaml (S7 NUMBERS H1a method):
+    packet = 6 primary + 9 PUS TM secondary + 2 SID + parameters + 2 CRC octets."""
+    import struct
+    sts = yaml.safe_load(open(CFG / "telemetry" / "hk_structures.yaml", encoding="utf-8"))["structures"]
+    return sum(8.0 * (19 + sum(struct.calcsize(">" + p["pack_format"]) for p in st["parameters"]))
+               / st["interval_s"] for st in sts)
+
+
+HK_PACKET_BPS = hk_packet_bps()
 
 
 def transitions(b: bytes) -> float:
@@ -114,6 +126,7 @@ def main():
            "asm_overhead_pct": 100 * (exp_rs_only / exp_s1 - 1),
            "measured": measured, "transition_density_idle": td_idle,
            "transition_density_randomised": td_rand,
+           "hk_packet_bps": HK_PACKET_BPS, "hk_comment_bps_stale": HK_COMMENT_BPS,
            "hk_channel_bps_s1": hk_channel, "hk_channel_bps_with_asm": hk_channel_asm,
            "rs_overhead_pct": 100 * (255 / 223 - 1),
            "rungs": rungs}
@@ -125,6 +138,7 @@ def main():
     print(f"NUMBERS S1 factor (no ASM): {exp_s1:.4f} / {2*exp_s1:.4f}; ASM adds {res['asm_overhead_pct']:.2f} %")
     print(f"encoder run: {measured}")
     print(f"transition density idle {td_idle:.3f} -> randomised {td_rand:.3f}")
+    print(f"HK packets {HK_PACKET_BPS:.1f} bit/s (hk_structures.yaml; ttc.yaml comment {HK_COMMENT_BPS})")
     print(f"HK channel {hk_channel:.1f} bit/s (S1 factor), {hk_channel_asm:.1f} with ASM")
     for r in rungs:
         print(f"{r['name']:5s} {r['bps']:6d} b/s {r['modulation']} {r['coding']:8s} "

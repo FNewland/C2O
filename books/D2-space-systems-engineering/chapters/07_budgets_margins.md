@@ -50,7 +50,7 @@ A budget is useful when every item has an owner and a source: a datasheet, a mea
 
 ESA's margin philosophy for science assessment studies, SRE-PA/2011.097 (Issue 1 Rev 3, 15 June 2012), is a widely used open statement of a margin policy [ESA-MARGIN]. It applies margins at the level of each item and again at the level of the system.
 
-The **maturity margin** is applied item by item according to how well the item's value is known: 5 % for an item that is off the shelf, 10 % for one that is off the shelf but modified, and 20 % for a new design or a major modification. D2 assigns EOSAT-1's units to categories A/B (5 %), C (10 %) and D (20 %) per phase (X-03).
+The **maturity margin** is applied item by item according to how well the item's value is known: 5 % for an item that is off the shelf, 10 % for one that is off the shelf but modified, and 20 % for a new design or a major modification. The 5 % class assumes that the value is known: it applies when the mass or power comes from a controlled vendor document for the variant actually ordered. A figure taken from a brochure or a product web page, or from the datasheet of a different variant, is an unconfirmed value, and the item takes the next class until the document is in hand. D2 assigns EOSAT-1's units to categories A/B (5 %), C (10 %) and D (20 %) per phase (X-03).
 
 The **system margin** is applied to the summed MEV and held by the system engineer: 20 % on mass and on power in an assessment study. The two compound. For an item at the maturity margin $m_i$ and a system margin $s$,
 
@@ -120,6 +120,8 @@ For the consumables and capacities other than mass and power, the policy is set 
 | **Dry total** | **12.000** | | **13.250** | **13.054** |
 
 *[Source: `analysis/ch07_margins.py` §7A; tcs.yaml; X-01, X-03]*
+
+The current best estimates of Table 7.3 are the node masses of the thermal network in `tcs.yaml`, which were set for thermal capacity and are not datasheet masses. Where the configuration names a reference part the two can be compared. The battery node is 0.600 kg against "about 500 g" for the pack named in `eps.yaml`; the TT&C node is 0.300 kg against 246 g for the S-band transceiver named in the same file, and §6.6.2 records that the node omits the UHF beacon, the antennas and the GPS receiver. A mass budget kept for a review gives each line its source document and a status (confirmed from a controlled document, taken from a public page, or estimated), so that a reader can see which category A items rest on a document. For EOSAT-1 the datasheet values above are to be confirmed against the vendor datasheets named in `eps.yaml`; the budget keeps the node masses until then.
 
 **Table 7.4** — EOSAT-1 mass budget by review against the CDS 6U figure of 12.00 kg.
 

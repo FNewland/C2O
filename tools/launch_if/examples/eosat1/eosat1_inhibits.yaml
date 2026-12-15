@@ -9,6 +9,14 @@ note: >
   battery/array junction, V2-DR-12). Software-commanded switches are not credited as inhibits
   (CDS 2.3.7 as read in V2; the data row is status C).
 rules_from: [cds-14.1]
+# Which leg each separation switch opens (X2: SW-A and SW-B in series in the battery positive
+# line, SW-C in the return; books/V2 Ch. 4 and Ch. 7). The table reports the ground-leg inhibits
+# of each path. CDS Rev. 14.1 asks for no ground-leg inhibit, so nothing is judged here; a
+# dispenser file with ground_leg_inhibits_min (for example nrcsd) turns the column into a check.
+events:
+  SWA: {leg: positive}
+  SWB: {leg: positive}
+  SWC: {leg: negative}
 paths:
   rf_as_written:
     hazard: inadvertent RF emission
@@ -32,6 +40,8 @@ paths:
       bus: {or: [{and: [SWA, SWB, SWC]}, {and: [LIGHT, SWA, SWB, SWC]}]}
     top: {and: [bus, BW_ANT]}
     not_credited: [BW_ANT]
+    required: {rule: deployable_inhibits_min}
+    stages: 3
   prop_activation:
     hazard: propellant release by activation
     gates:

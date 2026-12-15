@@ -212,6 +212,9 @@ Script: `ch04_rules_matrix.py` (run 2026-12-03; output `ch04_rules_matrix.out.js
 | 3.71 | — | R1.eosat1_disposal_over_geo_reorbit | 34.32/9.26 | hand |
 | 16.6 / 8.0 | % | R3.margin_* | 4.17 and 4.60 yr vs 5 | hand |
 | 2.83; 43.4 % | —; % | R3.natural_solmin_* | 14.15 yr | hand |
+| 1379; 275.5; 450 | — | R6.D6_* | ISED D6 limits 10⁻³ and 10⁻² over L1's screening 7.25 × 10⁻⁷, 3.63 × 10⁻⁵ and 2.22 × 10⁻⁶ (L1 §12.5.1) | hand: 10⁻² / 3.63 × 10⁻⁵ = 275.5 |
+| 0.100; 0.0 | m; mm | R6.D9_* | smallest bus dimension (geometry.yaml) against D9's 10 cm | inspection |
+| 70 | km | R6.D15_apogee_below_trigger_km | 600 − 530 (filed apogee, L1 Table 12.2) | hand |
 | 6.92; 6.65; 7.26 | Vmag | R4.* | 7.0 + 2.5 log₁₀(h/550) at 513/400/700 km | 7.00 at 550 km |
 | 65.75 / 288.5 | m/s | R5.total_2yr / margin_2yr | prop.yaml budget structure | reproduces prop.yaml 65.76 to rounding |
 | 64.49 / 74.5 / 279.8 | m/s | R5.*_3yr | + 7.56 m/s (H5); 5 % then 10 % | hand: 64.49 × 1.05 × 1.10 = 74.5 (former 63.06 / 72.8 / −5.9) |
@@ -693,7 +696,7 @@ imports the integrator and constants of `00_baseline_check.py` through `_l2base.
 | Five-year deadline | 2033-08-19 | date | timeline | EOOL + 5 yr |
 | Re-entry without disposal, mean / solar minimum | 2033-08-01 / 2042-10-12 | date | timeline | EOOL + 4.95 / 14.15 yr (H1) |
 | Margin to deadline at solar minimum | 303 days = 0.83 yr | — | margin_to_5yr_deadline_* | 5 − 4.17 = 0.83 yr (same quantity from lifetimes) |
-| Months between launch and D19 | 20 | months | eosat1_launch_months_before_d19 | calendar count |
+| Months between launch and D19 | 20 (1 April 2028) or 22 (23 June 2028) | months | eosat1_launch_months_before_d19, eosat1_launch_months_before_d19_late | calendar count; two candidate dates, L1 §12.2.4 |
 | Dated ensemble re-entry p50 / p90 | 2033-03-26 / 2034-01-16; p90 150 days past deadline | date | ch03_ensemble_dates | EOOL + 4.60 / 5.41 yr (Ch 3 L7) |
 | P(disposal), six-unit model | 0.92 (0.9203) | — | zero_debris | product by hand |
 | Common unreliability reduction for 0.99 | 8.2 | × | zero_debris | product of new unit reliabilities = 0.9900 (check_product_needed) |

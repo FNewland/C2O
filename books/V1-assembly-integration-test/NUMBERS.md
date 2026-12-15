@@ -367,6 +367,10 @@ Assumptions are marked in the Inputs column. Power values are configuration valu
 | C8.7b | Resistance of 0.5 m of AWG 24 | 42 | mΩ | C8.7 | – | calculated |
 | C8.14b | CPT duration increase if each verification takes 1 min | 2.3 | h | C8.13 | – | calculated |
 | C8.18b | Extra vacuum hours to reach the GEVS 200 h share | 71.6 | h | C8.15.4 | = 3.0 days | calculated |
+| C8.20 | Return to structure, link open, three RC-tied boards (510 kΩ, 510 kΩ, 1 MΩ) | 203 | kΩ | published option-sheet examples [ISIS-EPS-OS, RL-RW-ICD]; illustrative stack | limits: one board alone 510 kΩ; n equal boards R/n | calculated |
+| C8.21 | CAN bus resistance, power off, two 120 Ω terminations | 60 | Ω | 120 Ω per termination (ISO 11898-2) | three terminations would read 40 Ω | calculated |
+| C8.22 | Pack energy by S3's arithmetic / excess over the 100 Wh figure | 100.8 / 0.8 | Wh | 3.5 Ah cell capacity (S3 Ch. 6) x eps.yaml voltage_nom; CP-6UCDS-1.0 §3.1.5 figure | eps.yaml capacity_wh 100 Wh | calculated |
+| C8.23 | State of charge at which 100.8 Wh stores 100 Wh | 99.2 | % | C8.22 | below 100 % | calculated |
 | P8.2 | Bus current after steps 0–3 at 28.8 V | 0.260 / 0.434 / 0.469 / 0.573 | A | C8.1 | – | calculated |
 | P8.2b | Step-3 pass band at ±10 % | 0.516 – 0.630 | A | C8.1.3 | – | calculated |
 | P8.2c | Extra load implied by a 0.70 A reading at step 3 | 3.7 | W | 0.70 A × 28.8 V − 16.5 W | – | calculated |
@@ -904,3 +908,25 @@ Spacecraft inputs read from `00_baseline_check.json`. Run 2026-12-01.
 | D.8 | Zero-error bits for 10⁻⁵ at 95 % | 2.9957 × 10⁵ (Poisson) | exact binomial 2.9957 × 10⁵ | fifth figure |
 | D.9 | Timer setting 1 % | 45 min: 2727.3 s; 30 min: 1818.2 s | T/(1 − δ) | – |
 
+
+## 2026-12-15 — values added from the GenCube review (not computed by a script)
+
+Quoted values, each with its source and reading status. "Extracted" means read by text extraction for the GenCube
+research (files 03 and 11) and not yet checked against the PDF.
+
+| ID | Quantity | Value | Unit | Source | Status | Used in |
+|---|---|---|---|---|---|---|
+| Q8.1 | Mounting-hole tie, catalogue power board (default) | 510 | kΩ, with capacitors in parallel | ISIS-ICEPS2-OS-0001 issue 03_00 | extracted | §8.2.1 |
+| Q8.2 | Housing tie, catalogue reaction wheel (default) | 1 MΩ with 4 × 10 nF | – | Rocket Lab RW-0.01/0.03 ICD | extracted | §8.2.1 |
+| Q8.3 | Floor for an RC-tied stack reading | 10 | kΩ | ECSS-E-ST-20C Rev.2 §5.7.5 (converter secondary reference to case) | extracted; to be confirmed | Table 8.3a |
+| Q8.4 | Band on the computed parallel value / hard-tie threshold | ± 20 % / 1 Ω | – | assumption of this book (V1-X19) | assumption | Table 8.3a |
+| Q8.5 | Shield termination at both ends above | 0.1 MHz; edges faster than 1 µs | – | NASA-HDBK-4001A §5.2.6, §5.2.8 | read through a summary; to be confirmed | §8.1.1 |
+| Q8.6 | JSC 20793 acceptance vibration, short-tolerant / not tolerant designs | 6.06 / 9.65 | grms, ≥ 1 min per axis | JSC 20793 Rev. D Appendix A, Tables A-3 and A-4 | extracted | §8.1.4 |
+| Q8.7 | JSC 20793 lot-screening change limits: OCV and mass / capacity | 1 / 3 | % | JSC 20793 Rev. D §6.4.3.3 | extracted | §8.1.4 |
+| Q8.8 | JSC 20793 trigger for thermal-runaway propagation evaluation | 80 Wh pack, 80 Wh/kg cells | – | JSC 20793 Rev. D §5.1.5.1 | extracted | §8.1.4 |
+| Q8.9 | 6U specification ceiling on stored chemical energy | 100 | Wh | CP-6UCDS-1.0 §3.1.5 | extracted; to be read and confirmed with the launch provider | V1-DR-20 |
+| Q8.10 | Bus range used for the supply-range check | 24.0 to 33.6 | V | `eps.yaml` battery | configuration | Table 8.2a |
+| Q8.11 | Input ranges carried as series findings: thruster / S-band transceiver | 12 to 28 / 11 to 28 | V | owner rulings of 15 December 2026; S5, S3, S8 | ruling | §8.1.3 |
+| Q10.1 | Provider's advised protoflight thermal range and cycles | −24 to +61 °C, 14 cycles | – | SpaceX Rideshare Payload User's Guide v11, Table 6-2 | extracted; to be confirmed | §10.3.1 |
+| Q10.2 | 14 cycles against 4 planned; +61 °C against battery hot plateau +42.1 °C | 3.5 × ; 18.9 K | – | Q10.1, Table 10.3 | arithmetic | §10.3.1 |
+| Q9.1 | Provider's advised protoflight shock test | MPE + 3 dB, 2 hits per axis | – | SpaceX guide v11, Table 6-2 | extracted; to be confirmed | §9.6 |

@@ -1,6 +1,6 @@
 # Appendix F — Register of Design-Review Findings
 
-Wherever the analysis in this book showed that EOSAT-1's configuration does not hold together, the chapter concerned presented the problem as a design-review finding: the observation, the analysis behind it, the options and a recommendation, with the configuration left unchanged. This appendix collects all of them under their final identifiers, S8-DR-01 to S8-DR-23, numbered in the order in which they first appear in the book. Findings that two chapters raised independently are merged under one identifier. Cross-volume references use the full form (for example S8-DR-21), as the series baseline requires.
+Wherever the analysis in this book showed that EOSAT-1's configuration does not hold together, the chapter concerned presented the problem as a design-review finding: the observation, the analysis behind it, the options and a recommendation, with the configuration left unchanged. This appendix collects all of them under their final identifiers, S8-DR-01 to S8-DR-25. The first twenty-three are numbered in the order in which they first appear in the book; S8-DR-24 and S8-DR-25 were added in the review of 15 December 2026 and keep the next free numbers, although they appear in Chapters 6 and 1. Findings that two chapters raised independently are merged under one identifier. Cross-volume references use the full form (for example S8-DR-21), as the series baseline requires.
 
 Every finding is a proposal pending the author's ruling. The column "Plan Q" links a finding to the open questions of PLAN.md; "Shared" names the other volumes that own or use the same finding, following the series baseline where it assigns an owner.
 
@@ -12,7 +12,7 @@ Every finding is a proposal pending the author's ruling. The column "Plan Q" lin
 |---|---|---|---|---|---|---|
 | S8-DR-01 | Which antenna the burn wire releases (deployable patches) | 1, 9, 15 | configuration | burn wire releases the UHF dipole; HIGH gated by a commissioning flag | Q1 | S1, O1, V2 |
 | S8-DR-02 | Both S-band carriers on the lower edges of their allocations | 2, 15 | licensing | move inside with a coherent pair, e.g. 2205.0 / 2030.4375 MHz | — | L1 |
-| S8-DR-03 | Non-coherent 2025.0 / 2200.0 MHz pair with ranging telemetry | 2, 6 | configuration | non-coherent; range derived on the ground (E6) | Q4 | S5 |
+| S8-DR-03 | Non-coherent 2025.0 / 2200.0 MHz pair with a ranging function | 2, 6 | configuration | non-coherent with a ranging channel: two-way range, no two-way Doppler (E6) | Q4 | S5 (X2) |
 | S8-DR-04 | UHF beacon in the amateur-satellite band for a non-amateur mission | 2, 13, 15 | licensing | author and L1 to rule; space-operation band as alternative | Q5 | L1 |
 | S8-DR-05 | Uplink margin stated three ways (39.7 dB, "> 6 dB", 25 dB Eb/N0) | 3, 13 | documentation | "> 6 dB" as requirement floor, 39.7 dB as prediction | Q6 | O1 |
 | S8-DR-06 | HIGH-rung QPSK spectral regrowth at the PA's rated output | 4, 7 | performance | back off or specify PA linearity; decide with the reference radio | Q3 | — |
@@ -33,6 +33,8 @@ Every finding is a proposal pending the author's ruling. The column "Plan Q" lin
 | S8-DR-21 | S-band PFD exceeds RR Table 21-4 at nominal power | 15 | licensing | power cap per rung with an attenuator step | — | L1 (E-5) |
 | S8-DR-22 | RSSI thresholds written for another RSSI definition | 15 | operations | keep isotropic RSSI; thresholds relative to predicted profile | — | O1 |
 | S8-DR-23 | COM-006 margin table 0.7–1.2 dB above the manual | 15 | operations | regenerate from the link-budget tool; test for divergence | — | O1 |
+| S8-DR-24 | Reference transceiver's stated supply range, 11 to 28 V, ends below the top of the 24.0–33.6 V bus | 6 | hardware | none chosen; taught as a finding (ruling of 15 December 2026) | — | S3 (S3-DR-29), D2 (D2-DR-22), D4 (D4-DR-18) |
+| S8-DR-25 | Beacon on the unswitchable line: after separation only a timer holds it silent | 1, 14, 15 | configuration | none chosen; V2 and S3 to rule with the author | — | V2 (V2-DR-12, V2-DR-16), S3, V1 |
 
 Severity classes: *licensing*, the design could not be licensed as configured; *hardware*, the hardware as described would not meet its function; *budget*, a budget line is wrong but the link closes; *configuration*, the configuration is ambiguous or inconsistent; *requirement*, a requirement cannot be verified or is mis-stated; *performance*, a performance figure is at risk; *analysis*, a model input is uncertain; *operations*, an operational threshold or table is wrong; *documentation* and *simulator*, a document or the simulator disagrees with the configuration.
 
@@ -46,9 +48,9 @@ Severity classes: *licensing*, the design could not be licensed as configured; *
 
 *Chapter 2 (§2.5), Chapter 15 (§15.6.1). Provisional ID: S8-DR-21 (Ch 2).* The 2200.0 MHz downlink and 2025.0 MHz uplink are the lower band edges, so half of every emission falls outside the allocation (HIGH: 49.8 kHz below 2200 MHz, 54.2 kHz with oscillator tolerance; TC: 50.6 kHz with Doppler pre-compensation). Options: (1) coherent pair inside the bands, e.g. 2205.0 / 2030.4375 MHz, costing 0.02 dB (recommended for flight); (2) a non-coherent pair moved inward; (3) keep the round numbers for teaching with a caveat (used for the book's numbers). Analysis: `analysis/ch02_frequency_plan.py`.
 
-### S8-DR-03 — Non-coherent pair with ranging telemetry
+### S8-DR-03 — Non-coherent pair with a ranging function
 
-*Chapter 2, Chapter 6. Provisional ID: S8-DR-22 (Ch 2).* 2025.0 / 2200.0 MHz is not a 221/240 pair (NUMBERS N5), yet the parameter list carries ranging status and range. Options: (1) non-coherent transceiver, range from GPS-based orbit determination (E6; recommended); (2) coherent pair and turnaround ranging with a different radio class. S5 owns the orbit-determination consequence.
+*Chapter 2, Chapter 6. Provisional ID: S8-DR-22 (Ch 2). Revised 15 December 2026.* 2025.0 / 2200.0 MHz is not a 221/240 pair (NUMBERS N5), yet the configuration commands ranging (`TTC_RANGING_START`, `TTC_RANGING_STOP`), reports `ranging_status` and lists a slant range. Options: (1) non-coherent transceiver with no ranging, range from GPS-based orbit determination (the choice of the first draft); (2) non-coherent transceiver with a ranging channel, giving two-way range and no two-way Doppler (E6 as revised; followed in this edition, in line with the configuration and S5 extension X2); (3) coherent pair and coherent transponder with a different radio class. Open: a transponder delay budget that supports the range accuracy S5 assumes; the reference radio class does not advertise a ranging channel. S5 owns the orbit-determination consequence.
 
 ### S8-DR-04 — UHF beacon in the amateur-satellite band
 
@@ -129,6 +131,14 @@ Severity classes: *licensing*, the design could not be licensed as configured; *
 ### S8-DR-23 — COM-006 margin table disagrees with the manual
 
 *Chapter 15 (§15.3.3). Provisional ID: S8-DR-16 (Ch 15).* COM-006's printed margins are 0.7–1.2 dB above manual 05 §3.2, `link_budget_ladder.py` and this book at every point compared (HIGH at Troll: 26.7 / 38.0 / 43.3 against 26.0 / 37.0 / 42.1 dB). Insignificant against the card's 3 and 6 dB thresholds but a source of false discrepancy reports. Options: (a) regenerate the table from the tool and add a divergence test (recommended); (b) replace the table by a reference to the generated operations data set.
+
+### S8-DR-24 — Reference transceiver's supply range against the bus
+
+*Chapter 6 (§6.7.2); Appendix B. Added 15 December 2026.* The reference part named in `eps.yaml` is stated for 11 to 28 V (the configuration's own comment; vendor product page). The bus runs from 24.0 to 33.6 V, 28.8 V nominal, so it is above the stated range whenever the battery is above 41.7 % state of charge on the linear voltage model, and by 5.6 V at full charge. Options: (1) obtain the datasheet and the supplier's statement on the full bus range or a higher-voltage variant; (2) a regulator or converter ahead of the radio; (3) a radio whose range contains the bus; (4) a bus the radio accepts. No option is chosen: by the author's ruling the mismatch is taught as a finding, as for the thruster's 12 to 28 V range, and the configuration is unchanged. To be confirmed against the supplier's datasheet, which was not public. Owner: S8 for the unit, S3 for the bus (S3-DR-29); D2-DR-22 and D4-DR-18 are the same finding seen from the interface requirement and the derating record.
+
+### S8-DR-25 — The beacon's silence after separation rests on software alone
+
+*Chapters 1 (§1.3.5), 14 (§14.4.4), 15 (§15.4.1). Added 15 December 2026.* Both transmitters sit behind the three separation switches of the series inhibit chain (SW-A and SW-B in the positive line downstream of the battery and array junction, SW-C in the return), so each has three independent RF inhibits while in the dispenser. After the switches close, the S-band transmitter is still behind the `ttc_tx` line switch, off by default, while the beacon is on the unswitchable `ttc_rx` line and is held silent only by the boot loader's timer and enable logic, which are controls. A single software fault could key it before the 45-minute wait ends; the configured sequence itself transmits at 31.67 min (V2-DR-16). Options: (1) accept, and state in the launch ICD which phase the inhibits protect; (2) a latching switch in the beacon PA feed, closed once by the timer; (3) a hardware delay started by the separation switches. No option is chosen; the decision belongs to V2 and S3 with the author.
 
 ## F.3 Provisional-to-final mapping for the editor
 

@@ -20,7 +20,7 @@
     "note": ""
   },
   "ICD.mass": {
-    "value": 12.4,
+    "value": 12.38,
     "unit": "kg",
     "note": ""
   },
@@ -128,17 +128,17 @@
     "note": ""
   },
   "P5.3.new_mass": {
-    "value": 12.65,
+    "value": 12.63,
     "unit": "kg",
     "note": ""
   },
   "P5.3.margin_6UXL": {
-    "value": 3.35,
+    "value": 3.37,
     "unit": "kg",
     "note": ""
   },
   "P5.3.margin_CDS": {
-    "value": -0.65,
+    "value": -0.63,
     "unit": "kg",
     "note": ""
   },

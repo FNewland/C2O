@@ -4,7 +4,7 @@ title: CubeSat Design Specification (1U-12U)
 document: "The CubeSat Program, Cal Poly SLO, CubeSat Design Specification Rev. 14.1, CP-CDS-R14.1, February 2022"
 url: https://www.cubesat.org/s/CDS-REV14_1-2022-02-09.pdf
 licence: "Free download; values cited with their clause, tables not reproduced"
-checked: "2026-12-04 (WebFetch of the PDF by the T19 build; also books/V2 SOURCES [CDS14], 2026-12-01)"
+checked: "2026-12-04 (WebFetch of the PDF by the T19 build; also books/V2 SOURCES [CDS14], 2026-12-01); Appendix B drawings and Table 1 read again on 2026-12-15 (research file 14); rows marked \"as extracted in research file 03\" come from a text extraction of 2026-12-14/15 and stay status C until read in the PDF"
 axes: "CDS frame: Z along the rails (deployment direction); for 6U and 12U, X is the 226.3 mm side"
 # status: V = read in the document on the date above; C = to confirm before a volume cites it.
 # The code holds no limits: every number a check uses comes from a row of this file.
@@ -12,16 +12,32 @@ slots:
   6U:
     mass_max_kg: {value: 12.00, clause: "2.2.10, Table 1", status: V}
     cg_box_mm: {value: {x: 45.0, y: 20.0, z: 70.0}, clause: "Table 2 (6U: X +-4.5 cm, Y +-2 cm, Z +-7 cm from the geometric centre)", status: V}
-    envelope_mm: {value: {x: 226.3, y: 100.0, z: 366.0}, clause: "Appendix B 6U drawing, as read for SpaceCDF cubesat_standards.py (F1, Nov 2026); drawing dimensions not readable in the text extraction of 2026-12-04", status: C}
+    envelope_mm: {value: {x: 226.3, y: 100.0, z: 366.0}, clause: "Appendix B drawing CDS-14-007 (6U CubeSat, 100.0 x 226.3 x 366.0 mm; drawing page read as an image, research file 14, 2026-12-15)", status: V}
     protrusion_max_mm: {value: {x: 6.5, y: 6.5}, clause: "2.2.3 (no protrusion beyond 6.5 mm normal to the plane of the rails)", status: V}
   12U:
     mass_max_kg: {value: 24.00, clause: "2.2.10, Table 1", status: V}
+    cg_box_mm: {value: {x: 45.0, y: 45.0, z: 70.0}, clause: "2.2.11, Table 2 (12U: X +-4.5 cm, Y +-4.5 cm, Z +-7 cm), as extracted in research file 03 section 1.3", status: C}
+    envelope_mm: {value: {x: 226.3, y: 226.3, z: 366.0}, clause: "Appendix B drawing CDS-14-008 (12U CubeSat, 226.3 x 226.3 x 366.0 mm; drawing page read as an image, research file 14, 2026-12-15)", status: V}
     protrusion_max_mm: {value: {x: 6.5, y: 6.5}, clause: "2.2.3", status: V}
   3U:
     mass_max_kg: {value: 6.00, clause: "2.2.10, Table 1", status: V}
+    cg_box_mm: {value: {x: 20.0, y: 20.0, z: 70.0}, clause: "2.2.11, Table 2 (3U: X +-2 cm, Y +-2 cm, Z +-7 cm), as extracted in research file 03 section 1.3", status: C}
+    envelope_mm: {value: {x: 100.0, y: 100.0, z: 340.5}, clause: "Appendix B drawing CDS-14-004 (3U CubeSat, 100.0 x 100.0 x 340.5 mm; drawing page read as an image, research file 14, 2026-12-15)", status: V}
+    protrusion_max_mm: {value: {x: 6.5, y: 6.5}, clause: "2.2.3", status: V}
+  2U:
+    mass_max_kg: {value: 4.00, clause: "2.2.10, Table 1 (research file 14, 2026-12-15)", status: V}
+    cg_box_mm: {value: {x: 20.0, y: 20.0, z: 45.0}, clause: "2.2.11, Table 2 (2U: X +-2 cm, Y +-2 cm, Z +-4.5 cm), as extracted in research file 03 section 1.3", status: C}
+    envelope_mm: {value: {x: 100.0, y: 100.0, z: 227.0}, clause: "Appendix B 2U drawing; the 227.0 mm length is recorded in research file 03 from the EXOpod Nova and J-SSOD documents, not yet read on the CDS drawing", status: C}
+    protrusion_max_mm: {value: {x: 6.5, y: 6.5}, clause: "2.2.3", status: V}
+  1.5U:
+    mass_max_kg: {value: 3.00, clause: "2.2.10, Table 1 (research file 14, 2026-12-15)", status: V}
+    cg_box_mm: {value: {x: 20.0, y: 20.0, z: 30.0}, clause: "2.2.11, Table 2 (1.5U: X +-2 cm, Y +-2 cm, Z +-3 cm), as extracted in research file 03 section 1.3", status: C}
+    envelope_mm: {value: {x: 100.0, y: 100.0, z: 170.2}, clause: "Appendix B 1.5U drawing; the 170.2 mm length is recorded in research file 03 from the J-SSOD document, not yet read on the CDS drawing", status: C}
     protrusion_max_mm: {value: {x: 6.5, y: 6.5}, clause: "2.2.3", status: V}
   1U:
     mass_max_kg: {value: 2.00, clause: "2.2.10, Table 1", status: V}
+    cg_box_mm: {value: {x: 20.0, y: 20.0, z: 20.0}, clause: "2.2.11, Table 2 (1U: X +-2 cm, Y +-2 cm, Z +-2 cm), as extracted in research file 03 section 1.3", status: C}
+    envelope_mm: {value: {x: 100.0, y: 100.0, z: 113.5}, clause: "Appendix B 1U drawing; the 113.5 mm length is recorded in research file 03 from the EXOpod Nova and J-SSOD documents, not yet read on the CDS drawing", status: C}
     protrusion_max_mm: {value: {x: 6.5, y: 6.5}, clause: "2.2.3", status: V}
 rules:
   rail_min_width_mm: {value: 8.5, clause: "2.2.5 (rail width from the rail edge to the first protrusion on each face)", status: V}
@@ -31,6 +47,7 @@ rules:
   battery_protection_required: {value: true, clause: "2.3.6 (battery circuit protection for charge and discharge)", status: V}
   rf_inhibits_min: {value: 3, clause: "2.3.7 (at least three independent RF inhibits)", status: V}
   timer_counts_as_inhibit: {value: false, clause: "2.3.7, as read by books/V2 SOURCES [CDS14] (a timer is not an inhibit)", status: C}
+  deployable_inhibits_min: {value: 3, clause: "2.3.8 (three independent inhibits for deployables), as extracted in research file 03 section 1.2", status: C}
   propulsion_inhibits_min: {value: 3, clause: "2.1.4 (at least 3 inhibits to activation)", status: V}
   deploy_delay_min_s: {value: 1800, clause: "2.4.4 (deployables wait at least 30 min after the deployment switches are activated)", status: V}
   rf_delay_min_s: {value: 2700, clause: "2.4.5 (no signal earlier than 45 min after on-orbit deployment)", status: V}

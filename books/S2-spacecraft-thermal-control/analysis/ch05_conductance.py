@@ -217,6 +217,65 @@ def main() -> dict:
     tau = m.taus(288.15)
     G_obc_rad = 4 * SIGMA * 0.01 * 288.15 ** 3
     rise = lambda G: 3.0 / (G + G_obc_rad)
+
+    # ── WE5.2d readings of the configured 0.6 W/K (finding S2-DR-20; added 2026-12-15) ──
+    # Board count from mass: OBC node 0.35 kg (tcs.yaml) over 0.100 kg per populated board
+    # (S1 WE 6.1, [ASSUMPTION] there). Measured joints: 0.0125 W/K per spacer and 0.05 W/K for the
+    # four spacers plus connector of a board (TU Delft vacuum test, PATADIA-TUD); 0.05 W/K
+    # motherboard to panel on MinXSS (MASON-MINXSS). Both read by the research pass of 2026-12-15.
+    g_sp2 = spread[2]["G_spread_W_per_K"]
+    n_mass = 0.35 / 0.100
+    G_MEAS_BOARD, G_MEAS_SPACER = 0.05, 0.0125
+    g_board_meas = series(g_sp2, G_MEAS_BOARD)
+    par = {
+        "handbook_4p7_boards": {"n": 0.6 / g_board, "mass_kg": 0.6 / g_board * 0.100, "G_W_per_K": 0.6},
+        "handbook_mass_boards": {"n": n_mass, "G_W_per_K": n_mass * g_board},
+        "measured_mass_boards": {"n": n_mass, "g_board_W_per_K": g_board_meas, "G_W_per_K": n_mass * g_board_meas},
+    }
+    for row in par.values():
+        row["rise_K"] = rise(row["G_W_per_K"])
+    par["boards_for_0p6_measured"] = 0.6 / g_board_meas
+
+    # Rod stack read in series: n boards on four rods with one spacer per rod between neighbours and
+    # between the end boards and the end members. Heat of a board crosses every level between it and
+    # an end member. Spacer: aluminium tube of the section used above, length = 15.24 mm pitch less
+    # the 1.6 mm board [ASSUMPTION: spacer section]. Each board also radiates its share of the node's
+    # configured radiative coupling to the structure.
+    g_spacer = g_rod(kal, A_so, 0.01524 - 0.0016)
+    lvl = {"handbook": 4 * series(g_spacer, j), "measured": 4 * G_MEAS_SPACER}
+
+    def ladder(n, g_level, both_ends, P=3.0):
+        # unknowns: board mean temperatures 0..n-1, corner temperatures n..2n-1 (rise above structure)
+        A = np.zeros((2 * n, 2 * n)); b = np.zeros(2 * n)
+        for i in range(n):
+            bi, ci = i, n + i
+            A[bi, bi] += g_sp2 + G_obc_rad / n; A[bi, ci] -= g_sp2; b[bi] = P / n
+            A[ci, ci] += g_sp2; A[ci, bi] -= g_sp2
+            if i == 0 or (both_ends and i == n - 1):
+                A[ci, ci] += g_level                         # to the end member
+            if i + 1 < n:
+                cj = n + i + 1
+                A[ci, ci] += g_level; A[ci, cj] -= g_level
+                A[cj, cj] += g_level; A[cj, ci] -= g_level
+        T = np.linalg.solve(A, b)
+        mean = float(T[:n].mean())
+        return {"rise_mean_K": mean, "rise_max_K": float(T[:n].max()),
+                "G_cond_equiv_W_per_K": P / mean - G_obc_rad}
+
+    n_stack = 4                                      # nearest whole stack to 3.5 boards
+    ser = {"n_boards": n_stack, "g_spacer_W_per_K": g_spacer, "g_level_W_per_K": lvl}
+    for tag, gl in lvl.items():
+        ser[tag] = {"both_ends": ladder(n_stack, gl, True), "one_end": ladder(n_stack, gl, False)}
+    # checks: (1) with rigid levels the ladder must return n boards in parallel on their spreading
+    # conductance; (2) a single board with one level to one end member is the series formula
+    chk1 = ladder(n_stack, 1e9, True)["G_cond_equiv_W_per_K"] / (n_stack * g_sp2)
+    chk2 = ladder(1, lvl["handbook"], False)["G_cond_equiv_W_per_K"] / series(g_sp2, lvl["handbook"])
+    out["WE5_2d"] = {"n_boards_from_mass": n_mass, "parallel": par, "series": ser,
+                     "check_rigid_levels_ratio": chk1, "check_single_board_ratio": chk2,
+                     "configured_rise_K": rise(0.6)}
+    # battery sensitivity (S2-R2-05): pack frame on standoffs at a fifth of the configured coupling
+    out["battery_low_G"] = {"G_cfg_W_per_K": 0.30, "G_low_W_per_K": 0.06,
+                            "note": "MinXSS battery board to cells 0.03 W/K, non-plate joints 0.02 W/K"}
     sums = {nm: {"sum_G_W_per_K": float(m.G[i].sum()),
                  "rad_int_lin_W_per_K": float(4 * SIGMA * 288.15 ** 3 * m.R[i].sum()),
                  "rad_ext_lin_W_per_K": float(4 * SIGMA * 288.15 ** 3 * m.emit[i]),

@@ -149,6 +149,19 @@ separate process and read the D4 DCL file; they write nothing into `books/`.
 (a test checks that sections 1 to 4 are current): 16 benchmark cases, the method status table,
 13 independent-route checks and the EOSAT-1 results.
 
+## Additions of 15 December 2026
+
+* **Serial buses on a board case.** `c2o.pcb.board/1` accepts `buses: [{name, type, nets: {role:
+  net}}]` with the types of `data/bus_types.yaml` (`i2c`, `uart`, `spi`, `can`, `rs422`). The board
+  check reports a role with no net, a net that is not on the board and a bus net with one node.
+  EOSAT-1's PDM board declares no bus and is unchanged.
+* **GenCube stack (optional).** `c2o-pcb stack --mission <gencube mission file>` prints the core
+  pins, pin current and rail ranges of the mission's backbone profile, each board's public stack
+  pin table with the pins that differ from the backbone, its ports and what is still to upload,
+  and GenCube's stack conflict check. A rail the profile has not set is an open row. The command
+  needs `gencube.core`; without it it says how to install it, and every other command runs as
+  before.
+
 ## Not yet built
 
 * Schematic generation (`.kicad_sch`) with real symbols, and footprint and symbol libraries

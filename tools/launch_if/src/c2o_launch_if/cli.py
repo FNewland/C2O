@@ -28,7 +28,7 @@ import yaml
 
 from . import __version__
 from ._core import bench, i18n, numbers
-from .cases import CaseResult, RUNNERS, run_case
+from .cases import CaseResult, RUNNERS, legal_notice_block, run_case
 from .dispensers import load_dispenser, shipped
 from .faulttree import FaultTree, analyse
 from .validation import results as bench_results, validation_markdown
@@ -41,7 +41,7 @@ def _cell(v) -> str:
 
 
 def render_md(res: CaseResult, lang: str | None = None) -> str:
-    out = [f"# {res.title}", ""]
+    out = [f"# {res.title}", ""] + legal_notice_block(lang)
     for _name, head, rows in res.tables:
         out.append("| " + " | ".join(head) + " |")
         out.append("|" + "---|" * len(head))
@@ -59,6 +59,8 @@ def render_md(res: CaseResult, lang: str | None = None) -> str:
         out += [T("launch_if.to_confirm", lang), ""]
     if res.data.get("method"):
         out += [f"*{T('launch_if.method', lang)}: {res.data['method']}*", ""]
+    if res.findings:
+        out += [f"## {T('launch_if.findings', lang)}", ""] + [f"- {f}" for f in res.findings] + [""]
     if res.checks:
         out += [f"## {T('launch_if.checks', lang)}", ""]
         for c in res.checks:
@@ -187,6 +189,7 @@ def main(argv: list[str] | None = None) -> int:
             for k in shipped():
                 d = load_dispenser(k)
                 print(f"{k:12s} {d.document}  [{', '.join(d.slots)}]")
+            print("\n".join(legal_notice_block(lang)), end="")
         return 0
 
     if a.cmd == "cutsets":

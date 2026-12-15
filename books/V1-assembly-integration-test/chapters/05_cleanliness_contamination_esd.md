@@ -209,7 +209,7 @@ With $T_1$ = 343.15 K, $T_2$ = 333.15 K and $t_2/t_1$ = 2, $E_a$ = 65.9 kJ/mol (
 
 **Question.** Can EOSAT-1 be baked at the LSP temperatures as a complete spacecraft, and if not, what is the plan?
 
-**Inputs.** The LSP temperatures; the unit limits from the MCS limit file (`mcs/limits.yaml`) and from datasheets: the GomSpace BPX battery, rated for discharge from −20 °C to +60 °C and for charge from 0 °C to +45 °C [GS-BPX]; the TriScape100 survival range of −25 °C to +65 °C [SIMERA-TS100]; and the MCS red-high limits of the S-band power amplifier (0x050F, 65 °C), the gyro (0x0273, 60 °C), the OBC (0x0406, 70 °C) and the wheels (0x0218, 70 °C).
+**Inputs.** The LSP temperatures; the unit limits from the MCS limit file (`mcs/limits.yaml`) and from datasheets: the GomSpace BPX battery, rated for discharge from −20 °C to +60 °C and for charge from 0 °C to +45 °C [GS-BPX]; the TriScape100 survival range of −25 °C to +65 °C [SIMERA-TS100]; and the MCS red-high limits of the S-band power amplifier (0x050F, 65 °C), the gyro (0x0273, 60 °C), the OBC (0x0406, 70 °C) and the wheels (0x0218, 70 °C). The OBC figure disagrees with `tcs.yaml`, which owns the OBC hot limit at +60 °C by the author's ruling of 15 December 2026 (S2-DR-21); against +60 °C the 70 °C bake exceeds the OBC limit by 10 K and the 60 °C bake meets it with no margin.
 
 **Method.** Compute the margin of each limit against each bake temperature. A negative margin means the bake exceeds the limit. Distinguish datasheet ratings (what the unit can survive) from MCS red limits (alarm levels set for operations, which may sit inside the rating).
 

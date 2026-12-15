@@ -4,6 +4,8 @@
 
 components:
   - id: obc-gom-nanomind-a3200
+    review: {status: to_confirm, document: "GomSpace NanoMind A3200 datasheet", note: "the A3200 is a daughterboard: it reaches the PC/104 stack only through a NanoDock or a P60 dock slot. The interface list still names PC/104, so the stack builder places it as a stack board (15e K-15); kept until a daughterboard mount class exists"}
+    hosted_by: [gomspace.nanodock-dmc-3, gomspace.nanopower-p60-dock]
     name: NanoMind A3200
     manufacturer: GomSpace
     category: obc
@@ -35,6 +37,8 @@ components:
       - https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanomind-a3200_1006901-2.0.pdf
 
   - id: obc-isis-iobc
+    gencube_ref: isispace.iobc
+    review: {status: to_confirm, document: "ISISPACE iOBC datasheet", note: "research reads 76 g, 0.4 W average and FreeRTOS; the record holds 60 g, 0.8 W and Linux"}
     name: iOBC
     manufacturer: ISISPACE
     category: obc
@@ -105,6 +109,7 @@ components:
     notes: High-performance OBC for AI/ML onboard processing, edge computing
 
   - id: obc-cubespace-cubecomputer
+    gencube_ref: cubespace.cubecomputer-v4-1
     name: CubeComputer
     manufacturer: CubeSpace
     category: obc

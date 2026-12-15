@@ -24,8 +24,10 @@ pus = yaml.safe_load(open(CFG / "mcs/pus_services.yaml", encoding="utf-8"))
 obdh = yaml.safe_load(open(CFG / "subsystems/obdh.yaml", encoding="utf-8"))
 
 # Packet overhead (smo_common/protocol/ecss_packet.py): 6-octet primary header,
-# 9-octet PUS TM secondary header (3 octets + 6-octet CUC), 1-octet SID, 2-octet CRC.
-PRIMARY, SECONDARY, SID_OCTETS, CRC = 6, 9, 1, 2
+# 9-octet PUS TM secondary header (3 octets + 6-octet CUC), 2-octet SID, 2-octet CRC.
+# The SID is packed as '>H' by smo_common/telemetry/tm_builder.py build_hk_packet; this
+# script counted it as one octet until 2026-12-15 (Chapter 5 and S7 already used 19 octets).
+PRIMARY, SECONDARY, SID_OCTETS, CRC = 6, 9, 2, 2
 OVERHEAD = PRIMARY + SECONDARY + SID_OCTETS + CRC
 
 DAY = 86400.0
@@ -53,8 +55,8 @@ print(f"Default enabled {default}       : {tot_def:8.1f} bit/s  = {tot_def*DAY/8
 
 # Independent check 1: SID 2 AOCS packet against the pus_services.yaml comment (152 octets)
 sid2 = next(r for r in rows if r["sid"] == 2)
-print(f"\nCheck: SID 2 packet = {sid2['size']} octets; pus_services.yaml comment says 152 -> "
-      f"{'pass' if sid2['size'] == 152 else 'FAIL'}")
+print(f"\nCheck: SID 2 packet = {sid2['size']} octets; Chapter 5 and the simulator's TMBuilder give 153 -> "
+      f"{'pass' if sid2['size'] == 153 else 'FAIL'} (the pus_services.yaml comment still says 152, S6-DR-10)")
 # Independent check 2: packets per day summed separately, times mean size
 pk_day = sum(DAY / r["interval"] for r in rows)
 bytes_day = sum(DAY / r["interval"] * r["size"] for r in rows)

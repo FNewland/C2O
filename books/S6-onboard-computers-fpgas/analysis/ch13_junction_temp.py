@@ -73,6 +73,25 @@ Ts = 28.0; C = 0.35 * 900; Tb = Ts; dt = 1.0
 for _ in range(int(10 * tau)):
     Tb += dt * (P_board - G * (Tb - Ts)) / C
 R["euler_board_over_structure_K"] = Tb - Ts
+# S6-DR-23 (review of 2026-12-15): sensitivity of the board rise to the stack conductance.
+# 0.6 W/K is the configured value (tcs.yaml, kept by owner ruling). 0.05 W/K is the measured order
+# for spacer-mounted boards (TU Delft two-board stack about 0.04 W/K, 0.05 W/K in its reduced model;
+# MinXSS-1 correlated model 0.05 W/K board carrier to structure plate). 0.30 W/K is an intermediate
+# value (four ideal 15 mm spacers three pitches from the end, GenCube research note 11). Conduction
+# only, structure temperature unchanged at the predicted hot case (33 C board - 5 K rise = 28 C).
+sens = {}
+Ts_hot = cases["predicted_hot"] - P_board / G
+for g in (0.6, 0.30, 0.05):
+    rise = P_board / g
+    tb_hot = Ts_hot + rise
+    sens[f"G_{g:g}_W_per_K"] = {
+        "rise_K": round(rise, 1), "tau_s": round(0.35 * 900 / g, 0),
+        "board_hot_C": round(tb_hot, 1),
+        "Tj_pad_vias_C": round(tb_hot + P * (theta_jc + 8.0), 1),
+        "margin_to_derated_limit_K": round(tj_lim - (tb_hot + P * (theta_jc + 8.0)), 1)}
+R["S6_DR_23_conductance_sensitivity"] = sens
+R["S6_DR_23_ratio_config_to_0p05"] = round(0.6 / 0.05, 1)
+R["S6_DR_23_ratio_config_to_per_spacer_0p0125"] = round(0.6 / 0.0125, 1)
 # GR712RC case rating vs worst case (red-high, leads only)
 R["case_rating_margin_K"] = 125.0 - (70.0 + P * 20.0)
 (HERE / "results_ch13_junction.json").write_text(json.dumps(R, indent=1))

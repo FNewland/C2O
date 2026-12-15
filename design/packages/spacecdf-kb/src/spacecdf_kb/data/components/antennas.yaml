@@ -60,6 +60,8 @@ components:
       deployment: body_mounted
 
   - id: ant-isis-uhf-deploy
+    i2c_address: [0x31, 0x32]   # two redundant controllers
+    i2c_address_source: "extracted from open driver code (research note 09); default address, confirm with the ICD of the ordered unit"
     name: UHF Deployable Antenna System
     manufacturer: ISISPACE
     category: antenna

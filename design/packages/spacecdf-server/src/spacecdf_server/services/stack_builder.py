@@ -240,6 +240,7 @@ def collect_units(elements: list[dict], interfaces: list[dict] | None = None,
         units.append({
             "id": e["id"], "name": name, "element_type": et, "domain": domain, "role": role, "band": band,
             "subsystem": SUBSYSTEM_OF_ROLE.get(role, domain or "other"),
+            "gencube_ref": (e.get("kb_spec") or {}).get("gencube_ref") if isinstance(e.get("kb_spec"), dict) else None,
             "kb_id": e.get("kb_component_id"), "manufacturer": e.get("manufacturer") or (kb or {}).get("manufacturer"),
             "quantity": q, "mass_kg": round(mass * q, 4), "power_w": round(power * q, 3), "mech": mech,
             "performance": perf(e),
@@ -1186,17 +1187,27 @@ def run_checks(real: dict, units: list[dict], env: dict, orbit_alt_km: float | N
                      status, det, _ref("star_tracker", source="design_rules", clause="§4.3 step 2"),
                      value=round(worst_st[1], 2) if worst_st else None, limit=need, unit="deg"))
 
-    # PC/104 vendor mix
+    # PC/104 stack pins: the GenCube stack check (pin, bus and grounding findings per board).
+    # One vendor is no evidence that the pins agree, so there is no vendor count any more: when
+    # GenCube or the pin data of a board is missing the result is "not checked: pin data missing"
+    # with the list of what to define or upload, never "pass" (finding B-01, December 2026).
+    from .stack_gencube import pin_check
     pcb = [p for p in P if p["mount_class"] in ("pc104_board", "pc104_module")]
+    by_el = {u["id"]: u for u in units}
+    boards = []
+    for p in sorted(pcb, key=lambda q: (q.get("column") or 0, q.get("slot") or 0)):
+        u = by_el.get(p["element_id"]) or {}
+        boards.append({"name": p.get("name"), "element_id": p["element_id"], "kb_id": u.get("kb_id") or p.get("kb_id"),
+                       "gencube_ref": u.get("gencube_ref") or p.get("gencube_ref")})
     vendors = sorted({str(p.get("manufacturer")) for p in pcb if p.get("manufacturer")})
-    mixed = len(vendors) > 1
-    out.append(_item("STACK-PC104", ("PC/104 header pinout from one vendor", "Brochage PC/104 d’un seul fournisseur"),
-                     "warn" if mixed else ("pass" if pcb else "not_evaluated"),
-                     (f"Boards from {len(vendors)} vendors on the stack ({', '.join(vendors)}): check the H1/H2 pinout of every board."
-                      if mixed else (f"{len(pcb)} PC/104 unit(s), one vendor." if pcb else "No PC/104 unit."),
-                      f"Cartes de {len(vendors)} fournisseurs dans la pile ({', '.join(vendors)}) : vérifier le brochage H1/H2 de chaque carte."
-                      if mixed else (f"{len(pcb)} unité(s) PC/104, un seul fournisseur." if pcb else "Aucune unité PC/104.")),
-                     _ref("pc104", source="design_rules", clause="§4.1 bus connector compatibility"), vendors=vendors))
+    pc = pin_check(boards, env.get("backbone_profile") or (rules.get("pc104") or {}).get("backbone_profile"))
+    out.append(_item("STACK-PC104", ("PC/104 stack pins checked against the backbone profile",
+                                     "Broches de l’empilement PC/104 vérifiées avec le profil d’épine dorsale"),
+                     pc["status"], pc["detail"],
+                     _ref("pc104", source="design_rules", clause="§4.1 bus connector compatibility"),
+                     vendors=vendors, result=pc["state"], profile=pc["profile"], pin_findings=pc["findings"],
+                     uploads=pc["uploads"], adapters=pc["adapters"], boards_checked=pc["checked"],
+                     element_ids=sorted({u["element_id"] for u in pc["uploads"] if u.get("element_id")})))
     return out
 
 

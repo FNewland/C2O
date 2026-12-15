@@ -374,3 +374,30 @@ EOSAT-1 now flies an NPT30-I2-class iodine gridded-ion thruster (0.80 mN at 60 W
 - NUMBERS.md and `analysis/NUMBERS_ch01/04/06/07/08/09/12/13/15.md` updated; EOSAT1_EXTENSIONS X-3 and X-10 annotated; SOURCES.md entry 69 (Rafalskyi et al. 2021, verified).
 - Left as historical: PLAN.md, REVIEW.md and the per-chapter `analysis/CHANGES_chNN.md` logs.
 - For the author: the extend-or-dispose example (WE 15.2) still uses the former module's 41 m/s scenario, because with the iodine thruster Δv is no longer scarce; a version posed in thruster starts would need a scenario value for the starts remaining. Worked Example 6.5's reliability of 0.960 for the propulsion is the former module's placeholder and needs a basis for a 30-day, 460-start campaign.
+
+## 2026-12-15 — GenCube review, findings L2-101 to L2-108 and the shared legal notice
+
+Applied from `research/15d_books_V1_V2_L1_L2_P1_P2_O1.md` under the change brief of 15 December 2026. English only (no French copy of this draft volume exists). ISED's decision SMSE-009-26 was read first-hand on 2026-12-15 (SOURCES.md entry 16).
+
+- **Notice (L2-108, ruling 2).** Front matter, "Sources": the shared legal notice between `<!-- legal-notice:v1 -->` markers, after the existing sentence that nothing in the book is legal advice.
+- **L2-101 (missing; inconsistent with L1).** Chapter 4: the Canada paragraph of §4.2 now lists D1, D3, D6 to D9, D14 and D15; Table 4.1's ISED column is filled for collision avoidance and trackability and gains rows for collision probability over the operational life (D6, D7), the orbital neighbourhood (D1, D2) and change control (D3); Table 4.2 gains the matching EOSAT-1 rows, with positions taken from L1 Table 12.2 and §12.5.1. Cells of the other five instruments on the three new rows are marked "n.r." (not read), to be confirmed. `analysis/ch04_rules_matrix.py` gains block R6 (margins against D6, D9, D15); rerun.
+- **Collision-probability statement corrected.** Table 4.1 no longer shows ISED as silent on collision: D6 sets limits over the operational life. The row for cumulative probability after end of life stays "—" for ISED, since D6's period ends with operations.
+- **L2-102.** Table 4.2: new "Minimum size" row, 0.100 m against D9, compliant with no margin; the discussion explains the difference from the ESA trackability row.
+- **L2-103 (check).** §9.6.4 (L2-DR-09 closing paragraph) reworded: ISED sets no manoeuvre timing but asks for the capability (D14) and the procedure with thresholds (D8). Appendix F §F.3 brought into line.
+- **L2-104.** "As read for O1 Chapter 19" and "check the decision text" removed in Chapters 3, 4 and 13; the decision is cited first-hand with L1 Chapter 12. Problem 4.5 answer extended with D18.
+- **L2-105.** §13.2.1: paragraph on ISED's Space Act consultation (SPB-007-26, comments by 21 December 2026).
+- **L2-106.** "About April 2028" replaced by L1's two candidate dates (1 April or 23 June 2028) in Chapters 4 and 13.
+- **L2-107.** Note under Table 4.1: no casualty limit in the decision as read; the RSSSA disposal analysis (L1 §12.3) is where a Canadian Earth-observation mission meets it.
+- Appendix B (SDMP) collision-avoidance requirement line extended with D6 to D9 and D14.
+
+To be confirmed: the "n.r." cells of Table 4.1; which date ISED treats as the decision's publication. The three items first listed here for a next pass (Chapter 15's trace table, Figure 13.2 with `ch13_obligations.py`, Chapter 5's matrix) were done the same day; see the next entry.
+
+## 2026-12-15 — Second pass: Chapter 15 trace, Chapter 5 matrix, Figure 13.2
+
+- **Chapter 15, Table 15.1.** Three rows added after CA-04: CA-05 (ISED D6, D7: collision probability over the operational life; open until the tool run, screening values from Chapter 4), CA-06 (D8, D14: avoidance procedure, thresholds and capability; open on L2-DR-10) and CA-07 (D9: 0.100 m smallest dimension; closed with no margin). Counts in the discussion and the summary: twenty-six rows, twelve closed, three closed on assumption or with a residue, four conditional, seven open (counted from the table). A doubled comma in the sanity check removed. The `ch15` scripts do not hold the table and were not touched.
+- **Chapter 5, Table 5.3.** Item 4 carries D6 and D1 (open until the tool run); item 5 carries D8, D14 and D9 and its status goes from C to PC, since the procedure and threshold are not written (L2-DR-10), as Table 4.2 says. The check paragraph places each ISED row of the Chapter 4 matrix, with D3 under the reissue rule of §5.4.
+- **Chapter 13 and Figure 13.2.** `analysis/ch13_obligations.py` keeps both candidate dates of D19 (1 April and 23 June 2028, L1 §12.2.4) and gives 20 or 22 months between EOSAT-1's assumed launch and D19; rerun, exit 0, other outputs unchanged. Figure 13.2 redrawn with a bar joining the two dates (script and caption). Text: §13.2.3 "Who is caught", the summary bullet and answer 4. `NUMBERS.md` and `analysis/NUMBERS_ch13.md` updated.
+
+## 2026-12-15 — Owner rulings of 15 December 2026: findings recorded between volumes
+
+- **L2-DR-14.** Appendix F (Tables F.1 and F.2, and the collision-avoidance group of F.3): L1's row R20 marks the D8 avoidance procedure closed while this volume holds it open (with L1-DR-22). Chapter text unchanged.

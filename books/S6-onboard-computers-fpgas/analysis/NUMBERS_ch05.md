@@ -11,7 +11,7 @@ Independent checks (summary):
 - CRC-16/CCITT-FALSE: standard check value 0x29B1 reproduced; second implementation `binascii.crc_hqx` agrees on every CRC quoted.
 - Packet lengths: recomputed from formats and by the simulator's own `TMBuilder` (identical for all 11 SIDs).
 - Retention: closed form N/r vs discrete-event ring simulation (4.8387 vs 4.8386 h).
-- Endurance: slot model vs byte model with ideal wear levelling over 16 MiB (12 097 vs 1 238 cycles) brackets the design.
+- Endurance: slot model vs byte model with ideal wear levelling over 16 MiB (12 097 vs 1 241 cycles) brackets the design.
 - Map: overlap test on both maps; alignment of every region start to min(size, 64 KiB).
 
 
@@ -69,7 +69,7 @@ Independent checks (summary):
 | ch05_memory_map | HK SID 6 TTC: payload/packet | 47/66 | octets | TMBuilder 66 interval 8.0 s |
 | ch05_memory_map | HK SID 7 AOCS_DETERMINATION: payload/packet | 82/101 | octets | TMBuilder 101 interval 4.0 s |
 | ch05_memory_map | HK SID 8 EPS Power Management: payload/packet | 27/46 | octets | TMBuilder 46 interval 8.0 s |
-| ch05_memory_map | HK SID 9 PROP: payload/packet | 40/59 | octets | TMBuilder 59 interval 8.0 s |
+| ch05_memory_map | HK SID 9 PROP: payload/packet | 44/63 | octets | TMBuilder 63 interval 8.0 s |
 | ch05_memory_map | HK SID 11 Beacon: payload/packet | 10/29 | octets | TMBuilder 29 interval 30.0 s |
 | ch05_memory_map | HK SID 12 GPS_NAV: payload/packet | 40/59 | octets | TMBuilder 59 interval 8.0 s |
 | ch05_memory_map | largest HK packet | 153 | octets | AOCS; configs/tests quote 152 |
@@ -89,7 +89,7 @@ Independent checks (summary):
 | ch05_memory_map | HK store P/E cycles over 3 yr, default SIDs | 5434.92 | cycles |  |
 | ch05_memory_map | HK packets/s, all SIDs | 2.3 | 1/s |  |
 | ch05_memory_map | HK store retention, all SIDs | 2.17391 | h |  |
-| ch05_memory_map | HK bytes/s, all SIDs | 219.425 | B/s |  |
+| ch05_memory_map | HK bytes/s, all SIDs | 219.925 | B/s |  |
 | ch05_memory_map | HK store wraps per day, all SIDs | 11.04 | 1/day |  |
 | ch05_memory_map | HK store P/E cycles over 3 yr, all SIDs | 12097.1 | cycles |  |
 | ch05_memory_map | discrete-event retention, default SIDs | 4.83861 | h |  |
@@ -101,7 +101,7 @@ Independent checks (summary):
 | ch05_memory_map | endurance use all SIDs vs 1e+05 | 12.0971 | % |  |
 | ch05_memory_map | required endurance, all SIDs, margin x2 | 24194.2 | cycles |  |
 | ch05_memory_map | config table cycles at one rewrite/day, 3 yr | 1095.75 | cycles |  |
-| ch05_memory_map | cycles if HK wear levelled over 16 MiB (all SIDs, bytes model) | 1238.2 | cycles |  |
+| ch05_memory_map | cycles if HK wear levelled over 16 MiB (all SIDs, bytes model) | 1241.02 | cycles |  |
 | ch05_problems | P5.1 syndrome | 7 |  |  |
 | ch05_problems | P5.1 corrected | 1011010 |  |  |
 | ch05_problems | P5.1 data d1d2d3d4 | 1010 |  |  |

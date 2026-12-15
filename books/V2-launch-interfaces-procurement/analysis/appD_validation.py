@@ -47,8 +47,10 @@ case("dispenser", "EOSAT-1 margin to CDS Rev 14.1 6U (12.00 kg)", "CDS14 Table 1
      -0.378, B["H1.margin[CDS Rev 14.1 6U (Table 1)]"]["value"], 0.005, "kg", "00_baseline_check")
 case("dispenser", "EOSAT-1 margin to EXOpod Nova 6UXL (16.0 kg)", "EXONOVA Table 1; H1c",
      3.622, B["H1.margin[EXOpod Nova 6UXL (UM rev 1.2 Table 1)]"]["value"], 0.005, "kg", "00_baseline_check")
-case("dispenser", "EOSAT-1 margin to J-SSOD W6U (6.8 kg)", "JSSOD; H1d",
-     -5.578, B["H1.margin[J-SSOD W6U (JAXA web page)]"]["value"], 0.005, "kg", "00_baseline_check")
+case("dispenser", "EOSAT-1 margin to J-SSOD W6U, 366.0 mm (10.8 kg)", "JSSOD-ICD 2.1.5; H1d",
+     -1.578, B["H1.margin[J-SSOD W6U 366.0 mm (JX-ESPC-101133 Rev E 2.1.5)]"]["value"], 0.005, "kg", "00_baseline_check")
+case("dispenser", "J-SSOD W6U 366.0 mm limit from the 115 kg/m2 ballistic number, truncated", "JSSOD-ICD 2.1.5(2)",
+     10.8, int(B["H1.check.JSSOD_BN_mass[366.0 mm]"]["value"] * 10) / 10, 0.001, "kg", "00_baseline_check (independent of the clause value)")
 if C04:
     case("dispenser", "Z length minus 6UXL rail (365.9 mm), within +-0.5 mm", "EXONOVA Table 1",
          0.1, C04["env.Z_minus_6UXL_rail"]["value"], 0.05, "mm", "ch04_dispenser_fit")

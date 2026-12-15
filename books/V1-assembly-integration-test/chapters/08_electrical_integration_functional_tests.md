@@ -33,10 +33,12 @@ The harness is the first item integrated and the last to be trusted. GEVS asks t
 | Continuity | Pin-to-pin resistance, each conductor end to end, through break-out boxes at both ends | Below the conductor resistance plus contact allowance (for 0.5 m of AWG 24, 84.0 mΩ/m gives 42 mΩ per conductor, C8.7) |
 | Wiring map | Every pin checked against the wiring list, including the absence of connection to all other pins | No open, no short, no swap |
 | Isolation | Each conductor to all others and to the shield and connector shell, with an insulation tester at a low test voltage | ≥ 1 MΩ [EXTENSION V1-X19], pending the EMC plan |
-| Shield continuity | Shield to connector backshell at the termination end | Continuity, single-end termination as drawn |
+| Shield continuity | Shield to connector backshell at each end the drawing terminates | Continuity, terminated as drawn `[TO BE CONFIRMED against NASA-HDBK-4001A §5.2.6 and §5.2.8]` |
 | Workmanship | Visual inspection of crimps, solder joints, strain relief, bend radius, labels | Workmanship standard of the project |
 
 The continuity criterion comes from the conductor itself. With copper resistivity 1.72 × 10⁻⁸ Ω·m and the AWG diameter law, AWG 24 copper has 84.0 mΩ/m (C8.7), consistent with published wire tables. A measured value well above the computed one points to a poor crimp, the wrong gauge, or a series connection through an unexpected path.
+
+The shield criterion is "terminated as drawn" because the drawing, and the EMC plan behind it, decides at which ends a shield is bonded. Single-end termination suits low-frequency analogue lines. NASA's grounding handbook, as read for this edition through a summary of its text, asks for shields bonded at both ends on circuits above 0.1 MHz and on digital lines with edges faster than 1 µs, with 360° terminations preferred and the shield never used as a return [NASA-HDBK-4001]. Those two clauses are to be confirmed against the handbook before the harness drawings of a real project rely on them; S3 owns the choice for EOSAT-1.
 
 ### 8.1.2 Safe-to-mate
 
@@ -67,16 +69,64 @@ Every safe-to-mate needs two further precautions. The current limit is set from 
 
 *[Source: GEVS §2.3.1 and App. B §2.3.1; GSFC-STD-1000]*
 
+### 8.1.3 Incoming acceptance of bought units
+
+Most of EOSAT-1's units are bought, and activity A01 of the schedule (Chapter 4, Table 4.3) gives five working days to receive and inspect them, as event V04 of the verification plan. The inspection comes before the harness checks and the safe-to-mate in time, and it decides what those checks expect to find. A catalogue unit is sold by option sheet: the same part number is delivered with different supply ranges, bus pull-ups or terminations, connector variants and mounting-hole treatments, according to boxes ticked on the order. The unit on the bench is therefore defined by its option sheet as built, its firmware version and the revision of its interface document, and the first task is to check that all three match what the design assumed.
+
+**Table 8.2a** — Incoming acceptance of a bought unit (EOSAT-1 plan, proposed).
+
+| Check | What is compared | Result recorded |
+|---|---|---|
+| Identity | Part number, serial number and options delivered against the order and the equipment list (Worked example 1.1) | Option sheet as built, signed by the supplier |
+| Documents | Interface document revision, firmware version, the supplier's acceptance test report for this serial number, certificate of conformance | Revision and version in the as-built file; missing items listed |
+| Condition | Visual inspection under magnification: connector pins, coating, fasteners, damage in transit, cleanliness (Chapter 5) | Photographs of every face |
+| Mass | Weighed against the equipment-list value | Measured mass, which feeds the roll-up of V1-DR-01 |
+| Supply range | The unit's stated input range against the bus range, 24.0 to 33.6 V for EOSAT-1 (`eps.yaml`) | Covered or not covered; not covered is a nonconformance or a known design-review finding |
+| Grounding | Resistance and capacitance from each mounting hole and from the case to the unit's 0 V, unit unpowered and unmated | Grounding class (§8.2.1) |
+| Bus options | Pull-ups and terminations fitted, against the count the bus design allows | Fitted value per bus |
+| Connector and stack pins | Power, return and bus pins found where the interface document of the stated revision puts them, on a break-out box, unit unpowered | Pin check sheet, which becomes the safe-to-mate table of §8.1.2 |
+| Data held | Which interface data the project holds for the unit and which it lacks | Completeness status |
+
+The supply-range line catches a class of problem that no later test is designed to find. The series carries two such cases for EOSAT-1 as design-review findings: the thruster's 12 to 28 V and the S-band transceiver's 11 to 28 V input ranges against a bus that reaches 33.6 V (S5, S3 and S8). At incoming inspection the range is read from the option sheet as built, because the order may have selected a variant.
+
+The bus-options line matters because defaults add up. Each catalogue board may arrive with its own pull-up resistors on a shared I²C bus or its own termination on a CAN bus, and a stack assembled from defaults can carry three sets of pull-ups in parallel or three terminations where the bus wants two. A CAN bus with its two 120 Ω terminations reads about 60 Ω between its two lines with power off (120 Ω in parallel with 120 Ω, C8.21), and that single measurement on the assembled stack confirms the count. S6 owns the bus design; the incoming record supplies what is fitted.
+
+The connector check is done with the unit unpowered on a break-out box, against the supplier's interface document at the revision delivered. This book prints no supplier pin-out, and a project should not copy one from another project's notes: connector and stack pin assignments change between revisions and between options, and the document that came with the serial number is the one that counts.
+
+The last line records what the project does not know. For each unit the record lists the groups of interface data (electrical pins, protocol, mechanical, thermal, grounding) and marks each as held, measured by the project, or still in a supplier document that the project has not received, often because it is released only under an agreement. A unit with a missing group is not mated to flight hardware until the data arrive or the project has measured what it needs. The incoming record goes into the unit's as-built file and into the evaluation dossier that D4 requires for every bought unit.
+
+*[Source: schedule activity A01 and event V04, Chapters 2 and 4; bus range from `eps.yaml`; supply-range findings per the series baseline and S3, S5, S8]*
+
+### 8.1.4 Battery acceptance
+
+The battery is the bought unit whose acceptance carries a safety case as well as a performance one, and the launch provider will ask for its evidence (V2 Chapter 8). A bought pack should arrive with its datasheet, the supplier's acceptance record for that serial number (open-circuit voltage, capacity, internal resistance, mass and the result of the protection-circuit test), the identification of the cell lot, and the transport test summary that the shipping rules of Chapter 6 call for. A pack that arrives without a serialised acceptance record has not been accepted by anyone.
+
+The project adds its own measurements, taken on receipt and repeated at fixed points of the campaign so that a change is visible:
+
+- **Open-circuit voltage and mass** on receipt, against the supplier's record and the storage state of charge of V1-X18.
+- **Capacity**, by one full charge and discharge at the datasheet current, within the pack's temperature limits and through its own protection circuit. The measurement costs one cycle of battery life and is planned as such (§8.5 gives the rule for spending flight battery life).
+- **Internal resistance**, from the voltage step under a known current step, $R = \Delta V / \Delta I$, at a recorded state of charge and temperature.
+- **Protection functions**, by the supplier's own non-destructive procedure where one exists; the project does not improvise an over-charge or short-circuit test on a flight pack.
+- **Inspection** for swelling, leakage, damaged insulation and connector condition.
+
+The same values are read again after vibration and after thermal vacuum. NASA's crewed-vehicle battery standard gives a reference for how much change matters: in its cell-lot screening the pass criteria are a change below 1 % in open-circuit voltage and in mass and below 3 % in capacity [JSC-20793 §6.4.3.3]. EOSAT-1 is not bound by that document, and the campaign uses the figures as review thresholds for a trend, with the supplier's own limits as the pass criteria.
+
+On the ISS route the standard binds. JSC 20793 Rev. D, as read for this edition, requires acceptance testing of every flight battery: open-circuit voltage, mass, capacity, internal resistance, visual inspection, vibration to the levels of its Appendix A for at least one minute per axis (6.06 grms for a design that tolerates an internal short, 9.65 grms for one that does not), and a vacuum or thermal-vacuum exposure [JSC-20793 §4.2.3, Appendix A]. It also asks for an evaluation of single-cell thermal runaway and its propagation for batteries above 80 Wh built from cells above 80 Wh/kg [JSC-20793 §5.1.5.1]. EOSAT-1's pack is above that trigger, so a team that moved EOSAT-1 to an ISS deployment would take on that evaluation; V2 Chapter 4 sets out the other differences of that route.
+
+**Design-review finding V1-DR-20: the battery's energy against the 100 Wh figure of the 6U specification.** The verification control document carries requirement R04 as a floor, battery energy of at least 100 Wh at beginning of life, read from `eps.yaml` (Appendix B). The 6U CubeSat Design Specification, which this book uses for the dispenser interface, makes 100 Wh a ceiling: its clause 3.1.5, as read for this edition, requires total stored chemical energy of no more than 100 Wh [CDS-6U §3.1.5], where Revision 14.1 of the general specification mentions the same figure only in a note. S3 computes the pack's energy from its cells as 3.5 Ah × 28.8 V = 100.8 Wh, 0.8 Wh above the figure (C8.22), and the acceptance capacity test above will return a measured value on one side of the line or the other. The battery is not changed. The options are (1) a written position from the launch provider on whether it flows down the 6U specification's clause or Revision 14.1 only, and on how the energy is to be stated (rated, or measured between which voltages); (2) a waiver for the excess if the clause applies; (3) a charge ceiling for launch that keeps the stored energy below the figure, which a last charge to 99 % in place of the 100 % of Worked example 15.1 would do (100/100.8 = 99.2 %, C8.23), if the provider accepts stored energy at launch as the measure. *Recommendation.* Option 1 before the acceptance review, with R04 reworded as a band once the provider has answered. The clause must be read in the specification itself and confirmed with the launch provider before any of this is relied on. *Owner.* S3 for the energy statement, V2 for the provider's position, V1 for the measurement.
+
+*[Source: JSC 20793 Rev. D §4.2.3, §5.1.5.1, §6.4.3.3 and Appendix A; CP-6UCDS-1.0 §3.1.5; S3 Chapter 6; `eps.yaml battery.capacity_wh`]*
+
 ---
 
 ## 8.2 Bonding, grounding and isolation
 
-Bonding is the low-resistance electrical connection between structural parts and unit cases; grounding is the deliberate connection of circuits to a reference; isolation is the deliberate absence of a connection. ECSS-E-ST-20 [ECSS-E-ST-20] sets the general requirements for bonding, grounding and isolation of spacecraft electrical systems. A CubeSat usually follows a single-point ground: the power return is tied to structure at one point, near the EPS, and every unit keeps its power return isolated from its case so that return currents do not flow through the structure.
+Bonding is the low-resistance electrical connection between structural parts and unit cases; grounding is the deliberate connection of circuits to a reference; isolation is the deliberate absence of a connection. ECSS-E-ST-20 [ECSS-E-ST-20] sets the general requirements for bonding, grounding and isolation of spacecraft electrical systems. A CubeSat usually aims at a single-point ground: the power return is tied to structure at one point, near the EPS, so that return currents do not flow through the structure. Whether a unit keeps its power return isolated from its case depends on how that unit was built. EOSAT-1's units are specified with isolated returns and Table 8.3 is written for them; bought boards arrive in other states, and §8.2.1 gives the criteria that hold for those as well.
 
 The measurements at integration are:
 
 - **Bonding resistance** of each unit case to the structure, and across each structural joint, with a four-wire milliohmmeter. A high value means paint or anodising under a mounting foot, a missing bonding strap, or a loose fastener.
-- **Isolation** of the primary power return from structure with the single-point ground link open, and of each unit's power return from its case, with an insulation tester. A low value means an unintended ground, which creates a ground loop once the single-point link is closed.
+- **Isolation** of the primary power return from structure with the single-point ground link open, and of each unit's power return from its case, with an insulation tester. A value below the one expected for the unit's grounding class (§8.2.1) means an unintended ground, which creates a ground loop once the single-point link is closed.
 - **Single-point ground closure**: closing the link and measuring the return-to-structure resistance at the designated point.
 
 EOSAT-1's configuration does not define bonding and isolation values. This book proposes them as an extension, pending the EMC control plan of Chapter 11 and S3.
@@ -87,11 +137,43 @@ EOSAT-1's configuration does not define bonding and isolation values. This book 
 |---|---|---|
 | Unit case to structure, each unit | ≤ 10 mΩ | Four-wire milliohmmeter |
 | Across each structural joint in the bonding path | ≤ 10 mΩ | Four-wire milliohmmeter |
-| Primary power return to structure, single-point link open | ≥ 1 MΩ | Insulation tester, test voltage ≤ 50 V |
+| Primary power return to structure, single-point link open, RF cables removed, every unit of the isolated class | ≥ 1 MΩ | Insulation tester, test voltage ≤ 50 V |
+| The same measurement with RF cables fitted | Recorded, and explained from the radios' case ties (§8.2.1) | Multimeter |
 | Each unit's power return to its case (units with isolated returns) | ≥ 1 MΩ | Insulation tester, ≤ 50 V |
+| Battery negative to structure, every inhibit open | ≥ 1 MΩ | Insulation tester, ≤ 50 V |
 | Single-point ground, link closed | ≤ 10 mΩ | Four-wire milliohmmeter |
 
 The test voltage is kept low because CubeSat units are not designed for the insulation test voltages used on high-voltage spacecraft, and a high test voltage can damage the input protection the test is meant to verify. Every isolation measurement is repeated after each environmental test that could have moved a harness against structure: vibration, and thermal cycling.
+
+### 8.2.1 Isolation criteria for a stack of bought boards
+
+Table 8.3 assumes that every unit isolates its power return from its case. A catalogue board does not promise that. On a PC/104-style stack the power return and the signal reference share the same ground pins, and what remains open is the treatment of each board's mounting holes and case, where spacers and feet meet the structure. Public option sheets show the range. One power board ties each hole to 0 V through capacitors in parallel with 510 kΩ and offers a 0 Ω link as an option [ISIS-EPS-OS]. A reaction wheel ties its housing to electronics ground through four 10 nF capacitors in parallel with 1 MΩ [RL-RW-ICD]. An on-board computer grounds its holes through 0 Ω links unless the isolated option is ordered [ISIS-OBC-OS]. An attitude-control unit leaves its holes and wheel housings unconnected unless grounding is ordered [CS-ADCS-CS]. Radios add a further case: the coaxial shield joins the unit's 0 V, its case and the antenna ground, which NASA's grounding handbook treats as the normal multi-point ground of an RF circuit [NASA-HDBK-4001]. Several suppliers do not state the treatment at all.
+
+A single figure of 1 MΩ therefore cannot be the pass criterion for a mixed stack. Three boards tied through 510 kΩ, 510 kΩ and 1 MΩ read 203 kΩ from return to structure with the link open, by design (C8.20). A board with 0 Ω holes on conductive spacers reads a short and is itself a structure tie. The criterion that holds for every stack is agreement between the measured reading and the reading predicted from the boards fitted, with the number of hard ties equal to the number on the grounding drawing.
+
+The work starts at the single board and ends at the stack. Each board is measured on receipt (§8.1.3): resistance and capacitance from each mounting hole, and from the case, to the board's 0 V, on the bare board. The measurement assigns the grounding class of Table 8.3a, whatever the order form says. The stack reading is then predicted. With the single-point link open and RF cables removed, the return-to-structure resistance is the parallel combination of the measured values of the RC-tied boards,
+
+$$R_{stack} = \left(\sum_i \frac{1}{R_i}\right)^{-1},$$
+
+isolated boards leave it unchanged, and a hard-tied board makes it a short. Finally the stack is measured in two states, RF cables removed and RF cables fitted, and each reading is compared with its prediction.
+
+**Table 8.3a** — Grounding classes for bought boards and units: the reading expected on receipt and the criterion for the stack `[EXTENSION V1-X19]`.
+
+| Class, as measured on receipt | Hole or case to 0 V | Effect on return to structure, link open | Criterion and action |
+|---|---|---|---|
+| Isolated | ≥ 1 MΩ at ≤ 50 V; capacitance recorded | None | As Table 8.3. A metal case still needs its bond to structure |
+| RC-tied | The fitted resistance within its tolerance once the capacitors have charged (published examples 510 kΩ and 1 MΩ); capacitance recorded | Lowers it to the parallel value of the fitted resistors | Stack reading within ± 20 % of the computed parallel value and above 10 kΩ |
+| Hard-tied | Below 1 Ω | A short at that board | Accepted on one board only, the board that carries the single-point ground. Any other is reordered with the isolated option, or mounted on insulating hardware, and measured again |
+| RF-bonded (radios, antennas) | Case to 0 V below 1 Ω through the connector shell | A short while a coaxial cable joins the unit to a bonded antenna or panel | Measured with RF cables removed, against the criterion of the unit's own class, and with them fitted, when the reading is recorded and shown on the grounding drawing |
+| Not stated by the supplier | Unknown | Unknown | Measured and classed before any mate |
+
+The ± 20 % band and the 1 Ω threshold are assumptions of this book, sized to cover resistor tolerance and meter error and to separate a 0 Ω link from any resistor a designer would fit. The 10 kΩ floor borrows the lower limit that ECSS-E-ST-20 sets between a converter's secondary reference and the unit case [ECSS-E-ST-20 §5.7.5, `TO BE CONFIRMED against the clause text`]. The capacitors of an RC-tied board charge through the meter, so the resistance reading is taken once it has settled.
+
+A reading far below the prediction on a stack with no hard-tied board is the unintended ground the test exists to find: a harness pinched under a bracket, a conductive spacer under a board ordered as isolated, or a second hard tie. Two hard ties put the structure in parallel with the stack's ground pins, and return current then flows in the structure. Where the inhibit chain has a switch in the battery return, as the series chain does (V2 Chapter 10), a tie on the battery side of that switch bypasses it. Table 8.3 therefore carries the line "battery negative to structure, every inhibit open", which must read at least 1 MΩ whatever the classes of the boards, because the single-point ground sits on the load side of the return switch.
+
+EOSAT-1's units are generic, so the book has no measured classes to tabulate for it. Table 8.3 stands as its design intent, and its S-band and UHF radios are measured in both cable states. A second, buildable example built with GenCube is planned. S3 owns the grounding design and D4 the record kept for each bought unit.
+
+*[Source: option sheets and interface documents cited, read by text extraction and to be checked against the PDFs; NASA-HDBK-4001A §5.2.5; ECSS-E-ST-20C Rev.2 §5.7.5; analysis/ch08_electrical.py for C8.20]*
 
 ---
 
@@ -309,7 +391,9 @@ Counting hours requires a record. The check-out terminal's archive gives power-o
 |---|---|
 | Harness | Continuity, wiring map, isolation, shield, workmanship before mate; AWG 24 copper 84.0 mΩ/m |
 | Safe-to-mate | Break-out box; unpowered both sides, powered harness with unit open, then mate under current limit (0.375 A for EOSAT-1's step 0) |
-| Bonding and isolation | Single-point ground; proposed ≤ 10 mΩ bonds and ≥ 1 MΩ isolation at ≤ 50 V (V1-X19); repeated after vibration and cycling |
+| Incoming acceptance | Option sheet as built, firmware and interface revision, mass, supply range against the 24.0 to 33.6 V bus, grounding class, bus options, pin check on a break-out box, data held |
+| Battery acceptance | Supplier record per serial number; project's own open-circuit voltage, mass, capacity and internal resistance, repeated after each environment; JSC 20793 on the ISS route; 100.8 Wh against the 100 Wh figure (V1-DR-20) |
+| Bonding and isolation | Single-point ground; proposed ≤ 10 mΩ bonds and ≥ 1 MΩ isolation at ≤ 50 V for isolated units (V1-X19); for bought boards the grounding class is measured on receipt and the stack reading is compared with the value computed from the boards fitted; repeated after vibration and cycling |
 | Power-on | Constant-power loads, I = P/V; steps from 7.5 W (0.260 A) to 54.0 W (1.875 A) at 28.8 V; ground nominal 23.9 W agrees with the power-budget tool's 22.6 W orbit average |
 | Line limits | AOCS suite line has 12 % margin to yellow at 24.0 V, 29 % at 27.7 V (V1-DR-10) |
 | Functional tests | CPT/full functional, LPT/reduced functional, aliveness; commissioning cards give 112 steps: 76 bench, 28 with stimulus, 8 orbit-only; CPT about 6.9 h |
@@ -357,3 +441,12 @@ Counting hours requires a record. The check-out terminal's archive gives power-o
 6. ECSS, *Space engineering — Telemetry and telecommand packet utilization*, ECSS-E-ST-70-41C, 15 April 2016. [ECSS-E-ST-70-41]
 7. ECSS, *Space engineering — Propulsion general requirements*, ECSS-E-ST-35C Rev.1, 6 March 2009. [ECSS-E-ST-35]
 8. ECSS, *Space engineering — Ground systems and operations*, ECSS-E-ST-70C, 31 July 2008. [ECSS-E-ST-70]
+9. NASA, *Electrical Grounding Architecture for Unmanned Spacecraft*, NASA-HDBK-4001A, July 2025, §5.2.5, §5.2.6 and §5.2.8 (read through a summary; clauses to be confirmed). [NASA-HDBK-4001] https://standards.nasa.gov/system/files/tmp/NASA-HDBK-4001A_Final_07152025_0.pdf
+10. NASA Johnson Space Center, *Crewed Space Vehicle Battery Safety Requirements*, JSC 20793 Rev. D, March 2017, §4.2.3, §5.1.5.1, §6.4.3.3 and Appendix A. [JSC-20793] https://ntrs.nasa.gov/api/citations/20170009182/downloads/20170009182.pdf
+11. The CubeSat Program, Cal Poly SLO, *6U CubeSat Design Specification*, Rev. 1.0, CP-6UCDS-1.0, 7 June 2018, §3.1.5. https://s3vi.ndc.nasa.gov/ssri-kb/static/resources/6U_CDS_2018-06-07_rev_1.0.pdf [CDS-6U]
+12. ISISPACE, *ICEPS2 Option Sheet*, ISIS-ICEPS2-OS-0001, issue 03_00 (mounting-hole grounding options only; no pin data used). [ISIS-EPS-OS] https://www.isispace.nl/wp-content/uploads/2022/04/ISIS-ICEPS2-OS-0001-ICEPS2_Option_Sheet-03_00.pdf
+13. ISISPACE, *iOBC Option Sheet*, ISIS-IOBC-OS-0001, issue 03_01 (mounting-hole grounding options only). [ISIS-OBC-OS] https://www.isispace.nl/wp-content/uploads/2016/02/ISIS-IOBC-OS-0001-OBC_Option_Sheet-03_01.pdf
+14. Rocket Lab, *10–30 mNm-sec Reaction Wheel RW-0.01 and RW-0.03 Interface Control Document* (chassis grounding only). [RL-RW-ICD] https://www.rocketlab.co.nz/assets/Uploads/1030-mNms-RW-0.01-RW-0.03-ICD.pdf
+15. CubeSpace, *CubeADCS Hardware Configuration Sheet, 3-Axis*, V3.17 (grounding options only). [CS-ADCS-CS] https://www.cubesatshop.com/wp-content/uploads/2020/03/CubeADCS-Hardware-Configuration-Sheet-3-Axis-V3.17.pdf
+
+References 9 and 12 to 15 were read by text extraction for the GenCube research of December 2026; their values are to be checked against the documents before this chapter is published.

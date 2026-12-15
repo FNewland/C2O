@@ -6,6 +6,8 @@ A limit load is the largest load the spacecraft is expected to see. Designing ex
 
 This chapter sets out the ECSS factor logic for spacecraft structures, compares it with GEVS and NASA-STD-5001B, defines the margin of safety and its reporting conventions for strength, stability, joints and stiffness, ties the factors to the verification approach and the test factors, and extends the idea of margin to mass properties. It closes with EOSAT-1's factor set, which every later chapter uses, and a design-review finding about EOSAT-1's mass margin.
 
+> **Computed for the former module.** The EOSAT-1 results of this chapter were computed before 4 December 2026 with the former monopropellant module (1.15 kg dry and 0.400 kg of propellant at z = +52 mm, 0.77 kg unallocated, 12.40 kg wet). The iodine unit of Table 1.1 is 0.82 kg dry with 0.378 kg of iodine at the same position, 1.10 kg is unallocated and the wet mass is 12.378 kg. The results concerned are WE 4.3 (rail-end bearing, 12.40 kg), WE 4.4 with Table 4.4 (mass budget at CDR), the figures quoted in finding S1-DR-03, and the EOSAT-1 entries of Figure 4.3 that come from them. They have not been rerun for the iodine unit and are to be read as results for the former module (finding S1-DR-14, Appendix E).
+
 ## Learning objectives
 
 By the end of this chapter, you will be able to:
@@ -154,7 +156,7 @@ Conventions matter more than the formula, because a margin table is read by revi
 
 > **Worked example 4.3 — Rail-end bearing margin**
 >
-> **Inputs.** Wet mass 12.40 kg; axial limit load 10 g `[EXTENSION E-02]`; four rail ends of the CDS minimum 6.5 × 6.5 mm [CDS-14.1]; rail material 7075-T7351 `[EXTENSION E-09]` with typical yield 435 MPa and ultimate 505 MPa (Chapter 3, Table 3.1; typical values that have not been reduced to design allowables). Phase B chain: 1.65 on yield, 1.875 on ultimate.
+> **Inputs.** Wet mass 12.40 kg (former module); axial limit load 10 g `[EXTENSION E-02]`; four rail ends of the CDS minimum 6.5 × 6.5 mm [CDS-14.1]; rail material 7075-T7351 `[EXTENSION E-09]` with typical yield 435 MPa and ultimate 505 MPa (Chapter 3, Table 3.1; typical values that have not been reduced to design allowables). Phase B chain: 1.65 on yield, 1.875 on ultimate.
 >
 > **Method.** Bearing stress at limit load $\sigma = F/(4A)$ with equal sharing between rail ends; margins by the formula above.
 >
@@ -237,13 +239,13 @@ Centre-of-gravity margins are handled by computing the CG with the MEV masses at
 
 > **Worked example 4.4 — EOSAT-1 mass budget at CDR**
 >
-> **Inputs.** Current best estimates (CBE) from the `tcs.yaml` nodes (structure 3.20 kg, body panels 1.49 kg, wings 2.14 kg, imager 1.10 kg, propulsion module dry 1.15 kg, AOCS 0.90 kg, battery 0.60 kg, OBC 0.35 kg, TT&C 0.30 kg; sum 11.23 kg). Maturity margins per D1 Table 8.4, with the classification an assumption of this example: structure 20 % (new design), body panels and propulsion module 10 % (modified), all others 5 % (off the shelf). System margin 5 % (CDR). Configured dry mass 12.0 kg; propellant 0.400 kg; allocation 16.0 kg wet (EXOpod Nova 6UXL).
+> **Inputs.** Current best estimates (CBE) from the `tcs.yaml` nodes (structure 3.20 kg, body panels 1.49 kg, wings 2.14 kg, imager 1.10 kg, propulsion module dry 1.15 kg (the former module; the iodine unit is 0.82 kg dry by estimate), AOCS 0.90 kg, battery 0.60 kg, OBC 0.35 kg, TT&C 0.30 kg; sum 11.23 kg). Maturity margins per D1 Table 8.4, with the classification an assumption of this example: structure 20 % (new design), body panels and propulsion module 10 % (modified), all others 5 % (off the shelf). System margin 5 % (CDR). Configured dry mass 12.0 kg; propellant 0.400 kg (former module; 0.378 kg of iodine now); allocation 16.0 kg wet (EXOpod Nova 6UXL).
 >
 > **Method.** MEV = CBE × (1 + maturity margin) per item; predicted dry mass = ΣMEV × 1.05; compare with the configured dry mass and the allocation.
 >
 > **Result.** Table 4.4.
 
-**Table 4.4** — EOSAT-1 mass budget at CDR with D1 Table 8.4 margins.
+**Table 4.4** — EOSAT-1 mass budget at CDR with D1 Table 8.4 margins, computed for the former module (S1-DR-14).
 
 | Item | CBE (kg) | Maturity margin | MEV (kg) |
 |---|---|---|---|
@@ -251,7 +253,7 @@ Centre-of-gravity margins are handled by computing the CG with the MEV masses at
 | Body panels | 1.49 | 10 % | 1.639 |
 | Solar wings (two) | 2.14 | 5 % | 2.247 |
 | Imager | 1.10 | 5 % | 1.155 |
-| Propulsion module (dry) | 1.15 | 10 % | 1.265 |
+| Propulsion module (dry, former module) | 1.15 | 10 % | 1.265 |
 | AOCS suite | 0.90 | 5 % | 0.945 |
 | Battery | 0.60 | 5 % | 0.630 |
 | OBC stack | 0.35 | 5 % | 0.367 |
@@ -259,7 +261,7 @@ Centre-of-gravity margins are handled by computing the CG with the MEV masses at
 | **Sum** | **11.23** | | **12.404** |
 | System margin (5 %) | | | 0.620 |
 | **Predicted dry mass** | | | **13.024** |
-| Propellant | | | 0.400 |
+| Propellant (former module) | | | 0.400 |
 | **Predicted wet mass** | | | **13.424** |
 
 *[Source: `tcs.yaml`, `prop.yaml`; D1 Table 8.4; analysis/ch04_factor_chain.py; NUMBERS_ch04 N4.23–N4.33]*

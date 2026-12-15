@@ -300,8 +300,8 @@ This section assembles the plan. It is Worked Example 5.1, and its result is the
 | 1 Mission-related objects | None released by design; antenna and wing deployment captive | ROD, I | Mechanism drawings; inspection | C | QAR/FAR |
 | 2 Small particles | No pyrotechnics or solid motors | ROD | Bill of materials | C | PDR |
 | 3 Accidental break-up | Stores: battery, wheels; iodine stores no energy, no pressurant (Chapter 7) | A, ROD | Stored-energy inventory; battery safety data | PC (battery safe-level case open) | CDR |
-| 4 Impact break-up | Cumulative probability, objects above 1 cm, end of life to re-entry | A | Screening estimates of Chapter 2 (§2.5) and Chapter 9 (§9.5.2); MASTER/DRAMA run to follow | Open (L2-DR-01) | PDR |
-| 5 Collision risk | 0.6 m/s CAM allocation for six events; GPS ephemerides; SSA registration | A, ROD, T | prop.yaml; Chapter 9; CAM card | C | FRR |
+| 4 Impact break-up | Cumulative probability, objects above 1 cm, end of life to re-entry; for the Canadian licence, probability over the operational life against ISED D6 (below 0.001 and 0.01) and the neighbourhood within 30 km (D1) | A | Screening estimates of Chapter 2 (§2.5) and Chapter 9 (§9.5.2); D6 screening of Chapter 4 (7.25 × 10⁻⁷ and 3.63 × 10⁻⁵); MASTER/DRAMA run to follow, D1 assessment not yet run | Open (L2-DR-01; D6 and D1 open until the tool run) | PDR |
+| 5 Collision risk | 0.6 m/s CAM allocation for six events; GPS ephemerides; SSA registration; avoidance procedure and action threshold for ISED D8 and D14; smallest dimension 0.100 m against D9 | A, ROD, T, I | prop.yaml; Chapter 9; CAM card; geometry.yaml | PC (procedure and threshold not written, L2-DR-10; D9 met with no margin) | FRR |
 | 6 Disposal | 34.32 m/s (35.60 m/s as 459 arcs over 30 days) to 513 × 390 km; p50 residual lifetime 1.63 yr (full cycle) and 4.6 yr (dated); P_disposal 0.920 | A, T | WE 5.2; Chapter 6; NOM-014 validated on the simulator | C, with L2-DR-02 recorded | CDR; again at end of mission |
 | 7 Passivation | Propulsion heater, power unit and line off, inhibit latched; iodine left solid; wheels stopped; charge path opened; battery stays connected | ROD, T | NOM-014, EOL-001; regulator switching test; inhibit test | PC (battery safe-level) | QAR/FAR |
 | 8 Re-entry | Uncontrolled; demise screen shows no survivor above 15 J; casualty expectation below 10⁻⁴ | A | Chapter 8 screen; DRAMA/SARA run to follow | C (screening), final analysis open | CDR |
@@ -311,7 +311,7 @@ This section assembles the plan. It is Worked Example 5.1, and its result is the
 
 *[Source: configuration files named in each row; analysis scripts of Chapters 4 to 8; O1 Chapter 19 cards]*
 
-**Check.** Every row of the Chapter 4 matrix appears in Table 5.3: release (items 1 and 2), break-up (3 and 7), collision (4 and 5), disposal (6), re-entry (8) and trackability (5). Two rows of the Chapter 4 matrix that are licence conditions rather than design measures, the 60-day final report and the SSA registration, appear in the operations column of item 5 and in the contingency item, and are carried by EOL-003.
+**Check.** Every row of the Chapter 4 matrix appears in Table 5.3: release (items 1 and 2), break-up (3 and 7), collision (4 and 5), disposal (6), re-entry (8) and trackability (5). The ISED rows of that matrix sit in the same items: the collision probability over the operational life (D6, D7) and the orbital neighbourhood (D1, D2) in item 4, the avoidance procedure and capability (D8, D14, D15) and the minimum size (D9) in item 5. Change control of the plan (D3) is the reissue rule of §5.4, under which a change of orbit or design reopens the items it touches. Two rows of the Chapter 4 matrix that are licence conditions rather than design measures, the 60-day final report and the SSA registration, appear in the operations column of item 5 and in the contingency item, and are carried by EOL-003.
 
 ### 5.6.2 Tracing commitments into the design and the cards
 

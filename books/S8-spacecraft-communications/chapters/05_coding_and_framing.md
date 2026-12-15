@@ -56,7 +56,7 @@ The baseline number in NUMBERS.md (S1) uses the factor 255/223 × 1115/1107 = 1.
 
 The check on Table 5.1 is a second route. The script builds an actual 1115-byte frame and passes it through the simulator's own reference encoders in `smo_rfsim.ccsds` (Reed–Solomon, randomiser, ASM, convolutional encoder) and measures the output: 1115, 1275, 1279 and 2560 bytes, the last including the 6-bit tail that the stand-alone encoder adds and the continuous downlink does not. The counted and measured lengths agree.
 
-The same factor converts the housekeeping generation rate into channel load. The periodic housekeeping set generates 1378.5 bit/s of packets (`ttc.yaml` comment, manual §2.4), which becomes 1587.7 bit/s with the baseline factor and 1592.7 bit/s once the ASM is counted. Either way LOW carries it with a wide margin and SAFE does not, which is the reason SAFE is a lifeline rate and not an operations rate (Chapter 1).
+The same factor converts the housekeeping generation rate into channel load. The periodic housekeeping set generates 1759.4 bit/s of packets (summed from `telemetry/hk_structures.yaml`, as in S7; the 1378.5 bit/s of the `ttc.yaml` comment and of manual §2.4 is an older figure), which becomes 2026.4 bit/s with the baseline factor and 2032.8 bit/s once the ASM is counted. Either way LOW carries it with a wide margin and SAFE does not, which is the reason SAFE is a lifeline rate and not an operations rate (Chapter 1).
 
 ## 5.2 TM coding as hardware
 

@@ -127,6 +127,18 @@ def allowed_ratio(standard: str, family: str, parameter: str, temp_c: float | No
     return D.allowed_ratio(t.rule(family, parameter), temp_c)
 
 
+def supply_over(bus_max: float, input_max: float) -> float:
+    """Volts by which a bus maximum exceeds a unit's input maximum (through the supply case)."""
+    import tempfile
+    from pathlib import Path
+    from .cases import run_case
+    with tempfile.TemporaryDirectory() as d:
+        p = Path(d) / "c.yaml"
+        p.write_text(f'schema: c2o.dependability.supply/1\nbus: {{min: "0 V", max: "{bus_max} V"}}\n'
+                     f'units: [{{name: u, input: {{min: "0 V", max: "{input_max} V"}}}}]\n', encoding="utf-8")
+        return float(run_case(p).data["numbers"]["over:u"])
+
+
 # ------------------------------------------------------------------ EOSAT-1 example cases
 @lru_cache(maxsize=None)
 def _case(name: str):

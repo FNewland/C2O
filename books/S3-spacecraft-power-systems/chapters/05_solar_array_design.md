@@ -93,6 +93,17 @@ The drive needs one revolution per orbit, 0.064 °/s, which its 1.0 °/s rate li
 1. **Drive unpowered.** The wings stop contributing to the bus because their power path runs through the drive electronics, but the body panels keep producing. The EOSAT-1 simulator models this case so that generation falls to the body-panel value rather than to zero (manual 01_eps.md §2.1).
 2. **Drive seized.** The shaft freezes at whatever angle it had, and the Sun walks away from the frozen wing normal once per orbit. The orbit-average loss depends strongly on the seize angle.
 
+### 5.3.4 Bought panels and their interfaces
+
+A panel bought from a catalogue has an electrical and a mechanical interface that its vendor fixed, and the properties listed below have to match the rest of the power system `[values read by text extraction from the datasheets cited; to be confirmed against each vendor's current datasheet before use]`.
+
+- **String voltage against the input window of the power unit.** Catalogue power units publish the window of their array inputs: 3.5 to 7.5 V on one unit of the 2S class, 3.5 to 13 V on its 4S versions, 2 to 13 V at up to 3 A on a modular unit, and up to 45 V at 3 A on one 6U-class unit [ISIS-ICEPS2-DS; ISIS-IMEPS2-DS; ES-EPS]. With a hot end-of-life maximum-power voltage of 2.06 V per cell (§5.5.1), those windows hold strings of two or three cells, up to six, and up to twenty-one; if the cold open-circuit voltage of 3.23 V per cell must also stay inside the window, the last figure falls to thirteen. A panel is therefore sold for a family of power units, and the number of cells in series is the first thing to read on its datasheet.
+- **Sensors on the panel.** Some panels carry a temperature sensor and a photodiode used as a coarse sun sensor, wired through the same connector as the string [ISIS-ICEPS2-DS]. The attitude subsystem may be counting on them (S4, *Attitude Determination and Control*, Chapter 5).
+- **Connector family.** Panel connectors differ between vendors: a nano-circular family on one vendor's panels and a small wire-to-board family on another's. A panel from one vendor on a power unit from another needs an adapter harness, which is one more set of contacts in the array path of Chapter 10.
+- **Mounting pattern.** No vendor in the survey publishes its panel-to-structure hole pattern as coordinates; S1, *Spacecraft Structures*, treats the pattern as specific to the structure vendor.
+
+EOSAT-1's 18-cell wing strings stand outside this market. Their hot end-of-life maximum-power voltage of 37.0 V fits only the 45 V window, and their cold maximum-power voltage of 53.7 V and open-circuit voltage of 58.1 V (§5.5.1; finding S3-DR-16) exceed it. The array and its converters are a matched pair designed for this bus, which is consistent with the 100 V-class converter input that S3-DR-16 asks for.
+
 ---
 
 ## 5.4 Sizing
@@ -311,6 +322,7 @@ taken as zero when negative and integrated over the sunlit arc $|\phi| < \pi(1-f
 - [ECSS-Q-ST-30-11] ECSS, *Space product assurance — Derating – EEE components*, ECSS-Q-ST-30-11C Rev.2, 23 June 2021. https://ecss.nl/list-of-published-ecss-standards-long/
 - [Rauschenbach1976] Rauschenbach, H. S., *Solar Cell Array Design Handbook, Vol. 1*, JPL SP 43-38 (NASA-CR-149364), Jet Propulsion Laboratory, October 1976. https://ntrs.nasa.gov/citations/19770007250
 - [SoA2026] Yost, B. D., Kempa, B. C., Burkhard, C. D. et al., *State-of-the-Art Small Spacecraft Technology*, NASA/TP−20260003140, NASA Ames Research Center, 2026, Ch. 3 "Power". https://www.nasa.gov/wp-content/uploads/2026/05/soa-2026.pdf
+- [ISIS-ICEPS2-DS] ISISPACE, *ICEPS2 Datasheet*, ISIS-ICEPS2-DSH-0001, 01_02. [ISIS-IMEPS2-DS] ISISPACE, *IMEPS2 Datasheet*, ISIS-IMEPS2-DSH-0001, 02_00. [ES-EPS] EnduroSat, EPS product page.
 - [ES-6Uarray] EnduroSat, *6U CubeSat Deployable Solar Array* (product page). https://www.endurosat.com/products/6u-deployable-solar-array/
 - [GSFC-STD-1000I] NASA GSFC, *Rules for the Design, Development, Verification, and Operation of Flight Systems*, GSFC-STD-1000 Rev. I, 2025. https://standards.nasa.gov/system/files/tmp/GSFC-STD-1000RevI_Approved_0.pdf
 - [MIT-16.851] MIT OpenCourseWare, *16.851 Satellite Engineering*, Fall 2003, lecture 3 "Spacecraft Power Systems". https://ocw.mit.edu/courses/16-851-satellite-engineering-fall-2003/

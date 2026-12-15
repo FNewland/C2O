@@ -20,7 +20,10 @@ A finding is closed by a ruling of the editor (for findings against the shared b
 | S1-DR-08 | S1-DR-13 | 12; formalises E-15 | Configured inertia tensor is the stowed tensor |
 | S1-DR-09 | S1-DR-14 | 12; 14 | Thrust-line offset exceeds the wheels' momentum authority over a burn (former module; closed 2026-12-04) |
 | S1-DR-10 | E-14 (plan) | Plan; 1 and 4 (problems), 4 and 9 (text) | Imager mass in the configuration below the datasheet |
-| S1-DR-11 | — (raised 2026-12-04) | 12 | Iodine thruster (113 mm) longer than the 100 mm body X |
+| S1-DR-11 | — (raised 2026-12-04) | 12; 11 | Iodine thruster (113 mm) longer than the 100 mm body X |
+| S1-DR-12 | — (raised 2026-12-15) | 8; 6, 12 | Board frequency allocation rests on a centre standoff that a bought board cannot take |
+| S1-DR-13 | — (raised 2026-12-15) | 1, 12; V2 Chapter 4 | V2's launch ICD carries the former module's centre of gravity |
+| S1-DR-14 | — (raised 2026-12-15) | 4, 5, 8, 10, 13, 14; single values in 11, 12, Appendix B | Analyses computed for the former propulsion module have not been rerun for the iodine unit |
 
 *[Source: chapters 1–14 and `EOSAT1_EXTENSIONS.md`; provisional numbers as recorded in the per-chapter CHANGES files on 2026-12-01; final identifiers applied in the chapters at the review of 2026-12-03.]*
 
@@ -42,7 +45,7 @@ Two further consistency notes in `EOSAT1_EXTENSIONS.md` are not findings: E-16 (
 
 ### S1-DR-02 — Dispenser shock attenuation not quantified
 
-*Finding.* E-05 verifies shock by analysis and similarity, on the argument that the dispenser attenuates the launcher's interface shock. The open documents do not quantify that attenuation.
+*Finding.* E-05 runs no system-level shock test, on the argument that the dispenser attenuates the launcher's interface shock. The open documents do not quantify that attenuation. The launcher's guide lists the test as advised for a containerised CubeSat and does not accept analysis alone or similarity as qualification [SPX-RPUG, §6.1 and Table 6-2; to be checked against the guide], so the decision not to test needs the evidence of the options below.
 
 *Analysis.* At the imager's 300 Hz mode the unattenuated interface SRS (RPUG Table 4-5, Q = 10) is 159.9 g, giving 1 724 N on the 1.10 kg imager against its 444 N random 3σ load, a ratio of 3.88 (Chapter 2, WE 2.4; Chapter 9, WE 9.4).
 
@@ -54,7 +57,7 @@ Two further consistency notes in `EOSAT1_EXTENSIONS.md` are not findings: E-16 (
 
 *Finding.* The configured dry mass of 12.0 kg holds 0.77 kg above the summed thermal-node masses, against 1.794 kg of margin that the series mass policy (D1 Table 8.4) requires at CDR.
 
-*Analysis.* With the margins, the predicted dry mass is 13.024 kg and the predicted wet mass 13.424 kg, 16.1 % below the 16.0 kg allocation of the EXOpod Nova 6UXL slot (15.0 % with S1-DR-10) (Chapter 4, WE 4.4).
+*Analysis.* With the margins, the predicted dry mass is 13.024 kg and the predicted wet mass 13.424 kg, 16.1 % below the 16.0 kg allocation of the EXOpod Nova 6UXL slot (15.0 % with S1-DR-10) (Chapter 4, WE 4.4). These figures were computed for the former module (1.15 kg dry, 0.400 kg of propellant) and have not been rerun for the iodine unit (S1-DR-14).
 
 *Options.* (a) State in the configuration that 12.0 kg is the current best estimate plus 0.77 kg unallocated, and hold the margins against the 15.6 kg dry allocation, with no change to any simulated value; (b) raise the configured dry mass to about 13.0 kg, which changes the Δv, inertia, power and thermal models across volumes; (c) reduce the current best estimate by design or by earlier measurement.
 
@@ -133,7 +136,43 @@ Two further consistency notes in `EOSAT1_EXTENSIONS.md` are not findings: E-16 (
 
 ### S1-DR-11 — Iodine thruster longer than the bus in body X
 
-*Finding (4 December 2026).* The NPT30-I2-class unit that replaced the LMP-103S module is 96 × 96 × 113 mm (ThrustMe brochure); mounted on the −X face and firing along +X, its 113 mm runs along the 100 mm body-X dimension. *Options.* (a) Mount along body Z or Y and turn the thrust line with it; (b) protrude through −X into the dispenser's allowed volume, checked by V2; (c) a shorter configuration from the supplier. *Status.* Open; Chapter 12 §12.6.
+*Finding (4 December 2026).* The NPT30-I2-class unit that replaced the LMP-103S module is 96 × 96 × 113 mm (ThrustMe brochure); mounted on the −X face and firing along +X, its 113 mm runs along the 100 mm body-X dimension. *Options.* (a) Mount along body Z or Y and turn the thrust line with it; (b) protrude through −X into the dispenser's allowed volume, checked by V2; (c) a shorter configuration from the supplier.
+
+*Addition (15 December 2026).* Option (b) meets the stowed −Y wing, whose 10 mm stack lies over the −X face (S1-DR-01; Chapter 11 §11.3). It needs either a cut-out in both stowed panels, with a new hold-down analysis and less cell area, or a stack raised over the unit, whose outer face is then 13 + 10 = 23 mm from the −X rail plane, 92 % of the 25.0 mm protrusion allowance used for MEC-08 before brackets and tolerances.
+
+*Status.* Open; Chapter 12 §12.7. *Owner.* S1, with S3 (wing), V2 (dispenser) and S5 (thruster).
+
+### S1-DR-12 — Board frequency allocation rests on a centre standoff that a bought board cannot take
+
+*Finding (15 December 2026).* Chapter 8 allocates the OBC boards at least 200 Hz and first met the allocation with a centre standoff. A bought PC/104 board has four asymmetric mounting holes and no centre hole (PC/104 specification; ISO 17981), so the centre support exists only on a board the project lays out itself.
+
+*Analysis.* A 0.100 kg board of PC/104 outline pinned at its four holes has its first mode at 139.8 Hz with a 3σ centre deflection of 0.499 mm; with a fifth support the dominant mode is at 431.6 Hz (Chapter 6, WE 6.1). The pinned plate is a lower bound: it leaves out the clamping at the spacers and the stack connector along one edge. Published tests of such boards report 270 to 500 Hz [BRUMMITT-2010; second-hand, to be confirmed]. No test value exists for the boards EOSAT-1 will buy.
+
+*Options.* (a) Require at least 200 Hz of the board supplier, mounted as in flight, and verify it by a low-level survey at incoming inspection; (b) a stiffener frame carried on the four holes; (c) a waiver against the measured mode, with tall parts staked (Chapter 7, WE 7.4); (d) a centre support or equivalent stiffener, on a board the project designs itself.
+
+*Recommended.* (a), with (c) as the fallback. *Owner.* S1, with S6 (board procurement) and V1 (incoming inspection).
+
+### S1-DR-13 — V2's launch ICD carries the former module's centre of gravity
+
+*Finding (15 December 2026).* This volume's wet centre of gravity is (0.0, −5.2, −1.1) mm since the iodine unit (NUMBERS H1b.1; requirement STR-03 in Chapter 1). V2 fills its launch ICD, its Chapter 4 and its Figure 4.1 with (0.0, −5.1, +0.4) mm, the value of extension E-10 for the former module. The layout table of E-10 in `EOSAT1_EXTENSIONS.md` still lists that module (1.15 kg dry, 0.40 kg of propellant) and gives the same former result. V2 records the disagreement as V2-DR-23.
+
+*Analysis.* The two values differ by 0.1 mm in Y and 1.5 mm in Z, against allowances of ±45 mm and ±70 mm, so the centre of gravity stays inside the box with either. No new calculation was made for this entry.
+
+*Options.* (a) Bring the E-10 table to the iodine unit and pass the current values to V2; (b) leave both until the mass and centre of gravity close (S1-DR-10) and pass one value then.
+
+*Status.* Open; neither volume's text has been changed. *Owner.* S1 (value), V2 (ICD line).
+
+### S1-DR-14 — Analyses computed for the former propulsion module have not been rerun for the iodine unit
+
+*Finding (15 December 2026).* Table 1.1 carries the iodine unit since 4 December 2026: 0.82 kg dry by estimate and 0.378 kg of iodine at z = +52 mm, 1.10 kg unallocated, 12.378 kg wet. The analyses of Chapters 4, 5, 8, 10, 13 and 14 were computed with the former monopropellant module in that position: 1.15 kg dry and 0.400 kg of propellant, 0.77 kg unallocated, 12.40 kg wet. Each of those chapters now says so at its head and at the inputs concerned. No number was changed.
+
+*Affected tables and figures.* Chapter 4: WE 4.3, WE 4.4, Table 4.4, the figures quoted in S1-DR-03, and the entries of Figure 4.3 taken from them. Chapter 5: WE 5.1 (the 462.5 Hz of the module on its struts), WE 5.2, WE 5.3 with Table 5.1 and the rail point of Figure 5.3, WE 5.4 with Table 5.2. Chapter 8: WE 8.1 with Table 8.1 and Figures 8.2 to 8.4, WE 8.2, the modes quoted in Tables 8.2 and 8.3, problems 8.5 and 8.6. Chapter 10: the oscillator of §10.2.2, the checks of §10.4 with Figure 10.2, WE 10.2 to WE 10.4 with Tables 10.3 to 10.5, Figure 10.5, the EOSAT-1 panel of Figure 10.3 and the EOSAT-1 rows of Table 10.6. Chapter 13: WE 13.2, WE 13.3 with Figure 13.2, WE 13.4 with Table 13.3 and Figure 13.3, and Table 13.4, whose test-article line still names a propellant tank and a 0.40 kg simulant. Chapter 14: WE 14.1 and WE 14.2 with Tables 14.2 and 14.3 and Figures 14.1 and 14.2, and the margins of Table 14.4 read from Chapters 4 and 5. Single values: the 12.40 kg of §11.5 in Chapter 11, problem 3 of Chapter 12, the effective-mass row of Appendix B, and the 462.5 Hz line of Appendix D. Chapters 6, 7 and 9 quote no value that depends on the module's mass.
+
+*Analysis.* The module's dry mass is written as a constant in the scripts (`analysis/_s1common.py`, `ch01_mass_breakdown.py`, `ch05_common.py`, `ch05_beams.py`, `ch08_dynamics.py`, `ch14_correlation.py`, as 1.15 kg; `ch10_eosat1_fe.py` as 1.55 kg with 0.77 kg unallocated), while the propellant mass is read from `prop.yaml`. Run today, the scripts of Chapters 5, 8 and 14 would therefore use a 1.528 kg module in a 12.378 kg spacecraft, which is neither the former module nor the 1.198 kg iodine unit of Table 1.1, and their stored outputs in `analysis/out/` no longer reproduce from the scripts. The finite-element model of Chapter 10 needs Gmsh and CalculiX. Chapter 13 reads the modes of Chapter 8, Chapter 14 reads the model of Chapter 8 and the margins of Chapters 4 to 7, and Chapter 10 is compared with Chapter 8 mode by mode, so the chapters have to be refreshed together. The size of the change is not estimated here beyond what Chapter 2 already computed, a quasi-static load 0.18 % lower; the module's own frequency on its struts and the modes it takes part in (327.3 Hz and 391.6 Hz in Table 8.1, 180.1 Hz and 283.4 Hz in Table 10.3) can be expected to move by more, because the unit is 23 % lighter (1.198 kg against 1.55 kg).
+
+*Options.* (a) Make the unit's dry mass and the unallocated mass one input in `_s1common.py`, read by every script, rerun Chapters 4, 5, 8, 10, 13 and 14 in that order, regenerate their figures and update the text in one pass; (b) keep those chapters as the former module's design case, as Chapter 12 keeps the former tank, and add the iodine values only to the verification matrix and the data sheet; (c) wait for the mass and centre of gravity to close (S1-DR-10) and for the mounting of the 113 mm unit to be decided (S1-DR-11), since both change the same inputs, and refresh once.
+
+*Recommended.* (c), with the script change of (a) made first so that the stored outputs reproduce. *Related.* S1-DR-13 and V2-DR-23 record the same change of module for the centre of gravity that V2's launch ICD carries. *Status.* Open. *Owner.* S1.
 
 ## E.3 Status summary
 
@@ -144,7 +183,7 @@ Table E.2 gives the status of each finding, the requirement it affects and the a
 | Final ID | Status | Affected requirement (Ch. 1, 12, 14) | Blocks |
 |---|---|---|---|
 | S1-DR-01 | Adopted in this volume; editor ruling on E-10 pending | STR-04 | Envelope inspection |
-| S1-DR-02 | Open | — (E-05) | Shock verification by analysis |
+| S1-DR-02 | Open | — (E-05) | Decision not to run the advised shock test |
 | S1-DR-03 | Open | STR-01 | Mass margin statement at CDR |
 | S1-DR-04 | Design adopted (twelve points); editor ruling on S1-X6-03 pending | STR-10, MEC-02 | Stowed-wing survey criteria |
 | S1-DR-05 | Open | STR-06 (allocation) | +Z deck design |
@@ -153,7 +192,10 @@ Table E.2 gives the status of each finding, the requirement it affects and the a
 | S1-DR-08 | Open | — (handover to O1, S4) | Attitude control after LEOP-004 |
 | S1-DR-09 | Closed 2026-12-04 (0.0051 N·m·s per arc) | STR-14 | Burn concept, layout |
 | S1-DR-10 | Open | STR-01, STR-03 | Mass and CG closure |
-| S1-DR-11 | Open | STR-13 | Thruster mounting, dispenser protrusion (V2) |
+| S1-DR-11 | Open | STR-13, MEC-08 | Thruster mounting, dispenser protrusion (V2), stowed-wing stack (S3) |
+| S1-DR-12 | Open | STR-06 (allocation) | Board procurement specification; incoming inspection |
+| S1-DR-13 | Open | STR-03 | Centre-of-gravity line of the launch ICD (V2) |
+| S1-DR-14 | Open | STR-06, STR-07 (values quoted) | Quoting the load, frequency and margin results of Chapters 4 to 14 for the iodine baseline |
 
 *[Source: this appendix; Table 14.5.]*
 
@@ -161,4 +203,6 @@ Table E.2 gives the status of each finding, the requirement it affects and the a
 
 Sources are listed in full in `SOURCES.md`; keys used in this appendix:
 
+- [BRUMMITT-2010] M. Brummitt, master's thesis on CubeSat vibration testing, California Polytechnic State University, San Luis Obispo, 2010 (read second-hand; title and test conditions to be confirmed). https://core.ac.uk/download/19142918.pdf
+- [SPX-RPUG] SpaceX, *Rideshare Payload User's Guide*, Version 11, August 2026, §6.1 and Table 6-2.
 - [SIMERA-TRISCAPE100] Simera Sense, *TriScape100* product page (xScape100 family), accessed 1 December 2026. https://simera-sense.com/products/triscape100/

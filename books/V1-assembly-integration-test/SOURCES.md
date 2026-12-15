@@ -380,3 +380,39 @@ Format as SOURCES.md: **KEY** — citation. URL. Access. Checked. *Supports.*
 
 - CCSDS 232.0 (TC Space Data Link Protocol) was not verified this pass; the 7-byte TC frame overhead used in Ch. 13 is
   labelled a typical value in NUMBERS_ch13 (C13.28), not cited.
+
+## Added 2026-12-15 (GenCube review)
+
+Read status: these were read by text extraction for the GenCube research (research files 03 and 11), not by the
+volume's author against the PDF. Each is cited in the chapters with "as read for this edition" or a to-be-confirmed
+marker, and is to be checked against the document before publication.
+
+- **JSC-20793** — NASA Johnson Space Center, *Crewed Space Vehicle Battery Safety Requirements*, JSC 20793 Rev. D,
+  March 2017. https://ntrs.nasa.gov/api/citations/20170009182/downloads/20170009182.pdf Open. *Acceptance items
+  (§4.2.3), Appendix A vibration (6.06 and 9.65 grms), lot screening (§6.4.3.3), 80 Wh trigger (§5.1.5.1); Ch. 8
+  §8.1.4.*
+- **NASA-HDBK-4001** — NASA, *Electrical Grounding Architecture for Unmanned Spacecraft*, NASA-HDBK-4001A, July 2025.
+  https://standards.nasa.gov/system/files/tmp/NASA-HDBK-4001A_Final_07152025_0.pdf Open. Read through a summarising
+  fetch. *RF multi-point ground (§5.2.5), shield termination (§5.2.6, §5.2.8); Ch. 8 §8.1.1, §8.2.1.*
+- **ISO-19683** — ISO 19683:2026, *Space systems — Design qualification and acceptance tests of small spacecraft and
+  units*, second edition, May 2026. Closed (sold by ISO). Public preview only; no value drawn. *Ch. 3 §3.3.*
+- **ISIS-EPS-OS** — ISISPACE, *ICEPS2 Option Sheet*, ISIS-ICEPS2-OS-0001, issue 03_00.
+  https://www.isispace.nl/wp-content/uploads/2022/04/ISIS-ICEPS2-OS-0001-ICEPS2_Option_Sheet-03_00.pdf Open.
+  *Mounting-hole treatment only (510 kΩ with capacitors; 0 Ω option). No pin data used. Ch. 8 §8.2.1.*
+- **ISIS-OBC-OS** — ISISPACE, *iOBC Option Sheet*, ISIS-IOBC-OS-0001, issue 03_01.
+  https://www.isispace.nl/wp-content/uploads/2016/02/ISIS-IOBC-OS-0001-OBC_Option_Sheet-03_01.pdf Open.
+  *Mounting-hole treatment only (0 Ω default; isolated option). Ch. 8 §8.2.1.*
+- **RL-RW-ICD** — Rocket Lab, *RW-0.01 and RW-0.03 Interface Control Document*.
+  https://www.rocketlab.co.nz/assets/Uploads/1030-mNms-RW-0.01-RW-0.03-ICD.pdf Open. *Chassis tie only (four 10 nF
+  in parallel with 1 MΩ). Ch. 8 §8.2.1.*
+- **CS-ADCS-CS** — CubeSpace, *CubeADCS Hardware Configuration Sheet, 3-Axis*, V3.17.
+  https://www.cubesatshop.com/wp-content/uploads/2020/03/CubeADCS-Hardware-Configuration-Sheet-3-Axis-V3.17.pdf Open.
+  *Grounding options only (not connected by default). Ch. 8 §8.2.1.*
+
+Clause readings added to existing entries: **CDS-6U** §3.1.5 (stored chemical energy no more than 100 Wh; Ch. 2, 8,
+12, Appendices B and F); **SPX-RPUG** §6.1 (test approach; standalone analysis and similarity excluded) and Table 6-2
+rows for shock (advised) and thermal vacuum or cycling (advised; protoflight −24 to +61 °C, 14 cycles) (Ch. 2, 3, 9,
+10); **ECSS-E-ST-20** §5.7.5 (10 kΩ, Ch. 8). All to be confirmed against the documents.
+
+Still to be read: GEVS Appendix B §2.4.3 for the 30-minute RF figure quoted in Ch. 15 §15.3 (the CubeSat
+specification and LSP-REQ-317.01 give 45 minutes for RF).

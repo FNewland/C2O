@@ -27,7 +27,7 @@ Labels: [C] calculated, [P] published value, [A] assumption.
 |---|---|---|---|---|
 | Worst-case and 28 V line currents | Table 13.4 | A | [C] | Identical to `ch10_derating.py` line table (independent implementation) |
 | Worst line current | 0.540 (fpa_cooler at 27.8 V) | A | [C] | 15/27.8 by hand |
-| Trip / current at 28 V | 1.60 (prop) to 12.73 (payload); trip / worst 1.49 (prop) to 12.91 (payload) | — | [C] | 2.5/(5.5/28) = 12.73 by hand |
+| Trip / current at 28 V | 1.37 (prop) to 12.73 (payload); trip / worst 1.27 (prop) to 12.91 (payload) (values of Tables 10.2 and 13.x since the iodine baseline; 1.60 and 1.49 were the former module's) | — | [C] | 2.5/(5.5/28) = 12.73 by hand |
 | 24 AWG derated, N = 18, 200 °C | 2.35 | A | [C] | 4.7 × 0.5 |
 | 24 AWG derated, N = 18, 150 °C | 1.53 (1.5275) | A | [C] | 4.7 × 0.65 × 0.5 |
 | 22 AWG derated, N = 18, 200 / 150 °C | 3.25 / 2.11 | A | [C] | 6.5 × 0.5; × 0.65 |

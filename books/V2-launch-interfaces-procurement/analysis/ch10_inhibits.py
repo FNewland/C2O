@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """V2 Ch 10 -- inhibits, switches and timers: every number of the chapter.
 
-1. Minimal cut sets of the EOSAT-1 hazard paths (RF, deployables, propellant)
-   for the X2/X4 architecture, as written and with the array-path correction,
-   by exhaustive search over failure events (small n, exact).
+1. Minimal cut sets of the EOSAT-1 hazard paths (RF, deployables, iodine
+   thruster heating and firing) for the X2 architecture, as written and with
+   the array-path correction, by exhaustive search over failure events (small
+   n, exact). The valve paths of the former monopropellant module (X4) are
+   kept for comparison.
 2. Separation timeline against [CDS14] 2.4.4/2.4.5 and [SXRPUG] 3.3.4 and
    4.1.7.3 (Table 4-10, interpolated), current design and X8, with timer
    tolerance.
@@ -12,6 +14,7 @@
 5. The 7-day propulsion rule against the NOMINAL declaration (manual 09_leop).
 
 Inputs: sim/configs/eosat1/simulation.yaml phases.separation_timer_s;
+subsystems/prop.yaml (propellant, vapour fit, interlocks, heater, arm window);
 subsystems/ttc.yaml (eirp_dbw, sc_gain_dbi, pa_*_power_w, beacon.rf_power_w,
 dl_freq_mhz, tm_rate_tiers); subsystems/eps.yaml battery capacity;
 manual/09_leop.md section 3.1 state durations (30 s, 60 s, 10 s).
@@ -131,6 +134,54 @@ summarise("PROP_single_command_variant", ["SWA", "SWB", "SWC", "PROP_LINE", "ONE
 # Counting stages in series on the flow path (independent controls)
 rec("X4_stage_count", 3, "inhibits", "power line, latch stage (A||B counted once), FCV")
 rec("X4_mechanical_seals_in_series", 2, "seals", "latch seat (either branch) + FCV seat")
+
+# Iodine thruster (prop.yaml since 2026-12-04; the valve rows above are the former
+# monopropellant module's, kept for comparison). No valve and no pressure vessel:
+# iodine leaves the reservoir in quantity only when the reservoir is hot.
+#  HTR_CMD  reservoir heater driver on (tcs.yaml heater `thruster`, commanded, MANUAL by default)
+#  ARM_CMD  two-step arm accepted (PROP_SET_BURN then PROP_ARM within arm_window_s)
+prop = yaml.safe_load(open(CFG / "subsystems" / "prop.yaml", encoding="utf-8"))
+tcs = yaml.safe_load(open(CFG / "subsystems" / "tcs.yaml", encoding="utf-8"))
+assert prop["propellant"].startswith("iodine")
+assert eps["power_lines"]["prop"] is False          # switchable, default OFF
+I_PWR = ["SWA", "SWB", "SWC", "PROP_LINE"]
+
+
+def iodine_heating(s):
+    return {"SWA", "SWB", "SWC", "PROP_LINE", "HTR_CMD"} <= s
+
+
+def iodine_firing(s):
+    return iodine_heating(s) and "ARM_CMD" in s
+
+
+summarise("IODINE_heating", I_PWR + ["HTR_CMD"], iodine_heating,
+          "reservoir heated in the dispenser, commanded switches included")
+summarise("IODINE_firing", I_PWR + ["HTR_CMD", "ARM_CMD"], iodine_firing,
+          "thruster fired in the dispenser, commanded switches included")
+summarise("IODINE_heating_CDScount", ["SWA", "SWB", "SWC"], lambda s: {"SWA", "SWB", "SWC"} <= s,
+          "prop line and heater assumed commanded on (software is not an inhibit)")
+summarise("IODINE_heating_after_separation", ["PROP_LINE", "HTR_CMD"],
+          lambda s: {"PROP_LINE", "HTR_CMD"} <= s, "switches released: commanded switches only")
+summarise("IODINE_firing_after_separation", ["PROP_LINE", "HTR_CMD", "ARM_CMD"],
+          lambda s: {"PROP_LINE", "HTR_CMD", "ARM_CMD"} <= s, "switches released: commanded switches only")
+rec("X4_iodine_stage_count_heating", 2, "inhibits", "prop line (held off by the switches, default OFF), heater command; as Ch 7 H-03")
+rec("X4_iodine_stage_count_firing", 3, "inhibits", "as heating plus the two-step arm; as Ch 7 H-03a")
+
+
+def p_iodine_kpa(t_c):
+    """prop.yaml vapour fit ln(P/kPa) = A - B/T."""
+    return math.exp(prop["vapour_a"] - prop["vapour_b_k"] / (t_c + 273.15))
+
+
+for t_c, why in ((25.0, "room temperature"), (50.0, "module +50 C operating limit quoted in S2-DR-19"),
+                 (69.0, "rideshare guide hot boundary used in Ch 9"),
+                 (prop["interlocks"]["reservoir_min_c"], "arm interlock reservoir_min_c"),
+                 (prop["interlocks"]["reservoir_max_c"], "arm interlock reservoir_max_c")):
+    rec(f"iodine_vapour_kPa[{t_c:.0f}C]", round(p_iodine_kpa(t_c), 3 if t_c < 60 else 2), "kPa", why)
+rec("iodine_load_kg", prop["propellant_mass_kg"], "kg", "prop.yaml propellant_mass_kg")
+rec("iodine_heater_W", prop["reservoir_heater_w"], "W", "prop.yaml reservoir_heater_w")
+rec("iodine_arm_window_s", prop["arm_window_s"], "s", "prop.yaml arm_window_s")
 
 # =============================================================== 2. timeline
 T_SEP = sim["phases"]["separation_timer_s"]

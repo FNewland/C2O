@@ -23,7 +23,11 @@ It is volume L1 of the open space book series. Volume D1, *Concurrent Spacecraft
 
 ### An engineering guide and its limits
 
-Every regulatory statement in the book is dated, as of 1 December 2026, and cited to its primary source: the treaty, statute, regulation, decision or condition of licence, by identifier and version. The book explains what each instrument requires and how an engineer produces the evidence it asks for. It does not tell a reader what the law requires of their project. Where a question belongs to counsel, to a university's export-control or research office, or to the regulator itself, the text says so, and Chapter 1 §1.7 sets out which decisions an engineer may take on documented analysis and which must be referred. Rules change: a reader who acts on the book first checks the current text of each instrument, using the publication sites listed in Appendix A. The book has not been reviewed by a lawyer for this draft edition.
+<!-- legal-notice:v1 -->
+Notice. This material is provided for education. Its statements about law, licensing, spectrum, export control and other regulatory matters give the author's understanding on the date of writing. They are not legal advice, they are not guaranteed to be correct or current, and no legal or export-control office has reviewed them. Before acting on any of them, read the current text of the law or procedure and confirm with the authority concerned.
+<!-- /legal-notice:v1 -->
+
+Every regulatory statement in the book is dated, as of 1 December 2026, and cited to its primary source: the treaty, statute, regulation, decision or condition of licence, by identifier and version. The book explains what each instrument requires and how an engineer produces the evidence it asks for. It does not tell a reader what the law requires of their project. Where a question belongs to counsel, to a university's export-control or research office, or to the regulator itself, the text says so, and Chapter 1 §1.7 sets out which decisions an engineer may take on documented analysis and which must be referred. Rules change: a reader who acts on the book first checks the current text of each instrument, using the publication sites listed in Appendix A. The book has not been reviewed by a lawyer for this draft edition, and no university legal, research or export-control office has reviewed it. Statements that the author could not confirm in the primary source are marked "to be confirmed" with the document that would settle them.
 
 ### How the book is organised
 

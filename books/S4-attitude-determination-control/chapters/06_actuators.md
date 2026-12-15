@@ -154,7 +154,7 @@ $$\tau_x = m_yB_z - m_zB_y$$
 
 so the largest torque about X is $m_{\max}(|B_y| + |B_z|)$, and it vanishes when the field lies along X. A single rod perpendicular to the field gives $m_{\max}|\mathbf{B}|$; two rods together can give up to $\sqrt{2}$ times that about an axis at 45° to both.
 
-Rods with ferromagnetic cores keep a small residual moment when switched off, and at full current the core approaches saturation and the dipole stops growing in proportion to current. The simulator models a hard clip at ±1.6 A m² per rod and per-rod failure (`aocs_basic._mtq_dipole_torque`); it does not model hysteresis.
+Rods with ferromagnetic cores keep a small residual moment when switched off, and at full current the core approaches saturation and the dipole stops growing in proportion to current. The simulator models a hard clip at ±1.6 A m² per rod and per-rod failure (`aocs_basic._mtq_dipole_torque`); it does not model hysteresis. The 1.6 A m² figure itself still needs its datasheet: the supplier's rod sheet read for this edition lists models of 0.2 and 1.19 A m² and no 1.6 A m² row, and another supplier's largest catalogue rod is 1.90 A m² [NSS-MTQ; CUBESPACE-G1] `[to be confirmed against the current NewSpace Systems rod datasheet; the configured value is kept]`.
 
 ### Worked example 6.2 — Rod authority over an EOSAT-1 orbit
 
@@ -255,11 +255,72 @@ Wheel seizure is the abrupt end state of the same failure. The simulator's `rw_s
 
 **S4-DR-10 — No integral action in NOMINAL.** *Finding.* A constant internal torque of 10 µN m from a degraded bearing produces a 1.75° pointing offset in NOMINAL because the PD law carries constant disturbances as an offset $\tau/K_p$. *Options.* Add the FINE_POINT integral term to NOMINAL with anti-windup; or raise the NOMINAL bandwidth; or add a wheel-friction observer. *Analysis.* Worked example 6.4; Chapter 10.
 
+## 6.6 Attitude-control units as purchased items
+
+Chapters 5 and 6 have described each sensor and actuator by what it measures or produces. A project buys them as catalogue items, and a bought unit brings a supply range, a data interface, a mounting pattern and a set of documents that the vendor has already fixed. This section sets out what those are for the unit types EOSAT-1 carries, what the buyer has to check, and how a unit's performance can decide whether it may be bought at all. The values come from public datasheets and interface documents `[read by text extraction in a survey of December 2026; to be confirmed against each vendor's current documents before use]`. Headline values only are given; connector pin assignments are the vendors' and are not reproduced.
+
+### 6.6.1 What is sold
+
+**Table 6.5** — Attitude-control units as catalogue items: supply, data interface and how much of the protocol is public. Examples are from public documents and are not a market survey.
+
+| Unit type | Supply, as published | Data interface | Protocol documentation |
+|---|---|---|---|
+| Integrated unit (computer, sensors, wheels and rods in one stack or box) | 3.3 V and 5 V with a battery rail for the wheels [CUBESPACE-CFG]; 5 V class [AAC-IADCS]; 12 V or 28 V for one boxed unit [BCT-XACT] | CAN with UART or RS-485 options; I2C, with RS-422, RS-485, UART or CAN as options; RS-422 | Command sets are in the vendor's interface control document, supplied to customers; none was found in public |
+| Reaction wheel | 3.5 to 6.0 V for the 30 mN m s class EOSAT-1 is anchored on, 5.0 to 8.8 V for its smallest relative [RL-RW-ICD]; 3.3 V logic with a 6.4 to 16.8 V motor rail [CUBESPACE-G2]; 5 V [GS-GSW600]; 28 V unregulated for wheels above the CubeSat class | UART or I2C; SPI or I2C; CAN, UART or RS-485 | One supplier publishes its interface document with the packet protocol and framing; one publishes the bus settings in its datasheet; the rest on request |
+| Magnetorquer rod | 5 V, under 1 W, two wires | None: driven directly by the ADCS electronics | Not applicable |
+| Magnetometer | 5 V for one boom-class unit; not clearly stated for others | RS-485; CAN, UART or RS-485 | Settings and commands on request |
+| Sun sensor | 3.3 V for digital heads; analogue heads are passive | UART, I2C or SPI, fixed at purchase; analogue currents or voltages | One supplier's public specification lists its commands [SOLARMEMS-NSD60]; analogue heads need none |
+| Star tracker | 3.3 to 6 V or 9 to 34 V builds of one unit [RL-ST16-ICD]; 3.6 to 34 V [AAC-ST200]; 5 V | RS-485 or RS-422; CAN on some | One public interface document with the full command list; others on request |
+| GNSS receiver | 3.3 V | UART at logic levels, CAN at logic level (transceiver to be added), pulse per second | Command reference public for one widely used board [NOVATEL-OEM719] |
+
+*[Source: vendor documents as cited; research survey of December 2026 for the series' design tools]*
+
+Supply voltages cluster at 3.3 V and 5 V, with a battery rail of up to about 17 V for wheel motors; a few trackers accept a wide input that reaches a 28 V-class bus. There is no common data interface: I2C, UART, RS-485, RS-422, CAN and SPI all appear, sometimes as order options on one unit. And the documents that an integrator needs most are the ones least often public. For an integrated unit the vendor writes the determination and control software and the customer commands modes and reads estimates, so the command set, the telemetry list and the tuning parameters are the product, and they come with the purchase. LibreCube and OreSat publish their board designs and software openly, and they are worth study for that reason.
+
+### 6.6.2 What the buyer checks
+
+*Supply range against the bus.* A wheel of EOSAT-1's anchored class takes 3.5 to 6.0 V with an absolute maximum of 7 V [RL-RW-ICD]. EOSAT-1's AOCS line delivers 24.0–33.6 V, so a converter stands between them, and its efficiency, its input capacitance and its failure modes belong to the AOCS line (S3, *Spacecraft Power Systems*, Chapter 8 §8.4.4 and Chapter 10). The FINE_POINT mode power of 15 W billed at the bus becomes 13.2 W, 2.64 A, at 5 V after a converter of 0.88 efficiency (S3's EXT-S3-08), and that current sizes the low-voltage wiring.
+
+*Data interface and the driver.* Each unit needs a port of the right electrical kind on the computer, a driver, and a place in the bus plan: an address, a bit rate, a termination. Where the protocol is public the driver can be written and tested against a simulator before the unit arrives; where it is on request, the purchase order asks for the interface document, the test software and a statement of what may be shared with students. S6, *On-board Computers*, and S7, *Flight Software*, carry the port count and the drivers.
+
+*Heat at the feet.* A wheel has no radiator of its own. The interface document of the anchored class gives a maximum heat load of 1.0 W, carried out through four conversion-coated feet with a total contact area of 130 mm² [RL-RW-ICD], which is 7.7 kW m⁻² across the joint. The temperature rise across such a joint depends on a contact conductance that has to be measured or taken from S2, *Spacecraft Thermal Control*, Chapter 5; the wheel temperatures of Worked example 6.4 assume the simulator's thermal node and say nothing about the joint.
+
+*Grounding at the feet.* The same feet are the unit's electrical bond. The anchored wheel class ties its chassis to its electronics ground through four 10 nF capacitors in parallel with 1 MΩ by default, with full isolation or a direct tie on request; another supplier leaves its wheel housings unconnected by default [RL-RW-ICD; CUBESPACE-CFG]. Four wheels of the first kind put 250 kΩ and 160 nF between the power return and the structure, which the grounding plan has to expect (S3, Chapter 10 §10.4.4).
+
+*Mounting.* Wheels offer threaded holes on several faces and trackers a few through-holes, sometimes with alignment pins. No two vendors share a pattern, so each unit needs a bracket or tray, and for a tracker that bracket is part of the alignment budget of Chapter 11 (S1, *Spacecraft Structures*, Chapter 12).
+
+*Magnetic behaviour.* The residual moment of rod cores, the rod-to-magnetometer timing of §6.3.3 and any supplier statement about a wheel's stray dipole are checked against the dipole budget of Chapter 4 and measured in the test of Chapter 14 §14.3.2.
+
+*The option sheet.* Vendors configure a unit to the order: bus type, address, termination resistors, connector variant, grounding of the mounting holes, baffle. The completed option sheet is a configuration record. It is kept with the unit's serial number, it is the reference for incoming inspection, and a spare ordered later against a different sheet is a different part.
+
+### 6.6.3 Performance, export and availability
+
+Some AOCS units are listed in export-control regulations by their performance, so the number that makes a unit attractive can also decide whether and how quickly it can be bought. Table 6.6 lists what this volume can state for EOSAT-1's units. Each statement rests on a published headline value and on the text of a control list as it was read for this edition; none is a classification. The notice in the front matter applies to this section in full, and L1, *Space Law, Licensing and Export Control*, Chapter 8, owns the subject (its Table 8.1 and finding L1-DR-11).
+
+**Table 6.6** — EOSAT-1's AOCS units and the export questions each raises.
+
+| Unit | Published value that matters | What the lists say, as read | Status |
+|---|---|---|---|
+| Star tracker (anchor: nano star tracker, 6″ across and 40″ about the boresight, 1σ [MDA-NST]) | Accuracy | Star trackers with a specified azimuth accuracy of 20″ or better, with their optical heads, baffles and processing units, are a dual-use entry: 7A004 in the list shared by many states, item 1-7.A.4 in the Guide to Canada's Export Control List [GAC-ECL-GUIDE; EU-2021-821]. The anchor's 6″ is inside the figure and its 40″ outside | The entry and its 20″ figure: confirmed as read. Whether the entry applies to this unit depends on how its maker specifies azimuth accuracy (L1-DR-11): open. The anchor is supplied from the United States, so United States export and re-export rules apply as well; its classification under them was not found: unconfirmed, to be obtained from the supplier |
+| GNSS receiver | Operation at orbital speed and altitude | Listed receivers are those with government decryption or adaptive antennas; a separate entry covers launch-vehicle and fast airborne receivers (§5.6.3) | Entries confirmed as read. Status in Canada of a civil receiver with its limits removed: unconfirmed |
+| Reaction wheels, magnetorquer rods, sun sensors, magnetometer, gyros | None found | No dedicated dual-use entry with a performance figure was found for these. A unit could still be caught as part of an on-board attitude and orbit control system of a spacecraft, or as a specially designed spacecraft part where it is of United States origin | Unconfirmed in both directions; ask each supplier for its classification in writing |
+| Any unit of United States origin | Origin | Canada's list has an item for United States-origin goods and technology, and United States rules follow the item on re-export | Confirmed at that level from the Canadian handbook, as read |
+
+*[Source: control-list entries as read by text extraction for the research survey of December 2026, the Canadian Guide in an archived January 2024 edition; unit values from the sources cited; L1 Chapter 8 reads the January 2026 Guide]*
+
+In practice, a supplier's written statement of classification, with its date, belongs in the unit's procurement file beside the option sheet. The export question is asked at the trade (Chapter 1, Worked example 1.2), when a coarser tracker can still be chosen, and Problem 11.9 shows that the knowledge budget leaves that choice open. And what a project may publish about a listed unit is limited to what its maker already publishes, which is the reason this book prints headline values and no interface detail.
+
+### 6.6.4 A mass check on the bought units
+
+The same reading of datasheets gives a mass. Two trackers at 0.35 kg [MDA-NST] and four wheels at 185 g (the `aocs.yaml` anchor comment) are 0.70 + 0.74 = 1.44 kg. The thermal configuration carries the whole AOCS suite, wheels, trackers, inertial unit and rod electronics, as one node of 0.9 kg (`tcs.yaml`), and S1's mass table uses the same 0.90 kg.
+
+**S4-DR-30 — AOCS mass in the configuration against the anchored units.** *Finding.* Trackers and wheels alone exceed the configured AOCS node by 0.54 kg, 60 %, before the rods, gyros, magnetometer and boom, sun-sensor heads, receiver, harness and brackets are added. *Options.* (a) Raise the AOCS entry of the mass budget to a bottom-up sum of the anchored units and take the difference from the unallocated mass that S1 holds; (b) keep 0.90 kg and re-anchor on lighter units, which changes the tracker or wheel class and with it Chapters 5, 6 and 11; (c) keep the node as a thermal lumped mass only and say that it is not a mass-budget entry. *Analysis.* This section; S1, *Spacecraft Structures*, owns the mass budget and its findings S1-DR-03 and S1-DR-10, and S2 the thermal node. *Status.* Open; the configuration is not changed.
+
 ---
 
 ## Summary
 
-A reaction wheel stores momentum up to $I_w\omega_{\max}$ and exerts torque through its motor; EOSAT-1's 30 mN m s wheels in a 30° pyramid give 73.4 mN m s along body X and Y, 59.9 along Z and 46.4 in the worst direction, with a torque envelope of 4.0 to 4.9 mN m. The null-space vector (1, −1, 1, −1)/2 carries the bias speeds that keep wheels away from zero, and any three wheels still span three dimensions with condition number 2.175 at half the capacity. The simulator's desaturation trigger watches the most-loaded wheel, which with the bias makes the usable envelope 18.9 mN m s in the worst direction. Magnetorquers give 39.6 to 79.1 µN m from one rod perpendicular to the field, but their torque about the zenith axis vanishes over the magnetic poles for 40 % of a nadir orbit. Thruster misalignment is a larger momentum load than any environmental torque: 70.1 mN m s per millimetre per disposal burn. A degraded bearing shows as a current and temperature rise, and on EOSAT-1 also as a 1.75° pointing offset, because NOMINAL has no integral action.
+A reaction wheel stores momentum up to $I_w\omega_{\max}$ and exerts torque through its motor; EOSAT-1's 30 mN m s wheels in a 30° pyramid give 73.4 mN m s along body X and Y, 59.9 along Z and 46.4 in the worst direction, with a torque envelope of 4.0 to 4.9 mN m. The null-space vector (1, −1, 1, −1)/2 carries the bias speeds that keep wheels away from zero, and any three wheels still span three dimensions with condition number 2.175 at half the capacity. The simulator's desaturation trigger watches the most-loaded wheel, which with the bias makes the usable envelope 18.9 mN m s in the worst direction. Magnetorquers give 39.6 to 79.1 µN m from one rod perpendicular to the field, but their torque about the zenith axis vanishes over the magnetic poles for 40 % of a nadir orbit. Thruster misalignment is a larger momentum load than any environmental torque: 70.1 mN m s per millimetre per disposal burn. A degraded bearing shows as a current and temperature rise, and on EOSAT-1 also as a 1.75° pointing offset, because NOMINAL has no integral action. Bought units fix their own supply range, data interface, mounting and grounding, and publish their protocols unevenly; the anchored wheel needs a converter from EOSAT-1's bus, the anchored tracker's 6″ lies inside a 20″ export-list figure, and the anchored trackers and wheels together weigh 1.44 kg against a configured AOCS node of 0.90 kg (S4-DR-30).
 
 ---
 
@@ -281,9 +342,11 @@ A reaction wheel stores momentum up to $I_w\omega_{\max}$ and exerts torque thro
 
 **6.8 Wheel class.** Compare the MDA RWp015, RWp050 and RWp100 for EOSAT-1 on the Z envelope, orbits to 70 % of that envelope at 3.67 mN m s per orbit, and mass of four wheels. Repeat the comparison with the per-wheel trigger of Worked example 6.1 in mind.
 
+**6.9 A bought wheel on EOSAT-1.** A wheel of the anchored class takes 3.5 to 6.0 V, rejects up to 1.0 W through feet with 130 mm² of contact, and ties its chassis to electronics ground through 1 MΩ. (a) What is the heat flux through the feet at the maximum load? (b) The FINE_POINT power of 15 W is billed at the bus; with a converter of 0.88 efficiency, what current flows at 5 V? (c) What resistance do four such wheels put between the power return and the structure?
+
 ### Answers
 
-6.1 20°: X 79.6, Z 41.0, worst 36.4 mN m s; 45°: X 59.9, Z 84.7, worst 42.4 mN m s; equal at 35.3°. The Y and X envelopes are the larger at 30°, which suits a Y-dominated secular load. 6.2 $\mathbf{A}\mathbf{n}$ = 0 to machine precision (1.2 × 10⁻¹⁶); bias = $2h_b\mathbf{n}$, zero body momentum. 6.3 3.27 s; axis inertia 0.1390 kg m², body rate 2.69 ° s⁻¹. 6.4 2.21 µN m and 0.046 mW; 3.26 µN m and 0.409 mW; 6.19 µN m and 2.592 mW; 7.76 µN m and 4.469 mW. 6.5 0.235 A m²; the cross product leaves the component along B for later, so the effective fraction of the orbit is far below one half for the parallel component. 6.6 20 Hz; 1.579 × 10⁻³ N; 1.579 × 10⁻⁴ N m; 0.0138″; 8.33 × 10⁻⁹ m; amplification by the mode's quality factor. 6.7 27.23 mN m s; 11.22 ° s⁻¹; 27.23 mN m s on one wheel. 6.8 30.0, 100.0, 200.0 mN m s; 5.7, 19.1, 38.1 orbits; 0.52, 0.96, 1.32 kg (configured: 0.74 kg); with the per-wheel trigger and the same 1200 rpm bias, scale the trigger values of Table 6.1 by the capacity ratio after subtracting the bias.
+6.1 20°: X 79.6, Z 41.0, worst 36.4 mN m s; 45°: X 59.9, Z 84.7, worst 42.4 mN m s; equal at 35.3°. The Y and X envelopes are the larger at 30°, which suits a Y-dominated secular load. 6.2 $\mathbf{A}\mathbf{n}$ = 0 to machine precision (1.2 × 10⁻¹⁶); bias = $2h_b\mathbf{n}$, zero body momentum. 6.3 3.27 s; axis inertia 0.1390 kg m², body rate 2.69 ° s⁻¹. 6.4 2.21 µN m and 0.046 mW; 3.26 µN m and 0.409 mW; 6.19 µN m and 2.592 mW; 7.76 µN m and 4.469 mW. 6.5 0.235 A m²; the cross product leaves the component along B for later, so the effective fraction of the orbit is far below one half for the parallel component. 6.6 20 Hz; 1.579 × 10⁻³ N; 1.579 × 10⁻⁴ N m; 0.0138″; 8.33 × 10⁻⁹ m; amplification by the mode's quality factor. 6.7 27.23 mN m s; 11.22 ° s⁻¹; 27.23 mN m s on one wheel. 6.8 30.0, 100.0, 200.0 mN m s; 5.7, 19.1, 38.1 orbits; 0.52, 0.96, 1.32 kg (configured: 0.74 kg); with the per-wheel trigger and the same 1200 rpm bias, scale the trigger values of Table 6.1 by the capacity ratio after subtracting the bias. 6.9 (a) 1.0 W / 130 mm² = 7.7 kW m⁻²; (b) 15 × 0.88 / 5 = 2.64 A; (c) 1 MΩ / 4 = 250 kΩ.
 
 ---
 
@@ -291,7 +354,15 @@ A reaction wheel stores momentum up to $I_w\omega_{\max}$ and exerts torque thro
 
 Inline keys refer to the volume's `SOURCES.md`.
 
-- [CUBESPACE] CubeSpace Satellite Systems, product range.
+- [AAC-IADCS] AAC Clyde Space, iADCS-200 and iADCS-400 datasheets. [AAC-ST200] AAC Clyde Space, *ST200 Star Tracker* datasheet, 15 November 2021.
+- [BCT-XACT] Blue Canyon Technologies, attitude control systems data sheet, rev. 1/2025.
+- [CUBESPACE] CubeSpace Satellite Systems, product range. [CUBESPACE-CFG] *CubeADCS 3-Axis Hardware Configuration Sheet*, v3.17, 2020. [CUBESPACE-G1], [CUBESPACE-G2] Generation 1 and Generation 2 sensor and actuator brochures, 2023.
+- [GAC-ECL-GUIDE] Global Affairs Canada, *A Guide to Canada's Export Control List*. [EU-2021-821] Regulation (EU) 2021/821, Annex I.
+- [GS-GSW600] GomSpace A/S, *NanoTorque GSW-600 Datasheet*, rev. 2.5. [NOVATEL-OEM719] NovAtel, OEM7 manual, OEM719 specifications.
+- [RL-RW-ICD] Rocket Lab, *RW-0.01 / RW-0.03 Mechanical and Electrical ICD*, rev. 2.0, 2021. [RL-ST16-ICD] Rocket Lab, *ST-16RT2 ICD*, rev. 1.32, 2021.
+- [SOLARMEMS-NSD60] Solar MEMS Technologies, *nanoSSOC-D60 Technical Specification, Interfaces and Operation*, v1.16, 2021.
+- [MDA-NST] MDA Space, Nano Star Tracker product page and data sheet.
+- L1, *Space Law, Licensing and Export Control*, Chapter 8; S1, S2, S3, S6 and S7 as cited.
 - [FRESE-2019] Frese et al., "Design and On-Orbit Experience of Reaction Wheels for Small Satellites", SmallSat 2019.
 - [GURRISI-2010] Gurrisi et al., "Space Station Control Moment Gyroscope Lessons Learned", 40th Aerospace Mechanisms Symposium, NASA (2010).
 - [MDA-RW] MDA Space, Reaction Wheels product page and data sheet.

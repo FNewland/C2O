@@ -12,6 +12,7 @@ By the end of this chapter you will be able to:
 2. Write verifiable RF requirements (frequency, EIRP, G/T, sensitivity, data rate, bit error rate, occupied bandwidth, coverage) and assign a verification method to each.
 3. Read the EOSAT-1 RF configuration (`ttc.yaml`, `rfsim.yaml`, `ground_stations.yaml`) and reconstruct its requirement set.
 4. Explain why EOSAT-1 carries a second, independent UHF beacon chain, in terms of single points of failure.
+5. Count the independent RF inhibits on each transmitter, and separate inhibits from timers and other controls.
 
 ---
 
@@ -49,7 +50,7 @@ The RF subsystem touches almost every other subsystem, and most of its design pr
 
 **Power.** On a 6U spacecraft the transmitter is one of the largest switched loads. EOSAT-1's S-band transceiver draws 11 W of DC power while transmitting at its nominal 2.0 W of RF output, so 18.2 % of the DC input leaves as radio power and the rest becomes heat (Section 1.3.3 and Chapter 7). The receiver draws 1.5 W continuously, which over an orbit of 94.49 min is 2.36 Wh, and over a day 36.0 Wh, every day of the mission. Chapter 7 and volume S3, *Spacecraft Power Systems*, take these figures into the energy balance.
 
-**Data.** The downlink rate decides how much of the stored data reaches the ground. EOSAT-1's routine housekeeping generates 1378.5 bit/s of packets, which becomes 1588 bit/s on the channel after Reed–Solomon coding and frame overhead; the 16 kbit/s routine rate carries that at a 9.9 % duty and has the rest of each pass for playback.
+**Data.** The downlink rate decides how much of the stored data reaches the ground. EOSAT-1's eleven housekeeping structures generate 1759.4 bit/s of packets, which becomes 2026 bit/s on the channel after Reed–Solomon coding and frame overhead; the 16 kbit/s routine rate carries that at a 12.7 % duty and has the rest of each pass for playback. These are the figures of S7, *Flight Software*, computed from `telemetry/hk_structures.yaml`. The comment in `ttc.yaml` still quotes 1378.5 bit/s, 1588 bit/s and 9.9 %, values that predate the growth of the structures; the rate ladder they justified still holds.
 
 **Attitude.** An antenna's gain depends on direction, so the link depends on where the spacecraft is pointing. A patch that gives 6.5 dBi along its boresight gives much less towards the horizon of its own face. Chapter 3 computes margin against attitude and Chapter 11 decides antenna placement from it; volume S4, *Attitude Determination and Control*, provides the attitude modes and tumble rates.
 
@@ -136,7 +137,7 @@ The telecommand uplink runs at a fixed 4 kbit/s. The downlink is a ladder of thr
 
 *[Source: sim/configs/eosat1/subsystems/ttc.yaml `tm_rate_tiers`; manual/05_ttc.md §2.4]*
 
-Each step up the ladder costs margin in proportion to the rate: 10 log₁₀(16) = 12.04 dB from SAFE to LOW and 10 log₁₀(8) = 9.03 dB from LOW to HIGH, plus the 1.5 dB difference in coding gain on the second step. The rates were derived from the data the spacecraft generates. The SAFE rung is below the 1588 bit/s housekeeping channel rate, so it cannot carry routine housekeeping at all; it exists to carry the 28-byte health packet SID 11 every 30 s, which is 7.47 bit/s, with 134 times headroom. LOW clears routine housekeeping at 9.9 % duty. HIGH sends one 4 MiB image in 262.1 s, a schedulable fraction of a pass.
+Each step up the ladder costs margin in proportion to the rate: 10 log₁₀(16) = 12.04 dB from SAFE to LOW and 10 log₁₀(8) = 9.03 dB from LOW to HIGH, plus the 1.5 dB difference in coding gain on the second step. The rates were derived from the data the spacecraft generates. The SAFE rung is below the 2026 bit/s housekeeping channel rate, so it cannot carry routine housekeeping at all; it exists to carry the 28-byte health packet SID 11 every 30 s, which is 7.47 bit/s, with 134 times headroom. LOW clears routine housekeeping at 12.7 % duty. HIGH sends one 4 MiB image in 262.1 s, a schedulable fraction of a pass.
 
 The reference EIRP is 6.0 dBW: 3.0 dBW of RF power at the antenna port, which is 2.0 W rounded to the configuration's 0.1 dB resolution (10 log₁₀ 2.0 = 3.01 dBW), plus 3.0 dBi of patch gain. The PA has three commanded levels, 1.0, 2.0 and 5.0 W, and the simulator scales the EIRP with them, giving 2.99, 6.00 and 9.98 dBW. The 5.0 W level raises a question Chapter 7 answers: on an 11 W DC line it would need 45.5 % DC-to-RF efficiency, well above the 20–35 % the configuration file itself quotes for S-band solid-state amplifiers, and above the 2 W ceiling of the reference transceiver class. The budgets in this book therefore use the nominal 2.0 W level throughout [EXTENSION E9].
 
@@ -168,7 +169,7 @@ Cold redundancy protects against a failure inside one transceiver, but not again
 
 NASA's survey of small-spacecraft communications describes UHF as the band most CubeSats use for low-rate TT&C, with a wide choice of flight radios and of ground stations able to receive them [NASA_SOA9]. The beacon also serves the first days of the mission. Before the operations team has a 9 m dish on a pass, a university station, an amateur or a volunteer network such as SatNOGS can hear a UHF beacon and confirm that the spacecraft is alive and roughly where the orbit prediction says it is.
 
-The beacon brings its own questions. Its 437.5 MHz channel sits in the 435–438 MHz amateur-satellite segment, which an Earth-observation mission with a commercial or institutional operator does not normally qualify for; Chapter 2 treats the eligibility rule and the space-operation alternatives. Its first transmission, about 31 minutes after separation in the simulator's sequence, comes before the 45-minute limit of the CubeSat Design Specification [CDS]; O1 (Chapters 2 and 14) records that deviation, and volumes V1 and V2 own the finding. Both are recorded here because the RF engineer supplies the data the decisions need.
+The beacon brings its own questions. Its 437.5 MHz channel sits in the 435–438 MHz amateur-satellite segment, which an Earth-observation mission with a commercial or institutional operator does not normally qualify for; Chapter 2 treats the eligibility rule and the space-operation alternatives. Its first transmission, 31.67 minutes after separation in the simulator's sequence, comes 13.33 minutes earlier than the 45-minute wait of the CubeSat Design Specification allows [CDS]; O1 (Chapters 2 and 14) records that deviation, and volumes V1 and V2 own the finding as V2-DR-16 (Section 1.3.5). Both are recorded here because the RF engineer supplies the data the decisions need.
 
 ### 1.3.3 The power arrangement: always-on receiver, switched transmitter
 
@@ -231,6 +232,40 @@ Options:
 
 Analysis behind the finding: the link does not need deployment to close. Chapter 3 shows 26.0 dB of HIGH margin at the worst station and elevation with the configured gain, and 13.0 dB even towards the body's equatorial belt with the extension E2 pattern model; Chapter 11 examines that belt with patterns computed on the 6U body. This book follows option 2 in the antenna chapters, and states it wherever it matters; the decision rests with the author and is open question Q1 of the plan.
 
+### 1.3.5 RF inhibits and silence timers
+
+A transmitter that radiates inside a dispenser or beside a launch vehicle is a hazard to the launcher and to the other passengers, so the launch interface constrains the radio before it constrains anything else. The RF engineer does not own the inhibit design (V2, *Launch Interfaces and Procurement*, does, with S3 for the switches), but supplies the list of emitters, their power and their power paths, and must be able to count the inhibits on each.
+
+**The rules.** The CubeSat Design Specification asks for three independent RF inhibits, defines an inhibit as a physical device between a power source and a hazard, and states that a timer is not an independent inhibit [CDS]. It also sets two waits after deployment from the dispenser: 30 minutes before any deployable is released and 45 minutes before any RF transmission. The launch provider's user guide adds its own turn-on table, a minimum delay that depends on the transmitter's EIRP and the separation velocity, and forbids any transmission while the spacecraft is integrated to launch-vehicle hardware. V2 Chapter 10 works both documents for EOSAT-1; where two documents bind the same behaviour, the stricter governs.
+
+**Counting for EOSAT-1.** The series inhibit chain has three separation switches on the −Z rail feet, actuated by the dispenser: SW-A and SW-B in series in the positive line downstream of the junction of battery and array, SW-C in the common return, and the remove-before-flight pin in series with all three (series baseline; V2 extension X2 as corrected by finding V2-DR-12). Both transmitters draw from the bus behind those switches. Table 1.4 counts what stands between the power sources and each emitter.
+
+**Table 1.4** — What holds each EOSAT-1 transmitter silent, before and after separation. Only physical devices between a power source and the emitter count as inhibits; software-commanded switches and timers are controls.
+
+| | S-band transmitter and PA | UHF beacon |
+|---|---|---|
+| Power line | `ttc_tx`, switchable, off by default | `ttc_rx`, unswitchable |
+| Inhibits while in the dispenser | SW-A, SW-B, SW-C | SW-A, SW-B, SW-C |
+| Independent inhibits (counting rule) | 3 | 3 |
+| Controls after the switches close | `ttc_tx` line switch (commanded on by the on-board computer); PA enable; separation timer | separation timer and beacon enable in the boot loader |
+| Physical switch still open between separation and first transmission | one, software-commanded | none |
+
+*[Source: series baseline, inhibit chain; V2 Chapter 10 (minimal cut sets of the RF path); `subsystems/eps.yaml` `power_lines`; `subsystems/ttc.yaml` `beacon.eps_line`]*
+
+In the dispenser both emitters sit behind the same three switches, so the count is three for each and the specification is met. The difference appears when the switches close. From that moment the S-band transmitter is still behind a line switch that is off until commanded, while the beacon sits on a line that no command can switch. Between separation and the end of the wait, the beacon's silence rests on the boot loader's timer and enable logic and on nothing else.
+
+**S8-DR-25 — The beacon's silence after separation rests on software alone.** The beacon is billed to the unswitchable `ttc_rx` line so that no command can silence the lifeline (Section 1.3.2). The same choice means that no physical switch stands between the bus and the beacon's PA once the separation switches have closed. The counting rule is satisfied, because the three inhibits it counts are those that hold while the spacecraft is in the dispenser. The exposure is the period after separation: a software fault or a reset that keyed the beacon early would defeat the 45-minute wait with a single failure. The configured sequence already transmits early by design (finding V2-DR-16, below), so the wait is not met in the nominal case either.
+
+Options:
+
+1. Accept the arrangement. State in the launch interface control document that the three inhibits protect the integrated and ascent phases, and that the post-separation wait is held by a timer, which is a control. Show the launch provider the turn-on table result (4.5 s for the 1.0 W beacon at 1.5 m/s, from the turn-on table in V2 Chapter 10) so that the consequence of an early key-up is known.
+2. Feed the beacon's PA, and only its PA, through a latching switch that the timer closes once and that no later command opens. The beacon keeps its immunity to being commanded off, and its silence after separation gains a physical device.
+3. Hold the beacon PA off with a hardware delay started by the separation switches, independent of the on-board computer.
+
+No option is chosen here. The decision belongs to V2 and S3 with the author; this book supplies the emitter data of Table 1.4 and Appendix B, and Chapter 14 lists the tests that verify whichever arrangement is flown.
+
+**The timing as configured.** The simulator's separation sequence runs an 1800 s timer, releases the antenna, and starts the beacon after the sequence's power-up, deployment and confirmation steps: 1800 + 30 + 60 + 10 = 1900 s, 31.67 min after separation (V2 NUMBERS H4b, from the state durations of `manual/09_leop.md` §3.1). The release at 30 min meets the 30-minute rule with no margin. The first transmission comes 13.33 min before the 45-minute rule allows. The series treats this as design-review finding V2-DR-16, owned by V2 and V1 and taught from the operations side in O1; this volume uses V2's figure and does not restate the finding under an S8 identifier. Chapter 9 computes the deployment energy on the same timeline, and Chapter 15 carries the item into the launch readiness checklist.
+
 ---
 
 ## 1.4 Reading the rest of the book
@@ -251,13 +286,13 @@ Each chapter works at least one example on EOSAT-1 with inputs traced to `sim/co
 
 ## 1.5 Verification of this chapter's results
 
-The numbers in this chapter are read from the configuration or derived from it by `analysis/ch01_requirements_table.py`, which imports no simulator code. Each derived number has an independent check, recorded in `analysis/NUMBERS_ch01.md`: the housekeeping channel rate of 1588 bit/s reproduces the figure in the `ttc.yaml` comment; the beacon's 0.0134 W keying average reproduces the comment's 0.013 W; the 262.1 s image dump reproduces the comment's 262.1 s; the configured EIRP of 6.0 dBW differs from the exact 10 log₁₀ 2.0 + 3.0 by 0.010 dB, which is the configuration's rounding; and the TLE period of 94.49 min sits 0.25 min below the 94.74 min of a circular orbit at 513 km on a spherical Earth, the difference D3 explains between the mean geodetic altitude and the Brouwer semi-major axis. The requirement table itself is verified by review: each line names its source key, and Chapter 14 turns it into the test plan.
+The numbers in this chapter are read from the configuration or derived from it by `analysis/ch01_requirements_table.py`, which imports no simulator code. Each derived number has an independent check, recorded in `analysis/NUMBERS_ch01.md`: the housekeeping generation of 1759.4 bit/s, summed from `hk_structures.yaml`, reproduces S7's figure by the same method, and the 1588 bit/s of the `ttc.yaml` comment is reproduced from that comment's own 1378.5 bit/s and recorded as stale; the beacon's 0.0134 W keying average reproduces the comment's 0.013 W; the 262.1 s image dump reproduces the comment's 262.1 s; the configured EIRP of 6.0 dBW differs from the exact 10 log₁₀ 2.0 + 3.0 by 0.010 dB, which is the configuration's rounding; and the TLE period of 94.49 min sits 0.25 min below the 94.74 min of a circular orbit at 513 km on a spherical Earth, the difference D3 explains between the mean geodetic altitude and the Brouwer semi-major axis. The requirement table itself is verified by review: each line names its source key, and Chapter 14 turns it into the test plan.
 
 ## Summary
 
 The spacecraft radio receives commands, transmits telemetry and, if coherent, supports tracking. Each function maps to units in a chain from modem to aperture, and each unit contributes a line to the link budget. RF requirements are written at link level and allocated to units; performance, spectrum, interface, functional and environmental requirements each have their natural verification method, and a margin requirement is verified by an analysis whose inputs are verified by test.
 
-EOSAT-1 flies a cold-redundant S-band transceiver pair at 2025.0/2200.0 MHz with a three-rung downlink ladder (1, 16 and 128 kbit/s) and a separate 437.5 MHz UHF beacon. The beacon shares no power switch, PA, antenna or transmitter-enable logic with the prime chain, so it survives the failures that cold redundancy cannot cover. Writing the requirement set from the configuration exposed the meaning of the 3.0 dBi gain, the unachievable 5.0 W PA level, the missing receiver sensitivity and the question of what the burn wire releases (S8-DR-01).
+EOSAT-1 flies a cold-redundant S-band transceiver pair at 2025.0/2200.0 MHz with a three-rung downlink ladder (1, 16 and 128 kbit/s) and a separate 437.5 MHz UHF beacon. The beacon shares no power switch, PA, antenna or transmitter-enable logic with the prime chain, so it survives the failures that cold redundancy cannot cover. Writing the requirement set from the configuration exposed the meaning of the 3.0 dBi gain, the unachievable 5.0 W PA level, the missing receiver sensitivity and the question of what the burn wire releases (S8-DR-01). Both transmitters sit behind the three separation switches of the series inhibit chain; after separation the beacon, on its unswitchable line, is held silent by a timer alone (S8-DR-25), and the configured sequence transmits 13.33 minutes before the 45-minute wait ends (V2-DR-16).
 
 ## Problems
 
@@ -288,3 +323,4 @@ EOSAT-1 flies a cold-redundant S-band transceiver pair at 2025.0/2200.0 MHz with
 [ISIS_ANT] ISISPACE, CubeSat Antenna System product page.
 [NASA_SOA9] NASA, *State-of-the-Art of Small Spacecraft Technology*, Chapter 9, Communications.
 [YUEN82] Yuen (ed.), *Deep Space Telecommunications Systems Engineering*, JPL Publication 82-76, 1982.
+From this series: V2, *Launch Interfaces and Procurement*, Chapter 10 (inhibit count, findings V2-DR-12 and V2-DR-16, NUMBERS H4b); S7, *Flight Software*, Chapter 1 (housekeeping generation rate); the EOSAT-1 series baseline (inhibit chain).

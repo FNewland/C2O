@@ -121,3 +121,55 @@ def kb_design_profile(units: list[Any]) -> dict[str, Any]:
     if sources:
         out["sources"] = sources
     return out
+
+
+# ─── I2C addresses of a part (finding P-04 of the December 2026 review) ───
+
+def _addr_list(v: Any) -> list[int]:
+    """``0x10``, ``"0x10"``, ``16`` or a list of those -> 7-bit addresses (bad entries dropped)."""
+    items = v if isinstance(v, (list, tuple)) else [v]
+    out: list[int] = []
+    for x in items:
+        if isinstance(x, bool) or x is None:
+            continue
+        try:
+            a = int(x, 16) if isinstance(x, str) and x.strip().lower().startswith("0x") else int(x)
+        except (TypeError, ValueError):
+            continue
+        if 0 <= a <= 0x7F and a not in out:
+            out.append(a)
+    return out
+
+
+def part_i2c_addresses(element: dict | None, kb: dict | None = None) -> tuple[list[int], str]:
+    """The real I2C address(es) of a part and where they come from: ``([addresses], source)``.
+
+    Sources, first hit wins: the element's ``performance.i2c_address`` (what the team defined), the
+    KB record's ``i2c_address`` (top level or in ``performance``), then the GenCube part record the
+    KB record points to with ``gencube_ref``. No source gives ``([], "")``: the address is unknown,
+    and no address is made up from the part's role.
+    """
+    def perf(d: dict | None) -> dict:
+        p = (d or {}).get("performance")
+        return p if isinstance(p, dict) else {}
+
+    el, kb = element or {}, kb or {}
+    for source, val in (("element", perf(el).get("i2c_address")), ("element", el.get("i2c_address")),
+                        ("kb", kb.get("i2c_address")), ("kb", perf(kb).get("i2c_address")),
+                        ("kb", (el.get("kb_spec") or {}).get("i2c_address"))):
+        addrs = _addr_list(val)
+        if addrs:
+            return addrs, source
+    ref = kb.get("gencube_ref") or (el.get("kb_spec") or {}).get("gencube_ref")
+    if isinstance(ref, dict):
+        ref = ref.get("id")
+    if ref:
+        try:
+            from spacecdf_kb.sources import core_source
+            rec = core_source().get(str(ref)) or {}
+            addrs = _addr_list(rec.get("i2c_address"))
+            if addrs:
+                return addrs, "gencube"
+        except Exception:  # noqa: BLE001 — the GenCube core is optional
+            pass
+    return [], ""

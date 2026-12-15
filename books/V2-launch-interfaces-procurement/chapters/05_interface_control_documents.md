@@ -279,12 +279,12 @@ Table 5.3 is the generated draft. It has 29 lines: 4 TBD, 6 TBC and 1 non-compli
 | RF | RF inhibits | 3 (X2); timer not counted | – | [CDS14] 2.3.7 | EOSAT-1 TT&C | TBC |
 | Timers | Deployables timer | 1800 | s | simulation.yaml phases.separation_timer_s | EOSAT-1 software | value |
 | Timers | First RF emission after separation | 31.67 | min | H4b | EOSAT-1 software | non-compliant (V2-DR-16) |
-| Propulsion | Propellant / load | LMP-103S, 0.400 | kg | prop.yaml | EOSAT-1 propulsion | value |
-| Propulsion | Tank volume / pressure at load | 560 / 22.0 | cm³ / bar | prop.yaml | EOSAT-1 propulsion | value |
-| Propulsion | MEOP (hot case 50 °C) | 24.86 | bar abs | H2c; X3 | EOSAT-1 propulsion | TBC |
-| Propulsion | Propellant-release inhibits | 3 (X4) | – | [CDS14] 2.1.4; [SXRPUG] 5.5.7 | EOSAT-1 propulsion | TBC |
+| Propulsion | Propellant / load | iodine (solid), 0.378 | kg | prop.yaml | EOSAT-1 propulsion | value |
+| Propulsion | Pressure vessel | none (iodine vapour ≤ 12.1 kPa at 113.7 °C) | – | prop.yaml vapour fit; S5 Ch 16 | EOSAT-1 propulsion | value |
+| Propulsion | Thruster temperature limit, non-operating | +50 (listed operating maximum; storage limit not published) | °C | supplier listing; V2-DR-11; S2-DR-19 | EOSAT-1 propulsion | TBC |
+| Propulsion | Propellant-release inhibits | per the iodine hazard report (Ch 7, H-03, H-03a) | – | [CDS14] 2.1.4; [SXRPUG] 5.5.7 | EOSAT-1 propulsion | TBC |
 | Thermal/contam. | Outgassing TML / CVCM | ≤ 1.0 / ≤ 0.1 | % | [CDS14] 2.1.7 | EOSAT-1 PA | TBC |
-| Thermal/contam. | Max predicted tank and battery temperature in dispenser | 50 (tank, X3) / TBD (battery) | °C | X3; S2 | EOSAT-1 thermal | TBD |
+| Thermal/contam. | Max predicted thruster and battery temperature in dispenser | 50 (thruster, X3 hot case) / TBD (battery) | °C | X3; S2 | EOSAT-1 thermal | TBD |
 | Operations | Separation state vector format | OPM (CCSDS 502.0-B-3) | – | [SXRPUG] App. E; [CCSDS502] | Launch provider | value |
 | Operations | 18 SDS registration | by L-2 months | – | [SXRPUG] 9.5.7 | EOSAT-1 operations | value |
 
@@ -296,7 +296,7 @@ Each generated value class was checked by an independent route.
 
 - **EIRP by a second route.** At the nominal level the RF power is 2.0 W and the antenna gain is 3.0 dBi, a linear factor of 1.995. The EIRP in watts is therefore 3.99 W, and $10\log_{10}(3.99)=6.01$ dBW, which agrees with the 6.0 dBW of the dB route to rounding.
 - **Battery voltage window per cell.** The pack is eight cells in series, so the 24.0–33.6 V range is 3.00–4.20 V per cell, the usual operating window of an 18650 lithium-ion cell. A range that did not divide into a sensible per-cell window would point to a configuration or chemistry error; the configuration's own history records one such correction [`eps.yaml` battery comment].
-- **Mass against a second source.** The 12.378 kg is 22 g below the 12.378 kg in O1's number log, which predates the iodine thruster, and the margin to the 6UXL allowance (+3.60 kg) agrees with H1c by hand subtraction.
+- **Mass against a second source.** The 12.378 kg is 22 g below the 12.40 kg in O1's number log, which predates the iodine thruster, and the margin to the 6UXL allowance (+3.622 kg) agrees with H1c by hand subtraction.
 
 ### 5.7.5 Reading the result
 
@@ -360,7 +360,7 @@ Table 5.4 collects the chapter's main points.
 
 5.1 Requirements (IRD): (a), (d), (f), (j) (launch or dispenser provider; (j) is a requirement on the spacecraft to withstand the load). Definitions (IDD): (b), (e), (i) (EOSAT-1 team). Agreements (ICD): (c), (g), (h) (both sides).
 5.2 (a) EIRP = 10 log₁₀(0.5) + 0 = −3.0 dBW. (b) Frequency 436.0 MHz; RF power 0.5 W; gain 0 dBi; EIRP −3.0 dBW; first transmission T+45.0 min; source the radio and antenna datasheets and the flight software timer; owner the TT&C lead. (c) Three independent inhibits [CDS14 2.3.7]; the timer does not count.
-5.3 (a) 12.65 kg; margin +3.35 kg to 16.0 kg; −0.65 kg to the CDS 12.00 kg figure. (b) ±0.124 kg; the change is 2.0 times the tolerance. (c) Class I (mass is a form/fit property and feeds the launch provider's analyses); reissue the final mass-properties input, the ICD mass line and any separation analysis that used the old mass.
+5.3 (a) 12.63 kg; margin +3.37 kg to 16.0 kg; −0.63 kg to the CDS 12.00 kg figure. (b) ±0.124 kg; the change is 2.0 times the tolerance. (c) Class I (mass is a form/fit property and feeds the launch provider's analyses); reissue the final mass-properties input, the ICD mass line and any separation analysis that used the old mass.
 5.4 Open answer; examples are `eps.yaml solar_panels.wing_deploy_time_s` (30 s, power), `prop.yaml thrust_axis` (+X, propulsion), `ttc.yaml beacon.band_mhz` (435–438 MHz, TT&C).
 5.5 (a) 12 months (net closure 2 items a month). (b) 24/9 + 2 = 4.67 items a month. (c) The open count after 3 months is 18 against a straight-line target of 16, already visibly above it.
 5.6 183 days, 61 days and 60 days. The L-2 month licensing letter and the L-60 day shipment fall within one day, so the licensing evidence must be complete at the same moment the team is packing the spacecraft.

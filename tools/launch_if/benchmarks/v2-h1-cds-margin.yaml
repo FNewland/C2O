@@ -1,17 +1,17 @@
 schema: c2o.benchmark/1
 id: v2-h1-cds-margin
-title: 'EOSAT-1 12.40 kg against CDS 6U: margin (kg)'
+title: 'EOSAT-1 12.378 kg against CDS 6U: margin (kg)'
 method: c2o_launch_if.benchfns:mass_margin
 inputs:
   dispenser: cds-14.1
   slot: 6U
-  mass_kg: 12.4
+  mass_kg: 12.378
 output_unit: ''
-expected: -0.4
+expected: -0.378
 tolerance:
   abs: 0.005
-citation: consistency with books/V2-launch-interfaces-procurement NUMBERS H1b and Table 4.2 (-0.40 kg)
+citation: consistency with books/V2-launch-interfaces-procurement NUMBERS H1b and Table 4.2 (-0.378 kg, iodine baseline)
 url: ''
-date_checked: '2026-12-04'
+date_checked: '2026-12-15'
 status: consistency
 note: regression against the volume, not a validation

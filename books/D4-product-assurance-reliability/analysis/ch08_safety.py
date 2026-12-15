@@ -87,16 +87,18 @@ beta = 0.05                                       # [ASSUMPTION] common-cause fr
 # beta-factor on n like inhibits: P ~ (1-beta)^n q^n + beta q (dominant common term)
 inh_ccf = {n: ((1 - beta) * q) ** n + beta * q for n in (2, 3)}
 audit = {
-    "S-band transmitter": dict(hw=["dep switch 1", "dep switch 2", "ttc_tx line default OFF"],
+    # Series inhibit chain (owner ruling 15 Dec 2026, V2 extension X2): three separation switches, SW-A and
+    # SW-B in the positive line downstream of the battery/array junction, SW-C in the return; RBF in series.
+    "S-band transmitter": dict(hw=["SW-A", "SW-B", "SW-C (return)", "ttc_tx line default OFF"],
                                sw=["bootloader start", "TX auto-off 300 s"], count_independent=3),
-    "UHF beacon": dict(hw=["dep switch 1", "dep switch 2"], sw=["beacon_tx_on default (true)"],
-                       count_independent=2),
-    "Deployables (wings, patches, UHF dipole, mag boom)": dict(hw=["dep switch 1", "dep switch 2", "burn-wire enable switch (X8)"],
+    "UHF beacon": dict(hw=["SW-A", "SW-B", "SW-C (return)"], sw=["beacon_tx_on default (true)"],
+                       count_independent=3),
+    "Deployables (wings, patches, UHF dipole, mag boom)": dict(hw=["SW-A", "SW-B", "SW-C (return)", "burn-wire enable switch (X8)"],
                                                               sw=["deploy commands not issued before timer"], count_independent=3),
     # Iodine thruster (2026-12-04): reservoir heater and PPU high-voltage enable are further barriers, but
     # S5-DR-14 has not yet shown them independent of the line switch, so three are counted.
     # Former module: latch valves A and B (parallel branches; S5 counted them as one) gave 5 listed.
-    "Propulsion": dict(hw=["dep switch 1", "dep switch 2", "prop line default OFF", "reservoir heater OFF (S5-DR-14)",
+    "Propulsion": dict(hw=["SW-A", "SW-B", "SW-C (return)", "prop line default OFF", "reservoir heater OFF (S5-DR-14)",
                            "PPU HV enable (S5-DR-14)"],
                        sw=["arm code 0xA5C3 within 300 s", "phase >= 6 interlock"], count_independent=3),
 }

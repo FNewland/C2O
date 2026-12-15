@@ -16,7 +16,10 @@ V_BAT = 28.8          # eps.yaml nominal
 I_WING, T_WING = 2.0, 30.0   # manual 09_leop 6A.1, per wing
 R_KNIFE = 5.0         # ohm [ASSUMPTION] heater resistance of a thermal knife / burn resistor
 T_DEPLOY_MIN = 30.0   # manual 09_leop: antenna deployment at T+30 min
-T_BEACON_MIN = 30.0 + 60.0 / 60 + 10.0 / 60   # deploy ~60 s, BEACON_START ~10 s after confirmation
+# First transmission as the series counts it (V2 NUMBERS H4b, finding V2-DR-16): the sum of the
+# manual 09_leop section 3.1 state durations, 1800 s timer + 30 s power-up + 60 s deployment +
+# 10 s beacon start = 1900 s. Changed 2026-12-15 from 30 + 1 + 1/6 min, which left out the 30 s.
+T_BEACON_MIN = (1800.0 + 30.0 + 60.0 + 10.0) / 60
 CDS_DEPLOY_MIN, CDS_TX_MIN = 30.0, 45.0
 
 out = {}

@@ -87,6 +87,8 @@ Table 12.2 restates each decision as an engineering requirement with its verific
 
 *[Source: ISED-SMSE-009-26, Decisions D1–D19, read 1 December 2026; geometry.yaml `bus.size_m`; prop.yaml]*
 
+The decision has a twentieth item that the table does not carry. D20 says that ISED may consider, case by case, waiving these requirements under section 5.1.9 of CPC-2-6-02 (read on 15 December 2026). A waiver is requested with the application and justified there (Chapter 5 §5.3.2), so D20 creates no requirement of its own.
+
 Three decisions need more than a line.
 
 **D10 and the condition text.** D10 asks licensees to "de-orbit" within five years. The condition of licence that implements it, N2 section 15, says that LEO satellites must undergo "controlled re-entry" as soon as practicable and within five years, with at least a 90 % success rate [ISED-N2 s. 15]. In spacecraft engineering, a controlled re-entry targets an impact zone, usually an ocean area, with a final burn. A 12 kg CubeSat with a 0.33 N thruster cannot target its re-entry; it can only lower its perigee and let drag do the rest. Read literally, the condition would exclude the disposal design of nearly every small satellite in LEO. Read with the decision, it means de-orbit within five years. An engineer cannot resolve the difference; a licensee asks ISED in writing and keeps the answer in the compliance file. O1 Chapter 19 §19.4.1 raised the same point from the operations side, and §12.8 records it as a finding.
@@ -106,6 +108,10 @@ D19 applies the updated conditions to existing and new licences from publication
 EOSAT-1 plans against them anyway, for three reasons. Its owner ruled in 2026 that the spacecraft would carry a disposal burn (prop.yaml, ruling Q3), and O1 flies it. A real mission planned in 2026 for launch in 2026 is rare; a slip of 19 months (Chapter 5) moves the launch past the header date. And a university that teaches licensing should show the rule its students will meet. The book keeps the distinction visible: in the register (Appendix B, R25) the item reads "not bound; plans to the conditions voluntarily".
 
 *[Source: ISED-SMSE-009-26 D19; NUMBERS.md H5; analysis/ch05_filing.json C5.5]*
+
+### 12.2.5 Where these conditions may sit in future
+
+The decisions of Table 12.2 are conditions of a spectrum licence because Canada has had no other instrument to put them in. ISED's consultation paper of October 2026 on a possible Space Act proposes to move debris mitigation, collision avoidance and end-of-life disposal out of spectrum licences and into the new Act, with existing processes kept until the new ones are set up [ISED-SPB-007-26, paras 40–44, 78]. Comments close on 21 December 2026 and nothing has changed (Chapter 9 §9.1.4). The engineering content of this chapter does not depend on the outcome: the lifetime, reliability, collision and casualty analyses are asked for by every regime compared in §12.7, and a move would change the form on which they are filed.
 
 ---
 

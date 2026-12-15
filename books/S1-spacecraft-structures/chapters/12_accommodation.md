@@ -14,13 +14,14 @@ By the end of this chapter, you will be able to:
 2. Compute the mass, CG and inertia tensor of a spacecraft from its unit list, check them against the CubeSat and dispenser limits, and follow the CG as propellant is used.
 3. Turn a CG offset from the thrust line into a disturbance torque and an accumulated momentum, and set an alignment requirement from the momentum the wheels can store.
 4. Build an alignment budget and estimate the thermo-elastic distortion of a mount against the pixel field of view.
-5. Write harness routing, access and integration needs as structural requirements.
+5. Describe how a stack of bought PC/104 boards is held, trace its load path to the rails, and design a tray for a unit with its own bolt pattern.
+6. Write harness routing, access and integration needs as structural requirements.
 
 ---
 
 ## 12.1 Pressurised hardware
 
-> **EOSAT-1's propulsion since 4 December 2026.** EOSAT-1 now carries an NPT30-I2-class iodine gridded-ion thruster: 1.2 kg with its 0.378 kg of iodine, about 0.82 kg dry by estimate, 96 × 96 × 113 mm, 0.80 mN (`prop.yaml`; ThrustMe NPT30-I2 brochure). Its iodine is a solid whose vapour pressure is 12.1 kPa even at the 113.7 °C melting point, so the unit is not a pressure vessel (S5 Chapter 16). Section 12.1 therefore designs the former monopropellant module's 560 cm³ blowdown tank as a worked example, with its values held as constants in `analysis/ch12_tank.py`, and findings S1-DR-07 and S1-DR-09 are closed and kept as worked findings. **To rerun:** the finite-element results of Chapters 5 to 9 were computed with the former 12.40 kg wet mass; `analysis/ch05_common.py` now gives 12.378 kg, and the NX decks that use it are to be rerun before those numbers are quoted for the iodine baseline. The new unit raises its own accommodation question: its 113 mm length does not fit the 100 mm body-X dimension of the bus (finding S1-DR-11, §12.6).
+> **EOSAT-1's propulsion since 4 December 2026.** EOSAT-1 now carries an NPT30-I2-class iodine gridded-ion thruster: 1.2 kg with its 0.378 kg of iodine, about 0.82 kg dry by estimate, 96 × 96 × 113 mm, 0.80 mN (`prop.yaml`; ThrustMe NPT30-I2 brochure). Its iodine is a solid whose vapour pressure is 12.1 kPa even at the 113.7 °C melting point, so the unit is not a pressure vessel (S5 Chapter 16). Section 12.1 therefore designs the former monopropellant module's 560 cm³ blowdown tank as a worked example, with its values held as constants in `analysis/ch12_tank.py`, and findings S1-DR-07 and S1-DR-09 are closed and kept as worked findings. **To rerun:** the finite-element results of Chapters 5 to 9 were computed with the former 12.40 kg wet mass; `analysis/ch05_common.py` now gives 12.378 kg, and the NX decks that use it are to be rerun before those numbers are quoted for the iodine baseline. The new unit raises its own accommodation question: its 113 mm length does not fit the 100 mm body-X dimension of the bus (finding S1-DR-11, §12.7).
 
 ### 12.1.1 What the standard asks
 
@@ -309,7 +310,51 @@ A budget line names the contributor, its type (bias or variable), its value with
 
 ---
 
-## 12.5 Harness, access and integration as structural constraints
+## 12.5 Mounting a board stack and units without a common pattern
+
+Most of a CubeSat's electronics arrive as bought boards in the PC/104 form, and the structure has to hold them. The CubeSat Design Specification is silent on the inside of the spacecraft. The board, its four holes and the hardware that passes through them are fixed by a commercial board specification, by ISO 17981 and by the practice of the structure vendors [PC104-SPEC; ISO-17981]. This section treats the stack as a structural assembly with its own load path, and then the units that do not fit it.
+
+### 12.5.1 The board as a mechanical part
+
+A PC/104 board is 90.17 × 95.89 mm (3.550 × 3.775 in) and 1.6 mm thick, with four mounting holes of 3.2 mm, each on a pad about 6.35 mm across. ISO 17981 keeps a circle of 6.4 mm clear of parts around each hole [PC104-SPEC; ISO-17981]. The hole coordinates are those of WE 6.1: (5.08, 5.08), (85.09, 5.08), (8.89, 90.805) and (82.55, 90.805) mm from the corner away from the stack connector. The pair of holes at the connector end is 73.66 mm apart and the far pair 80.01 mm, so the pattern has one orientation only. A board cannot be turned half a turn on its rods, and two stacks cannot be mounted back to back on shared rods. The orientation of each stack, given by the end that carries the connector, is therefore part of the layout and is written into the mechanical interface record.
+
+The LibreCube open board specification rounds the same pattern to (5, 5), (85, 5), (9, 91) and (82.5, 91) mm on a 90 × 96 mm outline [LIBRECUBE-BOARD]. The rounding moves a hole by at most 0.22 mm, against a radial clearance of 0.1 mm for a 3.2 mm hole on a 3.0 mm rod, so a stack that mixes the two patterns is trial-fitted before it is committed to. One structure family also offers a separate symmetrical pattern for 94 × 94 mm boards, which shares nothing with the PC/104 holes [ISIS-STS-OPTIONS].
+
+The pitch from one board to the next is a choice made for each stack. The PC/104 specification uses 15.24 mm (0.600 in) spacers; two widely used CubeSat families stack at 15 mm, and LibreCube at 16 mm [PC104-SPEC; PUMPKIN-CSK; ISIS-STS-OPTIONS; LIBRECUBE-BOARD]. With a 1.6 mm board these leave 13.4, 13.64 and 14.4 mm between board faces, shared between the parts on top of one board and those under the next. Published height limits differ accordingly: 8.5 mm above and 4.5 mm below the board at 16 mm pitch in the LibreCube specification, 7 mm and 4 mm in one kit's board specification, and a top-side limit of 11 mm in ISO 17981, which sends taller units to the top of the stack [LIBRECUBE-BOARD; PUMPKIN-CSK; ISO-17981]. The pitch also sets how far the pins of one board's stack connector enter the socket of the next, so a change of pitch is checked against the connector maker's insertion-depth range as well as against the part heights [to be confirmed against the connector drawing for the lead style fitted].
+
+### 12.5.2 Holding the stack: rods, spacers and the path to the rails
+
+Most stacks are held on rods. Four rods of 3 mm run the length of the stack with a loose spacer on each rod between neighbouring boards, and nuts at the rod ends clamp the pile of boards and spacers between two end members: ribs, rings or end plates that belong to the structure [GOMSPACE-6U-MK2; ISIS-STS-OPTIONS; LIBRECUBE-LC2101]. One vendor's manual gives the order of assembly: a spacer first, then board and spacer in turn, a spacer last, with a washer on each side of every board [GOMSPACE-6U-MK2]. The other method in use builds the stack up from a motherboard at the base as a chain of threaded standoffs through the same four holes, with standoffs at mid-height to tie it to the walls [PUMPKIN-CSK]. With rods, the only dimension a project has to control is the spacer length, which sets the pitch.
+
+The stack connector is not part of the load path. ISO 17981 requires that a unit does not rely on its neighbours to hold itself and is fixed by poles through its holes or to the structure [ISO-17981, clause 5.1.1]. The published design qualification of a comparable board-to-board connector family was run at 7.56 g rms, below EOSAT-1's protoflight level of 8.19 g rms [SAMTEC-QUAL; to be confirmed for the connector family fitted]. The spacers carry the load and the connector carries the signals.
+
+The load path of a board then reads as follows. The board's inertia load leaves it at the four clamped pads. Along the stack axis it passes through the spacers in compression to an end member. Across the axis it passes by friction between boards and spacers, which the rod tension maintains, and by bending of the rods where the clamp is lost. The end members take the load to the frame side members and those to the rails, as in the imager's path of WE 1.1. A rib, ring or standoff at mid-height that ties the rods to a wall shortens the rod span and adds a second path. The rods also give the heat of the boards its conductive path to the structure, a path that passes through every spacer between a board and the end member; S2 §5.5.3 and §5.6 size it and show that it conducts far less than a handbook joint value suggests.
+
+Orientation follows from the cells of the frame. In a 3U the stack usually runs along the rails. In a 6U or a 12U the vendors use short stacks, one or two units high, in the 100 mm cells, joined by harness or a backplane, and the rings or ribs can turn a stack to face any body axis [GOMSPACE-6U-MK2; ISIS-STS-OPTIONS]. One tall stack along 366 mm is not used. The rod nuts fall under the locking rule of §7.6: a plain rod has no locking feature of its own, so the nuts take a thread-locking compound applied under a validated process.
+
+**Worked example 12.5 — Load path of the OBC stack**
+
+*Inputs.* OBC stack 0.35 kg (`tcs.yaml`); limit load factors 10 g axial and 17 g lateral (E-02); four M3 rods; friction coefficient 0.10 at the clamped faces, as for coated surfaces in WE 7.3 [ASSUMPTION]; nut factor 0.20, preload scatter 35 % and relaxation 5 %, as in WE 7.1; ultimate multiplier 1.875 (Chapter 4).
+
+*Method.* Inertia forces from $F = m\,n\,g_0$. The stack is taken not to slip if the clamp force of the four rods times the friction coefficient exceeds the ultimate lateral load, with the whole stack counted on one slip plane, which is conservative. The nut torque follows from $P = T/(K d)$ (`analysis/ch12_stack_mount.py`).
+
+*Results.* The limit loads are 34.3 N along body Z and 58.3 N laterally, 14.6 N per rod. The ultimate lateral load is 109.4 N, which needs a clamp force of 1094 N, 273.5 N per rod at minimum preload and 442.9 N nominal. That corresponds to a nut torque of 0.27 N·m.
+
+*Sanity check.* Dimensions: kg × m/s² = N; N × m = N·m. The stack is 2.8 % of the wet mass, and 58.3 N is 2.8 % of the spacecraft's 2 067 N lateral load of Chapter 2.
+
+*Interpretation.* The quasi-static case asks little of the rods: a vendor's M3 torque of 1.22 N·m is 4.6 times the torque needed against slip [GOMSPACE-6U-MK2]. The cases that govern a stack are dynamic ones, the mode of each board (WE 6.1, S1-DR-12) and the mode of the stack on its rods, and the second is left to the finite element model and the signature sweep.
+
+### 12.5.3 Units with their own bolt patterns: the unit tray
+
+Units that are not stack boards share no bolt pattern. Published interface data show, for example, a reaction wheel on four M2 screws, a star tracker on three M3 through-holes with two alignment pins, and a cold-gas thruster that reuses the four PC/104 holes with M3 screws [to be confirmed against each unit's interface document]. The structure therefore gives each such unit a tray: a plate that mounts on the PC/104 holes of a stack position, or on inserts in a deck, and is drilled for the unit it carries. A change of supplier then changes one plate and leaves the frame alone.
+
+A tray is checked like any other bracket. Its first mode with the unit on it meets the unit's frequency allocation; its screws and inserts are checked as in Chapter 7; it carries the alignment reference if the unit is a sensor; and it is the unit's thermal path, which S2 §5.6 classifies. As a first sizing, a 6061-T6 plate of PC/104 outline, pinned at the four holes and carrying a 0.150 kg unit at its centre [ASSUMPTION: unit mass, for illustration], has its first mode at 124.7 Hz when 1.5 mm thick, 189.5 Hz at 2.0 mm and 339.5 Hz at 3.0 mm, for plate masses of 0.035, 0.047 and 0.070 kg (`analysis/ch12_stack_mount.py`, with the Rayleigh–Ritz solver of Chapter 6). Against the 200 Hz allocation of Table 8.3, a 2 mm plate falls just short and a 3 mm plate, or a ribbed 2 mm plate, meets it. As for the board of WE 6.1, pinned supports make these values lower bounds.
+
+A later edition of this section will add the mode of a complete stack on its rods in the finite element model of Chapter 10, rod bending between ties under random vibration, Steinberg's deflection criterion for the parts on a board, and card cages with a backplane, of which OreSat is an open example. A second, buildable example built with GenCube is planned.
+
+---
+
+## 12.6 Harness, access and integration as structural constraints
 
 The harness is structure's quietest customer and one of its largest. E-08 allots 0.60 kg of EOSAT-1's 3.20 kg structure node to harness and connectors, more than the decks and brackets together carry of any single unit except the imager. Harness affects the structure in ways that become requirements.
 
@@ -325,7 +370,7 @@ Written as verifiable requirements, the EOSAT-1 set reads, for example: harness 
 
 ---
 
-## 12.6 EOSAT-1 accommodation: summary of the findings
+## 12.7 EOSAT-1 accommodation: summary of the findings
 
 Table 12.3 collects this chapter's results.
 
@@ -341,12 +386,16 @@ Table 12.3 collects this chapter's results.
 | CG wet / dry | (0.00, −5.15, −1.07) / (0.00, −5.31, −2.74) mm; 11.4 % of CDS Y allowance | Compliant |
 | Inertia, stowed / deployed dry | diag(0.203, 0.163, 0.079) / (0.448, 0.157, 0.318) kg·m² vs configured (0.180, 0.150, 0.060) | S1-DR-08 (formalises E-15) |
 | Thrust-line offset | Iodine: 0.0051 N·m·s per 20-min arc vs 0.060 N·m·s (former module 0.365–0.509 N·m·s per burn) | S1-DR-09 closed |
-| Iodine thruster envelope | 96 × 96 × 113 mm unit; bus body X is 100 mm | S1-DR-11 |
+| Iodine thruster envelope | 96 × 96 × 113 mm unit; bus body X is 100 mm; 13 mm through −X under the stowed −Y wing stack | S1-DR-11 |
+| OBC stack on four M3 rods | 58.3 N lateral limit load; nut torque against slip 0.27 N·m | WE 12.5 |
+| Unit tray, 6061-T6, 0.150 kg unit | 189.5 Hz at 2.0 mm; 339.5 Hz at 3.0 mm | Allocation 200 Hz (Table 8.3) |
 | Imager tilt | 1.04 px (10 K lateral); 1.06 px (1 K through the 12 mm deck) | Input request to S2 |
 
-*[Source: `analysis/ch12_tank.py`, `ch12_mass_properties.py`, `ch12_thermoelastic.py`; NUMBERS_ch12.md.]*
+*[Source: `analysis/ch12_tank.py`, `ch12_mass_properties.py`, `ch12_thermoelastic.py`, `ch12_stack_mount.py`; NUMBERS_ch12.md.]*
 
 **Design-review finding S1-DR-11 (4 December 2026).** *The iodine thruster is 113 mm long and the bus is 100 mm in body X.* The NPT30-I2 envelope is 96 × 96 × 113 mm (ThrustMe brochure). Mounted on the −X face and firing along +X, as `geometry.yaml` places it, its 113 mm length runs along the 100 mm body-X dimension, which it exceeds by 13 mm before any bracket, connector or harness bend. The former module was configured as a 90 × 90 × 100 mm 1U box. Options: (a) mount the unit with its axis along body Z or Y, where 366 mm and 226 mm are available, and turn the thrust with the unit, which moves the thrust line and the CG offset of §12.3; (b) let the unit protrude through the −X panel into the dispenser's allowed protrusion volume, which V2 has to check against the dispenser's limits; (c) ask the supplier for a shorter configuration. Owner: S1 with V2 and S5.
+
+Option (b) meets the stowed wing. Since S1-DR-01 the −Y wing's two panels are stowed as a 10 mm stack over the −X face (§11.3), the face through which the unit would protrude. The option therefore needs a further change. A cut-out in both stowed panels would let the unit pass through the stack, at the cost of cell area and of a new hold-down analysis for a panel with a hole in it, and the protrusion would stay at 13 mm. Raising the stack on taller snubbers to clear the unit would put its outer face 13 + 10 = 23 mm from the −X rail plane, which is 92 % of the 25.0 mm allowance used for MEC-08 before any bracket, harness bend or tolerance, and would move the hinge line outward by the same 13 mm. Chapter 11's statement that the 10 mm stack uses 40 % of the allowance holds only while nothing protrudes beneath it. Either change belongs to S3 and to Chapter 11 as much as to this chapter, so the finding stays open and the owners become S1 with S3, V2 and S5.
 
 **Verification statement.** The tank's strength is verified by the supplier's qualification (proof, cycling and design burst on dedicated articles) and by the acceptance proof and leak test of the flight vessel, reviewed by structures against the mission MDP. Mass, CG and inertia are verified by measurement on the protoflight model, with the computed values of WE 12.2 as the prediction. The thrust-line alignment is verified by analysis, using the measured CG and the measured thruster position, against the allocation of 12.3.3. The imager mount's stability is verified by thermo-elastic analysis with S2's gradients and by the in-orbit alignment calibration during commissioning. Harness and access requirements are verified by inspection.
 
@@ -358,6 +407,7 @@ Table 12.3 collects this chapter's results.
 - Mass properties come from the unit list through the parallel-axis theorem. EOSAT-1's CG uses 11.4 % of the CDS allowance. The configured inertia tensor falls within the band of stowed unit-list estimates and is 2.5–5.3 times smaller than the deployed tensor in $I_{xx}$ and $I_{zz}$ (S1-DR-08, E-15).
 - A thrust-line offset is judged by the momentum it accumulates as well as by its torque. The configured 5 mm offset saturates the wheels within 35–81 s of a 300–490 s burn; wheels alone would need an offset below about 0.3–0.4 mm (S1-DR-09).
 - Thermo-elastic tilt is the alignment term that cannot be calibrated away. A 10 K lateral gradient across the imager bracket tilts the boresight by 1.04 pixels; 1 K through the 12 mm deck beneath it tilts it by 1.06 pixels.
+- A bought PC/104 board mounts on four asymmetric holes and has no centre hole. A stack is held by four rods and spacers clamped between end members, the connector carries no load, and the quasi-static case needs a nut torque of only 0.27 N·m on EOSAT-1's OBC stack. Units with their own bolt patterns sit on trays, which are checked for frequency like any bracket.
 - Harness routing, access and integration order are structural requirements and are designed into the structure at PDR.
 
 ## Problems
@@ -366,7 +416,7 @@ Table 12.3 collects this chapter's results.
 
 2. **Hot case.** Repeat the MDP calculation of 12.1.2 for a maximum temperature of 40 °C, keeping the other inputs. Is the result above or below the 24 bar warning limit? *Answer:* gas term 23.50 bar; with liquid expansion the ullage falls to 234.2 cm³ and the pressure to 23.82 bar, just below the warning limit.
 
-3. **Battery move.** Move EOSAT-1's battery (0.60 kg) from (0, −75, −90) mm to (0, −75, +150) mm, keeping everything else as in WE 12.2. Find the new wet CG and check it against the CDS box. *Answer:* z moves by 0.60 × 240 / 12.40 = 11.6 mm, to about +12.0 mm; y is unchanged at −5.1 mm; inside the box (17 % of the Z allowance).
+3. **Battery move.** Move EOSAT-1's battery (0.60 kg) from (0, −75, −90) mm to (0, −75, +150) mm, keeping everything else as in WE 12.2. Find the new wet CG and check it against the CDS box. *Answer (computed for the former module, 12.40 kg and a wet CG at z = +0.41 mm; not rerun, S1-DR-14):* z moves by 0.60 × 240 / 12.40 = 11.6 mm, to about +12.0 mm; y is unchanged at −5.1 mm; inside the box (17 % of the Z allowance).
 
 4. **Half tank.** Find the CG offset from the thrust line with half the propellant remaining, and the beginning-of-life torque it would produce if the thrust were still 0.33 N. *Answer:* 5.24 mm; 1.73 mN·m.
 
@@ -386,6 +436,15 @@ Table 12.3 collects this chapter's results.
 - [ECSS-E-ST-32-01] ECSS, *Space engineering — Fracture control*, ECSS-E-ST-32-01C Rev.2, 30 July 2021. https://ecss.nl/standards/active-standards/engineering/
 - [ECSS-E-ST-32-02] ECSS, *Space engineering — Structural design and verification of pressurized hardware*, ECSS-E-ST-32-02C Rev.2, 15 October 2025, clauses 3.2.14, 3.2.36, 3.2.41, 4.2.3.6, 4.3.2.2, 4.3.2.3 and Table 4-1. https://ecss.nl/standard/ecss-e-st-32-02c-rev-2-structural-design-and-verification-of-pressurized-hardware-15-november-2008/
 - [EXOPOD-NOVA] Exolaunch GmbH, *EXOpod Nova User Manual*, Revision 1.2, June 2024, Table 2. https://exolaunch.com/documents/EXOpod_Nova_User_Manual_June_2024.pdf
+- [GOMSPACE-6U-MK2] GomSpace, *NanoStructure 6U Mk2* manual (stack assembly, torque values of §7.1, locking). https://gomspace.com/wp-content/uploads/2026/01/gs-man-nanostructure-6u-Mk2-EXT.pdf
+- [ISIS-STS-OPTIONS] ISISPACE, *Structure Family Option Sheet*, ISIS-STS-OS-0001, issue 02_00. https://www.isispace.nl/wp-content/uploads/2021/04/ISIS-STS-OS-0001-Structure_Family_Option_Sheet-02_00.pdf
+- [ISO-17981] ISO, *Space systems — Cube satellite (CubeSat) interface*, ISO 17981:2024, read as the FDIS sample (clause 5.1.1 and the board envelope). https://cdn.standards.iteh.ai/samples/85136/be456e86ab2747efae0ff93f3372f622/ISO-FDIS-17981.pdf
+- [LIBRECUBE-BOARD] LibreCube, *Board specification* (open; outline, holes, 16 mm pitch, part heights). https://librecube.codeberg.page/docs/standards/board_specification/
+- [LIBRECUBE-LC2101] LibreCube, *LC2101 1U structure* (open hardware, CERN-OHL-W). https://codeberg.org/LibreCube-Components/LC2101
+- [NASA-STD-5020] NASA, *Requirements for Threaded Fastening Systems in Spaceflight Hardware*, NASA-STD-5020B, 2021.
+- [PC104-SPEC] PC/104 Consortium, *PC/104 Specification*, Version 2.6 (outline, 0.600 in spacers, hole size). https://pc104.org/wp-content/uploads/2015/02/PC104_Spec_v2_6.pdf
+- [PUMPKIN-CSK] Pumpkin, Inc., *CubeSat Kit PCB Specification* and structure page (hole locations, part heights, standoff chain). https://www.cubesatkit.com/docs/CSK_PCB_Spec-A5.pdf ; https://www.cubesatkit.com/content/structure.html
+- [SAMTEC-QUAL] Samtec, design qualification test report 114326 for the SQW/TMM connector family (random vibration 7.56 g rms). https://suddendocs.samtec.com/testreports/114326_report_rev_1_qua.pdf
 - [NASA-STD-5019] NASA, *Fracture Control Requirements for Spaceflight Hardware*, NASA-STD-5019A w/Change 4, 2016 (Change 4, 12 July 2024). https://standards.nasa.gov/standard/NASA/NASA-STD-5019
 - [CARDIN-2021] J. Cardin, J. Hsu and J. Sorathia, "Proto-Flight Testing of a Green Monopropellant Integrated Propulsion System", AIAA/USU Conference on Small Satellites, 2021 (further reading on the qualification of a module of this class). https://digitalcommons.usu.edu/smallsat/2021/all2021/210/
 - EOSAT-1 configuration: `sim/configs/eosat1/subsystems/prop.yaml`, `aocs.yaml`, `payload.yaml`, `tcs.yaml`, `geometry.yaml`, `orbit.yaml`, `monitoring/s12_definitions.yaml`.

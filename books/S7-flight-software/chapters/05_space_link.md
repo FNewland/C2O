@@ -19,7 +19,7 @@ Figure 5.1 shows the nesting for EOSAT-1 in both directions, with the octet coun
 
 ![Figure 5.1](figures/out/fig_s7_05_1_nesting.png)
 
-**Figure 5.1** — Nesting of an EOSAT-1 memory-load telecommand (top) and of housekeeping telemetry (bottom), with the octet counts of §5.4 and §5.6. A 512-octet memory load becomes a 626-octet CLTU; 1755.4 bit/s of housekeeping packets needs 2035.5 bit/s of channel once frames, the operational control field, Reed–Solomon check symbols and the ASM are added.
+**Figure 5.1** — Nesting of an EOSAT-1 memory-load telecommand (top) and of housekeeping telemetry (bottom), with the octet counts of §5.4 and §5.6. A 512-octet memory load becomes a 626-octet CLTU; 1759.4 bit/s of housekeeping packets needs 2040.1 bit/s of channel once frames, the operational control field, Reed–Solomon check symbols and the ASM are added.
 
 *[Source: CCSDS 133.0-B-2; CCSDS 132.0-B-3; CCSDS 232.0-B-4; CCSDS 231.0-B-4; CCSDS 131.0-B-5; analysis/ch05_link_overheads.py]*
 
@@ -196,6 +196,8 @@ The code corrects any single bit error in a codeblock and detects any double err
 
 On the downlink, each TM frame is protected by the Reed–Solomon (255,223) code of CCSDS 131.0-B-5, which adds 32 check octets to every 223 information octets and corrects up to 16 octet errors per codeword [CCSDS-131]. Codewords are interleaved symbol by symbol to depth $I$, so that a burst of errors spreads over several codewords; with $I = 5$ a burst of up to $5 \times 16 = 80$ consecutive octets is correctable. EOSAT-1's frame of $5 \times 223 = 1115$ octets is exactly one interleaved block, so no virtual fill is needed, and the coded block is $5 \times 255 = 1275$ octets.
 
+Clause numbers in this volume refer to Issue 5 of the standard (September 2023), the issue read for the logic designs of Chapter 12. S8, *Spacecraft Communications*, cites Issue 6 (CCSDS 131.0-B-6, April 2026) and records that it makes the pseudo-randomiser mandatory. The code parameters used here (RS(255,223), interleaving depth 5, the ASM) are those of both volumes; the clause numbers and the randomiser rule have not been re-read in Issue 6 for this edition [TO BE CONFIRMED against CCSDS 131.0-B-6].
+
 A pseudo-randomiser, applied to the frame before encoding, guarantees enough bit transitions for the ground demodulator to hold symbol lock whatever the data; the simulator does not model it. The four-octet ASM, 0x1ACFFC1D, is prepended to every coded block so that the ground can find frame boundaries in the bit stream. The unit transmitted per frame, the CADU, is therefore
 
 $$N_{CADU} = 4 + I \times 255 = 4 + 5 \times 255 = 1279 \ \mathrm{octets}.$$
@@ -255,19 +257,19 @@ The ratio $R_{ch}/R_{rung}$ is the channel duty. Above 100 % the real-time queue
 
 **Method.** Sum the packet bits per second over all SIDs (Chapter 1, WE1.3, H1a), then apply the factors of §5.6.1 for three cases: the baseline of NUMBERS H1c, which omits the ASM and has no OCF; with the ASM; and with the ASM and a CLCW in every frame.
 
-**Result.** The parameters alone come to 1405.8 bit/s and the packets to 1755.4 bit/s, so packet headers are 19.9 % of the housekeeping stream. Table 5.4 gives the channel rate and duty.
+**Result.** The parameters alone come to 1409.8 bit/s and the packets to 1759.4 bit/s, so packet headers are 19.9 % of the housekeeping stream. Table 5.4 gives the channel rate and duty.
 
-**Table 5.4** — Real-time housekeeping (all 11 SIDs, 1755.4 bit/s of packets) on the EOSAT-1 channel.
+**Table 5.4** — Real-time housekeeping (all 11 SIDs, 1759.4 bit/s of packets) on the EOSAT-1 channel.
 
 | Case | Overhead factor | Channel rate (bit/s) | SAFE duty | LOW duty | HIGH duty |
 |---|---|---|---|---|---|
-| H1c baseline: frame + RS | 1.1518 | 2021.8 | 202.18 % | 12.64 % | 1.58 % |
-| + ASM | 1.1554 | 2028.1 | 202.81 % | 12.68 % | 1.58 % |
-| + ASM + OCF (CLCW) | 1.1596 | 2035.5 | 203.55 % | 12.72 % | 1.59 % |
+| H1c baseline: frame + RS | 1.1518 | 2026.4 | 202.64 % | 12.67 % | 1.58 % |
+| + ASM | 1.1554 | 2032.8 | 203.28 % | 12.70 % | 1.59 % |
+| + ASM + OCF (CLCW) | 1.1596 | 2040.1 | 204.01 % | 12.75 % | 1.59 % |
 
 *[Source: analysis/ch05_link_overheads.py (WE5.2); NUMBERS.md H1a, H1c–H1e]*
 
-**Checks.** (a) The overhead factor of the baseline case equals $(1115/1107)(255/223) = 1.1518$, the identity recorded with H1c. (b) A second method counts frames: with the OCF the data field is 1103 octets, so 1755.4 bit/s fills 0.1989 frames per second, and $0.1989 \times 1279 \times 8 = 2035.5$ bit/s, equal to the third row. (c) The HIGH duty is the LOW duty divided by 8, the rung ratio. On average each frame carries 11.56 housekeeping packets.
+**Checks.** (a) The overhead factor of the baseline case equals $(1115/1107)(255/223) = 1.1518$, the identity recorded with H1c. (b) A second method counts frames: with the OCF the data field is 1103 octets, so 1759.4 bit/s fills 0.1994 frames per second, and $0.1994 \times 1279 \times 8 = 2040.1$ bit/s, equal to the third row. (c) The HIGH duty is the LOW duty divided by 8, the rung ratio. On average each frame carries 11.54 housekeeping packets.
 
 The LOW rung carries all real-time housekeeping at under 13 % duty, which leaves 87 % of a LOW pass for playback and events. The SAFE rung cannot carry all housekeeping by a factor of two, whichever case is used. The ASM, omitted in H1c, adds 0.31 % to the channel rate; the CLCW adds a further 0.36 %. Neither changes a design decision, but a budget that will be compared against measured link occupancy should include both. Figure 5.3 shows the channel duty of each case on the three rungs.
 
@@ -335,7 +337,7 @@ The analysis above compared the simulator's link layers, which stand in for EOSA
 
 ## Summary
 
-A space packet is the unit the flight software owns: six octets of primary header with an APID and a 14-bit sequence count, a tailored PUS secondary header, a data field and a CRC. Telemetry packets travel in fixed 1115-octet TM frames on virtual channels 0, 1 and 7, with a first header pointer that lets the receiver resynchronise after a lost frame; each frame becomes a 1279-octet CADU after Reed–Solomon coding at depth 5 and the ASM. Telecommands travel in TC frames of up to 1024 octets inside BCH-coded CLTUs; COP-1 makes the uplink reliable, with FARM-1 on board deciding acceptance and reporting through the CLCW. On EOSAT-1 the bit-rate and command-path functions go to the FPGA and everything that depends on mission rules or buffer state stays in software. All of EOSAT-1's housekeeping needs 2035.5 bit/s of channel with ASM and CLCW, 12.72 % of the LOW rung and twice the SAFE rung; the boot set needs 98.3 % of SAFE. The simulator's link layers work as a closed system but depart from the recommendations at the BCH parity, the frame layer of the uplink, the first header pointer, the master channel counter and the rate pacing, five findings for the design review.
+A space packet is the unit the flight software owns: six octets of primary header with an APID and a 14-bit sequence count, a tailored PUS secondary header, a data field and a CRC. Telemetry packets travel in fixed 1115-octet TM frames on virtual channels 0, 1 and 7, with a first header pointer that lets the receiver resynchronise after a lost frame; each frame becomes a 1279-octet CADU after Reed–Solomon coding at depth 5 and the ASM. Telecommands travel in TC frames of up to 1024 octets inside BCH-coded CLTUs; COP-1 makes the uplink reliable, with FARM-1 on board deciding acceptance and reporting through the CLCW. On EOSAT-1 the bit-rate and command-path functions go to the FPGA and everything that depends on mission rules or buffer state stays in software. All of EOSAT-1's housekeeping needs 2040.1 bit/s of channel with ASM and CLCW, 12.75 % of the LOW rung and twice the SAFE rung; the boot set needs 98.3 % of SAFE. The simulator's link layers work as a closed system but depart from the recommendations at the BCH parity, the frame layer of the uplink, the first header pointer, the master channel counter and the rate pacing, five findings for the design review.
 
 ---
 
@@ -368,7 +370,7 @@ A space packet is the unit the flight software owns: six octets of primary heade
 
 **5.2** Six packets (counts 1203 to 1208). The link delivered every frame intact, so they were lost or never generated on board: for example dropped from a full real-time queue.
 
-**5.3** 2035.5 bit/s, 12.72 % of LOW (from 2028.1 bit/s and 12.68 %).
+**5.3** 2040.1 bit/s, 12.75 % of LOW (from 2032.8 bit/s and 12.70 %).
 
 **5.4** 1001 octets; 1186-octet CLTU (2.372 s at 4 kbit/s).
 
@@ -391,7 +393,7 @@ A space packet is the unit the flight software owns: six octets of primary heade
 - [CCSDS-232] CCSDS, *TC Space Data Link Protocol*, CCSDS 232.0-B-4, Blue Book, October 2021, with Technical Corrigendum 1, October 2023.
 - [CCSDS-232.1] CCSDS, *Communications Operation Procedure-1*, CCSDS 232.1-B-2, Blue Book, September 2010.
 - [CCSDS-231] CCSDS, *TC Synchronization and Channel Coding*, CCSDS 231.0-B-4, Blue Book, July 2021, Editorial Change 1, October 2024.
-- [CCSDS-131] CCSDS, *TM Synchronization and Channel Coding*, CCSDS 131.0-B-5, Blue Book, September 2023.
+- [CCSDS-131] CCSDS, *TM Synchronization and Channel Coding*, CCSDS 131.0-B-5, Blue Book, September 2023. Issue 6 (131.0-B-6, April 2026) is current; clause numbers in this volume are those of Issue 5.
 - [CCSDS-732] CCSDS, *AOS Space Data Link Protocol*, CCSDS 732.0-B-5, Blue Book, 2025.
 - [ECSS-PUS] ECSS, *Telemetry and telecommand packet utilization*, ECSS-E-ST-70-41C, 15 April 2016.
 - [ECSS-AS-50-25] ECSS, *Adoption Notice of CCSDS 232.0-B-4, TC Space Data Link Protocol*, ECSS-E-AS-50-25C Rev.1, 13 January 2023.

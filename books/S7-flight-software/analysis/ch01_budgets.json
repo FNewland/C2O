@@ -148,8 +148,8 @@
     "basis": "64-octet entry ASSUMPTION"
    },
    {
-    "item": "Parameter pool: 458 x 16 octets",
-    "bytes": 7328,
+    "item": "Parameter pool: 459 x 16 octets",
+    "bytes": 7344,
     "label": "A",
     "basis": "parameters.yaml count; 16 octets each ASSUMPTION"
    },
@@ -172,7 +172,7 @@
     "basis": "memory_map.yaml scratch_ram.size"
    }
   ],
-  "total_bytes": 4227968,
+  "total_bytes": 4227984,
   "total_MiB": 4.03,
   "capacity_MiB": 256,
   "used_pct": 1.58,
@@ -221,23 +221,23 @@
   "check_flash_decimal_2e9_pct": 0.727
  },
  "WE1_3_hk": {
-  "all_sids_bps": 1755.4,
-  "all_sids_bps_route2": 1755.4,
-  "channel_bps": 2021.8,
+  "all_sids_bps": 1759.4,
+  "all_sids_bps_route2": 1759.4,
+  "channel_bps": 2026.4,
   "overhead_factor": 1.1518,
   "duty_pct": {
-   "SAFE": 202.18,
-   "LOW": 12.64,
+   "SAFE": 202.64,
+   "LOW": 12.67,
    "HIGH": 1.58
   },
   "boot_set_bps": 847.7,
   "boot_channel_bps": 976.4,
   "boot_duty_SAFE_pct": 97.6,
   "largest_sid": 1,
-  "sid1_share_pct": 47.9,
-  "P1_3_sid2_at_1s_bps": 2673.4,
-  "P1_3_channel_bps": 3079.1,
-  "P1_3_duty_LOW_pct": 19.24,
+  "sid1_share_pct": 47.7,
+  "P1_3_sid2_at_1s_bps": 2677.4,
+  "P1_3_channel_bps": 3083.7,
+  "P1_3_duty_LOW_pct": 19.27,
   "P1_4_spare_generation_bps": 20.5,
   "P1_4_sids_that_fit": [
    3
@@ -250,7 +250,7 @@
   },
   "DR01_config_beacon_bps": 7.73,
   "DR01_config_beacon_octets": 29,
-  "DR01_nominal_diff_pct": 16.7
+  "DR01_nominal_diff_pct": 16.4
  },
  "P1_5": {
   "bytes": 14548992,

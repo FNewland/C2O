@@ -287,7 +287,7 @@ def _kb_component(kb_id: str | None) -> dict | None:
     found = None
     try:
         from spacecdf_kb.loader import KnowledgeBase
-        for c in KnowledgeBase().search_components():
+        for c in KnowledgeBase().search_components(include_hidden=True):
             if c.get("id") == kb_id or c.get("name") == kb_id:
                 found = c
                 break
@@ -801,6 +801,15 @@ def run_thermal_closure(ctx: AnalysisContext) -> ThermalOut:
         albedo = ALBEDO_HOT if hot else ALBEDO_COLD
         return alpha * flux * PROJECTED_AREA_FRACTION * a * (1.0 + albedo * EARTH_VIEW_FACTOR)
 
+    # ruling 9 (15 December 2026): a new design takes the measured board-to-structure default;
+    # an existing study keeps JOINT_CONDUCTANCE_W_K and INTERFACE_CONDUCTANCE_W_K
+    from spacecdf_common.physics import thermal_defaults as _td
+    td_profile = _td.profile_of(getattr(ctx, "study", None))
+    joint_w_k = _td.board_to_structure_w_k("physics_closure.joint", td_profile)
+    interface_w_k = _td.board_to_structure_w_k("physics_closure.interface", td_profile)
+    if td_profile == _td.MEASURED:
+        warnings.append(_td.warning(td_profile)["en"])
+
     def build(case: str) -> tuple[list[ThermalNode], list[ThermalConductance]]:
         hot = case == "hot"
         tn: list[ThermalNode] = []
@@ -822,9 +831,9 @@ def run_thermal_closure(ctx: AnalysisContext) -> ThermalOut:
             links.append(ThermalConductance(a, b, g))
 
         for n in sub_nodes:
-            link(chassis_id, n.element_id, JOINT_CONDUCTANCE_W_K)
+            link(chassis_id, n.element_id, joint_w_k)
         for k, s in comp_nodes:
-            link(s["id"] if s is not None else chassis_id, k["id"], JOINT_CONDUCTANCE_W_K)
+            link(s["id"] if s is not None else chassis_id, k["id"], joint_w_k)
         node_ids = {t.id for t in tn}
         for itf in ctx.interfaces:
             if str(itf.get("interface_type") or "").lower() != "thermal":
@@ -835,7 +844,7 @@ def run_thermal_closure(ctx: AnalysisContext) -> ThermalOut:
             b = chassis_id if b in on_chassis else b
             if a in node_ids and b in node_ids:
                 props = itf.get("properties") or itf.get("properties_json") or {}
-                g = _num(props.get("conductance_w_per_k")) or _num(props.get("conductance_w_k")) or INTERFACE_CONDUCTANCE_W_K
+                g = _num(props.get("conductance_w_per_k")) or _num(props.get("conductance_w_k")) or interface_w_k
                 link(a, b, g)
         return tn, links
 
@@ -896,7 +905,9 @@ def run_thermal_closure(ctx: AnalysisContext) -> ThermalOut:
                              "solar_absorbed_cold_w": round(solar_cold, 2),
                              "earth_ir_hot_w": round(sum(q_earth(n.area_m2, True) for n in nodes), 2),
                              "cold_orbit_avg_c": {nid(n): avg.node_temps.get(nid(n)) for n in nodes},
-                             "joint_conductance_w_k": JOINT_CONDUCTANCE_W_K},
+                             "joint_conductance_w_k": joint_w_k,
+                             "thermal_defaults": {**_td.describe(td_profile, JOINT_CONDUCTANCE_W_K),
+                                                  "warning": _td.warning(td_profile, JOINT_CONDUCTANCE_W_K)}},
                      warnings=warnings)
     P = out.parameters
     for n in nodes:

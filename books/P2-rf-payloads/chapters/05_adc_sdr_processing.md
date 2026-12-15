@@ -168,6 +168,24 @@ Three classes of processor appear in small-satellite payloads [NASA-SOA2026]. SR
 
 The arithmetic load of the EOSAT-1/AIS chain can be counted directly. Per channel: the complex NCO mix at 1.92 MS/s costs 7.68 M multiplications per second, the two half-bands about 3.9 M, a 64-tap complex channel filter at 48 kS/s 6.1 M, and the GMSK demodulator about 1 M. The total is 18.7 M multiply–accumulates per second (MAC/s) per channel, 74.9 M MAC/s for four channels and 149.8 M MAC/s for eight. A single DSP slice in a current FPGA performs one MAC per clock, so the four-channel receiver needs less than one slice at 100 MHz if the arithmetic is time-shared. The binding resources are memory, control logic, the HDLC deframer, the message store interface and static power. Static power drives the power budget of Worked Example 5.3, where the FPGA's static and clock-tree power is the largest and least certain term.
 
+### 5.5.1 A bought SDR as the payload
+
+The EOSAT-1/AIS receiver is designed in this chapter around a transceiver chip and an FPGA, so that every stage can be sized. A team may instead buy an SDR board that already combines the two with a processor. The signal theory of this chapter still applies; what changes is that the numbers come from the vendor, and several of them are not on the catalogue page. Little about these products could be confirmed from public documents for this edition, so the section gives the questions and not the answers.
+
+**Supply and stack pins.** Ask which rails the board takes, on which header pins, and at what current in each mode, and compare them pin by pin with every other board in the stack. A shared header does not make boards compatible. The review of public datasheets behind this edition found a case, read by text extraction and not confirmed against the vendor's current document, in which an SDR board takes a 5 V supply on a user-defined header pin where a computer board from the same vendor expects 3.3 V. The check costs an afternoon with the pin tables side by side, and it is done before the boards are mated for the first time.
+
+**Control and data interfaces.** Ask how the on-board computer commands the board (the bus, the protocol, and whether the command set is published or supplied under agreement), how products leave it (through the same bus, a faster link or the board's own storage), and how time reaches it, since an AIS or ADS-B record is worth little without a time tag (Chapter 6).
+
+**Firmware.** Ask who owns the FPGA design and the software. Some boards are sold as a platform on which the buyer writes the receiver; others come with the vendor's receiver as a closed image. That decides whether the digital front end of §5.4 is the team's work or a specification to be verified. Ask how an image is updated in orbit, where the fallback image lives and what happens if an upload is interrupted (§5.7).
+
+**RF performance as installed.** Ask for noise figure, gain range, intercept point and spurious responses at the payload's frequency, measured at the board's connector. Figures quoted from the transceiver chip's data sheet (§5.3.1) are not the board's. The front end of Chapter 4 is designed around the measured values.
+
+**Radiation and thermal data.** Ask what total dose and single-event testing exists, on which parts and in which configuration, and what scrubbing or watchdog the board implements itself (§5.8). Ask for the power dissipated in each mode and the temperature limits of the hottest part.
+
+**Export status.** Ask the vendor for the board's export classification and country of origin in writing; the answer goes into the compliance register before the order (L1, *Space Law, Licensing and Export Control*, Chapter 8).
+
+Each answer is recorded with its status: read from the vendor's document at a stated revision, read from a public sheet and to be confirmed, or not yet known. A payload interface document with honest gaps is more use at a design review than one filled with catalogue figures, and the gaps tell the team what the purchase agreement must oblige the vendor to supply. This book prints no vendor pin table.
+
 ---
 
 ## 5.6 Process on board or downlink IQ?

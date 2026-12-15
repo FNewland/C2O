@@ -70,6 +70,7 @@ Supports: 47 CFR §25.283(e) five-year post-mission disposal for LEO, end of mis
 Debris Mitigation*, SMSE-009-26, Innovation, Science and Economic Development Canada, April 2026.
 URL: https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/2486 — open — checked 2026-12-01 (fetch).
 Supports: Decision D10, LEO de-orbit no later than five years after end of operational life; D13 keeps 25 years for MEO/HEO (Ch 15). EOSAT-1 is the Canadian-licensed case.
+Added 2026-12-15: Table 15.1 and §15.4 (D1, D4–D9, D11, D14–D16, D18, D19) and §11.5.1 (D1, D2, D4–D8), taken through L1 Table 12.2, whose author read the decision text on 2026-12-01; not re-fetched in this pass. D15 (propulsion above a 600 km apogee) and the waiver decision recorded in the series research as D20 are marked in the text as to be confirmed against the decision text.
 
 **[NASA-STD-8719.14]** NASA, *Process for Limiting Orbital Debris*, NASA-STD-8719.14C, 5 November 2021.
 URL: https://standards.nasa.gov/standard/NASA/NASA-STD-871914 — open — checked 2026-12-01 (fetch).
@@ -111,6 +112,18 @@ entry 1 January 2017, TAI − UTC = 37 s, confirmed).
 Supports: the leap-second dates and TAI − UTC values 1972–2017 typed into figures/scripts/fig_s5_02_3_timescales.py;
 TAI − UTC = 37 s since 1 January 2017 with no leap second announced to the file's expiry (Ch 2 §2.4.1, Figure 2.3).
 Merged from `analysis/SOURCES_ch02.md`.
+
+**[GAC-ECL-GUIDE]** Global Affairs Canada, *A Guide to Canada's Export Control List*.
+URL: https://www.international.gc.ca/trade-commerce/controls-controles/ecl-lec/export_control_list-guide-liste_exportation_controlee_2024.aspx?lang=eng (January 2024 edition, archived; the edition in force was not confirmed) — open — read in part for the series research in December 2026 (research note 04 §5.1); entries 1-9.A.4 to 1-9.A.11 not read.
+Supports: named in Ch 13 §13.7, Ch 14 §14.8.1 and Ch 6 §6.2.4 as the document against which the export status of an electric thruster and of a GNSS receiver is to be confirmed. No statement of the book rests on its unread entries.
+
+**[PSPC-5504]** Public Services and Procurement Canada, Controlled Goods Program, *Item 5504 of Group 5: schedule guidance*.
+URL: https://www.canada.ca/en/public-services-procurement/services/industrial-security/controlled-goods/what-are-controlled-goods/guide-schedule-defence-production-act/item-5504-group-5-schedule-guidance.html — open — page modified 26 November 2026; read for the series research (note 04 §5.1); the guidance tables were not read.
+Supports: named in Ch 13 §13.7 as the document that settles which sub-entries of item 5504 the domestic schedule keeps.
+
+**[SPX-RPUG]** Space Exploration Technologies Corp., *Rideshare Payload User's Guide*, Version 11, August 2026.
+URL: https://storage.googleapis.com/rideshare-static/Rideshare_Payload_Users_Guide.pdf — open (free download; copyright SpaceX) — read for the series research (note 03) and for S1 on 2026-12-01; not re-fetched in this pass.
+Supports: the launch provider's definition of a pressure vessel, more than 20 000 J stored energy or MEOP above 100 psid, §5.5 (Ch 16, §16.2), marked to be confirmed against the issue in force.
 
 ## B. NASA and ESA handbooks, reports and data
 
@@ -223,7 +236,7 @@ URL: https://periodic-table.rsc.org/element/53/Iodine — open — checked 2026-
 Supports: density of solid iodine 4.933 g/cm³; melting point 113.7 °C; boiling point 184.4 °C; sublimes when heated (Ch 12, 14, App. A).
 
 **[CGP-REVIEW]** *Controlled goods and export control screening of C2O*, `docs/compliance/CGP_EXPORT_REVIEW.md`, 4 December 2026 — internal engineering screening of this repository, not a legal determination — read 2026-12-04.
-Supports: the controlled-goods reading of a liquid monopropellant module, ADN and its tank, and of solid-propellant electric thrusters below USML XV(e)(11) (Ch 13, §13.7).
+Supports: the controlled-goods reading of a liquid monopropellant module, ADN and its tank (Ch 13, §13.7). Since 2026-12-15 the volume no longer takes the status of the solid-propellant electric thrusters from this screening, which compared them with a US Munitions List threshold; their status is recorded as not confirmed.
 
 **[EOSAT1-IODINE]** *EOSAT-1 propulsion baseline: iodine gridded-ion thruster*, `docs/compliance/EOSAT1_IODINE_BASELINE.md`, with `eosat1_iodine_sizing.py`, 4 December 2026 — internal design note — read 2026-12-04.
 Supports: the iodine baseline's design values and simulator measurements quoted as [SIM] (Ch 9–16).
@@ -278,9 +291,23 @@ Supports: cold-gas trade option for EOSAT-1 (Ch 13).
 
 **[ENPULSION-NANO]** ENPULSION, *NANO R3 datasheet* (DAT-00007_1.00, heritage as of March 2026): indium FEEP, 150–350 µN, Isp 2500 s at 350 µN, 5300 N s, 30–50 W, < 1.28 kg dry.
 URL: https://www.enpulsion.com/wp-content/uploads/DataSheet_Nano_20260319.pdf — open — checked 2026-12-01 (fetch).
-Supports: electric-propulsion trade option for EOSAT-1 (Ch 14).
+Supports: electric-propulsion trade option for EOSAT-1 (Ch 14). Added 2026-12-15 from the series research (note 07, same sheet): 12 V supply, RS-422/RS-485 data interface (Table 14.5); the January 2024 sheet (ENP2019-086 rev G.1) offered 12 V or 28 V, so the current option is to be confirmed with the maker.
 
 ---
+
+**Units of Table 14.5 (added 2026-12-15).** Values read from the makers' public sheets for the series research (note 07 §6, December 2026) by text extraction; not re-fetched in this pass. They support only the supply, data-interface and launch-hazard columns of Table 14.5.
+
+**[GOMSPACE-NANOPROP]** GomSpace, *NanoProp CGP3* flyer. URL: https://gomspace.com/UserFiles/Subsystems/flyer/gomspace_nanoprop_cgp3.pdf — 5 V and 12 V, under 2 W average; CAN, I2C; butane at 2 to 5 bar operating.
+
+**[DAWN-CUBEDRIVE]** Dawn Aerospace, *CubeDrive* brochure, 4 March 2024. URL: https://dawnaerospace.com/s/DA14-CubeDrive-Brochure-20240304.pdf — 5.0 to 5.2 V digital and 12 V unregulated; CAN; nitrous oxide and propylene, self-pressurising.
+
+**[AAC-PM200]** AAC Clyde Space (Hyperion), *PM200* datasheet, 6 August 2021. URL: https://www.aac-clyde.space/wp-content/uploads/2021/11/PM200.pdf — 5 V and 12 V, under 12 W firing; I2C or RS-422/RS-485; nitrous oxide at 45 bar nominal and propene at 9 bar. Current availability not confirmed.
+
+**[AURORA-ARMC]** Aurora Propulsion Technologies, *Collision Avoidance Product Document*, APT-SM-DS-008 rev 1.0, 21 March 2022. URL: https://aurorapt.fi/downloads/Collision%20Avoidance%20Product%20Document.pdf — 5 W average, 12 W peak, voltage not printed; two discrete lines; water-based propellant.
+
+**[ENPULSION-MICRO]** ENPULSION, *MICRO R3 datasheet*, DAT-00006_2.00, 2026. URL: https://www.enpulsion.com/wp-content/uploads/DataSheet_Micro_20260323.pdf — 28 V, 64 to 120 W; RS-422/RS-485; indium, unpressurised.
+
+**[BUSEK-BIT3]** Busek, *BIT-3* datasheet v1.0, August 2021. URL: https://www.busek.com/s/BIT3_v10.pdf — 28 V, 56 to 75 W; RS-485; solid iodine, no high-pressure tank.
 
 ## Further reading (closed; no content drawn from them)
 

@@ -95,6 +95,8 @@ NASA's *Technology Readiness Assessment Best Practices Guide* covers the same gr
 
 The table also connects the TRL to the maturity categories used for mass and power margins in Chapter 7 (X-03): a unit in heritage category A or B carries the smallest maturity allowance, a category D unit the largest. A team that rates a unit category A for its mass margin and TRL 5 for its readiness, or the reverse, has two inconsistent views of the same evidence.
 
+A catalogue board ordered with options raises a question the table does not answer by itself. The option sheet changes the unit electrically (supply pins, bus address, pull-ups, termination, the tie of the mounting holes to 0 V), and the vendor's qualification was run on some variant. The unit is in category A only if the vendor's qualification evidence covers the variant ordered; where the evidence is for another variant, or the vendor cannot say, the unit is in category B and the delta is whatever test shows that the options make no difference to the qualified behaviour. The evidence to ask for is the qualification report's statement of the configuration tested, and it is filed in the unit's evaluation dossier (D4, Chapter 15 and Appendix D).
+
 The Genesis board's finding on heritage (Chapter 9 §9.7) is the reason for this discipline: the capsule avionics unit was treated as heritage from Stardust, and that belief led to reduced attention in design review and to a verification by similarity that was done incorrectly [GENESIS-MIB, Root Cause 4.1].
 
 ---

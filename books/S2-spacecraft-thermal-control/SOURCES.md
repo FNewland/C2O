@@ -200,3 +200,30 @@ can be extended:
 Every key cited in the chapters (scripted scan of `[Key]` citations, 61 keys) is in this file with a check date of
 2026-12-01, either as a numbered entry or in the per-chapter notes above. NREL-E490 was re-verified on 2026-12-03.
 KOPP-2011 remains unverified and is not cited. No chapter draws content from the closed further-reading entry.
+
+## Added on 15 December 2026 (GenCube research review)
+
+These entries support Chapter 5 §5.5.3 and §5.6, finding S2-DR-20, the strap factors of Chapter 8 and Table A.7. Except
+where stated, they were read by the series research pass of 15 December 2026 (file 11 of the review; unit datasheets
+from file 07), mostly as extracted text; the author has not yet opened each document, and the chapters mark the values
+"to be confirmed" accordingly.
+
+- **SOA-2026** (existing entry 27; additional sections read 2026-12-15 on the NASA web edition of the thermal chapter, dated 7 May 2026, https://www.nasa.gov/smallsat-institute/sst-soa/thermal-control/, first 100 000 of about 103 000 characters): §7.2.3 "Thermal Contact Conductance and Bolted Joint Conductance" with Table 7-6, per-fastener conductance, 2-56 0.21 / 0.105 W/K and 4-40 0.26 / 0.132 W/K (small stiff / large thin); §7.2.2 thermal straps; §7.2.4 and Table 7-7, interface materials with recommended conductance per unit area, 0.75 to 3.5 W/(in²·°C). This edition replaces SOA-2022-TH as the citation for the joint and filler data of Chapter 5; the values are unchanged from Table 7-3 of the 2022 chapter. *(Ch. 5, App. A.)*
+- **SOA-2022-TH** (existing entry 28): still cited in Chapters 7, 8 and 10 for the sections read there on 2026-12-01; no longer cited in Chapter 5.
+- **AFRL-STMG** — US Air Force Research Laboratory, *Small Satellite Thermal Modeling Guide*, revision 1.0, 2022 (DTIC AD1170386). https://apps.dtic.mil/sti/pdfs/AD1170386.pdf . Open. 2026-12-15 (research pass). *Table 3.8 repeats the per-fastener joint table; Table 3.22, 3U worked example, each board to the structure through four standoffs at 4 × 0.26 = 1.04 W/K (Ch. 5 §5.6.1).*
+- **PATADIA-TUD** — Patadia, *Reduced Thermal Modeling and Material Property Database for CubeSat Thermal Analysis*, MSc thesis, Delft University of Technology (author's initials and year to be confirmed). https://repository.tudelft.nl/file/File_eec8a0bd-8532-459a-b9e7-7b1df9cbac4e . Open. 2026-12-15 (research pass). *Vacuum test of a two-board stack: spacers plus connector 0.04 W/K measured (range 0.01 to 0.1), 0.05 W/K in the reduced model, 0.0125 W/K per spacer; no visible effect of spacer torque (Ch. 5 §5.6.1, Table 5.3; S2-DR-20).*
+- **MASON-MINXSS** — Mason, J. P. et al., thermal balance and on-orbit temperature paper for the MinXSS-1 3U CubeSat (title and journal reference to be confirmed). https://s3vi.ndc.nasa.gov/ssri-kb/static/resources/Thermal_Balance_Paper_Rev4.pdf . Open. 2026-12-15 (research pass). *Correlated conductances: boards to motherboard through the connector 0.011 W/K; motherboard to structure plate 0.05 W/K; daughterboard to card-guide rails 0.02 W/K, tuned down from 1.07; plate to plate per 4-40 bolt 0.26 W/K kept; battery board to cells 0.03 W/K; body panel to plate 0.2 W/K, tuned up from 0.0346 (Ch. 5 §5.5.3, §5.6.1; Ch. 11; S2-DR-20).*
+- **NASA-STRAPS** — Bolton, Rodriguez-Ruiz & Bae, "Thermal Straps", chapter draft submitted 2024, NASA NTRS 20240006644. https://ntrs.nasa.gov/api/citations/20240006644/downloads/STCH_Thermal%20Straps_Submitted_Q2%202024.pdf . Open. 2026-12-15 (research pass). *Strap conductance as kA/L times end (0.3–1.0), packing (0.5–1.0) and shape (0.5–0.75) factors; copper 401, pyrolytic graphite 1700 W/(m·K); measured copper foil strap, 25 foils of 0.127 × 35 mm, 82.55 mm long, 0.41 W/K (Ch. 8 §8.2).*
+- **PARKER-OUTGAS** — Parker Chomerics, list of NASA outgassing test data for its products. https://www.parker.com/content/dam/Parker-com/Literature/Chomerics/Catalogs/Parker-Chomerics-NASA-Outgassing-Information.pdf . Open. 2026-12-15 (research pass). *Cho-Therm 1671 TML 0.03–0.76 %, CVCM 0.01–0.08 % over ten records; Therm-A-Gap G579 0.15 % / 0.07 % (Table 5.5). Outgassing of the other products of Table 5.5 was not retrieved.*
+- Unit datasheets behind Table A.7, all open, read 2026-12-15 by the research pass, operating ranges only:
+  **ST200-DS** AAC Hyperion ST200, 15 Nov 2021, https://www.aac-clyde.space/wp-content/uploads/2021/11/ST200.pdf (−20 to +40 °C);
+  **ST400-DS** AAC Hyperion ST400, 15 Nov 2021, https://www.aac-clyde.space/wp-content/uploads/2021/11/ST400.pdf (−20 to +40 °C);
+  **AURIGA-CP** Sodern Auriga CP sheet, 2025, https://sodern.com/wp-content/uploads/2025/02/AURIGA_CP.pdf (−20 to +40 °C);
+  **ST16RT2-ICD** Rocket Lab (Sinclair) ST-16RT2 ICD rev 1.32, 22 Aug 2021, https://www.rocketlab.co.nz/assets/Uploads/ST-16RT2-ICD.pdf (−40 to +50 °C);
+  **RW003-ICD** Rocket Lab (Sinclair) RW-0.01 / RW-0.03 Mechanical and Electrical ICD rev 2.0, 3 Aug 2021, https://www.rocketlab.co.nz/assets/Uploads/1030-mNms-RW-0.01-RW-0.03-ICD.pdf (−40 to +75 °C);
+  **RW210-DS** AAC Hyperion RW210, 15 Nov 2021, https://www.aac-clyde.space/wp-content/uploads/2021/11/RW210.pdf (−20 to +60 °C);
+  **NCTR-M002** NewSpace Systems magnetorquer rod sheet v7b, https://www.cubesatshop.com/wp-content/uploads/2016/06/NewSpace-Magnetorquer-Rod_7b.pdf (−20 to +60 °C);
+  **GNSS200-DS** AAC Hyperion GNSS200 datasheet V2.1 (third-party copy), https://satcatalog.s3.amazonaws.com/components/39/SatCatalog_-_Hyperion_Technologies_-_GNSS200_-_Datasheet.pdf (−40 to +85 °C);
+  **CELESTE-DS** Spacemanic Celeste datasheet SM-CEL-DS-0002_20.2, 19 Feb 2026, https://spacemanic.com/wp-content/uploads/2026/03/SM-CEL-DS-0002_20.2_Data-Sheet.pdf (−40 to +85 °C);
+  **PULSAR-STX** AAC Pulsar STX datasheet, 6 Aug 2021, https://www.aac-clyde.space/wp-content/uploads/2021/10/Pulsar-STX-S-band.pdf (−25 to +51 °C).
+- The class definitions and capacities of Table 5.4 are a synthesis of the GenCube research (section A6 of file 11) and have no external source; the table says so.

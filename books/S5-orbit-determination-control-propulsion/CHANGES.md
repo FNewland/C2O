@@ -1,5 +1,24 @@
 # S5 — Changes
 
+## 2026-12-15 — Review against the GenCube research and the owner rulings of 15 December
+
+Findings of `15c_books_S5_S6_S7_S8.md` (S5 rows) applied. English only: no French copy of this volume exists.
+
+- **Legal notice (S5-05).** Series notice added to `00_front_matter.md` between the `legal-notice:v1` markers, under `# Notice`; one-sentence pointers at the head of §13.7, §15.1 and §11.5.1 and in §14.8.1 and §6.2.4.
+- **ISED decision (S5-06, S5-07, S5-08, S5-09).** §15.1: new Table 15.1 of the decisions that touch orbit and propulsion design, after L1 Table 12.2 (D1, D4–D11, D13–D16, D18, D19), with D15 marked to be confirmed against the decision text. D11 now cited as the Canadian 90 % requirement in §15.1, §15.3.3 and the summary. §15.4: paragraph on what D15 means for a drag sail alone (admissible on altitude grounds only at or below a 600 km apogee; CanX-7's orbit would need propulsion or a waiver). §11.5.1 (new): what the licence asks of conjunction assessment. Tables 15.1–15.5 renumbered 15.2–15.6 in the chapter, `NUMBERS.md` and `analysis/NUMBERS_ch15.md`.
+- **Controlled goods and export (S5-02, S5-04).** Table 13.4: the screening column split into Controlled Goods registration and export permit; both electric thrusters "not confirmed". §13.7, §14.8.1, §14.9 and the chapter summaries no longer rest the electric thrusters' status on the US Munitions List threshold; the two open questions (domestic schedule sub-entries of item 5504; Guide entries 1-9.A.4 to 1-9.A.11) are named with a to-be-confirmed marker. The public-domain sentence is reworded as the screening's reading, not confirmed for the domestic schedule. Table D.4 carries the status row.
+- **Supply range (S5-01), new finding S5-DR-20.** §14.8.5 and Appendix F: the unit's published 12–28 V against the 24.0–33.6 V bus; with the 45 % arm interlock the bus is at 28.3 V or more whenever the thruster may be armed. Options as text; configuration unchanged (owner ruling). Table D.4 row added.
+- **Command set (S5-03).** Sentence in §14.8.1 and row in Table D.4.
+- **Interface classes (S5-13, S5-12), new §14.10 and Table 14.5.** Supply class, data interface and launch-hazard class of purchased propulsion units, from public product sheets; the FEEP comparison now names its supply and data interface.
+- **GNSS receivers (S5-10).** §6.2.4: the entries a team checks and the seller's side for an EU-made receiver, with a to-be-confirmed marker.
+- **Launch provider's pressure-vessel definition (S5-14).** One sentence in §16.2, marked to be confirmed against the issue of the guide in force.
+- **Battery class (S5-17).** Table D.4: the product class is to be confirmed against the maker's datasheet; value unchanged.
+- **Extension X4 (S5-18).** Detail section rewritten for the iodine baseline; former module kept as a labelled paragraph.
+- **Wet mass (S5-19).** Chapter 8 and `analysis/ch08_bstar.py` now use 12.378 kg (result 7.2 cm², unchanged; script rerun). Chapter 5's Worked example 5.1 keeps 12.40 kg and says so: recomputing would move every geometry-based figure of S5-DR-04 by 0.18 %, and is left for the owner.
+- **Appendix F.** S5-DR-20 added. Six register rows (S5-DR-14 re-scoped to S5-DR-19) that an earlier pass had left inside Table F.1 were moved to Table F.2, where the re-scoped S5-DR-14 replaces the former-module row; Table F.1 gained the S5-DR-14 mapping row. Front matter count of findings corrected to twenty.
+- **Not changed.** S5-11, S5-15, S5-16 (fine). S5-20: the 366.0 mm rail length is the settled value, so the bus dimensions stand. The second, buildable example is not mentioned in this volume. `sim/` untouched.
+- **To be confirmed (markers in the text).** D15 wording and the waiver decision (SMSE-009-26); Guide entries 1-9.A.4 to 1-9.A.11 and 1-7.A.5, Group 6; schedule guidance for item 5504; public-domain release under the domestic schedule; SpaceX guide §5.5 in the issue in force; current ThrustMe datasheet (input range, absolute maximum); current NANO R3 supply option; BPX capacity.
+
 ## 2026-12-04 — Iodine propulsion baseline (revision pass)
 
 EOSAT-1 moved from the LMP-103S (ADN) monopropellant blowdown module to an NPT30-I2-class iodine gridded-ion

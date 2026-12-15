@@ -34,7 +34,7 @@ For a CubeSat the hierarchy of these loads differs from that of a large spacecra
 | Sine vibration | 1.25 × MPE (1.75 g axial, 1.875 g lateral), 5–100 Hz, 4 oct/min | SPX-RPUG Table 4-2; GEVS Table 2.2-2 | In dispenser, each axis; planned, deletable (§9.4) |
 | Random vibration | Envelope of MPE + 3 dB and GEVS workmanship, 8.19 grms, 20–2000 Hz, 1 min/axis | V1-X03; GEVS App. B §2.4.2.3 | In dispenser, each axis |
 | Quasi-static | 10 g axial, 17 g lateral limit; 1.25 × limit for test | EOSAT1_SERIES_BASELINE | By analysis and by the random/sine responses (§9.6) |
-| Shock | Verified by analysis and similarity | V1-X05; CDS-14.1 §3.3.1.1; LSP-317 note 3 | Deployment shock observed in Chapter 12 tests |
+| Shock | No system test; random-equivalent SRS from the random test compared with the provider's shock spectrum (§9.6) | V1-X05; CDS-14.1 §3.3.1.1; LSP-317 note 3; basis to be checked against the provider's guide | Deployment shock observed in Chapter 12 tests |
 
 *[Source: EOSAT1_EXTENSIONS V1-X02 to V1-X05; NUMBERS H1, H2; EOSAT1_SERIES_BASELINE (launch environment)]*
 
@@ -244,6 +244,8 @@ The first-mode displacement relative to the base, which determines whether the s
 
 The random-equivalent SRS is 3 × Miles(f_n, Q = 10) evaluated across frequency. For the EOSAT-1 protoflight envelope it is 24 g at 100 Hz, 53 g at 500 Hz, 85 g at 1000 Hz (where the MPE plateau of 0.06 g²/Hz governs) and 60 g at 2000 Hz. The qualification random spectrum that LSP compares is MPE + 6 dB, √2 higher in grms than the protoflight envelope where MPE governs, so these values are a conservative lower bound on the comparison curve. The dispenser supplier's release-shock SRS is the input to compare; V2 owns the dispenser interface documents. If the dispenser shock exceeds this curve anywhere below 2000 Hz, the wing and antenna release tests of Chapter 12, run with accelerometers on the imager bracket and star tracker deck, become the evidence that the spacecraft tolerates its own and its dispenser's shocks (V1-X05). Problem 5 asks for the full derivation.
 
+The LSP rule belongs to NASA launches. On EOSAT-1's rideshare the provider's own guide governs, and as read for this edition it lists a shock test as advised for containerised CubeSats, at MPE + 3 dB with two hits per axis for a protoflight unit, and does not accept standalone analysis or similarity as qualification [SPX-RPUG Table 6-2, §6.1]. EOSAT-1 adds no shock test. Its basis is therefore stated as evidence from tests, the random run and the deployment releases, compared with the provider's spectrum, and the project records the decision not to run an advised test and puts it to the provider. `[TO BE CHECKED against the launch provider's guide: the SpaceX rideshare guide, as read for this edition, is the source of this paragraph and its Table 6-2 and §6.1 are to be read in the current issue]`
+
 *[Source: LSP-REQ-317.01 Rev B Table 1 note 3; analysis/ch09_mechanical.py section K]*
 
 ---
@@ -312,7 +314,7 @@ Each retest is followed by the functional test and, if the reworked item is in t
 | Sine | GEVS threshold 150 Hz; S1's 100 Hz goal does not clear it, so the sine test returns to the baseline (V1-DR-12); 1.875 g lateral, 1.08 min/axis; displacement-limited below 6.06 Hz; a notch of 6.9 dB is needed if Q = 25 at 100 Hz |
 | Random | 8.19 grms, 1 min/axis, run up through −12, −6, −3 dB; 3σ input 24.6 g, 6.02 kN with 25 kg moving; 1.47 mm p-p stroke |
 | Responses | Miles' equation within 1 % of numerical SDOF: 7.9 grms at 100 Hz (Q 10), 13.7 grms at the 300 Hz imager bracket; random is the likely sizing load and can serve as the strength test |
-| Shock | Verified by analysis and similarity; LSP random-equivalent SRS 24–85 g below 2000 Hz is the comparison curve |
+| Shock | No system test; the LSP random-equivalent SRS from the random test, 24–85 g below 2000 Hz, is the comparison curve; the provider's guide lists the test as advised, so the basis is put to the provider |
 | Inhibits | Continuity of switch and RBF loops latched outside the shaker, no current, no RF; the on-board log confirms no boot |
 | Rework | GEVS §2.4.2.8: at least single-axis workmanship random on reworked hardware; three-axis acceptance if the rework is significant |
 

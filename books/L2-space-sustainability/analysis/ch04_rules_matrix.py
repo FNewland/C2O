@@ -12,6 +12,9 @@
       (7.0 + 2.5 log10(h/550)), quoted by ESSB-ST-U-007 5.6 a NOTE
   R5  design-review finding: delta-v budget if the active phase runs to the 3-year design life
       (series baseline) with prop.yaml's own budget structure (5 % + 10 % margins)
+  R6  ISED SMSE-009-26 rows added on 2026-12-15 (D6, D9, D15): margins of EOSAT-1's values against
+      the decision's limits. The collision screening values are L1's (L1 Chapter 12, section 12.5.1,
+      analysis/ch12_debris.py D6) and are quoted, not recomputed, here.
 
 Checks: A/m -> 0 limit; Hohmann delta-v against the linearised dv = v dr/(2 r) (sum of two
 burns, each v dr/(4r)); the 3-year budget recomputed by hand; brightness formula at
@@ -123,6 +126,18 @@ def main():
                  "former": {"deterministic_2yr": 55.5, "total_2yr": 64.1, "total_3yr": 72.8,
                             "capability_mean_isp": 66.9, "capability_blowdown_integrated": 65.8,
                             "margin_3yr_m_s": -5.9, "margin_3yr_blowdown_m_s": -7.0}}
+    # R6 ISED decision rows (limits read from the decision on 2026-12-15; SOURCES.md entry 16)
+    D6_LIMIT_GT10CM, D6_LIMIT_LT10CM = 1e-3, 1e-2
+    L1_PC_GT10CM_2YR, L1_PC_LT10CM_2YR, L1_PC_GT10CM_TUMBLING = 7.25e-7, 3.63e-5, 2.22e-6   # L1 section 12.5.1
+    SMALLEST_DIM_M, D9_MIN_M = 0.100, 0.10          # geometry.yaml bus.size_m; D9
+    APOGEE_FILED_KM, D15_TRIGGER_KM = 530.0, 600.0  # orbit.yaml comment via L1 Table 12.2; D15
+    out["R6"] = {"D6_gt10cm_limit_over_screening": round(D6_LIMIT_GT10CM / L1_PC_GT10CM_2YR),
+                 "D6_lt10cm_limit_over_screening": round(D6_LIMIT_LT10CM / L1_PC_LT10CM_2YR, 1),
+                 "D6_gt10cm_limit_over_screening_tumbling_area": round(D6_LIMIT_GT10CM / L1_PC_GT10CM_TUMBLING),
+                 "D9_smallest_dimension_m": SMALLEST_DIM_M,
+                 "D9_margin_mm": round((SMALLEST_DIM_M - D9_MIN_M) * 1e3, 1),
+                 "D15_apogee_below_trigger_km": D15_TRIGGER_KM - APOGEE_FILED_KM}
+    assert out["R6"]["D9_margin_mm"] == 0.0 and out["R6"]["D6_lt10cm_limit_over_screening"] > 275
     out["checks"]["total_2yr_matches_prop_yaml_65.76"] = round(total(det2), 2)
     assert abs(total(det2) - REQUIRED_2YR_DV) < 0.01
     txt = json.dumps(out, indent=2)

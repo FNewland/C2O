@@ -63,7 +63,7 @@ Service 15 of ECSS-E-ST-70-41C (on-board storage and retrieval) lets the on-boar
 
 The two store policies answer different questions. A **circular** store always holds the most recent data, which is what an operator wants from housekeeping after a gap: if the store overflows, the oldest packets are lost and the newest kept. A **linear** store keeps the first data and stops accepting when full, which is right for events: the first event of a cascade is usually the cause and the later ones its consequences (O1 Chapter 17 makes the operational case), so losing the start of the record is worse than losing its end. A flight implementation of either needs the same four pieces of state per store: write pointer, read (downlink) pointer, fill count and an overflow counter that is itself downlinked, so that the ground can tell an empty gap from a lost one.
 
-Two implementation details recur in reviews. The **unit of capacity** must be decided: EOSAT-1's stores have a packet count and a byte size, and whichever is reached first limits the store. For HK the packet count binds: 18 000 packets of the largest HK packet (153 octets, SID 2) take 2.63 MiB, inside the 4.00 MiB partition, and 18 000 packets of the mean size (95.4 octets) take 1.64 MiB. If the store were limited by bytes instead, it would last 5.31 h at the full HK rate instead of the 2.17 h computed below, so the packet limit gives away more than half of the partition. The configuration's comment records that the partition was enlarged from 1 MiB to 4 MiB precisely because 1 MiB could not hold 18 000 of the largest packets; a flight design would go the other way and let the byte capacity set the limit.
+Two implementation details recur in reviews. The **unit of capacity** must be decided: EOSAT-1's stores have a packet count and a byte size, and whichever is reached first limits the store. For HK the packet count binds: 18 000 packets of the largest HK packet (153 octets, SID 2) take 2.63 MiB, inside the 4.00 MiB partition, and 18 000 packets of the mean size (95.6 octets) take 1.64 MiB. If the store were limited by bytes instead, it would last 5.30 h at the full HK rate instead of the 2.17 h computed below, so the packet limit gives away more than half of the partition. The configuration's comment records that the partition was enlarged from 1 MiB to 4 MiB precisely because 1 MiB could not hold 18 000 of the largest packets; a flight design would go the other way and let the byte capacity set the limit.
 
 The second detail is the **time index**. Downlink by time span needs, for each store, a way to find the first packet at or after a given time without scanning the store. A coarse index (the address of the first packet in each minute, for example) costs a few kilobytes and turns every retrieval into a short search. It also has to survive the on-board time restarting at the epoch after a boot-loader reset (Chapter 7), which is one more reason to index by a monotonic counter as well as by time.
 
@@ -71,7 +71,7 @@ The second detail is the **time index**. Downlink by time span needs, for each s
 
 **Worked example 10.1: HK store endurance.**
 
-*Inputs.* HK structures of `telemetry/hk_structures.yaml`: 11 SIDs with packet sizes and intervals as in Chapter 1 (SID 1, 105 octets every 1 s; SID 2, 153 octets every 4 s; and so on); with all SIDs enabled the generation is 1755.4 bit/s (NUMBERS H1a), which is 219.43 octet/s. Store 1 capacity 18 000 packets (`pus_services.yaml`). The application boot set enables SIDs 1 and 11 only (`simulation.yaml` `default_enabled_sids`). Orbital period 94.49 min (O1 NUMBER_LOG).
+*Inputs.* HK structures of `telemetry/hk_structures.yaml`: 11 SIDs with packet sizes and intervals as in Chapter 1 (SID 1, 105 octets every 1 s; SID 2, 153 octets every 4 s; and so on); with all SIDs enabled the generation is 1759.4 bit/s (NUMBERS H1a), which is 219.93 octet/s. Store 1 capacity 18 000 packets (`pus_services.yaml`). The application boot set enables SIDs 1 and 11 only (`simulation.yaml` `default_enabled_sids`). Orbital period 94.49 min (O1 NUMBER_LOG).
 
 *Method.* The packet rate is the sum of the reciprocal intervals,
 
@@ -83,7 +83,7 @@ and the endurance of a circular store of capacity $C$ is $C / \dot n$.
 
 *Result.* With all 11 SIDs, $\dot n = 2.3$ packet/s and the endurance is $18\,000 / 2.3 = 7826$ s, that is 2.17 h or 1.38 orbits. With the boot set, $\dot n = 1/1 + 1/30$ packet/s and the endurance is 4.84 h.
 
-*Sanity check.* The byte route agrees: $2.3$ packet/s at a mean of 95.4 octets is 219.4 octet/s, the H1a rate. And 2.17 h is longer than one orbit, so a store that is dumped once per orbit never overflows; it is shorter than two orbits, so a gap of two orbits without contact would lose data. (NUMBERS.md gives the packet rate as 2.3083 packet/s; the sum over the eleven SIDs is exactly 2.3000, and the endurance rounds to 2.17 h with either value. The change log of this chapter records the correction.)
+*Sanity check.* The byte route agrees: $2.3$ packet/s at a mean of 95.6 octets is 219.9 octet/s, the H1a rate. And 2.17 h is longer than one orbit, so a store that is dumped once per orbit never overflows; it is shorter than two orbits, so a gap of two orbits without contact would lose data. (NUMBERS.md gives the packet rate as 2.3083 packet/s; the sum over the eleven SIDs is exactly 2.3000, and the endurance rounds to 2.17 h with either value. The change log of this chapter records the correction.)
 
 *[Source: analysis/ch10_store_fill.py; analysis/00_baseline_check.json (per-SID sizes)]*
 
@@ -97,7 +97,7 @@ $$
 
 Chapter 5 and NUMBERS H1c used $\eta = (1107/1115)(223/255) = 0.8682$, which omits the sync marker; the difference is 0.31 % and changes no conclusion, but a flight budget should include the marker.
 
-At the LOW rung (16 kbit/s) the channel carries $16\,000/8 \times 0.8655 = 1731.0$ packet octets per second. Real-time HK takes 219.4 of them, leaving 1511.6 octet/s for playback; at HIGH (128 kbit/s) 13 628.9 octet/s remain. The useful figure for operations is the **drain ratio**, the number of seconds of stored HK emptied per second of pass: 6.9 at LOW and 62.1 at HIGH. In EOSAT-1's longest pass (570 s, of which 60 s are assumed lost to acquisition and rung change), a LOW-rung dump plays back 0.62 orbits of HK. The `ttc.yaml` comment quotes 0.82 orbits in a 514 s pass; that figure was computed for the earlier, smaller HK set of 1378.5 bit/s and predates the growth of the HK structures (NUMBERS H1, open question 2 of the plan).
+At the LOW rung (16 kbit/s) the channel carries $16\,000/8 \times 0.8655 = 1731.0$ packet octets per second. Real-time HK takes 219.9 of them, leaving 1511.1 octet/s for playback; at HIGH (128 kbit/s) 13 628.4 octet/s remain. The useful figure for operations is the **drain ratio**, the number of seconds of stored HK emptied per second of pass: 6.9 at LOW and 62.0 at HIGH. In EOSAT-1's longest pass (570 s, of which 60 s are assumed lost to acquisition and rung change), a LOW-rung dump plays back 0.62 orbits of HK. The `ttc.yaml` comment quotes 0.82 orbits in a 514 s pass; that figure was computed for the earlier, smaller HK set of 1378.5 bit/s and predates the growth of the HK structures (NUMBERS H1, open question 2 of the plan).
 
 *[Source: analysis/ch10_store_fill.py; rfsim.yaml; subsystems/ttc.yaml; CCSDS 131.0-B-5 §4.3, §9]*
 
@@ -118,7 +118,7 @@ The results are:
 - routine network, all SIDs: peak 60.9 %, nothing overwritten;
 - routine network, boot set: peak 27.4 %;
 - LEOP network, boot set: peak 61.8 %, nothing overwritten;
-- LEOP network, all SIDs: the store reaches 100 % in four of the long gaps and 4.727 h of HK are overwritten in 48 h.
+- LEOP network, all SIDs: the store reaches 100 % in four of the long gaps and 4.733 h of HK are overwritten in 48 h.
 
 #### Design-review finding S7-DR-23: the HK store cannot bridge the longest LEOP gap with all SIDs enabled
 
@@ -323,8 +323,8 @@ The flash memories have different dominant failure modes (wear, read disturb and
 |---|---|
 | Memories | Boot PROM 2 × 64 KiB, images 2 × 512 KiB, config 128 KiB, four S15 partitions, 256 MB RAM, 2 GB flash; payload's 20 000 MB is a separate memory; the map is one declaration (defect #71 history) |
 | S15 stores | HK circular (newest kept), events linear (first kept); capacity by packets or bytes, whichever binds; HK endurance 2.17 h (1.38 orbits) with all SIDs, 4.84 h with the boot set |
-| Playback | Packet fraction $\eta$ = 1107/1279 = 0.8655 including the ASM; net playback 1511.6 octet/s at LOW, 13 628.9 at HIGH; drain ratio 6.9 and 62.1 |
-| Store fill | Routine network peaks at 60.9 %; S7-DR-23: with all SIDs, the LEOP pair's 2.44 h gap overwrites the store (4.727 h of HK lost in 48 h); 25 300 packets fit in the existing partition |
+| Playback | Packet fraction $\eta$ = 1107/1279 = 0.8655 including the ASM; net playback 1511.1 octet/s at LOW, 13 628.4 at HIGH; drain ratio 6.9 and 62.0 |
+| Store fill | Routine network peaks at 60.9 %; S7-DR-23: with all SIDs, the LEOP pair's 2.44 h gap overwrites the store (4.733 h of HK lost in 48 h); 25 300 packets fit in the existing partition |
 | S13 | Ground-driven per-block requests: 994.6 s stop-and-wait (2.56 mean passes), 344.1 s pipelined, 309.1 s if the spacecraft streams; S7-DR-24 recommends an on-board-driven mode |
 | CFDP | Class 1 unacknowledged, class 2 with NAKs and checksum; files suit named objects (images, software), packet stores suit time-indexed streams |
 | S6 | Load ≤ 512 octets, dump and check with 16-bit length; S7-DR-25: limits declared twice (1024 vs 4096) and a 1 MiB check limit the length field cannot carry |
@@ -354,7 +354,7 @@ The flash memories have different dominant failure modes (wear, read disturb and
 ## Answers
 
 - **1.** 20 240 packets for the 2.44 h gap; 25 300 packets with 25 % margin; 3.69 MiB at the largest packet size, inside the 4 MiB partition.
-- **2.** The full store is 1.64 MiB. LOW: 1136 s, 2.23 of the longest passes; HIGH: 126 s.
+- **2.** The full store is 1.64 MiB. LOW: 1139 s, 2.23 of the longest passes; HIGH: 126 s.
 - **3.** About 4096 × 10⁻³ ≈ 4 segments per transfer. Class 2 retransmits them automatically; class 1 delivers an incomplete file and leaves the repair to a new transfer or to S13 block requests.
 - **4.** With a large check limit and a small dump limit, a CRC mismatch over one check range cannot be localised from one dump: the ground needs many dumps (1 MiB / 1 KiB = 1024 for EOSAT-1's present values, S7-DR-25) to rebuild the CRC and find the bad octets, and the 16-bit length field of TC[6,9] cannot express the 1 MiB limit at all. Consistent values: a check limit equal to a small multiple of the dump limit and within 65 535 octets, for example 4096-octet dumps and 16 384-octet checks, declared once in `memory_map.yaml`.
 - **5.** About 297 upsets per day for 256 MiB. For 1 GiB, $N$ is four times larger and the rate scales as $\sqrt{N}$: about 594 per day.

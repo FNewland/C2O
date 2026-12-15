@@ -29,6 +29,7 @@ OVERRIDE = {
     "R18": ("finding", "Non-compliant: beacon at about 31 min; modified configuration or launch-provider waiver (V1-X16, V1-DR-02)"),
     "R25": ("finding", "Closed by the alternative of V1-X08 (battery-out system bake + separate battery bake) with a deviation from LSP-317 for the battery (V1-DR-03)"),
     "R27": ("finding", "Open: UHF beacon has two physical RF inhibits unless the deployment switches count as three (V1-DR-18)"),
+    "R04": ("closed", "Closed against the 100 Wh floor; the 6U specification states the same figure as a ceiling and S3 computes 100.8 Wh (V1-DR-20)"),
     "R05": ("closed", "Closed by analysis validated by the solar-array illumination test added to V05 (Chapter 2 revision)"),
     "R22": ("finding", "S1's stowed first-mode goal is 100 Hz, below 150 Hz: the requirement may not be met and the sine test is restored (V1-DR-12); closes on the measured signature"),
     "R23": ("finding", "Closed at the capped test temperatures, with the OBC cold shortfall (V1-DR-04), the two-zone chamber condition (V1-DR-13) and the cycle-count decision (V1-DR-14) recorded"),

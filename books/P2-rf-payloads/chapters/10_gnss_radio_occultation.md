@@ -228,6 +228,10 @@ Table 10.3 sets the requirements of an RO receiver against EOSAT-1's GPS receive
 
 *[Source: EOSAT-1 column from `manual/02_aocs.md` and `subsystems/obdh.yaml`; requirement column from Sections 10.3–10.5]*
 
+### 10.5.4 Export status of the receiver
+
+A GNSS receiver for occultation or reflectometry is bought and shipped under export control, and the entry that catches it depends on its features. On the multilateral dual-use list that Canada implements as Group 1 of its Export Control List, satellite navigation receivers are listed when they have government-service decryption or adaptive (null-steering) antennas (item 1-7.A.5); a receiver without either may still be controlled as a component specially designed for a spacecraft, and a US-origin receiver carries its US classification with it (L1 Chapter 8, where Problem 8.1 works the case). Many commercial receivers stop reporting above a set speed and altitude; whether the model bought has such limits, and how their removal for orbital use affects its classification, is to be confirmed with the vendor. The payload engineer's task is to obtain the vendor's written classification and origin for the exact model and firmware before the order, and to pass them to the compliance office; the determination is not the engineer's to make. The notice in the front matter applies. Chapter 11's reflectometry receiver raises the same questions.
+
 ---
 
 ## 10.6 Errors and quality control

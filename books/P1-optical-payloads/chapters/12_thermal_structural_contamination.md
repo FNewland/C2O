@@ -318,9 +318,9 @@ The external baffle cannot exclude the Earth itself. Everything between the edge
 
 ## 12.5 The payload ICD
 
-An interface control document records, for each interface between the payload and another subsystem, what each side provides and needs, with a value, its source and its verification. ECSS-E-ST-10 makes the ICD a configuration-controlled product of system engineering [ECSS-E-ST-10]. Table 12.5 is the thermal, structural and contamination part of the EOSAT-1 payload ICD, written from the analysis of this chapter. The electrical and data entries (power modes, telemetry, SpaceWire) come from Chapters 5 and 11.
+An interface control document records, for each interface between the payload and another subsystem, what each side provides and needs, with a value, its source and its verification. ECSS-E-ST-10 makes the ICD a configuration-controlled product of system engineering [ECSS-E-ST-10]. Table 12.5 is the thermal, structural and contamination part of the EOSAT-1 payload ICD, written from the analysis of this chapter. The electrical and data entries (power modes, telemetry, SpaceWire) come from Chapters 5 and 11, with one exception. The supply rail is listed here as ICD-EL-01, because finding P1-DR-18 of Chapter 1 left it to this ICD to state what the camera needs.
 
-**Table 12.5** — Payload ICD entries: thermal, structural, contamination and stray light. Method codes per ECSS-E-ST-10-02: A analysis, T test, I inspection, R review of design.
+**Table 12.5** — Payload ICD entries: thermal, structural, contamination and stray light, with the supply rail. Method codes per ECSS-E-ST-10-02: A analysis, T test, I inspection, R review of design.
 
 | ID | Interface | Requirement on the other side (or on the payload) | Value | Source | Method |
 |---|---|---|---|---|---|
@@ -341,10 +341,13 @@ An interface control document records, for each interface between the payload an
 | ICD-CC-03 | Payload–operations | Cooler off until platform commissioning complete; decontamination available | COM-010 after COM-009; `TCS_DECONTAMINATION_START` | O1 Ch. 15; `tc_catalog.yaml` | R |
 | ICD-SL-01 | Payload–AOCS/operations | Sun exclusion from the boresight in any imaging or calibration attitude, with the baffle length that provides it | ≥ 52.81° with a 53.6 mm baffle (§12.4) | `ch12_baffle.py` | A |
 | ICD-SL-02 | Payload–mission | Stray-light requirement for out-of-field Earth | set in Chapter 9 | Ch. 9 | T |
+| ICD-EL-01 | Payload–EPS | Supply rail at the camera's power connector | Regulated 5 V ± 250 mV at 1.5 A or more by the sister product's sheet (to be confirmed for the TriScape100); 1.1 A at the 5.5 W imaging load. The configuration defines no payload rail on the 24.0–33.6 V bus | [SIMERA-MS100]; `eps.yaml`; P1-DR-18 | R, T |
 
 *[Source: this chapter's scripts; configuration files as listed]*
 
 The ICD-SL-01 entry pairs an attitude constraint with a baffle length. A shorter baffle saves envelope: 25 mm, for instance, excludes the Sun only beyond 68.3°, which even nadir pointing does not quite guarantee and a rolled capture does not. If the operations side cannot promise 52.81°, the baffle must grow, and the 176.5 mm envelope sets the limit. Writing the entry this way makes the trade visible to both sides.
+
+ICD-EL-01 is an open entry, and it is in the table for that reason. The value in it is what the camera of the reference family asks for; the other side of the interface, the rail that the power system delivers on the switched payload line, has no value in `eps.yaml`, and the converter that would make 5 V from a 24.0 to 33.6 V bus is in no budget (P1-DR-18). The same comparison of a unit's stated input range with the bus has produced two more findings in the series, which the owner ruled on 15 December 2026 are to be taught as design-review findings with no design fix: the reference S-band transceiver is stated for 11 to 28 V and the iodine thruster for 12 to 28 V, and the bus is above 28 V whenever the battery is above 41.7 % state of charge (S8-DR-24, S3-DR-28 and S3-DR-29). An ICD supply row has the same content for every unit: the range the unit accepts, the range the bus delivers over the battery's whole window, and the test that shows the unit working at both ends.
 
 ## Summary
 
@@ -394,4 +397,4 @@ Focus sets the second thermal requirement. The 443 nm depth of focus of ±6.95 �
 
 ## Sources cited in this chapter
 
-ECSS-E-ST-31, ECSS-Q-ST-70-01, ECSS-E-HB-31-01-14, ECSS-E-ST-10-02, GEVS, IOCCG-13, ECSS-Q-ST-70-02, ECSS-Q-ST-70-71, ECSS-E-ST-10, SIMERA-TS100 (full entries, with URLs and the dates they were checked, in `SOURCES.md`). The editor's series baseline of shared EOSAT-1 values [EOSAT1_SERIES_BASELINE]. Volumes of this series cited by number: O1, *Spacecraft Mission Operations*; S1, *Spacecraft Structures*; S2, *Spacecraft Thermal Control*; S3, *Spacecraft Power Systems*; S4, *Attitude Determination and Control*; V1, *Assembly, Integration and Test*. EOSAT-1 configuration files and simulator models are cited where used.
+ECSS-E-ST-31, ECSS-Q-ST-70-01, ECSS-E-HB-31-01-14, ECSS-E-ST-10-02, GEVS, IOCCG-13, ECSS-Q-ST-70-02, ECSS-Q-ST-70-71, ECSS-E-ST-10, SIMERA-TS100, SIMERA-MS100 (full entries, with URLs and the dates they were checked, in `SOURCES.md`). The editor's series baseline of shared EOSAT-1 values [EOSAT1_SERIES_BASELINE]. Volumes of this series cited by number: O1, *Spacecraft Mission Operations*; S1, *Spacecraft Structures*; S2, *Spacecraft Thermal Control*; S3, *Spacecraft Power Systems*; S4, *Attitude Determination and Control*; V1, *Assembly, Integration and Test*. EOSAT-1 configuration files and simulator models are cited where used.

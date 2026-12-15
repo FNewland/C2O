@@ -16,3 +16,10 @@ tables:
     licence: "MIT (values are facts cited from public sources)"
     sha256: 49acd2d1eb0e0aa304ccd940bdde413a446a138499c7a56210324faeecc3967b
     date: 2026-12-04
+  thermal_classes:
+    file: thermal_classes.yaml
+    description: Thermal interface classes T0 to T4 with measured joint conductance ranges (where published) and capacities marked as estimates
+    source: "research file 11 sections A1, A1.2, A6 (15 December 2026): TU Delft two-board vacuum test, MinXSS correlation, AFRL guide Table 3.22"
+    licence: "MIT (values are facts cited from public sources; capacities are estimates)"
+    sha256: 221be249f52cbd75e5b9980e77fbddc46a35d4eb83132f4523bd8970dbff58b4
+    date: 2026-12-15

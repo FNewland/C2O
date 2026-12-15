@@ -4,12 +4,18 @@ title: Program Level Dispenser and CubeSat Requirements Document
 document: NASA Launch Services Program, LSP-REQ-317.01 Rev. B, 30 January 2014
 url: https://explorers.larc.nasa.gov/APMIDEX2016/MO/pdf_files/11_LSP-REQ-317_Rev_B_final.pdf
 licence: US government work
-checked: "2026-12-01 (read for books/V1 SOURCES no. 55)"
+checked: "2026-12-01 (read for books/V1 SOURCES no. 55); rows marked as extracted in research file 03 were added on 2026-12-15 and have status C"
 
 random:
   models:
+    qualification: {margin_db: 6.0, duration_s: 180, clause: "Table 1 CubeSat tests (MPE + 6 dB, 3 min/axis), as extracted in research file 03 section 4.4 (2026-12-15)", status: C}
     protoflight: {margin_db: 3.0, duration_s: 120, clause: "Table 1 CubeSat tests (MPE + 3 dB, 2 min/axis), as used in books/V1 analysis/ch03_test_levels.py", status: V}
+    acceptance: {margin_db: 0.0, duration_s: 60, clause: "Table 1 CubeSat tests (MPE, 1 min/axis), as extracted in research file 03 section 4.4 (2026-12-15)", status: C}
 shock:
+  models:
+    qualification: {margin_db: 6.0, clause: "Table 1 (MPE + 6 dB, three times in both directions of three axes), as extracted in research file 03 section 4.4", status: C}
+    protoflight: {margin_db: 3.0, clause: "Table 1 (MPE + 3 dB, once), as extracted in research file 03 section 4.4", status: C}
+    acceptance: {margin_db: 0.0, clause: "Table 1 (shock not applicable at acceptance; MPE entered so a level can be drawn), as extracted in research file 03 section 4.4", status: C}
   random_equivalent:
     clause: "Table 1 note 3 (random-equivalent shock: 3-sigma Miles response at Q = 10; above 2000 Hz the SRS is limited to 0.8 x f g, 50 in/s)"
     status: V
@@ -17,3 +23,8 @@ shock:
     q: 10.0
     above_hz: 2000.0
     limit_g_per_hz: 0.8
+thermal:
+  # CubeSat thermal vacuum bakeout (Table 1). Not a cycling route: the thermal case runner uses
+  # the gevs or ecss routes; these rows are read as rules.
+  bakeout: {value: {temperature_c: 70.0, dwell_h: 3.0, cycles: 1, pressure_torr: 1.0e-4, ramp_max_c_per_min: 5.0}, clause: "Table 1 (protoflight and acceptance: at least 70 degC for at least 3 h, one cycle), as extracted in research file 03 section 4.4", status: C}
+  bakeout_fallback: {value: {temperature_c: 60.0, dwell_h: 6.0}, clause: "Table 1 note (at least 60 degC for 6 h when 70 degC cannot be reached), as extracted in research file 03 section 4.4", status: C}

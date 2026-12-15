@@ -363,6 +363,11 @@ Inputs: `payload.yaml`, `orbit.yaml` (513 km, 503–530 km range from its commen
 | Knowledge term: Time-tag error (assumed 1 ms, GPS-disciplined) | 7.0 | m | ASSUMPTION |  |
 | Knowledge RSS (with alignment) | 50.3 | m |  | 1.51 GSD |
 | Knowledge RSS after in-flight alignment calibration | 33.7 | m |  | 1.01 GSD |
+| Variant: 30/200 arcsec tracker, across / about boresight | 74.6 / 133.0 | m | ASSUMPTION (AAC-ST200 figures as 1-sigma) | 30/6 x 14.9 = 74.6; 200/40 x 26.6 = 133 by hand |
+| Variant: 30/200 arcsec tracker, RSS after / before alignment calibration | 153.2 / 157.7 | m |  | 4.59 / 4.72 GSD |
+| Variant: no tracker, 0.3 deg knowledge, across / about boresight / RSS | 2686 / 718 / 2780 | m | ASSUMPTION (TENSOR-ADCS-MTQ listing) | 83 GSD |
+| Across-boresight knowledge that alone uses the 2 GSD of PLR-10 | 26.9 | arcsec | 2 GSD / h | 2 x 13.4 arcsec |
+| Imager current at a 5 V rail (P1-DR-18) | 1.1 | A | 5.5 W (`eps.yaml`) / 5 V (SIMERA-MS100, sister product; to be confirmed for the TriScape100) | hand |
 | Free-running clock drift (12 ppm) per day | 1.04 | s | obdh.yaml clock_drift_ppm_nominal | 7.3 km along track |
 | P7: pointing knowledge for 1 km | 0.112 | deg |  | 402 arcsec |
 | Image displacement for 0.1 deg | 895 | m | manual 06 Sec. 2.4 | 26.8 GSD |

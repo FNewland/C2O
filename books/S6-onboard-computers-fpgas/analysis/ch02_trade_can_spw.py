@@ -19,7 +19,7 @@ import yaml
 HERE = Path(__file__).resolve().parent
 CFG = HERE.parents[2] / "sim" / "configs" / "eosat1"
 hk = yaml.safe_load(open(CFG / "telemetry/hk_structures.yaml", encoding="utf-8"))
-OVERHEAD = 18
+OVERHEAD = 19   # 6 primary + 9 secondary + 2 SID + 2 CRC, as ch01_hk_data_rate.py (SID is two octets)
 
 # --- CAN frame arithmetic (classical CAN, 11-bit identifier) -------------------
 def can_frame_bits(n_bytes: int, worst_stuff: bool = True) -> int:

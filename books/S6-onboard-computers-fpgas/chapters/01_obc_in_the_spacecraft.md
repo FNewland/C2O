@@ -109,7 +109,7 @@ A verification matrix lists each requirement with its method, the level and stag
 
 ### 1.3.1 OBC-A and OBC-B, the watchdog and the dual CAN bus
 
-EOSAT-1 is a 6U Earth-observation CubeSat of 12.40 kg wet mass, flying an ocean-colour imager from a 513 km sun-synchronous orbit; volume O1 Chapter 2 describes the whole spacecraft. Its data handling subsystem is defined by manual 04 (`manual/04_obdh.md`, document EOSAT1-UM-OBDH-005 Issue 2.0), by the configuration file `subsystems/obdh.yaml` and by the simulator model `obdh_basic.py` that implements them. Figure 1.2 shows the OBC and its neighbours.
+EOSAT-1 is a 6U Earth-observation CubeSat of 12.378 kg wet mass, flying an ocean-colour imager from a 513 km sun-synchronous orbit; volume O1 Chapter 2 describes the whole spacecraft. Its data handling subsystem is defined by manual 04 (`manual/04_obdh.md`, document EOSAT1-UM-OBDH-005 Issue 2.0), by the configuration file `subsystems/obdh.yaml` and by the simulator model `obdh_basic.py` that implements them. Figure 1.2 shows the OBC and its neighbours.
 
 ![Figure 1.2](figures/out/fig_S6_01_2_obc_context.png)
 
@@ -140,34 +140,34 @@ Identifying these does not make the design wrong. It tells the reliability analy
 
 Seen from the board, a telecommand arrives as a stream of bits from the transceiver, is assembled into a transfer frame, checked, and turned into packets that the software dispatches. In the boot loader, only a restricted command set is accepted (boot the application, reboot, switch unit, select bus, inhibit boot, clear the reboot counter, a diagnostic, time set, parameter get and set, the first-contact power and antenna commands); all others are rejected with failure code 0x0006 (`manual/04_obdh.md` §3.2). That list is the hardware designer's minimum: whatever fails in the application, these commands must reach the boot loader.
 
-Telemetry flows the other way. Table 1.2 lists the eleven housekeeping structures of `telemetry/hk_structures.yaml` with the size of each packet on the wire. Each packet carries 18 octets of overhead: a 6-octet primary header [CCSDS-133.0-B-2], a 9-octet PUS secondary header holding a 6-octet time field, a 1-octet structure identifier (SID) and a 2-octet CRC (`smo_common/protocol/ecss_packet.py`). The largest packet, SID 2 AOCS, comes to 152 octets, which matches the figure the configuration uses to size the housekeeping store (`mcs/pus_services.yaml`) and so serves as an independent check of the overhead count.
+Telemetry flows the other way. Table 1.2 lists the eleven housekeeping structures of `telemetry/hk_structures.yaml` with the size of each packet on the wire. Each packet carries 19 octets of overhead: a 6-octet primary header [CCSDS-133.0-B-2], a 9-octet PUS secondary header holding a 6-octet time field, a 2-octet structure identifier (SID) and a 2-octet CRC (`smo_common/protocol/ecss_packet.py`, `smo_common/telemetry/tm_builder.py`). The largest packet, SID 2 AOCS, comes to 153 octets, the length the simulator's own packet builder produces (Chapter 5 §5.3.1). The comment that sizes the housekeeping store in `mcs/pus_services.yaml` still quotes 152 octets; Chapter 5 records the difference as finding S6-DR-10.
 
 **Table 1.2** — EOSAT-1 housekeeping structures: interval, parameter count, data octets, packet octets and bit rate. Computed by `analysis/ch01_hk_data_rate.py` from `telemetry/hk_structures.yaml`.
 
 | SID | Structure | Interval (s) | Parameters | Data (octets) | Packet (octets) | Rate (bit/s) |
 |---|---|---|---|---|---|---|
-| 1 | EPS | 1 | 52 | 86 | 104 | 832.0 |
-| 8 | EPS Power Management | 8 | 15 | 27 | 45 | 45.0 |
-| 2 | AOCS | 4 | 76 | 134 | 152 | 304.0 |
-| 3 | TCS | 60 | 18 | 31 | 49 | 6.5 |
-| 4 | Platform | 8 | 36 | 69 | 87 | 87.0 |
-| 5 | Payload | 8 | 29 | 56 | 74 | 74.0 |
-| 6 | TTC | 8 | 25 | 47 | 65 | 65.0 |
-| 7 | AOCS determination | 4 | 42 | 82 | 100 | 200.0 |
-| 9 | Propulsion | 8 | 23 | 40 | 58 | 58.0 |
-| 11 | Beacon | 30 | 7 | 10 | 28 | 7.5 |
-| 12 | GPS navigation | 8 | 12 | 40 | 58 | 58.0 |
-| | **All structures** | | | | | **1737.0** |
+| 1 | EPS | 1 | 52 | 86 | 105 | 840.0 |
+| 8 | EPS Power Management | 8 | 15 | 27 | 46 | 46.0 |
+| 2 | AOCS | 4 | 76 | 134 | 153 | 306.0 |
+| 3 | TCS | 60 | 18 | 31 | 50 | 6.7 |
+| 4 | Platform | 8 | 36 | 69 | 88 | 88.0 |
+| 5 | Payload | 8 | 29 | 56 | 75 | 75.0 |
+| 6 | TTC | 8 | 25 | 47 | 66 | 66.0 |
+| 7 | AOCS determination | 4 | 42 | 82 | 101 | 202.0 |
+| 9 | Propulsion | 8 | 24 | 44 | 63 | 63.0 |
+| 11 | Beacon | 30 | 7 | 10 | 29 | 7.7 |
+| 12 | GPS navigation | 8 | 12 | 40 | 59 | 59.0 |
+| | **All structures** | | | | | **1759.4** |
 
-*[Source: `telemetry/hk_structures.yaml`; packet overhead from `smo_common/protocol/ecss_packet.py`.]*
+*[Source: `telemetry/hk_structures.yaml`; packet overhead from `smo_common/protocol/ecss_packet.py` and `smo_common/telemetry/tm_builder.py`.]*
 
-With every structure enabled, the OBC generates 1 737.0 bit/s of housekeeping, or 18.76 MB per day. A second route gives the same figure: the structures produce 198 720 packets a day with a mean size of 94.4 octets. After separation only SIDs 1 and 11 are enabled (`simulation.yaml default_enabled_sids`), which gives 839.5 bit/s; the rest are switched on during commissioning.
+With every structure enabled, the OBC generates 1 759.4 bit/s of housekeeping, or 19.00 MB per day. A second route gives the same figure: the structures produce 198 720 packets a day with a mean size of 95.6 octets. After separation only SIDs 1 and 11 are enabled (`simulation.yaml default_enabled_sids`), which gives 847.7 bit/s; the rest are switched on during commissioning.
 
-Manual 04 §5 describes the same telemetry differently, as one rate per mode: 1 Hz packets of 256 octets in NOMINAL, 0.1 Hz packets of 128 octets in SAFE and 0.01 Hz packets of 64 octets in the boot loader. Those figures give 2 048.0 bit/s, 102.4 bit/s and 5.1 bit/s, or 22.12 MB, 1.11 MB and 0.06 MB per day. The NOMINAL figure is within 18 % of the configuration's total, so the manual's table works as a sizing summary.
+Manual 04 §5 describes the same telemetry differently, as one rate per mode: 1 Hz packets of 256 octets in NOMINAL, 0.1 Hz packets of 128 octets in SAFE and 0.01 Hz packets of 64 octets in the boot loader. Those figures give 2 048.0 bit/s, 102.4 bit/s and 5.1 bit/s, or 22.12 MB, 1.11 MB and 0.06 MB per day. The NOMINAL figure is within 16 % of the configuration's total, so the manual's table works as a sizing summary.
 
-The boot loader line is a different matter. The configuration's beacon (SID 11) is a 28-octet packet every 30 s, and its comment explains why: at the 1 kbit/s beacon rate, 30 s gives an operator 10 to 16 beacons in a typical pass while keeping the transmitter duty cycle low (`telemetry/hk_structures.yaml`). The manual's 0.01 Hz and 64 octets differ by a factor of 3.33 in rate and 2.3 in size. An operator planning a first-contact pass from the manual would expect about five beacons in an eight-minute pass; the spacecraft as configured sends sixteen. This is recorded as design-review finding **S6-DR-01**.
+The boot loader line is a different matter. The configuration's beacon (SID 11) is a 29-octet packet every 30 s, and its comment explains why: at the 1 kbit/s beacon rate, 30 s gives an operator 10 to 16 beacons in a typical pass while keeping the transmitter duty cycle low (`telemetry/hk_structures.yaml`). The manual's 0.01 Hz and 64 octets differ by a factor of 3.33 in rate and 2.2 in size. An operator planning a first-contact pass from the manual would expect about five beacons in an eight-minute pass; the spacecraft as configured sends sixteen. This is recorded as design-review finding **S6-DR-01**.
 
-> **S6-DR-01. Boot-loader beacon rate and size differ between manual 04 and the configuration.** Manual 04 §3.2 and §5: 0.01 Hz, 64 octets. `hk_structures.yaml` SID 11: 30 s, 28 octets (7 parameters). *Options:* (a) correct manual 04 to the configuration, which carries the documented rationale; (b) change the configuration to the manual, which triples the beacon interval in the mode where power is scarcest and removes the PA-status parameter. *Recommendation:* (a). *Analysis:* `analysis/ch01_hk_data_rate.py`.
+> **S6-DR-01. Boot-loader beacon rate and size differ between manual 04 and the configuration.** Manual 04 §3.2 and §5: 0.01 Hz, 64 octets. `hk_structures.yaml` SID 11: 30 s, 29 octets (7 parameters). *Options:* (a) correct manual 04 to the configuration, which carries the documented rationale; (b) change the configuration to the manual, which triples the beacon interval in the mode where power is scarcest and removes the PA-status parameter. *Recommendation:* (a). *Analysis:* `analysis/ch01_hk_data_rate.py`.
 
 ### 1.3.3 Worked example 1.1: requirements flow for the OBC
 
@@ -188,7 +188,7 @@ This example derives six hardware requirements for EOSAT-1's OBC from mission-le
 
 > **R-OBC-01.** The OBC shall execute the flight application with a CPU load not exceeding 50 % in NOMINAL mode and 85 % in any mode, measured over any 10 s window. *Achieved by the configured design:* 35 % NOMINAL, 55 % EMERGENCY. *Verification:* analysis (Chapter 3 budget) at PDR; test on the engineering model with flight software at CDR.
 
-**Step 2: storage.** The mission need is that no housekeeping is lost between two contacts. The measurable property is the time the HK store can hold telemetry before it starts to overwrite (it is circular). With all eleven structures enabled, the beacon included, the OBC generates 2.300 packets per second, so the 18 000-packet store holds 2.17 h (130 min) of history and uses 1.62 MiB of its 4 MiB partition. The longest contact gap is 79.3 min, so the store covers it by a factor of 1.64. The 4 MiB partition has room for 18 000 of the largest packet, as the configuration's comment intends.
+**Step 2: storage.** The mission need is that no housekeeping is lost between two contacts. The measurable property is the time the HK store can hold telemetry before it starts to overwrite (it is circular). With all eleven structures enabled, the beacon included, the OBC generates 2.300 packets per second, so the 18 000-packet store holds 2.17 h (130 min) of history and uses 1.64 MiB of its 4 MiB partition. The longest contact gap is 79.3 min, so the store covers it by a factor of 1.64. The 4 MiB partition has room for 18 000 of the largest packet, as the configuration's comment intends.
 
 > **R-OBC-02.** The OBC shall store all enabled housekeeping packets generated during the longest interval between ground contacts, 79.3 min, plus a margin of 50 %. *Achieved:* 130 min of history with all structures enabled (factor 1.64). *Verification:* review of design (memory map and store sizing); test (store fill and wrap in a hardware-in-the-loop run).
 
@@ -204,7 +204,7 @@ This example derives six hardware requirements for EOSAT-1's OBC from mission-le
 
 > **R-OBC-05.** Every EEE part on the OBC board shall tolerate a total ionising dose of at least 12 krad(Si) without parametric failure, demonstrated by test data on the part type or the procured lot. *Achieved:* processor 300 krad(Si); other parts to be shown. *Verification:* review of design (radiation data review per ECSS-Q-ST-60-15C [ECSS-Q-ST-60-15C-R1]); analysis (mission dose from a dose–depth curve, Chapter 7).
 
-**Step 6: temperature.** The mission need is that the OBC works across the board temperatures the thermal design produces. The ground limits for the OBC board are −20 °C and +70 °C red, −10 °C and +60 °C yellow (`mcs/limits.yaml`), and the on-board rule sends the OBC to safe mode at 65 °C. The hardware requirement must cover the red range with the acceptance and qualification margins that Chapter 14 applies.
+**Step 6: temperature.** The mission need is that the OBC works across the board temperatures the thermal design produces. The ground limits for the OBC board are −20 °C and +70 °C red, −10 °C and +60 °C yellow (`mcs/limits.yaml`), and the on-board rule sends the OBC to safe mode at 65 °C. These values disagree with the file that owns the OBC hot limit: by the author's ruling of 15 December 2026 that file is `tcs.yaml`, which warns at +50 °C and sets the limit at +60 °C (S2-DR-21). R-OBC-06 below was written against the +70 °C red value and is left as written; it covers the owning limit with 10 K to spare. The hardware requirement must cover the red range with the acceptance and qualification margins that Chapter 14 applies.
 
 > **R-OBC-06.** The OBC shall meet its performance requirements over a board temperature range of −20 °C to +70 °C, and survive non-operating from −30 °C to +80 °C. *Achieved:* to be shown by test. *Verification:* test (thermal vacuum and thermal cycling at unit level, Chapter 14).
 
@@ -223,7 +223,7 @@ The survival range in R-OBC-06 is an assumption of this example, set 10 K outsid
 | R-OBC-05 | Parts TID ≥ 12 krad(Si) (≥ 14 proposed, S6-DR-12) | processor 300 krad(Si) | R, A | Part, unit; qualification | Radiation data review (Ch 7, 13) |
 | R-OBC-06 | Operate −20 to +70 °C board | to be tested | T | Unit; qualification and acceptance | TV and thermal-cycling reports (Ch 14) |
 
-**Sanity checks.** The storage figure was computed two ways: packets per second from the intervals, and the byte count used against the 4 MiB partition; both are consistent, and the 18 000 × 152-octet worst case (2.74 MB) also fits the partition. The CPU demand is checked against the yellow limit in absolute terms: 85 DMIPS of allowed load against 35 DMIPS of demand is a ratio of 2.43, the same as the 143 % growth allowance computed from percentages. The time figure is checked by stepping the simulator's own clock rule for 86 400 one-second ticks, which gives the same 1.037 s per day (NUMBERS.md H1a).
+**Sanity checks.** The storage figure was computed two ways: packets per second from the intervals, and the byte count used against the 4 MiB partition; both are consistent, and the 18 000 × 153-octet worst case (2.75 MB) also fits the partition. The CPU demand is checked against the yellow limit in absolute terms: 85 DMIPS of allowed load against 35 DMIPS of demand is a ratio of 2.43, the same as the 143 % growth allowance computed from percentages. The time figure is checked by stepping the simulator's own clock rule for 86 400 one-second ticks, which gives the same 1.037 s per day (NUMBERS.md H1a).
 
 The requirements are hardware requirements, but several of them (throughput, recovery time, storage) can only be closed with the flight software present; S6 and S7 therefore share the engineering model. R-OBC-03's reliability figure rests on assumed failure rates; its value lies in the comparison between architectures that Chapter 2 makes, and it will change when the parts-count analysis of Chapter 13 replaces the assumption.
 
@@ -278,20 +278,20 @@ python3 books/S6-onboard-computers-fpgas/figures/scripts/fig_S6_01_1_function_ma
 
 The OBC decodes and executes telecommands, formats and stores telemetry, keeps time, runs control loops and autonomy, and detects and recovers from faults, on timescales from nanoseconds to years. Functions that must work when the processor is not running correctly (reset, watchdog, error correction, boot image selection) live in hardware or write-protected firmware; functions that evolve with operations live in flight software, which volume S7 covers. OBC requirements come from the payload data path, the control loops, the operations concept, the lifetime and the environment, and each must be paired with a verification method from the four ECSS defines.
 
-EOSAT-1's data handling subsystem is a cold-redundant pair of LEON3-FT computers (a GR712RC in this book) on an unswitchable power line, with a hardware watchdog and a dual CAN bus. Its housekeeping amounts to 1 737.0 bit/s with all structures enabled, and its 18 000-packet store holds 130 minutes of history against a 79.3-minute longest contact gap. Worked example 1.1 turned the mission inputs into six verifiable requirements on throughput, storage, availability, time, dose and temperature, and showed which ones the configured design already meets. The data handling subsystem retains single points of failure in the shared power line, the unit-selection logic, any shared watchdog and common-mode bus faults. The manual and the configuration disagree on the boot loader beacon (finding S6-DR-01), on the watchdog timeout and on the clock drift; the configuration values are used throughout.
+EOSAT-1's data handling subsystem is a cold-redundant pair of LEON3-FT computers (a GR712RC in this book) on an unswitchable power line, with a hardware watchdog and a dual CAN bus. Its housekeeping amounts to 1 759.4 bit/s with all structures enabled, and its 18 000-packet store holds 130 minutes of history against a 79.3-minute longest contact gap. Worked example 1.1 turned the mission inputs into six verifiable requirements on throughput, storage, availability, time, dose and temperature, and showed which ones the configured design already meets. The data handling subsystem retains single points of failure in the shared power line, the unit-selection logic, any shared watchdog and common-mode bus faults. The manual and the configuration disagree on the boot loader beacon (finding S6-DR-01), on the watchdog timeout and on the clock drift; the configuration values are used throughout.
 
 ---
 
 ## Problems
 
 **1.1** Using the mode table of manual 04 §5, compute the housekeeping volume per day in NOMINAL and in SAFE mode. Compare the NOMINAL figure with the total for all structures in Table 1.2.
-*Answer:* NOMINAL 22.12 MB/day; SAFE 1.11 MB/day; Table 1.2 gives 18.76 MB/day, so the manual's NOMINAL figure is 18 % higher.
+*Answer:* NOMINAL 22.12 MB/day; SAFE 1.11 MB/day; Table 1.2 gives 19.00 MB/day, so the manual's NOMINAL figure is 16 % higher.
 
 **1.2** Allocate each function to hardware, boot firmware or flight software, and give a one-line reason: (a) detection of a double-bit error in SDRAM; (b) the decision to switch to safe mode after an over-temperature; (c) acceptance of a new application image when the application is corrupt; (d) the 1 Hz sampling of the battery voltage; (e) holding the processor in reset until the supply rails are within tolerance; (f) the time tag on a housekeeping packet; (g) recovery from an I²C bus held low by a slave; (h) the CRC check of a telecommand frame while the application is running.
 *Answer:* (a) hardware (memory controller, must act per access); (b) flight software (rule set changes in operations); (c) boot firmware (must work with the application broken); (d) flight software, using hardware bus controllers; (e) hardware (reset supervisor); (f) hardware counter read by software; (g) software-driven recovery sequence on a hardware controller (Chapter 6); (h) hardware or firmware decoder, so that it also works in the boot loader.
 
 **1.3** EOSAT-1's TCS structure (SID 3) is sent every 60 s. If the thermal engineers ask for it every 8 s, what is its new bit rate and the new total for all structures?
-*Answer:* 49.0 bit/s instead of 6.5 bit/s; total 1 779.5 bit/s.
+*Answer:* 50.0 bit/s instead of 6.7 bit/s; total 1 802.7 bit/s.
 
 **1.4** The attitude engineers ask for SIDs 2 and 7 every 2 s instead of 4 s. With all application structures enabled, how many hours of history does the 18 000-packet HK store hold? Does it still meet R-OBC-02?
 *Answer:* 2.767 packets/s, 1.81 h (109 min); R-OBC-02 needs 1.5 × 79.3 = 119 min, so it no longer does.

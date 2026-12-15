@@ -4,6 +4,9 @@
 
 components:
   - id: ss-solarmems-nanossoc-d60
+    i2c_address: 0x60   # I2C variant only; the bus is fixed at purchase
+    i2c_address_source: "extracted from open driver code (research note 09); default address, confirm with the ICD of the ordered unit"
+    review: {status: to_confirm, document: "Solar MEMS nanoSSOC-D60 technical specification", note: "research reads 6.2 g, 43 x 14 x 5.9 mm, below 76 mW, -30 C lower limit, and one of UART, I2C or SPI fixed at purchase"}
     name: nanoSSOC-D60
     manufacturer: Solar MEMS
     category: sun_sensor
@@ -24,6 +27,7 @@ components:
     notes: Ultra-compact digital sun sensor, widely used
 
   - id: ss-solarmems-nanossoc-a60
+    review: {status: to_confirm, document: "Solar MEMS nanoSSOC-A60 technical specification", note: "research reads below 7 mW and a -30 C lower limit; the record holds 20 mW"}
     name: nanoSSOC-A60
     manufacturer: Solar MEMS
     category: sun_sensor
@@ -64,6 +68,7 @@ components:
     notes: Coarse sun sensor, typically 6x for full sphere coverage
 
   - id: ss-hyperion-ss200
+    review: {status: to_confirm, document: "the maker datasheet (the research value is from the NASA state-of-the-art report)", note: "research reads 3 g and 0.04 W; the record holds 35 g and 0.15 W"}
     name: SS200
     manufacturer: Hyperion Technologies
     category: sun_sensor
@@ -84,6 +89,7 @@ components:
     notes: Fine sun sensor for precision pointing
 
   - id: ss-cubespace-cubesense
+    review: {status: to_confirm, document: "CubeSpace CubeSense Gen 1 brochure", note: "research reads -10 to +60 C for Gen 1; the record holds -40 to +85 C"}
     name: CubeSense
     manufacturer: CubeSpace
     category: sun_sensor

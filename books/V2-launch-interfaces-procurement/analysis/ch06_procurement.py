@@ -28,14 +28,14 @@ def rec(k, v, unit="", note=""):
     R[k] = {"value": v, "unit": unit, "note": note}
 
 
-M_WET = 12.40           # kg, prop.yaml (H1a)
+M_WET = 12.378          # kg, prop.yaml (H1a): 12.0 dry + 0.378 iodine
 M_SLOT = 16.0           # kg, EXOpod Nova 6UXL allowance (X1)
 
 # ---------------------------------------------------------------- A price
 P_SOA, M_SOA = 350e3, 50.0          # [SOA26] 10.x Transporter price point
 ppk = P_SOA / M_SOA
 rec("A.price_per_kg_SOA26", round(ppk), "USD/kg", "350k / 50 kg")
-rec("A.prorata_wet", round(ppk * M_WET, -2), "USD", "12.40 kg x price per kg")
+rec("A.prorata_wet", round(ppk * M_WET, -2), "USD", "12.378 kg x price per kg")
 rec("A.prorata_slot", round(ppk * M_SLOT, -2), "USD", "16.0 kg allowance x price per kg")
 # [ASSUMPTION A6-1] integrated 6UXL dispenser slot price, including integrator
 # services (dispenser, mission management, launch-site support): triangular

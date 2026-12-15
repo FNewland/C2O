@@ -37,14 +37,14 @@ Independent checks: own log-log integration 5.568 / 6.784 grms vs tool and publi
 | prob.flat_0.04_20_2000 | 8.9 | grms | sqrt(0.04 x 1980) |
 | prob.flat_tool_check | 8.9 | grms |  |
 | prob.two_launcher_envelope | 5.85 | grms | envelope of RPUG MPE and an illustrative second MPE (5.39 grms) |
-| qs.axial_force | 1216 | N | 12.40 kg x 10 g |
-| qs.lateral_force | 2067 | N | 12.40 kg x 17 g |
-| qs.rail_end_stress | 7.2 | MPa | four 6.5 x 6.5 mm rail ends; S1 H6.7 7.20 MPa |
+| qs.axial_force | 1214 | N | 12.378 kg x 10 g |
+| qs.lateral_force | 2064 | N | 12.378 kg x 17 g |
+| qs.rail_end_stress | 7.18 | MPa | four 6.5 x 6.5 mm rail ends; S1 H6.7 7.20 MPa |
 | qs.rail_end_MoS_yield | 41.0 | - | [ASSUMPTION sy = 503 MPa, 7075 typical]; yield design factor 1.65 (S1 H6.2); agrees with S1 H6.7 MoS_y = 41 |
 | qs.rail_end_ratio_unfactored | 69.0 | - | allowable/applied - 1 without factors |
 | qs.lateral_over_clamp_min | 1.44 | - | lateral limit load / EXOpod 6U clamp force at minimum rail size (1431 N) |
 | qs.lateral_over_clamp_max | 0.47 | - | at maximum rail size (4365 N) |
-| prob.axial_per_rail | 304 | N |  |
+| prob.axial_per_rail | 303 | N |  |
 | sine.disp_peak_1.5g_5Hz | 14.9 | mm | x = a/(2 pi f)^2 |
 | sine.disp_peak_1.5g_10Hz | 3.73 | mm | x = a/(2 pi f)^2 |
 | sine.disp_peak_1.5g_100Hz | 0.04 | mm | x = a/(2 pi f)^2 |

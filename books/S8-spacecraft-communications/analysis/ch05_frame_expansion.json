@@ -19,8 +19,10 @@
  },
  "transition_density_idle": 0.04000392195313266,
  "transition_density_randomised": 0.4976958525345622,
- "hk_channel_bps_s1": 1587.7032520325201,
- "hk_channel_bps_with_asm": 1592.6842818428186,
+ "hk_packet_bps": 1759.4,
+ "hk_comment_bps_stale": 1378.5,
+ "hk_channel_bps_s1": 2026.409214092141,
+ "hk_channel_bps_with_asm": 2032.7665763324303,
  "rs_overhead_pct": 14.34977578475336,
  "rungs": [
   {

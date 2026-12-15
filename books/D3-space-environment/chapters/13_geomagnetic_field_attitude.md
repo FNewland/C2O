@@ -230,7 +230,7 @@ $$\boldsymbol\tau_\mathrm{res} = \mathbf m_\mathrm{res}\times\mathbf B$$
 
 which rotates with the field and is therefore mostly cyclic at twice the orbital frequency in an Earth-pointing spacecraft. It disturbs the attitude, loads the wheels cyclically and biases the magnetometer if the sensor sits near a source.
 
-EOSAT-1's configuration gives $\mathbf m_\mathrm{res}$ = [0.008, −0.005, 0.006] A·m², a magnitude of 0.0112 A·m² (`aocs.yaml`). Along the IGRF-14 track the torque it produces ranges from 4.2 × 10⁻⁸ to 5.20 × 10⁻⁷ N·m with an RMS of 3.42 × 10⁻⁷ N·m. The bound $|\mathbf m_\mathrm{res}||\mathbf B|$ lies between 2.05 × 10⁻⁷ and 5.79 × 10⁻⁷ N·m, and the configuration's comment, "about 5 × 10⁻⁷ N·m", agrees with the upper end.
+EOSAT-1's configuration gives $\mathbf m_\mathrm{res}$ = [0.008, −0.005, 0.006] A·m², a magnitude of 0.0112 A·m² (`aocs.yaml`). Along the IGRF-14 track the torque it produces ranges from 4.2 × 10⁻⁸ to 5.20 × 10⁻⁷ N·m with an RMS of 3.42 × 10⁻⁷ N·m. The bound $|\mathbf m_\mathrm{res}||\mathbf B|$ lies between 2.05 × 10⁻⁷ and 5.79 × 10⁻⁷ N·m, and the configuration's comment, "about 5 × 10⁻⁷ N·m", agrees with the upper end. A residual dipole of 0.011 A·m² is low for a spacecraft built from catalogue units. Published measurements on two nanosatellites gave 142 and 80 mA·m² as delivered and 4 and 17 mA·m² after demagnetisation [INTA-MAG], so the configured value has been reached on measured units only after a demagnetisation step; whether EOSAT-1 needs one is to be confirmed by measurement (V1, *Assembly, Integration and Test*).
 
 ### 13.4.2 A residual-dipole budget
 

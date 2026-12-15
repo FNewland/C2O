@@ -85,6 +85,11 @@ are noted per tool.
   re-run with the bridge in the loop must pass unchanged.
 - **Chapters.** 4, 6, 15, App. E. **Overlap.** V1 *Assembly, Integration and Test* (HIL and EGSE): agree that S7
   owns SIL, V1 owns HIL with flight hardware.
+- **Unit stubs (added 2026-12-15).** For purchased units the subsystem side of the bridge is a set of simulator
+  stubs generated from unit protocol descriptions (Ch. 4 §4.8, Ch. 15 §15.6.5). The descriptions, the unit-class
+  interfaces and the transaction patterns would be read from the GenCube core (`gencube.core`, protocol record
+  `gencube.protocol/1`) when it is installed; the bridge, the PUS mapping and the test runner stay this tool's own.
+  `fswlab` must keep working without GenCube: EOSAT-1's generic units need no stubs.
 
 ### 2.5 Analysis scripts in this volume (not tools)
 

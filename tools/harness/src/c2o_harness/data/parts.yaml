@@ -76,6 +76,48 @@ connectors:
     insertion_loss_db: {value: 0.1, status: project, source: "books/S8 Ch. 12 assumption, applied to MMCX"}
     mass_kg_by_size: {status: estimate, source: "engineering estimate", values: {1: 0.001}}
 
+  # Families of bought CubeSat boards and units (added 2026-12-15). No electrical value is
+  # entered until it has been read in the maker's document named in document_to_read, so a
+  # case cannot select one of these rows yet: the tool stops and names the document. A unit's
+  # own pin table is given in the case (connector key pins) or read from a part record; no
+  # vendor pin table is held in this file.
+  pc104-header:
+    standard: "PC/104-style CubeSat stack header, 2 x 26 contacts per header (H1, H2), 2.54 mm pitch"
+    layout: dual_row
+    sizes: [52, 104]
+    status: C
+    document_to_read: "Samtec ESQ-126 and SSQ-126 series data sheets (current rating with all contacts powered, withstanding voltage, contact resistance); research file 10 section B1.3 records about 2.3 A per pin with every pin powered, second-hand"
+    contact_rating_A: {value: null, status: C, source: "not entered; see document_to_read"}
+    dwv: {value: null, form: ac_rms, status: C, source: "not entered; see document_to_read"}
+    ir_min_ohm: {value: null, status: C, source: "not entered; see document_to_read"}
+    contact_resistance_ohm: {value: null, status: C, source: "not entered; see document_to_read"}
+    working_voltage_V: {value: null, status: C, source: "not set"}
+    mass_kg_by_size: {status: estimate, source: "not entered", values: {}}
+  wire-to-board-1.25:
+    standard: "latching wire-to-board family, 1.25 mm pitch, single row (the family research files 05 to 07 find on most bought units)"
+    layout: single_row
+    sizes: [2, 3, 4, 5, 6, 8, 10, 12, 15]
+    status: C
+    document_to_read: "the product specification of the family fitted to the unit (for example Molex PicoBlade or Pico-Lock): current rating per circuit by wire gauge, withstanding voltage, contact resistance"
+    contact_rating_A: {value: null, status: C, source: "not entered; see document_to_read"}
+    dwv: {value: null, form: ac_rms, status: C, source: "not entered; see document_to_read"}
+    ir_min_ohm: {value: null, status: C, source: "not entered; see document_to_read"}
+    contact_resistance_ohm: {value: null, status: C, source: "not entered; see document_to_read"}
+    working_voltage_V: {value: null, status: C, source: "not set"}
+    mass_kg_by_size: {status: estimate, source: "not entered", values: {}}
+  dual-row-1.25:
+    standard: "latching high-reliability dual-row family, 1.25 mm pitch (for example Harwin Gecko G125, named in research file 05 for several units)"
+    layout: dual_row
+    sizes: [6, 10, 12, 16, 20, 26, 34, 50]
+    status: C
+    document_to_read: "the maker's component specification for the family: current rating per contact, withstanding voltage, contact resistance"
+    contact_rating_A: {value: null, status: C, source: "not entered; see document_to_read"}
+    dwv: {value: null, form: ac_rms, status: C, source: "not entered; see document_to_read"}
+    ir_min_ohm: {value: null, status: C, source: "not entered; see document_to_read"}
+    contact_resistance_ohm: {value: null, status: C, source: "not entered; see document_to_read"}
+    working_voltage_V: {value: null, status: C, source: "not set"}
+    mass_kg_by_size: {status: estimate, source: "not entered", values: {}}
+
 wire:
   # Hook-up wire for the mass roll-up. Conductor mass is computed from the AWG law and the
   # copper density (NIST HB100 Table 12 route); insulation is an annulus out to the ECSS

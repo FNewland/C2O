@@ -20,7 +20,8 @@ problems. Target 9–16 chapters plus appendices, roughly 70 000–120 000 words
 ## 2. The flight example: EOSAT-1
 
 Every volume uses **EOSAT-1**, the 6U Earth-observation CubeSat (513 km SSO, 97.39°,
-ocean-colour imager, 12.0 kg dry / 12.40 kg wet) flown on the open simulator in `sim/`.
+ocean-colour imager, 12.0 kg dry / 12.378 kg wet; see
+`EOSAT1_SERIES_BASELINE.md` for the value in force) flown on the open simulator in `sim/`.
 
 - Authoritative values: `sim/configs/eosat1/` (subsystems/*.yaml, orbit.yaml, mission.yaml,
   geometry.yaml, telemetry, procedures), the subsystem manuals in
@@ -33,6 +34,11 @@ ocean-colour imager, 12.0 kg dry / 12.40 kg wet) flown on the open simulator in 
   them few and well argued.
 - Use real, openly documented CubeSat hardware (datasheets that are publicly downloadable)
   where a part must be named, and say which.
+- Print no vendor pin tables and no vendor command sets. Name the part, the document and its
+  revision instead. The GenCube neutral profile pins and the common pins of ISO 17981 may be
+  printed, and LibreCube and OreSat may be named as open examples.
+- Include no vendor-restricted data and no export-controlled technical data.
+- A second, buildable example built with GenCube is planned; EOSAT-1 stays the teaching example.
 
 ## 3. Sources: open first, every reference checked
 
@@ -117,8 +123,27 @@ books/<ID>-<slug>/
   figures/scripts/      one script per figure; figures/out/ for the PNG/SVG they write
 ```
 
-Front matter: title page text, preface (who it is for, how to read it, what EOSAT-1 is,
-how it connects to D1/O1 and the other volumes), and "Using this book with the C2O tools".
+Front matter: title page text, the legal notice (below), preface (who it is for, how to read
+it, what EOSAT-1 is, how it connects to D1/O1 and the other volumes), and "Using this book
+with the C2O tools".
+
+**Legal notice (required).** Every volume carries the series legal notice in its front matter,
+directly after the title page text and before the preface, under its own first-level heading
+`# Notice` (the draft build drops everything above the first heading after the title, so the
+notice needs its own). The text is the same in every volume and is kept between the two HTML
+comment markers, each on its own line, so that a script can replace it; do not reword it in a
+volume. An English edition prints the English paragraph without the "EN:" label and the
+quotation marks; a French edition prints the French paragraph the same way. A chapter section that states law,
+licensing, spectrum or export rules may point to the notice in one sentence. The French text
+goes in the French edition in the same place; a volume with no French edition carries the
+English paragraph only. The author approved this wording on 15 December 2026:
+
+<!-- legal-notice:v1 -->
+EN: "Notice. This material is provided for education. Its statements about law, licensing, spectrum, export control and other regulatory matters give the author's understanding on the date of writing. They are not legal advice, they are not guaranteed to be correct or current, and no legal or export-control office has reviewed them. Before acting on any of them, read the current text of the law or procedure and confirm with the authority concerned."
+
+FR: « Avis. Ce document est fourni à des fins de formation. Ses énoncés sur le droit, les licences, le spectre, le contrôle des exportations et les autres questions réglementaires présentent la compréhension de l'auteur à la date de rédaction. Ils ne constituent pas un avis juridique, leur exactitude et leur actualité ne sont pas garanties, et aucun service juridique ou de contrôle des exportations ne les a examinés. Avant d'agir sur la base de l'un d'eux, lisez le texte en vigueur de la loi ou de la procédure et vérifiez auprès de l'autorité compétente. »
+<!-- /legal-notice:v1 -->
+
 Back matter: About This Book, Licence, Acknowledgement of Generative AI, Colophon, modelled
 on O1's `chapters/99_back_matter.md` (adapt, do not copy facts that differ).
 
@@ -136,5 +161,7 @@ problems, and the tool's validation cases appear in an appendix. The tool map is
   other volumes, `sim/`, `books/kit/` or the series register. Never run git commit or push.
 - Work in files, chapter by chapter, so a stopped run leaves usable output. Update CHANGES.md
   at the end of each pass.
-- English only for now; French follows after the author's review.
+- English only for now; French follows after the author's review. The target is a French
+  mirror of every volume under `<volume>/fr/chapters/` with the same file names, as D1 has.
+  Where a French copy of a file already exists, make every change in both.
 - If the plan and a chapter disagree, the chapter wins and you update the plan.

@@ -126,6 +126,10 @@ components:
     notes: High-rate X-band SDR for NASA science missions
 
   - id: txrx-thales-xlink
+    # Part name not found in the research of December 2026 (15e, K-09 / K-14): hidden from part
+    # lists by default (owner ruling 7); kept here so that stored studies still resolve the id.
+    name_unconfirmed: true
+    review: {status: to_confirm, document: "the maker's current catalogue", note: "'X-Link' by Thales Alenia Space was not found; XLink-X is an IQ Spacecom product"}
     name: X-Link
     manufacturer: Thales Alenia Space
     category: transponder
@@ -166,6 +170,10 @@ components:
 
   # --- Ka-Band ---
   - id: txrx-kongsberg-sdp-ka
+    # Part name not found in the research of December 2026 (15e, K-09 / K-14): hidden from part
+    # lists by default (owner ruling 7); kept here so that stored studies still resolve the id.
+    name_unconfirmed: true
+    review: {status: to_confirm, document: "the maker's current catalogue", note: "'SDPT-KA' was not found; Kongsberg Satellite Services operates ground stations"}
     name: SDPT-KA
     manufacturer: Kongsberg Satellite Services
     category: transponder
@@ -303,6 +311,9 @@ components:
     notes: Up to 210 Mbps, integrated X-band antenna
 
   - id: txr-isis-trxvu
+    gencube_ref: isispace.trxvu
+    i2c_address: [0x60, 0x61]   # receiver, transmitter
+    i2c_address_source: "extracted from open driver code (research note 09); default address, confirm with the ICD of the ordered unit"
     name: TRXVU VHF/UHF
     manufacturer: ISISPACE
     category: transponder
@@ -331,17 +342,29 @@ components:
     manufacturer: ISISPACE
     category: transponder
     cgp: {status: not_listed}
-    mass_kg: 0.200
+    mass_kg: 0.132          # TXS2 datasheet (was 0.200)
     form_factor: PC/104
     cost_keur: 15
     trl: 9
     performance:
-      frequency_mhz: 2400
+      frequency_mhz: 2245     # centre of the 2200-2290 MHz transmit band (was 2400, outside the band)
+      frequency_range_mhz: [2200, 2290]
+      supply_voltage_v: [7, 20]
+      standby_power_w: 1.6
       band: S
       data_rate_bps: 4300000
-      tx_power_dbm: 27
-    power_w: 5.0
+      tx_power_dbm: 33        # the power figure below is at 33 dBm (was 27)
+    power_w: 14.0           # about 13 to 14 W at 33 dBm; upper figure kept (was 5.0)
     interfaces: [I2C, LVDS]
+    i2c_address: [0x45, 0x46]
+    i2c_address_source: "extracted from open driver code (research note 09); default addresses, confirm with the ICD of the ordered unit"
+    gencube_ref: isispace.txs-txs2-s-band-transmitter
+    sources:
+      - https://www.isispace.nl/wp-content/uploads/2023/02/ISIS-TXS2-DSH-0001-TXS2_Datasheet-02_02.pdf
+    notes: >-
+      Values corrected 2026-12-15 from the ISISPACE TXS2 datasheet (ISIS-TXS2-DSH-0001): 2200 to
+      2290 MHz, 132 g, 7 to 20 V, about 13 to 14 W at 33 dBm, standby about 1.6 W, LVDS payload data
+      and I2C housekeeping. The record's name is the earlier TxS; the values are the TXS2's.
 
   - id: txr-endurosat-uhf-ii
     name: UHF Transceiver II

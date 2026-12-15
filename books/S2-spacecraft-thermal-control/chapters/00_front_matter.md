@@ -7,6 +7,12 @@ language: en
 toc: true
 ---
 
+# Notice
+
+<!-- legal-notice:v1 -->
+Notice. This material is provided for education. Its statements about law, licensing, spectrum, export control and other regulatory matters give the author's understanding on the date of writing. They are not legal advice, they are not guaranteed to be correct or current, and no legal or export-control office has reviewed them. Before acting on any of them, read the current text of the law or procedure and confirm with the authority concerned.
+<!-- /legal-notice:v1 -->
+
 # How to Use This Book
 
 This is an open textbook on the thermal control of a small spacecraft: how to keep every unit on board inside its allowable temperature range, in every phase and mode of the mission, with nothing but radiation and conduction to move heat. It is written for final-year undergraduates, graduate students and early-career engineers who have met spacecraft design and now want to do the work of a thermal engineer: set the thermal requirements, predict the orbital environment, build and solve a thermal mathematical model, choose and size coatings, insulation, radiators and heaters, set uncertainty and margins, plan and run thermal-balance and thermal-vacuum tests, correlate the model to the test, and hand the operations team the limits, heater logic and predictions it will fly with.

@@ -126,7 +126,7 @@
     "EPS",
     "TT&C",
     "E",
-    "ttc_rx 1.5 W always on; ttc_tx 5/11 W",
+    "ttc_rx 1.5 W always on; ttc_tx 5/11 W; bus 24.0-33.6 V against 11-28 V stated for the reference transceiver (D2-DR-22)",
     "eps.yaml"
    ],
    [
@@ -166,7 +166,7 @@
     "EPS",
     "PROP",
     "E",
-    "prop line: firing 60 W + reservoir heater 20 W + PPU 2 W; rating 82 W, trip 4.0 A",
+    "prop line: firing 60 W + reservoir heater 20 W + PPU 2 W; rating 82 W, trip 4.0 A; bus 24.0-33.6 V against 12-28 V stated for the unit (D2-DR-21)",
     "prop.yaml; simulation.yaml"
    ],
    [
@@ -270,7 +270,7 @@
     "TCS",
     "OBDH",
     "T",
-    "obc-structure 0.6 W/K",
+    "obc-structure 0.6 W/K (assumed, not measured; D2-DR-23)",
     "tcs.yaml"
    ],
    [
@@ -376,8 +376,8 @@
     "S/C",
     "Dispenser",
     "E",
-    "separation switch; quiet period 1800 s",
-    "simulation.yaml"
+    "three separation switches and RBF pin (series inhibit chain, V2); quiet period 1800 s configured against 2700 s in CDS 2.4.5: non-compliant, finding owned by V2 and V1",
+    "simulation.yaml; CDS; V2 Ch 10"
    ],
    [
     "IF-SC-GS-01",
@@ -435,6 +435,28 @@
  "MCO": {
   "factor": 4.4482216152605,
   "missing_pct": 77.51910569002895
+ },
+ "5D": {
+  "prop": {
+   "unit_min_v": 12.0,
+   "unit_max_v": 28.0,
+   "shed_v": 26.1,
+   "soc_shed": 21.87500000000001,
+   "soc_top": 41.66666666666666,
+   "band_pts": 19.791666666666647,
+   "over_v": 5.600000000000001,
+   "in_range_at_nominal": false
+  },
+  "ttc_tx": {
+   "unit_min_v": 11.0,
+   "unit_max_v": 28.0,
+   "shed_v": 27.2,
+   "soc_shed": 33.33333333333332,
+   "soc_top": 41.66666666666666,
+   "band_pts": 8.333333333333336,
+   "over_v": 5.600000000000001,
+   "in_range_at_nominal": false
+  }
  },
  "problems": {
   "P1": [

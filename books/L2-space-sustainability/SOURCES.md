@@ -140,8 +140,15 @@ but the file itself was not opened.
     https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/2486
     Open. 2026-12-01 [V] (D4, D5, D10, D11 confirmed); 2026-12-03 [V] (reviewer: D19 read on the page,
     updated conditions apply to existing and new licences, limited to satellites launched two years after
-    publication; annex condition of licence on controlled re-entry within five years with ≥ 90 % success read). *Canadian five-year rule, 90 % disposal probability, SSA registration.
-    Chapters 4, 13, 15.*
+    publication; annex condition of licence on controlled re-entry within five years with ≥ 90 % success read);
+    2026-12-15 [V] (read first-hand for this volume, stored copy of 2026-12-08; header April 2026, page modified
+    2026-06-23): D1 (assessment at or within 30 km), D2 (DAS, DRAMA, MASTER accepted), D3 (updated plan on
+    change), D6 ("over the operational life": below 0.001 for objects over 10 cm, below 0.01 for debris under
+    10 cm), D7, D8 (procedures, "thresholds for action"), D9 (10 cm in the smallest dimension, deployables
+    excluded), D12 to D18, D20 (case-by-case waivers under CPC-2-6-02 s. 5.1.9). No casualty threshold, no
+    passivation requirement and no manoeuvre timing in the text read. D15's decision text says "above 600 km";
+    its paragraph 174 says "600 km or more". *Canadian five-year rule, 90 % disposal probability, SSA
+    registration, collision limits, minimum size. Chapters 3, 4, 9, 13, 15.*
 
 17. **ECSSE100004** — ECSS, *ECSS-E-ST-10-04C Rev.1 — Space environment*, 15 June 2020.
     https://ecss.nl/standard/ecss-e-st-10-04c-rev-1-space-environment-15-june-2020/
@@ -528,3 +535,16 @@ Defense Squadron spaceflight safety handbook; IAU CPS; ITU-R RA.769-2 recommenda
 ISO 14040/14044 records (closed; further reading); Wilson and Vasile's space LCA papers;
 public datasheets of the drag sails in SSTSOA2026 (the LMP-103S module item lapsed with the change of propulsion on 2026-12-04);
 ESSB-ST-U-007 Issue 1 Rev. 1 change log; the Zero Debris Charter text.
+
+## Additions of 2026-12-15 (GenCube review, findings L2-101 to L2-108)
+
+73. **ISEDSPB00726** — Innovation, Science and Economic Development Canada, *Consultation on Legislative
+    and Regulatory Modernization for Space Activities*, SPB-007-26, October 2026 (page modified 2026-10-20).
+    https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/learn-more/key-documents/consultations/consultation-legislative-and-regulatory-modernization-space-activities
+    Open. 2026-12-15 [V] (stored copy of 2026-12-06): comments by 21 December 2026 (para. 87); debris
+    mitigation, collision avoidance and disposal to move from spectrum licences to a Space Act (paras 40–41,
+    78); one licence per mission (para. 55); liability and insurance authority (para. 66); existing processes
+    continue (paras 43–44). *Pending Canadian law. Chapter 13.*
+
+Entry 16 (ISEDSMSE00926) was re-read on the same day; see its note. The key number 73 is provisional: the
+editor should renumber if another pass has used it.

@@ -4,6 +4,8 @@
 
 components:
   - id: rw-cubew-small
+    review: {status: to_confirm, document: "CubeSpace Gen 2 actuators brochure", note: "duplicate of rw-cubespace-cubewheel-small, which cites its source; 0.75 W and 2 mNms here against 0.15 W and 1.77 mNms in the sourced record"}
+    superseded_by: rw-cubespace-cubewheel-small
     name: CubeWheel Small
     manufacturer: CubeSpace
     category: reaction_wheel
@@ -22,6 +24,8 @@ components:
     notes: Smallest commercially available reaction wheel for 1U CubeSats
 
   - id: rw-cubew-medium
+    review: {status: to_confirm, document: "CubeSpace Gen 2 actuators brochure", note: "duplicate of rw-cubespace-cubewheel-medium, which cites its source; 130 g, 1.5 W, 11 mNms here against 115 g, 0.336 W, 5.7 mNms in the sourced record"}
+    superseded_by: rw-cubespace-cubewheel-medium
     name: CubeWheel Medium
     manufacturer: CubeSpace
     category: reaction_wheel
@@ -40,6 +44,8 @@ components:
     notes: Popular CubeSat reaction wheel for 3U-6U platforms
 
   - id: rw-cubew-large
+    review: {status: to_confirm, document: "CubeSpace Gen 2 actuators brochure", note: "duplicate of rw-cubespace-cubewheel-large, which cites its source; 225 g, 2.5 W, 30 mNms here against 144 g, 0.336 W, 16.2 mNms in the sourced record"}
+    superseded_by: rw-cubespace-cubewheel-large
     name: CubeWheel Large
     manufacturer: CubeSpace
     category: reaction_wheel
@@ -213,6 +219,7 @@ components:
       - https://www.cubesatshop.com/wp-content/uploads/2023/05/CubeSpace-GEN-2-ACTUATORS-2023.pdf
 
   - id: rw-gom-gsw600
+    review: {status: to_confirm, document: "GomSpace NanoTorque GSW-600 datasheet", note: "research reads 180 g and 44 x 44 x 27 mm per wheel; the record holds 235 g and 95 x 95 x 62 mm, which looks like the four-wheel assembly"}
     name: NanoTorque GSW-600
     manufacturer: GomSpace
     category: reaction_wheel

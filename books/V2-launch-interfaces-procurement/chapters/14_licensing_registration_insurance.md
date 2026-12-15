@@ -2,7 +2,11 @@
 
 A launch provider will not integrate a spacecraft that has no right to transmit, no right to image the Earth if it carries a camera, and no State standing behind it. The documents that grant those rights are legal instruments, and the law behind them belongs to L1, *Space Law, Licensing and Export*. What belongs here is the interface: which authorisations the launch provider asks to see and when, which deadlines fall in the launch campaign, what data the registration needs and how to compute it from the orbit, how liability and insurance are divided in a launch contract, and how the debris rules become launch conditions. EOSAT-1 is treated as a Canadian spacecraft, licensed by Canada and registered by Canada, launched by a foreign provider from foreign territory (`[EXTENSION X10]`). The chapter builds its licensing schedule against the launch timeline of Chapter 12, computes its registration data from the TLE, and checks its disposal design against the five-year rule as a launch condition.
 
-This chapter describes regulatory requirements as an engineer meets them at the launch interface. It is not legal advice, and a real mission confirms each requirement with the regulator and with counsel.
+This chapter describes regulatory requirements as an engineer meets them at the launch interface. The series notice applies to all of it:
+
+<!-- legal-notice:v1 -->
+Notice. This material is provided for education. Its statements about law, licensing, spectrum, export control and other regulatory matters give the author's understanding on the date of writing. They are not legal advice, they are not guaranteed to be correct or current, and no legal or export-control office has reviewed them. Before acting on any of them, read the current text of the law or procedure and confirm with the authority concerned.
+<!-- /legal-notice:v1 -->
 
 ## Learning objectives
 
@@ -55,7 +59,7 @@ In Canada, space station licences are issued by Innovation, Science and Economic
 
 *[Source: ISED, N2 — Space Station Licences, conditions 3, 9, 10, 15, 16, 18, 19.2]*
 
-The 60-day modification falls at L-60, the day EOSAT-1 ships in the X7 timeline (Chapter 12), and it is the latest of the spectrum steps. The earliest is the application itself, which has to leave time for the national and international coordination. No condition in N2 fixes that lead time, and this volume assumes a year [ASSUMPTION: ISED application filed 12 months before launch]. EOSAT-1's ground network adds a complication of its own. Of its five stations two are in Canada (Iqaluit and Inuvik), one in Norway's Svalbard, one in Norway's Antarctic territory (Troll) and one on the Antarctic Peninsula (O'Higgins) (`orbit.yaml`), and each station's operation is licensed by the administration where it stands; the ground segment's contracts must show that each is authorised to transmit to EOSAT-1 on its frequencies.
+The 60-day modification falls at L-60, the day EOSAT-1 ships in the X7 timeline (Chapter 12), and it is the latest of the spectrum steps. The earliest is the application itself, which has to leave time for the national and international coordination. No condition in N2 fixes that lead time, and this volume assumes a year [ASSUMPTION: ISED application filed 12 months before launch]. L1 derives the date where this volume assumes it: its §1.6 builds two plans, one from ISED's 126-day service standard, which puts the latest application 186 days before launch, and one from the ITU's preferred date for advance publication, 547 days before launch. A real schedule uses L1's plans; the year assumed here lies between them and is kept so that this volume's tables stay as computed. EOSAT-1's ground network adds a complication of its own. Of its five stations two are in Canada (Iqaluit and Inuvik), one in Norway's Svalbard, one in Norway's Antarctic territory (Troll) and one on the Antarctic Peninsula (O'Higgins) (`orbit.yaml`), and each station's operation is licensed by the administration where it stands; the ground segment's contracts must show that each is authorised to transmit to EOSAT-1 on its frequencies.
 
 ---
 
@@ -180,7 +184,7 @@ The debris assessment that goes to the launch provider and the licence applicati
 
 1. The residual lifetime after the burn, 4.2 years at solar minimum, meets the rule with 0.8 years to spare under one atmosphere model and misses it, at 7.2 years, under a bounding one.
 2. The burn depends on a single thruster and on the propulsion system working after about two years in orbit; the 90 % success requirement is a reliability requirement on that chain, and the configuration states no reliability figure for it.
-3. The Δv budget closes with a margin of 1.7 m/s, 2.6 %, on the blowdown-integrated capability, and drag make-up above the design case erodes that margin first (`prop.yaml`), so the disposal reserve policy of keeping at least 38 m/s from mid-mission is what protects the case.
+3. Propellant no longer limits the disposal (326.9 m/s usable against a 65.76 m/s budget, `prop.yaml`). Firing life does: the disposal takes about 460 retrograde arcs over about 30 days on a unit whose published ground qualification covers 109 cycles, so the reserve policy of keeping at least 40 m/s, 170 h of firing life and 500 cycles from mid-mission is what protects the case (`prop.yaml`).
 
 This is design-review finding **V2-DR-19**, owned at the launch interface by this volume because it decides whether the launch provider accepts the debris assessment; the propulsion design belongs to S5, *Orbit Determination, Control and Propulsion*, the disposal analysis to L2, *Space Sustainability*, and the reliability figure to D4, *Product Assurance and Reliability*. Its options are:
 

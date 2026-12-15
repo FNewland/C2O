@@ -3,7 +3,9 @@ schema: c2o.harness.data/1
 # roles: conductor roles of one net (a pair is twisted together); "power" marks contacts that
 # the ECSS-Q-ST-30-11C 6.11.3a separation rule treats as power or return.
 # shield_both_ends: what ECSS-E-ST-50-14C asks for the interface; a project rule may differ
-# (the tool reports the difference, it does not decide it).
+# (the tool reports the difference, it does not decide it). Where the basis is the EMC rule
+# for fast digital lines and no clause of ECSS-E-ST-50-14C, shield_basis names it and the
+# finding quotes that source.
 
 ecss_e_st_50_14c:
   document: "ECSS-E-ST-50-14C, Space engineering - Spacecraft discrete interfaces, 31 July 2008"
@@ -42,6 +44,8 @@ types:
     shielded: true
     impedance_ohm: 120
     bus: true
+    shield_both_ends: true
+    shield_basis: "NASA-HDBK-4001A 5.2.6 and 5.2.8, as recorded in research file 11 section B1 (2026-12-15): shields grounded at both ends for circuits above 0.1 MHz and for digital edges faster than 1 us; a 1 Mbit/s CAN bus is both"
     source: "books/S6 extension E6 (dual CAN, 1 Mbit/s, ECSS-E-ST-50-15C); twisted shielded pair, 120 ohm"
   rs422:
     class: signal
@@ -50,6 +54,8 @@ types:
     shielded: true
     impedance_ohm: 120
     max_length_m: 16.0
+    shield_both_ends: true
+    shield_basis: "NASA-HDBK-4001A 5.2.6 and 5.2.8, as recorded in research file 11 section B1 (2026-12-15): shields grounded at both ends for circuits above 0.1 MHz and for digital edges faster than 1 us"
     source: "ECSS-E-ST-50-14C 8.8.2 note 2: RS-422 compatible circuits, up to 1 MHz, up to 16 m, twisted shielded pair 120 ohm"
   tsm:
     class: signal
@@ -82,6 +88,30 @@ types:
     shield_both_ends: true
     cap_core_shield_max_F: 2.0e-9
     source: "ECSS-E-ST-50-14C 5.2.2.3: twisted shielded lines; shield to structure on source and receiver sides; core-to-shield capacitance < 2 nF"
+  # Board-level serial buses that leave a stack on a harness (added 2026-12-15; GenCube port
+  # classes). They are not ECSS-E-ST-50-14C interfaces: the wiring rows are project rules, and
+  # the I2C capacitance limit is status C until read in the bus specification.
+  i2c:
+    class: signal
+    roles: [SDA, SCL]
+    twisted: false
+    shielded: false
+    bus: true
+    cap_bus_max_F: 4.0e-10
+    cap_bus_status: C
+    source: "I2C bus: two open-drain lines with one pull-up set per bus; bus capacitance limit 400 pF as recorded in research file 11 section B7 from the NXP I2C-bus specification (UM10204), which was not fetched: to be confirmed against that document"
+  uart:
+    class: signal
+    roles: [TX, RX]
+    twisted: false
+    shielded: false
+    source: "UART, single-ended logic levels, point to point; the 0 V reference travels on the unit's supply return (project rule; no standard clause read)"
+  spi:
+    class: signal
+    roles: [SCLK, MOSI, MISO, CS]
+    twisted: false
+    shielded: false
+    source: "SPI, single-ended logic levels, one chip select per net (project rule; no standard clause read). Keep runs short: SPI is a board-level bus"
   rf:
     class: rf
     roles: [core]
@@ -100,5 +130,13 @@ colours:
   A: WH
   B: YE
   sig: WH
+  SDA: GN
+  SCL: YE
+  TX: OG
+  RX: VT
+  SCLK: YE
+  MOSI: OG
+  MISO: VT
+  CS: GY
   core: BN
   default: GY

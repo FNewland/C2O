@@ -146,7 +146,7 @@ Notes for the editor: unguided tip-off bound 30.2°/s for the 5.1 mm CG offset v
 - Sources: [SXRPUG] (6.4, 6.6, Tables 6-1/6-2, App. D, App. G), [CDS14] 3, 2.1.7, 2.4.7, [EXONOVA] 2.3.1, 3.5, Table 2, [CS101] 2.11-2.12, 6, 6.4, [E1002], [NASASEH], [GEVS]. No new references.
 - Plan deviation: the plan's 7.87 grms protoflight is MPE + 3 dB (RPUG Table 6-1); the chapter uses the series-baseline 8.19 grms (envelope of MPE + 3 dB and GEVS workmanship; testlevels exact 8.189) and notes that RPUG Table 6-2 (fully containerized CubeSat) sets protoflight random at MPE (5.57 grms). GEVS workmanship alone is -1.42 dB below MPE and -4.43 dB below MPE + 3 dB at 925 Hz.
 - Design-review finding **V2-DR-37 [= V2-DR-18]** (provisional): whether the EXOpod Nova slot (removable access windows) is "fully containerized" under RPUG 6.6 (holes <= 6.35 mm, < 10 % area) is unresolved; decides Table 6-1 vs 6-2 (and a required QSL test under 6-1). The 8.19 grms baseline test closes L-06 either way.
-- VCD status at FRR: 16 closed, 3 open (L-12 first RF, L-16 MEOP / V2-DR-31 [= V2-DR-11], L-20 seven-day rule / OC-01), 1 waiver (L-02 CDS mass, W-01). L-09 assumes V2-DR-33 [= V2-DR-12] implemented.
+- VCD status at FRR: 16 closed, 3 open (VC-12 first RF, VC-16 MEOP / V2-DR-31 [= V2-DR-11], VC-20 seven-day rule / OC-01), 1 waiver (VC-02 CDS mass, W-01). VC-09 assumes V2-DR-33 [= V2-DR-12] implemented.
 
 <!-- merged from analysis/CHANGES_ch12.md -->
 ## V2 Chapter 12 drafting pass, 2026-12-01 to 2026-12-03
@@ -208,3 +208,87 @@ Notes for the editor: unguided tip-off bound 30.2°/s for the 5.1 mm CG offset v
 - New `analysis/_former_prop.py` holds the former LMP-103S module's values (prop.yaml at commit 300f32c). `00_baseline_check.py` (H2 tank), `ch02_users_guide.py` (MEOP) and `ch09_pressure.py` read the former tank from it; no V2 script reads a retired key. `ch05_icd.py`: propulsion rows are now "iodine (solid), 0.378 kg" and "pressure vessel: none (iodine vapour ≤ 12.1 kPa at 113.7 °C)". `appD_validation.py`: the dispenser margin expectations follow the 12.378 kg wet mass (−0.378, +3.622, −5.578 kg); the 9.33 bar case is labelled as the former tank. All five rerun; all validation cases pass.
 - Chapters: wet mass 12.378 kg throughout (Chapters 1, 2, 3 quasi-static loads 1 214 / 2 064 N, 4 momentum 18.57 kg m/s, 5, 6 launch price US$86 646, 11 tolerance band 12.254–12.502 kg, 12, Appendices A, B, F); Chapter 9 status note (no pressure system; former tank kept as worked example); Chapter 12 (no fuelling at the site). New finding V2-DR-20: the 113 mm thruster on the 100 mm −X face (with S1-DR-11).
 - Second pass (2026-12-04): Chapter 9 body labels the tank, Figure 9.1, Tables 9.2 and 9.3, §9.7 and problems 9.6–9.7 as the former module's; V2-DR-11 closed for EOSAT-1 (no pressure vessel) and pointed at the module's +50 °C limit (S2-DR-19). V2-DR-02 re-read: the iodine interlocks are listed and the 13-minute warm-up is commanded, so it adds no time-based protection; the finding stands. Chapter 7 safety data package on the iodine baseline: inputs, Table 7.1 (H-02 retired; H-03 iodine heating, critical, fault tolerance 1; new H-03a inadvertent firing, critical, 2; H-07 handling), §7.7.4, hazard report HR-EOSAT-02 (Table 7.3), checks and summary; `analysis/ch07_safety.py` gains the two iodine release paths (X4 counting, brute-force check agrees) and Figure 7.2 is redrawn. The grading of iodine vapour release as critical is this volume's and the safety data package asks the provider to confirm it. Chapter 12: hazardous-materials declaration for 0.378 kg of iodine shipped on board; no fuelling slot. Draft PDF rebuilt 2026-12-04.
+
+## 2026-12-15 — GenCube review applied (findings V2-101 to V2-117 of research file 15d; owner rulings of 15 December)
+
+- **Legal notice (V2-117, ruling 2).** Series notice in `chapters/00_front_matter.md` under `# Notice`, between the
+  `legal-notice:v1` markers. Chapter 14's own disclaimer sentence is replaced by the same marked text. Chapters 6 and
+  12 point to the notice.
+- **J-SSOD W6U limit (ruling 12).** 6.8 kg replaced by 10.2 kg (340.5 mm) and 10.8 kg (366.0 mm), JX-ESPC-101133
+  Rev E clause 2.1.5, in Chapters 1 and 4, Table 4.2, Appendix D, X1, NUMBERS H1d and the chapter blocks, SOURCES,
+  and in `00_baseline_check.py`, `ch01_launch_trade.py`, `ch04_dispenser_fit.py`, `appD_validation.py`. EOSAT-1's
+  margin is −1.578 kg (−14.6 %) at its 366 mm length; the route still fails on mass and on orbit, and the trade
+  result is unchanged (rideshare 4.25, dedicated 3.50). New independent check: the clause's 115 kg/m² rule gives
+  10.89 and 10.25 kg. Appendix D now has 21 cases, all passing.
+- **Rail length (ruling 12).** CDS Rev. 14.1 6U and 12U length 366.0 mm stated in §4.2.3, §4.9 and V2-DR-04;
+  Exolaunch's 340.5 mm "6U" and 365.9 mm "6UXL" described as that provider's naming.
+- **V2-101, wet mass.** Table 4.2, NUMBERS H1 and Appendix D regenerated from 12.378 kg (−0.378, +1.622, +3.622 kg).
+  Other values that still rested on 12.40 kg corrected: kinetic energy 13.93 J, tip-off bound 30.1°/s, CG shift
+  −1.64 mm, quasi-static forces 1 214 and 2 064 N and rail-end stress 7.18 MPa in the Chapter 3 check, pro-rata
+  price 86 600 USD, problem answers 3.x, 4.5, 4.8 and 5.3, the waiver numbers of §11.7.4 (0.254 kg, 3.498 kg),
+  weight 121.4 N, Appendix A mass row. `ch06_procurement.py` no longer hard-codes 12.40.
+- **V2-102, iodine conversion.** Front matter, §1.4, §1.7.3, V2-DR-01, Table 1.4, the gates, Table 1.5, problems
+  1.1, 1.7 and 1.8, Tables 5.3 and A.1 (propulsion rows regenerated by `ch05_icd.py` and `appA_icd.py`; the MEOP row
+  is replaced by the thruster's temperature limit), §11.7.4, Chapter 14 point 3, Appendix B.3, register rows
+  V2-DR-01 and V2-DR-19, X3 and X4 labelled as the former module. `ch01_launch_trade.py` now uses 326.9 m/s usable
+  against a 65.76 m/s budget, 0.0776 m/s per 20-minute arc and 848 budgeted cycles: the plane change is 18 times the
+  capability, the 400 km raise 19.3 % and about 814 arcs, 0.1° of inclination 171 arcs.
+- **V2-105, 100 Wh (ruling 5).** New finding **V2-DR-21** (§8.5.2, Appendix F, front matter count 19 → 21 with
+  V2-DR-20): 100 Wh as configured, 100.8 Wh by S3's arithmetic, against the 6U specification's clause 3.1.5 and the
+  transport threshold. Battery unchanged; clause to be read and confirmed with the launch provider. §7.2.1 reworded.
+- **V2-110 and ruling 3, inhibit chain.** §10.2.3 states the chain as the series reference and adds the return-leg
+  condition (single-point ground on the load side of SW-C) with a test line in §10.7.1 and its pass criteria; X2 note.
+- **V2-106, ISS variant.** New §4.4.1 and Table 4.4 (Nanoracks and J-SSOD side by side; what a rideshare design
+  covers and what cannot be enveloped).
+- **V2-104, CSD.** Tab length 361 to 366 mm cited from the payload specification; other tables not used.
+- **V2-115, buying units.** New §6.6.4 (option sheets, end-user and mission statements, licence refusal in the
+  contract, lead time and interface-data status as schedule lines), with the notice; summary row.
+- **V2-113, shock (ruling 11).** "Analysis and similarity" replaced in Table 2.1 and A.2 line L-15 (through
+  `ch02_users_guide.py`), Table 3.1, §3.5 and Table 3.3; no test added; marked to be checked against the guide.
+- **V2-107, V2-108, V2-109, V2-116.** Appendix B: Class column (hybrid or per mission) with its explanation; the
+  guide's L-2 M date for the environmental verification report marked to be confirmed; the ISED date points to L1
+  §1.6, as does Chapter 14. Chapter 12 §12.2.3 cross-refers to L1 §8.6 and §8.6.1.
+- **V2-103, V2-111, V2-112, V2-114.** Fine; no change.
+- **Scripts run (from `analysis/`, one at a time, all exit 0).** `00_baseline_check.py`; `ch01_launch_trade.py`;
+  `ch03_env_levels.py`; `ch04_dispenser_fit.py`; `ch05_icd.py --md ch05_icd_table.md --json ch05_results.json`;
+  `ch06_procurement.py`; `ch11_vcd.py`; `appA_icd.py`; `appD_validation.py` (21/21 pass).
+- **Records.** NUMBERS.md and the per-chapter number files for Chapters 1, 3, 4, 11 and the appendices synchronised
+  with the results; a table of quoted values with reading status added. SOURCES.md: ten entries added, four items
+  moved off the pending list. No French copy of this volume exists; English only. PDFs and figures not rebuilt.
+- **Second pass, 15 December: the items listed below as not converted.**
+  - Chapter 10: Table 10.1 has three iodine rows (reservoir heating under the counting rule, order 3; with
+    commanded switches, order 5; firing, order 6) and keeps the former module's three valve rows, labelled, as the
+    parallel-branch and shared-command cases. §10.5.1 is now the iodine thruster (cut sets, the more conservative
+    count that Chapter 7 claims, the state after separation, the cold reservoir at the 69 °C boundary: 1.0 kPa
+    from the `prop.yaml` fit). §10.5.2 keeps V2-DR-14 as the former module's finding, closed for EOSAT-1, with the
+    severity question passed to H-03. Table 10.4, §10.8.5 and the summary follow. `analysis/ch10_inhibits.py`
+    gains the iodine paths and the vapour-pressure values and was rerun (exit 0; the earlier keys are unchanged).
+    Figure 10.1 redrawn with the iodine thruster on the propulsion line (script and caption).
+  - Chapter 11: VCD lines VC-14 to VC-17 converted, since VC-15 could not change alone: VC-14 evidence is the power
+    schematic; VC-15 the classification of the reservoir as not a pressure vessel (analysis, closed); VC-16 the
+    stowed thruster against the 69 °C hot boundary (analysis, open; replaces the MEOP derivation); VC-17 the
+    propulsion line and heater held off through environments (test, closed). Counts are now 13 T, 5 A, 4 I, 1 R;
+    16 closed, 3 open, 1 waiver, as before. §11.3 (mass after fuelling), the VC-16 disposition, the summary and
+    problem 11.1(c) follow. `analysis/ch11_vcd.py` rerun (exit 0). The supplier's non-operating temperature
+    limit for the thruster is not published; VC-16 says so.
+  - Chapter 9: §9.6.1 to §9.6.3 and problem 9.5 with its answer now say "the former EOSAT-1 tank" throughout.
+  - Appendix F rows V2-DR-14 and the pressure-and-propellant paragraph; `EOSAT1_EXTENSIONS.md` X4 note.
+  - `PLAN.md`: 12.378 kg, 3.622 kg margin, the pressure-vessel headline, open question 5, the S2 and S5 interface
+    rows, finding range to V2-DR-21. `analysis/NUMBERS_ch05.md` and `NUMBERS_ch06.md` synchronised with
+    `NUMBERS.md` (12.378 kg, P5.3, 86 600 USD). `NUMBERS.md` and `analysis/NUMBERS_ch10.md`, `NUMBERS_ch11.md`:
+    iodine rows added, VCD method counts updated.
+  - Figures 1.3 and 4.2: scripts rerun; the images are pixel-identical to the committed ones, so they were
+    already current and their captions stand.
+- **Still open, for the owner.** The wet CG (0.0, −5.1, +0.4) mm and the propellant position z = +52 mm come from
+  S1 E-10 and predate the iodine thruster; V1 quotes (0.0, −5.2, −1.1) mm. Chapter 10's order-5 and order-6 counts
+  include commanded switches; the hazard report claims Chapter 7's count (fault tolerance 1 and 2).
+
+## 2026-12-15 — Owner rulings of 15 December 2026: findings recorded between volumes
+
+- **Register.** Three entries added to Appendix F, none resolved in the text: **V2-DR-22** (Chapters 7 and 10 count the iodine heating and firing inhibits on different bases), **V2-DR-23** (the wet centre of gravity of the launch ICD predates the iodine unit; with S1-DR-13), **V2-DR-24** (thruster non-operating limit unpublished; verification line VC-16 open). Finding range in the front matter and Appendix F now V2-DR-01 to V2-DR-24; group lists of F.2 extended.
+
+## 2026-12-15 — Third pass: verification lines renumbered VC-01 to VC-20
+
+- **Two lists shared the prefix L.** The compliance lines of Table 2.1 and Appendix A (L-01 to L-20, clauses of the guide against the design) and the verification control document lines of Table 11.2 were separate lists from the first draft: no number meant the same requirement in both (L-16 was the venting line in one and the MEOP derivation, now the stowed thruster temperature, in the other). Table 11.2's lines now carry the prefix VC. The compliance lines keep L.
+- **Places changed.** Chapter 11: Table 11.2, §11.3, §11.7.3 (open lines and the two closed lines with findings behind them), the heading and text of §11.7.4, problem 11.2 and answer 11.1, and one added paragraph before Table 11.2 that says the two lists are different. `analysis/ch11_vcd.py`: the twenty IDs; run with `--table`, exit 0, the printed table is identical to Table 11.2 and the counts are unchanged (13 T, 5 A, 4 I, 1 R; 16 closed, 3 open, 1 waiver). `analysis/ch11_vcd.json` holds no line IDs and was not rewritten. Chapter 9, §9.8: the sentence that had V2-DR-11 keeping "L-16 (MEOP derivation)" open now says that this was the former tank's line and that VC-16 holds the stowed thruster temperature. Appendix F: V2-DR-16 (VCD line VC-12) and V2-DR-24 (VC-16; the remark about the shared number removed). V2-DR-11 names no line and is unchanged.
+- **Records.** Earlier entries of this file and of `analysis/CHANGES_ch11.md` that named Chapter 11's lines (the first-draft VCD status, the second-pass conversion of lines 14 to 17, the V2-DR-24 entry) now use VC, so that a search for a label finds one list. No counts, numbers or figures changed. PDFs not rebuilt.

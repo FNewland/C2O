@@ -282,8 +282,8 @@ A coating's change in solar absorptance under ultraviolet is a measured property
 | Surface and material | Faces | AO fluence (atoms/cm²) | ESH (h) | Assessment |
 |---|---|---|---|---|
 | Cell cover glass (ceria-doped) | ±X, ±Y, +Z, wing fronts | up to 7.7 × 10²⁰ on +X [1.8 × 10²¹] | up to 9 867 (wing) | Glass: no erosion. Ceria doping resists UV darkening. Accept. |
-| Z-93 white paint | ±X, ±Y, +Z, −Z radiator | up to 7.7 × 10²⁰ on +X [1.8 × 10²¹] | up to 5 108 (−Y) | Inorganic: no erosion. UV absorptance change to be carried by S2. Accept. |
-| Black paint, aperture baffle | −Z | 3.0 × 10¹⁹ [7.4 × 10¹⁹] | 456 | Organic binder (Chemglaze Z306 class per `tcs.yaml`). Kapton-yield proxy gives 0.89 µm [2.2 µm]. Accept with coupon data. |
+| Z-93 white paint | ±X, ±Y, +Z, −Z radiator | up to 7.7 × 10²⁰ on +X [1.8 × 10²¹] | up to 5 108 (−Y) | Inorganic: no erosion. UV absorptance change to be carried by S2. Accept for atomic oxygen; the outgassing record of the radiator white is failed in D4-DR-12. |
+| Black paint, aperture baffle | −Z | 3.0 × 10¹⁹ [7.4 × 10¹⁹] | 456 | Organic binder (Chemglaze Z306 class per `tcs.yaml`). Kapton-yield proxy gives 0.89 µm [2.2 µm]. Accept for atomic oxygen with coupon data; the outgassing record of the baffle black is failed in D4-DR-12. |
 | Wing back, "bare PCB" | wing backs | 2.6 × 10²⁰ [5.8 × 10²⁰] | 0 | Organic laminate and solder mask. Kapton-yield proxy gives 7.8 µm [17.3 µm]. Finding D3-DR-08. |
 | Harness, tapes, MLI | none listed | — | — | X-7 forbids exposed sensitive polymers. Inspect at integration. |
 | Metals (rails, fasteners, hinges) | all | up to 7.7 × 10²⁰ | — | Form oxide; silver would tarnish. Accept. |

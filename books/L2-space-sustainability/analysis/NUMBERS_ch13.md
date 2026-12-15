@@ -30,7 +30,7 @@ imports the integrator and constants of `00_baseline_check.py` through `_l2base.
 | Five-year deadline | 2033-08-19 | date | timeline | EOOL + 5 yr |
 | Re-entry without disposal, mean / solar minimum | 2033-08-01 / 2042-10-12 | date | timeline | EOOL + 4.95 / 14.15 yr (H1) |
 | Margin to deadline at solar minimum | 303 days = 0.83 yr | — | margin_to_5yr_deadline_* | 5 − 4.17 = 0.83 yr (same quantity from lifetimes) |
-| Months between launch and D19 | 20 | months | eosat1_launch_months_before_d19 | calendar count |
+| Months between launch and D19 | 20 (1 April 2028) or 22 (23 June 2028) | months | eosat1_launch_months_before_d19, eosat1_launch_months_before_d19_late | calendar count; two candidate dates, L1 §12.2.4 |
 | Dated ensemble re-entry p50 / p90 | 2033-03-26 / 2034-01-16; p90 150 days past deadline | date | ch03_ensemble_dates | EOOL + 4.60 / 5.41 yr (Ch 3 L7) |
 | P(disposal), six-unit model | 0.92 (0.9203) | — | zero_debris | product by hand |
 | Common unreliability reduction for 0.99 | 8.2 | × | zero_debris | product of new unit reliabilities = 0.9900 (check_product_needed) |

@@ -57,20 +57,27 @@ Status after the iodine-baseline revision of 4 December 2026: X4 now describes t
 - **Source.** Derived in Ch 7 from [NAV-BP] covariance analysis; `[ASSUMPTION]` until computed.
 - **Consistency.** No config change. NUMBERS.md will carry the covariance-analysis result that backs it.
 
-## X4 — Thruster identity, minimum impulse bit, misalignment
+## X4 — Thruster identity and thrust-vector misalignment
 
-- **Proposed value.** Describe EOSAT-1's thruster as a generic LMP-103S thruster scaled to 0.33 N at
-  22 bar (keeping `prop.yaml` exactly), with the Bradford ECAPS 1N HPGP named as the nearest real unit for
-  comparison; minimum valve on-time 0.10 s, giving an impulse bit of 0.033 N s at BOL (2.7 mm/s on
-  12.4 kg); thrust-vector misalignment 0.5° (3σ) in addition to the 5 mm offset of `prop.yaml`.
-- **Reasoning.** No catalogue thruster matches 0.33 → 0.14 N over 22 → 9.33 bar ([ECAPS-1N]: 0.25–1 N over
-  4.5–22 bar; [ECAPS-100mN]: 30–100 mN over 2.3–4.5 bar). The book must not imply a real product with
-  EOSAT-1's numbers. Minimum impulse bit matters for the 29 mm/s collision-avoidance burn (1.1 s at BOL,
-  NUMBERS H6a) and for calibration burns. Misalignment drives the out-of-plane error of a burn (Ch 9).
-- **Source.** [ECAPS-1N], [ECAPS-100mN]; the 0.10 s and 0.5° are `[ASSUMPTION]` values typical of small
-  monopropellant valves and integration tolerances, to be checked against a public valve datasheet.
-- **Consistency.** No change to `prop.yaml`; the sim integrates burns at ≤ 1 s sub-steps, so a 1.1 s burn
-  is resolved. Open question Q3 asks whether to re-anchor `prop.yaml` on the ECAPS 1N unit instead.
+- **Proposed value (iodine baseline, since 4 December 2026).** Describe EOSAT-1's thruster as an
+  "NPT30-I2-class iodine gridded-ion thruster", with the ThrustMe NPT30-I2-1U as the reference unit and
+  `prop.yaml` kept exactly; thrust-vector misalignment 1° (3σ) in addition to the 5 mm offset of
+  `prop.yaml`, until the supplier states a value.
+- **Reasoning.** No catalogue unit carries EOSAT-1's configured operating point as a rated value (0.80 mN
+  for 60 W at a design specific impulse of 1165 s), so the book must not imply that a product has those
+  numbers. The design note lists a misalignment below 1°, which was not found in the brochure or the
+  satsearch listing read on 2026-12-04. The unit's published supply range (12–28 V) and its unpublished
+  command set are recorded in Chapter 14 (§14.8.1, finding S5-DR-20, §14.10).
+- **Source.** [THRUSTME-NPT30], [SATSEARCH-NPT30], [RAFALSKYI-2021], [EOSAT1-IODINE]; the 1° is an
+  `[ASSUMPTION]` to be replaced by the supplier's figure.
+- **Consistency.** No change to `prop.yaml`.
+- **Former module (until 4 December 2026), kept for the worked examples of Chapters 9, 12, 13 and 16.**
+  A generic LMP-103S thruster scaled to 0.33 N at 22 bar, with the Bradford ECAPS 1N HPGP named as the
+  nearest real unit for comparison ([ECAPS-1N]: 0.25–1 N over 4.5–22 bar; [ECAPS-100mN]: 30–100 mN over
+  2.3–4.5 bar); minimum valve on-time 0.10 s, giving an impulse bit of 0.033 N s at BOL (2.7 mm/s on
+  12.4 kg); thrust-vector misalignment 0.5° (3σ). The 0.10 s and 0.5° were `[ASSUMPTION]` values typical
+  of small monopropellant valves and integration tolerances. These values live in
+  `analysis/ch09_common.py` (FORMER_MONOPROP).
 
 ## X5 — Hard-body radius
 

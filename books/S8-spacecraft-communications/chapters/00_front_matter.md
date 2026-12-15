@@ -9,6 +9,12 @@ language: en
 toc: true
 ---
 
+# Notice
+
+<!-- legal-notice:v1 -->
+Notice. This material is provided for education. Its statements about law, licensing, spectrum, export control and other regulatory matters give the author's understanding on the date of writing. They are not legal advice, they are not guaranteed to be correct or current, and no legal or export-control office has reviewed them. Before acting on any of them, read the current text of the law or procedure and confirm with the authority concerned.
+<!-- /legal-notice:v1 -->
+
 # How to Use This Book
 
 This is an open textbook on the radio of a small spacecraft: the transmitters, receivers, modems, amplifiers, antennas, cables and filters that carry its telecommands up and its telemetry down, and the analysis, test and paperwork that take that radio from a requirement to a working link in orbit. It is written for the engineer who owns the radio on a small spacecraft project, and for final-year undergraduates, graduate students and early-career engineers who want to do that job. It assumes the link-budget basics of a first course or of *Concurrent Spacecraft Design* (D1), Chapter 11, and builds from there to the spacecraft-side detail a design review expects.
@@ -29,7 +35,7 @@ Every chapter opens with a short paragraph and its learning outcomes and closes 
 
 ### The flight example: EOSAT-1
 
-One spacecraft carries the book, as it carries every volume of the series. EOSAT-1 is a 6U Earth-observation CubeSat with an ocean-colour imager, 12.0 kg dry and 12.40 kg wet, in a 513 km Sun-synchronous orbit at 97.39° inclination. Its radio has two independent chains. The prime chain is a cold-redundant S-band transceiver receiving telecommands at 2025.0 MHz and 4 kbit/s and transmitting telemetry at 2200.0 MHz on a three-rung ladder: a 1 kbit/s SAFE rung for the bootloader and contingencies, a 16 kbit/s LOW rung for routine operations, and a 128 kbit/s HIGH rung for image dumps. It radiates through two patches on the zenith and nadir faces, selected by a switch; the book treats them as body-mounted and reads the configured burn wire as releasing the UHF dipole (finding S8-DR-01). The second chain is a separate UHF beacon at 437.5 MHz on a deployable dipole, carrying one housekeeping packet and nothing else, so that a dead S-band chain does not hide a live computer. Five high-latitude stations, from Svalbard to Troll, receive it.
+One spacecraft carries the book, as it carries every volume of the series. EOSAT-1 is a 6U Earth-observation CubeSat with an ocean-colour imager, 12.0 kg dry and 12.378 kg wet, in a 513 km Sun-synchronous orbit at 97.39° inclination. Its radio has two independent chains. The prime chain is a cold-redundant S-band transceiver receiving telecommands at 2025.0 MHz and 4 kbit/s and transmitting telemetry at 2200.0 MHz on a three-rung ladder: a 1 kbit/s SAFE rung for the bootloader and contingencies, a 16 kbit/s LOW rung for routine operations, and a 128 kbit/s HIGH rung for image dumps. It radiates through two patches on the zenith and nadir faces, selected by a switch; the book treats them as body-mounted and reads the configured burn wire as releasing the UHF dipole (finding S8-DR-01). The second chain is a separate UHF beacon at 437.5 MHz on a deployable dipole, carrying one housekeeping packet and nothing else, so that a dead S-band chain does not hide a live computer. Five high-latitude stations, from Svalbard to Troll, receive it.
 
 EOSAT-1 is flown on the author's open-source simulator and mission control system, whose configuration files are the authority for every EOSAT-1 value in the book. Where this volume needed a value the configuration does not define (a noise figure, a patch substrate, an implementation-loss breakdown), it proposes one in its extensions file, marks it `[EXTENSION]` where first used, and keeps it consistent with the configuration. Where the analysis showed that a configured value does not hold together with the others, the book presents the problem as a design-review finding, with the analysis, the options and a recommendation, and collects the findings in Appendix F with identifiers of the form S8-DR-nn. Several of them are shared with other volumes of the series and are cross-referenced there.
 

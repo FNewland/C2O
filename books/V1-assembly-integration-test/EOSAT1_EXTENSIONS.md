@@ -88,8 +88,11 @@ displacement demand at 5 Hz (H2.2) exceeds a 12.7 mm stroke, so the profile is d
 
 ## V1-X05 Shock
 
-**Proposed.** Shock verified by analysis and similarity (dispenser release and LV separation from the provider's SRS);
-no system shock test. Deployment-induced shock is observed during the wing and UHF dipole deployment tests (V1-X13).
+**Proposed.** No system shock test. The basis is the random vibration test: its spectrum, converted to an equivalent
+SRS (LSP-REQ-317.01 note 3), is compared with the provider's SRS for dispenser release and LV separation.
+*Reworded 2026-12-15:* the earlier text read "verified by analysis and similarity"; the SpaceX rideshare guide, as
+read for the GenCube research, lists shock as advised for containerised CubeSats (Table 6-2) and excludes
+standalone analysis and similarity as qualification (§6.1). To be checked against the guide; no test added. Deployment-induced shock is observed during the wing and UHF dipole deployment tests (V1-X13).
 
 **Reasoning.** CDS 3.3.1.1 notes shock testing is typically not required for CubeSats; LSP-REQ-317.01 note 3 waives
 shock when the random qualification spectrum converted to an SRS envelops the shock requirement below 2000 Hz.
@@ -317,6 +320,14 @@ No new extension.
 | Primary power return to structure, single-point link open | ≥ 1 MΩ at ≤ 50 V test voltage |
 | Each unit's power return to its case (isolated-return units) | ≥ 1 MΩ at ≤ 50 V |
 | Single-point ground, link closed | ≤ 10 mΩ |
+
+*Extended 2026-12-15.* The 1 MΩ lines hold for units of the isolated class with RF cables removed. For bought boards
+the grounding class is measured on receipt (hole and case to 0 V: isolated ≥ 1 MΩ; RC-tied at the fitted resistance;
+hard-tied below 1 Ω; RF-bonded through the connector shell) and the stack reading with the link open is compared
+with the parallel value of the RC-tied boards fitted, within ± 20 % and above 10 kΩ (assumptions; the 10 kΩ floor
+borrows ECSS-E-ST-20C §5.7.5, to be confirmed). One hard tie only, at the single-point ground. Added lines: the
+reading with RF cables fitted, recorded and explained; battery negative to structure with every inhibit open,
+≥ 1 MΩ. Chapter 8 §8.2.1, Table 8.3a.
 
 **Reasoning.** EOSAT-1's configuration defines no bonding or isolation values; ECSS-E-ST-20 sets the general
 requirements. The values are engineering starting points for a single-point-ground CubeSat and the low test voltage

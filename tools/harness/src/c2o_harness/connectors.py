@@ -5,6 +5,13 @@ Layouts
   the narrow row, a = ceil(n/2). Contact p of the wide row touches p-1, p+1 and the two
   narrow-row contacts below it.
   ``coax``: one centre contact; the shell is the shield.
+  ``dual_row`` (PC/104 stack header, dual-row wire-to-board): two aligned rows, odd pins on
+  one row and even pins on the other; pin p touches the pin opposite and p-2, p+2.
+  ``single_row``: pins in a line; pin p touches p-1 and p+1.
+
+A connector may carry a fixed pin table (case key ``pins``) for a real unit whose pin-out is
+set by its maker. The allocator is then skipped for that connector and the table is checked
+against rules 2 and 3 as it stands (:func:`fixed_allocation`).
 
 Allocation rules (in this order)
   1. Power contacts first, largest current first. Each line gets m supply and m return
@@ -54,11 +61,35 @@ class Family:
         return self.mass_kg[bigger[0] if bigger else k[-1]]
 
 
+class FamilyIncomplete(KeyError):
+    """A family row exists as data but its electrical values have not been read yet."""
+
+    def __str__(self) -> str:                 # KeyError would quote the message
+        return self.args[0] if self.args else ""
+
+
+def families() -> dict[str, dict]:
+    """Every family row of data/parts.yaml: usable or not, layout, sizes, document to read."""
+    out = {}
+    for name, f in _P["connectors"].items():
+        missing = [k for k in ("contact_rating_A", "dwv", "ir_min_ohm", "contact_resistance_ohm")
+                   if not isinstance(f.get(k), dict) or f[k].get("value") is None]
+        out[name] = {"layout": f["layout"], "sizes": list(f["sizes"]), "usable": not missing,
+                     "missing": missing, "document_to_read": f.get("document_to_read", ""),
+                     "standard": f.get("standard", "")}
+    return out
+
+
 def family(name: str) -> Family:
     fams = _P["connectors"]
     if name not in fams:
         raise KeyError(f"unknown connector family {name!r}; known: {sorted(fams)}")
     f = fams[name]
+    info = families()[name]
+    if not info["usable"]:
+        raise FamilyIncomplete(
+            f"connector family {name!r} has no value for {', '.join(info['missing'])} "
+            f"(data/parts.yaml, status C). Read and enter them from: {info['document_to_read']}")
 
     def v(key, default=None):
         e = f.get(key)
@@ -104,6 +135,11 @@ def neighbours(layout: str, n: int, p: int) -> set[int]:
     """Contacts touching contact ``p`` (1-based) in the layout (index arithmetic)."""
     if layout == "coax" or n <= 1:
         return set()
+    if layout == "single_row":
+        return {q for q in (p - 1, p + 1) if 1 <= q <= n}
+    if layout == "dual_row":
+        opposite = p + 1 if p % 2 else p - 1
+        return {q for q in (opposite, p - 2, p + 2) if 1 <= q <= n}
     a, b = d_rows(n)
     out: set[int] = set()
     if p <= a:
@@ -129,6 +165,10 @@ def coordinates(layout: str, n: int) -> dict[int, tuple[float, float]]:
     """Contact centres in units of the pitch (wide row y = 1, narrow row y = 0)."""
     if layout == "coax" or n <= 1:
         return {1: (0.0, 0.0)}
+    if layout == "single_row":
+        return {p: (float(p - 1), 0.0) for p in range(1, n + 1)}
+    if layout == "dual_row":
+        return {p: (float((p - 1) // 2), float(p % 2)) for p in range(1, n + 1)}
     a, b = d_rows(n)
     pts = {i + 1: (float(i), 1.0) for i in range(a)}
     pts.update({a + j + 1: (j + 0.5, 0.0) for j in range(b)})
@@ -273,6 +313,46 @@ def allocate(requests: list[Request], size: int, layout: str,
     if size - len(pins) < spare_needed:
         problems.append(("spare", {"have": size - len(pins), "need": spare_needed}))
     return Allocation(size, layout, pins, keepout, not problems, problems)
+
+
+def fixed_allocation(requests: list[Request], table: dict, size: int, layout: str) -> Allocation:
+    """An allocation taken from a given pin table instead of computed.
+
+    ``table`` maps a pin number to ``{net, role}`` (a pin left out, or mapped to ``nc``, is not
+    connected). ``role`` is the conductor role of the net's signal type; on a daisy-chained bus
+    it carries the direction, ``H_in`` or ``H_out``. Problems are reported for a pin outside
+    the connector, a role the net does not have, and a contact a net of this connector needs
+    and the table does not give. The power and return separation rule is not applied here:
+    the analysis checks the table as it stands."""
+    pins: dict[int, tuple[str, str]] = {}
+    problems: list[tuple[str, dict]] = []
+    want: dict[tuple[str, str], int] = {}
+    for r in requests:
+        for role in r.roles:
+            want[(r.net, _role_key(r, role))] = r.multiplicity
+    for raw_pin, entry in table.items():
+        if entry in (None, "nc", "NC"):
+            continue
+        try:
+            pin = int(raw_pin)
+        except (TypeError, ValueError):
+            problems.append(("fixed_pin_name", {"pin": raw_pin}))
+            continue
+        if not 1 <= pin <= size:
+            problems.append(("fixed_pin_range", {"pin": pin, "size": size}))
+            continue
+        key = (str(entry.get("net")), str(entry.get("role")))
+        if key not in want:
+            problems.append(("fixed_unknown", {"pin": pin, "net": key[0], "role": key[1]}))
+            continue
+        pins[pin] = key
+    have: dict[tuple[str, str], int] = {}
+    for key in pins.values():
+        have[key] = have.get(key, 0) + 1
+    for key, n in want.items():
+        if have.get(key, 0) < n:
+            problems.append(("fixed_missing", {"net": key[0], "role": key[1], "have": have.get(key, 0), "need": n}))
+    return Allocation(size, layout, pins, set(), not problems, problems)
 
 
 def allocate_auto(requests: list[Request], fam: Family, spare_fraction: float,

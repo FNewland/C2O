@@ -48,7 +48,7 @@ Table 3.1 lists the environments of the SpaceX rideshare guide with the physical
 | Sine | Engine transients, coupled vehicle modes | Acceleration vs frequency, 5–100 Hz | 1.4 g axial, 1.5 g lateral (Table 4-2) | Analysis of first mode; low-level survey |
 | Random | Structure-borne engine and aerodynamic noise | ASD, 20–2 000 Hz | 5.57 grms MPE, P95/50 (Table 4-6) | Test, protoflight or qualification |
 | Acoustic | Lift-off and transonic noise | Sound pressure level by band | 139.3 dB overall (Tables 4-3, 4-4) | Covered by random test for a dispensed CubeSat |
-| Shock | Separation events | SRS at Q = 10 | 1 000 g above 1 kHz (vehicle); 2 850 g above 1.95 kHz (separation-system maximum) (Table 4-5) | Analysis and similarity; test for sensitive units |
+| Shock | Separation events | SRS at Q = 10 | 1 000 g above 1 kHz (vehicle); 2 850 g above 1.95 kHz (separation-system maximum) (Table 4-5) | Test advised by the guide for a containerised CubeSat; EOSAT-1 plans none and compares its random-test spectrum, as an equivalent SRS, with the interface spectrum; supplier data for sensitive units |
 | Pressure decay | Ascent | Rate of change of pressure | 2.8 kPa/s nominal; 4.5 kPa/s for up to 5 s (4.1.8) | Venting analysis |
 | Thermal | Pad, fairing, adapter | Temperatures, conductance, humidity | Tables 4-11, 4-12 | Analysis; thermal vacuum test of the spacecraft |
 | EMC | Vehicle and range RF | Field strengths, emission limits | per guide | Inhibit design; dormant spacecraft |
@@ -194,7 +194,7 @@ Figure 3.1 plots the two shock spectra against frequency.
 
 For a CubeSat in a spring-driven rail dispenser, the shock of its own release is mild: the door releases (EXOpod Nova uses magnetic locks, two per door, each able to trigger deployment on its own [EXONOVA 4.2.2]) and the spring pushes the spacecraft out along the rails. The more severe transients come from the vehicle's own events and from neighbouring payloads' separation systems, attenuated through the vehicle structure, the port and the dispenser. Shock attenuates with distance and across each joint, which is why a component far from the source, inside a dispenser, usually sees much less than the interface spectrum.
 
-EOSAT-1's shock verification follows the series baseline: analysis and similarity against the interface spectrum, with no system shock test (S1 extension E-05). The compliance line stays open until the dispenser provider supplies the shock its dispenser passes to the spacecraft (Table 2.1, L-15); EXOpod Nova's manual shows example shock data for specific configurations without stating a general level [EXONOVA Fig. 24]. Units known to be shock-sensitive, such as the star trackers, reaction wheels and crystal oscillators, are checked against their suppliers' qualification levels.
+EOSAT-1's shock verification follows the series baseline in running no system shock test (S1 extension E-05). The guide lists a shock test as advised for a containerised CubeSat, at MPE + 3 dB with two actuations per axis for a protoflight unit (Chapter 11), and its test-approach section, as read for this edition, does not accept standalone analysis or similarity as qualification. The basis EOSAT-1 records therefore rests on tests it does run: the random-vibration spectrum, converted to an equivalent shock response spectrum, is compared with the interface spectrum, and the deployment releases are observed with accelerometers fitted (V1 Chapter 9). The decision not to run an advised test, with that basis, is put to the provider. `[TO BE CHECKED against SXRPUG 6.1 and Table 6-2]` The compliance line stays open until the dispenser provider supplies the shock its dispenser passes to the spacecraft (Table 2.1, L-15); EXOpod Nova's manual shows example shock data for specific configurations without stating a general level [EXONOVA Fig. 24]. Units known to be shock-sensitive, such as the star trackers, reaction wheels and crystal oscillators, are checked against their suppliers' qualification levels.
 
 ---
 
@@ -243,7 +243,7 @@ A launch provider and a dispenser provider ask for evidence in proportion to the
 | Sine | First mode above the guide's band; analysis | Modal survey before and after random test | S1, V1 |
 | Random | Test not below the MPE, 1 min per axis for a flown unit (Table 6-2); inhibits verified during the test (6.7.7) | Protoflight test at the 8.19 grms envelope, 1 min per axis, three axes, with inhibit monitoring | V1 |
 | Acoustic | Covered by the random test for a dispensed CubeSat | Random test | V1 |
-| Shock | Analysis or similarity | Analysis and similarity; supplier data for sensitive units (S1 E-05) | S1 |
+| Shock | Test advised for a containerised CubeSat (Table 6-2); standalone analysis and similarity not accepted as qualification (6.1), to be checked | No system shock test; random-test spectrum as an equivalent SRS against the interface spectrum; deployment releases observed; supplier data for sensitive units (S1 E-05); decision put to the provider | S1, V1 |
 | Pressure decay | Venting adequate | Venting analysis (section 3.6.1) | S1, V2 |
 | Thermal | Compatible with the guide's ranges | Thermal analysis and thermal vacuum test | S2, V1 |
 | EMC | Dormant during launch | Inhibit design and day-in-the-life test | V2 Ch 10 |
@@ -296,7 +296,7 @@ Figure 3.2 overlays the four spectra, and Figure 3.3 shows each one's level rela
 
 **Design-review finding V2-DR-03: bought units with workmanship-only test evidence do not cover the rideshare protoflight level.** Commercial CubeSat units are often sold with acceptance test reports at GEVS workmanship. For EOSAT-1's rideshare environment, such a report leaves the bands below 60 Hz and above 667 Hz uncovered, by up to 4.43 dB at 925 Hz. Because EOSAT-1 follows a protoflight philosophy with a system-level random test at the 8.19 grms envelope (series baseline), every unit sees the full level in the system test, attenuated or amplified by its mounting; the finding concerns units whose response in the 700–2 000 Hz band could exceed what their own tests demonstrated, and the procurement specifications for units still to be bought. Options: (a) specify the 8.19 grms envelope, or the unit-level equivalent S1 derives, in every unit procurement (Chapter 6); (b) for units already bought, compare their test spectrum with the predicted unit-level input from the system test and the S1 transmissibility, and accept by analysis where it is covered; (c) delta-test uncovered units on a shaker before integration. The analysis behind the finding is Table 3.6 and Figure 3.3.
 
-**Quasi-static check.** At 10 g axial and 17 g lateral EOSAT-1's inertial forces are 1 216 N and 2 067 N. The rail-end bearing stress is 7.20 MPa, with a margin of safety of 41 on an illustrative 7075 yield strength and S1's yield design factor 1.65, matching S1 (NUMBERS H6.7). The rail interface is not critical. The open question for the dispenser provider is how the lateral load is reacted at the extremes of the rail tolerance (section 3.3).
+**Quasi-static check.** At 10 g axial and 17 g lateral EOSAT-1's inertial forces are 1 214 N and 2 064 N. The rail-end bearing stress is 7.18 MPa, with a margin of safety of 41 on an illustrative 7075 yield strength and S1's yield design factor 1.65, matching S1 (NUMBERS H6.7). The rail interface is not critical. The open question for the dispenser provider is how the lateral load is reacted at the extremes of the rail tolerance (section 3.3).
 
 **Sanity checks.**
 
@@ -327,7 +327,7 @@ A test level is derived from the MPE by adding margin and enveloping with a work
 *Answer: 5.94 grms by both routes; 3σ 17.8 g.*
 
 **3.4** Compute EOSAT-1's axial and lateral quasi-static limit loads at the rideshare guide's factors, the axial load per rail end if four ends share it equally, and the ratio of the lateral load to EXOpod Nova's clamping force at the small and large ends of the rail tolerance.
-*Answer: 1 216 N and 2 067 N; 304 N per rail end; 1.44 and 0.47.*
+*Answer: 1 214 N and 2 064 N; 303 N per rail end; 1.44 and 0.47.*
 
 **3.5** A team wants one random test level that envelopes two candidate launchers: the SpaceX rideshare MPE and a second MPE with break points (20 Hz, 0.005 g²/Hz), (100, 0.02), (1 000, 0.02), (2 000, 0.005). Find the grms of the second spectrum and of the envelope of the two MPEs. What would the protoflight level then be built on?
 *Answer: 5.39 grms and 5.85 grms (C2O tool `psd_envelope`). The protoflight level is the envelope of (enveloped MPE + 3 dB) and workmanship; the second spectrum's plateau raises the 100–700 Hz region.*

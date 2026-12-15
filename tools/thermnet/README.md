@@ -155,6 +155,35 @@ res = run_case(".../tools/thermnet/examples/eosat1/eosat1_we63_nominal.yaml")
   use `steady` / `integrate`; T5 `testlevels` keeps the test levels and margins.
 * **S3** battery temperature and **S6** OBC hot spot: `lump`, `copy_with`, `heater_sizing`.
 
+## Measured joint conductance (added 15 December 2026)
+
+Published board-to-structure conductances for a PC/104 stack span a factor of about twenty:
+0.0125 W/K per spacer path and 0.05 W/K for a whole board path where they were measured or
+correlated, against 1.04 W/K from the handbook estimate for four screws. An orbit case can say what
+kind of joint a conductor is:
+
+```yaml
+joints:
+  obc-structure: T0                                   # keep the network value, report if above the range
+  radio-structure: {class: T0, conductance: measured}  # solve with the top of the measured range
+```
+
+`data/thermal_classes.yaml` holds classes T0 to T4 with the measured range where one is published
+and a capacity for each class; every capacity is marked an estimate. When a named joint's
+conductance is above its class's measured range the result carries a design-review finding with
+the configured value, the range, its source and the conduction-only temperature rise for the
+node's own load at the configured value and at both ends of the range. A finding is never a failed
+check. `conductance: measured` is the default to use for a new design: the joint is solved at the
+top of the measured range and the finding says so.
+
+EOSAT-1 keeps 0.6 W/K for `obc-structure`, as `tcs.yaml` has it. `eosat1_we63_nominal.yaml` names
+that joint T0 and records the finding (5.0 K by conduction as configured, 60 K at 0.05 W/K, for the
+3 W OBC load); no temperature and no check changes. The class cannot be written on the conductor
+in `tcs.yaml`, because the simulator refuses unknown conductor keys.
+
+Node limits may now be given as references to configuration temperatures (`tcs.yaml` keeps them in
+degC); the same example reads the OBC and battery warning limits that way.
+
 ## Not yet built
 
 * Ray-cast (Monte Carlo) view factors for arbitrary geometry and the optional `pyviewfactor` route;

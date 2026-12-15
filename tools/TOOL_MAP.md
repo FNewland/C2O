@@ -1,6 +1,8 @@
 # C2O engineering tools: tool map
 
-**Status:** plan only. No tool is built yet. Written 2026-12-01 for Franz Newland.
+**Status:** written 2026-12-01 as the plan for Franz Newland; status lines corrected 2026-12-15.
+All of T0 to T25 and the web host `c2o_web` are built at P1 scope in `tools/` (27 packages). Each
+package README lists what is not yet built, and sections 3 to 5 below keep the plan as written.
 **Scope:** the Python tools in `tools/` (MIT, `tools/LICENSE`) that engineers use for spacecraft
 design, development and assembly-integration-test (AIT) work, and that the 17 new volumes of the
 open space book series use for their worked examples, problems and validation appendices
@@ -34,8 +36,8 @@ be confirmed.
 | `design/.../services/*_closure.py`, exporters | MIT | Mass properties → torques → wheel sizing, FMECA, V&V items/RTM/VCD, ReqIF, SysML v2, Capella, ECSS-E-TM-10-25 |
 | `design/docs/assets/figures/oer_style.py` | MIT | Book figure style (Okabe–Ito palette, fonts, `save()`) |
 | `books/O1-.../numbers.json`, `NUMBER_LOG.md` | CC BY 4.0 | Second authoritative source of EOSAT-1 numbers |
-| `orrery/`, `satlink-rx/` | separate repos | **Not present on disk** in this checkout; coordination points below are from `books/README.md` only |
-| `tools/` | MIT | Built (Dec 2026, P1 scope; each README lists what is not yet built): `c2o_core`, `testlevels` (T5), `se_trace` (T1), `struct` (T3), `thermnet` (T6), `powerbal` (T7), `adcsbud` (T8), `ait_kit` (T16 core). All suites run together: `pytest tools/*/tests` |
+| `orrery/`, `satlink-rx/` | separate repos | Both folders sit in the owner's working copy at the repository root (seen in the review of 15 December 2026) and are ignored by git (`.gitignore`), so a fresh clone does not hold them. The coordination points below were written from `books/README.md` only and the two interfaces are still unverified |
+| `tools/` | MIT | Built (Dec 2026, P1 scope; each README lists what is not yet built): `c2o_core` and T1 to T20 of the summary table, the five later tools specified in `tools/specs/` (`pcb` T21, `harness` T22, `fsw_sil` T23, `gnc_lab` T24, `mfg` T25), the web host `c2o_web` and the mission packages in `tools/missions/`. Run one suite at a time: `python3 -m pytest tools/<name>/tests -q` |
 
 Boundary with SpaceCDF: SpaceCDF owns Phase 0/A (concept budgets, closures, document generation,
 handoffs, per R1). The tools own Phase B–D depth: detailed analysis, verification evidence and AIT.
@@ -215,10 +217,29 @@ by the priority volumes (D2, S1, S2, S3, S4, V1) before drafting their worked ex
 | T18 | `fsw_kit` | S7 | schedulability, TM/TC dictionary diff (sim catalogue vs F′), PUS service coverage | M | P3 |
 | T19 | `launch_if` | V2 (S1, L1) | dispenser interface compliance (envelope, mass, CoM, rails, inhibits), EEE/BOM procurement sheet | S | P2 |
 | T20 | `compliance` | L2 (L1, D3) | debris-mitigation compliance report (lifetime, casualty, flux) over SpaceCDF and T11/T12 | S | P3 |
+| T21 | `pcb` | S6 (S3, D4) | board stack-up, impedance, trace current, power tree, board thermal, part derating, netlist and KiCad export (`specs/T21_pcb.md`) | M | built |
+| T22 | `harness` | S3 (D4, V1) | wire harness, electrical ICD, gauge and derating, grounding and shield checks, AIT harness tests (`specs/T22_harness.md`) | M | built |
+| T23 | `fsw_sil` | S7 | flight software in the loop with the EOSAT-1 simulator (`specs/T23_fsw_sil.md`) | M | built |
+| T24 | `gnc_lab` | S4 (S5) | attitude and orbit determination and control software, design and test (`specs/T24_gnc_lab.md`) | M | built |
+| T25 | `mfg` | V2 (D2, D4) | BOM, cost, schedule, procurement, travellers, as-built and hand-over (`specs/T25_mfg.md`) | M | built |
+| - | `c2o_web` | all | web host that runs the tools and serves the mission packages | M | built |
 
 P2 (RF payloads) uses T14 with a receiver-sensitivity and detection-probability module rather than
 a separate package; L1 uses T19 and T20 reports as filing evidence (export classification is a
 document exercise and needs no tool).
+
+Additions of 15 December 2026 (GenCube review; details in each README):
+
+- `c2o_core.parts` is an optional bridge to the GenCube core (`gencube.core`): part records,
+  backbone profiles and mission files, read through the reference forms `{part: ...}`,
+  `{profile: ...}`, `{mission: ...}` and `{config: ...}` beside `{eosat1: ...}`. C2O runs unchanged
+  when GenCube is not installed.
+- `compliance`, `launch_if` and `mfg` print one shared legal notice in every output (the content is
+  no legal advice and must be checked with the authority concerned).
+- `launch_if` holds the J-SSOD W6U limits of JX-ESPC-101133-E clause 2.1.5 (10.2 kg at 340.5 mm,
+  10.8 kg at 366.0 mm) and rows for 1U to 3U; `thermnet` flags a board-to-structure conductance
+  above the measured range; `harness` carries I2C, UART and SPI signal types and fixed pin tables.
+- A second, buildable example built with GenCube is planned.
 
 ---
 
@@ -704,8 +725,10 @@ document exercise and needs no tool).
 - **Purpose.** A thin report generator over SpaceCDF's `assess_disposal`, `reentry_casualty` and
   ISED rules, T11 lifetime and T12 flux, producing the evidence table a licence filing needs and
   placing an imported DAS or DRAMA result beside it (as SpaceCDF already allows).
-- **Validation.** Consistency with SpaceCDF outputs; the ISED decision number is flagged as
-  unconfirmed in SpaceCDF itself and must be confirmed before L1/L2 cite it.
+- **Validation.** Consistency with SpaceCDF outputs. The tool's rule file names the decision as
+  SMSE-009-26 (note corrected 2026-12-15); SpaceCDF's own comment still calls the number
+  unconfirmed. Each rule row carries its source and a confidence, and rows taken from the research
+  reading alone are marked to be confirmed against the decision text before L1 or L2 cite them.
 - **Effort / priority.** S / P3.
 
 ---
@@ -800,9 +823,10 @@ The six first tools the priority volumes need, after the core: **`se_trace`, `st
    handbook, LSP-REQ-317.01, CubeSat Design Specification, CCSDS 401.0-B and 131.0-B, MIL-HDBK-217F,
    current ITU-R revisions, the GEVS revision letter, the CanX-7 source) must be checked before any
    volume or test cites them.
-8. **satlink-rx and Orrery are not on disk** in this checkout, so the `sclink` ↔ satlink-rx and
-   `mmod`/`compliance` ↔ Orrery interfaces are unverified. Can they be cloned beside C2O before
-   T14 and T20 are specified in detail?
+8. **satlink-rx and Orrery** sit in the owner's working copy at the repository root and are ignored
+   by git, so a clone does not hold them (corrected 2026-12-15). The `sclink` ↔ satlink-rx and
+   `mmod`/`compliance` ↔ Orrery interfaces are still unverified: T14 and T20 were built without
+   reading either folder.
 
 ---
 

@@ -4,6 +4,8 @@
 
 Every launcher user's guide contains a sentence that sets a minimum natural frequency for the payload. For EOSAT-1 it is the SpaceX rideshare guide's requirement that no elastic mode fall below 40 Hz in a fixed-base modal analysis [SPX-RPUG], and this volume adds a 100 Hz design goal (E-07). This chapter explains where such requirements come from and how a structural engineer predicts whether a design meets them: the dynamics of a single oscillator under base excitation, the generalised eigenproblem of a multi-degree-of-freedom model, modal participation and effective mass, the quick estimates of Rayleigh and Dunkerley, and the allocation of frequency targets from the spacecraft down to its units. It then builds lumped modal models of the stowed EOSAT-1 from the stiffnesses found in Chapters 5 and 6, solves them, checks them, and uses them to set the frequency allocation that the unit suppliers will design to. A last example looks at the deployed wing, whose requirement comes from the attitude controller.
 
+> **Computed for the former module.** The EOSAT-1 results of this chapter were computed before 4 December 2026 with the former monopropellant module (1.15 kg dry and 0.400 kg of propellant at z = +52 mm, 0.77 kg unallocated, 12.40 kg wet). The iodine unit of Table 1.1 is 0.82 kg dry with 0.378 kg of iodine at the same position, 1.10 kg is unallocated and the wet mass is 12.378 kg. The results concerned are WE 8.1 with Table 8.1 and Figures 8.2 to 8.4, WE 8.2, Tables 8.2 and 8.3 where they quote the modes of WE 8.1, and problems 8.5 and 8.6. They have not been rerun for the iodine unit and are to be read as results for the former module (finding S1-DR-14, Appendix E).
+
 ## Learning objectives
 
 By the end of this chapter you will be able to:
@@ -158,11 +160,11 @@ The rule has limits that a designer should know:
 **Inputs.**
 
 - Box beam: the Timoshenko properties of Chapter 5 (X: $EI = 19\,268$ N·m², $GA = 2.04$ MN; Y: $EI = 104\,898$ N·m², $GA = 4.77$ MN), six elements at 1U spacing (61 mm), fixed at both rail ends.
-- Masses: the E-10 layout, 12.40 kg wet. The frame, the unallocated mass and the body panels are spread uniformly; battery, OBC, TT&C and AOCS units are lumped at the nodes either side of their centroids by the lever rule; the ±Z panels sit at the supports.
+- Masses: the E-10 layout with the former module, 12.40 kg wet. The frame, the unallocated mass and the body panels are spread uniformly; battery, OBC, TT&C and AOCS units are lumped at the nodes either side of their centroids by the lever rule; the ±Z panels sit at the supports.
 - Oscillators: items whose own mounting is flexible are attached through springs tuned to their local frequency on a rigid base:
   - stowed wings, 1.07 kg each at $z = 0$, at 127.97 Hz, the twelve-point FR-4 panel of Chapter 6 (the baseline adopted after finding S1-DR-04; the wings fold over the ±X faces after finding S1-DR-01, so their out-of-plane direction is X, and in the Y model they are rigid in their plane);
   - imager, 1.10 kg at $z = -0.095$ m, at 300 Hz, the E-13 target that Chapter 6 showed the 12 mm ribbed deck can support;
-  - propulsion module, 1.55 kg at $z = +0.052$ m, at 462.5 Hz from the strut frame of Chapter 5.
+  - propulsion module (former module), 1.55 kg at $z = +0.052$ m, at 462.5 Hz from the strut frame of Chapter 5.
 
 Figure 8.2 shows the X model. It has 14 free degrees of freedom (five beam nodes with a translation and a rotation each, and four oscillators); condensing the five massless rotations leaves 9. The Y model has 12 free degrees of freedom (no wing oscillators), condensed to 7.
 
@@ -174,7 +176,7 @@ Figure 8.2 shows the X model. It has 14 free degrees of freedom (five beam nodes
 
 **Results.** Table 8.1 lists the modes with their effective masses, and Figure 8.3 draws the first three X modes that carry significant effective mass.
 
-**Table 8.1** — Modes of the stowed EOSAT-1 lumped models (fixed at the rail ends, 12.40 kg wet).
+**Table 8.1** — Modes of the stowed EOSAT-1 lumped models (fixed at the rail ends, 12.40 kg wet; computed for the former module, S1-DR-14).
 
 | Axis | Mode | $f$ (Hz) | $m_{eff}$ (kg) | % of 12.40 kg | Description |
 |---|---|---|---|---|---|
@@ -203,7 +205,7 @@ Figure 8.2 shows the X model. It has 14 free degrees of freedom (five beam nodes
 
 ![Figure 8.4](figures/out/fig_s1_08_4_effmass.png)
 
-**Figure 8.4** — Cumulative effective mass against frequency for the X and Y models, as a percentage of 12.40 kg. Dotted lines mark each model's free mass; the difference to 100 % sits at the rail-end supports.
+**Figure 8.4** — Cumulative effective mass against frequency for the X and Y models, as a percentage of 12.40 kg (former module). Dotted lines mark each model's free mass; the difference to 100 % sits at the rail-end supports.
 
 **Interpretation.** EOSAT-1's first mode is 122.5 Hz along X, a mode of the stowed wings in which the box takes part. It clears the RPUG 40 Hz minimum and the 100 Hz goal of E-07. Its effective mass, 3.157 kg, exceeds the wings' own 2.14 kg because the box moves with them (by 8 % of the wing amplitude at mid-length), and a mode's effective mass counts all the mass that moves in phase.
 
@@ -252,12 +254,14 @@ With the E-06 baseline the spacecraft's first mode in the fixed-base analysis is
 | Stowed wing panel, local | ≥ 100 Hz | E-07(b) | 127.97 Hz (12-point FR-4) | Met after S1-DR-04 |
 | Imager on bracket and deck | ≥ 300 Hz | E-13 | Deck 479.3 Hz; bracket specified ≥ 384.7 Hz | Met if bracket meets its specification |
 | Propulsion module on struts | ≥ 200 Hz | Octave above the goal | 462.5 Hz | Met |
-| OBC boards on standoffs | ≥ 200 Hz | Octave above the goal | 134.1 Hz (four standoffs), 410.1 Hz dominant with a centre standoff | Met only with a centre standoff |
+| OBC boards on standoffs | ≥ 200 Hz | Octave above the goal | 139.8 Hz as a plate pinned at the four PC/104 holes (lower bound); 270–500 Hz in published tests of such boards; 431.6 Hz dominant with a centre support, on a project-designed board only | Open for a bought board (S1-DR-12) |
 | Deployed wing on hinges | ≥ 1 Hz | E-07(c), attitude control | WE 8.4 | Met with latched hinges |
 
 *[Source: `analysis/ch08_dynamics.py`, WE 8.3, with inputs from `ch05_beams.py` and `ch06_plates.py`.]*
 
-**Interpretation.** The wing allocation is below an octave above the system goal, which the rule would forbid. The coupled model shows why it is acceptable here: the wings are 17 % of the spacecraft's mass, their mode moves the box by only 8 % of their amplitude, and the box's own modes are more than an octave above the wing mode. The four-standoff OBC board at 134.1 Hz sits only 9 % above the 122.5 Hz wing mode. The box barely moves in that mode and drives the board only weakly. The allocation table would still have to carry a waiver, and the centre standoff of Chapter 6 removes the issue while cutting the board's deflection by a factor of five. EOSAT-1 therefore specifies OBC boards with a centre standoff, or an equivalent stiffener, at ≥ 200 Hz.
+**Interpretation.** The wing allocation is below an octave above the system goal, which the rule would forbid. The coupled model shows why it is acceptable here: the wings are 17 % of the spacecraft's mass, their mode moves the box by only 8 % of their amplitude, and the box's own modes are more than an octave above the wing mode. The OBC board, at 139.8 Hz as a plate pinned at its four holes, sits only 14 % above the 122.5 Hz wing mode. The box barely moves in that mode and drives the board only weakly, and the allocation table would still have to carry a waiver at that value. On a board the project lays out itself, the centre support of Chapter 6 removes the issue and cuts the board's deflection by a factor of 3.7. A bought PC/104 board has four holes and no centre hole, so the requirement EOSAT-1 can place on it is a frequency: at least 200 Hz with the board mounted as in flight, shown by the supplier's test or by a low-level survey at incoming inspection. Published tests put such boards between 270 and 500 Hz (§6.4.1), which suggests the requirement can be met, and nothing yet shows it for the boards EOSAT-1 will buy.
+
+This is recorded as design-review finding **S1-DR-12** (register in Appendix E): *the frequency allocation for the OBC boards (at least 200 Hz) was first met by a centre standoff, which a bought PC/104 board cannot take; the pinned-plate bound for a 0.100 kg board on its four holes is 139.8 Hz, and no test value exists for the boards EOSAT-1 will buy. Options: (a) require at least 200 Hz of the board supplier, mounted as in flight, and verify it at incoming inspection; (b) a stiffener frame carried on the four holes; (c) a waiver against the measured mode, with tall parts staked as in WE 7.4; (d) a centre support or an equivalent stiffener, on a board the project designs itself. Recommended: (a), with (c) as the fallback.* A mid-stack tie to the wall (§12.5.2) shortens the span of the rods and does nothing for the board's own mode, so it is not among the options.
 
 **Verification.** The allocation flows into unit specifications as requirements verified by analysis at unit level and by unit-level sine surveys where units are tested before integration (V1). At system level it is verified by the low-level signature sweep of the protoflight test (E-04), which identifies the first modes in the test fixture, and by the correlation of Chapter 14.
 
@@ -285,7 +289,7 @@ $$\mathbf{K} = \begin{bmatrix} k_r + k_m & -k_m \\ -k_m & k_m \end{bmatrix}$$
 
 ## Summary
 
-A base-excited oscillator amplifies its input by about Q at resonance and isolates above $\sqrt2$ times its natural frequency; that single curve explains why launchers set minimum frequencies and why units are allocated frequencies an octave above their supports. Multi-degree-of-freedom models are solved as a generalised symmetric eigenproblem; their modes uncouple the equations of motion into oscillators driven through participation factors, and effective masses, which sum to the free mass, tell which modes carry interface load. Rayleigh's quotient bounds the first frequency from above and Dunkerley's formula from below. For EOSAT-1, lumped models built from the Chapter 5 and 6 stiffnesses give a first mode of 122.5 Hz along X, a wing mode with 3.157 kg of effective mass, and 290.8 Hz along Y, an imager mode. With the E-06 wing as specified, the first mode would be 13.97 Hz, below the launcher's 40 Hz minimum. The frequency allocation that follows asks for OBC boards with a centre standoff and an imager bracket of at least 384.7 Hz. Latched hinges with 5 N·m/rad per hinge line put the deployed wing at 1.36 Hz, above the 1 Hz goal set by the attitude controller.
+A base-excited oscillator amplifies its input by about Q at resonance and isolates above $\sqrt2$ times its natural frequency; that single curve explains why launchers set minimum frequencies and why units are allocated frequencies an octave above their supports. Multi-degree-of-freedom models are solved as a generalised symmetric eigenproblem; their modes uncouple the equations of motion into oscillators driven through participation factors, and effective masses, which sum to the free mass, tell which modes carry interface load. Rayleigh's quotient bounds the first frequency from above and Dunkerley's formula from below. For EOSAT-1, lumped models built from the Chapter 5 and 6 stiffnesses give a first mode of 122.5 Hz along X, a wing mode with 3.157 kg of effective mass, and 290.8 Hz along Y, an imager mode. With the E-06 wing as specified, the first mode would be 13.97 Hz, below the launcher's 40 Hz minimum. The frequency allocation that follows asks for OBC boards of at least 200 Hz as mounted, which a bought PC/104 board has yet to show (S1-DR-12), and an imager bracket of at least 384.7 Hz. Latched hinges with 5 N·m/rad per hinge line put the deployed wing at 1.36 Hz, above the 1 Hz goal set by the attitude controller.
 
 ---
 
@@ -303,10 +307,10 @@ A base-excited oscillator amplifies its input by about Q at resonance and isolat
 **8.4** Explain why the launcher's 40 Hz requirement is stated for a fixed-base model, and what the analyst must do about the real dispenser interface.
 *Answer:* fixing the base removes the uncertain interface stiffness, so the requirement depends on the payload alone and is verifiable by the payload team; the real interface is softer, so the analyst carries a margin (E-07's 100 Hz goal), bounds the boundary condition (Chapter 5, pinned and fixed) and identifies it in test.
 
-**8.5** Allocate frequencies to five units (battery 0.60 kg, OBC 0.35 kg, TT&C 0.30 kg, AOCS 0.90 kg, propulsion 1.55 kg) under a 100 Hz system goal using the octave rule. Which allocation would you relax first, and on what evidence?
+**8.5** Allocate frequencies to five units (battery 0.60 kg, OBC 0.35 kg, TT&C 0.30 kg, AOCS 0.90 kg, propulsion 1.55 kg, the former module) under a 100 Hz system goal using the octave rule. Which allocation would you relax first, and on what evidence?
 *Answer:* all at ≥ 200 Hz. Relax the lightest items first only with coupled-model evidence that their effective mass near the system mode is small and that their own random response is acceptable (Chapter 9); do not relax the propulsion module, whose mass couples strongly with the box (WE 8.1 mode 4).
 
-**8.6** How do the modes of WE 8.1 (X) change when the propellant is spent (0.400 kg removed from the propulsion module)?
+**8.6** How do the modes of WE 8.1 (X) change when the propellant is spent (0.400 kg removed from the former propulsion module)?
 *Answer:* the wing modes stay at 122.5 and 128.0 Hz; the coupled imager and module modes rise from 268.8 and 327.3 Hz to 271.2 and 339.5 Hz; the box mode falls from 567.4 to 554.5 Hz; the effective masses sum to 10.865 kg (free mass less 0.400 kg).
 
 **8.7** For WE 8.4, what hinge-line stiffness gives exactly 1 Hz?

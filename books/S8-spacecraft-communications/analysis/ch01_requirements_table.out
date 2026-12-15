@@ -55,9 +55,9 @@ derived:
   pa_ref_dbw: 3.0103
   pa_ref_dbm: 33.0103
   eirp_at_pa_levels_dbw: 2.990, 6.000, 9.979
-  hk_generation_bps: 1378.5000
-  hk_channel_bps: 1587.7033
-  low_duty_for_realtime_hk: 0.0992
+  hk_generation_bps: 1759.4000
+  hk_channel_bps: 2026.4092
+  low_duty_for_realtime_hk: 0.1267
   safe_below_hk: True
   sid11_bps: 7.4667
   safe_headroom_over_sid11: 133.9286
@@ -80,7 +80,8 @@ derived:
   dl_ul_separation_mhz: 175.0000
 checks:
   eirp_config_minus_exact_10log2_plus_3_db: -0.0103
-  hk_channel_vs_ttc_comment_1588: 1588
+  hk_generation_vs_S7_H1a_1759p4: 1759.4000
+  ttc_comment_channel_bps_stale: 1588
   beacon_avg_vs_ttc_comment_0p013_tx: 0.0134
   dump_vs_ttc_comment_262p1: 262.1000
   period_sphere_513km_min: 94.7373

@@ -230,6 +230,8 @@ The NASA and ECSS guidance converge on a short list of practices, which this cha
 - Treat cover glasses as dielectric surfaces. Uncoated cover glass is an insulator and floats on its own balance; a transparent conductive coating (indium tin oxide) tied to structure removes the differential, at a cost in transmission and price.
 - Protect against the consequences, since an occasional discharge may still occur: filter interfaces, avoid triple junctions with high fields at cell edges, grout gaps between cells where sustained arcs could form.
 
+These rules assume that "structure" is itself tied to the electronics' 0 V, and with bought boards that cannot be taken for granted. Each board's mounting holes connect to its 0 V in one of three ways, chosen by the vendor's default or on the option sheet: directly; through a capacitor in parallel with a high-value resistor (values of 510 kΩ and 1 MΩ appear in published option sheets); or not at all. A stack ordered with every hole left open has no defined path from 0 V to the structure unless the design adds one, and the structure then floats. In the auroral zone a floating structure charges as a whole relative to the electronics, and the surfaces bonded to it under DES-CHG-02 follow it, so the bond the rule asks for removes the differential between surface and structure and leaves the one between structure and circuits. The path from 0 V to structure must therefore be defined in the grounding scheme, which S3, *Spacecraft Power Systems*, owns, and measured on each board at delivery and on the stack at integration, which D4, *Product Assurance and Reliability*, records (its §13.8 and §15.5.1).
+
 *[Source: NASA-HDBK-4002B §5.2.1.3.1, §5.2.2.2 Eq. 11, §5.2.3.2.1.]*
 
 ---

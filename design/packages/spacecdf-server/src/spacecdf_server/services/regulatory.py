@@ -28,6 +28,7 @@ from __future__ import annotations
 import math
 from datetime import datetime, timezone
 from typing import Any
+from spacecdf_common.legal_notice import LEGAL_NOTICE_EN, legal_notice_block
 from spacecdf_common.physics.constants import R_EARTH_KM as _RE_SHARED_KM
 
 # ---------------------------------------------------------------------------
@@ -498,9 +499,12 @@ def generate_rsssa_template(
                 "international_obligations": _manual("[Treaty compliance: OST, Registration Convention, etc.]"),
             },
         },
+        "legal_notice": legal_notice_block(),
         "notes": [
+            LEGAL_NOTICE_EN,
             "RSSSA licence is SEPARATE from ISED spectrum licence — both are required",
-            "Submit application to Global Affairs Canada: RSSSA-LSTS@international.gc.ca",
+            ("Submit application to Global Affairs Canada: RSSSA-LSTS@international.gc.ca "
+             "(address to be confirmed against the current GAC application guide)"),
             "The Minister cannot grant a licence without a satisfactory disposal plan",
             "Processing time: variable, allow 6+ months",
             "Fields marked auto_populated=false require applicant input before filing",
@@ -668,9 +672,12 @@ def generate_itu_api_filing(
                 ) if eirp_dbw is not None else _manual(),
             },
         },
+        "legal_notice": legal_notice_block(),
         "notes": [
+            LEGAL_NOTICE_EN,
             "Filing must be submitted through national administration (ISED for Canada) to ITU BR",
-            "API must be submitted at least 2 years before planned operation date",
+            ("API must be submitted at least 2 years before planned operation date "
+             "(period to be confirmed against ITU Radio Regulations Article 9 and ISED CPC-2-6-02)"),
             "Emission designator format: [bandwidth][modulation][signal_type] per ITU RR Appendix 1",
             "PFD limits per ITU RR Article 21, Table 21-4 must not be exceeded",
             "Fields marked auto_populated=false require operator input",
@@ -801,7 +808,9 @@ def generate_copuos_registration(
             "expected_lifetime_years": _field(_lifetime) if _lifetime else _manual(),
             "status": _field("Pre-launch"),
         },
+        "legal_notice": legal_notice_block(),
         "notes": [
+            LEGAL_NOTICE_EN,
             "Filing through national registrar (Canada: Global Affairs Canada)",
             "File 'as soon as practicable' after launch (GA Res 62/101)",
             "Update registration if orbital parameters change significantly",
@@ -1042,7 +1051,9 @@ def generate_eol_report(
             "NASA_STD_8719_14": _field(nasa_compliant),
             "passivation_plan": _field(True),
         },
+        "legal_notice": legal_notice_block(),
         "notes": [
+            LEGAL_NOTICE_EN,
             "This is a preliminary assessment — use high-fidelity tools (DAS, DRAMA, STK) for formal filing",
             "Solar activity assumptions significantly affect lifetime at 400-600 km",
             "FCC 5-year rule is mandatory for US-launched or US-licensed satellites (Sept 2024)",
@@ -1504,7 +1515,9 @@ def generate_export_assessment(
              "and their tanks; otherwise record a written non-registration determination"),
             "Review the ECL (January 2026 Guide) and the Wassenaar dual-use list for all subsystem technologies",
         ],
+        "legal_notice": legal_notice_block(),
         "notes": [
+            LEGAL_NOTICE_EN,
             "This assessment is auto-generated and does NOT constitute legal advice",
             "All flagged items require review by a qualified export control professional",
             "Fields marked auto_populated=false require operator input",

@@ -51,6 +51,12 @@ Each requirement of NPR 7123.1D carries an identifier in square brackets, SE-01 
 
 *[Source: NPR 7123.1D, §3.2 and Appendix H]*
 
+### 3.1.3 ISO standards for small spacecraft
+
+Three ISO standards address small spacecraft directly, and a CubeSat project should obtain them even though none is free to read. ISO 17981:2024 covers the CubeSat interface: unit-to-unit interfaces in a stacked and a backplane style, the platform-to-payload interface, and the content of a unit data sheet [ISO-17981]. ISO 11892:2024 gives the format of an interface control document between a unit and the spacecraft [ISO-11892]. ISO 19683, in a second edition of 2026, covers design qualification and acceptance tests of small spacecraft and units [ISO-19683]. This book has read only the public previews of the three; it cites them for their scope, uses the common pins of ISO 17981 in Chapter 5, and draws no other content from them. They do not appear in Table 3.1, which lists what EOSAT-1's project invoked.
+
+*[Source: public previews and catalogue pages of ISO 17981:2024, ISO 11892:2024 and ISO 19683:2026; full texts not read]*
+
 ---
 
 ## 3.2 Tailoring
@@ -122,7 +128,7 @@ The NASA counterpart is the systems engineering management plan (SEMP). NPR 7123
 
 ### 3.3.2 The product assurance plan (ECSS-Q-ST-10C Annex A)
 
-The product assurance plan (PAP) sets out how the supplier will meet the project's product assurance requirements. Its DRD in ECSS-Q-ST-10C Rev.1 Annex A has ten parts: introduction; applicable and reference documents; product assurance management; quality assurance; dependability; safety; EEE components; materials and processes; software product assurance; and other PA requirements not covered in the earlier parts [ECSS-Q-ST-10]. Each technical part corresponds to a Q-branch discipline, and each is tailored by the same applicability matrix as the standards it implements. For EOSAT-1 the EEE components part is short: the matrix sets ECSS-Q-ST-60C as not applicable, and the part explains how unit acceptance data and a radiation review take its place.
+The product assurance plan (PAP) sets out how the supplier will meet the project's product assurance requirements. Its DRD in ECSS-Q-ST-10C Rev.1 Annex A has ten parts: introduction; applicable and reference documents; product assurance management; quality assurance; dependability; safety; EEE components; materials and processes; software product assurance; and other PA requirements not covered in the earlier parts [ECSS-Q-ST-10]. Each technical part corresponds to a Q-branch discipline, and each is tailored by the same applicability matrix as the standards it implements. For EOSAT-1 the EEE components part is short: the matrix applies ECSS-Q-ST-60C with modification, and the part states the tailoring that D4, *Product Assurance and Reliability*, develops: a Level 2 parts policy with derating for the on-board computer, the power distribution module and the battery protection, a lower level with upscreening elsewhere, and an evaluation dossier with unit acceptance data for each bought unit.
 
 *[Source: ECSS-Q-ST-10C Rev.1, Annex A, §A.2.1]*
 
@@ -168,11 +174,11 @@ In a small team the roles are still needed even when there are fewer people than
 
 > **Worked example 3A. EOSAT-1 applicability matrix**
 >
-> *Inputs.* The ECSS Standards Trees (March 2025) for the current issues; the pre-tailoring matrices of ECSS-E-ST-10C Rev.1 and ECSS-Q-ST-10C Rev.1 for a space segment element; EOSAT-1's characteristics: a 6U spacecraft, 12.40 kg wet, 3-year design life (eps.yaml), protoflight model philosophy (series baseline), mostly catalogue units with flight heritage, two custom or modified units (imager, propulsion module), a pressurised propulsion module, a university-scale team, a rideshare launch with its own interface requirements.
+> *Inputs.* The ECSS Standards Trees (March 2025) for the current issues; the pre-tailoring matrices of ECSS-E-ST-10C Rev.1 and ECSS-Q-ST-10C Rev.1 for a space segment element; EOSAT-1's characteristics: a 6U spacecraft, 12.378 kg wet, 3-year design life (eps.yaml), protoflight model philosophy (series baseline), mostly catalogue units with flight heritage, two custom or modified units (imager, iodine thruster), no pressure vessel since the change to solid iodine (ECR-006, Chapter 6), a university-scale team, a rideshare launch with its own interface requirements.
 >
 > *Method.* For each standard, assign A, M or N and write the reason, using the four drivers of §3.2.3. Count the statuses with `analysis/ch03_tailoring.py`.
 >
-> *Result.* Table 3.1: 32 entries, 9 applicable as written, 22 applicable with modification, 1 not applicable.
+> *Result.* Table 3.1: 32 entries, 9 applicable as written, 23 applicable with modification, none not applicable.
 
 **Table 3.1** — EOSAT-1 applicability matrix (A applicable, M applicable with modification, N not applicable). Issues as listed in the ECSS Trees of March 2025; where the Trees show a revision in progress, the issue is fixed in the project's list of applicable documents.
 
@@ -194,7 +200,7 @@ In a small team the roles are still needed even when there are fewer people than
 | E | ECSS-E-ST-20C Rev.2 | Electrical and electronic | M | Bus, grounding and EMC clauses; EMC tested at spacecraft level only |
 | E | ECSS-E-ST-31C | Thermal control | M | Model correlation against the protoflight thermal-vacuum test only |
 | E | ECSS-E-ST-32C Rev.1 | Structural general requirements | M | Factors of safety and model checks applied; no structural qualification model |
-| E | ECSS-E-ST-35C Rev.1 | Propulsion general requirements | M | Applied to the procured module through supplier data; pressure-vessel clauses kept |
+| E | ECSS-E-ST-35C Rev.1 | Propulsion general requirements | M | Applied to the procured thruster through supplier data; the pressure-vessel clauses fell away with ECR-006 (solid iodine, no pressure vessel) |
 | E | ECSS-E-ST-40C | Software | M | Criticality category assessed; software reviews merged with system reviews |
 | E | ECSS-E-ST-50C Rev.2 | Communications | A | S-band link and protocol choices recorded as written |
 | E | ECSS-E-ST-60-30C | Satellite AOCS requirements | M | Performance and stability clauses applied to a catalogue AOCS suite |
@@ -203,9 +209,9 @@ In a small team the roles are still needed even when there are fewer people than
 | Q | ECSS-Q-ST-10C Rev.1 | Product assurance management | M | PA plan as a chapter of the project plan; PA manager not on the schedule line |
 | Q | ECSS-Q-ST-10-09C Rev.1 | Nonconformance control system | M | Single-level MRB (PA, SE, supplier); NCR log in the issue tracker |
 | Q | ECSS-Q-ST-20C Rev.2 | Quality assurance | M | Inspection points at integration only |
-| Q | ECSS-Q-ST-30C Rev.1 | Dependability | M | System-level FMECA; no parts stress analysis |
-| Q | ECSS-Q-ST-40C Rev.1 | Safety | M | Hazard analysis for the pressurised propulsion module and the battery |
-| Q | ECSS-Q-ST-60C | EEE components | N | Catalogue units bought as tested assemblies; parts-level control replaced by unit acceptance data and a radiation review |
+| Q | ECSS-Q-ST-30C Rev.1 | Dependability | M | System-level FMECA; derating (ECSS-Q-ST-30-11C) kept for the OBC, PDM and battery protection, by family sampling elsewhere (D4) |
+| Q | ECSS-Q-ST-40C Rev.1 | Safety | M | Hazard analysis for the battery and the iodine thruster (hazardous material, heater, high voltage) |
+| Q | ECSS-Q-ST-60C Rev.4 | EEE components | M | EEE-INST-002 Level 2 for the OBC, PDM and battery protection, Level 3 with upscreening elsewhere (D4); bought units covered by an evaluation dossier, unit acceptance data and a radiation review |
 | Q | ECSS-Q-ST-70C Rev.2 | Materials, mechanical parts and processes | M | Declared materials list and outgassing screening only |
 | Q | ECSS-Q-ST-80C | Software product assurance | M | Merged with the software development plan |
 | U | ECSS-U-AS-10C Rev.1 | Space debris mitigation (ISO 24113) | A | Disposal within 5 years and passivation; drives MR-004 |
@@ -213,9 +219,9 @@ In a small team the roles are still needed even when there are fewer people than
 
 *[Source: analysis/ch03_tailoring.py; ECSS Standards Trees March 2025; ECSS-E-ST-10C Rev.1 clause 7; ECSS-Q-ST-10C Rev.1]*
 
-> *Sanity check.* The counts by branch, from the script, are M branch 1 A and 4 M; E branch 6 A and 11 M; Q branch 7 M and 1 N; U branch 1 A; launch interface 1 A; total 9 + 22 + 1 = 32.
+> *Sanity check.* The counts by branch, from the script, are M branch 1 A and 4 M; E branch 6 A and 11 M; Q branch 8 M; U branch 1 A; launch interface 1 A; total 9 + 23 = 32.
 >
-> *Reading.* The single N, EEE components, is the decision with the largest residual risk, and its rationale names the replacement (unit acceptance data and a radiation review, the latter owned by D3 and D4). Every A in the engineering branch is a standard whose requirements a CubeSat meets naturally (requirement writing, coordinate systems, TRL, PUS). Every M has a one-line description of the modification, which the EARM expands to the requirement level. Two entries matter for the launch: ECSS-U-AS-10C Rev.1 and the CDS are applicable as written, because the debris rules and the launch provider's interface cannot be negotiated by the project. Figure 3.1 draws the matrix as a tree.
+> *Reading.* No standard is declared not applicable. The EEE components entry is the modification with the largest residual risk. An earlier issue of this matrix set it to N on the ground that catalogue units arrive as tested assemblies; the tailoring now follows D4, which applies a Level 2 parts policy and keeps derating on the three units the project designs or modifies at part level (OBC, PDM, battery protection), and covers bought units by a dossier, acceptance data and a radiation review owned by D3 and D4. Every A in the engineering branch is a standard whose requirements a CubeSat meets naturally (requirement writing, coordinate systems, TRL, PUS). Every M has a one-line description of the modification, which the EARM expands to the requirement level. Two entries matter for the launch: ECSS-U-AS-10C Rev.1 and the CDS are applicable as written, because the debris rules and the launch provider's interface cannot be negotiated by the project. Figure 3.1 draws the matrix as a tree.
 
 ![Figure 3.1](figures/out/fig_d2_03_1_ecss_tree.png)
 
@@ -337,7 +343,7 @@ The other sections of the EOSAT-1 SEP follow the DRD directly and draw on the re
 - NASA separates binding directives (NPR 7120.5F, NPR 7123.1D), invoked standards (such as GSFC-STD-1000) and guidance handbooks (the SEH, NASA-HDBK-1009A). NPR 7123.1D's requirements carry identifiers, SE-07 to SE-23 for the 17 processes.
 - ECSS supports tailoring with pre-tailoring matrices by product type (ECSS-E-ST-10C clause 7, nine product types, coded X, –, //, >>) and with the EARM; NASA with the Appendix H compliance matrix (FC, T, NA, with justification). Combining reviews is customisation in NASA terms and needs no waiver.
 - The SEP (ECSS-E-ST-10C Annex D) binds the model philosophy and the margin policy; ECSS prescribes no margin numbers. The PA plan (ECSS-Q-ST-10C Annex A) has ten parts, and the PA manager reports to the project manager with unimpeded access to higher management.
-- EOSAT-1's matrix lists 32 standards: 9 applicable, 22 applicable with modification, 1 not applicable (EEE components). Its compliance with the 17 NASA processes is 7 fully compliant and 10 tailored. Its 23 PDR documents live in 7 project documents.
+- EOSAT-1's matrix lists 32 standards: 9 applicable, 23 applicable with modification, none not applicable (the EEE components standard is applied with the tailoring of D4). Its compliance with the 17 NASA processes is 7 fully compliant and 10 tailored. Its 23 PDR documents live in 7 project documents.
 - With the former monopropellant module the ΔV margin rule chosen in the SEP decided whether the propulsion budget closed: +2.8 m/s under EOSAT-1's rule, −7.2 m/s under ESA's (finding D2-DR-02). The iodine thruster closes under both (+288.6 and +278.7 m/s), and the margin line that matters moves to thruster starts and firing time.
 
 ---

@@ -47,13 +47,24 @@ the source.
 |---|---|---|
 | `cds-14.1` | Cal Poly CubeSat Design Specification Rev. 14.1 (Feb 2022) | `cds_rev14_1.yaml` |
 | `exopod-nova` | Exolaunch EXOpod Nova User Manual Rev. 1.2 (June 2024) | `exopod_nova_rev1_2.yaml` |
-| `jssod` | JAXA J-SSOD web page, specifications | `jssod.yaml` |
+| `jssod` | JAXA JEM Payload Accommodation Handbook Vol. 8, JX-ESPC-101133-E, Rev. E (April 2023) | `jssod.yaml` |
+| `nrcsd` | Nanoracks NRCSD IDD, NR-NRCSD-S0003 (29 May 2018), all rows status C | `nrcsd_s0003.yaml` |
 | `lsp-317` | NASA LSP-REQ-317.01 Rev. B (2014) | `lsp_req_317_01b.yaml` |
 | `part-grades` | Ordered EEE part / unit grades for procurement (all status C) | `part_grades.yaml` |
 
-All values were read with WebFetch on 2026-12-04. Rows with status C (CDS 6U envelope drawing,
-EXOpod protrusion face assignment, "a timer is not an inhibit", every part-grade definition) are
-flagged `[TO CONFIRM]` in output and listed in VALIDATION.md section 4. A user may pass the path
+Most values were read with WebFetch on 2026-12-04. On 2026-12-15 the J-SSOD file was rewritten
+from the handbook PDF, the CDS Appendix B drawings for 3U, 6U and 12U were read as page images
+(340.5, 366.0 and 366.0 mm), and rows for 1U, 1.5U, 2U and 3U were added to the CDS, EXOpod Nova,
+J-SSOD and NRCSD files. Rows with status C (the small-slot rows taken from a text extraction, the
+EXOpod protrusion face assignment, "a timer is not an inhibit", every NRCSD row, every part-grade
+definition) are flagged `[TO CONFIRM]` in output and listed in VALIDATION.md section 4.
+
+The J-SSOD W6U has two slots because clause 2.1.5(1) of JX-ESPC-101133-E gives one mass limit per
+permitted length: `W6U-340` (340.5 mm, 10.2 kg) and `W6U-366` (366.0 mm, 10.8 kg). Both are the
+ballistic number limit of clause 2.1.5(2) written as a mass. The 6.8 kg of the earlier file came
+from a web page and is in neither Rev. E nor Rev. C. For lengths, the CubeSat Design
+Specification Rev. 14.1 gives 366.0 mm for 6U and 12U; Exolaunch calls 340.5 mm the standard
+length and 365.9 mm the XL length, so a fit case has to name the dispenser's own slot. A user may pass the path
 of their own dispenser ICD file wherever an id is accepted. `data/MANIFEST.yaml` holds the
 SHA-256 of each file; a shipped file whose checksum does not match is refused. After editing a
 data file, recompute its `sha256` field (`sha256sum src/c2o_launch_if/data/<file>`).
@@ -61,6 +72,26 @@ data file, recompute its `sha256` field (`sha256sum src/c2o_launch_if/data/<file
 `rules_from:` in a case names the documents whose rules apply, in order (the first that has a
 rule wins). For EOSAT-1 in an EXOpod Nova slot the case uses `[cds-14.1, exopod-nova]`: the slot
 dimensions come from Exolaunch and the inhibit and timer rules from the CDS, as V2 Ch. 4 and 5 do.
+
+### Ground-leg inhibits
+
+An inhibits case may say which leg of the supply each inhibit opens: `events: {SWC: {leg: negative}}`
+at the top of the case or inside a path (`negative` is the return, or ground leg), with an optional
+`wire_length` from the battery to that inhibit. The table then reports, for each path, the fewest
+ground-leg inhibits on any route to the hazard. When a document in `rules_from` holds
+`ground_leg_inhibits_min` or `battery_to_first_inhibit_wire_max_mm` (the shipped `nrcsd` file does,
+status C), each path with a `required` count is also checked against it. EOSAT-1 states its X2
+chain (SW-A and SW-B in the positive line, SW-C in the return) and is judged under CDS Rev. 14.1,
+which has no ground-leg rule, so its verdicts are unchanged.
+
+### Legal notice
+
+Every case output and the dispenser list carry a general notice: the content is provided for
+education, is no legal advice, has not been reviewed by a legal or export-control office, and must
+be checked against the current text and with the authority concerned. The wording is held once,
+in `i18n/en.yaml` and `i18n/fr.yaml` under `launch_if.legal_notice`, and is printed between the
+markers `<!-- legal-notice:v1 -->` and `<!-- /legal-notice:v1 -->`. Results in JSON or YAML carry
+it under `notice` in both languages.
 
 ## Command line
 
@@ -94,7 +125,7 @@ from overlay files listed under `extensions:`). A list where one quantity is exp
 |---|---|
 | `fit/1` | `dispenser`, `slot`, `rules_from`, `spacecraft {name, mass, envelope, envelope_schematic, axis_map, cg, stowed [{name, face, outer or centroid + thickness}], timers (inline or {case, design}), inhibits / propulsion_inhibits (inline tree or {case, path}), deployment_switches, rbf, battery_protection, outgassing {tml_pct, cvcm_pct}, propulsion, pressure_vessel, powered_off_until_deployment, detumble_design_rate, ejection_velocity}`, `mass_table [{dispenser, slot}]`, `test_levels {environment, standard, models, workmanship_floor, expected_grms, tolerance_grms}`, `manual_lines [{clause, requirement, value, method, verdict, note}]` |
 | `massprops/1` | `mass` + `cg` or `parts [{name, mass, position}]`, `remove`, `moves [{name, mass, displacement, axis}]`, `inertia`, `envelope`, `box_inertia_mass`, `cg_box {dispenser, slot, axis_map}`, `ejection {velocity, rate_limit, wheel_axis_capacity, offsets [{name, offset, axis}]}` |
-| `inhibits/1` | `rules_from`, `paths {name: {hazard, gates, top, not_credited, required (int or {rule}), stages}}` |
+| `inhibits/1` | `rules_from`, `events {name: {leg: positive or negative, wire_length, note}}`, `paths {name: {hazard, events, gates, top, not_credited, required (int or {rule}), stages}}` |
 | `timeline/1` | `rules_from`, `designs [{name, deploy_timer, rf_steps [{name, dt}], tx_timer}]`, `tolerances` |
 | `icd/1` | `rows [{section, parameter, value, unit, source, owner, status, fmt}]`, `burn_down_months` |
 | `procurement/1` | `launch` (date, optional), `as_of`, `margin`, `warn`, `min_grade`, `grades` (file), `currency`, `items [{id, name, subsystem, qty, unit_mass, unit_cost, lead_time, grade, min_grade, need, supplier, export_class, note}]` |
@@ -111,7 +142,7 @@ timers), each labelled `[EXTENSION]` by the loader. `tests/test_launch_if_book.p
 
 | V2 source | Numbers | Example |
 |---|---|---|
-| H1, Table 4.2 | wet mass 12.40 kg (dry 12.0 kg + the former 0.400 kg LMP-103S load held in `v2_extensions.yaml`; the iodine baseline in prop.yaml is 12.378 kg, which `eosat1_fit_cds_6u.yaml` and `eosat1_fit_lsp.yaml` read); margins -0.40 (CDS 6U), +1.60 (EXOpod 6U), +3.60 (6UXL), -5.60 (J-SSOD W6U), -4.42 kg (J-SSOD 6 x 1.33), and their % of limit | `eosat1_fit_exopod_6uxl.yaml` |
+| H1, Table 4.2 | wet mass 12.378 kg (dry 12.0 kg + the 0.378 kg iodine load of prop.yaml, as V2 now uses); margins -0.378 (CDS 6U), +1.622 (EXOpod 6U), +3.622 (6UXL), -1.578 (J-SSOD W6U at 366.0 mm, limit 10.8 kg), -4.398 kg (J-SSOD in-line 6 x 1.33), and their % of limit | `eosat1_fit_exopod_6uxl.yaml` |
 | Ch. 4 envelope, CG | +25.5 mm over the 6U rail, +0.1 mm over 6UXL, -0.3 mm rail width, 6.4 mm standoff, wing 14.85 mm beyond the rail plane with 24.65 mm spare, CG box use (0.0, 11.3, 0.6) % | same |
 | Ch. 4 mass properties | battery move 1.45 mm and 14.6 %, box inertia (0.185, 0.144, 0.061), tip-off 30.2 deg/s, guided fraction 0.33, H 0.0314 N m s (0.8 of a wheel axis), 5 mm cases 29.6 / 35.5 deg/s and 0.34 / 0.28 | `eosat1_massprops.yaml` |
 | Ch. 5 ICD | 29 rows, 4 TBD, 6 TBC, 1 non-compliant, 1.67 items/month | `eosat1_icd.yaml` |
@@ -126,12 +157,12 @@ grades are assumptions for teaching, not quotes.
 
 ### Disagreements with V2 (the book is not edited)
 
-1. **Dry-CG shift.** V2 `ch04_dispenser_fit.py` gives -1.73 mm as -m_p z_p / m_dry with the
-   propellant at z = 52 mm from the geometric centre. The wet CG is at z = +0.4 mm, so the lever
-   arm is 51.6 mm and the shift is **-1.72 mm**. The tool is right. Both round to S1's -1.7 mm and
-   the dry CG of V2 Table 4.1, (0.0, -5.3, -1.3) mm, does not change.
-2. **Tip-off bound.** V2 uses I_xx alone: 30.2 deg/s. `aocs.yaml` gives products of inertia, and
-   the full-tensor solve gives **30.3 deg/s**. The difference is inside the estimate's accuracy;
+1. **Dry-CG shift.** V2 `ch04_dispenser_fit.py` gives -1.64 mm as -m_p z_p / m_dry with the
+   0.378 kg iodine load at z = 52 mm from the geometric centre. The wet CG is at z = +0.4 mm, so
+   the lever arm is 51.6 mm and the shift is **-1.63 mm**. The tool is right. Both round to
+   -1.6 mm.
+2. **Tip-off bound.** V2 uses I_xx alone: 30.1 deg/s. `aocs.yaml` gives products of inertia, and
+   the full-tensor solve differs by 0.1 deg/s. The difference is inside the estimate's accuracy;
    the tool prints both, and its closed form reproduces V2 exactly.
 
 No other V2 number checked here differs.

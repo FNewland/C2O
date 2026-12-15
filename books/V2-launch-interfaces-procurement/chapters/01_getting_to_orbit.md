@@ -85,7 +85,7 @@ For a CubeSat the attractions are control of the orbit, including LTAN for a Sun
 
 ## 1.4 Deployment from the ISS and from visiting vehicles
 
-A CubeSat can be carried to the International Space Station as cargo, inside a soft bag or a padded container on a resupply vehicle, and released from the station by a deployer operated through the Japanese Experiment Module's airlock. JAXA's J-SSOD deployer handles CubeSats from 1U to 6U, plus a wider 6U format (W6U), with a mass limit of 1.33 kg per unit and 6.8 kg for the W6U; the release orbit is 380–420 km at 51.6° [JSSOD]. NASA's survey describes ISS deployment at about 400–420 km [SOA26 10.6.1], and Hershey and colleagues describe the station's process for larger spacecraft of 10–100 kg [HERSHEY16].
+A CubeSat can be carried to the International Space Station as cargo, inside a soft bag or a padded container on a resupply vehicle, and released from the station by a deployer operated through the Japanese Experiment Module's airlock. JAXA's J-SSOD deployer handles CubeSats from 1U to 6U, plus a wider 6U format (W6U). Its interface control document limits the mass to 1.33 kg per unit, and the W6U to 10.2 kg at a length of 340.5 mm and 10.8 kg at 366.0 mm [JSSOD-ICD 2.1.5]; the release orbit is 380–420 km at 51.6° [JSSOD]. NASA's survey describes ISS deployment at about 400–420 km [SOA26 10.6.1], and Hershey and colleagues describe the station's process for larger spacecraft of 10–100 kg [HERSHEY16].
 
 The route offers soft-stowed launch, which spares the spacecraft much of the vibration environment, and frequent cargo flights. It imposes three constraints that rule it out for many missions.
 
@@ -103,7 +103,7 @@ and turning the orbit plane by $\Delta i$ at circular speed $v$ costs
 
 $$\Delta v_i=2v\sin\frac{\Delta i}{2}$$
 
-From a 400 km ISS release to EOSAT-1's 513 km, $\Delta v_H$ = 63.1 m/s (51.8 m/s from 420 km, 74.5 m/s from 380 km). The linear approximation $\Delta v \approx v\,\Delta r/(2r)$ at the mean radius gives the same 63.1 m/s, as it should for a change of 1.6 % in radius. The plane change from 51.6° to 97.39°, a $\Delta i$ of 45.79°, costs 5 918 m/s at 513 km, or 0.778 of the orbital speed. EOSAT-1's whole propulsion capability is 65.8 m/s (`prop.yaml`, blowdown-integrated), so the plane change alone is 90 times what the spacecraft carries. No CubeSat can change its inclination by tens of degrees; the launch fixes the plane for the life of the mission.
+From a 400 km ISS release to EOSAT-1's 513 km, $\Delta v_H$ = 63.1 m/s (51.8 m/s from 420 km, 74.5 m/s from 380 km). The linear approximation $\Delta v \approx v\,\Delta r/(2r)$ at the mean radius gives the same 63.1 m/s, as it should for a change of 1.6 % in radius. The plane change from 51.6° to 97.39°, a $\Delta i$ of 45.79°, costs 5 918 m/s at 513 km, or 0.778 of the orbital speed. EOSAT-1's iodine thruster gives a usable capability of 326.9 m/s (`prop.yaml`), so the plane change alone is 18 times what the spacecraft carries. No CubeSat can change its inclination by tens of degrees; the launch fixes the plane for the life of the mission.
 
 ---
 
@@ -136,7 +136,7 @@ Table 1.1 sets the routes side by side with what each one asks of the spacecraft
 | Dedicated rideshare flight (dispenser slot) | Provider chooses for the manifest; Sun-synchronous flights common | Dispenser envelope and mass, dormant launch, separation-switch inhibits, post-release waiting times, documentation per payload | Orbit or LTAN not exactly what the mission wanted; manifest changes | [SOA26 10.3], [SXRPUG], [HADALLER16] |
 | Secondary on another customer's flight | None: the primary's orbit | As above, plus the primary's own constraints | Primary's schedule slips; loss of the ride | [PUIG11] |
 | Dedicated small launcher | Customer chooses | Vehicle's environments and interfaces; whole-vehicle price | Price; maturity of the vehicle | [SOA26 Table 10-1] |
-| ISS deployment | Station's orbit only (about 400 km, 51.6°) | Per-unit mass limits (J-SSOD 1.33 kg/U, W6U 6.8 kg), crewed-vehicle safety rules | Short orbital life; orbit fixed | [JSSOD], [SOA26 10.6.1], [HERSHEY16] |
+| ISS deployment | Station's orbit only (about 400 km, 51.6°) | Per-unit mass limits (J-SSOD 1.33 kg/U; W6U 10.2 or 10.8 kg by length), crewed-vehicle safety rules | Short orbital life; orbit fixed | [JSSOD], [SOA26 10.6.1], [HERSHEY16] |
 | Rideshare plus orbital transfer vehicle | Altitude, some node or phase change | Two integrators' requirements; longer dormant period | Extra vehicle's reliability; battery drain before release | [SOA26 10.5] |
 
 Figure 1.1 arranges the same routes as a decision tree that starts from the orbit the mission needs.
@@ -182,9 +182,9 @@ Table 1.2 gives the sensitivity of EOSAT-1's orbit to each injection error and t
 
 ### 1.7.3 What EOSAT-1 can absorb
 
-EOSAT-1 carries 0.400 kg of LMP-103S-class monopropellant, giving 65.8 m/s of capability when the blowdown specific impulse is integrated; its Δv budget needs 64.1 m/s, of which 34.3 m/s is the end-of-life disposal burn, leaving a margin of 1.7 m/s (`prop.yaml`). The budget allots 3.0 m/s to semi-major-axis and LTAN biasing. A 10 km altitude error costs 5.52 m/s to remove, more than the biasing line; a 0.1° inclination error costs 13.3 m/s, four times that line and eight times the whole margin. Inclination cannot be corrected with this propulsion system at all, and the configuration itself lists plane changes as out of scope (`prop.yaml`).
+EOSAT-1 carries 0.378 kg of solid iodine for a gridded-ion thruster. At the design specific impulse of 1 165 s that is 354 m/s of ideal capability and 326.9 m/s after the unusable residual and the start-up losses; the Δv budget needs 65.76 m/s, of which 35.60 m/s is the end-of-life disposal, and allots 3.0 m/s to semi-major-axis and LTAN biasing (`prop.yaml`). Propellant is no longer what limits a correction. The thruster delivers 0.8 mN, so one 20-minute arc changes the velocity by 0.078 m/s, and the budget already counts 848 firing cycles against 109 in the unit's published ground qualification (`prop.yaml`). A 10 km altitude error costs 5.52 m/s to remove: more than the biasing line, 1.7 % of the usable capability, and 71 arcs, which at one arc per orbit is 4.7 days. A 0.1° inclination error costs 13.3 m/s: 4.1 % of the capability and at least 171 arcs, a fifth of the firing cycles the whole mission budgets. The thruster fires along the body +X axis, so those arcs would be flown cross-track around the nodes, in an attitude the configured operations do not plan and for which the budget has no line.
 
-The consequence is that EOSAT-1 depends on the launcher for its LTAN. An inclination error of 0.1° moves the crossing time by almost an hour over three years; an hour of LTAN moves the beta-angle range by several degrees (Table 1.3), which moves the eclipse fraction and the power margin and changes the illumination of the ocean scenes the imager is built for.
+The consequence is that EOSAT-1 still depends on the launcher for its LTAN. An inclination error of 0.1° moves the crossing time by almost an hour over three years; an hour of LTAN moves the beta-angle range by several degrees (Table 1.3), which moves the eclipse fraction and the power margin and changes the illumination of the ocean scenes the imager is built for.
 
 **Table 1.3** — Range of |β| over a year and the cylindrical-shadow eclipse fraction at 513 km, 97.39°, as a function of LTAN (low-precision solar ephemeris, `ch01_launch_trade.py`). The configured TLE has an LTAN of 10.078 h (10:05), for which the script gives 20.7–31.2°, against 20.8–31.2° from O1's SGP4 and conical-shadow analysis.
 
@@ -198,7 +198,7 @@ The consequence is that EOSAT-1 depends on the launcher for its LTAN. An inclina
 | 11:00 | 8.1–18.1 | 0.370–0.375 |
 | 12:00 | 0.0–6.0 | 0.376 |
 
-**Design-review finding V2-DR-01: injection accuracy is a launch-contract requirement for EOSAT-1.** The propulsion margin (1.7 m/s) and the biasing allocation (3.0 m/s) cannot absorb a typical injection dispersion, and inclination cannot be corrected at all. Options: (a) write injection accuracy limits into the launch service agreement, for example inclination within ±0.03° and altitude within ±5 km, which keep LTAN drift under about 6 min per year and the altitude correction within the biasing line (the values are illustrative; the provider's stated dispersions decide what is achievable); (b) accept the LTAN drift and show in the power budget that EOSAT-1 closes over the drifted beta range (`sim/tools/power_budget.py` can be rerun at a shifted LTAN; Table 1.3 shows the eclipse fraction varies by only 0.02 between 09:30 and 10:30, so power is less sensitive than imaging geometry); (c) choose a route that controls the orbit, a dedicated launcher or an OTV, at the price shown in section 1.8. The analysis behind the finding is Table 1.2 and the `prop.yaml` budget. Chapter 6 places option (a) in the contract and Chapter 13 shows how the separation state vector reveals the delivered orbit within hours.
+**Design-review finding V2-DR-01: injection accuracy is a launch-contract requirement for EOSAT-1.** The biasing allocation (3.0 m/s) cannot absorb a typical injection dispersion. The iodine load could (326.9 m/s usable against a 65.76 m/s budget), but correcting 0.1° of inclination would take at least 171 firing cycles, a fifth of the 848 the mission budgets against 109 qualified, in an attitude the operations do not plan. Options: (a) write injection accuracy limits into the launch service agreement, for example inclination within ±0.03° and altitude within ±5 km, which keep LTAN drift under about 6 min per year and the altitude correction within the biasing line (the values are illustrative; the provider's stated dispersions decide what is achievable); (b) accept the LTAN drift and show in the power budget that EOSAT-1 closes over the drifted beta range (`sim/tools/power_budget.py` can be rerun at a shifted LTAN; Table 1.3 shows the eclipse fraction varies by only 0.02 between 09:30 and 10:30, so power is less sensitive than imaging geometry); (c) choose a route that controls the orbit, a dedicated launcher or an OTV, at the price shown in section 1.8. The analysis behind the finding is Table 1.2 and the `prop.yaml` budget. Chapter 6 places option (a) in the contract and Chapter 13 shows how the separation state vector reveals the delivered orbit within hours.
 
 Figure 1.2 places the orbits each route delivers on an altitude–inclination map, with EOSAT-1's target marked.
 
@@ -250,15 +250,15 @@ Two tests show whether the winner depends on the weights. The one-at-a-time test
 | Mission orbit | 513 km, 97.39°, LTAN 10:05 (TLE) | `orbit.yaml`; LTAN computed in `ch01_launch_trade.py` |
 | Wet mass | 12.378 kg (12.0 kg dry + 0.378 kg of iodine) | `prop.yaml` |
 | Envelope | 100 × 226 × 366 mm | `geometry.yaml` |
-| Propulsion capability and margin | 65.8 m/s; 1.7 m/s margin after a 64.1 m/s budget including 34.3 m/s disposal | `prop.yaml` |
-| Hazardous systems | 100 Wh 8S Li-ion battery; blowdown tank at 22.0 bar with green monopropellant | `eps.yaml`, `prop.yaml` |
+| Propulsion capability and budget | 326.9 m/s usable (354 m/s ideal) against a 65.76 m/s budget including 35.60 m/s disposal; 0.078 m/s per 20-minute arc; 848 firing cycles budgeted | `prop.yaml` |
+| Hazardous systems | 100 Wh 8S Li-ion battery; iodine thruster with 0.378 kg of solid iodine and no pressure vessel | `eps.yaml`, `prop.yaml` |
 | Rideshare price reference | from about US$350 000 for about 50 kg | [SOA26 10.2] |
-| ISS deployer limits and orbit | 1.33 kg/U, W6U 6.8 kg; 380–420 km, 51.6° | [JSSOD] |
+| ISS deployer limits and orbit | 1.33 kg/U; W6U 10.2 kg (340.5 mm) and 10.8 kg (366.0 mm); 380–420 km, 51.6° | [JSSOD-ICD 2.1.5], [JSSOD] |
 | Dispenser limits | EXOpod Nova 6U 14.0 kg, 6UXL 16.0 kg; CDS 6U 12.00 kg | [EXONOVA Table 1], [CDS14 Table 1] |
 
 **Method.** Five candidate routes (Table 1.5), two gates, six weighted criteria, three sensitivity tests, all in `analysis/ch01_launch_trade.py`.
 
-**Gates.** The ISS route fails both. Its orbit is 45.79° of inclination away from EOSAT-1's, a 5 918 m/s plane change against 65.8 m/s of capability; and EOSAT-1's 12.378 kg is 5.60 kg above the W6U limit and 4.42 kg above the 1.33 kg/U rule applied to six units (Chapter 4). The other four routes pass: each can deliver a Sun-synchronous orbit near 513 km, and each can accept a 12.378 kg 6U, the rideshare routes through a dispenser with a published allowance above the CDS figure (EXOpod Nova 6UXL, 16.0 kg).
+**Gates.** The ISS route fails both. Its orbit is 45.79° of inclination away from EOSAT-1's, a 5 918 m/s plane change against 326.9 m/s of usable capability; and EOSAT-1's 12.378 kg is 1.578 kg above the 10.8 kg limit for a W6U of its 366 mm length (Chapter 4). The other four routes pass: each can deliver a Sun-synchronous orbit near 513 km, and each can accept a 12.378 kg 6U, the rideshare routes through a dispenser with a published allowance above the CDS figure (EXOpod Nova 6UXL, 16.0 kg).
 
 **Scores and evidence.**
 
@@ -266,9 +266,9 @@ Two tests show whether the winner depends on the weights. The one-at-a-time test
 
 | Route | Orbit and LTAN (0.25) | Mass and envelope (0.15) | Schedule certainty (0.20) | Price (0.20) | Hazard acceptance (0.10) | Integration maturity (0.10) |
 |---|---|---|---|---|---|---|
-| SSO rideshare, 6UXL dispenser | 4: SSO near 500–550 km; LTAN set by the provider for the manifest | 5: 16.0 kg allowance, 366 mm rail class [EXONOVA] | 3: rideshare manifests move with the slowest customer | 5: published reference rate [SOA26] | 4: rules for batteries and green monopropellant published [SXRPUG 5] | 5: catalogued flight dispenser on a frequently flown vehicle [SOA26 Table 10-2] |
+| SSO rideshare, 6UXL dispenser | 4: SSO near 500–550 km; LTAN set by the provider for the manifest | 5: 16.0 kg allowance, 366 mm rail class [EXONOVA] | 3: rideshare manifests move with the slowest customer | 5: published reference rate [SOA26] | 4: rules for batteries and propulsion published [SXRPUG 5] | 5: catalogued flight dispenser on a frequently flown vehicle [SOA26 Table 10-2] |
 | Dedicated small launcher | 5: customer chooses altitude and LTAN | 5: vehicle volume far exceeds a 6U | 3: new vehicles have short records | 1: whole-vehicle price for 12 kg | 4: same safety disciplines | 3: fewer flights, more bespoke integration |
-| ISS deployment (J-SSOD) | 1: 51.6°, about 400 km | 1: 6.8 kg limit | 3: frequent cargo flights | 3: no published price used here | 2: crewed-vehicle rules | 4: long-running service |
+| ISS deployment (J-SSOD) | 1: 51.6°, about 400 km | 1: 10.8 kg limit (W6U at 366.0 mm) | 3: frequent cargo flights | 3: no published price used here | 2: crewed-vehicle rules | 4: long-running service |
 | Rideshare + OTV | 5: OTV can tune altitude and phase | 4: OTV slot limits to confirm | 2: two vehicles, two schedules | 3: rideshare plus transfer service | 3: two integrators' safety reviews | 3: fewer missions flown |
 | Secondary on another customer's SSO flight | 3: the primary's orbit | 4: margin left by the primary | 1: hostage to the primary [PUIG11] | 4: often subsidised or programme-funded | 3: primary may restrict hazards | 3: varies by flight |
 
@@ -282,9 +282,9 @@ Figure 1.3 shows the scores by criterion and the weighted totals with their spre
 
 **Figure 1.3** — Launch-route trade for EOSAT-1. Left: scores by criterion, with the agreed weights; the hatched ISS row failed the gates. Right: weighted totals with the 5–95 % range of the total over 2 000 random weight vectors.
 
-**Sanity check.** Three independent observations agree with the result. The series baseline, built from the plans of S1, V1 and V2 separately, chose the same route. NASA's survey describes Sun-synchronous rideshare as the common route for CubeSats to such orbits [SOA26 10.3]. And at the reference rate EOSAT-1's launch costs about US$86 800 for its 12.378 kg, or US$112 000 if the provider prices the 16.0 kg slot allowance rather than the actual mass, against the price of a whole small launcher for the dedicated route; any plausible weighting that values money at all lands on the rideshare.
+**Sanity check.** Three independent observations agree with the result. The series baseline, built from the plans of S1, V1 and V2 separately, chose the same route. NASA's survey describes Sun-synchronous rideshare as the common route for CubeSats to such orbits [SOA26 10.3]. And at the reference rate EOSAT-1's launch costs about US$86 600 for its 12.378 kg, or US$112 000 if the provider prices the 16.0 kg slot allowance rather than the actual mass, against the price of a whole small launcher for the dedicated route; any plausible weighting that values money at all lands on the rideshare.
 
-**What the trade leaves open.** The trade selects a route. The specific mission, its delivered LTAN and its date come from the integrator's manifest. The trade also takes as given the 6UXL dispenser allowance. If EOSAT-1 had to fit a dispenser limited to the CDS 6U figure of 12.00 kg, it would need to shed 0.40 kg, and a 340.5 mm rail would not take its 366 mm length at all (Chapter 4).
+**What the trade leaves open.** The trade selects a route. The specific mission, its delivered LTAN and its date come from the integrator's manifest. The trade also takes as given the 6UXL dispenser allowance. If EOSAT-1 had to fit a dispenser limited to the CDS 6U figure of 12.00 kg, it would need to shed 0.378 kg, and a 340.5 mm rail, the length Exolaunch calls a standard 6U, would not take its 366 mm length at all (Chapter 4).
 
 ---
 
@@ -298,14 +298,14 @@ The first conversation with a broker or integrator decides much of what follows.
 
 A CubeSat reaches orbit by rideshare on a large launcher (on a dedicated rideshare flight or as a secondary payload), by dedicated small launcher, by deployment from the ISS, or by rideshare followed by an orbital transfer vehicle. Each route trades control of orbit and date against price and against the constraints it imposes on mass, envelope, safety and behaviour after release. The route also fixes the orbit plane: a plane change of tens of degrees is beyond any CubeSat's propulsion, as the 5.9 km/s needed to move EOSAT-1 from the ISS plane shows.
 
-For a Sun-synchronous mission the launcher also controls the LTAN through its injection accuracy. EOSAT-1 drifts 19.2 minutes of LTAN per year for each 0.1° of inclination error, and its propulsion budget cannot correct inclination or even a 10 km altitude error within its biasing allocation (finding V2-DR-01). A launch trade with gates, evidence-backed scores and a sensitivity test selects the Sun-synchronous rideshare in an EXOpod Nova 6UXL slot for EOSAT-1 with a weighted score of 4.25 against 3.50 for the next route, and the choice survives every reasonable change of weights.
+For a Sun-synchronous mission the launcher also controls the LTAN through its injection accuracy. EOSAT-1 drifts 19.2 minutes of LTAN per year for each 0.1° of inclination error, its biasing allocation cannot cover even a 10 km altitude error, and an inclination correction would spend a fifth of its budgeted firing cycles (finding V2-DR-01). A launch trade with gates, evidence-backed scores and a sensitivity test selects the Sun-synchronous rideshare in an EXOpod Nova 6UXL slot for EOSAT-1 with a weighted score of 4.25 against 3.50 for the next route, and the choice survives every reasonable change of weights.
 
 ---
 
 ## Problems
 
-**1.1** A 6U CubeSat is released from the ISS at 400 km, 51.6°. (a) Compute the Hohmann Δv to raise it to a circular 513 km orbit. (b) Compute the Δv to change the inclination to 97.39° at 513 km. (c) Compare both with EOSAT-1's 65.8 m/s capability.
-*Answer: (a) 63.1 m/s; (b) 5 918 m/s; (c) the raise alone uses 95.9 % of the capability and leaves nothing for disposal; the plane change is 90 times the capability.*
+**1.1** A 6U CubeSat is released from the ISS at 400 km, 51.6°. (a) Compute the Hohmann Δv to raise it to a circular 513 km orbit. (b) Compute the Δv to change the inclination to 97.39° at 513 km. (c) Compare both with EOSAT-1's 326.9 m/s of usable capability and its 0.078 m/s per 20-minute arc.
+*Answer: (a) 63.1 m/s; (b) 5 918 m/s; (c) the raise uses 19.3 % of the capability but needs about 814 arcs, 54 days at one arc per orbit and nearly as many firing cycles as the 848 the whole mission budgets; the plane change is 18 times the capability.*
 
 **1.2** Re-run the EOSAT-1 trade for a 3U technology demonstrator without propulsion that would accept the ISS orbit. Remove the ISS gates, set the orbit score of the ISS route to 2 and the mass and hazard scores of every route to 5, and use weights 0.20, 0.10, 0.20, 0.35, 0.05, 0.10. Which route wins, and by how much?
 *Answer: SSO rideshare 4.40, rideshare + OTV 3.50, secondary 3.25, ISS 3.20, dedicated 3.00. The rideshare still wins, by 0.90 points; the ISS route is now feasible and competitive on price but loses on orbit match.*
@@ -322,11 +322,11 @@ For a Sun-synchronous mission the launcher also controls the LTAN through its in
 **1.6** Write the ten questions you would ask a launch broker on a first call for EOSAT-1, and say which chapter of this volume each answer feeds.
 *Answer guide: flights and orbit class (Ch 1); dispenser type, allowance and rail length (Ch 4); injection accuracy and its contractual status (Ch 1, 6); environments and test levels accepted (Ch 3, 11); hazardous-system acceptance for the battery, pressure vessel and propellant (Ch 7–9); transmitter and deployment rules after release (Ch 2, 10); document list and deadlines (Ch 5); payment milestones, delay and re-flight terms (Ch 6); campaign location and dates (Ch 12); separation state-vector delivery (Ch 13).*
 
-**1.7** EOSAT-1 is delivered with an inclination 0.1° above the target. (a) How far does the LTAN drift in one year and over the three-year design life? (b) What Δv would remove the error, and why can EOSAT-1 not spend it?
-*Answer: (a) 19.2 min per year, 57.7 min over three years; (b) 13.3 m/s, eight times the 1.7 m/s propulsion margin and four times the 3.0 m/s biasing line; the single thruster also points along +X, so a plane change would need the spacecraft turned to fire cross-track, which the configured operations do not support.*
+**1.7** EOSAT-1 is delivered with an inclination 0.1° above the target. (a) How far does the LTAN drift in one year and over the three-year design life? (b) What Δv would remove the error, and what would spending it cost EOSAT-1?
+*Answer: (a) 19.2 min per year, 57.7 min over three years; (b) 13.3 m/s, 4.1 % of the usable capability and more than four times the 3.0 m/s biasing line, in at least 171 twenty-minute arcs, a fifth of the budgeted firing cycles; the single thruster also points along +X, so the arcs would need the spacecraft turned to fire cross-track, which the configured operations do not plan.*
 
 **1.8** EOSAT-1 is delivered 10 km low (503 km). (a) Compute the LTAN drift per year at the target inclination. (b) Compute the Δv to raise the orbit to 513 km and compare it with the 3.0 m/s biasing allocation.
-*Answer: (a) +7.3 min per year, the opposite sign to the +10 km row of Table 1.2, because the node rate rises as altitude falls; (b) 5.52 m/s, 2.52 m/s over the allocation, which would consume the 1.7 m/s margin and part of the disposal reserve.*
+*Answer: (a) +7.3 min per year, the opposite sign to the +10 km row of Table 1.2, because the node rate rises as altitude falls; (b) 5.52 m/s, 2.52 m/s over the allocation; the iodine load covers it (1.7 % of the usable capability) at the cost of 71 arcs.*
 
 ---
 
@@ -344,6 +344,7 @@ Keys refer to `SOURCES.md`.
 - [HADALLER16] Hadaller, A., Seah, C., Andrews, J., Blake, C., Wegner, P. (Spaceflight Industries), "Spaceflight's FORMOSAT-5/SHERPA Mission: How to Set a World Record for the Number of Satellites Deployed in a Single Launch", 30th AIAA/USU Conference on Small Satellites, 2016.
 - [HERSHEY16] Hershey, M. P., Newswander, D. R., Evernden, B. A. (NASA JSC), "Solidifying Small Satellite Access to Orbit via the International Space Station (ISS): Cyclops' Deployment of the Lonestar SmallSat from the ISS", 30th AIAA/USU Conference on Small Satellites, 2016.
 - [JSSOD] JAXA Human Spaceflight Technology Directorate, "JEM Small Satellite Orbital Deployer (J-SSOD)" web page.
+- [JSSOD-ICD] JAXA, *JEM Payload Accommodation Handbook, Vol. 8, Small Satellite Deployment Interface Control Document*, JX-ESPC-101133-E, Revision E, April 2023, clause 2.1.5.
 - [PUIG11] Puig-Suari, J., Coelho, R. (Cal Poly), Williams, S., Aguero, V., Leveque, K., Klofas, B. (SRI), "Recent CubeSat Launch Experiences on U.S. Launch Vehicles", 25th AIAA/USU Conference on Small Satellites, 2011 (SSC11-II-6).
 - [SOA26] Weston, S. (ed.), *State-of-the-Art Small Spacecraft Technology*, NASA/TP-20260003140, NASA Ames Research Center Small Spacecraft Systems Virtual Institute, May 2026. Chapter 10 "Integration, Launch, Deployment, and Orbital Transport".
 - [SXRPUG] Space Exploration Technologies Corp., *Rideshare Payload User's Guide*, Version 11, August 2026.

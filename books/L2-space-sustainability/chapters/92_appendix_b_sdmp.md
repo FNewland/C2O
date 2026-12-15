@@ -69,7 +69,7 @@ EOSAT-1 flies a Sun-synchronous orbit with a mean geodetic altitude of 513 km an
 
 ### B.7 Item 5 — Collision risk during operations
 
-**Requirement.** Conjunction assessment with a collision-probability threshold; manoeuvre capability within two days of injection and of a warning while natural decay exceeds five years; trackability (10 cm guideline) and shared orbit data with 100 m accuracy in LEO (ESSBSTU007 5.3.3); SSA registration (ISED D4–D5).
+**Requirement.** Conjunction assessment with a collision-probability threshold; manoeuvre capability within two days of injection and of a warning while natural decay exceeds five years; trackability (10 cm guideline) and shared orbit data with 100 m accuracy in LEO (ESSBSTU007 5.3.3); SSA registration (ISED D4–D5); for the ISED application, collision probability over the operational life (D6, D7), conjunction procedures and thresholds (D8), a smallest dimension of at least 10 cm (D9) and avoidance capability (D14).
 **Design.** 0.6 m/s allocated to six avoidance manoeuvres (prop.yaml); 0.1 m/s gives 25.6 km of along-track displacement in 24 hours (Chapter 9); GPS-derived ephemerides; registration with a screening service; largest dimension 0.366 m.
 **Verification.** A (`analysis/ch09_collision.py`); T (simulator scenario `prop_burn_eclipse_power`); I (registration record).
 **Status.** O on two points: propulsion is usable only after commissioning, two to four weeks after injection (L2-DR-09); and the action threshold is not set, with 10⁻⁴ possibly removing no risk at the local debris density (L2-DR-10). C on capability, trackability and data sharing.

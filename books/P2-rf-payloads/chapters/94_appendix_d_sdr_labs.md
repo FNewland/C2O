@@ -4,7 +4,7 @@ These labs let a reader receive, decode and measure the signals of this book wit
 
 The software named here is open source: GNU Radio for signal-processing flowgraphs [GNURADIO], AIS-catcher for AIS decoding [AISCATCHER], pyModeS for Mode S and ADS-B decoding [PYMODES], and the SatNOGS network for recordings of real satellite passes [SATNOGS]. Command-line options and interfaces change between versions; each lab names what to do and leaves the exact options to the program's own documentation for the version installed.
 
-Reception of AIS and ADS-B with a receive-only radio is lawful in many countries, but laws on the use and publication of what is received differ. Before a lab, check the rules of the country where it runs, and treat decoded identities and positions as data covered by the course's data policy (Chapter 15).
+Reception of AIS and ADS-B with a receive-only radio is lawful in many countries, but laws on the use and publication of what is received differ. Before a lab, check the rules of the country where it runs, and treat decoded identities and positions as data covered by the course's data policy (Chapter 15). For a lab in Canada the provisions to read are sections 4 and 9 of the *Radiocommunication Act*, summarised in Chapter 1 §1.4.3. Whether receiving, recording and publishing AIS and ADS-B messages is permitted under them, and which receive-only equipment needs no authorisation, is to be confirmed with ISED or the institution's legal office; the research behind this edition did not cover it, and the notice in the front matter applies.
 
 ---
 

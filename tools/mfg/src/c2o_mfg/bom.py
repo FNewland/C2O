@@ -31,10 +31,19 @@ BOM_SCHEMA = "c2o.mfg.bom/1"
 KINDS = ("assembly", "make", "buy", "modify", "reuse", "material", "software", "allowance")
 BASIS = ("config", "estimated", "assumed", "measured", "quoted")
 PART_KEYS = {"pn", "rev", "name", "kind", "ci", "supplier", "supplier_pn", "mass", "mass_added",
-             "cost", "nre", "lead", "heritage", "trl", "eccn", "source", "basis", "uom", "note",
+             "cost", "nre", "lead", "heritage", "trl", "eccn", "export_class", "source", "basis", "uom", "note",
              "serialised", "inspection"}
 LINE_KEYS = {"pn", "qty", "refdes", "find", "note"}
 HERITAGE = ("A", "B", "C", "D")
+
+
+def _export_class(d: dict, where: str) -> str:
+    """``export_class`` (the key ``launch_if`` uses; Canada's Export Control List has item numbers,
+    ECCN is the United States term) with ``eccn`` accepted as an older spelling."""
+    a, b = str(d.get("export_class", "") or ""), str(d.get("eccn", "") or "")
+    if a and b and a != b:
+        raise SchemaError(f"{where}: export_class and eccn disagree ({a!r}, {b!r}); give one")
+    return a or b
 
 
 @dataclass
@@ -54,12 +63,16 @@ class Part:
     lead_d: Dist | None = None            # procurement lead time, calendar days
     heritage: str = ""
     trl: int | None = None
-    eccn: str = ""
+    export_class: str = ""                # export classification (L1); the key eccn is an older spelling
     source: str = ""
     basis: str = "estimated"
     uom: str = "ea"
     serialised: bool = False
     inspection: str = ""                  # incoming inspection note
+
+    @property
+    def eccn(self) -> str:                # older name of export_class
+        return self.export_class
     note: str = ""
 
     @property
@@ -292,7 +305,7 @@ def parse_part(d: dict, where: str) -> Part:
                 cost=Dist.parse(d["cost"], where=f"{where}.cost") if d.get("cost") is not None else None,
                 nre=Dist.parse(d["nre"], where=f"{where}.nre") if d.get("nre") is not None else None,
                 lead_d=_lead(d.get("lead"), f"{where}.lead"), heritage=her,
-                trl=int(d["trl"]) if d.get("trl") is not None else None, eccn=str(d.get("eccn", "") or ""),
+                trl=int(d["trl"]) if d.get("trl") is not None else None, export_class=_export_class(d, where),
                 source=str(d.get("source", "") or ""), basis="config" if src and basis == "estimated" else basis,
                 uom=str(d.get("uom", "ea")), serialised=bool(d.get("serialised", d.get("ci") not in (None, ""))),
                 inspection=str(d.get("inspection", "") or ""), note=str(d.get("note", "") or ""))

@@ -152,3 +152,11 @@ Items the chapter notes asked the editor to confirm, and how they were closed at
 - FLORES2019: the handbook's principles chapter is Chapter 2; Chapter 12's citation of "Chapters 2–3" was corrected to Chapter 2.
 - ITU-P372: the Recommendation page was fetched by the chapter author; ITU-R Recommendations are free downloads (as P.453 above). Used qualitatively only.
 - ECSS listing-page checks (ECSS-E-10-02, -10-24, -Q-30-11 and the B-section ECSS keys) were not repeated at review.
+
+## J. Additions of 2026-12-15 (GenCube review, findings P2-101 to P2-107)
+
+| Key | Citation | URL | Access | Checked | Supports |
+|---|---|---|---|---|---|
+| CA-RADIOCOM-ACT | *Radiocommunication Act*, R.S.C. 1985, c. R-2 (Canada), consolidation current to 2026-11-12, last amended 2026-11-01. | https://laws-lois.justice.gc.ca/eng/acts/R-2/FullText.html | Open | 2026-12-15 (stored copy of 2026-12-09); ss. 2, 4(1), 9(1.1), 9(2), 9(3) read | Definitions of radiocommunication and broadcasting; radio authorisation and its exception for apparatus capable only of receiving broadcasting; interception with use or divulging, and the broadcasting exception (Ch. 1 §1.4.3, App. D). The *Radiocommunication Regulations* (exemptions under s. 6(1)(m)) were not read: their effect on receive-only apparatus is marked to be confirmed. |
+
+Not read on 2026-12-15 and marked "to be confirmed" in the text: Appendix 4 of the Radio Regulations (items for receiving assignments and passive sensors; ITU-RR2024 is the source to read); ISED's practice on receive-only payload bands in a licence application; the application of ss. 4 and 9 of the Act to AIS and ADS-B received on the ground or in orbit. The lead times in Ch. 1 §1.4.4 (126 days, 180 days, 186 to 547 days) and the export entries in Ch. 10 §10.5.4 are cited through L1, which records their primary sources. The stack-pin example in Ch. 5 §5.5.1 rests on the review's reading of one vendor datasheet by text extraction; it is described without the vendor's name or pin numbers and is not confirmed.

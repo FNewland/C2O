@@ -223,7 +223,7 @@ No new EOSAT-1 parameter. Assumed converter efficiencies for the trade only: boo
 
 EOSAT-1 is a **series buck MPPT system on a battery-clamped 24.0–33.6 V bus**, with 18-cell wing and ±X strings on buck
 channels and boost channels for the short ±Y and +Z strings (EXT-S3-03, EXT-S3-10). The weighted trade (Ch. 8,
-Table 8.2) selects it with a total of 3.85 against 3.18 for the next option, unchanged by ±20 % weight changes.
+Table 8.3) selects it with a total of 3.85 against 3.18 for the next option, unchanged by ±20 % weight changes.
 
 #### Findings for the editor
 

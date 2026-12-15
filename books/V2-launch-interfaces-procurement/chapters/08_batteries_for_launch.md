@@ -137,7 +137,9 @@ When a CubeSat travels from the team's laboratory to the integrator with its bat
 
 ### 8.5.2 The 100 Wh line
 
-The same rules give relaxed treatment to small cells and batteries: lithium-ion cells of at most 20 Wh and batteries of at most 100 Wh qualify for an exception with simpler packaging and marking, under conditions that differ for air and ground transport [CFR173185]. EOSAT-1's BPX pack at 100 Wh sits exactly on that line, with cells of about 12.5 Wh each, inside the cell limit. A 6U that flew two such packs would be a 200 Wh installation and would lose the small-battery treatment. The 100 Wh figure is the same one the CDS quotes from airline rules for passengers' batteries [CDS14], and it is one reason so many CubeSat battery products are sized just below or at it.
+The same rules give relaxed treatment to small cells and batteries: lithium-ion cells of at most 20 Wh and batteries of at most 100 Wh qualify for an exception with simpler packaging and marking, under conditions that differ for air and ground transport [CFR173185]. EOSAT-1's BPX pack is configured at 100 Wh (`eps.yaml`), which puts it on that line; S3's arithmetic from the cell capacity, 3.5 Ah × 28.8 V, gives 100.8 Wh, which puts it 0.8 Wh above. Its cells, at about 12.5 Wh each, are inside the cell limit. A 6U that flew two such packs would be a 200 Wh installation and would lose the small-battery treatment. The 100 Wh figure is the same one the CDS quotes from airline rules for passengers' batteries [CDS14], and it is one reason so many CubeSat battery products are sized just below or at it.
+
+**Design-review finding V2-DR-21: the battery against the 100 Wh figure.** The figure reaches EOSAT-1 by two routes. In the transport rules it is the threshold of the small-battery exception. In the CubeSat specifications it is a note in Revision 14.1 [CDS14] and a requirement in the 6U specification, whose clause 3.1.5, as read for this edition, limits total stored chemical energy to 100 Wh [CDS6U]. EOSAT-1's pack is 100 Wh as configured and 100.8 Wh by S3's arithmetic, so it meets each limit with no margin or exceeds it by 0.8 Wh, according to how the energy is stated. The battery stays as it is. Options: (a) obtain the launch provider's and the dispenser provider's written position on which specification they flow down and how the energy is to be stated, and record it in the ICD; (b) request a waiver if the 6U clause applies and the energy is taken as 100.8 Wh; (c) for shipment, use the energy marked on the pack and stated in its UN 38.3 test summary, and plan the transport under the provision that figure falls in. Recommendation: (a) at the mission integration kick-off, with the answer filed beside waiver W-01. The clause must be read in the specification itself and confirmed with the launch provider, and the shipping classification with the carrier under the rules in force on the day. Owner: V2 for the providers' position and S3 for the energy statement; V1 measures the capacity at acceptance (V1-DR-20).
 
 Prototype batteries and low production runs, which may not have completed the type tests, have their own provision in the US rules with separate conditions [CFR173185]. A team building a custom pack should plan its transport route before it builds the pack, because the provision available may limit how the spacecraft can travel.
 
@@ -332,7 +334,7 @@ Table 8.3 collects the chapter's main points.
 | Protection | Per-cell over- and undervoltage, over-current, temperature, balancing ([CDS14] 2.3.6); EOSAT-1 bus UV at 28.4 V (3.55 V per cell) acts before the pack's 3.00 V cut-off |
 | Evidence | Flight-like charge in vibration with inhibits active; cell lot screening; UN 38.3 type tests and test summary for transport ([CFR173185]) |
 | State of charge and storage | Off from delivery to deployment; no charging in a closed dispenser; drain = self-discharge + quiescent; choose separation SoC first, add drain, charge to that |
-| Shipping | Spacecraft is equipment containing batteries; 100 Wh per battery and 20 Wh per cell exception thresholds; prototypes have separate conditions |
+| Shipping | Spacecraft is equipment containing batteries; 100 Wh per battery and 20 Wh per cell exception thresholds; EOSAT-1's pack is 100 Wh as configured and 100.8 Wh by S3's arithmetic (V2-DR-21); prototypes have separate conditions |
 | LEOP clock | Uniform tumble gives $KA/4$; flat spin about the major axis can be far worse; break-even area with charge efficiency; battery-only endurance as the planning bound |
 | EOSAT-1 | Drain 2.8 % in 60 days; final charge 92.8 % for 90 % at separation (V2-DR-09); balance −0.44 W uniform tumble, −4.76 W worst X spin; endurance 4.75 h dark, 9.28 h worst X spin (V2-DR-10) |
 
@@ -376,6 +378,7 @@ Table 8.3 collects the chapter's main points.
 Keys refer to `SOURCES.md` and, for [CFR173185], to `analysis/SOURCES_ch08.md` (to be merged).
 
 - [CDS14] Cal Poly CubeSat Program, *CubeSat Design Specification (1U–12U)*, Rev. 14.1, February 2022.
+- [CDS6U] The CubeSat Program, Cal Poly SLO, *6U CubeSat Design Specification*, Rev. 1.0, CP-6UCDS-1.0, 7 June 2018, clause 3.1.5.
 - [CFR173185] United States, *Code of Federal Regulations*, Title 49, §173.185 "Lithium cells and batteries" (PHMSA), eCFR current text.
 - [SXRPUG] SpaceX, *Rideshare Payload User's Guide*, Version 11, August 2026.
 - EOSAT-1 configuration: `sim/configs/eosat1/` (`eps.yaml`, `ttc.yaml`, `simulation.yaml`, `orbit.yaml`); O1 `NUMBER_LOG.md` (eclipse fraction).

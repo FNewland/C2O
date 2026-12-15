@@ -101,3 +101,17 @@ dep.axis.pn: Indice de probabilité PN
 dep.axis.severity: Catégorie de gravité
 dep.legend.redundant: Architecture redondante
 dep.legend.single_string: Sans redondance
+dep.title.supply: "Plages d'alimentation des équipements par rapport au bus"
+dep.col.unit: "Équipement"
+dep.col.input_range_v: "Plage d'entrée (V)"
+dep.col.bus_range_v: "Plage du bus (V)"
+dep.col.bus_above_max_v: "Bus au-dessus du maximum d'entrée (V)"
+dep.col.bus_below_min_v: "Bus sous le minimum d'entrée (V)"
+dep.col.verdict: "Verdict"
+dep.supply.verdict.inside: "dans la plage"
+dep.supply.verdict.finding: "constat de revue de conception"
+dep.supply.verdict.open: "ouvert"
+dep.supply.over: "le bus atteint {bus} V, soit {d} V au-dessus du maximum de {lim} V de l'équipement"
+dep.supply.under: "le bus descend à {bus} V, soit {d} V sous le minimum de {lim} V de l'équipement"
+dep.supply.finding: "{unit} : plage d'entrée indiquée de {lo} à {hi} V pour un bus de {blo} à {bhi} V : {what}. Constat de revue de conception ; aucune correction n'est proposée ici."
+dep.supply.open: "{unit} : aucune plage d'entrée indiquée, la ligne reste ouverte ({source})."

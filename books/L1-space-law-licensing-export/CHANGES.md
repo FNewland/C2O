@@ -241,3 +241,28 @@ EOSAT-1 now flies an NPT30-I2-class iodine electric thruster (0.80 mN, 1165 s, 0
 - NUMBERS.md and `NUMBERS_ch09/10/12.md` updated to the reruns.
 
 Differences from the note, for the author: the note's ch 9 row says the reservoir stays "below 6 kPa when heated"; that is the vapour pressure at 100 °C, and the text quotes S5's 10.0 kPa at the 110 °C limit bound instead (12.1 kPa at the melting point). The Table 12.5 unit reliabilities are carried over from the former design and are marked as needing a new basis (L1-DR-16 stands).
+
+## 2026-12-15 — GenCube review, findings L1-101 to L1-117 and the shared legal notice
+
+Applied from `research/15d_books_V1_V2_L1_L2_P1_P2_O1.md` under the change brief of 15 December 2026. English only (no French copy of this draft volume exists). Primary sources were read on 2026-12-15 and are recorded in SOURCES.md §J.
+
+- **Notice (L1-116, ruling 2).** Front matter: the shared legal notice between `<!-- legal-notice:v1 -->` markers at the head of "An engineering guide and its limits"; the section's own wording is kept and now adds that no university legal, research or export-control office has reviewed the book and explains the "to be confirmed" marker. Chapter 8 opening refers to the notice.
+- **L1-101 (missing; one sentence wrong).** §5.3.5 rewritten with ISED's 2026–27 fees and EOSAT-1's annual figure ($981.39 on three bands, band count to be confirmed). The sentence that a few hundred kilohertz costs less than several megahertz is corrected: the minimum of $327.13 per band applies below 2.40 MHz. §5.5.4 (L1-DR-04 options) and the Chapter 9 comparison table brought into line. `analysis/ch05_filing.py` gains block C5.7; rerun, no other output changed.
+- **L1-102.** §5.2.5 cites the Bureau's December 2024 cost-recovery slides and adds the free-network and six-month payment rules; the caution on current amounts stays.
+- **L1-103.** §5.2.6: paragraph on Space Explorer (replaces SNL and SNS online), access and the BR IFIC distribution.
+- **L1-104.** §5.3.4: CPC-2-6-01 Issue 6 (TT&C stations licensed even in amateur bands, engineer's certification, 77 and 49 days, two-year limit); §1.6.3 back-schedules it; Chapter 13 table row points to it.
+- **L1-105, L1-106.** §5.3.3 and §6.4: developmental licences not available for TT&C spectrum (SMSE-008-22 para. 173), with the uncertainty stated and UNB's VIOLET as a public example; an amateur satellite still needs the space station spectrum licence and a licensed control station.
+- **L1-107, L1-108.** Pending law with dates: new §5.3.7 (2 GHz framework consultation SMSE-010-26; Space Act consultation SPB-007-26), new §9.1.4, new §12.2.5, sentences in §4.2.2, §10.1.2 and §9.8. Bill C-28 re-read on 15 December 2026 (unchanged, at committee).
+- **L1-109.** New §8.6.1 "Buying from vendors in the European Union".
+- **L1-110.** §8.4.3: ECL item 5400 and General Export Permit No. 12 beside item 5504.2.i.
+- **L1-111.** §8.6: GAC Notice to Exporters No. 1159 on cloud storage.
+- **L1-115.** §7.2.3: star trackers, horizon sensors and incidental Earth views referred to GAC.
+- **L1-112, L1-113, L1-117:** fine, no change. **L1-114 (check):** no change; SOURCES entry ITU-RR-24 records Resolution 32 (Rev. WRC-23) as read in the 2024 edition, and §5.2.4 already tells the filer to read that text.
+
+To be confirmed (marked in the text): see the closing paragraph of SOURCES.md §J. Not done: the second compliance register for the planned GenCube example (ruling 8); Appendix B register rows and the Chapter 14 script were not changed, so the end-user statement and the two consultations are not yet register entries.
+- Added after the first entry above: §12.2.2 notes Decision D20 (case-by-case waivers), read on 15 December 2026 while the decision was re-read for L2.
+- **Second pass, 15 December: Appendix B brought into line.** Eight register rows changed through `analysis/ch14_compliance_case.py` (rerun, exit 0; `ch14_register.csv` and `.md` regenerated; no number in `ch14_compliance_case.json` changed) and copied into Table B.1: R01 (the two consultations as pending law, §5.3.7), R03 (an amateur route still needs the space station licence and a licensed control station, §6.4), R13 (CPC-2-6-01 Issue 6: TT&C stations licensed also in amateur bands, 77 and 49 days, engineer's certification), R15 (fee $981.39 on three bands, band count to be confirmed), R25 (the two candidate dates of D19), R35 (ECL item 5400; sellers' end-user statements, which §8.6.1 already said are filed with R35 to R38), R37 (General Export Permit No. 12 for a launch outside the United States), R38 (Notice to Exporters No. 1159 on cloud storage). The register keeps 44 entries and the same classes, so the counts in Chapter 14 and the Appendix B summary stand. Not changed: R20 stays "closed" on the simulator's avoidance procedure, although §12.5.2 says the application must add the decision rule and L2 holds the same item open (L2-DR-10); listed for the owner. The second register for the planned GenCube example is still not written (ruling 8).
+
+## 2026-12-15 — Owner rulings of 15 December 2026: findings recorded between volumes
+
+- **L1-DR-22.** Appendix F: register row R20 marks the D8 avoidance procedure closed while L2 holds it open (L2-DR-10; L2-DR-14 is L2's record of the disagreement). Appendix B row R20 unchanged.

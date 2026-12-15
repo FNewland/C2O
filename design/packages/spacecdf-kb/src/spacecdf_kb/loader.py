@@ -11,6 +11,8 @@ from typing import Any
 
 from spacecdf_common.config.loader import load_yaml
 
+from .status import annotate, is_hidden, show_hidden_default
+
 logger = logging.getLogger(__name__)
 
 DATA_DIR = Path(__file__).parent / "data"
@@ -92,15 +94,31 @@ class KnowledgeBase:
         min_trl: int = 1,
         max_mass_kg: float | None = None,
         max_power_w: float | None = None,
+        include_hidden: bool | None = None,
+        include_core: bool = False,
     ) -> list[dict]:
-        """Search components with filtering."""
+        """Search components with filtering.
+
+        Every record comes back as a copy carrying ``verified``, ``verification``, ``hidden`` and,
+        where an entry applies, ``export`` (see ``spacecdf_kb.status``). Records whose part name
+        could not be confirmed are left out unless ``include_hidden`` is true (default: the
+        ``SPACECDF_KB_SHOW_UNCONFIRMED`` environment variable). With ``include_core`` the part
+        records of the GenCube core (``spacecdf_kb.sources.CoreSource``) follow the YAML records;
+        they carry completeness flags and often no mass or power, so the sizing code leaves them out.
+        """
         if not self._loaded:
             self.load()
+        if include_hidden is None:
+            include_hidden = show_hidden_default()
 
         results = []
         categories = [category] if category else list(self._components.keys())
         for cat in categories:
             for comp in self._components.get(cat, []):
+                if not isinstance(comp, dict):
+                    continue
+                if not include_hidden and is_hidden(comp):
+                    continue
                 # null = not published (reference entries): never filtered out as "too heavy"
                 if (comp.get("trl") or 9) < min_trl:
                     continue
@@ -108,8 +126,43 @@ class KnowledgeBase:
                     continue
                 if max_power_w and (comp.get("power_w") or 0) > max_power_w:
                     continue
-                results.append(comp)
+                results.append(annotate(comp, cat))
+        if include_core:
+            from .sources import core_source
+            src = core_source()
+            for cat in ([category] if category else src.categories()):
+                for comp in src.list(cat):
+                    if max_mass_kg and (comp.get("mass_kg") or 0) > max_mass_kg:
+                        continue
+                    if max_power_w and (comp.get("power_w") or 0) > max_power_w:
+                        continue
+                    results.append(comp)
         return results
+
+    def get_component(self, category: str | None, component_id: str) -> dict | None:
+        """One component record by id, as a copy, or ``None``.
+
+        ``category`` is the data file's name (``thrusters``) or the record's own ``category``
+        (``thruster``); ``None`` searches every file. The tier-1 agents call this to read the
+        selected equipment.
+        """
+        if not self._loaded:
+            self.load()
+        if not component_id:
+            return None
+        if str(component_id).startswith("gencube:"):
+            from .sources import core_source
+            return core_source().get(str(component_id))
+        wanted = str(category or "").strip().lower()
+        for stem, items in self._components.items():
+            for comp in items:
+                if not isinstance(comp, dict) or comp.get("id") != component_id:
+                    continue
+                if wanted and wanted not in (stem.lower(), str(comp.get("category") or "").lower(),
+                                             stem.lower().rstrip("s")):
+                    continue
+                return annotate(comp, stem)
+        return None
 
     def get_launch_vehicles(
         self,

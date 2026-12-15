@@ -47,6 +47,32 @@
 
 The drafting agents wrote per-chapter files in `analysis/`; they are appended here by chapter and left in place. Provisional design-review numbers in them have been replaced by the final identifiers of Appendix G.
 
+## 2026-12-15 — GenCube review applied (owner rulings of 15 December 2026)
+
+Findings of `15a_books_D1_D2_D3_D4.md` applied to D3. English only; no French copy exists yet. No analysis script
+was changed and no computed number moved.
+
+- **Legal notice** in the front matter (`# Notice`, between the `legal-notice:v1` markers); pointer at §14.7.1.
+- **Tools.** Front matter, TOOLS.md and Appendix C: `tools/radenv`, `tools/orbenv` and `tools/mmod` exist.
+- **§6.7** cross-reference to D4-DR-09: the condition D4 set (at most 10 krad(Si) behind 2.5 mm) is met at
+  6.82 krad(Si), margin 2.93; the 1.88 mm minimum (10.6 krad(Si)) remains with D3-DR-02.
+- **New §8.4.5**, a bought board with a radiation statement (about 500 words); DES-TID-01 annotated in Appendix D.
+- **§9.4.3** the path from electronics 0 V to structure with bought boards (three kinds of hole tie); DES-CHG-02
+  annotated.
+- **§10.7 surface table** points to D4-DR-12 for the two coatings' outgassing records.
+- **§11.6.1** bake-out of bought units at the vendor's limit; **CON-02** marked: the criterion the baseline launch
+  applies (TML or RML) is to be confirmed against the provider's documents.
+- **§12.5.2** the 0.6 W/K joint value flagged as the S2 design-review finding (value kept).
+- **§13.4.1** residual dipole: published units reached the 0.011 A·m² level only after demagnetisation; DES-MAG-01
+  annotated.
+- **§14.1.2** 12.40 kg → 12.378 kg (ballistic coefficient unchanged at about 21 kg/m²); **§14.7.1** ISED decisions
+  D9, D15 and D19 added, D1 and D8 pointed to L2 and O3.
+- **Appendix G** G.1 lists the cross-volume links added.
+- **To be confirmed (SOURCES.md section H).** Vendor radiation statements and hole-tie values; LSP-REQ-317 bake-out
+  figures; INTA magnetic measurements; ISED decisions D1, D8, D9, D15, D19; the launch provider's mass-loss
+  criterion.
+- Not done: D3-11 (optional DMSP statistics) was left; D3-16 and D3-17 need no change.
+
 ## From `analysis/CHANGES_ch01.md` (Chapter 1)
 
 ## CHANGES — Chapter 1 (drafting pass, 2026-12-01)

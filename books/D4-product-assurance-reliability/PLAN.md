@@ -53,7 +53,7 @@ This section records the volume as drafted and reviewed. Where the planning-pass
 - Chapter 2 adds §2.1.3 (events on demand) and a transmitter duty-cycle example; Chapter 15 builds the CIL from the Chapter 5 worksheet in the script instead of a separate YAML file.
 - Chapter titles of Chapters 9–12 were put in title case to match the rest of the book.
 
-Open questions 3, 5 and 8 below are partly answered by the chapters: GPS is outside and the magnetometer inside the mission-success chain (Chapter 3); the hardware inhibit chain X8 is defined in D4 with finding D4-DR-07 on the UHF beacon; MIL-HDBK-217F Notice 2 is verified as a document (factor tables not used) and FIDES is not cited.
+Open questions 3, 5 and 8 below are partly answered by the chapters: GPS is outside and the magnetometer inside the mission-success chain (Chapter 3); the hardware inhibit chain X8 is defined in D4 with finding D4-DR-07 on the UHF beacon (since 15 December 2026 X8 is the series chain of V2: three switches, one in the return); MIL-HDBK-217F Notice 2 is verified as a document (factor tables not used) and FIDES is not cited.
 
 ---
 
@@ -424,7 +424,7 @@ Method: worksheet built with the C2O FMECA tool (TOOLS.md) from the EOSAT-1 prod
 
 **Problems.** (1) Hazard list for EOSAT-1 ground processing. (2) Show that three inhibits in series give two-fault tolerance to inadvertent transmission. (3) Stored energy of a 2 L tank at 10 bar of helium. (4) Thermal runaway propagation in an 8-cell pack: what test evidence would a range accept? (5) Write the hazard report for the ADN monopropellant. (6) Map each CDS safety requirement to a verification method (A/T/I/R). (7) What changes if EOSAT-1 flies from the ISS instead of a free-flyer dispenser?
 
-**Sources.** ECSS-Q-ST-40C-R1, ECSS-Q-ST-40-02C, ECSS-L2-Q40-2023, CDS-R14.1; pending: AFSPCMAN-91-710-V3, UN-38.3, JSC-20793, LSP-REQ-317.
+**Sources.** ECSS-Q-ST-40C-R1, ECSS-Q-ST-40-02C, ECSS-L2-Q40-2023, CDS-R14.1; pending: AFSPCMAN-91-710-V3, UN-38.3. JSC-20793 (Rev D) and LSP-REQ-317 (.01 Rev B) were read for the GenCube launch survey of December 2026 and are cited from it in §8.4.2; both are still to be re-verified by this volume.
 
 **Estimated words.** 7 000.
 

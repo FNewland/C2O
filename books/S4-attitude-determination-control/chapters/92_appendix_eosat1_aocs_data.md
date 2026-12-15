@@ -170,3 +170,7 @@ The configuration is authoritative, and the book does not change it. Where the c
 - One inertia tensor for all phases, matching the stowed spacecraft: B8, E1.
 - Manual §3.1 gives the COARSE_SUN to NOMINAL promotion at an error below 10° for 60 s; the configured guard is 15° (`control.transitions.coarse_sun_error_deg`), and the code comments explain the change.
 - COM-003 Step 1 gives SID 2 an 8 s period; `telemetry/hk_structures.yaml` gives 4 s.
+- AOCS mass: `tcs.yaml` carries the AOCS suite as a 0.9 kg node, and S1 uses 0.90 kg; the anchored units give 2 × 0.35 kg (trackers [MDA-NST]) + 4 × 0.185 kg (wheels, `aocs.yaml` anchor comment) = 1.44 kg for trackers and wheels alone: finding S4-DR-30 (Chapter 6 §6.6.4).
+- Unit data the configuration does not hold and a purchase would fix: supply range, data interface, protocol, mounting-hole grounding and export classification of each unit (Chapter 6 §6.6). The anchored wheel class is supplied at 3.5 to 6.0 V and the bus is 24.0–33.6 V.
+- Magnetorquer rods: the 1.6 A m² of `aocs.yaml` is anchored on a model whose datasheet row was not found (SOURCES, NSS-MTQ); to be confirmed.
+- Thrust-line offset: 5.0 mm configured (4.0 µN m, 4.8 mN m s per arc); S1's layout gives 5.26 mm (4.2 µN m, 5.1 mN m s per arc).

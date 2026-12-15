@@ -54,7 +54,7 @@ Rerun: `python3 books/S6-onboard-computers-fpgas/analysis/00_baseline_check.py`
 | H4b | Loss of application after a watchdog bite (timeout + auto-boot delay + CRC) | ~~50 (config) / 30 (manual)~~ **40 (config) / 20 (manual)**, corrected 2026-12-04 | s | C/M | The auto-boot delay and the CRC window are one 10 s timer in `obdh_basic.py`, so the planning sum counted it twice (S6-DR-05, Ch 4 WE4.1; simulator run confirms 10 s) | corrected |
 | H4c | Reboots before autonomous EMERGENCY | 5 | reboots | C | `fdir.yaml reboot_count > 4`; separate from manual's 3-consecutive-reset bootloader hold (I3) | pass (noted) |
 | H5a | Non-volatile memory mapped | 14.0 | MiB | C | No overlaps; top address 0x00FC0000 < 16 MiB; S15 sizes equal `pus_services.yaml capacity_bytes` | pass |
-| H5b | HK store bytes per packet slot | 233.0 | B | C | ≥ 152-octet largest HK packet: 53 % margin | pass |
+| H5b | HK store bytes per packet slot | 233.0 | B | C | ≥ 153-octet largest HK packet: 52 % margin | pass |
 | H5c | Application image slot | 512 | KiB | C | A and B equal | pass |
 | H6a | OBC board rise above structure (conductive link) | 5.0 | K | C | Explicit Euler over 5τ reaches 4.97 K = analytic 5(1−e⁻⁵); `tcs.yaml` comment "~5 K" | pass |
 | H6b | OBC node thermal time constant | 525 | s | C | = 0.09 orbit; stack follows orbit average | pass |
@@ -82,25 +82,25 @@ Script: `analysis/ch01_hk_data_rate.py` (output `analysis/ch01_hk_data_rate_outp
 
 | Quantity | Value | Unit | Label | Inputs | Independent check |
 |---|---|---|---|---|---|
-| Packet overhead per HK packet | 18 | octets | C | 6 primary + 9 secondary (incl. 6-octet CUC) + 1 SID + 2 CRC (`ecss_packet.py`) | SID 2 packet = 152 octets, equal to the `pus_services.yaml` comment: pass |
+| Packet overhead per HK packet | 19 | octets | C | 6 primary + 9 secondary (incl. 6-octet CUC) + 2 SID + 2 CRC (`ecss_packet.py`, `tm_builder.py`) | SID 2 packet = 153 octets, equal to Chapter 5 and the simulator's `TMBuilder`; the `pus_services.yaml` comment says 152 (S6-DR-10): pass |
 | Per-SID packet size and rate | Table 1.2 | octets, bit/s | C | `hk_structures.yaml` pack formats and intervals | Sum of parameter sizes per struct; see below |
-| HK rate, all 11 SIDs | 1 737.0 | bit/s | C | Table 1.2 | Packets/day × mean size: 198 720 × 94.4 B = 18.76 MB/day, same as rate route |
-| HK volume, all SIDs | 18.76 | MB/day | C | as above | as above |
+| HK rate, all 11 SIDs | 1 759.4 | bit/s | C | Table 1.2 | Packets/day × mean size: 198 720 × 95.6 B = 19.00 MB/day, same as rate route; equal to S7 H1a |
+| HK volume, all SIDs | 19.00 | MB/day | C | as above | as above |
 | HK rate, application SIDs (no beacon) | 1 729.5 | bit/s | C | Table 1.2 | sum check |
-| HK rate, default SIDs [1, 11] | 839.5 | bit/s | C | `simulation.yaml housekeeping.default_enabled_sids` | 832.0 + 7.5 |
-| Manual 04 §5 NOMINAL | 2 048.0 bit/s; 22.12 MB/day | — | M | 1 Hz × 256 B | ratio to config total 1.179 ("18 % higher") |
+| HK rate, default SIDs [1, 11] | 847.7 | bit/s | C | `simulation.yaml housekeeping.default_enabled_sids` | 840.0 + 7.7 |
+| Manual 04 §5 NOMINAL | 2 048.0 bit/s; 22.12 MB/day | — | M | 1 Hz × 256 B | ratio to config total 1.164 ("16 % higher") |
 | Manual 04 §5 SAFE | 102.4 bit/s; 1.11 MB/day | — | M | 0.1 Hz × 128 B | dimensional |
 | Manual 04 §5 boot loader | 5.1 bit/s; 0.06 MB/day | — | M | 0.01 Hz × 64 B | dimensional |
-| Beacon rate ratio manual/config | 3.33 (rate), 2.3 (size) | — | C/M | 100 s vs 30 s; 64 vs 28 octets | arithmetic; S6-DR-01 |
-| HK store history, all application SIDs (no beacon) | 2.21 h (132 min) | h | C | 18 000 packets / 2.267 packets/s | bytes used 1.64 MiB < 4 MiB partition |
-| HK store history, all 11 SIDs (used in R-OBC-02; reviewer 2026-12-04) | 2.17 h (130 min) | h | C | 18 000 packets / 2.300 packets/s | = Ch 5 WE5.3 2.17 h; 1.62 MiB used |
+| Beacon rate ratio manual/config | 3.33 (rate), 2.2 (size) | — | C/M | 100 s vs 30 s; 64 vs 29 octets | arithmetic; S6-DR-01 |
+| HK store history, all application SIDs (no beacon) | 2.21 h (132 min) | h | C | 18 000 packets / 2.267 packets/s | bytes used 1.66 MiB < 4 MiB partition |
+| HK store history, all 11 SIDs (used in R-OBC-02; reviewer 2026-12-04) | 2.17 h (130 min) | h | C | 18 000 packets / 2.300 packets/s | = Ch 5 WE5.3 2.17 h; 1.64 MiB used |
 | HK store history, default SIDs | 4.84 h | h | C | 18 000 / (1 + 1/30) | arithmetic |
 | History vs longest contact gap | 1.64 (1.67 without beacon) | ratio | C | O1 NUMBER_LOG max gap 79.3 min | R-OBC-02 threshold 1.5 × 79.3 = 119 min |
-| Worst-case store bytes | 2.74 | MB | C | 18 000 × 152 octets | < 4.19 MB partition |
-| HK generated in one max gap | 1 029 | kB | C | 79.3 min × application SID byte rate | dimensional |
+| Worst-case store bytes | 2.75 | MB | C | 18 000 × 153 octets | < 4.19 MB partition |
+| HK generated in one max gap | 1 042 | kB | C | 79.3 min × application SID byte rate | dimensional |
 | Clock drift, time to 1 s | 1.037 s/day; 23.1 h | — | C | 12 ppm, 1.0 s threshold | = NUMBERS.md H1a, H1d (stepping check) |
 | Orbit period | 5 669.3 | s | C | TLE mean motion 15.24 rev/day | = NUMBERS.md input |
-| P1.3 TCS at 8 s | 49.0 bit/s; total 1 779.5 bit/s | — | C | SID 3 49 octets | arithmetic |
+| P1.3 TCS at 8 s | 50.0 bit/s; total 1 802.7 bit/s | — | C | SID 3 50 octets | arithmetic |
 | P1.4 AOCS SIDs 2, 7 at 2 s | 2.767 packets/s; 1.81 h | — | C | +0.5 packets/s | 109 min < 119 min threshold |
 | P1.7 beacons per 8-min pass | 16 (config); 4.8 (manual) | — | C/M | 480 s / 30 s; 480 s × 0.01 Hz | config comment "10–16 beacons" per pass |
 | P1.8 +2σ unit time to 1 s | 13.9 | h | C | 20 ppm | 1/(20e-6)/3600 |
@@ -135,12 +135,12 @@ Assumptions (A): λ = 2 000 FIT active; dormant factor k = 0.1; coverage c = 0.9
 | P2.3 cold coverage matching hot (c = 0.99) at 3 yr | 0.9670 | — | A | bisection on closed form |
 | CAN 8-byte frame bits, no stuffing / worst | 111 / 135 | bit | C | stuffable 98 bits, ⌊97/4⌋ = 24 stuff bits; Chapter 6 derives |
 | CAN payload efficiency; capacity at 1 Mbit/s | 0.474–0.577; 474–577 kbit/s | — | C/X (E6) | 64/135, 64/111 |
-| HK on CAN wire rate; load | 3 041–3 698 bit/s; 0.30–0.37 % | — | C/X | full-frame approximation 3 664 bit/s (exact slightly higher, short frames) |
+| HK on CAN wire rate; load | 3 122–3 794 bit/s; 0.31–0.38 % | — | C/X | full-frame approximation 3 711 bit/s (exact slightly higher, short frames) |
 | HK load on 100 Mbit/s SpaceWire | 0.0022 % | — | C | 10-bit data characters (ECSS-E-ST-50-12C) |
 | Conductors: dual CAN / SpW 7 nodes redundant | 4 / 112 (56 non-redundant) | — | C/A (7 nodes) | 7 × 8 × 2 |
 | SpW ports needed / available | 14 / 6 | — | C | [GR712RC] |
 | Weighted scores CAN / SpW | 3.95 / 2.85 | — | A (weights, scores) | ±20 % one-at-a-time: 0 of 12 flips, min lead 0.98; FC weight break-even 0.48; Dirichlet(50) 100 % CAN; uniform 90.3 % |
-| P2.6 HK load at 500 kbit/s | 0.61–0.74 % | — | C | ×2 of 1 Mbit/s case |
+| P2.6 HK load at 500 kbit/s | 0.62–0.76 % | — | C | ×2 of 1 Mbit/s case |
 | Bus switchover check (simulator) | CAN-A failed, active bus stays A, can_bus_status = 0 after 30 s; OBC_SELECT_BUS 1 restores 1 | — | C (model run) | reading of `obdh_basic.py` 0x0A11 definition agrees; S6-DR-02 |
 
 ### Chapter 3
@@ -213,7 +213,7 @@ Independent checks (summary):
 - CRC-16/CCITT-FALSE: standard check value 0x29B1 reproduced; second implementation `binascii.crc_hqx` agrees on every CRC quoted.
 - Packet lengths: recomputed from formats and by the simulator's own `TMBuilder` (identical for all 11 SIDs).
 - Retention: closed form N/r vs discrete-event ring simulation (4.8387 vs 4.8386 h).
-- Endurance: slot model vs byte model with ideal wear levelling over 16 MiB (12 097 vs 1 238 cycles) brackets the design.
+- Endurance: slot model vs byte model with ideal wear levelling over 16 MiB (12 097 vs 1 241 cycles) brackets the design.
 - Map: overlap test on both maps; alignment of every region start to min(size, 64 KiB).
 
 
@@ -271,7 +271,7 @@ Independent checks (summary):
 | ch05_memory_map | HK SID 6 TTC: payload/packet | 47/66 | octets | TMBuilder 66 interval 8.0 s |
 | ch05_memory_map | HK SID 7 AOCS_DETERMINATION: payload/packet | 82/101 | octets | TMBuilder 101 interval 4.0 s |
 | ch05_memory_map | HK SID 8 EPS Power Management: payload/packet | 27/46 | octets | TMBuilder 46 interval 8.0 s |
-| ch05_memory_map | HK SID 9 PROP: payload/packet | 40/59 | octets | TMBuilder 59 interval 8.0 s |
+| ch05_memory_map | HK SID 9 PROP: payload/packet | 44/63 | octets | TMBuilder 63 interval 8.0 s |
 | ch05_memory_map | HK SID 11 Beacon: payload/packet | 10/29 | octets | TMBuilder 29 interval 30.0 s |
 | ch05_memory_map | HK SID 12 GPS_NAV: payload/packet | 40/59 | octets | TMBuilder 59 interval 8.0 s |
 | ch05_memory_map | largest HK packet | 153 | octets | AOCS; configs/tests quote 152 |
@@ -291,7 +291,7 @@ Independent checks (summary):
 | ch05_memory_map | HK store P/E cycles over 3 yr, default SIDs | 5434.92 | cycles |  |
 | ch05_memory_map | HK packets/s, all SIDs | 2.3 | 1/s |  |
 | ch05_memory_map | HK store retention, all SIDs | 2.17391 | h |  |
-| ch05_memory_map | HK bytes/s, all SIDs | 219.425 | B/s |  |
+| ch05_memory_map | HK bytes/s, all SIDs | 219.925 | B/s |  |
 | ch05_memory_map | HK store wraps per day, all SIDs | 11.04 | 1/day |  |
 | ch05_memory_map | HK store P/E cycles over 3 yr, all SIDs | 12097.1 | cycles |  |
 | ch05_memory_map | discrete-event retention, default SIDs | 4.83861 | h |  |
@@ -303,7 +303,7 @@ Independent checks (summary):
 | ch05_memory_map | endurance use all SIDs vs 1e+05 | 12.0971 | % |  |
 | ch05_memory_map | required endurance, all SIDs, margin x2 | 24194.2 | cycles |  |
 | ch05_memory_map | config table cycles at one rewrite/day, 3 yr | 1095.75 | cycles |  |
-| ch05_memory_map | cycles if HK wear levelled over 16 MiB (all SIDs, bytes model) | 1238.2 | cycles |  |
+| ch05_memory_map | cycles if HK wear levelled over 16 MiB (all SIDs, bytes model) | 1241.02 | cycles |  |
 | ch05_problems | P5.1 syndrome | 7 |  |  |
 | ch05_problems | P5.1 corrected | 1011010 |  |  |
 | ch05_problems | P5.1 data d1d2d3d4 | 1010 |  |  |
@@ -351,17 +351,17 @@ Independent checks (summary):
 | ch06_can_load | CAN frames/s default SIDs | 12.0667 | 1/s |  |
 | ch06_can_load | HK payload bytes/s default SIDs | 86.3333 | B/s | direct sum; efficiency check |
 | ch06_can_load | CAN efficiency worst default SIDs | 0.452303 |  |  |
-| ch06_can_load | CAN bits/s all SIDs stuffing none | 2516.57 | bit/s |  |
-| ch06_can_load | CAN load at 1 Mbit/s all SIDs stuffing none | 0.251657 | % |  |
-| ch06_can_load | CAN bits/s all SIDs stuffing worst | 3057.08 | bit/s |  |
-| ch06_can_load | CAN load at 1 Mbit/s all SIDs stuffing worst | 0.305708 | % |  |
-| ch06_can_load | CAN frames/s all SIDs | 23.6333 | 1/s |  |
-| ch06_can_load | HK payload bytes/s all SIDs | 175.725 | B/s | direct sum; efficiency check |
-| ch06_can_load | CAN efficiency worst all SIDs | 0.45985 |  |  |
-| ch06_can_load | CAN load all SIDs worst at 125 kbit/s | 2.44567 | % |  |
-| ch06_can_load | CAN load all SIDs worst at 250 kbit/s | 1.22283 | % |  |
-| ch06_can_load | CAN load all SIDs worst at 500 kbit/s | 0.611417 | % |  |
-| ch06_can_load | CAN load all SIDs worst at 1000 kbit/s | 0.305708 | % |  |
+| ch06_can_load | CAN bits/s all SIDs stuffing none | 2526.44 | bit/s |  |
+| ch06_can_load | CAN load at 1 Mbit/s all SIDs stuffing none | 0.252644 | % |  |
+| ch06_can_load | CAN bits/s all SIDs stuffing worst | 3068.96 | bit/s |  |
+| ch06_can_load | CAN load at 1 Mbit/s all SIDs stuffing worst | 0.306896 | % |  |
+| ch06_can_load | CAN frames/s all SIDs | 23.7583 | 1/s |  |
+| ch06_can_load | HK payload bytes/s all SIDs | 176.225 | B/s | direct sum; efficiency check |
+| ch06_can_load | CAN efficiency worst all SIDs | 0.459374 |  |  |
+| ch06_can_load | CAN load all SIDs worst at 125 kbit/s | 2.45517 | % |  |
+| ch06_can_load | CAN load all SIDs worst at 250 kbit/s | 1.22758 | % |  |
+| ch06_can_load | CAN load all SIDs worst at 500 kbit/s | 0.613792 | % |  |
+| ch06_can_load | CAN load all SIDs worst at 1000 kbit/s | 0.306896 | % |  |
 | ch06_can_load | payload efficiency limit 8-byte worst frame | 0.474074 |  |  |
 | ch06_can_load | one worst 8-byte frame time at 1 Mbit/s | 135 | us |  |
 | ch06_can_load | CAN max bus length at 1000 kbit/s | 20 | m | Prop_Seg 5 tq of 10, tq 100 ns |
@@ -936,3 +936,24 @@ Scripts: `ch14_injection_campaign.py` (simulator, seed 20260731, BreakpointManag
 | Bring-up current at 24 V | 0.104 | A | C | 2.49 W | |
 | Problem answers | `results_ch14_problems.json` (14.2: 12.19 h per cycle, 48.7 h; 14.6: 2 302) | | C | | testlevels 12.19 h benchmark |
 | App. B vectors (SEC-DED, CRC, CUC) | Tables B.4–B.7 | – | C | `B_codes.py` | crc_hqx; ch05 codeword assertion |
+
+## Review of 15 December 2026 (GenCube research and owner rulings)
+
+| Quantity | Value | Unit | Label | Inputs | Independent check |
+|---|---|---|---|---|---|
+| S6-DR-23: board rise over structure at 0.6 / 0.30 / 0.05 W/K | 5.0 / 10.0 / 60.0 | K | C | 3 W (`tcs.yaml`); conduction only | `ch13_junction_temp.py`, block S6_DR_23; hand 3/G |
+| S6-DR-23: node time constant at the same conductances | 525 / 1 050 / 6 300 | s | C | 0.35 kg × 900 J/(kg·K) | 315/G |
+| S6-DR-23: predicted hot board; pad-and-vias junction; margin to 110 °C | 33.0 / 38.0 / 88.0; 51.0 / 56.0 / 106.0; 59.0 / 54.0 / 4.0 | °C; °C; K | C | structure at 28 °C (33 − 5); P 1.5 W, θjc 4, θcb 8 K/W | Table 13.2 row at +33 °C gives 51.0 °C |
+| S6-DR-23: configured conductance over measured values | 12 (0.05 W/K); 48 (0.0125 W/K per spacer) | – | C | 0.6 W/K (`tcs.yaml`); [PATADIA], [MINXSS-TB] | 0.6/0.05; 0.6/0.0125 |
+| Published joint values quoted, not computed | 0.26 W/K per screw; about 0.04 W/K two-board stack; 0.05 and 0.011 W/K | W/K | external | [NASA-SOA-THERMAL] Table 7-6; [PATADIA]; [MINXSS-TB] | read by the series research, not re-opened |
+| CAN-H to CAN-L, unpowered, with 2 / 3 / 4 terminators of 120 Ω | 60 / 40 / 30 | Ω | C | parallel resistors | 120/n |
+| I²C pull-ups 2.4, 3.3 and 1.5 kΩ in parallel; sink current to reach 0.4 V at 3.3 V | 721; 4.0 | Ω; mA | C | §6.9.2 | below the 967 Ω bound of §6.3.1; 2.9 V/721 Ω |
+| Problem 6.9: 2.2, 2.4 and 4.7 kΩ in parallel; current; pairs | 922; 3.1; 1 148 / 1 499 / 1 589 | Ω; mA; Ω | C | – | hand, Python one-liner 2026-12-15 |
+| Stack pins fixed by ISO 17981 (stacked style) / left free; pins passed by GC-A | 10 / 94; 16 | – | C | 4 ground + 2 + 2 supply + 2 I²C of 104; GC-A adds 2 CAN, 2 I²C, 2 battery | count of `gc-a.yaml` pins |
+| GC-A limits printed in Table 6.5 | battery 6.0–8.4 V; 5 V ± 5 %; 3.3 V ± 5 %; 2.0 A per pin | – | external | `gc-a.yaml`, 15 December 2026 (tolerances and pin current marked assumed there) | – |
+| Battery classes of §6.8.2 | 3–4.2; 6–8.4; 12–16.8; 24.0–33.6 | V | C | 3.0 to 4.2 V per lithium-ion cell × 1, 2, 4, 8 | `eps.yaml` gives 24.0–33.6 V for EOSAT-1 |
+| Wet mass | 12.378 | kg | CFG | `prop.yaml` since 2026-12-04 (was quoted as 12.40) | series baseline |
+
+No other number of the volume changed in that pass.
+
+**Housekeeping rate, 15 December 2026 (second pass).** The rate with all eleven structures enabled is 1 759.4 bit/s, the figure S7 records as H1a. The earlier 1 737.0 bit/s counted the SID as one octet; the simulator packs it in two (`tm_builder.py`), which Chapter 5 already used (153-octet AOCS packet). The propulsion structure (SID 9) also grew from 40 to 44 data octets in `hk_structures.yaml`. `analysis/ch01_hk_data_rate.py` and `analysis/ch02_trade_can_spw.py` were corrected and rerun; the rows of the Chapter 1 and Chapter 2 blocks above carry the new values. The `ch05_*` and `ch06_*` scripts were rerun on 15 December 2026 after the ruling of that day (all exit 0), and their rows above were regenerated: SID 9 is now 44/63 octets, the all-structures housekeeping figures rose by 0.5 B/s (219.925 B/s with packet overhead, 176.225 B/s of data), and the CAN figures for all structures follow (23.76 frames/s, 2 526 to 3 069 bit/s). The default-structure rows and the problem answers did not change. Figures 5.3 and 6.2 were not redrawn; the change is below their line width.

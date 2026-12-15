@@ -7,6 +7,12 @@ language: en
 toc: true
 ---
 
+## Notice
+
+<!-- legal-notice:v1 -->
+Notice. This material is provided for education. Its statements about law, licensing, spectrum, export control and other regulatory matters give the author's understanding on the date of writing. They are not legal advice, they are not guaranteed to be correct or current, and no legal or export-control office has reviewed them. Before acting on any of them, read the current text of the law or procedure and confirm with the authority concerned.
+<!-- /legal-notice:v1 -->
+
 # How to Use This Book
 
 This is an open textbook on the electrical power system (EPS) of a small spacecraft: how to design it, analyse it, build and test it, and hand it over to the people who will fly it. It is written for final-year undergraduates, graduate students and early-career engineers who know the basics of spacecraft design and now want to do the work of one discipline, and for engineers from other subsystems who need to understand what the power system can and cannot do for them.
@@ -33,7 +39,7 @@ Chapters 1 and 2 are for every reader. Chapters 3–5, 6–7 and 8–10 can then
 
 ### The flight example: EOSAT-1
 
-One spacecraft carries the book. EOSAT-1 is the 6U Earth-observation CubeSat of the series: 12.0 kg dry, 12.40 kg wet, in a Sun-synchronous orbit at a mean altitude of 513 km and an inclination of 97.39°, with a local time of ascending node of about 10:00 and an ocean-colour imager. It completes an orbit every 94.5 minutes, and its β angle stays between −20.6° and −30.7° all year, so it never has an eclipse-free season.
+One spacecraft carries the book. EOSAT-1 is the 6U Earth-observation CubeSat of the series: 12.0 kg dry, 12.378 kg wet, in a Sun-synchronous orbit at a mean altitude of 513 km and an inclination of 97.39°, with a local time of ascending node of about 10:00 and an ocean-colour imager. It completes an orbit every 94.5 minutes, and its β angle stays between −20.6° and −30.7° all year, so it never has an eclipse-free season.
 
 Its power system has five body-mounted panels and two deployable wings of triple-junction gallium-arsenide cells, 0.438 m² of cells in all, with the wings turned to follow the Sun by a single-axis drive about the orbit normal. A maximum power point tracker (a series buck converter in Chapter 8's proposal) feeds an unregulated bus clamped by a GomSpace NanoPower BPX battery of eight 18650 lithium-ion cells in series, 100 Wh, 24.0 to 33.6 V. A cold-redundant power distribution module switches and protects nine lines, and a voltage ladder sheds loads in a fixed order as the bus falls. At three-year end of life and the worst β, the array delivers 45.7 W on orbit average against a nominal load of 22.9 W; the battery's deepest regular discharge is 13.3 % of its capacity in the longest eclipse.
 
@@ -47,7 +53,7 @@ Values that EOSAT-1's configuration does not define, such as the cell type, the 
 
 ### Design-review findings
 
-The analyses were run on EOSAT-1 as configured, without changing the configuration. Where an analysis exposed a problem in the baseline, the chapter presents it as a design-review finding with its evidence, its options and a recommendation, and keeps using the configured value until the author rules. Appendix E lists all of them, S3-DR-01 to S3-DR-26. The chapters cite each by its register number, and other volumes cite them in the same form. Some are design changes to the spacecraft, some are corrections to the simulator or its manual, and some are corrections to operations cards; reading the register is a fast way to see what a power-system review of a real CubeSat turns up.
+The analyses were run on EOSAT-1 as configured, without changing the configuration. Where an analysis exposed a problem in the baseline, the chapter presents it as a design-review finding with its evidence, its options and a recommendation, and keeps using the configured value until the author rules. Appendix E lists all of them, S3-DR-01 to S3-DR-30. The chapters cite each by its register number, and other volumes cite them in the same form. Some are design changes to the spacecraft, some are corrections to the simulator or its manual, and some are corrections to operations cards; reading the register is a fast way to see what a power-system review of a real CubeSat turns up. Three of them (S3-DR-28 to S3-DR-30) come from reading bought units' datasheets and the launch specifications against the baseline, and are taught as found, with no design change proposed.
 
 ### Conventions
 

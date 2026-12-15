@@ -8,6 +8,24 @@ checked: "2026-12-04 (WebFetch of the PDF by the T19 build; also books/V2 SOURCE
 axes: "EXOpod frame: Z along the rails; X is the rail width (226.3 mm for 6U and larger), Y the rail height (100.0 mm)"
 note: "Table 1 text extraction is ambiguous for some columns (the manual's XL definition varies by standard); the maximum protrusion per face is entered as status C until the slot drawing is read."
 slots:
+  1U:
+    mass_max_kg: {value: 2.5, clause: "Table 1 (maximum mass), as extracted in research file 03 section 2.2", status: C}
+    rail_length_mm: {value: 113.5, tol_mm: 0.5, clause: "Table 1 (rail length Z, +-0.5 mm), as extracted in research file 03 section 2.2", status: C}
+    rail_width_mm: {value: {x: 100.0, y: 100.0}, tol_mm: 0.1, clause: "Table 1 (rail cross-section 100.0 mm for 1U to 4U, +-0.1 mm), as extracted in research file 03 section 2.2", status: C}
+    protrusion_max_mm: {value: {x: 25.0, y: 25.0}, clause: "Table 1 (lateral protrusion up to 25.0 mm for 1U to 4U), as extracted in research file 03 section 2.2", status: C}
+    cg_box_mm: {value: {x: 20.0, y: 20.0, z: 20.0}, clause: "Table 2 (maximum recommended CoG offset; a guideline, not a hard limit), as extracted in research file 03 section 2.2", status: C, guideline: true}
+  2U:
+    mass_max_kg: {value: 4.5, clause: "Table 1 (maximum mass), as extracted in research file 03 section 2.2", status: C}
+    rail_length_mm: {value: 227.0, tol_mm: 0.5, clause: "Table 1 (rail length Z, +-0.5 mm), as extracted in research file 03 section 2.2", status: C}
+    rail_width_mm: {value: {x: 100.0, y: 100.0}, tol_mm: 0.1, clause: "Table 1 (rail cross-section 100.0 mm for 1U to 4U, +-0.1 mm), as extracted in research file 03 section 2.2", status: C}
+    protrusion_max_mm: {value: {x: 25.0, y: 25.0}, clause: "Table 1 (lateral protrusion up to 25.0 mm for 1U to 4U), as extracted in research file 03 section 2.2", status: C}
+    cg_box_mm: {value: {x: 20.0, y: 20.0, z: 45.0}, clause: "Table 2 (maximum recommended CoG offset; a guideline, not a hard limit), as extracted in research file 03 section 2.2", status: C, guideline: true}
+  3U:
+    mass_max_kg: {value: 7.0, clause: "Table 1 (maximum mass), as extracted in research file 03 section 2.2", status: C}
+    rail_length_mm: {value: 340.5, tol_mm: 0.5, clause: "Table 1 (rail length Z, +-0.5 mm), as extracted in research file 03 section 2.2", status: C}
+    rail_width_mm: {value: {x: 100.0, y: 100.0}, tol_mm: 0.1, clause: "Table 1 (rail cross-section 100.0 mm for 1U to 4U, +-0.1 mm), as extracted in research file 03 section 2.2", status: C}
+    protrusion_max_mm: {value: {x: 25.0, y: 25.0}, clause: "Table 1 (lateral protrusion up to 25.0 mm for 1U to 4U), as extracted in research file 03 section 2.2", status: C}
+    cg_box_mm: {value: {x: 20.0, y: 20.0, z: 70.0}, clause: "Table 2 (maximum recommended CoG offset; a guideline, not a hard limit), as extracted in research file 03 section 2.2", status: C, guideline: true}
   6U:
     mass_max_kg: {value: 14.0, clause: "Table 1 (maximum mass)", status: V}
     rail_length_mm: {value: 340.5, tol_mm: 0.5, clause: "Table 1 (rail length Z, +-0.5 mm); 2.3", status: V}

@@ -364,10 +364,10 @@ Date run: 2026-12-01. Shared inputs in `ch05_common.py`. Labels as `NUMBERS.md`.
 | N6.42 | Insert load at ultimate (K_LD 1.2); assumed allowable; MoS | 249.9; 1000; +3.00 | N, N, — | C, A | 6D | 2.25·444.3/4 |
 | N6.45 | Bracket frequency needed for 300 Hz with the 12 mm ribbed deck | 384.7 | Hz | C | 6D Dunkerley | 1/300² − 1/479.3² |
 | N6.46 | Translation / rocking frequency ratios | 2.13, 2.44, 2.43, 2.86 | — | C | 6D | — |
-| N6.50 | OBC board: 90.17 × 95.89 × 1.6 mm, 0.100 kg, ρh 11.57, D 6.94, supports 5 mm in | — | — | A, X | 6E | S1-X6-02 |
-| N6.51 | 4 standoffs: f1; Γ at centre; m_eff fraction; ASD at f1 | 134.1; 1.393; 0.844; 0.0400 | Hz, —, —, g²/Hz | C | 6E | ASD on envelope plateau (0.04) |
-| N6.52 | 4 standoffs: Miles; 3σ accel; 3σ deflection; 3σ strain | 9.16; 38.3; 0.529; 2.86 × 10⁻⁴ | g rms, g, mm, — | C | 6E | z = a/ω²: 38.3·9.81/(2π·134.1)² = 0.53 mm |
-| N6.53 | 4 + centre: f1 (antisymmetric); dominant mode f; m_eff fraction; 3σ accel; deflection; strain | 292.9; 410.1; 0.851; 71.4; 0.105; 1.46 × 10⁻⁴ | Hz, Hz, —, g, mm, — | C | 6E | Zero participation of 292.9 Hz mode by symmetry |
+| N6.50 | OBC board: 90.17 × 95.89 × 1.6 mm, 0.100 kg, ρh 11.57, D 6.94, pinned at the PC/104 holes (5.08, 5.08), (85.09, 5.08), (8.89, 90.805), (82.55, 90.805) mm (rerun 2026-12-15; was a symmetric 5 mm inset) | — | — | A, X | 6E | S1-X6-02; hole pairs 80.01 and 73.66 mm apart |
+| N6.51 | 4 standoffs: f1; Γ at centre; m_eff fraction; ASD at f1 | 139.8; 1.398; 0.823; 0.0400 | Hz, —, —, g²/Hz | C | 6E | ASD on envelope plateau (0.04); symmetric 5 mm inset gave 134.1 Hz |
+| N6.52 | 4 standoffs: Miles; 3σ accel; 3σ deflection; 3σ strain | 9.37; 39.3; 0.499; 2.98 × 10⁻⁴ | g rms, g, mm, — | C | 6E | z = a/ω²: 39.3·9.807/(2π·139.8)² = 0.50 mm |
+| N6.53 | 4 + centre (project-designed board only): f1; dominant mode f; m_eff fraction; 3σ accel; deflection; strain | 292.8; 431.6; 0.777; 101.6; 0.136; 2.30 × 10⁻⁴ | Hz, Hz, —, g, mm, — | C | 6E | Modes at 292.8, 301.6, 330.3 Hz carry 0.0, 0.5, 5.4 % of the mass; response point at the middle of the connector-end edge |
 | N6.60 | P6.1 SSSS 200 × 300 × 2 6061 closed form; CCCC FD 20/40/80; Richardson; ratio | 175.3; 329.0 / 331.2 / 331.8; 332.0; 1.89 | Hz | C | 6F | Ghost-node clamped operator converges O(h²) |
 | N6.61 | P6.2 modal mass at centre; Rayleigh; Ritz with point mass | 0.134; 30.1; 29.1 | kg, Hz, Hz | C | 6F | Rayleigh ≥ Ritz (3 % high) |
 | N6.62 | P6.3 face thickness required (factor 2.25, M 50 N·m/m, d 8.5 mm) | 0.043 | mm | C | 6F | Hand |
@@ -411,7 +411,7 @@ Inputs [ASSUMPTION unless stated]: A286 strength class 1100 MPa, typical yield 8
 | N7.21 | WE 7.2 stack α; series stiffness; ΔP (A286 washer); ΔP (Ti washer) | 22.81 × 10⁻⁶; 115.3; ±131.0; ±112.8 | 1/K, kN/mm, N, N | C | 7E | Ti washer lowers mean α to 21.93e-6 |
 | N7.25 | WE 7.3 M2.5, 0.5 N·m: P_nom; P_max; P_min sep; P_min slip | 1000; 1350; 617.5; 783.75 | N | C, A | 7F | Same rules as N7.4 |
 | N7.26 | WE 7.3 wing 17 g load; shear/bolt; tension/bolt; MoS slip μ 0.10 / 0.20; MoS shear ult; MoS sep; V_u; bearing | 178.4; 44.6; 22.3; −0.11 / +0.78; +18.6; +13.0; 1967; 20.1 | N, N, N, —, —, —, N, MPa | C, A | 7F | 1.07·17·9.80665 = 178.4 |
-| N7.30 | WE 7.4 board 3σ accel (WE 6.1); F on 2 g part; unstaked lead σ; bond τ; peel σ; MoS bond; cycles per axis | 38.3; 0.751; 159; 0.023; 0.035; +62; 8045 | g, N, MPa, MPa, MPa, —, — | C, A | 7G | Lead: M = 0.376·9 mm; σ = Mc/I, I = π·0.6⁴/64 |
+| N7.30 | WE 7.4 board 3σ accel (WE 6.1); F on 2 g part; unstaked lead σ; bond τ; peel σ; MoS bond; cycles per axis | 39.3; 0.771; 164; 0.024; 0.036; +60; 8391 | g, N, MPa, MPa, MPa, —, — | C, A | 7G | Lead: M = 0.385·9 mm; σ = Mc/I, I = π·0.6⁴/64; rerun 2026-12-15 with the board of N6.50 |
 | N7.40 | P7.1 preload range 1.0 N·m, K 0.15–0.25; ratio | 1333–2222; 1.67 | N | C | 7H | Hand |
 | N7.41 | P7.2 separation load / preload (φ 0.2, n 0.5) | 1.11 | — | C | 7H | 1/(1 − 0.1) |
 | N7.42 | P7.8 torque for 65 % yield; nominal P; P_max | 1.73; 2878; 3885 | N·m, N, N | C | 7H | 0.2·0.003·2878 |
@@ -844,6 +844,18 @@ stowed wing 0.010 × 0.209 × 0.342 on ±X (Ch. 1 S1-DR-01); structure + unalloc
 | 12.46 | Case B tilt (1 K through the 12 mm ribbed deck, 70 mm span) | 68.8 µrad; 1.06 px; 35.3 m; 0.56 σ | — | C, A | [ASSUMPTION: ΔT]; deck depth Ch. 6 | κ = αΔT/t limiting case of bimetal bending; 3 mm plain deck gives 275.3 µrad, 4.23 px (ratio 4 = 12/3) |
 | 12.47 | Case C tilt (30 K soak, 1 % standoff asymmetry) | 2.02 µrad; 0.03 px | — | C, A | [ASSUMPTION] | Symmetric bracket gives 0 |
 | 12.48 | ΔT for one pixel, case A, H = 20 mm | 9.65 | K | C | — | Inverse of 12.45 |
+
+#### §12.5 — Board stack and unit tray (ch12_stack_mount.py, added 2026-12-15)
+
+| # | Quantity | Value | Unit | Label | Inputs | Independent check |
+|---|---|---|---|---|---|---|
+| 12.60 | PC/104 hole pairs: far end / connector end | 80.01 / 73.66 | mm | C | Hole coordinates of N6.50 [PC104-SPEC; LIBRECUBE-BOARD] | Hand: 85.09 − 5.08; 82.55 − 8.89 |
+| 12.61 | Largest hole shift of the LibreCube metric rounding | 0.22 | mm | C | (9, 91) against (8.89, 90.805) | Hand: √(0.11² + 0.195²) = 0.224 |
+| 12.62 | Free height between board faces at 15 / 15.24 / 16 mm pitch | 13.4 / 13.64 / 14.4 | mm | C | 1.6 mm board | Pitch − 1.6 |
+| 12.63 | WE 12.5 OBC stack limit loads, axial / lateral / lateral per rod | 34.3 / 58.3 / 14.6 | N | C | 0.35 kg (`tcs.yaml`); 10 g, 17 g (E-02); four rods | 58.3/2 063.6 = 2.8 % = 0.35/12.378 |
+| 12.64 | Ultimate lateral load; clamp force at μ = 0.10; per rod minimum / nominal | 109.4; 1094; 273.5 / 442.9 | N | C, A | × 1.875 (H6.2); [ASSUMPTION: μ 0.10, one slip plane]; scatter 35 %, relaxation 5 % (WE 7.1) | 273.5/(0.65 × 0.95) = 442.9 |
+| 12.65 | Nut torque against slip; ratio of the vendor M3 torque (1.22 N·m) to it | 0.27; 4.6 | N·m; — | C, A | P = T/(K d), K 0.20 [ASSUMPTION], d 3 mm; [GOMSPACE-6U-MK2] | 442.9 × 0.2 × 0.003 = 0.266 |
+| 12.66 | Unit tray, 6061-T6, PC/104 outline pinned at the four holes, 0.150 kg unit at the centre: f1 at 1.5 / 2.0 / 3.0 mm; plate mass | 124.7 / 189.5 / 339.5; 0.035 / 0.047 / 0.070 | Hz; kg | C, A | [ASSUMPTION: unit mass, illustrative]; Ritz solver of ch06_plates.py | Bare plate 426.1 / 568.1 / 852.2 Hz scales with thickness (ratio 1.333, 1.500) |
 
 #### Problems (ch12_problems.py)
 

@@ -233,17 +233,17 @@
     "note": "envelope of RPUG MPE and an illustrative second MPE (5.39 grms)"
   },
   "qs.axial_force": {
-    "value": 1216,
+    "value": 1214,
     "unit": "N",
-    "note": "12.40 kg x 10 g"
+    "note": "12.378 kg x 10 g"
   },
   "qs.lateral_force": {
-    "value": 2067,
+    "value": 2064,
     "unit": "N",
-    "note": "12.40 kg x 17 g"
+    "note": "12.378 kg x 17 g"
   },
   "qs.rail_end_stress": {
-    "value": 7.2,
+    "value": 7.18,
     "unit": "MPa",
     "note": "four 6.5 x 6.5 mm rail ends; S1 H6.7 7.20 MPa"
   },
@@ -268,7 +268,7 @@
     "note": "at maximum rail size (4365 N)"
   },
   "prob.axial_per_rail": {
-    "value": 304,
+    "value": 303,
     "unit": "N",
     "note": ""
   },

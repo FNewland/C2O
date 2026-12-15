@@ -1,6 +1,6 @@
 # Appendix E — Design-review findings register
 
-Every chapter of S6 that found a problem in the EOSAT-1 baseline presented it as a design-review finding, with its options and the analysis behind it, and did not change the configuration. This register collects them under final identifiers S6-DR-01 to S6-DR-22, in chapter order. Chapters 2 and 6 raised the same CAN-bus finding independently; it is listed once, and Chapter 6 now refers to it. Every chapter uses these identifiers; the mapping from the provisional numbers used while drafting is kept in `REVIEW.md` and `analysis/dr_renumber.py`.
+Every chapter of S6 that found a problem in the EOSAT-1 baseline presented it as a design-review finding, with its options and the analysis behind it, and did not change the configuration. This register collects them under final identifiers S6-DR-01 to S6-DR-22, in chapter order, with S6-DR-23 added by the review of 15 December 2026. Chapters 2 and 6 raised the same CAN-bus finding independently; it is listed once, and Chapter 6 now refers to it. Every chapter uses these identifiers; the mapping from the provisional numbers used while drafting is kept in `REVIEW.md` and `analysis/dr_renumber.py`.
 
 The status of every entry is **open, awaiting the author's ruling**. "Owner" is the volume or file that would make the change; S6 proposes, and does not edit the simulator.
 
@@ -8,7 +8,7 @@ The status of every entry is **open, awaiting the author's ruling**. "Owner" is 
 
 | ID | Chapter | Finding | Recommended option | Owner, affects |
 |---|---|---|---|---|
-| S6-DR-01 | 1 §1.3.2 | Bootloader beacon: manual 04 says 0.01 Hz and 64 octets; the configuration sends SID 11 every 30 s with 28 octets | correct manual 04 to the configuration | manual 04; O1 pass plans |
+| S6-DR-01 | 1 §1.3.2 | Bootloader beacon: manual 04 says 0.01 Hz and 64 octets; the configuration sends SID 11 every 30 s with 29 octets | correct manual 04 to the configuration | manual 04; O1 pass plans |
 | S6-DR-02 | 2 §2.3.2, 6, 8, 14 §14.5.3 | A single CAN bus failure triggers a spacecraft emergency (FDIR `can_bus_status < 1`) instead of the automatic switch to CAN-B described in manual 04 §3.6; confirmed by model runs in Chapters 2 and 14 | autonomous switch-over (event–action rule or OBC firmware), emergency only on loss of both buses | `fdir.yaml`, S19 rules; S7, O1 CTG-017 |
 | S6-DR-03 | 3 §3.5.1 | EMERGENCY-mode CPU load of 55 % exceeds the assumed 50 % design target | mode-specific 70 % target with workload shedding as an S7 rule | author's margin policy; S7 |
 | S6-DR-04 | 4 §4.1, 13 §13.3.2 | OBC heat-dissipation telemetry 0x031F reads 22.0 W (NOMINAL), 17.5 W (SAFE), 29.0 W (EMERGENCY) against the 3 W board of the thermal and power models; measured on the simulator in Chapter 13 | rescale the model to the 3 W board (about 2.9 W NOMINAL) | `obdh_basic.py`; S2, S3 |
@@ -30,6 +30,7 @@ The status of every entry is **open, awaiting the author's ruling**. "Owner" is 
 | S6-DR-20 | 14 §14.5.3 | After a reset in the application the integrated simulator never returns to the application without a ground command: the engine cancels the OBC model's 10 s auto-boot; resets in the bootloader do auto-boot, so successive resets alternate. R-OBC-03's recovery clause fails on the integrated simulator | keep the pending auto-boot when the engine enters bootloader operations, and implement the manual's hold after three consecutive resets | `engine.py`, `obdh_basic.py`; manual 04; O1 |
 | S6-DR-21 | 14 §14.5.3 | Memory faults leave no event in the event log: MEMORY_ERROR and MEMORY_SEGMENT_FAIL are overwritten in a single-slot variable; only counters and the reboot cause show them | queue memory events like OBC_REBOOT | `obdh_basic.py`; Ch 8 §8.6; instructor symptoms |
 | S6-DR-22 | 14 §14.6.2 | The ground memory check's 16-bit length field limits a check to 65 535 bytes (configured limit 1 MiB; 9 requests per image), and its CRC-16 misses double-bit errors 32 767 bits apart in blocks longer than 4 093 bytes | 32-bit length field and a CRC-32 check type for images | `tc_catalog.yaml`, `service_dispatch.py`, `memory_map.yaml`; O1 |
+| S6-DR-23 | 13 §13.3.1 | The 5.0 K rise of the avionics stack rests on the configured 0.6 W/K, which has no joint design or test behind it; published measurements of boards on corner standoffs are near 0.05 W/K (0.0125 W/K per spacer), where 3 W gives 60 K and the predicted hot board would be at +88 °C | measure the stack conductance on the engineering model in vacuum; carry 0.05 to 0.6 W/K until then; configuration unchanged by the author's ruling | S2, V1; `tcs.yaml` (not changed); thermal tools warn |
 
 
 ## E.1 Configuration and manual inconsistencies
@@ -46,4 +47,4 @@ The three inconsistencies the planning pass recorded are not findings of the des
 
 ## E.2 Shared series findings cited, owned elsewhere
 
-S6 cites, without re-deciding, three findings of the series baseline that touch the OBC: the OBC red-high limit relative to part ratings (owned by S2; Chapter 13 shows the GR712RC is not the limiting part and proposes a −40 °C to +85 °C unit rating); the simulator SEU rate as a training acceleration (D3 owns the physical rate; Chapters 7 and 8); and the configured radiation shielding minimum of 2.5 mm Al-equivalent (D3; Chapter 7).
+S6 cites, without re-deciding, three findings of the series baseline that touch the OBC: the OBC red-high limit relative to part ratings (owned by S2; Chapter 13 shows the GR712RC is not the limiting part and proposes a −40 °C to +85 °C unit rating; since the ruling of 15 December 2026 `tcs.yaml` owns the hot limit at +50 °C warning and +60 °C limit, and the +70 °C and 65 °C values that Chapters 1 and 13 quote from `mcs/limits.yaml` and `fdir.yaml` disagree with it, S2-DR-21); the simulator SEU rate as a training acceleration (D3 owns the physical rate; Chapters 7 and 8); and the configured radiation shielding minimum of 2.5 mm Al-equivalent (D3; Chapter 7).

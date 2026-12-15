@@ -6,9 +6,13 @@ Terms follow ECSS usage; where NASA practice uses a different word for the same 
 
 **Acceptance test.** Test of a flight unit at flight levels to show it is free of workmanship defects (Ch 14). [NASA: acceptance test.]
 
+**Adapter board.** A board in a stack that passes a backbone profile's core pins, isolates the rest and moves a bought board's buses and supply onto the core; it carries no inhibit function (Ch 14).
+
 **Allan deviation.** Measure of an oscillator's frequency stability against averaging time (Ch 9).
 
 **Antifuse FPGA.** FPGA programmed once by forming permanent connections; immune to configuration upsets (Ch 10).
+
+**Backbone profile.** A short list of stack-connector pins with fixed functions and limits that every board in a stack meets, as delivered or through an adapter (Ch 6).
 
 **Bit stuffing.** Insertion of a complementary bit after five equal bits on CAN, to keep the receivers synchronised; lengthens frames (Ch 6).
 
@@ -21,6 +25,8 @@ Terms follow ECSS usage; where NASA practice uses a different word for the same 
 **Configuration memory.** The cells that hold an FPGA's configuration; in SRAM FPGAs they can be upset by radiation (Ch 10, 11).
 
 **Cross section.** Ratio of single-event counts to particle fluence, in cm² per device or per bit (Ch 7, 14).
+
+**CSP.** CubeSat Space Protocol: a small network layer with node addresses and ports, used by several makers' units over CAN and I²C (Ch 6).
 
 **Derating.** Operating a part below its ratings by a stated fraction (Ch 13).
 
@@ -77,6 +83,8 @@ Terms follow ECSS usage; where NASA practice uses a different word for the same 
 **Software-in-the-loop (SIL).** Test of flight software against a model of the spacecraft without flight hardware (Ch 14).
 
 **Synthesis.** Translation of HDL into a netlist of a target's primitives (Ch 12).
+
+**Test-bench board (flatsat motherboard).** A bench board that gives each stack board its own position, with a link and a test point on every pin (Ch 14).
 
 **Total ionising dose (TID).** Cumulative energy deposited by ionisation, in rad(Si) or Gy (Ch 7).
 

@@ -48,7 +48,6 @@ components:
     cgp: {status: not_listed}
     mass_kg: 0.090
     dimensions_mm: [96, 90, 8]
-    form_factor: PC/104
     cost_keur: 5
     trl: 9
     heritage_missions: [ZACube-2, nSight-1]
@@ -57,11 +56,20 @@ components:
       residual_dipole_am2: 0.003
       axes: 3
     power_w: 0.6
-    interfaces: [I2C, PC/104]
+    interfaces: [2-wire coil drive]
     operating_temp_c: [-40, 85]
-    notes: 3-axis integrated magnetorquer on PC/104 board
+    notes: >-
+      Single magnetorquer rod, driven on two wires from the CubeSpace control board (CubeSpace Gen 1
+      brochure). Corrected 2026-12-15: the record described a three-axis PC/104 board with I2C, which
+      CubeTorquer is not. The brochure lists three rod sizes (S, M, L: 28, 36 and 72 g; 0.24, 0.66
+      and 1.90 Am2); mass, size, dipole and axes here match none of them and are to be confirmed.
+    review: {status: to_confirm, document: "CubeSpace Gen 1 brochure (CubeTorquer S / M / L)", note: "choose one rod size and take mass, size and dipole from the brochure; 0.090 kg, 96 x 90 x 8 mm, 0.2 Am2 and 3 axes are not brochure values"}
 
   - id: mtq-isis-imtq
+    gencube_ref: isispace.imtq-v2
+    i2c_address: 0x10
+    i2c_address_source: "extracted from open driver code (research note 09); default address, confirm with the ICD of the ordered unit"
+    review: {status: to_confirm, document: "ISISPACE iMTQ datasheet", note: "research reads -40 to +70 C and below 1.2 W; the record holds -40 to +85 C and 1.0 W"}
     name: iMTQ
     manufacturer: ISISPACE
     category: magnetorquer

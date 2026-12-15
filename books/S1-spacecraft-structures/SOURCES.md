@@ -183,3 +183,31 @@ cancelled, equivalent to MMPDS-01), SIMERA-TRISCAPE100 (1.26 kg ±5 %, 176.5 × 
 (209 × 342 × 10 mm, 1065 g). All matched the entries above. No entry in sections A–I is marked unverified; the planned
 sources in "Not yet verified" remain uncited. SIMERA-TRISCAPE100 is now cited in Appendix E (S1-DR-10); NASA-STD-7001 is
 listed but not cited in the chapters.
+
+## K. Sources added on 15 December 2026 (GenCube research review)
+
+These entries support the corrected board model of Chapter 6, finding S1-DR-12, §7.6, the new §12.5 and the reworded
+shock basis. They were read by the series research pass of 15 December 2026 (files 03, 10 and 14 of the review), mostly
+by text extraction; the author has not yet opened each document. Values that rest on them carry a "to be confirmed"
+marker in the chapters where the research itself marks them second-hand or unconfirmed.
+
+| Key | Citation | URL | Access | Checked | Supports |
+|---|---|---|---|---|---|
+| PC104-SPEC | PC/104 Consortium, *PC/104 Specification*, Version 2.6. | https://pc104.org/wp-content/uploads/2015/02/PC104_Spec_v2_6.pdf | Open | 2026-12-15 (research pass; drawing dimensions did not extract) | Outline 3.550 × 3.775 in (90.17 × 95.89 mm); four mounting holes of 0.125 in on 0.250 in pads; 0.600 in spacers. Hole coordinates were taken from two open KiCad boards (SatNOGS COMMS v0.3, AcubeSAT OBC), which agree within 0.02 mm, and from LIBRECUBE-BOARD, since the Consortium drawing did not extract |
+| LIBRECUBE-BOARD | LibreCube, *Board specification* (v1.1 figure). | https://librecube.codeberg.page/docs/standards/board_specification/ | Open | 2026-12-15 (research pass; figure read as an image) | 90 × 96 mm outline; holes at (5, 5), (85, 5), (9, 91), (82.5, 91) mm, 3.2 mm; 16 mm pitch; 8.5 mm top and 4.5 mm bottom part heights |
+| LIBRECUBE-LC2101 | LibreCube, *LC2101 1U structure*, CERN-OHL-W. | https://codeberg.org/LibreCube-Components/LC2101 | Open | 2026-12-15 (research pass) | Open frame holding PC/104-style boards on rods with spacers |
+| ISO-17981 | ISO, *Space systems — Cube satellite (CubeSat) interface*, ISO 17981:2024; read as the FDIS sample only (full text is paid). | https://cdn.standards.iteh.ai/samples/85136/be456e86ab2747efae0ff93f3372f622/ISO-FDIS-17981.pdf | Sample open; standard paid | 2026-12-15 (research pass) | Envelope 95.89 × 90.17 mm; four holes of 3.2 mm or larger; 6.4 mm keep-out circle; top-side height 11 mm; clause 5.1.1, a unit fixed by poles through its holes or to the structure and not relying on other units |
+| GOMSPACE-6U-MK2 | GomSpace, *NanoStructure 6U Mk2* manual. | https://gomspace.com/wp-content/uploads/2026/01/gs-man-nanostructure-6u-Mk2-EXT.pdf | Open | 2026-12-15 (research pass) | Stack on four 3.0 mm rods with spacers and washers, assembly order; §7.1 torques: M2 into screw-lock helicoil 0.51 N·m (0.44–0.57), M2.5 into screw-lock helicoil 0.97 N·m (0.83–1.11), M3 without helicoil 1.22 N·m (0.98–1.47); locking feature on every screw, thread-locking compound on the rods |
+| ISIS-STS-OPTIONS | ISISPACE, *Structure Family Option Sheet*, ISIS-STS-OS-0001, issue 02_00. | https://www.isispace.nl/wp-content/uploads/2021/04/ISIS-STS-OS-0001-Structure_Family_Option_Sheet-02_00.pdf | Open | 2026-12-15 (research pass) | PC/104 stacks on rods; separate symmetrical 94 × 94 mm pattern; spacer sets in 1 mm steps; 2U-high stacks for 6U and larger; 15 mm board height from the vendor's board data |
+| PUMPKIN-CSK | Pumpkin, Inc., *CubeSat Kit PCB Specification* (rev. A5) and structure page. | https://www.cubesatkit.com/docs/CSK_PCB_Spec-A5.pdf ; https://www.cubesatkit.com/content/structure.html | Open | 2026-12-15 (research pass) | Hole locations on the 3.550 × 3.775 in outline; 7 mm top and 4 mm underside part heights; 15 mm pitch; standoff chain from the motherboard with mid-plane standoffs |
+| SAMTEC-QUAL | Samtec, design qualification test report 114326, SQW/TMM (2 mm) family. | https://suddendocs.samtec.com/testreports/114326_report_rev_1_qua.pdf | Open | 2026-12-15 (research pass) | Random vibration 7.56 g rms, 2 h per axis. A sister family of the 2.54 mm stack connector; no report for the stack connector itself was found |
+| BRUMMITT-2010 | M. Brummitt, master's thesis on CubeSat vibration testing, California Polytechnic State University, San Luis Obispo, 2010. Title to be confirmed. | https://core.ac.uk/download/19142918.pdf | Open | Not opened; values second-hand through the research pass | Bare PC/104 board on four corner screws 397.5 Hz; populated board about 270 Hz; single board on standoffs 282.5 Hz; two-board stack 332.5–335 Hz. Used for the 270–500 Hz range with ISTSat-1 and SphinX-NG values quoted in the same research file |
+
+Additions to the *Supports* column of existing entries:
+
+| Key | Addition |
+|---|---|
+| CDS-14.1 | Appendix B drawings read as page images on 2026-12-15: CDS-14-004 (3U, length 340.5), CDS-14-007 (6U, 100.0 × 226.3, length 366.0), CDS-14-008 (12U, 226.3 × 226.3, length 366.0); general tolerance ±0.1 mm. Table 1 masses 2.00, 3.00, 4.00, 6.00, 12.00, 24.00 kg. The CDS has no "XL" term. The 1U and 2U lengths in Table D.2 come from EXOPOD-NOVA and are marked to be confirmed against the CDS drawings |
+| EXOPOD-NOVA | Table 1 rail length ±0.5 mm: 1U 113.5, 2U 227.0, 3U 340.5, 6U 340.5, 6UXL 365.9, 12U 340.5, 12UXL 365.9; maximum mass 1U 2.5, 2U 4.5, 3U 7.0, 6U 14.0, 6UXL 16.0, 12U 26.0 kg. The manual designates 340.5 mm as its standard 3U/6U/12U length. Protrusion: the research pass reads 25.0 mm (1U to 4U) and 39.5 mm (6U and larger) as size classes; Chapter 11 keeps the smaller value until the table is read again |
+| SPX-RPUG | §6.1 and Table 6-2 (containerised CubeSats), as extracted by the research pass: random qualification MPE + 3 dB for 2 min per axis, protoflight and acceptance MPE for 1 min per axis; shock advised, protoflight MPE + 3 dB with two hits per axis; qualification by standalone analysis, by similarity or at sub-assembly level excluded. Marked to be checked against the guide in Chapters 2 and 13, Appendix E and E-05 |
+| NASA-STD-5020 | At least one locking feature independent of preload on every threaded fastening system; liquid locking compounds need a validated process verified on witness specimens (§7.6, §12.5.2) |

@@ -50,6 +50,8 @@ For a system with several ground stations, GAC analyses each station and lists i
 
 EOSAT-1 carries a multispectral imager (443–865 nm, `mission.yaml`) that senses the Earth's surface; its operator is a Canadian university [EXTENSION E-2, proposed]; its mission control centre and archive are in Ottawa; and its five ground stations receive raw image data. It needs an RSSSA operating licence. The stations at Svalbard, Troll and O'Higgins, operated by non-Canadian providers, each perform controlled activities (receiving raw data and relaying commands), so each must be listed in the licence or bound by a System Participant agreement.
 
+A spacecraft with no imager may still carry sensors that see the Earth. A star tracker images the limb when the Earth crosses its field of view, an infrared horizon sensor measures the Earth's radiation by design, and an inspection or deployment camera can catch the surface in the background. The Act and the Regulations set no threshold of size or resolution below which a sensor is ignored (§7.2.1), and the documents read for this book do not say whether such sensors make a spacecraft a remote sensing space system. The answer belongs to Global Affairs Canada, case by case. A team in that position puts the question in its pre-application contact with GAC, names each sensor, its field of view and what happens to its data, and keeps the written reply in the compliance register.
+
 ---
 
 ## 7.3 The application

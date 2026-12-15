@@ -357,7 +357,12 @@ R["WE6.3"] = dict(span=[deck_a, deck_b], bolt_offset=s_b, patch=patch, F3sigma=F
 
 # ---------------------------------------------------------------------------- 6E WE 6.1
 pcb_a, pcb_b, pcb_h, pcb_m = 0.09017, 0.09589, 1.6e-3, 0.100   # PC/104 outline; mass [ASSUMPTION]
-pcb_e = 0.005
+# Mounting holes of a bought PC/104 board, origin at the corner away from the stack connector, x along the 90.17 mm
+# edge: two open KiCad boards (SatNOGS COMMS v0.3, AcubeSAT OBC) agree within 0.02 mm; LibreCube rounds them to
+# (5, 5), (85, 5), (9, 91), (82.5, 91) [SOURCES: LIBRECUBE-BOARD, PC104-SPEC]. The pattern is asymmetric and there is
+# no centre hole; the centre support below exists only on a board the project lays out itself.
+pcb_holes = [(0.00508, 0.00508), (0.08509, 0.00508), (0.00889, 0.090805), (0.08255, 0.090805)]
+pcb_centre = (pcb_a / 2, pcb_b / 2)
 D_p = plate_D(E_fr, pcb_h, nu_fr)
 rh_p = pcb_m / (pcb_a * pcb_b)
 rpp = RitzPlate(pcb_a, pcb_b, D_p, nu_fr, rh_p, N=14)
@@ -365,15 +370,17 @@ pcb = {}
 xq, wq = Lg.leggauss(30)
 Xg = (xq + 1) * pcb_a / 2; Yg = (xq + 1) * pcb_b / 2
 Wg = np.outer(wq, wq) * (pcb_a / 2) * (pcb_b / 2)
-for tag, pts in (("4_standoffs", grid_points(pcb_a, pcb_b, 2, 2, pcb_e)),
-                 ("4_plus_centre", grid_points(pcb_a, pcb_b, 2, 2, pcb_e, True))):
+for tag, pts in (("4_standoffs", list(pcb_holes)),
+                 ("4_plus_centre", list(pcb_holes) + [pcb_centre])):
     f = rpp.solve(points=pts, k=6)
     best = None
+    meffs = []
     for i in range(6):
         vec = rpp.vec[:, i]
         vals = np.array([[rpp.w(vec, x, y) for y in Yg] for x in Xg])
         num = rh_p * np.sum(Wg * vals); den = rh_p * np.sum(Wg * vals ** 2)
         meff = num ** 2 / den
+        meffs.append(float(meff / pcb_m))
         if best is None or meff > best[1]:
             best = (i, meff, vec, vals, num, den)
     i, meff, vec, vals, num, den = best
@@ -390,10 +397,10 @@ for tag, pts in (("4_standoffs", grid_points(pcb_a, pcb_b, 2, 2, pcb_e)),
     curv = max(abs(rpp.w(ph, xc, yc, 2, 0)), abs(rpp.w(ph, xc, yc, 0, 2)))
     strain3 = z3 * curv * pcb_h / 2
     pcb[tag] = dict(f1=float(f[0]), f_dominant=fn, mode_index=i, f_list=[float(v) for v in f],
-                    Gamma=Gam, meff_fraction=meff / pcb_m, asd_at_f=asd,
+                    Gamma=Gam, meff_fraction=meff / pcb_m, meff_fractions=meffs, asd_at_f=asd,
                     miles_grms=g_rms_base_mode, accel_3sigma_g=g3_resp, defl_3sigma=z3,
                     curvature_per_unit_defl=curv, strain_3sigma=strain3, response_point=[xc, yc])
-R["WE6.4"] = dict(a=pcb_a, b=pcb_b, h=pcb_h, m=pcb_m, inset=pcb_e, D=D_p, rho_h=rh_p, cases=pcb,
+R["WE6.4"] = dict(a=pcb_a, b=pcb_b, h=pcb_h, m=pcb_m, holes=pcb_holes, D=D_p, rho_h=rh_p, cases=pcb,
                   stack_pitch=0.01524)
 
 # ---------------------------------------------------------------------------- 6F problems

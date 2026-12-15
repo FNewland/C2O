@@ -71,6 +71,18 @@ stowed wing 0.010 × 0.209 × 0.342 on ±X (Ch. 1 S1-DR-01); structure + unalloc
 | 12.47 | Case C tilt (30 K soak, 1 % standoff asymmetry) | 2.02 µrad; 0.03 px | — | C, A | [ASSUMPTION] | Symmetric bracket gives 0 |
 | 12.48 | ΔT for one pixel, case A, H = 20 mm | 9.65 | K | C | — | Inverse of 12.45 |
 
+## §12.5 — Board stack and unit tray (ch12_stack_mount.py, added 2026-12-15)
+
+| # | Quantity | Value | Unit | Label | Inputs | Independent check |
+|---|---|---|---|---|---|---|
+| 12.60 | PC/104 hole pairs: far end / connector end | 80.01 / 73.66 | mm | C | Hole coordinates of N6.50 [PC104-SPEC; LIBRECUBE-BOARD] | Hand: 85.09 − 5.08; 82.55 − 8.89 |
+| 12.61 | Largest hole shift of the LibreCube metric rounding | 0.22 | mm | C | (9, 91) against (8.89, 90.805) | Hand: √(0.11² + 0.195²) = 0.224 |
+| 12.62 | Free height between board faces at 15 / 15.24 / 16 mm pitch | 13.4 / 13.64 / 14.4 | mm | C | 1.6 mm board | Pitch − 1.6 |
+| 12.63 | WE 12.5 OBC stack limit loads, axial / lateral / lateral per rod | 34.3 / 58.3 / 14.6 | N | C | 0.35 kg (`tcs.yaml`); 10 g, 17 g (E-02); four rods | 58.3/2 063.6 = 2.8 % = 0.35/12.378 |
+| 12.64 | Ultimate lateral load; clamp force at μ = 0.10; per rod minimum / nominal | 109.4; 1094; 273.5 / 442.9 | N | C, A | × 1.875 (H6.2); [ASSUMPTION: μ 0.10, one slip plane]; scatter 35 %, relaxation 5 % (WE 7.1) | 273.5/(0.65 × 0.95) = 442.9 |
+| 12.65 | Nut torque against slip; ratio of the vendor M3 torque (1.22 N·m) to it | 0.27; 4.6 | N·m; — | C, A | P = T/(K d), K 0.20 [ASSUMPTION], d 3 mm; [GOMSPACE-6U-MK2] | 442.9 × 0.2 × 0.003 = 0.266 |
+| 12.66 | Unit tray, 6061-T6, PC/104 outline pinned at the four holes, 0.150 kg unit at the centre: f1 at 1.5 / 2.0 / 3.0 mm; plate mass | 124.7 / 189.5 / 339.5; 0.035 / 0.047 / 0.070 | Hz; kg | C, A | [ASSUMPTION: unit mass, illustrative]; Ritz solver of ch06_plates.py | Bare plate 426.1 / 568.1 / 852.2 Hz scales with thickness (ratio 1.333, 1.500) |
+
 ## Problems (ch12_problems.py)
 
 P1 37.5/45.0 bar, lines 45.0/120.0 bar. P2 23.50 bar gas, 234.2 cm³, 23.82 bar. P3 Δz 11.6 mm, z 12.0 mm, 17 % of Z

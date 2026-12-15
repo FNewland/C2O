@@ -33,7 +33,7 @@ The centralised architecture also concentrates risk. If the OBC hangs, every con
 
 ### 2.1.2 Intelligent subsystems on a shared bus
 
-In a federated architecture each subsystem has its own microcontroller. The power unit regulates its bus and protects its loads, the attitude unit runs its own estimator and control law, the radio handles its own framing, and the OBC supervises: it schedules, stores, forwards commands and collects telemetry over a shared bus. Most commercial CubeSat subsystems are sold this way, with a CAN or I²C interface and a documented command set.
+In a federated architecture each subsystem has its own microcontroller. The power unit regulates its bus and protects its loads, the attitude unit runs its own estimator and control law, the radio handles its own framing, and the OBC supervises: it schedules, stores, forwards commands and collects telemetry over a shared bus. Most commercial CubeSat subsystems are sold this way, with a CAN, I²C or serial interface and a command set of the maker's own. The command set is documented in an interface control document that many makers supply only on request or under a non-disclosure agreement, and no two makers share one, so the OBC's software carries a driver for each unit (Chapter 6, §6.9.3).
 
 The harness shrinks to a bus and power lines, and faults are contained inside each unit: a hung attitude processor does not stop the power unit. The cost moves into integration. Each unit has its own firmware, its own time base and its own failure modes, and the system engineer must specify how they agree on time, how they behave when the bus is silent, and who wins when two of them disagree. The bus itself becomes a shared resource whose failure (a node holding it dominant, a short in the harness) can silence every unit at once, so spacecraft buses are usually duplicated.
 
@@ -234,7 +234,7 @@ The trade needs a few numbers, computed in `analysis/ch02_trade_can_spw.py`.
 
 **CAN frame efficiency.** A classical CAN data frame with an 11-bit identifier and eight data bytes is 111 bits including the three-bit interframe space when no stuff bits are inserted. The bit-stuffing rule inserts a complementary bit after five equal bits in the region from the start-of-frame bit to the end of the CRC; for 98 such bits the worst case adds $\lfloor (98-1)/4 \rfloor = 24$ stuff bits, giving 135 bits. Eight data bytes (64 bits) per 111 to 135 bits means 47.4 % to 57.7 % efficiency, so a 1 Mbit/s bus carries 474 to 577 kbit/s of payload. Chapter 6 derives the frame format and the stuffing bound in detail.
 
-**EOSAT-1's housekeeping load.** Splitting every packet of Table 1.2 into eight-byte frames, with a short last frame where needed, gives 3 041 to 3 698 bit/s on the wire for the 1 737 bit/s of packets, a bus load of 0.30 % to 0.37 %. A simpler estimate that treats every frame as full gives 3 664 bit/s; the exact figure is a little higher because short last frames carry proportionally more overhead. On a SpaceWire link at 100 Mbit/s, where each data character takes 10 bits [ECSS-E-ST-50-12C-R1], the same traffic would load the link by 0.0022 %. Both buses have capacity to spare; throughput does not decide this trade.
+**EOSAT-1's housekeeping load.** Splitting every packet of Table 1.2 into eight-byte frames, with a short last frame where needed, gives 3 122 to 3 794 bit/s on the wire for the 1 759 bit/s of packets, a bus load of 0.31 % to 0.38 %. A simpler estimate that treats every frame as full gives 3 711 bit/s; the exact figure is a little higher because short last frames carry proportionally more overhead. On a SpaceWire link at 100 Mbit/s, where each data character takes 10 bits [ECSS-E-ST-50-12C-R1], the same traffic would load the link by 0.0022 %. Both buses have capacity to spare; throughput does not decide this trade.
 
 **Harness.** The dual CAN bus runs four signal conductors (CAN-H and CAN-L for each bus) past every node. Point-to-point SpaceWire with seven nodes needs eight conductors per link and two links per node for redundancy: 112 signal conductors, each pair terminated at both ends.
 
@@ -276,7 +276,7 @@ The decision is therefore insensitive to the weights. It would change if the req
 
 The NASA state-of-the-art survey of small-spacecraft avionics, revised annually, catalogues commercially offered OBCs and the architectures they support. A few patterns stand out [NASA-SOA-AVIONICS].
 
-- **Form factors.** Stacked printed circuit boards on the PC/104 pattern dominate CubeSats; backplane cards (CompactPCI, SpaceVPX), mezzanines and cable-connected modules appear in larger small spacecraft; hybrids are common (§8.2.2).
+- **Form factors.** Stacked printed circuit boards on the PC/104 pattern dominate CubeSats, though the pattern fixes the outline and the connector and leaves most of the pins to each maker (Chapter 6, §6.8); backplane cards (CompactPCI, SpaceVPX), mezzanines and cable-connected modules appear in larger small spacecraft; hybrids are common (§8.2.2).
 - **Processors.** The catalogue spans commercial microcontrollers (Arm Cortex-M class), FPGA systems-on-chip, application processors (Arm Cortex-A, PowerPC) and radiation-hardened LEON3-FT devices, including boards built on the GR712RC (Table 8-4). Chapter 3 compares them.
 - **Radiation approach.** The survey describes the default approach as commercial processors and memory supported by radiation-hardened functions such as error-correcting codes, watchdog timers, scrubbing and redundancy (§8.2.1). The total ionising dose ratings quoted by vendors run from about 1 krad to 300 krad, with 20, 30 and 100 krad common (Table 8-4).
 - **Buses.** I²C and SPI for short synchronous links, CAN for fieldbus networks, Ethernet, and SpaceWire or SpaceFibre for higher rates (Table 8-2, §8.2.5).
@@ -316,7 +316,7 @@ For EOSAT-1, with assumed rates of 2 000 FIT, $k = 0.1$ and $c = 0.99$, the cold
 *Answer:* 0.48. A requirement that no single node failure may silence the platform bus (for example for a mission with a crewed or high-value partner on board).
 
 **2.6** If EOSAT-1's CAN buses ran at 500 kbit/s instead of 1 Mbit/s, what would the housekeeping bus load be with all structures enabled?
-*Answer:* 0.61 % to 0.74 %.
+*Answer:* 0.62 % to 0.76 %.
 
 **2.7** A unit-selection circuit with a failure rate of 100 FIT is in series with the cold pair. What is the combined three-year reliability, and does it still meet R-OBC-03 (0.99)?
 *Answer:* 0.99541; yes, with less margin (unreliability $4.59 \times 10^{-3}$ against $1.96 \times 10^{-3}$ for the pair alone).

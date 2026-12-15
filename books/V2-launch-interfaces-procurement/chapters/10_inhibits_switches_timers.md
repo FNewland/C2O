@@ -65,7 +65,7 @@ The words "in the battery line" leave a path open. EOSAT-1's body-mounted cells 
 
 The correction is a matter of placement. With SW-A and SW-B in the positive line downstream of the junction of battery and array, and SW-C in the common return, the only minimal cut set for the RF path is {SW-A, SW-B, SW-C}: three inhibits, dual fault tolerant, whether or not light reaches the cells. Table 10.1 shows the counts, and Figure 10.1 the corrected architecture.
 
-**Table 10.1** — Minimal cut sets of EOSAT-1's hazard paths, from `analysis/ch10_inhibits.py`. "Counting rule" treats software-commanded switches as always on, as CDS 2.3.7 requires; "with commanded switch" includes them as basic events for information.
+**Table 10.1** — Minimal cut sets of EOSAT-1's hazard paths, from `analysis/ch10_inhibits.py`. "Counting rule" treats software-commanded switches as always on, as CDS 2.3.7 requires; "with commanded switch" includes them as basic events for information. The last three rows are the valve paths of the former monopropellant module (§10.5.2), kept because they show a parallel branch and a shared command.
 
 | Path | Architecture | Lowest-order minimal cut set(s) | Order $k$ | Fault tolerance |
 |---|---|---|---|---|
@@ -74,19 +74,26 @@ The correction is a matter of placement. With SW-A and SW-B in the positive line
 | RF (counting rule) | X2 corrected: switches downstream of the battery–array junction | {SW-A, SW-B, SW-C} | 3 | 2 |
 | RF (with PA switch) | X2 corrected | {SW-A, SW-B, SW-C, PA switch} | 4 | 3 |
 | Deployables (counting rule) | X2 corrected | {SW-A, SW-B, SW-C} | 3 | 2 |
-| Propellant, electrical activation | X2 corrected + X4 | {SW-A, SW-B, SW-C, prop line, latch command, FCV command} | 6 | 5 |
-| Propellant, activation or seat leak | X4 | {latch A seat, FCV seat}; {latch B seat, FCV seat} | 2 | 1 |
-| Propellant, one command for both valves | variant for comparison | {SW-A, SW-B, SW-C, prop line, single command} | 5 | 4 |
+| Iodine reservoir heating (counting rule) | X2 corrected | {SW-A, SW-B, SW-C} | 3 | 2 |
+| Iodine reservoir heating (with commanded switches) | X2 corrected, propulsion line, heater | {SW-A, SW-B, SW-C, prop line, heater command} | 5 | 4 |
+| Thruster firing (with commanded switches) | as above, with the two-step arm | {SW-A, SW-B, SW-C, prop line, heater command, arm} | 6 | 5 |
+| Former module: propellant, electrical activation | X2 corrected + X4 | {SW-A, SW-B, SW-C, prop line, latch command, FCV command} | 6 | 5 |
+| Former module: activation or seat leak | X4 | {latch A seat, FCV seat}; {latch B seat, FCV seat} | 2 | 1 |
+| Former module: one command for both valves | variant for comparison | {SW-A, SW-B, SW-C, prop line, single command} | 5 | 4 |
 
-*[Source: analysis/ch10_inhibits.py, cut[*]]*
+*[Source: analysis/ch10_inhibits.py, cut[*]; `subsystems/prop.yaml`, `subsystems/tcs.yaml` and `subsystems/eps.yaml` for the iodine rows]*
 
 ![Figure 10.1](figures/out/fig_v2_10_1_inhibits.png)
 
-**Figure 10.1** — EOSAT-1 inhibit schematic with the switch placement of finding V2-DR-12: SW-A and SW-B in the positive line downstream of the battery and array junction, SW-C in the common return, the RBF pin in series. Software-commanded switches on the load side are shown but not counted. The propellant path has two valve seats in series: the latch stage (two parallel branches counted once) and the flow-control valve.
+**Figure 10.1** — EOSAT-1 inhibit schematic with the switch placement of finding V2-DR-12: SW-A and SW-B in the positive line downstream of the battery and array junction, SW-C in the common return, the RBF pin in series. Software-commanded switches on the load side are shown but not counted. The iodine thruster hangs on the propulsion line behind two of them, the line switch and the reservoir heater command; it has no valve.
 
-*[Source: figures/scripts/fig_v2_10_1_inhibits.py; EOSAT1_EXTENSIONS.md X2, X4; subsystems/eps.yaml power_lines]*
+*[Source: figures/scripts/fig_v2_10_1_inhibits.py; EOSAT1_EXTENSIONS.md X2; subsystems/eps.yaml power_lines; subsystems/prop.yaml; subsystems/tcs.yaml heaters]*
 
 V2 records the item as **V2-DR-12**: X2 should state that the separation switches isolate every power source, battery and array, from the bus. The fix costs nothing at this stage of design. Late, it would mean rewiring the power distribution, and in the meantime the integration procedure would have to keep the body cells covered whenever the RBF pin is out.
+
+**The series reference.** The corrected chain is the inhibit chain of the whole series: three separation switches, SW-A and SW-B in the positive line downstream of the junction of battery and array and SW-C in the return, with the RBF pin in series. S3, D4 and V1 use the same chain, and where another volume or tool shows a different arrangement, this one governs.
+
+**The return switch and the ground.** A switch in the return leg carries a condition that a switch in the positive line does not. It is an inhibit only while nothing else joins battery negative to the bus return or to the structure. The spacecraft's single-point ground therefore sits on the load side of SW-C, and the pack frame, the solar panel returns, the battery heater return and any umbilical shield reach battery negative only through the switch. A board whose mounting holes are tied to 0 V on the battery side of SW-C, or a pack whose frame is bonded to battery negative and bolted to the structure, closes a path round the switch, and the cut set of Table 10.1 loses a member with no change on the schematic. Catalogue power boards differ in how they wire their inhibits and in what they do at their mounting holes, so the check is made on the boards as delivered (V1 Chapter 8, §8.2.1). The test is one line in the inhibit check of §10.7.1: with all three switches actuated and the RBF pin fitted, battery negative to structure reads at least 1 MΩ. A ground-leg inhibit is also what Nanoracks requires of every CubeSat it deploys from the ISS [NRCSD-IDD 4.1.4, as read for this edition], so a spacecraft built to the series chain meets that rule without rewiring (Chapter 4, §4.4.1).
 
 ### 10.2.4 The real-time clock and the quiescent budget: finding V2-DR-13
 
@@ -147,22 +154,38 @@ Deployment design also reaches into the verification plan. A deployment test cha
 
 ## 10.5 Propellant-release inhibits
 
-### 10.5.1 The X4 architecture
+### 10.5.1 EOSAT-1's iodine thruster
 
-Extension X4 gives EOSAT-1's propellant path three inhibits in series: the propulsion power line (`prop`), held off by the separation switches and by software until phase 6; the normally closed latch valves, whose two branches A and B are in parallel and so count as one; and the normally closed flow-control valve [EXTENSION X4]. The two-step arm code (0xA5C3, `prop.yaml arm_code`) is a procedural control and is not counted.
+Since 4 December 2026 EOSAT-1 carries 0.378 kg of solid iodine in the reservoir of a gridded-ion thruster (`prop.yaml`). The configuration gives the unit no pressurised tank and no valve, so its release path differs from that of a liquid system. Iodine leaves the reservoir in quantity only when the reservoir is hot: the configured vapour-pressure fit gives 0.041 kPa at 25 °C and 1.95 kPa at 80 °C, the lower arm interlock. The event to count is inadvertent heating (hazard H-03 of Chapter 7), with inadvertent firing (H-03a) behind it.
 
-The cut-set analysis separates two questions that X4's single count of three combines. The first is **inadvertent activation**: what has to fail for the valves to be driven open? Every valve driver is powered from the `prop` line behind the three separation switches, and the latch and the flow-control valve have separate commands. The minimal cut set is {SW-A, SW-B, SW-C, prop line, latch command, FCV command}, of order six; the path is well beyond dual fault tolerant against activation in the dispenser. The variant in which one command opens both valves, the case the rideshare guide's independence clause forbids counting twice, has order five; it still exceeds three inhibits here only because of the separation switches upstream.
+The 20 W reservoir heater is fed from the propulsion power line `prop`, which is switchable and off by default (`eps.yaml power_lines`), and the heater is commanded and in manual mode by default (`tcs.yaml`). In the dispenser the minimal cut set for heating is {SW-A, SW-B, SW-C, prop line, heater command}, of order five. Under the counting rule the two commanded switches are taken as on, the three separation switches remain, and the order is three. A firing also needs the two-step arm (`PROP_SET_BURN`, then `PROP_ARM` with code 0xA5C3 within 300 s), which raises the order with commanded switches to six. The arm interlocks on reservoir temperature, attitude error, state of charge and phase are software checks and are not counted.
 
-The second question is **release by leakage**: what has to fail for propellant to reach the nozzle with every driver off? Only the valve seats stand between the tank and the thruster, and there are two stages of them. A leak in either latch branch defeats the latch stage, so the minimal cut sets are {latch A seat, FCV seat} and {latch B seat, FCV seat}, of order two. Against a seat leak, the propellant path is single fault tolerant.
+Chapter 7 claims less than the cut sets allow. Its hazard report counts the propulsion line, with the switches behind it, as one inhibit and the heater command as a second, which gives a fault tolerance of 1 against heating and 2 against firing. That count does not depend on showing that three switches pressed by one dispenser face are independent for this path (§7.7.6). The devices are the same in both counts; the difference lies in what the safety data package has to prove.
 
-### 10.5.2 Finding V2-DR-14: two seals or three
+After separation the switches have released and only the commanded switches remain: {prop line, heater command} against heating, and the arm in addition against a firing. The heater therefore stays in manual mode and the line stays off until commissioning.
 
-The rideshare guide asks for two inhibits to release for non-hypergolic systems and three where a failure could be catastrophic [SXRPUG 5.5.7]; the CubeSat Design Specification asks for three inhibits to *activation* [CDS14 2.1.4]. EOSAT-1 meets the CDS clause with margin. Against the guide it meets the two-inhibit requirement for leakage, and meets the three-inhibit requirement only if the range accepts that release by seat leakage of 0.400 kg of an ADN-class monopropellant is not catastrophic. That judgement belongs to the range safety authority, which makes it on the safety data package of Chapter 7, so the spacecraft team has to make the argument explicitly. V2 records it as **V2-DR-14** with four options:
+With every driver off there is no device to count, because a cold reservoir is contained by its temperature. At the 69 °C hot boundary that Chapter 9 takes from the rideshare guide, the same fit gives 1.0 kPa, half the pressure at which the thruster is allowed to arm. Whether that matters in a closed dispenser is a question for the thermal analysis of the stowed unit and for the supplier's data on a cold reservoir. The analysis has to meet the unit's +50 °C limit, which S2-DR-19 already examines for the firing case, and hazard report HR-EOSAT-02 keeps the supplier's data as an open item (Table 7.3).
+
+*[Source: analysis/ch10_inhibits.py, cut[IODINE_heating], cut[IODINE_firing], cut[IODINE_heating_CDScount], cut[IODINE_heating_after_separation], cut[IODINE_firing_after_separation], iodine_vapour_kPa[*]; `subsystems/prop.yaml`; `subsystems/tcs.yaml`]*
+
+### 10.5.2 Finding V2-DR-14: two seals or three (the former module)
+
+V2-DR-14 was raised against the monopropellant module that EOSAT-1 carried until 4 December 2026. It is kept as a worked case because most CubeSat propulsion units have valves, and the counting errors it shows are common.
+
+Extension X4 gave that module three inhibits in series: the propulsion power line (`prop`), held off by the separation switches and by software until phase 6; the normally closed latch valves, whose two branches A and B are in parallel and so count as one; and the normally closed flow-control valve [EXTENSION X4]. The two-step arm code was a procedural control and was not counted.
+
+The cut-set analysis separates two questions that X4's single count of three combines. The first is **inadvertent activation**: what has to fail for the valves to be driven open? Every valve driver was powered from the `prop` line behind the three separation switches, and the latch and the flow-control valve had separate commands. The minimal cut set is {SW-A, SW-B, SW-C, prop line, latch command, FCV command}, of order six, well beyond dual fault tolerant against activation in the dispenser. The variant in which one command opens both valves, the case the rideshare guide's independence clause forbids counting twice, has order five; it still exceeds three inhibits only because of the separation switches upstream.
+
+The second question is **release by leakage**: what has to fail for propellant to reach the nozzle with every driver off? Only the valve seats stood between the tank and the thruster, in two stages. A leak in either latch branch defeats the latch stage, so the minimal cut sets are {latch A seat, FCV seat} and {latch B seat, FCV seat}, of order two. Against a seat leak, that propellant path was single fault tolerant.
+
+The rideshare guide asks for two inhibits to release for non-hypergolic systems and three where a failure could be catastrophic [SXRPUG 5.5.7]; the CubeSat Design Specification asks for three inhibits to *activation* [CDS14 2.1.4]. The former module met the CDS clause with margin. Against the guide it met the two-inhibit requirement for leakage, and met the three-inhibit requirement only if the range accepted that release by seat leakage of 0.400 kg of an ADN-class monopropellant is not catastrophic. That judgement belongs to the range safety authority, which makes it on the safety data package of Chapter 7, so the spacecraft team has to make the argument explicitly. V2 recorded it as **V2-DR-14** with four options:
 
 1. **Argue the severity (preferred first step).** Present the hazard report with the quantity, the propellant's toxicity and flammability data from its safety data sheet, the integrated leak test at MEOP after environments, and the fact that a seat leak in the dispenser releases liquid slowly into a closed volume. If the range classes the hazard as critical, two seals suffice.
 2. **Add a third seal.** A burst disc in series with the flow path, or a third normally closed valve on an independent command, gives order three against leakage. It adds mass, a component to qualify and, for a burst disc, a one-shot opening event after separation.
 3. **Fuel at the launch site after the leak check.** This reduces the time with propellant behind the seats but not the number of seals, so it does not close the finding by itself.
-4. **Fly unfuelled.** It removes the hazard and the mission's disposal capability, which `prop.yaml` sizes at 34.3 m/s; not acceptable for EOSAT-1.
+4. **Fly unfuelled.** It removes the hazard and the mission's disposal capability; not acceptable for EOSAT-1.
+
+The iodine thruster closes the finding for EOSAT-1, since it has no valve seat to leak. The severity question remains and has moved to hazard H-03: Chapter 7 grades the release of iodine vapour as critical and asks the launch provider to confirm the grading.
 
 *[Source: analysis/ch10_inhibits.py, cut[PROP_activation], cut[PROP_with_seats], cut[PROP_single_command_variant]; EOSAT1_EXTENSIONS.md X4]*
 
@@ -225,14 +248,14 @@ The day-in-the-life (DITL) test recreates the separation sequence on the flight 
 A DITL procedure for EOSAT-1 follows directly from the state machine of §10.6.2 and the rules of §10.3–10.5:
 
 1. **Set-up.** Flight unit on the bench in a test pod or fixture that actuates the separation switches like the dispenser; battery at flight-like state of charge; burn wires replaced by dummy loads instrumented for current; transmitter outputs into calibrated loads with RF detectors; spectrum analyser on the beacon and S-band ports; a data logger on bus voltage, switch states, timer outputs and every load line, time-stamped against a common clock.
-2. **Inhibit check.** With switches actuated and RBF out, confirm zero current on every load line and no RF on any port for a period long enough to show that nothing starts (one hour is a common choice). Repeat with the body cells illuminated by a lamp, to verify the V2-DR-12 placement.
+2. **Inhibit check.** With switches actuated and RBF out, confirm zero current on every load line and no RF on any port for a period long enough to show that nothing starts (one hour is a common choice). Repeat with the body cells illuminated by a lamp, to verify the V2-DR-12 placement. Measure battery negative to structure with an insulation tester at no more than 50 V and confirm at least 1 MΩ, which shows that nothing bypasses the return switch (§10.2.3).
 3. **Bounce and toggle.** Release the switches for 10, 30 and 100 ms and re-actuate: the timer must not start for releases shorter than the debounce window, and must reset to zero for any re-actuation after release is confirmed (CDS 2.3.2.4).
 4. **Release.** Release the switches and hold them released. Record the time of each event: bus power, computer boot, burn-wire current on each circuit, first RF on each transmitter.
 5. **Redundancy.** Repeat with the primary burn-wire circuit open, to show the redundant circuit fires after its 60 s timeout.
 6. **Reboot during timing.** Force a computer reset during the timer interval and show that the deployment and transmitter times are not shortened.
 7. **Temperature corners.** If the timer is a hardware delay, repeat step 4 at the cold and hot ends of the acceptance range to measure the tolerance that Table 10.3 needs.
 
-The pass criteria are numerical: no current on any load and no RF on any port before release; the first burn-wire current no earlier than 30.0 min after release; the first RF no earlier than 45.0 min after release; a reset to zero on every toggle; no shortening on reboot.
+The pass criteria are numerical: no current on any load and no RF on any port before release; at least 1 MΩ from battery negative to structure with every inhibit open; the first burn-wire current no earlier than 30.0 min after release; the first RF no earlier than 45.0 min after release; a reset to zero on every toggle; no shortening on reboot.
 
 ### 10.7.2 Inhibits in random vibration
 
@@ -253,7 +276,8 @@ Table 10.4 lists the inputs and where each comes from.
 | Separation timer | 1 800 s | `simulation.yaml phases.separation_timer_s` |
 | Sequence after timer expiry | power stabilise 30 s, antenna deploy 60 s, beacon start 10 s | `manual/09_leop.md` §3.1 |
 | Switch and RBF architecture | three switches, RBF in series | extension X2 |
-| Propellant path | prop line, latch stage (A ∥ B), FCV | extension X4 |
+| Propellant path | iodine thruster: prop line (default off), reservoir heater 20 W (commanded), two-step arm within 300 s | `subsystems/prop.yaml`, `tcs.yaml`, `eps.yaml` |
+| Former module's path, for comparison | prop line, latch stage (A ∥ B), FCV | extension X4 |
 | Transmitters | UHF beacon 1.0 W, 0 dBi; S-band 1/2/5 W, 3 dBi, 2 200.0 MHz | `subsystems/ttc.yaml` |
 | Ejection velocity | 1.5 m/s | assumption A5, inside the Nova band [EXONOVA Fig. 15] |
 | Rail length | 365.9 mm (6UXL) | [EXONOVA] Table 1 |
@@ -289,7 +313,7 @@ In the physical design of X2 this cannot happen, because the switches remove all
 
 ### 10.8.5 Results: inhibit count
 
-With the switch placement of V2-DR-12, EOSAT-1 has three independent inhibits on the RF path and on each deployment path (order-3 minimal cut set {SW-A, SW-B, SW-C}), meeting CDS 2.3.7 and 2.3.8. As X2 is written, with the switches in the battery line only, the RF and deployment paths have an order-1 cut set through the body cells. The propellant path has order six against electrical activation, meeting CDS 2.1.4, and order two against seat leakage, which meets the rideshare guide's two-inhibit requirement and its three-inhibit requirement only if the range accepts a non-catastrophic severity (V2-DR-14).
+With the switch placement of V2-DR-12, EOSAT-1 has three independent inhibits on the RF path and on each deployment path (order-3 minimal cut set {SW-A, SW-B, SW-C}), meeting CDS 2.3.7 and 2.3.8. As X2 is written, with the switches in the battery line only, the RF and deployment paths have an order-1 cut set through the body cells. Heating of the iodine reservoir in the dispenser has order five with the commanded switches included and order three under the counting rule, and a firing has order six, meeting CDS 2.1.4; the hazard report claims the more conservative count of Chapter 7 (§10.5.1). The former module's valve path had order six against electrical activation and order two against seat leakage (V2-DR-14, closed for EOSAT-1 by the change of thruster).
 
 ### 10.8.6 Checks
 
@@ -304,7 +328,7 @@ With the switch placement of V2-DR-12, EOSAT-1 has three independent inhibits on
 
 An inhibit is a physical device between a power source and a hazard; a timer, a software flag or an arming code is a control, useful but not counted. The number of independent inhibits on a path is the order of its smallest minimal cut set, and the fault tolerance is one less. Counting by cut sets catches the two common errors of counting by drawing: a parallel branch counted twice, and a common cause, such as one command for two valves or a power source that bypasses the switches, counted as independent. Separation switches must isolate every source, solar array included; the RBF pin is a ground inhibit; a live clock in the dispenser must be isolated and draw microamps. Transmitter and deployment timers must meet the strictest applicable rule, which for a CubeSat is usually the CDS 45-minute and 30-minute rules, with margin for the timer's own tolerance, and reset logic must reject switch bounce and restart the count on any toggle. The DITL and the inhibit monitoring during random vibration are the evidence.
 
-For EOSAT-1 the analysis finds three inhibits on the RF and deployment paths once the switches are moved downstream of the battery–array junction (V2-DR-12), six against propellant activation and two against seat leakage (V2-DR-14), a first transmission 13.33 min early with X8 as the remedy (V2-DR-16) and zero timer margin in both the configured and X8 timers (V2-DR-15, with the 1 860 s / 2 760 s pair proposed), a quiescent-drain constraint on any timer live in the dispenser (V2-DR-13), and a simulator whose UHF beacon radiates during the separation timer for 800 s of the run from `t0_epoch` (V2-DR-17).
+For EOSAT-1 the analysis finds three inhibits on the RF and deployment paths once the switches are moved downstream of the battery–array junction (V2-DR-12), order five against heating of the iodine reservoir in the dispenser and six against a firing, with the former module's seat-leakage finding (V2-DR-14) closed by the change of thruster, a first transmission 13.33 min early with X8 as the remedy (V2-DR-16) and zero timer margin in both the configured and X8 timers (V2-DR-15, with the 1 860 s / 2 760 s pair proposed), a quiescent-drain constraint on any timer live in the dispenser (V2-DR-13), and a simulator whose UHF beacon radiates during the separation timer for 800 s of the run from `t0_epoch` (V2-DR-17).
 
 ---
 
@@ -344,6 +368,7 @@ For EOSAT-1 the analysis finds three inhibits on the RF and deployment paths onc
 ## References
 
 - [CDS14] Johnstone, A., *CubeSat Design Specification (1U–12U)*, Rev. 14.1, CP-CDS-R14.1, Cal Poly SLO, February 2022.
+- [NRCSD-IDD] Nanoracks, *NanoRacks CubeSat Deployer (NRCSD) Interface Definition Document*, NR-NRCSD-S0003, 29 May 2018, section 4.1.4.
 - [CS101] NASA CubeSat Launch Initiative, *CubeSat 101: Basic Concepts and Processes for First-Time CubeSat Developers*, October 2017.
 - [EXONOVA] Exolaunch GmbH, *EXOpod Nova User Manual*, Rev. 1.2, June 2024.
 - [MCDONALD22] McDonald, D., "Recovery of a Lost Satellite: The ARMADILLO Mission", 36th Annual Small Satellite Conference, 2022.

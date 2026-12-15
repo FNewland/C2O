@@ -38,7 +38,7 @@ The former monopropellant module needed a different split: a qualified thruster,
 
 ECSS-E-ST-32-02C Rev.2 sets the structural design and verification requirements for pressurised hardware [ECSS-E-32-02]. Its provisions on classification, design pressures, factors and tests decide the verification of a chemical propulsion module, and its classification decides whether they apply at all.
 
-**Classification.** The standard defines a pressure vessel as hardware designed mainly to store pressurised fluid with a stored energy of at least 19 310 J, or with a pressure of at least 0.69 MPa (or 0.10 MPa where a release would create a hazard) [ECSS-E-32-02, §3.2.36]. Other pressurised items are pressurised structures or pressure components (lines, fittings, valves, filters, transducers).
+**Classification.** The standard defines a pressure vessel as hardware designed mainly to store pressurised fluid with a stored energy of at least 19 310 J, or with a pressure of at least 0.69 MPa (or 0.10 MPa where a release would create a hazard) [ECSS-E-32-02, §3.2.36]. Other pressurised items are pressurised structures or pressure components (lines, fittings, valves, filters, transducers). A launch provider applies its own definition as well. The rideshare user's guide of the series' baseline launch defines a pressure vessel as an item with more than 20 000 J of stored energy or a maximum expected operating pressure above 100 psid (0.69 MPa) [SPX-RPUG, §5.5], close to the ECSS thresholds but a separate text, so a project classifies its hardware against both `[ASSUMPTION: clause and figures as read for the series from Version 11 of the guide; to be confirmed against the issue in force for the launch]`.
 
 EOSAT-1's iodine reservoir holds a solid whose vapour pressure is set by temperature (Chapter 14, Table 14.3). At the 110 °C abort limit it is 10.0 kPa, and even at the 113.7 °C melting point it is 12.1 kPa, 1.7 % of 0.69 MPa and an eighth of the 0.10 MPa hazard threshold (`analysis/ch16_pressure_levels.py`). The reservoir is therefore not a pressure vessel, and the thruster has no pressurant, no pressure regulator and no high-pressure line. Its structural verification is that of any unit under the launch loads (V1). This is the largest single simplification the change of propulsion brought to the verification plan, and the rest of this section applies only to the former module, kept as a worked example.
 
@@ -335,6 +335,7 @@ Propulsion verification shows both that the thruster performs and that it cannot
 - [ECSS-E-35-01] ECSS, *Liquid and electric propulsion for spacecraft*, ECSS-E-ST-35-01C, 15 November 2008.
 - [ECSS-E-32-02] ECSS, *Structural design and verification of pressurized hardware*, ECSS-E-ST-32-02C Rev.2, 15 October 2025.
 - [RAFALSKYI-2021] Rafalskyi, D. et al., "In-orbit demonstration of an iodine electric propulsion system", *Nature* 599, 411–415, 2021, DOI 10.1038/s41586-021-04015-y (open access).
+- [SPX-RPUG] Space Exploration Technologies Corp., *Rideshare Payload User's Guide*, Version 11, August 2026.
 - [THRUSTME-NPT30] ThrustMe, *NPT30-I2: Smart Iodine Electric Propulsion System*, product brochure, © 2021, read 2026-12-04.
 - [IADC-2025] IADC, *IADC Space Debris Mitigation Guidelines*, IADC-02-01 Rev. 4, January 2025.
 - Series baseline: `books/kit/EOSAT1_SERIES_BASELINE.md`.

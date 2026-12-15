@@ -8,6 +8,8 @@ Then comes the close-out. Every structural requirement written in Chapter 1 has 
 
 The test data in this chapter are synthetic. No EOSAT-1 has been built or shaken. The "test" is the analysis model with its joint stiffnesses changed by amounts the reader is not told until the end, plus measurement noise, which lets the chapter show the correlation and update methods with a known answer to check them against. The text says so wherever a synthetic number appears.
 
+> **Computed for the former module.** The EOSAT-1 results of this chapter were computed before 4 December 2026 with the former monopropellant module (1.15 kg dry and 0.400 kg of propellant at z = +52 mm, 0.77 kg unallocated, 12.40 kg wet). The iodine unit of Table 1.1 is 0.82 kg dry with 0.378 kg of iodine at the same position, 1.10 kg is unallocated and the wet mass is 12.378 kg. The results concerned are WE 14.1 and WE 14.2 with Tables 14.2 and 14.3 and Figures 14.1 and 14.2, and the margins of Table 14.4 that WE 14.3 reads from Chapters 4 and 5. Rows STR-01 and STR-03 of Table 14.5 and the handover sheet of Table 14.6 already carry the iodine unit. They have not been rerun for the iodine unit and are to be read as results for the former module (finding S1-DR-14, Appendix E).
+
 ## Learning objectives
 
 By the end of this chapter, you will be able to:
@@ -76,7 +78,7 @@ Effective mass (Appendix C.4) says how much of the spacecraft's mass each mode m
 
 **Worked example 14.1 — Correlating EOSAT-1's lateral model against a synthetic test**
 
-*Inputs.* The analysis model is the lateral (X) model of Chapter 8, WE 8.1: a Timoshenko box beam with the section properties of Chapter 5 (EI = 1.93 × 10⁴ N·m², κGA = 2.04 × 10⁶ N), lumped unit masses from the E-10 layout, and oscillators for the two stowed wings (127.97 Hz, Chapter 6), the imager (300 Hz, E-13) and the propulsion module (462.5 Hz, Chapter 5). Chapter 8 fixed the beam at its rail ends. Here the fixity is replaced by translational and rotational springs at each rail end, with nominal values of 5 × 10⁷ N/m and 2 × 10⁴ N·m/rad, the analyst's estimate of the rail and clamp contact in the test pod (an assumption). With the springs made rigid the model returns Chapter 8's frequencies, 122.46, 127.97, 268.79, 327.25 and 567.40 Hz, to all printed digits, which checks the implementation.
+*Inputs.* The analysis model is the lateral (X) model of Chapter 8, WE 8.1: a Timoshenko box beam with the section properties of Chapter 5 (EI = 1.93 × 10⁴ N·m², κGA = 2.04 × 10⁶ N), lumped unit masses from the E-10 layout, and oscillators for the two stowed wings (127.97 Hz, Chapter 6), the imager (300 Hz, E-13) and the propulsion module (462.5 Hz, Chapter 5, the former 1.55 kg module). Chapter 8 fixed the beam at its rail ends. Here the fixity is replaced by translational and rotational springs at each rail end, with nominal values of 5 × 10⁷ N/m and 2 × 10⁴ N·m/rad, the analyst's estimate of the rail and clamp contact in the test pod (an assumption). With the springs made rigid the model returns Chapter 8's frequencies, 122.46, 127.97, 268.79, 327.25 and 567.40 Hz, to all printed digits, which checks the implementation.
 
 The synthetic test is the same model with four stiffnesses changed: the rail-end translational and rotational springs, the imager-bracket joint and the wing hold-downs. Its modes are "measured" at nine degrees of freedom, standing for accelerometers at five stations along the frame and on each wing, the imager and the propulsion module, with 2 % random noise on the shapes and 0.3 % on the frequencies.
 
@@ -106,7 +108,7 @@ The MAC values are all above 0.92 although three frequencies are 7–10 % off. M
 
 *[Source: `analysis/ch14_correlation.py`. Synthetic test data.]*
 
-*Sanity check.* The five modes' effective masses sum to 91.3 % of the 12.40 kg; the rest lies in higher modes. The pattern of deviations already points at the parameters. Modes 3, 4 and 5, which strain the rail ends and the imager joint, are 7–10 % high in the analysis, as a model with too stiff a boundary and too stiff a bracket would be. Modes 1 and 2, dominated by the wings, are low; mode 2, in which the wings move against each other with the frame still, is 5 % low, so the wing hold-downs are stiffer than modelled.
+*Sanity check.* The five modes' effective masses sum to 91.3 % of the 12.40 kg (former module); the rest lies in higher modes. The pattern of deviations already points at the parameters. Modes 3, 4 and 5, which strain the rail ends and the imager joint, are 7–10 % high in the analysis, as a model with too stiff a boundary and too stiff a bracket would be. Modes 1 and 2, dominated by the wings, are low; mode 2, in which the wings move against each other with the frame still, is 5 % low, so the wing hold-downs are stiffer than modelled.
 
 ---
 
@@ -224,9 +226,9 @@ Chapter 1 wrote twelve structural requirements (STR-01 to STR-12). The accommoda
 
 | ID | Requirement (short form) | Method | Evidence in this book | Status | Closes with |
 |---|---|---|---|---|---|
-| STR-01 | Wet mass ≤ 16.0 kg | A, T | 12.40 kg, 22.5 % margin (Ch. 1) | A closed; T open | Weighing of the protoflight model |
+| STR-01 | Wet mass ≤ 16.0 kg | A, T | 12.378 kg, 22.6 % margin (Ch. 1; 12.40 kg and 22.5 % with the former module) | A closed; T open | Weighing of the protoflight model |
 | STR-02 | CDS mass exceedance agreed with dispenser provider | R | Waiver case stated (Ch. 1) | Open | V2: written agreement |
-| STR-03 | CG within ±20, ±45, ±70 mm | A, T | (0.00, −5.14, +0.41) mm; 11.4 % of Y allowance (Ch. 12) | A closed; T open | CG measurement (Ch. 12 §12.2.5) |
+| STR-03 | CG within ±20, ±45, ±70 mm | A, T | (0.00, −5.15, −1.07) mm; 11.4 % of Y allowance (Ch. 12 WE 12.2; (0.00, −5.14, +0.41) mm with the former module) | A closed; T open | CG measurement (Ch. 12 §12.2.5) |
 | STR-04 | Envelope; protrusions within dispenser allowance | I | Wing stacks on ±X (S1-DR-01) | Open | Finding ruling; dimensional inspection |
 | STR-05 | Rail alloy, hard anodise, rail-end contact | I, R | 7075-T7351, Type III (Ch. 3) | R closed; I open | Inspection and certificates at manufacture |
 | STR-06 | f₁ ≥ 40 Hz; goal ≥ 100 Hz | A, T | 122.5 Hz fixed base (Ch. 8); 118.9 Hz correlated (synthetic) | A closed; T open | Protoflight survey |
@@ -238,7 +240,7 @@ Chapter 1 wrote twelve structural requirements (STR-01 to STR-12). The accommoda
 | STR-12 | Wing deploys within 30 s | A, T | Mechanical deployment 0.69 s, burn-wire cut about 0.9 s (Ch. 11); fold-latch shock open (S1-DR-06) | A closed; T open | Deployment tests before and after vibration, with latch-shock measurement |
 | STR-13 | Tank and lines meet ECSS-E-ST-32-02 at MDP 26.0 bar | R | Proof 32.5 / burst 39.0 bar; packaging finding (Ch. 12, S1-DR-07) | Open | Supplier qualification and acceptance data |
 | STR-14 | Thrust-line offset within the allocation agreed with S4 and S5 | A | 5.16–5.47 mm vs 0.30–0.44 mm needed for wheels alone (Ch. 12, S1-DR-09) | Open, non-compliant | Layout change and burn concept; measured CG |
-| STR-15 | Harness supported; connectors and RBF items accessible; alignment references provided | I | Requirements written (Ch. 12 §12.5) | Open | Inspection at integration readiness review |
+| STR-15 | Harness supported; connectors and RBF items accessible; alignment references provided | I | Requirements written (Ch. 12 §12.6) | Open | Inspection at integration readiness review |
 
 *[Source: Chapters 1, 3, 6, 8, 11, 12, 13 and this chapter; `analysis/ch14_final_margins.py`.]*
 
@@ -296,7 +298,7 @@ which deflects a 5 N·m/rad hinge line by 0.22 mrad. No slew the attitude system
 
 | Item | Value | Source | Use in operations |
 |---|---|---|---|
-| Mass, wet / dry | 12.40 / 12.00 kg (to be replaced by measured values) | `prop.yaml`; Ch. 12 | Flight dynamics, Δv, `prop.sc_mass` |
+| Mass, wet / dry | 12.378 / 12.00 kg (to be replaced by measured values) | `prop.yaml`; Ch. 12 | Flight dynamics, Δv, `prop.sc_mass` |
 | CG, wet / dry | (0.00, −5.14, +0.41) / (0.00, −5.31, −1.31) mm | Ch. 12 WE 12.2 | Thrust-offset torque, burn planning |
 | Inertia, stowed | diag(0.180, 0.150, 0.060) kg·m² configured; unit model within 3–28 % | `aocs.yaml`; Ch. 12 | Separation and detumble (LEOP-005) |
 | Inertia, deployed | diag(0.442, 0.153, 0.315) kg·m² | Ch. 12; S1-DR-08 | Attitude control after LEOP-004 |
@@ -317,7 +319,7 @@ The operations book takes the sheet into its LEOP and routine-operations procedu
 
 ## 14.8 EOSAT-1's close-out
 
-EOSAT-1's structure leaves this book with every analysis margin positive after correlation, its test specification written, its pre-test predictions made, and ten design-review findings open against its baseline. Chapter 12 found three: the propellant tank does not fit the configured module (S1-DR-07), the configured inertia tensor is the stowed one (S1-DR-08), and the thrust-line offset is beyond what the wheels can hold through a burn (S1-DR-09). The earlier chapters found the stowed-wing geometry (S1-DR-01), the unquantified dispenser shock attenuation (S1-DR-02), the mass-margin policy (S1-DR-03), the stowed-wing hold-downs (S1-DR-04), the AOCS unit's frequency below its allocation (S1-DR-05) and the fold-latch shock (S1-DR-06); the imager-mass discrepancy carried from the plan is S1-DR-10. Appendix E collects them with their options and owners.
+EOSAT-1's structure leaves this book with every analysis margin positive after correlation, its test specification written, its pre-test predictions made, and fourteen design-review findings recorded against its baseline, twelve of them open. Chapter 12 found three: the propellant tank does not fit the configured module (S1-DR-07), the configured inertia tensor is the stowed one (S1-DR-08), and the thrust-line offset is beyond what the wheels can hold through a burn (S1-DR-09). The earlier chapters found the stowed-wing geometry (S1-DR-01), the unquantified dispenser shock attenuation (S1-DR-02), the mass-margin policy (S1-DR-03), the stowed-wing hold-downs (S1-DR-04), the AOCS unit's frequency below its allocation (S1-DR-05) and the fold-latch shock (S1-DR-06); the imager-mass discrepancy carried from the plan is S1-DR-10. S1-DR-07 and S1-DR-09 were closed on 4 December 2026 by the change to iodine propulsion and are kept as worked findings. December 2026 also brought S1-DR-11, the iodine thruster that is longer than body X and, if it protrudes, meets the stowed wing, and S1-DR-12, the frequency allocation of the OBC boards, which cannot rest on a centre standoff when the boards are bought. Two entries of 15 December 2026 record work that the change of module left behind: S1-DR-13, the centre of gravity that V2's launch ICD still carries, and S1-DR-14, the analyses of Chapters 4 to 14 that were computed for the former module and have not been rerun. Appendix E collects them with their options and owners.
 
 **Verification statement.** The correlation method of this chapter is verified against a known answer: the update recovers the three identifiable parameters of the synthetic test to within 4.5 % and reproduces Chapter 8's fixed-base frequencies exactly when the rail-end springs are made rigid. The final margins are verified by recomputing the rail-end margin, which Chapter 4 computed independently with the correlated factor. The verification matrix is verified by review: every line traces to a requirement in Chapter 1 or 12 and to evidence named in the table. The handover sheet is verified by review with O1 and S4 at the operations readiness review.
 

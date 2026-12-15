@@ -5,7 +5,7 @@
 The X6 proposal read each conductor as joints × per-joint conductance in the 0.1–0.5 W/K range of THERMAL_MODEL.md §4,
 for which SOURCES.md listed no open source. Chapter 5 supplies the source and the decomposition:
 
-- Per-fastener conductance: SOA-2022-TH Table 7-3, 4-40 class (nearest unified size to M3): 0.26 W/K on small stiff
+- Per-fastener conductance: SOA-2026 Table 7-6 (Table 7-3 of the 2022 edition, same values), 4-40 class (nearest unified size to M3): 0.26 W/K on small stiff
   surfaces, 0.132 W/K on large thin surfaces.
 - ±X panels, 1.5 W/K: twelve M3 fasteners at ≈ 100 mm pitch, in series with the panel's own in-plane conduction
   (1 mm 6061 skin [ASSUMPTION], lumped 3.00 W/K), give 1.53 W/K with stiff-surface joints and 1.04 W/K with thin-surface

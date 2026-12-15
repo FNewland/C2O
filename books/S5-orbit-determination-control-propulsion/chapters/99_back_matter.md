@@ -6,7 +6,7 @@ It is written for final-year undergraduates, graduate students and early-career 
 
 **Numbers.** Every EOSAT-1 value in the book comes from the simulator configuration frozen for this edition, from the series baseline that settles values shared between volumes, or from an extension defined once in this volume and marked where it is used. Every computed number is produced by a script kept with the book's sources and recorded with its inputs and an independent check, so a reader can rerun any calculation and a later edition can update them all together.
 
-**Design-review findings.** Where the analysis showed a problem in the EOSAT-1 baseline, the book presents it as a design-review finding with its options, and leaves the configuration unchanged. Fourteen findings are collected in Appendix F with their owners. They are part of what the book teaches, and they are open for the author's rulings in the next edition.
+**Design-review findings.** Where the analysis showed a problem in the EOSAT-1 baseline, the book presents it as a design-review finding with its options, and leaves the configuration unchanged. Twenty findings are collected in Appendix F with their owners. They are part of what the book teaches, and they are open for the author's rulings in the next edition.
 
 **Reproducible figures.** Every plot and schematic is drawn by a short Python script kept with the sources, from the configuration and the analysis outputs. A figure can be redrawn when the numbers behind it change, and a reader who wants to see how a curve was computed can read the script.
 

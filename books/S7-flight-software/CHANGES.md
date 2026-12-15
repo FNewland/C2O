@@ -537,3 +537,58 @@ the simulator's catalogues, monitoring tables and OBCP 4 changed with it (commit
   description did not name) went with the module; rule 8002 now fires on the 105 °C reservoir warning, which its
   description covers; 3001 remains the live case.
 - Figures 6.3 (database counts) and 8.2 (rule graph) redrawn on rerun. Draft PDF rebuilt 2026-12-04.
+
+## 2026-12-15 — GenCube review pass (findings file 15c, rulings of 15 December)
+
+Applied the S7 rows of `15c_books_S5_S6_S7_S8.md` under the change brief of 15 December 2026. No file under `sim/`
+was changed, and the PDF was not rebuilt.
+
+- **Legal notice (S7-12, ruling 2).** `chapters/00_front_matter.md`: series notice under `# Notice`, between the
+  `legal-notice:v1` markers. Ch. 16 §16.6 points to it and adds the amateur-satellite rule on encoded signals
+  (telecommand authentication in clear telemetry is compatible; marked to be confirmed).
+- **Wet mass (S7-13, ruling 6).** Front matter 12.40 kg to 12.378 kg (`prop.yaml`: 12.0 kg dry allocation + 0.378 kg).
+- **Housekeeping rate (ruling 6).** `hk_structures.yaml` now packs SID 9 (PROP) in 63 octets (59 on 1 December), so
+  H1a is 1759.4 bit/s (was 1755.4), parameters alone 1409.8, channel 2026.4 / 2032.8 / 2040.1 bit/s (frame + RS /
+  + ASM / + OCF), LOW duty 12.67 / 12.70 / 12.75 %, SAFE 202.6 %, SID 1 share 47.7 %, manual NOMINAL figure 16.4 %
+  higher, P1.3 2677.4 / 3083.7 bit/s and 19.27 %; octet rate 219.93, net playback 1511.1 and 13 628.4 octet/s, HIGH
+  drain ratio 62.0, byte-limited endurance 5.30 h, LEOP overwrite 4.733 h, mean packet 95.6 octets, P10.2 1139 s.
+  Unchanged at printed precision: boot set 847.7 bit/s, store endurance 2.17 h, LOW drain ratio 6.9, header share
+  19.9 %. Parameter count 459 and RAM total 4 227 984 octets (Ch. 1); event types 156 (Ch. 1 and Ch. 6, which the
+  4 December pass had left at 155). Text changed in the front matter, Ch. 1, 5, 6, 10, Appendices C and F, and
+  `EOSAT1_EXTENSIONS.md` E-11; `NUMBERS.md` and `analysis/NUMBERS_ch01/05/10.md` updated with a dated note.
+- **Scripts rerun (all exit 0).** `00_baseline_check.py`, `ch01_budgets.py`, `ch05_link_overheads.py`,
+  `ch10_store_fill.py` (its H1a assertion updated to 1759.4); figures 1.3, 5.1, 5.3 and 10.2 redrawn. The other
+  analysis outputs were left at their 1 December state.
+- **CANopen (S7-10).** §4.4.2 now says where S6's CANopen layer (S6 extension E6) lands in the software: OBC as
+  master, PDO tables generated from the database, SDO under service 2; recorded in `EOSAT1_EXTENSIONS.md`. The
+  configuration names no higher-layer protocol. Marker: whether ECSS-E-ST-50-15C requires or offers the layer.
+- **CANopen withdrawn from the baseline (owner decision, 15 December, second pass).** The item above is
+  superseded. §4.4.2 now says that EOSAT-1's baseline has no higher-layer protocol on its CAN buses, as S6 §6.2.3
+  does, and keeps the master, PDO and SDO allocation as a paragraph headed "Optional extension: a CANopen layer
+  (not part of the EOSAT-1 baseline)". §4.6 (opening paragraph and the paragraph after Table 4.4), the Chapter 4
+  summary, the further-reading line, the glossary entry and the Chapter 4 entry of `EOSAT1_EXTENSIONS.md` follow.
+  Table 4.4's CANopen row is a survey result and stays.
+- **Framework versions (S7-06, S7-07, S7-03, S7-04).** F Prime: v4 series, v4.4.2 on the releases page on
+  12 November 2026; every component name of §4.2.3 and Table 4.2 checked against a clone at the commit of
+  14 December 2026. cFS: v7.0.1 kept as the last full release, v7.0.2rc1 noted. Zephyr 4.5.0 and F Prime's Zephyr
+  ports; new §4.1.4 on target tiers; §4.2.4 gains libcsp, NOS3, FSFW/EIVE, SUCHAI and the status of KubOS.
+- **XTCE (S7-08).** "CCSDS 660.0-B-2" removed from §6.7; the generator's schema (1.2) and the current OMG version
+  (1.3, July 2025) stated; glossary and reference lists aligned.
+- **CCSDS 131.0 (S7-09).** Issue 5 kept for clause numbers, with the reason and a to-be-confirmed marker against
+  Issue 6 in §5.5.2 and `SOURCES.md`.
+- **New sections (S7-01, S7-05).** §4.6 protocol families of bought units (Table 4.4); §4.7 generic interfaces per
+  unit class (Table 4.5, mapping to services 3, 20, 8 and 2); §4.8 drivers generated from a unit description
+  (Table 4.6, named transaction patterns, Listing 4.1 of a synthetic unit); §4.9 CSP and libcsp; §15.6.5 simulator
+  stubs generated from unit descriptions, with a paragraph in §15.7. Outcomes, summaries, Problems 4.9 to 4.11 and
+  15.9 with answers, glossary entries and references added. S7-N3 was outlined as an extension of §4.5; it is
+  placed as §4.8, after the families it depends on, and §4.5 points to it.
+- **Sources.** 17 entries added to `SOURCES.md` with status G (taken from the GenCube research notes of
+  15 December 2026); F Prime, libparam and NOS3 details were re-inspected in local clones.
+- **Not changed.** S7-02, S7-07, S7-11 (fine); S7-14 (not assessed). No design-review finding was added; Appendix F
+  still holds 31. Inventory counts that have drifted since 1 December and were not re-baselined: simulator test
+  files 358 (370 now) and test functions 5 355 (5 529 now) in Ch. 15; `ch09_fdir_latency.py`, `ch14_saturation.py`
+  and `ch14_p10_review.py` give slightly different counts on the current tree. GHDL was not available here, so the
+  `ch13_bch_golden.py` output was restored to its 1 December state.
+- **For the owner.** §5.5.2 says the pseudo-randomiser is "applied to the frame before encoding"; in CCSDS 131.0
+  the randomiser acts on the coded block after Reed–Solomon encoding. Not changed in this pass; check with Ch. 12.
+

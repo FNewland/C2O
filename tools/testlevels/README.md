@@ -138,3 +138,15 @@ are read through `c2o_core.eosat1` as data. The tests import two book analysis s
 `VALIDATION.md` lists every benchmark (GEVS Tables 2.4-3 and 2.4-4, SpaceX RPUG Table 4-6,
 closed-form flat and sloped spectra, EOSAT-1 consistency cases) and every independent-route
 check, with sources.
+## Rows added on 15 December 2026
+
+* `spx-rpug` (`data/spx_rpug_v11.yaml`): the test rows of the SpaceX Rideshare Payload User's Guide
+  Version 11, Table 6-2, for a containerised CubeSat, as the three models the tool knows
+  (qualification MPE + 3 dB for 2 min, protoflight and acceptance MPE for 1 min), with the advised
+  shock margins and the signature rule (shift below 10 %, first mode above 40 Hz). Every row is
+  status C until read in the PDF. The environment stays user input.
+* `lsp-317`: random qualification (MPE + 6 dB, 3 min) and acceptance (MPE, 1 min), shock margins
+  and the thermal vacuum bakeout rows (70 degC for 3 h, fallback 60 degC for 6 h), status C.
+* EOSAT-1's protoflight case keeps the GEVS envelope (8.19 grms). Its note now says that this is
+  more severe than the provider's own protoflight row (the MPE, 5.57 grms).
+

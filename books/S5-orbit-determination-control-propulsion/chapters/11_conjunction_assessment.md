@@ -239,6 +239,17 @@ The design note of the propulsion change estimates that the commitment point mov
 
 *Options.* (a) Adopt the conservative rule and state the commitment point as one orbit earlier than the chain gives, about 7.5 h before TCA in the worst case. (b) Simulate the chain pass by pass over a year of the simulator's contact and eclipse windows and quote the distribution. (c) Allow the reservoir warm-up to start before the upload is verified, which removes part of the chain. *Owner:* O1, with S5 and L1.
 
+### 11.5.1 What the licence asks of conjunction assessment
+
+A Canadian spectrum licence now carries conjunction assessment as application content and as conditions. ISED's decision of April 2026 [ISED-SMSE-009-26] bears on the work in this chapter at the points listed here, in the paraphrase of L1, *Space Law, Licensing and Export Control* (Chapter 12, Table 12.2); the notice at the front of the book applies, and the decision text is the authority.
+
+- **An orbital environment assessment (D1).** The applicant assesses the planned and operating satellites within 30 km of the proposed orbit: collision risk, coordination and mitigation. A rideshare applicant assesses the expected orbit and updates the assessment if the final orbit differs.
+- **A collision probability for each satellite (D6, D7).** Over the operational life it stays below 0.001 for objects larger than 10 cm and below 0.01 for smaller debris, with the assumptions, methods and tools documented; NASA's Debris Assessment Software is among the tools ISED accepts (D2). This is a probability accumulated over the mission from the debris flux, a different quantity from the Pc of a single conjunction in section 11.3, and O3, *Space Situational Awareness Analysis*, treats its computation.
+- **Procedures and thresholds (D8).** The application describes conjunction assessment and avoidance through the operational life and the de-orbit, with the action thresholds; a satellite with limited manoeuvrability describes what it does instead. The threshold, the commitment point of Worked example 11.4 and the burn options of Table 11.3 are that description for EOSAT-1, and finding S5-DR-19 has to be closed before it can be written.
+- **A service and a contact (D4, D5).** The licensee registers with a space situational awareness service and keeps using it, keeps its ephemerides and contacts current, responds to alerts and names a contact reachable at all hours. Chapter 8's orbit products are what the service receives.
+
+The assessment, the probability and the procedures are application requirements, in force for new applications since the decision was published; the service and the contact are a condition of licence, binding on satellites launched from 2028 (D18, D19). L1 Chapter 12 holds the compliance case and L2, *Space Sustainability*, the wider practice.
+
 ---
 
 ## 11.6 EOSAT-1's avoidance capability
@@ -326,6 +337,8 @@ A CDM gives the time of closest approach, the miss vector and the two objects' c
 - [CCSDS-CDM] CCSDS, *Conjunction Data Message*, CCSDS 508.0-B-1, June 2013, with Technical Corrigendum 2, October 2021.
 - [ESA-AEOLUS] ESA, "ESA spacecraft dodges large constellation", 3 September 2019.
 - [ESA-SER-2025] ESA Space Debris Office, *ESA Space Environment Report 2025*, 1 April 2025.
+- [ISED-SMSE-009-26] ISED, *Decision on Changes to Licensing Requirements and Conditions of Licence for Space Debris Mitigation*, SMSE-009-26, April 2026.
 - [NASA-CA-HB] Krage, F. J., *NASA Spacecraft Conjunction Assessment and Collision Avoidance Best Practices Handbook*, Volume 1, NASA/SP-20205011318/REV2-VOL1, August 2026.
 - [TraCSS-OMM] NOAA Office of Space Commerce, *Specifications on Orbit Mean-Elements Message Data Format for TraCSS*, TraCSS-Spec-004, Release 1.2, 8 October 2025.
+- L1, *Space Law, Licensing and Export Control*, Chapter 12 (Table 12.2).
 - EOSAT-1 configuration: `sim/configs/eosat1/orbit.yaml`, `subsystems/prop.yaml`, `geometry.yaml`, `planning/activity_types.yaml`; O1 `NUMBER_LOG.md`.

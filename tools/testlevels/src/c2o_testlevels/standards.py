@@ -22,7 +22,8 @@ import yaml
 SCHEMA = "c2o.testlevels.standard/1"
 DATA = Path(__file__).resolve().parent / "data"
 _FILES = {"gevs": "gevs_7000b.yaml", "ecss": "ecss_e_st_10_03c_rev1.yaml",
-          "nasa-std-7003": "nasa_std_7003a.yaml", "lsp-317": "lsp_req_317_01b.yaml"}
+          "nasa-std-7003": "nasa_std_7003a.yaml", "lsp-317": "lsp_req_317_01b.yaml",
+          "spx-rpug": "spx_rpug_v11.yaml"}
 _TOP = {"schema", "id", "title", "document", "url", "licence", "checked", "random", "sine",
         "quasi_static", "shock", "thermal", "signature", "note"}
 MODELS = ("qualification", "protoflight", "acceptance")
@@ -105,7 +106,7 @@ class Standard:
 
 def load_standard(name_or_path: str | Path | Standard) -> Standard:
     """Load a shipped standard by id (``gevs``, ``ecss``, ``nasa-std-7003``,
-    ``lsp-317``) or a user file by path."""
+    ``lsp-317``, ``spx-rpug``) or a user file by path."""
     if isinstance(name_or_path, Standard):
         return name_or_path
     key = str(name_or_path)
