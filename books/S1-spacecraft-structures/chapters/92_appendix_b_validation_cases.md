@@ -33,7 +33,7 @@ Each case pairs a method with an independent reference: a published value, a clo
 | Miles' equation | Exact SDOF integral over the EOSAT-1 envelope (WE 9.1) | 13.7408 g rms | 13.7294 g rms | -0.083 % | `00_baseline_check.py` |
 | SDOF integral | Closed form π f_n (1 + 4ζ²)/(4ζ) vs quadrature | 4759.51 Hz | 4759.51 Hz | +0.000 % | `chApp_C_derivation_checks.py` |
 | Effective mass | 2-DOF: Σ m_eff = total mass | 11.1 kg | 11.1 kg | +0.000 % | `chApp_C_derivation_checks.py` |
-| Effective mass | EOSAT-1 X model: Σ m_eff + support mass = 12.40 kg | 12.4 kg | 12.4 kg | +0.000 % | `ch08_dynamics.py` |
+| Effective mass | EOSAT-1 X model (former module, S1-DR-14): Σ m_eff + support mass = 12.40 kg | 12.4 kg | 12.4 kg | +0.000 % | `ch08_dynamics.py` |
 | Deployed-wing model | Rigid-wing limit vs closed form | 1.4256 Hz | 1.4256 Hz | +0.000 % | `ch08_dynamics.py` |
 | Rayleigh quotient | Cantilever + tip mass, static shape vs 200-element eigen-solve (upper bound) | 128.599 Hz | 128.925 Hz | +0.254 % | `chApp_C_derivation_checks.py` |
 | Stick model (Ch. 14) | Rigid rail ends reproduce Ch. 8 WE 8.1 first mode | 122.457 Hz | 122.457 Hz | -0.000 % | `ch14_correlation.py` |

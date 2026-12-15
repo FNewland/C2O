@@ -23,6 +23,7 @@ A finding is closed by a ruling of the editor (for findings against the shared b
 | S1-DR-11 | — (raised 2026-12-04) | 12; 11 | Iodine thruster (113 mm) longer than the 100 mm body X |
 | S1-DR-12 | — (raised 2026-12-15) | 8; 6, 12 | Board frequency allocation rests on a centre standoff that a bought board cannot take |
 | S1-DR-13 | — (raised 2026-12-15) | 1, 12; V2 Chapter 4 | V2's launch ICD carries the former module's centre of gravity |
+| S1-DR-14 | — (raised 2026-12-15) | 4, 5, 8, 10, 13, 14; single values in 11, 12, Appendix B | Analyses computed for the former propulsion module have not been rerun for the iodine unit |
 
 *[Source: chapters 1–14 and `EOSAT1_EXTENSIONS.md`; provisional numbers as recorded in the per-chapter CHANGES files on 2026-12-01; final identifiers applied in the chapters at the review of 2026-12-03.]*
 
@@ -56,7 +57,7 @@ Two further consistency notes in `EOSAT1_EXTENSIONS.md` are not findings: E-16 (
 
 *Finding.* The configured dry mass of 12.0 kg holds 0.77 kg above the summed thermal-node masses, against 1.794 kg of margin that the series mass policy (D1 Table 8.4) requires at CDR.
 
-*Analysis.* With the margins, the predicted dry mass is 13.024 kg and the predicted wet mass 13.424 kg, 16.1 % below the 16.0 kg allocation of the EXOpod Nova 6UXL slot (15.0 % with S1-DR-10) (Chapter 4, WE 4.4).
+*Analysis.* With the margins, the predicted dry mass is 13.024 kg and the predicted wet mass 13.424 kg, 16.1 % below the 16.0 kg allocation of the EXOpod Nova 6UXL slot (15.0 % with S1-DR-10) (Chapter 4, WE 4.4). These figures were computed for the former module (1.15 kg dry, 0.400 kg of propellant) and have not been rerun for the iodine unit (S1-DR-14).
 
 *Options.* (a) State in the configuration that 12.0 kg is the current best estimate plus 0.77 kg unallocated, and hold the margins against the 15.6 kg dry allocation, with no change to any simulated value; (b) raise the configured dry mass to about 13.0 kg, which changes the Δv, inertia, power and thermal models across volumes; (c) reduce the current best estimate by design or by earlier measurement.
 
@@ -161,6 +162,18 @@ Two further consistency notes in `EOSAT1_EXTENSIONS.md` are not findings: E-16 (
 
 *Status.* Open; neither volume's text has been changed. *Owner.* S1 (value), V2 (ICD line).
 
+### S1-DR-14 — Analyses computed for the former propulsion module have not been rerun for the iodine unit
+
+*Finding (15 December 2026).* Table 1.1 carries the iodine unit since 4 December 2026: 0.82 kg dry by estimate and 0.378 kg of iodine at z = +52 mm, 1.10 kg unallocated, 12.378 kg wet. The analyses of Chapters 4, 5, 8, 10, 13 and 14 were computed with the former monopropellant module in that position: 1.15 kg dry and 0.400 kg of propellant, 0.77 kg unallocated, 12.40 kg wet. Each of those chapters now says so at its head and at the inputs concerned. No number was changed.
+
+*Affected tables and figures.* Chapter 4: WE 4.3, WE 4.4, Table 4.4, the figures quoted in S1-DR-03, and the entries of Figure 4.3 taken from them. Chapter 5: WE 5.1 (the 462.5 Hz of the module on its struts), WE 5.2, WE 5.3 with Table 5.1 and the rail point of Figure 5.3, WE 5.4 with Table 5.2. Chapter 8: WE 8.1 with Table 8.1 and Figures 8.2 to 8.4, WE 8.2, the modes quoted in Tables 8.2 and 8.3, problems 8.5 and 8.6. Chapter 10: the oscillator of §10.2.2, the checks of §10.4 with Figure 10.2, WE 10.2 to WE 10.4 with Tables 10.3 to 10.5, Figure 10.5, the EOSAT-1 panel of Figure 10.3 and the EOSAT-1 rows of Table 10.6. Chapter 13: WE 13.2, WE 13.3 with Figure 13.2, WE 13.4 with Table 13.3 and Figure 13.3, and Table 13.4, whose test-article line still names a propellant tank and a 0.40 kg simulant. Chapter 14: WE 14.1 and WE 14.2 with Tables 14.2 and 14.3 and Figures 14.1 and 14.2, and the margins of Table 14.4 read from Chapters 4 and 5. Single values: the 12.40 kg of §11.5 in Chapter 11, problem 3 of Chapter 12, the effective-mass row of Appendix B, and the 462.5 Hz line of Appendix D. Chapters 6, 7 and 9 quote no value that depends on the module's mass.
+
+*Analysis.* The module's dry mass is written as a constant in the scripts (`analysis/_s1common.py`, `ch01_mass_breakdown.py`, `ch05_common.py`, `ch05_beams.py`, `ch08_dynamics.py`, `ch14_correlation.py`, as 1.15 kg; `ch10_eosat1_fe.py` as 1.55 kg with 0.77 kg unallocated), while the propellant mass is read from `prop.yaml`. Run today, the scripts of Chapters 5, 8 and 14 would therefore use a 1.528 kg module in a 12.378 kg spacecraft, which is neither the former module nor the 1.198 kg iodine unit of Table 1.1, and their stored outputs in `analysis/out/` no longer reproduce from the scripts. The finite-element model of Chapter 10 needs Gmsh and CalculiX. Chapter 13 reads the modes of Chapter 8, Chapter 14 reads the model of Chapter 8 and the margins of Chapters 4 to 7, and Chapter 10 is compared with Chapter 8 mode by mode, so the chapters have to be refreshed together. The size of the change is not estimated here beyond what Chapter 2 already computed, a quasi-static load 0.18 % lower; the module's own frequency on its struts and the modes it takes part in (327.3 Hz and 391.6 Hz in Table 8.1, 180.1 Hz and 283.4 Hz in Table 10.3) can be expected to move by more, because the unit is 23 % lighter (1.198 kg against 1.55 kg).
+
+*Options.* (a) Make the unit's dry mass and the unallocated mass one input in `_s1common.py`, read by every script, rerun Chapters 4, 5, 8, 10, 13 and 14 in that order, regenerate their figures and update the text in one pass; (b) keep those chapters as the former module's design case, as Chapter 12 keeps the former tank, and add the iodine values only to the verification matrix and the data sheet; (c) wait for the mass and centre of gravity to close (S1-DR-10) and for the mounting of the 113 mm unit to be decided (S1-DR-11), since both change the same inputs, and refresh once.
+
+*Recommended.* (c), with the script change of (a) made first so that the stored outputs reproduce. *Related.* S1-DR-13 and V2-DR-23 record the same change of module for the centre of gravity that V2's launch ICD carries. *Status.* Open. *Owner.* S1.
+
 ## E.3 Status summary
 
 Table E.2 gives the status of each finding, the requirement it affects and the activity it blocks.
@@ -182,6 +195,7 @@ Table E.2 gives the status of each finding, the requirement it affects and the a
 | S1-DR-11 | Open | STR-13, MEC-08 | Thruster mounting, dispenser protrusion (V2), stowed-wing stack (S3) |
 | S1-DR-12 | Open | STR-06 (allocation) | Board procurement specification; incoming inspection |
 | S1-DR-13 | Open | STR-03 | Centre-of-gravity line of the launch ICD (V2) |
+| S1-DR-14 | Open | STR-06, STR-07 (values quoted) | Quoting the load, frequency and margin results of Chapters 4 to 14 for the iodine baseline |
 
 *[Source: this appendix; Table 14.5.]*
 

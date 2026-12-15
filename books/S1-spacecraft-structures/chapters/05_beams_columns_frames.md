@@ -6,6 +6,8 @@ Every gram of EOSAT-1 reaches the launcher through four aluminium rails, 366 mm 
 
 The worked examples find large strength margins and tight stability and stiffness ones. Bending stresses in the rails under the full lateral design load are a few per cent of the alloy's yield strength, while a rail that loses the bracing of its side walls buckles below its design load, and the shear flexibility of skeletonised walls halves the first frequency predicted by bending theory alone. The worked examples show each of these with EOSAT-1 numbers.
 
+> **Computed for the former module.** The EOSAT-1 results of this chapter were computed before 4 December 2026 with the former monopropellant module (1.15 kg dry and 0.400 kg of propellant at z = +52 mm, 0.77 kg unallocated, 12.40 kg wet). The iodine unit of Table 1.1 is 0.82 kg dry with 0.378 kg of iodine at the same position, 1.10 kg is unallocated and the wet mass is 12.378 kg. The results concerned are WE 5.1 (module mount and its 462.5 Hz), WE 5.2 (box under 17 g lateral), WE 5.3 with Table 5.1 and the rail point of Figure 5.3, and WE 5.4 with Table 5.2. They have not been rerun for the iodine unit and are to be read as results for the former module (finding S1-DR-14, Appendix E).
+
 ## Learning objectives
 
 By the end of this chapter you will be able to:
@@ -154,9 +156,9 @@ A few checks catch most errors in a stiffness model; they are the small-scale ve
 
 ### 5.4.3 Worked example 5.1: propulsion-module mount
 
-EOSAT-1's propulsion module is a 1U green-monopropellant unit of 1.15 kg dry plus 0.400 kg of propellant (`prop.yaml`), placed above the imager with its centroid at $z = +0.052$ m (E-10). This volume mounts it on a 6061-T6 plate carried by four tubular struts to the deck below, which leaves room for the feed line, the heater harness and the nozzle path to the −X face [EXTENSION S1-X5-02, defined in this chapter: strut tube 8 mm outside diameter, 1.0 mm wall, 30 mm long, on a 70 mm square; module centroid 50 mm above the strut tops, an assumption to be replaced by the module's interface drawing].
+This example was computed for EOSAT-1's former propulsion module, a 1U green-monopropellant unit of 1.15 kg dry plus 0.400 kg of propellant (the `prop.yaml` of that date; the iodine unit that replaced it is 1.2 kg with its iodine, S1-DR-14), placed above the imager with its centroid at $z = +0.052$ m (E-10). This volume mounts it on a 6061-T6 plate carried by four tubular struts to the deck below, which leaves room for the feed line, the heater harness and the nozzle path to the −X face [EXTENSION S1-X5-02, defined in this chapter: strut tube 8 mm outside diameter, 1.0 mm wall, 30 mm long, on a 70 mm square; module centroid 50 mm above the strut tops, an assumption to be replaced by the module's interface drawing].
 
-**Inputs.** Module mass $m = 1.55$ kg (`prop.yaml`); lateral limit load factor 17 g (E-02); strut section $A = 22.0$ mm², $I = 137$ mm⁴ (Figure 5.1); 6061-T6 typical $E = 68.9$ GPa, $\sigma_y = 276$ MPa, $\sigma_u = 310$ MPa; Phase B multipliers 1.65 (yield) and 1.875 (ultimate) on limit load (NUMBERS H6.2).
+**Inputs.** Module mass $m = 1.55$ kg (former module, former `prop.yaml`); lateral limit load factor 17 g (E-02); strut section $A = 22.0$ mm², $I = 137$ mm⁴ (Figure 5.1); 6061-T6 typical $E = 68.9$ GPa, $\sigma_y = 276$ MPa, $\sigma_u = 310$ MPa; Phase B multipliers 1.65 (yield) and 1.875 (ultimate) on limit load (NUMBERS H6.2).
 
 **Method.** One plane of two struts carries half the module, $F = 1.55 \times 17 \times 9.80665/2 = 129.2$ N, applied at the module centroid. The plate and the post up to the centroid are modelled as members 10⁴ times stiffer than the struts. The script assembles the five-member frame, fixes the two strut bases, solves for the displacements and recovers the strut end forces. The hand comparison is the guided-strut formula: two struts with a rigid top and no axial strain have a sway stiffness of $2 \times 12EI/L^3$.
 
@@ -212,7 +214,7 @@ where $t_w = 1.0$ mm and $\eta = 0.40$. With $G = 27.1$ GPa, $GA = 2.04$ MN for 
 
 ### 5.6.1 Worked example 5.2: the box under 17 g lateral
 
-**Inputs.** Wet mass 12.40 kg (`prop.yaml`, NUMBERS H1.1); lateral limit load factor 17 g (E-02); length $L = 0.366$ m (`geometry.yaml`); box properties of §5.5.2; Phase B multipliers 1.65 and 1.875 (H6.2); 7075-T7351 typical $\sigma_y = 435$ MPa, $\sigma_u = 505$ MPa.
+**Inputs.** Wet mass 12.40 kg (former module; `prop.yaml` and NUMBERS H1.1 now give 12.378 kg); lateral limit load factor 17 g (E-02); length $L = 0.366$ m (`geometry.yaml`); box properties of §5.5.2; Phase B multipliers 1.65 and 1.875 (H6.2); 7075-T7351 typical $\sigma_y = 435$ MPa, $\sigma_u = 505$ MPa.
 
 **Method.** Spread the spacecraft's mass uniformly along the box (the E-10 layout puts the heavy units within ±0.1 m of the centre, so a uniform smear slightly overstates the moment for a fixed-end beam and is close for a simply supported one). Take the simply supported case for the moment, which bounds the fixed case. Treat the rails as the only flanges and the two walls parallel to the load as the only webs, with the idealised-box shear flow $q = V/(2h)$ in each web of depth $h$.
 
@@ -228,7 +230,7 @@ For the load along Y the rail stress is 7.15 MPa and $MoS_u = 36.7$. The 17 g la
 
 ### 5.6.2 Worked example 5.3: a corner rail as a column under 10 g axial
 
-**Inputs.** Axial limit load factor 10 g (E-02); 12.40 kg; corner rail section of Figure 5.1, $A = 30$ mm², $r_{min} = 1.66$ mm about its minor principal axis; 7075-T7351 typical properties; buckling ultimate factor 1.25 in the Phase B chain, total 1.875 on limit (ECSS-E-ST-32-10 Table 4-5).
+**Inputs.** Axial limit load factor 10 g (E-02); 12.40 kg (former module); corner rail section of Figure 5.1, $A = 30$ mm², $r_{min} = 1.66$ mm about its minor principal axis; 7075-T7351 typical properties; buckling ultimate factor 1.25 in the Phase B chain, total 1.875 on limit (ECSS-E-ST-32-10 Table 4-5).
 
 **Method.** With rigid end frames each rail carries a quarter of the axial load, $P = 12.40 \times 10 \times 9.80665/4 = 304$ N, an axial stress of 10.1 MPa. Two effective lengths bracket the rail's bracing: pinned between ribs, $L_e = 122$ mm, which treats the walls between ribs as giving no support, and the full rail length, $L_e = 366$ mm, as if the walls were detached (a case that arises during integration, when the frame is assembled without its side panels, and in a failure analysis of a loose wall).
 
@@ -251,7 +253,7 @@ Braced at its ribs, the rail has a buckling margin of +5.93. Unbraced over its f
 
 ### 5.6.3 Worked example 5.4: global stiffness and first modes of the stowed spacecraft
 
-**Inputs.** Box properties of §5.5.2 ($EI = 19\,268$ N·m² and $GA = 2.04$ MN for X; $EI = 104\,898$ N·m² and $GA = 4.77$ MN for Y); 12.40 kg; the E-10 unit layout for the mass distribution; length 0.366 m; supports at the rail ends.
+**Inputs.** Box properties of §5.5.2 ($EI = 19\,268$ N·m² and $GA = 2.04$ MN for X; $EI = 104\,898$ N·m² and $GA = 4.77$ MN for Y); 12.40 kg (former module); the E-10 unit layout for the mass distribution; length 0.366 m; supports at the rail ends.
 
 **Method.** Four routes are compared.
 

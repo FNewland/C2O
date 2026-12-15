@@ -6,6 +6,8 @@ A structure is tested because analysis leaves doubt and the launcher will not ta
 
 This chapter derives EOSAT-1's protoflight random level from the launcher's spectrum under three rule sets and shows where they differ. It then writes the test specification, predicts the responses before the test, decides whether the input must be notched, and sets the criteria by which the signature sweeps after each run are judged. The sweeps turn out to be weaker evidence than the standard's criterion suggests, and the chapter ends with what EOSAT-1's campaign does about that.
 
+> **Computed for the former module.** The EOSAT-1 results of this chapter were computed before 4 December 2026 with the former monopropellant module (1.15 kg dry and 0.400 kg of propellant at z = +52 mm, 0.77 kg unallocated, 12.40 kg wet). The iodine unit of Table 1.1 is 0.82 kg dry with 0.378 kg of iodine at the same position, 1.10 kg is unallocated and the wet mass is 12.378 kg. The results concerned are WE 13.2 (sine burst), WE 13.3 with Figure 13.2, WE 13.4 with Table 13.3 and Figure 13.3, and the lines of Table 13.4 that quote them. They have not been rerun for the iodine unit and are to be read as results for the former module (finding S1-DR-14, Appendix E).
+
 ## Learning objectives
 
 By the end of this chapter, you will be able to:
@@ -161,7 +163,7 @@ which tends to 1 as $r \to 0$. Requiring the overshoot to stay within the +10 % 
 
 **Worked example 13.2 — Sine burst for EOSAT-1's quasi-static strength**
 
-*Inputs.* Limit loads 10 g axial and 17 g lateral (E-02); $K_Q$ = 1.25 (ECSS-E-ST-32-10); first lateral mode 122.5 Hz (Chapter 8, WE 8.1); for the axial direction the lowest unit mode is taken as the imager mount's 300 Hz (E-13), since Chapter 8 models only the lateral planes; Q = 10 (E-12); spacecraft 12.40 kg; test pod and adapter 8 kg (assumed); burst frequency 25 Hz (chosen).
+*Inputs.* Limit loads 10 g axial and 17 g lateral (E-02); $K_Q$ = 1.25 (ECSS-E-ST-32-10); first lateral mode 122.5 Hz (Chapter 8, WE 8.1); for the axial direction the lowest unit mode is taken as the imager mount's 300 Hz (E-13), since Chapter 8 models only the lateral planes; Q = 10 (E-12); spacecraft 12.40 kg (former module); test pod and adapter 8 kg (assumed); burst frequency 25 Hz (chosen).
 
 *Levels.* Axial: 1.25 × 10 = 12.5 g. Lateral: 1.25 × 17 = 21.25 g.
 
@@ -237,7 +239,7 @@ Before the test, the expected interface force of the random run is compared with
 
 **Worked example 13.4 — Do EOSAT-1's random runs need a notch?**
 
-*Inputs.* The lateral modes and effective masses of Chapter 8, WE 8.1: along X, 122.5 Hz (3.16 kg), 268.8 Hz (4.70 kg), 327.3 Hz (1.89 kg), 567.4 Hz (0.95 kg) and smaller modes, with 1.14 kg of residual mass; along Y, 290.8 Hz (2.38 kg), 391.6 Hz (4.41 kg), 649.2 Hz (3.50 kg) and smaller, with 1.51 kg residual. The adopted envelope (WE 13.1). Q = 10 (E-12) and Q = 25 as a sensitivity. Design force: the strength test level, $K_Q$ × 17 g × 12.40 kg = 2 584 N.
+*Inputs.* The lateral modes and effective masses of Chapter 8, WE 8.1: along X, 122.5 Hz (3.16 kg), 268.8 Hz (4.70 kg), 327.3 Hz (1.89 kg), 567.4 Hz (0.95 kg) and smaller modes, with 1.14 kg of residual mass; along Y, 290.8 Hz (2.38 kg), 391.6 Hz (4.41 kg), 649.2 Hz (3.50 kg) and smaller, with 1.51 kg residual. The adopted envelope (WE 13.1). Q = 10 (E-12) and Q = 25 as a sensitivity. Design force: the strength test level, $K_Q$ × 17 g × 12.40 kg = 2 584 N (former module).
 
 *Method.* Miles' equation for each mode at its envelope level, $\ddot{x}_{rms} = \sqrt{(\pi/2) f_r Q P(f_r)}$; 3σ modal force $3\, m_{eff,r}\, \ddot{x}_{rms}\, g_0$; residual force $3 \times 8.19\, g_0\, m_{res}$; root sum square.
 
@@ -278,7 +280,7 @@ Table 13.4 collects the structural content of the specification.
 
 | Item | Specification |
 |---|---|
-| Test article | EOSAT-1 protoflight model, flight configuration, wings stowed, propellant tank empty with a mass simulant of 0.40 kg, remove-before-flight items as for launch |
+| Test article | EOSAT-1 protoflight model, flight configuration, wings stowed, propellant tank empty with a mass simulant of 0.40 kg (written for the former module; the iodine unit has no tank and the line is to be rewritten, S1-DR-14), remove-before-flight items as for launch |
 | Fixture | Test pod to the EXOpod Nova 6UXL internal geometry, rail preload as the flight dispenser; input defined at the pod base |
 | Control | Average of two accelerometers on the pod base plate |
 | Axes | X, Y, Z, in that order |

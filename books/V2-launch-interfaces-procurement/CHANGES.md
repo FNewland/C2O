@@ -146,7 +146,7 @@ Notes for the editor: unguided tip-off bound 30.2°/s for the 5.1 mm CG offset v
 - Sources: [SXRPUG] (6.4, 6.6, Tables 6-1/6-2, App. D, App. G), [CDS14] 3, 2.1.7, 2.4.7, [EXONOVA] 2.3.1, 3.5, Table 2, [CS101] 2.11-2.12, 6, 6.4, [E1002], [NASASEH], [GEVS]. No new references.
 - Plan deviation: the plan's 7.87 grms protoflight is MPE + 3 dB (RPUG Table 6-1); the chapter uses the series-baseline 8.19 grms (envelope of MPE + 3 dB and GEVS workmanship; testlevels exact 8.189) and notes that RPUG Table 6-2 (fully containerized CubeSat) sets protoflight random at MPE (5.57 grms). GEVS workmanship alone is -1.42 dB below MPE and -4.43 dB below MPE + 3 dB at 925 Hz.
 - Design-review finding **V2-DR-37 [= V2-DR-18]** (provisional): whether the EXOpod Nova slot (removable access windows) is "fully containerized" under RPUG 6.6 (holes <= 6.35 mm, < 10 % area) is unresolved; decides Table 6-1 vs 6-2 (and a required QSL test under 6-1). The 8.19 grms baseline test closes L-06 either way.
-- VCD status at FRR: 16 closed, 3 open (L-12 first RF, L-16 MEOP / V2-DR-31 [= V2-DR-11], L-20 seven-day rule / OC-01), 1 waiver (L-02 CDS mass, W-01). L-09 assumes V2-DR-33 [= V2-DR-12] implemented.
+- VCD status at FRR: 16 closed, 3 open (VC-12 first RF, VC-16 MEOP / V2-DR-31 [= V2-DR-11], VC-20 seven-day rule / OC-01), 1 waiver (VC-02 CDS mass, W-01). VC-09 assumes V2-DR-33 [= V2-DR-12] implemented.
 
 <!-- merged from analysis/CHANGES_ch12.md -->
 ## V2 Chapter 12 drafting pass, 2026-12-01 to 2026-12-03
@@ -264,13 +264,13 @@ Notes for the editor: unguided tip-off bound 30.2°/s for the 5.1 mm CG offset v
     severity question passed to H-03. Table 10.4, §10.8.5 and the summary follow. `analysis/ch10_inhibits.py`
     gains the iodine paths and the vapour-pressure values and was rerun (exit 0; the earlier keys are unchanged).
     Figure 10.1 redrawn with the iodine thruster on the propulsion line (script and caption).
-  - Chapter 11: VCD lines L-14 to L-17 converted, since L-15 could not change alone: L-14 evidence is the power
-    schematic; L-15 the classification of the reservoir as not a pressure vessel (analysis, closed); L-16 the
-    stowed thruster against the 69 °C hot boundary (analysis, open; replaces the MEOP derivation); L-17 the
+  - Chapter 11: VCD lines VC-14 to VC-17 converted, since VC-15 could not change alone: VC-14 evidence is the power
+    schematic; VC-15 the classification of the reservoir as not a pressure vessel (analysis, closed); VC-16 the
+    stowed thruster against the 69 °C hot boundary (analysis, open; replaces the MEOP derivation); VC-17 the
     propulsion line and heater held off through environments (test, closed). Counts are now 13 T, 5 A, 4 I, 1 R;
-    16 closed, 3 open, 1 waiver, as before. §11.3 (mass after fuelling), the L-16 disposition, the summary and
+    16 closed, 3 open, 1 waiver, as before. §11.3 (mass after fuelling), the VC-16 disposition, the summary and
     problem 11.1(c) follow. `analysis/ch11_vcd.py` rerun (exit 0). The supplier's non-operating temperature
-    limit for the thruster is not published; L-16 says so.
+    limit for the thruster is not published; VC-16 says so.
   - Chapter 9: §9.6.1 to §9.6.3 and problem 9.5 with its answer now say "the former EOSAT-1 tank" throughout.
   - Appendix F rows V2-DR-14 and the pressure-and-propellant paragraph; `EOSAT1_EXTENSIONS.md` X4 note.
   - `PLAN.md`: 12.378 kg, 3.622 kg margin, the pressure-vessel headline, open question 5, the S2 and S5 interface
@@ -285,4 +285,10 @@ Notes for the editor: unguided tip-off bound 30.2°/s for the 5.1 mm CG offset v
 
 ## 2026-12-15 — Owner rulings of 15 December 2026: findings recorded between volumes
 
-- **Register.** Three entries added to Appendix F, none resolved in the text: **V2-DR-22** (Chapters 7 and 10 count the iodine heating and firing inhibits on different bases), **V2-DR-23** (the wet centre of gravity of the launch ICD predates the iodine unit; with S1-DR-13), **V2-DR-24** (thruster non-operating limit unpublished; verification line L-16 open). Finding range in the front matter and Appendix F now V2-DR-01 to V2-DR-24; group lists of F.2 extended.
+- **Register.** Three entries added to Appendix F, none resolved in the text: **V2-DR-22** (Chapters 7 and 10 count the iodine heating and firing inhibits on different bases), **V2-DR-23** (the wet centre of gravity of the launch ICD predates the iodine unit; with S1-DR-13), **V2-DR-24** (thruster non-operating limit unpublished; verification line VC-16 open). Finding range in the front matter and Appendix F now V2-DR-01 to V2-DR-24; group lists of F.2 extended.
+
+## 2026-12-15 — Third pass: verification lines renumbered VC-01 to VC-20
+
+- **Two lists shared the prefix L.** The compliance lines of Table 2.1 and Appendix A (L-01 to L-20, clauses of the guide against the design) and the verification control document lines of Table 11.2 were separate lists from the first draft: no number meant the same requirement in both (L-16 was the venting line in one and the MEOP derivation, now the stowed thruster temperature, in the other). Table 11.2's lines now carry the prefix VC. The compliance lines keep L.
+- **Places changed.** Chapter 11: Table 11.2, §11.3, §11.7.3 (open lines and the two closed lines with findings behind them), the heading and text of §11.7.4, problem 11.2 and answer 11.1, and one added paragraph before Table 11.2 that says the two lists are different. `analysis/ch11_vcd.py`: the twenty IDs; run with `--table`, exit 0, the printed table is identical to Table 11.2 and the counts are unchanged (13 T, 5 A, 4 I, 1 R; 16 closed, 3 open, 1 waiver). `analysis/ch11_vcd.json` holds no line IDs and was not rewritten. Chapter 9, §9.8: the sentence that had V2-DR-11 keeping "L-16 (MEOP derivation)" open now says that this was the former tank's line and that VC-16 holds the stowed thruster temperature. Appendix F: V2-DR-16 (VCD line VC-12) and V2-DR-24 (VC-16; the remark about the shared number removed). V2-DR-11 names no line and is unchanged.
+- **Records.** Earlier entries of this file and of `analysis/CHANGES_ch11.md` that named Chapter 11's lines (the first-draft VCD status, the second-pass conversion of lines 14 to 17, the V2-DR-24 entry) now use VC, so that a search for a label finds one list. No counts, numbers or figures changed. PDFs not rebuilt.

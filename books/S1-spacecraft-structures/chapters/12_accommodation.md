@@ -416,7 +416,7 @@ Option (b) meets the stowed wing. Since S1-DR-01 the −Y wing's two panels are 
 
 2. **Hot case.** Repeat the MDP calculation of 12.1.2 for a maximum temperature of 40 °C, keeping the other inputs. Is the result above or below the 24 bar warning limit? *Answer:* gas term 23.50 bar; with liquid expansion the ullage falls to 234.2 cm³ and the pressure to 23.82 bar, just below the warning limit.
 
-3. **Battery move.** Move EOSAT-1's battery (0.60 kg) from (0, −75, −90) mm to (0, −75, +150) mm, keeping everything else as in WE 12.2. Find the new wet CG and check it against the CDS box. *Answer:* z moves by 0.60 × 240 / 12.40 = 11.6 mm, to about +12.0 mm; y is unchanged at −5.1 mm; inside the box (17 % of the Z allowance).
+3. **Battery move.** Move EOSAT-1's battery (0.60 kg) from (0, −75, −90) mm to (0, −75, +150) mm, keeping everything else as in WE 12.2. Find the new wet CG and check it against the CDS box. *Answer (computed for the former module, 12.40 kg and a wet CG at z = +0.41 mm; not rerun, S1-DR-14):* z moves by 0.60 × 240 / 12.40 = 11.6 mm, to about +12.0 mm; y is unchanged at −5.1 mm; inside the box (17 % of the Z allowance).
 
 4. **Half tank.** Find the CG offset from the thrust line with half the propellant remaining, and the beginning-of-life torque it would produce if the thrust were still 0.33 N. *Answer:* 5.24 mm; 1.73 mN·m.
 

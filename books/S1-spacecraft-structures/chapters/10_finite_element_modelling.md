@@ -6,6 +6,8 @@ Chapters 5 to 9 analysed EOSAT-1 by hand and with small models written for the p
 
 This chapter builds EOSAT-1's FE model with free software: Gmsh for geometry and mesh, CalculiX for the solution, and Python for everything around them. It does so in the order a careful analyst follows. The toolchain is benchmarked on problems with known answers before it is trusted. The model is built from stated idealisations, each traceable to an earlier chapter. It is checked the way ECSS-E-ST-32-03 requires before any result is used. Only then are modes, effective masses, random responses and stresses extracted, compared with the hand results and reported so that someone else can reproduce them.
 
+> **Computed for the former module.** The EOSAT-1 results of this chapter were computed before 4 December 2026 with the former monopropellant module (1.15 kg dry and 0.400 kg of propellant at z = +52 mm, 0.77 kg unallocated, 12.40 kg wet). The iodine unit of Table 1.1 is 0.82 kg dry with 0.378 kg of iodine at the same position, 1.10 kg is unallocated and the wet mass is 12.378 kg. The results concerned are the oscillator of §10.2.2, the mass and centre-of-gravity checks of §10.4 with Figure 10.2, WE 10.2 to WE 10.4 with Tables 10.3 to 10.5 and Figure 10.5, the EOSAT-1 panel of Figure 10.3 and the EOSAT-1 rows of Table 10.6. They have not been rerun for the iodine unit and are to be read as results for the former module (finding S1-DR-14, Appendix E).
+
 ## Learning objectives
 
 By the end of this chapter, you will be able to:
@@ -52,7 +54,7 @@ Units whose own mounting is flexible are oscillators: the mass sits on a node jo
 
 - each stowed wing, 1.07 kg, on a spring of 6.92 × 10⁵ N/m normal to its ±X face, the 127.97 Hz of the twelve-point panel (Chapter 6; WE 9.2 showed that this places the whole wing mass at the panel's lowest frequency, a conservative choice for the system's first mode);
 - the imager, 1.10 kg, on springs of 6.43 × 10⁶ N/m in each direction, the 384.7 Hz bracket allocation of Chapter 6, so that the deck's flexibility comes from the model;
-- the propulsion module, 1.55 kg, on springs of 1.31 × 10⁷ N/m, its 462.5 Hz strut-frame frequency from Chapter 5.
+- the propulsion module (former module), 1.55 kg, on springs of 1.31 × 10⁷ N/m, its 462.5 Hz strut-frame frequency from Chapter 5.
 
 ### 10.2.3 Joints: rigid, spring or detailed
 
@@ -195,7 +197,7 @@ The practical consequence is that the model's global modes are converged at nx =
 
 **Inputs.**
 
-- Envelope 100 × 226 × 366 mm (`geometry.yaml`); masses from `tcs.yaml` and `prop.yaml`, 12.40 kg wet (NUMBERS H1.1); unit centroids from E-10 with the stowed wings over the ±X faces at $x$ = ±55 mm (S1-DR-01).
+- Envelope 100 × 226 × 366 mm (`geometry.yaml`); masses from `tcs.yaml` and the former `prop.yaml`, 12.40 kg wet (NUMBERS H1.1 now gives 12.378 kg); unit centroids from E-10 with the stowed wings over the ±X faces at $x$ = ±55 mm (S1-DR-01).
 - Frame (S1-X5-01): rails as 30 mm² 7075 beams, 0.123 kg; walls 7075, membrane stiffness 40 % of a solid 1.0 mm wall, bending-equivalent thickness 3.0 mm [ASSUMPTION]; together with the walls' lands and ribs, the 1.20 kg frame-and-rails share of E-08.
 - Decks: −Z deck the 12 mm ribbed plate, 0.133 kg, as a 5.89 mm equivalent shell (S1-X6-01); mid and +Z decks 3.0 mm 6061 plates carrying 0.3335 kg each, the rest of the 0.80 kg deck-and-bracket share [ASSUMPTION: plate thickness].
 - Smeared masses: fasteners, harness, hinges and balance mass (1.20 kg, E-08) and the 0.77 kg unallocated mass (NUMBERS H1.6) uniformly on the walls; body panels (`tcs.yaml`) on their faces.
@@ -220,7 +222,7 @@ The practical consequence is that the model's global modes are converged at nx =
 
 **Results.** Table 10.3 lists the modes that carry significant effective mass, and Figure 10.5 draws three of them.
 
-**Table 10.3** — WE 10.3: modes of the EOSAT-1 FE model with significant effective mass (12.40 kg wet).
+**Table 10.3** — WE 10.3: modes of the EOSAT-1 FE model with significant effective mass (12.40 kg wet; computed for the former module, S1-DR-14).
 
 | Mode (BC A) | $f$ BC A (Hz) | $m_{eff}$ X / Y / Z (kg) | Unit carrying most kinetic energy | $f$ BC B (Hz) |
 |---|---|---|---|---|

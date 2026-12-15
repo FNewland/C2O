@@ -76,7 +76,7 @@ The configuration fixes some positions and leaves others free. The imager sits o
 
 *[Source: `sim/configs/eosat1/subsystems/tcs.yaml`, `prop.yaml`, `geometry.yaml`; EOSAT1_EXTENSIONS.md E-10; NUMBERS H1b; iodine unit 1.2 kg wet (ThrustMe NPT30-I2 brochure, via S5), 0.82 kg dry by estimate]*
 
-Chapters 5 to 11 and 13 were computed with the former module in this position (1.15 kg dry plus 0.400 kg propellant, 0.77 kg unallocated, 12.40 kg wet). Their finite-element and load results are marked to be refreshed when the NX decks are next run; the wet mass is 0.18 % lower now, and Chapter 12 already uses the iodine unit.
+Chapters 4, 5, 8, 10, 13 and 14, and single values in Chapters 11 and 12, were computed with the former module in this position (1.15 kg dry plus 0.400 kg propellant, 0.77 kg unallocated, 12.40 kg wet). Each of them says so where the numbers appear, and finding S1-DR-14 (Appendix E) lists the tables and figures to be refreshed when the analyses are next run; the wet mass is 0.18 % lower now, and Chapter 12 already uses the iodine unit.
 
 ![Figure 1.1](figures/out/fig_s1_01_1_exploded.png)
 

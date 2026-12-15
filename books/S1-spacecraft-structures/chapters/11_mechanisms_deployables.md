@@ -207,7 +207,7 @@ $$M_{11}\ddot q_1 + M_{12}\ddot\psi - h\,(2\dot q_1\dot\psi + \dot\psi^2) = T_1,
 
 with $h = m a b \sin\psi$ and $T_1$, $T_2$ the spring torques less friction and harness. When a hinge reaches its stop the latch locks it. If the fold locks while the root is still moving, the chain becomes one rigid body and its angular momentum about the root hinge is conserved; if the root locks first, the outer panel keeps its angular momentum about the fold hinge. The energy lost at each latch is the kinetic energy before less the kinetic energy after.
 
-Holding the body fixed is an approximation. The wings are 2.14 kg of a 12.40 kg spacecraft, and the body recoils as they open; the recoil reduces the relative speed slightly, so the fixed-body model gives a conservative end-of-travel energy and a slightly short deployment time.
+Holding the body fixed is an approximation. The wings are 2.14 kg of a 12.40 kg spacecraft (12.378 kg with the iodine unit), and the body recoils as they open; the recoil reduces the relative speed slightly, so the fixed-body model gives a conservative end-of-travel energy and a slightly short deployment time.
 
 ### 11.5.2 Worked example 11.3: deployment time and latch energy
 
