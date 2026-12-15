@@ -19,10 +19,15 @@
     "unit": "kg",
     "note": "+22.6 % of the limit"
   },
-  "H1.margin[J-SSOD W6U (JAXA web page)]": {
-    "value": -5.578,
+  "H1.margin[J-SSOD W6U 366.0 mm (JX-ESPC-101133 Rev E 2.1.5)]": {
+    "value": -1.578,
     "unit": "kg",
-    "note": "-82.0 % of the limit"
+    "note": "-14.6 % of the limit"
+  },
+  "H1.margin[J-SSOD W6U 340.5 mm (JX-ESPC-101133 Rev E 2.1.5)]": {
+    "value": -2.178,
+    "unit": "kg",
+    "note": "-21.4 % of the limit"
   },
   "H1.check.mass_per_U": {
     "value": 2.063,
@@ -36,7 +41,17 @@
       366.0
     ],
     "unit": "mm",
-    "note": "geometry.yaml bus.size_m; Z = 366 mm = 6UXL rail class (EXOpod 365.9 mm)"
+    "note": "geometry.yaml bus.size_m; Z = 366 mm: the CDS Rev 14.1 6U rail length is 366.0 mm; Exolaunch calls 340.5 mm 6U and 365.9 mm 6UXL"
+  },
+  "H1.check.JSSOD_BN_mass[366.0 mm]": {
+    "value": 10.89,
+    "unit": "kg",
+    "note": "115 kg/m2 x Cd 2 x mean face area 0.04735 m2; clause states 10.8 kg"
+  },
+  "H1.check.JSSOD_BN_mass[340.5 mm]": {
+    "value": 10.25,
+    "unit": "kg",
+    "note": "115 kg/m2 x Cd 2 x mean face area 0.04458 m2; clause states 10.2 kg"
   },
   "H2.ullage_volume_bol": {
     "value": 237.4,

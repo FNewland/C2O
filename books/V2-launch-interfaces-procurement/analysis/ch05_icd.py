@@ -61,7 +61,7 @@ first_rf_min = B.R["H4.first_RF"]["value"]
 
 rows = [
     # (section, parameter, value, unit, source, owner, status)
-    ("Mechanical", "Launch (wet) mass", f"{m_wet:.2f}", "kg", "prop.yaml sc_dry_mass_kg + propellant_mass_kg", "EOSAT-1 systems", "value"),
+    ("Mechanical", "Launch (wet) mass", f"{m_wet:.3f}", "kg", "prop.yaml sc_dry_mass_kg + propellant_mass_kg", "EOSAT-1 systems", "value"),
     ("Mechanical", "Mass allowance of slot (EXOpod Nova 6UXL)", "16.0", "kg", "[EXONOVA] Table 1; X1", "Integrator", "value"),
     ("Mechanical", "Envelope X x Y x Z (stowed)", "100 x 226 x 366", "mm", "geometry.yaml bus.size_m", "EOSAT-1 structures", "value"),
     ("Mechanical", "Centre of gravity (stowed, wet)", "TBD", "mm", "not in configs; S1 / measured (Ch 11)", "EOSAT-1 structures", "TBD"),
@@ -85,10 +85,12 @@ rows = [
     ("Timers", "First RF emission after separation", f"{first_rf_min:.2f}", "min", "H4b", "EOSAT-1 software", "non-compliant (V2-DR-16)"),
     ("Propulsion", "Propellant / load", f"iodine (solid), {prop['propellant_mass_kg']:.3f}", "kg", "prop.yaml", "EOSAT-1 propulsion", "value"),
     ("Propulsion", "Pressure vessel", "none (iodine vapour <= 12.1 kPa at 113.7 C)", "-", "prop.yaml vapour fit; S5 Ch 16", "EOSAT-1 propulsion", "value"),
-    ("Propulsion", "MEOP (hot case 50 degC)", f"{B.R['H2.MEOP']['value']:.2f}", "bar abs", "H2c; X3", "EOSAT-1 propulsion", "TBC"),
-    ("Propulsion", "Propellant-release inhibits", "3 (X4)", "-", "[CDS14] 2.1.4; [SXRPUG] 5.5.7", "EOSAT-1 propulsion", "TBC"),
+    # The former tank's MEOP row (24.86 bar, H2c) left the ICD with the iodine baseline: EOSAT-1 has no pressure vessel.
+    # The line that replaces it is the unit's temperature limit, which the dispenser's hot boundary now bears on.
+    ("Propulsion", "Thruster temperature limit, non-operating", "+50 (listed operating maximum; storage limit not published)", "degC", "supplier listing; V2-DR-11; S2-DR-19", "EOSAT-1 propulsion", "TBC"),
+    ("Propulsion", "Propellant-release inhibits", "per the iodine hazard report (Ch 7, H-03, H-03a)", "-", "[CDS14] 2.1.4; [SXRPUG] 5.5.7", "EOSAT-1 propulsion", "TBC"),
     ("Thermal/contam.", "Outgassing TML / CVCM", "<= 1.0 / <= 0.1", "%", "[CDS14] 2.1.7", "EOSAT-1 PA", "TBC"),
-    ("Thermal/contam.", "Max predicted tank and battery temperature in dispenser", "50 (tank, X3) / TBD (battery)", "degC", "X3; S2", "EOSAT-1 thermal", "TBD"),
+    ("Thermal/contam.", "Max predicted thruster and battery temperature in dispenser", "50 (thruster, X3 hot case) / TBD (battery)", "degC", "X3; S2", "EOSAT-1 thermal", "TBD"),
     ("Operations", "Separation state vector format", "OPM (CCSDS 502.0-B-3)", "-", "[SXRPUG] App. E; [CCSDS502]", "Launch provider", "value"),
     ("Operations", "18 SDS registration", "by L-2 months", "-", "[SXRPUG] 9.5.7", "EOSAT-1 operations", "value"),
 ]

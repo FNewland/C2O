@@ -191,7 +191,7 @@ against 221 mm for the stowed bus. The UHF dipole's deployed length is not in th
 | L-12 | RPUG Table 6-2 | Random vibration of a flown CubeSat not below the MPE, 1 min per axis | Protoflight 8.19 grms (series baseline) | T | Compliant: test level above the 5.57 grms MPE |
 | L-13 | RPUG Table 4-1 | Quasi-static 10 g axial, 17 g lateral (dispenser assembly) | 12.378 kg at the CG | A | Compliant per S1 margins (Chapter 3) |
 | L-14 | RPUG Table 4-2 | Sine MPE 1.4 g axial, 1.5 g lateral, 5–100 Hz | First-mode goal 100 Hz (S1 E-07) | A, T | Compliant if the survey confirms the first mode above 100 Hz |
-| L-15 | RPUG Table 4-5 | Shock: launch-vehicle environment and separation-system limit | Analysis and similarity (S1 E-05) | A | Open: dispenser shock data to be obtained |
+| L-15 | RPUG Table 4-5 | Shock: launch-vehicle environment and separation-system limit | No system shock test; random-test spectrum as an equivalent SRS compared with the interface spectrum (S1 E-05); basis to be checked against RPUG 6.1 | T, A | Open: dispenser shock data to be obtained; decision not to run the advised test to be put to the provider |
 | L-16 | RPUG 4.1.8 | Fairing pressure decay 2.8 kPa/s nominal (4.5 kPa/s for up to 5 s) | Vent paths for internal volumes | A | Open: venting analysis (Chapter 3) |
 | L-17 | RPUG Table 4-12 | Processing 15–25 °C, 30–65 % RH; transport and pad 15–30 °C, 0–65 % RH | Battery and imager storage limits | A, I | Compliant if inside the S2/S3 storage ranges (to confirm) |
 | L-18 | RPUG Table 5-7 | Pressure vessel if > 20 000 J or MEOP > 6.9 bar differential | MEOP 24.86 bar abs; energy 863 J (N₂) | A | Pressure vessel by MEOP: full vessel process applies (Chapter 9) |

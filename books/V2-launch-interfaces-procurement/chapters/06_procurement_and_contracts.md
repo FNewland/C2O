@@ -190,6 +190,24 @@ An RFI is the first conversation in writing. It should state what the team knows
 
 Launch procurement adds a handful of lines to the project risk register that a university team should carry from the day it chooses a route: spacecraft late for delivery; launch vehicle slip beyond the battery's storage limit; licence or export permit late; a late ICD change forcing rebooking; launch failure; and integrator business failure. Each needs an owner, a likelihood, an impact and a planned response.
 
+### 6.6.4 Buying flight units from a catalogue
+
+Most of a CubeSat is bought, and the purchase of its units meets the launch schedule at three points: what "compatible" means on an order, what the seller needs before it may export, and how long delivery takes.
+
+**Option sheets.** Catalogue units are sold by option sheet. The buyer selects the supply and bus pins, the bus addresses, the connector heights, the terminations and the grounding of the mounting holes on a form that becomes part of the order. Two units advertised for the same stack are compatible only when their option sheets agree, and one seller cannot check its unit against another seller's. The agreed option sheets are therefore interface documents. They go under configuration control with the ICD of Chapter 5, and each delivered unit is checked against its sheet at incoming inspection (V1 Chapter 8, §8.1.3).
+
+**What the seller asks before it ships.** Many suppliers of CubeSat units are in the European Union, and a seller there exports under the Union's dual-use regulation, whose Annex I lists, among other things, star trackers of 20 arc seconds or better, certain satellite-navigation receivers, and spacecraft, spacecraft buses and some of their on-board systems [EU2021-821]. The Union has a general export authorisation that names Canada among its destinations; which listed items it leaves out was not read for this edition. Whether a given unit is listed, and whether an authorisation covers it, is the seller's determination to make and the seller's licence to obtain. The buyer's part is paperwork and time. One Dutch seller's published terms make an End User Statement and a Mission Statement mandatory for an order, require the buyer to supply the documents a licence needs, warn that some items may not be available in the buyer's country, and treat a refused licence as force majeure [CSS-TERMS]. A team should expect to be asked who the end user is, what the mission is, where the unit will be integrated and launched, and for an undertaking about re-export.
+
+The re-export undertaking matters at the launch interface. Shipping the finished spacecraft to an integrator and a launch site in other countries moves every bought unit across those borders (Chapter 12, §12.2.3), and a statement that named only the university's laboratory may not cover that. The statement should name the integrator's country and the launch country from the start, and where they are not yet known it should say so and say how the seller will be told.
+
+The contract terms follow from this. A force majeure clause for a refused licence leaves the schedule risk of the seller's export process with the buyer. The order should state who applies for which licence and by when, and what happens to the deposit if a licence is refused or is still pending on a stated date.
+
+**Lead time.** Delivery time is a schedule line of the same kind as the launch milestones of §6.4. Catalogue pages read for this edition quoted 4 to 6 weeks for a structure and 16 weeks for an electric thruster; the pages were stored copies of unknown date, so the figures show the spread and are not quotations [CSS-CAT]. A unit ordered with options away from the default, or one that needs an export licence, takes longer than its catalogue figure, and the licence time is not the seller's to promise. The project schedule carries each long-lead unit as a line with its order date, its quoted lead time, its licence status and a delivery date that the spacecraft-ready milestone can be checked against (V2-DR-07). The line also records the state of the unit's interface data: where the interface document is released only under a non-disclosure agreement signed after the order, the design cannot use it until then, and that wait belongs in the schedule.
+
+The rules themselves are L1's subject (L1 Chapter 8, §8.6.1), and the notice in the front matter of this book applies to everything in this section. The seller, the Canadian export authority and the university's export office are the ones who confirm what a particular purchase needs.
+
+*[Source: Regulation (EU) 2021/821 Annex I, read from a consolidated copy of November 2025, and the European Commission's dual-use export page; CubeSatShop and ISISPACE general terms and conditions; CubeSatShop catalogue pages (stored copies); all read for the GenCube research of December 2026 and to be checked against the current texts]*
+
 ---
 
 ## 6.7 Worked example: EOSAT-1 launch procurement plan
@@ -286,7 +304,8 @@ Table 6.3 collects the chapter's main points.
 | Sponsored programmes | CSLI/ELaNa (more than 150 CubeSats), ESA Fly Your Satellite!, CSA Canadian CubeSat Project; free launch in exchange for the sponsor's schedule and reviews |
 | Launch service agreement | User's guide is an applicable document; customer delay leads to rebooking with fees, provider delay moves the date without fees; cross-waivers and insurance details are dated deliverables; termination with refund without interest where licences fail |
 | Schedule | Plan backwards from the shipment date (L-60 days for EOSAT-1); range-safety deliverables at L-6 months; correct the inside view with a reference class |
-| Cost | Published point about US$350k for about 50 kg (7000 USD/kg); EOSAT-1 pro-rata 86 800 USD; slot price an assumption (central 300k USD); hold contingency and management reserve |
+| Cost | Published point about US$350k for about 50 kg (7000 USD/kg); EOSAT-1 pro-rata 86 600 USD; slot price an assumption (central 300k USD); hold contingency and management reserve |
+| Bought units | Sold by option sheet, which becomes an interface document; EU sellers ask for end-user and mission statements and may treat a refused export licence as force majeure; lead time, licence status and interface-data status carried as schedule lines |
 | EOSAT-1 | 60 % of the price paid by shipment; readiness at L-4 months gives P(meet delivery) 0.679 and P80 delay 4.1 months; at L-6 months 0.876 and 2.6 months; finding V2-DR-07 |
 
 ---
@@ -330,8 +349,11 @@ Keys refer to `SOURCES.md`.
 
 - [ANDREWS11] Andrews, J. and Bonnema, A., "Ticket To Space — How to Get your Small Satellite from the Cleanroom to Orbit", SmallSat 2011.
 - [CS101] NASA CSLI, *CubeSat 101*, October 2017.
+- [CSS-CAT] CubeSatShop, product catalogue pages (structures, thrusters), stored copies of unknown date.
+- [CSS-TERMS] ISIS – Innovative Solutions In Space B.V., general terms and conditions of CubeSatShop and of ISISPACE.
 - [CSACCP] Canadian Space Agency, "Canadian CubeSat Project".
 - [CSLI] NASA Kennedy Space Center, "CubeSat Launch Initiative".
+- [EU2021-821] Regulation (EU) 2021/821 of the European Parliament and of the Council setting up a Union regime for the control of exports, brokering, technical assistance, transit and transfer of dual-use items, Annex I as amended.
 - [EXONOVA] Exolaunch, *EXOpod Nova User Manual*, Rev. 1.2, June 2024.
 - [FYS26] ESA Education, "Fly Your Satellite! teams gather in Munich", 30 April 2026.
 - [HADALLER16] Hadaller, A. et al., "Spaceflight's FORMOSAT-5/SHERPA Mission", SmallSat 2016.

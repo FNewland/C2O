@@ -116,8 +116,8 @@ rec("prob.two_launcher_envelope", round(env2.grms(), 2), "grms",
 # ------------------------------------------------------------- 2. quasi-static
 m = prop["sc_dry_mass_kg"] + prop["propellant_mass_kg"]
 Fa, Fl = m * 10 * G0, m * 17 * G0
-rec("qs.axial_force", round(Fa), "N", "12.40 kg x 10 g")
-rec("qs.lateral_force", round(Fl), "N", "12.40 kg x 17 g")
+rec("qs.axial_force", round(Fa), "N", "12.378 kg x 10 g")
+rec("qs.lateral_force", round(Fl), "N", "12.378 kg x 17 g")
 A_end = 6.5e-3 ** 2
 sig_end = Fa / 4 / A_end
 rec("qs.rail_end_stress", round(sig_end / 1e6, 2), "MPa", "four 6.5 x 6.5 mm rail ends; S1 H6.7 7.20 MPa")

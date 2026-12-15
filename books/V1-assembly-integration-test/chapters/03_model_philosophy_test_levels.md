@@ -38,7 +38,7 @@ In a **protoflight** philosophy there is no separate QM: the flight article, the
 
 ### 3.1.3 The FlatSat and the software validation facility
 
-A **FlatSat** is an engineering model spread on a bench: the avionics units connected by a harness on a flat board, with the power system and radios, but without the structure. It is the cheapest way to have the functional chain available throughout the project. Its typical uses are flight-software integration and regression testing, EGSE and procedure validation, safe-to-mate checks of harness designs, and fault injection that no one would perform on flight hardware.
+A **FlatSat** is an engineering model spread on a bench: the avionics units connected by a harness on a flat board, with the power system and radios, but without the structure. It is the cheapest way to have the functional chain available throughout the project. For stack-based avionics a published alternative to a hand-made harness is a FlatSat motherboard, which gives each board its own header and puts a series resistor on every pin, so that a pin conflict between two boards limits the current and can be probed where it occurs. S6 describes the board-level interfaces that such a motherboard carries. Its typical uses are flight-software integration and regression testing, EGSE and procedure validation, safe-to-mate checks of harness designs, and fault injection that no one would perform on flight hardware.
 
 A **software validation facility** is a software model of the spacecraft that runs the flight database and accepts the same telecommands and produces the same telemetry. EOSAT-1 has one already: the open simulator in `sim/`, which speaks CCSDS and PUS over sockets and runs the operations procedures. What it does not model still needs hardware (Chapter 1 §1.4.3 lists those gaps). Procedures and database entries can be validated on it before they touch the FlatSat or the PFM, and it stays available after launch for operations training and anomaly investigation (Chapter 7).
 
@@ -166,6 +166,8 @@ A CubeSat on a commercial rideshare meets at least three sets of test requiremen
 
 **The launch provider** sets what it requires for flight on its vehicle. Two providers' rules are relevant to EOSAT-1. The SpaceX Rideshare Payload User's Guide gives the MPE (5.57 grms, P95/50) and a containerised-CubeSat test table that sets the protoflight random level at the MPE for one minute per axis and requires the power inhibits to be verified during random vibration [SPX-RPUG Tables 4-6, 6-2]. NASA's LSP-REQ-317.01, written for CubeSats on NASA launches, specifies protoflight random vibration at MPE + 3 dB for two minutes per axis [LSP-317 Table 1].
 
+One further standard is written for small spacecraft specifically. ISO 19683, *Space systems — Design qualification and acceptance tests of small spacecraft and units*, appeared in a second edition in 2026; its public preview shows a new clause on system and unit tests for constellations [ISO-19683]. Its body is sold by ISO and was not read for this edition, so no level in this book comes from it; a project whose customer or provider invokes it has to obtain it.
+
 Table 3.3 computes the random levels each rule implies for EOSAT-1, with the published benchmarks the computation reproduces.
 
 **Table 3.3** — Random vibration levels and benchmarks, 20–2000 Hz.
@@ -284,7 +286,7 @@ The number of cycles and the chamber time complete the specification. GEVS Table
 
 A test specification is complete only when it says what is not tested. EOSAT-1's omissions, each with its reason and its alternative evidence, are:
 
-- **Shock.** Verified by analysis and similarity (V1-X05). The CubeSat Design Specification notes shock testing is typically not required for CubeSats, and LSP-317 waives it when the random test spectrum, converted to a shock response spectrum, envelops the shock requirement [CDS-14.1; LSP-317]. Deployment shocks are observed during the deployment tests.
+- **Shock.** No system shock test is planned (V1-X05). The basis rests on the random vibration test: the random spectrum the spacecraft is tested to, converted to a shock response spectrum, is compared with the provider's shock spectrum, which is the route LSP-317 gives for omitting the test, and the CubeSat Design Specification notes that shock testing is typically not required for CubeSats [CDS-14.1; LSP-317]. Deployment shocks are observed during the deployment tests. The decision not to run the test, with this basis, is put to the launch provider. `[TO BE CHECKED against the launch provider's guide: the SpaceX rideshare guide, as read for this edition, lists a shock test as advised for containerised CubeSats (Table 6-2) and does not accept standalone analysis or similarity as qualification (§6.1)]`
 - **Full-level sine.** Conditional on the first mode (§3.4.2).
 - **Acoustic.** Not run. The provider specifies the CubeSat environment as random vibration at the dispenser, and its containerised-CubeSat test table asks for random vibration with the inhibits monitored [SPX-RPUG Table 6-2].
 - **Full EMC programme.** Replaced by card-level measurements and system self-compatibility tests (V1-X10, Chapter 11), as GEVS Appendix B allows for CubeSats.
@@ -365,7 +367,7 @@ The tool's input files will follow the pattern the tool map sets: a launch-envir
 
 **Answer outlines for the discussion problems.**
 
-6. With three identical spacecraft a qualification model or a first-of-three protoflight becomes attractive: the first unit is tested to protoflight (or a QM to qualification) and the other two to acceptance levels and durations. Rerun the trade with higher weight on cost per unit and on schedule for units two and three; most score sets favour PFM for the first and FM acceptance for the others. GEVS Appendix B allows reduced testing of later identical CubeSats when the first has passed; cite it for the acceptance-level case.
+6. With three identical spacecraft a qualification model or a first-of-three protoflight becomes attractive, where the launch provider accepts it: the first unit is tested to protoflight (or a QM to qualification) and the other two to acceptance levels and durations. Which of these a provider accepts is set by the test-approach clause of its guide (§6.1 of the SpaceX rideshare guide for EOSAT-1's launch), and that clause is read before the philosophy is chosen `[TO BE CONFIRMED against SPX-RPUG §6.1]`. Rerun the trade with higher weight on cost per unit and on schedule for units two and three; most score sets favour PFM for the first and FM acceptance for the others. GEVS Appendix B allows reduced testing of later identical CubeSats when the first has passed; cite it for the acceptance-level case.
 7. Missing: the test report (spectrum, not only grms), the mounting and fixture used in the qualification, the article's configuration against the EOSAT-1 variant (whose optics differ, making it category C), the functional and optical checks after the test, and the predicted response at the imager interface on EOSAT-1. The ratio compares the qualification input with the system input; the imager sees the system input amplified by the structure's resonances, which can exceed the qualification ASD in a narrow band even though the overall ratio is 1.72.
 
 
@@ -383,6 +385,7 @@ The tool's input files will follow the pattern the tool map sets: a launch-envir
 - [EOSAT1-BASELINE] Open space book series, *EOSAT-1 series baseline*, books/kit/EOSAT1_SERIES_BASELINE.md, 1 December 2026.
 - [GEVS] NASA GSFC, *General Environmental Verification Standard (GEVS) for GSFC Flight Programs and Projects*, GSFC-STD-7000B, 28 April 2021, with Appendix B, *Environmental Verification for CubeSats*. https://standards.nasa.gov/sites/default/files/standards/GSFC/B/0/gsfc-std-7000b_signature_cycle_04_28_2021_fixed_links.pdf
 - [GS-BPX] GomSpace, *NanoPower BPX 100 Wh datasheet*, document 1076870, v1.1.0, 2025.
+- [ISO-19683] ISO 19683:2026, *Space systems — Design qualification and acceptance tests of small spacecraft and units*, second edition, 2026. Public preview read; body not read.
 - [LSP-317] NASA Launch Services Program, *Program Level Dispenser and CubeSat Requirements Document*, LSP-REQ-317.01 Rev. B, 30 January 2014.
 - [MIL-STD-1540C] US DoD, *Test Requirements for Launch, Upper-Stage, and Space Vehicles*, MIL-STD-1540C, 15 September 1994 (historical).
 - [NASA-HDBK-7005] NASA, *Dynamic Environmental Criteria*, NASA-HDBK-7005, 4 December 2000.

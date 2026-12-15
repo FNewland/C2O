@@ -1,6 +1,6 @@
 | Section | Parameter | Value | Unit | Source (config or clause) | Owner | Status |
 |---|---|---|---|---|---|---|
-| Mechanical | Launch (wet) mass | 12.40 | kg | prop.yaml sc_dry_mass_kg + propellant_mass_kg | EOSAT-1 systems | value |
+| Mechanical | Launch (wet) mass | 12.378 | kg | prop.yaml sc_dry_mass_kg + propellant_mass_kg | EOSAT-1 systems | value |
 | Mechanical | Mass allowance of slot (EXOpod Nova 6UXL) | 16.0 | kg | [EXONOVA] Table 1; X1 | Integrator | value |
 | Mechanical | Envelope X x Y x Z (stowed) | 100 x 226 x 366 | mm | geometry.yaml bus.size_m | EOSAT-1 structures | value |
 | Mechanical | Centre of gravity (stowed, wet) | TBD | mm | not in configs; S1 / measured (Ch 11) | EOSAT-1 structures | TBD |
@@ -21,11 +21,11 @@
 | RF | RF inhibits | 3 (X2); timer not counted | - | [CDS14] 2.3.7 | EOSAT-1 TT&C | TBC |
 | Timers | Deployables timer | 1800 | s | simulation.yaml phases.separation_timer_s | EOSAT-1 software | value |
 | Timers | First RF emission after separation | 31.67 | min | H4b | EOSAT-1 software | non-compliant (V2-DR-16) |
-| Propulsion | Propellant / load | LMP-103S, 0.400 | kg | prop.yaml | EOSAT-1 propulsion | value |
-| Propulsion | Tank volume / pressure at load | 560 / 22.0 | cm3 / bar | prop.yaml | EOSAT-1 propulsion | value |
-| Propulsion | MEOP (hot case 50 degC) | 24.86 | bar abs | H2c; X3 | EOSAT-1 propulsion | TBC |
-| Propulsion | Propellant-release inhibits | 3 (X4) | - | [CDS14] 2.1.4; [SXRPUG] 5.5.7 | EOSAT-1 propulsion | TBC |
+| Propulsion | Propellant / load | iodine (solid), 0.378 | kg | prop.yaml | EOSAT-1 propulsion | value |
+| Propulsion | Pressure vessel | none (iodine vapour <= 12.1 kPa at 113.7 C) | - | prop.yaml vapour fit; S5 Ch 16 | EOSAT-1 propulsion | value |
+| Propulsion | Thruster temperature limit, non-operating | +50 (listed operating maximum; storage limit not published) | degC | supplier listing; V2-DR-11; S2-DR-19 | EOSAT-1 propulsion | TBC |
+| Propulsion | Propellant-release inhibits | per the iodine hazard report (Ch 7, H-03, H-03a) | - | [CDS14] 2.1.4; [SXRPUG] 5.5.7 | EOSAT-1 propulsion | TBC |
 | Thermal/contam. | Outgassing TML / CVCM | <= 1.0 / <= 0.1 | % | [CDS14] 2.1.7 | EOSAT-1 PA | TBC |
-| Thermal/contam. | Max predicted tank and battery temperature in dispenser | 50 (tank, X3) / TBD (battery) | degC | X3; S2 | EOSAT-1 thermal | TBD |
+| Thermal/contam. | Max predicted thruster and battery temperature in dispenser | 50 (thruster, X3 hot case) / TBD (battery) | degC | X3; S2 | EOSAT-1 thermal | TBD |
 | Operations | Separation state vector format | OPM (CCSDS 502.0-B-3) | - | [SXRPUG] App. E; [CCSDS502] | Launch provider | value |
 | Operations | 18 SDS registration | by L-2 months | - | [SXRPUG] 9.5.7 | EOSAT-1 operations | value |

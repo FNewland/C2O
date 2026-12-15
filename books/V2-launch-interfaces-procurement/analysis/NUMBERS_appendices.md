@@ -30,7 +30,8 @@ Scripts: `analysis/appA_icd.py` (ICD and compliance matrix, from `ch05_icd.py` a
 |---|---|---|---|---|---|
 | dispenser | EOSAT-1 margin to CDS Rev 14.1 6U (12.00 kg) | -0.4 | -0.4 | 0.005 kg | True |
 | dispenser | EOSAT-1 margin to EXOpod Nova 6UXL (16.0 kg) | 3.6 | 3.6 | 0.005 kg | True |
-| dispenser | EOSAT-1 margin to J-SSOD W6U (6.8 kg) | -5.6 | -5.6 | 0.005 kg | True |
+| dispenser | EOSAT-1 margin to J-SSOD W6U, 366.0 mm (10.8 kg) | -1.578 | -1.578 | 0.005 kg | True |
+| dispenser | J-SSOD W6U 366.0 mm limit from the 115 kg/m2 ballistic number, truncated | 10.8 | 10.8 | 0.001 kg | True |
 | dispenser | Z length minus 6UXL rail (365.9 mm), within +-0.5 mm | 0.1 | 0.1 | 0.05 mm | True |
 | dispenser | CG offset in EOSAT-1 Y (5.1 mm) against the mapped +-45 mm box, utilisation | 11.3 | 11.3 | 0.05 % | True |
 | pressure | Blowdown end pressure reproduces prop.yaml 9.33 bar | 9.33 | 9.33 | 0.005 bar | True |

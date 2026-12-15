@@ -20,7 +20,7 @@ be retrieved are in the "Pending verification" list at the end and **must not be
 | EXONOVA | Exolaunch GmbH, *EXOpod Nova User Manual — Advanced Cubesat Deployment System*, Rev. 1.2, June 2024. | https://exolaunch.com/documents/EXOpod_Nova_User_Manual_June_2024.pdf | open (free PDF) | 2026-12-01 | 6U 14.0 kg / 6UXL 16.0 kg (Table 1), rail lengths 340.5 / 365.9 mm, CG guideline ±45/±20/±70 mm (Table 2), ejection 1.2–2.4 m/s band (Fig. 15), tip-off < 10 deg/s and ±7.5° half-cone (2.5), deployer telemetry switches, RBF set, access windows, integration and transport (Sec. 7). Ch 4, 5, 12, 13. |
 | EXOPAGE | Exolaunch, "EXOpod" product page (EXOpod Nova; mass up to 30 % above CDS limits). | https://exolaunch.com/exopod.html | open | 2026-12-01 | Context for dispenser-specific mass allowances. Ch 4. |
 | QUADPACK | ISISPACE, "QuadPack CubeSat deployer" product page (12U European launch adapter). | https://www.isispace.nl/product/quadpack-cubesat-deployer/ | open | 2026-12-01 | Existence and class of the QuadPack deployer (no numbers drawn). Ch 4. |
-| JSSOD | JAXA Human Spaceflight Technology Directorate, "JEM Small Satellite Orbital Deployer (J-SSOD)" web page. | https://humans-in-space.jaxa.jp/en/biz-lab/experiment/facility/ef/jssod/ | open | 2026-12-01 | 1U–6U and W6U sizes, 1.33 kg/U and W6U 6.8 kg limits, 380–420 km × 51.6° release orbit, commercial service providers selected 2018. Ch 1, 4. |
+| JSSOD | JAXA Human Spaceflight Technology Directorate, "JEM Small Satellite Orbital Deployer (J-SSOD)" web page. | https://humans-in-space.jaxa.jp/en/biz-lab/experiment/facility/ef/jssod/ | open | 2026-12-01 | 1U–6U and W6U sizes, 380–420 km × 51.6° release orbit (the mass limits are taken from JSSOD-ICD since 2026-12-15; the 6.8 kg W6U figure formerly attributed to this page is in no revision of the ICD that could be read), commercial service providers selected 2018. Ch 1, 4. |
 | HEVNER11 | Hevner, R., Holemans, W., Puig-Suari, J., Twiggs, R., "An Advanced Standard for CubeSats", 25th AIAA/USU Conference on Small Satellites, Logan UT, 2011 (slides SSC11-II-3). | https://digitalcommons.usu.edu/smallsat/2011/all2011/15/ | open | 2026-12-01 | Origin of the 6U/12U/27U standard and the canisterized (CSD-type) dispenser concept; 6U at 12 kg. Ch 4. |
 
 ## B. Launch vehicle and rideshare user guides
@@ -112,11 +112,7 @@ search budget left). Each must be found and confirmed before drafting the chapte
 |---|---|---|
 | NASA LSP, *Program Level Dispenser and CubeSat Requirements Document*, LSP-REQ-317.01 | NASA-procured CubeSat launch requirements (named by CS101) | Number confirmed via CS101; document not retrieved |
 | US Air Force Space Command Manual 91-710 Vol. 3 (range safety user requirements: pressure, propellant, batteries) | CDS 2.1.2–2.1.6 flows it down | Named by CDS14; PDF fetch failed |
-| JSC 20793, *Crewed Space Vehicle Battery Safety Requirements* | ISS deployment battery rules | not retrieved |
 | UN, *Manual of Tests and Criteria*, Section 38.3 (lithium batteries, transport) | Shipping batteries to the launch site | UNECE pages failed |
-| Nanoracks NRCSD Interface Definition Document | ISS deployer limits | robots.txt unreachable |
-| Planetary Systems / Rocket Lab CSD data sheet 2002367 and Payload Specification 2002337 | Tab-type 6U dispenser limits | site error / blocked |
-| CDS Rev 14.1 Appendix B 6U drawing dimensions (image only) | confirm 6U length 366.0 mm vs 340.5 mm | drawing not machine-readable |
 | ECSS-E-ST-32-02C Rev.2 page; ECSS-E-ST-35C Rev.1; ECSS-E-ST-32-10C Rev.2; ECSS-M-ST-10-01C; ECSS-E-ST-20C Rev.2; ECSS-E-ST-70C | Pressurised hardware, propulsion, factors of safety, reviews, batteries, operations | ecss.nl redirected to an outage page during checking; recheck |
 | NASA VADR (Venture-class Acquisition of Dedicated and Rideshare) contract page | procurement example | fetch failed |
 | UK Space Agency/CAA orbital liabilities and insurance consultation | insurance amounts | fetch failed |
@@ -156,3 +152,26 @@ Chapter 12 also cites [CFR173185], added by Chapter 8 in `SOURCES_ch08.md`, for 
 - Every bracketed key cited in `chapters/*.md` was matched against this file by script: 49 keys cited, all present; no citation of an item on the pending list (SSCMAN/AFSPCMAN 91-710, the UN Manual and NRCSD appear only as named by SXRPUG, CDS14, CFR173185 or SOA26, never as sources in their own right).
 - Re-verified by WebFetch on 2026-12-03: E3202 (supersession and scope; text narrowed), NEWMAN22 (bibliographic data). Attempts to re-open CFR173185 (eCFR) and SXRPUG (PDF) were blocked in the reviewer's session (permission not granted); both rest on the drafters' WebFetch of 2026-12-01 and should be re-opened by the author before publication.
 - No citation was removed for lack of verification; one unsupported content claim attributed to E3202 was removed from Chapter 9.
+
+## Added 2026-12-15 (GenCube review)
+
+Reading status: "direct" means the PDF was read for research file 14; "extracted" means read by text extraction for
+research files 03, 04 and 11 and still to be checked against the document. Chapters cite the extracted ones with
+"as read for this edition" or a to-be-confirmed marker. Four items left the pending list above: JSC 20793, the
+Nanoracks interface definition document, the CSD payload specification and the CDS Appendix B drawing check.
+
+| Key | Citation | URL | Open | Status | Supports |
+|---|---|---|---|---|---|
+| JSSOD-ICD | JAXA, *JEM Payload Accommodation Handbook, Vol. 8, Small Satellite Deployment Interface Control Document*, JX-ESPC-101133-E, Revision E, April 2023 (with E-1 change pages). | https://humans-in-space.jaxa.jp/kibouser/library/item/jx-espc_8e_en.pdf | open | direct for clauses 2.1.2 and 2.1.5; extracted elsewhere | W6U 10.2 kg (340.5 mm) and 10.8 kg (366.0 mm); 0.13 to 1.33 kg per U; ballistic number 115 kg/m². Ch 1, 4, Appendix D. |
+| CDS14 (Appendix B) | Same document as CDS14: drawings CDS-14-004 (3U, 340.5 mm), CDS-14-007 (6U, 366.0 mm), CDS-14-008 (12U, 366.0 mm). | as CDS14 | open | direct (rendered pages) | 6U and 12U rail length. Ch 4. |
+| CDS6U | The CubeSat Program, Cal Poly SLO, *6U CubeSat Design Specification*, Rev. 1.0, CP-6UCDS-1.0, 7 June 2018. | https://s3vi.ndc.nasa.gov/ssri-kb/static/resources/6U_CDS_2018-06-07_rev_1.0.pdf | open | extracted for clause 3.1.5 | Stored chemical energy no more than 100 Wh. Ch 7, 8, V2-DR-21. |
+| CSDSPEC | Planetary Systems Corporation (Rocket Lab), *Payload Specification for 3U, 6U and 12U*, 2002367 Rev. F, 2018. | https://www.rocketlabusa.com/assets/Uploads/PSC/Rocket%20Lab%20PSC%20-%202002367F%20Payload%20Spec%20for%203U%206U%2012U.pdf | open | direct for the tab length row; other tables not used | Tab length 361 to 366 mm. Ch 4 §4.3. |
+| NRCSD-IDD | Nanoracks, *NanoRacks CubeSat Deployer (NRCSD) Interface Definition Document*, NR-NRCSD-S0003, 29 May 2018. A later reissue was not found. | https://s3vi.ndc.nasa.gov/ssri-kb/static/resources/Nanoracks-CubeSat-Deployer-NRCSD-IDD.pdf | open | extracted | Mass limits, rail edge radius, three switches with a ground-leg inhibit (4.1.4), test levels, schedule. Ch 4 Table 4.4, Ch 10. |
+| NRDD-IDD | Nanoracks, *NanoRacks DoubleWide Deployer (NRDD) Interface Definition Document*, NR-NRCSD-S0002 Rev. A, 20 September 2017. | https://nanoracks.com/wp-content/uploads/Nanoracks-DoubleWide-Deployer-NRCSD-IDD.pdf | open | extracted through a stored copy; not opened first-hand | 6U 12.0 kg; rail 366 mm +0/−65. Ch 4 Table 4.4. |
+| JSC20793 | NASA Johnson Space Center, *Crewed Space Vehicle Battery Safety Requirements*, JSC 20793 Rev. D, March 2017. | https://ntrs.nasa.gov/api/citations/20170009182/downloads/20170009182.pdf | open | extracted | Battery acceptance on the ISS route; 80 Wh trigger. Ch 4 §4.4.1. |
+| EU2021-821 | Regulation (EU) 2021/821, Annex I as amended (consolidated copy of November 2025 on a university site; European Commission dual-use export page). | https://policy.trade.ec.europa.eu/help-exporters-and-importers/exporting-dual-use-items_en | open | extracted from a third-party copy; later amendments unread | Annex I entries named in Ch 6 §6.6.4. |
+| CSS-TERMS | ISIS – Innovative Solutions In Space B.V., general terms and conditions (CubeSatShop; ISISPACE). | https://www.cubesatshop.com/general-terms-and-conditions/ ; https://isispace.nl/terms-and-conditions/ | open | extracted | End User Statement, Mission Statement, licence refusal as force majeure. Ch 6 §6.6.4. |
+| CSS-CAT | CubeSatShop product pages (structures, electric thruster). | https://www.cubesatshop.com/ | open | stored copies of unknown date; indicative only | Lead times 4 to 6 and 16 weeks. Ch 6 §6.6.4. |
+
+Clause readings added to SXRPUG: section 6.1 (test approach) and Table G-3 (environmental verification report at
+L-2 months), both extracted and marked to be confirmed in Chapter 3 and Appendix B.

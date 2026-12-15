@@ -88,6 +88,10 @@ The correction is a matter of placement. With SW-A and SW-B in the positive line
 
 V2 records the item as **V2-DR-12**: X2 should state that the separation switches isolate every power source, battery and array, from the bus. The fix costs nothing at this stage of design. Late, it would mean rewiring the power distribution, and in the meantime the integration procedure would have to keep the body cells covered whenever the RBF pin is out.
 
+**The series reference.** The corrected chain is the inhibit chain of the whole series: three separation switches, SW-A and SW-B in the positive line downstream of the junction of battery and array and SW-C in the return, with the RBF pin in series. S3, D4 and V1 use the same chain, and where another volume or tool shows a different arrangement, this one governs.
+
+**The return switch and the ground.** A switch in the return leg carries a condition that a switch in the positive line does not. It is an inhibit only while nothing else joins battery negative to the bus return or to the structure. The spacecraft's single-point ground therefore sits on the load side of SW-C, and the pack frame, the solar panel returns, the battery heater return and any umbilical shield reach battery negative only through the switch. A board whose mounting holes are tied to 0 V on the battery side of SW-C, or a pack whose frame is bonded to battery negative and bolted to the structure, closes a path round the switch, and the cut set of Table 10.1 loses a member with no change on the schematic. Catalogue power boards differ in how they wire their inhibits and in what they do at their mounting holes, so the check is made on the boards as delivered (V1 Chapter 8, §8.2.1). The test is one line in the inhibit check of §10.7.1: with all three switches actuated and the RBF pin fitted, battery negative to structure reads at least 1 MΩ. A ground-leg inhibit is also what Nanoracks requires of every CubeSat it deploys from the ISS [NRCSD-IDD 4.1.4, as read for this edition], so a spacecraft built to the series chain meets that rule without rewiring (Chapter 4, §4.4.1).
+
 ### 10.2.4 The real-time clock and the quiescent budget: finding V2-DR-13
 
 EOSAT-1's LEOP manual describes the pre-separation state as "all systems off except timer circuit" (`manual/09_leop.md` §3.1). A timer circuit that runs while the switches are actuated is a real-time clock in the specification's terms, and must meet 2.3.3: isolated from the main power system, below 320 kHz, below 10 mA. The 10 mA ceiling is a safety limit set far above what a battery-powered design can afford. EOSAT-1's 100 Wh battery is 3.47 Ah at its 28.8 V nominal voltage; a 10 mA draw for 60 days removes 14.4 Ah, more than four times the capacity, and would flatten the battery in 14.5 days. The X5 storage budget of 3 % of state of charge over 60 days allows an average of 72 µA for everything that draws current through the dispenser period, protection circuits included.
@@ -225,14 +229,14 @@ The day-in-the-life (DITL) test recreates the separation sequence on the flight 
 A DITL procedure for EOSAT-1 follows directly from the state machine of §10.6.2 and the rules of §10.3–10.5:
 
 1. **Set-up.** Flight unit on the bench in a test pod or fixture that actuates the separation switches like the dispenser; battery at flight-like state of charge; burn wires replaced by dummy loads instrumented for current; transmitter outputs into calibrated loads with RF detectors; spectrum analyser on the beacon and S-band ports; a data logger on bus voltage, switch states, timer outputs and every load line, time-stamped against a common clock.
-2. **Inhibit check.** With switches actuated and RBF out, confirm zero current on every load line and no RF on any port for a period long enough to show that nothing starts (one hour is a common choice). Repeat with the body cells illuminated by a lamp, to verify the V2-DR-12 placement.
+2. **Inhibit check.** With switches actuated and RBF out, confirm zero current on every load line and no RF on any port for a period long enough to show that nothing starts (one hour is a common choice). Repeat with the body cells illuminated by a lamp, to verify the V2-DR-12 placement. Measure battery negative to structure with an insulation tester at no more than 50 V and confirm at least 1 MΩ, which shows that nothing bypasses the return switch (§10.2.3).
 3. **Bounce and toggle.** Release the switches for 10, 30 and 100 ms and re-actuate: the timer must not start for releases shorter than the debounce window, and must reset to zero for any re-actuation after release is confirmed (CDS 2.3.2.4).
 4. **Release.** Release the switches and hold them released. Record the time of each event: bus power, computer boot, burn-wire current on each circuit, first RF on each transmitter.
 5. **Redundancy.** Repeat with the primary burn-wire circuit open, to show the redundant circuit fires after its 60 s timeout.
 6. **Reboot during timing.** Force a computer reset during the timer interval and show that the deployment and transmitter times are not shortened.
 7. **Temperature corners.** If the timer is a hardware delay, repeat step 4 at the cold and hot ends of the acceptance range to measure the tolerance that Table 10.3 needs.
 
-The pass criteria are numerical: no current on any load and no RF on any port before release; the first burn-wire current no earlier than 30.0 min after release; the first RF no earlier than 45.0 min after release; a reset to zero on every toggle; no shortening on reboot.
+The pass criteria are numerical: no current on any load and no RF on any port before release; at least 1 MΩ from battery negative to structure with every inhibit open; the first burn-wire current no earlier than 30.0 min after release; the first RF no earlier than 45.0 min after release; a reset to zero on every toggle; no shortening on reboot.
 
 ### 10.7.2 Inhibits in random vibration
 
@@ -344,6 +348,7 @@ For EOSAT-1 the analysis finds three inhibits on the RF and deployment paths onc
 ## References
 
 - [CDS14] Johnstone, A., *CubeSat Design Specification (1U–12U)*, Rev. 14.1, CP-CDS-R14.1, Cal Poly SLO, February 2022.
+- [NRCSD-IDD] Nanoracks, *NanoRacks CubeSat Deployer (NRCSD) Interface Definition Document*, NR-NRCSD-S0003, 29 May 2018, section 4.1.4.
 - [CS101] NASA CubeSat Launch Initiative, *CubeSat 101: Basic Concepts and Processes for First-Time CubeSat Developers*, October 2017.
 - [EXONOVA] Exolaunch GmbH, *EXOpod Nova User Manual*, Rev. 1.2, June 2024.
 - [MCDONALD22] McDonald, D., "Recovery of a Lost Satellite: The ARMADILLO Mission", 36th Annual Small Satellite Conference, 2022.

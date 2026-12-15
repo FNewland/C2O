@@ -37,7 +37,7 @@ EXOpod Nova shows the modern form [EXONOVA]. Its guides clamp the rails, two cla
 
 Because the rails are the interface, the dispenser specification is mostly about rails.
 
-- **Rail dimensions and tolerance.** EXOpod Nova's 6U slot accepts a rail section of 100.0 × 226.3 mm with a tolerance of ±0.1 mm, and a rail length of 340.5 mm for 6U and 365.9 mm for 6UXL, the latter with a length tolerance of ±0.5 mm [EXONOVA Table 1, 2.3]. The usable space between rails is 213.5 mm by 87.2 mm, so the rails stand 6.4 mm proud of the panels on each face.
+- **Rail dimensions and tolerance.** EXOpod Nova's 6U slot accepts a rail section of 100.0 × 226.3 mm with a tolerance of ±0.1 mm, and a rail length of 340.5 mm for the slot Exolaunch calls 6U and 365.9 mm for the one it calls 6UXL, the latter with a length tolerance of ±0.5 mm [EXONOVA Table 1, 2.3]. The usable space between rails is 213.5 mm by 87.2 mm, so the rails stand 6.4 mm proud of the panels on each face.
 - **Rail material and finish.** Aluminium alloys 7075, 6061, 5005 or 5052, hard anodised (Type III), edges and holes chamfered, surface roughness Ra ≤ 1.6 µm; other finishes need the dispenser provider's written approval, and the rules apply to engineering models and test units too [EXONOVA 2.3, 3.4]. Hard anodising prevents cold welding between the aluminium rails and the guides in vacuum and controls friction during ejection.
 - **Mass and CG.** A mass limit per size and a CG box (section 4.5).
 - **Protrusions.** Anything outside the rail section must stay within the usable envelope the dispenser defines [EXONOVA 2.3].
@@ -45,7 +45,7 @@ Because the rails are the interface, the dispenser specification is mostly about
 
 ### 4.2.3 Other rail dispensers
 
-The CDS defines the baseline that all rail dispensers start from and that a dispenser provider may relax by agreement [CDS14]. ISISPACE's QuadPack is a European rail dispenser for up to 12U [QUADPACK]. Their numbers differ in detail, and a spacecraft designed to the most restrictive set fits the most dispensers. EOSAT-1, designed to the 366 mm rail length and the 6UXL mass allowance, fits fewer: section 4.9 shows which.
+The CDS defines the baseline that all rail dispensers start from and that a dispenser provider may relax by agreement [CDS14]. ISISPACE's QuadPack is a European rail dispenser for up to 12U [QUADPACK]. Their numbers differ in detail, and a spacecraft designed to the most restrictive set fits the most dispensers. Rail length shows how the names differ as well as the numbers. The drawings of CDS Rev. 14.1 give 366.0 mm as the rail length of a 6U and of a 12U, and 340.5 mm for a 3U [CDS14 Appendix B]. Exolaunch calls 340.5 mm the standard 6U and 12U length and 365.9 mm the XL length, and its manual says so beside the CDS figure [EXONOVA Table 1]. EOSAT-1's 366 mm body is therefore a standard 6U in the CDS's terms and a 6UXL in Exolaunch's, and a slot is ordered by the dispenser provider's name for it. With its mass above the CDS figure as well, EOSAT-1 fits fewer dispensers than a 340.5 mm, 12 kg design would: section 4.9 shows which.
 
 ---
 
@@ -53,13 +53,50 @@ The CDS defines the baseline that all rail dispensers start from and that a disp
 
 A tab dispenser holds the spacecraft by two flat tabs that run along the length of its base, clamped between jaws in the dispenser [HEVNER11]. The clamp gives a stiff, preloaded, rattle-free mount, which raises the spacecraft's first frequency in the dispenser and reduces the vibration it sees, and leaves the spacecraft's other faces free of rails. When the door opens the jaws release the tabs and a pusher ejects the spacecraft.
 
-The spacecraft must carry the tabs as part of its primary structure, with the flatness and finish the dispenser requires, and must take all its launch loads through them. A spacecraft built for rails does not fit a tab dispenser, and the reverse is equally true; the choice of dispenser family is made early, usually by the launch route (Chapter 1), and is one of the decisions a team should make knowingly. The CSD class is the common tab dispenser [SOA26 Table 10-2]; its data sheet and payload specification were not retrievable for this volume, so no CSD numbers are used here.
+The spacecraft must carry the tabs as part of its primary structure, with the flatness and finish the dispenser requires, and must take all its launch loads through them. A spacecraft built for rails does not fit a tab dispenser, and the reverse is equally true; the choice of dispenser family is made early, usually by the launch route (Chapter 1), and is one of the decisions a team should make knowingly. The CSD class is the common tab dispenser [SOA26 Table 10-2]. Its payload specification, in the revision its present owner publishes, gives the tab length along the ejection axis as 361 to 366 mm for the 3U, 6U and 12U sizes alike, and describes its payloads as up to one inch longer than standard CubeSats [CSDSPEC]. The 366 mm class of length therefore has a second origin beside the CDS drawing, and the specification uses no "XL" name for it. The rest of that document's tables, including its tab load limits, did not extract cleanly and are not used here.
 
 ---
 
 ## 4.4 ISS deployers
 
-ISS deployers work like rail dispensers, with additions for crewed operation. JAXA's J-SSOD accepts 1U to 6U CubeSats, and a wider 6U format (W6U), at up to 1.33 kg per unit and 6.8 kg for the W6U; it is passed out through the Japanese Experiment Module's airlock on the station's robotic arm and releases its spacecraft at 380–420 km and 51.6° [JSSOD]. NanoRacks' NRCSD is the other ISS dispenser in NASA's catalogue [SOA26 Table 10-2]. Because the spacecraft spends weeks inside crewed vehicles before release, the safety rules for batteries and pressure systems are stricter than on an uncrewed rideshare (Chapters 7 and 8). Chapter 1 showed that the orbit rules out ISS deployment for EOSAT-1; section 4.9 shows that the mass does too.
+ISS deployers work like rail dispensers, with additions for crewed operation. JAXA's J-SSOD accepts 1U to 6U CubeSats, and a wider 6U format (W6U), at up to 1.33 kg per unit, with the W6U limited to 10.2 kg at a length of 340.5 mm and 10.8 kg at 366.0 mm [JSSOD-ICD 2.1.5]; it is passed out through the Japanese Experiment Module's airlock on the station's robotic arm and releases its spacecraft at 380–420 km and 51.6° [JSSOD]. NanoRacks' NRCSD is the other ISS dispenser in NASA's catalogue [SOA26 Table 10-2]. Because the spacecraft spends weeks inside crewed vehicles before release, the safety rules for batteries and pressure systems are stricter than on an uncrewed rideshare (Chapters 7 and 8). Chapter 1 showed that the orbit rules out ISS deployment for EOSAT-1; section 4.9 shows that the mass does too. Section 4.4.1 sets out what else changes for a team that does take this route.
+
+### 4.4.1 ISS deployment as a variant
+
+A spacecraft designed for a rideshare dispenser does not move to an ISS deployer by changing one row of its fit table. Parts of the ISS route are milder than a rideshare, and a design that meets the rideshare requirements covers them. Other parts are stricter in ways that no rideshare requirement contains, and those have to be designed in. Table 4.4 sets the two ISS deployers side by side, from Nanoracks' interface definition documents for its single-width and double-wide deployers and from JAXA's interface control document.
+
+**Table 4.4** — ISS deployers: limits as read for this edition, to be confirmed against the documents before use. A dash means the item was not found in the part of the document read.
+
+| Item | Nanoracks NRCSD | JAXA J-SSOD |
+|---|---|---|
+| Mass, 1U / 2U / 3U | 2.40 / 3.60 / 4.80 kg | 1.33 / 2.66 / 3.99 kg (0.13 to 1.33 kg per unit) |
+| Mass, 6U of 2 × 3U form | 12.0 kg (double-wide deployer) | 10.2 kg at 340.5 mm; 10.8 kg at 366.0 mm |
+| Rail length, 6U of 2 × 3U form | 366 mm, +0 / −65 mm | 340.5 or 366.0 mm, ± 0.3 mm |
+| Ballistic number | sets the mass limits; no figure printed | at most 115 kg/m² |
+| Rail edge radius | 0.5 ± 0.1 mm | – |
+| Deployment switches | at least three, each on its own inhibit, one of them opening the battery's ground leg | fault tolerant to the station's safety requirements |
+| Hold before deployables and RF | at least 30 min | at least 30 min |
+| Random vibration test | 5.76 grms soft-stowed or 9.47 grms hard-mounted, 60 s per axis | 2.44 to 4.05 grms according to the cargo vehicle, 60 s per axis |
+| Shock test | none required | – |
+| Stowage before release | – | unpowered for up to a year |
+| Batteries | JSC 20793 | JSC 20793 |
+| Safety data packages | Phase 0/I, II and III at L-10, L-7 and L-4 months | Phase 0/I, II and III, reviewed by JAXA |
+
+*[Source: [NRCSD-IDD], [NRDD-IDD], [JSSOD-ICD], [JSC20793]; read by text extraction for the GenCube research of December 2026, the double-wide document through a stored copy; the J-SSOD mass and length clauses read directly from the PDF]*
+
+The launch itself is the milder part. The spacecraft rides as cargo, wrapped in foam inside a bag, and the soft-stowed random level is below EOSAT-1's 8.19 grms protoflight level; the thermal range inside the vehicle is close to room temperature, and no shock test is asked for. A spacecraft tested for a rideshare has margin against all of that, although the hard-mounted alternative, at 9.47 grms, is above the rideshare level and is the one to avoid.
+
+The differences that cannot be enveloped come from the crewed vehicle and from the station's orbit.
+
+- **Mass.** The limits follow from a ballistic-number rule that protects the station from a re-encounter, and from 2U upwards they are below the CDS figures. A spacecraft sized to a rideshare allowance is too heavy, and the limit is one of orbital safety, so it is not waived the way a dispenser allowance is negotiated. EOSAT-1 is 1.578 kg over the J-SSOD figure for its length (Table 4.2) and 0.378 kg over the Nanoracks double-wide figure.
+- **Orbit.** About 400 km at 51.6°, with the short lifetime that goes with it (Chapter 1).
+- **Inhibits.** Three deployment switches on independent inhibits, one of them in the battery's ground leg. A power system built with one or two switches in the positive line does not convert without rewiring. The series chain already has this form (Chapter 10, §10.2.3), which is one reason the series adopted it.
+- **Rails.** Nanoracks asks for a rail edge radius of 0.5 ± 0.1 mm, where the CDS recommends at least 1 mm. The two do not overlap, so a set of rails is machined for one or for the other.
+- **Battery.** JSC 20793 applies: acceptance testing of every flight battery, screening of the cell lot, and an evaluation of thermal-runaway propagation above 80 Wh, which EOSAT-1's pack exceeds. V1 Chapter 8 sets out the acceptance tests; Chapter 8 of this volume the evidence a provider expects.
+- **Materials and crew safety.** Flammability, offgassing and toxicity are assessed for the time inside the pressurised volume, a full bill of materials is delivered, and sharp edges and touch temperatures are limited, none of which an uncrewed rideshare asks.
+- **Review process and dormancy.** The safety data package matures through three phased reviews, at about ten, seven and four months before launch in Nanoracks' template, against the single range-safety declaration at L-6 months of the rideshare (Appendix B). The spacecraft may then wait unpowered for months, up to a year in the J-SSOD document, which the storage-drain budget of Chapter 8 has to carry.
+
+A team that might fly either way designs to the stricter case in each line: the ISS mass and rail radius, three switches with a ground-leg inhibit, a battery below 80 Wh or with its propagation case made, and materials chosen for the crewed vehicle. EOSAT-1 does not take this route, and the table is here so that a reader's spacecraft can.
 
 ---
 
@@ -95,7 +132,7 @@ The dispenser's spring converts its stored energy into the spacecraft's kinetic 
 
 $$p=mv=12.378\times1.5=18.57\ \mathrm{kg\,m/s}$$
 
-$$E_k=\tfrac{1}{2}mv^2=13.95\ \mathrm{J}$$
+$$E_k=\tfrac{1}{2}mv^2=13.93\ \mathrm{J}$$
 
 and in the 120 s that the rideshare guide makes it wait before deploying anything [SXRPUG 3.3.4] it travels about 180 m from the dispenser, before orbital dynamics bend the relative path (Chapter 13 computes the relative motion; by the end of EOSAT-1's 30-minute timer it is about 5 km from the upper stage for an along-track release, against 2.7 km for a straight line).
 
@@ -111,7 +148,7 @@ A bound on the first effect follows from angular impulse. If the whole linear im
 
 $$\omega=\frac{mve}{I}$$
 
-about the axis perpendicular to both the offset and the deployment direction. For EOSAT-1, with the CG 5.1 mm from the centre in the cross-section (S1 extension E-10) and the stowed moment of inertia about X of 0.18 kg m² (`aocs.yaml`), this bound is 30.2° per second. EXOpod Nova expects tip-off below 10° per second for all CubeSat types [EXONOVA 2.5], a third of the bound. The guides are the reason: they react the moment for most of the stroke, and only the part of the impulse that acts after the guides begin to release produces rotation. In this simple picture a 10° per second tip-off corresponds to about 33 % of the impulse acting unguided. The model is crude, but it shows the two levers a spacecraft team controls, the CG offset and the stiffness and finish of its rails, and why dispenser providers ask for a CG near the centre and for hard-anodised, smooth rails.
+about the axis perpendicular to both the offset and the deployment direction. For EOSAT-1, with the CG 5.1 mm from the centre in the cross-section (S1 extension E-10) and the stowed moment of inertia about X of 0.18 kg m² (`aocs.yaml`), this bound is 30.1° per second. EXOpod Nova expects tip-off below 10° per second for all CubeSat types [EXONOVA 2.5], a third of the bound. The guides are the reason: they react the moment for most of the stroke, and only the part of the impulse that acts after the guides begin to release produces rotation. In this simple picture a 10° per second tip-off corresponds to about 33 % of the impulse acting unguided. The model is crude, but it shows the two levers a spacecraft team controls, the CG offset and the stiffness and finish of its rails, and why dispenser providers ask for a CG near the centre and for hard-anodised, smooth rails.
 
 The direction of departure also varies. EXOpod Nova gives a separation half-cone angle of ±7.5° [EXONOVA 2.5], which Chapter 13 uses for the spread of relative trajectories.
 
@@ -181,7 +218,7 @@ The fit check is often combined with a vibration test of the spacecraft inside a
 | Detumble parameters | B-dot k = 5 × 10⁵ A m²/(T/s), 1.6 A m² per rod, exit at 0.5°/s for 30 s | `aocs.yaml` |
 | Separation rates | 0.8–2.0°/s per axis (expected); 10°/s (design) | `engine.py`; [EXONOVA 2.5]; X6 |
 | Ejection velocity | 1.5 m/s | assumption A5, inside [EXONOVA Fig. 15] |
-| Dispenser limits | CDS 6U 12.00 kg; EXOpod Nova 6U 14.0 kg, 6UXL 16.0 kg, rails 340.5/365.9 mm, section 100.0 × 226.3 mm; J-SSOD W6U 6.8 kg, 1.33 kg/U | [CDS14], [EXONOVA], [JSSOD] |
+| Dispenser limits | CDS 6U 12.00 kg; EXOpod Nova 6U 14.0 kg, 6UXL 16.0 kg, rails 340.5/365.9 mm, section 100.0 × 226.3 mm; J-SSOD W6U 10.2 kg (340.5 mm) and 10.8 kg (366.0 mm), 1.33 kg/U | [CDS14], [EXONOVA], [JSSOD-ICD 2.1.5] |
 
 **Method.** `analysis/ch04_dispenser_fit.py` compares each value with each limit and computes margins; `analysis/ch04_detumble.py` integrates a rigid-body B-dot model written for this book (centred dipole field, stowed inertia, saturating rods, no sensor noise) from initial rates of 2, 3.5, 5, 10 and 14° per second, each in eight random directions.
 
@@ -191,13 +228,16 @@ The fit check is often combined with a vibration test of the spacecraft inside a
 
 | Dispenser and size | Limit (kg) | Margin (kg) | Margin (% of limit) |
 |---|---|---|---|
-| CDS Rev. 14.1, 6U | 12.00 | −0.40 | −3.3 |
-| EXOpod Nova 6U | 14.0 | +1.60 | +11.4 |
-| EXOpod Nova 6UXL | 16.0 | +3.60 | +22.5 |
-| J-SSOD W6U | 6.8 | −5.60 | −82.4 |
-| J-SSOD, 1.33 kg/U × 6 | 7.98 | −4.42 | −55.4 |
+| CDS Rev. 14.1, 6U | 12.00 | −0.378 | −3.2 |
+| EXOpod Nova 6U | 14.0 | +1.622 | +11.6 |
+| EXOpod Nova 6UXL | 16.0 | +3.622 | +22.6 |
+| J-SSOD W6U, 366.0 mm long | 10.8 | −1.578 | −14.6 |
+| J-SSOD W6U, 340.5 mm long (shorter than EOSAT-1) | 10.2 | −2.178 | −21.4 |
+| J-SSOD in-line 6U, 1.33 kg/U × 6 (a different form) | 7.98 | −4.398 | −55.1 |
 
-**Envelope.** EOSAT-1's 366 mm length is 25.5 mm longer than the 340.5 mm 6U rail and 0.1 mm longer than the 365.9 mm 6UXL rail, inside that rail's ±0.5 mm tolerance. The 6UXL slot is the only EXOpod slot that takes it. The configured width of 226 mm is a rounded schematic value (`geometry.yaml` describes itself as schematic); the rail drawing must call up 226.3 ± 0.1 mm, because the clamping force and the fit depend on the real dimension.
+The two W6U figures are one rule at two lengths. The J-SSOD document caps the ballistic number of the stowed satellite at 115 kg/m², computed with a drag coefficient of 2 and the mean of the three face areas; that gives 10.89 kg at 366.0 mm and 10.25 kg at 340.5 mm, which the clause states as 10.8 and 10.2 kg [JSSOD-ICD 2.1.5]. Earlier drafts of this volume used 6.8 kg for the W6U, a figure that appears in no revision of the document that could be read.
+
+**Envelope.** EOSAT-1's 366 mm length is the 366.0 mm that CDS Rev. 14.1 draws for a 6U. Against Exolaunch's slots it is 25.5 mm longer than the 340.5 mm rail of the slot called 6U and 0.1 mm longer than the 365.9 mm rail of the 6UXL, inside that rail's ±0.5 mm tolerance. The 6UXL slot is the only EXOpod slot that takes it. The configured width of 226 mm is a rounded schematic value (`geometry.yaml` describes itself as schematic); the rail drawing must call up 226.3 ± 0.1 mm, because the clamping force and the fit depend on the real dimension.
 
 The stowed wings are the item to watch. S1's layout places each wing stack 10 mm thick with its centroid at 123 mm from the centre plane, so its outer face is at 128 mm, 14.85 mm outboard of the rail plane at 113.15 mm. EXOpod Nova's Table 1 lists a maximum protrusion from the rail of 39.5 mm in its X direction, which is EOSAT-1's Y; if that figure applies to the ±Y faces, the wing stack fits with 24.65 mm to spare. The extracted manual text does not make the face assignment certain, and 6UXL definitions vary [EXONOVA Table 1].
 
@@ -207,11 +247,11 @@ The stowed wings are the item to watch. S1's layout places each wing stack 10 mm
 
 **Figure 4.2** — EOSAT-1's 226 × 366 mm body (grey) in an EXOpod Nova 6U slot (left, 340.5 mm rails) and 6UXL slot (right, 365.9 mm rails), to scale, with the stowed wing stacks of S1 extension E-10 (orange). The 6U slot is 25.5 mm too short.
 
-**CG.** The wet CG at (0.0, −5.1, +0.4) mm lies inside the ±20, ±45, ±70 mm box, using 11.3 % of the Y allowance and 0.6 % of the Z allowance. Consuming the propellant, centred at z = +52 mm in S1's layout, moves the CG by −1.73 mm in Z (S1 NUMBERS H1b.2 gives −1.7 mm), a negligible change for the dispenser but a reminder that the CG at launch is the wet one. Moving the 0.60 kg battery 30 mm would shift the CG by 1.45 mm (Problem 4.2).
+**CG.** The wet CG at (0.0, −5.1, +0.4) mm lies inside the ±20, ±45, ±70 mm box, using 11.3 % of the Y allowance and 0.6 % of the Z allowance. Consuming the propellant, centred at z = +52 mm in S1's layout, moves the CG by −1.64 mm in Z (S1 NUMBERS H1b.2 gives −1.7 mm for the former 0.400 kg load), a negligible change for the dispenser but a reminder that the CG at launch is the wet one. Moving the 0.60 kg battery 30 mm would shift the CG by 1.45 mm (Problem 4.2).
 
 **Inertia.** The configured inertia, diag(0.180, 0.150, 0.060) kg m², matches that of a uniform 12.0 kg box of EOSAT-1's dimensions, (0.185, 0.144, 0.061) kg m², within 5 %; it is a stowed inertia, as S1 extension E-15 notes, and is the right one for detumble before the wings deploy.
 
-**Tip-off and detumble.** The unguided bound for EOSAT-1's 5.1 mm offset is 30.2° per second; the dispenser expects below 10° per second. Table 4.3 gives the detumble times.
+**Tip-off and detumble.** The unguided bound for EOSAT-1's 5.1 mm offset is 30.1° per second; the dispenser expects below 10° per second. Table 4.3 gives the detumble times.
 
 **Table 4.3** — Time from separation rate to the DETUMBLE exit condition (|ω| < 0.5°/s for 30 s), independent B-dot model, eight rate directions per case (`ch04_detumble.py`). Orbit period 5 693 s.
 
@@ -231,7 +271,7 @@ Figure 4.3 plots the same detumble times against the initial rate.
 
 From the design-case 10° per second EOSAT-1 detumbles in 3 248 s (54 min) on average and in 3 751 s (63 min) in the worst direction, within the first orbit. Because detumble starts only after the operators power the AOCS during the first contacts (LEOP-007), the detumble time adds to the LEOP timeline after the 30-minute silent period, and the energy for it comes from a battery that is roughly power-neutral while the stowed spacecraft tumbles (NUMBERS H3e; Chapter 8).
 
-**Design-review finding V2-DR-04: EOSAT-1 depends on a dispenser-specific mass and length allowance.** EOSAT-1 exceeds the CDS 6U mass by 0.378 kg (3.2 %) and is 25.5 mm too long for a 340.5 mm 6U rail, so it can fly only in a dispenser that publishes a 6UXL-class slot with at least 12.378 kg plus margin. The series baseline teaches the mass exceedance as a real allocation case. Options: (a) the reference choice, an EXOpod Nova 6UXL slot (16.0 kg, 365.9 mm), with the allowance written into the ICD and a waiver against the CDS mass recorded if the integrator flows the CDS down (Chapter 11); (b) reduce the mass by 0.40 kg plus a margin to fit a CDS-compliant 6U, which still leaves the length problem; (c) redesign to 340.5 mm, which removes 25.5 mm of length from the propulsion and imager bays. Option (a) costs nothing in design but narrows the choice of dispenser and, with it, of flights; the trade of Chapter 1 assumed it.
+**Design-review finding V2-DR-04: EOSAT-1 depends on a dispenser-specific mass and length allowance.** EOSAT-1 exceeds the CDS 6U mass by 0.378 kg (3.2 %), and its 366 mm length, the CDS Rev. 14.1 length for a 6U, is 25.5 mm too long for the 340.5 mm rail that Exolaunch calls a 6U. It can fly only in a dispenser that publishes a slot of the 366 mm class, the 6UXL in Exolaunch's naming, with at least 12.378 kg plus margin. The series baseline teaches the mass exceedance as a real allocation case. Options: (a) the reference choice, an EXOpod Nova 6UXL slot (16.0 kg, 365.9 mm), with the allowance written into the ICD and a waiver against the CDS mass recorded if the integrator flows the CDS down (Chapter 11); (b) reduce the mass by 0.378 kg plus a margin to fit a CDS-compliant 6U, which still leaves the length problem; (c) redesign to 340.5 mm, which removes 25.5 mm of length from the propulsion and imager bays. Option (a) costs nothing in design but narrows the choice of dispenser and, with it, of flights; the trade of Chapter 1 assumed it.
 
 **Design-review finding V2-DR-20: the iodine thruster's length (4 December 2026).** The NPT30-I2-class unit that replaced the monopropellant module is 96 × 96 × 113 mm (ThrustMe brochure), and `geometry.yaml` mounts it on the −X face firing along +X, where the bus is 100 mm deep. Unless it is turned to lie along body Y or Z, it protrudes about 13 mm beyond the −X face before brackets and connectors (S1 finding S1-DR-11). The EXOpod Nova user manual's protrusion allowance for that face has to be checked against the unit, and the ICD's envelope row updated, before the interface is frozen. Owner: V2 with S1.
 
@@ -243,7 +283,7 @@ From the design-case 10° per second EOSAT-1 detumbles in 3 248 s (54 min) on av
 
 The dispenser is the CubeSat's launch interface. A rail dispenser holds the spacecraft by its four corner rails, preloads them in modern designs, and releases it by opening a door and letting a spring push it out; a tab dispenser clamps two tabs along the spacecraft's base. Each asks for a structure built for its own holding method, and the choice between them is made with the launch route.
 
-The fit of a spacecraft to a dispenser is a set of table checks with margins: mass against the slot limit, rail length and section against the slot's tolerances, protrusions against the usable envelope, CG against the box. EOSAT-1 fits an EXOpod Nova 6UXL slot with 3.60 kg of mass margin and 0.1 mm on length within tolerance, and fits no CDS-limited 6U slot (V2-DR-04); its stowed wings must be confirmed against the dispenser's side envelope (V2-DR-05). The spring ejects it at about 1.5 m/s; tip-off, bounded at 30° per second for an unguided impulse through its CG offset and expected below 10° per second because the guides react most of the moment, leads to a detumble of under an hour with its magnetorquers. Separation switches, RBF items and access ports complete the interface, and a fit check proves it.
+The fit of a spacecraft to a dispenser is a set of table checks with margins: mass against the slot limit, rail length and section against the slot's tolerances, protrusions against the usable envelope, CG against the box. EOSAT-1 fits an EXOpod Nova 6UXL slot with 3.622 kg of mass margin and 0.1 mm on length within tolerance, and fits no CDS-limited 6U slot (V2-DR-04); its stowed wings must be confirmed against the dispenser's side envelope (V2-DR-05). The spring ejects it at about 1.5 m/s; tip-off, bounded at 30° per second for an unguided impulse through its CG offset and expected below 10° per second because the guides react most of the moment, leads to a detumble of under an hour with its magnetorquers. Separation switches, RBF items and access ports complete the interface, and a fit check proves it.
 
 ---
 
@@ -262,7 +302,7 @@ The fit of a spacecraft to a dispenser is a set of table checks with margins: ma
 *Answer guide: place RBF and connectors on ±X (no wings, large windows on two sides), away from the connector end where the vehicle harness may block windows; keep −Z (imager) and +Z (trackers) clear; check each against the dispenser's window drawing at the fit check.*
 
 **4.5** EOSAT-1 must fly in a 340.5 mm 6U slot. What must change, and which other volumes' analyses would be affected?
-*Answer guide: remove 25.5 mm of length (propulsion bay or imager bay), keep mass ≤ 14.0 kg for EXOpod 6U (margin then 1.60 kg) or ≤ 12.00 kg for a CDS-limited slot (−0.40 kg); S1 (structure and modes), S2 (thermal nodes), S5 (tank volume and Δv budget), P1 (imager focal length 84.5 mm and baffle) would all change.*
+*Answer guide: remove 25.5 mm of length (propulsion bay or imager bay), keep mass ≤ 14.0 kg for EXOpod 6U (margin then 1.622 kg) or ≤ 12.00 kg for a CDS-limited slot (−0.378 kg); S1 (structure and modes), S2 (thermal nodes), S5 (tank volume and Δv budget), P1 (imager focal length 84.5 mm and baffle) would all change.*
 
 **4.6** EXOpod Nova's slot telemetry has a door-status and a wagon-status reed switch, both normally open, closing when the door is fully open and when the wagon reaches the front respectively. Write the integration check that proves both switches and EOSAT-1's own three separation switches before close-out.
 *Answer guide: with the spacecraft seated, measure continuity of each EOSAT-1 separation switch (open, power path broken) and of the RBF; with the dispenser's telemetry-toggler pins fitted, confirm the vehicle harness reads door-open and wagon-deployed states; remove togglers and confirm open circuits (> 1 MΩ, [EXONOVA Table 7]); record all readings in the close-out log.*
@@ -271,7 +311,7 @@ The fit of a spacecraft to a dispenser is a set of table checks with margins: ma
 *Answer: 3 248 s (0.57 orbit) and 2 141 s (0.38 orbit) on average. Above about 4.7°/s the rods saturate and the rate falls roughly linearly; below it the decay is exponential with a time constant near 235 s, so the last few degrees per second take a large share of the time.*
 
 **4.8** Compute EOSAT-1's ejection momentum and kinetic energy at 1.5 m/s and its distance from the dispenser when the rideshare guide's 120 s waiting time ends. If the spring stored 20 J, what fraction went into the spacecraft's motion?
-*Answer: 18.6 kg m/s; 13.95 J; 180 m; 70 % (13.95/20), the rest in friction and the dispenser's moving parts.*
+*Answer: 18.6 kg m/s; 13.93 J; 180 m; 70 % (13.93/20), the rest in friction and the dispenser's moving parts.*
 
 ---
 
@@ -283,7 +323,12 @@ Keys refer to `SOURCES.md`.
 - [EXONOVA] Exolaunch GmbH, *EXOpod Nova User Manual — Advanced Cubesat Deployment System*, Rev. 1.2, June 2024.
 - [EXOPAGE] Exolaunch, "EXOpod" product page (EXOpod Nova; mass up to 30 % above CDS limits).
 - [HEVNER11] Hevner, R., Holemans, W., Puig-Suari, J., Twiggs, R., "An Advanced Standard for CubeSats", 25th AIAA/USU Conference on Small Satellites, Logan UT, 2011 (slides SSC11-II-3).
+- [CSDSPEC] Planetary Systems Corporation (Rocket Lab), *Canisterized Satellite Dispenser Payload Specification for 3U, 6U and 12U*, 2002367 Rev. F, 2018.
+- [JSC20793] NASA Johnson Space Center, *Crewed Space Vehicle Battery Safety Requirements*, JSC 20793 Rev. D, March 2017.
 - [JSSOD] JAXA Human Spaceflight Technology Directorate, "JEM Small Satellite Orbital Deployer (J-SSOD)" web page.
+- [JSSOD-ICD] JAXA, *JEM Payload Accommodation Handbook, Vol. 8, Small Satellite Deployment Interface Control Document*, JX-ESPC-101133-E, Revision E, April 2023, clauses 2.1.2 and 2.1.5.
+- [NRCSD-IDD] Nanoracks, *NanoRacks CubeSat Deployer (NRCSD) Interface Definition Document*, NR-NRCSD-S0003, 29 May 2018.
+- [NRDD-IDD] Nanoracks, *NanoRacks DoubleWide Deployer (NRDD) Interface Definition Document*, NR-NRCSD-S0002 Rev. A, 20 September 2017.
 - [QUADPACK] ISISPACE, "QuadPack CubeSat deployer" product page (12U European launch adapter).
 - [SOA26] Weston, S. (ed.), *State-of-the-Art Small Spacecraft Technology*, NASA/TP-20260003140, NASA Ames Research Center Small Spacecraft Systems Virtual Institute, May 2026. Chapter 10 "Integration, Launch, Deployment, and Orbital Transport".
 - [SXRPUG] Space Exploration Technologies Corp., *Rideshare Payload User's Guide*, Version 11, August 2026.

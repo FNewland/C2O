@@ -14,12 +14,18 @@ Independent checks: Hohmann vs linear dv = v dr/(2r) (63.1 = 63.1 m/s); node-rat
 | iss.check_linear_400 | 63.1 | m/s | dv ~ v dr/(2r) at mean radius |
 | iss.plane_change_513 | 5918.0 | m/s | 2 v sin(di/2), di = 45.79 deg at 513 km |
 | iss.plane_change_ratio_to_vcirc | 0.778 | - |  |
-| prop.capability_blowdown | 65.8 | m/s | prop.yaml comment |
-| prop.total_required | 64.1 | m/s | prop.yaml comment |
-| prop.margin_blowdown | 1.7 | m/s | prop.yaml comment |
-| prop.biasing_line | 3.0 | m/s | SMA/LTAN biasing allocation, prop.yaml |
-| iss.raise400_fraction_of_capability | 95.9 | % |  |
-| iss.plane_change_over_capability | 90.0 | x |  |
+| prop.capability_ideal | 354.3 | m/s | Isp g0 ln(m_wet/m_dry), prop.yaml isp_s 1165 s; header quotes 354 m/s |
+| prop.capability_usable | 326.9 | m/s | prop.yaml header: after a 5 % residual and 848 x 12 mg start-up losses |
+| prop.total_required | 65.76 | m/s | prop.yaml header |
+| prop.disposal | 35.6 | m/s | prop.yaml header: 513 km -> 390 km perigee, 34.32 / 0.964 |
+| prop.margin_usable | 261.1 | m/s | usable capability - total required |
+| prop.biasing_line | 3.0 | m/s | SMA/LTAN biasing allocation, prop.yaml header |
+| prop.dv_per_20min_arc | 0.0776 | m/s | 0.8 mN x 1200 s / 12.378 kg; prop.yaml quotes 0.078 |
+| prop.cycles_budgeted | 848 | - | prop.yaml header (109 in the published ground qualification) |
+| iss.raise400_fraction_of_capability | 19.3 | % | of the usable 326.9 m/s |
+| iss.raise400_arcs | 814 | arcs | 20-min arcs, one per orbit; arc efficiency not applied (lower bound) |
+| iss.raise400_days | 54.0 | days | at one arc per orbit of the 513 km period |
+| iss.plane_change_over_capability | 18.0 | x | against the usable capability |
 | sso.node_rate | 0.9776 | deg/day | J2 secular, circular; Sun 0.9856 |
 | sso.node_drift_per_0.1deg_inc | 4.805 | deg/yr | d(Omega_dot)/di = 1.5 n J2 (R/a)^2 sin i |
 | sso.ltan_drift_per_0.1deg_inc | 19.2 | min/yr | 15 deg of node = 1 h |
@@ -31,6 +37,11 @@ Independent checks: Hohmann vs linear dv = v dr/(2r) (63.1 = 63.1 m/s); node-rat
 | sso.check_fd_alt | -1.808 | deg/yr | finite difference |
 | sso.dv_fix_0.1deg_inc | 13.3 | m/s | 2 v sin(0.05 deg) |
 | sso.dv_fix_10km | 5.52 | m/s | Hohmann 503 -> 513 km |
+| sso.arcs_fix_0.1deg_inc | 171 | arcs | 20-min arcs; lower bound, cross-track arcs centred on the nodes |
+| sso.arcs_fix_10km | 71 | arcs | 20-min arcs; lower bound |
+| sso.dv_fix_0.1deg_inc_pct_usable | 4.1 | % | of 326.9 m/s |
+| sso.dv_fix_10km_pct_usable | 1.7 | % | of 326.9 m/s |
+| sso.arcs_fix_0.1deg_inc_pct_cycles | 20.0 | % | of the 848 budgeted firing cycles |
 | beta.ltan_of_config_tle | 10.078 | h | RAAN 120.0 deg vs mean-Sun RA 148.84 deg |
 | beta.shadow_limit | 67.8 | deg | beta* = asin(R/r): no eclipse above |
 | beta.range_LTAN_9.0 | [34.8, 46.5] | deg | /beta/ over 2027; cylindrical eclipse fraction 0.314-0.347 |
@@ -42,7 +53,7 @@ Independent checks: Hohmann vs linear dv = v dr/(2r) (63.1 = 63.1 m/s); node-rat
 | beta.range_LTAN_12.0 | [0.0, 6.0] | deg | /beta/ over 2027; cylindrical eclipse fraction 0.376-0.376 |
 | beta.check_O1_10h | [20.8, 31.2] | deg | O1 NUMBER_LOG (SGP4 + conical): 20.8-31.2 |
 | price.reference_per_kg | 7000 | USD/kg | [SOA26]: from about $350k for about 50 kg |
-| price.eosat1_at_ref_rate | 86.8 | kUSD | 12.40 kg x reference rate |
+| price.eosat1_at_ref_rate | 86.6 | kUSD | 12.378 kg x reference rate |
 | price.slot_16kg_at_ref_rate | 112.0 | kUSD | if priced on the 6UXL slot allowance, not the actual mass |
 | prob.price_6U_12kg | 84.0 | kUSD |  |
 | prob.price_12U_24kg | 168.0 | kUSD |  |

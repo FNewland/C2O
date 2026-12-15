@@ -34,35 +34,65 @@
     "unit": "-",
     "note": ""
   },
-  "prop.capability_blowdown": {
-    "value": 65.8,
+  "prop.capability_ideal": {
+    "value": 354.3,
     "unit": "m/s",
-    "note": "prop.yaml comment"
+    "note": "Isp g0 ln(m_wet/m_dry), prop.yaml isp_s 1165 s; header quotes 354 m/s"
+  },
+  "prop.capability_usable": {
+    "value": 326.9,
+    "unit": "m/s",
+    "note": "prop.yaml header: after a 5 % residual and 848 x 12 mg start-up losses"
   },
   "prop.total_required": {
-    "value": 64.1,
+    "value": 65.76,
     "unit": "m/s",
-    "note": "prop.yaml comment"
+    "note": "prop.yaml header"
   },
-  "prop.margin_blowdown": {
-    "value": 1.7,
+  "prop.disposal": {
+    "value": 35.6,
     "unit": "m/s",
-    "note": "prop.yaml comment"
+    "note": "prop.yaml header: 513 km -> 390 km perigee, 34.32 / 0.964"
+  },
+  "prop.margin_usable": {
+    "value": 261.1,
+    "unit": "m/s",
+    "note": "usable capability - total required"
   },
   "prop.biasing_line": {
     "value": 3.0,
     "unit": "m/s",
-    "note": "SMA/LTAN biasing allocation, prop.yaml"
+    "note": "SMA/LTAN biasing allocation, prop.yaml header"
+  },
+  "prop.dv_per_20min_arc": {
+    "value": 0.0776,
+    "unit": "m/s",
+    "note": "0.8 mN x 1200 s / 12.378 kg; prop.yaml quotes 0.078"
+  },
+  "prop.cycles_budgeted": {
+    "value": 848,
+    "unit": "-",
+    "note": "prop.yaml header (109 in the published ground qualification)"
   },
   "iss.raise400_fraction_of_capability": {
-    "value": 95.9,
+    "value": 19.3,
     "unit": "%",
-    "note": ""
+    "note": "of the usable 326.9 m/s"
+  },
+  "iss.raise400_arcs": {
+    "value": 814,
+    "unit": "arcs",
+    "note": "20-min arcs, one per orbit; arc efficiency not applied (lower bound)"
+  },
+  "iss.raise400_days": {
+    "value": 54.0,
+    "unit": "days",
+    "note": "at one arc per orbit of the 513 km period"
   },
   "iss.plane_change_over_capability": {
-    "value": 90.0,
+    "value": 18.0,
     "unit": "x",
-    "note": ""
+    "note": "against the usable capability"
   },
   "sso.node_rate": {
     "value": 0.9776,
@@ -118,6 +148,31 @@
     "value": 5.52,
     "unit": "m/s",
     "note": "Hohmann 503 -> 513 km"
+  },
+  "sso.arcs_fix_0.1deg_inc": {
+    "value": 171,
+    "unit": "arcs",
+    "note": "20-min arcs; lower bound, cross-track arcs centred on the nodes"
+  },
+  "sso.arcs_fix_10km": {
+    "value": 71,
+    "unit": "arcs",
+    "note": "20-min arcs; lower bound"
+  },
+  "sso.dv_fix_0.1deg_inc_pct_usable": {
+    "value": 4.1,
+    "unit": "%",
+    "note": "of 326.9 m/s"
+  },
+  "sso.dv_fix_10km_pct_usable": {
+    "value": 1.7,
+    "unit": "%",
+    "note": "of 326.9 m/s"
+  },
+  "sso.arcs_fix_0.1deg_inc_pct_cycles": {
+    "value": 20.0,
+    "unit": "%",
+    "note": "of the 848 budgeted firing cycles"
   },
   "beta.ltan_of_config_tle": {
     "value": 10.078,
@@ -199,9 +254,9 @@
     "note": "[SOA26]: from about $350k for about 50 kg"
   },
   "price.eosat1_at_ref_rate": {
-    "value": 86.8,
+    "value": 86.6,
     "unit": "kUSD",
-    "note": "12.40 kg x reference rate"
+    "note": "12.378 kg x reference rate"
   },
   "price.slot_16kg_at_ref_rate": {
     "value": 112.0,

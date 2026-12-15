@@ -70,7 +70,11 @@ limits = {
     "CDS Rev 14.1 6U (Table 1)": 12.00,
     "EXOpod Nova 6U (UM rev 1.2 Table 1)": 14.0,
     "EXOpod Nova 6UXL (UM rev 1.2 Table 1)": 16.0,
-    "J-SSOD W6U (JAXA web page)": 6.8,
+    # JAXA JX-ESPC-101133 Rev E (April 2023), clause 2.1.5(1): W6U 10.2 kg at 340.5 mm,
+    # 10.8 kg at 366.0 mm. EOSAT-1 is 366 mm long, so the 10.8 kg line applies to it.
+    # (6.8 kg, used before 2026-12-15, is in no revision that could be read.)
+    "J-SSOD W6U 366.0 mm (JX-ESPC-101133 Rev E 2.1.5)": 10.8,
+    "J-SSOD W6U 340.5 mm (JX-ESPC-101133 Rev E 2.1.5)": 10.2,
 }
 rec("H1.wet_mass", round(m_wet, 3), "kg", "prop.yaml sc_dry_mass_kg + propellant_mass_kg")
 for name, lim in limits.items():
@@ -81,7 +85,13 @@ for name, lim in limits.items():
 rec("H1.check.mass_per_U", round(m_wet / 6, 3), "kg/U", "CDS Table 1 implies 2.00 kg/U")
 size = geom["bus"]["size_m"]
 rec("H1.envelope_mm", [round(1000 * s, 1) for s in size], "mm",
-    "geometry.yaml bus.size_m; Z = 366 mm = 6UXL rail class (EXOpod 365.9 mm)")
+    "geometry.yaml bus.size_m; Z = 366 mm: the CDS Rev 14.1 6U rail length is 366.0 mm; Exolaunch calls 340.5 mm 6U and 365.9 mm 6UXL")
+# Independent check of the J-SSOD W6U figures: Rev E 2.1.5(2) caps the ballistic number at
+# 115 kg/m2 with Cd = 2 and A = mean of the three face areas; the mass limits follow from it.
+for zl, lim in ((0.3660, 10.8), (0.3405, 10.2)):
+    a_mean = (0.100 * 0.2263 + 0.2263 * zl + 0.100 * zl) / 3
+    rec(f"H1.check.JSSOD_BN_mass[{zl*1000:.1f} mm]", round(115 * 2 * a_mean, 2), "kg",
+        f"115 kg/m2 x Cd 2 x mean face area {a_mean:.5f} m2; clause states {lim} kg")
 
 # ---------------------------------------------------------------- H2 tank
 V_tank = FORMER_PROP["tank_volume_cm3"] * 1e-6   # former tank (worked example)

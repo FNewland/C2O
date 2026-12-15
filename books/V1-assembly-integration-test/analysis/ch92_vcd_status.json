@@ -48,7 +48,7 @@
    "stage": "Acceptance",
    "events": "V02, V05",
    "status": "closed",
-   "note": "",
+   "note": "Closed against the 100 Wh floor; the 6U specification states the same figure as a ceiling and S3 computes 100.8 Wh (V1-DR-20)",
    "card": ""
   },
   {

@@ -7,6 +7,12 @@ language: en
 toc: true
 ---
 
+# Notice
+
+<!-- legal-notice:v1 -->
+Notice. This material is provided for education. Its statements about law, licensing, spectrum, export control and other regulatory matters give the author's understanding on the date of writing. They are not legal advice, they are not guaranteed to be correct or current, and no legal or export-control office has reviewed them. Before acting on any of them, read the current text of the law or procedure and confirm with the authority concerned.
+<!-- /legal-notice:v1 -->
+
 # How to Use This Book
 
 This is an open textbook on assembly, integration and test (AIT): the work that takes a spacecraft from the end of its critical design review to its dispenser at the launch site. It covers how the evidence that a spacecraft is ready is planned, how the hardware is put together and checked at every join, how it is tested against the environments of launch and orbit, how the faults those tests find are handled, how the records are reviewed, and how the spacecraft and everything known about it are handed to the launch provider and the operations team. It is written for final-year undergraduates, graduate students and early-career engineers who know basic spacecraft design and will work on, or lead, the AIT of a small spacecraft, typically a university or start-up CubeSat.
@@ -43,7 +49,7 @@ Every EOSAT-1 number comes from the simulator configuration frozen for this edit
 
 ### Design-review findings
 
-Analysing a real configuration finds real problems, and this book does not hide them. Where the analysis shows a problem in the EOSAT-1 baseline (a margin that does not close, two values that disagree, a rule the configuration breaks), the chapter presents it as a design-review finding: what was found, the analysis behind it, the options, a recommendation and an owner. The nineteen findings are numbered V1-DR-01 to V1-DR-19 and collected in Appendix F. They range from the mass that the thermal model does not account for (Chapter 1) and the bake-out temperature that the battery cannot survive (Chapters 2 and 5), through the thermal-vacuum temperatures and cycle count (Chapter 10), to the UHF beacon's inhibits and timer (Chapters 6 and 15). They are part of the teaching: a campaign that finds nothing has usually not looked.
+Analysing a real configuration finds real problems, and this book does not hide them. Where the analysis shows a problem in the EOSAT-1 baseline (a margin that does not close, two values that disagree, a rule the configuration breaks), the chapter presents it as a design-review finding: what was found, the analysis behind it, the options, a recommendation and an owner. The twenty findings are numbered V1-DR-01 to V1-DR-20 and collected in Appendix F. They range from the mass that the thermal model does not account for (Chapter 1) and the bake-out temperature that the battery cannot survive (Chapters 2 and 5), through the thermal-vacuum temperatures and cycle count (Chapter 10), to the UHF beacon's inhibits and timer (Chapters 6 and 15) and the battery's energy against the 100 Wh figure of the 6U specification (Chapter 8). They are part of the teaching: a campaign that finds nothing has usually not looked.
 
 ### Using this book with the C2O tools
 

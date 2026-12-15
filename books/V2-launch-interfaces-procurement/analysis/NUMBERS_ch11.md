@@ -27,14 +27,14 @@ Run 2026-12-03, Python 3 with numpy, scipy, PyYAML; inputs read from `sim/config
 | `grms_envelope_GEVS_MPE` | 6.94 | grms | `ch11_vcd.py` | trapezoid, 20 001 points; testlevels exact envelope 6.938 |
 | `grms_envelope_GEVS_MPE+3dB` | 8.19 | grms | `ch11_vcd.py` | trapezoid, 20 001 points; testlevels exact envelope 8.189 |
 | `PF_random_duration_total` | 3 | min | `ch11_vcd.py` | 1 min per axis x 3 axes (Tables 6-1, 6-2) |
-| `m_wet` | 12.4 | kg | `ch11_vcd.py` | H1a |
+| `m_wet` | 12.378 | kg | `ch11_vcd.py` | H1a |
 | `mass_tol_final` | 0.124 | kg | `ch11_vcd.py` | +-1 % (flyaway >= 10 kg) |
 | `mass_tol_kickoff` | 1.86 | kg | `ch11_vcd.py` | +-15 % CBE |
-| `m_wet_low_1pct` | 12.276 | kg | `ch11_vcd.py` | still above CDS 12.00 kg |
-| `CDS_excess_at_low_bound` | 0.276 | kg | `ch11_vcd.py` |  |
-| `EXONOVA_margin_at_high_bound` | 3.476 | kg | `ch11_vcd.py` |  |
-| `CDS_needed_meas_error` | 3.2 | % | `ch11_vcd.py` | error that would hide the exceedance |
-| `weigh_W` | 121.6 | N | `ch11_vcd.py` |  |
+| `m_wet_low_1pct` | 12.254 | kg | `ch11_vcd.py` | still above CDS 12.00 kg |
+| `CDS_excess_at_low_bound` | 0.254 | kg | `ch11_vcd.py` |  |
+| `EXONOVA_margin_at_high_bound` | 3.498 | kg | `ch11_vcd.py` |  |
+| `CDS_needed_meas_error` | 3.1 | % | `ch11_vcd.py` | error that would hide the exceedance |
+| `weigh_W` | 121.4 | N | `ch11_vcd.py` |  |
 | `sigma_cg_x_cells` | 0.101 | mm | `ch11_vcd.py` | r sqrt(1.5) sigma_F / W, CG at centre |
 | `sigma_cg_y_cells` | 0.101 | mm | `ch11_vcd.py` |  |
 | `sigma_cg_x_MC` | 0.1 | mm | `ch11_vcd.py` | 200 000 draws |

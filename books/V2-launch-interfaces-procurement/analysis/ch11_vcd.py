@@ -133,7 +133,7 @@ rec("leak_test_band", [p_meop, round(1.05 * p_meop, 2)], "bar", "MEOP +5/-0 %")
 # id, requirement (short), source, method, event, evidence, status at FRR
 REQS = [
     ("L-01", "Wet mass within dispenser slot allowance (16.0 kg)", "EXONOVA T1", "T", "Mass properties measurement", "Mass report, calibrated scale", "C"),
-    ("L-02", "Wet mass within CDS 6U limit (12.00 kg)", "CDS14 T1", "T", "Mass properties measurement", "Waiver W-01 (12.40 kg)", "W"),
+    ("L-02", "Wet mass within CDS 6U limit (12.00 kg)", "CDS14 T1", "T", "Mass properties measurement", "Waiver W-01 (12.378 kg)", "W"),
     ("L-03", "CG within dispenser guideline box", "EXONOVA T2", "T", "Mass properties measurement", "CG report, three-point weighing", "C"),
     ("L-04", "Rail dimensions and envelope", "EXONOVA 2.3.1", "I", "Fit check", "Rail measurement sheet, fit-check record", "C"),
     ("L-05", "Protrusions within 25.0 / 39.5 mm", "EXONOVA T1", "I", "Fit check", "Dimensional inspection", "C"),

@@ -42,7 +42,7 @@ This appendix is the verification control document (VCD) of EOSAT-1 as it stands
 | R01 | Wet mass at launch <= 12.378 kg | I, A | System | Pre-launch | V01, V04, V14 | Open, launch site | Measured mass closed at AR; final weighing at the launch site (V14); CDS 6U 12.00 kg exceedance carried as a waiver by V2 |
 | R02 | Stowed envelope within 100 x 226 x 366 mm | I, T | System | Qualification/PF | V04, V07 | Closed |  |
 | R03 | CG within the CDS 6U box (+/-45, +/-20, +/-70 mm) | A, T | System | Pre-launch | V01, V04 | Closed |  |
-| R04 | Battery energy >= 100 Wh at BOL | R, T | Equipment | Acceptance | V02, V05 | Closed |  |
+| R04 | Battery energy >= 100 Wh at BOL | R, T | Equipment | Acceptance | V02, V05 | Closed | Closed against the 100 Wh floor; the 6U specification states the same figure as a ceiling and S3 computes 100.8 Wh (V1-DR-20) |
 | R05 | EOL orbit-average generation > 28.8 W nominal load | A | System | Qualification/PF | V01 | Closed | Closed by analysis validated by the solar-array illumination test added to V05 (Chapter 2 revision) |
 | R06 | Downlink rates 1/16/128 kbit/s | T | System | Pre-launch | V03, V11 | Closed |  |
 | R07 | S-band uplink 2025.0 MHz, downlink 2200.0 MHz | T, I | System | Acceptance | V02, V11 | Closed |  |
@@ -82,6 +82,8 @@ Of the 31 requirements, 18 are closed at the AR, 3 remain open for launch-site c
 - **R23, thermal vacuum.** The test closes the requirement at the temperatures Chapter 10 recommends, with the shortfalls of V1-DR-04 and V1-DR-13 and the cycle decision of V1-DR-14 recorded.
 - **R25, bake-out.** Closed by the tailored bake of V1-X08 and Chapter 5, which needs a recorded deviation from LSP-317 for the battery (V1-DR-03) and the reduced temperature that protects the imager (V1-DR-05).
 - **R27, RF inhibits.** Open until the deployment switches are shown to count as three independent inhibits for the UHF beacon, or the design or a waiver closes it (V1-DR-18).
+
+One closed requirement carries a finding of a different kind. R04 is closed as written, against a floor of 100 Wh, while the 6U specification states the same figure as a ceiling and S3 computes 100.8 Wh for the pack; the requirement is to be reworded as a band once the launch provider has said which clause it applies (V1-DR-20, Chapter 8).
 
 The status counts are computed by the script, which checks that each requirement has exactly one status and that every requirement closing in orbit names its O1 card.
 

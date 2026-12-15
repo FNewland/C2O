@@ -19,11 +19,11 @@ Labels: **C** calculated, **E** estimated (basis given), **A** assumed (`[ASSUMP
 
 | # | Quantity | Value | Unit | Label | Inputs (config path = value) | Independent check |
 |---|---|---|---|---|---|---|
-| H1a | Launch (wet) mass | 12.40 | kg | C | `subsystems/prop.yaml` sc_dry_mass_kg = 12.0, propellant_mass_kg = 0.400 | O1 NUMBER_LOG lists 12.4 kg. |
-| H1b | Margin to CDS Rev 14.1 6U limit (12.00 kg) | −0.40 (−3.3 %) | kg | C | H1a; [CDS14] Table 1 | 12.40/6 = 2.067 kg/U against the 2.00 kg/U the table implies: over by the same 3.3 %. |
-| H1c | Margin to EXOpod Nova 6U (14.0 kg) / 6UXL (16.0 kg) | +1.60 (+11.4 %) / +3.60 (+22.5 %) | kg | C | H1a; [EXONOVA] Table 1 | Hand subtraction. |
-| H1d | Margin to J-SSOD W6U (6.8 kg) | −5.60 | kg | C | H1a; [JSSOD] | EOSAT-1 is also outside the 1.33 kg/U J-SSOD rule (8.0 kg for 6U): the ISS/J-SSOD route is closed. |
-| H1e | Envelope X × Y × Z | 100 × 226 × 366 | mm | C (read) | `geometry.yaml` bus.size_m = [0.100, 0.226, 0.366] | Z = 366 mm matches the EXOpod 6UXL rail length 365.9 mm; the standard 6U rail is 340.5 mm [EXONOVA]. Needs the CDS Appendix B drawing check (SOURCES pending list). |
+| H1a | Launch (wet) mass | 12.378 | kg | C | `subsystems/prop.yaml` sc_dry_mass_kg = 12.0, propellant_mass_kg = 0.378 (iodine, since 4 December 2026) | O1 NUMBER_LOG lists 12.4 kg, before the iodine thruster. |
+| H1b | Margin to CDS Rev 14.1 6U limit (12.00 kg) | −0.378 (−3.2 %) | kg | C | H1a; [CDS14] Table 1 | 12.378/6 = 2.063 kg/U against the 2.00 kg/U the table implies: over by the same 3.2 %. |
+| H1c | Margin to EXOpod Nova 6U (14.0 kg) / 6UXL (16.0 kg) | +1.622 (+11.6 %) / +3.622 (+22.6 %) | kg | C | H1a; [EXONOVA] Table 1 | Hand subtraction. |
+| H1d | Margin to J-SSOD W6U at 366.0 mm (10.8 kg) / at 340.5 mm (10.2 kg) | −1.578 (−14.6 %) / −2.178 (−21.4 %) | kg | C | H1a; [JSSOD-ICD] JX-ESPC-101133 Rev E clause 2.1.5(1). Corrected 2026-12-15: 6.8 kg, used until then, is in no revision that could be read. | The clause's own ballistic-number rule (115 kg/m², Cd 2, mean of the three face areas) gives 10.89 and 10.25 kg, which truncate to the stated 10.8 and 10.2 kg. The ISS/J-SSOD route stays closed by mass and by orbit. |
+| H1e | Envelope X × Y × Z | 100 × 226 × 366 | mm | C (read) | `geometry.yaml` bus.size_m = [0.100, 0.226, 0.366] | Z = 366 mm is the CDS Rev 14.1 6U rail length (366.0 mm, Appendix B drawing CDS-14-007, read from the rendered page for the GenCube research) and matches the EXOpod 6UXL rail (365.9 mm); Exolaunch calls 340.5 mm its standard 6U [EXONOVA]. |
 | H2a | Ullage at BOL | 237.4 | cm³ | C | prop.yaml tank_volume_cm3 = 560, propellant 0.400 kg at 1240 kg/m³ | prop.yaml comment quotes 237 cm³. |
 | H2b | MEOP, hot case, gas only | 24.25 | bar abs | C | tank_pressure_bol_bar = 22.0; A2; X3 | Charles' law: 22.0 × 323.15/293.15. |
 | H2c | MEOP, hot case incl. liquid expansion (proposed MEOP) | 24.86 (346 psid) | bar abs | C | H2b + A3 | Liquid (322.6 cm³) grows 322.6 × 6e-4 × 30 = 5.8 cm³; ullage 237.4 → 231.6 cm³, ratio 1.025: 24.25 × 1.025 = 24.86. Above the MCS yellow limit 24.0 and below red 26.0 (`mcs/limits.yaml`), consistent with a pad-only excursion. |
@@ -73,12 +73,18 @@ Independent checks: Hohmann vs linear dv = v dr/(2r) (63.1 = 63.1 m/s); node-rat
 | iss.check_linear_400 | 63.1 | m/s | dv ~ v dr/(2r) at mean radius |
 | iss.plane_change_513 | 5918.0 | m/s | 2 v sin(di/2), di = 45.79 deg at 513 km |
 | iss.plane_change_ratio_to_vcirc | 0.778 | - |  |
-| prop.capability_blowdown | 65.8 | m/s | prop.yaml comment |
-| prop.total_required | 64.1 | m/s | prop.yaml comment |
-| prop.margin_blowdown | 1.7 | m/s | prop.yaml comment |
-| prop.biasing_line | 3.0 | m/s | SMA/LTAN biasing allocation, prop.yaml |
-| iss.raise400_fraction_of_capability | 95.9 | % |  |
-| iss.plane_change_over_capability | 90.0 | x |  |
+| prop.capability_ideal | 354.3 | m/s | Isp g0 ln(m_wet/m_dry), prop.yaml isp_s 1165 s; header quotes 354 m/s |
+| prop.capability_usable | 326.9 | m/s | prop.yaml header: after a 5 % residual and 848 x 12 mg start-up losses |
+| prop.total_required | 65.76 | m/s | prop.yaml header |
+| prop.disposal | 35.6 | m/s | prop.yaml header: 513 km -> 390 km perigee, 34.32 / 0.964 |
+| prop.margin_usable | 261.1 | m/s | usable capability - total required |
+| prop.biasing_line | 3.0 | m/s | SMA/LTAN biasing allocation, prop.yaml header |
+| prop.dv_per_20min_arc | 0.0776 | m/s | 0.8 mN x 1200 s / 12.378 kg; prop.yaml quotes 0.078 |
+| prop.cycles_budgeted | 848 | - | prop.yaml header (109 in the published ground qualification) |
+| iss.raise400_fraction_of_capability | 19.3 | % | of the usable 326.9 m/s |
+| iss.raise400_arcs | 814 | arcs | 20-min arcs, one per orbit; arc efficiency not applied (lower bound) |
+| iss.raise400_days | 54.0 | days | at one arc per orbit of the 513 km period |
+| iss.plane_change_over_capability | 18.0 | x | against the usable capability |
 | sso.node_rate | 0.9776 | deg/day | J2 secular, circular; Sun 0.9856 |
 | sso.node_drift_per_0.1deg_inc | 4.805 | deg/yr | d(Omega_dot)/di = 1.5 n J2 (R/a)^2 sin i |
 | sso.ltan_drift_per_0.1deg_inc | 19.2 | min/yr | 15 deg of node = 1 h |
@@ -90,6 +96,11 @@ Independent checks: Hohmann vs linear dv = v dr/(2r) (63.1 = 63.1 m/s); node-rat
 | sso.check_fd_alt | -1.808 | deg/yr | finite difference |
 | sso.dv_fix_0.1deg_inc | 13.3 | m/s | 2 v sin(0.05 deg) |
 | sso.dv_fix_10km | 5.52 | m/s | Hohmann 503 -> 513 km |
+| sso.arcs_fix_0.1deg_inc | 171 | arcs | 20-min arcs; lower bound, cross-track arcs centred on the nodes |
+| sso.arcs_fix_10km | 71 | arcs | 20-min arcs; lower bound |
+| sso.dv_fix_0.1deg_inc_pct_usable | 4.1 | % | of 326.9 m/s |
+| sso.dv_fix_10km_pct_usable | 1.7 | % | of 326.9 m/s |
+| sso.arcs_fix_0.1deg_inc_pct_cycles | 20.0 | % | of the 848 budgeted firing cycles |
 | beta.ltan_of_config_tle | 10.078 | h | RAAN 120.0 deg vs mean-Sun RA 148.84 deg |
 | beta.shadow_limit | 67.8 | deg | beta* = asin(R/r): no eclipse above |
 | beta.range_LTAN_9.0 | [34.8, 46.5] | deg | /beta/ over 2027; cylindrical eclipse fraction 0.314-0.347 |
@@ -101,7 +112,7 @@ Independent checks: Hohmann vs linear dv = v dr/(2r) (63.1 = 63.1 m/s); node-rat
 | beta.range_LTAN_12.0 | [0.0, 6.0] | deg | /beta/ over 2027; cylindrical eclipse fraction 0.376-0.376 |
 | beta.check_O1_10h | [20.8, 31.2] | deg | O1 NUMBER_LOG (SGP4 + conical): 20.8-31.2 |
 | price.reference_per_kg | 7000 | USD/kg | [SOA26]: from about $350k for about 50 kg |
-| price.eosat1_at_ref_rate | 86.8 | kUSD | 12.40 kg x reference rate |
+| price.eosat1_at_ref_rate | 86.6 | kUSD | 12.378 kg x reference rate |
 | price.slot_16kg_at_ref_rate | 112.0 | kUSD | if priced on the 6UXL slot allowance, not the actual mass |
 | prob.price_6U_12kg | 84.0 | kUSD |  |
 | prob.price_12U_24kg | 168.0 | kUSD |  |
@@ -203,14 +214,14 @@ Independent checks: own log-log integration 5.568 / 6.784 grms vs tool and publi
 | prob.flat_0.04_20_2000 | 8.9 | grms | sqrt(0.04 x 1980) |
 | prob.flat_tool_check | 8.9 | grms |  |
 | prob.two_launcher_envelope | 5.85 | grms | envelope of RPUG MPE and an illustrative second MPE (5.39 grms) |
-| qs.axial_force | 1216 | N | 12.40 kg x 10 g |
-| qs.lateral_force | 2067 | N | 12.40 kg x 17 g |
-| qs.rail_end_stress | 7.2 | MPa | four 6.5 x 6.5 mm rail ends; S1 H6.7 7.20 MPa |
+| qs.axial_force | 1214 | N | 12.378 kg x 10 g |
+| qs.lateral_force | 2064 | N | 12.378 kg x 17 g |
+| qs.rail_end_stress | 7.18 | MPa | four 6.5 x 6.5 mm rail ends; S1 H6.7 7.20 MPa |
 | qs.rail_end_MoS_yield | 41.0 | - | [ASSUMPTION sy = 503 MPa, 7075 typical]; yield design factor 1.65 (S1 H6.2); agrees with S1 H6.7 MoS_y = 41 |
 | qs.rail_end_ratio_unfactored | 69.0 | - | allowable/applied - 1 without factors |
 | qs.lateral_over_clamp_min | 1.44 | - | lateral limit load / EXOpod 6U clamp force at minimum rail size (1431 N) |
 | qs.lateral_over_clamp_max | 0.47 | - | at maximum rail size (4365 N) |
-| prob.axial_per_rail | 304 | N |  |
+| prob.axial_per_rail | 303 | N |  |
 | sine.disp_peak_1.5g_5Hz | 14.9 | mm | x = a/(2 pi f)^2 |
 | sine.disp_peak_1.5g_10Hz | 3.73 | mm | x = a/(2 pi f)^2 |
 | sine.disp_peak_1.5g_100Hz | 0.04 | mm | x = a/(2 pi f)^2 |
@@ -246,14 +257,16 @@ Independent checks: mass margins reproduce NUMBERS H1b-H1d; CG utilisation repro
 
 | Key | Value | Unit | Inputs / note |
 |---|---|---|---|
-| mass.wet | 12.4 | kg | prop.yaml |
-| mass.margin[CDS 6U] | -0.4 | kg | -3.3 % of 12.0 kg |
-| mass.margin[EXOpod Nova 6U] | 1.6 | kg | +11.4 % of 14.0 kg |
-| mass.margin[EXOpod Nova 6UXL] | 3.6 | kg | +22.5 % of 16.0 kg |
-| mass.margin[J-SSOD W6U] | -5.6 | kg | -82.4 % of 6.8 kg |
-| mass.margin[J-SSOD 1.33 kg/U x 6] | -4.42 | kg | -55.4 % of 7.98 kg |
+| mass.wet | 12.378 | kg | prop.yaml |
+| mass.margin[CDS 6U] | -0.378 | kg | -3.2 % of 12 kg |
+| mass.margin[EXOpod Nova 6U] | 1.622 | kg | +11.6 % of 14 kg |
+| mass.margin[EXOpod Nova 6UXL] | 3.622 | kg | +22.6 % of 16 kg |
+| mass.margin[J-SSOD W6U 366.0 mm] | -1.578 | kg | -14.6 % of 10.8 kg |
+| mass.margin[J-SSOD W6U 340.5 mm] | -2.178 | kg | -21.4 % of 10.2 kg |
+| mass.margin[J-SSOD in-line 6U, 1.33 kg/U x 6] | -4.398 | kg | -55.1 % of 7.98 kg |
 | env.size | [100.0, 226.0, 366.0] | mm | geometry.yaml |
-| env.Z_minus_6U_rail | 25.5 | mm | EXOpod 6U rail 340.5 mm |
+| env.Z_minus_6U_rail | 25.5 | mm | EXOpod 6U rail 340.5 mm (Exolaunch naming; CDS Rev 14.1 6U is 366.0 mm) |
+| env.Z_minus_CDS_6U | 0.0 | mm | CDS Rev 14.1 Appendix B drawing CDS-14-007: 6U rail 366.0 mm |
 | env.Z_minus_6UXL_rail | 0.1 | mm | 6UXL 365.9 mm, tolerance +-0.5 mm |
 | env.Y_minus_rail_width | -0.3 | mm | EXOpod rail width 226.3 +-0.1 mm (geometry.yaml value rounded) |
 | env.rail_standoff_Y | 6.4 | mm | (226.3 - 213.5)/2, rail width seen from the +-Y faces |
@@ -264,16 +277,16 @@ Independent checks: mass margins reproduce NUMBERS H1b-H1d; CG utilisation repro
 | cg.wet | [0.0, -5.1, 0.4] | mm | S1 E-10 |
 | cg.box_EOSAT_axes | [20.0, 45.0, 70.0] | mm | CDS Table 2 and EXOpod Table 2 mapped |
 | cg.utilisation | [0.0, 11.3, 0.6] | % |  |
-| prob.cg_shift_battery_30mm | 1.45 | mm | 0.60 kg x 30 mm / 12.40 kg |
-| cg.dry_z_shift | -1.73 | mm | propellant at z = +52 mm (S1 E-10) removed; S1 H1b.2 gives -1.7 mm |
+| prob.cg_shift_battery_30mm | 1.45 | mm | 0.60 kg x 30 mm / 12.378 kg |
+| cg.dry_z_shift | -1.64 | mm | propellant at z = +52 mm (S1 E-10) removed; S1 H1b.2 gives -1.7 mm |
 | I.config_diag | [0.18, 0.15, 0.06] | kg m2 | aocs.yaml |
 | I.uniform_box | [0.185, 0.144, 0.061] | kg m2 | m/12 (b^2 + c^2), 12.0 kg |
-| ej.momentum | 18.6 | kg m/s | 12.40 kg x 1.5 m/s |
-| ej.kinetic_energy | 13.95 | J |  |
+| ej.momentum | 18.6 | kg m/s | 12.378 kg x 1.5 m/s |
+| ej.kinetic_energy | 13.93 | J |  |
 | ej.distance_120s | 180 | m | straight-line, before orbital effects |
 | ej.distance_1800s_straight | 2700 | m | straight-line; Ch 13 CW gives 4 962 m along-track |
 | tip.offset_in_XY | 5.1 | mm |  |
-| tip.unguided_bound | 30.2 | deg/s | omega = m v e / I_xx, whole impulse unguided |
+| tip.unguided_bound | 30.1 | deg/s | omega = m v e / I_xx, whole impulse unguided |
 | tip.guided_fraction_for_10dps | 0.33 | - | fraction of the impulse acting after the rails release that gives 10 deg/s |
 | tip.H_at_10dps_about_X | 0.0314 | N m s |  |
 | tip.H_vs_wheel_axis_capacity | 0.8 | x | against 0.037 N m s per X/Y axis of the wheel pyramid (aocs.yaml comment) |
@@ -312,7 +325,7 @@ Script: `analysis/ch05_icd.py` (run 2026-12-03; output `ch05_results.json`, tabl
 |---|---|---|---|---|---|
 | ICD lines generated | 29 | lines | C | configs + X1–X10 | Count of Table 5.3 rows in chapter |
 | Open items TBD / TBC / non-compliant | 4 / 6 / 1 | items | C | status column | Hand count of Table 5.3 |
-| Wet mass | 12.40 | kg | C | prop.yaml 12.0 + 0.400 | O1 NUMBER_LOG 12.4 kg; H1a |
+| Wet mass | 12.378 | kg | C | prop.yaml 12.0 + 0.378 | O1 NUMBER_LOG 12.4 kg (before iodine); H1a |
 | Battery capacity | 3.47 | Ah | C | 100 Wh / 28.8 V | 3.47 × 28.8 = 99.9 Wh |
 | Cell window (8S) | 3.00–4.20 | V/cell | C | 24.0–33.6 V / 8 | Standard 18650 Li-ion window (limiting-case plausibility) |
 | S-band EIRP LOW / NOM / HIGH | 3.0 / 6.0 / 10.0 | dBW | C | eirp_dbw 3.0 @ 2 W, 1/2/5 W, 3 dBi | Second route: 2 W × 1.995 = 3.99 W → 6.01 dBW |
@@ -322,7 +335,7 @@ Script: `analysis/ch05_icd.py` (run 2026-12-03; output `ch05_results.json`, tabl
 | Deliverable dates | L-15, -14, -8, -3, -1 M | months | A | planning assumptions (undated in RPUG Table G-3) | — |
 | Deliverable dates | L-6, -5, -2 M | months | C (read) | [SXRPUG] Table G-3, §9.5.7 | — |
 | P5.2 EIRP 0.5 W, 0 dBi | −3.0 | dBW | C | — | 10 log10 0.5 = −3.01 |
-| P5.3 new mass / margin 6UXL / margin CDS | 12.65 / 3.35 / −0.65 | kg | C | +0.25 kg | hand subtraction |
+| P5.3 new mass / margin 6UXL / margin CDS | 12.63 / 3.37 / −0.63 | kg | C | +0.25 kg | hand subtraction |
 | P5.3 final tolerance ±1 % / ratio | 0.124 / 2.0 | kg / – | C | RPUG G-3 | 0.25/0.124 = 2.02 |
 | P5.5 months to empty / rate for 9 months / open after 3 / target after 3 | 12 / 4.67 / 18 / 16.0 | – | C | 24 items, −4 +2 per month | closed form 24/(4−2) = 12 |
 | P5.6 days before launch | 183 / 61 / 60 | days | C | 30.44 d/month | hand multiplication |
@@ -341,9 +354,9 @@ are illustrative.
 | Quantity | Value | Unit | Label | Inputs | Independent check |
 |---|---|---|---|---|---|
 | Price per kg, SOA26 point | 7000 | USD/kg | C | 350k / 50 kg [SOA26] | hand division |
-| Pro-rata 12.40 kg / 16.0 kg | 86 800 / 112 000 | USD | C | 7000 × m | hand |
+| Pro-rata 12.378 kg / 16.0 kg | 86 600 / 112 000 | USD | C | 7000 × m | hand (86 646 before rounding to hundreds) |
 | Slot price mean | 300 000 | USD | A | A6-1 | (200+300+400)/3 |
-| Slot / pro-rata (mode) | 3.5 | × | C | 300k / 86.8k | hand 3.46 |
+| Slot / pro-rata (mode) | 3.5 | × | C | 300k / 86.6k | hand 3.46 |
 | Payments | 30k, 60k, 90k, 90k, 30k (cum. 30k, 90k, 180k, 270k, 300k) | USD | C | A6-1, A6-2 | sums to 300k (assert) |
 | Paid before shipment (L-2 M) | 180 000 | USD | C | first three payments | 60 % × 300k |
 | Margin readiness → delivery | 2.03 | months | C | 4.0 − 60/30.44 | hand |
@@ -639,14 +652,14 @@ Run 2026-12-03, Python 3 with numpy, scipy, PyYAML; inputs read from `sim/config
 
 ### Inputs and assumptions
 - [SXRPUG] Table 4-6 MPE breakpoints (20 0.01, 50 0.015, 700 0.015, 800 0.03, 925 0.03, 2000 0.00644 g2/Hz); GEVS workmanship (20 0.01, 80 0.04, 500 0.04, 2000 0.01); Tables 6-1/6-2; App. G mass tolerances +-15 % / +-1 %.
-- `prop.yaml` masses (12.40 kg wet); [CDS14] 12.00 kg; [EXONOVA] 16.0 kg, CG guideline +-45/+-20/+-70 mm.
+- `prop.yaml` masses (12.378 kg wet); [CDS14] 12.00 kg; [EXONOVA] 16.0 kg, CG guideline +-45/+-20/+-70 mm.
 - A12: three load cells at 120 deg on r = 0.20 m, sigma_F = 0.05 N.
 
 ### Independent checks
 - grms closed form vs `tools/testlevels` (5.568, 6.784 grms) and exact envelope 8.189 grms vs 20 001-point trapezoid 8.19 grms; published 5.57 (RPUG) and 6.8 (GEVS). Envelope 8.19 grms equals the series-baseline protoflight level.
 - Worst margin -4.43 dB at 925 Hz (the baseline script now reports the same corner).
 - CG sigma closed form 0.101 mm vs Monte Carlo 0.10 mm (200 000 draws).
-- Mass by hand: 12.40 x 0.99 = 12.276; 16.0 - 12.524 = 3.476; 0.40/12.40 = 3.2 %.
+- Mass by hand: 12.378 x 0.99 = 12.254; 16.0 - 12.502 = 3.498; 0.378/12.378 = 3.1 % (3.2 % of the 12.00 kg limit).
 - VCD counts computed from the same REQS list that prints Table 11.2.
 
 ### Values
@@ -662,14 +675,14 @@ Run 2026-12-03, Python 3 with numpy, scipy, PyYAML; inputs read from `sim/config
 | `grms_envelope_GEVS_MPE` | 6.94 | grms | `ch11_vcd.py` | trapezoid, 20 001 points; testlevels exact envelope 6.938 |
 | `grms_envelope_GEVS_MPE+3dB` | 8.19 | grms | `ch11_vcd.py` | trapezoid, 20 001 points; testlevels exact envelope 8.189 |
 | `PF_random_duration_total` | 3 | min | `ch11_vcd.py` | 1 min per axis x 3 axes (Tables 6-1, 6-2) |
-| `m_wet` | 12.4 | kg | `ch11_vcd.py` | H1a |
+| `m_wet` | 12.378 | kg | `ch11_vcd.py` | H1a |
 | `mass_tol_final` | 0.124 | kg | `ch11_vcd.py` | +-1 % (flyaway >= 10 kg) |
 | `mass_tol_kickoff` | 1.86 | kg | `ch11_vcd.py` | +-15 % CBE |
-| `m_wet_low_1pct` | 12.276 | kg | `ch11_vcd.py` | still above CDS 12.00 kg |
-| `CDS_excess_at_low_bound` | 0.276 | kg | `ch11_vcd.py` |  |
-| `EXONOVA_margin_at_high_bound` | 3.476 | kg | `ch11_vcd.py` |  |
-| `CDS_needed_meas_error` | 3.2 | % | `ch11_vcd.py` | error that would hide the exceedance |
-| `weigh_W` | 121.6 | N | `ch11_vcd.py` |  |
+| `m_wet_low_1pct` | 12.254 | kg | `ch11_vcd.py` | still above CDS 12.00 kg |
+| `CDS_excess_at_low_bound` | 0.254 | kg | `ch11_vcd.py` |  |
+| `EXONOVA_margin_at_high_bound` | 3.498 | kg | `ch11_vcd.py` |  |
+| `CDS_needed_meas_error` | 3.1 | % | `ch11_vcd.py` | error that would hide the exceedance |
+| `weigh_W` | 121.4 | N | `ch11_vcd.py` |  |
 | `sigma_cg_x_cells` | 0.101 | mm | `ch11_vcd.py` | r sqrt(1.5) sigma_F / W, CG at centre |
 | `sigma_cg_y_cells` | 0.101 | mm | `ch11_vcd.py` |  |
 | `sigma_cg_x_MC` | 0.1 | mm | `ch11_vcd.py` | 200 000 draws |
@@ -950,9 +963,10 @@ Scripts: `analysis/appA_icd.py` (ICD and compliance matrix, from `ch05_icd.py` a
 
 | Module | Case | Expected | Obtained | Tolerance | Pass |
 |---|---|---|---|---|---|
-| dispenser | EOSAT-1 margin to CDS Rev 14.1 6U (12.00 kg) | -0.4 | -0.4 | 0.005 kg | True |
-| dispenser | EOSAT-1 margin to EXOpod Nova 6UXL (16.0 kg) | 3.6 | 3.6 | 0.005 kg | True |
-| dispenser | EOSAT-1 margin to J-SSOD W6U (6.8 kg) | -5.6 | -5.6 | 0.005 kg | True |
+| dispenser | EOSAT-1 margin to CDS Rev 14.1 6U (12.00 kg) | -0.378 | -0.378 | 0.005 kg | True |
+| dispenser | EOSAT-1 margin to EXOpod Nova 6UXL (16.0 kg) | 3.622 | 3.622 | 0.005 kg | True |
+| dispenser | EOSAT-1 margin to J-SSOD W6U, 366.0 mm (10.8 kg) | -1.578 | -1.578 | 0.005 kg | True |
+| dispenser | J-SSOD W6U 366.0 mm limit from the 115 kg/m2 ballistic number, truncated | 10.8 | 10.8 | 0.001 kg | True |
 | dispenser | Z length minus 6UXL rail (365.9 mm), within +-0.5 mm | 0.1 | 0.1 | 0.05 mm | True |
 | dispenser | CG offset in EOSAT-1 Y (5.1 mm) against the mapped +-45 mm box, utilisation | 11.3 | 11.3 | 0.05 % | True |
 | pressure | Blowdown end pressure reproduces prop.yaml 9.33 bar | 9.33 | 9.33 | 0.005 bar | True |
@@ -980,3 +994,30 @@ ICD lines 36; status {'value': 22, 'TBC': 11, 'TBD': 2, 'non-compliant': 1}; com
 - SoC at final charge / at separation: TBC / 90 / TBC → 93 / 90 / TBC (V2-DR-09) (final charge 93 % for 90 % at separation after 60 d)
 - Charging through the dispenser: none / value → access windows only, by a person (no umbilical) / value (Ch 12 campaign)
 - First RF emission after separation: 31.67 / non-compliant (V2-DR-16), unchanged; source now names the Ch 10 timer analysis
+
+## 2026-12-15 — values added or corrected from the GenCube review
+
+Computed values are in the blocks above (H1, Chapter 1, Chapter 3, Chapter 4, Chapter 11, Appendix D), regenerated
+from the scripts on this date. The table below lists quoted values with their source and reading status. "Extracted"
+means read by text extraction for the GenCube research (files 03, 04, 11) and not yet checked against the PDF;
+"direct" means read from the PDF itself (file 14).
+
+| ID | Quantity | Value | Source | Status | Used in |
+|---|---|---|---|---|---|
+| Q-01 | J-SSOD W6U mass limit at 340.5 mm / 366.0 mm | 10.2 / 10.8 kg | JAXA JX-ESPC-101133-E Rev E, clause 2.1.5(1) | direct | Ch 1, Ch 4, H1d, Appendix D |
+| Q-02 | J-SSOD ballistic-number limit | 115 kg/m², Cd 2, mean of three face areas | same, clause 2.1.5(2) | direct | Ch 4 Table 4.2 note; baseline check |
+| Q-03 | CDS Rev 14.1 rail length, 6U and 12U / 3U | 366.0 / 340.5 mm | CDS Rev 14.1 Appendix B drawings CDS-14-007, -008, -004 | direct (rendered pages) | Ch 4 §4.2.3, §4.9 |
+| Q-04 | Exolaunch rail length names | 340.5 mm "6U", 365.9 mm "6UXL" | EXOpod Nova User Manual Rev 1.2, Table 1 | direct | Ch 4 |
+| Q-05 | CSD tab length, 3U/6U/12U | 361 to 366 mm | PSC 2002367 Rev F, parameter table | direct | Ch 4 §4.3 |
+| Q-06 | NRCSD mass 1U / 2U / 3U; double-wide 6U | 2.40 / 3.60 / 4.80 kg; 12.0 kg | NR-NRCSD-S0003; NR-NRCSD-S0002 Rev A | extracted; S0002 through a stored copy | Ch 4 Table 4.4 |
+| Q-07 | NRCSD rail edge radius; double-wide 6U rail length | 0.5 ± 0.1 mm; 366 mm +0/−65 | same | extracted | Table 4.4 |
+| Q-08 | NRCSD random test, soft-stowed / hard-mounted | 5.76 / 9.47 grms, 60 s per axis | NR-NRCSD-S0003 | extracted | Table 4.4 |
+| Q-09 | J-SSOD random test by cargo vehicle | 2.44 to 4.05 grms, 60 s per axis | JX-ESPC-101133-E | extracted (grms only) | Table 4.4 |
+| Q-10 | Nanoracks safety data packages | L-10, L-7, L-4 months | NR-NRCSD-S0003 template schedule | extracted | Table 4.4 |
+| Q-11 | JSC 20793 propagation trigger | 80 Wh | JSC 20793 Rev D §5.1.5.1 | extracted | Ch 4 §4.4.1 |
+| Q-12 | 6U specification ceiling on stored chemical energy | 100 Wh | CP-6UCDS-1.0 §3.1.5 | extracted; to be read and confirmed with the launch provider | Ch 7, Ch 8, V2-DR-21 |
+| Q-13 | Battery energy by S3's arithmetic | 3.5 Ah × 28.8 V = 100.8 Wh; 0.8 Wh over | S3 Chapter 6; owner ruling 5 of 15 December 2026 | arithmetic | Ch 8, V2-DR-21 |
+| Q-14 | Catalogue lead times, structure / electric thruster | 4 to 6 weeks / 16 weeks | CubeSatShop product pages, stored copies of unknown date | extracted; indicative only | Ch 6 §6.6.4 |
+| Q-15 | ISED application: latest date / ITU-preferred plan | 186 / 547 days before launch | L1 §1.6 | cross-volume | Ch 14, Appendix B |
+| Q-16 | Environmental verification report date in the guide | L-2 months | SpaceX guide v11 Table G-3 | extracted; to be confirmed | Appendix B |
+| Q-17 | EOSAT-1 against the Nanoracks double-wide limit | 12.378 − 12.0 = 0.378 kg over | H1a; Q-06 | arithmetic | Ch 4 §4.4.1 |

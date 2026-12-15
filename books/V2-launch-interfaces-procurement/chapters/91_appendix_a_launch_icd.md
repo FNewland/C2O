@@ -27,7 +27,7 @@ Chapter 5 generated 29 lines with 4 TBD, 6 TBC and one non-compliance. The later
 
 | Section | Parameter | Value | Unit | Source | Owner | Status |
 |---|---|---|---|---|---|---|
-| Mechanical | Launch (wet) mass | 12.40 | kg | prop.yaml sc_dry_mass_kg + propellant_mass_kg | EOSAT-1 systems | value |
+| Mechanical | Launch (wet) mass | 12.378 | kg | prop.yaml sc_dry_mass_kg + propellant_mass_kg | EOSAT-1 systems | value |
 | Mechanical | Mass allowance of slot (EXOpod Nova 6UXL) | 16.0 | kg | [EXONOVA] Table 1; X1 | Integrator | value |
 | Mechanical | Envelope X × Y × Z (stowed) | 100 × 226 × 366 | mm | geometry.yaml bus.size_m | EOSAT-1 structures | value |
 | Mechanical | Centre of gravity (stowed, wet) | 0.0 / -5.1 / 0.4 | mm | Ch 4 from S1 E-10; measure at the integrator (Ch 11) | EOSAT-1 structures | TBC |
@@ -48,12 +48,12 @@ Chapter 5 generated 29 lines with 4 TBD, 6 TBC and one non-compliance. The later
 | RF | RF inhibits | 3 (X2); timer not counted | – | [CDS14] 2.3.7 | EOSAT-1 TT&C | TBC |
 | Timers | Deployables timer | 1800 | s | simulation.yaml phases.separation_timer_s | EOSAT-1 software | value |
 | Timers | First RF emission after separation | 31.67 | min | H4b; Ch 10 | EOSAT-1 software | non-compliant (V2-DR-16) |
-| Propulsion | Propellant / load | LMP-103S, 0.400 | kg | prop.yaml | EOSAT-1 propulsion | value |
-| Propulsion | Tank volume / pressure at load | 560 / 22.0 | cm³ / bar | prop.yaml | EOSAT-1 propulsion | value |
-| Propulsion | MEOP (hot case 50 °C) | 24.86 | bar abs | H2c; X3 | EOSAT-1 propulsion | TBC |
-| Propulsion | Propellant-release inhibits | 3 (X4) | – | [CDS14] 2.1.4; [SXRPUG] 5.5.7 | EOSAT-1 propulsion | TBC |
+| Propulsion | Propellant / load | iodine (solid), 0.378 | kg | prop.yaml | EOSAT-1 propulsion | value |
+| Propulsion | Pressure vessel | none (iodine vapour ≤ 12.1 kPa at 113.7 °C) | – | prop.yaml vapour fit; S5 Ch 16 | EOSAT-1 propulsion | value |
+| Propulsion | Thruster temperature limit, non-operating | +50 (listed operating maximum; storage limit not published) | °C | supplier listing; V2-DR-11; S2-DR-19 | EOSAT-1 propulsion | TBC |
+| Propulsion | Propellant-release inhibits | per the iodine hazard report (Ch 7, H-03, H-03a) | – | [CDS14] 2.1.4; [SXRPUG] 5.5.7 | EOSAT-1 propulsion | TBC |
 | Thermal/contam. | Outgassing TML / CVCM | ≤ 1.0 / ≤ 0.1 | % | [CDS14] 2.1.7 | EOSAT-1 PA | TBC |
-| Thermal/contam. | Max predicted tank and battery temperature in dispenser | 50 (tank, X3) / TBD (battery) | °C | X3; S2 | EOSAT-1 thermal | TBD |
+| Thermal/contam. | Max predicted thruster and battery temperature in dispenser | 50 (thruster, X3 hot case) / TBD (battery) | °C | X3; S2 | EOSAT-1 thermal | TBD |
 | Operations | Separation state vector format | OPM (CCSDS 502.0-B-3) | – | [SXRPUG] App. E; [CCSDS502] | Launch provider | value |
 | Operations | 18 SDS registration | by L-2 months | – | [SXRPUG] 9.5.7 | EOSAT-1 operations | value |
 | Electrical | Separation-SoC floor (planning) | 84 | % | Ch 13 §13.6.3; Ch 12 §12.6.2 | EOSAT-1 operations | value |
@@ -90,7 +90,7 @@ Table A.2 reprints the first twenty lines of the compliance matrix of Chapter 2 
 | L-12 | RPUG Table 6-2 | Random vibration of a flown CubeSat not below the MPE, 1 min per axis | Protoflight 8.19 grms planned (series baseline) | T | Compliant: test level above MPE 5.57 grms |
 | L-13 | RPUG Table 4-1 | Quasi-static 10 g axial, 17 g lateral (dispenser assembly) | 12.378 kg at the CG | A | Compliant per S1 rail and structure margins (Ch 3) |
 | L-14 | RPUG Table 4-2 | Sine MPE 1.4 g axial, 1.5 g lateral, 5-100 Hz | First mode goal 100 Hz (S1 E-07) | A, T | Compliant if survey confirms first mode above 100 Hz |
-| L-15 | RPUG Table 4-5 | Shock: LV environment and separation-system limit | Verified by analysis and similarity (S1 E-05) | A | Open: dispenser shock data to be obtained |
+| L-15 | RPUG Table 4-5 | Shock: LV environment and separation-system limit | No system shock test; random-test spectrum as an equivalent SRS compared with the interface spectrum (S1 E-05); basis to be checked against RPUG 6.1 | T, A | Open: dispenser shock data to be obtained; decision not to run the advised test to be put to the provider |
 | L-16 | RPUG 4.1.8 | Fairing pressure decay 2.8 kPa/s nominal (4.5 kPa/s up to 5 s) | Vent paths for internal volumes | A | Open: venting analysis (Ch 3) |
 | L-17 | RPUG Table 4-12 | Processing 15-25 C, 30-65 % RH; pad 15-30 C, 0-65 % RH | Battery and imager storage limits | A, I | Compliant: inside S2/S3 storage ranges (to confirm) |
 | L-18 | RPUG Table 5-7 | Pressure vessel if > 20 000 J or MEOP > 6.9 barD | MEOP 24.86 bar abs, energy 863 J (N2) | A | Pressure vessel by MEOP: full PV process applies (Ch 9) |

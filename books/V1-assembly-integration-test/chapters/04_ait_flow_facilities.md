@@ -222,6 +222,8 @@ Long tests need shifts. The EOSAT-1 thermal-vacuum campaign runs continuously fo
 
 *[Source: durations are stated planning assumptions; TVAC from Chapter 3; analysis/ch04_ait_schedule.py]*
 
+Activity A01 is more than unpacking. Chapter 8 §8.1.3 lists what incoming acceptance of a bought unit checks, from the option sheet as built to the grounding measurement that sets the unit's isolation criterion, and §8.1.4 adds the battery.
+
 *Method.* The critical-path method (CPM). The forward pass sets each activity's early start to the latest early finish of its predecessors, $ES_j = \max_{i \to j} EF_i$, with $EF_j = ES_j + d_j$; the project duration $T$ is the largest early finish. The backward pass sets each activity's late finish to the earliest late start of its successors, $LF_i = \min_{i \to j} LS_j$ (with $LF = T$ for the last activities), and $LS_i = LF_i - d_i$. The total float is $TF_i = LS_i - ES_i$, the time an activity can slip without delaying the end. Activities with zero float form the critical path.
 
 ### 4.5.2 Critical path and float

@@ -8,16 +8,17 @@ At the time of this edition `launchkit` is not built. `testlevels` is, and this 
 
 `analysis/appD_validation.py` runs the baseline script and reads the results of the chapter scripts, then evaluates each case against its expected value and tolerance. Table D.1 is its output.
 
-**Table D.1** — Validation cases for the `launchkit` modules and for `levels` through `c2o_testlevels`, with the reference implementation that ran each. All 20 cases pass.
+**Table D.1** — Validation cases for the `launchkit` modules and for `levels` through `c2o_testlevels`, with the reference implementation that ran each. All 21 cases pass.
 
 | Module | Case | Source of the expected value | Expected | Obtained | Tolerance | Run by |
 |---|---|---|---|---|---|---|
-| dispenser | EOSAT-1 margin to CDS Rev 14.1 6U (12.00 kg) | [CDS14] Table 1; H1b | −0.40 kg | −0.40 kg | 0.005 kg | `00_baseline_check` |
-| dispenser | Margin to EXOpod Nova 6UXL (16.0 kg) | [EXONOVA] Table 1; H1c | 3.60 kg | 3.60 kg | 0.005 kg | `00_baseline_check` |
-| dispenser | Margin to J-SSOD W6U (6.8 kg) | [JSSOD]; H1d | −5.60 kg | −5.60 kg | 0.005 kg | `00_baseline_check` |
+| dispenser | EOSAT-1 margin to CDS Rev 14.1 6U (12.00 kg) | [CDS14] Table 1; H1b | −0.378 kg | −0.378 kg | 0.005 kg | `00_baseline_check` |
+| dispenser | Margin to EXOpod Nova 6UXL (16.0 kg) | [EXONOVA] Table 1; H1c | 3.622 kg | 3.622 kg | 0.005 kg | `00_baseline_check` |
+| dispenser | Margin to J-SSOD W6U at 366.0 mm (10.8 kg) | [JSSOD-ICD 2.1.5]; H1d | −1.578 kg | −1.578 kg | 0.005 kg | `00_baseline_check` |
+| dispenser | J-SSOD W6U limit at 366.0 mm from the 115 kg/m² ballistic number, truncated to 0.1 kg | [JSSOD-ICD 2.1.5(2)] | 10.8 kg | 10.8 kg | exact | `00_baseline_check` |
 | dispenser | Bus length minus 6UXL rail (365.9 ± 0.5 mm) | [EXONOVA] Table 1 | 0.1 mm | 0.1 mm | 0.05 mm | `ch04_dispenser_fit` |
 | dispenser | CG offset in EOSAT-1 Y (5.1 mm) as a share of the mapped ±45 mm box | [CDS14] Table 2, [EXONOVA] Table 2 | 11.3 % | 11.3 % | 0.05 % | `ch04_dispenser_fit` |
-| pressure | Blowdown end pressure | `prop.yaml` 9.33 bar | 9.33 bar | 9.33 bar | 0.005 bar | `00_baseline_check` |
+| pressure | Blowdown end pressure of the former tank | former `prop.yaml` 9.33 bar (`_former_prop.py`) | 9.33 bar | 9.33 bar | 0.005 bar | `00_baseline_check` |
 | pressure | Isentropic energy below the expansion-to-vacuum bound | Analytic limit (Appendix C.2) | true | true | — | `00_baseline_check` |
 | pressure | Isentropic energy below the isothermal bound | Analytic limit (Appendix C.2) | true | true | — | `00_baseline_check` |
 | pressure | Threshold logic of the rideshare guide on three cases | [SXRPUG] Table 5-7 | 3 correct | 3 correct | exact | `appD_validation` |
@@ -37,7 +38,7 @@ At the time of this edition `launchkit` is not built. `testlevels` is, and this 
 
 ## D.2 What the cases test
 
-**dispenser.** The three mass cases are simple subtractions, and the point of them is the data: a dispenser library with each limit tied to the clause it comes from, so that a change in a dispenser's specification changes one line of YAML. The length and centre-of-gravity cases test the mapping between a dispenser's axes and the spacecraft's, which is where hand calculations go wrong: both share Z as the rail axis, but the dispenser's ±45 mm and ±20 mm limits apply to EOSAT-1's Y and X respectively (Chapter 4).
+**dispenser.** The three margin cases are simple subtractions, and the fourth recomputes the J-SSOD W6U limit from the document's own ballistic-number rule, and the point of them is the data: a dispenser library with each limit tied to the clause it comes from, so that a change in a dispenser's specification changes one line of YAML. The length and centre-of-gravity cases test the mapping between a dispenser's axes and the spacecraft's, which is where hand calculations go wrong: both share Z as the rail axis, but the dispenser's ±45 mm and ±20 mm limits apply to EOSAT-1's Y and X respectively (Chapter 4).
 
 **pressure.** The blowdown case checks the ideal-gas model against an independent number already in the configuration. The two bound cases check the stored-energy formula against its limits rather than against a single value, which catches a wrong exponent or a units slip. The threshold case feeds three combinations of MEOP and energy through the classification logic and checks that each lands in the right class; the last case inverts the problem and finds the load pressure that would keep EOSAT-1's tank under the 100 psid threshold. One case is still missing: a published worked stored-energy example from an open range-safety document, which this edition could not locate and verify.
 

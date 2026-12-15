@@ -7,14 +7,16 @@ Independent checks: mass margins reproduce NUMBERS H1b-H1d; CG utilisation repro
 
 | Key | Value | Unit | Inputs / note |
 |---|---|---|---|
-| mass.wet | 12.4 | kg | prop.yaml |
-| mass.margin[CDS 6U] | -0.4 | kg | -3.3 % of 12.0 kg |
-| mass.margin[EXOpod Nova 6U] | 1.6 | kg | +11.4 % of 14.0 kg |
-| mass.margin[EXOpod Nova 6UXL] | 3.6 | kg | +22.5 % of 16.0 kg |
-| mass.margin[J-SSOD W6U] | -5.6 | kg | -82.4 % of 6.8 kg |
-| mass.margin[J-SSOD 1.33 kg/U x 6] | -4.42 | kg | -55.4 % of 7.98 kg |
+| mass.wet | 12.378 | kg | prop.yaml |
+| mass.margin[CDS 6U] | -0.378 | kg | -3.2 % of 12 kg |
+| mass.margin[EXOpod Nova 6U] | 1.622 | kg | +11.6 % of 14 kg |
+| mass.margin[EXOpod Nova 6UXL] | 3.622 | kg | +22.6 % of 16 kg |
+| mass.margin[J-SSOD W6U 366.0 mm] | -1.578 | kg | -14.6 % of 10.8 kg |
+| mass.margin[J-SSOD W6U 340.5 mm] | -2.178 | kg | -21.4 % of 10.2 kg |
+| mass.margin[J-SSOD in-line 6U, 1.33 kg/U x 6] | -4.398 | kg | -55.1 % of 7.98 kg |
 | env.size | [100.0, 226.0, 366.0] | mm | geometry.yaml |
-| env.Z_minus_6U_rail | 25.5 | mm | EXOpod 6U rail 340.5 mm |
+| env.Z_minus_6U_rail | 25.5 | mm | EXOpod 6U rail 340.5 mm (Exolaunch naming; CDS Rev 14.1 6U is 366.0 mm) |
+| env.Z_minus_CDS_6U | 0.0 | mm | CDS Rev 14.1 Appendix B drawing CDS-14-007: 6U rail 366.0 mm |
 | env.Z_minus_6UXL_rail | 0.1 | mm | 6UXL 365.9 mm, tolerance +-0.5 mm |
 | env.Y_minus_rail_width | -0.3 | mm | EXOpod rail width 226.3 +-0.1 mm (geometry.yaml value rounded) |
 | env.rail_standoff_Y | 6.4 | mm | (226.3 - 213.5)/2, rail width seen from the +-Y faces |
@@ -25,16 +27,16 @@ Independent checks: mass margins reproduce NUMBERS H1b-H1d; CG utilisation repro
 | cg.wet | [0.0, -5.1, 0.4] | mm | S1 E-10 |
 | cg.box_EOSAT_axes | [20.0, 45.0, 70.0] | mm | CDS Table 2 and EXOpod Table 2 mapped |
 | cg.utilisation | [0.0, 11.3, 0.6] | % |  |
-| prob.cg_shift_battery_30mm | 1.45 | mm | 0.60 kg x 30 mm / 12.40 kg |
-| cg.dry_z_shift | -1.73 | mm | propellant at z = +52 mm (S1 E-10) removed; S1 H1b.2 gives -1.7 mm |
+| prob.cg_shift_battery_30mm | 1.45 | mm | 0.60 kg x 30 mm / 12.378 kg |
+| cg.dry_z_shift | -1.64 | mm | propellant at z = +52 mm (S1 E-10) removed; S1 H1b.2 gives -1.7 mm |
 | I.config_diag | [0.18, 0.15, 0.06] | kg m2 | aocs.yaml |
 | I.uniform_box | [0.185, 0.144, 0.061] | kg m2 | m/12 (b^2 + c^2), 12.0 kg |
-| ej.momentum | 18.6 | kg m/s | 12.40 kg x 1.5 m/s |
-| ej.kinetic_energy | 13.95 | J |  |
+| ej.momentum | 18.6 | kg m/s | 12.378 kg x 1.5 m/s |
+| ej.kinetic_energy | 13.93 | J |  |
 | ej.distance_120s | 180 | m | straight-line, before orbital effects |
 | ej.distance_1800s_straight | 2700 | m | straight-line; Ch 13 CW gives 4 962 m along-track |
 | tip.offset_in_XY | 5.1 | mm |  |
-| tip.unguided_bound | 30.2 | deg/s | omega = m v e / I_xx, whole impulse unguided |
+| tip.unguided_bound | 30.1 | deg/s | omega = m v e / I_xx, whole impulse unguided |
 | tip.guided_fraction_for_10dps | 0.33 | - | fraction of the impulse acting after the rails release that gives 10 deg/s |
 | tip.H_at_10dps_about_X | 0.0314 | N m s |  |
 | tip.H_vs_wheel_axis_capacity | 0.8 | x | against 0.037 N m s per X/Y axis of the wheel pyramid (aocs.yaml comment) |

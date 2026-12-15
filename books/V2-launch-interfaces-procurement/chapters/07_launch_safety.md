@@ -48,7 +48,7 @@ A lithium-ion battery stores its energy chemically and releases it as electrical
 
 $$E_{bat}=E_{Wh}\times 3600$$
 
-EOSAT-1's 100 Wh BPX pack holds 360 kJ when full and 324 kJ at the 90 % state of charge it carries at separation [`eps.yaml`; `simulation.yaml`]. The CDS notes that airline rules limit passengers' consumer lithium-ion batteries to 100 Wh each [CDS14]; the same threshold recurs in transport regulations (Chapter 8).
+EOSAT-1's 100 Wh BPX pack holds 360 kJ when full and 324 kJ at the 90 % state of charge it carries at separation [`eps.yaml`; `simulation.yaml`]. Revision 14.1 of the CDS mentions, in a note, the 100 Wh that airline rules allow for a passenger's consumer lithium-ion battery [CDS14]. The 6U specification that preceded it makes the same figure a requirement on total stored chemical energy [CDS6U 3.1.5, as read for this edition], and the threshold recurs in transport regulations. Chapter 8 takes up what that means for EOSAT-1's pack (finding V2-DR-21).
 
 ### 7.2.2 Stored mechanical energy: pressure and springs
 
@@ -352,6 +352,7 @@ Table 7.5 collects the chapter's main points.
 Keys refer to `SOURCES.md`.
 
 - [CDS14] Cal Poly CubeSat Program, *CubeSat Design Specification (1U–12U)*, Rev. 14.1, February 2022.
+- [CDS6U] The CubeSat Program, Cal Poly SLO, *6U CubeSat Design Specification*, Rev. 1.0, CP-6UCDS-1.0, 7 June 2018, clause 3.1.5.
 - [EXONOVA] Exolaunch, *EXOpod Nova User Manual*, Rev. 1.2, June 2024.
 - [NSTD871924] NASA, *NASA Payload Safety Requirements*, NASA-STD-8719.24 Rev. A, 30 March 2022.
 - [Q40] ECSS, *Space product assurance — Safety*, ECSS-Q-ST-40C Rev.1, 15 February 2017.

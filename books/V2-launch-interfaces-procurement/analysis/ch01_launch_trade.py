@@ -15,7 +15,8 @@ Computes every number Chapter 1 quotes:
   6. Problem answers (schedule risk, 3U re-weighting, 6U vs 12U price).
 
 Inputs: sim/configs/eosat1/orbit.yaml, subsystems/prop.yaml; [JSSOD] release orbit
-380-420 km x 51.6 deg and W6U 6.8 kg; [SOA26] Transporter reference price.
+380-420 km x 51.6 deg; W6U 10.2 kg (340.5 mm) and 10.8 kg (366.0 mm), JAXA JX-ESPC-101133
+Rev E clause 2.1.5; [SOA26] Transporter reference price.
 Run: python3 ch01_launch_trade.py   (stdlib + numpy + PyYAML)
 """
 import json
@@ -68,13 +69,27 @@ rec("iss.plane_change_513", round(dv_plane, 0), "m/s", "2 v sin(di/2), di = 45.7
 rec("iss.plane_change_ratio_to_vcirc", round(dv_plane / v_t, 3), "-", "")
 
 # ---- EOSAT-1 propulsion capability (prop.yaml comment numbers, read as constants)
-cap_mean, cap_blow, need = 66.9, 65.8, 64.1
-rec("prop.capability_blowdown", cap_blow, "m/s", "prop.yaml comment")
-rec("prop.total_required", need, "m/s", "prop.yaml comment")
-rec("prop.margin_blowdown", round(cap_blow - need, 1), "m/s", "prop.yaml comment")
-rec("prop.biasing_line", 3.0, "m/s", "SMA/LTAN biasing allocation, prop.yaml")
-rec("iss.raise400_fraction_of_capability", round(100 * hohmann(RE + 400e3, r_t) / cap_blow, 1), "%", "")
-rec("iss.plane_change_over_capability", round(dv_plane / cap_blow, 0), "x", "")
+# Iodine baseline since 4 December 2026. The budget lines are the prop.yaml header
+# comment's (held constants); the ideal capability is recomputed here as a check.
+G0 = 9.80665
+m_dry_c, m_prop_c = prop["sc_dry_mass_kg"], prop["propellant_mass_kg"]
+m_wet_c = m_dry_c + m_prop_c
+cap_ideal = prop["isp_s"] * G0 * math.log(m_wet_c / m_dry_c)
+cap_use, need, disposal = 326.9, 65.76, 35.60     # prop.yaml header: usable capability, total required, disposal
+rec("prop.capability_ideal", round(cap_ideal, 1), "m/s", "Isp g0 ln(m_wet/m_dry), prop.yaml isp_s 1165 s; header quotes 354 m/s")
+rec("prop.capability_usable", cap_use, "m/s", "prop.yaml header: after a 5 % residual and 848 x 12 mg start-up losses")
+rec("prop.total_required", need, "m/s", "prop.yaml header")
+rec("prop.disposal", disposal, "m/s", "prop.yaml header: 513 km -> 390 km perigee, 34.32 / 0.964")
+rec("prop.margin_usable", round(cap_use - need, 1), "m/s", "usable capability - total required")
+rec("prop.biasing_line", 3.0, "m/s", "SMA/LTAN biasing allocation, prop.yaml header")
+dv_arc = prop["thrust_n"] * 1200.0 / m_wet_c           # one 20-min arc at N1, BOL mass
+rec("prop.dv_per_20min_arc", round(dv_arc, 4), "m/s", "0.8 mN x 1200 s / 12.378 kg; prop.yaml quotes 0.078")
+rec("prop.cycles_budgeted", 848, "-", "prop.yaml header (109 in the published ground qualification)")
+dv_raise400 = hohmann(RE + 400e3, r_t)
+rec("iss.raise400_fraction_of_capability", round(100 * dv_raise400 / cap_use, 1), "%", "of the usable 326.9 m/s")
+rec("iss.raise400_arcs", round(dv_raise400 / dv_arc), "arcs", "20-min arcs, one per orbit; arc efficiency not applied (lower bound)")
+rec("iss.raise400_days", round(dv_raise400 / dv_arc * 2 * math.pi * math.sqrt(r_t ** 3 / MU) / 86400, 0), "days", "at one arc per orbit of the 513 km period")
+rec("iss.plane_change_over_capability", round(dv_plane / cap_use, 0), "x", "against the usable capability")
 
 # ---- SSO sensitivity
 n = math.sqrt(MU / r_t ** 3)
@@ -106,6 +121,11 @@ dv_inc01 = 2 * v_t * math.sin(di01 / 2)
 dv_h10 = hohmann(r_t - dh, r_t)
 rec("sso.dv_fix_0.1deg_inc", round(dv_inc01, 1), "m/s", "2 v sin(0.05 deg)")
 rec("sso.dv_fix_10km", round(dv_h10, 2), "m/s", "Hohmann 503 -> 513 km")
+rec("sso.arcs_fix_0.1deg_inc", round(dv_inc01 / dv_arc), "arcs", "20-min arcs; lower bound, cross-track arcs centred on the nodes")
+rec("sso.arcs_fix_10km", round(dv_h10 / dv_arc), "arcs", "20-min arcs; lower bound")
+rec("sso.dv_fix_0.1deg_inc_pct_usable", round(100 * dv_inc01 / cap_use, 1), "%", "of 326.9 m/s")
+rec("sso.dv_fix_10km_pct_usable", round(100 * dv_h10 / cap_use, 1), "%", "of 326.9 m/s")
+rec("sso.arcs_fix_0.1deg_inc_pct_cycles", round(100 * dv_inc01 / dv_arc / 848, 0), "%", "of the 848 budgeted firing cycles")
 
 # ---- beta angle range vs LTAN (low-precision Sun, year 2027)
 def sun_radec(jd):
@@ -159,7 +179,7 @@ rec("beta.check_O1_10h", [20.8, 31.2], "deg", "O1 NUMBER_LOG (SGP4 + conical): 2
 price, mass_ref = 350e3, 50.0
 rec("price.reference_per_kg", round(price / mass_ref), "USD/kg", "[SOA26]: from about $350k for about 50 kg")
 m_wet = prop["sc_dry_mass_kg"] + prop["propellant_mass_kg"]
-rec("price.eosat1_at_ref_rate", round(price / mass_ref * m_wet / 1e3, 1), "kUSD", "12.40 kg x reference rate")
+rec("price.eosat1_at_ref_rate", round(price / mass_ref * m_wet / 1e3, 1), "kUSD", "12.378 kg x reference rate")
 rec("price.slot_16kg_at_ref_rate", round(price / mass_ref * 16.0 / 1e3, 1), "kUSD",
     "if priced on the 6UXL slot allowance, not the actual mass")
 # problem 4: 6U (12 kg) and 12U (24 kg assumed)
@@ -172,7 +192,7 @@ routes = ["SSO rideshare, 6UXL dispenser", "Dedicated small launcher",
           "Secondary on another customer's SSO flight"]
 short = ["Rideshare", "Dedicated", "ISS", "Rideshare+OTV", "Secondary"]
 gates = {  # must-meet: orbit reachable with EOSAT-1's own delta-v; mass within a published limit
-    "ISS deployment (J-SSOD)": ["orbit: 51.6 deg, plane change 5.9 km/s", "mass: 12.40 > 6.8 kg"],
+    "ISS deployment (J-SSOD)": ["orbit: 51.6 deg, plane change 5.9 km/s", "mass: 12.378 > 10.8 kg (W6U at 366.0 mm, JX-ESPC-101133 Rev E 2.1.5)"],
 }
 criteria = ["Orbit and LTAN match", "Mass and envelope compliance", "Schedule certainty",
             "Price", "Hazard acceptance (prop., battery)", "Integration maturity"]

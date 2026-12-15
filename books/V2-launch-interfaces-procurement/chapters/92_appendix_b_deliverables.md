@@ -14,45 +14,47 @@ The launch provider's own deliverables table is the backbone. The SpaceX ridesha
 
 Table B.1 merges the three sources into one list against L-x.
 
-**Table B.1** — EOSAT-1 launch deliverables against L-x, merged from the launch provider's, the integrator's and the regulators' requirements. Ch: chapter of this volume that treats the item.
+**Table B.1** — EOSAT-1 launch deliverables against L-x, merged from the launch provider's, the integrator's and the regulators' requirements. Class: H hybrid, M per mission (explained below the table). Ch: chapter of this volume that treats the item.
 
-| L-x | Deliverable | From → to | Basis | Ch |
-|---|---|---|---|---|
-| L-15 M | Launch service agreement signed; technical points of contact named | Customer ↔ provider | Reference (Chapter 6 payment schedule); [SXRPUG] | 6 |
-| L-15 M | Insurance and liability positions agreed; cross-waivers to be signed | Customer ↔ provider | [SXRPUG]; Chapter 14 | 6, 14 |
-| L-14 M | Mission integration kick-off; export-control questionnaire | Customer → provider | Reference; [SXRPUG] | 5, 6 |
-| L-14 M | Containerised-slot status and random test level confirmed in writing | Provider, integrator → customer | Finding V2-DR-18 | 11 |
-| L-12 M | ICD issue 1, with TBD and TBC register | Customer ↔ integrator | Assumed (Chapter 5) | 5 |
-| L-12 M | ISED space station licence application filed | Customer → ISED | Assumed; [ISEDN2] conditions 10, 19.2 | 14 |
-| L-8 M | Mission integration analysis inputs: CAD (STEP), mass properties to ±15 %, dynamic model, electrical pin-out, transmitter data, environmental test approach | Customer → provider | Reference; [SXRPUG] | 2, 3, 5 |
-| L-8 M | Dispenser questionnaire; mass, CG, envelope and switch data | Customer → integrator | Assumed; [EXONOVA] | 4 |
-| L-7.4 M (L-225 d) | Remote sensing licence application complete | Customer → Minister (RSSSA) | [RSSSR] s. 7 (180 d) before the s. 22 report | 14 |
-| L-6 M | Range safety: declaration of hazardous systems and compliance letter against the range user's manual | Customer → provider | [SXRPUG] | 7, 8, 9 |
-| L-6 M | Safety data package: hazard reports for battery, pressure system and propellant, RF and deployables | Customer → provider | Reference; [SXRPUG], [NSTD871924] | 7 |
-| L-6 M | Debris assessment and disposal plan | Customer → provider, ISED | Assumed timing; [NSTD871914] format; [ISEDN2] cl. 15 | 14 |
-| L-6 M | ICD TBD and TBC items closed | Customer ↔ integrator | Assumed (Chapter 5 burn-down) | 5 |
-| L-6 M | Spacecraft ready (planned) | Customer | Finding V2-DR-07 | 6 |
-| L-5 M | Orbit selection | Provider → customer | [SXRPUG] | 1, 2 |
-| L-3 M | Final mass properties (±1 % for a 10 kg-plus spacecraft), environmental verification report, harness verification report | Customer → provider | Reference; [SXRPUG] | 11 |
-| L-3 M | Mission readiness review (customer-internal), compliance matrix and VCD closed or dispositioned | Customer | Reference (Chapter 11) | 11 |
-| L-3 M | Licences shown to the launch provider | Customer → provider | Assumed (Chapter 14) | 14 |
-| L-2 M | Ground operations plan and hazardous procedures (at least 45 d before hardware arrival) | Customer → provider | [SXRPUG] | 7, 12 |
-| L-2 M | Payload licensing certification letter with copies of licences | Customer → provider | [SXRPUG] | 14 |
-| L-60 d | Registration with the 18th Space Defense Squadron | Customer → 18 SDS | [SXRPUG]; [SDSHB] | 13, 14 |
-| L-60 d | ISED licence modified from pre-operational to operational | Customer → ISED | [ISEDN2] condition 9 | 14 |
-| L-60 d | Spacecraft shipped to the integrator, with battery test summary and export papers | Customer → integrator | X7; [CFR173185] (Chapter 8) | 12 |
-| L-56 to L-45 d | Arrival inspection and functional test record; fit-check record; wet mass and CG report | Customer → integrator | X7; [EXONOVA] | 11, 12 |
-| L-45 d | Remote sensing launch report | Customer → Minister | [RSSSR] s. 22(1) | 14 |
-| L-30 d | Close-out record: final charge, RBF removal, photographs, integrator's acceptance | Customer ↔ integrator | X7 (Chapter 12, Table 12.4) | 12 |
-| L-30 d | Hand-over package frozen | Launch team → operations | Chapter 13, Table 13.8 | 13 |
-| L-1 M | As-measured mass; encapsulation and launch readiness certificates | Provider, integrator | Reference; [SXRPUG] | 11 |
-| L-1 d | First-day predictions and silent-pass list issued to stations | Flight dynamics → stations | Chapter 13 | 13 |
-| L+0 | Deployer telemetry, separation time and state vector | Provider → customer | [SXRPUG]; [CCSDS502] | 13 |
-| After launch | Post-launch status brief | Provider → customer | [SXRPUG] | 13 |
-| Operational + 21 d | Remote sensing operational report | Customer → Minister | [RSSSR] s. 23(1) | 14 |
-| After launch | Registration with the United Nations through the State of registry | Canada → UN | [REGCONV]; assumed timing | 14 |
+| L-x | Deliverable | From → to | Basis | Class | Ch |
+|---|---|---|---|---|---|
+| L-15 M | Launch service agreement signed; technical points of contact named | Customer ↔ provider | Reference (Chapter 6 payment schedule); [SXRPUG] | M | 6 |
+| L-15 M | Insurance and liability positions agreed; cross-waivers to be signed | Customer ↔ provider | [SXRPUG]; Chapter 14 | M | 6, 14 |
+| L-14 M | Mission integration kick-off; export-control questionnaire | Customer → provider | Reference; [SXRPUG] | H | 5, 6 |
+| L-14 M | Containerised-slot status and random test level confirmed in writing | Provider, integrator → customer | Finding V2-DR-18 | M | 11 |
+| L-12 M | ICD issue 1, with TBD and TBC register | Customer ↔ integrator | Assumed (Chapter 5) | H | 5 |
+| L-12 M | ISED space station licence application filed | Customer → ISED | Assumed in this volume; L1 §1.6 derives the date (latest application 186 days before launch, or 547 days by the ITU's preferred publication date) and its plans govern; [ISEDN2] conditions 10, 19.2 | M | 14 |
+| L-8 M | Mission integration analysis inputs: CAD (STEP), mass properties to ±15 %, dynamic model, electrical pin-out, transmitter data, environmental test approach | Customer → provider | Reference; [SXRPUG] | H | 2, 3, 5 |
+| L-8 M | Dispenser questionnaire; mass, CG, envelope and switch data | Customer → integrator | Assumed; [EXONOVA] | H | 4 |
+| L-7.4 M (L-225 d) | Remote sensing licence application complete | Customer → Minister (RSSSA) | [RSSSR] s. 7 (180 d) before the s. 22 report | M | 14 |
+| L-6 M | Range safety: declaration of hazardous systems and compliance letter against the range user's manual | Customer → provider | [SXRPUG] | H | 7, 8, 9 |
+| L-6 M | Safety data package: hazard reports for battery, pressure system and propellant, RF and deployables | Customer → provider | Reference; [SXRPUG], [NSTD871924] | H | 7 |
+| L-6 M | Debris assessment and disposal plan | Customer → provider, ISED | Assumed timing; [NSTD871914] format; [ISEDN2] cl. 15 | H | 14 |
+| L-6 M | ICD TBD and TBC items closed | Customer ↔ integrator | Assumed (Chapter 5 burn-down) | M | 5 |
+| L-6 M | Spacecraft ready (planned) | Customer | Finding V2-DR-07 | M | 6 |
+| L-5 M | Orbit selection | Provider → customer | [SXRPUG] | M | 1, 2 |
+| L-3 M | Final mass properties (±1 % for a 10 kg-plus spacecraft), environmental verification report, harness verification report | Customer → provider | Reference, as the team's own date; the guide's date for the CubeSat environmental verification report, as read, is L-2 M `[TO BE CONFIRMED against SXRPUG Table G-3]` | M | 11 |
+| L-3 M | Mission readiness review (customer-internal), compliance matrix and VCD closed or dispositioned | Customer | Reference (Chapter 11) | M | 11 |
+| L-3 M | Licences shown to the launch provider | Customer → provider | Assumed (Chapter 14) | M | 14 |
+| L-2 M | Ground operations plan and hazardous procedures (at least 45 d before hardware arrival) | Customer → provider | [SXRPUG] | H | 7, 12 |
+| L-2 M | Payload licensing certification letter with copies of licences | Customer → provider | [SXRPUG] | M | 14 |
+| L-60 d | Registration with the 18th Space Defense Squadron | Customer → 18 SDS | [SXRPUG]; [SDSHB] | M | 13, 14 |
+| L-60 d | ISED licence modified from pre-operational to operational | Customer → ISED | [ISEDN2] condition 9 | M | 14 |
+| L-60 d | Spacecraft shipped to the integrator, with battery test summary and export papers | Customer → integrator | X7; [CFR173185] (Chapter 8) | H | 12 |
+| L-56 to L-45 d | Arrival inspection and functional test record; fit-check record; wet mass and CG report | Customer → integrator | X7; [EXONOVA] | M | 11, 12 |
+| L-45 d | Remote sensing launch report | Customer → Minister | [RSSSR] s. 22(1) | M | 14 |
+| L-30 d | Close-out record: final charge, RBF removal, photographs, integrator's acceptance | Customer ↔ integrator | X7 (Chapter 12, Table 12.4) | M | 12 |
+| L-30 d | Hand-over package frozen | Launch team → operations | Chapter 13, Table 13.8 | M | 13 |
+| L-1 M | As-measured mass; encapsulation and launch readiness certificates | Provider, integrator | Reference; [SXRPUG] | M | 11 |
+| L-1 d | First-day predictions and silent-pass list issued to stations | Flight dynamics → stations | Chapter 13 | M | 13 |
+| L+0 | Deployer telemetry, separation time and state vector | Provider → customer | [SXRPUG]; [CCSDS502] | M | 13 |
+| After launch | Post-launch status brief | Provider → customer | [SXRPUG] | M | 13 |
+| Operational + 21 d | Remote sensing operational report | Customer → Minister | [RSSSR] s. 23(1) | M | 14 |
+| After launch | Registration with the United Nations through the State of registry | Canada → UN | [REGCONV]; assumed timing | M | 14 |
 
 *[Source: [SXRPUG] deliverables tables as read in Chapter 5; [EXONOVA]; [CS101]; [ISEDN2]; [RSSSR]; [SDSHB]; EOSAT1_EXTENSIONS.md X7, X10; `analysis/ch05_icd.py`, `analysis/ch12_campaign.py`, `analysis/ch14_registration.py`]*
+
+The Class column sorts the list by how much of each deliverable is written afresh for a launch. A team's documents fall into three kinds. Generic documents describe the spacecraft design and are reissued unchanged while the design is unchanged: the CAD model, the structural and venting analyses, the materials list, the battery design description, the inhibit schematic and the design-level test reports. No dated row of Table B.1 is wholly of that kind, because each row is a submission to a named party for a named launch, but the rows marked H are hybrids, built from those generic documents with a mission-specific part added: the provider's template and clause numbers, the slot, the range, the destination. The rows marked M are per mission in full: measurements of the flight unit, licences, signed letters, dates and anything that depends on the orbit. The classification is this book's own reading of the list. Its use is in planning: a late H row is usually late in its mission-specific part, and the generic part can be finished long before the launch is known.
 
 ## B.3 Dependencies that set the critical path
 
@@ -60,7 +62,7 @@ Read top to bottom, Table B.1 hides the dependencies that make it hard. The chai
 
 **Mass properties to safety to campaign.** The mass properties at ±15 % (L-8 M) feed the provider's coupled-loads and separation analyses; the final ±1 % values (L-3 M) are the as-built check. Because EOSAT-1's wet mass is 0.378 kg over the CDS 6U figure, the waiver of Chapter 11 must be accepted before the final values are submitted, or the submission reopens the dispenser allocation (V2-DR-04).
 
-**Pressure system to safety data package.** The range-safety declaration at L-6 M needs the MEOP, the classification and the proof and burst factors of Chapter 9. EOSAT-1's MEOP rests on a hot-case temperature not yet bounded by analysis (V2-DR-11); if S2's analysis raises it, the tank's qualification evidence and the declaration change together, so the analysis has to land before L-6 M.
+**Propulsion to safety data package.** The range-safety declaration at L-6 M needs the propulsion hazards stated. For a pressurised system that means the MEOP, the classification and the proof and burst factors of Chapter 9. EOSAT-1's iodine thruster has no pressure vessel, and its declaration rests on the iodine hazard reports of Chapter 7 and on the unit's temperature limit against the dispenser's hot boundary, which S2's analysis has not yet bounded (V2-DR-11, S2-DR-19); that analysis has to land before L-6 M.
 
 **Inhibits to every safety item.** The inhibit architecture appears in the battery, RF, deployment and propellant hazard reports. The switch placement (V2-DR-12), the switch common cause (V2-DR-08) and the timer findings (V2-DR-15, V2-DR-16) all have to be closed, or dispositioned, before the hazard reports are frozen at L-6 M, and verified in the day-in-the-life test before the environmental verification report at L-3 M.
 
