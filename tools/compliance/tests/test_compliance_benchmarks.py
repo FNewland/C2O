@@ -58,7 +58,7 @@ def test_manifest_and_rule_sets():
             assert r.status in ("V", "C") and r.clause and r.requirement and r.requirement_fr
     ised = rl.load_rules("ised")
     assert "SMSE-009-26" in ised.document
-    assert {r.clause for r in ised.rules} == {"D6", "D9", "D10", "D11", "D15"}
+    assert {"D6", "D9", "D10", "D11", "D15"} <= {r.clause for r in ised.rules}
 
 
 def test_rule_evaluation():

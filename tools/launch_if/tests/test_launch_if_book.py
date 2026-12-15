@@ -26,17 +26,27 @@ def mp(repo):
 
 
 def test_h1_mass_margins(repo, fit):
-    """V2 H1 / Table 4.2 (00_baseline_check.py, ch04_dispenser_fit.py)."""
+    """V2 H1 / Table 4.2 (00_baseline_check.py, ch04_dispenser_fit.py), iodine baseline 12.378 kg.
+
+    The J-SSOD W6U row is the 10.8 kg limit for a 366.0 mm W6U (JX-ESPC-101133-E 2.1.5(1), owner
+    ruling 12 of 15 December 2026)."""
     c4 = book_json(repo, "ch04_results.json")
-    assert round(fit.data["mass"]["mass_kg"], 2) == book_value(repo, "baseline_results.json", "H1.wet_mass")
+    m = fit.data["mass"]["mass_kg"]
+    assert round(m, 3) == book_value(repo, "baseline_results.json", "H1.wet_mass") == c4["mass.wet"]["value"]
     want = {("cds-14.1", "6U"): "mass.margin[CDS 6U]", ("exopod-nova", "6U"): "mass.margin[EXOpod Nova 6U]",
-            ("exopod-nova", "6UXL"): "mass.margin[EXOpod Nova 6UXL]", ("jssod", "W6U"): "mass.margin[J-SSOD W6U]",
-            ("jssod", "6U"): "mass.margin[J-SSOD 1.33 kg/U x 6]"}
+            ("exopod-nova", "6UXL"): "mass.margin[EXOpod Nova 6UXL]",
+            ("jssod", "W6U-366"): "mass.margin[J-SSOD W6U 366.0 mm]",
+            ("jssod", "6U"): "mass.margin[J-SSOD in-line 6U, 1.33 kg/U x 6]"}
     got = {(x["dispenser"], x["slot"]): x for x in fit.data["mass_table"]}
     for k, key in want.items():
-        assert got[k]["margin_kg"] == pytest.approx(c4[key]["value"], abs=0.005), k
+        assert got[k]["margin_kg"] == pytest.approx(c4[key]["value"], abs=0.0005), k
         pct = float(c4[key]["note"].split(" %")[0])
         assert got[k]["margin_pct_of_limit"] == pytest.approx(pct, abs=0.05), k
+    w6u = got[("jssod", "W6U-366")]
+    assert w6u["limit_kg"] == 10.8 and round(w6u["margin_kg"], 3) == -1.578
+    # the 340.5 mm W6U row of the book against the data file (EOSAT-1 is 366.0 mm long)
+    assert load_dispenser("jssod").mass_limit("W6U-340").value - m == pytest.approx(
+        c4["mass.margin[J-SSOD W6U 340.5 mm]"]["value"], abs=0.0005)
 
 
 def test_ch04_envelope_and_cg(repo, fit):
@@ -66,7 +76,7 @@ def test_ch04_mass_properties(repo, mp):
     assert [round(x, 3) for x in mp.data["box_inertia_kgm2"]] == v("I.uniform_box")
     assert [round(x, 2) for x in mp.data["inertia_diag_kgm2"]] == v("I.config_diag")
     t = mp.data["tipoff"]
-    assert t["momentum_kg_m_s"] == pytest.approx(v("ej.momentum")) and t["kinetic_energy_j"] == pytest.approx(v("ej.kinetic_energy"))
+    assert round(t["momentum_kg_m_s"], 1) == v("ej.momentum") and round(t["kinetic_energy_j"], 2) == v("ej.kinetic_energy")
     assert round(t["closed_form_about_x_deg_s"], 1) == v("tip.unguided_bound")
     assert round(t["guided_fraction"], 2) == v("tip.guided_fraction_for_10dps")
     assert round(t["h_at_limit_x_nms"], 4) == v("tip.H_at_10dps_about_X")
@@ -79,22 +89,21 @@ def test_ch04_mass_properties(repo, mp):
 def test_ch04_disagreements(repo, mp):
     """Two small differences, both explained (README 'Disagreements with V2').
 
-    1. Dry-CG shift: V2 computes -m_p z_p / m_dry = -1.733 mm with the propellant at z = 52 mm
-       measured from the geometric centre, but the wet CG is at z = +0.4 mm, so the lever arm is
-       51.6 mm and the shift is -1.720 mm. The tool is right; both round to S1's -1.7 mm and the
-       dry CG (0.0, -5.3, -1.3) mm of V2 Table 4.1 is unchanged.
-    2. Tip-off bound: V2 uses I_xx alone (30.2 deg/s); aocs.yaml's inertia has products of inertia,
-       and the full-tensor solve gives 30.3 deg/s. The closed form reproduces V2 exactly.
+    1. Dry-CG shift: V2 computes -m_p z_p / m_dry = -1.638 mm with the 0.378 kg iodine load at
+       z = 52 mm measured from the geometric centre, but the wet CG is at z = +0.4 mm, so the
+       lever arm is 51.6 mm and the shift is -1.625 mm. The tool is right; both round to -1.6 mm.
+    2. Tip-off bound: V2 uses I_xx alone; aocs.yaml's inertia has products of inertia, and the
+       full-tensor solve differs by 0.1 deg/s. The closed form reproduces V2 exactly.
     """
     c4 = book_json(repo, "ch04_results.json")
     shift_z = mp.data["removed"][0]["shift_mm"][2]
-    assert shift_z == pytest.approx(-0.4 * (52.0 - 0.4) / 12.0, rel=1e-12)
-    assert c4["cg.dry_z_shift"]["value"] == pytest.approx(-0.4 * 52.0 / 12.0, abs=0.005)
-    assert round(shift_z, 1) == round(c4["cg.dry_z_shift"]["value"], 1) == -1.7
-    assert [round(c, 1) for c in mp.data["removed"][0]["cg_mm"]] == [0.0, -5.3, -1.3]
+    assert shift_z == pytest.approx(-0.378 * (52.0 - 0.4) / 12.0, rel=1e-12)
+    assert c4["cg.dry_z_shift"]["value"] == pytest.approx(-0.378 * 52.0 / 12.0, abs=0.005)
+    assert round(shift_z, 1) == round(c4["cg.dry_z_shift"]["value"], 1) == -1.6
+    assert [round(c, 1) for c in mp.data["removed"][0]["cg_mm"]] == [0.0, -5.3, -1.2]
     t = mp.data["tipoff"]
     assert t["unguided_rate_deg_s"] == pytest.approx(t["closed_form_about_x_deg_s"], rel=0.01)
-    assert round(t["unguided_rate_deg_s"], 1) == 30.3
+    assert round(t["closed_form_about_x_deg_s"], 1) == c4["tip.unguided_bound"]["value"]
 
 
 def test_ch05_icd_register(repo):
@@ -162,7 +171,7 @@ def test_spacecdf_phase_a_limiting_case(repo, fit):
         from spacecdf_common.models.cubesat_standards import check_cds_compliance
     except ImportError:
         pytest.skip("spacecdf-common not importable")
-    sc = check_cds_compliance("6U", 12.4)
+    sc = check_cds_compliance("6U", fit.data["mass"]["mass_kg"])
     row = next(x for x in fit.data["mass_table"] if x["dispenser"] == "cds-14.1")
     assert sc["mass_percent" if "mass_percent" in sc else "mass_margin_percent"] == pytest.approx(row["margin_pct_of_limit"])
     assert sc["compliant"] is False and row["margin_kg"] < 0

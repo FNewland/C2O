@@ -41,6 +41,23 @@ from .validation import method_label
 
 T = i18n.t
 OPEN_WORDS = ("TBC", "TBD")
+NOTICE_KEY = "launch_if.legal_notice"
+NOTICE_OPEN, NOTICE_CLOSE = "<!-- legal-notice:v1 -->", "<!-- /legal-notice:v1 -->"
+
+
+def legal_notice(lang: str | None = None) -> str:
+    """The shared legal notice (owner ruling 2 of 15 December 2026). The two strings live in
+    ``i18n/en.yaml`` and ``i18n/fr.yaml`` under ``launch_if.legal_notice`` and nowhere else."""
+    return T(NOTICE_KEY, lang)
+
+
+def legal_notice_all() -> dict[str, str]:
+    return {lg: T(NOTICE_KEY, lg) for lg in i18n.LANGS}
+
+
+def legal_notice_block(lang: str | None = None) -> list[str]:
+    """Markdown lines: the notice between its markers, so a script can replace the wording."""
+    return [NOTICE_OPEN, legal_notice(lang), NOTICE_CLOSE, ""]
 
 
 # ------------------------------------------------------------------ results
@@ -78,6 +95,7 @@ class CaseResult:
     tables: list[tuple[str, list[str], list[list[Any]]]] = field(default_factory=list)
     matrix: list[MatrixLine] = field(default_factory=list)
     attachments: dict[str, str] = field(default_factory=dict)   # file name -> text (written by --out)
+    findings: list[str] = field(default_factory=list)           # design-review findings; never fail a case
 
     @property
     def passed(self) -> bool:
@@ -86,6 +104,8 @@ class CaseResult:
     def as_dict(self) -> dict:
         return {"kind": self.kind, "title": self.title, "tool": TOOL, "version": __version__,
                 "passed": self.passed,
+                "notice": legal_notice_all(),
+                "findings": list(self.findings),
                 "checks": [{"name": c.name, "passed": c.passed, "detail": c.detail} for c in self.checks],
                 "matrix": [m.__dict__ for m in self.matrix],
                 "result": self.data}
@@ -595,22 +615,67 @@ def _shift_check(m, cg, mm_, d, ax):
 
 # ------------------------------------------------------------------ inhibits
 PATH_KEYS = {"hazard", "events", "gates", "top", "not_credited", "required", "stages", "note"}
-INHIBIT_KEYS = {"rules_from", "paths"}
+INHIBIT_KEYS = {"rules_from", "paths", "events"}
+EVENT_KEYS = {"leg", "wire_length", "note"}
+LEGS = ("positive", "negative")
+
+
+def _event_attrs(case_events, path_events, tree: FaultTree, key: str) -> dict[str, dict]:
+    """Attributes of the basic events of one path: the case-level ``events`` map overlaid by the
+    path's own. ``leg`` says which leg of the supply the inhibit opens (``positive`` or
+    ``negative``; the negative leg is the return, or ground leg); ``wire_length`` is the run from
+    the battery to that inhibit."""
+    out: dict[str, dict] = {}
+    names = set(tree.events())
+    for src, where, strict in ((case_events, "events", False), (path_events, f"{key}.events", True)):
+        if src is None:
+            continue
+        if not isinstance(src, dict):
+            raise CaseError(f"{where}: a map of event name to attributes")
+        for ev, attrs in src.items():
+            if not isinstance(attrs, dict):
+                raise CaseError(f"{where}.{ev}: a map with keys {sorted(EVENT_KEYS)}")
+            check_keys(attrs, EVENT_KEYS, f"{where}.{ev}")
+            if attrs.get("leg") is not None and attrs["leg"] not in LEGS:
+                raise CaseError(f"{where}.{ev}.leg: one of {LEGS}")
+            if ev not in names:
+                if strict:
+                    raise CaseError(f"{where}: {ev!r} is not a basic event of this path")
+                continue
+            out.setdefault(ev, {}).update(attrs)
+    return out
+
+
+def _ground_leg_count(cut_sets: list[list[str]], attrs: dict[str, dict]) -> int | None:
+    """Fewest ground-leg inhibits on any route to the hazard (``None`` when no event of the
+    path states its leg). A route is a counted minimal cut set; its inhibits are its members."""
+    if not any("leg" in a for a in attrs.values()):
+        return None
+    if not cut_sets:
+        return 0
+    return min(sum(1 for e in c if attrs.get(e, {}).get("leg") == "negative") for c in cut_sets)
 
 
 def run_inhibits(path: str | Path, eosat1_root=None, lang: str | None = None) -> CaseResult:
     case, base, _ = load(path, "c2o.launch_if.inhibits/1", INHIBIT_KEYS, eosat1_root)
     docs = [load_dispenser(n) for n in case.get("rules_from", []) or []]
     res = CaseResult("inhibits", case.get("title", T("launch_if.title.inhibits", lang)), {"paths": {}})
+    leg_rule = find_rule("ground_leg_inhibits_min", docs)
+    wire_rule = find_rule("battery_to_first_inhibit_wire_max_mm", docs)
     table = []
     for name, p in (case.get("paths") or {}).items():
         check_keys(p, PATH_KEYS, f"paths.{name}")
         tree = FaultTree.from_dict(p, name)
         pr = analyse(tree, list(p.get("not_credited", []) or []))
+        attrs = _event_attrs(case.get("events"), p.get("events"), tree, f"paths.{name}")
         d = pr.as_dict()
         d["hazard"] = p.get("hazard", "")
         d["n_min_cut_sets"] = len(pr.cut_sets)
         d["lowest_order_sets"] = [c for c in pr.cut_sets if len(c) == pr.min_order]
+        ground = _ground_leg_count(pr.counted_cut_sets, attrs)
+        if attrs:
+            d["event_attributes"] = {e: dict(a) for e, a in attrs.items()}
+        d["ground_leg_inhibits"] = ground
         req = p.get("required")
         rule = None
         if isinstance(req, dict):
@@ -628,18 +693,38 @@ def run_inhibits(path: str | Path, eosat1_root=None, lang: str | None = None) ->
             d["required"] = need
             res.checks.append(Check(T("launch_if.check.inhibits", lang, path=name), ok,
                                     f"{pr.inhibit_count} vs {need} ({rule.cite() if rule else 'case file'})"))
+            if leg_rule is not None:
+                # a path that states no leg cannot show a ground-leg inhibit: open counts as not met
+                got = 0 if ground is None else ground
+                detail = (T("launch_if.note.leg_not_stated", lang) if ground is None
+                          else f"{got} vs {int(leg_rule.value)}") + f" ({leg_rule.cite()})"
+                res.checks.append(Check(T("launch_if.check.ground_leg", lang, path=name),
+                                        got >= int(leg_rule.value), detail))
+            if wire_rule is not None:
+                runs = {e: q(a["wire_length"], "length", f"paths.{name}.events.{e}.wire_length")
+                        for e, a in attrs.items() if a.get("wire_length") is not None}
+                if runs:
+                    first, run = min(runs.items(), key=lambda kv: kv[1])
+                    d["first_inhibit_wire_mm"] = {"event": first, "length_mm": _mm(run)}
+                    res.checks.append(Check(T("launch_if.check.first_wire", lang, path=name),
+                                            _mm(run) <= float(wire_rule.value) + 1e-9,
+                                            f"{first} {_mm(run):.1f} mm vs {float(wire_rule.value):g} mm "
+                                            f"({wire_rule.cite()})"))
+                else:
+                    res.findings.append(T("launch_if.finding.wire_not_stated", lang, path=name,
+                                          cite=wire_rule.cite()))
         res.data["paths"][name] = d
         table.append([name, p.get("hazard", ""), pr.min_order, len(pr.cut_sets),
                       "; ".join(" ".join(c) for c in d["lowest_order_sets"]), ", ".join(pr.not_credited) or "-",
-                      pr.inhibit_count, pr.fault_tolerance, "-" if need is None else need,
-                      p.get("stages", "-")])
+                      pr.inhibit_count, "-" if ground is None else ground, pr.fault_tolerance,
+                      "-" if need is None else need, p.get("stages", "-")])
         _row(res.rows, f"{name}: inhibit count", pr.inhibit_count, "inhibits",
              {"top": p.get("top"), "gates": p.get("gates"), "nc": pr.not_credited},
              "Boolean expansion; exhaustive subset search agrees (tests)")
     res.data["method"] = method_label("faulttree", lang)
     res.tables.append(("inhibits", [T(f"launch_if.col.{c}", lang) for c in
                                     ("path", "hazard", "min_order", "n_cuts", "lowest", "not_credited",
-                                     "inhibits", "fault_tolerance", "required", "stages")], table))
+                                     "inhibits", "ground_leg", "fault_tolerance", "required", "stages")], table))
     return res
 
 

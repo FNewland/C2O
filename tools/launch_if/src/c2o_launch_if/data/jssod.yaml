@@ -1,17 +1,36 @@
 schema: c2o.launch_if.dispenser/1
 id: jssod
 title: JEM Small Satellite Orbital Deployer (J-SSOD)
-document: "JAXA Human Spaceflight Technology Directorate, J-SSOD web page (specifications table)"
-url: https://humans-in-space.jaxa.jp/en/biz-lab/experiment/facility/ef/jssod/
-licence: "Public web page; values cited"
-checked: "2026-12-04 (WebFetch by the T19 build; also books/V2 SOURCES [JSSOD], 2026-12-01)"
-axes: "J-SSOD frame: H along the deployment direction"
+document: "JAXA, JEM Payload Accommodation Handbook Vol. 8, Small Satellite Deployment Interface Control Document, JX-ESPC-101133-E, Revision E, April 2023 (with the E-1 change pages)"
+url: https://humans-in-space.jaxa.jp/kibouser/library/item/jx-espc_8e_en.pdf
+licence: "Public PDF from JAXA; values cited with their clause, tables not reproduced"
+checked: "2026-12-15 (PDF text read for the 15 December 2026 review, research file 14; replaces the 2026-12-04 reading of the J-SSOD web page, whose 6.8 kg W6U figure is in neither Rev E nor Rev C)"
+axes: "J-SSOD frame: Z along the deployment direction; for a W6U, X is the 100 mm side and Y the 226.3 mm side"
+note: >
+  Clause 2.1.5(1) gives two W6U mass limits, one per permitted length, so the W6U is held as two
+  slots. Both follow from the ballistic number limit of clause 2.1.5(2), 115 kg/m2 with Cd = 2,
+  which also bounds every other size. The in-line 4U to 6U types fly on J-SSOD-R only. Rows read
+  only through the text extraction of research file 03 have status C.
 slots:
+  1U:
+    mass_per_u_max_kg: {value: 1.33, u: 1, clause: "2.1.5(1) (0.13 kg to 1.33 kg per 1U)", status: V}
+    envelope_mm: {value: {x: 100.0, y: 100.0, z: 113.5}, clause: "2.1.2, Table 2.1.2-1", status: C}
+  2U:
+    mass_per_u_max_kg: {value: 1.33, u: 2, clause: "2.1.5(1) (0.13 kg to 1.33 kg per 1U)", status: V}
+    envelope_mm: {value: {x: 100.0, y: 100.0, z: 227.0}, clause: "2.1.2, Table 2.1.2-1", status: C}
+  3U:
+    mass_per_u_max_kg: {value: 1.33, u: 3, clause: "2.1.5(1) (0.13 kg to 1.33 kg per 1U)", status: V}
+    envelope_mm: {value: {x: 100.0, y: 100.0, z: 340.5}, clause: "2.1.2, Table 2.1.2-1 (340.5 +-0.3 mm)", status: V}
   6U:
-    mass_per_u_max_kg: {value: 1.33, u: 6, clause: "Specifications (1.33 kg or less per 1U)", status: V}
-    envelope_mm: {value: {x: 100.0, y: 100.0, z: 600.0}, clause: "Specifications (1U-6U: 10 cm x 10 cm, 6U height 60 cm)", status: V}
-  W6U:
-    mass_max_kg: {value: 6.8, clause: "Specifications (W6U 6.8 kg or less)", status: V}
-    envelope_mm: {value: {x: 100.0, y: 200.0, z: 300.0}, clause: "Specifications (W6U 10 cm (W) x 20 cm (D) x 30 cm (H))", status: V}
+    mass_per_u_max_kg: {value: 1.33, u: 6, clause: "2.1.5(1) (0.13 kg to 1.33 kg per 1U; in-line 6U, J-SSOD-R only)", status: V}
+    envelope_mm: {value: {x: 100.0, y: 100.0, z: 681.0}, clause: "2.1.2, Table 2.1.2-1 (in-line 6U 681.0 +-0.6 mm, J-SSOD-R only)", status: V}
+  W6U-340:
+    mass_max_kg: {value: 10.2, clause: "2.1.5(1) (W6U X:100 x Y:226.3 x Z:340.5 mm, 10.2 kg or less)", status: V}
+    envelope_mm: {value: {x: 100.0, y: 226.3, z: 340.5}, clause: "2.1.2(10) (W6U 340.5 +-0.3 mm tall)", status: V}
+  W6U-366:
+    mass_max_kg: {value: 10.8, clause: "2.1.5(1) (W6U X:100 x Y:226.3 x Z:366.0 mm, 10.8 kg or less)", status: V}
+    envelope_mm: {value: {x: 100.0, y: 226.3, z: 366.0}, clause: "2.1.2(10) (W6U 366.0 +-0.3 mm tall)", status: V}
 rules:
-  release_inclination_deg: {value: 51.6, clause: "Specifications (release orbit inclination)", status: V}
+  release_inclination_deg: {value: 51.6, clause: "ISS orbit inclination, as read on the J-SSOD web page (2026-12-04); not re-read in Rev E", status: C}
+  ballistic_number_max_kg_m2: {value: 115.0, clause: "2.1.5(2) (BN = M / (Cd x A), Cd = 2, A the mean of the three face areas)", status: V}
+  deploy_delay_min_s: {value: 1800, clause: "RF and deployables hold of at least 30 min after ejection, as extracted in research file 03 section 2.8", status: C}

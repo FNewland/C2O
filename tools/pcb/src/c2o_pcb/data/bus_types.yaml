@@ -1,0 +1,24 @@
+schema: c2o.pcb.bus_types/1
+# Serial bus types a board case may declare (key buses). Each row lists the signal roles of
+# the type; a board bus names the net that carries each role, and the board check reports a
+# role with no net or a net with a single node. Added 2026-12-15 for boards that carry a
+# CubeSat backbone (two I2C buses and CAN on the stack; UART and SPI on unit ports).
+# The rows are project definitions of the interface, not limits from a standard.
+types:
+  i2c:
+    roles: [SDA, SCL]
+    note: "open-drain, one pull-up set per bus (research file 11 section B7); the pull-up resistors are parts of the board case"
+  uart:
+    roles: [TX, RX]
+    optional_roles: [RTS, CTS]
+    note: "single-ended logic levels, point to point"
+  spi:
+    roles: [SCLK, MOSI, MISO]
+    repeated_roles: [CS]
+    note: "one chip-select net per device: CS, CS1, CS2 ..."
+  can:
+    roles: [H, L]
+    note: "terminations are counted per bus over the whole spacecraft, not per board"
+  rs422:
+    roles: [A, B]
+    note: "one differential pair per direction"

@@ -5,6 +5,6 @@ method: c2o_mfg.benchfns:case_value
 inputs: {case: examples/eosat1/eosat1_bom_pfm.yaml, key: mass_kg}
 expected: 12.0
 tolerance: {abs: 0.0005}
-citation: "consistency with sim/configs/eosat1/subsystems/prop.yaml sc_dry_mass_kg 12.0 and D2 X-01 (nodes 11.23 kg + 0.77 kg unallocated)"
+citation: "consistency with sim/configs/eosat1/subsystems/prop.yaml sc_dry_mass_kg 12.0 and D2 X-01 (nodes 10.90 kg with the iodine unit + 1.10 kg unallocated: 0.77 kg of D2 X-01 plus the 0.33 kg saved against the former module)"
 date_checked: 2026-12-04
 status: consistency

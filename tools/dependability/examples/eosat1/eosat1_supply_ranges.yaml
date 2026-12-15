@@ -1,0 +1,22 @@
+schema: c2o.dependability.supply/1
+title: EOSAT-1 unit supply ranges against the unregulated bus (design-review findings)
+note: >
+  The bus follows the battery between its 0 % and 100 % open-circuit voltages (eps.yaml). Two
+  bought units state an input range that stops at 28 V. Both rows are design-review findings to
+  teach: the configuration is not changed and no fix is proposed here (owner rulings 1 and 2 of
+  15 December 2026). The thruster range is a published figure the configuration does not hold
+  as a key (prop.yaml names the unit and its product sheet), so it is typed with its source.
+bus:
+  name: unregulated battery bus
+  min: {eosat1: subsystems/eps.yaml:battery.soc_0_v}
+  max: {eosat1: subsystems/eps.yaml:battery.soc_100_v}
+units:
+  - name: S-band transceiver (reference part)
+    input: {min: "11 V", max: "28 V"}
+    source: "eps.yaml S-band transponder note (reference part, 11-28 V); the maker's product page as recorded in research file 07"
+  - name: Iodine thruster unit (NPT30-I2 class)
+    input: {min: "12 V", max: "28 V"}
+    source: "maker's product sheet as recorded in research file 07 (12 to 28 V); prop.yaml hardware sheet names the unit and does not state its input range"
+expect:
+  - {key: "over:S-band transceiver (reference part)", value: 5.6, abs: 1.0e-9, source: "33.6 V - 28 V"}
+  - {key: "over:Iodine thruster unit (NPT30-I2 class)", value: 5.6, abs: 1.0e-9, source: "33.6 V - 28 V"}

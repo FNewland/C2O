@@ -43,7 +43,7 @@ listed in `data/MANIFEST.yaml` with their SHA-256:
 
 | id | Document | Rules |
 |---|---|---|
-| `ised` | ISED SMSE-009-26 (April 2026), read on the ISED page 2026-12-04 | D6 (Pc < 1e-3 large, < 1e-2 small, operational life), D9 (10 cm), D10 (5 years), D11 (P disposal >= 0.90), D15 (collision avoidance above 600 km apogee) |
+| `ised` | ISED SMSE-009-26 (April 2026), read on the ISED page 2026-12-04; rows added 2026-12-15 from research file 02 | D6 (Pc < 1e-3 large, < 1e-2 small, operational life), D9 (10 cm), D10 (5 years), D11 (P disposal >= 0.90) as read on the page; D15 (active propulsion above a 600 km apogee), D14 (avoidance capability by any technology), D1 (30 km environment assessment), D4 and D5, D7, D8 as declared checklist rows; D3, D13, D16, D18, D19, D20 as information rows |
 | `esa` | ESSB-ST-U-007 Issue 1 Rev. 0 (2023), ESSB-ST-U-004 | 5.4.2.3 a.1 (lifetime < 5 yr, p50 over a solar cycle), a.2 (cumulative Pc > 1 cm < 1e-3), 5.4.1.1, 5.3.2.2, 5.5, 5.3.3.5, 5.3.3.3 h |
 | `iadc` | IADC-02-01 Rev. 4 (2025) | 5.3.2 (25 years, 0.90, 1e-4) |
 | `fcc` | FCC 22-74 | 47 CFR 25.283(e) (5 years) |
@@ -54,6 +54,34 @@ marks it `[TO CONFIRM]`). A user may pass their own rule file path in `rule_sets
 The ISED decision number is settled: the ISED page reads SMSE-009-26 (checked 2026-12-04).
 SpaceCDF's `disposal.py` still says "SMSE-009-26 or SMSE-005-26: to be confirmed"; that note can
 be dropped there.
+
+### The ISED rows, their source and confidence
+
+Every row of `rules_ised_smse_009_26.yaml` carries `source` and `confidence` (`confirmed`: read on
+the page for this tool; `extracted`: read through a fetched copy for research file 02; `assumed`).
+Rows that are not confirmed have status C, print `[TO CONFIRM]`, and their note ends "Wording to be
+confirmed against the decision text" in both languages. `c2o-compliance rules ised` lists the
+source, confidence and note of each row, and a report prints the notes under its table.
+
+D15 changed on 2026-12-15. The earlier file read it as a collision-avoidance capability above
+600 km. Research file 02 and SpaceCDF's disposal check read it as active propulsion above 600 km,
+with D14 as the capability by any technology. The file now follows that reading (measures
+`has_propulsion` and `collision_avoidance_capability`), with both rows at status C until the
+decision text is read. The checklist rows take their values from `declared:` (`ssa_registration`,
+`collision_assessment_documented`, `conjunction_procedures`, `environment_assessment_radius`); a
+row that is not declared stays open and fails nothing. Rows of `kind: information` are listed and
+never judged.
+
+For EOSAT-1 the six earlier verdicts are unchanged (D15 stays not applicable at 513 km). D14 is a
+new pass on the declared avoidance capability, and D1, D4 and D5, D7 and D8 are new open rows.
+
+### Legal notice
+
+Every report, in every format, and the `rules` listing carry a general notice: the content is
+provided for education, is no legal advice, has not been reviewed by a legal or export-control
+office, and must be checked against the current text and with the authority concerned. The wording
+is held once, in `i18n/en.yaml` and `i18n/fr.yaml` under `compliance.legal_notice`, and printed
+between `<!-- legal-notice:v1 -->` and `<!-- /legal-notice:v1 -->`.
 
 ### Conventions
 

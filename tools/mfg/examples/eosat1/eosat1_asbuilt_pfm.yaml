@@ -160,7 +160,7 @@ items:
 - pn: EO1-1710-001
   rev: A
   serial: EO1-1710-001-PFM-001
-  mass: 1.163 kg
+  mass: 0.833 kg
 - pn: EO1-1190-MDM9
   qty: 13
   lot: MDM9-2025-31

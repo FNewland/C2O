@@ -4,7 +4,9 @@ note: >-
   The evidence table books/L2 Table 4.2 and L1 (ISED filing) need. Lifetime: disposal orbit
   513 x 390 km after the NOM-014 burns, deterministic cases and the solar-cycle ensemble.
   Casualty: the conservative heating x0.6 survivors. Collision: books/L2 Chapter 9 fluxes.
-  Passivation probability is not declared, so its row stays open (L2 Table 4.2).
+  Passivation probability is not declared, so its row stays open (L2 Table 4.2). The ISED
+  checklist rows added on 2026-12-15 (D1, D4 and D5, D7, D8) are not declared here either and stay
+  open until L1 or L2 states them; D14 is judged on the declared avoidance capability.
 mission:
   name: EOSAT-1
   apogee: {eosat1: "orbit.yaml:altitude_km"}
@@ -16,6 +18,7 @@ collision: {case: eosat1_collision.yaml}
 declared:
   disposal_probability: {value: 0.92, source: "books/L2 EOSAT1_EXTENSIONS X-6 [EXTENSION], pending D4 FMECA"}
   smallest_dimension: {value: {eosat1: "geometry.yaml:bus.size_m[0]"}, source: "geometry.yaml bus.size_m (0.100 m)"}
+  has_propulsion: {value: true, source: "prop.yaml iodine gridded-ion thruster; ISED-D15 applies above a 600 km apogee, so at 513 km the row is not applicable"}
   collision_avoidance_capability: {value: true, source: "prop.yaml iodine gridded-ion thruster (0.80 mN, Isp 1165 s); CAM allocation 0.6 m/s, 26 min of firing per 0.1 m/s event, so a manoeuvre decision needs about one orbit of notice more than an impulsive burn"}
 spacecdf:
   altitude: {eosat1: "orbit.yaml:altitude_km"}

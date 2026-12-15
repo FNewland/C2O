@@ -109,7 +109,8 @@ def document() -> tuple[str, bool]:
     for sid in SHIPPED:
         rs = load_rules(sid)
         for r in rs.rules:
-            out.append(f"| {sid} | {r.id} | {r.clause} | {r.measure} {r.limit_text()} | {r.status} | {r.checked} |")
+            what = "information" if r.kind == "information" else f"{r.measure} {r.limit_text()}"
+            out.append(f"| {sid} | {r.id} | {r.clause} | {what} | {r.status} | {r.checked} |")
     out += ["", "Documents:", ""]
     for sid in SHIPPED:
         rs = load_rules(sid)

@@ -19,8 +19,8 @@ def test_eosat1_mass_three_routes(repo):
     # third route: the configuration read directly as YAML (V1 ch01 bookkeeping, D2 X-01)
     cfg = repo / "sim" / "configs" / "eosat1" / "subsystems"
     nodes = {n["name"]: n for n in yaml.safe_load((cfg / "tcs.yaml").read_text())["network"]["nodes"]}
-    node_sum = sum(n["mass_kg"] for n in nodes.values() if "mass_kg" in n) + 0.6 + 1.15
-    assert node_sum == pytest.approx(11.23, abs=1e-9)
+    node_sum = sum(n["mass_kg"] for n in nodes.values() if "mass_kg" in n) + 0.6 + 0.82
+    assert node_sum == pytest.approx(10.90, abs=1e-9)     # 0.82 kg iodine unit dry (prop.yaml, tcs.yaml)
     assert tree - memo["EO1-1990"] == pytest.approx(node_sum, abs=1e-9)
     dry = yaml.safe_load((cfg / "prop.yaml").read_text())["sc_dry_mass_kg"]
     assert tree == pytest.approx(dry, abs=1e-9)

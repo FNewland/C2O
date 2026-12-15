@@ -117,3 +117,14 @@ launch_if.plot.mass: "Masse"
 launch_if.plot.use: "Allocation utilisée (%)"
 launch_if.col.dispenser: "Déployeur et emplacement"
 launch_if.col.margin_pct: "Marge (% de la limite)"
+# Shared legal notice (owner ruling 2, 15 December 2026; wording pending approval).
+# The text sits between the markers so a script can replace it.
+# <!-- legal-notice:v1 -->
+launch_if.legal_notice: "Avis. Ce document est fourni à des fins de formation. Ses énoncés sur le droit, les licences, le spectre, le contrôle des exportations et les autres questions réglementaires présentent la compréhension de l'auteur à la date de rédaction. Ils ne constituent pas un avis juridique, leur exactitude et leur actualité ne sont pas garanties, et aucun service juridique ou de contrôle des exportations ne les a examinés. Avant d'agir sur la base de l'un d'eux, lisez le texte en vigueur de la loi ou de la procédure et vérifiez auprès de l'autorité compétente."
+# <!-- /legal-notice:v1 -->
+launch_if.col.ground_leg: "Inhibitions sur le retour"
+launch_if.check.ground_leg: "{path} : une inhibition ouvre la ligne de retour (masse)"
+launch_if.check.first_wire: "{path} : longueur de fil entre la batterie et la première inhibition"
+launch_if.note.leg_not_stated: "aucun événement du chemin n'indique sa ligne"
+launch_if.finding.wire_not_stated: "{path} : aucun événement n'indique sa longueur de fil depuis la batterie ; le tronçon jusqu'à la première inhibition ne peut pas être vérifié par rapport à {cite}"
+launch_if.findings: "Constats de revue de conception"

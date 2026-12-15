@@ -34,15 +34,26 @@ MEASURES: dict[str, tuple[str | None, str]] = {
     "smallest_dimension": ("length", "cm"),
     "apogee": ("length", "km"),
     "collision_avoidance_capability": ("bool", ""),
+    # declared checklist measures of ISED SMSE-009-26 (added 2026-12-15)
+    "has_propulsion": ("bool", ""),
+    "environment_assessment_radius": ("length", "km"),
+    "ssa_registration": ("bool", ""),
+    "collision_assessment_documented": ("bool", ""),
+    "conjunction_procedures": ("bool", ""),
 }
 
 COMPARATORS = {"<": operator.lt, "<=": operator.le, ">": operator.gt, ">=": operator.ge,
                "==": operator.eq}
 RULE_KEYS = {"id", "clause", "measure", "statistic", "comparator", "limit", "requirement",
-             "requirement_fr", "status", "checked", "applies_if", "note"}
+             "requirement_fr", "status", "checked", "applies_if", "note", "note_fr", "source",
+             "confidence", "kind"}
+#: how a row's wording was obtained: read in the document for this tool, read through a fetched
+#: copy for a research file, or assumed. Rows that are not "confirmed" should have status C.
+CONFIDENCE = ("confirmed", "extracted", "assumed")
+KINDS = ("requirement", "information")
 SHIPPED = {"ised": "rules_ised", "esa": "rules_esa", "iadc": "rules_iadc", "fcc": "rules_fcc"}
 
-PASS, FAIL, OPEN, NA = "pass", "FAIL", "open", "n/a"
+PASS, FAIL, OPEN, NA, INFO = "pass", "FAIL", "open", "n/a", "info"
 
 
 class RuleError(ValueError):
@@ -94,13 +105,24 @@ class Rule:
     checked: str = ""
     applies_if: dict | None = None
     note: str = ""
+    note_fr: str = ""
+    source: str = ""                 # where the row's wording was read
+    confidence: str = ""             # one of CONFIDENCE ("" in files written before 2026-12-15)
+    kind: str = "requirement"        # "information": listed in the report, never judged
 
     def text(self, lang: str | None = None) -> str:
         if lang == "fr" and self.requirement_fr:
             return self.requirement_fr
         return self.requirement
 
+    def note_text(self, lang: str | None = None) -> str:
+        if lang == "fr" and self.note_fr:
+            return self.note_fr
+        return self.note
+
     def limit_text(self) -> str:
+        if self.kind == "information":
+            return "-"
         return f"{self.comparator} {display(self.measure, self.limit)}"
 
     def passes(self, value: Any) -> bool:
@@ -130,6 +152,23 @@ def _build(doc: dict, where: str, path: Path | None) -> RuleSet:
         bad = set(r) - RULE_KEYS
         if bad:
             raise RuleError(f"{w}: unknown keys {sorted(bad)}")
+        kind = str(r.get("kind", "requirement"))
+        if kind not in KINDS:
+            raise RuleError(f"{w}: kind must be one of {KINDS}")
+        conf = str(r.get("confidence", "") or "")
+        if conf and conf not in CONFIDENCE:
+            raise RuleError(f"{w}: confidence must be one of {CONFIDENCE}")
+        meta = {"note": " ".join(str(r.get("note", "") or "").split()),
+                "note_fr": " ".join(str(r.get("note_fr", "") or "").split()),
+                "source": str(r.get("source", "") or ""), "confidence": conf, "kind": kind}
+        if kind == "information":
+            bad = set(r) & {"measure", "comparator", "limit", "statistic", "applies_if"}
+            if bad:
+                raise RuleError(f"{w}: an information row has no {sorted(bad)}")
+            rules.append(Rule(sid, str(r["id"]), str(r.get("clause", "")), "", "", None,
+                              r.get("requirement", ""), r.get("requirement_fr", ""), "",
+                              str(r.get("status", "C")), str(r.get("checked", "")), None, **meta))
+            continue
         if r["comparator"] not in COMPARATORS:
             raise RuleError(f"{w}: comparator must be one of {sorted(COMPARATORS)}")
         cond = r.get("applies_if")
@@ -143,7 +182,7 @@ def _build(doc: dict, where: str, path: Path | None) -> RuleSet:
         rules.append(Rule(sid, str(r["id"]), str(r.get("clause", "")), r["measure"], r["comparator"],
                           parse_value(r["measure"], r["limit"], w), r.get("requirement", ""),
                           r.get("requirement_fr", ""), r.get("statistic", "worst"),
-                          str(r.get("status", "C")), str(r.get("checked", "")), cond, r.get("note", "")))
+                          str(r.get("status", "C")), str(r.get("checked", "")), cond, **meta))
     return RuleSet(sid, str(doc.get("document", "")), str(doc.get("url", "")), rules,
                    str(doc.get("note", "")), path)
 
@@ -199,7 +238,11 @@ def evaluate(rule: Rule, evidence: dict[str, Evidence]) -> dict:
     row = {"set": rule.set_id, "rule": rule.id, "clause": rule.clause, "measure": rule.measure,
            "requirement": rule.requirement, "limit": rule.limit_text(), "status": rule.status,
            "value": None, "value_text": "-", "statistic": rule.statistic, "method": "",
-           "verdict": OPEN}
+           "verdict": OPEN, "source": rule.source, "confidence": rule.confidence, "kind": rule.kind,
+           "note": rule.note}
+    if rule.kind == "information":
+        row["verdict"] = INFO
+        return row
     if rule.applies_if:
         c = rule.applies_if
         ev = evidence.get(c["measure"])

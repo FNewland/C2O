@@ -755,9 +755,112 @@ def _theta(v, key) -> float:
     raise CaseError(f"{key}: give a thermal resistance as \"20 K/W\"")
 
 
+# ------------------------------------------------------------------ unit supply range
+SUPPLY_KEYS = {"bus", "units", "mission"}
+SUPPLY_UNIT_KEYS = {"name", "input", "part", "supply", "source", "note"}
+
+
+def run_supply(path: str | Path, eosat1_root=None, lang=None) -> CaseResult:
+    """Each unit's stated input voltage range against the range of the bus that feeds it.
+
+    A unit whose range does not cover the bus range is a design-review finding: the tool states
+    the gap and proposes no fix (owner rulings of 15 December 2026). A finding is never a failed
+    check. A unit with no stated range is an open row. A unit may be typed (``input: {min, max}``
+    with its ``source``) or read from a GenCube part record (``part: <designator>`` with the
+    case key ``mission``; needs ``gencube.core``)."""
+    case, base, _ = _load(path, "c2o.dependability.supply/1", SUPPLY_KEYS, eosat1_root)
+    raw = case["_raw"]
+    bus, rbus = case.get("bus") or {}, raw.get("bus") or {}
+    if set(bus) - {"min", "max", "name", "source"} or "min" not in bus or "max" not in bus:
+        raise CaseError("bus: give min and max (optional name, source)")
+    b_lo, b_hi = _q(bus["min"], rbus["min"], "voltage", "bus.min"), _q(bus["max"], rbus["max"], "voltage", "bus.max")
+    if b_lo > b_hi:
+        raise CaseError("bus: min is above max")
+    res = CaseResult("supply", case.get("title", i18n.t("dep.title.supply", lang)), {"numbers": {}})
+    res.methods.append("supply_range")
+    res.data["bus"] = {"name": bus.get("name", "bus"), "min_v": b_lo, "max_v": b_hi}
+    nums = res.data["numbers"]
+    nums["bus:min_v"], nums["bus:max_v"] = b_lo, b_hi
+    mission = None
+    rows, table, findings = [], [], []
+    for i, u in enumerate(case.get("units", []) or []):
+        ru = raw["units"][i]
+        unknown = set(u) - SUPPLY_UNIT_KEYS
+        if unknown:
+            raise CaseError(f"units[{i}]: unknown keys {sorted(unknown)}")
+        name = str(u.get("name") or u.get("part") or f"units[{i}]")
+        lo = hi = None
+        source, flag = str(u.get("source", "")), ""
+        if "part" in u:
+            from c2o_core import parts as _parts
+            try:
+                if mission is None:
+                    if not case.get("mission"):
+                        raise CaseError(f"units[{i}]: part needs the case key mission (a GenCube mission file)")
+                    mission = _parts.load_mission((base / case["mission"]).resolve())
+                view = mission.parts.get(str(u["part"]))
+                if view is None:
+                    raise CaseError(f"units[{i}]: no designator {u['part']!r} in the mission")
+                idx = next((k for k, sp in enumerate(view.supplies) if sp.name == u.get("supply")), 0)
+                vlo, vhi = view.find(f"power.supplies[{idx}].voltage.min"), view.find(f"power.supplies[{idx}].voltage.max")
+                if vlo is not None and vhi is not None:
+                    lo, hi = float(vlo.v), float(vhi.v)
+                    source = f"{vhi.source.file}:{vhi.source.key} {vhi.tag}"
+                    flag = " [TO CONFIRM]" if vhi.to_confirm else ""
+                else:
+                    need = view.completeness(["electrical_limits"])
+                    source = "; ".join(f"{n['item']} ({n['vendor_document'] or 'document not named'})" for n in need) \
+                        or "no supply range in the part record"
+            except _parts.PartsUnavailable as exc:
+                raise CaseError(f"units[{i}]: {exc}") from None
+            except _parts.PartsError as exc:
+                raise CaseError(f"units[{i}]: {exc}") from None
+        elif u.get("input") is not None:
+            inp, rin = u["input"], ru["input"]
+            if set(inp) != {"min", "max"}:
+                raise CaseError(f"units[{i}].input: give min and max")
+            lo, hi = (_q(inp["min"], rin["min"], "voltage", f"units[{i}].input.min"),
+                      _q(inp["max"], rin["max"], "voltage", f"units[{i}].input.max"))
+        if lo is None:
+            verdict, over, under = "open", None, None
+        else:
+            over, under = max(0.0, b_hi - hi), max(0.0, lo - b_lo)
+            verdict = "inside" if over == 0 and under == 0 else "finding"
+        row = {"unit": name, "input_min_v": lo, "input_max_v": hi, "bus_above_max_v": over,
+               "bus_below_min_v": under, "verdict": verdict, "source": source + flag}
+        rows.append(row)
+        if verdict == "finding":
+            parts_txt = []
+            if over:
+                parts_txt.append(i18n.t("dep.supply.over", lang, bus=f"{b_hi:g}", lim=f"{hi:g}", d=f"{over:g}"))
+            if under:
+                parts_txt.append(i18n.t("dep.supply.under", lang, bus=f"{b_lo:g}", lim=f"{lo:g}", d=f"{under:g}"))
+            text_ = i18n.t("dep.supply.finding", lang, unit=name, lo=f"{lo:g}", hi=f"{hi:g}",
+                           blo=f"{b_lo:g}", bhi=f"{b_hi:g}", what="; ".join(parts_txt))
+            findings.append({"unit": name, "text": text_})
+            res.notes.append(text_)
+        elif verdict == "open":
+            res.notes.append(i18n.t("dep.supply.open", lang, unit=name, source=source or "-"))
+        nums[f"over:{name}"] = over
+        nums[f"under:{name}"] = under
+        table.append([name, "-" if lo is None else f"{lo:g} .. {hi:g}", f"{b_lo:g} .. {b_hi:g}",
+                      "-" if over is None else f"{over:g}", "-" if under is None else f"{under:g}",
+                      i18n.t(f"dep.supply.verdict.{verdict}", lang), source + flag])
+        if over is not None:
+            _row(res.rows, f"{name}: bus maximum above the unit's input maximum", over, "V",
+                 {"bus": [b_lo, b_hi], "input": [lo, hi]}, f"max(0, {b_hi:g} - {hi:g})")
+    res.data["units"] = rows
+    res.data["findings"] = findings
+    res.data["summary"] = {v: sum(1 for r in rows if r["verdict"] == v) for v in ("inside", "finding", "open")}
+    res.tables.append(("supply", _hdr(lang, "unit", "input_range_v", "bus_range_v", "bus_above_max_v",
+                                      "bus_below_min_v", "verdict", "source"), table))
+    _expect(res, case, lang)
+    return res
+
+
 # ------------------------------------------------------------------ dispatch
 RUNNERS = {"rbd": run_rbd, "fta": run_fta, "fmeca": run_fmeca, "partscount": run_partscount,
-           "derate": run_derate}
+           "derate": run_derate, "supply": run_supply}
 
 
 def run_case(path: str | Path, eosat1_root=None, lang=None, seed: int | None = None) -> CaseResult:

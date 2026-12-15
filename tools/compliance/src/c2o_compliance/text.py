@@ -34,7 +34,26 @@ class Text:
 
 
 def verdict(v: str) -> Text:
-    return Text(f"compliance.verdict.{ {'pass': 'pass', 'FAIL': 'fail', 'open': 'open', 'n/a': 'na'}[v] }")
+    return Text(f"compliance.verdict.{ {'pass': 'pass', 'FAIL': 'fail', 'open': 'open', 'n/a': 'na', 'info': 'info'}[v] }")
+
+
+NOTICE_KEY = "compliance.legal_notice"
+NOTICE_OPEN, NOTICE_CLOSE = "<!-- legal-notice:v1 -->", "<!-- /legal-notice:v1 -->"
+
+
+def legal_notice(lang: str | None = None) -> str:
+    """The shared legal notice (owner ruling 2 of 15 December 2026). The two strings live in
+    ``i18n/en.yaml`` and ``i18n/fr.yaml`` under ``compliance.legal_notice`` and nowhere else."""
+    return i18n.t(NOTICE_KEY, lang)
+
+
+def legal_notice_all() -> dict[str, str]:
+    return {lg: i18n.t(NOTICE_KEY, lg) for lg in i18n.LANGS}
+
+
+def legal_notice_block(lang: str | None = None) -> list[str]:
+    """Markdown lines: the notice between its markers, so a script can replace the wording."""
+    return [NOTICE_OPEN, legal_notice(lang), NOTICE_CLOSE, ""]
 
 
 def yes_no(b: bool) -> Text:

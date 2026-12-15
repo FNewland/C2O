@@ -117,3 +117,14 @@ launch_if.plot.mass: "Mass"
 launch_if.plot.use: "Allowance used (%)"
 launch_if.col.dispenser: "Dispenser and slot"
 launch_if.col.margin_pct: "Margin (% of limit)"
+# Shared legal notice (owner ruling 2, 15 December 2026; wording pending approval).
+# The text sits between the markers so a script can replace it.
+# <!-- legal-notice:v1 -->
+launch_if.legal_notice: "Notice. This material is provided for education. Its statements about law, licensing, spectrum, export control and other regulatory matters give the author's understanding on the date of writing. They are not legal advice, they are not guaranteed to be correct or current, and no legal or export-control office has reviewed them. Before acting on any of them, read the current text of the law or procedure and confirm with the authority concerned."
+# <!-- /legal-notice:v1 -->
+launch_if.col.ground_leg: "Ground-leg inhibits"
+launch_if.check.ground_leg: "{path}: an inhibit opens the ground leg"
+launch_if.check.first_wire: "{path}: wire run from the battery to the first inhibit"
+launch_if.note.leg_not_stated: "no event of the path states its leg"
+launch_if.finding.wire_not_stated: "{path}: no event states its wire length from the battery, so the run to the first inhibit cannot be checked against {cite}"
+launch_if.findings: "Design-review findings"

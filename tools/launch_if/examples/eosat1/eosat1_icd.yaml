@@ -3,13 +3,12 @@ title: EOSAT-1 launch ICD parameter register, first issue (books/V2 Ch. 5 Table 
 extensions: [v2_extensions.yaml]
 note: >
   The 29 rows of V2 Table 5.3 at the first ICD issue. Two values are read from the EOSAT-1 configs
-  (dry mass, deployables timer) and the propellant load is the former 0.400 kg LMP-103S value V2
-  prints (v2_extensions.yaml); the others are entered as V2 prints them, with V2's source column.
+  (dry mass, deployables timer) and the propellant load is the iodine load of prop.yaml; the others are entered as V2 prints them, with V2's source column.
   Burn-down: TBD + TBC closed in 6 months, from the first issue to the L-6 M range-safety submission
   (V2 Ch. 5 [ASSUMPTION]).
 burn_down_months: 6
 rows:
-  - {section: Mechanical, parameter: Launch (wet) mass, value: {sum: [{eosat1: prop.sc_dry_mass_kg}, {eosat1: v2.former_prop.propellant_mass_kg}], fmt: '{:.2f}'}, unit: kg, source: prop.yaml sc_dry_mass_kg + V2 former propellant load (v2_extensions.yaml), owner: EOSAT-1 systems, status: value}
+  - {section: Mechanical, parameter: Launch (wet) mass, value: {sum: [{eosat1: prop.sc_dry_mass_kg}, {eosat1: prop.propellant_mass_kg}], fmt: '{:.2f}'}, unit: kg, source: prop.yaml sc_dry_mass_kg + V2 former propellant load (v2_extensions.yaml), owner: EOSAT-1 systems, status: value}
   - {section: Mechanical, parameter: Mass allowance of slot (EXOpod Nova 6UXL), value: '16.0', unit: kg, source: '[EXONOVA] Table 1; X1', owner: Integrator, status: value}
   - {section: Mechanical, parameter: Envelope X x Y x Z (stowed), value: 100 x 226 x 366, unit: mm, source: geometry.yaml bus.size_m, owner: EOSAT-1 structures, status: value}
   - {section: Mechanical, parameter: 'Centre of gravity (stowed, wet)', value: TBD, unit: mm, source: not in configs; S1 / measured (Ch 11), owner: EOSAT-1 structures, status: TBD}
@@ -30,10 +29,10 @@ rows:
   - {section: RF, parameter: RF inhibits, value: 3 (X2); timer not counted, unit: '-', source: '[CDS14] 2.3.7', owner: EOSAT-1 TT&C, status: TBC}
   - {section: Timers, parameter: Deployables timer, value: {eosat1: simulation.phases.separation_timer_s}, unit: s, source: simulation.yaml phases.separation_timer_s, owner: EOSAT-1 software, status: value, fmt: '{:.0f}'}
   - {section: Timers, parameter: First RF emission after separation, value: '31.67', unit: min, source: H4b, owner: EOSAT-1 software, status: non-compliant (V2-DR-16)}
-  - {section: Propulsion, parameter: Propellant / load, value: 'LMP-103S, 0.400', unit: kg, source: prop.yaml, owner: EOSAT-1 propulsion, status: value}
-  - {section: Propulsion, parameter: Tank volume / pressure at load, value: 560 / 22.0, unit: cm3 / bar, source: prop.yaml, owner: EOSAT-1 propulsion, status: value}
-  - {section: Propulsion, parameter: MEOP (hot case 50 degC), value: '24.86', unit: bar abs, source: H2c; X3, owner: EOSAT-1 propulsion, status: TBC}
-  - {section: Propulsion, parameter: Propellant-release inhibits, value: 3 (X4), unit: '-', source: '[CDS14] 2.1.4; [SXRPUG] 5.5.7', owner: EOSAT-1 propulsion, status: TBC}
+  - {section: Propulsion, parameter: Propellant / load, value: 'iodine (solid), 0.378', unit: kg, source: prop.yaml, owner: EOSAT-1 propulsion, status: value}
+  - {section: Propulsion, parameter: Pressure vessel, value: 'none (iodine vapour <= 12.1 kPa at 113.7 C)', unit: '-', source: 'prop.yaml vapour fit; S5 Ch 16', owner: EOSAT-1 propulsion, status: value}
+  - {section: Propulsion, parameter: 'Thruster temperature limit, non-operating', value: '+50 (listed operating maximum; storage limit not published)', unit: degC, source: 'supplier listing; V2-DR-11; S2-DR-19', owner: EOSAT-1 propulsion, status: TBC}
+  - {section: Propulsion, parameter: Propellant-release inhibits, value: 'per the iodine hazard report (Ch 7, H-03, H-03a)', unit: '-', source: '[CDS14] 2.1.4; [SXRPUG] 5.5.7', owner: EOSAT-1 propulsion, status: TBC}
   - {section: Thermal/contam., parameter: Outgassing TML / CVCM, value: <= 1.0 / <= 0.1, unit: '%', source: '[CDS14] 2.1.7', owner: EOSAT-1 PA, status: TBC}
   - {section: Thermal/contam., parameter: Max predicted tank and battery temperature in dispenser, value: '50 (tank, X3) / TBD (battery)', unit: degC, source: X3; S2, owner: EOSAT-1 thermal, status: TBD}
   - {section: Operations, parameter: Separation state vector format, value: OPM (CCSDS 502.0-B-3), unit: '-', source: '[SXRPUG] App. E; [CCSDS502]', owner: Launch provider, status: value}

@@ -290,6 +290,10 @@ def main(argv: list[str] | None = None) -> int:
     sc = sub.add_parser("check-board", parents=[common], help="track widths of a routed board vs net classes")
     sc.add_argument("--pcb", required=True)
     sc.add_argument("--input", required=True, help="traces case that defines the net classes")
+    sg = sub.add_parser("stack", parents=[common],
+                        help="backbone pins, board stack pins and stack check of a GenCube mission (needs GenCube)")
+    sg.add_argument("--mission", required=True, help="a gencube.mission/1 file")
+    sg.add_argument("--stack", default=None, help="stack name (default: every stack of the mission)")
     sub.add_parser("tools", parents=[common], help="external programs found")
     sa = sub.add_parser("validate", parents=[common], help="run the benchmark cases")
     sa.add_argument("--report", choices=("md", "json", "yaml"), default="md")
@@ -309,6 +313,22 @@ def main(argv: list[str] | None = None) -> int:
         if a.out:
             _write_outputs(res, a, lang, a.input)
         return 0 if res.passed else 1
+
+    if cmd == "stack":
+        import sys as _sys
+        from c2o_core import parts as core_parts
+        try:
+            from . import gencube as gc
+            mission = core_parts.load_mission(a.mission)
+            names = [a.stack] if a.stack else mission.project.stacks()
+            doc = {"backbone": gc.backbone_pins(mission),
+                   "stacks": {st: {"boards": [gc.board_stack_pins(mission, p.designator) for p in mission.stack(st)],
+                                   "check": gc.stack_check(mission, st, lang or "en")} for st in names}}
+        except (core_parts.PartsUnavailable, core_parts.PartsError) as exc:
+            print(str(exc), file=_sys.stderr)
+            return 2
+        print(_dump(doc, "yaml" if a.format == "md" else a.format))
+        return 0
 
     if cmd == "width":
         t = length(a.copper, "copper")

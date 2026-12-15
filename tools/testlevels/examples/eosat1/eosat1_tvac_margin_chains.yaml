@@ -9,6 +9,8 @@ units:
     limits: ["0 degC", "45 degC"]
   - name: obc
     predicted: ["-12.6 degC", "33 degC"]
+    # OBC hot limit, to be confirmed by the owner (review finding X-01): +65 C here (S2 X1, equal to
+    # the fdir.yaml safe-mode trigger); eosat1_tvac_protoflight.yaml assumes a +85 C unit rating.
     limits: ["-25 degC", "65 degC"]
   - name: battery heater (from tcs.yaml)
     predicted: ["5 degC", "22 degC"]

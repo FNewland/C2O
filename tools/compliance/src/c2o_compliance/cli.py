@@ -33,7 +33,7 @@ from . import lifetime as lt
 from . import rules as rl
 from .cases import run_case, run_casualty, run_collision, run_lifetime, run_report
 from .methods import METHODS
-from .text import language
+from .text import language, legal_notice_all, legal_notice_block
 
 PKG = Path(__file__).resolve().parent
 BENCH_DIR = PKG.parents[1] / "benchmarks"
@@ -44,9 +44,19 @@ CASE_COMMANDS = {"lifetime": run_lifetime, "casualty": run_casualty, "collision"
 def render(res: result.CaseResult, fmt: str, lang: str | None) -> str:
     with language(lang):
         if fmt == "md":
-            return result.render_md(res, lang, table_prefix="compliance.table.",
+            text = result.render_md(res, lang, table_prefix="compliance.table.",
                                     header_prefix="compliance.col.")
-        return res.dump(fmt, lang)
+            head, sep, rest = text.partition("\n\n")
+            return head + sep + "\n".join(legal_notice_block(lang)) + "\n" + rest
+        d = json.loads(json.dumps(res.as_dict(lang or "en"), default=result.jsonable))
+        out = {}
+        for k, v in d.items():                  # the notice sits beside "passed", before the checks
+            out[k] = v
+            if k == "passed":
+                out["notice"] = legal_notice_all()
+        if fmt == "json":
+            return json.dumps(out, indent=2, ensure_ascii=False)
+        return yaml.safe_dump(out, sort_keys=False, allow_unicode=True)
 
 
 def _plot(res: result.CaseResult, out_dir: Path, lang: str | None) -> Path | None:
@@ -160,8 +170,20 @@ def main(argv: list[str] | None = None) -> int:
                 cond = f" ({i18n.t('compliance.applies_if', lang)} {r.applies_if['measure']} " \
                        f"{r.applies_if['comparator']} {rl.display(r.applies_if['measure'], r.applies_if['limit'])})" \
                     if r.applies_if else ""
-                print(f"- {r.id} [{r.clause}, {r.status}] {r.measure} {r.limit_text()} "
-                      f"({r.statistic}){cond}: {r.text(lang)}")
+                if r.kind == "information":
+                    line = f"- {r.id} [{r.clause}, {r.status}] {i18n.t('compliance.verdict.info', lang)}: {r.text(lang)}"
+                else:
+                    line = (f"- {r.id} [{r.clause}, {r.status}] {r.measure} {r.limit_text()} "
+                            f"({r.statistic}){cond}: {r.text(lang)}")
+                if r.status != "V":
+                    line += " [TO CONFIRM]"
+                print(line)
+                if r.source or r.confidence:
+                    print(f"  {i18n.t('compliance.rules.source', lang)}: {r.source or '-'}; "
+                          f"{i18n.t('compliance.rules.confidence', lang)}: {r.confidence or '-'}")
+                if r.note:
+                    print(f"  {r.note_text(lang)}")
+            print("\n" + "\n".join(legal_notice_block(lang)), end="")
         else:
             for k, path in rl.shipped().items():
                 print(f"{k:6s} {rl.load_rules(k).document.split(',')[0]}  ({path.name})")

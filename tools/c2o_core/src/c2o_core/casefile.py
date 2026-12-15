@@ -6,8 +6,17 @@ errors, except the two provenance keys ``context`` and ``seeded_from``
 the tools host or a worked example carries them, and every loader here drops
 them before checking keys, so the case runs on the command line as it is.
 Values may be quantities with units (``"513 km"``) for keys whose dimension is
-declared, and may pull EOSAT-1 values by reference:
-``mass: {eosat1: aocs.mass_properties.mass_kg}``.
+declared, and may pull values by reference:
+
+* ``{eosat1: aocs.mass_properties.mass_kg}`` from the simulator-layout
+  configuration (``sim/configs/eosat1`` or ``$C2O_EOSAT1``);
+* ``{config: aocs.mass_properties.mass_kg}``, the general spelling of the same
+  form for any mission's configuration directory (``$C2O_CONFIG``);
+* ``{part: "eps#power.outputs[0].current_limit"}``, ``{profile:
+  "electrical.rails.VBAT.max"}`` and ``{mission: "orbit.altitude_km"}`` from a
+  GenCube mission file through :mod:`c2o_core.parts` (optional: a case that uses
+  them needs GenCube installed and a mission, given as ``mission=`` or by
+  ``$C2O_MISSION``; the error says so when either is absent).
 """
 from __future__ import annotations
 
@@ -29,6 +38,25 @@ class CaseError(ValueError):
 #: provenance keys a case may carry (written by c2o_core.seed and the tools host); not tool inputs
 META_KEYS = ("context", "seeded_from")
 
+#: reference forms a case value may be written in: {<form>: "<reference>"}
+CONFIG_FORMS = ("eosat1", "config")
+PART_FORMS = ("part", "profile", "mission")
+REF_FORMS = CONFIG_FORMS + PART_FORMS
+
+
+def ref_form(raw: Any) -> str | None:
+    """The reference form of a case entry as written, or ``None``. ``{eosat1: ...}`` is a
+    reference whatever it holds (as before); the other forms hold a string, so a case block
+    that happens to have one key named ``mission`` or ``part`` is left alone."""
+    if not isinstance(raw, dict) or len(raw) != 1:
+        return None
+    form, target = next(iter(raw.items()))
+    if form == "eosat1":
+        return form
+    if form in REF_FORMS and isinstance(target, str):
+        return form
+    return None
+
 
 def without_meta(doc: Any) -> Any:
     """``doc`` without the provenance keys :data:`META_KEYS` (a mapping; anything else as is)."""
@@ -38,21 +66,24 @@ def without_meta(doc: Any) -> Any:
 
 
 def load_case(path: str | Path, schema: str, allowed: set[str] | None = None,
-              dims: Mapping[str, str] | None = None, eosat1=None) -> dict[str, Any]:
+              dims: Mapping[str, str] | None = None, eosat1=None, mission=None) -> dict[str, Any]:
     """Load and check a case file.
 
     ``schema``: required exact schema string. ``allowed``: top-level keys accepted
     (besides ``schema``); ``None`` accepts any. ``dims``: key -> dimension for
     unit parsing (dotted keys for nested values). ``eosat1``: an
-    :class:`~c2o_core.eosat1.Eosat1Config` used to resolve ``{eosat1: ...}``.
+    :class:`~c2o_core.eosat1.Eosat1Config` used to resolve ``{eosat1: ...}`` and
+    ``{config: ...}``. ``mission``: a :class:`~c2o_core.parts.MissionView` used to
+    resolve ``{part: ...}``, ``{profile: ...}`` and ``{mission: ...}`` (default: the
+    file named by ``$C2O_MISSION``).
     The result carries ``_provenance`` (key -> provenance text); use
     :func:`read_case` to also keep the raw document and the resolved
     :class:`~c2o_core.eosat1.Value` objects.
     """
-    return _load(path, schema, allowed, dims, eosat1)[0]
+    return _load(path, schema, allowed, dims, eosat1, mission)[0]
 
 
-def _load(path, schema, allowed, dims, eosat1):
+def _load(path, schema, allowed, dims, eosat1, mission=None):
     doc = without_meta(yaml.safe_load(Path(path).read_text(encoding="utf-8")))
     if not isinstance(doc, dict):
         raise CaseError(f"{path}: a case file is a mapping")
@@ -67,11 +98,24 @@ def _load(path, schema, allowed, dims, eosat1):
     refs: dict[str, Any] = {}
 
     def resolve(v: Any, key: str) -> Any:
-        if isinstance(v, dict) and set(v) == {"eosat1"}:
+        form = ref_form(v)
+        if form in CONFIG_FORMS:
             if eosat1 is None:
-                raise CaseError(f"{path}: {key} references EOSAT-1 but no config was given")
-            val = eosat1.resolve(str(v["eosat1"]))
+                what = "EOSAT-1" if form == "eosat1" else "the mission configuration"
+                raise CaseError(f"{path}: {key} references {what} but no config was given")
+            val = eosat1.resolve(str(v[form]))
             provenance[key] = str(val.source)
+            refs[key] = val
+            return val.v
+        if form in PART_FORMS:
+            from . import parts as _parts
+            try:
+                val = _parts.resolve(v, mission)
+            except _parts.PartsUnavailable as exc:
+                raise CaseError(f"{path}: {key} is a {{{form}: ...}} reference. {exc}") from None
+            except _parts.PartsError as exc:
+                raise CaseError(f"{path}: {key}: {exc}") from None
+            provenance[key] = f"{val.source} {val.tag}"
             refs[key] = val
             return val.v
         if isinstance(v, dict):
@@ -91,12 +135,13 @@ def _load(path, schema, allowed, dims, eosat1):
 # quantity reader (added 2026-12-04)
 # ---------------------------------------------------------------------------
 def is_ref(raw: Any) -> bool:
-    """True for an ``{eosat1: ...}`` reference as written in a case file."""
-    return isinstance(raw, dict) and set(raw) == {"eosat1"}
+    """True for a reference as written in a case file: ``{eosat1: ...}``, ``{config: ...}``,
+    ``{part: ...}``, ``{profile: ...}`` or ``{mission: ...}``."""
+    return ref_form(raw) is not None
 
 
 def has_ref(raw: Any) -> bool:
-    """True if ``raw`` contains an ``{eosat1: ...}`` reference anywhere."""
+    """True if ``raw`` contains a reference (:func:`is_ref`) anywhere."""
     if is_ref(raw):
         return True
     if isinstance(raw, dict):
@@ -253,10 +298,10 @@ class QuantityReader:
 
 
 def read_case(path: str | Path, schema: str, allowed: set[str] | None = None,
-              dims: Mapping[str, str] | None = None, eosat1=None) -> Case:
+              dims: Mapping[str, str] | None = None, eosat1=None, mission=None) -> Case:
     """As :func:`load_case`, returning a :class:`Case` that keeps the raw document
     and the resolved reference :class:`~c2o_core.eosat1.Value` objects."""
-    values, raw, refs = _load(path, schema, allowed, dims, eosat1)
+    values, raw, refs = _load(path, schema, allowed, dims, eosat1, mission)
     return Case(Path(path), values, raw, refs)
 
 

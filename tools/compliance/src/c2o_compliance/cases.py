@@ -537,6 +537,8 @@ def run_report(path: str | Path, eosat1_root=None) -> _result.CaseResult:
                           Join([Join([f"{b['tool']} {b['version']}: {b['value_text']} (", verdict(b["verdict"]), ")"])
                                 for b in beside], "; ") if beside else "-",
                           verdict(row["verdict"]), status])
+            if rule.note:
+                res.note(Join([rule.id, ": ", Text(en=rule.note, fr=rule.note_fr)]))
             if row["verdict"] in (rl.PASS, rl.FAIL):
                 res.check(f"{rule.id}: {rule.measure} {row['limit']}", row["verdict"] == rl.PASS,
                           f"{row['value_text']} ({rule.statistic})", key="compliance.check.rule",
@@ -551,7 +553,8 @@ def run_report(path: str | Path, eosat1_root=None) -> _result.CaseResult:
     res.data["imported"] = [{"tool": i.tool, "version": i.version, "date": i.date, "file": i.file,
                              "note": i.note} for i in imported]
     res.data["analyses_passed"] = sub_status
-    res.data["summary"] = {v: sum(1 for r in rows if r["verdict"] == v) for v in (rl.PASS, rl.FAIL, rl.OPEN, rl.NA)}
+    res.data["summary"] = {v: sum(1 for r in rows if r["verdict"] == v)
+                           for v in (rl.PASS, rl.FAIL, rl.OPEN, rl.NA, rl.INFO)}
     for k, ok in sub_status.items():
         res.check(f"{k} analysis checks pass", ok, "", key="compliance.check.analysis", kw={"analysis": k})
 

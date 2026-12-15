@@ -31,7 +31,7 @@ def test_abcl_rows_follow_annex_d():
 
 def test_as_built_mass_two_routes():
     ab = load_asbuilt(EXAMPLES / AB)
-    designed = {"EO1-1810-001": 1.1, "EO1-1710-001": 1.15, "EO1-1230-001": 0.6, "EO1-1210-001": 1.07}
+    designed = {"EO1-1810-001": 1.1, "EO1-1710-001": 0.82, "EO1-1230-001": 0.6, "EO1-1210-001": 1.07}
     delta = sum(it["_mass"] - designed[it["pn"]] for it in ab.items if it.get("_mass") is not None)
     assert ab.as_built_mass_kg() == pytest.approx(ab.predicted_mass_kg() + delta, abs=1e-12)
     assert ab.as_built_mass_kg() == pytest.approx(12.029, abs=1e-9)

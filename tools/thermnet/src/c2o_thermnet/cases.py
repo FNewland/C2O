@@ -81,6 +81,7 @@ class CaseResult:
     tables: list[tuple[str, list[str], list[list[Any]]]] = field(default_factory=list)
     scalars: dict[str, float] = field(default_factory=dict)
     attachments: dict[str, str] = field(default_factory=dict)   # file name -> text (written with --out)
+    findings: list[dict] = field(default_factory=list)          # design-review findings; never fail a case
 
     @property
     def passed(self) -> bool:
@@ -142,6 +143,14 @@ def _q(value, raw, dim: str, key: str) -> float:
         return units.parse(raw, dim)
     except Exception as exc:  # noqa: BLE001
         raise CaseError(f"{key}: {exc}") from None
+
+
+def _limit_c(value, raw, key: str) -> float:
+    """A node temperature limit in degC: a string with units, or a reference to a configuration
+    temperature (tcs.yaml keeps its thresholds in degC, with no unit suffix on the key)."""
+    if isinstance(raw, dict) and set(raw) == {"eosat1"}:
+        return float(value)
+    return _q(value, raw, "temperature", key) - K0
 
 
 def _dT(raw, key: str) -> float:
@@ -308,7 +317,97 @@ def _node_powers(case: dict, raw: dict, net: Network) -> np.ndarray:
 # ---------------------------------------------------------------------- orbit case
 ORBIT_KEYS = {"network", "modify", "lump", "orbit", "environment", "attitude", "wings", "array", "array_scale",
               "loads", "heaters", "stuck", "analysis", "solver", "fixed", "limits", "uncertainty",
-              "heater_sizing", "sensitivity", "report_nodes", "expect", "export", "source"}
+              "heater_sizing", "sensitivity", "report_nodes", "expect", "export", "source", "joints"}
+
+THERMAL_CLASSES_FILE = Path(__file__).resolve().parent / "data" / "thermal_classes.yaml"
+
+
+def thermal_classes() -> dict:
+    """The class rows of ``data/thermal_classes.yaml`` (T0 to T4)."""
+    doc = yaml.safe_load(THERMAL_CLASSES_FILE.read_text(encoding="utf-8"))
+    if doc.get("schema") != "c2o.thermnet.thermal_classes/1":
+        raise CaseError("data/thermal_classes.yaml: schema must be c2o.thermnet.thermal_classes/1")
+    return doc["classes"]
+
+
+def _joints(case: dict, net: Network) -> tuple[Network, list[dict]]:
+    """The case-level ``joints:`` map: link name (``obc-structure``) -> thermal class, or
+    ``{class: T0, conductance: configured | measured}``.
+
+    ``configured`` (the default) keeps the network's value. ``measured`` replaces it by the top
+    of the class's measured range, the default for a new design (owner ruling 9). Returns the
+    network to solve and one entry per named joint."""
+    spec = case.get("joints")
+    if not spec:
+        return net, []
+    if not isinstance(spec, dict):
+        raise CaseError("joints: a map of link name (a-b) to thermal class")
+    classes = thermal_classes()
+    links = {}
+    for lk in net.conductors:
+        links[f"{lk.a}-{lk.b}"] = lk
+        links[f"{lk.b}-{lk.a}"] = lk
+    mul: dict[str, float] = {}
+    out = []
+    for name, entry in spec.items():
+        if isinstance(entry, dict):
+            _check_keys(entry, {"class", "conductance", "note"}, f"joints.{name}")
+            cls, mode = entry.get("class"), entry.get("conductance", "configured")
+        else:
+            cls, mode = entry, "configured"
+        if name not in links:
+            raise CaseError(f"joints: no conductor {name!r} in the network")
+        if cls not in classes:
+            raise CaseError(f"joints.{name}: unknown thermal class {cls!r}; classes: {sorted(classes)}")
+        if mode not in ("configured", "measured"):
+            raise CaseError(f"joints.{name}.conductance: configured or measured")
+        lk = links[name]
+        rng = classes[cls].get("measured_range_w_per_k")
+        g = float(lk.value)
+        used = g
+        if mode == "measured":
+            if not rng:
+                raise CaseError(f"joints.{name}: class {cls} has no measured conductance range to default to")
+            used = float(rng[1])
+            mul[lk.label] = used / g
+        out.append({"link": f"{lk.a}-{lk.b}", "nodes": (lk.a, lk.b), "class": cls, "mode": mode,
+                    "configured_w_per_k": g, "used_w_per_k": used,
+                    "measured_range_w_per_k": list(rng) if rng else None,
+                    "range_note": classes[cls].get("range_note", ""),
+                    "range_status": classes[cls].get("range_status", "C"),
+                    "capacity": classes[cls].get("capacity", ""),
+                    "capacity_status": classes[cls].get("capacity_status", "estimate")})
+    return (net.copy_with(g_mul=mul) if mul else net), out
+
+
+def _joint_findings(joints: list[dict], net: Network, P) -> list[dict]:
+    """Design-review findings for the named joints. A finding is never a failed check."""
+    out = []
+    for j in joints:
+        rng = j["measured_range_w_per_k"]
+        a, b = j["nodes"]
+        # the board is the node that dissipates; its own load crosses the joint
+        loads = {n: float(P[net.idx[n]]) for n in (a, b)}
+        board = max(loads, key=loads.get)
+        load = loads[board]
+        j = {k: v for k, v in j.items() if k != "nodes"}
+        if j["mode"] == "measured":
+            out.append({**j, "code": "joint_default_measured", "node": board,
+                        "text": Msg("finding.joint_default", link=j["link"], cls=j["class"],
+                                    g=f"{j['used_w_per_k']:g}", lo=f"{rng[0]:g}", hi=f"{rng[1]:g}",
+                                    cfg=f"{j['configured_w_per_k']:g}")})
+            continue
+        if not rng or j["configured_w_per_k"] <= rng[1] * (1 + 1e-9):
+            continue
+        g = j["configured_w_per_k"]
+        rise = {"configured_k": load / g, "at_range_high_k": load / rng[1], "at_range_low_k": load / rng[0]}
+        out.append({**j, "code": "joint_above_measured", "node": board, "load_w": load,
+                    "conduction_rise": rise,
+                    "text": Msg("finding.joint_above", link=j["link"], cls=j["class"], g=f"{g:g}",
+                                lo=f"{rng[0]:g}", hi=f"{rng[1]:g}", note=j["range_note"], node=board,
+                                load=f"{load:g}", r0=f"{rise['configured_k']:.1f}",
+                                r1=f"{rise['at_range_high_k']:.0f}", r2=f"{rise['at_range_low_k']:.0f}")})
+    return out
 
 
 def run_orbit(path: str | Path, eosat1_root=None) -> CaseResult:
@@ -316,6 +415,7 @@ def run_orbit(path: str | Path, eosat1_root=None) -> CaseResult:
     raw = case["_raw"]
     net = _network(case, base, cfg)
     net = net.copy_with(heaters=_heaters(case, raw, net, cfg))
+    net, joints = _joints(case, net)
     orbit = _orbit(case, raw, cfg)
     env = _environment(case, raw)
     arr = _array(case, raw, cfg)
@@ -333,6 +433,11 @@ def run_orbit(path: str | Path, eosat1_root=None) -> CaseResult:
         if nm not in net.idx:
             raise CaseError(f"report_nodes: unknown node {nm!r}")
     res = CaseResult("orbit", case.get("title", "orbit thermal case"), {})
+    if joints:
+        res.findings = _joint_findings(joints, net, P)
+        res.data["joints"] = [{k: v for k, v in j.items() if k != "nodes"} for j in joints]
+        res.data["findings"] = [{**{k: v for k, v in f.items() if k != "text"}, "text": text(f["text"])}
+                                for f in res.findings]
     S = res.scalars
     inputs = {"case": raw, "network": net.summary()}
     res.data["network"] = net.summary()
@@ -436,8 +541,8 @@ def run_orbit(path: str | Path, eosat1_root=None) -> CaseResult:
         if nm not in net.idx:
             raise CaseError(f"limits: unknown node {nm!r}")
         rl = raw["limits"][nm]
-        lo = _q(lim[0], rl[0], "temperature", f"limits.{nm}[0]") - K0
-        hi = _q(lim[1], rl[1], "temperature", f"limits.{nm}[1]") - K0
+        lo = _limit_c(lim[0], rl[0], f"limits.{nm}[0]")
+        hi = _limit_c(lim[1], rl[1], f"limits.{nm}[1]")
         if stats_all:
             tmin, tmax = stats_all[nm]["min"], stats_all[nm]["max"]
         elif "steady" in res.data:

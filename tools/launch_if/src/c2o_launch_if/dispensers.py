@@ -31,7 +31,9 @@ RULE_KEYS = {"rail_min_width_mm", "rail_end_contact_mm", "deployment_switches_mi
              "battery_protection_required", "rf_inhibits_min", "timer_counts_as_inhibit",
              "propulsion_inhibits_min", "deploy_delay_min_s", "rf_delay_min_s", "tml_max_pct",
              "cvcm_max_pct", "tipoff_max_deg_s", "ejection_velocity_m_s", "pressure_vessel_allowed",
-             "propulsion_allowed", "powered_off_until_deployment", "release_inclination_deg"}
+             "propulsion_allowed", "powered_off_until_deployment", "release_inclination_deg",
+             "deployable_inhibits_min", "ground_leg_inhibits_min",
+             "battery_to_first_inhibit_wire_max_mm", "ballistic_number_max_kg_m2"}
 _ROW_KEYS = {"value", "clause", "status", "tol_mm", "u", "guideline"}
 
 
@@ -130,8 +132,8 @@ class Dispenser:
 
 
 def load_dispenser(name_or_path: str | Path | Dispenser) -> Dispenser:
-    """A shipped file by id (``cds-14.1``, ``exopod-nova``, ``jssod``, ``lsp-317``) or a
-    user file by path."""
+    """A shipped file by id (``cds-14.1``, ``exopod-nova``, ``jssod``, ``nrcsd``, ``lsp-317``)
+    or a user file by path."""
     if isinstance(name_or_path, Dispenser):
         return name_or_path
     key = str(name_or_path)

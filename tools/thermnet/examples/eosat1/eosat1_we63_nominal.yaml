@@ -20,9 +20,21 @@ loads:                 # N3: OBC line 6 W split 50/50, RX 1.5 + 0.85 x TX 5 W, A
 heaters: [battery, obc]
 analysis: both
 solver: {method: implicit, tol_K: 0.001, max_orbits: 80}
-limits:                # tcs.yaml event_thresholds temperature_warning (yellow); no uncertainty here
-  battery: ["0 degC", "40 degC"]
-  obc: ["-10 degC", "50 degC"]
+# Thermal class of three board or unit joints (data/thermal_classes.yaml). The stack joint
+# obc-structure is 0.6 W/K in tcs.yaml and stays so (owner ruling 9): it is above the measured
+# range for class T0, which the result records as a design-review finding. No check depends on it
+# and no temperature changes. The two T2 joints sit inside their class's range.
+joints:
+  obc-structure: T0
+  ttc-structure: T2
+  aocs-structure: T2
+limits:                # tcs.yaml event_thresholds temperature_warning (yellow), read by reference; no uncertainty here
+  battery:
+    - {eosat1: "subsystems/tcs.yaml:event_thresholds.temperature_warning.battery[0]"}
+    - {eosat1: "subsystems/tcs.yaml:event_thresholds.temperature_warning.battery[1]"}
+  obc:
+    - {eosat1: "subsystems/tcs.yaml:event_thresholds.temperature_warning.obc[0]"}
+    - {eosat1: "subsystems/tcs.yaml:event_thresholds.temperature_warning.obc[1]"}
 uncertainty: "0 K"
 report_nodes: [structure, obc, battery, payload, aocs, ttc, panel_my, panel_py, wing_py]
 export: esatan

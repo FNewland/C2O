@@ -38,7 +38,7 @@ from typing import Any, Callable
 
 import yaml
 
-SOURCE_KINDS = ("spacecdf", "eosat1", "standard", "author")
+SOURCE_KINDS = ("spacecdf", "eosat1", "standard", "author", "catalogue", "mission")
 META_KEYS = ("context", "seeded_from")
 
 _TOKEN = re.compile(r"""

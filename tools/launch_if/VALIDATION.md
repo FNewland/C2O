@@ -15,8 +15,9 @@ its `NUMBERS.md` (a regression check, not a validation).
 | CDS Rev. 14.1 2.3.7: independent RF inhibits | 3 | 3 | ±0 | pass | The CubeSat Program, Cal Poly SLO, CubeSat Design Specification Rev. 14.1, CP-CDS-R14.1, February 2022 (V, 2026-12-04) <https://www.cubesat.org/s/CDS-REV14_1-2022-02-09.pdf> |
 | EXOpod Nova Table 1: 6UXL maximum mass (kg) | 16 | 16 | ±1e-09 | pass | Exolaunch GmbH, EXOpod Nova User Manual, Rev. 1.2, June 2024 (V, 2026-12-04) <https://exolaunch.com/documents/EXOpod_Nova_User_Manual_June_2024.pdf> |
 | EXOpod Nova Table 1: 6UXL rail length (mm) | 365.9 | 365.9 | ±1e-09 | pass | Exolaunch GmbH, EXOpod Nova User Manual, Rev. 1.2, June 2024 (V, 2026-12-04) <https://exolaunch.com/documents/EXOpod_Nova_User_Manual_June_2024.pdf> |
-| J-SSOD specifications: 1.33 kg per U x 6 U (kg) | 7.98 | 7.98 | ±1e-09 | pass | JAXA Human Spaceflight Technology Directorate, JEM Small Satellite Orbital Deployer (J-SSOD) web page, specifications table (V, 2026-12-04) <https://humans-in-space.jaxa.jp/en/biz-lab/experiment/facility/ef/jssod/> |
-| J-SSOD specifications: W6U maximum mass (kg) | 6.8 | 6.8 | ±1e-09 | pass | JAXA Human Spaceflight Technology Directorate, JEM Small Satellite Orbital Deployer (J-SSOD) web page, specifications table (V, 2026-12-04) <https://humans-in-space.jaxa.jp/en/biz-lab/experiment/facility/ef/jssod/> |
+| J-SSOD JX-ESPC-101133-E 2.1.5(1): 1.33 kg per U x 6 U, in-line 6U (kg) | 7.98 | 7.98 | ±1e-09 | pass | JAXA, JEM Payload Accommodation Handbook Vol. 8, Small Satellite Deployment Interface Control Document, JX-ESPC-101133-E, Revision E, April 2023, clause 2.1.5(1) (V, 2026-12-15) <https://humans-in-space.jaxa.jp/kibouser/library/item/jx-espc_8e_en.pdf> |
+| J-SSOD JX-ESPC-101133-E 2.1.5(1): W6U maximum mass at 340.5 mm (kg) | 10.2 | 10.2 | ±1e-09 | pass | JAXA, JEM Payload Accommodation Handbook Vol. 8, Small Satellite Deployment Interface Control Document, JX-ESPC-101133-E, Revision E, April 2023, clause 2.1.5(1) (V, 2026-12-15) <https://humans-in-space.jaxa.jp/kibouser/library/item/jx-espc_8e_en.pdf> |
+| J-SSOD JX-ESPC-101133-E 2.1.5(1): W6U maximum mass at 366.0 mm (kg) | 10.8 | 10.8 | ±1e-09 | pass | JAXA, JEM Payload Accommodation Handbook Vol. 8, Small Satellite Deployment Interface Control Document, JX-ESPC-101133-E, Revision E, April 2023, clause 2.1.5(1) (V, 2026-12-15) <https://humans-in-space.jaxa.jp/kibouser/library/item/jx-espc_8e_en.pdf> |
 | LSP-REQ-317.01 Rev. B 6.2.11: RF inhibits | 3 | 3 | ±0 | pass | NASA Launch Services Program, LSP-REQ-317.01 Rev. B, Program Level Dispenser and CubeSat Requirements Document, 30 January 2014 (V, 2026-12-04) <https://explorers.larc.nasa.gov/APMIDEX2016/MO/pdf_files/11_LSP-REQ-317_Rev_B_final.pdf> |
 | NUREG-0492 pressure tank example: double-event cut sets | 3 | 3 | ±0 | pass | Vesely, W. E., Goldberg, F. F., Roberts, N. H., Haasl, D. F., Fault Tree Handbook, NUREG-0492, US Nuclear Regulatory Commission, January 1981, Ch. VIII p. VIII-12 (pressure tank example: five minimal cut sets, two singles and three doubles) (V, 2026-12-04) <https://www.nrc.gov/docs/ML1007/ML100780465.pdf> |
 | NUREG-0492 pressure tank example: number of minimal cut sets | 5 | 5 | ±0 | pass | Vesely, W. E., Goldberg, F. F., Roberts, N. H., Haasl, D. F., Fault Tree Handbook, NUREG-0492, US Nuclear Regulatory Commission, January 1981, Ch. VIII p. VIII-12 (pressure tank example: five minimal cut sets, two singles and three doubles) (V, 2026-12-04) <https://www.nrc.gov/docs/ML1007/ML100780465.pdf> |
@@ -24,11 +25,11 @@ its `NUMBERS.md` (a regression check, not a validation).
 | Engineering Statics Example 7.5.3: composite centre of mass, x (ft) | -3.22 | -3.22213 | ±0.005 | pass | Baker, D. W., Haynes, W., Engineering Statics: Open and Interactive, Section 7.5 Example 7.5.3 (3D centre of mass: concrete block with a drilled hole and a steel wedge), centre of mass (-3.22, 2.59, 3.37) ft (V, 2026-12-04) <https://engineeringstatics.org/composite-parts.html> |
 | Engineering Statics Example 7.5.3: composite centre of mass, y (ft) | 2.59 | 2.59309 | ±0.005 | pass | Baker, D. W., Haynes, W., Engineering Statics: Open and Interactive, Section 7.5 Example 7.5.3 (3D centre of mass: concrete block with a drilled hole and a steel wedge), centre of mass (-3.22, 2.59, 3.37) ft (V, 2026-12-04) <https://engineeringstatics.org/composite-parts.html> |
 | Engineering Statics Example 7.5.3: composite centre of mass, z (ft) | 3.37 | 3.36868 | ±0.005 | pass | Baker, D. W., Haynes, W., Engineering Statics: Open and Interactive, Section 7.5 Example 7.5.3 (3D centre of mass: concrete block with a drilled hole and a steel wedge), centre of mass (-3.22, 2.59, 3.37) ft (V, 2026-12-04) <https://engineeringstatics.org/composite-parts.html> |
-| EOSAT-1 unguided tip-off bound, 12.40 kg, 1.5 m/s, 5.1 mm, I_xx 0.180 kg m2 (deg/s) | 30.2 | 30.1949 | ±0.05 | pass | consistency with books/V2-launch-interfaces-procurement analysis/ch04_dispenser_fit.py tip.unguided_bound (30.2 deg/s, diagonal inertia) (consistency, 2026-12-04) |
+| EOSAT-1 unguided tip-off bound, 12.378 kg, 1.5 m/s, 5.1 mm, I_xx 0.180 kg m2 (deg/s) | 30.1 | 30.1413 | ±0.05 | pass | consistency with books/V2-launch-interfaces-procurement analysis/ch04_dispenser_fit.py tip.unguided_bound (30.1 deg/s, diagonal inertia) (consistency, 2026-12-15) |
 | EOSAT-1 RF path, X2 as written: inhibit count | 1 | 1 | ±0 | pass | consistency with books/V2-launch-interfaces-procurement analysis/ch10_inhibits.py cut[RF_as_written_CDScount].min_order = 1 (V2-DR-12) (consistency, 2026-12-04) |
 | EOSAT-1 RF path, X2 refinement: inhibit count | 3 | 3 | ±0 | pass | consistency with books/V2-launch-interfaces-procurement analysis/ch10_inhibits.py cut[RF_corrected_CDScount].min_order = 3 (consistency, 2026-12-04) |
-| EOSAT-1 12.40 kg against EXOpod Nova 6UXL: margin (kg) | 3.6 | 3.6 | ±0.005 | pass | consistency with books/V2-launch-interfaces-procurement NUMBERS H1c and Table 4.2 (+3.60 kg) (consistency, 2026-12-04) |
-| EOSAT-1 12.40 kg against CDS 6U: margin (kg) | -0.4 | -0.4 | ±0.005 | pass | consistency with books/V2-launch-interfaces-procurement NUMBERS H1b and Table 4.2 (-0.40 kg) (consistency, 2026-12-04) |
+| EOSAT-1 12.378 kg against EXOpod Nova 6UXL: margin (kg) | 3.622 | 3.622 | ±0.005 | pass | consistency with books/V2-launch-interfaces-procurement NUMBERS H1c and Table 4.2 (+3.622 kg, iodine baseline) (consistency, 2026-12-15) |
+| EOSAT-1 12.378 kg against CDS 6U: margin (kg) | -0.378 | -0.378 | ±0.005 | pass | consistency with books/V2-launch-interfaces-procurement NUMBERS H1b and Table 4.2 (-0.378 kg, iodine baseline) (consistency, 2026-12-15) |
 | EOSAT-1 first RF after separation: 1800 s timer + 30 + 60 + 10 s (min) | 31.67 | 31.6667 | ±0.005 | pass | consistency with books/V2-launch-interfaces-procurement NUMBERS H4b (31.67 min) (consistency, 2026-12-04) |
 
 ## 2. Method status
@@ -38,7 +39,7 @@ A method family is validated when a status-V benchmark passes; otherwise its out
 
 | Method family | Status | Passing V benchmarks |
 |---|---|---|
-| compliance | validated | cds14-6u-cg-box-x, cds14-6u-mass-limit, cds14-rf-delay, cds14-rf-inhibits, exopod-6uxl-mass-limit, exopod-6uxl-rail-length, jssod-6u-per-u-limit, jssod-w6u-mass-limit, lsp317-rf-inhibits |
+| compliance | validated | cds14-6u-cg-box-x, cds14-6u-mass-limit, cds14-rf-delay, cds14-rf-inhibits, exopod-6uxl-mass-limit, exopod-6uxl-rail-length, jssod-6u-per-u-limit, jssod-w6u-340-mass-limit, jssod-w6u-mass-limit, lsp317-rf-inhibits |
 | faulttree | validated | nureg0492-tank-doubles, nureg0492-tank-n-cuts, nureg0492-tank-singles |
 | cg | validated | statics-ex753-cg-x, statics-ex753-cg-y, statics-ex753-cg-z |
 | tipoff | engineering estimate | - |
@@ -66,10 +67,51 @@ Output that rests on these rows carries `[TO CONFIRM]`.
 
 | File | Row | Clause / note |
 |---|---|---|
-| cds-14.1 | `slots.6U.envelope_mm` | Appendix B 6U drawing, as read for SpaceCDF cubesat_standards.py (F1, Nov 2026); drawing dimensions not readable in the text extraction of 2026-12-04 |
+| cds-14.1 | `slots.12U.cg_box_mm` | 2.2.11, Table 2 (12U: X +-4.5 cm, Y +-4.5 cm, Z +-7 cm), as extracted in research file 03 section 1.3 |
+| cds-14.1 | `slots.3U.cg_box_mm` | 2.2.11, Table 2 (3U: X +-2 cm, Y +-2 cm, Z +-7 cm), as extracted in research file 03 section 1.3 |
+| cds-14.1 | `slots.2U.cg_box_mm` | 2.2.11, Table 2 (2U: X +-2 cm, Y +-2 cm, Z +-4.5 cm), as extracted in research file 03 section 1.3 |
+| cds-14.1 | `slots.2U.envelope_mm` | Appendix B 2U drawing; the 227.0 mm length is recorded in research file 03 from the EXOpod Nova and J-SSOD documents, not yet read on the CDS drawing |
+| cds-14.1 | `slots.1.5U.cg_box_mm` | 2.2.11, Table 2 (1.5U: X +-2 cm, Y +-2 cm, Z +-3 cm), as extracted in research file 03 section 1.3 |
+| cds-14.1 | `slots.1.5U.envelope_mm` | Appendix B 1.5U drawing; the 170.2 mm length is recorded in research file 03 from the J-SSOD document, not yet read on the CDS drawing |
+| cds-14.1 | `slots.1U.cg_box_mm` | 2.2.11, Table 2 (1U: X +-2 cm, Y +-2 cm, Z +-2 cm), as extracted in research file 03 section 1.3 |
+| cds-14.1 | `slots.1U.envelope_mm` | Appendix B 1U drawing; the 113.5 mm length is recorded in research file 03 from the EXOpod Nova and J-SSOD documents, not yet read on the CDS drawing |
 | cds-14.1 | `rules.timer_counts_as_inhibit` | 2.3.7, as read by books/V2 SOURCES [CDS14] (a timer is not an inhibit) |
+| cds-14.1 | `rules.deployable_inhibits_min` | 2.3.8 (three independent inhibits for deployables), as extracted in research file 03 section 1.2 |
+| exopod-nova | `slots.1U.mass_max_kg` | Table 1 (maximum mass), as extracted in research file 03 section 2.2 |
+| exopod-nova | `slots.1U.rail_length_mm` | Table 1 (rail length Z, +-0.5 mm), as extracted in research file 03 section 2.2 |
+| exopod-nova | `slots.1U.rail_width_mm` | Table 1 (rail cross-section 100.0 mm for 1U to 4U, +-0.1 mm), as extracted in research file 03 section 2.2 |
+| exopod-nova | `slots.1U.protrusion_max_mm` | Table 1 (lateral protrusion up to 25.0 mm for 1U to 4U), as extracted in research file 03 section 2.2 |
+| exopod-nova | `slots.1U.cg_box_mm` | Table 2 (maximum recommended CoG offset; a guideline, not a hard limit), as extracted in research file 03 section 2.2 |
+| exopod-nova | `slots.2U.mass_max_kg` | Table 1 (maximum mass), as extracted in research file 03 section 2.2 |
+| exopod-nova | `slots.2U.rail_length_mm` | Table 1 (rail length Z, +-0.5 mm), as extracted in research file 03 section 2.2 |
+| exopod-nova | `slots.2U.rail_width_mm` | Table 1 (rail cross-section 100.0 mm for 1U to 4U, +-0.1 mm), as extracted in research file 03 section 2.2 |
+| exopod-nova | `slots.2U.protrusion_max_mm` | Table 1 (lateral protrusion up to 25.0 mm for 1U to 4U), as extracted in research file 03 section 2.2 |
+| exopod-nova | `slots.2U.cg_box_mm` | Table 2 (maximum recommended CoG offset; a guideline, not a hard limit), as extracted in research file 03 section 2.2 |
+| exopod-nova | `slots.3U.mass_max_kg` | Table 1 (maximum mass), as extracted in research file 03 section 2.2 |
+| exopod-nova | `slots.3U.rail_length_mm` | Table 1 (rail length Z, +-0.5 mm), as extracted in research file 03 section 2.2 |
+| exopod-nova | `slots.3U.rail_width_mm` | Table 1 (rail cross-section 100.0 mm for 1U to 4U, +-0.1 mm), as extracted in research file 03 section 2.2 |
+| exopod-nova | `slots.3U.protrusion_max_mm` | Table 1 (lateral protrusion up to 25.0 mm for 1U to 4U), as extracted in research file 03 section 2.2 |
+| exopod-nova | `slots.3U.cg_box_mm` | Table 2 (maximum recommended CoG offset; a guideline, not a hard limit), as extracted in research file 03 section 2.2 |
 | exopod-nova | `slots.6U.protrusion_max_mm` | Table 1 (maximum protrusion from rail); face assignment to be confirmed on the slot drawing (books/V2 finding V2-DR-05) |
 | exopod-nova | `slots.6UXL.protrusion_max_mm` | Table 1 (maximum protrusion from rail); face assignment to be confirmed on the slot drawing (books/V2 finding V2-DR-05) |
+| jssod | `slots.1U.envelope_mm` | 2.1.2, Table 2.1.2-1 |
+| jssod | `slots.2U.envelope_mm` | 2.1.2, Table 2.1.2-1 |
+| jssod | `rules.release_inclination_deg` | ISS orbit inclination, as read on the J-SSOD web page (2026-12-04); not re-read in Rev E |
+| jssod | `rules.deploy_delay_min_s` | RF and deployables hold of at least 30 min after ejection, as extracted in research file 03 section 2.8 |
+| nrcsd | `slots.1U.mass_max_kg` | mass table, as extracted in research file 03 section 2.7 |
+| nrcsd | `slots.1U.cg_box_mm` | centre of gravity table, as extracted in research file 03 section 2.7 |
+| nrcsd | `slots.2U.mass_max_kg` | mass table, as extracted in research file 03 section 2.7 |
+| nrcsd | `slots.2U.cg_box_mm` | centre of gravity table, as extracted in research file 03 section 2.7 |
+| nrcsd | `slots.3U.mass_max_kg` | mass table, as extracted in research file 03 section 2.7 |
+| nrcsd | `slots.3U.cg_box_mm` | centre of gravity table, as extracted in research file 03 section 2.7 |
+| nrcsd | `slots.6U.mass_max_kg` | mass table (1 x 6U in line), as extracted in research file 03 section 2.7 |
+| nrcsd | `slots.6U.cg_box_mm` | centre of gravity table, as extracted in research file 03 section 2.7 |
+| nrcsd | `rules.deployment_switches_min` | electrical interfaces (at least three deployment switches, each tied to an independent power inhibit) |
+| nrcsd | `rules.ground_leg_inhibits_min` | electrical interfaces (one of the three power inhibits opens the ground leg) |
+| nrcsd | `rules.battery_to_first_inhibit_wire_max_mm` | electrical interfaces (at most 6 in of 26 AWG or larger wire between battery and first inhibit; 6 x 25.4 mm) |
+| nrcsd | `rules.deploy_delay_min_s` | deployables and hazardous operations delayed at least 30 min by a fault-tolerant timer |
+| nrcsd | `rules.tml_max_pct` | materials (TML <= 1.0 %) |
+| nrcsd | `rules.cvcm_max_pct` | materials (CVCM <= 0.1 %) |
 | part-grades | `grades.*` | every grade definition (status C) |
 
 ## 5. Data file checksums (`data/MANIFEST.yaml`)
@@ -79,6 +121,7 @@ Output that rests on these rows carries `[TO CONFIRM]`.
 | cds-14.1 | yes |
 | exopod-nova | yes |
 | jssod | yes |
+| nrcsd | yes |
 | lsp-317 | yes |
 | part-grades | yes |
 
@@ -91,8 +134,13 @@ Read with WebFetch on 2026-12-04 by the T19 build (values confirmed):
   <https://www.cubesat.org/s/CDS-REV14_1-2022-02-09.pdf>
 * Exolaunch, EXOpod Nova User Manual Rev. 1.2 (June 2024): Table 1, Table 2, 2.3, 2.4 (Fig. 15), 2.5.
   <https://exolaunch.com/documents/EXOpod_Nova_User_Manual_June_2024.pdf>
-* JAXA, J-SSOD web page: specifications table.
-  <https://humans-in-space.jaxa.jp/en/biz-lab/experiment/facility/ef/jssod/>
+* JAXA, JEM Payload Accommodation Handbook Vol. 8, JX-ESPC-101133-E, Rev. E (April 2023): 2.1.2,
+  2.1.5(1), 2.1.5(2). Read from the PDF text on 2026-12-15; it replaces the J-SSOD web page
+  read on 2026-12-04.
+  <https://humans-in-space.jaxa.jp/kibouser/library/item/jx-espc_8e_en.pdf>
+* Nanoracks, NRCSD Interface Definition Document NR-NRCSD-S0003 (29 May 2018): mass and centre
+  of gravity tables, electrical interfaces. Text extraction of 2026-12-15, every row status C.
+  <https://s3vi.ndc.nasa.gov/ssri-kb/static/resources/Nanoracks-CubeSat-Deployer-NRCSD-IDD.pdf>
 * NASA LSP, LSP-REQ-317.01 Rev. B (30 Jan 2014): 6.2.3, 6.2.4, 6.2.5, 6.2.9, 6.2.10, 6.2.11.
   <https://explorers.larc.nasa.gov/APMIDEX2016/MO/pdf_files/11_LSP-REQ-317_Rev_B_final.pdf>
 * US NRC, NUREG-0492 Fault Tree Handbook (Vesely et al., 1981), Ch. VIII p. VIII-12, pressure tank
@@ -101,8 +149,10 @@ Read with WebFetch on 2026-12-04 by the T19 build (values confirmed):
 * Baker and Haynes, Engineering Statics: Open and Interactive, Example 7.5.3 (3D centre of mass of
   a block with a hole and a wedge): (-3.22, 2.59, 3.37) ft. <https://engineeringstatics.org/composite-parts.html>
 
-Not verified (status C in the data files): the CDS 6U envelope drawing dimensions (Appendix B,
-not readable in the text extraction), the face assignment of the EXOpod Nova maximum protrusion,
+The CDS Appendix B drawings for 3U, 6U and 12U were read as page images on 2026-12-15
+(data rows of status V). Not verified (status C in the data files): the 1U, 1.5U and 2U
+lengths on the CDS drawings, the CDS Table 2 centre-of-gravity rows other than 6U, the EXOpod Nova
+1U to 3U rows, the face assignment of the EXOpod Nova maximum protrusion,
 the CDS reading that a timer is not an inhibit, and every part-grade definition
 (AEC-Q100/Q101/Q200, MIL-PRF-38535, MIL-PRF-19500, ESCC 9000, NASA EEE-INST-002).
 No open published case was found for the tip-off bound, the timer arithmetic or procurement

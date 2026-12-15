@@ -84,3 +84,6 @@ thermnet.h.check: vérification
 thermnet.h.method: méthode
 thermnet.row.duty_avg: "rapport cyclique du réchauffeur {h}, moyenne des {n} dernières orbites"
 thermnet.chk.duty_spread: "le rapport cyclique d'une seule orbite varie de {lo} à {hi} sur ces orbites"
+thermnet.findings: "Constats de revue de conception"
+thermnet.finding.joint_above: "{link} (classe {cls}) : la conductance configurée de {g} W/K dépasse la plage mesurée de {lo} à {hi} W/K pour cette classe ({note}). Par conduction seule, pour les {load} W du nœud {node} : une élévation de {r0} K à travers la liaison telle que configurée, {r1} K à {hi} W/K et {r2} K à {lo} W/K (rayonnement et autres chemins non comptés). La valeur est conservée ; mesurer la liaison ou justifier la valeur."
+thermnet.finding.joint_default: "{link} (classe {cls}) : résolu avec {g} W/K, le haut de la plage mesurée de {lo} à {hi} W/K, à la place de la valeur du réseau {cfg} W/K (valeur par défaut pour une nouvelle conception). La remplacer par la valeur mesurée de la gamme de produits lorsqu'elle existe."

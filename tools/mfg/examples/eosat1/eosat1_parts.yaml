@@ -8,7 +8,7 @@ source: >
   (kCAD 2025, all [ASSUMPTION], no vendor quote) carried on the level-2 assemblies so that the BOM
   reproduces D2's cost baseline. Lead times: engineering estimates inside the ranges of D1 §13.1.2
   (COTS 4-16 weeks, heritage 8-24 weeks, modified 12-36 weeks). Heritage categories: V1 X01 (EXTENSIONS_ch01);
-  TRL at CDR: D2 X-05. Export classification (eccn) is left for L1.
+  TRL at CDR: D2 X-05. Export classification (export_class; eccn is accepted as an older spelling) is left for L1.
 parts:
   # ---------------------------------------------------------------- system
   - pn: EO1-1000
@@ -39,7 +39,10 @@ parts:
     basis: estimated
     source: >
       tcs.yaml structure node 3.2 kg ("frame, rails, mounting decks, brackets, harness") less the itemised
-      harness EO1-1190 (195.2072 g) and separation-switch board EO1-1140 (19.630 g); edit together
+      harness EO1-1190 (195.2072 g) and separation-switch board EO1-1140 (19.630 g); edit together.
+      The configuration holds no harness mass of its own: the harness sits inside this 3.2 kg node, so the
+      node total is what the BOM must reproduce. The routed design figure from tools/harness is 0.158 kg on
+      a narrower scope (see design_reference in eosat1_harness.yaml)
   - pn: EO1-1120
     serialised: false
     name: Body panel set
@@ -203,19 +206,23 @@ parts:
     ci: "1700"
     cost: {est: 200, dist: lognormal, sigma: 0.30}
     basis: assumed
-    source: "D2 X-06 'propulsion' (1U green-monopropellant module, no D1 analogue)"
+    source: "D2 X-06 'propulsion' cost line (written for the former 1U monopropellant module, no D1 analogue; not re-estimated for the iodine unit)"
   - pn: EO1-1710-001
-    name: 1U green-monopropellant module (LMP-103S/ADN class), dry, modified mounting
+    name: 1U iodine gridded-ion thruster unit (NPT30-I2 class), dry, modified mounting
     kind: modify
     ci: "1710"
     rev: A
-    mass: "1.15 kg"
-    supplier: "[ASSUMPTION] commercial 1U module"
+    mass: "0.82 kg"
+    supplier: "[ASSUMPTION] commercial 1U unit"
     lead: {dist: pert, o: "20 wk", m: "30 wk", p: "40 wk"}
     heritage: C
     trl: 7
     basis: estimated
-    source: tcs.yaml prop node comment (1.15 kg dry); prop.yaml; propellant 0.400 kg is loaded at the launch site and is not in the dry BOM
+    source: >
+      prop.yaml hardware sheet and tcs.yaml mass note: 1.2 kg wet from the product sheet less the 0.378 kg
+      iodine load gives 0.82 kg dry (an estimate; the maker publishes neither). The unit is delivered filled
+      and unpressurised, so the iodine is not a launch-site loading step; it stays outside this dry BOM as
+      propellant. Lead time is carried over from the former monopropellant module [ASSUMPTION].
   - pn: EO1-1800
     serialised: false
     name: Payload
@@ -238,9 +245,9 @@ parts:
   - pn: EO1-1990
     name: Unallocated dry mass (UHF beacon and antenna, GPS, magnetometer, thruster bed, fasteners, balance mass)
     kind: allowance
-    mass: "0.77 kg"
+    mass: "1.10 kg"
     basis: assumed
-    source: "[EXTENSION D2 X-01] 12.0 kg dry mass less the tcs.yaml nodes (11.23 kg)"
+    source: "[EXTENSION D2 X-01] 12.0 kg dry mass less the tcs.yaml nodes (10.90 kg with the 0.82 kg iodine unit): the 0.77 kg of D2 X-01 plus the 0.33 kg saved against the former 1.15 kg module, which prop.yaml and tcs.yaml hold as unallocated margin"
   # ---------------------------------------------------------------- substitute recorded in the as-built
   - pn: EO1-1190-MDM9A
     name: Micro-D 9-way plug with backshell, variant A

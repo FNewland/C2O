@@ -4,6 +4,10 @@ environment: spx_rpug_v11_environment.yaml
 standard: gevs
 models: [protoflight]
 # GEVS App. B §2.4.2.3: envelope of limit + 3 dB and the Table 2.4-4 workmanship spectrum
+# Design-review point (finding TL-02): this series baseline, 8.19 grms, is more severe than the
+# launch provider's own table for a containerised CubeSat, which asks for the MPE for 1 min per
+# axis at protoflight (standard spx-rpug, 5.57 grms). The series keeps the GEVS level so the unit
+# is not tied to one provider. To be checked against the provider's guide before the test plan.
 workmanship_floor: true
 article:
   moving_mass_kg: 25.0          # [ASSUMPTION V1-X14] spacecraft + test pod + adapter + head expander

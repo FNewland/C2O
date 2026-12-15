@@ -1,0 +1,13 @@
+schema: c2o.benchmark/1
+id: supply-range-closed-form
+title: Bus maximum above a unit's input maximum, 33.6 V bus against a 28 V unit
+method: c2o_dependability.benchfns:supply_over
+inputs:
+  bus_max: 33.6
+  input_max: 28.0
+expected: 5.6
+tolerance:
+  abs: 1.0e-12
+citation: 'closed form: max(0, bus maximum - input maximum)'
+status: closed form
+date_checked: '2026-12-15'

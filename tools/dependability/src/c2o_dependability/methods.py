@@ -15,6 +15,8 @@ BENCH_DIR = Path(__file__).resolve().parents[2] / "benchmarks"
 
 # method id -> (description, benchmark ids that cover it)
 METHODS: dict[str, tuple[str, tuple[str, ...]]] = {
+    "supply_range": ("unit input voltage range against the bus voltage range (interval comparison; "
+                     "a finding, no margin rule)", ("supply-range-closed-form",)),
     "rbd": ("series, parallel and k-of-n blocks, one-shots, exponential life",
             ("d1-wheels-series-0p941", "d1-wheels-3of4-0p9977", "d4-eosat1-mission-r3y-0p830295")),
     "standby": ("cold standby with dormant ratio and coverage (closed form n = 2, Markov chain n > 2)",

@@ -122,6 +122,30 @@ res = run_case(".../tools/harness/examples/eosat1/s3_we10_2_drop.yaml")   # S3 T
   (Tables 8.1 and 8.3) for every conductor of the harness.
 * **S6** Ch. 6 and **S8** Ch. 12: CAN and RS-422 lengths and capacitance checks; coax feed loss.
 
+## Additions of 15 December 2026
+
+* **Signal types `i2c`, `uart`, `spi`** in `data/signals.yaml`, each with its wiring row and
+  source. An I2C net is a bus; its wiring capacitance is checked against the 400 pF bus limit,
+  which is status C until read in the bus specification.
+* **Both-end shields on CAN and RS-422.** These two types now carry `shield_both_ends` with the
+  EMC basis (NASA-HDBK-4001A 5.2.6 and 5.2.8, as recorded in the research). A case whose rule is
+  `single_end` gets one `SHIELD-<net>` finding per such net. On EOSAT-1 that is six findings (two
+  CAN buses, four RS-422 links). They are design-review findings: no check fails because of them
+  and the example exits as it did before.
+* **Fixed pin tables.** A unit connector may carry `pins: {<pin>: {net, role, name}}` with
+  `contacts` set, for a real unit whose pin-out its maker fixed. The allocator is skipped for that
+  connector, the table is used as given, and the power and return separation rule of
+  ECSS-Q-ST-30-11C 6.11.3a is checked on it. On a bus the role carries the direction (`H_in`,
+  `SDA_out`). The books print no vendor pin table and none is shipped here.
+* **Connector families as data.** `c2o-harness families` lists the rows of `data/parts.yaml`.
+  Three families found on bought CubeSat boards are listed with layout and sizes (`pc104-header`,
+  `wire-to-board-1.25`, `dual-row-1.25`) and no electrical value: a case that selects one stops
+  with the name of the maker document to read. Layouts `dual_row` and `single_row` are built.
+* **GenCube part records (optional).** `c2o-harness parts --mission <gencube mission file>` prints
+  each selected part's connectors, public pin tables, ports, buses and grounding class with what is
+  still to upload, and runs GenCube's stack check. It needs `gencube.core`; without it the command
+  says how to install it and everything else runs as before.
+
 ## Licence boundary
 
 No module imports `sim/` code or WireViz (a test checks both). EOSAT-1 configuration values are

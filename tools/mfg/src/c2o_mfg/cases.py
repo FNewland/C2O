@@ -47,6 +47,22 @@ class Msg(str):
         return obj
 
 
+NOTICE_KEY = "mfg.legal_notice"
+NOTICE_OPEN, NOTICE_CLOSE = "<!-- legal-notice:v1 -->", "<!-- /legal-notice:v1 -->"
+
+
+def legal_notice(lang: str | None = None) -> str:
+    """The shared legal notice (owner ruling 2 of 15 December 2026): parts lists, procurement
+    sheets and hand-over packs carry export, supplier and licensing content. The two strings live
+    in ``i18n/en.yaml`` and ``i18n/fr.yaml`` under ``mfg.legal_notice`` and nowhere else."""
+    from ._core import i18n
+    return i18n.t(NOTICE_KEY, lang)
+
+
+def legal_notice_block(lang: str | None = None) -> list[str]:
+    return [NOTICE_OPEN, legal_notice(lang), NOTICE_CLOSE, ""]
+
+
 def yes(flag: bool) -> Msg:
     return Msg("mfg.yes" if flag else "mfg.no")
 
@@ -75,6 +91,7 @@ class CaseResult:
     def as_dict(self) -> dict:
         return {"kind": self.kind, "title": self.title, "tool": TOOL, "version": __version__,
                 "passed": self.passed,
+                "notice": {lg: legal_notice(lg) for lg in ("en", "fr")},
                 "checks": [{"name": c.name, "passed": c.passed, "detail": c.detail} for c in self.checks],
                 "result": self.data}
 

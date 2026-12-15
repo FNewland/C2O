@@ -104,14 +104,23 @@ def test_plotting_falls_back_to_dejavu(monkeypatch, tmp_path):
 
 
 # --- i18n -----------------------------------------------------------------------
-def test_i18n():
+def test_i18n(tmp_path):
     assert i18n.t("bench.pass", "en") == "pass"
     assert i18n.t("bench.pass", "fr") == "conforme"
     assert "62.0" in i18n.t("margin.pass", "fr", margin=62.0, required=20.0)
-    assert i18n.t("cli.data.ok", "fr", name="x") == "x: checksum OK"   # English fallback
-    st = i18n.status()
-    assert "cli.data.ok" in st["fr"]["missing"] and st["fr"]["fallbacks_used"] >= 1
-    assert st["en"]["missing"] == []
+    assert i18n.t("cli.data.ok", "fr", name="x") == "x : somme de contrôle correcte"
+    # English fallback, shown with a catalogue that has no French entry (the core's own
+    # catalogue has been complete in French since 2026-12-15)
+    (tmp_path / "en.yaml").write_text('test.only_en: "{name}: English only"\n', encoding="utf-8")
+    i18n.register(tmp_path)
+    try:
+        assert i18n.t("test.only_en", "fr", name="x") == "x: English only"
+        st = i18n.status()
+        assert "test.only_en" in st["fr"]["missing"] and st["fr"]["fallbacks_used"] >= 1
+        assert st["en"]["missing"] == []
+    finally:
+        i18n._dirs.remove(tmp_path)
+        i18n._cache = None
     with pytest.raises(KeyError):
         i18n.t("no.such.key")
     with pytest.raises(ValueError):

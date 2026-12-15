@@ -56,7 +56,8 @@ def col(key: str, lang: str | None) -> str:
 
 
 def render_md(res: CaseResult, lang: str | None = None) -> str:
-    out = [f"# {res.title}", ""]
+    from .cases import legal_notice_block
+    out = [f"# {res.title}", ""] + legal_notice_block(lang)
     for name, head, rows in res.tables:
         out += [f"## {i18n.t(f'mfg.table.{name}', lang)}", ""]
         out.append("| " + " | ".join(col(h, lang) for h in head) + " |")

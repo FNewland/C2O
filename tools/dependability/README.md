@@ -148,6 +148,20 @@ values, including the FDIR rules and monitoring tables used by the FMECA traceab
 are read through `c2o_core.eosat1` as data. The SpaceCDF rate table and SpaceCDF's
 `block_reliability` (both MIT) are read as data and source text in the tests.
 
+## Unit supply ranges (added 15 December 2026)
+
+`c2o-dependability supply --input <case>` (schema `c2o.dependability.supply/1`) compares each
+unit's stated input voltage range with the range of the bus that feeds it. A unit whose range does
+not cover the bus is listed as a design-review finding with the gap in volts; the tool proposes no
+fix and a finding never fails the case. A unit with no stated range is an open row. A unit is typed
+(`input: {min, max}` with its `source`) or read from a GenCube part record (`part: <designator>`
+with the case key `mission`), which needs `gencube.core`.
+
+`examples/eosat1/eosat1_supply_ranges.yaml` reads the 24.0 to 33.6 V bus from `eps.yaml` and reports
+two findings: the reference S-band transceiver (11 to 28 V) and the iodine thruster unit (12 to
+28 V), each 5.6 V short of the full-charge bus. Both are taught as design-review findings; the
+configuration is not changed.
+
 ## Not yet built
 
 * FMEA without criticality (clause 4.3a rule is in the scheme file but not selectable), the

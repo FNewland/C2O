@@ -198,6 +198,16 @@ def _cap_checks(h: Harness, res: dict[str, NetResult], checks: list[Check]):
             key, cprime, label = "cap_core_shield_max_F", cs, "core-shield"
         elif "cap_core_core_max_F" in t:
             key, cprime, label = "cap_core_core_max_F", cc, "core-core"
+        elif "cap_bus_max_F" in t:
+            # a multi-drop bus (I2C): the wiring of every segment loads the bus; unit input
+            # capacitance is not known here and is not counted
+            L = res[n.id].length_m
+            c = cc * L
+            res[n.id].capacitance_F["bus wiring"] = c
+            checks.append(Check("cap_bus", c <= float(t[key := "cap_bus_max_F"]),
+                                {"net": n.id, "c": f"{c*1e12:.0f}", "lim": f"{float(t[key])*1e12:.0f}",
+                                 "len": f"{L:.2f}", "cp": f"{cc*1e12:.0f}"}, dkey="cap"))
+            continue
         else:
             continue
         L = res[n.id].length_m
@@ -322,9 +332,12 @@ def analyse(h: Harness, fail_trip: bool = True) -> Analysis:
         if s["coax"]:
             continue
         if want and r.shield_termination != want:
-            findings.append(finding(f"SHIELD-{n.id}", "shield", net=n.id, type=n.type,
-                                    rule=r.shield_termination,
-                                    source=n.sigtype["source"]))
+            basis = n.sigtype.get("shield_basis")
+            if any(f["id"] == f"SHIELD-{n.id}" for f in findings):
+                continue                       # one finding per net, however many segments
+            findings.append(finding(f"SHIELD-{n.id}", "shield_emc" if basis else "shield", net=n.id,
+                                    type=n.type, rule=r.shield_termination,
+                                    source=basis or n.sigtype["source"]))
     for n in h.nets.values():
         if n.bus:
             res[n.id].notes.append(i18n.t("harness.note.bus", None, n=len(n.ends),

@@ -1,6 +1,6 @@
 # c2o_harness validation cases
 
-Written by `c2o-harness validate --document` (c2o_harness 0.1.0) on 2026-12-04 with Python 3.13.18, numpy 2.5.3.
+Written by `c2o-harness validate --document` (c2o_harness 0.1.0) on 2026-12-15 with Python 3.13.18, numpy 2.5.3.
 
 Status column: **V** = source read and confirmed on the date given; **consistency** = agreement with a number a C2O volume already publishes; **closed form** = no external source needed.
 
@@ -107,7 +107,7 @@ Notes.
 
 | Program | Licence | Use | Version found |
 |---|---|---|---|
-| WireViz | GPL-3.0 | run as an external program on the generated YAML (drawing, BOM) | WireViz 0.4.1 |
+| WireViz | GPL-3.0 | run as an external program on the generated YAML (drawing, BOM) | not installed here |
 | Graphviz `dot` | EPL-1.0 | called by WireViz | (system package) |
 
 ## 6. Values still to confirm or estimated
@@ -137,6 +137,27 @@ Notes.
 | parts.yaml | connectors.mmcx.contact_resistance_ohm | C | typical; confirm |
 | parts.yaml | connectors.mmcx.working_voltage_V | C | not set |
 | parts.yaml | connectors.mmcx.mass_kg_by_size | estimate | engineering estimate |
+| parts.yaml | connectors.pc104-header | C |  |
+| parts.yaml | connectors.pc104-header.contact_rating_A | C | not entered; see document_to_read |
+| parts.yaml | connectors.pc104-header.dwv | C | not entered; see document_to_read |
+| parts.yaml | connectors.pc104-header.ir_min_ohm | C | not entered; see document_to_read |
+| parts.yaml | connectors.pc104-header.contact_resistance_ohm | C | not entered; see document_to_read |
+| parts.yaml | connectors.pc104-header.working_voltage_V | C | not set |
+| parts.yaml | connectors.pc104-header.mass_kg_by_size | estimate | not entered |
+| parts.yaml | connectors.wire-to-board-1.25 | C |  |
+| parts.yaml | connectors.wire-to-board-1.25.contact_rating_A | C | not entered; see document_to_read |
+| parts.yaml | connectors.wire-to-board-1.25.dwv | C | not entered; see document_to_read |
+| parts.yaml | connectors.wire-to-board-1.25.ir_min_ohm | C | not entered; see document_to_read |
+| parts.yaml | connectors.wire-to-board-1.25.contact_resistance_ohm | C | not entered; see document_to_read |
+| parts.yaml | connectors.wire-to-board-1.25.working_voltage_V | C | not set |
+| parts.yaml | connectors.wire-to-board-1.25.mass_kg_by_size | estimate | not entered |
+| parts.yaml | connectors.dual-row-1.25 | C |  |
+| parts.yaml | connectors.dual-row-1.25.contact_rating_A | C | not entered; see document_to_read |
+| parts.yaml | connectors.dual-row-1.25.dwv | C | not entered; see document_to_read |
+| parts.yaml | connectors.dual-row-1.25.ir_min_ohm | C | not entered; see document_to_read |
+| parts.yaml | connectors.dual-row-1.25.contact_resistance_ohm | C | not entered; see document_to_read |
+| parts.yaml | connectors.dual-row-1.25.working_voltage_V | C | not set |
+| parts.yaml | connectors.dual-row-1.25.mass_kg_by_size | estimate | not entered |
 | parts.yaml | wire.insulation_density_kg_m3 | estimate | ETFE class insulation, engineering estimate |
 | parts.yaml | wire.voltage_rating_V | C | typical 600 V rated hook-up wire; confirm against the selected wire specification |
 | parts.yaml | wire.dwv_V | C | typical wire DWV; confirm |

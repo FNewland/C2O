@@ -84,3 +84,6 @@ thermnet.h.check: check
 thermnet.h.method: method
 thermnet.row.duty_avg: "{h} heater duty, average of the last {n} orbits"
 thermnet.chk.duty_spread: "single-orbit duty ranges {lo} .. {hi} over those orbits"
+thermnet.findings: "Design-review findings"
+thermnet.finding.joint_above: "{link} (class {cls}): the configured conductance {g} W/K is above the measured range {lo} to {hi} W/K for this class ({note}). Conduction alone, for the {load} W of node {node}: a rise of {r0} K across the joint as configured, {r1} K at {hi} W/K and {r2} K at {lo} W/K (radiation and other paths not counted). The value is kept; measure the joint or justify the value."
+thermnet.finding.joint_default: "{link} (class {cls}): solved with {g} W/K, the top of the measured range {lo} to {hi} W/K, in place of the network value {cfg} W/K (default for a new design). Replace it with the product line's own measured value when there is one."

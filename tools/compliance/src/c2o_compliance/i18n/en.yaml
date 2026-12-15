@@ -83,3 +83,12 @@ compliance.axis.lifetime: Lifetime (yr)
 compliance.axis.probability: Probability of collision
 compliance.applies_if: applies if
 compliance.kind: Kind
+# Shared legal notice (owner ruling 2, 15 December 2026; wording pending approval).
+# The text sits between the markers so a script can replace it.
+# <!-- legal-notice:v1 -->
+compliance.legal_notice: "Notice. This material is provided for education. Its statements about law, licensing, spectrum, export control and other regulatory matters give the author's understanding on the date of writing. They are not legal advice, they are not guaranteed to be correct or current, and no legal or export-control office has reviewed them. Before acting on any of them, read the current text of the law or procedure and confirm with the authority concerned."
+# <!-- /legal-notice:v1 -->
+compliance.verdict.info: "information"
+compliance.note.rule: "{rule}: {note}"
+compliance.rules.source: "source"
+compliance.rules.confidence: "confidence"

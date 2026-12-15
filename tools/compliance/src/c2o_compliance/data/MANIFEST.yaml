@@ -11,11 +11,11 @@ files:
     date: 2026-12-04
   rules_ised:
     file: rules_ised_smse_009_26.yaml
-    description: "ISED SMSE-009-26 debris-mitigation decisions D6, D9, D10, D11, D15"
-    source: "https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/2486 (read 2026-12-04)"
+    description: "ISED SMSE-009-26 debris-mitigation decisions D1, D3 to D11, D13 to D16, D18 to D20; each row with its source and a confidence"
+    source: "https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/2486 (read 2026-12-04; rows added 2026-12-15 from research file 02 section A.3, to be confirmed against the decision text)"
     licence: "Limits quoted from a Government of Canada decision; MIT for this file"
-    sha256: 1039767e4ddc904c902af47d4b774dbb30d44ab976cbef67da95e45861cadd47
-    date: 2026-12-04
+    sha256: 6bcb2ab81a875542c07503228946b46faefeb543fa2aa5db18f5849d07a0b21e
+    date: 2026-12-15
   rules_esa:
     file: rules_esa_essb_st_u_007.yaml
     description: "ESA ESSB-ST-U-007 Issue 1 Rev. 0 and ESSB-ST-U-004 limits"

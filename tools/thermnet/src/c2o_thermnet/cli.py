@@ -74,6 +74,9 @@ def render_md(res: CaseResult, lang: str | None = None) -> str:
         if any(s == "engineering estimate" for s in meth.values()):
             out += ["", i18n.t("thermnet.estimate_note", lang)]
         out.append("")
+    if getattr(res, "findings", None):
+        out += [f"## {i18n.t('thermnet.findings', lang)}", ""]
+        out += [f"- {text(f['text'], lang)}" for f in res.findings] + [""]
     if res.checks:
         out += [f"## {i18n.t('thermnet.checks', lang)}", ""]
         for c in res.checks:

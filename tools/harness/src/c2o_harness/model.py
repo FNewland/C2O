@@ -38,6 +38,7 @@ class Conn:
     classes: list[str]
     size: int | None
     position: np.ndarray
+    fixed: dict | None = None        # a given pin table {pin: {net, role}}: the allocator is skipped
 
     @property
     def ref(self) -> str:
@@ -260,8 +261,21 @@ def build(case: dict, cfg=None) -> Harness:
             fam = cx.family(c["family"])
             off = np.asarray(c.get("offset_m", [0, 0, 0]), float)
             size = c.get("contacts")
+            bad = set(c) - {"id", "family", "contacts", "classes", "offset_m", "pins"}
+            if bad:
+                raise ModelError(f"unit {u['id']} connector {c.get('id')}: unknown keys {sorted(bad)}")
+            fixed = c.get("pins")
+            if fixed is not None:
+                if not isinstance(fixed, dict) or not all(
+                        e in (None, "nc", "NC") or (isinstance(e, dict) and set(e) <= {"net", "role", "name"}
+                                                    and "net" in e and "role" in e) for e in fixed.values()):
+                    raise ModelError(f"unit {u['id']} connector {c['id']}: pins is a map of pin number to "
+                                     "{net, role} (optional name: the maker's signal name), or nc")
+                if size in (None, "auto"):
+                    raise ModelError(f"unit {u['id']} connector {c['id']}: a fixed pin table needs "
+                                     "contacts (the connector's own number of contacts)")
             conns.append(Conn(u["id"], c["id"], fam, list(c.get("classes", ["power", "signal"])),
-                              int(size) if size not in (None, "auto") else None, pos + off))
+                              int(size) if size not in (None, "auto") else None, pos + off, fixed))
         units[u["id"]] = Unit(u["id"], u.get("name", u["id"]), pos, conns,
                               bool(u.get("return_isolated", True)), bool(u.get("ground_tie", False)),
                               bool(u.get("bonded", True)), u.get("antenna"), u.get("source", ""))
@@ -407,6 +421,8 @@ def _allocate_and_wire(units, nets, rules, ec):
             reqs = requests.get(c.ref, [])
             if c.family.layout == "coax":
                 allocations[c.ref] = cx.allocate(reqs, 1, "coax")
+            elif c.fixed is not None:
+                allocations[c.ref] = cx.fixed_allocation(reqs, c.fixed, c.size, c.family.layout)
             else:
                 allocations[c.ref] = cx.allocate_auto(reqs, c.family, rules.spare_fraction, c.size)
                 if c.size is None and allocations[c.ref] is not None:

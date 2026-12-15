@@ -455,13 +455,15 @@ def find_repo_root(start: Path | None = None) -> Path | None:
 
 
 def default_root() -> Path:
-    env = os.environ.get("C2O_EOSAT1")
+    """The configuration root: ``$C2O_EOSAT1``, then ``$C2O_CONFIG`` (the general name, for a
+    mission other than EOSAT-1 exported to the same layout), then ``sim/configs/eosat1``."""
+    env = os.environ.get("C2O_EOSAT1") or os.environ.get("C2O_CONFIG")
     if env:
         return Path(env)
     repo = find_repo_root()
     if repo is None:
         raise FileNotFoundError(
-            "cannot find sim/configs/eosat1; pass root= or set C2O_EOSAT1")
+            "cannot find sim/configs/eosat1; pass root= or set C2O_EOSAT1 (or C2O_CONFIG)")
     return repo / "sim" / "configs" / "eosat1"
 
 

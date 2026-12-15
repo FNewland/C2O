@@ -1,0 +1,31 @@
+schema: c2o.testlevels.standard/1
+id: spx-rpug
+title: Rideshare Payload User's Guide, verification of containerised CubeSats
+document: Space Exploration Technologies Corp., Rideshare Payload User's Guide, Version 11, August 2026
+url: https://storage.googleapis.com/rideshare-static/Rideshare_Payload_Users_Guide.pdf
+licence: "Copyright SpaceX, all rights reserved. The values below are cited with their table for a worked example; the guide's tables are not reproduced."
+checked: "2026-12-15 (text extraction for research file 03 section 2.1; every row has status C until read in the PDF)"
+note: >
+  The test rows of Table 6-2 for a fully containerised CubeSat (section 6.6: no dispenser hole
+  larger than 6.35 mm and holes below 10 % of the surface area), written as the three models the
+  tool knows. The environment itself (random MPE, shock SRS) stays user input, as in
+  examples/eosat1/spx_rpug_v11_environment.yaml. Random vibration is required; shock is advised,
+  not required; sine is not required. The guide asks for first natural frequencies above 40 Hz
+  and low-level signature sweeps before and after, with a frequency shift below 10 %.
+
+random:
+  models:
+    qualification: {margin_db: 3.0, duration_s: 120, clause: "Table 6-2 (random vibration, required: MPE + 3 dB, 2 min/axis), as extracted in research file 03", status: C}
+    protoflight: {margin_db: 0.0, duration_s: 60, clause: "Table 6-2 (random vibration, required: MPE, 1 min/axis), as extracted in research file 03", status: C}
+    acceptance: {margin_db: 0.0, duration_s: 60, clause: "Table 6-2 (random vibration, required: MPE, 1 min/axis), as extracted in research file 03", status: C}
+
+shock:
+  q: {value: 10, clause: "Table 4-5 (shock MPE, Q = 10), as extracted in research file 03", status: C}
+  models:
+    qualification: {margin_db: 6.0, clause: "Table 6-2 (shock, advised: MPE + 6 dB, 3 hits per axis), as extracted in research file 03", status: C}
+    protoflight: {margin_db: 3.0, clause: "Table 6-2 (shock, advised: MPE + 3 dB, 2 hits per axis), as extracted in research file 03", status: C}
+    acceptance: {margin_db: 0.0, clause: "Table 6-2 (shock not required at acceptance; MPE entered so a level can be drawn), as extracted in research file 03", status: C}
+
+signature:
+  frequency_shift_pct: {value: 10.0, clause: "6.7.1 (signature sweeps before and after, frequency shift below 10 %), as extracted in research file 03", status: C}
+  first_mode_min_hz: {value: 40.0, clause: "6.7.1 (natural frequencies above 40 Hz), as extracted in research file 03", status: C}

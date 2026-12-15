@@ -98,12 +98,23 @@ Each row is a `reproduce:` entry of a case in `examples/eosat1/`; running the ca
 
 | Set | Rule | Clause | Limit | Status | Checked |
 |---|---|---|---|---|---|
-| ised | ISED-D10 | D10 | lifetime_post_mission <= 5 yr | V | 2026-12-04 |
-| ised | ISED-D11 | D11 | disposal_probability >= 0.9 | V | 2026-12-04 |
+| ised | ISED-D1 | D1 | environment_assessment_radius >= 30 km | C | 2026-12-15 |
+| ised | ISED-D3 | D3 | information | C | 2026-12-15 |
+| ised | ISED-D4-D5 | D4, D5 | ssa_registration == yes | C | 2026-12-15 |
 | ised | ISED-D6-L | D6 | collision_probability_large_ops < 0.001 | V | 2026-12-04 |
 | ised | ISED-D6-S | D6 | collision_probability_small_ops < 0.01 | V | 2026-12-04 |
+| ised | ISED-D7 | D7 | collision_assessment_documented == yes | C | 2026-12-15 |
+| ised | ISED-D8 | D8 | conjunction_procedures == yes | C | 2026-12-15 |
 | ised | ISED-D9 | D9 | smallest_dimension >= 10 cm | V | 2026-12-04 |
-| ised | ISED-D15 | D15 | collision_avoidance_capability == yes | V | 2026-12-04 |
+| ised | ISED-D10 | D10 | lifetime_post_mission <= 5 yr | V | 2026-12-04 |
+| ised | ISED-D11 | D11 | disposal_probability >= 0.9 | V | 2026-12-04 |
+| ised | ISED-D13 | D13 | information | C | 2026-12-15 |
+| ised | ISED-D14 | D14 | collision_avoidance_capability == yes | C | 2026-12-15 |
+| ised | ISED-D15 | D15 | has_propulsion == yes | C | 2026-12-15 |
+| ised | ISED-D16 | D16 | information | C | 2026-12-15 |
+| ised | ISED-D18 | D18 | information | C | 2026-12-15 |
+| ised | ISED-D19 | D19 | information | C | 2026-12-15 |
+| ised | ISED-D20 | D20 | information | C | 2026-12-15 |
 | esa | ESA-5.4.2.3a1 | ESSB-ST-U-007 5.4.2.3 a.1; 6.2 f-g | lifetime_post_mission < 5 yr | V | 2026-12-01 |
 | esa | ESA-5.4.2.3a2 | ESSB-ST-U-007 5.4.2.3 a.2 | cumulative_pc_1cm_post_eol < 0.001 | V | 2026-12-01 |
 | esa | ESA-5.4.1.1 | ESSB-ST-U-007 5.4.1.1 | disposal_probability > 0.9 | V | 2026-12-01 |

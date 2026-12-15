@@ -97,6 +97,11 @@ def main(argv: list[str] | None = None) -> int:
             sp.add_argument("--csv", default=None, help="also write the list as CSV")
         if name == "drawing":
             sp.add_argument("--no-run", action="store_true", help="write the WireViz YAML only")
+    sub.add_parser("families", parents=[common], help="list the connector families held as data")
+    sg = sub.add_parser("parts", parents=[common],
+                        help="pins, ports and stack check of a GenCube mission (needs GenCube)")
+    sg.add_argument("--mission", required=True, help="a gencube.mission/1 file")
+    sg.add_argument("--designator", default=None, help="one selected part (default: all)")
     sw = sub.add_parser("wire", parents=[common], help="resistance, drop and mass of one wire")
     sw.add_argument("--awg", type=int, required=True)
     sw.add_argument("--temp", default="20 degC")
@@ -171,6 +176,35 @@ def main(argv: list[str] | None = None) -> int:
             _write(out, "ait_tests.yaml", _dump(res.ait, "yaml"), lang)
             _write(out, "ait_tests.md", ait_md(res.ait, lang), lang)
         return 0 if res.passed else 1
+
+    if a.cmd == "families":
+        from . import connectors as cx
+        print(f"# {i18n.t('harness.families.title', lang)}\n")
+        for name, f in cx.families().items():
+            line = f"- {name}: {f['layout']}, {f['sizes']}"
+            if not f["usable"]:
+                line += " [TO CONFIRM] " + i18n.t("harness.families.todo", lang, doc=f["document_to_read"])
+            print(line)
+        return 0
+
+    if a.cmd == "parts":
+        from c2o_core import parts as core_parts
+        try:
+            from . import gencube as gc
+            mission = core_parts.load_mission(a.mission)
+            out_doc = {"parts": [gc.part_interface(mission, d) for d in
+                                 ([a.designator] if a.designator else sorted(mission.parts))]}
+            if mission.project.stacks():
+                out_doc["stack_check"] = {st: gc.stack_check(mission, st, lang or "en")
+                                          for st in mission.project.stacks()}
+        except core_parts.PartsUnavailable as exc:
+            print(str(exc), file=sys.stderr)
+            return 2
+        except core_parts.PartsError as exc:
+            print(str(exc), file=sys.stderr)
+            return 2
+        print(_dump(out_doc, "json" if a.format == "json" else "yaml"))
+        return 0
 
     if a.cmd == "wire":
         T = qty.parse(a.temp, "temperature")

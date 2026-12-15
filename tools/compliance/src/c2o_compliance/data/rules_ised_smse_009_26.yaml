@@ -9,10 +9,134 @@ note: >-
   D4-D6, D9-D11, D15). SpaceCDF's disposal.py still flags the number as SMSE-009-26 or
   SMSE-005-26 "to be confirmed"; the page settles it as SMSE-009-26. Applies to NGSO licensees in
   LEO. The updated conditions apply to satellites launched two years after publication
-  (books/L2 SOURCES.md, 2026-12-03).
+  (books/L2 SOURCES.md, 2026-12-03). Rows added or reworded on 2026-12-15 come from research
+  file 02 section A.3, which read a fetched copy of the same page: they carry confidence
+  "extracted" and status C, and their wording is to be confirmed against the decision text
+  before a volume or a filing quotes them. Rows of kind "information" state a provision that
+  the report lists and does not judge. Each row names its source and a confidence: confirmed
+  (read on the page for this tool), extracted (read through a fetched copy for the research),
+  assumed.
 rules:
+  - id: ISED-D1
+    clause: "D1"
+    measure: environment_assessment_radius
+    comparator: ">="
+    limit: "30 km"
+    requirement: Orbital environment assessment counting planned and operating satellites within 30 km of the proposed orbits, with the collision risks, the coordination measures and the tool used
+    requirement_fr: Évaluation de l'environnement orbital recensant les satellites prévus et en service à moins de 30 km des orbites proposées, avec les risques de collision, les mesures de coordination et l'outil utilisé
+    status: C
+    checked: 2026-12-15
+    source: "research file 02 section A.3 (ISED decision page fetched for the review of 15 December 2026)"
+    confidence: extracted
+    note: >-
+      Declared value: the half-width of the altitude band the assessment covered. A rideshare operator assesses the expected orbit and updates the assessment if the final orbit differs. Wording to be confirmed against the decision text.
+    note_fr: >-
+      Valeur déclarée : la demi-largeur de la bande d'altitude couverte par l'évaluation. Un exploitant en lancement partagé évalue l'orbite prévue et met l'évaluation à jour si l'orbite finale diffère. Formulation à confirmer par rapport au texte de la décision.
+  - id: ISED-D3
+    clause: "D3"
+    kind: information
+    requirement: An updated plan is needed when the area-to-mass ratio, an orbit beyond the ITU tolerances or the operational behaviour changes the risk
+    requirement_fr: Un plan mis à jour est exigé lorsque le rapport surface/masse, une orbite hors des tolérances de l'UIT ou le comportement opérationnel modifie le risque
+    status: C
+    checked: 2026-12-15
+    source: "research file 02 section A.3 (ISED decision page fetched for the review of 15 December 2026)"
+    confidence: extracted
+    note: >-
+      Wording to be confirmed against the decision text.
+    note_fr: >-
+      Formulation à confirmer par rapport au texte de la décision.
+  - id: ISED-D4-D5
+    clause: "D4, D5"
+    measure: ssa_registration
+    comparator: "=="
+    limit: true
+    requirement: Condition of licence, registration with a space situational awareness service kept current (ephemerides, contacts, response to conjunction alerts, a contact reachable at all hours)
+    requirement_fr: Condition de licence, inscription tenue à jour auprès d'un service de connaissance de la situation spatiale (éphémérides, coordonnées, réponse aux alertes de conjonction, personne joignable à toute heure)
+    status: C
+    checked: 2026-12-15
+    source: "research file 02 section A.3 (ISED decision page fetched for the review of 15 December 2026)"
+    confidence: extracted
+    note: >-
+      ISED names no provider. The page reading of 2026-12-04 for this tool lists D4 and D5 among the decisions seen and recorded no wording. Wording to be confirmed against the decision text.
+    note_fr: >-
+      ISDE ne désigne aucun fournisseur. La lecture de la page du 2026-12-04 pour cet outil cite D4 et D5 parmi les décisions vues, sans en consigner le libellé. Formulation à confirmer par rapport au texte de la décision.
+  - id: ISED-D6-L
+    clause: "D6"
+    measure: collision_probability_large_ops
+    comparator: "<"
+    limit: 1.0e-3
+    requirement: Probability of collision with large objects (10 cm and above) over the operational life below 0.001
+    requirement_fr: Probabilité de collision avec de gros objets (10 cm et plus) pendant la vie opérationnelle inférieure à 0,001
+    status: V
+    checked: 2026-12-04
+    source: "ISED decision page, read 2026-12-04 by the T20 build"
+    confidence: confirmed
+    note: >-
+      The words "over the operational life" are this tool's reading of the period; research file 02 reads the limit as per satellite, for objects over 10 cm.
+    note_fr: >-
+      Les mots « pendant la vie opérationnelle » traduisent la lecture de la période faite par l'outil ; le dossier de recherche 02 lit la limite par satellite, pour les objets de plus de 10 cm.
+  - id: ISED-D6-S
+    clause: "D6"
+    measure: collision_probability_small_ops
+    comparator: "<"
+    limit: 1.0e-2
+    requirement: Probability of collision with small debris (below 10 cm) over the operational life below 0.01
+    requirement_fr: Probabilité de collision avec de petits débris (moins de 10 cm) pendant la vie opérationnelle inférieure à 0,01
+    status: V
+    checked: 2026-12-04
+    source: "ISED decision page, read 2026-12-04 by the T20 build"
+    confidence: confirmed
+    note: >-
+      Open question: the decision as read gives no lower size bound for "small debris". The mmod example eosat1_ised_d6.yaml reads it down to 1 mm and obtains 0.0151 against 0.01; this report uses the 1 cm flux of books/L2 Chapter 9. The bound is to be confirmed against the decision text and the size convention of the accepted tool (D7).
+    note_fr: >-
+      Question ouverte : la décision, telle que lue, ne donne aucune borne inférieure de taille pour les « petits débris ». L'exemple mmod eosat1_ised_d6.yaml la lit jusqu'à 1 mm et obtient 0,0151 pour une limite de 0,01 ; ce rapport utilise le flux à 1 cm du chapitre 9 de books/L2. La borne est à confirmer par rapport au texte de la décision et à la convention de taille de l'outil accepté (D7).
+  - id: ISED-D7
+    clause: "D7"
+    measure: collision_assessment_documented
+    comparator: "=="
+    limit: true
+    requirement: Assumptions and tools of the collision probability assessment documented (NASA DAS is accepted)
+    requirement_fr: Hypothèses et outils de l'évaluation de la probabilité de collision documentés (NASA DAS est accepté)
+    status: C
+    checked: 2026-12-15
+    source: "research file 02 section A.3 (ISED decision page fetched for the review of 15 December 2026)"
+    confidence: extracted
+    note: >-
+      Wording to be confirmed against the decision text.
+    note_fr: >-
+      Formulation à confirmer par rapport au texte de la décision.
+  - id: ISED-D8
+    clause: "D8"
+    measure: conjunction_procedures
+    comparator: "=="
+    limit: true
+    requirement: Conjunction procedures and action thresholds described for the operational and de-orbit life; a satellite without propulsion describes its alternative measures
+    requirement_fr: Procédures de conjonction et seuils d'action décrits pour la vie opérationnelle et la désorbitation ; un satellite sans propulsion décrit ses mesures de rechange
+    status: C
+    checked: 2026-12-15
+    source: "research file 02 section A.3 (ISED decision page fetched for the review of 15 December 2026)"
+    confidence: extracted
+    note: >-
+      Wording to be confirmed against the decision text.
+    note_fr: >-
+      Formulation à confirmer par rapport au texte de la décision.
+  - id: ISED-D9
+    clause: "D9"
+    measure: smallest_dimension
+    comparator: ">="
+    limit: "10 cm"
+    requirement: Smallest dimension of a LEO satellite 10 cm or larger (trackability)
+    requirement_fr: Plus petite dimension d'un satellite en orbite basse d'au moins 10 cm (traçabilité)
+    status: V
+    checked: 2026-12-04
+    source: "ISED decision page, read 2026-12-04 by the T20 build"
+    confidence: confirmed
+    note: >-
+      Research file 02 reads D9 as excluding deployables from the dimension, as the check text of SpaceCDF does. The exclusion is to be confirmed against the decision text.
+    note_fr: >-
+      Le dossier de recherche 02 lit D9 comme excluant les éléments déployables de la dimension, comme le texte de la vérification de SpaceCDF. L'exclusion est à confirmer par rapport au texte de la décision.
   - id: ISED-D10
-    clause: D10
+    clause: "D10"
     measure: lifetime_post_mission
     statistic: worst
     comparator: "<="
@@ -21,8 +145,14 @@ rules:
     requirement_fr: Désorbitation dès que possible, au plus tard cinq ans après la fin de la vie opérationnelle
     status: V
     checked: 2026-12-04
+    source: "ISED decision page, read 2026-12-04 by the T20 build"
+    confidence: confirmed
+    note: >-
+      Research file 02 found the N2 conditions page summarised as asking for a controlled re-entry within five years, where the decision speaks of de-orbiting. A CubeSat re-enters uncontrolled, so the N2 wording is to be read directly before a filing states the requirement.
+    note_fr: >-
+      Le dossier de recherche 02 a trouvé la page des conditions N2 résumée comme exigeant une rentrée contrôlée dans les cinq ans, alors que la décision parle de désorbitation. Un CubeSat rentre de façon non contrôlée ; le libellé de N2 est donc à lire directement avant qu'un dépôt énonce l'exigence.
   - id: ISED-D11
-    clause: D11
+    clause: "D11"
     measure: disposal_probability
     comparator: ">="
     limit: 0.90
@@ -30,40 +160,101 @@ rules:
     requirement_fr: Probabilité de réussite de l'élimination en fin de mission d'au moins 0,90 (0,99 encouragée)
     status: V
     checked: 2026-12-04
-  - id: ISED-D6-L
-    clause: D6
-    measure: collision_probability_large_ops
-    comparator: "<"
-    limit: 1.0e-3
-    requirement: Probability of collision with large objects (10 cm and above) over the operational life below 0.001
-    requirement_fr: Probabilité de collision avec de gros objets (10 cm et plus) pendant la vie opérationnelle inférieure à 0,001
-    status: V
-    checked: 2026-12-04
-  - id: ISED-D6-S
-    clause: D6
-    measure: collision_probability_small_ops
-    comparator: "<"
-    limit: 1.0e-2
-    requirement: Probability of collision with small debris (below 10 cm) over the operational life below 0.01
-    requirement_fr: Probabilité de collision avec de petits débris (moins de 10 cm) pendant la vie opérationnelle inférieure à 0,01
-    status: V
-    checked: 2026-12-04
-  - id: ISED-D9
-    clause: D9
-    measure: smallest_dimension
-    comparator: ">="
-    limit: "10 cm"
-    requirement: Smallest dimension of a LEO satellite 10 cm or larger (trackability)
-    requirement_fr: Plus petite dimension d'un satellite en orbite basse d'au moins 10 cm (traçabilité)
-    status: V
-    checked: 2026-12-04
-  - id: ISED-D15
-    clause: D15
+    source: "ISED decision page, read 2026-12-04 by the T20 build"
+    confidence: confirmed
+  - id: ISED-D13
+    clause: "D13"
+    kind: information
+    requirement: Satellites in MEO and HEO keep the 25-year rule for now
+    requirement_fr: Les satellites en orbite moyenne et en orbite très elliptique conservent pour l'instant la règle des 25 ans
+    status: C
+    checked: 2026-12-15
+    source: "research file 02 section A.3 (ISED decision page fetched for the review of 15 December 2026)"
+    confidence: extracted
+    note: >-
+      Wording to be confirmed against the decision text.
+    note_fr: >-
+      Formulation à confirmer par rapport au texte de la décision.
+  - id: ISED-D14
+    clause: "D14"
     measure: collision_avoidance_capability
     comparator: "=="
     limit: true
+    requirement: Capability to perform avoidance manoeuvres, by any technology, for a satellite deployed above crewed-mission altitudes
+    requirement_fr: Capacité d'effectuer des manœuvres d'évitement, par toute technologie, pour un satellite déployé au-dessus des altitudes des missions habitées
+    status: C
+    checked: 2026-12-15
+    source: "research file 02 section A.3 (ISED decision page fetched for the review of 15 December 2026)"
+    confidence: extracted
+    note: >-
+      The tool held this capability as its D15 row until 2026-12-15. The research gives no altitude for "crewed-mission altitudes", so the row is judged at every altitude: read the decision for the altitude or its definition. Wording to be confirmed against the decision text.
+    note_fr: >-
+      L'outil tenait cette capacité pour sa ligne D15 jusqu'au 2026-12-15. La recherche ne donne aucune altitude pour les « altitudes des missions habitées » ; la ligne est donc jugée à toute altitude : lire la décision pour l'altitude ou sa définition. Formulation à confirmer par rapport au texte de la décision.
+  - id: ISED-D15
+    clause: "D15"
+    measure: has_propulsion
     applies_if: {measure: apogee, comparator: ">", limit: "600 km"}
-    requirement: Capability to perform collision-avoidance manoeuvres when the apogee is above 600 km
-    requirement_fr: Capacité d'effectuer des manœuvres d'évitement de collision lorsque l'apogée dépasse 600 km
-    status: V
-    checked: 2026-12-04
+    comparator: "=="
+    limit: true
+    requirement: Active propulsion for collision avoidance and de-orbit when the apogee is above 600 km
+    requirement_fr: Propulsion active pour l'évitement des collisions et la désorbitation lorsque l'apogée dépasse 600 km
+    status: C
+    checked: 2026-12-15
+    source: "research file 02 section A.3 (ISED decision page fetched for the review of 15 December 2026)"
+    confidence: extracted
+    note: >-
+      Until 2026-12-15 this row read D15 as a collision-avoidance capability (status V from the page reading of 2026-12-04). Research file 02 and the disposal check of SpaceCDF both read D15 as active propulsion above 600 km and D14 as the capability by any technology. The two readings of the same page differ, and the decision text settles which is right. Wording to be confirmed against the decision text.
+    note_fr: >-
+      Jusqu'au 2026-12-15, cette ligne lisait D15 comme une capacité d'évitement des collisions (statut V d'après la lecture de la page du 2026-12-04). Le dossier de recherche 02 et la vérification d'élimination de SpaceCDF lisent tous deux D15 comme une propulsion active au-dessus de 600 km et D14 comme la capacité par toute technologie. Les deux lectures de la même page diffèrent, et le texte de la décision tranche. Formulation à confirmer par rapport au texte de la décision.
+  - id: ISED-D16
+    clause: "D16"
+    kind: information
+    requirement: Redundant propulsion is not required
+    requirement_fr: Une propulsion redondante n'est pas exigée
+    status: C
+    checked: 2026-12-15
+    source: "research file 02 section A.3 (ISED decision page fetched for the review of 15 December 2026)"
+    confidence: extracted
+    note: >-
+      Wording to be confirmed against the decision text.
+    note_fr: >-
+      Formulation à confirmer par rapport au texte de la décision.
+  - id: ISED-D18
+    clause: "D18"
+    kind: information
+    requirement: The new application requirements took effect on publication of the decision (April 2026)
+    requirement_fr: Les nouvelles exigences de demande ont pris effet à la publication de la décision (avril 2026)
+    status: C
+    checked: 2026-12-15
+    source: "research file 02 section A.3 (ISED decision page fetched for the review of 15 December 2026)"
+    confidence: extracted
+    note: >-
+      Wording to be confirmed against the decision text.
+    note_fr: >-
+      Formulation à confirmer par rapport au texte de la décision.
+  - id: ISED-D19
+    clause: "D19"
+    kind: information
+    requirement: The updated debris conditions apply only to satellites launched two years or more after publication (from about April 2028)
+    requirement_fr: Les conditions révisées sur les débris ne s'appliquent qu'aux satellites lancés deux ans ou plus après la publication (à partir d'avril 2028 environ)
+    status: C
+    checked: 2026-12-15
+    source: "research file 02 section A.3 (ISED decision page fetched for the review of 15 December 2026)"
+    confidence: extracted
+    note: >-
+      Wording to be confirmed against the decision text.
+    note_fr: >-
+      Formulation à confirmer par rapport au texte de la décision.
+  - id: ISED-D20
+    clause: "D20"
+    kind: information
+    requirement: Waivers are considered case by case under CPC-2-6-02 section 5.1.9; projects already under way may ask
+    requirement_fr: Les dérogations sont examinées au cas par cas selon la section 5.1.9 de la CPC-2-6-02 ; les projets déjà en cours peuvent en demander
+    status: C
+    checked: 2026-12-15
+    source: "research file 02 section A.3 (ISED decision page fetched for the review of 15 December 2026)"
+    confidence: extracted
+    note: >-
+      Wording to be confirmed against the decision text.
+    note_fr: >-
+      Formulation à confirmer par rapport au texte de la décision.
