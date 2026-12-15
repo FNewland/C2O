@@ -63,6 +63,28 @@ R["TIDS_needed_MRDM1p2_upper_krad"] = round(1.2 * U, 1)
 R["max_mission_dose_for_X4_RDM2_krad"] = 20.0 / 2
 R["max_dose_rate_for_X4_RDM2_krad_per_y"] = round(20.0 / 2 / life, 2)
 
+# ---- margins restated on D3's computed dose (15 Dec 2026) ----------------------------------
+# D3 (books/D3-space-environment/analysis) has since computed the dose: solid sphere at 2.5 mm, the sector
+# dose at the OBC, and the solid-sphere bound at the minimum 1.88 mm found by its sector analysis (D3-DR-02).
+# Read from D3's result files; fall back to the values printed in D3 Table 6.5 if the files are absent.
+_d3 = Path(__file__).resolve().parents[2] / "D3-space-environment" / "analysis"
+try:
+    _dd = json.loads((_d3 / "ch06_dose_depth.out.json").read_text())
+    _ds = json.loads((_d3 / "ch06_sector.out.json").read_text())
+    d3 = {"solid_sphere_2p5mm": _dd["head_2.5mm_3yr_95"]["total"] / 1000,
+          "sector_obc": _ds["3yr_0.95"]["sector_dose_rad"] / 1000,
+          "solid_sphere_min_1p88mm": _ds["3yr_0.95"]["sphere_at_min_rad"] / 1000}
+    R["d3_source"] = "D3 analysis result files"
+except (OSError, KeyError, ValueError):
+    d3 = {"solid_sphere_2p5mm": 6.82, "sector_obc": 2.91, "solid_sphere_min_1p88mm": 10.6}
+    R["d3_source"] = "D3 Table 6.5 (printed values)"
+for k, v in d3.items():
+    R[f"d3_{k}_krad"] = round(v, 2)
+    for name, tids in parts.items():
+        R[f"RDM_{name}_d3_{k}"] = round(tids / v, 2)
+R["d3_condition_dose_le_10krad_at_2p5mm"] = d3["solid_sphere_2p5mm"] <= 10.0
+R["d3_condition_dose_le_10krad_at_min"] = d3["solid_sphere_min_1p88mm"] <= 10.0
+
 # ---- shielding check from the thermal-model panel masses ---------------------------------
 nodes = {n["name"]: n for n in tcs["network"]["nodes"]}
 surf = {s["node"]: s["area_m2"] for s in tcs["network"]["surfaces"] if "wing" not in s}

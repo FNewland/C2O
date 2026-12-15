@@ -162,19 +162,21 @@ for a mode shape $\phi$ normalised to 1 at the response point, which converts th
 
 ### 6.4.1 Worked example 6.1: an OBC board on four standoffs
 
-**Inputs.** One board of the OBC stack (`tcs.yaml` OBC node 0.35 kg): PC/104 outline 90.17 × 95.89 mm, FR-4 1.6 mm with $E = 20$ GPa and $\nu = 0.13$ (the values of E-06), populated mass 0.100 kg smeared uniformly (11.57 kg/m²), standoffs at the four corner holes 5 mm in from the edges, pinned [ASSUMPTION: board mass and hole position; EXTENSION S1-X6-02]. Input: the EOSAT-1 protoflight random envelope (E-03, 8.19 g rms) at the standoffs, damping Q = 10 (E-12).
+**Inputs.** One board of the OBC stack (`tcs.yaml` OBC node 0.35 kg): PC/104 outline 90.17 × 95.89 mm, FR-4 1.6 mm with $E = 20$ GPa and $\nu = 0.13$ (the values of E-06), populated mass 0.100 kg smeared uniformly (11.57 kg/m²), pinned at the four mounting holes of a bought PC/104 board [ASSUMPTION: board mass; EXTENSION S1-X6-02]. With the origin at the corner away from the stack connector and $x$ along the 90.17 mm edge, the holes are at (5.08, 5.08), (85.09, 5.08), (8.89, 90.805) and (82.55, 90.805) mm, the coordinates of two open board designs, which the LibreCube board specification rounds to the nearest half millimetre [PC104-SPEC; LIBRECUBE-BOARD]. The pattern is asymmetric. The pair of holes at the connector end is 73.66 mm apart and the far pair 80.01 mm, so a board turned half a turn does not fit the same four rods. There is no hole at the centre. At 0.100 kg a board, the 0.35 kg node holds three and a half boards; S2 needs 4.7 boards of this kind to explain the node's configured conductance (S2 §5.5.3), and the two volumes record the difference in S2-DR-20. Input: the EOSAT-1 protoflight random envelope (E-03, 8.19 g rms) at the standoffs, damping Q = 10 (E-12).
 
 **Method.** Rayleigh–Ritz with the four point constraints; participation factor and effective mass by Gauss quadrature of the Ritz mode shape; Miles' equation at the first mode with the envelope ASD at that frequency; 3σ values; surface strain from the mode's curvature at the response point, $\varepsilon = \kappa z h/2$.
 
-**Results.** The first mode is 134.1 Hz, a dome with its largest amplitude at the board centre, carrying 84 % of the board's mass as effective mass. With $\Gamma = 1.393$ at the centre and an envelope ASD of 0.0400 g²/Hz at 134.1 Hz:
+**Results.** The first mode is 139.8 Hz, a dome with its largest amplitude at the board centre, carrying 82 % of the board's mass as effective mass. With $\Gamma = 1.398$ at the centre and an envelope ASD of 0.0400 g²/Hz at 139.8 Hz:
 
-- Miles response of the mode: 9.18 g rms; 3σ acceleration at the centre $3\Gamma \times 9.18 = 38.4$ g;
-- 3σ relative deflection at the centre 0.530 mm;
-- 3σ surface strain at the centre 2.87 × 10⁻⁴ (287 microstrain).
+- Miles response of the mode: 9.37 g rms; 3σ acceleration at the centre $3\Gamma \times 9.37 = 39.3$ g;
+- 3σ relative deflection at the centre 0.499 mm;
+- 3σ surface strain at the centre 2.98 × 10⁻⁴ (298 microstrain).
 
-Adding a fifth standoff at the board centre raises the first frequency to 292.9 Hz, but that mode is antisymmetric and has no effective mass; the first mode with significant effective mass (85 %) is at 410.1 Hz. Its largest response is at the edge midpoints: 71.4 g at 3σ, a deflection of 0.106 mm and a strain of 146 microstrain.
+A fifth support at the board centre raises the first frequency to 292.8 Hz. The three modes between 292.8 and 330.3 Hz carry 5 % of the board's mass or less, and the first mode with significant effective mass (78 %) is at 431.6 Hz. Its largest response is at the middle of the connector-end edge: 101.6 g at 3σ, a deflection of 0.136 mm and a strain of 230 microstrain. A bought PC/104 board cannot take that support. The PC/104 specification and ISO 17981 give the board four holes, each with a clear circle of 6.4 mm around it, and no hole at the centre [PC104-SPEC; ISO-17981], so the five-point case applies only to a board the project lays out itself, with a fifth hole and its keep-out designed in.
 
-**Sanity check.** The deflection of 0.53 mm is a small fraction of the 15.24 mm PC/104 stack pitch, so adjacent boards and their components do not touch. The 38.4 g peak is close to the 41.2 g of the imager example in NUMBERS H5, as expected for two modes on the flat 0.04 g²/Hz plateau of the envelope at similar Q. The centre standoff illustrates a trade that recurs in random-vibration design: on a flat input spectrum, a stiffer board sees a higher acceleration (Miles' response grows with $\sqrt{f_n}$) and a smaller deflection (which falls with $f_n^{-1.5}$). Solder-joint life depends on deflection and curvature, so the stiffer board is the better board even though its accelerometer reading is higher. Chapter 7 uses the 38.3 g figure to size the staking of a tall component.
+**Comparison with tests.** Published vibration tests of PC/104 boards held at their four corners report first modes between 270 and 500 Hz; one student campaign measured about 270 Hz on a populated board and 282.5 Hz on a single board on standoffs [BRUMMITT-2010; to be confirmed against the thesis for the board masses and the mounting]. The 139.8 Hz computed here is lower because of what the plate model leaves out. A real board is clamped between spacers over a pad about 6 mm across at each hole, where the model pins it at four points. A real stack board also carries the 104-pin stack connector along one edge, which ties that edge to its neighbours, where the model leaves the edge free. The pinned plate is therefore a lower bound on the frequency and an upper bound on the deflection, and the frequency of a bought board comes from its supplier's test or from a low-level survey at incoming inspection.
+
+**Sanity check.** The deflection of 0.50 mm is a small fraction of the 15.24 mm PC/104 stack pitch, so adjacent boards and their components do not touch. The pitch is a choice made for each stack: 15.24 mm is the PC/104 figure, and 15 mm and 16 mm stacks are also flown (§12.5.1), so the value belongs in the mechanical interface record of the stack. The 39.3 g peak is close to the 41.2 g of the imager example in NUMBERS H5, as expected for two modes on the flat 0.04 g²/Hz plateau of the envelope at similar Q. The centre support illustrates a trade that recurs in random-vibration design: on a flat input spectrum, a stiffer board sees a higher acceleration (Miles' response grows with $\sqrt{f_n}$) and a smaller deflection (which falls with $f_n^{-1.5}$). Solder-joint life depends on deflection and curvature, so the stiffer board is the better board even though its accelerometer reading is higher. Chapter 7 uses the 39.3 g figure to size the staking of a tall component.
 
 ---
 
@@ -307,7 +309,7 @@ The sandwich is the instructive case. Its bending rigidity (1397 N·m) is about 
 
 ## Summary
 
-Plates set many of a small spacecraft's first modes and worst responses. The flexural rigidity $D$, the Navier series for simply supported plates and the closed-form frequency $f_{11}$ give quick answers; finite differences with Richardson extrapolation and the Rayleigh–Ritz method with exactly imposed point constraints handle clamped, free and point-supported plates and check each other. Sandwich panels add bending stiffness for little mass but are shear-flexible under concentrated loads, and they bring five more failure modes and inserts with large scatter. On EOSAT-1, the stowed wing panel reaches 47.57 Hz only with ideal edge support. The baseline's four hold-down points give 13.98 Hz, below the launcher minimum, and the baseline's stowage on the ±Y faces does not fit; both are recorded as design-review findings with options, of which a honeycomb panel on six points (267.3 Hz) or the FR-4 panel on twelve (127.97 Hz) closes. The imager's −Z deck is governed by the imager's rocking mode, which only a 12 mm ribbed plate lifts above 300 Hz. An OBC board on four standoffs has its first mode at 134.1 Hz and a 3σ centre deflection of 0.53 mm; a centre standoff cuts the deflection by a factor of five.
+Plates set many of a small spacecraft's first modes and worst responses. The flexural rigidity $D$, the Navier series for simply supported plates and the closed-form frequency $f_{11}$ give quick answers; finite differences with Richardson extrapolation and the Rayleigh–Ritz method with exactly imposed point constraints handle clamped, free and point-supported plates and check each other. Sandwich panels add bending stiffness for little mass but are shear-flexible under concentrated loads, and they bring five more failure modes and inserts with large scatter. On EOSAT-1, the stowed wing panel reaches 47.57 Hz only with ideal edge support. The baseline's four hold-down points give 13.98 Hz, below the launcher minimum, and the baseline's stowage on the ±Y faces does not fit; both are recorded as design-review findings with options, of which a honeycomb panel on six points (267.3 Hz) or the FR-4 panel on twelve (127.97 Hz) closes. The imager's −Z deck is governed by the imager's rocking mode, which only a 12 mm ribbed plate lifts above 300 Hz. An OBC board pinned at the four holes of the PC/104 pattern has its first mode at 139.8 Hz and a 3σ centre deflection of 0.50 mm, a lower bound beside the 270 to 500 Hz measured on such boards. A centre support cuts the deflection by a factor of 3.7, and only a board the project designs itself can have one.
 
 ---
 
@@ -329,7 +331,7 @@ Plates set many of a small spacecraft's first modes and worst responses. The fle
 *Answer:* discrete points leave the edges between them free (Table 6.1: 13.98–127.97 Hz depending on pattern). A panel bonded or screwed along its full perimeter to a stiff frame, or clamped between spacers over its area, is stiffer than simply supported.
 
 **6.6** For WE 6.1, how much does a central standoff raise the frequency of the first mode with significant effective mass, and what happens to the 3σ acceleration and deflection?
-*Answer:* from 134.1 Hz to 410.1 Hz (the 292.9 Hz mode is antisymmetric and not excited); 3σ acceleration rises from 38.4 g to 71.4 g, deflection falls from 0.530 mm to 0.106 mm, strain from 287 to 146 microstrain.
+*Answer:* from 139.8 Hz to 431.6 Hz (the three modes between 292.8 and 330.3 Hz carry 5 % of the mass or less); 3σ acceleration rises from 39.3 g to 101.6 g, deflection falls from 0.499 mm to 0.136 mm, strain from 298 to 230 microstrain. A bought PC/104 board has no centre hole, so the result applies to a board the project designs.
 
 **6.7** Compute the intracell buckling stress of a 0.3 mm 6061 face on honeycomb with a 6.4 mm cell, and compare it with the face yield stress.
 *Answer:* $\sigma_{ic} = 340$ MPa, above the typical 276 MPa yield: the face yields first; with a 9.5 mm cell $\sigma_{ic} = 154$ MPa and the face dimples before it yields.
@@ -343,13 +345,17 @@ Plates set many of a small spacecraft's first modes and worst responses. The fle
 
 Sources are listed in full in `SOURCES.md`; keys used in this chapter:
 
+- [BRUMMITT-2010] M. Brummitt, master's thesis on CubeSat vibration testing, California Polytechnic State University, San Luis Obispo, 2010 (read second-hand; title and test conditions to be confirmed).
 - [ECSS-E-HB-32-20] ECSS, *Structural materials handbook*, ECSS-E-HB-32-20 Parts 1A–8A, 2011.
 - [ECSS-E-HB-32-22] ECSS, *Insert design handbook*, ECSS-E-HB-32-22A, 2011.
 - [ECSS-E-ST-32-10] ECSS, *Structural factors of safety for spaceflight hardware*, ECSS-E-ST-32-10C Rev.2 Corr.1, 2019.
 - [ENDUROSAT-6UDSA] EnduroSat, *6U Deployable Solar Array* product page and datasheet.
 - [FLORIO-2024] A. Florio, "Low-Cost Hold-Down and Release Mechanism for Small Satellite Deployable Solar Wings", SmallSat 2024.
+- [ISO-17981] ISO, *Space systems — Cube satellite (CubeSat) interface*, ISO 17981:2024 (read as the FDIS sample).
+- [LIBRECUBE-BOARD] LibreCube, *Board specification* (open).
 - [LISY-2023] C. Lisy et al., "The Design, Analysis and Testing of Low Cost Dual Deployable Solar Panels for Small Satellite Missions", SmallSat 2023.
 - [MIT-16.20] P. A. Lagace, *16.20 Structural Mechanics*, MIT OpenCourseWare, 2002.
 - [NASA-CUBESAT101] NASA CSLI, *CubeSat 101*, 2017.
 - [NASA-SP-160] A. W. Leissa, *Vibration of Plates*, NASA SP-160, 1969.
+- [PC104-SPEC] PC/104 Consortium, *PC/104 Specification*, Version 2.6.
 - [SPX-RPUG] SpaceX, *Rideshare Payload User's Guide*, Version 11, 2026.

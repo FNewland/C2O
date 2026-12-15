@@ -31,6 +31,7 @@ Run 2026-12-01. Script `analysis/ch08_imager_radiator.py` (→ `ch08_imager_radi
 | H2 | zero-transport elevation; tilt | 17.5 mm; 2.5° over 400 mm | — | — |
 | P8.1 | area 10 W at 20 °C: nadir / zenith / +Y | 0.0548 / 0.0310 / 0.0310 m²; nadir 2.4 × −Z face | R2 | — |
 | P8.2 | strap G 1.5 W/K, 100 mm: Cu / Al / graphite 700; Cu mass | 382 / 972 / 214 mm²; 0.342 kg | M1, M3 of ch05; 700 W/mK [SOA-2022-TH §7.2.3] | — |
+| P8.2b | strap efficiency (added 2026-12-15): Cu foil strap 0.41 W/K measured against 0.54 W/K ideal (0.76) [NASA-STRAPS]; Cu at overall 0.5 | 764 mm²; 0.684 kg | hand: 2 × 382; 2 × 0.342 |
 | P8.4 | Δα 0.05 on Z-93: ΔQ; imager | +0.15 W; +38.7 °C (+0.68 K) | X3 placeholder | — |
 | P8.5 | extra nadir area for −5 K; FPA floor | 0.0051 m²; +0.5 °C | — | — |
 | P8.7 | G_ps 0.04: nominal / survival / hot | +10.8 / −26.7 / +37.1 °C (base +10.9 / −29.0 / +38.0) | — | — |

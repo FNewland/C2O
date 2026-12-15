@@ -59,7 +59,7 @@ S1 adopts the SpaceX factors for CubeSat dispensers as EOSAT-1's limit load fact
 
 > **Worked example 2.1 — Quasi-static limit loads on EOSAT-1**
 >
-> **Inputs.** Wet mass 12.40 kg (`prop.yaml`: 12.0 kg dry + 0.400 kg propellant). Limit load factors 10 g axial and 17 g lateral `[EXTENSION E-02]`, from SPX-RPUG Table 4-1. EXOpod Nova rail clamping force for a 6U: 1 431 to 4 365 N [EXOPOD-NOVA §4.2.1].
+> **Inputs.** Wet mass 12.40 kg (12.0 kg dry + 0.400 kg propellant, the former monopropellant module; with the iodine unit of 4 December 2026 the wet mass is 12.378 kg and the two forces below are 0.18 % lower, 1 213.9 N and 2 063.6 N). Limit load factors 10 g axial and 17 g lateral `[EXTENSION E-02]`, from SPX-RPUG Table 4-1. EXOpod Nova rail clamping force for a 6U: 1 431 to 4 365 N [EXOPOD-NOVA §4.2.1].
 >
 > **Method.** $F = m\,n\,g_0$ for each case, applied at the centre of gravity; the axial and lateral cases are taken separately (Chapter 4 discusses combination).
 >
@@ -244,7 +244,7 @@ A useful companion quantity is the pseudo-velocity, $V = A/(2\pi f)$, where $A$ 
 
 *[Source: SPX-RPUG Table 4-5 breakpoints as recorded in E-05; NUMBERS H5.3]*
 
-The plan for EOSAT-1 (E-05) verifies shock by analysis and similarity on the argument that the dispenser attenuates high-frequency shock and that EOSAT-1's own releases are benign. The worked example shows that the argument carries weight. If the full interface SRS reached the imager mount, the shock case would exceed the random case by a factor of 3.88 at the imager's mode. The concern is reduced by the path and the duration of the shock. The RPUG spectrum is defined at the dispenser's interface with the launcher, and the shock must cross the dispenser's base, walls, guide rails and clamps, and then EOSAT-1's rails, frame and deck before it reaches the bracket, losing amplitude at each joint [ECSS-E-HB-32-25]. A shock peak also lasts a few cycles, so a ductile metallic bracket that is sized for many cycles of random vibration is not necessarily threatened by a single peak of higher amplitude. Neither effect is quantified in open data for the EXOpod Nova. The dispenser manual reports its transmission trend qualitatively and recommends test-derived transfer functions [EXOPOD-NOVA §3.5–3.6].
+The plan for EOSAT-1 (E-05) runs no system-level shock test, on the argument that the dispenser attenuates high-frequency shock and that EOSAT-1's own releases are benign. The launcher's guide lists a shock test for a containerised CubeSat as advised, and its verification approach does not accept analysis alone or similarity as qualification [SPX-RPUG, §6.1 and Table 6-2; to be checked against the guide], so the plan is a decision not to run an advised test and has to stand on its evidence (§13.7). The worked example shows how much that evidence has to carry. If the full interface SRS reached the imager mount, the shock case would exceed the random case by a factor of 3.88 at the imager's mode. The concern is reduced by the path and the duration of the shock. The RPUG spectrum is defined at the dispenser's interface with the launcher, and the shock must cross the dispenser's base, walls, guide rails and clamps, and then EOSAT-1's rails, frame and deck before it reaches the bracket, losing amplitude at each joint [ECSS-E-HB-32-25]. A shock peak also lasts a few cycles, so a ductile metallic bracket that is sized for many cycles of random vibration is not necessarily threatened by a single peak of higher amplitude. Neither effect is quantified in open data for the EXOpod Nova. The dispenser manual reports its transmission trend qualitatively and recommends test-derived transfer functions [EXOPOD-NOVA §3.5–3.6].
 
 This is recorded as design-review finding **S1-DR-02** (register in Appendix E): *the claim that shock does not drive EOSAT-1's internal units rests on dispenser attenuation that is not quantified in the open documents; at the imager's 300 Hz mode the unattenuated interface SRS gives 1 724 N against the 444 N random 3σ load. Options: (a) obtain the dispenser's measured shock transfer data from the supplier and show the attenuated SRS at the CubeSat rails below the random equivalent; (b) apply the handbook's distance-and-joint attenuation method of ECSS-E-HB-32-25 and document it as analysis; (c) size the imager bracket and its fasteners for the unattenuated 160 g with the ultimate factor of Chapter 4, at some mass cost; (d) require the imager supplier's unit-level shock qualification to envelope the interface SRS. Recommended: (a) with (d) as the fallback.* Chapter 9 returns to the shock response of the imager mount, and Chapter 13 to whether a system shock test is needed.
 
@@ -294,14 +294,14 @@ Table 2.2 collects the environments that the rest of the book uses. It is the lo
 
 | Environment | Value | Applies at | Source |
 |---|---|---|---|
-| Quasi-static, axial (deployment axis Z) | 10 g limit; 1 216.0 N at 12.40 kg | Spacecraft CG | E-02; SPX-RPUG Table 4-1 |
-| Quasi-static, lateral (RSS of X and Y) | 17 g limit; 2 067.2 N | Spacecraft CG | E-02; SPX-RPUG Table 4-1 |
+| Quasi-static, axial (deployment axis Z) | 10 g limit; 1 213.9 N at 12.378 kg (1 216.0 N at the former 12.40 kg, WE 2.1) | Spacecraft CG | E-02; SPX-RPUG Table 4-1 |
+| Quasi-static, lateral (RSS of X and Y) | 17 g limit; 2 063.6 N (2 067.2 N at the former 12.40 kg) | Spacecraft CG | E-02; SPX-RPUG Table 4-1 |
 | Minimum first elastic mode (fixed at rails) | 40 Hz requirement; 100 Hz design goal | Spacecraft | SPX-RPUG §4.1.1; E-07 |
 | Sine MPE (teaching and notching only) | 1.4 g axial, 1.5 g lateral, 5–100 Hz | Dispenser interface | E-04; SPX-RPUG Table 4-2 |
 | Sine signature survey | 0.25 g, 5–2 000 Hz, 2 oct/min | Shaker interface | E-04 |
 | Random MPE | 5.57 g rms (breakpoints of Table 2.1) | Dispenser interface | E-03; SPX-RPUG Table 4-6 |
 | Random protoflight test | max(MPE + 3 dB, GEVS workmanship), 8.19 g rms, 1 min per axis, 3 axes | Rails (shaker interface) | E-03; NUMBERS H3.5 |
-| Shock | SRS ($Q = 10$) 30 g at 100 Hz to 1 000 g at 1–10 kHz; verified by analysis and similarity, see S1-DR-02 | Dispenser interface | E-05; SPX-RPUG Table 4-5 |
+| Shock | SRS ($Q = 10$) 30 g at 100 Hz to 1 000 g at 1–10 kHz; no system-level test planned; basis in §13.7 and S1-DR-02 [to be checked against SPX-RPUG §6.1 and Table 6-2] | Dispenser interface | E-05; SPX-RPUG Table 4-5 |
 | Dynamic amplification for analysis | $Q = 10$ unless test data exist | All response analyses | E-12 |
 | Tip-off rate (for separation analysis) | below 10 °/s | At separation | EXOPOD-NOVA §2.5; E-16 |
 

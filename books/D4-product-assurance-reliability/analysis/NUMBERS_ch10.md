@@ -41,7 +41,7 @@ Scripts: `analysis/ch10_derating.py`, `analysis/ch10_wca.py` (run 2026-12-01). L
 | Heater trip voltage (P10.8) | 51.8 | V | [C] | 0.5 × 103.68 |
 | MOSFET VDS stress; loss (heater) | 0.34; 1.62 mW | — | [C] | 0.328² × 0.0151 |
 | Cooler line: I, loss, stress (P10.2) | 0.540 A, 4.4 mW, 0.34 | — | [C] | 15.0/27.8 |
-| Line currents vs trips | Table 10.2; min margin 1.49 (prop) | — | [C] | Constant-power I = P/V checked at 24 V gives larger currents, all still below trips |
+| Line currents vs trips | Table 10.2; min margin 1.27 (prop, 82 W iodine line; 1.49 was the former 14 W line) | — | [C] | Constant-power I = P/V checked at 24 V gives larger currents, all still below trips |
 | Divider k; full scale; LSB | 0.069767; 35.83 V; 8.75 mV | — | [C] | 25.5/365.5 |
 | Resistor / reference worst tolerance | 0.3125 % / 0.295 % | — | [C] | Hand sums |
 | WCA @ 26.1 V: EVA | −0.250 / +0.252 | V | [C] | Hand estimate 0.251 V |

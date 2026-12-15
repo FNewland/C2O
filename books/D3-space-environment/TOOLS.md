@@ -2,12 +2,14 @@
 
 > Review note (December 2026): `tools/TOOL_MAP.md` now exists and assigns this volume T10 `radenv` (covering the
 > `raddose` and `seerate` proposals below), T11 `orbenv` (covering `neutralenv`) and T12 `mmod` (covering
-> `debrisflux`); the chapters use the tool-map names. None is built yet; the chapters compute directly in `analysis/`.
+> `debrisflux`); the chapters use the tool-map names. All three are now built (15 December 2026): `tools/radenv`, `tools/orbenv` and `tools/mmod` exist with source,
+> tests, a README and a VALIDATION file. The chapters still compute directly in `analysis/`; the proposals below
+> are kept as the record of what the volume asked for.
 
 What *The Space Environment and Its Effects* needs from software: the simulator capabilities that already exist in
 `sim/`, and the new C2O engineering tools proposed under `tools/<name>/` (MIT licence, YAML inputs, CLI, tests that
-reproduce open benchmarks; brief §8). `tools/TOOL_MAP.md` does not exist yet and `tools/` holds only `LICENSE`, so
-no other volume has claimed these names; the editor should confirm ownership before any is built (PLAN Q6).
+reproduce open benchmarks; brief §8). (When this file was first written `tools/TOOL_MAP.md` did not exist and `tools/` held only `LICENSE`; the tool
+map has since settled the names and ownership, as the review note above records.)
 
 ## 1. Existing simulator capabilities used by D3
 

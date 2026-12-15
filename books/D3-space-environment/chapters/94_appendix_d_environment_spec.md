@@ -43,7 +43,7 @@ This appendix is EOSAT-1's environment specification, assembled from the chapter
 | ID | Requirement or value | Chapter | Source | Owner |
 |---|---|---|---|---|
 | ENV-MAG-01 | Geomagnetic field: IGRF-14 to degree 13 with 2025–2030 secular variation; |B| along the orbit 18.3–51.8 µT; SAA core (|B| < 23 µT) 12 passes and 134 min per day (Ch. 2). | 2, 13 | `ch13_igrf_vs_dipole.py` | S4 |
-| DES-MAG-01 | Residual dipole in flight configuration ≤ 0.011 A·m² (2 % rule), verified by swing test; onboard reference field model IGRF-14 or WMM2025 to degree ≥ 10 for modes finer than COARSE_SUN. | 13 | `ch13_problems.py` | S4 |
+| DES-MAG-01 | Residual dipole in flight configuration ≤ 0.011 A·m² (2 % rule), verified by swing test (published units reached this level only after demagnetisation, §13.4.1); onboard reference field model IGRF-14 or WMM2025 to degree ≥ 10 for modes finer than COARSE_SUN. | 13 | `ch13_problems.py` | S4 |
 | OPS-MAG-01 | Magnetometer FDIR consistency checks tolerate ≥ 2° for up to one auroral crossing (about 20 min); storm perturbation allowance 500 nT (1.6° at the weakest field). | 13 | `ch13_mtq_authority.py` | S4, O1 |
 
 ## D.5 Neutral atmosphere, atomic oxygen, drag and lifetime
@@ -68,7 +68,7 @@ This appendix is EOSAT-1's environment specification, assembled from the chapter
 | ENV-PLA-01 | Ionospheric plasma from IRI for F10.7 70/140/200: electron density 1.2 × 10³ to 1.4 × 10⁶ cm⁻³, T_e 0.1–0.3 eV. | 9 | text (Ch. 9) | S3, S1 |
 | ENV-PLA-02 | Auroral surface charging assessed for 56 auroral-zone crossings per day, up to 47 min per day in eclipse, with the ECSS-E-HB-20-06 worst-case auroral environment. | 9 | `ch09_charging.py` | S1, S3 |
 | DES-CHG-01 | Maximum solar-array string voltage 82 V; above 55 V test to NASA-STD-4005A. | 9 | text (Ch. 9) | S1, S3 |
-| DES-CHG-02 | External conductive surfaces bonded to structure ≤ 10⁶ Ω, measured at integration. | 9 | text (Ch. 9) | S1, S3 |
+| DES-CHG-02 | External conductive surfaces bonded to structure ≤ 10⁶ Ω, measured at integration; the path from electronics 0 V to structure defined and measured (§9.4.3). | 9 | text (Ch. 9) | S1, S3 |
 | DES-CHG-03 | No ungrounded exposed conductor larger than 1 cm². | 9 | text (Ch. 9) | S1, S3 |
 | DES-CHG-04 | Internal dielectrics ≤ 10¹¹ Ω cm, or internal-charging current < 0.01 pA/cm² by analysis. | 9 | text (Ch. 9) | S1, S3 |
 
@@ -82,7 +82,7 @@ This appendix is EOSAT-1's environment specification, assembled from the chapter
 | ENV-RAD-02 | Solar protons: ESP model, 95 % confidence, 2 years in the active years of Cycle 25; > 10 MeV fluence at the spacecraft after geomagnetic shielding 8.64 × 10⁹ cm⁻². | 4 | `ch04_cutoff_transmission.py` | S6, D4, S3 |
 | ENV-RAD-03 | Galactic cosmic rays: BON2020 local interstellar spectrum, solar-minimum bound and force-field 400 MV case; LET spectra behind 1 g/cm² Al (Ch. 4, 7). | 4, 7 | text (Ch. 4, 7) | S6 |
 | ENV-TID-01 | Total ionising dose, 3 years: solid sphere behind 2.5 mm Al 6821 rad(Si); OBC by sector analysis 2907 rad(Si). | 6 | `ch06_sector.py` | D4, S6 |
-| DES-TID-01 | Every EEE part tolerates the local dose × RDM 2 (5.8 krad(Si) at the OBC); COTS qualification level ≥ 20 krad(Si) `[EXTENSION X-4]`; ELDRS covered for bipolar linear parts. | 6, 8 | text (Ch. 6) | D4, S6 |
+| DES-TID-01 | Every EEE part tolerates the local dose × RDM 2 (5.8 krad(Si) at the OBC); COTS qualification level ≥ 20 krad(Si) `[EXTENSION X-4]` for parts the project selects; a bought board with a vendor radiation statement is assessed against the local requirement (§8.4.5); ELDRS covered for bipolar linear parts. | 6, 8 | text (Ch. 6) | D4, S6 |
 | ENV-SEE-01 | Single-event environment: quiet upset rate 10.7 per day in 256 MB (generic SDRAM, X-12 proposed), worst week 248 per day; P(≥ 1 latch-up in 2 years) 0.046. | 7 | `ch07_see_rate.py` | S6, S7 |
 | DES-SEE-01 | EDAC on all volatile memory with autonomous background scrub every 24 h `[EXTENSION X-3]`; latch-up protection or latch-up-immune parts. | 7, 16 | text (Ch. 7) | S6, S7 |
 | ENV-DDD-01 | Displacement damage, solar cells (GaAs, 100 µm coverglass, 3 years): DDD 1.26 × 10⁸ MeV/g, remaining factor 0.996 against the configured 0.9175 (finding D3-DR-05). | 8 | `ch08_ddd_solar.py` | S3 |
@@ -105,7 +105,7 @@ This appendix is EOSAT-1's environment specification, assembled from the chapter
 | ID | Requirement or value | Chapter | Source | Owner |
 |---|---|---|---|---|
 | CON-01 | FPA-window molecular contamination ≤ 1 % transmission loss at 443 nm over 2 years (X-8 proposed), deposit ≤ 1.0 µg/cm². | 11 | text (Ch. 11) | P1, V1, O1 |
-| CON-02 | Non-metallic materials RML ≤ 1.0 %, CVCM ≤ 0.10 % (ECSS-Q-ST-70-02). | 11 | text (Ch. 11) | P1, V1, O1 |
+| CON-02 | Non-metallic materials RML ≤ 1.0 %, CVCM ≤ 0.10 % (ECSS-Q-ST-70-02). Criterion applied by the baseline launch (TML or RML) to be confirmed against the provider's documents. | 11 | text (Ch. 11) | P1, V1, O1 |
 | CON-03 | Imager-compartment organics vacuum baked, nominally 125 °C for 24 h. | 11 | text (Ch. 11) | P1, V1, O1 |
 | CON-04 | Integrated payload baked with TQCM until the two-year deposit is below half of CON-01. | 11 | text (Ch. 11) | P1, V1, O1 |
 | CON-05 | FPA cooler off during early outgassing; decontamination at +50 °C before first light and on a 0.5 % 443 nm trend. | 11 | text (Ch. 11) | P1, V1, O1 |

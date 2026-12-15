@@ -37,7 +37,7 @@ original research plan; where it and the chapters differ, the chapters win and t
 | `97_appendix_g_findings.md` | Appendix G — Register of Design-Review Findings | 2 496 | 0 | 3 | 0 |
 | `99_back_matter.md` | Back matter (About, Licence, Acknowledgement of Generative AI, Colophon) | 1 593 | 0 | 0 | 0 |
 
-Total 125 177 words (plan: about 105 000), 16 chapters in four parts (1–4, 5–8, 9–13, 14–16) and seven appendices.
+Total 125 177 words (plan: about 105 000), 16 chapters in four parts (1–4, 5–8, 9–13, 14–16) and seven appendices; Chapter 17 (product lines) was added to Part IV on 2026-12-15 and is not in the word count.
 
 **Deviations from the plan.**
 - Appendix G (register of design-review findings, D2-DR-01 to D2-DR-20) added to the six planned appendices.
@@ -680,6 +680,18 @@ SRB); write a lesson for your own team; critique a lessons-learned database entr
 Sources: MCO-MIB, MCO-SRB, MPIAT, GENESIS-MIB, CAIB, HITOMI, MARCO-2019, STECKLEIN-2004.
 
 ---
+
+### Chapter 17 — Product Lines and Repeatable Builds (≈ 2 000 words; added 2026-12-15)
+
+Added after the GenCube review. Sections: 17.1 one spacecraft or a platform; 17.2 the backbone as a controlled
+interface (ISO 17981 common pins, GenCube GC-A profile; no vendor pin tables); 17.3 parts as interface records
+(source, status, completeness by data group, public and private tiers); 17.4 configurable to be compatible
+(machine checks, adapters, no inhibit on an adapter); 17.5 configuration management for a line (platform and
+mission baselines, variant identity, effectivity); 17.6 budgets and margins (envelopes, thermal and grounding
+classes); 17.7 reviews, documents and verification (Table 17.1; qualification of repeated builds is outside the
+book); 17.8 what stays slow; 17.9 the examples. Not yet written, to add in a later pass: a worked example on the
+second, buildable example once it exists (interface check report, reused document set, delta review); figures;
+an analysis script (the chapter computes no numbers). The fleet qualification route is not taught (owner ruling).
 
 ## Appendices (≈ 10 000 words)
 

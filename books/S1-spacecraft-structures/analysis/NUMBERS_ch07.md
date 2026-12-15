@@ -34,7 +34,7 @@ Inputs [ASSUMPTION unless stated]: A286 strength class 1100 MPa, typical yield 8
 | N7.21 | WE 7.2 stack α; series stiffness; ΔP (A286 washer); ΔP (Ti washer) | 22.81 × 10⁻⁶; 115.3; ±131.0; ±112.8 | 1/K, kN/mm, N, N | C | 7E | Ti washer lowers mean α to 21.93e-6 |
 | N7.25 | WE 7.3 M2.5, 0.5 N·m: P_nom; P_max; P_min sep; P_min slip | 1000; 1350; 617.5; 783.75 | N | C, A | 7F | Same rules as N7.4 |
 | N7.26 | WE 7.3 wing 17 g load; shear/bolt; tension/bolt; MoS slip μ 0.10 / 0.20; MoS shear ult; MoS sep; V_u; bearing | 178.4; 44.6; 22.3; −0.11 / +0.78; +18.6; +13.0; 1967; 20.1 | N, N, N, —, —, —, N, MPa | C, A | 7F | 1.07·17·9.80665 = 178.4 |
-| N7.30 | WE 7.4 board 3σ accel (WE 6.1); F on 2 g part; unstaked lead σ; bond τ; peel σ; MoS bond; cycles per axis | 38.3; 0.751; 159; 0.023; 0.035; +62; 8045 | g, N, MPa, MPa, MPa, —, — | C, A | 7G | Lead: M = 0.376·9 mm; σ = Mc/I, I = π·0.6⁴/64 |
+| N7.30 | WE 7.4 board 3σ accel (WE 6.1); F on 2 g part; unstaked lead σ; bond τ; peel σ; MoS bond; cycles per axis | 39.3; 0.771; 164; 0.024; 0.036; +60; 8391 | g, N, MPa, MPa, MPa, —, — | C, A | 7G | Lead: M = 0.385·9 mm; σ = Mc/I, I = π·0.6⁴/64; rerun 2026-12-15 with the board of N6.50 |
 | N7.40 | P7.1 preload range 1.0 N·m, K 0.15–0.25; ratio | 1333–2222; 1.67 | N | C | 7H | Hand |
 | N7.41 | P7.2 separation load / preload (φ 0.2, n 0.5) | 1.11 | — | C | 7H | 1/(1 − 0.1) |
 | N7.42 | P7.8 torque for 65 % yield; nominal P; P_max | 1.73; 2878; 3885 | N·m, N, N | C | 7H | 0.2·0.003·2878 |

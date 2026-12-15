@@ -1,6 +1,6 @@
 # Appendix D — Review Packs and Earned Value: User Guide and Validation Cases
 
-This appendix specifies the review-pack and earned-value functions of the series' planned tool `review_pack` (tool T2 in the C2O tool map, owned by D2 and used by V1; TOOLS.md of this volume proposed it as `reviewpack`). The tool is not built at the time of this edition. Chapters 9 and 11 compute their review and earned-value numbers with the volume's analysis scripts, and the tool's tests must reproduce them.
+This appendix specifies the review-pack and earned-value functions of the series' tool `review_pack` (tool T2 in the C2O tool map, owned by D2 and used by V1; TOOLS.md of this volume proposed it as `reviewpack`). The tool was built in December 2026 and is in `tools/review_pack` with its tests and a validation file; this appendix was written before the build, as its specification, and the tool's `README.md` governs the command line where it differs from section D.5. Chapters 9 and 11 compute their review and earned-value numbers with the volume's analysis scripts, and the tool's tests must reproduce them.
 
 ## D.1 Purpose
 

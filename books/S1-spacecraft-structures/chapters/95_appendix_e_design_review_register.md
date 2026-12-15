@@ -20,7 +20,8 @@ A finding is closed by a ruling of the editor (for findings against the shared b
 | S1-DR-08 | S1-DR-13 | 12; formalises E-15 | Configured inertia tensor is the stowed tensor |
 | S1-DR-09 | S1-DR-14 | 12; 14 | Thrust-line offset exceeds the wheels' momentum authority over a burn (former module; closed 2026-12-04) |
 | S1-DR-10 | E-14 (plan) | Plan; 1 and 4 (problems), 4 and 9 (text) | Imager mass in the configuration below the datasheet |
-| S1-DR-11 | — (raised 2026-12-04) | 12 | Iodine thruster (113 mm) longer than the 100 mm body X |
+| S1-DR-11 | — (raised 2026-12-04) | 12; 11 | Iodine thruster (113 mm) longer than the 100 mm body X |
+| S1-DR-12 | — (raised 2026-12-15) | 8; 6, 12 | Board frequency allocation rests on a centre standoff that a bought board cannot take |
 
 *[Source: chapters 1–14 and `EOSAT1_EXTENSIONS.md`; provisional numbers as recorded in the per-chapter CHANGES files on 2026-12-01; final identifiers applied in the chapters at the review of 2026-12-03.]*
 
@@ -42,7 +43,7 @@ Two further consistency notes in `EOSAT1_EXTENSIONS.md` are not findings: E-16 (
 
 ### S1-DR-02 — Dispenser shock attenuation not quantified
 
-*Finding.* E-05 verifies shock by analysis and similarity, on the argument that the dispenser attenuates the launcher's interface shock. The open documents do not quantify that attenuation.
+*Finding.* E-05 runs no system-level shock test, on the argument that the dispenser attenuates the launcher's interface shock. The open documents do not quantify that attenuation. The launcher's guide lists the test as advised for a containerised CubeSat and does not accept analysis alone or similarity as qualification [SPX-RPUG, §6.1 and Table 6-2; to be checked against the guide], so the decision not to test needs the evidence of the options below.
 
 *Analysis.* At the imager's 300 Hz mode the unattenuated interface SRS (RPUG Table 4-5, Q = 10) is 159.9 g, giving 1 724 N on the 1.10 kg imager against its 444 N random 3σ load, a ratio of 3.88 (Chapter 2, WE 2.4; Chapter 9, WE 9.4).
 
@@ -133,7 +134,21 @@ Two further consistency notes in `EOSAT1_EXTENSIONS.md` are not findings: E-16 (
 
 ### S1-DR-11 — Iodine thruster longer than the bus in body X
 
-*Finding (4 December 2026).* The NPT30-I2-class unit that replaced the LMP-103S module is 96 × 96 × 113 mm (ThrustMe brochure); mounted on the −X face and firing along +X, its 113 mm runs along the 100 mm body-X dimension. *Options.* (a) Mount along body Z or Y and turn the thrust line with it; (b) protrude through −X into the dispenser's allowed volume, checked by V2; (c) a shorter configuration from the supplier. *Status.* Open; Chapter 12 §12.6.
+*Finding (4 December 2026).* The NPT30-I2-class unit that replaced the LMP-103S module is 96 × 96 × 113 mm (ThrustMe brochure); mounted on the −X face and firing along +X, its 113 mm runs along the 100 mm body-X dimension. *Options.* (a) Mount along body Z or Y and turn the thrust line with it; (b) protrude through −X into the dispenser's allowed volume, checked by V2; (c) a shorter configuration from the supplier.
+
+*Addition (15 December 2026).* Option (b) meets the stowed −Y wing, whose 10 mm stack lies over the −X face (S1-DR-01; Chapter 11 §11.3). It needs either a cut-out in both stowed panels, with a new hold-down analysis and less cell area, or a stack raised over the unit, whose outer face is then 13 + 10 = 23 mm from the −X rail plane, 92 % of the 25.0 mm protrusion allowance used for MEC-08 before brackets and tolerances.
+
+*Status.* Open; Chapter 12 §12.7. *Owner.* S1, with S3 (wing), V2 (dispenser) and S5 (thruster).
+
+### S1-DR-12 — Board frequency allocation rests on a centre standoff that a bought board cannot take
+
+*Finding (15 December 2026).* Chapter 8 allocates the OBC boards at least 200 Hz and first met the allocation with a centre standoff. A bought PC/104 board has four asymmetric mounting holes and no centre hole (PC/104 specification; ISO 17981), so the centre support exists only on a board the project lays out itself.
+
+*Analysis.* A 0.100 kg board of PC/104 outline pinned at its four holes has its first mode at 139.8 Hz with a 3σ centre deflection of 0.499 mm; with a fifth support the dominant mode is at 431.6 Hz (Chapter 6, WE 6.1). The pinned plate is a lower bound: it leaves out the clamping at the spacers and the stack connector along one edge. Published tests of such boards report 270 to 500 Hz [BRUMMITT-2010; second-hand, to be confirmed]. No test value exists for the boards EOSAT-1 will buy.
+
+*Options.* (a) Require at least 200 Hz of the board supplier, mounted as in flight, and verify it by a low-level survey at incoming inspection; (b) a stiffener frame carried on the four holes; (c) a waiver against the measured mode, with tall parts staked (Chapter 7, WE 7.4); (d) a centre support or equivalent stiffener, on a board the project designs itself.
+
+*Recommended.* (a), with (c) as the fallback. *Owner.* S1, with S6 (board procurement) and V1 (incoming inspection).
 
 ## E.3 Status summary
 
@@ -144,7 +159,7 @@ Table E.2 gives the status of each finding, the requirement it affects and the a
 | Final ID | Status | Affected requirement (Ch. 1, 12, 14) | Blocks |
 |---|---|---|---|
 | S1-DR-01 | Adopted in this volume; editor ruling on E-10 pending | STR-04 | Envelope inspection |
-| S1-DR-02 | Open | — (E-05) | Shock verification by analysis |
+| S1-DR-02 | Open | — (E-05) | Decision not to run the advised shock test |
 | S1-DR-03 | Open | STR-01 | Mass margin statement at CDR |
 | S1-DR-04 | Design adopted (twelve points); editor ruling on S1-X6-03 pending | STR-10, MEC-02 | Stowed-wing survey criteria |
 | S1-DR-05 | Open | STR-06 (allocation) | +Z deck design |
@@ -153,7 +168,8 @@ Table E.2 gives the status of each finding, the requirement it affects and the a
 | S1-DR-08 | Open | — (handover to O1, S4) | Attitude control after LEOP-004 |
 | S1-DR-09 | Closed 2026-12-04 (0.0051 N·m·s per arc) | STR-14 | Burn concept, layout |
 | S1-DR-10 | Open | STR-01, STR-03 | Mass and CG closure |
-| S1-DR-11 | Open | STR-13 | Thruster mounting, dispenser protrusion (V2) |
+| S1-DR-11 | Open | STR-13, MEC-08 | Thruster mounting, dispenser protrusion (V2), stowed-wing stack (S3) |
+| S1-DR-12 | Open | STR-06 (allocation) | Board procurement specification; incoming inspection |
 
 *[Source: this appendix; Table 14.5.]*
 
@@ -161,4 +177,6 @@ Table E.2 gives the status of each finding, the requirement it affects and the a
 
 Sources are listed in full in `SOURCES.md`; keys used in this appendix:
 
+- [BRUMMITT-2010] M. Brummitt, master's thesis on CubeSat vibration testing, California Polytechnic State University, San Luis Obispo, 2010 (read second-hand; title and test conditions to be confirmed). https://core.ac.uk/download/19142918.pdf
+- [SPX-RPUG] SpaceX, *Rideshare Payload User's Guide*, Version 11, August 2026, §6.1 and Table 6-2.
 - [SIMERA-TRISCAPE100] Simera Sense, *TriScape100* product page (xScape100 family), accessed 1 December 2026. https://simera-sense.com/products/triscape100/

@@ -26,7 +26,7 @@ The chapters present problems in the EOSAT-1 baseline as design-review findings,
 
 ## G.1 Findings owned by other volumes and cited here
 
-The series baseline assigns several EOSAT-1 findings to other volumes, and this volume cites them without renumbering [EOSAT1_SERIES_BASELINE]: the drag area below the body ram face (S5, used in Chapter 14), the shorted-battery-cell case and the array string voltage against the bus voltage (S3, cited in Chapter 9), the OBC red-high limit above the part rating and the imager's cold survival case (S2, cited in Chapter 12), and the S-band power flux density and UHF beacon band (L1, S8).
+The series baseline assigns several EOSAT-1 findings to other volumes, and this volume cites them without renumbering [EOSAT1_SERIES_BASELINE]: the drag area below the body ram face (S5, used in Chapter 14), the shorted-battery-cell case and the array string voltage against the bus voltage (S3, cited in Chapter 9), the OBC red-high limit above the part rating and the imager's cold survival case (S2, cited in Chapter 12), the S-band power flux density and UHF beacon band (L1, S8), and the configured 0.6 W/K stack conductance against measured joint values (S2, cited in Chapter 12). Chapter 10's surface table points to D4-DR-12 for the outgassing records of the two coatings, and §6.7 records that the condition D4 set in D4-DR-09 (a dose of at most 10 krad(Si) behind 2.5 mm) is met by this volume's calculation.
 
 ## G.2 How to close a finding
 

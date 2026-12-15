@@ -34,10 +34,10 @@ Date run: 2026-12-01. Shared inputs in `ch05_common.py`. Labels as `NUMBERS.md`.
 | N6.42 | Insert load at ultimate (K_LD 1.2); assumed allowable; MoS | 249.9; 1000; +3.00 | N, N, — | C, A | 6D | 2.25·444.3/4 |
 | N6.45 | Bracket frequency needed for 300 Hz with the 12 mm ribbed deck | 384.7 | Hz | C | 6D Dunkerley | 1/300² − 1/479.3² |
 | N6.46 | Translation / rocking frequency ratios | 2.13, 2.44, 2.43, 2.86 | — | C | 6D | — |
-| N6.50 | OBC board: 90.17 × 95.89 × 1.6 mm, 0.100 kg, ρh 11.57, D 6.94, supports 5 mm in | — | — | A, X | 6E | S1-X6-02 |
-| N6.51 | 4 standoffs: f1; Γ at centre; m_eff fraction; ASD at f1 | 134.1; 1.393; 0.844; 0.0400 | Hz, —, —, g²/Hz | C | 6E | ASD on envelope plateau (0.04) |
-| N6.52 | 4 standoffs: Miles; 3σ accel; 3σ deflection; 3σ strain | 9.16; 38.3; 0.529; 2.86 × 10⁻⁴ | g rms, g, mm, — | C | 6E | z = a/ω²: 38.3·9.81/(2π·134.1)² = 0.53 mm |
-| N6.53 | 4 + centre: f1 (antisymmetric); dominant mode f; m_eff fraction; 3σ accel; deflection; strain | 292.9; 410.1; 0.851; 71.4; 0.105; 1.46 × 10⁻⁴ | Hz, Hz, —, g, mm, — | C | 6E | Zero participation of 292.9 Hz mode by symmetry |
+| N6.50 | OBC board: 90.17 × 95.89 × 1.6 mm, 0.100 kg, ρh 11.57, D 6.94, pinned at the PC/104 holes (5.08, 5.08), (85.09, 5.08), (8.89, 90.805), (82.55, 90.805) mm (rerun 2026-12-15; was a symmetric 5 mm inset) | — | — | A, X | 6E | S1-X6-02; hole pairs 80.01 and 73.66 mm apart |
+| N6.51 | 4 standoffs: f1; Γ at centre; m_eff fraction; ASD at f1 | 139.8; 1.398; 0.823; 0.0400 | Hz, —, —, g²/Hz | C | 6E | ASD on envelope plateau (0.04); symmetric 5 mm inset gave 134.1 Hz |
+| N6.52 | 4 standoffs: Miles; 3σ accel; 3σ deflection; 3σ strain | 9.37; 39.3; 0.499; 2.98 × 10⁻⁴ | g rms, g, mm, — | C | 6E | z = a/ω²: 39.3·9.807/(2π·139.8)² = 0.50 mm |
+| N6.53 | 4 + centre (project-designed board only): f1; dominant mode f; m_eff fraction; 3σ accel; deflection; strain | 292.8; 431.6; 0.777; 101.6; 0.136; 2.30 × 10⁻⁴ | Hz, Hz, —, g, mm, — | C | 6E | Modes at 292.8, 301.6, 330.3 Hz carry 0.0, 0.5, 5.4 % of the mass; response point at the middle of the connector-end edge |
 | N6.60 | P6.1 SSSS 200 × 300 × 2 6061 closed form; CCCC FD 20/40/80; Richardson; ratio | 175.3; 329.0 / 331.2 / 331.8; 332.0; 1.89 | Hz | C | 6F | Ghost-node clamped operator converges O(h²) |
 | N6.61 | P6.2 modal mass at centre; Rayleigh; Ritz with point mass | 0.134; 30.1; 29.1 | kg, Hz, Hz | C | 6F | Rayleigh ≥ Ritz (3 % high) |
 | N6.62 | P6.3 face thickness required (factor 2.25, M 50 N·m/m, d 8.5 mm) | 0.043 | mm | C | 6F | Hand |

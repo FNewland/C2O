@@ -1,6 +1,6 @@
 # Appendix C — Margin Tracker: User Guide and Validation Cases
 
-This appendix specifies the margin-tracking function of the series' planned systems engineering tool and the validation cases it must reproduce. TOOLS.md of this volume proposed it as a separate tool, `margintrack`; the C2O tool map of the series places it inside `se_trace` (tool T1), next to the requirements functions of Appendix B, and the shared core package `c2o_core` already carries the margin helpers it will use (`margin_vs_allocation`, `margin_pct`, `MarginPolicy`). The tracker itself is not built at the time of this edition; Chapters 7 and 8 compute every budget and margin with the volume's analysis scripts, which the tool's tests must reproduce.
+This appendix specifies the margin-tracking function of the series' systems engineering tool and the validation cases it must reproduce. TOOLS.md of this volume proposed it as a separate tool, `margintrack`; the C2O tool map of the series places it inside `se_trace` (tool T1), next to the requirements functions of Appendix B, and the shared core package `c2o_core` carries the margin helpers it uses (`margin_vs_allocation`, `margin_pct`, `MarginPolicy`). The tracker was built in December 2026 as part of `tools/se_trace`, after this appendix was written as its specification. Chapters 7 and 8 compute every budget and margin with the volume's analysis scripts, which the tool's tests must reproduce; the tool's `README.md` governs the command line where it differs from section C.4.
 
 ## C.1 Purpose
 

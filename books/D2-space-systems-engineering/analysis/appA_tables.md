@@ -23,12 +23,12 @@ Chapter 2 works with a seed set of 47 of these requirements (6 mission, 15 syste
 | ID | From | To | Type | Parameter | Source |
 |---|---|---|---|---|---|
 | IF-EPS-OBC-01 | EPS | OBDH | E | obc line, non-switchable, 6.0 W | eps.yaml obc_power_w |
-| IF-EPS-TTC-01 | EPS | TT&C | E | ttc_rx 1.5 W always on; ttc_tx 5/11 W | eps.yaml |
+| IF-EPS-TTC-01 | EPS | TT&C | E | ttc_rx 1.5 W always on; ttc_tx 5/11 W; bus 24.0-33.6 V against 11-28 V stated for the reference transceiver (D2-DR-22) | eps.yaml |
 | IF-EPS-PL-01 | EPS | PL | E | 5.0 V rail, 5.5 W imaging / 2.4 W standby | eps.yaml |
 | IF-EPS-PL-02 | EPS | PL | E | fpa_cooler line 15.0 W | eps.yaml, payload.yaml |
 | IF-EPS-AOCS-01 | EPS | AOCS | E | aocs_wheels line, 4-15 W by mode | simulation.yaml, aocs.yaml |
 | IF-EPS-TCS-01 | EPS | TCS | E | htr_bat 8 W, htr_obc 4 W | tcs.yaml, simulation.yaml |
-| IF-EPS-PROP-01 | EPS | PROP | E | prop line: firing 60 W + reservoir heater 20 W + PPU 2 W; rating 82 W, trip 4.0 A | prop.yaml; simulation.yaml |
+| IF-EPS-PROP-01 | EPS | PROP | E | prop line: firing 60 W + reservoir heater 20 W + PPU 2 W; rating 82 W, trip 4.0 A; bus 24.0-33.6 V against 12-28 V stated for the unit (D2-DR-21) | prop.yaml; simulation.yaml |
 | IF-OBC-EPS-01 | OBDH | EPS | D | line switching TCs; HK 0x0100-0x010A | eps.yaml param_ids |
 | IF-OBC-AOCS-01 | OBDH | AOCS | D | mode TCs; HK 0x02xx | aocs.yaml |
 | IF-OBC-TTC-01 | OBDH | TT&C | D | TC frames 4 kbit/s in, TM 1/16/128 kbit/s out | ttc.yaml |
@@ -41,7 +41,7 @@ Chapter 2 works with a seed set of 47 of these requirements (6 mission, 15 syste
 | IF-PROP-AOCS-01 | PROP | AOCS | M | thrust offset 5 mm -> 4.0 uN m torque | prop.yaml |
 | IF-TCS-PL-01 | TCS | PL | T | FPA target -15 C; payload-panel_mz 1.5 W/K | payload.yaml, tcs.yaml |
 | IF-TCS-EPS-01 | TCS | EPS | T | battery-panel_py 0.25 W/K; 0-45 C red limits | tcs.yaml, limits.yaml |
-| IF-TCS-OBC-01 | TCS | OBDH | T | obc-structure 0.6 W/K | tcs.yaml |
+| IF-TCS-OBC-01 | TCS | OBDH | T | obc-structure 0.6 W/K (assumed, not measured; D2-DR-23) | tcs.yaml |
 | IF-TCS-PROP-01 | TCS | PROP | T | iodine reservoir 80-110 C to arm | prop.yaml interlocks |
 | IF-STR-EPS-01 | STR | EPS | M | wings on +/-Y, 1.07 kg each, hinge 0.05 W/K | eps.yaml, tcs.yaml |
 | IF-STR-PL-01 | STR | PL | M | −Z face aperture, no cells on -Z | eps.yaml, tcs.yaml |

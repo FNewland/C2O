@@ -7,6 +7,12 @@ language: en
 toc: true
 ---
 
+# Notice
+
+<!-- legal-notice:v1 -->
+Notice. This material is provided for education. Its statements about law, licensing, spectrum, export control and other regulatory matters give the author's understanding on the date of writing. They are not legal advice, they are not guaranteed to be correct or current, and no legal or export-control office has reviewed them. Before acting on any of them, read the current text of the law or procedure and confirm with the authority concerned.
+<!-- /legal-notice:v1 -->
+
 # How to Use This Book
 
 This is an open textbook on the structure of a small spacecraft and the work of the engineer responsible for it: turning a launcher's environment into loads, choosing materials, sizing members, panels and joints by hand, predicting natural frequencies and random responses, building and checking a finite element model with free software, designing a deployable and its release, writing the test specification, running the vibration test and correlating the model with what the shaker showed. It is written for final-year undergraduates, graduate students and early-career engineers who know basic spacecraft design and want to do this work themselves, and for anyone who has inherited the structure of a CubeSat project and needs to know what a reviewer will ask for.
@@ -29,7 +35,7 @@ The book follows ECSS terminology for structures (ECSS-E-ST-32 and its family, E
 
 ### The flight example: EOSAT-1
 
-One spacecraft carries the book. EOSAT-1 is a 6U Earth-observation CubeSat of 100 × 226 × 366 mm, with a dry mass of 12.0 kg and 0.400 kg of green monopropellant, so 12.40 kg wet at launch, flying a Sun-synchronous orbit at 513 km and 97.39° inclination. It carries a pushbroom ocean-colour imager on its −Z face, a 1U blowdown propulsion module with a single thruster on the −X face, four reaction wheels, two star trackers, an S-band transceiver with a UHF beacon on a tape-spring dipole, and two double-panel deployable solar wings released by burn wires. Its configuration is that of the open simulator and mission control system on which O1 flies it, and every EOSAT-1 number in this book comes from that configuration, from the series baseline the editor keeps for values several volumes share, or from an extension this volume defines.
+One spacecraft carries the book. EOSAT-1 is a 6U Earth-observation CubeSat of 100 × 226 × 366 mm, with a dry mass of 12.0 kg and 0.378 kg of iodine, so 12.378 kg wet at launch, flying a Sun-synchronous orbit at 513 km and 97.39° inclination. It carries a pushbroom ocean-colour imager on its −Z face, an iodine gridded-ion thruster on the −X face, four reaction wheels, two star trackers, an S-band transceiver with a UHF beacon on a tape-spring dipole, and two double-panel deployable solar wings released by burn wires. Its configuration is that of the open simulator and mission control system on which O1 flies it, and every EOSAT-1 number in this book comes from that configuration, from the series baseline the editor keeps for values several volumes share, or from an extension this volume defines. Until 4 December 2026 EOSAT-1 carried a 1U green-monopropellant module with 0.400 kg of propellant and a wet mass of 12.40 kg; Chapters 5 to 11 and 13 still use that module in their worked numbers, as Chapter 1 explains.
 
 For its launch the series baseline puts EOSAT-1 on a SpaceX Transporter-class rideshare in an Exolaunch EXOpod Nova slot fitted for 6UXL rails, because its wet mass exceeds the CubeSat specification's typical 6U figure of 12.00 kg and the 6UXL slot allows 16.0 kg. That exceedance is taught openly as a waiver case (Chapter 1). The protoflight random level the book derives, 8.19 g rms, is the envelope of the launcher's maximum predicted environment plus 3 dB and the GEVS workmanship spectrum (Chapters 2 and 13).
 

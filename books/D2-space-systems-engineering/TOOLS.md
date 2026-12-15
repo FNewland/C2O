@@ -4,8 +4,12 @@ D2 is the systems-engineering volume, so most of its tool needs are already met 
 tool), which covers Phase 0/A and reaches into Phase B (requirements, budgets, ICD issues, change control,
 gates up to PDR, Capella/SysML v2/ReqIF export). D2 should **use SpaceCDF for Phase 0–B work and add three small
 file-based tools for Phases B–F**, where a student team needs to keep a baseline under version control in Git
-rather than in a running web server. No `tools/TOOL_MAP.md` exists yet; the editor should confirm that no other
-volume claims these names (D4 may want the risk and FMECA side of X-09, V1 the verification control document).
+rather than in a running web server. `tools/TOOL_MAP.md` now exists and settles the names (D4 has the risk and FMECA side in `tools/dependability`).
+
+**Status, 15 December 2026.** The tools proposed in section 2 are built. `tools/se_trace` (tool T1) joins the
+proposed `reqtrace` and `margintrack`; `tools/review_pack` (tool T2) is the proposed `reviewpack`. Each has
+source, tests, a README and a VALIDATION file. Section 2 is kept as the record of what this volume asked for;
+the tool READMEs govern the command names and file formats.
 
 ## 1. Existing capabilities used
 
@@ -41,9 +45,9 @@ EOSAT-1 configuration; gates after CDR are profile entries without evidence chec
 C2O spine stops at PDR); no margin history across phases; the server model does not suit a long Phase C–E
 project kept in Git.
 
-## 2. New C2O tools proposed (`tools/<name>/`, MIT, Python, YAML in, CLI, tests)
+## 2. C2O tools proposed by this volume and since built (`tools/<name>/`, MIT, Python, YAML in, CLI, tests)
 
-### 2.1 `tools/reqtrace` — requirements and traceability baseline
+### 2.1 `tools/reqtrace` (built as part of `tools/se_trace`) — requirements and traceability baseline
 
 - **Purpose.** Keep a requirement set as YAML under version control; check structure and quality; produce the
   RTM and verification control document; trace each requirement to the configuration key that shows compliance
@@ -60,7 +64,7 @@ project kept in Git.
   is perturbed in a temporary copy.
 - **Chapters.** 2, 5, 6, 9, 12, 14; Appendix B.
 
-### 2.2 `tools/margintrack` — technical budgets and margins through the lifecycle
+### 2.2 `tools/margintrack` (built as part of `tools/se_trace`) — technical budgets and margins through the lifecycle
 
 - **Purpose.** Hold mass, power, ΔV, data, link and pointing budgets per phase with their maturity categories,
   and plot margin history against the policy envelope (the "margin burn-down" used at every review).
@@ -75,7 +79,7 @@ project kept in Git.
   SRE-PA/2011.097 rules as unit tests.
 - **Chapters.** 7, 8, 9; Appendix C.
 
-### 2.3 `tools/reviewpack` — review data packs and earned value
+### 2.3 `tools/reviewpack` (built as `tools/review_pack`) — review data packs and earned value
 
 - **Purpose.** Assemble the data pack for any review MDR…ELR (ECSS) or MCR…DR (NASA) from the controlled files:
   gate criteria checklist with evidence links, requirement and verification status from `reqtrace`, margins from

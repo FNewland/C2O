@@ -235,6 +235,25 @@ reachable); Xapsos ESP/PSYCHIC solar proton models; Purvis et al. NASA TP-2361 c
 - **BON2020** — cited as the NTRS preprint, which was verified; the journal version is not cited.
 - **GINET2013**, **TYLKA1997** — closed; named as further reading only (Ch. 3, Appendix F). No content drawn.
 
+## H. Added in the GenCube review pass (2026-12-15)
+
+Taken from the research files of the GenCube project (15 December 2026), where each was read by text extraction.
+Not re-opened in this pass; each is to be re-verified before the edition is released.
+
+1. **LSP-REQ-317** — NASA Launch Services Program, *Program Level Dispenser and CubeSat Requirements Document*,
+   LSP-REQ-317.01 Rev B. Open. Supports: bake-out of at least 70 °C for 3 h, or 60 °C for 6 h (Ch. 11 §11.6.1).
+2. **INTA-MAG** — INTA, "Magnetic cleanliness activities in advanced nanosatellites" (ANSER).
+   https://digital.inta.es:8443/jspui/bitstream/20.500.12666/914/1/Magnetic%20cleanliness%20activities%20in%20advanced%20nanosatellites.pdf
+   Open. Supports: residual dipoles of 142 and 80 mA·m² as delivered, 4 and 17 mA·m² after demagnetisation
+   (Ch. 13 §13.4.1). Authors and year to be completed.
+3. **ISED-SMSE-009-26** (already listed) — further decisions D1, D8, D9, D15 and D19 are cited in Ch. 14 §14.7.1
+   from the GenCube licensing survey; to be confirmed against the decision.
+4. Vendor radiation statements ("10 krad", "24 krad") in Ch. 8 §8.4.5 and the mounting-hole tie values (510 kΩ,
+   1 MΩ) in Ch. 9 §9.4.3 are from vendor datasheets and option sheets surveyed for GenCube; vendors are not named
+   in the book and each figure is to be confirmed against the document in force.
+5. The mass-loss criterion of the baseline launch (CON-02) is to be confirmed against the SpaceX Rideshare
+   Payload User's Guide (materials clause) and the EXOpod Nova user manual.
+
 # Merged per-chapter source additions (review pass, December 2026)
 
 The drafting agents wrote per-chapter files in `analysis/`; they are appended here by chapter and left in place. Provisional design-review numbers in them have been replaced by the final identifiers of Appendix G.

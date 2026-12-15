@@ -181,7 +181,7 @@ Geometry assumption for the wing–body exchange (Chapter 4, WE4.3): wing root a
 The X6 proposal read each conductor as joints × per-joint conductance in the 0.1–0.5 W/K range of THERMAL_MODEL.md §4,
 for which SOURCES.md listed no open source. Chapter 5 supplies the source and the decomposition:
 
-- Per-fastener conductance: SOA-2022-TH Table 7-3, 4-40 class (nearest unified size to M3): 0.26 W/K on small stiff
+- Per-fastener conductance: SOA-2026 Table 7-6 (Table 7-3 of the 2022 edition, same values), 4-40 class (nearest unified size to M3): 0.26 W/K on small stiff
   surfaces, 0.132 W/K on large thin surfaces.
 - ±X panels, 1.5 W/K: twelve M3 fasteners at ≈ 100 mm pitch, in series with the panel's own in-plane conduction
   (1 mm 6061 skin [ASSUMPTION], lumped 3.00 W/K), give 1.53 W/K with stiff-surface joints and 1.04 W/K with thin-surface
@@ -195,6 +195,13 @@ for which SOURCES.md listed no open source. Chapter 5 supplies the source and th
   planes. Implies a multi-board stack with each board's own path to the frame.
 
 Consistency: by construction the decomposition reproduces the configured values within 3 %; materials from NIST-CRYO.
+
+- **OBC stack, 0.6 W/K (added 2026-12-15; finding S2-DR-20; no configured value changes).** The reading "4.7 two-plane
+  boards in parallel, each with four handbook joints" does not close on the node's mass: at 0.100 kg per board (S1 WE 6.1)
+  the 0.35 kg node holds 3.5 boards, which give 0.443 W/K. With the measured board path of 0.05 W/K (TU Delft; MinXSS)
+  the same 3.5 boards give 0.130 W/K, and a rod-and-spacer stack read in series gives 0.03 to 0.28 W/K
+  (`analysis/ch05_conductance.py`, WE5.2d; Chapter 5 Table 5.3). The stack joint is to be measured in vacuum; the
+  conductor's range until then is 0.03 to 0.6 W/K.
 
 #### Assumption used (not an extension value)
 

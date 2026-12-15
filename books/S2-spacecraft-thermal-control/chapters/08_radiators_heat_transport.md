@@ -66,6 +66,12 @@ $$A = \frac{G\,L}{k}$$
 
 Problem 8.2 sizes a strap for 3 W with a 2 K drop ($G$ = 1.5 W/K) over 100 mm: 382 mm² of copper (about 38 × 10 mm, 0.342 kg), 972 mm² of aluminium, or 214 mm² of a pyrolytic-graphite strap with an in-plane conductivity of about 700 W/(m·K), the value one supplier quotes for its graphite-film straps [SOA-2022-TH §7.2.3]. Metal straps of that size are heavy and stiff. Graphite straps, with a far higher conductivity per unit mass, have spread to small spacecraft for that reason, and long paths are given to heat pipes. The joints at each end of a strap are part of the chain and are often its weakest elements; a strap's end blocks need flat, well-torqued interfaces or a filler (Chapter 5).
 
+The ideal $kA/L$ overstates a real strap. A NASA chapter on strap design multiplies it by efficiency factors for the end blocks, 0.3 to 1.0, for the packing of foils or wires in the section, 0.5 to 1.0, and for the shape the strap takes when installed, 0.5 to 0.75 [NASA-STRAPS; to be confirmed against the chapter],
+
+$$G = \eta_{\mathrm{end}}\,\eta_{\mathrm{pack}}\,\eta_{\mathrm{shape}}\,\frac{kA}{L}$$
+
+The same source reports a measured copper foil strap of 25 foils, each 0.127 × 35 mm, 82.55 mm long, at 0.41 W/K. Its ideal value is $401 \times 111.1\times10^{-6}/0.08255 = 0.54$ W/K with the 401 W/(m·K) the source uses for copper, so the measured strap reaches 0.76 of ideal. The source gives 1700 W/(m·K) for pyrolytic graphite sheet; the 700 W/(m·K) used above is a supplier's figure for a finished graphite-film strap. With an overall efficiency of 0.5, the sections of Problem 8.2 double.
+
 ---
 
 ## 8.3 Heat pipes
@@ -223,7 +229,7 @@ A radiator's net rejection is its emission minus its environmental back-load, an
 ## Problems
 
 1. **Radiator area.** Size a Z-93 radiator (α 0.17, ε 0.92) to reject 10 W at +20 °C on EOSAT-1 in the nominal nadir attitude at β −31.2°, facing (a) nadir, (b) zenith, (c) the never-sunlit +Y side. Use the back-loads of Section 8.1.1.
-2. **Strap.** Size a 100 mm strap to carry 3 W with a 2 K drop, in OFHC copper, 6061 aluminium and a graphite strap of 700 W/(m·K). Give the copper strap's mass. Which would you choose for a unit on isolating mounts, and why?
+2. **Strap.** Size a 100 mm strap to carry 3 W with a 2 K drop, in OFHC copper, 6061 aluminium and a graphite strap of 700 W/(m·K). Give the copper strap's mass. Which would you choose for a unit on isolating mounts, and why? Then repeat the copper sizing with an overall strap efficiency of 0.5 (Section 8.2).
 3. **Capillary limit.** For the grooved pipe of Worked example 8.1a, verify the in-orbit capillary limit and find the adverse elevation at which pumping stops. What does the result require of a thermal-vacuum test with the pipe installed?
 4. **End-of-life penalty.** If the absorptance of the Z-93 part of the −Z face rises by 0.05 over three years (the extension X3 placeholder), how much more heat does the face absorb in the hot case and how much warmer does the imager run while imaging?
 5. **Deployable radiator.** What area of additional nadir-facing Z-93 radiator, perfectly coupled to the −Z panel, would lower the imager by 5 K in the hot imaging case? Would it restore the FPA's ability to reach the −3 °C imaging limit?
@@ -233,7 +239,7 @@ A radiator's net rejection is its emission minus its environmental back-load, an
 ### Answers
 
 1. (a) 0.0548 m² (net 182.3 W/m²); (b) 0.0310 m² (322.3 W/m²); (c) 0.0310 m² (322.5 W/m²). None fits on EOSAT-1's 0.0226 m² −Z face; (a) would need 2.4 times its area.
-2. $G$ = 1.5 W/K. Copper 382 mm² (0.342 kg); aluminium 972 mm²; graphite 214 mm². The graphite strap: lightest and most flexible, so it adds conductance without stiffening the isolating mount; its end blocks need good joints.
+2. $G$ = 1.5 W/K. Copper 382 mm² (0.342 kg); aluminium 972 mm²; graphite 214 mm². The graphite strap: lightest and most flexible, so it adds conductance without stiffening the isolating mount; its end blocks need good joints. With an overall efficiency of 0.5 the copper strap needs 764 mm² and weighs 0.684 kg.
 3. 155 W (transport 46.5 W·m); pumping stops at 17.5 mm of adverse elevation (2.5° over 400 mm). The test set-up must level the pipe to well within that, or deliberately run in reflux and state the correction.
 4. +0.15 W absorbed; the imager runs 0.68 K warmer (+38.7 °C).
 5. 0.0051 m² (51 cm²). No: the FPA floor falls only to +0.5 °C, still above −3 °C.

@@ -7,7 +7,7 @@ NPR 7123.1D SE-07…SE-23 (sections 3.2.2.1…3.2.18.1); `analysis/d2_extensions
 
 | # | Quantity | Value | Unit | Label | Inputs | Independent check |
 |---|---|---|---|---|---|---|
-| 3.1 | Applicability matrix entries; A / M / N | 32; 9 / 22 / 1 | — | A→C | Table 3.1 [ASSUMPTION: D2 tailoring decisions] | by branch M 1A 4M; E 6A 11M; Q 7M 1N; U 1A; launch 1A (sums 32) |
+| 3.1 | Applicability matrix entries; A / M / N | 32; 9 / 23 / 0 (rerun 2026-12-15; EEE components moved from N to M to agree with D4, owner ruling) | — | A→C | Table 3.1 [ASSUMPTION: D2 tailoring decisions] | by branch M 1A 4M; E 6A 11M; Q 8M; U 1A; launch 1A (sums 32) |
 | 3.2 | NPR 7123.1D App. H process rows FC / T / NA | 7 / 10 / 0 | — | A→C | Table 3.2 | script asserts IDs SE-07…SE-23 in order (17) |
 | 3.3 | Table A-1 rows (to CDR-start rows); documents expected at PDR; finalised at PDR | 29; 23; 10 | — | C | ECSS-E-ST-10C Rev.1 Table A-1 | finalised list matches rows whose last cross is PDR |
 | 3.4 | EOSAT-1 project documents carrying the PDR set | 7 | — | A | EOSAT_DOC map | every PDR DRD mapped (asserted) |

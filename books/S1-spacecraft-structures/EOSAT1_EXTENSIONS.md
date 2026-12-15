@@ -11,7 +11,7 @@ recorded here so the editor sees them in one place.
 | E-02 | Quasi-static limit load factors at the CG | 10 g axial (deployment axis, body Z), 17 g lateral (RSS), applied as limit loads | Proposed |
 | E-03 | Random vibration: MPE and protoflight test level | MPE = RPUG Table 4-6 (5.57 g rms); protoflight = max(MPE + 3 dB, GEVS workmanship) = 8.19 g rms, 1 min/axis | Proposed; open question 2 |
 | E-04 | Sine environment and survey level | MPE 1.4 g axial / 1.5 g lateral, 5–100 Hz (RPUG Table 4-2), used for teaching only; low-level signature survey 0.25 g, 5–2000 Hz, 2 oct/min | Proposed |
-| E-05 | Shock | Interface SRS from RPUG Table 4-5 (Q = 10); EOSAT-1 verified by analysis and similarity, no system shock test | Proposed |
+| E-05 | Shock | Interface SRS from RPUG Table 4-5 (Q = 10); no system shock test for EOSAT-1 (a decision not to run a test the guide advises, with unit qualifications and analysis as evidence; wording amended 2026-12-15, to be checked against RPUG §6.1 and Table 6-2) | Proposed |
 | E-06 | Stowed wing panel construction | FR-4 substrate 1.6 mm, E = 20 GPa, ν = 0.13, 0.535 kg per panel; four hold-down points per wing plus edge snubbers | Proposed (assumed properties) |
 | E-07 | Frequency requirements | Stowed spacecraft, fixed at the rails: f₁ ≥ 100 Hz (design goal), ≥ 40 Hz (launcher requirement). Stowed wing: f₁ ≥ 100 Hz. Deployed wing on hinge: f₁ ≥ 1 Hz | Proposed |
 | E-08 | Structural mass breakdown of the 3.2 kg `structure` node, and the 0.77 kg unallocated | See below | Proposed; open question 5 |
@@ -97,9 +97,12 @@ damage check. [ASSUMPTION: 0.25 g survey level, a common low-level choice; to be
 ## E-05 Shock
 
 **Proposed value.** Interface SRS, Q = 10: RPUG Table 4-5 (30 g at 100 Hz rising to 1000 g at 1000–10 000 Hz for launch
-vehicle and co-payload events). EOSAT-1 is verified for shock by analysis and similarity: the dispenser attenuates
+vehicle and co-payload events). EOSAT-1 runs no system-level shock test: the dispenser attenuates
 high-frequency shock (EXOpod UM §3.5 trend) and EOSAT-1's own release devices are burn-wire, which generate negligible
-shock.
+shock. The launcher's guide lists the test as advised for a containerised CubeSat and does not accept analysis alone or
+similarity as qualification (RPUG §6.1 and Table 6-2; to be checked against the guide), so this is recorded as a decision
+not to run an advised test, with the unit qualifications, the analysis of Chapter 9 and the evidence of S1-DR-02 behind it
+(amended 2026-12-15).
 
 **Sources.** SPX-RPUG; EXOPOD-NOVA; ECSS-E-HB-32-25; NASA-STD-7003.
 
@@ -299,8 +302,8 @@ editor should reconcile these with Appendix A (Chapter 3 agent) so the volume us
 | ID | Quantity | Proposed value | Reasoning | Status |
 |---|---|---|---|---|
 | S1-X6-01 | −Z deck and imager bracket interface | Machined 6061-T6 ribbed deck, 1.5 mm skin with 1.5 × 10.5 mm ribs on a 30 mm grid (12 mm deep), 0.133 kg, clear span 210 × 92 mm; bracket fixed by four bolts on a 70 mm square with 8 × 8 mm feet; bracket alone (rigid base) ≥ 384.7 Hz | Only construction of four studied whose imager rocking mode (479.3 Hz) exceeds the E-13 300 Hz target (NUMBERS_ch06 N6.36); Dunkerley gives the bracket allocation (N6.45). Navier model omits the optical aperture: Chapter 10 to confirm | Proposed |
-| S1-X6-02 | OBC board for structural analysis | PC/104 outline 90.17 × 95.89 mm, FR-4 1.6 mm (E-06 properties), populated mass 0.100 kg, corner standoffs 5 mm in from the edges; centre standoff required (Chapter 8 allocation) | Board share of the 0.35 kg `tcs.yaml` OBC node; centre standoff raises the dominant mode from 134.1 to 410.1 Hz and cuts 3σ deflection from 0.529 to 0.105 mm (N6.51–N6.53). S6 to confirm board count and masses | Proposed |
-| S1-X6-03 | Amendment to E-06 (with S1-DR-22) | Stowed wing panels either (a) FR-4 1.6 mm on twelve hold-down points (3 × 4 grid), f1 127.97 Hz, or (b) aluminium honeycomb substrate 0.3/5/0.3 mm (6061 faces, 5052 core) on six points, f1 267.3 Hz. Chapter 8 baseline: (a) | E-06's four points give 13.98 Hz < 40 Hz RPUG minimum (N6.13); options in Chapter 6 §6.5.3 | Editor ruling needed |
+| S1-X6-02 | OBC board for structural analysis | PC/104 outline 90.17 × 95.89 mm, FR-4 1.6 mm (E-06 properties), populated mass 0.100 kg, pinned at the four PC/104 mounting holes (5.08, 5.08), (85.09, 5.08), (8.89, 90.805), (82.55, 90.805) mm; no centre hole on a bought board (amended 2026-12-15) | Board share of the 0.35 kg `tcs.yaml` OBC node (3.5 boards at this mass); first mode 139.8 Hz, 3σ deflection 0.499 mm; a centre support, possible only on a project-designed board, gives 431.6 Hz dominant and 0.136 mm (N6.51–N6.53). Finding S1-DR-12. S6 to confirm board count and masses | Proposed |
+| S1-X6-03 | Amendment to E-06 (with S1-DR-04) | Stowed wing panels either (a) FR-4 1.6 mm on twelve hold-down points (3 × 4 grid), f1 127.97 Hz, or (b) aluminium honeycomb substrate 0.3/5/0.3 mm (6061 faces, 5052 core) on six points, f1 267.3 Hz. Chapter 8 baseline: (a) | E-06's four points give 13.98 Hz < 40 Hz RPUG minimum (N6.13); options in Chapter 6 §6.5.3 | Editor ruling needed |
 
 Note: the ±X stowage of the wings (finding S1-DR-01) is proposed in `EXTENSIONS_ch01.md`; Chapter 6 adopts it and adds that the hold-down points need solid lands in the ±X walls.
 
@@ -320,7 +323,7 @@ Note: the ±X stowage of the wings (finding S1-DR-01) is proposed in `EXTENSIONS
 | ID | Quantity | Proposed value | Reasoning | Status |
 |---|---|---|---|---|
 | S1-X8-01 | Deployed wing hinge-line stiffness (latched) | 5 N·m/rad per hinge line (root and mid-wing), to be measured on the engineering model | Gives deployed wing modes of 1.36 and 9.04 Hz (cantilever from a fixed body), above the E-07(c) 1 Hz goal; 2.71 N·m/rad would give exactly 1 Hz (NUMBERS_ch08 N8.31–N8.32). S4 owns the requirement; Chapter 11 designs the latch | Proposed |
-| S1-X8-02 | Frequency allocation (stowed, fixed base) | Spacecraft ≥ 40 Hz req., ≥ 100 Hz goal (E-07); bare box ≥ 200 Hz; stowed wing ≥ 100 Hz; imager on bracket and deck ≥ 300 Hz (bracket alone ≥ 384.7 Hz); propulsion module ≥ 200 Hz; OBC boards ≥ 200 Hz (centre standoff) | Octave rule applied to the 100 Hz goal, with the wing given its own allocation justified by the coupled model (first mode 122.5 Hz) | Proposed |
+| S1-X8-02 | Frequency allocation (stowed, fixed base) | Spacecraft ≥ 40 Hz req., ≥ 100 Hz goal (E-07); bare box ≥ 200 Hz; stowed wing ≥ 100 Hz; imager on bracket and deck ≥ 300 Hz (bracket alone ≥ 384.7 Hz); propulsion module ≥ 200 Hz; OBC boards ≥ 200 Hz (requirement on the bought board as mounted; centre standoff only on a project-designed board; S1-DR-12) | Octave rule applied to the 100 Hz goal, with the wing given its own allocation justified by the coupled model (first mode 122.5 Hz) | Proposed |
 
 ### Extensions — Chapter 10 (`analysis/EXTENSIONS_ch10.md`)
 
@@ -329,7 +332,7 @@ Note: the ±X stowage of the wings (finding S1-DR-01) is proposed in `EXTENSIONS
 | ID | Quantity | Proposed value | Reasoning | Status |
 |---|---|---|---|---|
 | S1-X10-01 | FE idealisation of the S1-X5-01 windowed walls | Shell 3.0 mm thick, E = 9.56 GPa (membrane stiffness 40 % of a solid 1.0 mm 7075 wall, as S1-X5-01; bending of a wall with machined lands) | A literal 1.0 mm / 40 % shell gives spurious wall modes from 56 Hz carrying no mass (`ch10_wall_variant.py`); the 3.0 mm bending equivalence is an assumption to be replaced by a model of the drawn wall pattern | Proposed, [ASSUMPTION] |
-| S1-X10-02 | Mid and +Z decks | 3.0 mm 6061 plates, 0.3335 kg each including brackets (the 0.80 kg E-08 deck share less the 0.133 kg −Z deck of S1-X6-01) | Needed to place the deck mass; plain plates give the AOCS unit 185–192 Hz (S1-DR-32); option (a) of S1-DR-32 would replace them by ribbed plates | Proposed; see S1-DR-32 |
+| S1-X10-02 | Mid and +Z decks | 3.0 mm 6061 plates, 0.3335 kg each including brackets (the 0.80 kg E-08 deck share less the 0.133 kg −Z deck of S1-X6-01) | Needed to place the deck mass; plain plates give the AOCS unit 185–192 Hz (S1-DR-05); option (a) of S1-DR-05 would replace them by ribbed plates | Proposed; see S1-DR-05 |
 | S1-X10-03 | Mass budget note | The deck masses at their stations move the wet CG to (0.0, −5.1, +3.4) mm from H1b's (0.0, −5.1, +0.4) mm | Budget lumps the structure node at the centre; FE reactions agree with the split budget to 0.04 mm | For Ch. 12 / editor |
 
 ### Extensions — Chapter 11 (`analysis/EXTENSIONS_ch11.md`)
@@ -344,7 +347,7 @@ changes a configured value.
 | S1-X11-01 | Wing hinge springs | Two helical torsion springs per hinge line, 302 stainless, d 1.0 mm, D 8 mm; root N = 8 with 50° preload; fold N = 16 with 80° preload; travel 90° root, 180° fold | ECSS-E-ST-33-01 motorisation with theoretical factors: margins +0.20 / +0.16; wire stress MoS +0.10 / +0.19 (WE 11.1). Resistive torques assumed; replace by EM measurements | Proposed |
 | S1-X11-02 | Hold-down | Twelve points per wing (Ch. 6 grid): two hinges, ten snubbers on a laced UHMWPE line; clamp ≥ 103.9 N per snubber (164.6 N if Q = 25) | Random 3σ point loads of WE 9.2 govern over 17 g QS (WE 11.2) | Proposed |
 | S1-X11-03 | Burn-wire release | Two Ni80Cr20 heaters per line, 0.25 mm × 10 mm (0.224 Ω), independent constant-current drivers at 1.5 A, firing pulse 5 s; predicted cut 0.87 s at 250 °C | ECSS-E-ST-33-01 4.7.5.4.12 redundancy; current limiting required (bus would drive 107–150 A) | Proposed; cut temperature and time to be confirmed in vacuum |
-| S1-X11-04 | Fold latch | Design open: fold latch absorbs 0.56 J; Ch. 8's 5 N·m/rad latched stiffness gives 27° overtravel | S1-DR-31 | Open |
+| S1-X11-04 | Fold latch | Design open: fold latch absorbs 0.56 J; Ch. 8's 5 N·m/rad latched stiffness gives 27° overtravel | S1-DR-06 | Open |
 
 ### Extensions — Chapter 12 (`analysis/EXTENSIONS_ch12.md`)
 

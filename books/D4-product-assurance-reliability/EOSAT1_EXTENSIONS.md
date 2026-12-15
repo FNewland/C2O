@@ -11,7 +11,7 @@ Values this volume needs that `sim/configs/eosat1/` does not define. Each is mar
 | X5 | EEE parts policy | EEE-INST-002 Level 2 for OBC, PDM and battery protection; Level 3 with upscreening elsewhere | Ch. 9–11 |
 | X6 | Software criticality categories | FDIR tables and safe-mode logic: category B; OBCPs and payload processing: C; ground tools: D | Ch. 14 |
 | X7 | Propellant-tank pressurant | Nitrogen, γ = 1.4 | Ch. 8 |
-| X8 | Hardware inhibit chain | RBF pin + 2 dispenser deployment switches in the battery-to-bus path, plus software line default (`ttc_tx: false`) as the third RF inhibit; burn-wire enable switch as third deployable inhibit | Ch. 6, 8 |
+| X8 | Hardware inhibit chain | RBF pin + 3 dispenser separation switches in the battery-to-bus path (SW-A and SW-B in the positive line downstream of the battery/array junction, SW-C in the return), as the series baseline and V2 extension X2; line default (`ttc_tx: false`) and burn-wire enable switch as further barriers. Until 15 Dec 2026: 2 switches, both in the positive line | Ch. 6, 8 |
 | X9 | Shielding for RHA | **Superseded (review 2026-12-03):** 2.5 mm Al-equivalent minimum around the avionics per the series baseline (D3 X-1), with D4 sensitivity at 1, 2.5 and 4 mm; the planning value 2 mm is withdrawn | Ch. 11 |
 
 ## X1 — Reliability requirement
@@ -65,10 +65,10 @@ Values this volume needs that `sim/configs/eosat1/` does not define. Each is mar
 
 ## X8 — Hardware inhibit chain
 
-- **Value.** Battery → RBF pin → two series dispenser deployment switches → bus. RF: (1) RBF/deployment-switch break, (2) a second series switch, (3) `ttc_tx` line default OFF with the transmitter enabled only after the separation timer. Deployables: RBF/switches, a burn-wire enable switch on the PDM, and the `TTC_DEPLOY_ANTENNA` / wing-release commands, which the bootloader does not issue before the separation timer.
+- **Value (revised 15 December 2026 to the series inhibit chain, owner ruling; identical to V2 extension X2 with its placement refinement).** Battery and array junction → RBF pin → separation switches SW-A and SW-B in series in the positive line → bus, with separation switch SW-C in the common return (ground leg). All three switches are on the −Z rail feet and are held open by the dispenser. RF: SW-A, SW-B and SW-C are the three inhibits; the `ttc_tx` line default OFF is a further barrier for the S-band transmitter. The earlier value was two switches in the positive line with the `ttc_tx` default as the third RF inhibit, which left the UHF beacon with two (D4-DR-07 as first raised). Deployables: RBF/switches, a burn-wire enable switch on the PDM, and the `TTC_DEPLOY_ANTENNA` / wing-release commands, which the bootloader does not issue before the separation timer.
 - **Reasoning.** CDS Rev. 14.1 requires three independent RF inhibits (2.3.7), three independent deployable inhibits (2.3.8), at least one deployment switch actuated while in the dispenser (2.3.2) and an RBF pin that cuts all power (2.3.5). The configs model the software side (`mission.yaml: start_in_bootloader: true`; `eps.yaml: power_lines` defaults; mission phases 0–3 in `fdir.yaml`) but no hardware switches.
 - **Source.** CDS-R14.1.
-- **Consistency check.** The UHF beacon is on the non-switchable `ttc_rx` line (`ttc.yaml: beacon.eps_line`), so a hardware inhibit upstream of the bus is the only thing that can keep it silent in the dispenser. Coordinate with S3 and S8 (open question 5).
+- **Consistency check.** The UHF beacon is on the non-switchable `ttc_rx` line (`ttc.yaml: beacon.eps_line`), so a hardware inhibit upstream of the bus is the only thing that can keep it silent in the dispenser; with three switches it meets the CDS count (D4-DR-07 restated). The return-leg switch requires the single tie between power return and structure to be on the load side of SW-C (Chapter 8 §8.3.3, Chapter 13 §13.8). Coordinate with S3, S8 and V2.
 
 ## X9 — Shielding for RHA (superseded by the series baseline)
 

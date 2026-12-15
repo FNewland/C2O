@@ -25,11 +25,14 @@ planning/ground_stations.yaml) and O1 `numbers.json` (commit 2373ae0). Labels: K
 | 5.17 | HIGH margin at 450 km, slant range | 26.7 dB, 1944.5 km | — | C | — | +0.72 dB = 20log(2111.7/1944.5) − Δatm/derate unchanged |
 | 5.18 | Margin after 10 dB power cut | 16.0 | dB | C | 26.0 − 10 | arithmetic |
 | 5.19 | Dump time one 4 MiB image at 128 kbit/s | 262.1 | s | C | payload, ttc | O1 log 262.1 s |
-| 5.20 | Wet-mass excess over CDS 12.00 kg | 0.40 (3.3 %) | kg | C | prop.yaml; CDS Table 1 | by hand 12.0+0.400−12.00 |
-| 5.21 | dΔv/dm_p at 208 s, 12.4 kg | 164.5 m/s/kg (1.64 m/s per 10 g) | — | C | rocket equation derivative | finite difference of 7C capability agrees to 1 % |
+| 5.20 | Wet-mass excess over CDS 12.00 kg | 0.378 (3.2 %) [0.40 (3.3 %) with the former module] | kg | C | prop.yaml; CDS Table 1 | by hand 12.0+0.378−12.00 |
+| 5.21 | dΔv/dm_p at 1165 s, 12.378 kg [former: 208 s, 12.40 kg] | 923.0 m/s/kg (9.23 m/s per 10 g) [164.5 m/s/kg (1.64 m/s per 10 g)] | — | C | rocket equation derivative | finite difference of 7C capability agrees to 1 % |
 | 5.22 | Interface register | 30 internal over 22/28 pairs (D 11, E 7, M 6, T 5, R 1); 7 external | — | C | REG/EXT lists from configs | D1 typical range 18–22 pairs |
 | 5.23 | lbf→N factor; impulse missing | 4.4482; 77.5 % | — | C | 0.45359237 × 9.80665 | MCO-MIB: factor 4.45 |
 | P5.1 | AOCS 15 W bus current | 0.625 / 0.446 | A | C | 24.0 / 33.6 V | — |
 | P5.3 | UHF beacon at 5°: FSPL, C/N0, Eb/N0, margin | 151.76 / 63.64 / 33.64 / 31.5 | dB | C | ttc.yaml beacon block, flat 0.2 dB atm, no derate | — |
 | P5.5 | Real-time HK share of LOW | 9.9 | % | C | 1588 bit/s (ttc.yaml) | ttc.yaml quotes 9.9 % |
-| P5.6 | Impulse 0.33 N × 32 s; as lbf·s; error; Δv true/modelled | 10.56 N·s; 2.374; 8.19 N·s; 852 / 191 mm/s | — | C | prop.yaml thrust; 32 s burn | — |
+| P5.6 | Impulse 0.80 mN × 1200 s; as lbf·s; error; Δv true/modelled | 0.960 N·s; 0.2158; 0.744 N·s; 77.6 / 17.4 mm/s | — | C | prop.yaml thrust; one 20-min arc | — |
+| 5.24 | Thruster stated supply range against the bus; in-range band (rerun 2026-12-15) | 12–28 V on 24.0–33.6 V; line closed above 26.1 V (21.9 %), in range to 28.0 V (41.7 %); band 19.8 points; over-range up to 5.6 V | — | C | NPT30-SHEET [to be confirmed against the current datasheet]; simulation.yaml shed level | by hand (28.0 − 24.0)/0.096 = 41.7 % |
+| 5.25 | S-band transceiver stated supply range against the bus; in-range band (rerun 2026-12-15) | 11–28 V on 24.0–33.6 V; line closed above 27.2 V (33.3 %), in range to 28.0 V (41.7 %); band 8.3 points | — | C | eps.yaml comment on the reference part [to be confirmed against the vendor datasheet]; simulation.yaml | 41.7 − 33.3 = 8.3 (rounded from 8.33) |
+| 5.26 | Measured stack joint conductance quoted against the configured 0.6 W/K | about 0.04 W/K two-board stack; 0.0125 W/K per spacer; series range 0.0125–0.05 W/K per corner path | W/K | K (source) | PATADIA; EOSAT1_SERIES_BASELINE | not computed here; S2 owns the consequence |

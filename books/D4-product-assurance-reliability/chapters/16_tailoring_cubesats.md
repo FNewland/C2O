@@ -192,7 +192,7 @@ Table 16.3 is EOSAT-1's tailoring of the ECSS-Q standards this book has used. "K
 | ECSS-Q-ST-40-12C, FTA | Tailored | One fault tree, loss of the command link (Ch 6) | Command link is the lifeline; one tree checks the RBD |
 | ECSS-Q-ST-30-09C, availability | Dropped | — | Single spacecraft, no repair; risk covered by the RBD and FDIR analysis |
 | ECSS-Q-ST-30-11C Rev.2, derating | Kept | All parts on OBC, PDM, battery protection; others by family sampling (Ch 10) | Derating failures are critical items (Ch 15) |
-| ECSS-Q-ST-40C Rev.1 and ECSS-Q-ST-40-02C, safety and hazard analysis | Kept | Launch safety and inhibits; safety data package (Ch 8) | Launch provider requirement; battery and pressurant energy (H6) |
+| ECSS-Q-ST-40C Rev.1 and ECSS-Q-ST-40-02C, safety and hazard analysis | Kept | Launch safety and inhibits; safety data package (Ch 8) | Launch provider requirement; battery energy and the iodine thruster's hazards (the pressurant energy of H6 belonged to the former module) |
 | ECSS-Q-ST-60C Rev.4 and ECSS-Q-ST-60-13C Rev.2, EEE parts | Tailored | EEE-INST-002 Level 2 for OBC, PDM, battery protection; Level 3 with upscreening elsewhere (X5, Ch 9) | Part quality dominates long-mission reliability (NASA-TM-2014-218261) |
 | ECSS-Q-ST-60-15C Rev.1, RHA | Tailored | TID and SEE assessment for the avionics with the series shielding baseline (Ch 11); lot testing only where no data exist | 3-year LEO mission; COTS parts |
 | ECSS-Q-ST-70C Rev.2 and ECSS-Q-ST-70-02C, materials and outgassing | Tailored | DML with outgassing data from the GSFC database; DPL; no new material qualification (Ch 12) | CDS outgassing limits; optics contamination |

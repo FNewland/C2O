@@ -17,6 +17,12 @@ Volume D4 of the open space book series
 
 OER edition 1.0, 2027. Licensed under the Creative Commons Attribution 4.0 International Licence (CC BY 4.0).
 
+# Notice
+
+<!-- legal-notice:v1 -->
+Notice. This material is provided for education. Its statements about law, licensing, spectrum, export control and other regulatory matters give the author's understanding on the date of writing. They are not legal advice, they are not guaranteed to be correct or current, and no legal or export-control office has reviewed them. Before acting on any of them, read the current text of the law or procedure and confirm with the authority concerned.
+<!-- /legal-notice:v1 -->
+
 # Preface
 
 ### Who this book is for
@@ -57,11 +63,11 @@ One spacecraft carries the book. EOSAT-1 is a 6U Earth-observation CubeSat with 
 
 The configuration describes a spacecraft with deliberate redundancy and deliberate single strings, which is what a PA book needs. Cold-redundant OBCs, transponders and power distribution paths, a 3-of-4 wheel set and hot-redundant star cameras sit beside a single magnetometer, a single gyro unit and a single imager chain. The configuration files also record their own defect history in comments, with dates and rulings: a battery heater thermostat that could never fire, a fault rule that latched safe mode on the first tick of every run, event-action rules routed to the wrong function. Chapters 14 and 15 turn that history into software problem reports and nonconformance reports.
 
-The simulator holds no reliability requirement, no failure rates, no parts policy, no hardware inhibit chain and no software criticality categories, because a flying spacecraft does not need them. A book about product assurance does, and this one adds them as stated extensions, each marked [EXTENSION] where it is first used and argued in the volume's extension register: a reliability requirement of 0.80 at three years by prediction, planning failure rates and a dormant ratio for cold spares, switching coverage and common-cause ranges, a parts policy, software categories, a pressurant, a hardware inhibit chain, and a shielding value for radiation analysis (the series baseline of 2.5 mm aluminium-equivalent, with sensitivity at 1 and 4 mm). The series-wide decisions shared with other volumes, such as the protoflight model philosophy and the processor class, follow the editor's baseline register.
+The simulator holds no reliability requirement, no failure rates, no parts policy, no hardware inhibit chain and no software criticality categories, because a flying spacecraft does not need them. A book about product assurance does, and this one adds them as stated extensions, each marked [EXTENSION] where it is first used and argued in the volume's extension register: a reliability requirement of 0.80 at three years by prediction, planning failure rates and a dormant ratio for cold spares, switching coverage and common-cause ranges, a parts policy, software categories, a pressurant for the former module kept as a worked example, a hardware inhibit chain (the series chain of three separation switches, one in the return), and a shielding value for radiation analysis (the series baseline of 2.5 mm aluminium-equivalent, with sensitivity at 1 and 4 mm). The series-wide decisions shared with other volumes, such as the protoflight model philosophy and the processor class, follow the editor's baseline register.
 
 ### Design-review findings
 
-Where the analysis in a chapter exposes a problem in EOSAT-1's baseline (a redundancy whose switchover needs the function it replaces, a protection set where it cannot act, a beacon with one inhibit too few, a reliability requirement that misses the dominant failure mechanism), the book leaves the configuration as it is and presents the problem as a design-review finding, with the analysis behind it, the options and a recommendation. The fifteen findings are collected in Appendix F for the author's rulings in a later edition.
+Where the analysis in a chapter exposes a problem in EOSAT-1's baseline (a redundancy whose switchover needs the function it replaces, a protection set where it cannot act, a beacon with no inhibit behind its separation switches, a reliability requirement that misses the dominant failure mechanism), the book leaves the configuration as it is and presents the problem as a design-review finding, with the analysis behind it, the options and a recommendation. The findings, nineteen at the revision of 15 December 2026, are collected in Appendix F for the author's rulings in a later edition.
 
 ### Numbers and sources
 
@@ -90,9 +96,9 @@ The simulator repository provides the data most chapters work from and some of t
 
 SpaceCDF, the open concurrent-design tool of D1, holds the C2O planning failure-rate table (`design/configs/reliability_rates.yaml`) that this book uses as extension X2, a reliability model with the same block conventions as Chapter 3, and an FMECA library and closure tracker. Chapter 4 shows where its parametric shortcut departs from a block-level model, and Chapter 5 where its risk-priority scoring departs from the ECSS criticality number.
 
-### The series dependability tool (planned)
+### The series dependability tool (built)
 
-The series tool map plans a dependability package, `tools/dependability` (T13), owned by this volume: an ECSS FMECA worksheet with critical-item and single-point-failure lists, reliability block diagrams and fault trees, parts count and derating checks. It is not built at the time of this edition. The chapters therefore compute their numbers with the scripts in the volume's `analysis/` folder, and Appendix C fixes the 20 validation cases (closed forms, published benchmarks and second implementations) that those scripts pass and that the tool must pass when it is built. The figures use the series plotting style from the shared core package `tools/c2o_core`.
+The series tool map gives this volume a dependability package, `tools/dependability` (T13): an ECSS FMECA worksheet with critical-item and single-point-failure lists, reliability block diagrams and fault trees, parts count and derating checks. It now exists in the repository with source, tests and a validation file, and was built after the chapters were drafted. The chapters therefore still compute their numbers with the scripts in the volume's `analysis/` folder, and Appendix C fixes the 20 validation cases (closed forms, published benchmarks and second implementations) that those scripts pass and that were set for the tool; the tool's `VALIDATION.md` records the cases it reproduces. The figures use the series plotting style from the shared core package `tools/c2o_core`.
 
 ### Running the scripts
 

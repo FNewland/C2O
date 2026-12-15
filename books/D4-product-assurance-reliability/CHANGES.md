@@ -261,3 +261,45 @@ Independent review against the drafting brief and the series baseline; full log 
 - Chapter 10: Table row and margin paragraph for the 82 W line. Chapter 13: Table 13.4 prop row, load-against-wire and trip paragraphs, bound; new finding D4-DR-16 (Appendix F): one 24 AWG pair cannot carry the line, the trip exceeds the wire rating, and the PDM input is about 1.19 of the J1 rating with every line on (from the design note's PCB-tool case; not recomputed in D4).
 - Figure 13.3 rerun with the 82 W line.
 - Second pass (2026-12-04): Figure 8.2 caption (former tank labelled); Table 8.3 (no pressure system, iodine declared, former tank row in italics); §8.5.1 battery/tank comparison; problems and answers 8.1, 8.3, 8.5. FMECA rows PROP-01/02 now describe the iodine reservoir and its heater (`analysis/ch05_fmeca.py`, as `tools/dependability` eosat1_fmeca.yaml; scores unchanged: CN 6 and 4, RPN 9 and 5), Chapter 5 Table and text, Appendix B Tables B.1 and B.2 regenerated (`chB_fmeca_table.py`), close-out routes in `ch15_ncr_cil.py`. Chapter 1 product table, Chapter 13 harness inputs (82 W line, trips to 4.0 A), front matter. Chapter 9 (EEE parts) has no propulsion passage; nothing to change. Draft PDF rebuilt 2026-12-04.
+
+## 2026-12-15 — GenCube review applied (owner rulings of 15 December 2026)
+
+Findings of `15a_books_D1_D2_D3_D4.md` applied to D4. English only; no French copy exists yet.
+
+- **Legal notice** in the front matter (`# Notice`, between the `legal-notice:v1` markers).
+- **Inhibit chain brought into line with V2 and the series baseline (ruling 3).** X8 is now three separation
+  switches, SW-A and SW-B in the positive line and SW-C in the return, with the RBF pin in series (was two switches
+  in the positive line). §8.3.2, §8.7.2, Table 8.2, Figure 8.3 (script and image), `ch08_safety.py` audit, X8 in
+  EOSAT1_EXTENSIONS, NUMBERS. The UHF beacon now meets the count with three; **D4-DR-07 restated** (no barrier of
+  another kind behind the switches; common cause per V2-DR-08). New §8.3.3, inhibits when the power system is
+  bought.
+- **100 Wh statement corrected (ruling 5).** §8.4.2 no longer says the figure "sets no limit on CubeSats": the 6U
+  specification's clause is to be read and confirmed with the launch provider. Nameplate 100.8 Wh by S3's
+  arithmetic; new finding **D4-DR-19**; battery not changed. JSC 20793 Rev D acceptance items and the 80 Wh trigger
+  added.
+- **Radiation dose restated on D3's computed values.** New §11.2.6 and Table 11.2 (6.82, 2.91 and 10.6 krad(Si);
+  margins 2.93, 6.88 and 1.88 for a 20 krad(Si) part); **D4-DR-09 restated**: the level is confirmed at 2.5 mm and
+  the open part moves to the 1.88 mm minimum of D3-DR-02. `ch11_rha.py` reads D3's result files. The bracket of
+  §11.2.4 is kept as the method. §11.4 gains the bought board with a vendor statement.
+- **Two supply-voltage findings.** §10.6 item 6 (unit-level rating); new findings **D4-DR-17** (thruster 12–28 V)
+  and **D4-DR-18** (S-band transceiver 11–28 V); `ch10_derating.py` computes the ratios (1.214, 1.200, 1.029). No
+  design fix. Summary of Chapter 10 corrected from 1.49 to 1.27 for the smallest trip margin.
+- **New sections.** §5.3.1 FMECA of a bought unit (Table 5.3a, two example rows outside the 27-row worksheet);
+  §13.8 grounding and bonding as product assurance; §15.5.1 incoming inspection and acceptance of a catalogue
+  board; §12.5.4 materials a launch provider prohibits; §12.2 paragraph on the DML line of a bought board;
+  Appendix D.5 dossier fields extended.
+- **Stale monopropellant wording.** §8.2.1 energy list, the PA plan outline of §1.5, Table 16.3 safety row, the
+  front-matter extension list and the S19 rule description in §14.7.2 (now as `s19_rules.yaml`).
+- **Tools.** Front matter and TOOLS.md: `tools/dependability` exists. Findings count in the front matter corrected
+  (nineteen). NUMBERS rows that still gave 1.49 and 1.60 for the propulsion line corrected to 1.27 and 1.37;
+  Appendix F D4-DR-13 text corrected to 1.37–12.73.
+- **§12.6.2** the mass-loss criterion of the launch provider (TML or RML) marked to be confirmed; on RML the two
+  CDS-only failures need no waiver.
+- **To be confirmed (SOURCES.md section C2).** 6U specification clause 3.1.5 and which document the dispenser
+  provider invokes; JSC 20793; NASA-STD-4003A; the ECSS-E-ST-20-07C Rev.2 bonding values (from a 2021 draft); the
+  thruster and transceiver input ranges; the rideshare guide's materials clause and mass-loss criterion; the
+  station deployer's negative-leg inhibit; vendor option-sheet statements.
+- **Scripts run.** `analysis/ch08_safety.py`, `analysis/ch10_derating.py`, `analysis/ch11_rha.py` (each under 1 s);
+  `figures/scripts/fig_d4_08_3_inhibits.py`. Not rerun: the other scripts and figures; `review_independent_checks.py`.
+- Not done: Figures 11.2 and 10.2 were not redrawn with D3's doses or the unit ranges; Appendix B's worksheet and
+  the tailoring matrix of Chapter 16 were not extended (D4-29: no fleet text, by ruling).

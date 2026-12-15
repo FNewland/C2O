@@ -196,12 +196,12 @@ hdr("N2  EOSAT-1 interface register (D2 proposal, derived from the configs)")
 # (id, from, to, type, parameter, config source)
 REG = [
     ("IF-EPS-OBC-01", "EPS", "OBDH", "E", "obc line, non-switchable, 6.0 W", "eps.yaml obc_power_w"),
-    ("IF-EPS-TTC-01", "EPS", "TT&C", "E", "ttc_rx 1.5 W always on; ttc_tx 5/11 W", "eps.yaml"),
+    ("IF-EPS-TTC-01", "EPS", "TT&C", "E", "ttc_rx 1.5 W always on; ttc_tx 5/11 W; bus 24.0-33.6 V against 11-28 V stated for the reference transceiver (D2-DR-22)", "eps.yaml"),
     ("IF-EPS-PL-01", "EPS", "PL", "E", "5.0 V rail, 5.5 W imaging / 2.4 W standby", "eps.yaml"),
     ("IF-EPS-PL-02", "EPS", "PL", "E", "fpa_cooler line 15.0 W", "eps.yaml, payload.yaml"),
     ("IF-EPS-AOCS-01", "EPS", "AOCS", "E", "aocs_wheels line, 4-15 W by mode", "simulation.yaml, aocs.yaml"),
     ("IF-EPS-TCS-01", "EPS", "TCS", "E", "htr_bat 8 W, htr_obc 4 W", "tcs.yaml, simulation.yaml"),
-    ("IF-EPS-PROP-01", "EPS", "PROP", "E", f"prop line: firing {prop['firing_power_w']:.0f} W + reservoir heater {prop['reservoir_heater_w']:.0f} W + PPU {prop['ppu_standby_power_w']:.0f} W; rating 82 W, trip 4.0 A", "prop.yaml; simulation.yaml"),
+    ("IF-EPS-PROP-01", "EPS", "PROP", "E", f"prop line: firing {prop['firing_power_w']:.0f} W + reservoir heater {prop['reservoir_heater_w']:.0f} W + PPU {prop['ppu_standby_power_w']:.0f} W; rating 82 W, trip 4.0 A; bus 24.0-33.6 V against 12-28 V stated for the unit (D2-DR-21)", "prop.yaml; simulation.yaml"),
     ("IF-OBC-EPS-01", "OBDH", "EPS", "D", "line switching TCs; HK 0x0100-0x010A", "eps.yaml param_ids"),
     ("IF-OBC-AOCS-01", "OBDH", "AOCS", "D", "mode TCs; HK 0x02xx", "aocs.yaml"),
     ("IF-OBC-TTC-01", "OBDH", "TT&C", "D", "TC frames 4 kbit/s in, TM 1/16/128 kbit/s out", "ttc.yaml"),
@@ -214,7 +214,7 @@ REG = [
     ("IF-PROP-AOCS-01", "PROP", "AOCS", "M", f"thrust offset {prop['thrust_offset_mm']:.0f} mm -> {prop['thrust_n']*prop['thrust_offset_mm']*1e3:.1f} uN m torque", "prop.yaml"),
     ("IF-TCS-PL-01", "TCS", "PL", "T", "FPA target -15 C; payload-panel_mz 1.5 W/K", "payload.yaml, tcs.yaml"),
     ("IF-TCS-EPS-01", "TCS", "EPS", "T", "battery-panel_py 0.25 W/K; 0-45 C red limits", "tcs.yaml, limits.yaml"),
-    ("IF-TCS-OBC-01", "TCS", "OBDH", "T", "obc-structure 0.6 W/K", "tcs.yaml"),
+    ("IF-TCS-OBC-01", "TCS", "OBDH", "T", "obc-structure 0.6 W/K (assumed, not measured; D2-DR-23)", "tcs.yaml"),
     ("IF-TCS-PROP-01", "TCS", "PROP", "T", f"iodine reservoir {prop['interlocks']['reservoir_min_c']:.0f}-{prop['interlocks']['reservoir_max_c']:.0f} C to arm", "prop.yaml interlocks"),
     ("IF-STR-EPS-01", "STR", "EPS", "M", "wings on +/-Y, 1.07 kg each, hinge 0.05 W/K", "eps.yaml, tcs.yaml"),
     ("IF-STR-PL-01", "STR", "PL", "M", "-Z face aperture, no cells on -Z", "eps.yaml, tcs.yaml"),
@@ -253,6 +253,24 @@ hdr("MCO  lbf.s vs N.s")
 print(f"  1 lbf.s = {LBF:.4f} N.s; an impulse reported in lbf.s and read as N.s is "
       f"under-estimated by {LBF:.2f}x ({100*(1-1/LBF):.1f} % of it missing)")
 out["MCO"] = dict(factor=LBF, missing_pct=100 * (1 - 1 / LBF))
+
+# ----------------------------------------------------------------- 5D bought-unit supply range
+hdr("5D  Supply range of two bus-fed bought units")
+# Stated ranges: thruster 12-28 V (ThrustMe NPT30-I2 product sheet, 2021; to be confirmed against the
+# current datasheet); S-band transceiver 11-28 V (eps.yaml comment on the reference part; to be
+# confirmed against the vendor datasheet). Owner ruling of 15 Dec 2026: taught as findings, no fix.
+UNITS_5D = {"prop": (12.0, 28.0, "prop"), "ttc_tx": (11.0, 28.0, "ttc_tx")}
+d5d = {}
+for name, (umin, umax, shed_key) in UNITS_5D.items():
+    v_shed, soc_shed = shed[shed_key]
+    soc_top = (umax - v0) / slope
+    d5d[name] = dict(unit_min_v=umin, unit_max_v=umax, shed_v=v_shed, soc_shed=soc_shed, soc_top=soc_top,
+                     band_pts=soc_top - soc_shed, over_v=v100 - umax, in_range_at_nominal=b["voltage_nom"] <= umax)
+    assert umin < v0 and umax < v100           # lower end is inside; upper end is the conflict
+    print(f"  {name:7s} unit {umin:.0f}-{umax:.0f} V on bus {v0:.1f}-{v100:.1f} V: line closed above {v_shed:.1f} V "
+          f"({soc_shed:.1f} %), in range up to {umax:.1f} V ({soc_top:.1f} %), band {soc_top-soc_shed:.1f} points; "
+          f"over-range by up to {v100-umax:.1f} V; nominal {b['voltage_nom']} V in range: {b['voltage_nom'] <= umax}")
+out["5D"] = d5d
 
 # ----------------------------------------------------------------- problems
 hdr("Problem answers")

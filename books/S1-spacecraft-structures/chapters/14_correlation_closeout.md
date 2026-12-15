@@ -224,9 +224,9 @@ Chapter 1 wrote twelve structural requirements (STR-01 to STR-12). The accommoda
 
 | ID | Requirement (short form) | Method | Evidence in this book | Status | Closes with |
 |---|---|---|---|---|---|
-| STR-01 | Wet mass ≤ 16.0 kg | A, T | 12.40 kg, 22.5 % margin (Ch. 1) | A closed; T open | Weighing of the protoflight model |
+| STR-01 | Wet mass ≤ 16.0 kg | A, T | 12.378 kg, 22.6 % margin (Ch. 1; 12.40 kg and 22.5 % with the former module) | A closed; T open | Weighing of the protoflight model |
 | STR-02 | CDS mass exceedance agreed with dispenser provider | R | Waiver case stated (Ch. 1) | Open | V2: written agreement |
-| STR-03 | CG within ±20, ±45, ±70 mm | A, T | (0.00, −5.14, +0.41) mm; 11.4 % of Y allowance (Ch. 12) | A closed; T open | CG measurement (Ch. 12 §12.2.5) |
+| STR-03 | CG within ±20, ±45, ±70 mm | A, T | (0.00, −5.15, −1.07) mm; 11.4 % of Y allowance (Ch. 12 WE 12.2; (0.00, −5.14, +0.41) mm with the former module) | A closed; T open | CG measurement (Ch. 12 §12.2.5) |
 | STR-04 | Envelope; protrusions within dispenser allowance | I | Wing stacks on ±X (S1-DR-01) | Open | Finding ruling; dimensional inspection |
 | STR-05 | Rail alloy, hard anodise, rail-end contact | I, R | 7075-T7351, Type III (Ch. 3) | R closed; I open | Inspection and certificates at manufacture |
 | STR-06 | f₁ ≥ 40 Hz; goal ≥ 100 Hz | A, T | 122.5 Hz fixed base (Ch. 8); 118.9 Hz correlated (synthetic) | A closed; T open | Protoflight survey |
@@ -238,7 +238,7 @@ Chapter 1 wrote twelve structural requirements (STR-01 to STR-12). The accommoda
 | STR-12 | Wing deploys within 30 s | A, T | Mechanical deployment 0.69 s, burn-wire cut about 0.9 s (Ch. 11); fold-latch shock open (S1-DR-06) | A closed; T open | Deployment tests before and after vibration, with latch-shock measurement |
 | STR-13 | Tank and lines meet ECSS-E-ST-32-02 at MDP 26.0 bar | R | Proof 32.5 / burst 39.0 bar; packaging finding (Ch. 12, S1-DR-07) | Open | Supplier qualification and acceptance data |
 | STR-14 | Thrust-line offset within the allocation agreed with S4 and S5 | A | 5.16–5.47 mm vs 0.30–0.44 mm needed for wheels alone (Ch. 12, S1-DR-09) | Open, non-compliant | Layout change and burn concept; measured CG |
-| STR-15 | Harness supported; connectors and RBF items accessible; alignment references provided | I | Requirements written (Ch. 12 §12.5) | Open | Inspection at integration readiness review |
+| STR-15 | Harness supported; connectors and RBF items accessible; alignment references provided | I | Requirements written (Ch. 12 §12.6) | Open | Inspection at integration readiness review |
 
 *[Source: Chapters 1, 3, 6, 8, 11, 12, 13 and this chapter; `analysis/ch14_final_margins.py`.]*
 
@@ -296,7 +296,7 @@ which deflects a 5 N·m/rad hinge line by 0.22 mrad. No slew the attitude system
 
 | Item | Value | Source | Use in operations |
 |---|---|---|---|
-| Mass, wet / dry | 12.40 / 12.00 kg (to be replaced by measured values) | `prop.yaml`; Ch. 12 | Flight dynamics, Δv, `prop.sc_mass` |
+| Mass, wet / dry | 12.378 / 12.00 kg (to be replaced by measured values) | `prop.yaml`; Ch. 12 | Flight dynamics, Δv, `prop.sc_mass` |
 | CG, wet / dry | (0.00, −5.14, +0.41) / (0.00, −5.31, −1.31) mm | Ch. 12 WE 12.2 | Thrust-offset torque, burn planning |
 | Inertia, stowed | diag(0.180, 0.150, 0.060) kg·m² configured; unit model within 3–28 % | `aocs.yaml`; Ch. 12 | Separation and detumble (LEOP-005) |
 | Inertia, deployed | diag(0.442, 0.153, 0.315) kg·m² | Ch. 12; S1-DR-08 | Attitude control after LEOP-004 |
@@ -317,7 +317,7 @@ The operations book takes the sheet into its LEOP and routine-operations procedu
 
 ## 14.8 EOSAT-1's close-out
 
-EOSAT-1's structure leaves this book with every analysis margin positive after correlation, its test specification written, its pre-test predictions made, and ten design-review findings open against its baseline. Chapter 12 found three: the propellant tank does not fit the configured module (S1-DR-07), the configured inertia tensor is the stowed one (S1-DR-08), and the thrust-line offset is beyond what the wheels can hold through a burn (S1-DR-09). The earlier chapters found the stowed-wing geometry (S1-DR-01), the unquantified dispenser shock attenuation (S1-DR-02), the mass-margin policy (S1-DR-03), the stowed-wing hold-downs (S1-DR-04), the AOCS unit's frequency below its allocation (S1-DR-05) and the fold-latch shock (S1-DR-06); the imager-mass discrepancy carried from the plan is S1-DR-10. Appendix E collects them with their options and owners.
+EOSAT-1's structure leaves this book with every analysis margin positive after correlation, its test specification written, its pre-test predictions made, and twelve design-review findings recorded against its baseline, ten of them open. Chapter 12 found three: the propellant tank does not fit the configured module (S1-DR-07), the configured inertia tensor is the stowed one (S1-DR-08), and the thrust-line offset is beyond what the wheels can hold through a burn (S1-DR-09). The earlier chapters found the stowed-wing geometry (S1-DR-01), the unquantified dispenser shock attenuation (S1-DR-02), the mass-margin policy (S1-DR-03), the stowed-wing hold-downs (S1-DR-04), the AOCS unit's frequency below its allocation (S1-DR-05) and the fold-latch shock (S1-DR-06); the imager-mass discrepancy carried from the plan is S1-DR-10. S1-DR-07 and S1-DR-09 were closed on 4 December 2026 by the change to iodine propulsion and are kept as worked findings. December 2026 also brought S1-DR-11, the iodine thruster that is longer than body X and, if it protrudes, meets the stowed wing, and S1-DR-12, the frequency allocation of the OBC boards, which cannot rest on a centre standoff when the boards are bought. Appendix E collects them with their options and owners.
 
 **Verification statement.** The correlation method of this chapter is verified against a known answer: the update recovers the three identifiable parameters of the synthetic test to within 4.5 % and reproduces Chapter 8's fixed-base frequencies exactly when the rail-end springs are made rigid. The final margins are verified by recomputing the rail-end margin, which Chapter 4 computed independently with the correlated factor. The verification matrix is verified by review: every line traces to a requirement in Chapter 1 or 12 and to evidence named in the table. The handover sheet is verified by review with O1 and S4 at the operations readiness review.
 

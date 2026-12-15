@@ -1,10 +1,10 @@
 # Appendix C — Tool Validation Cases
 
-An analysis is evidence only if the software that produced it has been shown to give correct answers to problems with known solutions. This appendix lists the validation cases behind the volume's numbers. The C2O tool map assigns three environment tools to D3: `radenv` (trapped and solar spectra, dose–depth, SEE rates, displacement damage), `orbenv` (density, atomic oxygen, drag lifetime) and `mmod` (meteoroid and debris flux, impact risk) [TOOLS.md, `tools/TOOL_MAP.md`], plus the geomagnetic functions of TOOLS.md §2.4. None of them was built when this edition was drafted. The chapters' scripts are their prototypes, and the cases below are the benchmarks each tool must reproduce before it replaces them. Every case is run by the script named; "open" marks a benchmark defined here but not yet run, because it needs a registered web service or a licensed model that the drafting environment could not reach.
+An analysis is evidence only if the software that produced it has been shown to give correct answers to problems with known solutions. This appendix lists the validation cases behind the volume's numbers. The C2O tool map assigns three environment tools to D3: `radenv` (trapped and solar spectra, dose–depth, SEE rates, displacement damage), `orbenv` (density, atomic oxygen, drag lifetime) and `mmod` (meteoroid and debris flux, impact risk) [TOOLS.md, `tools/TOOL_MAP.md`], plus the geomagnetic functions of TOOLS.md §2.4. None of them was built when the chapters were drafted; all three now exist in `tools/`, each with a `VALIDATION.md` that records the cases it reproduces. The chapters' scripts were their prototypes and still produce the book's numbers, and the cases below are the benchmarks set for each tool. Every case is run by the script named; "open" marks a benchmark defined here but not yet run, because it needs a registered web service or a licensed model that the drafting environment could not reach.
 
 The tolerance is the agreement the case demands; the result is what the script achieved in this edition.
 
-## C.1 Geomagnetic field and coordinates (planned in `radenv` and the TOOLS.md §2.4 functions)
+## C.1 Geomagnetic field and coordinates (`radenv` and the TOOLS.md §2.4 functions)
 
 **Table C.1** — Validation of the geomagnetic field and coordinate calculations.
 
@@ -19,7 +19,7 @@ The tolerance is the agreement the case demands; the result is what the script a
 | G7 | Størmer constant | $\mu_0Mc/(16\pi a^2)$ computed separately | 0.1 % | identical (14.19 GV) | `ch04_cutoff_transmission.py`, `ch91_constants.py` |
 | G8 | WMM2025 test values | WMM2025 technical report | 1 nT | open | — |
 
-## C.2 Radiation environment and effects (planned `radenv`)
+## C.2 Radiation environment and effects (`radenv`)
 
 **Table C.2** — Validation of the radiation calculations.
 
@@ -42,7 +42,7 @@ The tolerance is the agreement the case demands; the result is what the script a
 | R15 | Solar-cell remaining factor | OMERE solar-cell module, same inputs | 2 % in remaining factor | open | — |
 | R16 | NIEL tables | ECSS-E-HB-10-12 Tables 8–10 (one misprint corrected, CHANGES_ch08) | table reproduction | as required | `ch08_ddd_solar.py` |
 
-## C.3 Neutral atmosphere, drag and atomic oxygen (planned `orbenv`)
+## C.3 Neutral atmosphere, drag and atomic oxygen (`orbenv`)
 
 **Table C.3** — Validation of the atmosphere, lifetime and atomic-oxygen calculations.
 
@@ -73,7 +73,7 @@ The tolerance is the agreement the case demands; the result is what the script a
 | T2 | Eclipse fraction and β range | O1 number log; cylindrical vs conical shadow | 0.1° in β; 0.5 % in fraction | 0.1°; 0.370 vs 0.371 | same |
 | C1 | Contamination deposit | Closed form without re-evaporation | 0.1 % | 2.349 vs 2.348 µg/cm² | `ch11_contamination.py` |
 
-## C.5 Meteoroids and debris (planned `mmod`)
+## C.5 Meteoroids and debris (`mmod`)
 
 **Table C.5** — Validation of the MMOD calculations.
 

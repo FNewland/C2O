@@ -1,5 +1,47 @@
 # D2 change log
 
+## 2026-12-15 — GenCube review applied (owner rulings of 15 December 2026)
+
+Findings of `15a_books_D1_D2_D3_D4.md` (review of 15 December 2026) applied to D2. English only; no French copy of
+this volume exists yet.
+
+- **Legal notice.** New `# Notice` section in the front matter between the `legal-notice:v1` markers; one-line
+  pointers at §14.5.1 and §15.2.
+- **EEE parts tailoring brought into line with D4 (ruling 4).** Table 3.1: ECSS-Q-ST-60C moves from N to M (Level 2
+  with derating for OBC, PDM and battery protection; dossier for bought units); the dependability row keeps
+  derating. Counts 9 / 23 / 0 (were 9 / 22 / 1); §3.3.2, worked example 3A, summary, `ch03_tailoring.py`,
+  `ch03_results.json`, Figure 3.1 and NUMBERS 3.1 updated. Worked example 3A and Table 3.1 now describe the iodine
+  baseline (12.378 kg, no pressure vessel), since they were not labelled as a PDR-state example.
+- **Two supply-voltage findings (rulings 1 and the earlier thruster ruling).** New §5.3.3 (interfaces of bought
+  units) and Worked Example 5D (§5.6.5, Table 5.5): thruster 12–28 V and S-band transceiver 11–28 V on the
+  24.0–33.6 V bus. New findings D2-DR-21 and D2-DR-22; register rows IF-EPS-PROP-01 and IF-EPS-TTC-01 annotated in
+  Appendix A; `ch05_interfaces.py` §5D added and rerun (NUMBERS 5.24, 5.25). No design fix.
+- **Stack conductance (0.6 W/K kept).** IF-TCS-OBC-01 taught as an assumed thermal ICD line; new finding D2-DR-23;
+  measured range quoted with its source (NUMBERS 5.26).
+- **Bought units.** Table 5.2 (address, pull-ups, terminations, hole tie, option sheet); §5.2.1 (vendor ICD plus
+  option sheet as the IDD; ISO 11892); §5.6.1 (grounding, inhibit-chain and stack-connector lines missing from the
+  generated register, count of 30 unchanged); §6.1.1 and Table 6.1 (as-ordered configuration and firmware as
+  configuration identity); §7.2.1 (5 % class only for confirmed data) and a note after Table 7.3 (node masses
+  against datasheet masses, to be confirmed); §12.2 (option-sheet variants and heritage category); §13.2.2
+  (provider limit on similarity, to be confirmed).
+- **New Chapter 17, Product Lines and Repeatable Builds** (about 2 000 words, first version; no fleet qualification
+  route). Not yet written: a worked example on the second, buildable example; figures; a script. Lessons chapter
+  keeps its number 16. Front matter Part IV, PLAN and §15.3.1 point to it. New §3.1.3 cites ISO 17981, ISO 11892
+  and ISO 19683 as standards to obtain.
+- **Stale values.** 0.40 kg → 0.378 kg in the Chapter 5 summary; 12.40 kg → 12.378 kg at §6.2.3 (deviation row),
+  §13.5.2 and Problem 13.2; quiet period of 1800 s marked non-compliant in §5.4.1 and answer 5.4. NUMBERS 5.20, 5.21
+  and P5.6, which still showed the former module, corrected from the rerun log.
+- **Tools.** Front-matter note, TOOLS.md and Appendices B to D: `tools/se_trace` and `tools/review_pack` exist;
+  the appendices are their pre-build specification.
+- **Findings register.** Appendix G: D2-DR-21 to -23 in Table G.1; four series findings added to Table G.2; note
+  on the reuse of the provisional numbers 21 and 22.
+- **To be confirmed (listed in SOURCES.md section J2).** ISO titles and content; NPT30-I2 range against the current
+  datasheet; transceiver range against the vendor datasheet; datasheet masses for Table 7.3; the rideshare
+  guide's rule on similarity; all sources taken from the GenCube research files.
+- **Scripts run.** `analysis/ch05_interfaces.py` (0.1 s, wrote `ch05_results.json`, log saved);
+  `analysis/ch03_tailoring.py --json ch03_results.json`; `figures/scripts/fig_d2_03_1_ecss_tree.py`. Other scripts
+  and figures were not rerun; Figure 5.1 is unchanged.
+
 ## 2026-12-04 — Iodine propulsion baseline (revision pass, prose and scripts)
 
 EOSAT-1 replaced the LMP-103S monopropellant module with an NPT30-I2-class iodine gridded-ion thruster

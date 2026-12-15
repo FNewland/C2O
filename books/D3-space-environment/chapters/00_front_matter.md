@@ -17,6 +17,12 @@ Volume D3 of the open space book series
 
 Licensed under the Creative Commons Attribution 4.0 International Licence (CC BY 4.0)
 
+# Notice
+
+<!-- legal-notice:v1 -->
+Notice. This material is provided for education. Its statements about law, licensing, spectrum, export control and other regulatory matters give the author's understanding on the date of writing. They are not legal advice, they are not guaranteed to be correct or current, and no legal or export-control office has reviewed them. Before acting on any of them, read the current text of the law or procedure and confirm with the authority concerned.
+<!-- /legal-notice:v1 -->
+
 # Preface
 
 ### Who this book is for
@@ -69,7 +75,7 @@ The book's calculations use four kinds of open software.
 
 - **The volume's analysis scripts** (`books/D3-space-environment/analysis/`). Each chapter's numbers come from scripts named `chNN_<topic>.py`, which read the EOSAT-1 configuration as data and write a JSON file of results beside the script; `chNN_problems.py` computes the answers to the problems. They need Python 3, NumPy, SciPy, PyYAML, `sgp4`, `pymsis` (NRLMSIS 2.x) and, for the radiation chapters, SpacePy with its IRBEM library. Data files they download once (the SWPC forecast, the GFZ index series, NIST tables) are cached in `analysis/data/`.
 - **The figure scripts** (`figures/scripts/`), one per figure, which read the analysis results and redraw the figures in the series style (through `tools/c2o_core` for Chapters 13 to 16, and through local style modules with the same settings for Chapters 1 to 12).
-- **The C2O engineering tools** (`tools/`, MIT licence). The shared core package `c2o_core` supplies constants, the read-only EOSAT-1 loader and the figure style. The tool map (`tools/TOOL_MAP.md`) assigns three environment tools to this volume: `radenv` (trapped and solar spectra, dose–depth, SEE rates, displacement damage), `orbenv` (density, atomic oxygen, drag lifetime) and `mmod` (meteoroid and debris flux and impact risk). They were not yet built when this edition was drafted, so the chapters compute with their own scripts, which are the prototypes of those tools; Appendix C lists the validation cases each tool will have to reproduce.
+- **The C2O engineering tools** (`tools/`, MIT licence). The shared core package `c2o_core` supplies constants, the read-only EOSAT-1 loader and the figure style. The tool map (`tools/TOOL_MAP.md`) assigns three environment tools to this volume: `radenv` (trapped and solar spectra, dose–depth, SEE rates, displacement damage), `orbenv` (density, atomic oxygen, drag lifetime) and `mmod` (meteoroid and debris flux and impact risk). All three now exist in `tools/` with source, tests and a validation file each. They were built after the chapters were drafted, so the chapters still compute with their own scripts, which were the prototypes of those tools; Appendix C lists the validation cases set for each tool, and each tool's `VALIDATION.md` records the cases it reproduces.
 - **The EOSAT-1 simulator** (`sim/`, GPL-3.0), whose configuration supplies the spacecraft's values and whose telemetry, monitoring and failure-injection definitions are used in Chapters 7, 13 and 16. The scripts read its files but do not import its code.
 
 External open models and services are listed in Appendix F, with their access conditions: some, such as SPENVIS, CRÈME, AE9/AP9, ORDEM and MASTER, need a free account or usage agreement and cannot be redistributed, so the book explains how to use them and defines the comparison runs a reader can make.

@@ -128,6 +128,24 @@ R["min_trip_margin_line"] = min(lines, key=lambda d: d["trip_over_worst"])["line
 R["min_trip_margin"] = min(d["trip_over_worst"] for d in lines)
 
 
+# ---- unit-level rating: stated input range of bought units against the bus (15 Dec 2026) ---
+# Thruster 12-28 V: ThrustMe NPT30-I2 product sheet, 2021 (to be confirmed against the current datasheet).
+# S-band transceiver 11-28 V: eps.yaml comment on the reference part (to be confirmed against the datasheet).
+# Owner ruling: both are taught as design-review findings (D4-DR-17, D4-DR-18); no design fix.
+slope = (eps["battery"]["soc_100_v"] - v_lo) / 100.0
+unit_ranges = {"prop": (12.0, 28.0), "ttc_tx": (11.0, 28.0)}
+unit_rating = []
+for ln, (umin, umax) in unit_ranges.items():
+    unit_rating.append({"line": ln, "unit_min_V": umin, "unit_max_V": umax, "bus_max_V": v_hi,
+                        "stress_ratio_at_ov_flag": round(v_hi / umax, 3),
+                        "stress_ratio_at_full_charge": round(eps["battery"]["soc_100_v"] / umax, 3),
+                        "stress_ratio_at_nominal": round(v_nom / umax, 3),
+                        "line_closed_above_V": shed[ln],
+                        "soc_at_unit_max_pct": round((umax - v_lo) / slope, 1),
+                        "soc_line_closed_pct": round((shed[ln] - v_lo) / slope, 1)})
+R["unit_input_range"] = unit_rating
+
+
 # ---- problem values ----------------------------------------------------------------------
 i_cool = eps["fpa_cooler_power_w"] / shed["fpa_cooler"]
 R["p10_2_cooler_I_A"] = round(i_cool, 3)
@@ -145,7 +163,7 @@ if __name__ == "__main__":
         print(json.dumps(R, indent=1))
     else:
         for k, v in R.items():
-            if k == "line_currents":
+            if k in ("line_currents", "unit_input_range"):
                 for d in v: print("  ", d)
             else:
                 print(f"{k}: {v}")

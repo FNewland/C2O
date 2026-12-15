@@ -1178,3 +1178,15 @@ s19_rules.yaml (OBC_MEMORY_SCRUB, function 51). `[ASSUMPTION: Ch. 7 one-day rate
 | R16.12 | P16.4 binomial tail P(X ≥ 5), n = 12, p = SAA time share; Ch. 7 expectation | 4.4e-06; 4.1 | — | ch16_problems.py |  | — |
 | R16.13 | Analogue storm days G1+ / G3+; mean interval G1+ | 74 / 3; 9.9 d | — | ch16_problems.py | ch13_mtq_authority.out.json | — |
 | R16.14 | Appendix D: lines; from scripts; quoted from text | 45; 18; 24 | — | ch16_spec_table.py | all chapter outputs | — |
+
+## GenCube review pass (2026-12-15)
+
+No script was changed and no existing number moved. The rows below are hand arithmetic on values already in this
+log, added with the new text; a later pass should move them into the chapter scripts.
+
+| # | Quantity | Value | Unit | Label | Inputs | Check |
+|---|---|---|---|---|---|---|
+| G-1 | Margin of a 20 krad(Si) part on the solid-sphere dose at 2.5 mm (§6.7, cross-reference to D4-DR-09) | 2.93 | — | C (hand) | 20 / 6.82 (NUMBERS_ch06) | D4 `ch11_rha.py` prints 2.93 from this volume's result file |
+| G-2 | Margin on the bare sector dose of a board stated at 10 krad and at 24 krad (§8.4.5) | 3.4; 8.2 | — | C (hand) | 10 / 2.91; 24 / 2.91 | 3.4 is the RDM already printed in §6.6; 24/2.91 = 8.25 |
+| G-3 | Ballistic coefficient at S5's 0.265 m² with the 12.378 kg wet mass (§14.1.2) | 21.2 (text: ≈ 21) | kg/m² | C (hand) | 12.378 / (2.2 × 0.265) | 12.40 kg gives 21.3; unchanged to two figures |
+| G-4 | Vendor statements, hole-tie values, bake-out and residual-dipole figures quoted in §8.4.5, §9.4.3, §11.6.1, §13.4.1, and ISED decisions D9, D15, D19 in §14.7.1 | as printed | — | K (source) | SOURCES.md section H | each marked to be confirmed against its document |

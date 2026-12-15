@@ -37,13 +37,15 @@ A **configuration item** (CI) is an element whose uncontrolled change would affe
 |---|---|---|
 | Requirements and specifications | Mission and system requirements (MR, SR), subsystem specifications, IRDs | Document number and issue |
 | Interface documents | ICDs of Chapter 5 (IF-EPS-PL-01 …) | Document number and issue; both signatures |
-| Hardware | The product-tree items of Chapter 8 (1210 deployable wings, 1230 battery …) | Part number, serial number, model (EM, PFM) |
+| Hardware | The product-tree items of Chapter 8 (1210 deployable wings, 1230 battery …) | Part number, serial number, model (EM, PFM); for a bought unit also the option-sheet issue as ordered and the firmware version |
 | Software and data | Flight software, ground software, TM/TC database, on-board parameter tables, `sim/configs/eosat1/**` | Version tag; file digest |
 | Analyses and models | Budgets, thermal model, link budget scripts, SysML model, number log | Script version and the configuration digest it ran on |
 
 *[Source: ECSS-M-ST-40C Rev.1; NASA SEH §6.5; grouping is this book's]*
 
 The **configuration item data list** records, for each CI, its identifier, its current version and the documents that define it. On a student project this is a table in the repository, generated where possible. Granularity is a decision: a CI list that names every resistor drowns the team, and one that names only "the spacecraft" controls nothing. A useful rule for a CubeSat is one CI per product-tree item at level 3 (Chapter 8), one per controlled document, and one per software build.
+
+A bought unit needs more than its part number to be identified. Catalogue boards are sold by option sheet: the same part number covers variants that differ in which supply pins are populated, the address on a shared bus, whether pull-up resistors and a termination are fitted, and how the mounting holes are tied to 0 V. Two boards with one part number and different option sheets are different configuration items, and so are two boards that differ only in firmware. The CI record of a bought unit therefore holds the as-ordered configuration (the option sheet, with its issue), the firmware version as delivered and as flown, and the vendor ICD revision the options refer to. A change to any of them after the baseline, including a firmware update offered by the vendor, is a change request like any other, because it can alter an interface another unit depends on. The physical configuration audit before acceptance checks the as-built unit against that record: the label, the option sheet, the measured state of the options that can be measured without powering the board (D4 §15.5.1), and the firmware version read back.
 
 ### 6.1.2 Baselines from SRR to ORR
 
@@ -108,7 +110,7 @@ Not every departure from a requirement is a change to it. ECSS distinguishes thr
 
 | Term | When it arises | What is decided | Record | EOSAT-1 example |
 |---|---|---|---|---|
-| Deviation (request for deviation, RFD) | Before the item is built: the design will not meet a requirement, and the project proposes to accept the departure | Accept a planned departure for a stated item, quantity or period; the requirement stays | RFD with rationale, risk and any compensating measure | Wet mass 12.40 kg against SR-MASS-001 at 12.00 kg (Worked Example 6C) |
+| Deviation (request for deviation, RFD) | Before the item is built: the design will not meet a requirement, and the project proposes to accept the departure | Accept a planned departure for a stated item, quantity or period; the requirement stays | RFD with rationale, risk and any compensating measure | Wet mass 12.378 kg against SR-MASS-001 at 12.00 kg (Worked Example 6C) |
 | Waiver (request for waiver, RFW) | After the item is built or tested: it does not conform, and the project proposes to accept it as it is | Accept an as-built departure for a stated item | RFW, normally arising from a nonconformance disposition | Continuous imaging fails the power balance (−2.2 %), accepted with an operating rule (Chapter 7, Problem 7.9) |
 | Nonconformance (NCR) | A product, process or document is found not to meet its requirement | Disposition: for example use as is, rework, repair or scrap; root cause and corrective action | NCR through the nonconformance review board | An eps.yaml value that disagreed with payload.yaml and tcs.yaml (DCR-004) |
 

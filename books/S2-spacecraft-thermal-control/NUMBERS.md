@@ -410,15 +410,23 @@ Text values are the script outputs rounded to the digits shown.
 
 | ID | Quantity | Value | Inputs | Check |
 |---|---|---|---|---|
-| J1 | per-fastener G, 4-40: stiff / thin | 0.26 / 0.132 W/K | [SOA-2022-TH Table 7-3] [Src] | inside 0.1–0.5 W/K of THERMAL_MODEL.md |
+| J1 | per-fastener G, 4-40: stiff / thin | 0.26 / 0.132 W/K | [SOA-2026 Table 7-6; 2022 edition Table 7-3] [Src] | inside 0.1–0.5 W/K of THERMAL_MODEL.md |
 | J2 | panel fastener counts (exact), pitch | ±X 6 (5.77) / 12 (11.36), 197 / 99 mm; ±Y 4 (3.85) / 8 (7.58), 233 / 117 mm; +Z 3 (2.31) / 5 (4.55), 217 / 130 mm | G_cfg 1.5/1.0/0.6 [Cfg] | pitches typical of CubeSat panels |
 | J3 | Ti standoff 5.0/3.2 mm × 15 mm: G; path | 0.00569; 0.00545 W/K | M2, area 11.59 mm² [ASSUMPTION dims] | joints change path < 5 % |
 | J4 | Ti standoffs for 0.04 W/K; eight give; four give; length for four | 7.3; 0.0436; 0.0218 W/K; 7.9 mm | J3 | — |
 | J5 | Al standoff 15 mm: G; path; four paths; ratio Al/Ti path | 0.119; 0.0622; 0.249 W/K; 11.4 | M1 | — |
 | J6 | G-10 washer 8/3.2 × 2 mm: area; G; path; count for 0.02 | 42.2 mm²; 0.0126; 0.0115 W/K; 1.74 (two give 0.023) | M4 | — |
 | J7 | battery Al standoff 10 mm; path; four paths | 0.179; 0.0753; 0.301 W/K | — | vs configured 0.30 W/K [Cfg] |
-| J8 | filler bulk h and G (30 × 30 mm): 5 W/mK 0.25 mm; 6 W/mK 2 mm | 20 000 W/(m²K), 18 W/K; 3000 W/(m²K), 2.7 W/K | [SOA-2022-TH §7.2.5] material classes | upper bound (no interface resistance) |
+| J8 | filler bulk h and G (30 × 30 mm): 5 W/mK 0.25 mm; 6 W/mK 2 mm | 20 000 W/(m²K), 18 W/K; 3000 W/(m²K), 2.7 W/K | [SOA-2026 §7.2.4; 2022 edition §7.2.5] material classes | upper bound (no interface resistance) |
 | J9 | radiative short, 0.01 m², ε_eff 0.5, 293 K | 0.0286 W/K | 4σεAT³ | ≈ 5 × J3 |
+| J10 | OBC stack readings (WE5.2d, added 2026-12-15): boards from mass; handbook 3.5 boards; measured board (0.144 in series with 0.05); measured 3.5 boards; boards for 0.6 at measured | 3.5; 0.443 W/K; 0.0371 W/K; 0.130 W/K; 16.2 | 0.35 kg node [Cfg] / 0.100 kg board (S1 WE 6.1) [ASSUMPTION]; 0.05 W/K board path [PATADIA-TUD; MASON-MINXSS] | 3.5 × 0.1266 = 0.443; 1/(1/0.1442 + 1/0.05) = 0.0371 |
+| J11 | Rise at 3 W with G_rad 0.0543: configured; handbook 3.5; measured 3.5 | 4.59; 6.03; 16.3 K | T5 | 3/(0.130 + 0.0543) = 16.3 |
+| J12 | Series ladder, four boards on rods, spacer Al 5.0/3.2 × 13.64 mm 0.131 W/K: level conductance handbook / measured | 0.349 / 0.050 W/K | 4 × series(0.131, 0.26); 4 × 0.0125 [PATADIA-TUD] [ASSUMPTION spacer section] | — |
+| J13 | Series ladder, handbook contacts: both ends G, mean (max) rise; one end | 0.284 W/K, 8.9 (9.7) K; 0.143 W/K, 15.2 (18.5) K | J12, 0.144 W/K spreading per board, G_rad/4 per board | rigid levels return 4 × 0.144 (ratio 1.000); one board, one level returns the series formula (ratio 1.000) |
+| J14 | Series ladder, measured contacts: both ends; one end | 0.072 W/K, 23.8 (27.3) K; 0.029 W/K, 36.1 (44.1) K | J12 | — |
+| J15 | Battery at a fifth of the configured coupling: steady heater power at +5 °C against −11.6 °C; rise per watt at 0.06 and 0.30 W/K | 1.0 W (4.97 W configured); 16.7 and 3.3 K/W | 0.06 × 16.6; 1/G; [MASON-MINXSS] for the direction | hand |
+| J16 | Interface materials, 30 × 30 mm pad from per-area values (Table 5.5) | 1.0 to 4.9 W/K | [SOA-2026 Table 7-7], 0.75 to 3.5 W/(in²·°C) ÷ 6.4516 × 9 cm² | 3.5/6.4516 × 9 = 4.88 |
+| J17 | Class capacities T0 to T3 (Table 5.4) | 1 W; 4 W; 4 W per 1U face; heater ≥ GΔT/0.7 | GenCube research synthesis [Est]; 0.01 × 0.85 × 545 W/m² = 4.6 W | EOSAT-1 battery 0.30 × 16.6/0.7 = 7.1 W = Figure 9.2 |
 
 #### Capacitance and time constants (WE5.4)
 
@@ -441,6 +449,7 @@ Text values are the script outputs rounded to the digits shown.
 | P5.4 | η 0.51 (F10) |
 | P5.5 | 4.59 → 2.39 K |
 | P5.6 | τ 1199 s; authority 288 K; t(10→190 °C) 1178 s |
+| P5.8 | measured joints: board 0.0371 W/K; 16.2 boards for 0.6 W/K; 3.5 boards 0.130 W/K, rise 16.3 K |
 | P5.7 | paths 0.00545 / 0.0115 / 0.0833; total 0.100 W/K; without bracket 0.0169 W/K |
 
 ### Chapter 6 (from `analysis/NUMBERS_ch06.md`)
@@ -575,6 +584,7 @@ Run 2026-12-01. Script `analysis/ch08_imager_radiator.py` (→ `ch08_imager_radi
 | H2 | zero-transport elevation; tilt | 17.5 mm; 2.5° over 400 mm | — | — |
 | P8.1 | area 10 W at 20 °C: nadir / zenith / +Y | 0.0548 / 0.0310 / 0.0310 m²; nadir 2.4 × −Z face | R2 | — |
 | P8.2 | strap G 1.5 W/K, 100 mm: Cu / Al / graphite 700; Cu mass | 382 / 972 / 214 mm²; 0.342 kg | M1, M3 of ch05; 700 W/mK [SOA-2022-TH §7.2.3] | — |
+| P8.2b | strap efficiency (added 2026-12-15): factors end 0.3–1.0, packing 0.5–1.0, shape 0.5–0.75 [NASA-STRAPS]; measured Cu foil strap 0.41 W/K against ideal 401 × 111.1e-6/0.08255 = 0.54 W/K (0.76); Cu at overall 0.5 | 764 mm²; 0.684 kg | hand: 2 × 382; 2 × 0.342 |
 | P8.4 | Δα 0.05 on Z-93: ΔQ; imager | +0.15 W; +38.7 °C (+0.68 K) | X3 placeholder | — |
 | P8.5 | extra nadir area for −5 K; FPA floor | 0.0051 m²; +0.5 °C | — | — |
 | P8.7 | G_ps 0.04: nominal / survival / hot | +10.8 / −26.7 / +37.1 °C (base +10.9 / −29.0 / +38.0) | — | — |

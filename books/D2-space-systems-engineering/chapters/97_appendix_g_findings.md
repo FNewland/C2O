@@ -30,6 +30,9 @@ Table G.1 is the register. Table G.2 lists the findings of other volumes that th
 | D2-DR-18 | Ch 14 §14.4.2; Ch 16 §16.8.3 | Telecommands that write on-board parameters or memory carry no criticality class | Of 220 commands, 5 are critical and 15 caution; `MEM_LOAD`, `SET_PARAM` and the four `AOCS_SET_TORQUE_GAIN_*` commands have no class; Hitomi pattern (R-07) | (a) Class them critical with a parameter-change card; (b) class them caution and rely on the change procedure; (c) accept with rationale | (a) with the nine-step procedure of Table 14.3 | S7 and O1 |
 | D2-DR-19 | Ch 16 §16.8.2 | 58 numeric keys of the EOSAT-1 subsystem configuration carry no machine-readable unit | 466 non-identifier numeric keys: 307 (65.9 %) with a unit in the name, 101 dimensionless by name, 58 (12.4 %) unknown, 17 of them fault-protection thresholds | (a) Extend the naming convention; (b) add a unit schema checked by the consistency gates; (c) resolve threshold units through the telemetry database | (b) with (c) | Configuration owner |
 | D2-DR-20 | Ch 2 §2.4; Ch 6 §6.6.1; Ch 16 | Two child requirements of SR-DV-001 still describe the former monopropellant module after ECR-006 | SSR-PROP-001 (load ≥ 0.400 kg) fails against 0.378 kg although the load gives 354.3 m/s; SSR-PROP-002 (Isp ≥ 196 s at end-of-life tank pressure) names a tank the iodine unit lacks; no requirement constrains starts (848) or firing hours (283 h) | (a) Re-derive the load (about 200 g with losses and the 19 g residual) and the N1 specific impulse, and add start and firing-hour children verified by the 1272-cycle life test; (b) delete the children; (c) keep them with a deviation | (a) | System engineer with S5 |
+| D2-DR-21 | Ch 5 §5.3.3, §5.6.5 (Worked Example 5D); Ch 17 §17.2 | The thruster's stated supply range, 12 to 28 V, does not contain the bus range, 24.0 to 33.6 V; the ICD line IF-EPS-PROP-01 carried no voltage entry | The line is closed above 26.1 V (21.9 % SoC) and the unit is in range only up to 28.0 V (41.7 %); the nominal 28.8 V is out of range; over-range by up to 5.6 V | (a) Obtain the vendor ICD and confirm the absolute maximum input; (b) a converter on the line; (c) a lower charge limit; (d) a variant rated for the bus | None; the series keeps the design and teaches the finding (owner ruling, 15 December 2026). Add the voltage line to the ICD | S5 with S3 (series finding); system engineer for the ICD line |
+| D2-DR-22 | Ch 5 §5.3.3, §5.6.5; Ch 17 §17.2 | The S-band transceiver named as reference part has a stated supply range of 11 to 28 V on the same bus; IF-EPS-TTC-01 carried no voltage entry | The transmitter line is closed above 27.2 V (33.3 %) and the unit is in range only up to 28.0 V (41.7 %), a band of 8.3 points of SoC | As D2-DR-21, with 11 W on the line | None; taught as a finding (owner ruling, 15 December 2026) | S8 with S3 (series finding); system engineer for the ICD line |
+| D2-DR-23 | Ch 5 §5.3.3; Ch 17 §17.6 | The thermal ICD line IF-TCS-OBC-01 carries 0.6 W/K for the stack-to-structure joint with no joint design or test behind it | Published measurements of spacer-mounted board stacks: about 0.04 W/K for a two-board stack, 0.0125 W/K per spacer; series range 0.0125 to 0.05 W/K per corner path | (a) Keep 0.6 W/K, mark the line assumed and schedule a joint test; (b) design the joint to the value and measure it; (c) carry the measured range as a sensitivity case | (a) with (c); the configured value is not changed (owner ruling) | Thermal lead with S2 (series finding) |
 
 *[Source: the chapters and sections named in the table, and their analysis scripts and number logs]*
 
@@ -54,6 +57,10 @@ Several findings share a root and should be decided together. D2-DR-02, D2-DR-11
 | Module temperature 50.6 °C against +50 °C in an arc | S2 (S2-DR-19), S5 (S5-DR-18) | Ch 6, 12, 13 |
 | 113 mm thruster in the 100 mm body depth | S1 (S1-DR-11), V2 (V2-DR-20) | Ch 6, 8 |
 | 82 W propulsion line on 24 AWG pairs; PDM J1 at 1.19 of rating | S3 (S3-DR-27), D4 (D4-DR-16) | Ch 6 |
+| Thruster supply range 12 to 28 V on the 24.0 to 33.6 V bus | S5 with S3 (D2-DR-21 is D2's side; D4-DR-17) | Ch 5, 17 |
+| S-band transceiver supply range 11 to 28 V on the same bus | S8 with S3 (D2-DR-22 is D2's side; D4-DR-18) | Ch 5, 17 |
+| Stack conductance 0.6 W/K against measured joint values | S2 (D2-DR-23 is D2's side) | Ch 5, 17 |
+| Battery nameplate 100.8 Wh against the 100 Wh figure of the 6U specification | S3 (D4-DR-19) | not developed in D2 |
 
 *[Source: EOSAT1_SERIES_BASELINE.md; chapters as listed]*
 
@@ -83,5 +90,7 @@ The chapters were drafted in parallel with provisional numbers. The integrating 
 | D2-DR-14, D2-DR-15, D2-DR-16 (Ch 14 draft) | 14 | D2-DR-16, D2-DR-17, D2-DR-18 |
 | D2-DR-17 (Ch 16 draft) | 16 | D2-DR-19 |
 | SR-PNT-001, SR-GSD-001 (requirement IDs) | 9 §9.8.2 | SR-AOCS-001, SR-PL-001 (Chapter 2's identifiers) |
+
+D2-DR-21 to D2-DR-23 were added on 15 December 2026. The numbers 21 and 22 had been used as provisional identifiers during drafting (first row of the table) and no longer appear in any chapter with that meaning.
 
 *[Source: CHANGES.md (per-chapter drafting logs, merged)]*

@@ -17,6 +17,12 @@ Volume D2 of the open space book series
 
 OER edition 1.0, 2027. Licensed under the Creative Commons Attribution 4.0 International Licence (CC BY 4.0).
 
+# Notice
+
+<!-- legal-notice:v1 -->
+Notice. This material is provided for education. Its statements about law, licensing, spectrum, export control and other regulatory matters give the author's understanding on the date of writing. They are not legal advice, they are not guaranteed to be correct or current, and no legal or export-control office has reviewed them. Before acting on any of them, read the current text of the law or procedure and confirm with the authority concerned.
+<!-- /legal-notice:v1 -->
+
 # Preface
 
 ### Who this book is for
@@ -29,7 +35,7 @@ It is volume D2 of the open space book series. Volume D1, *Concurrent Spacecraft
 
 Each chapter carries one spacecraft, EOSAT-1, through one part of the lifecycle and asks the reader to do the work a systems engineer does there: allocate and trace requirements, tailor standards, model the system, write interface control documents, run changes through a board, keep budgets with margins, define and justify the design, prepare and hold reviews, manage risk, cost and schedule, judge readiness, plan and close verification, hand the spacecraft to operations, keep control of change in orbit, and close the project out. The book's running thread is a dated project history: each chapter opens at a point on EOSAT-1's schedule, from the kick-off of Phase B in January 2024, through launch on 20 August 2026, to the end-of-life review in August 2028 and the mission close-out after disposal.
 
-The reader keeps EOSAT-1's baseline the way a modern team would: requirements, budgets and configuration as plain files under version control, with scripts that check them on every change. The open modelling tools of Chapter 4 (the SysML v2 pilot implementation and Eclipse Capella), the simulator's own analysis tools and the volume's analysis scripts support that work; the series' planned systems engineering tools are specified in the appendices.
+The reader keeps EOSAT-1's baseline the way a modern team would: requirements, budgets and configuration as plain files under version control, with scripts that check them on every change. The open modelling tools of Chapter 4 (the SysML v2 pilot implementation and Eclipse Capella), the simulator's own analysis tools and the volume's analysis scripts support that work; the series' systems engineering tools are specified in the appendices.
 
 ### How the book is organised
 
@@ -39,7 +45,7 @@ The reader keeps EOSAT-1's baseline the way a modern team would: requirements, b
 
 **Part III — Decisions, risk, cost and readiness (Chapters 9–13)** covers technical reviews from SRR to end of life; risk management through the lifecycle; cost, schedule and earned value; technology, manufacturing and integration readiness; and verification planning and close-out.
 
-**Part IV — Into orbit and out again; practice (Chapters 14–16)** covers the transition to operations, in-orbit systems engineering and the end of life; tailoring systems engineering for CubeSats and university teams; and lessons from documented failures.
+**Part IV — Into orbit and out again; practice (Chapters 14–17)** covers the transition to operations, in-orbit systems engineering and the end of life; tailoring systems engineering for CubeSats and university teams; lessons from documented failures; and the systems engineering of a platform that is built more than once.
 
 **Appendices** hold the EOSAT-1 systems engineering data pack (A), the guides and validation cases for the series' systems engineering tools (B, C and D), a cross-reference of ECSS and NASA review criteria (E), a bilingual glossary with acronyms (F), and the register of the design-review findings raised in this book (G).
 
@@ -69,7 +75,7 @@ The book uses SI units and British/Canadian spelling. Costs are in thousands of 
 
 # Using This Book with the C2O Tools
 
-The worked examples of this book can be reproduced with open software that runs on a laptop. Three groups of tools are involved, at different stages of readiness, and this note says which is which.
+The worked examples of this book can be reproduced with open software that runs on a laptop. Four groups of tools are involved, and this note says what each one is.
 
 ### The EOSAT-1 simulator tools (ready)
 
@@ -84,9 +90,9 @@ The simulator repository includes analysis tools that verify the flying configur
 
 SpaceCDF, the open concurrent-design tool of D1, covers the concept and preliminary phases: requirement trees with quality checks, budget allocation, interfaces and ICD issues, change proposals and snapshots, margin policies, gate profiles and exports to Eclipse Capella, textual SysML v2, ReqIF and ECSS-E-TM-10-25. Chapters 2, 4, 5, 6 and 9 show where it fits.
 
-### The series systems engineering tools (planned)
+### The series systems engineering tools (built)
 
-The C2O tool map of the series plans two small packages for the systems engineering of Phases B to F, owned by this volume: `se_trace` (requirements, traceability, margin tracking and the verification control document) and `review_pack` (review data packs, including earned value). Neither is built at the time of this edition. The chapters therefore compute their numbers with the scripts in the volume's `analysis/` folder, which implement the subset each chapter needs, and Appendices B, C and D specify the tools' inputs, checks and validation cases so that the scripts and the tools agree when the tools arrive. Where a chapter says that a check "runs in CI", the check exists as a script in the volume's sources; wiring it into a project's own continuous integration is left to the reader.
+The C2O tool map gives this volume two small packages for the systems engineering of Phases B to F. Both exist in the repository's `tools/` folder with source, tests and a validation file: `tools/se_trace` (requirements, traceability, configuration traces, margin tracking, the verification control document and the test matrix) and `tools/review_pack` (review data packs, including earned value). They were built after the chapters were drafted. The chapters therefore still compute their numbers with the scripts in the volume's `analysis/` folder, which implement the subset each chapter needs, and Appendices B, C and D specify inputs, checks and validation cases as they were proposed before the build. A reader who runs the tools should take the command names and file formats from each tool's `README.md` and `VALIDATION.md`, which govern where they differ from the appendices. Where a chapter says that a check "runs in CI", the check exists as a script in the volume's sources; wiring it into a project's own continuous integration is left to the reader.
 
 ### Open modelling tools (ready, external)
 

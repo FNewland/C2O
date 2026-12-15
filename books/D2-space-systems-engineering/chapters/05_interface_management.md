@@ -59,6 +59,8 @@ The IRD and ICD are easily confused. An IRD states requirements: "the EPS shall 
 
 The IDD is one side's own document. The imager supplier's IDD describes the imager's input filter, its inrush profile and its ground scheme in more detail than the EPS team needs, and the ICD quotes from it only what crosses the boundary.
 
+For a unit bought from a catalogue the IDD already exists before the project starts: it is the vendor's interface control document together with the option sheet as ordered. Vendors of CubeSat boards sell one part number in several electrical variants, chosen on that sheet, so "compatible with" in a brochure means that the board can be configured to be compatible. The project records the revision of the vendor document, the option-sheet issue and which groups of data (electrical, data, mechanical, thermal) the vendor did not supply. ISO 11892:2024 gives a format for a unit-level interface document that can serve as the checklist of what to ask for [ISO-11892]; this book has not read its full text, which is sold by ISO, and cites it as a standard to obtain (§5.3.3).
+
 Figure 5.2 lays the four documents against the EOSAT-1 review calendar.
 
 ![Figure 5.2](figures/out/fig_d2_05_2_icd_life.png)
@@ -94,8 +96,8 @@ An ICD line is complete when a reader on either side could build and test his or
 
 | Type | Parameters | Typical failure when missing |
 |---|---|---|
-| E electrical | Voltage range (minimum, nominal, maximum, including transients), current per mode, inrush profile, over-current protection and its owner, grounding and return scheme, connector and pin allocation, switching and its default state | A unit designed at the nominal voltage browns out at the end of eclipse |
-| D data | Physical bus and electrical levels, protocol and rate, message or packet formats with field units and scaling, timing and latency, error handling, default and reset behaviour | A field read in the wrong unit or scale (Section 5.5) |
+| E electrical | Voltage range (minimum, nominal, maximum, including transients), current per mode, inrush profile, over-current protection and its owner, grounding and return scheme (including whether the mounting holes are tied to 0 V, and how), connector and pin allocation, the option-sheet choice that sets them, switching and its default state | A unit designed at the nominal voltage browns out at the end of eclipse |
+| D data | Physical bus and electrical levels, bus address, pull-up resistors fitted and on which board, number and place of terminations, protocol and rate, message or packet formats with field units and scaling, timing and latency, error handling, default and reset behaviour | A field read in the wrong unit or scale (Section 5.5) |
 | M mechanical | Envelope, mass and centre of mass, mounting pattern and fasteners, alignment and its tolerance, stiffness or first frequency, keep-out zones | A unit that fits the drawing but not the harness bend radius |
 | T thermal | Conductance across the mounting, operating and survival temperature ranges at the reference point, dissipated power per mode, radiative surface properties | A unit qualified at a temperature measured at a different point |
 | R RF | Frequency, bandwidth, power, EIRP or G/T, polarisation, modulation and coding, spurious emission limits, antenna pattern and pointing | A link that closes on paper with the wrong polarisation loss |
@@ -130,6 +132,26 @@ The on-board parameter tables (control gains, thresholds, mass properties) belon
 
 *[Source: sim/configs/eosat1/mission.yaml (ground segment note); telemetry/parameters.yaml; xtce/eosat1.xml]*
 
+### 5.3.3 Interfaces of bought units
+
+Most of a CubeSat's avionics are bought as finished boards, and the interface work changes character when one side of the ICD is a catalogue. The vendor will not attend the ICWG and will not change a value, so the project owns both the line and the check that the unit as delivered matches it.
+
+**The document set.** The vendor's ICD and the option sheet as ordered take the place of the IDD (§5.2.1). The lines that differ between vendors, and between two boards with the same part number, are few and specific: the supply range the unit accepts; its address on a shared bus; whether it fits pull-up resistors on that bus; whether it fits a termination; and whether its mounting holes are tied to its 0 V directly, through a resistor and capacitor, or left open. Each of these is an ICD line with an owner. A stack in which every board fits its default pull-ups or its default termination has too many of them, and a stack ordered with every mounting hole open has no defined path from electronics 0 V to structure. D4, *Product Assurance and Reliability*, measures each of these at incoming inspection (its §15.5.1), and S3, *Spacecraft Power Systems*, owns the grounding scheme.
+
+**The common core of the stack connector.** The 104-pin stack connector used by most CubeSat boards has only a small set of pins on which vendors agree. ISO 17981:2024 fixes that common core as the 5 V and 3.3 V supply pins, the ground pins and the I²C pair, and lists the content of a unit data sheet; the other pins are used differently by each vendor [ISO-17981]. The open GenCube profile GC-A is built on the same core: on connector H1, I²C data on pin 41 and clock on pin 43, with CAN low and high on pins 1 and 3; on H2, 5 V on pins 25 and 26, 3.3 V on pins 27 and 28, ground on pins 29 to 32, and the battery rail on pins 45 and 46, with a second I²C bus on pins 21 and 23 of H1 [GENCUBE-GCA]. Every other pin of the profile is open until a mission assigns it. This book prints those pins because they come from a public standard and an open profile; it prints no vendor's pin table. Vendor pin data belongs in the design tools as data, where a check can read it, and the ICD text is generated from it. LibreCube and OreSat publish complete open board stacks that a reader can study as examples of a backbone defined once and reused.
+
+**Interface records as data.** Held as data, a bought unit's interface becomes a record: its ports, the connector and pin of each, the signal type, direction and voltage range, the alternatives the option sheet offers, and for every value a source document and a status (confirmed from a controlled document, extracted from a public page, or unconfirmed). A machine can then run the checks that people miss when reading eight datasheets side by side: one driver on each pin, every supply rail inside the stated range of every unit on it, the count of terminations and pull-ups on each bus, and no two units at one address. Chapter 17 develops this for a product line.
+
+**Two examples on EOSAT-1.** The register of §5.6.1 carries two lines whose check fails or cannot yet be made, and the series teaches both as design-review findings without changing the design.
+
+The first is a range check. The propulsion line IF-EPS-PROP-01 and the transmitter side of IF-EPS-TTC-01 are fed from the unregulated bus, 24.0 to 33.6 V. The iodine thruster's product sheet states a supply range of 12 to 28 V [NPT30-SHEET], and the configuration names an S-band transceiver with a stated range of 11 to 28 V as its reference part (`eps.yaml`, comment on the S-band transponder). Worked Example 5D in §5.6.5 puts the two ranges against the bus.
+
+The second is a thermal line. IF-TCS-OBC-01 gives the conductance from the computer stack to the structure as 0.6 W/K, the value of `tcs.yaml`. No test stands behind it. Published measurements of board stacks on spacers give far lower values: a vacuum test of a two-board stack at TU Delft measured about 0.04 W/K for the spacers and connector together, modelled as 0.0125 W/K per spacer [PATADIA], and the series baseline quotes 0.0125 to 0.05 W/K per corner path as the measured range. The line therefore states an assumption, and its verification method is a thermal balance test or a test of the joint itself. The value stays at 0.6 W/K in the configuration and in this book; S2, *Spacecraft Thermal Control*, owns the finding.
+
+> **Design-review finding D2-DR-23.** *Thermal ICD line carried as a value with no verification behind it.* IF-TCS-OBC-01 states 0.6 W/K for the stack-to-structure joint. Measured values for comparable joints are lower by a factor of ten or more, and the 3 W of the computer would then sit tens of kelvin above the structure where the configured value gives 5 K. **Options.** (a) Keep 0.6 W/K, mark the line "assumed, to be measured" and schedule a joint test on the engineering model; (b) design the joint (a thermal strap or a clamped board edge) so that the value can be met and then measure it; (c) carry the measured range as a sensitivity case in the thermal budget until a test exists. **Recommended in the text.** (a) with (c). **Owner:** thermal lead with S2 (the series finding is S2's).
+
+*[Source: ISO 17981:2024 (public preview; full text not read); GenCube profile `gc-a.yaml`; ThrustMe NPT30-I2 product sheet, 2021, to be confirmed against the current datasheet; Patadia, TU Delft MSc thesis; `eps.yaml`; `tcs.yaml`; EOSAT1_SERIES_BASELINE.md]*
+
 ---
 
 ## 5.4 External interfaces
@@ -142,7 +164,7 @@ The series baseline for EOSAT-1 is a Transporter-class rideshare in an EXOpod No
 
 1. **Envelope and mass properties.** Mass, centre of mass within a box about the geometric centre, envelope including deployables in their stowed state.
 2. **Mechanical environment.** The quasi-static and random vibration levels the spacecraft must survive (the series uses 5.57 grms maximum predicted random and 8.19 grms protoflight; S1 and V1 own them).
-3. **Electrical and safety.** Deployment switches, the separation timer and the inhibits that keep transmitters and deployables off; EOSAT-1's configured quiet period after separation is 1800 s (`simulation.yaml phases.separation_timer_s`).
+3. **Electrical and safety.** Deployment switches, the separation timer and the inhibits that keep transmitters and deployables off; EOSAT-1's configured quiet period after separation is 1800 s (`simulation.yaml phases.separation_timer_s`). The CDS asks for no transmission before 45 minutes, 2700 s, so this line is non-compliant as configured; the series teaches it as a finding owned by V2 and V1 (Chapter 15 §15.2 and Appendix G, Table G.2).
 4. **Documentation and verification.** Which lines are verified by test (vibration), by inspection (envelope), by measurement (mass, centre of mass) and by analysis.
 
 The launch interface differs from an internal one in who may change it. EOSAT-1 can change its own EPS–imager interface through its own change board. It cannot change the dispenser: if the spacecraft does not comply, the project either changes the spacecraft or asks the launch provider for a deviation, and the provider decides. Worked Example 5C is exactly that case.
@@ -204,6 +226,8 @@ The register holds 30 internal interfaces over 22 of the 28 possible subsystem p
 *[Source: `analysis/ch05_interfaces.py` (register `REG`, counts); `figures/scripts/fig_d2_05_1_n2.py`]*
 
 The count of 22 active pairs is at the top of D1's 18–22 range for a typical CubeSat, which is what a 6U with propulsion, a cooled imager and a solar array drive should show. The six unused pairs are worth checking one by one at PDR, because an empty cell is either a real absence or a forgotten interface. On EOSAT-1, TT&C to AOCS is empty because the S-band patches are body-fixed and need no attitude data; payload to propulsion is empty because the imager is not used during burns, a rule that lives in the operations procedures and not in the hardware.
+
+The register built from the configuration also has gaps of a second kind: interfaces that exist in the hardware and have no key in any file. It has no line for grounding and bonding, although every unit has a tie, or an absence of one, between its 0 V and the structure. It has no line for the inhibit chain, the three separation switches and the remove-before-flight pin that the series baseline places between the battery and the bus with one switch in the return. It has one line for the avionics stack mount and none for the stack connector that the boards share. A complete register adds one grounding and bonding line for each unit (owner: EPS lead, with the unit's lead for its side), one line for the inhibit chain (owner: EPS lead with the launch interface lead) and one for the stack connector profile (owner: system engineer). They are left out of the count of 30 so that the register stays the one the configuration generates; a team writing its own register puts them in at the IID stage.
 
 ### 5.6.2 Worked Example 5A: the EPS–payload ICD
 
@@ -287,7 +311,7 @@ The space–ground ICD therefore records a requirement (SR-LNK-001: at least 3 d
 
 **Method.** Compare the mass line with the requirement and with the dispenser rule; identify who can change which number.
 
-**Result.** The wet mass exceeds the CDS figure by 0.38 kg, 3.2 % of 12.00 kg, before any margin is applied. Under D2's margin schedule (Chapter 7) the predicted mass at PDR, including the system margin, is 14.96 kg, so an allocation of at least that value would have been needed for zero margin at PDR (NUMBERS 1.10).
+**Result.** The wet mass exceeds the CDS figure by 0.378 kg, 3.2 % of 12.00 kg, before any margin is applied. Under D2's margin schedule (Chapter 7) the predicted mass at PDR, including the system margin, is 14.96 kg, so an allocation of at least that value would have been needed for zero margin at PDR (NUMBERS 1.10).
 
 **Sanity check.** The excess is visible in the configuration alone, 12.0 + 0.378 − 12.00 = 0.378 kg, with no margin policy involved. With the former 0.400 kg monopropellant load the excess was 0.40 kg; the iodine thruster changed it by 22 g because `prop.yaml` kept the 12.0 kg dry allocation. The margin policy only makes the gap larger at earlier phases.
 
@@ -299,6 +323,29 @@ Because the CDS lets the launch provider accept a larger mass mission by mission
 
 The figure of 9.23 m/s per 10 g in option (c) follows from the rocket equation at the design specific impulse: $\partial \Delta v/\partial m_p \approx I_{sp} g_0 / m_{wet} = 1165 \times 9.807 / 12.378 = 923.0$ m/s per kg. With the former module (208 s, 12.40 kg) it was 164.5 m/s per kg.
 
+### 5.6.5 Worked Example 5D: the supply range of two bought units
+
+**Inputs.** Bus range 24.0 to 33.6 V and the linear open-circuit model of Worked Example 5A (`eps.yaml`). Shed levels of Table 5.3: the propulsion line opens at 26.1 V and the transmitter line at 27.2 V (`simulation.yaml`). Stated supply range of the iodine thruster, 12 to 28 V [NPT30-SHEET]; stated supply range of the S-band transceiver named in `eps.yaml` as the reference part, 11 to 28 V. Both lines are switched from the unregulated bus with no converter between the bus and the unit (D4 Table 10.2).
+
+**Method.** An ICD range check has two sides: the range the source can present and the range the load accepts. The line passes when the first lies inside the second. Where it does not, express the overlap in state of charge with the relation of §5.3.1 to show how much of the operating range is covered.
+
+**Result.** The upper limit of both units, 28.0 V, corresponds to a state of charge of $(28.0 - 24.0)/0.096 = 41.7$ %. Above that the bus is outside the stated range of both units, by up to 5.6 V at full charge. The propulsion line is closed only above 26.1 V (21.9 %), so the thruster is inside its stated range between 21.9 % and 41.7 % state of charge, a band of 19.8 points. The transmitter line is closed only above 27.2 V (33.3 %), so the transceiver is inside its range between 33.3 % and 41.7 %, a band of 8.3 points. EOSAT-1's deepest regular discharge leaves the battery far above 41.7 %, so in normal operations both units are powered above their stated maximum whenever they are on.
+
+**Table 5.5** — ICD range check for the two bus-fed bought units.
+
+| Line | Source range (V) | Unit's stated range (V) | Line closed above | In range between | Result |
+|---|---|---|---|---|---|
+| IF-EPS-PROP-01, prop | 24.0–33.6 | 12–28 | 26.1 V (21.9 %) | 21.9 % and 41.7 % SoC | Fails above 28.0 V |
+| IF-EPS-TTC-01, ttc_tx | 24.0–33.6 | 11–28 | 27.2 V (33.3 %) | 33.3 % and 41.7 % SoC | Fails above 28.0 V |
+
+**Sanity check.** The nominal bus voltage, 28.8 V, is itself above 28.0 V, so the check fails at the nominal point and needs no worst case. The two stated ranges are single lines from a product sheet and a configuration comment; neither says whether 28 V is an absolute maximum or a recommended one, and the answer to that question is in the vendors' interface documents.
+
+> **Design-review finding D2-DR-21.** *Thruster supply range not inside the bus range.* IF-EPS-PROP-01 feeds a unit with a stated supply range of 12 to 28 V from a bus of 24.0 to 33.6 V; the line has no voltage entry, so the ICD could not show the conflict. **Options.** (a) Obtain the vendor's ICD and confirm the absolute maximum input; (b) add a converter on the propulsion line (mass, 82 W of conversion loss to reject, a new failure mode); (c) lower the charge limit of the bus (capacity given up); (d) select a unit variant rated for the bus. **Recommended in the text.** None; the series keeps the design and teaches the finding. Add the voltage line to the ICD with its status. **Owner:** S5 with S3 (series finding); the ICD line is the system engineer's.
+
+> **Design-review finding D2-DR-22.** *S-band transceiver supply range not inside the bus range.* The transmitter side of IF-EPS-TTC-01 feeds a reference part with a stated range of 11 to 28 V from the same bus, with the same gap in the ICD. **Options.** As for D2-DR-21, the converter here carrying 11 W. **Recommended in the text.** None; taught as a finding. **Owner:** S8 with S3 (series finding); the ICD line is the system engineer's.
+
+*[Source: `analysis/ch05_interfaces.py` §5D; eps.yaml; simulation.yaml; ThrustMe NPT30-I2 product sheet, 2021 (to be confirmed against the current datasheet and the vendor ICD); transceiver range from the `eps.yaml` comment (to be confirmed against the vendor datasheet); owner ruling of 15 December 2026]*
+
 ---
 
 ## Summary
@@ -307,7 +354,7 @@ Interface management turns the filled cells of the N² matrix into controlled ag
 
 External interfaces differ in who can change them. The dispenser and the frequency regulator set rules the project can only comply with or ask to deviate from. The telemetry and telecommand database is the largest interface on the spacecraft and needs one source, units in the definition and change control. Mars Climate Orbiter shows what an interface specification without an end-to-end check and an owner costs: a factor of 4.45 in every small-force impulse and a spacecraft lost at insertion.
 
-EOSAT-1's register holds 30 internal interfaces over 22 of 28 possible pairs and 7 external ones. The EPS–payload ICD states its protection thresholds in state of charge (payload shed at 28.4 V, 45.8 %) and its currents across the full bus range (193–270 mA at the converter input). The space–ground ICD closes with 26.0 dB at 5° on the HIGH rung, reproduced independently of the simulator's tool. The launch mass line exceeds the CDS figure by 0.40 kg. The check of the data line found that the imager readout was never re-derived after the orbit change (D2-DR-03), an example of an interface broken by a change made elsewhere, which is where Chapter 6 begins.
+EOSAT-1's register holds 30 internal interfaces over 22 of 28 possible pairs and 7 external ones. The EPS–payload ICD states its protection thresholds in state of charge (payload shed at 28.4 V, 45.8 %) and its currents across the full bus range (193–270 mA at the converter input). The space–ground ICD closes with 26.0 dB at 5° on the HIGH rung, reproduced independently of the simulator's tool. The launch mass line exceeds the CDS figure by 0.378 kg. The range check of Worked Example 5D shows two bought units, the thruster and the S-band transceiver, with stated supply ranges that end at 28 V on a bus that reaches 33.6 V (D2-DR-21, D2-DR-22). The check of the data line found that the imager readout was never re-derived after the orbit change (D2-DR-03), an example of an interface broken by a change made elsewhere, which is where Chapter 6 begins.
 
 ---
 
@@ -335,7 +382,7 @@ EOSAT-1's register holds 30 internal interfaces over 22 of 28 possible pairs and
 
 **5.3** Path loss 151.76 dB; $C/N_0$ 63.64 dB·Hz; $E_b/N_0$ 33.64 dB; margin 31.5 dB.
 
-**5.4** Mass: non-compliant with the CDS figure by 0.378 kg (3.2 %), deviation required; 14.96 kg allocation for zero margin at PDR. Envelope and inhibits: TBD against the 6UXL user guide (V2). Quiet period: 1800 s configured.
+**5.4** Mass: non-compliant with the CDS figure by 0.378 kg (3.2 %), deviation required; 14.96 kg allocation for zero margin at PDR. Envelope and inhibits: TBD against the 6UXL user guide (V2). Quiet period: non-compliant, 1800 s configured against the 2700 s (45 minutes) of the CDS; finding owned by V2 and V1.
 
 **5.5** 1588/16 000 = 9.9 % of the LOW rung. Lines affected: housekeeping structure list and rates, the generated packet rate, the channel load on each rung, the ground database version.
 
@@ -347,4 +394,4 @@ EOSAT-1's register holds 30 internal interfaces over 22 of 28 possible pairs and
 
 ## References
 
-[CDS-14.1], [D1], [ECSS-E-ST-10-24], [ECSS-M-ST-10], [EOSAT1_SERIES_BASELINE] (`books/kit/EOSAT1_SERIES_BASELINE.md`), [MCO-MIB], [MCO-SRB], [NASA-SEH], [O1]; EOSAT-1 configuration files `sim/configs/eosat1/` (eps.yaml, ttc.yaml, payload.yaml, prop.yaml, simulation.yaml, mission.yaml, planning/ground_stations.yaml); analysis script `analysis/ch05_interfaces.py`.
+[CDS-14.1], [D1], [ECSS-E-ST-10-24], [ECSS-M-ST-10], [EOSAT1_SERIES_BASELINE] (`books/kit/EOSAT1_SERIES_BASELINE.md`), [MCO-MIB], [MCO-SRB], [NASA-SEH], [O1], [ISO-17981], [ISO-11892], [GENCUBE-GCA] (GenCube backbone profile GC-A, `data/profiles/gc-a.yaml`, 15 December 2026), [NPT30-SHEET] (ThrustMe, NPT30-I2 product sheet, 2021), [PATADIA] (TU Delft MSc thesis on reduced thermal modelling of CubeSats); EOSAT-1 configuration files `sim/configs/eosat1/` (eps.yaml, ttc.yaml, payload.yaml, prop.yaml, simulation.yaml, mission.yaml, planning/ground_stations.yaml); analysis script `analysis/ch05_interfaces.py`.

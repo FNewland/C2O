@@ -110,6 +110,23 @@ The session's web-search budget ran out before these could be looked up. Each is
 | RELIABILITY-PY | Documentation of the open-source Python `reliability` library | Ch. 7 and C2O tool cross-check |
 | GIDEP / ESA alerts | Government-Industry Data Exchange Program; ESA/ESCC alert system | Ch. 15 alerts |
 
+## C2. Added in the GenCube review pass (2026-12-15)
+
+Taken from the research files of the GenCube project (15 December 2026), where each was read by text extraction.
+Not re-opened in this pass. Each is to be re-verified (title, issuer, date, identifier) before the edition is
+released, and until then counts as "needed but not yet verified" in the sense of section C.
+
+- **JSC-20793** — NASA Johnson Space Center, *Crewed Space Vehicle Battery Safety Requirements*, JSC 20793 Rev D, March 2017. https://ntrs.nasa.gov/api/citations/20170009182/downloads/20170009182.pdf . Open. Supports: acceptance tests per flight battery (4.2.3), 80 Wh trigger for thermal-runaway propagation evaluation (5.1.5.1), cell-lot screening (6.4.3.3). Ch 8 §8.4.2.
+- **6U-CDS** — Cal Poly, *6U CubeSat Design Specification*, CP-6UCDS-1.0. Not read for this book. Cited only for the existence of clause 3.1.5 (total stored chemical energy at most 100 Wh), which the text marks as to be confirmed in the specification and with the launch provider. Ch 8 (D4-DR-19).
+- **NASA-STD-4003A** — NASA, *Electrical Bonding for NASA Launch Vehicles, Spacecraft, Payloads, and Flight Equipment*, NASA-STD-4003A with Change 1. Open. Supports: bonding classes R (2.5 mΩ), H (0.1 Ω), S (1.0 Ω). Ch 13 §13.8.
+- **ECSS-E-ST-20-07C-R2-DRAFT** — ECSS-E-ST-20-07C Rev.2, draft for review, 26 February 2021. https://ecss.nl/wp-content/uploads/2021/03/ECSS-E-ST-20-07C-Rev.2-DIR1(26February2021).pdf . Open (draft). Supports: bonding stud under 5 mΩ, structure point under 20 mΩ. Ch 13 §13.8, marked to be confirmed against the issued standard.
+- **NPT30-SHEET** — ThrustMe, *NPT30-I2* product sheet, © 2021. https://thrustme.fr/base/stock/ProductBannerFiles/2_thrustme-npt30-i2.pdf . Open. Supports: stated input range 12 to 28 V. Ch 10 (D4-DR-17). To be confirmed against the current datasheet and the vendor ICD.
+- **BOUWMEESTER-2017** — Bouwmeester, J., Langer, M. & Gill, E., "Survey on the implementation and reliability of CubeSat electrical bus interfaces", *CEAS Space Journal* 9, 2017. https://link.springer.com/article/10.1007/s12567-016-0138-0 . Open access. Supports: I²C lock-ups in orbit. Ch 5 §5.3.1.
+- **SXRPUG clause 5.3 and section 6** — SpaceX Rideshare Payload User's Guide: prohibited materials (Ch 12 §12.5.4), RML criterion (Ch 12 §12.6.2). To be confirmed against the guide in force; V2 holds the verified entry.
+- Vendor option-sheet and datasheet statements (inhibit options, hole-tie defaults of 510 kΩ and 1 MΩ, direct or open) in Ch 8 §8.3.3 and Ch 13 §13.8, and the 11 to 28 V range of the S-band transceiver (from the `eps.yaml` comment): vendors are not named in the book; each is to be confirmed against the document in force.
+- The statement that station deployers ask for three inhibits with one in the negative leg (Ch 8 §8.3.2) is to be confirmed against the deployer's interface document; V2 owns the reading.
+- D3's computed doses (Ch 11 §11.2.6) are read from `books/D3-space-environment/analysis/ch06_dose_depth.out.json` and `ch06_sector.out.json`.
+
 ## D. Notes for the editor
 
 - Several ECSS-Q standards were reissued in 2025: ECSS-Q-ST-60C Rev.4, ECSS-Q-ST-60-13C Rev.2 (both 30 April 2025), ECSS-Q-ST-60-15C Rev.1 (20 March 2025), ECSS-Q-ST-80C Rev.2 and ECSS-E-ST-40C Rev.1 (30 April 2025). Any other volume citing an earlier revision should be checked.
