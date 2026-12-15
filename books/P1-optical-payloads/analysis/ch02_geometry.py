@@ -234,6 +234,36 @@ for k, v in terms.items():
     row(f"Knowledge term: {k}", f"{v:.1f}", "m", "aocs.yaml star_tracker" if "ST" in k or "tracker" in k else "ASSUMPTION", "")
 row("Knowledge RSS (with alignment)", f"{rss:.1f}", "m", "", f"{rss/gsd0:.2f} GSD")
 row("Knowledge RSS after in-flight alignment calibration", f"{rss_cal:.1f}", "m", "", f"{rss_cal/gsd0:.2f} GSD")
+# Variants added 2026-12-15 (finding P1-104): the same budget with a coarser tracker and with no
+# tracker. ASSUMPTIONS, not configuration values: (a) a 30 arcsec-class tracker, 30 arcsec across and
+# 200 arcsec about the boresight, the figures one public datasheet states (SOURCES.md AAC-ST200),
+# taken here as 1-sigma, which is pessimistic if the datasheet's 3-sigma label applies; (b) no
+# tracker, attitude knowledge 0.3 deg per axis, the figure one public listing of a magnetometer and
+# sun-sensor unit states (SOURCES.md TENSOR-ADCS-MTQ). Bias, alignment, orbit and time terms as above.
+def knowledge_variant(cross_as, roll_as, with_alignment):
+    t = dict(terms_cal)
+    t["ST noise across boresight (6 arcsec)"] = H0 * 1e3 * cross_as * AS
+    t["ST noise about boresight (40 arcsec) at swath edge"] = half_sw_m * roll_as * AS
+    if with_alignment:
+        t["Imager-to-tracker alignment, uncalibrated (15 arcsec)"] = terms["Imager-to-tracker alignment, uncalibrated (15 arcsec)"]
+    return t, math.sqrt(sum(v * v for v in t.values()))
+t30, rss30 = knowledge_variant(30.0, 200.0, False)
+t30u, rss30u = knowledge_variant(30.0, 200.0, True)
+tnt, rssnt = knowledge_variant(0.3 * 3600, 0.3 * 3600, False)
+R["geo_knowledge_variants"] = {
+    "tracker_30_200_arcsec": dict(across_m=t30["ST noise across boresight (6 arcsec)"],
+                                  about_m=t30["ST noise about boresight (40 arcsec) at swath edge"],
+                                  rss_aligned_m=rss30, rss_aligned_gsd=rss30 / gsd0,
+                                  rss_unaligned_m=rss30u, rss_unaligned_gsd=rss30u / gsd0),
+    "no_tracker_0p3_deg": dict(across_m=tnt["ST noise across boresight (6 arcsec)"],
+                               about_m=tnt["ST noise about boresight (40 arcsec) at swath edge"],
+                               rss_m=rssnt, rss_gsd=rssnt / gsd0),
+    "cross_arcsec_for_2_gsd_alone": 2 * gsd0 / (H0 * 1e3) / AS,
+}
+row("Variant: 30/200 arcsec tracker, across / about boresight", f"{t30['ST noise across boresight (6 arcsec)']:.1f} / {t30['ST noise about boresight (40 arcsec) at swath edge']:.1f}", "m", "ASSUMPTION (AAC-ST200 figures as 1-sigma)", "30/6 x 14.9 = 74.6; 200/40 x 26.6 = 133 by hand")
+row("Variant: 30/200 arcsec tracker, RSS after / before alignment calibration", f"{rss30:.1f} / {rss30u:.1f}", "m", "", f"{rss30/gsd0:.2f} / {rss30u/gsd0:.2f} GSD")
+row("Variant: no tracker, 0.3 deg knowledge, across / about boresight / RSS", f"{tnt['ST noise across boresight (6 arcsec)']:.0f} / {tnt['ST noise about boresight (40 arcsec) at swath edge']:.0f} / {rssnt:.0f}", "m", "ASSUMPTION (TENSOR-ADCS-MTQ listing)", f"{rssnt/gsd0:.0f} GSD")
+row("Across-boresight knowledge that alone uses the 2 GSD of PLR-10", f"{R['geo_knowledge_variants']['cross_arcsec_for_2_gsd_alone']:.1f}", "arcsec", "2 GSD / h", "2 x 13.4 arcsec")
 # free-running clock drift (obdh 12 ppm) along-track error per day
 drift_ppm = None
 def find_key(d, key):

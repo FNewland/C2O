@@ -313,6 +313,24 @@ A pixel's position on the ground is computed from the spacecraft's position, the
 
 **Sanity check.** The small-angle and exact-tangent projections of 0.007° agree to 0.1 m. The about-boresight star-tracker term is the largest after alignment, as expected for a tracker whose weak axis is the imager's yaw axis. Both totals meet PLR-10 (≤ 2 GSD) with knowledge, while the control error alone would leave little margin.
 
+**What the budget assumes about the star tracker.** The whole budget rests on a tracker with 6 arcsec of noise across its boresight, which `aocs.yaml` takes from a named class of unit. That figure has two consequences outside optics. A star tracker with a specified accuracy of 20 arcsec or better is a listed item on Canada's Export Control List (item 1-7.A.4) and on the lists of the other Wassenaar states, so the tracker this budget needs is bought, shipped and documented under export control; L1 works the classification and records that the origin and datasheet values of EOSAT-1's tracker are unverified (finding L1-DR-11). A mission may prefer a coarser tracker that is not listed, or none. Table 2.6 repeats the budget for two alternatives, with every other term unchanged.
+
+**Table 2.6** — Geolocation knowledge at 513 km with a coarser tracker and with none, 1σ (`analysis/ch02_geometry.py`; the attitude figures are assumptions taken from two public product documents and are not configuration values).
+
+| Attitude knowledge | Across boresight (m) | About boresight, swath edge (m) | RSS after alignment calibration |
+|---|---|---|---|
+| EOSAT-1 as configured: 6 and 40 arcsec | 14.9 | 26.6 | 33.7 m (1.01 GSD) |
+| Tracker of 30 and 200 arcsec [AAC-ST200, taken as 1σ] | 74.6 | 133.0 | 153.2 m (4.59 GSD) |
+| No tracker: 0.3° per axis from sun sensors and a magnetometer [TENSOR-ADCS-MTQ] | 2686 | 718 | 2780 m (83 GSD) |
+
+The 30 arcsec unit's datasheet labels its figures 3σ. Taken as 1σ, as in the table, they fail PLR-10 by a factor of 2.3; taken as 3σ they give about a third of 153 m, 51 m or 1.5 GSD, which passes with little margin. The reading of the datasheet decides the result, and the vendor is the one to ask. With no tracker the image is located to a few kilometres. An across-boresight error of 26.9 arcsec uses the whole 2 GSD by itself.
+
+A mission that flies without a listed tracker therefore changes the method. It registers each strip to a coastline or to ground control points in processing, which is how many small imaging missions reach their stated accuracy, and it replaces PLR-10, which excludes ground control points, with a requirement on the registered product and a coarser one on the raw telemetry. Ocean colour makes that harder than land imaging, because open-ocean scenes have no landmarks; strips that begin or end over a coast can carry the correction along the pass. The choice is a mission-level trade between an export-listed unit and a ground-processing step, and it is made with S4 and with the compliance office before the tracker is ordered.
+
+A bought, integrated attitude unit adds a caution. Its datasheet may state pointing "accuracy" without saying whether the number is control or knowledge, one sigma or three, per axis or total, or in which sensor configuration it holds; the two documents used for Table 2.6 differ on every one of those points. Before a geolocation budget uses a vendor's figure, the team asks for the knowledge error per axis at 1σ in the flight configuration, and for the attitude telemetry rate, and records the answers with their document and revision.
+
+*[Source: `analysis/ch02_geometry.py` (variants); AAC-ST200; TENSOR-ADCS-MTQ; L1 Chapter 8 §8.7 for the export entry]*
+
 The budget passes interface requirements to other volumes. S4 must telemeter the estimated attitude at the line rate, or at a rate that can be interpolated to it, and the imager-to-tracker alignment must be calibrated in flight (O1's commissioning cards are the natural place). S6 and S7 must time-tag each line from a GPS-disciplined clock. A free-running clock drifting at 12 ppm accumulates 1.04 s per day, which is 7.3 km of along-track error a day; without discipline, geolocation would fail within minutes of the last time correction.
 
 Expressed the other way round, as Problem 2.7 asks, a 1 km geolocation requirement needs pointing knowledge of 0.112° at nadir, and 1 GSD needs 0.00373° (13.4 arcsec). The manual's 0.1° "full quality" threshold (06 §2.4) corresponds to 895 m on the ground, 26.8 GSD: acceptable for a 1 km product, far too coarse for a 33 m one. Chapter 7 separates the attitude-quality table into its pointing, stability and knowledge parts.
@@ -355,4 +373,4 @@ EOSAT-1 is a pushbroom: four 8192-pixel lines read together, the orbital motion 
 
 ## Sources cited in this chapter
 
-PLANET-SPECS, SIMERA-TS100, KNIGHT2014, HAWKEYE, KAY2009 (full entries, with URLs and the dates they were checked, in `SOURCES.md`). Volumes of this series cited by number: D1, *Concurrent Spacecraft Design*; O1, *Spacecraft Mission Operations*; S4, *Attitude Determination and Control*; S5, *Orbit Determination, Control and Propulsion*; S6, *Onboard Computers and FPGAs*; S7, *Flight Software*. EOSAT-1 configuration files and simulator models are cited where used.
+PLANET-SPECS, SIMERA-TS100, KNIGHT2014, HAWKEYE, KAY2009, AAC-ST200, TENSOR-ADCS-MTQ (full entries, with URLs and the dates they were checked, in `SOURCES.md`). Volumes of this series cited by number: D1, *Concurrent Spacecraft Design*; O1, *Spacecraft Mission Operations*; S4, *Attitude Determination and Control*; S5, *Orbit Determination, Control and Propulsion*; S6, *Onboard Computers and FPGAs*; S7, *Flight Software*; L1, *Space Law, Licensing and Export Control*. EOSAT-1 configuration files and simulator models are cited where used.

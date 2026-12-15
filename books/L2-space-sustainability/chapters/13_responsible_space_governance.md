@@ -52,16 +52,18 @@ The law sets who must act and with what authority; the engineering sets what act
 
 ### 13.2.1 Canada
 
-Canada regulates the radio side of a satellite through ISED's spectrum licence and the Earth-observation side through the Remote Sensing Space Systems Act; O1 Chapter 19 sets out both for EOSAT-1 [O1, §19.4.1]. Since April 2026 the debris conditions of the spectrum licence are those of ISED's decision SMSE-009-26 [ISEDSMSE00926]. Four of its decisions concern an operator like EOSAT-1's.
+Canada regulates the radio side of a satellite through ISED's spectrum licence and the Earth-observation side through the Remote Sensing Space Systems Act; O1 Chapter 19 sets out both for EOSAT-1 [O1, §19.4.1]. Since April 2026 the debris conditions of the spectrum licence are those of ISED's decision SMSE-009-26 [ISEDSMSE00926]. The decisions that reach an operator like EOSAT-1's through the conditions of its licence are these; Chapter 4 lists the ones that are requirements of the application (D1, D6 to D9, D14 and D15).
 
 - **D4 and D5** require every licensee to register with a space situational awareness service for the operational life of the satellite and to keep its orbit data and contact details current.
 - **D10** requires LEO licensees to de-orbit their satellites as soon as practicable and no later than five years after the end of the satellite's operational life.
 - **D11** requires applicants to demonstrate at least a 90 % probability of successful disposal for each satellite.
-- **D19** applies the updated conditions to satellites launched two years or more after the decision, that is from about April 2028.
+- **D19** applies the updated conditions to satellites launched two years after the decision's publication, that is from 1 April 2028 by the header date or 23 June 2028 by the date the page was modified (L1 §12.2.4).
 
-*[Source: ISEDSMSE00926, Decisions D4, D5, D10, D11 and D19; D19 as summarised in O1 §19.4.1]*
+*[Source: ISEDSMSE00926, Decisions D4, D5, D10, D11 and D19, read on 15 December 2026]*
 
 ISED defines the end of operational life as the point at which a satellite has completed its mission, depleted its fuel, or suffered an unrecoverable anomaly or catastrophic failure [O1, §19.3]. The five-year clock therefore starts at an event the operator declares, which gives the end-of-life review of Chapter 15 a regulatory as well as a technical role.
+
+These conditions may not stay in the spectrum licence. In October 2026 ISED opened a consultation on a possible Canadian Space Act (*Consultation on Legislative and Regulatory Modernization for Space Activities*, SPB-007-26), with comments due by 21 December 2026. Under its comprehensive option the requirements for debris mitigation, collision avoidance and end-of-life disposal would move from spectrum licences into the new Act, a single licence would cover a mission, and ISED would have clear authority to impose liability and insurance requirements; the existing processes continue until the new ones are set up [ISEDSPB00726]. It is a consultation paper, and no bill had been introduced on 15 December 2026. L1 Chapter 9 follows it. For the sustainability case the consequence is small: the analyses stay the same, and the licence that asks for them may change.
 
 ### 13.2.2 The United States
 
@@ -82,7 +84,7 @@ Three instruments now share a five-year number and differ in almost everything e
 | Clock starts at | End of mission | End of mission (orbital lifetime after disposal) | End of mission | End of operational life (completion, fuel depleted or unrecoverable failure) |
 | Probability of successful disposal | ≥ 0.90, goal 0.99 | > 0.90; > 0.95 for large constellations | Not part of the five-year rule | ≥ 0.90 per satellite |
 | Statistical basis of the lifetime | Not prescribed | Probabilistic lifetime, 50th percentile for small spacecraft | Not prescribed | Not prescribed |
-| Applies to | Agency members' missions, by adoption | ESA missions | Launches after 29 Sep 2024 | Launches from about April 2028 |
+| Applies to | Agency members' missions, by adoption | ESA missions | Launches after 29 Sep 2024 | Launches from April or June 2028 (L1 §12.2.4) |
 
 *[Sources: IADC2025 §5.3.2; ESSBSTU007 §5.4.1.1, §5.4.2.3; ESACubeSatSDM2025 (50th percentile for small spacecraft); FCC2274; ISEDSMSE00926 D10, D11, D19]*
 
@@ -288,6 +290,7 @@ The dates use the configuration's × 0.35 solar-minimum case. Chapter 3's schedu
 - [FCC2274] Federal Communications Commission, *Space Innovation; Mitigation of Orbital Debris in the New Space Age*, Second Report and Order, FCC 22-74, 29 September 2022.
 - [IADC2025] Inter-Agency Space Debris Coordination Committee, *IADC Space Debris Mitigation Guidelines*, IADC-02-01 Rev. 4, January 2025.
 - [ISEDSMSE00926] Innovation, Science and Economic Development Canada, *Decision on Changes to Licensing Requirements and Conditions of Licence for Space Debris Mitigation*, SMSE-009-26, April 2026.
+- [ISEDSPB00726] Innovation, Science and Economic Development Canada, *Consultation on Legislative and Regulatory Modernization for Space Activities*, SPB-007-26, October 2026.
 - [Johnson2011] Johnson, N. L., "Space Debris Mitigation Guidelines", Symposium on Small Satellite Programmes for Sustainable Development, Graz, 2011, NTRS 20110014989.
 - [KesslerAnzMeador2001] Kessler, D. J., Anz-Meador, P. D., "Critical Number of Spacecraft in Low Earth Orbit", *Proc. 3rd European Conference on Space Debris*, ESA SP-473, 2001.
 - [Letizia2025SDC9] Letizia, F., et al., "Lessons Learnt from the First 18 Months of ESA's New Space Debris Mitigation Policy", *Proc. 9th European Conference on Space Debris*, Bonn, 2025.

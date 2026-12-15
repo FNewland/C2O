@@ -48,7 +48,7 @@ For a payload customer, the 1 × 10⁻⁴ collective risk is the same number as 
 
 ### 9.1.3 Bill C-28, the *Canadian Space Launch Act*
 
-Bill C-28 (45th Parliament, 1st session), *An Act to amend the Aeronautics Act and other Acts*, short title *Canadian Space Launch Act*, received first reading on 21 April 2026 and second reading on 26 November 2026, when it was referred to the Standing Committee on Transport, Infrastructure and Communities; committee stage had not started on 1 December 2026 [CA-C28]. The interval between first and second reading was 219 days.
+Bill C-28 (45th Parliament, 1st session), *An Act to amend the Aeronautics Act and other Acts*, short title *Canadian Space Launch Act*, received first reading on 21 April 2026 and second reading on 26 November 2026, when it was referred to the Standing Committee on Transport, Infrastructure and Communities; committee stage had not started on 1 December 2026, and the bill's page still recorded no committee activity when it was read again on 15 December 2026 [CA-C28]. The bill is pending law: nothing in it binds anyone until Royal Assent and a coming-into-force date. The interval between first and second reading was 219 days.
 
 The Library of Parliament's preliminary legislative summary of 12 May 2026 describes what the bill would do [LOP-C28]:
 
@@ -67,6 +67,23 @@ The summary gives no insurance amounts, no penalties and no coming-into-force pr
 *[Source: TC-2023; TC-LAUNCH-REQ; CA-C28; LOP-C28; dates from `analysis/ch09_regimes.json`; figure `figures/scripts/fig_L1_09_1_c28_timeline.py`]*
 
 An engineer planning a mission for 2027 or 2028 should count the steps still ahead. Before a Canadian launch permit exists, the bill must complete committee study, report stage and third reading in the House, pass the Senate, receive Royal Assent and be brought into force, and the regulations that define which activities need a permit must be made. None of those steps had a date on 1 December 2026. A launch campaign that depends on a domestic site should carry Bill C-28's progress as a schedule risk with a named owner, and EOSAT-1's reference launch (a US rideshare, series baseline) does not depend on it.
+
+
+### 9.1.4 A possible Canadian Space Act
+
+Bill C-28 covers launch and re-entry. What a Canadian spacecraft does in orbit has no statute of its own: the conditions come through the spectrum licence (Chapters 5 and 12) and, for an imager, the RSSSA (Chapter 7). In October 2026 ISED opened the *Consultation on Legislative and Regulatory Modernization for Space Activities* (SPB-007-26), announced by a news release of 22 October 2026, with comments due by 21 December 2026 [ISED-SPB-007-26; ISED-NR-2026-10-22]. It is a consultation paper. No bill had been introduced on 15 December 2026.
+
+The paper asks about a Space Act that would complement the launch statute. As read on 15 December 2026, its main proposals are these.
+
+- **One licence per mission.** ISED is considering a single licence for a space mission, with requirements written as outcomes over the mission's life (para. 55).
+- **Space-operations conditions leave the spectrum licence.** Debris mitigation, collision avoidance and end-of-life disposal would be requirements of the Act, and spectrum licences would deal with spectrum management only (paras 40–41, 78).
+- **Liability, insurance and indemnification.** The paper proposes clear authority to impose such requirements on operators (para. 66), which would close the in-orbit gap that Chapter 10 describes.
+- **Remote sensing.** Under the comprehensive option the activities now regulated by the RSSSA would come under the new Act; under a targeted option the RSSSA would stay (paras 38, 51).
+- **Transition.** The existing processes under the *Radiocommunication Act* and the RSSSA continue until the new regulations and licensing policies have been consulted on and set up, with grandfathering and phasing-in under consideration (paras 43–44).
+
+For a mission planned today the consultation changes no filing, date or condition in this book. It is carried, like Bill C-28, as pending law in the risk register. A mission that would be licensed late in the decade should expect that its debris, collision-avoidance, insurance and remote-sensing obligations may arrive through one mission licence, and should keep the evidence for them (Chapters 7, 10 and 12) in a form that does not depend on which licence asks for it.
+
+*[Source: ISED-SPB-007-26, as read on 15 December 2026; ISED-NR-2026-10-22]*
 
 ---
 
@@ -205,7 +222,7 @@ Table 9.2 sets out the comparison as text, with the numbers an engineer plans ag
 | Casualty risk | Stated in the RSSSA disposal plan (Schedule 1 item 12); 1 × 10⁻⁴ for launch (TC) | Zero for the streamlined route (§25.122(c)(8)) | Not stated in CAP2602 for orbital licences |
 | In-orbit third-party insurance | None found in the instruments reviewed | None among the §25.122 certifications | €60 m baseline under the OSA; waiver possible for low-risk missions |
 | Indemnity to the State | Required from launch operators (TC); no general instrument found for satellite operators | Launch: Part 440 regime; satellite: not in §25.122 | OSA s. 10; SIA s. 36, limit stated in every SIA licence since February 2026 |
-| Fee | ISED fee order (not quantified here) | Not quantified here | £6 500 per orbital licence |
+| Fee | ISED fees page, 2026–27: $327.13 minimum per assigned band a year (Chapter 5 §5.3.5) | Not quantified here | £6 500 per orbital licence |
 | Lead time before launch | ISED application 186 days; RSSSA application 240 days (NUMBERS.md H5) | NOAA decision 60 days; FAA MPL determination 90 days after a complete request | 6 months (181 days) standard; 12 months (365 days) novel |
 
 *[Source: as cited in each cell; lead times from `analysis/ch09_regimes.py` block C, taking the licence date as T-0 = 2026-08-20]*
@@ -364,7 +381,7 @@ The verification methods for a regime comparison are the same as for any regulat
 
 - **Numerical criteria** (lifetime, casualty probability, collision probability, dimensions, mass, PFD) are verified by analysis with the regulator's accepted tool where one is named (NASA's debris software for the FCC; DAS, DRAMA or MASTER for ISED, Chapter 12) and recorded with the inputs and the solar-activity assumption.
 - **Procedural requirements** (lead times, fees, insurance evidence, indemnity) are verified by inspection of the dated instrument, with the version and the date read recorded in the compliance register. A rule whose "as of" date is more than twelve months old is re-read before it is relied on (TOOLS.md §2.3).
-- **Pending law** (Bill C-28, the EU Space Act) is carried in the risk register, with a named owner who checks its status at each review.
+- **Pending law** (Bill C-28 at committee since 26 November 2026; ISED's Space Act consultation, closing 21 December 2026; ISED's 2 GHz framework, intended for spring 2027; the EU Space Act) is carried in the risk register, with a named owner who checks its status at each review.
 - **The launch provider's evidence package** is verified by the provider's acceptance, recorded as a dated deliverable.
 
 ---

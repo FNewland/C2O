@@ -240,6 +240,11 @@ Script: `analysis/ch05_filing.py` (run 2026-12-03; output `ch05_filing.json`). I
 | 18-month slip: T-0 2028-02-20; ISED app 2027-08-18; operational 2027-12-22; RSSSA 2027-06-25; 3.50 yr used / 3.50 left of 7; 41 d before D19; max slip 19 months | — | C | as above | 20-month slip (2028-04-20) is bound: checked |
 | Problem 5.2 dates (2027-03-15, 2028-11-30) | date | C | as above | — |
 | E-5 caps −21.8 / −12.2 / −9.2 dBW | dBW | C | H3 caps 6.6 / 60.4 / 120.5 mW | 10 log10(0.0066) = −21.8 |
+| ISED fees 2026–27 (read 2026-12-15): $136.13 per MHz; minimum $327.13 per assigned band; developmental and amateur $327.13; earth station > 1 to 3.4 GHz $109.04 per MHz; earth station minimum $174.47 | $ | R | ISED-FEES-26 | 2023–24 minimum $300.00 on the same page |
+| Fee break-even bandwidth 2.403 MHz (text: 2.40) | MHz | C | 327.13 / 136.13 | 2.403 × 136.13 = 327.12 by hand |
+| Band fee at 100 kHz: $13.61 by the megahertz, charged $327.13; at 500 kHz $327.13; at 5 MHz $680.65 (2.08 × minimum) | $ | C | max(136.13 × B, 327.13) | 5 × 136.13 = 680.65 by hand |
+| Space station fee: 3 bands $981.39; 2 bands $654.26 | $ | C, A (band count assumed; to be confirmed with ISED) | 3 × 327.13; 2 × 327.13 | — |
+| Earth station licence and site approval back-schedule: 77 + 49 = 126 d before 2026-06-21 gives 2026-02-15 | date | C, A (periods in sequence assumed) | ISED-CPC-2-6-01 §10; A5 | same day as B2 (126 d) |
 
 ### From `analysis/NUMBERS_ch06.md` (Chapter 6)
 

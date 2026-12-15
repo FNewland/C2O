@@ -214,7 +214,7 @@ The primary product is the decoded-record stream: one 48-byte record per message
 
 Latency is set by the ground network and the downlink plan. Worked Example 6.3 gives the physical lower bound: a median of 13.5 min after detection for a record from anywhere and zero for a record from the Beaufort Sea, if the next pass is used for AIS. Users of fisheries and environmental products accept hours; search and rescue and maritime security want minutes. A mission that wants to serve the second group plans AIS playback on every pass and keeps LOW-rate downlink of the most recent records as the default.
 
-AIS messages are broadcast openly for safety, but the aggregated picture has commercial and security value. Data policy, licensing of a receive-only payload and the handling of personal information (small vessels can identify their owners) are treated in Chapter 15 and L1, *Space Law, Licensing and Export*.
+AIS messages are broadcast openly for safety, but the aggregated picture has commercial and security value. Data policy, licensing of a receive-only payload and the handling of personal information (small vessels can identify their owners) are treated in Chapter 1 §1.4.3, Chapter 15 and L1, *Space Law, Licensing and Export*.
 
 ---
 

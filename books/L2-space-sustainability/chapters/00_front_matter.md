@@ -47,6 +47,10 @@ Every computed number in the book is produced by a script in the volume's `analy
 
 Every reference was looked up and confirmed against its source, and the volume cites open material: IADC and UN guidelines, ECSS standards, ESA requirements and handbooks, NASA reports, regulators' published decisions, treaties, open-access papers and public reports. `SOURCES.md` records each with its URL, the date it was checked and what it supports. Closed sources, among them ISO 24113 and several journal papers, appear only as further reading, and nothing is drawn from them. Regulatory content is described as published on the date checked; nothing in the book is legal advice.
 
+<!-- legal-notice:v1 -->
+Notice. This material is provided for education. Its statements about law, licensing, spectrum, export control and other regulatory matters give the author's understanding on the date of writing. They are not legal advice, they are not guaranteed to be correct or current, and no legal or export-control office has reviewed them. Before acting on any of them, read the current text of the law or procedure and confirm with the authority concerned.
+<!-- /legal-notice:v1 -->
+
 ### Conventions
 
 The book uses SI units, ECSS terminology with the NASA equivalent given once, and UK spelling as in D1 and O1. Altitudes are above the WGS 84 equatorial radius, as in the configuration's Δv formula; lifetimes are given at mean solar activity and in the configuration's solar-minimum case, and as percentiles where an ensemble was run. Configuration keys, telemetry parameters, commands and card identifiers are EOSAT-1 identifiers, printed in a fixed-width face (`prop.yaml`, `0x0B0C`, NOM-014), and are not translated.

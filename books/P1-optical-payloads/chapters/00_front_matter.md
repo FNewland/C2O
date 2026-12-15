@@ -35,6 +35,14 @@ The instrument this book designs is EOSAT-1's ocean-colour imager. The configura
 
 Every EOSAT-1 number in this book comes from the simulator configuration frozen for this edition (`sim/configs/eosat1/`), from the series baseline of shared values, from an extension recorded in the volume's `EOSAT1_EXTENSIONS.md`, or from a calculation on them. Every computed number is produced by a Python script in the volume's `analysis/` folder and recorded, with its inputs and an independent check (a limiting case, a second method, a dimensional check or a published benchmark), in the number logs: `NUMBERS.md` for the six headline results H1–H6 that the whole book rests on, and `analysis/NUMBERS_chNN.md` for each chapter. Source lines under paragraphs, tables and figures name the script or the configuration file. Inputs that are assumptions are labelled as such where they are used.
 
+### Regulatory statements
+
+An imager that looks at the Earth brings its operator under remote-sensing law, and its parts and data under export control. The book says so where the design meets those rules (Chapters 1, 2, 5 and 11) and leaves the rules themselves to L1, *Space Law, Licensing and Export Control*.
+
+<!-- legal-notice:v1 -->
+Notice. This material is provided for education. Its statements about law, licensing, spectrum, export control and other regulatory matters give the author's understanding on the date of writing. They are not legal advice, they are not guaranteed to be correct or current, and no legal or export-control office has reviewed them. Before acting on any of them, read the current text of the law or procedure and confirm with the authority concerned.
+<!-- /legal-notice:v1 -->
+
 ### Conventions
 
 The book uses SI units and British/Canadian spelling, with radiance in W m⁻² µm⁻¹ sr⁻¹ as the IOCCG reports use it. ECSS terminology is used throughout, with the NASA equivalent given once in Appendix D. Parameter names (such as `payload.fpa_temp`), parameter identifiers (such as 0x0601) and command mnemonics (such as `PAYLOAD_CAPTURE`) are EOSAT-1 identifiers and are printed in a monospace face. Commissioning cards are cited by their simulator identifiers (for example COM-012), as printed in O1. Extensions are marked [EXTENSION X-nn] where first used, and design-review findings carry identifiers of the form P1-DR-nn, listed in Appendix F.

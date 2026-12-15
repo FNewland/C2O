@@ -211,6 +211,31 @@ for lab, d in (("2027-03-15", dt.date(2027, 3, 15)), ("2028-11-30", dt.date(2028
                   "bound_by_D19": d >= d19["header"]}
 out["C5.6"] = probs
 
+# ---------------------------------------------------------------- C5.7 ISED fees, fee year 2026-27
+# Amounts read on 2026-12-15 from ISED's "Spectrum and telecommunications fees" page (SOURCES.md, ISED-FEES-26).
+# Rules (minimum applies when the per-MHz fee is lower) from SMSE-008-22, Decision D16.
+FEE_PER_MHZ = 136.13        # $ per MHz of assigned space station spectrum
+FEE_MIN_BAND = 327.13       # $ minimum per assigned frequency band (also the flat developmental / amateur fee)
+ES_FEE_PER_MHZ_1_3G4 = 109.04   # $ per MHz, site-approved earth station, > 1 GHz and <= 3.4 GHz
+ES_FEE_MIN = 174.47         # $ earth station minimum / developmental / amateur
+def ss_fee(mhz):
+    return round(max(FEE_PER_MHZ * mhz, FEE_MIN_BAND), 2)
+out["C5.7"] = {
+    "fee_year": "2026-27",
+    "breakeven_MHz": round(FEE_MIN_BAND / FEE_PER_MHZ, 3),
+    "per_MHz_fee_100kHz": round(FEE_PER_MHZ * 0.1, 2),
+    "band_fee_100kHz": ss_fee(0.1),
+    "band_fee_500kHz": ss_fee(0.5),
+    "band_fee_5MHz": ss_fee(5.0),
+    "ratio_5MHz_to_minimum": round(ss_fee(5.0) / FEE_MIN_BAND, 2),
+    "space_station_3_bands": round(3 * FEE_MIN_BAND, 2),     # assumed: S uplink, S downlink, UHF beacon
+    "space_station_2_bands": round(2 * FEE_MIN_BAND, 2),     # if the S-band pair counts once
+    "earth_station_per_MHz_fee_100kHz": round(ES_FEE_PER_MHZ_1_3G4 * 0.1, 2),
+    "earth_station_minimum": ES_FEE_MIN,
+}
+assert out["C5.7"]["band_fee_100kHz"] == out["C5.7"]["band_fee_500kHz"] == FEE_MIN_BAND
+assert abs(out["C5.7"]["breakeven_MHz"] * FEE_PER_MHZ - FEE_MIN_BAND) < 0.05
+
 # PFD figures for the API sheet (from H3), at NOMINAL and with the E-5 caps
 h3 = BASE["H3"]
 out["API_PFD"] = {

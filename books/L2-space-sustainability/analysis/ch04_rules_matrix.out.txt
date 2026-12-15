@@ -83,5 +83,13 @@
       "margin_3yr_m_s": -5.9,
       "margin_3yr_blowdown_m_s": -7.0
     }
+  },
+  "R6": {
+    "D6_gt10cm_limit_over_screening": 1379,
+    "D6_lt10cm_limit_over_screening": 275.5,
+    "D6_gt10cm_limit_over_screening_tumbling_area": 450,
+    "D9_smallest_dimension_m": 0.1,
+    "D9_margin_mm": 0.0,
+    "D15_apogee_below_trigger_km": 70.0
   }
 }

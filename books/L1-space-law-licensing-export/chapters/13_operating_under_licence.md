@@ -41,7 +41,7 @@ Table 13.1 lists the conditions of EOSAT-1's two Canadian licences that act duri
 | Coordination and ITU charges | N2 s. 10 | Pay ITU cost recovery; take part in coordination; follow mitigation ISED imposes | Calendar; interference procedure (§13.4) | Mission manager |
 | Debris mitigation | N2 s. 15 | Follow the disposal plan; notify ISED of removal | Flight rule FR-5; NOM-014; EOL-003 Step 7 | Flight dynamics |
 | SSA | N2 s. 16 | Register; keep ephemerides and contacts current; respond to alerts; 24/7 contact | SSA card (Chapter 12, Problem 3); roster | Flight dynamics |
-| Earth stations | N2 s. 18 | Canadian earth stations licensed before operating | Station licences (Iqaluit, Inuvik) | Ground segment |
+| Earth stations | N2 s. 18 | Canadian earth stations licensed before operating | Station licences and site approvals under CPC-2-6-01 (Iqaluit, Inuvik; Chapter 5 §5.3.4) | Ground segment |
 | Event reports | N2 s. 19, 19.1 | Report contact and control changes immediately; report service risks, loss of control, safety dangers or security breaches as soon as feasible, then in writing within 21 days | Anomaly procedure (§13.2.3) | Flight director |
 | Annual report | N2 s. 19.2 | By 31 March: after launch, confirm compliance; NGSO list next year's replacement or de-orbit plans | Calendar | Mission manager |
 | Decommissioning | N2 s. 19.3 | Six months' notice before decommissioning or de-orbit; final debris report within 60 days | Calendar; EOL-003 | Flight director |

@@ -41,6 +41,14 @@ The book is written for final-year undergraduates, graduate students and early-c
 
 Each chapter opens with its recommended background and learning objectives and closes with a summary and problems with numerical answers. A reader who wants to follow one payload from start to finish can read Chapters 1–7 and 14–15, which carry the running example below. Chapters 9–13 can be read in any order after Part I.
 
+### Regulatory statements
+
+RF payloads meet the law at several points: spectrum allocations and licences, the rules on receiving other people's signals, remote-sensing licensing and export control. The book says where a design decision meets them (Chapters 1, 8, 10 and 15 and Appendix D) and leaves the rules themselves to L1, *Space Law, Licensing and Export Control*.
+
+<!-- legal-notice:v1 -->
+Notice. This material is provided for education. Its statements about law, licensing, spectrum, export control and other regulatory matters give the author's understanding on the date of writing. They are not legal advice, they are not guaranteed to be correct or current, and no legal or export-control office has reviewed them. Before acting on any of them, read the current text of the law or procedure and confirm with the authority concerned.
+<!-- /legal-notice:v1 -->
+
 ### The flight example: EOSAT-1 and EOSAT-1/AIS
 
 Every volume of the series uses EOSAT-1, a 6U Earth-observation CubeSat in a 513 km sun-synchronous orbit at 97.39° inclination, with a dry mass of 12.0 kg and a wet mass of 12.378 kg, an ocean-colour imager, S-band TT&C on a three-rung downlink (1, 16 and 128 kbit/s), a UHF beacon, a 100 Wh battery on a 28.8 V bus, and five high-latitude ground stations. It is flown on the author's open-source simulator, and its configuration is the source of every EOSAT-1 number in the book.
