@@ -240,6 +240,8 @@ export function MissionWizard() {
             conops_summary: '',
           },
           choice_rationale: Object.fromEntries(Object.entries(choiceReasons).filter(([, v]) => (v ?? '').trim())),
+          // a new design defaults to the measured board-to-structure conductance, with its warning (ruling 9, Dec 2026)
+          thermal_defaults: 'measured',
         }),
       })
       if (!studyRes.ok) { void showAlert(i18n.t('Failed to create study')); return }

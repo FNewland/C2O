@@ -27,6 +27,8 @@ from typing import Any, Callable, Iterable
 SPEC_KEYS: tuple[str, ...] = (
     "category", "form_factor", "interfaces", "operating_temp_c", "survival_temp_c",
     "dimensions_mm", "frequency_band", "deployment", "power_modes_w",
+    # GenCube link and data-completeness flags (second KB source); a new upload changes the hash
+    "gencube_ref", "completeness", "ports", "i2c_address", "thermal_class", "grounding_class",
 )
 
 
@@ -41,6 +43,13 @@ def find_kb_part(kb_id: str) -> dict | None:
     (``read_yaml_cached``), so an edited part is still seen at once (staleness, rule 13)."""
     from spacecdf_common.config.loader import read_yaml_cached
     d = kb_dir()
+    if kb_id and str(kb_id).startswith("gencube:"):
+        # a part record of the GenCube core (second KB source); None when the core is not installed
+        try:
+            from spacecdf_kb.sources import core_source
+            return core_source().get(str(kb_id))
+        except Exception:  # noqa: BLE001 — the core is optional
+            return None
     if not kb_id or not d.exists():
         return None
     for f in sorted(d.glob("*.yaml")):

@@ -22,6 +22,7 @@ components:
     notes: Industry-standard deployer, most launched CubeSat deployer worldwide
 
   - id: dep-isis-quadpack
+    review: {status: to_confirm, document: "ISISPACE QuadPack brochure", note: "research reads 6.6 to 8.1 kg; the record holds 4.0 kg"}
     name: QuadPack
     manufacturer: ISISPACE
     category: deployer
@@ -39,6 +40,10 @@ components:
       interface: CDS_compliant
 
   - id: dep-exolaunch-exa
+    # Part name not found in the research of December 2026 (15e, K-09 / K-14): hidden from part
+    # lists by default (owner ruling 7); kept here so that stored studies still resolve the id.
+    name_unconfirmed: true
+    review: {status: to_confirm, document: "the maker's current catalogue", note: "'EXApod' was not found; the Exolaunch dispenser is the EXOpod"}
     name: EXApod
     manufacturer: Exolaunch
     category: deployer

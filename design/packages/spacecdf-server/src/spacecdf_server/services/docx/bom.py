@@ -167,6 +167,14 @@ def _render_bom_docx(bom_data: dict[str, Any]) -> bytes:
         _render_formatted_table(doc, exp_headers, exp_rows)
     else:
         doc.add_paragraph("No items with export control restrictions identified.")
+    # Shared legal notice (owner ruling 2, 15 December 2026): the BOM carries export content.
+    from spacecdf_common.legal_notice import LEGAL_NOTICE_EN, LEGAL_NOTICE_FR
+    notice = bom_data.get("legal_notice") or {}
+    for text in (notice.get("en") or LEGAL_NOTICE_EN, notice.get("fr") or LEGAL_NOTICE_FR):
+        para = doc.add_paragraph()
+        run = para.add_run(text)
+        run.font.size = Pt(9)
+        run.font.italic = True
 
     # Write to bytes
     buffer = io.BytesIO()

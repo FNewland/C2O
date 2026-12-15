@@ -21,6 +21,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from typing import Any
+from spacecdf_common.legal_notice import legal_notice, legal_notice_block
 from spacecdf_common.physics.constants import R_EARTH_KM as _RE_SHARED_KM
 
 INPUT = "[APPLICANT INPUT REQUIRED]"
@@ -80,7 +81,10 @@ def _doc(kind: str, sx, sections: list[dict], key: dict | None = None, title: st
     return {"kind": kind, "title": title or t, "authority": auth, "standard": std,
             "study_id": sx.study_id, "study_name": sx.study_name, "mission_name": _mission_name(sx),
             "generated": _now(), "lang": sx.lang, "sections": sections, "open_items": opens,
-            "to_be_confirmed": [x["text"] for x in (lic.get("to_be_confirmed") or [])], "key": key or {}}
+            "to_be_confirmed": [x["text"] for x in (lic.get("to_be_confirmed") or [])], "key": key or {},
+            # shared legal notice (owner ruling 2, 15 December 2026): in the document's language,
+            # with both texts for clients that switch language without a new request
+            "notice": legal_notice(sx.lang), "legal_notice": legal_notice_block(sx.lang)}
 
 
 def _mission_name(sx) -> str:
@@ -100,9 +104,17 @@ def _ff(sx) -> str:
 
 
 def _dims(ff: str) -> str:
-    sizes = {"1U": "10 x 10 x 11.35 cm", "1.5U": "10 x 10 x 17 cm", "2U": "10 x 10 x 22.7 cm",
-             "3U": "10 x 10 x 34.05 cm", "6U": "10 x 22.6 x 34.05 cm", "12U": "22.6 x 22.6 x 34.05 cm"}
-    return sizes.get(ff, "")
+    """Outer envelope in cm, read from the same form-factor table as the CDS checks.
+
+    The table (``CDS_SPECS``) holds X, Y, Z in mm; the 6U and 12U length is 366.0 mm (CubeSat Design
+    Specification Rev 14.1), so a licence brief cannot print a length the stack builder did not use.
+    """
+    from spacecdf_common.models.cubesat_standards import CDS_SPECS
+    dims = (CDS_SPECS.get(ff) or {}).get("dimensions_mm")
+    if not dims:
+        return ""
+    x, y, z = sorted(float(v) for v in dims[:2]) + [float(dims[2])]
+    return " x ".join(f"{v / 10.0:g}" for v in (x, y, z)) + " cm"
 
 
 def _orbit_type(defn: dict, orb: dict) -> str:

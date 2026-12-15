@@ -35,7 +35,8 @@ class PowerAgent(DesignAgent):
         if eq_id and hasattr(state, 'kb') and state.kb is not None:
             component = state.kb.get_component(category, eq_id)
             if component:
-                return component.__dict__
+                # KB records are plain dicts (KnowledgeBase.get_component returns a copy)
+                return dict(component) if isinstance(component, dict) else dict(vars(component))
         return None
 
     def output_parameters(self) -> list[str]:

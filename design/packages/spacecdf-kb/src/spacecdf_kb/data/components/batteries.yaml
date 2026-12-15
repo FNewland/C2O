@@ -4,6 +4,10 @@
 
 components:
   - id: bat-gom-nanopow-p31u
+    # Part name not found in the research of December 2026 (15e, K-09 / K-14): hidden from part
+    # lists by default (owner ruling 7); kept here so that stored studies still resolve the id.
+    name_unconfirmed: true
+    review: {status: to_confirm, document: "the maker's current catalogue", note: "'NanoPower P31u' is GomSpace's EPS board, not a battery"}
     name: NanoPower P31u
     manufacturer: GomSpace
     category: battery
@@ -195,6 +199,7 @@ components:
     notes: Single cell; widely used in ESA mission battery packs
 
   - id: bat-gom-nanopow-bp4
+    gencube_ref: gomspace.nanopower-bp4
     name: NanoPower BP4
     manufacturer: GomSpace
     category: battery
@@ -224,6 +229,10 @@ components:
       - https://gomspace.com/UserFiles/Subsystems/datasheet/gs-ds-nanopower-bp4_(DS_-_1013024_-_1_-_31)_-_1.pdf
 
   - id: bat-gom-nanopow-bp8
+    # Part name not found in the research of December 2026 (15e, K-09 / K-14): hidden from part
+    # lists by default (owner ruling 7); kept here so that stored studies still resolve the id.
+    name_unconfirmed: true
+    review: {status: to_confirm, document: "the maker's current catalogue", note: "'NanoPower BP8' was not found among GomSpace products"}
     name: NanoPower BP8
     manufacturer: GomSpace
     category: battery

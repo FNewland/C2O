@@ -6,8 +6,8 @@ constraints. Used for interface compatibility checking and volume
 budget validation.
 
 References:
-  - Cal Poly CubeSat Design Specification (CDS) Rev 14
-  - PC/104 Specification
+  - Cal Poly CubeSat Design Specification (CDS) Rev 14.1
+  - GenCube neutral profile GC-A for the stack connector's common pins
   - ISIPOD Interface Control Document
   - CubeSat standard practices (de facto)
 """
@@ -93,26 +93,62 @@ CDS_SPECS: dict[str, dict[str, Any]] = {
     },
 }
 
-# PC/104 connector pinout (simplified — 104 pins total)
+# CubeSat stack connector ("PC/104" in CubeSat usage).
+#
+# The CubeSat stack borrows the board outline and the stacking arrangement of the PC/104 embedded
+# standard. It does not carry that standard's bus or its supply rails: the pin functions are set by
+# each vendor and differ between product lines. The only pins this table names are the common pins
+# of the GenCube neutral profile GC-A (gencube data/profiles/gc-a.yaml, owner ruling of
+# 15 December 2026). Every other pin is open until a part record or the team defines it. No vendor
+# pin table is held here.
 PC104_STANDARD = {
-    "connector_type": "PC/104 (ISA bus subset)",
+    "connector_type": "CubeSat stack connector: two 2x26 stack-through headers, H1 and H2",
+    "description": {
+        "en": "Two stack-through headers, H1 and H2, each with two rows of 26 pins at 2.54 mm pitch "
+              "(104 pins), pass through every board of the stack. Only the common pins of the GenCube "
+              "neutral profile GC-A are named here; every other pin is vendor-defined and stays open "
+              "until a part record or the team defines it.",
+        "fr": "Deux connecteurs traversants, H1 et H2, comptant chacun deux rangées de 26 broches au pas "
+              "de 2,54 mm (104 broches), traversent chaque carte de l’empilement. Seules les broches "
+              "communes du profil neutre GC-A de GenCube sont nommées ici ; toute autre broche est "
+              "définie par le fournisseur et reste ouverte tant qu’une fiche de pièce ou l’équipe ne "
+              "l’a pas définie.",
+    },
+    "headers": ["H1", "H2"],
     "rows": 2,
     "pins_per_row": 52,
     "total_pins": 104,
     "pitch_mm": 2.54,
-    "standard_signals": {
-        "power": ["3.3V", "5V", "12V", "GND"],
-        "data": ["I2C_SDA", "I2C_SCL", "SPI_MOSI", "SPI_MISO", "SPI_CLK", "SPI_CS"],
-        "serial": ["UART_TX", "UART_RX", "CAN_H", "CAN_L"],
-        "control": ["RESET", "INT0", "INT1"],
+    "profile": "GC-A",
+    "profile_source": "GenCube neutral profile GC-A (data/profiles/gc-a.yaml), owner ruling, 2026-12-15",
+    # Common pins of GC-A. Pins not listed are open and never assumed to pass between boards.
+    "common_pins": {
+        "H1-1": "CAN_A_L", "H1-3": "CAN_A_H",
+        "H1-21": "I2C_B_SCL", "H1-23": "I2C_B_SDA",
+        "H1-41": "I2C_A_SDA", "H1-43": "I2C_A_SCL",
+        "H2-25": "P5V", "H2-26": "P5V",
+        "H2-27": "P3V3", "H2-28": "P3V3",
+        "H2-29": "GND", "H2-30": "GND", "H2-31": "GND", "H2-32": "GND",
+        "H2-45": "VBAT", "H2-46": "VBAT",
     },
+    "default_pin_state": "open",
+    "standard_signals": {
+        "power": ["3.3V", "5V", "VBAT", "GND"],
+        "data": ["I2C_A_SDA", "I2C_A_SCL", "I2C_B_SDA", "I2C_B_SCL"],
+        "serial": ["CAN_A_H", "CAN_A_L"],
+    },
+    # VBAT in GC-A is a two-cell battery bus, 6.0 to 8.4 V; other battery classes are a study choice.
+    "rails_v": {"P3V3": 3.3, "P5V": 5.0, "VBAT": [6.0, 8.4]},
     "max_stack_height_mm": {
         "1U": 70,    # ~4 boards
         "3U": 250,   # ~12 boards
         "6U": 250,   # Same height, wider
     },
-    "board_dimensions_mm": [96, 90],
-    "mounting_holes_mm": [4, 4],  # 4x M3 mounting holes
+    # Outline and hole positions as recorded in the GC-A profile (origin at the board corner away
+    # from the connector, x along the 90.17 mm edge). The hole pattern is not symmetric.
+    "board_dimensions_mm": [90.17, 95.89],
+    "mounting_holes_mm": [[5.08, 5.08], [85.09, 5.08], [8.89, 90.805], [82.55, 90.805]],
+    "mounting_hole_diameter_mm": 3.2,
 }
 
 

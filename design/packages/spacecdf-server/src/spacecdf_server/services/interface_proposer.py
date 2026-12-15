@@ -722,7 +722,67 @@ def _refine(ctx: Context, rule: dict, f: Unit, t: Unit) -> dict:
                 props["mount_type"] = "external panel"
             elif t.level == "component":
                 props["mount_type"] = "bracket"
+    # Port classes first when both parts carry ports (GenCube part records); the string rules
+    # above stay as the fallback and have already filled ``props`` (finding P-07, December 2026).
+    _refine_by_ports(rule, f, t, props)
     return props
+
+
+#: Interface types a port class can carry (P7 is the stack slot: power, data and mount together).
+_PORT_CLASS_TYPES: dict[str, tuple[str, ...]] = {
+    "P1": ("data", "power"), "P2": ("data", "power"), "P3": ("data", "power"), "P4": ("data", "timing", "power"),
+    "P5": ("electrical_signal", "data"), "P6": ("electrical_signal", "power"),
+    "P7": ("data", "power", "mechanical"), "P8": ("rf",), "P9": ("data", "power"), "P10": ("data", "power"),
+}
+
+
+def unit_ports(u: Unit) -> list[dict]:
+    """The ports of a unit ``[{name, port_class, connector}]``: from the element's ``kb_spec``, its
+    KB record, or the GenCube part record the KB record points to. Empty when none is known."""
+    spec = u.el.get("kb_spec") if isinstance(u.el.get("kb_spec"), dict) else {}
+    kb = u.kb or {}
+    for ports in (spec.get("ports"), kb.get("ports")):
+        if isinstance(ports, list) and ports:
+            return [p for p in ports if isinstance(p, dict) and p.get("port_class")]
+    kid = str(u.el.get("kb_component_id") or "")
+    ref = spec.get("gencube_ref") or kb.get("gencube_ref") or (kid[len("gencube:"):] if kid.startswith("gencube:") else None)
+    if isinstance(ref, dict):
+        ref = ref.get("id")
+    if not ref:
+        return []
+    try:
+        from spacecdf_kb.sources import core_source
+        rec = core_source().get(str(ref)) or {}
+    except Exception:  # noqa: BLE001 — the GenCube core is optional
+        return []
+    return [p for p in rec.get("ports") or [] if isinstance(p, dict) and p.get("port_class")]
+
+
+def _refine_by_ports(rule: dict, f: Unit, t: Unit, props: dict) -> None:
+    """Write ``port_class``, the two port names and connectors and the routing into ``props`` when
+    both units carry a port of the same class that suits the rule's interface type. P7 on both
+    sides means the link runs through the stack; any other class means a harness link. With no
+    common class, or ports on one side only, ``props`` is left as the string rules made it."""
+    pf, pt = unit_ports(f), unit_ports(t)
+    if not pf or not pt:
+        return
+    itype = str(rule.get("interface_type") or rule.get("type") or "").lower()
+    for a in pf:
+        cls = str(a["port_class"])
+        if itype and itype not in _PORT_CLASS_TYPES.get(cls, (itype,)):
+            continue
+        b = next((x for x in pt if str(x["port_class"]) == cls), None)
+        if b is None:
+            continue
+        props.update({"port_class": cls, "port_from": a.get("name"), "port_to": b.get("name"),
+                      "connector_from": a.get("connector"), "connector_to": b.get("connector"),
+                      "routing": "stack" if cls == "P7" else "harness", "port_source": "ports"})
+        if "mount_type" in (rule.get("refine") or []):
+            if cls == "P7":
+                props["mount_type"] = "PC/104 stack"
+            elif props.get("mount_type") == "PC/104 stack":
+                props["mount_type"] = "bracket"      # ports say it is not a stack board
+        return
 
 
 def plan(elements: list[dict], config: dict, *, spacecraft_class: str | None = None,

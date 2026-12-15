@@ -111,7 +111,8 @@ def _kb_index() -> dict[str, dict]:
     except ImportError:  # pragma: no cover — KB package always installed with the server
         return {}
     out: dict[str, dict] = {}
-    for comp in KnowledgeBase().search_components():
+    # hidden records resolve by id too: a stored study may hold one (ruling 7)
+    for comp in KnowledgeBase().search_components(include_hidden=True):
         if comp.get("id"):
             out[str(comp["id"])] = comp
     return out
@@ -120,6 +121,12 @@ def _kb_index() -> dict[str, dict]:
 def kb_component(e: dict) -> dict | None:
     """The KB entry an element was created from (by ``kb_component_id``)."""
     kid = e.get("kb_component_id")
+    if kid and str(kid).startswith("gencube:"):
+        try:
+            from spacecdf_kb.sources import core_source
+            return core_source().get(str(kid))
+        except Exception:  # noqa: BLE001 — the GenCube core is optional
+            return None
     return _kb_index().get(str(kid)) if kid else None
 
 

@@ -140,7 +140,12 @@ keep_out:
   margin_deg: 2.0
   cone_length_mm: 1500
 
-# PC/104 stack-through pinout: boards from more than one vendor on one stack.
+# PC/104 stack-through pinout. The stack builder calls the GenCube stack check
+# (gencube.core.check_boards) on the boards that carry a `gencube_ref`, against this backbone
+# profile. A board with no pin data gives "not checked: pin data missing" with the upload list;
+# the result is never "pass" on missing data. The old vendor count is gone: one vendor is no
+# evidence that the pins agree (review of December 2026, finding B-01).
 pc104:
+  backbone_profile: GC-A
   source: design_rules
   clause: "§4.1 bus connector compatibility"

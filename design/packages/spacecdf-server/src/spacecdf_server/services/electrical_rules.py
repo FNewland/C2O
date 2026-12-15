@@ -35,7 +35,7 @@ from typing import Any
 
 import yaml
 
-from .electrical_kb import kb_data_protocols, kb_output_channels, kb_voltage_range
+from .electrical_kb import kb_data_protocols, kb_output_channels, kb_voltage_range, part_i2c_addresses
 from .interface_model import is_active
 
 logger = logging.getLogger(__name__)
@@ -72,8 +72,8 @@ _RATIONALE = {
               "fr": "Une ligne commutée et limitée en courant par charge ; déclenchement du LCL = 1,5 × courant crête (valeur par défaut C2O) ; état à la séparation et au démarrage selon la politique de ligne."},
     "buses": {"en": "Bus per master and protocol, from the accepted and suggested data links; large CAN buses split into segments A and B as on EOSAT-1.",
               "fr": "Un bus par maître et par protocole, d'après les liaisons de données acceptées et suggérées ; les grands bus CAN sont scindés en segments A et B comme sur EOSAT-1."},
-    "nodes": {"en": "Default address from the C2O address plan, unique on the bus segment.",
-              "fr": "Adresse par défaut tirée du plan d'adressage C2O, unique sur le segment de bus."},
+    "nodes": {"en": "CAN and other assigned buses: default address from the C2O address plan, unique on the bus segment. I2C: the part's own address when its record has one; otherwise unknown, to define or upload.",
+              "fr": "CAN et autres bus à adresses attribuées : adresse par défaut tirée du plan d'adressage C2O, unique sur le segment de bus. I2C : l'adresse propre de la pièce lorsque sa fiche en donne une ; sinon inconnue, à définir ou à téléverser."},
     "ports": {"en": "Port implied by the links of this element.",
               "fr": "Port impliqué par les liaisons de cet élément."},
 }
@@ -183,6 +183,18 @@ def _links_for_level(links: list[dict], els: dict[str, dict]) -> list[dict]:
 def _role(ctx: Any, eid: str) -> str | None:
     u = ctx.units.get(eid) if ctx else None
     return u.role if u else None
+
+
+def _kb_of(ctx: Any, eid: str, els: dict[str, dict]) -> dict | None:
+    """The KB record of an element: from the rule context, else by its ``kb_component_id``."""
+    u = ctx.units.get(eid) if ctx else None
+    if u is not None and getattr(u, "kb", None):
+        return u.kb
+    try:
+        from .rule_inputs import kb_component
+        return kb_component(els.get(eid) or {})
+    except Exception:  # noqa: BLE001 — the KB is optional here
+        return None
 
 
 def _domain(ctx: Any, eid: str, els: dict[str, dict]) -> str | None:
@@ -380,15 +392,28 @@ def _plan_nodes(study_id: str, bus_id: str, proto: str, members: list[tuple], ct
     acfg = cfg.get("addresses") or {}
     taken: set[int] = set()
     rows = []
+    # I2C: a device's address is a property of the part, so none is made up from its role (finding
+    # P-04, December 2026). The address comes from the part (team entry, KB record, GenCube record)
+    # or stays unknown; an address the team typed or accepted on the node is kept.
+    fixed_by_part = str(proto or "").upper() == "I2C"
     for eid, role, iface_id, rate in members:
         nid = det_id("nodes", study_id, bus_id, eid)
         ex = ex_nodes.get(nid)
         keep = ex.get("address") if ex and ex.get("status") != "rejected" else None
+        if fixed_by_part and not (ex and (ex.get("edited") or ex.get("status") == "accepted")):
+            keep = None        # an address proposed by the old role plan is not carried over
         rows.append((nid, eid, role, iface_id, rate, keep))
         if keep is not None:
             taken.add(int(keep))
     for nid, eid, role, iface_id, rate, keep in rows:
         addr = keep
+        if fixed_by_part:
+            if addr is None and role != "master":      # an I2C master needs no address
+                known, _src = part_i2c_addresses(els.get(eid), _kb_of(ctx, eid, els))
+                addr = known[0] if known else None
+            out["nodes"][nid] = {"id": nid, "bus_id": bus_id, "element_id": eid, "role": role,
+                                 "address": addr, "data_rate_bps": rate, "interface_id": iface_id}
+            continue
         if addr is None and addressed:
             if role == "master":
                 start = int(acfg.get("master", amin))
@@ -600,11 +625,31 @@ def run_checks(elements: list[dict], interfaces: list[dict], rows: dict[str, lis
         pcfg = _proto_cfg(cfg, b.get("protocol"))
         amin, amax = pcfg.get("address_min"), pcfg.get("address_max")
         by_addr: dict[int, list[dict]] = {}
+        is_i2c = str(b.get("protocol") or "").upper() == "I2C"
+        unknown: list[dict] = []
         for nd in nds:
             a = nd.get("address")
             if a is None:
+                # I2C: the address belongs to the part. Unknown is reported; it is never a pass.
+                if is_i2c and nd.get("role") != "master":
+                    unknown.append(nd)
+                    out.append(_finding(
+                        f"DATA-ADDR-UNKNOWN:{nd['id']}", "EI-02", "caution", "nodes", nd["id"], [nd["element_id"]],
+                        f"{name(nd['element_id'])}: I2C address unknown: define it on the part or the node, or "
+                        f"upload the part's interface document. No address check was made for this node.",
+                        f"{name(nd['element_id'])} : adresse I2C inconnue : définissez-la sur la pièce ou le nœud, "
+                        f"ou téléversez le document d'interface de la pièce. Aucune vérification d'adresse n'a été "
+                        f"faite pour ce nœud.",
+                        bus=b.get("name"), status="address unknown: define or upload"))
                 continue
             by_addr.setdefault(int(a), []).append(nd)
+            if is_i2c:
+                # a part with several addresses (receiver and transmitter of one radio) holds them all
+                more, _src = part_i2c_addresses(els.get(nd["element_id"]), _kb_of(ctx, nd["element_id"], els))
+                if int(a) in more:
+                    for extra in more:
+                        if extra != int(a) and nd not in by_addr.setdefault(extra, []):
+                            by_addr[extra].append(nd)
             if amin is not None and amax is not None and not (amin <= int(a) <= amax):
                 out.append(_finding(f"DATA-ADDR-RANGE:{nd['id']}", "EI-02", sev("alarm", nd), "nodes", nd["id"], [nd["element_id"]],
                                     f"{name(nd['element_id'])}: address 0x{int(a):02X} is outside the {b.get('protocol')} range 0x{amin:02X}–0x{amax:02X}.",
@@ -618,6 +663,16 @@ def run_checks(elements: list[dict], interfaces: list[dict], rows: dict[str, lis
                                         f"Address 0x{a:02X} is used by {len(same)} nodes on {b.get('name')}: {', '.join(name(x['element_id']) for x in same)}.",
                                         f"L'adresse 0x{a:02X} est utilisée par {len(same)} nœuds sur {b.get('name')} : {', '.join(name(x['element_id']) for x in same)}.",
                                         address=a, bus=b.get("name")))
+        if is_i2c and unknown:
+            slaves = [n for n in nds if n.get("role") != "master"]
+            out.append(_finding(
+                f"DATA-ADDR-NOT-CHECKED:{bid}", "EI-02", "caution", "buses", bid, [n["element_id"] for n in unknown],
+                f"{b.get('name')}: address check not complete: {len(unknown)} of {len(slaves)} devices have no "
+                f"known address (address unknown: define or upload). Known addresses were compared.",
+                f"{b.get('name')} : vérification des adresses incomplète : {len(unknown)} appareils sur "
+                f"{len(slaves)} n'ont pas d'adresse connue (adresse inconnue : à définir ou à téléverser). Les "
+                f"adresses connues ont été comparées.",
+                unknown=len(unknown), devices=len(slaves), status="not checked"))
         maxd = b.get("max_devices") or pcfg.get("max_devices")
         if maxd is not None and len(nds) > int(maxd):
             out.append(_finding(f"DATA-BUS-DEVICES:{bid}", "EI-02", sev("alarm", b), "buses", bid, [n["element_id"] for n in nds],

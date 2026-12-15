@@ -26,6 +26,7 @@ components:
     notes: Standard 1U frame per Cal Poly CDS Rev 14
 
   - id: struct-isis-2u
+    review: {status: to_confirm, document: "ISISPACE 2U structure brochure", note: "research reads 200 g primary and 390 g with secondary structure; the record holds 0.300 kg"}
     name: 2U CubeSat Structure
     manufacturer: ISISPACE
     category: cubesat_structure
@@ -70,6 +71,7 @@ components:
       - https://www.cubesatshop.com/?p=89
 
   - id: struct-isis-6u
+    review: {status: to_confirm, document: "ISISPACE 6U structure brochure", note: "research reads 900 g primary and 1100 g with secondary structure, and a 340.5 mm length; the record holds 0.700 kg and 366.0 mm. Length is held per structure product: 340.5 mm standard, 366.0 mm at the CDS Rev 14.1 maximum"}
     name: 6U CubeSat Structure
     manufacturer: ISISPACE
     category: cubesat_structure
@@ -88,6 +90,7 @@ components:
       pc104_slots: 12
 
   - id: struct-endurosat-1u
+    review: {status: to_confirm, document: "EnduroSat 1U structure datasheet", note: "research reads 120 g (2022 catalogue); the record holds 0.180 kg"}
     name: 1U CubeSat Structure
     manufacturer: Endurosat
     category: cubesat_structure
@@ -128,6 +131,7 @@ components:
       - https://satcatalog.com/component/3u-cubesat-structure-ii/
 
   - id: struct-endurosat-6u
+    review: {status: to_confirm, document: "EnduroSat 6U structure datasheet", note: "research reads 850 g; the record holds 0.650 kg"}
     name: 6U CubeSat Structure
     manufacturer: Endurosat
     category: cubesat_structure

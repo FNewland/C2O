@@ -100,7 +100,10 @@ protocols:
     topology: multidrop
 
 # Default address block per role (then per subsystem domain); the first free address from
-# the block start is proposed. Masters take address_start of `master`. C2O default (the
+# the block start is proposed. This plan applies to buses whose addresses the designer assigns
+# (CAN node ids, RS-485, SpaceWire). It is NOT applied to I2C: an I2C device's address is fixed by
+# the part, so the tool uses the part's real address (element, KB record or GenCube record) and
+# otherwise reports "address unknown: define or upload" (review of December 2026, finding P-04). Masters take address_start of `master`. C2O default (the
 # block layout follows the OBC interface sketch: EPS 0x10, AOCS 0x20, GNSS 0x42 …).
 addresses:
   master: 0x01

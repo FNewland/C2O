@@ -158,7 +158,7 @@ def selected_kb_categories(elements: list[dict[str, Any]]) -> set[str]:
         return set()
     from spacecdf_kb.loader import KnowledgeBase
     kb = KnowledgeBase()
-    return {cat for cat in kb.categories for c in kb.search_components(category=cat) if str(c.get("id")) in ids}
+    return {cat for cat in kb.categories for c in kb.search_components(category=cat, include_hidden=True) if str(c.get("id")) in ids}
 
 
 # ---------------------------------------------------------------------------

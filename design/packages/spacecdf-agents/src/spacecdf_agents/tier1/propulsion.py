@@ -5,6 +5,7 @@ Sizes the propulsion system based on the delta-V budget.
 from __future__ import annotations
 
 from spacecdf_common.agents.base import AgentResult, DesignAgent, DesignState
+from spacecdf_common.physics.disposal import ISED_RULES
 from spacecdf_common.physics.propulsion import compute_propulsion_budget
 
 
@@ -31,7 +32,8 @@ class PropulsionAgent(DesignAgent):
         if eq_id and hasattr(state, 'kb') and state.kb is not None:
             component = state.kb.get_component(category, eq_id)
             if component:
-                return component.__dict__
+                # KB records are plain dicts (KnowledgeBase.get_component returns a copy)
+                return dict(component) if isinstance(component, dict) else dict(vars(component))
         return None
 
     def output_parameters(self) -> list[str]:
@@ -58,10 +60,15 @@ class PropulsionAgent(DesignAgent):
         has_explicit_propulsion = state.get_requirement("has_propulsion", False)
         propulsion_type = state.get_requirement("propulsion_type", "none")
 
-        # Skip propulsion if: nano/micro class, low LEO, no explicit propulsion requirement
+        # Skip propulsion only where the ISED debris rule allows a satellite without propulsion:
+        # apogee at or below 600 km, with disposal within five years (disposal.ISED_RULES).
+        # TO BE CONFIRMED against the decision text (ISED decision on space debris mitigation,
+        # April 2026) before a design relies on it.
+        decay_limit_km = float(ISED_RULES["apogee_without_propulsion_max_km"])
+        disposal_years = float(ISED_RULES["disposal_max_years"])
         needs_propulsion = has_explicit_propulsion or propulsion_type not in ("none", None, "")
-        if not needs_propulsion and sc_class in ("nano", "micro") and alt < 700:
-            dv = 0  # Natural decay sufficient, no propulsion mass
+        if not needs_propulsion and sc_class in ("nano", "micro") and alt <= decay_limit_km:
+            dv = 0  # Natural decay assumed; the disposal analysis must still show the five years
 
         if dv < 1.0:
             result.add_param("propulsion.total_mass_kg", "Propulsion System Mass", 0.0, "kg")
@@ -73,12 +80,27 @@ class PropulsionAgent(DesignAgent):
             result.add_param("propulsion.total_impulse_ns", "Total Impulse", 0.0, "Ns")
             result.log("No delta-V required — propulsion system not needed")
             result.rationale = (
-                f"No propulsion required — the spacecraft is a {sc_class} class at "
-                f"{alt:.0f} km altitude, where natural atmospheric drag completes "
-                f"deorbit within the IADC 25-year window without active manoeuvres."
+                f"No propulsion sized: the spacecraft is a {sc_class} class at {alt:.0f} km. "
+                f"The ISED debris rule allows a satellite without propulsion at or below "
+                f"{decay_limit_km:.0f} km apogee, with disposal within {disposal_years:g} years of the "
+                f"end of the mission (limits to be confirmed against the decision text). Natural decay "
+                f"within {disposal_years:g} years is not shown here: run the disposal analysis."
             )
+            result.extras["propulsion.rationale_fr"] = (
+                f"Aucune propulsion dimensionnée : l’engin est de classe {sc_class} à {alt:.0f} km. "
+                f"La règle d’ISDE sur les débris admet un satellite sans propulsion jusqu’à "
+                f"{decay_limit_km:.0f} km d’apogée, avec un retrait dans les {disposal_years:g} ans "
+                f"suivant la fin de la mission (limites à confirmer dans le texte de la décision). La "
+                f"rentrée naturelle en {disposal_years:g} ans n’est pas démontrée ici : lancez l’analyse "
+                f"de retrait."
+            )
+            result.extras["propulsion.natural_decay_rule"] = {
+                "apogee_max_km": decay_limit_km, "disposal_max_years": disposal_years,
+                "source": ISED_RULES["decision"], "status": "to be confirmed against the decision text",
+            }
             result.assumptions = [
-                "Natural-decay regime (low-LEO nano/micro-class).",
+                f"Natural-decay regime: apogee at or below {decay_limit_km:.0f} km, disposal within "
+                f"{disposal_years:g} years (ISED; to be confirmed against the decision text).",
                 "No collision-avoidance budget; mission-dependent JCA on-orbit.",
             ]
             result.extras["propulsion.tsiolkovsky"] = {

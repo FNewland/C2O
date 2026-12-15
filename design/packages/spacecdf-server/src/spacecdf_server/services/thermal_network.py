@@ -155,15 +155,23 @@ def default_6u_cubesat_nodes() -> list[ThermalNode]:
     ]
 
 
-def default_6u_cubesat_conductances() -> list[ThermalConductance]:
-    """Return default conductance links for a 6U CubeSat."""
+def default_6u_cubesat_conductances(thermal_defaults: str | None = None) -> list[ThermalConductance]:
+    """Return default conductance links for a 6U CubeSat.
+
+    ``thermal_defaults``: ``"measured"`` gives the two board-to-structure paths (EPS and OBC) the
+    measured default of ``spacecdf_common.physics.thermal_defaults`` (owner ruling 9, 15 December
+    2026); ``"legacy"`` or ``None`` keeps the earlier 2.5 and 2.0 W/K.
+    """
+    from spacecdf_common.physics import thermal_defaults as td
+    g_eps = td.board_to_structure_w_k("thermal_network.chassis_eps", td.profile_of(explicit=thermal_defaults))
+    g_obc = td.board_to_structure_w_k("thermal_network.chassis_obc", td.profile_of(explicit=thermal_defaults))
     return [
         # Chassis is the thermal backbone
         ThermalConductance("chassis", "payload", 0.8),  # Standoff-isolated
         ThermalConductance("chassis", "battery", 3.0),  # Direct mount
-        ThermalConductance("chassis", "eps", 2.5),  # PCB bolted to structure
+        ThermalConductance("chassis", "eps", g_eps),  # PCB bolted to structure (legacy 2.5)
         ThermalConductance("chassis", "radiator", 4.0),  # Good thermal path
-        ThermalConductance("chassis", "obc", 2.0),  # PCB mount
+        ThermalConductance("chassis", "obc", g_obc),  # PCB mount (legacy 2.0)
         # Battery to EPS (short harness, some conduction)
         ThermalConductance("battery", "eps", 0.5),
         # OBC to EPS (stacked boards, standoffs)
@@ -477,15 +485,21 @@ def analyze_thermal_network(
     duration_s: float = 5400.0,
     eclipse_fraction: float = 0.35,
     run_transient: bool = True,
+    thermal_defaults: str | None = None,
 ) -> dict[str, Any]:
     """Run a complete thermal analysis (steady-state + optional transient).
 
-    If nodes/conductances are not provided, uses the default 6U CubeSat model.
+    If nodes/conductances are not provided, uses the default 6U CubeSat model. With
+    ``thermal_defaults="measured"`` the default network takes the measured board-to-structure
+    conductance and the result carries the warning that states the handbook and measured values.
     """
+    from spacecdf_common.physics import thermal_defaults as td
+    default_links = conductances is None
+    profile = td.profile_of(explicit=thermal_defaults)
     if nodes is None:
         nodes = default_6u_cubesat_nodes()
     if conductances is None:
-        conductances = default_6u_cubesat_conductances()
+        conductances = default_6u_cubesat_conductances(profile)
 
     # Validate node references in conductances
     node_ids = {nd.id for nd in nodes}
@@ -506,6 +520,12 @@ def analyze_thermal_network(
             "warnings": steady.warnings,
         }
     }
+    if default_links:
+        # the default links are not measured: say which values were used (ruling 9)
+        legacy = td.LEGACY_W_K["thermal_network.chassis_obc"]
+        result["thermal_defaults"] = {**td.describe(profile, legacy), "warning": td.warning(profile, legacy)}
+        if profile == td.MEASURED:
+            result["steady_state"]["warnings"] = list(steady.warnings) + [td.warning(profile)["en"]]
 
     if run_transient:
         transient = solve_transient(

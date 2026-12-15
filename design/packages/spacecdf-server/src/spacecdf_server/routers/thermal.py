@@ -4,7 +4,7 @@ Provides REST endpoint for multi-node thermal analysis of spacecraft.
 """
 from __future__ import annotations
 
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
 
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
@@ -54,6 +54,9 @@ class ThermalAnalyzeRequest(BaseModel):
     orbit_params: Optional[OrbitParamsSchema] = None
     duration_s: float = 5400.0
     run_transient: bool = True
+    # "measured": the default network takes the measured board-to-structure conductance (ruling 9,
+    # 15 December 2026); None or "legacy" keeps the earlier defaults
+    thermal_defaults: Optional[str] = None
 
 
 class SteadyStateResult(BaseModel):
@@ -76,6 +79,7 @@ class TransientResultSchema(BaseModel):
 class ThermalAnalyzeResponse(BaseModel):
     steady_state: SteadyStateResult
     transient: Optional[TransientResultSchema] = None
+    thermal_defaults: Optional[Dict[str, Any]] = None
 
 
 # ---------------------------------------------------------------------------
@@ -133,6 +137,7 @@ async def analyze_thermal(req: ThermalAnalyzeRequest) -> ThermalAnalyzeResponse:
         duration_s=duration_s,
         eclipse_fraction=eclipse_fraction,
         run_transient=req.run_transient,
+        thermal_defaults=req.thermal_defaults,
     )
 
     return ThermalAnalyzeResponse(**result)

@@ -210,6 +210,23 @@ def _external_area(els: list[dict]) -> float:
     return _FF_AREA[3]
 
 
+def _study_of(study_id: str) -> Any:
+    """The cached study (for its thermal-default choice), or ``None``."""
+    try:
+        from ..routers.studies import _studies
+        return _studies.get(study_id)
+    except Exception:  # noqa: BLE001 — the model also runs without the study cache
+        return None
+
+
+def thermal_defaults_note(study_id: str) -> dict[str, Any]:
+    """The thermal-default block of a study: profile, value, range, handbook value, warning."""
+    from spacecdf_common.physics import thermal_defaults as td
+    profile = td.profile_of(_study_of(study_id))
+    legacy = td.LEGACY_W_K["thermal_model.stack_mount"]
+    return {**td.describe(profile, legacy), "warning": td.warning(profile, legacy)}
+
+
 async def proposed_nodes(study_id: str) -> tuple[list[dict], list[dict]]:
     """(nodes, couplings) from the product tree (pure apart from the element cache)."""
     from ..routers.elements import _elements as cache
@@ -287,6 +304,9 @@ async def proposed_nodes(study_id: str) -> tuple[list[dict], list[dict]]:
         order += 1
     by_key = {n["data_json"]["key"]: n for n in nodes}
     couplings = []
+    # ruling 9 (15 December 2026): a new design takes the measured board-to-structure default
+    from spacecdf_common.physics import thermal_defaults as _td
+    profile = _td.profile_of(_study_of(study_id))
 
     def link(a: str, b: str, kind: str, value: float, why: str) -> None:
         if a in by_key and (b == "space" or b in by_key):
@@ -310,7 +330,10 @@ async def proposed_nodes(study_id: str) -> tuple[list[dict], list[dict]]:
         elif key.startswith("pay:"):
             link(key, "bench" if "bench" in by_key else "structure", "conductive", 0.5, "unit on the bench, C2O default")
         else:
-            link(key, "structure", "conductive", 0.3, "stack mount, C2O default")
+            g_stack = _td.board_to_structure_w_k("thermal_model.stack_mount", profile)
+            link(key, "structure", "conductive", g_stack,
+                 ("stack mount, not measured: low end of the measured range 0.05 to 0.30 W/K; handbook 1.04 W/K"
+                  if profile == _td.MEASURED else "stack mount, C2O default"))
         if not n["data_json"]["external"]:
             link(key, "structure", "radiative", round(0.8 * 0.01, 4), "internal radiation ε·A, C2O default")
     for key in ("structure", "wings", "radiator"):
@@ -638,6 +661,9 @@ async def get(study_id: str) -> dict[str, Any]:
                "out_of_design_range": out_of_design, "heaters": heaters, "worst_design_margin_c": worst,
                "uncertainty_c": next((m.get("uncertainty_c") for _, m in ms if m.get("uncertainty_c") is not None), None)}
     return {"study_id": study_id, "nodes": nodes, "couplings": couplings, "cases": cases,
+            # ruling 9: which board-to-structure default this study uses, with the measured range,
+            # the handbook value and the warning (English and French)
+            "thermal_defaults": thermal_defaults_note(study_id),
             "counts": {"nodes": len(nodes), "couplings": len(couplings), "cases": len(cases)}, "summary": summary}
 
 

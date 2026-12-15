@@ -48,6 +48,10 @@ class CreateStudyRequest(BaseModel):
     # WP6: why the team chose the spacecraft type, orbit type and launch option on the
     # create-mission page ({key: rationale}); logged with the three choices as decisions
     choice_rationale: dict[str, str] = Field(default_factory=dict)
+    # Ruling 9 (15 December 2026): "measured" makes the thermal models of this study default to the
+    # measured board-to-structure conductance, with the warning. The create-mission page sends it
+    # for a new design; absent, the study keeps the earlier defaults (existing studies, fixtures).
+    thermal_defaults: str | None = None
     choice_ai_use: str = Field(default="", max_length=2000)
 
 
@@ -112,6 +116,11 @@ async def create_study(req: CreateStudyRequest, request: Request) -> dict:
         requirements=requirements,
         created=datetime.now(timezone.utc),
     )
+    if req.thermal_defaults:
+        from spacecdf_common.physics import thermal_defaults as _td
+        if _td.normalise(req.thermal_defaults) is None:
+            raise HTTPException(422, f"thermal_defaults must be one of {list(_td.PROFILES)}")
+        study.margin_policy[_td.STUDY_KEY] = _td.normalise(req.thermal_defaults)
     _studies[study.id] = study
 
     # Persist to DB (fire-and-forget — errors logged, never crash the API)

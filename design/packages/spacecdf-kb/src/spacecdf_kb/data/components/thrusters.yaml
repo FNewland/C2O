@@ -151,6 +151,8 @@ components:
 
   # --- Electric (Hall Effect) ---
   - id: thr-enpulsion-nano
+    review: {status: to_confirm, document: "ENPULSION NANO R3 datasheet DAT-00007 rev 1.00", note: "duplicate of thr-enpulsion-nano-r3, which now carries the datasheet values; Isp 6000 s and 0.67 kg here are not datasheet values"}
+    superseded_by: thr-enpulsion-nano-r3
     name: NANO R3
     manufacturer: Enpulsion
     category: thruster
@@ -236,30 +238,40 @@ components:
     category: thruster
     cgp: {status: not_listed, note: "solid- or gas-stored propellant, no liquid feed; below USML XV(e)(11)(iv) (> 300 mN and > 1 500 s, or > 15 kW)"}
     type: feep_ion
-    mass_kg: 0.670
-    wet_mass_kg: 0.900
+    mass_kg: 1.280          # dry, "below 1280 g" (2026 datasheet; was 0.670)
+    wet_mass_kg: 1.500      # "below 1500 g" (was 0.900)
     cost_keur: 65
     trl: 9
     heritage_missions: [Multiple commercial, IOD 2018]
     performance:
       thrust_n: 0.000350
-      isp_s: 4000
-      total_impulse_ns: 5500
+      isp_s: 2500             # at 350 uN (was 4000)
+      total_impulse_ns: 5300  # (was 5500)
+      supply_voltage_v: 12
       propellant: indium
-      propellant_mass_kg: 0.230
-    power_w: 40
-    interfaces: [I2C, UART]
+      propellant_mass_kg: 0.215   # (was 0.230)
+    power_w: 45             # at nominal thrust, neutraliser included; 30 to 50 W system (was 40)
+    interfaces: [RS422, RS485]
     operating_temp_c: [-20, 60]
-    notes: FEEP ion thruster, 0.5U form factor, no moving parts, solid propellant
+    sources:
+      - https://www.enpulsion.com/wp-content/uploads/DataSheet_Nano_20260319.pdf
+    notes: >-
+      FEEP ion thruster, no moving parts, indium propellant solid at room temperature. Values
+      corrected 2026-12-15 from the maker's "NANO R3 Datasheet" DAT-00007 rev 1.00 (file dated
+      2026-03-19): mass, supply, power, interface, specific impulse, total impulse and propellant
+      mass. The earlier sheet ENP2019-086 rev G.1 (January 2024) differs (1180 g dry, below 1400 g
+      wet, 12 or 28 V, 15 to 45 W, 1500 to 5000 s): confirm which issue applies to the ordered unit.
+      Operating temperature, cost and heritage here are not from the datasheet.
 
   - id: thr-thrustme-npt30-1u
+    review: {status: to_confirm, document: "the current ThrustMe NPT30-I2 datasheet", note: "interfaces, supply range and wet mass corrected from the 2021 product sheet; dry mass, operating temperature and heritage are not in the sheet"}
     name: NPT30-I2 1U
     manufacturer: ThrustMe
     category: thruster
     cgp: {status: not_listed, note: "solid- or gas-stored propellant, no liquid feed; below USML XV(e)(11)(iv) (> 300 mN and > 1 500 s, or > 15 kW)"}
     type: gridded_ion
     mass_kg: 1.200
-    wet_mass_kg: 1.300
+    wet_mass_kg: 1.200      # product sheet: 1.2 kg wet (was 1.300); the sheet gives no dry mass, so mass_kg is to be confirmed
     cost_keur: 55
     trl: 9
     heritage_missions: [Beihangkongshi-1 (first iodine EP in space, 2020)]
@@ -268,13 +280,17 @@ components:
       isp_s: 2450
       total_impulse_ns: 5500
       propellant: iodine_solid
+      supply_voltage_v: [12, 28]   # product sheet; decides the rail (35 to 65 W)
       propellant_mass_kg: 0.100
     power_w: 50
-    interfaces: [UART, RS485]
+    interfaces: [I2C, CAN]   # product sheet (c) 2021 (was UART, RS485)
+    sources:
+      - https://thrustme.fr/base/stock/ProductBannerFiles/2_thrustme-npt30-i2.pdf
     operating_temp_c: [-20, 60]
     notes: Iodine electric prop, 1U form factor, non-pressurised solid propellant
 
   - id: thr-thrustme-npt30-1-5u
+    review: {status: to_confirm, document: "the current ThrustMe NPT30-I2 datasheet", note: "interfaces and supply range corrected from the 2021 product sheet (1.7 kg wet agrees); dry mass, operating temperature and heritage are not in the sheet"}
     name: NPT30-I2 1.5U
     manufacturer: ThrustMe
     category: thruster
@@ -290,9 +306,12 @@ components:
       isp_s: 2450
       total_impulse_ns: 9500
       propellant: iodine_solid
+      supply_voltage_v: [12, 28]   # product sheet; decides the rail (35 to 65 W)
       propellant_mass_kg: 0.200
     power_w: 50
-    interfaces: [UART, RS485]
+    interfaces: [I2C, CAN]   # product sheet (c) 2021 (was UART, RS485)
+    sources:
+      - https://thrustme.fr/base/stock/ProductBannerFiles/2_thrustme-npt30-i2.pdf
     operating_temp_c: [-20, 60]
     notes: Higher delta-V version, 1.5U form factor
 
@@ -322,6 +341,7 @@ components:
   - id: thr-busek-bit3
     name: BIT-3 Gridded Ion
     manufacturer: Busek
+    category: thruster
     cgp: {status: not_listed, note: "US origin; solid- or gas-stored propellant, no liquid feed; below USML XV(e)(11)(iv) (> 300 mN and > 1 500 s, or > 15 kW)"}
     mass_kg: 1.4
     power_w: 80
@@ -338,6 +358,7 @@ components:
   - id: thr-phasefour-maxwell
     name: Maxwell Block 2 Hall
     manufacturer: Phase Four
+    category: thruster
     cgp: {status: not_listed, note: "US origin; solid- or gas-stored propellant, no liquid feed; below USML XV(e)(11)(iv) (> 300 mN and > 1 500 s, or > 15 kW)"}
     mass_kg: 1.5
     power_w: 200

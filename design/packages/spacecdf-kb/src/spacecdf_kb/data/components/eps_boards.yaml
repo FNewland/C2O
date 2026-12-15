@@ -4,6 +4,7 @@
 
 components:
   - id: eps-gom-nanopow-p31us
+    gencube_ref: gomspace.nanopower-p31u
     name: NanoPower P31us
     manufacturer: GomSpace
     category: eps_board
@@ -33,6 +34,7 @@ components:
       - https://gomspace.com/UserFiles/Subsystems/datasheet/gs-ds-nanopower-p31u-32_(1).pdf
 
   - id: eps-gom-nanopow-p60
+    gencube_ref: gomspace.nanopower-p60-dock
     name: NanoPower P60
     manufacturer: GomSpace
     category: eps_board
@@ -91,6 +93,9 @@ components:
     notes: Low-cost CubeSat EPS with integrated battery charger
 
   - id: eps-clyde-3g-eps
+    gencube_ref: clyde-space.3g-eps-no-inhibits-25-02451-25-02452-01-02453
+    i2c_address: 0x2B
+    i2c_address_source: "extracted from open driver code (research note 09); default address, confirm with the ICD of the ordered unit"
     name: 3rd Gen EPS
     manufacturer: AAC Clyde Space
     category: eps_board
@@ -114,6 +119,10 @@ components:
     notes: Established UK space heritage EPS
 
   - id: eps-nanoavionics-eps
+    # Part name not found in the research of December 2026 (15e, K-09 / K-14): hidden from part
+    # lists by default (owner ruling 7); kept here so that stored studies still resolve the id.
+    name_unconfirmed: true
+    review: {status: to_confirm, document: "the maker's current catalogue", note: "the name 'EPSS' is also given to the NanoAvionics propulsion record; the power unit is listed as 'M6P EPS'"}
     name: EPSS
     manufacturer: NanoAvionics
     category: eps_board
@@ -137,6 +146,10 @@ components:
     notes: Part of the M6P multi-mission bus
 
   - id: eps-stras-eps-nxt
+    # Part name not found in the research of December 2026 (15e, K-09 / K-14): hidden from part
+    # lists by default (owner ruling 7); kept here so that stored studies still resolve the id.
+    name_unconfirmed: true
+    review: {status: to_confirm, document: "the maker's current catalogue", note: "'iEPS NXT' by 'Stratos (formerly ISIS)' was not found; ISISPACE lists ICEPS2 and IMEPS2"}
     name: iEPS NXT
     manufacturer: Stratos (formerly ISIS)
     category: eps_board
