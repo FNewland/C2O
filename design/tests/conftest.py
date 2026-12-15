@@ -15,3 +15,36 @@ os.environ.setdefault("SPACECDF_AUTO_PROPOSE", "0")
 # Interface requirements generated from accepted links (services/interface_requirements.py):
 # off by default for the same reason; tests/test_api/test_electrical_api.py switches it on.
 os.environ.setdefault("SPACECDF_AUTO_IRD", "0")
+
+# --- Test database -----------------------------------------------------------------------
+# The server reads DATABASE_URL when ``spacecdf_server.db.engine`` is imported and defaults to
+# ``./spacecdf.db``: the working database of whoever runs the suite. Several test modules build
+# ``TestClient(app)`` without entering the application lifespan, so ``init_db`` never runs for them:
+# they then pass or fail with the age of that file (an older file lacks tables or columns the code
+# writes), and they leave their test studies in it. Unless the caller has chosen a database, the
+# suite therefore runs on a fresh SQLite file in a temporary folder, with every table created here
+# from the current models. A test that enters the lifespan runs ``init_db`` on the same file, which
+# is idempotent.
+import atexit as _atexit
+import shutil as _shutil
+import tempfile as _tempfile
+from pathlib import Path as _Path
+
+if "DATABASE_URL" not in os.environ:
+    _db_dir = _Path(_tempfile.mkdtemp(prefix="spacecdf-test-db-"))
+    _db_file = _db_dir / "spacecdf_test.db"
+    os.environ["DATABASE_URL"] = f"sqlite+aiosqlite:///{_db_file}"
+    _atexit.register(_shutil.rmtree, _db_dir, True)
+
+    def _create_test_schema() -> None:
+        from sqlalchemy import create_engine
+
+        from spacecdf_server.db.models import Base
+
+        engine = create_engine(f"sqlite:///{_db_file}")
+        try:
+            Base.metadata.create_all(engine)
+        finally:
+            engine.dispose()
+
+    _create_test_schema()
