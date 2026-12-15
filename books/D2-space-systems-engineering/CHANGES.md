@@ -1,5 +1,9 @@
 # D2 change log
 
+## 2026-12-15 — Owner rulings of 15 December 2026: findings recorded between volumes
+
+- **D2-DR-24.** Appendix G: the 5.0 V imager rail that D2 registers (IF-EPS-PL-01, ICD line E-2) rests on a datasheet comment in `eps.yaml`, while P1-DR-18 finds no rail defined (P1-DR-19 is P1's record). Chapter text unchanged.
+
 ## 2026-12-15 — GenCube review applied (owner rulings of 15 December 2026)
 
 Findings of `15a_books_D1_D2_D3_D4.md` (review of 15 December 2026) applied to D2. English only; no French copy of

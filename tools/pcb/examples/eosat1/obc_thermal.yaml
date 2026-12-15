@@ -11,8 +11,10 @@ note: >
   conduction to the rails only, the conservative case.
 stackup: obc_stackup.yaml
 # edge_temperature is the OBC red-high limit of sim/configs/eosat1/mcs/limits.yaml (0x0406,
-# red_high 70 C); a test keeps the two equal. The other OBC hot limits in the configuration are
-# the tcs.yaml warning (50 C) and alarm (60 C) and the fdir.yaml safe-mode trigger (65 C).
+# red_high 70 C); a test keeps the two equal. That value disagrees with the file that owns the OBC
+# hot limit (owner ruling, 15 December 2026): subsystems/tcs.yaml, warning 50 C and limit 60 C.
+# fdir.yaml enters safe mode above 65 C and disagrees too (books/S2 S2-DR-21). The 70 C is kept
+# here as the hotter, conservative edge for the junction check.
 board: {length: "90.17 mm", width: "95.89 mm", clamped: [left, right], edge_temperature: "70 degC"}
 emissivity: 0.0
 uniform_power: "0.98 W"

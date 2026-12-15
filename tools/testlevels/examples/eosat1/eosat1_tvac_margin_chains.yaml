@@ -9,9 +9,13 @@ units:
     limits: ["0 degC", "45 degC"]
   - name: obc
     predicted: ["-12.6 degC", "33 degC"]
-    # OBC hot limit, to be confirmed by the owner (review finding X-01): +65 C here (S2 X1, equal to
-    # the fdir.yaml safe-mode trigger); eosat1_tvac_protoflight.yaml assumes a +85 C unit rating.
-    limits: ["-25 degC", "65 degC"]
+    # [ASSUMPTION] +65 C is an assumed hot rating of the unit (S2 X1, iOBC-class), not the operating
+    # limit; eosat1_tvac_protoflight.yaml assumes +85 C (V1 H3.2). The operating limit is owned by
+    # sim/configs/eosat1/subsystems/tcs.yaml (owner ruling, 15 December 2026): warning 50 C,
+    # limit 60 C. mcs/limits.yaml (yellow 60, red 70 C) and fdir.yaml (safe mode above 65 C)
+    # disagree with it: books/S2 S2-DR-21. The value stays, because this field caps the plateau
+    # at the unit's rating.
+    limits: ["-25 degC", "65 degC"]        # +65 C hot rating ASSUMED (S2 X1)
   - name: battery heater (from tcs.yaml)
     predicted: ["5 degC", "22 degC"]
     heater_setpoint: {eosat1: "subsystems/tcs.yaml:heaters.battery.on_temp_c"}

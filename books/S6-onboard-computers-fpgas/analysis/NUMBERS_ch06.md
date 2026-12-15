@@ -32,17 +32,17 @@ Independent checks (summary):
 | ch06_can_load | CAN frames/s default SIDs | 12.0667 | 1/s |  |
 | ch06_can_load | HK payload bytes/s default SIDs | 86.3333 | B/s | direct sum; efficiency check |
 | ch06_can_load | CAN efficiency worst default SIDs | 0.452303 |  |  |
-| ch06_can_load | CAN bits/s all SIDs stuffing none | 2516.57 | bit/s |  |
-| ch06_can_load | CAN load at 1 Mbit/s all SIDs stuffing none | 0.251657 | % |  |
-| ch06_can_load | CAN bits/s all SIDs stuffing worst | 3057.08 | bit/s |  |
-| ch06_can_load | CAN load at 1 Mbit/s all SIDs stuffing worst | 0.305708 | % |  |
-| ch06_can_load | CAN frames/s all SIDs | 23.6333 | 1/s |  |
-| ch06_can_load | HK payload bytes/s all SIDs | 175.725 | B/s | direct sum; efficiency check |
-| ch06_can_load | CAN efficiency worst all SIDs | 0.45985 |  |  |
-| ch06_can_load | CAN load all SIDs worst at 125 kbit/s | 2.44567 | % |  |
-| ch06_can_load | CAN load all SIDs worst at 250 kbit/s | 1.22283 | % |  |
-| ch06_can_load | CAN load all SIDs worst at 500 kbit/s | 0.611417 | % |  |
-| ch06_can_load | CAN load all SIDs worst at 1000 kbit/s | 0.305708 | % |  |
+| ch06_can_load | CAN bits/s all SIDs stuffing none | 2526.44 | bit/s |  |
+| ch06_can_load | CAN load at 1 Mbit/s all SIDs stuffing none | 0.252644 | % |  |
+| ch06_can_load | CAN bits/s all SIDs stuffing worst | 3068.96 | bit/s |  |
+| ch06_can_load | CAN load at 1 Mbit/s all SIDs stuffing worst | 0.306896 | % |  |
+| ch06_can_load | CAN frames/s all SIDs | 23.7583 | 1/s |  |
+| ch06_can_load | HK payload bytes/s all SIDs | 176.225 | B/s | direct sum; efficiency check |
+| ch06_can_load | CAN efficiency worst all SIDs | 0.459374 |  |  |
+| ch06_can_load | CAN load all SIDs worst at 125 kbit/s | 2.45517 | % |  |
+| ch06_can_load | CAN load all SIDs worst at 250 kbit/s | 1.22758 | % |  |
+| ch06_can_load | CAN load all SIDs worst at 500 kbit/s | 0.613792 | % |  |
+| ch06_can_load | CAN load all SIDs worst at 1000 kbit/s | 0.306896 | % |  |
 | ch06_can_load | payload efficiency limit 8-byte worst frame | 0.474074 |  |  |
 | ch06_can_load | one worst 8-byte frame time at 1 Mbit/s | 135 | us |  |
 | ch06_can_load | CAN max bus length at 1000 kbit/s | 20 | m | Prop_Seg 5 tq of 10, tq 100 ns |

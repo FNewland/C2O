@@ -213,7 +213,7 @@ Independent checks (summary):
 - CRC-16/CCITT-FALSE: standard check value 0x29B1 reproduced; second implementation `binascii.crc_hqx` agrees on every CRC quoted.
 - Packet lengths: recomputed from formats and by the simulator's own `TMBuilder` (identical for all 11 SIDs).
 - Retention: closed form N/r vs discrete-event ring simulation (4.8387 vs 4.8386 h).
-- Endurance: slot model vs byte model with ideal wear levelling over 16 MiB (12 097 vs 1 238 cycles) brackets the design.
+- Endurance: slot model vs byte model with ideal wear levelling over 16 MiB (12 097 vs 1 241 cycles) brackets the design.
 - Map: overlap test on both maps; alignment of every region start to min(size, 64 KiB).
 
 
@@ -271,7 +271,7 @@ Independent checks (summary):
 | ch05_memory_map | HK SID 6 TTC: payload/packet | 47/66 | octets | TMBuilder 66 interval 8.0 s |
 | ch05_memory_map | HK SID 7 AOCS_DETERMINATION: payload/packet | 82/101 | octets | TMBuilder 101 interval 4.0 s |
 | ch05_memory_map | HK SID 8 EPS Power Management: payload/packet | 27/46 | octets | TMBuilder 46 interval 8.0 s |
-| ch05_memory_map | HK SID 9 PROP: payload/packet | 40/59 | octets | TMBuilder 59 interval 8.0 s |
+| ch05_memory_map | HK SID 9 PROP: payload/packet | 44/63 | octets | TMBuilder 63 interval 8.0 s |
 | ch05_memory_map | HK SID 11 Beacon: payload/packet | 10/29 | octets | TMBuilder 29 interval 30.0 s |
 | ch05_memory_map | HK SID 12 GPS_NAV: payload/packet | 40/59 | octets | TMBuilder 59 interval 8.0 s |
 | ch05_memory_map | largest HK packet | 153 | octets | AOCS; configs/tests quote 152 |
@@ -291,7 +291,7 @@ Independent checks (summary):
 | ch05_memory_map | HK store P/E cycles over 3 yr, default SIDs | 5434.92 | cycles |  |
 | ch05_memory_map | HK packets/s, all SIDs | 2.3 | 1/s |  |
 | ch05_memory_map | HK store retention, all SIDs | 2.17391 | h |  |
-| ch05_memory_map | HK bytes/s, all SIDs | 219.425 | B/s |  |
+| ch05_memory_map | HK bytes/s, all SIDs | 219.925 | B/s |  |
 | ch05_memory_map | HK store wraps per day, all SIDs | 11.04 | 1/day |  |
 | ch05_memory_map | HK store P/E cycles over 3 yr, all SIDs | 12097.1 | cycles |  |
 | ch05_memory_map | discrete-event retention, default SIDs | 4.83861 | h |  |
@@ -303,7 +303,7 @@ Independent checks (summary):
 | ch05_memory_map | endurance use all SIDs vs 1e+05 | 12.0971 | % |  |
 | ch05_memory_map | required endurance, all SIDs, margin x2 | 24194.2 | cycles |  |
 | ch05_memory_map | config table cycles at one rewrite/day, 3 yr | 1095.75 | cycles |  |
-| ch05_memory_map | cycles if HK wear levelled over 16 MiB (all SIDs, bytes model) | 1238.2 | cycles |  |
+| ch05_memory_map | cycles if HK wear levelled over 16 MiB (all SIDs, bytes model) | 1241.02 | cycles |  |
 | ch05_problems | P5.1 syndrome | 7 |  |  |
 | ch05_problems | P5.1 corrected | 1011010 |  |  |
 | ch05_problems | P5.1 data d1d2d3d4 | 1010 |  |  |
@@ -351,17 +351,17 @@ Independent checks (summary):
 | ch06_can_load | CAN frames/s default SIDs | 12.0667 | 1/s |  |
 | ch06_can_load | HK payload bytes/s default SIDs | 86.3333 | B/s | direct sum; efficiency check |
 | ch06_can_load | CAN efficiency worst default SIDs | 0.452303 |  |  |
-| ch06_can_load | CAN bits/s all SIDs stuffing none | 2516.57 | bit/s |  |
-| ch06_can_load | CAN load at 1 Mbit/s all SIDs stuffing none | 0.251657 | % |  |
-| ch06_can_load | CAN bits/s all SIDs stuffing worst | 3057.08 | bit/s |  |
-| ch06_can_load | CAN load at 1 Mbit/s all SIDs stuffing worst | 0.305708 | % |  |
-| ch06_can_load | CAN frames/s all SIDs | 23.6333 | 1/s |  |
-| ch06_can_load | HK payload bytes/s all SIDs | 175.725 | B/s | direct sum; efficiency check |
-| ch06_can_load | CAN efficiency worst all SIDs | 0.45985 |  |  |
-| ch06_can_load | CAN load all SIDs worst at 125 kbit/s | 2.44567 | % |  |
-| ch06_can_load | CAN load all SIDs worst at 250 kbit/s | 1.22283 | % |  |
-| ch06_can_load | CAN load all SIDs worst at 500 kbit/s | 0.611417 | % |  |
-| ch06_can_load | CAN load all SIDs worst at 1000 kbit/s | 0.305708 | % |  |
+| ch06_can_load | CAN bits/s all SIDs stuffing none | 2526.44 | bit/s |  |
+| ch06_can_load | CAN load at 1 Mbit/s all SIDs stuffing none | 0.252644 | % |  |
+| ch06_can_load | CAN bits/s all SIDs stuffing worst | 3068.96 | bit/s |  |
+| ch06_can_load | CAN load at 1 Mbit/s all SIDs stuffing worst | 0.306896 | % |  |
+| ch06_can_load | CAN frames/s all SIDs | 23.7583 | 1/s |  |
+| ch06_can_load | HK payload bytes/s all SIDs | 176.225 | B/s | direct sum; efficiency check |
+| ch06_can_load | CAN efficiency worst all SIDs | 0.459374 |  |  |
+| ch06_can_load | CAN load all SIDs worst at 125 kbit/s | 2.45517 | % |  |
+| ch06_can_load | CAN load all SIDs worst at 250 kbit/s | 1.22758 | % |  |
+| ch06_can_load | CAN load all SIDs worst at 500 kbit/s | 0.613792 | % |  |
+| ch06_can_load | CAN load all SIDs worst at 1000 kbit/s | 0.306896 | % |  |
 | ch06_can_load | payload efficiency limit 8-byte worst frame | 0.474074 |  |  |
 | ch06_can_load | one worst 8-byte frame time at 1 Mbit/s | 135 | us |  |
 | ch06_can_load | CAN max bus length at 1000 kbit/s | 20 | m | Prop_Seg 5 tq of 10, tq 100 ns |
@@ -956,4 +956,4 @@ Scripts: `ch14_injection_campaign.py` (simulator, seed 20260731, BreakpointManag
 
 No other number of the volume changed in that pass.
 
-**Housekeeping rate, 15 December 2026 (second pass).** The rate with all eleven structures enabled is 1 759.4 bit/s, the figure S7 records as H1a. The earlier 1 737.0 bit/s counted the SID as one octet; the simulator packs it in two (`tm_builder.py`), which Chapter 5 already used (153-octet AOCS packet). The propulsion structure (SID 9) also grew from 40 to 44 data octets in `hk_structures.yaml`. `analysis/ch01_hk_data_rate.py` and `analysis/ch02_trade_can_spw.py` were corrected and rerun; the rows of the Chapter 1 and Chapter 2 blocks above carry the new values. The `ch05_*` and `ch06_*` rows were not regenerated: those scripts already use the two-octet SID, but they were last run before SID 9 grew, so their housekeeping payload figures (for example 175.725 B/s for all SIDs) are 0.5 B/s low until they are rerun.
+**Housekeeping rate, 15 December 2026 (second pass).** The rate with all eleven structures enabled is 1 759.4 bit/s, the figure S7 records as H1a. The earlier 1 737.0 bit/s counted the SID as one octet; the simulator packs it in two (`tm_builder.py`), which Chapter 5 already used (153-octet AOCS packet). The propulsion structure (SID 9) also grew from 40 to 44 data octets in `hk_structures.yaml`. `analysis/ch01_hk_data_rate.py` and `analysis/ch02_trade_can_spw.py` were corrected and rerun; the rows of the Chapter 1 and Chapter 2 blocks above carry the new values. The `ch05_*` and `ch06_*` scripts were rerun on 15 December 2026 after the ruling of that day (all exit 0), and their rows above were regenerated: SID 9 is now 44/63 octets, the all-structures housekeeping figures rose by 0.5 B/s (219.925 B/s with packet overhead, 176.225 B/s of data), and the CAN figures for all structures follow (23.76 frames/s, 2 526 to 3 069 bit/s). The default-structure rows and the problem answers did not change. Figures 5.3 and 6.2 were not redrawn; the change is below their line width.

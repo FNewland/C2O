@@ -22,6 +22,7 @@ A finding is closed by a ruling of the editor (for findings against the shared b
 | S1-DR-10 | E-14 (plan) | Plan; 1 and 4 (problems), 4 and 9 (text) | Imager mass in the configuration below the datasheet |
 | S1-DR-11 | — (raised 2026-12-04) | 12; 11 | Iodine thruster (113 mm) longer than the 100 mm body X |
 | S1-DR-12 | — (raised 2026-12-15) | 8; 6, 12 | Board frequency allocation rests on a centre standoff that a bought board cannot take |
+| S1-DR-13 | — (raised 2026-12-15) | 1, 12; V2 Chapter 4 | V2's launch ICD carries the former module's centre of gravity |
 
 *[Source: chapters 1–14 and `EOSAT1_EXTENSIONS.md`; provisional numbers as recorded in the per-chapter CHANGES files on 2026-12-01; final identifiers applied in the chapters at the review of 2026-12-03.]*
 
@@ -150,6 +151,16 @@ Two further consistency notes in `EOSAT1_EXTENSIONS.md` are not findings: E-16 (
 
 *Recommended.* (a), with (c) as the fallback. *Owner.* S1, with S6 (board procurement) and V1 (incoming inspection).
 
+### S1-DR-13 — V2's launch ICD carries the former module's centre of gravity
+
+*Finding (15 December 2026).* This volume's wet centre of gravity is (0.0, −5.2, −1.1) mm since the iodine unit (NUMBERS H1b.1; requirement STR-03 in Chapter 1). V2 fills its launch ICD, its Chapter 4 and its Figure 4.1 with (0.0, −5.1, +0.4) mm, the value of extension E-10 for the former module. The layout table of E-10 in `EOSAT1_EXTENSIONS.md` still lists that module (1.15 kg dry, 0.40 kg of propellant) and gives the same former result. V2 records the disagreement as V2-DR-23.
+
+*Analysis.* The two values differ by 0.1 mm in Y and 1.5 mm in Z, against allowances of ±45 mm and ±70 mm, so the centre of gravity stays inside the box with either. No new calculation was made for this entry.
+
+*Options.* (a) Bring the E-10 table to the iodine unit and pass the current values to V2; (b) leave both until the mass and centre of gravity close (S1-DR-10) and pass one value then.
+
+*Status.* Open; neither volume's text has been changed. *Owner.* S1 (value), V2 (ICD line).
+
 ## E.3 Status summary
 
 Table E.2 gives the status of each finding, the requirement it affects and the activity it blocks.
@@ -170,6 +181,7 @@ Table E.2 gives the status of each finding, the requirement it affects and the a
 | S1-DR-10 | Open | STR-01, STR-03 | Mass and CG closure |
 | S1-DR-11 | Open | STR-13, MEC-08 | Thruster mounting, dispenser protrusion (V2), stowed-wing stack (S3) |
 | S1-DR-12 | Open | STR-06 (allocation) | Board procurement specification; incoming inspection |
+| S1-DR-13 | Open | STR-03 | Centre-of-gravity line of the launch ICD (V2) |
 
 *[Source: this appendix; Table 14.5.]*
 

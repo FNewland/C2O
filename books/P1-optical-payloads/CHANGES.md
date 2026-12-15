@@ -532,3 +532,7 @@ Applied from `research/15d_books_V1_V2_L1_L2_P1_P2_O1.md` under the change brief
 
 To be confirmed: the TriScape100's supply voltage and interface options against its own datasheet; the sigma level and axis convention of any tracker figure used in place of the Table 2.6 assumptions. Not done: Chapter 7's stability budget for a bought attitude unit; the Chapter 12 ICD has no supply-rail row yet (P1-DR-18 points to it); the second, GenCube-built example (ruling 8).
 - **Second pass, 15 December: the supply-rail row.** Table 12.5 gains ICD-EL-01 (payload to EPS: the regulated 5 V rail the camera of the reference family asks for, to be confirmed for the TriScape100, against a configuration that defines no payload rail), with a paragraph after the table that explains the open entry and names the two parallel findings of the series taught under ruling 1 (S-band transceiver 11 to 28 V, thruster 12 to 28 V, against the 24.0 to 33.6 V bus; S8-DR-24, S3-DR-28, S3-DR-29). Appendix F row P1-DR-18 points to the entry. No number added; no script changed.
+
+## 2026-12-15 — Owner rulings of 15 December 2026: findings recorded between volumes
+
+- **P1-DR-19.** Appendix F: D2 carries a 5.0 V imager rail as a registered interface value while P1-DR-18 finds none defined (with D2-DR-24). Chapter text unchanged.

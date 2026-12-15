@@ -303,3 +303,7 @@ Findings of `15a_books_D1_D2_D3_D4.md` applied to D4. English only; no French co
   `figures/scripts/fig_d4_08_3_inhibits.py`. Not rerun: the other scripts and figures; `review_independent_checks.py`.
 - Not done: Figures 11.2 and 10.2 were not redrawn with D3's doses or the unit ranges; Appendix B's worksheet and
   the tailoring matrix of Chapter 16 were not extended (D4-29: no fleet text, by ruling).
+
+## 2026-12-15 — Owner rulings of 15 December 2026: findings recorded between volumes
+
+- **OBC hot limit.** §10.3.2: one sentence stating that `fdir.yaml` (65 °C) and `mcs/limits.yaml` (yellow +60, red +70 °C) disagree with `tcs.yaml`, which owns the OBC hot limit by the ruling (S2-DR-21). The chapter already used the `tcs.yaml` bands; no number changed.

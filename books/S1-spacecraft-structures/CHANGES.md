@@ -603,3 +603,7 @@ Applied the round-2 review of 15 December 2026 (`15b_books_S1_S2_S3_S4.md`) unde
 - No French copy of this volume exists; English only.
 
 Nothing outside `books/S1-spacecraft-structures/` was changed. No git commit.
+
+## 2026-12-15 — Owner rulings of 15 December 2026: findings recorded between volumes
+
+- **S1-DR-13.** Appendix E (identifier map, entry, status table): V2's launch ICD and the E-10 layout table still carry the former module's centre of gravity, (0.0, −5.1, +0.4) mm, against (0.0, −5.2, −1.1) mm in NUMBERS H1b.1 (with V2-DR-23). No value changed.

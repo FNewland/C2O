@@ -282,3 +282,7 @@ Notes for the editor: unguided tip-off bound 30.2°/s for the 5.1 mm CG offset v
 - **Still open, for the owner.** The wet CG (0.0, −5.1, +0.4) mm and the propellant position z = +52 mm come from
   S1 E-10 and predate the iodine thruster; V1 quotes (0.0, −5.2, −1.1) mm. Chapter 10's order-5 and order-6 counts
   include commanded switches; the hazard report claims Chapter 7's count (fault tolerance 1 and 2).
+
+## 2026-12-15 — Owner rulings of 15 December 2026: findings recorded between volumes
+
+- **Register.** Three entries added to Appendix F, none resolved in the text: **V2-DR-22** (Chapters 7 and 10 count the iodine heating and firing inhibits on different bases), **V2-DR-23** (the wet centre of gravity of the launch ICD predates the iodine unit; with S1-DR-13), **V2-DR-24** (thruster non-operating limit unpublished; verification line L-16 open). Finding range in the front matter and Appendix F now V2-DR-01 to V2-DR-24; group lists of F.2 extended.

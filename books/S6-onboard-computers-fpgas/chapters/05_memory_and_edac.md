@@ -186,9 +186,9 @@ An S15 packet store is a region of non-volatile memory that the flight software 
 
 *Method.* Packet rate $r = \sum_i 1/T_i$ over the enabled structures; retention $N/r$; P/E cycles by the slot model of §5.1.3; repeated with all eleven structures enabled, the commissioning configuration.
 
-*Results.* With the default structures, $r = 1 + 1/30 = 1.033$ packets per second, and the store holds 4.84 h of history: 3.7 times the longest gap between contacts. With all eleven structures enabled, $r = 2.30$ packets per second (219 bytes per second) and the retention falls to 2.17 h, 1.6 times the longest gap. In P/E cycles over 3 years the default case costs 5 435 cycles per slot and the full case 12 097 (Figure 5.3).
+*Results.* With the default structures, $r = 1 + 1/30 = 1.033$ packets per second, and the store holds 4.84 h of history: 3.7 times the longest gap between contacts. With all eleven structures enabled, $r = 2.30$ packets per second (220 bytes per second) and the retention falls to 2.17 h, 1.6 times the longest gap. In P/E cycles over 3 years the default case costs 5 435 cycles per slot and the full case 12 097 (Figure 5.3).
 
-*Checks.* A discrete-event simulation that writes packets at each structure's cadence into an 18 000-slot ring and reads the age of the oldest packet at steady state gives 4.84 h, the same as the closed form. The byte-model limiting case, with the full byte rate spread over the whole 16 MiB device by ideal wear levelling, gives 1 238 cycles, a factor of ten lower, which brackets the design between a poor and a perfect store layout.
+*Checks.* A discrete-event simulation that writes packets at each structure's cadence into an 18 000-slot ring and reads the age of the oldest packet at steady state gives 4.84 h, the same as the closed form. The byte-model limiting case, with the full byte rate spread over the whole 16 MiB device by ideal wear levelling, gives 1 241 cycles, a factor of ten lower, which brackets the design between a poor and a perfect store layout.
 
 ![Figure 5.3](figures/out/fig_S6_05_3_store_wear.png)
 

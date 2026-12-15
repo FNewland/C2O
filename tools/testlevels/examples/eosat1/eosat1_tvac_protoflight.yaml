@@ -9,11 +9,13 @@ units:
     limits: ["0 degC", "45 degC"]          # GS-BPX charge range
   - name: on-board computer
     predicted: ["-12.6 degC", "33 degC"]
-    # OBC hot limit, to be confirmed by the owner (review finding X-01): +85 C here is an assumed
-    # unit rating (V1 H3.2); eosat1_tvac_margin_chains.yaml uses +65 C (S2 X1). The configuration
-    # holds no OBC rating: tcs.yaml warns at 50 C and alarms at 60 C, mcs/limits.yaml is yellow
-    # 60 C and red 70 C, fdir.yaml enters safe mode above 65 C. No value is changed here.
-    limits: ["-25 degC", "85 degC"]        # iOBC-class; +85 C hot rating assumed (V1 H3.2)
+    # [ASSUMPTION] +85 C is an assumed hot rating of the unit (V1 H3.2), not the operating limit;
+    # eosat1_tvac_margin_chains.yaml assumes +65 C (S2 X1). The operating limit is owned by
+    # sim/configs/eosat1/subsystems/tcs.yaml (owner ruling, 15 December 2026): warning 50 C,
+    # limit 60 C (event_thresholds.temperature_warning.obc / temperature_alarm.obc). mcs/limits.yaml
+    # (yellow 60, red 70 C) and fdir.yaml (safe mode above 65 C) disagree with it: books/S2 S2-DR-21.
+    # The value stays, because this field is the rating that caps the test level.
+    limits: ["-25 degC", "85 degC"]        # iOBC-class; +85 C hot rating ASSUMED (V1 H3.2)
 cycle:
   rate_K_per_min: 1.0                      # GEVS Table 2.6-1 note 6
   dwell: "2 h"                             # [ASSUMPTION V1 H4.7]

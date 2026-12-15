@@ -70,57 +70,57 @@
   "check": ""
  },
  "CAN bits/s all SIDs stuffing none": {
-  "value": 2516.5666666666666,
+  "value": 2526.4416666666666,
   "unit": "bit/s",
   "check": ""
  },
  "CAN load at 1 Mbit/s all SIDs stuffing none": {
-  "value": 0.2516566666666667,
+  "value": 0.25264416666666667,
   "unit": "%",
   "check": ""
  },
  "CAN bits/s all SIDs stuffing worst": {
-  "value": 3057.0833333333335,
+  "value": 3068.9583333333335,
   "unit": "bit/s",
   "check": ""
  },
  "CAN load at 1 Mbit/s all SIDs stuffing worst": {
-  "value": 0.30570833333333336,
+  "value": 0.30689583333333337,
   "unit": "%",
   "check": ""
  },
  "CAN frames/s all SIDs": {
-  "value": 23.633333333333333,
+  "value": 23.758333333333333,
   "unit": "1/s",
   "check": ""
  },
  "HK payload bytes/s all SIDs": {
-  "value": 175.725,
+  "value": 176.225,
   "unit": "B/s",
   "check": "direct sum; efficiency check"
  },
  "CAN efficiency worst all SIDs": {
-  "value": 0.45985007496251873,
+  "value": 0.45937410902179077,
   "unit": "",
   "check": ""
  },
  "CAN load all SIDs worst at 125 kbit/s": {
-  "value": 2.445666666666667,
+  "value": 2.455166666666667,
   "unit": "%",
   "check": ""
  },
  "CAN load all SIDs worst at 250 kbit/s": {
-  "value": 1.2228333333333334,
+  "value": 1.2275833333333335,
   "unit": "%",
   "check": ""
  },
  "CAN load all SIDs worst at 500 kbit/s": {
-  "value": 0.6114166666666667,
+  "value": 0.6137916666666667,
   "unit": "%",
   "check": ""
  },
  "CAN load all SIDs worst at 1000 kbit/s": {
-  "value": 0.30570833333333336,
+  "value": 0.30689583333333337,
   "unit": "%",
   "check": ""
  },

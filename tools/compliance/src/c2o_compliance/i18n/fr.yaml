@@ -83,7 +83,7 @@ compliance.axis.lifetime: Durée de vie (ans)
 compliance.axis.probability: Probabilité de collision
 compliance.applies_if: s'applique si
 compliance.kind: Type
-# Shared legal notice (owner ruling 2, 15 December 2026; wording pending approval).
+# Shared legal notice (owner ruling 2; wording approved by the owner on 15 December 2026).
 # The text sits between the markers so a script can replace it.
 # <!-- legal-notice:v1 -->
 compliance.legal_notice: "Avis. Ce document est fourni à des fins de formation. Ses énoncés sur le droit, les licences, le spectre, le contrôle des exportations et les autres questions réglementaires présentent la compréhension de l'auteur à la date de rédaction. Ils ne constituent pas un avis juridique, leur exactitude et leur actualité ne sont pas garanties, et aucun service juridique ou de contrôle des exportations ne les a examinés. Avant d'agir sur la base de l'un d'eux, lisez le texte en vigueur de la loi ou de la procédure et vérifiez auprès de l'autorité compétente."

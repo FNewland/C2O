@@ -537,3 +537,7 @@ Applied the round-2 review of 15 December 2026 (`15b_books_S1_S2_S3_S4.md`) unde
 - No French copy of this volume exists; English only. Figures were not regenerated.
 
 Nothing outside `books/S2-spacecraft-thermal-control/` was changed. No git commit.
+
+## 2026-12-15 — Owner rulings of 15 December 2026: findings recorded between volumes
+
+- **OBC hot limit (ruling).** `tcs.yaml` owns it: +50 °C warning, +60 °C limit. New finding **S2-DR-21** in Appendix F with the files and values that disagree (`mcs/limits.yaml` yellow +60 / red +70 °C; `fdir.yaml` `obdh.temp > 65`; S12 and S19 agree at +60 °C; card CTG-004 +55 °C); S2-DR-01's recommended option now carries the ruled values. One sentence each in §1.2.5 (S2-DR-01 paragraph), §12.5.2 and the S2-DR-01 paragraph of Chapter 15; answer to problem 12.5 now proposes yellow +50 °C. No script changed or rerun; `ch15_limits_audit.py` and Table 15.1 keep the rule's +55 °C as the rule's result. Nothing under `sim/` changed.

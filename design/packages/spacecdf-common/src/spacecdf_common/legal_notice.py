@@ -2,7 +2,7 @@
 
 One place for the whole of SpaceCDF: every output with legal, licensing, spectrum or export
 content prints this text (licensing documents, the regulatory generators, the export-control
-assessment, the bill of materials). The wording is the working text pending the owner's approval.
+assessment, the bill of materials). The owner approved the wording on 15 December 2026.
 It sits between the two markers below so that a script can replace it; keep the markers and keep
 each text on the lines between them.
 """

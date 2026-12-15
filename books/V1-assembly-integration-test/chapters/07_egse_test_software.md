@@ -195,7 +195,7 @@ The simulator is also where the AIT limit set is checked before the thermal vacu
 
 **Question.** Which EOSAT-1 flight limits will the thermal vacuum plateaus cross, and what test limits should replace them?
 
-**Inputs.** The protoflight TVAC ranges derived in Chapter 3 from the predicted ranges (NUMBERS H3.1, H3.2): battery −5.0 °C to +32.0 °C, OBC −22.6 °C to +43.0 °C. The flight limits from `mcs/limits.yaml`: battery temperature (0x0407) red 0 °C to 45 °C, yellow 2 °C to 40 °C; OBC temperature (0x0406) red −20 °C to 70 °C, yellow −10 °C to 60 °C. The AIT red-low values proposed in V1-X15: battery −10 °C, OBC −25 °C. A chamber control tolerance of ±2 K on a plateau (assumption).
+**Inputs.** The protoflight TVAC ranges derived in Chapter 3 from the predicted ranges (NUMBERS H3.1, H3.2): battery −5.0 °C to +32.0 °C, OBC −22.6 °C to +43.0 °C. The flight limits from `mcs/limits.yaml`: battery temperature (0x0407) red 0 °C to 45 °C, yellow 2 °C to 40 °C; OBC temperature (0x0406) red −20 °C to 70 °C, yellow −10 °C to 60 °C. On the hot side these two OBC values disagree with `tcs.yaml`, which owns the limit at +50 °C warning and +60 °C limit by the author's ruling of 15 December 2026 (S2-DR-21); the worked example keeps the `mcs/limits.yaml` values it was computed with. The AIT red-low values proposed in V1-X15: battery −10 °C, OBC −25 °C. A chamber control tolerance of ±2 K on a plateau (assumption).
 
 **Method.** For each unit, compute the margin of each plateau against the flight limits and against the proposed AIT limits. A plateau inside the flight yellow band needs no change; a plateau outside the flight red band needs an AIT limit that sits beyond the plateau by more than the chamber tolerance, and no further than the unit's rating.
 

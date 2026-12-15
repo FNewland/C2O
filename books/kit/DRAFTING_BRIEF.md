@@ -135,8 +135,8 @@ comment markers, each on its own line, so that a script can replace it; do not r
 volume. An English edition prints the English paragraph without the "EN:" label and the
 quotation marks; a French edition prints the French paragraph the same way. A chapter section that states law,
 licensing, spectrum or export rules may point to the notice in one sentence. The French text
-goes in the French edition in the same place. Working text, pending the author's approval of
-the wording:
+goes in the French edition in the same place; a volume with no French edition carries the
+English paragraph only. The author approved this wording on 15 December 2026:
 
 <!-- legal-notice:v1 -->
 EN: "Notice. This material is provided for education. Its statements about law, licensing, spectrum, export control and other regulatory matters give the author's understanding on the date of writing. They are not legal advice, they are not guaranteed to be correct or current, and no legal or export-control office has reviewed them. Before acting on any of them, read the current text of the law or procedure and confirm with the authority concerned."

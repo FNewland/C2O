@@ -108,15 +108,15 @@ The standard also defines how a spacecraft distributes time over the bus (Chapte
 
 *Method.* Frames per structure $\lceil b/8 \rceil$ for a payload of $b$ bytes; frame lengths from the expressions of §6.2.1 with no stuffing and worst-case stuffing; load $U = \sum_i N_i / (T_i\,R_\mathrm{bit})$. Script `analysis/ch06_can_load.py`.
 
-*Result.* With the default structures the bus carries 12.1 frames per second and 1 258 to 1 527 bit/s, a load of 0.13 % to 0.15 % at 1 Mbit/s. With all eleven structures enabled it carries 23.6 frames per second and 2 517 to 3 057 bit/s, a load of 0.25 % to 0.31 %. The worst single frame occupies the bus for 135 µs.
+*Result.* With the default structures the bus carries 12.1 frames per second and 1 258 to 1 527 bit/s, a load of 0.13 % to 0.15 % at 1 Mbit/s. With all eleven structures enabled it carries 23.8 frames per second and 2 526 to 3 069 bit/s, a load of 0.25 % to 0.31 %. The worst single frame occupies the bus for 135 µs.
 
-*Checks.* Summing the payload bytes directly gives 86.3 bytes per second (default) and 175.7 bytes per second (all structures); divided by the worst-case line rate, the efficiency is 0.45 and 0.46, just below the limit of 64/135 = 0.474 for a full eight-byte frame, as expected when a few frames are partly filled. The bound on stuffing was checked against real frames (§6.2.1).
+*Checks.* Summing the payload bytes directly gives 86.3 bytes per second (default) and 176.2 bytes per second (all structures); divided by the worst-case line rate, the efficiency is 0.45 and 0.46, just below the limit of 64/135 = 0.474 for a full eight-byte frame, as expected when a few frames are partly filled. The bound on stuffing was checked against real frames (§6.2.1).
 
 ![Figure 6.2](figures/out/fig_S6_06_2_can_load.png)
 
 **Figure 6.2** — EOSAT-1 housekeeping load on one CAN bus against bit rate, for the default and the full set of HK structures; each band runs from no stuffing to worst-case stuffing. Model and data from `analysis/ch06_can_load.py`; drawn by `figures/scripts/fig_S6_06_2_can_load.py`.
 
-The load is tiny at 1 Mbit/s and stays small at much lower rates: all eleven structures at worst-case stuffing load a 125 kbit/s bus to 2.4 % (Figure 6.2). A lower bit rate would buy a longer propagation segment, a wider tolerance to oscillator mismatch between nodes and lower emissions, at no cost in capacity. The extension E6 value of 1 Mbit/s is kept in this book because the configuration does not constrain it; the ICD exercise in §6.7 and problem 6.2 show why a design review would ask for the rate to be justified. A load ceiling of 30 % for periodic traffic `[ASSUMPTION: margin policy for bus load used in this book]` leaves room for bursts of event packets, memory dumps relayed from subsystems and software uploads to intelligent nodes.
+The load is tiny at 1 Mbit/s and stays small at much lower rates: all eleven structures at worst-case stuffing load a 125 kbit/s bus to 2.5 % (Figure 6.2). A lower bit rate would buy a longer propagation segment, a wider tolerance to oscillator mismatch between nodes and lower emissions, at no cost in capacity. The extension E6 value of 1 Mbit/s is kept in this book because the configuration does not constrain it; the ICD exercise in §6.7 and problem 6.2 show why a design review would ask for the rate to be justified. A load ceiling of 30 % for periodic traffic `[ASSUMPTION: margin policy for bus load used in this book]` leaves room for bursts of event packets, memory dumps relayed from subsystems and software uploads to intelligent nodes.
 
 ## 6.3 I²C and SPI
 

@@ -1,5 +1,10 @@
 # S6 — Change log
 
+## 2026-12-15 — Owner rulings of 15 December 2026: findings recorded between volumes
+
+- **OBC hot limit.** §1.3.3 (Worked example 1.1, step 6) and the paragraph of Appendix E on series findings state that the +70 °C red and 65 °C FDIR values quoted from `mcs/limits.yaml` and `fdir.yaml` disagree with `tcs.yaml`, which owns the limit at +50 / +60 °C (S2-DR-21). R-OBC-06 is unchanged.
+- **Chapters 5 and 6 rerun.** `ch05_memory_map.py`, `ch05_problems.py`, `ch05_secded.py`, `ch06_can_load.py`, `ch06_problems.py` rerun, all exit 0. SID 9 is 44/63 octets; all-structures figures changed: 219.925 B/s (text: 220), 1 241 cycles (was 1 238), 23.8 frames/s (23.6), 2 526 to 3 069 bit/s (2 517 to 3 057), 176.2 data bytes/s (175.7), 2.5 % at 125 kbit/s (2.4 %). `analysis/NUMBERS_ch05.md`, `NUMBERS_ch06.md` regenerated (hand-added note of 15 December kept) and the same rows replaced in `NUMBERS.md`. Default-structure values and problem answers unchanged. Figures 5.3 and 6.2 not redrawn.
+
 ## 2026-12-15 — Review against the GenCube research and the owner rulings of 15 December
 
 Findings of `15c_books_S5_S6_S7_S8.md` (S6 rows) applied. English only: no French copy of this volume exists.

@@ -14,7 +14,7 @@ Independent checks (summary):
 - CRC-16/CCITT-FALSE: standard check value 0x29B1 reproduced; second implementation `binascii.crc_hqx` agrees on every CRC quoted.
 - Packet lengths: recomputed from formats and by the simulator's own `TMBuilder` (identical for all 11 SIDs).
 - Retention: closed form N/r vs discrete-event ring simulation (4.8387 vs 4.8386 h).
-- Endurance: slot model vs byte model with ideal wear levelling over 16 MiB (12 097 vs 1 238 cycles) brackets the design.
+- Endurance: slot model vs byte model with ideal wear levelling over 16 MiB (12 097 vs 1 241 cycles) brackets the design.
 - Map: overlap test on both maps; alignment of every region start to min(size, 64 KiB).
 """),
  "06": (["ch06_can_load", "ch06_problems"], """Inputs: `telemetry/hk_structures.yaml`, `simulation.yaml`; E6 (1 Mbit/s CAN, 2 Mbit/s RS-422); GR712RC 80 MHz (E1).

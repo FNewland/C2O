@@ -470,3 +470,7 @@ onto that baseline. The former module survives only as a comparison value in the
   only. PDFs and `pdf/` not touched. REVIEW.md, PLAN.md and the per-chapter logs are dated records and were left.
 - **To be confirmed before publication.** NASA-HDBK-4001A §5.2.5, §5.2.6, §5.2.8; ECSS-E-ST-20C §5.7.5; SpaceX guide
   §6.1 and Table 6-2; CP-6UCDS-1.0 §3.1.5; GEVS Appendix B §2.4.3; JSC 20793 Rev. D clauses; the four option sheets.
+
+## 2026-12-15 — Owner rulings of 15 December 2026: findings recorded between volumes
+
+- **OBC hot limit.** Chapters 5 (bake worked example, inputs) and 7 (limit-set worked example, inputs): one sentence each stating that the `mcs/limits.yaml` values for 0x0406 disagree with `tcs.yaml`, which owns the limit at +50 / +60 °C (S2-DR-21). Worked numbers, NUMBERS rows and scripts unchanged.

@@ -17,14 +17,15 @@ Passages are located by their text, because line numbers differ between copies. 
 | O1-107 | note | `chapters/01_design_to_operations.md` Table 1.5 | None now; place for a later third column | — |
 | O1-108 | inconsistent with L1 (new here) | `chapters/19_emergencies_eol.md` §19.4.1 and Table 19.2 / French mirror | "From about April 2028" to L1's two candidate dates | S |
 | O1-109 | note (ruling 5) | `chapters/02_flight_example.md`, `08_planning.md`, `16_routine_operations.md` / French mirrors | Battery stays "100 Wh"; optional pointer to the design-review finding | S |
+| O1-110 | finding (configuration disagreement, ruling of 15 December on the OBC hot limit) | `cards/CTG-004.yaml`, `cards/EMG-006.yaml`; any limit table that copies `mcs/limits.yaml` 0x0406 / French mirrors | Align the OBC hot values with `tcs.yaml` (+50 °C warning, +60 °C limit) once the configuration is changed; none before | S |
 
-Counts: three additions of substance (O1-101, O1-102, O1-103), one pointer (O1-105), one consistency item (O1-108), two notes (O1-107, O1-109), two items needing no change (O1-104, O1-106).
+Counts: three additions of substance (O1-101, O1-102, O1-103), one pointer (O1-105), one consistency item (O1-108), two notes (O1-107, O1-109), two items needing no change (O1-104, O1-106), one configuration finding recorded for the revision (O1-110).
 
 ## O1-101 — Shared legal notice in the front matter
 
 **Why.** Ruling 2 of 15 December 2026: one shared notice in every volume's front matter. O1 has none in its front matter; §19.4.1 says only that a real operator "would confirm with ISED", and `cards/EOL-003.yaml` notes that regulatory content is to be re-verified. O1 carries regulatory content in Chapter 10 (station licensing, IARU coordination), Chapter 14 (the launch provider's RF silence rule) and Chapter 19 (licence conditions at end of life).
 
-**Change.** Insert the notice in "How to use this book" (or the equivalent opening section), between the markers, so that a script can replace the wording once the owner approves it.
+**Change.** Insert the notice in "How to use this book" (or the equivalent opening section), between the markers, so that a script can replace the wording if it is ever revised.
 
 English, `chapters/00_front_matter.md`:
 
@@ -42,7 +43,7 @@ Avis. Ce document est fourni à des fins de formation. Ses énoncés sur le droi
 <!-- /legal-notice:v1 -->
 ```
 
-The wording is the working text of ruling 2 and is pending the owner's approval.
+The owner approved this wording on 15 December 2026. O1 has a French edition, so the English edition carries the English paragraph and the French edition the French one.
 
 ## O1-102 — The collision decisions that bear on operations
 
@@ -123,6 +124,26 @@ No change now. Table 1.5 sets EOSat-3U (22 Wh, two cells in series, 6.0 to 8.4 V
 ## O1-109 — Battery energy (ruling 5)
 
 Ruling 5 keeps the battery as it is: 100.8 Wh by the arithmetic of S3, against the 100 Wh figure of the 6U CubeSat Design Specification, taught as a design-review finding in V1, V2, D4 and S3. O1 states "100 Wh" in Chapters 1, 2, 8 and 16, which is the rounded figure and needs no correction for operations. If the owner wants the volumes to read alike, add to the power paragraph of §2.5 (English and French): "S3 computes 100.8 Wh from the cell data; the small excess over the 100 Wh figure of the 6U specification is a design-review finding in the design volumes." Optional.
+
+## O1-110 — OBC hot limit: the configuration files disagree
+
+**Ruling.** On 15 December 2026 the owner ruled that `sim/configs/eosat1/subsystems/tcs.yaml` owns the OBC hot limit: +50 °C warning and +60 °C limit (`event_thresholds.temperature_warning.obc: [-10.0, 50.0]`, `temperature_alarm.obc: [-20.0, 60.0]`).
+
+**Finding.** The other files that carry the limit hold these values on the branch of 15 December 2026:
+
+| File | Entry | Hot values | Against `tcs.yaml` |
+|---|---|---|---|
+| `subsystems/tcs.yaml` | `event_thresholds`, `obc` | warning +50 °C, alarm +60 °C | owner |
+| `monitoring/s12_definitions.yaml` | 0x0406, "TCS OBC Overtemp" | high +60 °C, ALARM | agrees |
+| `monitoring/s19_rules.yaml` | rule 3003, on the S12 high crossing | OBC to SAFE at +60 °C | agrees |
+| `mcs/limits.yaml` | 0x0406 | yellow +60 °C, red +70 °C | 10 K high on both |
+| `subsystems/fdir.yaml` | `obdh.temp > 65` | safe mode above 65 °C | 5 K above the limit |
+
+Nothing under `sim/` was changed. The same finding is S2-DR-21 in `books/S2-spacecraft-thermal-control/chapters/96_appendix_f_design_review_register.md`, which narrows S2-DR-01 and S2-DR-14.
+
+**In O1.** The cards do not agree with one another on the hot side. `COM-002`, `NOM-009` and `LEOP-002` give the nominal band as −10 to +50 °C and `NOM-008` gives −20 to +60 °C, which match `tcs.yaml`. `CTG-004` acts at "OBC > 60 °C" (matches) and at "OBC > 55 °C" (in no configuration file). `EMG-006` uses "OBC > 55 °C" and "OBC > 70 °C"; the second is the red-high of `mcs/limits.yaml`. Only the cards were searched for this note; chapter tables that copy the limits of 0x0406 were not checked.
+
+**Change for the revision.** After the configuration is brought into line, set the cards' hot thresholds from `tcs.yaml` (+50 °C warning, +60 °C limit) and replace the 55 °C and 70 °C figures, in English and French. Until then no change: the cards describe the simulator as it runs.
 
 ## Not found in O1
 
