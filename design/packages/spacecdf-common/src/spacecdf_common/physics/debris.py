@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
+from .constants import R_EARTH_KM as _RE_SHARED_KM
 
 
 # Solar cycle parameters (simplified F10.7 model)
@@ -25,7 +26,7 @@ _F107_MAX = 200.0
 _F107_MIN = 70.0
 
 # Earth parameters
-_R_EARTH_KM = 6371.0
+_R_EARTH_KM = _RE_SHARED_KM
 _MU_EARTH = 3.986004418e14  # m³/s²
 
 

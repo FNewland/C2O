@@ -114,7 +114,13 @@ def evaluate_cds(
     interfaces: list[dict] | None = None,
     params: dict[str, Any] | None = None,
     form_factor: str | None = None,
+    *,
+    gate: str | None = None,
+    study_policy: dict | None = None,
 ) -> dict[str, Any]:
+    """``gate`` and ``study_policy`` (``study.margin_policy``) give CDS-MASS the same "mass with
+    margins" as the gate lines and the roll-up (logic audit P1); without them the flat policy
+    value applies, as before."""
     cfg = rc.load(CONFIG)
     params = params or {}
     elements = live(elements)
@@ -130,7 +136,7 @@ def evaluate_cds(
     mnode = cfg["max_mass_kg"]
     limit = float(mnode["values"].get(form_factor, 0)) or None
     mref = rc.ref_of(cfg, mnode)
-    margins = evaluate_margins(elements, params)
+    margins = evaluate_margins(elements, params, gate=gate, study_policy=study_policy)
     cbe = margins["mass"]["cbe_kg"]
     with_m = margins["mass"]["total_wet_kg"]
     if not cbe:

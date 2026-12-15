@@ -103,7 +103,8 @@ async def test_seed_s2_rollup_v2_totals_and_the_pdr_study_hold(client):
     assert (p["ladder_percent"], p["system_margin_source"]) == (ladder_pdr, "study_hold")
     assert ru["margin_hold"]["percent"] == b["mass"]["system_margin_pct"] and ru["margin_hold"]["through_gate"] == "pdr"
     assert ru["margin_hold"]["label"]["fr"]
-    assert ru["mass"]["ladder"]["pdr"] == pytest.approx(m["with_maturity_kg"] * (1 + ladder_pdr / 100), abs=0.002)
+    # Logic audit P1: the ladder is applied to the nominal dry mass, which holds the harness allowance.
+    assert ru["mass"]["ladder"]["pdr"] == pytest.approx(m["nominal_dry_kg"] * (1 + ladder_pdr / 100), abs=0.002)
     # after PDR the hold ends: CDR takes the ladder's 10 %
     cdr = (await client.get(f"/api/studies/{s.study_id}/rollup?gate=cdr")).json()
     assert cdr["mass"]["system_margin_source"] == "ladder" and cdr["margin_hold"] is None

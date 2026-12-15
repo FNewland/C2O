@@ -209,7 +209,10 @@ function AnalysisCard({ def, run, openConflicts, active, onOpen, studyId, option
 
   // WP7: Run waits for the required inputs to be defined by a person; until then no number is shown.
   const { gate, ready } = useAnalysisGate(def.id)
-  const blocked = ready && !gate.canRun
+  // UI audit L3: an input confirmed once and changed since makes the last result stale; it stays on
+  // screen (one behaviour for every analysis). Inputs never defined still withhold the numbers.
+  const changedOnly = ready && gate.changedOnly && !!run
+  const blocked = ready && !gate.canRun && !changedOnly
   const summary = run?.summary || {}
   const metrics = run && !blocked ? def.metrics(summary, t) : []
   const status = runMut.isPending || run?.status === 'running' ? 'running' : run?.status
@@ -230,7 +233,7 @@ function AnalysisCard({ def, run, openConflicts, active, onOpen, studyId, option
         {blocked ? <GateSummary id={def.id} />
           : running ? <StatusBadge status="info">{t('running')}</StatusBadge>
           : status === 'failed' ? <span title={summary.error}><StatusBadge status="alarm">{t('failed')}</StatusBadge></span>
-          : run?.stale ? <span title={t('Inputs changed since this run')}><StatusBadge status="stale">{t('stale')}</StatusBadge></span>
+          : (run?.stale || changedOnly) ? <span title={t('Inputs changed since this run')}><StatusBadge status="stale">{t('stale')}</StatusBadge></span>
           : status === 'ok' ? <StatusBadge status="ok">{t('ok')}</StatusBadge>
           : <StatusBadge status="nodata">{t('never run')}</StatusBadge>}
         {!blocked && openConflicts > 0 && <StatusBadge status="caution">{t('{{count}} conflicts', { count: openConflicts, defaultValue_one: '{{count}} conflict' })}</StatusBadge>}
@@ -253,10 +256,10 @@ function AnalysisCard({ def, run, openConflicts, active, onOpen, studyId, option
       </span>
       <span className="c2o-an__act">
         {error && <span title={error}><StatusBadge status="alarm">{t('error')}</StatusBadge></span>}
-        <Button size="sm" onClick={() => { if (blocked) onOpen(); else runMut.mutate() }} active={running} busy={running} data-testid={`run-${def.id}`}
+        <Button size="sm" onClick={() => { if (blocked || changedOnly) onOpen(); else runMut.mutate() }} active={running} busy={running} data-testid={`run-${def.id}`}
           className="c2o-reason-end"
           disabledReason={blocked && active ? t('Define the inputs listed below first') : undefined}>
-          {blocked ? t('Inputs needed') : running ? t('Running…') : run ? t('Re-run') : t('Run')}
+          {blocked ? t('Inputs needed') : changedOnly ? t('Confirm changed inputs') : running ? t('Running…') : run ? t('Re-run') : t('Run')}
         </Button>
       </span>
     </li>
@@ -358,7 +361,7 @@ export function AnalysesPanel() {
       {openDef && (
         <Section title={t(openDef.label)} color={openDef.color}>
           <AnalysisBrief id={openDef.id} onCompare={() => setShowCompare(true)} />
-          {guide.ready && openGate && !openGate.canRun ? <ResultsWithheld id={openDef.id} /> : (
+          {guide.ready && openGate && !openGate.canRun && !(openGate.changedOnly && byAnalysis.get(openDef.id)) ? <ResultsWithheld id={openDef.id} /> : (
           <ErrorBoundary phaseName={openDef.label}>
             {open === 'design_loop' && (
               <div>

@@ -2,6 +2,8 @@
 baseline snapshots, MCR→MDR migration, and the logbook's decisions-due per profile."""
 from __future__ import annotations
 
+import json
+
 import pytest
 
 from spacecdf_common.models.mission_need import MissionNeed
@@ -69,7 +71,10 @@ async def test_prr_is_shown_with_its_criteria_and_owners(client, study_obj):
     assert c["owner_seat"] == "systems_engineer" and c["owner_seat_label"]["fr"]
     assert c["step"] == "S4" and c["step_label"] == {"en": "Alternatives", "fr": "Solutions de rechange"}
     assert {x["id"] for x in g["checks"]} == {"GC-PRODUCT-TREE", "GC-MARGINS"}
-    assert g["system_margin"] == {"gate": "prr", "mass_percent": 20.0, "power_percent": 20.0}
+    # P2 (2026-12-14): the block also says whether the ladder or the study's hold sets the margin
+    assert g["system_margin"] == {"gate": "prr", "mass_percent": 20.0, "power_percent": 20.0,
+                                  "mass_source": "ladder", "power_source": "ladder",
+                                  "ladder_mass_percent": 20.0, "ladder_power_percent": 20.0}
 
 
 async def test_merged_gate_holds_the_criteria_of_both(client, study_obj):
@@ -115,7 +120,8 @@ async def test_state_machine_and_baseline(client, study):
     body = r.json()
     assert body["state"] == "passed"
     base = body["baselines"][0]
-    assert base["id"] and base["by"] == "bob@example.org"
+    # the gate record names the person; the sign-in address is not written into it (2026-12-14)
+    assert base["id"] and base["by"] == "Bob" and "@" not in json.dumps(body["baselines"])
     assert "mission_statement" in base["products"] and "objectives" in base["products"]
     snap = (await client.get(f"/api/studies/{study}/gates/baselines/{base['id']}")).json()
     assert snap["snapshot"]["mission_need"]["problem_statement"].startswith("Wildfires")

@@ -23,9 +23,10 @@ from __future__ import annotations
 
 import math
 from typing import Any
+from spacecdf_common.physics.constants import R_EARTH_KM as _RE_SHARED_KM
 
 MU = 398600.4418            # km^3/s^2
-RE = 6378.137               # km
+RE = _RE_SHARED_KM               # km
 J2 = 1.08262668e-3
 DAYS_YEAR = 365.2421897
 

@@ -136,7 +136,9 @@ export function RequirementsPanel() {
   const [newElementId, setNewElementId] = useState<string>(focusElementId || '')
 
   // W2.01: tab 1 (a segment and its systems) writes segment requirements
-  const LEVEL_TO_REQ: Record<number, string> = { 0: 'mission', 1: 'segment', 2: 'subsystem', 3: 'subsystem', 4: 'subsystem' }
+  // Level 2 is the spacecraft in view: its own requirements are system requirements (owner ruling
+  // 2026-12-14, logic audit P11; it defaulted to "subsystem"). The level can still be chosen.
+  const LEVEL_TO_REQ: Record<number, string> = { 0: 'mission', 1: 'segment', 2: 'system', 3: 'subsystem', 4: 'subsystem' }
   const [newLevel, setNewLevel] = useState('')
   const levelName = LEVEL_TO_REQ[currentLevel] || 'system'
 

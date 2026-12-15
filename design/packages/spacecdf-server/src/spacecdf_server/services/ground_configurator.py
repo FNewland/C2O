@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import math
 from typing import Any
+from spacecdf_common.physics.constants import R_EARTH_KM as _RE_SHARED_KM
 
 
 def generate_mcs_config(
@@ -165,7 +166,7 @@ def generate_pass_predictions(
     """
     from spacecdf_common.physics.orbit import estimate_contact_time_per_day
 
-    period_s = 2 * math.pi * math.sqrt(((6371 + orbit_altitude_km) * 1000)**3 / 3.986004418e14)
+    period_s = 2 * math.pi * math.sqrt(((_RE_SHARED_KM + orbit_altitude_km) * 1000)**3 / 3.986004418e14)
     orbits_per_day = 86400 / period_s
 
     station_passes: list[dict] = []

@@ -70,7 +70,7 @@ export const DISPOSAL_LABELS: Record<string, string> = {
   graveyard: 'Graveyard orbit', none: 'None',
 }
 
-const R_EARTH_M = 6371.0e3   // the server's physics constant (spacecdf_common.physics.orbit)
+const R_EARTH_M = 6378.137e3   // the server's one Earth radius (spacecdf_common.physics.constants)
 const MU_EARTH = 3.986004418e14
 const J2 = 1.08263e-3
 

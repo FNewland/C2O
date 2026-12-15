@@ -9,7 +9,13 @@ Format (``FORMAT`` / ``VERSION`` 3)::
      "globals": {"parameter_definitions": [...]},                        # shared rows the study uses
      "files":   {"analysis/<run id>.json": <series JSON>, ...},          # state kept on disk
      "logbook": [ <entry>, ... ],      # the exporting person's entries tagged with this study
-     "state":   {"fresh_analysis_runs": [<run id>, ...]}}
+     "state":   {"fresh_analysis_runs": [<run id>, ...]},
+     "privacy": {"addresses": "removed", "people": <n>}}                  # since 2026-12-14
+
+**No sign-in addresses.** A person's id behind the sign-in proxy is their address. The export
+replaces it everywhere by a placeholder id made from the person's name and empties the address
+fields; the import stores an address only where this server already holds it
+(``services/project_privacy.py``). Files written before that still import.
 
 **Which tables.** The list is derived from the ORM metadata (``Base.metadata``), not written
 by hand: a table belongs to a study when it has a ``study_id`` column, or (for tables without
@@ -332,7 +338,8 @@ async def export_study(study_id: str, *, person_id: str | None = None) -> dict:
 
     fresh = await _fresh_runs(study_id, rows.get("analysis_runs", []))
 
-    return {
+    from . import project_privacy
+    return project_privacy.scrub_export({
         "format": FORMAT,
         "version": VERSION,
         "exported_at": datetime.now(timezone.utc).isoformat(),
@@ -343,7 +350,7 @@ async def export_study(study_id: str, *, person_id: str | None = None) -> dict:
         "files": _enc(files),
         "logbook": _enc(_logbook_entries(person_id, study_id)),
         "state": {"fresh_analysis_runs": fresh},
-    }
+    }, exporter=person_id)
 
 
 # ═══════════════════════════════════════════════════════════════════════
@@ -596,11 +603,19 @@ def _check_doc(doc: Any) -> dict:
     return doc
 
 
-async def import_study(doc: Any, *, person_id: str | None = None, include_id_map: bool = False) -> dict:
-    """Create a new study from a project document. Returns ``{id, name, counts, warnings, ui}``."""
+async def import_study(doc: Any, *, person_id: str | None = None, include_id_map: bool = False,
+                       importer: dict | None = None) -> dict:
+    """Create a new study from a project document. Returns ``{id, name, counts, warnings, ui}``.
+
+    ``importer``: the seat identity of the person loading the file (``{id, name, verified,
+    email}``). Sign-in addresses in the file are stored only where this server already holds them
+    (``services/project_privacy.py``, owner ruling 2026-12-14); ``privacy`` in the answer says
+    how many were kept, removed, and how many people were bound to someone this server knows."""
     from spacecdf_common.models.study import Study
+    from . import project_privacy
 
     doc = _check_doc(doc)
+    doc, privacy = project_privacy.prepare_import(doc, await project_privacy.known_people(), importer)
     tables = {t.name: t for t in _tables()}
     src = {name: [dict(r) for r in (rows or []) if isinstance(r, dict)]
            for name, rows in doc["tables"].items()}
@@ -730,7 +745,10 @@ async def import_study(doc: Any, *, person_id: str | None = None, include_id_map
     fresh = [idm.ids.get(x) for x in ((doc.get("state") or {}).get("fresh_analysis_runs") or [])]
     await _restamp_runs(new_sid, [x for x in fresh if x])
 
-    result = {"id": new_sid, "name": study.name, "counts": counts, "warnings": warnings,
+    if privacy.get("addresses_removed"):
+        warnings.append(f"{privacy['addresses_removed']} sign-in address(es) in the file are not known to this "
+                        f"server and were left out; the people are on the roster by name")
+    result = {"id": new_sid, "name": study.name, "counts": counts, "warnings": warnings, "privacy": privacy,
               "converted_from": doc.get("converted_from"),
               "ui": idm.value(doc.get("ui")) if isinstance(doc.get("ui"), dict) else None}
     if include_id_map:

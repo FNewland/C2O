@@ -165,7 +165,10 @@ export const EVIDENCE_KEYS_CDR2 = [
 export const EVIDENCE_KEYS_REQ = [
   '{{ok}}/{{total}} requirements have a verification method and a threshold or an acceptance criterion',
   '{{n}} requirement(s) below mission level without a parent',
-  'Mass {{mass}} kg + {{margin}}% system margin = {{total}} kg vs {{limit}} kg; orbit-average power {{power}} W ({{ptotal}} W with {{margin}}% margin) vs {{avail}} W generated at end of life',
+  'Mass with maturity margins and harness allowance {{mass}} kg + {{margin}}% system margin = {{total}} kg vs {{limit}} kg; orbit-average power {{power}} W ({{ptotal}} W with {{pmargin}}% margin) vs {{avail}} W generated at end of life',
+  'Mass with maturity margins and harness allowance {{mass}} kg + {{margin}}% system margin (study hold, ladder {{ladder}}%) = {{total}} kg vs {{limit}} kg; orbit-average power {{power}} W ({{ptotal}} W with {{pmargin}}% margin) vs {{avail}} W generated at end of life',
+  'The concept does not close yet, mass margin {{mass}}% with every margin applied; orbit-average power {{power}} W ({{ptotal}} W with {{pmargin}}% margin) vs {{avail}} W generated at end of life',
+  'The concept does not close yet, mass margin {{mass}}%, power margin {{power}}%',
   'Orbit-average power {{power}} W ({{ptotal}} W with {{pmargin}}% margin) vs {{avail}} W generated at end of life; mass margin {{mass}}%',
 ]
 
@@ -256,7 +259,7 @@ export const EVIDENCE_KEYS_W3_2 = [
 export const EVIDENCE_KEYS_W3_3 = [
   'Allocations with the system margin exceed the limit: {{mass}} kg vs {{mlimit}} kg; {{power}} W vs {{plimit}} W',
   'Lines not agreed by their owner: {{names}}; {{mass}} kg vs {{mlimit}} kg; {{power}} W vs {{plimit}} W',
-  'Mass and power lines agreed for {{n}} subsystem(s); {{mass}} ≤ {{mlimit}} kg; {{power}} ≤ {{plimit}} W',
+  'Mass and power lines agreed for {{n}} subsystem(s); allocations with the system margin {{mass}} ≤ {{mlimit}} kg; {{power}} ≤ {{plimit}} W',
   'No allocation ledger lines yet',
   'No mass or power line for: {{names}}',
   '{{n}} allocation line(s) without a covering requirement: {{names}}',

@@ -45,6 +45,8 @@ BUDGET_UNITS: dict[str, str] = {
 }
 #: kinds that are resources of a spacecraft: the space segment and below
 SPACE_ONLY: frozenset[str] = frozenset({"mass", "power", "power_peak", "volume", "delta_v"})
+#: spacecraft resources the launch capacity bounds (the launcher limits mass and volume, not power)
+LAUNCH_LIMITED: frozenset[str] = frozenset({"mass", "volume"})
 #: segments whose elements carry no data budget
 NO_DATA_SEGMENTS: frozenset[str] = frozenset({"launch"})
 #: element types that are not products of the tree and never a budget line
@@ -117,13 +119,24 @@ def reason(budget_type: str, el: dict, index: dict[str, dict]) -> dict[str, str]
     """Why ``budget_type`` does not apply on ``el`` (EN and FR), for the panel and the 422."""
     en_kind, fr_kind = _KIND_LABEL.get(budget_type, (budget_type, budget_type))
     if budget_type in SPACE_ONLY and is_mission_level(el, index):
+        if budget_type in LAUNCH_LIMITED:
+            return {
+                "en": f"A {en_kind} budget belongs to the space segment and the levels below it. The mission level "
+                      f"holds none: the launch capacity is a limit on the space segment, and the ground, launch and "
+                      f"user segments take no share of the spacecraft's {en_kind}.",
+                "fr": f"Un bilan de {fr_kind} appartient au segment spatial et aux niveaux inférieurs. Le niveau "
+                      f"mission n’en porte pas\u00a0: la capacité de lancement est une limite imposée au segment spatial, "
+                      f"et les segments sol, lancement et utilisateur ne reçoivent aucune part de cette ressource du satellite.",
+            }
+        # Power and delta-v are not bounded by the launch capacity, which limits mass and volume
+        # (UI audit L7, owner ruling 2026-12-14): they are produced and spent on board.
         return {
             "en": f"A {en_kind} budget belongs to the space segment and the levels below it. The mission level "
-                  f"holds none: the launch capacity is a limit on the space segment, and the ground, launch and "
-                  f"user segments take no share of the spacecraft's {en_kind}.",
+                  f"holds none: this resource is produced and used on board the spacecraft, and the ground, launch "
+                  f"and user segments take no share of it.",
             "fr": f"Un bilan de {fr_kind} appartient au segment spatial et aux niveaux inférieurs. Le niveau "
-                  f"mission n’en porte pas : la capacité de lancement est une limite imposée au segment spatial, "
-                  f"et les segments sol, lancement et utilisateur ne reçoivent aucune part de cette ressource du satellite.",
+                  f"mission n’en porte pas\u00a0: cette ressource est produite et consommée à bord du satellite, et les "
+                  f"segments sol, lancement et utilisateur n’en reçoivent aucune part.",
         }
     if budget_type in SPACE_ONLY:
         return {

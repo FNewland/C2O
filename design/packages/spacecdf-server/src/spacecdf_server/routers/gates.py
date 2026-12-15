@@ -200,6 +200,7 @@ def _evaluate(ctx: dict[str, Any], pg: dict[str, Any]) -> dict[str, Any]:
             requirements=ctx["requirements"], elements=ctx["elements"], interfaces=ctx["interfaces"],
             mission=req_model, function_count=ctx.get("function_count"), risks=ctx.get("risks"),
             margin_gate=mg, cdr=ctx.get("cdr"), rollup=ctx.get("rollup"),
+            margin_policy=getattr(study, "margin_policy", None) if study else None,
             conflicts=ctx.get("conflicts"), ait=ctx.get("ait"), evidence=ctx.get("evidence"),
         )
         if canon in gp.POST_CDR:
@@ -246,8 +247,17 @@ def _evaluate(ctx: dict[str, Any], pg: dict[str, Any]) -> dict[str, Any]:
     open_owners = sorted({c.get("owner_seat") for c in must if c["status"] != "pass" and c.get("owner_seat")})
     return {"criteria": criteria, "checks": checks, "computed_criteria": computed, "summary": summary,
             "ready": ready, "ready_pending_manual": pending, "open_owner_seats": open_owners,
-            "system_margin": {"gate": mg, "mass_percent": system_margin_percent(mg, "mass"),
-                              "power_percent": system_margin_percent(mg, "power")}}
+            "system_margin": _applied_margin_block(mg, study)}
+
+
+def _applied_margin_block(mg: str, study: Any) -> dict[str, Any]:
+    """The system margin a gate applies: the ladder step, or the study's hold where larger (P2)."""
+    from ..services.margin_policy import applied_system_margin
+    pol = getattr(study, "margin_policy", None) if study is not None else None
+    m, p = applied_system_margin(mg, "mass", pol), applied_system_margin(mg, "power", pol)
+    return {"gate": mg, "mass_percent": m["percent"], "power_percent": p["percent"],
+            "mass_source": m["source"], "power_source": p["source"],
+            "ladder_mass_percent": m["ladder_percent"], "ladder_power_percent": p["ladder_percent"]}
 
 
 def _gate_public(pg: dict[str, Any]) -> dict[str, Any]:
@@ -371,9 +381,17 @@ class ReviewBody(BaseModel):
 
 
 def _who(request: Request, body_by: str) -> str:
+    """Who acted on a gate, as written in its history, the baselines, the RIDs and the review
+    report: the signed-in person's NAME. It used to be the sign-in address, which then appeared
+    in the review report of the pack (owner ruling 2026-12-14: no address in an export). The
+    seat events keep the person's id for the audit trail."""
     raw = request.headers.get("x-goog-authenticated-user-email", "")
-    email = raw.split(":", 1)[-1] if raw else ""
-    return email or body_by.strip()[:120]
+    if raw:
+        from ..seats.identity import person as seat_person
+        name = (seat_person(request).name or "").strip()
+        if name:
+            return name[:120]
+    return body_by.strip()[:120]
 
 
 @router.post("/studies/{study_id}/gates/{gate}/review")
@@ -769,11 +787,15 @@ async def _broadcast(study_id: str, event: str, payload: dict) -> None:
 @router.get("/studies/{study_id}/rules/margin-ladder")
 async def study_margin_ladder(study_id: str, gate: str | None = Query(None)) -> dict:
     """The C2O system margin ladder and the step that applies to this study now."""
-    from ..services.margin_policy import ladder, system_margin_percent
+    from ..services.margin_policy import applied_system_margin, ladder
     study = _study_or_404(study_id)
     g = gp.legacy_gate_id(gate) if gate else study_margin_gate(study)
-    return {"study_id": study_id, "gate": g, "mass_percent": system_margin_percent(g, "mass"),
-            "power_percent": system_margin_percent(g, "power"), **ladder()}
+    # the step in force: the ladder's, or the study's own hold where that is larger (P2)
+    pol = getattr(study, "margin_policy", None)
+    m, p = applied_system_margin(g, "mass", pol), applied_system_margin(g, "power", pol)
+    return {"study_id": study_id, "gate": g, "mass_percent": m["percent"], "power_percent": p["percent"],
+            "mass_source": m["source"], "power_source": p["source"],
+            "ladder_mass_percent": m["ladder_percent"], "ladder_power_percent": p["ladder_percent"], **ladder()}
 
 
 # ─── gate review record (W4.08): RIDs and actions ─────────────────────────

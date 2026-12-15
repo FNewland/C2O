@@ -40,6 +40,7 @@ from typing import Any
 
 from ..db.models_thermal import ThermalCaseRow, ThermalCouplingRow, ThermalNodeRow
 from . import study_rows as sr
+from spacecdf_common.physics.constants import R_EARTH_KM as _RE_SHARED_KM
 
 logger = logging.getLogger(__name__)
 
@@ -92,7 +93,7 @@ def _sso_beta_range(inc_deg: float, ltan_h: float) -> tuple[float, float]:
 
 def _eclipse_min(alt_km: float, beta_deg: float) -> tuple[float, float]:
     """(eclipse minutes, period minutes) for a circular orbit (cylindrical shadow)."""
-    re, mu = 6378.137, 398600.4418
+    re, mu = _RE_SHARED_KM, 398600.4418
     a = re + alt_km
     period = 2 * math.pi * math.sqrt(a ** 3 / mu) / 60.0
     b = math.radians(beta_deg)
@@ -376,7 +377,7 @@ def _schedule(kind: str, period_s: float, eclipse_s: float, diss: dict[str, dict
 
 
 def _external_loads(nodes: list[dict], env: dict, alt_km: float, sunlit: bool) -> dict[str, float]:
-    re = 6378.137
+    re = _RE_SHARED_KM
     f_earth = (re / (re + alt_km)) ** 2
     out = {}
     for n in nodes:

@@ -52,6 +52,14 @@ GATE_CHECKS: dict[str, tuple[str, ...]] = {
 }
 
 
+def _study_policy(ctx: dict) -> dict | None:
+    """``study.margin_policy`` from a gate context (the study's own system-margin hold)."""
+    if isinstance(ctx.get("margin_policy"), dict):
+        return ctx["margin_policy"]
+    pol = getattr(ctx.get("study"), "margin_policy", None)
+    return pol if isinstance(pol, dict) else None
+
+
 def _ref(source: str, clause: str | None = None) -> dict[str, Any]:
     return rc.ref_of(_CFG, {"source": source, "clause": clause})
 
@@ -148,7 +156,8 @@ def _check(cid: str, gate: str, ctx: dict[str, Any], cache: dict[str, Any]) -> d
                              _ref("ecss_10_02", "5.2.2.1"), count=n)
     if cid == "GC-MARGINS":
         m = cache.setdefault("margins", evaluate_margins(els, ctx["params"], mass_limit_kg=ctx.get("mass_limit_kg"),
-                                                         gate=ctx.get("margin_gate") or gate.lower()))
+                                                         gate=ctx.get("margin_gate") or gate.lower(),
+                                                         study_policy=_study_policy(ctx)))
         s = m["summary"]
         status = "fail" if s["fail"] else ("not_evaluated" if s["pass"] == 0 else ("warn" if s["warn"] else "pass"))
         return rc.check_item(cid, {"en": "Budgets close with the margin policy", "fr": "Bilans bouclés avec la politique de marges"},
@@ -157,7 +166,9 @@ def _check(cid: str, gate: str, ctx: dict[str, Any], cache: dict[str, Any]) -> d
                              rc.ref_of(rc.load("margin_policy"), {"source": "esa_margin_1_3"}), counts=s,
                              system_margin=m.get("system_margin"))
     if cid == "GC-CDS":
-        c = cache.setdefault("cds", evaluate_cds(els, ctx["interfaces"], ctx["params"], ctx.get("form_factor")))
+        c = cache.setdefault("cds", evaluate_cds(els, ctx["interfaces"], ctx["params"], ctx.get("form_factor"),
+                                                 gate=ctx.get("margin_gate") or gate.lower(),
+                                                 study_policy=_study_policy(ctx)))
         if not c["applicable"]:
             return rc.check_item(cid, {"en": "CubeSat Design Specification", "fr": "Spécification CubeSat (CDS)"},
                                  "pass", c["reason"], rc.ref_of(rc.load("cds_rules"), {"source": "cds_14_1"}), applicable=False)

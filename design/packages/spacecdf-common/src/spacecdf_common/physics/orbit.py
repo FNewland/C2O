@@ -12,10 +12,11 @@ import math
 from dataclasses import dataclass
 
 import numpy as np
+from .constants import R_EARTH_KM as _RE_SHARED_KM
 
 # Constants
 MU_EARTH = 3.986004418e14  # m^3/s^2
-R_EARTH = 6371.0e3  # m
+R_EARTH = _RE_SHARED_KM * 1000.0  # m (one Earth radius: physics/constants.py)
 J2 = 1.08263e-3
 AU_KM = 1.495978707e8
 SOLAR_FLUX = 1361.0  # W/m^2 at 1 AU
@@ -24,7 +25,7 @@ C_LIGHT = 299792458.0  # m/s
 
 # Celestial body parameters: (mu [m³/s²], radius [m], J2, has_atmosphere)
 BODIES: dict[str, dict] = {
-    "earth": {"mu": 3.986004418e14, "radius": 6371.0e3, "j2": 1.08263e-3, "has_atmosphere": True},
+    "earth": {"mu": 3.986004418e14, "radius": _RE_SHARED_KM * 1000.0, "j2": 1.08263e-3, "has_atmosphere": True},
     "moon":  {"mu": 4.9048695e12,   "radius": 1737.4e3, "j2": 2.034e-4,   "has_atmosphere": False},
     "mars":  {"mu": 4.282837e13,    "radius": 3389.5e3, "j2": 1.96045e-3,  "has_atmosphere": True},
 }

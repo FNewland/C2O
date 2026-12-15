@@ -21,6 +21,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from typing import Any
+from spacecdf_common.physics.constants import R_EARTH_KM as _RE_SHARED_KM
 
 INPUT = "[APPLICANT INPUT REQUIRED]"
 KINDS = ("rsssa", "ised-space", "ised-earth", "itu-api", "debris", "un-registration", "export-control", "status")
@@ -246,7 +247,7 @@ def rsssa(sx) -> dict:
         _sec("11", "Orbit", [
             _row("Orbit type", _orbit_type(defn, orb)),
             _row("Altitude", f"{orb.get('altitude_km')} km"),
-            _row("Semi-major axis", f"{6378.137 + float(orb.get('altitude_km') or 0):.1f} km"),
+            _row("Semi-major axis", f"{_RE_SHARED_KM + float(orb.get('altitude_km') or 0):.1f} km"),
             _row("Eccentricity", orb.get("eccentricity") if orb.get("eccentricity") is not None else 0.0),
             _row("Inclination", f"{orb.get('inclination_deg')} deg"),
             _row("Equator crossing time (local mean solar time)", orb.get("equator_crossing")),

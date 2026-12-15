@@ -95,7 +95,9 @@ function _connect(studyId: string, userName: string) {
   if (_ws) { _ws.close(); _ws = null }
 
   const base = `${window.location.protocol === 'https:' ? 'wss:' : 'ws:'}//${window.location.host}`
-  const url = `${base}/ws/study/${studyId}?name=${encodeURIComponent(userName)}&client_id=${encodeURIComponent(clientId())}`
+  // The typed name is sent in the first message, not in the URL: the server's access log records
+  // the URL of every socket (API audit 2026-12-14).
+  const url = `${base}/ws/study/${studyId}?client_id=${encodeURIComponent(clientId())}`
 
   try {
     const ws = new WebSocket(url)
@@ -105,6 +107,7 @@ function _connect(studyId: string, userName: string) {
 
     ws.onopen = () => {
       useCollabStore.getState().setConnected(true)
+      ws.send(JSON.stringify({ type: 'hello', name: userName }))
       _backoff = 1000
       if (_heartbeatTimer) clearInterval(_heartbeatTimer)
       _heartbeatTimer = window.setInterval(() => _send({ type: 'heartbeat' }), 10000)

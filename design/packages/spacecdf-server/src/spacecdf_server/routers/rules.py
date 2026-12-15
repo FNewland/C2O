@@ -75,6 +75,12 @@ async def _context(study_id: str, form_factor: str | None = None,
             "params": params, "form_factor": ff, "mass_limit_kg": mass_limit, "mass_limit_ref": mass_ref}
 
 
+def _hold(ctx: dict) -> dict | None:
+    """``study.margin_policy`` of the context's study (its own system-margin hold), or None."""
+    pol = getattr(ctx.get("study"), "margin_policy", None)
+    return pol if isinstance(pol, dict) else None
+
+
 def _guard() -> None:
     errs = rc.config_errors()
     if errs:
@@ -131,16 +137,19 @@ async def study_margins(study_id: str, form_factor: str | None = Query(None),
     ctx = await _context(study_id, form_factor)
     mg = gate or study_margin_gate(ctx["study"])
     res = _wrap(lambda: evaluate_margins(ctx["elements"], ctx["params"], mass_limit_kg=ctx["mass_limit_kg"],
-                                         mass_limit_ref=ctx["mass_limit_ref"], gate=mg))
+                                         mass_limit_ref=ctx["mass_limit_ref"], gate=mg,
+                                         study_policy=_hold(ctx)))
     return {"study_id": study_id, "form_factor": ctx["form_factor"], **res}
 
 
 @router.get("/studies/{study_id}/rules/cds")
 async def study_cds(study_id: str, form_factor: str | None = Query(None)) -> dict:
     from ..services.cds_checks import evaluate_cds
+    from .gates import study_margin_gate
     _guard()
     ctx = await _context(study_id, form_factor)
-    res = _wrap(lambda: evaluate_cds(ctx["elements"], ctx["interfaces"], ctx["params"], ctx["form_factor"]))
+    res = _wrap(lambda: evaluate_cds(ctx["elements"], ctx["interfaces"], ctx["params"], ctx["form_factor"],
+                                     gate=study_margin_gate(ctx["study"]), study_policy=_hold(ctx)))
     return {"study_id": study_id, **res}
 
 
@@ -214,10 +223,11 @@ async def study_rules_summary(study_id: str, form_factor: str | None = Query(Non
     ctx = await _context(study_id, form_factor)
 
     def run() -> dict:
-        cds = evaluate_cds(ctx["elements"], ctx["interfaces"], ctx["params"], ctx["form_factor"])
+        cds = evaluate_cds(ctx["elements"], ctx["interfaces"], ctx["params"], ctx["form_factor"],
+                           gate=study_margin_gate(ctx["study"]), study_policy=_hold(ctx))
         return {
             "margins": evaluate_margins(ctx["elements"], ctx["params"], mass_limit_kg=ctx["mass_limit_kg"],
-                                        gate=study_margin_gate(ctx["study"]))["summary"],
+                                        gate=study_margin_gate(ctx["study"]), study_policy=_hold(ctx))["summary"],
             "cds": {"applicable": cds["applicable"], **cds["summary"]},
             "requirements_quality": check_requirements(ctx["requirements"])["summary"],
             "verification": suggest_all(ctx["requirements"])["summary"],

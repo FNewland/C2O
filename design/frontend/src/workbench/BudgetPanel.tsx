@@ -110,7 +110,7 @@ export function BudgetPanel() {
     enabled: !!studyId && (activeBudget === 'power' || activeBudget === 'mass'),
     refetchInterval: 5000,
   })
-  const ruMass: { limit_kg?: number | null; limit_source?: string | null; total_dry_kg?: number; system_margin_percent?: number } | null = rollup?.mass ?? null
+  const ruMass: { limit_kg?: number | null; limit_source?: string | null; total_dry_kg?: number; system_margin_percent?: number; system_margin_source?: string; ladder_percent?: number; nominal_dry_kg?: number; harness_kg?: number; harness_modelled_kg?: number } | null = rollup?.mass ?? null
 
   // Kinds the server offers at this element; an older server sends none and every tab stays.
   const applicableKinds: BudgetKind[] | null = Array.isArray(budget?.applicable_kinds)
@@ -159,7 +159,7 @@ export function BudgetPanel() {
       setAsideBusy(false)
     }
   }, [targetId, spaceSegments, qc])
-  const ruPower: { sum_on_power_w?: number; orbit_average_w?: number | null; orbit_average_with_margin_w?: number | null; system_margin_percent?: number } | null = rollup?.power ?? null
+  const ruPower: { sum_on_power_w?: number; orbit_average_w?: number | null; orbit_average_with_margin_w?: number | null; system_margin_percent?: number; worst_mode_w?: number | null; worst_mode_name?: string | null } | null = rollup?.power ?? null
 
   const bt = BUDGET_TYPES.find(b => b.id === activeBudget)!
 
@@ -237,7 +237,7 @@ export function BudgetPanel() {
                 { label: t('{{name}}: with maturity margin', { name: parentName }), value: budget?.sum_with_margin ?? 0, unit: u },
                 ...(parentAlloc != null ? [{ label: t('{{name}}: allocation', { name: parentName }), value: parentAlloc, unit: u }] : []),
                 ...(marginPct != null ? [{ label: t('Margin to allocation'), value: marginPct, unit: '%' }] : []),
-                ...(activeBudget === 'power' && budget?.total_avg_power != null ? [{ label: t('Average of the units'), value: budget.total_avg_power, unit: 'W' }, { label: t('Peak'), value: budget.total_peak_power, unit: 'W' }] : []),
+                ...(activeBudget === 'power' && budget?.total_avg_power != null ? [{ label: t('Average of the units'), value: budget.total_avg_power, unit: 'W' }, { label: t('Sum of unit peaks'), value: budget.total_peak_power, unit: 'W' }] : []),
                 ...(activeBudget === 'power' && ruPower ? [{ label: t('Sum of ON powers'), value: ruPower.sum_on_power_w ?? 0, unit: 'W' }, ...(ruPower.orbit_average_w != null ? [{ label: `${t('Orbit average')} (${t('Modes')})`, value: ruPower.orbit_average_w, unit: 'W' }] : [])] : []),
                 ...(activeBudget === 'data' && budget?.total_data_volume_gb_per_day != null ? [{ label: t('Volume per day'), value: budget.total_data_volume_gb_per_day, unit: 'GB' }] : []),
               ],
@@ -261,7 +261,7 @@ export function BudgetPanel() {
         <div className="row wrap gap-3 t-12 c-2" data-testid="budget-level-note">
           <span className="measure">
             {hiddenKinds.some(b => b.id === 'mass' || b.id === 'power')
-              && t('Mass and power budgets belong to the space segment and the levels below it. The launch capacity is a limit on the space segment; no other segment takes a share of it.')}
+              && t('Mass and power budgets belong to the space segment and the levels below it. The launch capacity limits the mass of the space segment; power is generated and used on board. No other segment takes a share of either.')}
             {/* UI audit: at the launch segment both apply; the data sentence was not shown there */}
             {hiddenKinds.some(b => b.id === 'data') && <>{' '}{t('The launch segment carries no mission data, so it has no data budget.')}</>}
           </span>
@@ -295,16 +295,20 @@ export function BudgetPanel() {
       <div {...tabPanelProps('budget', activeBudget)} className="stack gap-4">
         {/* Level 1: the parent against its allocation */}
         <section aria-label={t('{{name}}: {{kind}} budget', { name: parentName, kind: kindLabel })} className="stack gap-2">
+          {activeBudget === 'data' ? <DailyDataClosure closure={budget?.daily_closure ?? null} /> : (
           <MarginBar lead label={parentName} nominal={budget?.sum_nominal ?? null} withMargin={budget?.sum_with_margin ?? null}
             allocation={parentAlloc} unit={bt.unit} digits={bt.digits} cautionBelowPct={sysMargin?.percent ?? 20} />
-          <div className="row wrap gap-4 t-12 c-3">
+          )}
+          <div className="row wrap gap-4 t-12 c-3" hidden={activeBudget === 'data'}>
             <span className="row gap-1">
               {t('Allocation')}
               <AllocationInput currentValue={parentAlloc} onSet={v => setAllocation(targetId, v)} unit={bt.unit} label={t('Allocation for {{name}}', { name: parentName })} />
               {bt.unit}
             </span>
             {activeBudget === 'power' && budget?.total_avg_power != null && (
-              <span>{t('Average of the units')} <span className="mono c-v t-13">{fmtNum(budget.total_avg_power, 1)}</span> W · {t('Peak')} <span className="mono c-v t-13">{fmtNum(budget.total_peak_power, 1)}</span> W</span>
+              <span title={t('Every unit at its own peak at the same moment: a figure no mode reaches. The simultaneous peak is the worst mode of the Modes tab.')}>
+                {t('Average of the units')} <span className="mono c-v t-13">{fmtNum(budget.total_avg_power, 1)}</span> W · {t('Sum of unit peaks')} <span className="mono c-v t-13" data-testid="budget-sum-unit-peaks">{fmtNum(budget.total_peak_power, 1)}</span> W
+              </span>
             )}
           </div>
           {activeBudget === 'power' && ruPower && (
@@ -323,11 +327,17 @@ export function BudgetPanel() {
                   </>
                 ) : <span className="c-3">{t('no operational modes yet')}</span>}
               </span>
+              {ruPower.worst_mode_w != null && (
+                <span data-testid="budget-worst-mode" title={t('The highest load of any one mode of the Modes tab, nominal: what the spacecraft draws at once.')}>
+                  {t('Simultaneous peak (worst mode, {{mode}})', { mode: ruPower.worst_mode_name ?? '' })}{' '}
+                  <span className="mono c-v t-13">{fmtNum(ruPower.worst_mode_w, 2)}</span> W
+                </span>
+              )}
             </div>
           )}
           {activeBudget === 'data' && budget?.total_data_rate_mbps != null && (
-            <div className="row wrap gap-4 t-12 c-3">
-              <span>{t('Volume per day')} <span className="mono c-v t-13">{fmtNum(budget.total_data_volume_gb_per_day, 3)}</span> GB</span>
+            <div className="row wrap gap-4 t-12 c-3" data-testid="budget-data-inputs-note">
+              <span className="measure">{t('The table below lists each block’s data rate and duty. These are inputs: the sum of the rates is no budget, and the daily closure above is what the gates check.')}</span>
               {lines.some(l => l.counts_in_total === false) && (
                 <span>{t('The total is the data produced on board; the other segments carry the same data onward and are not added.')}</span>
               )}
@@ -336,7 +346,7 @@ export function BudgetPanel() {
           {/* The launch limit constrains the spacecraft; nothing shares it out between segments. */}
           {activeBudget === 'mass' && ruMass?.limit_kg != null && (targetEl?.element_type === 'segment' || targetEl?.element_type === 'system') && (
             <p className="t-12 c-3 m-0 measure" data-testid="budget-mass-limit">
-              {t('Mass limit {{limit}} kg ({{source}}). The launch sets this limit on each spacecraft; it is compared with the spacecraft dry mass with maturity, harness and system margins, {{total}} kg.', {
+              {t('Mass limit {{limit}} kg ({{source}}). The launch sets this limit on each spacecraft; it is compared with the mass with margins of the spacecraft, {{total}} kg (estimate, maturity margins, harness allowance less the harness already modelled, system margin).', {
                 limit: fmtNum(ruMass.limit_kg, 2),
                 source: String(ruMass.limit_source ?? '').startsWith('cds:')
                   ? t('CubeSat Design Specification, {{ff}}', { ff: String(ruMass.limit_source).slice(4) })
@@ -346,10 +356,21 @@ export function BudgetPanel() {
           )}
           {budget?.system_margin && (
             <p className="t-12 c-3 m-0 measure" data-testid="budget-system-margin">
-              {t('System margin at {{gate}}: {{pct}} % ({{label}}), on top of the maturity margins; total with system margin {{total}} {{unit}}.', {
-                gate: String(budget.system_margin.gate ?? '').toUpperCase() || '—', pct: budget.system_margin.percent,
-                label: budget.system_margin.label?.[i18n.language === 'fr' ? 'fr' : 'en'] ?? '',
-                total: fmtNum((budget.sum_with_margin ?? 0) * (1 + (budget.system_margin.percent ?? 0) / 100), bt.digits), unit: bt.unit })}{' '}
+              {/* Owner ruling 2026-12-14 (P1, P2): on the space segment and the spacecraft the mass total is
+                  the one "mass with margins" of the roll-up; the margin is the study's hold where larger. */}
+              {activeBudget === 'mass' && ruMass?.total_dry_kg != null && (targetEl?.element_type === 'segment' || targetEl?.element_type === 'system')
+                ? t('System margin at {{gate}}: {{pct}} % ({{label}}), on top of the maturity margins and the harness allowance; mass with margins {{total}} kg.', {
+                    gate: String(budget.system_margin.gate ?? '').toUpperCase() || '—', pct: ruMass.system_margin_percent ?? budget.system_margin.percent,
+                    label: budget.system_margin.source === 'study_hold'
+                      ? t('study hold; ladder {{pct}} %', { pct: budget.system_margin.ladder_percent })
+                      : (budget.system_margin.label?.[i18n.language === 'fr' ? 'fr' : 'en'] ?? ''),
+                    total: fmtNum(ruMass.total_dry_kg, 2) })
+                : t('System margin at {{gate}}: {{pct}} % ({{label}}), on top of the maturity margins; total with system margin {{total}} {{unit}}.', {
+                    gate: String(budget.system_margin.gate ?? '').toUpperCase() || '—', pct: budget.system_margin.percent,
+                    label: budget.system_margin.source === 'study_hold'
+                      ? t('study hold; ladder {{pct}} %', { pct: budget.system_margin.ladder_percent })
+                      : (budget.system_margin.label?.[i18n.language === 'fr' ? 'fr' : 'en'] ?? ''),
+                    total: fmtNum((budget.sum_with_margin ?? 0) * (1 + (budget.system_margin.percent ?? 0) / 100), bt.digits), unit: bt.unit })}{' '}
               {budget.system_margin.convention?.text?.[i18n.language === 'fr' ? 'fr' : 'en']}
             </p>
           )}
@@ -423,7 +444,7 @@ function BudgetTable({ kind, unit, digits, lines, budget, totalChildAlloc, onSet
   if (kind === 'power') {
     columns = [name, alloc,
       { key: 'avg', header: t('Avg (W)'), num: true, render: l => num(l.power_avg_w, 2), sort: l => l.power_avg_w, foot: fmtNum(budget?.total_avg_power ?? 0, 2) },
-      { key: 'peak', header: t('Peak (W)'), num: true, render: l => num(l.power_peak_w, 2), sort: l => l.power_peak_w, foot: fmtNum(budget?.total_peak_power ?? 0, 2) },
+      { key: 'peak', header: t('Unit peak (W)'), num: true, render: l => num(l.power_peak_w, 2), sort: l => l.power_peak_w, foot: fmtNum(budget?.total_peak_power ?? 0, 2) },
       { key: 'duty', header: t('Duty %'), num: true, render: l => (l.duty_cycle != null ? `${(l.duty_cycle * 100).toFixed(0)} %` : nd), sort: l => l.duty_cycle },
       mgn, qty]
   } else if (kind === 'data') {
@@ -484,5 +505,28 @@ function AllocationInput({ currentValue, onSet, unit, label }: { currentValue: n
     >
       {currentValue != null ? fmtNum(currentValue, currentValue < 10 ? 2 : 1) : t('set')}
     </button>
+  )
+}
+
+/** Budget › Data (owner ruling 2026-12-14, logic audit P5): the daily closure in MB per day from
+ *  the one data-budget service, the same capacity and demand the Modes data chain and the gates quote. */
+function DailyDataClosure({ closure }: { closure: { capacity_mb?: number | null; housekeeping_mb?: number | null; science_mb?: number | null; other_mb?: number | null; demand_mb?: number | null; margin_pct?: number | null; margin_required_percent?: number | null; status?: string | null; case?: string | null } | null }) {
+  const { t } = useTranslation()
+  if (!closure || closure.capacity_mb == null) {
+    return <p className="t-12 c-2 m-0 measure" data-testid="budget-data-closure-none">{t('Daily data budget not computed yet: it needs the operating modes, the housekeeping (TM/TC) and at least one ground station.')}</p>
+  }
+  const f = (v: number | null | undefined) => (v == null ? '—' : fmtNum(v, 2))
+  return (
+    <div className="stack gap-2" data-testid="budget-data-closure">
+      <MarginBar lead label={t('Daily demand against capacity ({{case}})', { case: closure.case ?? '' })} unit={t('MB/day')}
+        nominal={closure.demand_mb ?? null} allocation={closure.capacity_mb} digits={2} cautionBelowPct={closure.margin_required_percent ?? 20} />
+      <div className="row wrap gap-4 t-12 c-3">
+        <span>{t('Capacity')} <span className="mono c-v t-13" data-testid="budget-data-capacity">{f(closure.capacity_mb)}</span> {t('MB/day')}</span>
+        <span>{t('Housekeeping')} <span className="mono c-v t-13">{f(closure.housekeeping_mb)}</span> {t('MB/day')}</span>
+        <span>{t('Science')} <span className="mono c-v t-13">{f(closure.science_mb)}</span> {t('MB/day')}</span>
+        <span>{t('Margin')} <span className="mono c-v t-13" data-testid="budget-data-margin">{closure.margin_pct == null ? '—' : fmtNum(closure.margin_pct, 1)}</span> %
+          {closure.margin_required_percent != null && <> ({t('required {{pct}} %', { pct: closure.margin_required_percent })})</>}</span>
+      </div>
+    </div>
   )
 }

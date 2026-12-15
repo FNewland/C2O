@@ -93,7 +93,23 @@ async def test_wp0_3_gate_reads_the_server_design_run(client):
     for cid in ("MDR-EC-07", "MDR-EC-08", "MDR-EC-09"):   # Tier 2 outputs (after convergence) included
         assert after[cid]["status"] in ("pass", "fail"), (cid, after[cid]["evidence_found"])
     g = (await client.get(f"/api/studies/{sid}/rules/gates/mdr")).json()
-    assert g["ready"] and g["state"] == "ready", "a complete need + a design run: the MDR is ready for review"
+    # Owner ruling 2026-12-14 (logic audit P3): the feasibility line passes at a mass margin of zero
+    # or more. The wizard's first design is 28 % over its mass target; that passed while the line
+    # allowed down to -50 %, and it now keeps the MDR open until the concept closes.
+    assert after["MDR-EC-07"]["status"] == "fail" and "Mass margin -" in after["MDR-EC-07"]["evidence_found"]
+    assert not g["ready"]
+    open_must = [c["id"] for c in g["criteria"] if c["priority"] == "must_pass" and c["status"] != "pass"]
+    assert open_must == ["MDR-EC-07"]
+
+    # the same need with a mass target the first design fits: the MDR is ready for review
+    roomy = {**WIZARD_REQUIREMENTS, "target_mass_kg": float(WIZARD_REQUIREMENTS.get("target_mass_kg") or 6.0) * 2}
+    r = await client.post("/api/studies/", json={"requirements": roomy, "mission_need": WIZARD_NEED})
+    sid2 = r.json()["id"]
+    assert (await client.post(f"/api/design/{sid2}/run", json={})).status_code == 200
+    g2 = (await client.get(f"/api/studies/{sid2}/rules/gates/mdr")).json()
+    ec07 = next(c for c in g2["criteria"] if c["id"] == "MDR-EC-07")
+    assert ec07["status"] == "pass", ec07["evidence_found"]
+    assert g2["ready"] and g2["state"] == "ready", "a complete need + a design that closes: the MDR is ready for review"
 
 
 async def test_wp0_3_design_params_fall_back_to_the_last_recorded_run(client, study_obj, monkeypatch):

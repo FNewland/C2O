@@ -105,8 +105,14 @@ async def test_a_dead_connection_is_dropped_and_does_not_hold_the_broadcast():
     from spacecdf_server.routers import ws as ws_mod
 
     class Stuck:
+        def __init__(self):
+            self.closed = []
+
         async def send_json(self, m):
             await asyncio.sleep(60)
+
+        async def close(self, code=1000):
+            self.closed.append(code)
 
     class Gone:
         async def send_json(self, m):
@@ -115,12 +121,17 @@ async def test_a_dead_connection_is_dropped_and_does_not_hold_the_broadcast():
     class Live:
         def __init__(self):
             self.got = []
+            self.closed = []
 
         async def send_json(self, m):
             self.got.append(m)
 
+        async def close(self, code=1000):
+            self.closed.append(code)
+
     live = Live()
-    ws_mod._study_connections["ws-T"] = {"stuck": Stuck(), "gone": Gone(), "live": live}
+    stuck = Stuck()
+    ws_mod._study_connections["ws-T"] = {"stuck": stuck, "gone": Gone(), "live": live}
     old = ws_mod.SEND_TIMEOUT_S
     ws_mod.SEND_TIMEOUT_S = 0.2
     try:
@@ -129,6 +140,10 @@ async def test_a_dead_connection_is_dropped_and_does_not_hold_the_broadcast():
         assert asyncio.get_running_loop().time() - t < 2
         assert live.got == [{"type": "x"}]
         assert set(ws_mod._study_connections["ws-T"]) == {"live"}
+        # a dropped connection is closed, so its browser sees it and reconnects (2026-12-15):
+        # left open it stayed connected and received nothing more
+        await asyncio.sleep(0.05)
+        assert stuck.closed == [1013] and live.closed == []
     finally:
         ws_mod.SEND_TIMEOUT_S = old
         ws_mod._study_connections.pop("ws-T", None)

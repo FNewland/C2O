@@ -543,6 +543,15 @@ class LogbookStore:
             return hold + timedelta(hours=self.retention_h)
         return self._expires_at(folded)
 
+    def held_until(self, folded: Folded) -> datetime | None:
+        """The course hold (``SMO_LOGBOOK_KEEP_UNTIL``) when it, and not the last entry, sets the
+        deletion date: the logbook is then kept until the hold and deleted ``retention_h`` later.
+        None when the usual rule applies (deleted ``retention_h`` after the last entry)."""
+        hold = keep_until()
+        if hold is not None and folded.last_write is not None and folded.last_write + timedelta(hours=self.retention_h) < hold:
+            return hold
+        return None
+
     def _expires_at(self, folded: Folded) -> datetime | None:
         if folded.last_write is None:
             return None

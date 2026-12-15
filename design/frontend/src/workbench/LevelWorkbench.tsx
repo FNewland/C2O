@@ -34,6 +34,7 @@ import { useSeatView } from '../seats/view'
 import { useSeatStore } from '../seats/api'
 import { useGuide } from '../guide/useFacts'
 import { useGuideView } from '../guide/api'
+import { goToPlace, useTabLevels } from './tabLevels'
 
 const PANELS: ActivityPanel[] = ['blocks', 'spacecraft', 'modes', 'budget', 'requirements', 'functions', 'interfaces', 'electrical', 'data', 'icd', 'tmtc', 'fdir', 'aocs', 'ops', 'trace', 'decide', 'analyses', 'licensing', 'diagrams']
 
@@ -72,7 +73,8 @@ const PANEL_LABELS: Partial<Record<ActivityPanel, string>> = {
 }
 
 export function LevelWorkbench() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const lang: 'en' | 'fr' = i18n.language === 'fr' ? 'fr' : 'en'
   const activePanel = useUIStore(s => s.activePanel)
   const setActivePanel = useUIStore(s => s.setActivePanel)
   const currentLevel = useUIStore(s => s.currentLevel)
@@ -91,8 +93,20 @@ export function LevelWorkbench() {
   const setShowEverything = useGuideView(s => s.setShowEverything)
   const focusTabs = guide.focus && guide.current && guide.current.def.tabs.length ? guide.current.def.tabs : null
   const everything = useGuideView(s => s.showEverything)
-  const visiblePanels = focusTabs ? PANELS.filter(p => focusTabs.includes(p)) : everything ? PANELS : PANELS.filter(p => seat.visible(p))
-  const hiddenCount = focusTabs ? PANELS.length - visiblePanels.length : 0
+  // P7 (owner ruling 2026-12-14): the tabs offered on the element in view come from the server's
+  // table (services/tab_levels.py). A tab that is not offered here is listed with its reason and
+  // with the element where it is offered; "Open it here" still shows it on this element, so
+  // nothing recorded here before the rule is out of reach.
+  const focusElementId = useUIStore(s => s.focusElementId)
+  const tabLevels = useTabLevels(studyId, focusElementId).data
+  const [openHere, setOpenHere] = useState<{ el: string | null; tabs: ActivityPanel[] }>({ el: null, tabs: [] })
+  const forced = openHere.el === focusElementId ? openHere.tabs : []
+  const offered = (p: ActivityPanel) => !tabLevels || tabLevels.applicable_tabs.includes(p) || forced.includes(p)
+  const HERE = PANELS.filter(offered)
+  const notOffered = tabLevels ? tabLevels.tabs.filter(x => !x.applicable && !forced.includes(x.id)) : []
+  const [showNotOffered, setShowNotOffered] = useState(false)
+  const visiblePanels = focusTabs ? HERE.filter(p => focusTabs.includes(p)) : everything ? HERE : HERE.filter(p => seat.visible(p) || forced.includes(p))
+  const hiddenCount = focusTabs ? HERE.length - visiblePanels.length : 0
   useEffect(() => {
     if (visiblePanels.length && !visiblePanels.includes(activePanel)) setActivePanel(visiblePanels[0])
   }, [visiblePanels.join(','), activePanel, setActivePanel])  // eslint-disable-line react-hooks/exhaustive-deps
@@ -227,6 +241,13 @@ export function LevelWorkbench() {
             {seat.showAll ? t('My tabs only') : t('Show all')}
           </button>
         )}
+        {notOffered.length > 0 && (
+          <button type="button" className="c2o-btn c2o-btn--sm c2o-btn--quiet" aria-expanded={showNotOffered} data-testid="tabs-not-offered"
+            onClick={() => setShowNotOffered(o => !o)}
+            title={t('Tabs that describe something this element does not have, with the reason and where to find them')}>
+            {t('{{count}} tabs not offered here', { count: notOffered.length, defaultValue_one: '{{count}} tab not offered here' })}
+          </button>
+        )}
         {collapsed && (
           <button type="button" className="c2o-btn c2o-btn--sm c2o-btn--quiet c2o-wb__show"
             title={t('Block diagram collapsed while {{tab}} is open.', { tab: tabLabel })}
@@ -235,6 +256,30 @@ export function LevelWorkbench() {
           </button>
         )}
         </div>
+
+        {showNotOffered && notOffered.length > 0 && (
+          <div className="c2o-wb__notoffered stack gap-2 t-12" data-testid="tabs-not-offered-list" role="region" aria-label={t('Tabs not offered here')}
+            style={{ padding: '8px 12px', maxHeight: '50%', overflowY: 'auto', borderBottom: '1px solid var(--border)' }}>
+            <p className="m-0 c-2 measure">{t('These tabs are not offered on this element. Nothing was deleted: each one opens where it applies, and you can still open it here to see what was recorded.')}</p>
+            <ul className="list-reset stack gap-2">
+              {notOffered.map(x => (
+                <li key={x.id} className="row wrap gap-2 ai-c" data-testid={`tab-not-offered-${x.id}`}>
+                  <span className="w-600">{t(PANEL_LABELS[x.id] ?? x.id)}</span>
+                  <span className="c-2 measure grow">{x.reason?.[lang] ?? ''}</span>
+                  {x.open_at && (
+                    <button type="button" className="c2o-btn c2o-btn--sm" onClick={() => { goToPlace(x.open_at!); setActivePanel(x.id); setShowNotOffered(false) }}>
+                      {x.open_at.element_id ? t('Open it on {{name}}', { name: x.open_at.name }) : t('Open it at mission level')}
+                    </button>
+                  )}
+                  <button type="button" className="c2o-btn c2o-btn--sm c2o-btn--quiet"
+                    onClick={() => { setOpenHere(o => ({ el: focusElementId, tabs: [...(o.el === focusElementId ? o.tabs : []), x.id] })); setActivePanel(x.id) }}>
+                    {t('Open it here')}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {/* Panel content */}
         <div id="act-panel" role="tabpanel" aria-labelledby={`act-tab-${activePanel}`} className="c2o-wb__panel" tabIndex={0}>

@@ -20,8 +20,9 @@ from __future__ import annotations
 
 import math
 from typing import Any
+from spacecdf_common.physics.constants import R_EARTH_KM as _RE_SHARED_KM
 
-R_EARTH_KM = 6378.137
+R_EARTH_KM = _RE_SHARED_KM
 BOLTZMANN_DBW = -228.6
 DIRECTIONS = ("downlink", "uplink")
 

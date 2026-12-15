@@ -25,6 +25,7 @@ import re
 from typing import Any
 
 from . import spectrum
+from spacecdf_common.physics.constants import R_EARTH_KM as _RE_SHARED_KM
 
 # ───────────────────────────────────────────────────────────────── record
 
@@ -490,7 +491,7 @@ def necessary_bandwidth_hz(rate_bps: float, modulation: str = "GMSK") -> float:
 
 
 def _slant_km(alt_km: float, el_deg: float) -> float:
-    re_ = 6371.0
+    re_ = _RE_SHARED_KM
     s = math.sin(math.radians(el_deg))
     return -re_ * s + math.sqrt((re_ * s) ** 2 + (re_ + alt_km) ** 2 - re_ ** 2)
 

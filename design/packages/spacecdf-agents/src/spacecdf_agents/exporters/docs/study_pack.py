@@ -687,13 +687,24 @@ def _budgets(c: Ctx) -> None:
     c.pkg.table([t("Subsystem"), "CBE (kg)" if t.lang != "fr" else "MEA (kg)", "With maturity margin (kg)" if t.lang != "fr" else "Avec marge de maturité (kg)"],
                 [[a["subsystem"], round(a["cbe"], 3), round(a["with_margin"], 3)] for a in mass_by_subsystem(view, ru)])
     lim = _num(m.get("limit_kg"))
+    # One "mass with margins" (owner ruling 2026-12-14, logic audit P1): estimate, maturity margins,
+    # the harness allowance less the harness already modelled, then the system margin in force
+    # (the ladder step, or the study's own hold where larger, P2).
+    held = m.get("system_margin_source") == "study_hold"
+    sys_en = f"{_fmt(m.get('system_margin_percent'), 0)} % at {str(ru.get('gate') or '').upper()}" + (
+        f", study hold (ladder {_fmt(m.get('ladder_percent'), 0)} %)" if held else "")
+    sys_fr = f"{_fmt(m.get('system_margin_percent'), 0)} % à {str(ru.get('gate') or '').upper()}" + (
+        f", marge retenue par l’étude (échelle {_fmt(m.get('ladder_percent'), 0)} %)" if held else "")
     rows = [["Current best estimate (kg)" if t.lang != "fr" else "Meilleure estimation actuelle (kg)", m.get("cbe_kg"), cross.get("mass_nominal_kg")],
             ["With maturity margins (kg)" if t.lang != "fr" else "Avec marges de maturité (kg)", m.get("with_maturity_kg"), ""],
-            [f"With system margin {_fmt(m.get('system_margin_percent'), 0)} % at {str(ru.get('gate') or '').upper()} (kg)"
-             if t.lang != "fr" else f"Avec marge système {_fmt(m.get('system_margin_percent'), 0)} % à {str(ru.get('gate') or '').upper()} (kg)",
+            [f"Harness allowance still to add (kg; {_fmt(m.get('harness_modelled_kg'), 3)} kg of harness is modelled as units)"
+             if t.lang != "fr" else
+             f"Provision de harnais restant à ajouter (kg ; {_fmt(m.get('harness_modelled_kg'), 3)} kg de harnais sont modélisés en unités)",
+             m.get("harness_kg"), ""],
+            ["Nominal dry mass (kg)" if t.lang != "fr" else "Masse sèche nominale (kg)", m.get("nominal_dry_kg"), ""],
+            [f"Mass with margins: system margin {sys_en} (kg)" if t.lang != "fr"
+             else f"Masse avec marges : marge système {sys_fr} (kg)",
              m.get("with_system_margin_kg"), cross.get("mass_with_margin_kg")],
-            ["Harness (kg)" if t.lang != "fr" else "Harnais (kg)", m.get("harness_kg"), ""],
-            ["Total dry incl. harness (kg)" if t.lang != "fr" else "Masse sèche totale avec harnais (kg)", m.get("total_dry_kg"), ""],
             [f"Limit (kg, {m.get('limit_source') or ''})" if t.lang != "fr" else f"Limite (kg, {m.get('limit_source') or ''})", m.get("limit_kg"), ""]]
     if lim and _num(m.get("with_system_margin_kg")):
         rows.append(["Margin to limit (kg)" if t.lang != "fr" else "Marge par rapport à la limite (kg)",
@@ -702,6 +713,17 @@ def _budgets(c: Ctx) -> None:
                 caption=("Roll-up of the selected equipment (leaf units x quantity); the cross-check column is the "
                          "parametric design loop, for comparison only" if t.lang != "fr" else
                          "Cumul des équipements choisis ; la colonne de contrôle provient de la boucle paramétrique"))
+    w = ru.get("stack_waiver")
+    if w:
+        names = ", ".join(f"{cid} ({(w.get('check_labels') or {}).get(cid, {}).get('fr' if t.lang == 'fr' else 'en') or cid})"
+                          for cid in w.get("checks") or [])
+        c.pkg.h2("Stack layout approved with a waiver" if t.lang != "fr" else "Agencement approuvé avec une dérogation")
+        c.pkg.p((f"The stack layout was approved while these fit checks fail: {names}. Waiver recorded by "
+                 f"{w.get('by') or 'the approver'}{' (' + str(w.get('seat')) + ')' if w.get('seat') else ''} on "
+                 f"{str(w.get('at') or '')[:10]}. Reason given: {w.get('reason') or ''}") if t.lang != "fr" else
+                (f"L’agencement a été approuvé alors que ces contrôles d’aménagement échouent : {names}. Dérogation "
+                 f"enregistrée par {w.get('by') or 'l’approbateur'}{' (' + str(w.get('seat')) + ')' if w.get('seat') else ''} "
+                 f"le {str(w.get('at') or '')[:10]}. Motif indiqué : {w.get('reason') or ''}"))
     c.pkg.h2(t("Margin ladder"))
     lad = m.get("ladder") or {}
     if lad:

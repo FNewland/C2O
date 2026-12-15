@@ -194,6 +194,7 @@ async def collect(study_id: str, *, gate: str | None = None, lang: str = "en",
         raise KeyError(f"unknown export sections: {sorted(unknown)}")
     out = StudyExport(study_id=study_id, study_name=getattr(ctx.study, "name", "") or study_id,
                       gate=ctx.gate, lang=ctx.lang)
+    names = _roster_names(study_id)
     for name in SECTIONS:
         fn, empty = _load(name)
         if name not in wanted:
@@ -208,8 +209,29 @@ async def collect(study_id: str, *, gate: str | None = None, lang: str = "en",
             out.errors[name] = f"{type(exc).__name__}: {exc}"
             data = empty()
         ctx.sections[name] = data
-        setattr(out, name, data)
+        # Owner ruling 2026-12-14: no sign-in address in an exported document. The sections keep
+        # their raw records for each other (ctx.sections); what leaves in a pack names people by
+        # name (services/project_privacy.py).
+        setattr(out, name, _display_safe(data, names))
     return out
+
+
+def _roster_names(study_id: str) -> dict[str, str]:
+    try:
+        from ...seats import store as seat_store
+        from ..project_privacy import roster_names
+        return roster_names(seat_store.peek_team(study_id))
+    except Exception:  # noqa: BLE001 — no team document: nobody to name
+        return {}
+
+
+def _display_safe(data: dict, names: dict[str, str]) -> dict:
+    try:
+        from ..project_privacy import display_safe
+        return display_safe(data, names)
+    except Exception:  # noqa: BLE001 — never lose a section over the masking
+        logger.warning("export section could not be made display-safe", exc_info=True)
+        return data
 
 
 __all__ = ["SECTIONS", "CollectContext", "StudyExport", "build_context", "collect", "empty_section", "register"]

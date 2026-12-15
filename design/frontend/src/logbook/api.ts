@@ -111,6 +111,8 @@ export interface Summary {
   retention_h: number
   max_age_h: number
   expires_at: string | null
+  /** the course hold, when it (and not the last entry) sets the deletion date */
+  held_until?: string | null
   last_write: string | null
   last_download: string | null
   entries: Entry[]

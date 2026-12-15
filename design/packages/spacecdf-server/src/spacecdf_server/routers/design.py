@@ -281,6 +281,11 @@ async def run_design_loop(study_id: str, request: DesignRunRequest | None = None
                     "budgets": {k: {"total_with_margin": v["total_with_margin"], "status": v["status"]}
                                 for k, v in budgets.items()},
                     "compliance": publish.compliance_results,
+                    # Owner ruling 2026-12-14 (logic audit P15): the design loop's budget figures
+                    # are parametric first estimates. Once the tree holds equipment the study's
+                    # budget is the roll-up, quoted beside them so the two are never read as one.
+                    "budgets_basis": "parametric_first_estimate",
+                    "rollup": await _rollup_for_summary(study_id),
                 }
                 await finish_run(run_id, "ok", summary=summary, series={"parameters": params, "budgets": budgets})
                 await refresh_inputs_hash(run_id)   # the run's own outputs are now part of the context
@@ -396,3 +401,20 @@ async def quick_design(body: QuickDesignRequest | MissionRequirements) -> Design
         recommendations=loop_result.all_recommendations,
         conflicts=[c.model_dump() if hasattr(c, 'model_dump') else c for c in loop_result.conflicts],
     )
+
+
+async def _rollup_for_summary(study_id: str) -> dict | None:
+    """The roll-up figures a design-loop run quotes beside its own parametric budget: the mass
+    with margins against its limit and the orbit-average power with margin. None while the tree
+    carries no mass (the parametric figures are then all there is)."""
+    try:
+        from ..services import rollup as _rollup
+        ru = await _rollup.compute(study_id)
+    except Exception:  # noqa: BLE001 — the summary is informative
+        return None
+    if not ru.mass.cbe_kg:
+        return None
+    return {"gate": ru.gate, "mass_cbe_kg": ru.mass.cbe_kg, "mass_with_margins_kg": ru.mass.with_system_margin_kg,
+            "mass_limit_kg": ru.mass.limit_kg, "system_margin_percent": ru.mass.system_margin_percent,
+            "orbit_average_w": ru.power.orbit_average_w,
+            "orbit_average_with_margin_w": ru.power.orbit_average_with_margin_w}

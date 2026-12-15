@@ -17,6 +17,23 @@ export const CONFLICT_CODES = new Set(['version_conflict', 'stale'])
 // English text is the i18n key
 export const CONFLICT_TEXT = 'This was changed a moment ago, by you or by someone else. The list is now up to date: check it and try again.'
 
+/** The server could not write to its database (503 `database_write_failed`, db/errors.py). */
+export const WRITE_FAILED_CODE = 'database_write_failed'
+// English text is the i18n key
+export const WRITE_FAILED_TEXT = 'Your change was not saved: the server could not write to its database. Nothing was changed. Wait a moment and try again; if it happens again, tell your instructor.'
+
+/** `{en, fr}` from the server, in the UI language (`t('__ui_lang__')` is "fr" in the French catalogue). */
+function pickMessage(m: unknown, t: Translate): string | null {
+  if (typeof m === 'string') return m.trim() ? m : null
+  if (m && typeof m === 'object' && !Array.isArray(m)) {
+    const o = m as Record<string, unknown>
+    const lang = t('__ui_lang__') === 'fr' ? 'fr' : 'en'
+    const v = o[lang] ?? o.en
+    return typeof v === 'string' && v.trim() ? v : null
+  }
+  return null
+}
+
 /** The error code of a FastAPI body (`detail.error` or `detail.code`), if any. */
 export function errorCode(body: unknown): string | undefined {
   const d = detailOf(body)
@@ -41,6 +58,7 @@ export function apiErrorText(status: number, body: unknown, t: Translate,
   const d = detailOf(body)
   const code = errorCode(body)
   if (code && CONFLICT_CODES.has(code)) return t(CONFLICT_TEXT)
+  if (code === WRITE_FAILED_CODE) return t(WRITE_FAILED_TEXT)
   if (d && typeof d === 'object' && !Array.isArray(d) && seatText) {
     const s = seatText(d as Record<string, unknown>)
     if (s) return s
@@ -57,8 +75,8 @@ export function apiErrorText(status: number, body: unknown, t: Translate,
     if (parts.length) return t('Check the values: {{list}}', { list: parts.join('; ') })
   }
   if (d && typeof d === 'object' && !Array.isArray(d)) {
-    const m = (d as Record<string, unknown>).message
-    if (typeof m === 'string' && m.trim()) return m
+    const m = pickMessage((d as Record<string, unknown>).message, t)
+    if (m) return m
   }
   return t('Request failed ({{status}})', { status })
 }

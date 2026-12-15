@@ -273,7 +273,11 @@ export function inputState(key: string, values: Record<string, unknown>, acks: R
 }
 
 export interface GateLine { key: string; def: InputDef; state: InputState; required: boolean; ack?: InputAck; value: unknown; canOfferDefault: boolean }
-export interface Gate { analysis: AnalysisId; lines: GateLine[]; canRun: boolean; blocking: GateLine[]; changed: GateLine[] }
+export interface Gate {
+  analysis: AnalysisId; lines: GateLine[]; canRun: boolean; blocking: GateLine[]; changed: GateLine[]
+  /** every blocking input was confirmed once and has changed since: the last result is stale, not withheld */
+  changedOnly: boolean
+}
 
 /** May the analysis run, and what does each input still need? */
 export function analysisGate(id: AnalysisId, values: Record<string, unknown>, acks: Record<string, InputAck | undefined>): Gate {
@@ -289,12 +293,19 @@ export function analysisGate(id: AnalysisId, values: Record<string, unknown>, ac
   const lines = [...spec.required.map(k => line(k, true)), ...spec.optional.map(k => line(k, false))]
   const ok = (s: InputState) => s === 'defined' || s === 'default_accepted'
   const blocking = lines.filter(l => l.required && !ok(l.state))
-  return { analysis: id, lines, canRun: blocking.length === 0, blocking, changed: lines.filter(l => l.state === 'changed') }
+  return { analysis: id, lines, canRun: blocking.length === 0, blocking, changed: lines.filter(l => l.state === 'changed'),
+    changedOnly: blocking.length > 0 && blocking.every(l => l.state === 'changed') }
 }
 
-/** Results of a run are shown only when the gate is open now (no numbers from undefined inputs). */
+/**
+ * Results of a run are shown when the gate is open now (no numbers from undefined inputs), and
+ * also when the only thing in the way is an input that was confirmed and has changed since: the
+ * last result then stays on screen marked stale, as it does for an analysis whose inputs changed
+ * without a confirmation step (UI audit L3, owner ruling 2026-12-14: one behaviour). Running
+ * again still waits for the changed input to be confirmed.
+ */
 export function showResults(gate: Gate): boolean {
-  return gate.canRun
+  return gate.canRun || gate.changedOnly
 }
 
 /** Short text of a value for the card ("SSO, 590 km, 97.75°"). */

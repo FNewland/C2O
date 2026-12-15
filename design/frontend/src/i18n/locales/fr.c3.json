@@ -232,7 +232,6 @@
   "The mission shall deorbit within 5 years of end-of-life per ECSS-U-AS-10C": "La mission doit effectuer sa désorbitation dans les 5 ans suivant la fin de vie, selon ECSS-U-AS-10C",
   "The mission shall operate for a minimum of [N] years": "La mission doit fonctionner pendant au moins [N] ans",
   "The space segment shall communicate with the ground segment via [band]": "Le segment spatial doit communiquer avec le segment sol via [bande]",
-  "The total mission mass shall not exceed [N] kg": "La masse totale de la mission ne doit pas dépasser [N] kg",
   "Thermal": "Thermique",
   "To": "Vers",
   "To...": "Vers…",

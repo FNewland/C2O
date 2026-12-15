@@ -54,6 +54,11 @@ export function StackBuilder({ viewing }: { viewing?: { id: string; name: string
   const editable = !!real && !!env
   const geo = useGeometry(studyId, shown, data?.version ?? 0)
 
+  const [waiverOpen, setWaiverOpen] = useState(false)
+  const [waiver, setWaiver] = useState('')
+  /** fit checks the proposal fails: approval then needs a waiver */
+  const failedIds: string[] = (data?.proposal?.checks ?? []).filter(c => c.status === 'fail').map(c => c.id)
+
   const run = async (label: string, fn: () => Promise<unknown>) => {
     setBusy(label); setError(null)
     try { await fn() } catch (e) {
@@ -137,12 +142,17 @@ export function StackBuilder({ viewing }: { viewing?: { id: string; name: string
             disabledReason={data.units.length === 0 ? t('Add equipment from the knowledge base first') : null}>
             {data.proposal || data.approved ? t('Re-run auto-placement') : t('Auto-place')}
           </Button>
-          {pending && (
+          {pending && (failedIds.length === 0 ? (
             <Button busy={busy === 'approve'} onClick={() => run('approve', async () => { await act.approve(); setWhich('approved') })}
               disabledReason={data.can_approve ? null : t('Only {{seat}} or the instructor approves', { seat: data.owner_label[lang] })}>
               {t('Approve layout')}
             </Button>
-          )}
+          ) : (
+            <Button onClick={() => setWaiverOpen(o => !o)} aria-expanded={waiverOpen} data-testid="stack-approve-with-waiver"
+              disabledReason={data.can_approve ? null : t('Only {{seat}} or the instructor approves', { seat: data.owner_label[lang] })}>
+              {t('Approve with a waiver…')}
+            </Button>
+          ))}
           {pending && <Button variant="quiet" busy={busy === 'reject'} onClick={() => run('reject', act.reject)}>{t('Discard proposal')}</Button>}
           {data.approved && (
             <a className="c2o-btn c2o-btn--quiet" href={`/api/studies/${studyId}/stack/geometry?which=approved&format=yaml`} download>
@@ -157,6 +167,29 @@ export function StackBuilder({ viewing }: { viewing?: { id: string; name: string
           </div>
         )}
       </div>
+
+      {/* Owner ruling 2026-12-14 (logic audit P10): a layout with failed fit checks is approved only with a recorded waiver */}
+      {pending && failedIds.length > 0 && (
+        <Note tone="caution" className="mt-2">
+          <span data-testid="stack-fit-failed">
+            {t('This layout fails {{n}} fit check(s): {{ids}}. Change it until they pass, or approve it with a waiver that says why it is accepted as it is.', { n: failedIds.length, ids: failedIds.join(', ') })}
+          </span>
+        </Note>
+      )}
+      {pending && failedIds.length > 0 && waiverOpen && (
+        <form className="stack gap-2 mt-2" data-testid="stack-waiver-form"
+          onSubmit={e => { e.preventDefault(); void run('approve', async () => { await act.approve(waiver.trim()); setWaiver(''); setWaiverOpen(false); setWhich('approved') }) }}>
+          <label className="t-12 c-2" htmlFor="stack-waiver-reason">{t('Reason for the waiver (kept with the approved layout and shown in the review pack)')}</label>
+          <textarea id="stack-waiver-reason" className="c2o-input" rows={3} value={waiver} onChange={e => setWaiver(e.target.value)} maxLength={1000} />
+          <div className="row gap-2 ai-c">
+            <Button type="submit" variant="primary" busy={busy === 'approve'}
+              disabledReason={waiver.trim().length >= 15 ? null : t('Write the reason first (a sentence)')}>
+              {t('Approve with this waiver')}
+            </Button>
+            <Button type="button" variant="quiet" onClick={() => setWaiverOpen(false)}>{t('Cancel')}</Button>
+          </div>
+        </form>
+      )}
 
       <p className="c2o-stk__status t-13 m-0" role="status">
         {!real && t('No layout yet. Auto-place proposes one from the rules; the {{seat}} seat approves it.', { seat: data.owner_label[lang] })}
@@ -175,6 +208,10 @@ export function StackBuilder({ viewing }: { viewing?: { id: string; name: string
             {t('Approved by {{who}}{{seat}}, {{at}}. Unit positions are written to the design (position_json, design frame).', {
               who: meta.approved_by || t('someone'), seat: meta.approved_seat ? ` (${meta.approved_seat})` : '', at: fmtDate(meta.approved_at),
             })}
+            {real.waiver && (
+              <span data-testid="stack-waiver"> {t('Approved with a waiver for {{ids}} ({{who}}, {{at}}): {{reason}}', {
+                ids: (real.waiver.checks ?? []).join(', '), who: real.waiver.by || t('someone'), at: fmtDate(real.waiver.at), reason: real.waiver.reason })}</span>
+            )}
           </>
         )}
       </p>

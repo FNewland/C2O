@@ -14,7 +14,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import type { AnalysisRun } from '../types/analyses'
-import { fmtDate } from '../i18n'
+import { fmtDate, fmtEng } from '../i18n'
 import './designLoop.css'
 import { R_EARTH_KM, ssoInclinationDeg } from './orbitMath'
 
@@ -124,7 +124,15 @@ export function DesignLoopResults({ studyId, optionId, run }: { studyId: string;
     enabled: !!run?.id,
     staleTime: 60_000,
   })
-  void studyId; void optionId
+  void optionId
+  // Logic audit P15: once the tree holds equipment the study's budget is the roll-up (Budget tab,
+  // gates). It is quoted here so the parametric figures below are read as first estimates.
+  const { data: rollup } = useQuery<{ mass?: { cbe_kg?: number; with_system_margin_kg?: number; limit_kg?: number | null }; power?: { orbit_average_with_margin_w?: number | null } }>({
+    queryKey: ['rollup', studyId],
+    queryFn: () => fetch(`${API}/studies/${studyId}/rollup`).then(r => (r.ok ? r.json() : null)),
+    enabled: !!studyId, staleTime: 5_000,
+  })
+  const ruMass = rollup?.mass
   if (!run) return <p className="t-12 c-2 m-0" data-testid="dl-results">{t('Run the design loop (Run on its card, or Run Analysis in the toolbar) to see its key results here.')}</p>
   if (isLoading) return <p className="t-12 c-2 m-0">{t('Loading…')}</p>
   const params = data?.series?.parameters
@@ -134,6 +142,15 @@ export function DesignLoopResults({ studyId, optionId, run }: { studyId: string;
       <p className="t-12 c-2 m-0 mb-2 measure">
         {t('Key results of the last design loop ({{when}}): the values the worksheets ask you to check against your hand calculation. They are the design agents’ estimates for this study, not approved design values.', { when: run.finished_at ? fmtDate(run.finished_at, { dateStyle: 'medium', timeStyle: 'short' }) : '—' })}
       </p>
+      {ruMass && (ruMass.cbe_kg ?? 0) > 0 && (
+        <p className="t-12 c-2 m-0 mb-2 measure" data-testid="dl-rollup-note">
+          {ruMass.limit_kg != null
+            ? t('The tree now holds equipment, so the budget of the study is the roll-up of the Budget tab: mass with margins {{mass}} kg against {{limit}} kg.', { mass: fmtEng(ruMass.with_system_margin_kg ?? 0, 2), limit: fmtEng(ruMass.limit_kg, 2) })
+            : t('The tree now holds equipment, so the budget of the study is the roll-up of the Budget tab: mass with margins {{mass}} kg.', { mass: fmtEng(ruMass.with_system_margin_kg ?? 0, 2) })}
+          {rollup?.power?.orbit_average_with_margin_w != null && <>{' '}{t('Orbit-average power with margin {{p}} W.', { p: fmtEng(rollup.power.orbit_average_with_margin_w, 2) })}</>}
+          {' '}{t('The figures below are the design loop’s parametric first estimates.')}
+        </p>
+      )}
       <div className="c2o-dlr__grid">
         {groups(params, t).map(g => (
           <section key={g.id} className="c2o-dlr__group" data-where={g.id} aria-labelledby={`${g.id}-h`}>

@@ -58,7 +58,7 @@ def test_budgets_use_the_gate_step(gate):
     assert res["power"]["system_margin_percent"] == TABLE[gate]
     assert res["system_margin"]["mass_percent"] == TABLE[gate]
     msg = next(c for c in res["checks"] if c["id"] == "MP-MASS-01")["detail"]["en"]
-    assert f"system ({TABLE[gate]} %)" in msg
+    assert f"the system margin ({TABLE[gate]} %)" in msg        # wording since 2026-12-14 (one mass with margins)
 
 
 @pytest.mark.parametrize("gate,pct", [("MDR", 20), ("PRR", 20), ("SRR", 10), ("PDR", 10)])

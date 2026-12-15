@@ -19,10 +19,11 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 from typing import Any
+from spacecdf_common.physics.constants import R_EARTH_KM as _RE_SHARED_KM
 
 # Constants
 MU_EARTH = 3.986004418e14
-R_EARTH_KM = 6371.0
+R_EARTH_KM = _RE_SHARED_KM
 SOLAR_FLUX_W_M2 = 1361.0
 C_LIGHT = 299792458.0
 

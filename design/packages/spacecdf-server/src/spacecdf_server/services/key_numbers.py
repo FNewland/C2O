@@ -107,7 +107,7 @@ def _gate_of(ctx, gate: str | None) -> str | None:
 def energy(ctx, gate: str | None) -> dict[str, Any] | None:
     """The Modes energy balance of a context (as ``GET /modes/energy``); None without modes."""
     from . import mode_model as mm
-    from .margin_policy import system_margin_percent
+    from .margin_policy import applied_system_margin
     from ..routers.modes import _element_modes, _power_sources
     modes = _element_modes(ctx)
     if not modes:
@@ -115,7 +115,9 @@ def energy(ctx, gate: str | None) -> dict[str, Any] | None:
     sa, _sa_src, bat, _bat_src = _power_sources(ctx)
     return mm.energy_balance(modes, ctx.elements, period_s=ctx.orbit.get("period_s") or 5700.0,
                              eclipse_fraction=ctx.orbit.get("eclipse_fraction"), sa_power_eol_w=sa,
-                             battery_wh=bat, system_margin_percent=system_margin_percent(gate, "power"),
+                             battery_wh=bat,
+                             system_margin_percent=applied_system_margin(
+                                 gate, "power", getattr(ctx.study, "margin_policy", None))["percent"],
                              battery_efficiency=None, max_dod_percent=ctx.power.get("battery_dod_percent"))
 
 

@@ -17,7 +17,7 @@ import i18n from '../i18n'
 import { askConfirm } from '../components/ui/Dialog'
 import { useUIStore } from '../stores/uiStore'
 import { clientId } from '../workbench/useCollaboration'
-import { apiErrorText, errorCode } from '../workbench/apiError'
+import { apiErrorText, errorCode, WRITE_FAILED_CODE, WRITE_FAILED_TEXT } from '../workbench/apiError'
 
 export type Lang2 = { en: string; fr: string }
 export type ActivityTab = 'blocks' | 'spacecraft' | 'budget' | 'requirements' | 'functions' | 'interfaces' | 'icd' | 'trace' | 'decide' | 'analyses' | 'modes' | 'electrical' | 'data' | 'tmtc' | 'fdir' | 'aocs' | 'ops' | 'licensing' | 'diagrams'
@@ -294,7 +294,7 @@ export async function apiErrorFrom(res: Response): Promise<ApiError> {
 /** The seat-aware fetch below already told the person (a toast, or the review dialog they answered). */
 export function alreadyShown(e: unknown): boolean {
   const code = (e as ApiError | null)?.code
-  return !!code && (code === 'owned_by_other_seat' || (TOAST_CODES.has(code) && !QUIET_CODES.has(code)))
+  return !!code && (code === 'owned_by_other_seat' || code === WRITE_FAILED_CODE || (TOAST_CODES.has(code) && !QUIET_CODES.has(code)))
 }
 
 const QUIET_CODES = new Set(['owned_by_other_seat'])
@@ -353,6 +353,11 @@ export function installSeatFetch(): void {
         useSeatStore.getState().toast(i18n.t('Sent to {{seat}} for review. Their value stands until they accept.', { seat }), 'info')
       }
       return again
+    }
+    // Owner ruling 2026-12-14: a write the server could not store is said at once, whatever panel sent it
+    if (res.status === 503 && (code === WRITE_FAILED_CODE || detail?.error === WRITE_FAILED_CODE)) {
+      useSeatStore.getState().toast(i18n.t(WRITE_FAILED_TEXT), 'alarm')
+      return res
     }
     // a dry run (the Interfaces tab's polled preview) is a read: a seat refusal of it is not news
     const dry = typeof init?.body === 'string' && /"dry_run"\s*:\s*true/.test(init.body)

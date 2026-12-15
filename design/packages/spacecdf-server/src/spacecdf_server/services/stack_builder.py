@@ -50,6 +50,7 @@ from typing import Any
 
 from . import rule_config as rc
 from .rule_inputs import by_id, kb_component, leaves_with, live, perf, qty, space_hardware
+from spacecdf_common.physics.constants import R_EARTH_KM as _RE_SHARED_KM
 
 logger = logging.getLogger(__name__)
 
@@ -66,6 +67,11 @@ FACE_UV: dict[str, tuple[int, int, int]] = {   # (u axis, v axis, normal axis)
     "px": (1, 2, 0), "mx": (1, 2, 0), "py": (0, 2, 1), "my": (0, 2, 1), "pz": (0, 1, 2), "mz": (0, 1, 2)}
 COLUMN_CLASSES = ("pc104_board", "pc104_module", "u_module", "bracket")
 FACE_CLASSES = ("face_panel", "deployable")
+#: PC/104 board-to-board pitch (0.6 inch)
+PC104_PITCH_MM = 15.24
+#: every mount class an element may state for itself (``performance.mount_class``)
+MOUNT_CLASSES = ("pc104_board", "pc104_module", "u_module", "bracket", "face_panel", "deployable",
+                 "structure", "distributed", "none")
 SUBSYSTEM_OF_ROLE = {
     "payload": "payload", "battery": "power", "eps": "power", "solar": "power", "obc": "obdh", "radio": "ttc",
     "antenna_rf": "ttc", "antenna_gnss": "aocs", "adcs": "aocs", "star_tracker": "aocs", "gnss": "aocs",
@@ -195,6 +201,20 @@ def collect_units(elements: list[dict], interfaces: list[dict] | None = None,
             mech["mount_class"] = "distributed"
         else:
             mech = _mech_of(kb, domain, name)
+        # A designer's own statement on the element wins over the class default (owner ruling
+        # 2026-12-14, logic audit P10): ``performance.mount_class`` names one of the known classes,
+        # and ``performance.housed_in`` says the unit sits inside another unit's envelope (two
+        # cameras side by side in the optical bench), at ``housed_offset_mm`` from its centre. A
+        # housed unit takes no slot of its own in the column; its mass counts where it sits.
+        pf = perf(e)
+        mc = str(pf.get("mount_class") or "").strip().lower()
+        if mc in MOUNT_CLASSES:
+            mech = {**mech, "mount_class": mc}
+        if pf.get("housed_in"):
+            off = pf.get("housed_offset_mm")
+            mech = {**mech, "mount_class": "housed", "housed_in": str(pf["housed_in"]),
+                    "housed_offset_mm": [float(x) for x in off] if isinstance(off, list) and len(off) == 3
+                    and all(_num(x) is not None for x in off) else [0.0, 0.0, 0.0]}
         if mech["mount_class"] == "none":
             continue
         q = qty(e)
@@ -207,6 +227,11 @@ def collect_units(elements: list[dict], interfaces: list[dict] | None = None,
         dims = e.get("dimensions_mm") or e.get("dimensions_json")
         if isinstance(dims, list) and len(dims) == 3 and all((_num(x) or 0) > 0 for x in dims):
             mech = {**mech, "envelope_mm": [float(x) for x in dims]}
+            # The element's own dimensions set its slot too: the class default's slot height (100 mm
+            # for a payload module, 35 mm for a deorbit device) belongs to the default envelope. A
+            # PC/104 board keeps at least one board pitch.
+            h = float(dims[2])
+            mech["stack_height_mm"] = max(h, PC104_PITCH_MM) if mech.get("mount_class") == "pc104_board" else h
         role = _role(kb, domain, name, mech)
         band = None
         if role == "antenna" or (kb or {}).get("category") == "antenna":
@@ -725,6 +750,36 @@ def realise(spec: dict, units: list[dict], env: dict) -> dict[str, Any]:
                 "deployable": _deployed(u, f, tiles3, env) if m["mount_class"] == "deployable" else None,
             })
 
+    # units housed inside another unit (performance.housed_in): at the host's centre plus their
+    # offset, with no slot of their own. Without a placed host the unit is carried at the centre
+    # like distributed mass, and says so.
+    by_el = {q["element_id"]: q for q in placements}
+    by_name = {str(q["name"]).strip().lower(): q for q in placements}
+    for u in units:
+        m = u["mech"]
+        if m["mount_class"] != "housed":
+            continue
+        host = by_el.get(m.get("housed_in")) or by_name.get(str(m.get("housed_in") or "").strip().lower())
+        size = [float(x) for x in (m.get("envelope_mm") or [10.0, 10.0, 10.0])]
+        off = m.get("housed_offset_mm") or [0.0, 0.0, 0.0]
+        notes = list(m.get("assumptions") or [])
+        if host is None:
+            centre, inside = [0.0, 0.0, 0.0], True
+            notes.append(f"host '{m.get('housed_in')}' is not placed: carried at the centre of the envelope")
+        else:
+            centre = [host["center_mm"][k] + off[k] for k in range(3)]
+            inside = all(abs(off[k]) + size[k] / 2 <= host["size_mm"][k] / 2 + 0.5 for k in range(3))
+        placements.append({
+            "id": u["id"], "element_id": u["id"], "name": u["name"], "subsystem": u["subsystem"], "role": u["role"],
+            "mount_class": "housed", "column": host.get("column") if host else None, "slot": None, "layer": None,
+            "face": None, "anchor": None, "center_mm": centre, "size_mm": size, "body_h_mm": None, "z_mm": None,
+            "fits": inside, "span": False, "mass_kg": u["mass_kg"], "power_w": u["power_w"], "count": u["quantity"],
+            "boresight": m.get("boresight"), "fov_deg": m.get("fov_deg"), "locked": False,
+            "manufacturer": u.get("manufacturer"), "connector": None, "assumptions": notes, "deployable": None,
+            "tiles": None, "housed_in": host["id"] if host else None,
+            **({"distributed": True} if host is None else {}),
+        })
+
     # units that are not in a column or on a face: the structure and distributed mass at the centre
     for u in units:
         if u["mech"]["mount_class"] in ("structure", "distributed"):
@@ -973,7 +1028,7 @@ def _boxes_overlap(a: tuple, b: tuple, tol: float = 0.1) -> bool:
 
 
 def _earth_half_angle_deg(alt_km: float) -> float:
-    R = 6371.0
+    R = _RE_SHARED_KM
     return math.degrees(math.asin(R / (R + max(alt_km, 100.0))))
 
 
@@ -1038,6 +1093,12 @@ def run_checks(real: dict, units: list[dict], env: dict, orbit_alt_km: float | N
     for a, b in itertools.combinations(col_items, 2):
         same = (a.get("column") is not None and a.get("column") == b.get("column")) or a.get("layer") or b.get("layer")
         if same and _boxes_overlap(_aabb(a["center_mm"], a["size_mm"]), _aabb(b["center_mm"], b["size_mm"])):
+            hits.append((a["name"], b["name"]))
+    # two units housed in the same host must not overlap each other (they may overlap the host)
+    housed = [p for p in P if p.get("housed_in")]
+    for a, b in itertools.combinations(housed, 2):
+        if a["housed_in"] == b["housed_in"] and _boxes_overlap(_aabb(a["center_mm"], a["size_mm"]),
+                                                              _aabb(b["center_mm"], b["size_mm"])):
             hits.append((a["name"], b["name"]))
     tiles = [(p, t) for p in faces if p.get("fits", True) for t in (p.get("tiles") or [])]
     for (pa, ta), (pb, tb) in itertools.combinations(tiles, 2):

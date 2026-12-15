@@ -369,8 +369,8 @@ function EnergyView({ sid }: { sid: string }) {
     { key: 'bal', header: t('Balance per orbit (Wh)'), num: true, render: r => r.balance_wh == null ? <NoData label={t('no data')} /> : fmtNum(r.balance_wh, 2), sort: r => r.balance_wh },
     { key: 'dod', header: t('DoD (%)'), num: true, render: r => r.dod_percent == null ? <NoData label={t('no data')} /> : fmtNum(r.dod_percent, 1), sort: r => r.dod_percent },
     { key: 'st', header: t('Held a full orbit'), render: r => (
-      r.status === 'fail' && !r.held_full_orbit
-        ? <StatusBadge status="caution" title={t('A short mode: its share of the orbit is checked under Operational orbit.')}>{t('Short mode only')}</StatusBadge>
+      !r.held_full_orbit
+        ? <StatusBadge status="neutral" title={t('A short mode: its share of the orbit is checked under Operational orbit.')}>{t('Short mode only')}</StatusBadge>
         : <StatusBadge status={statusOf(r.status)}>{r.status === 'pass' ? t('Sustainable') : r.status === 'fail' ? t('Not sustainable') : t('Not evaluated')}</StatusBadge>) },
   ]
   const ops = data.operational_orbit

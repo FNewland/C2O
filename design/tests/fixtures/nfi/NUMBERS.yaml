@@ -102,7 +102,7 @@ links:
 data_budget:   # calc/budget_nfi.py; MB = 1e6 bytes per day
   framing: {tm_frame_bytes: 446, channel_bytes_per_frame: 514, data_field_bytes: 422, frame_efficiency: 0.821, information_rate_bps: 31527, src: calc/budget_nfi.py}
   pass_overheads: {acquisition_s_per_window: 30, availability: 0.90, cfdp_efficiency: 0.96}
-  usable_min_per_day: {value: 106.8, src: calc/budget_nfi.py}
+  usable_min_per_day: {value: 106.9, src: calc/budget_nfi.py, note: "106.8 with the 6371 km Earth radius used before 2026-12-14 (P14)"}
   raw_channel_mb_per_day: {value: 36.2, src: calc/budget_nfi.py}
   capacity_mb_per_day: {value: 25.26, src: calc/budget_nfi.py, note: "frame data field after framing, coding, SDLS, acquisition and availability"}
   science_target_mb_per_day_after_compression: {value: 13.0, src: "decision (open PI decision D-PI-01)"}
@@ -217,13 +217,14 @@ power:   # calc/budgets.py from script/modes.yaml
   peak_load_w: {value: 19.6, note: "imaging + TX + ADCS + GNSS + OBC + EPS; within the P60 4 A battery limit", src: research:bus §10.3}
   tx_energy_wh_per_day: {value: 6.9, note: "3.3 W DC x 125.7 min"}
 
-mass:   # calc/budgets.py from script/equipment.yaml; maturity 5 % OTS / 10 % modified / 20 % new; +20 % system on the margined mass
+mass:   # calc/budgets.py from script/equipment.yaml; maturity 5 % OTS / 10 % modified / 20 % new; harness allowance 5 % of the
+        # margined mass less the 0.181 kg of harness already in the list (0.028 kg to add); +20 % system on that (owner ruling 2026-12-14, P1)
   by_subsystem_kg_nominal: {payload: 0.650, eps: 1.607, aocs: 0.587, communications: 0.134, obc: 0.024, thermal: 0.105, structure: 0.384, disposal: 0.380}
   nominal_kg: 3.87
   with_maturity_kg: 4.17   # v2: DMSA wing mass is an estimate -> 10 % (was 5 %); v1 4.15
-  with_system_margin_kg: 5.01   # v1 4.98
+  with_system_margin_kg: 5.04   # 4.199 x 1.20; 5.01 before the harness allowance was part of the one figure (2026-12-14); v1 4.98
   limit_kg: 6.0
-  margin_to_limit_kg: 0.99   # v1 1.02
+  margin_to_limit_kg: 0.96   # 0.99 before 2026-12-14; v1 1.02
   stack_height_mm: {value: 295, usable: 328, margin_pct: 10, src: research:bus §10.5}
 
 disposal:   # research:mission analysis §2 (NRLMSIS 2.1, CanX-7-calibrated effective area 0.38 x sail area); not re-run
@@ -423,11 +424,11 @@ v2_changes:
   why: 'DMSA wing mass is an estimate without datasheet: maturity 5 % -> 10 %'
 - key: mass.with_system_margin_kg
   v1: 4.98
-  v2: 5.01
-  why: follows
+  v2: 5.04
+  why: 'follows; 5.01 until 2026-12-14, when the harness allowance still to add (0.028 kg) joined the one mass with margins'
 - key: mass.margin_to_limit_kg
   v1: 1.02
-  v2: 0.99
+  v2: 0.96
   why: follows
 - key: power.orbit_average_w.with_20pct
   v1: 5.0

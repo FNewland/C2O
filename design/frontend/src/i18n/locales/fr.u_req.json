@@ -1,7 +1,6 @@
 {
   "Does every requirement below mission level flow down from a parent requirement?": "Chaque exigence sous le niveau mission découle-t-elle d’une exigence parente ?",
   "{{n}} requirement(s) below mission level without a parent": "{{n}} exigence(s) sous le niveau mission sans parent",
-  "Mass {{mass}} kg + {{margin}}% system margin = {{total}} kg vs {{limit}} kg; orbit-average power {{power}} W ({{ptotal}} W with {{margin}}% margin) vs {{avail}} W generated at end of life": "Masse {{mass}} kg + {{margin}} % de marge système = {{total}} kg pour {{limit}} kg ; puissance moyenne sur l’orbite {{power}} W ({{ptotal}} W avec {{margin}} % de marge) pour {{avail}} W produits en fin de vie",
   "Orbit-average power {{power}} W ({{ptotal}} W with {{pmargin}}% margin) vs {{avail}} W generated at end of life; mass margin {{mass}}%": "Puissance moyenne sur l’orbite {{power}} W ({{ptotal}} W avec {{pmargin}} % de marge) pour {{avail}} W produits en fin de vie ; marge de masse {{mass}} %",
   "{{ok}}/{{total}} requirements have a verification method and a threshold or an acceptance criterion": "{{ok}}/{{total}} exigences ont une méthode de vérification et un seuil ou un critère d’acceptation",
   "Objective {{n}}: identifier": "Objectif {{n}} : identifiant",
@@ -111,7 +110,6 @@
   "The validation plan is not available yet": "Le plan de validation n’est pas encore disponible",
   "Allocations with the system margin exceed the limit: {{mass}} kg vs {{mlimit}} kg; {{power}} W vs {{plimit}} W": "Les allocations avec la marge système dépassent la limite : {{mass}} kg pour {{mlimit}} kg ; {{power}} W pour {{plimit}} W",
   "Lines not agreed by their owner: {{names}}; {{mass}} kg vs {{mlimit}} kg; {{power}} W vs {{plimit}} W": "Lignes non acceptées par leur responsable : {{names}} ; {{mass}} kg pour {{mlimit}} kg ; {{power}} W pour {{plimit}} W",
-  "Mass and power lines agreed for {{n}} subsystem(s); {{mass}} ≤ {{mlimit}} kg; {{power}} ≤ {{plimit}} W": "Lignes de masse et de puissance acceptées pour {{n}} sous-système(s) ; {{mass}} ≤ {{mlimit}} kg ; {{power}} ≤ {{plimit}} W",
   "No allocation ledger lines yet": "Aucune ligne au registre des allocations pour l’instant",
   "No mass or power line for: {{names}}": "Aucune ligne de masse ou de puissance pour : {{names}}",
   "{{n}} allocation line(s) without a covering requirement: {{names}}": "{{n}} ligne(s) d’allocation sans exigence qui la couvre : {{names}}",

@@ -22,6 +22,10 @@ class ConOpsMode:
     pointing: str = "nadir"  # nadir | sun | inertial
     data_rate_bps: float = 0.0
     is_payload_active: bool = False
+    #: share of the sunlit array power available in this mode's attitude (1.0: the array figure
+    #: applies as it is). The mission simulation sets it below 1 for a pointing worse than the
+    #: nominal one when the array figure is an orbit average (logic audit P4).
+    generation_factor: float = 1.0
 
 
 @dataclass
@@ -264,7 +268,7 @@ def simulate_orbit(
                 break  # only highest-priority guard fires
 
         # --- Power balance ---
-        p_gen = power_params.sa_power_eol_w if sunlit else 0.0
+        p_gen = power_params.sa_power_eol_w * current_mode.generation_factor if sunlit else 0.0
         p_consume = current_mode.power_draw_w
         # Add heater power if cold
         if (temp_k - 273.15) < 0.0:

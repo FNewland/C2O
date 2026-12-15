@@ -22,9 +22,10 @@ from __future__ import annotations
 import math
 from functools import lru_cache
 from dataclasses import asdict, dataclass, field
+from .constants import R_EARTH_KM as _RE_SHARED_KM
 
 MU = 3.986004418e14          # m^3/s^2
-RE_M = 6378137.0             # m (equatorial radius; the density table is in geodetic altitude)
+RE_M = _RE_SHARED_KM * 1000.0             # m (equatorial radius; the density table is in geodetic altitude)
 CD_DEFAULT = 2.2
 SAIL_EFFECTIVE_FRACTION = 0.38   # CanX-7 calibration (see module docstring)
 BUS_AREA_WITH_SAIL_M2 = 0.05     # bus contribution added to the sail's effective area
@@ -291,8 +292,8 @@ def assess_disposal(*, altitude_km: float, eccentricity: float = 0.0, mass_kg: f
     timer deploys the sail, and the 5-year limit runs from the end of operational life, which
     includes an unrecoverable anomaly); the planned case starts it at launch + ``operations_years``.
     """
-    a_m = (6371.0 + altitude_km)
-    apogee = a_m * (1 + eccentricity) - 6371.0
+    a_m = (_RE_SHARED_KM + altitude_km)
+    apogee = a_m * (1 + eccentricity) - _RE_SHARED_KM
     stowed = float(bus_area_m2 or BUS_AREA_BOUNDS_M2[1])
     eff = None
     if device is not None and device.deployed_area_m2 > 0:

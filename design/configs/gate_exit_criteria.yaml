@@ -98,7 +98,7 @@ phases:
       - id: MDR-EC-07
         question: "Has a feasible system concept been identified?"
         category: feasibility
-        evidence: "Design converges with positive mass and power margins"
+        evidence: "Design converges with mass and power margins of zero or more, every margin applied"
         status: auto
         priority: must_pass
         owner_seat: systems_engineer

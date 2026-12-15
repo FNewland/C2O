@@ -107,6 +107,14 @@ class _SimInputs:
     sa_element_id: str | None
     area_source: str = ""
     warnings: list[str] = field(default_factory=list)
+    #: what the study's array figure means (``mode_model.array_power_basis``) and the figure as
+    #: the study holds it; ``power.sa_power_eol_w`` is always the power while sunlit
+    sa_basis: str = "sun_pointed"
+    sa_figure_w: float | None = None
+    #: power inputs the model did not hold and the run assumed (``battery``, ``array``, ``modes``).
+    #: A state of charge computed on an assumed battery or array is no result of the design: the
+    #: status bar shows it as "not computed" (UI audit L2, owner ruling 2026-12-14).
+    assumed_inputs: list[str] = field(default_factory=list)
 
 
 # ── input helpers ───────────────────────────────────────────────────────
@@ -219,10 +227,12 @@ def _classify(specs: list[ModeSpec]) -> tuple[str, str, str | None]:
 def _build_inputs(ctx: AnalysisContext, n_orbits: int, contact_override_s_per_day: float | None,
                   contact_source: str) -> _SimInputs:
     warnings: list[str] = []
+    assumed: list[str] = []
     specs = [m for m in ctx.modes if m.source != "default"]
     if not specs:
         specs, note = _default_modes(ctx)
         warnings.append(note)
+        assumed.append("modes")
     nominal_name, safe_name, downlink_name = _classify(specs)
 
     # executor names: the downlink mode MUST be called "downlink" (data drain), safe keeps a slug
@@ -282,6 +292,7 @@ def _build_inputs(ctx: AnalysisContext, n_orbits: int, contact_override_s_per_da
         cap = _num(ctx.power.get("battery_capacity_wh"))
     if cap is None or cap <= 0:
         cap = FALLBACK_BATTERY_WH
+        assumed.append("battery")
         warnings.append(f"no battery capacity in the model (power.battery_capacity_wh); assumed {cap:.0f} Wh")
     min_soc = _num(ctx.power.get("min_soc_pct")) or 20.0
     dod_limit = _num(ctx.power.get("battery_dod_percent"))
@@ -302,8 +313,34 @@ def _build_inputs(ctx: AnalysisContext, n_orbits: int, contact_override_s_per_da
     if sa_eol is None:
         nominal_w = next(cm.power_draw_w for cm in modes if cm.name == exec_name[nominal_name])
         sa_eol = nominal_w / sun * 1.1
+        assumed.append("array")
         warnings.append(f"no solar-array power in the model (power.sa_power_eol_w); assumed {sa_eol:.1f} W "
                         f"(nominal load / sunlight fraction x 1.1) — run the design loop to size it")
+    # The same energy basis as the Modes balance (owner ruling 2026-12-14, logic audit P4). When
+    # the study's array figure is the Power role's ORBIT-AVERAGE end-of-life generation, the
+    # eclipse and the cosine losses of the nominal attitude are already in it: the power while
+    # sunlit is figure x period / sunlit time, reduced only in a mode whose pointing is worse than
+    # nadir. Before this the simulation read 12.2 W of orbit average as 12.2 W while sunlit and
+    # reported +5.77 Wh per orbit for the teaching mission, where Modes gives +10.2 Wh.
+    from .analysis_context import power_sources
+    from .mode_model import _gen_factor, array_power_basis
+    from .mode_model import cfg as _mode_cfg
+    sa_basis = array_power_basis(ctx.elements)
+    sa_figure = sa_eol
+    if sa_basis == "orbit_average":
+        fig, _src, _bat, _bsrc = power_sources(ctx)
+        if fig:
+            sa_figure = float(fig)
+        ecl_f = _num(ctx.orbit.get("eclipse_fraction"))
+        ecl_f = 0.35 if ecl_f is None else min(max(ecl_f, 0.0), 0.95)
+        sa_eol = sa_figure / (1.0 - ecl_f)
+        try:
+            mc = _mode_cfg()
+            f_ref = _gen_factor("nadir", mc) or 1.0
+            for cm in modes:
+                cm.generation_factor = min(1.0, _gen_factor(cm.pointing, mc) / f_ref)
+        except Exception:  # noqa: BLE001 — mode rules unreadable: every mode takes the full figure
+            pass
     heater = _num(ctx.power.get("heater_power_w"))
     if heater is None:
         heater = _pick(ctx, "thermal.heater_power_w")
@@ -392,6 +429,7 @@ def _build_inputs(ctx: AnalysisContext, n_orbits: int, contact_override_s_per_da
         storage_gb=storage, contact_s_per_orbit=contact_s, contact_source=contact_source,
         battery_element_id=battery_el["id"] if battery_el else None,
         sa_element_id=sa_el["id"] if sa_el else None, area_source=area_source, warnings=warnings,
+        sa_basis=sa_basis, sa_figure_w=sa_figure, assumed_inputs=assumed,
     )
 
 
@@ -440,12 +478,13 @@ def _post_process(ctx: AnalysisContext, inp: _SimInputs, res: TimeSeriesResult, 
     dt = EXECUTOR_DT_S
     period = inp.orbit.period_s
     mode_w = {m.name: m.power_draw_w for m in inp.modes}
+    gen_f = {m.name: m.generation_factor for m in inp.modes}
 
     p_gen: list[float] = []
     p_load: list[float] = []
     heater_wh = 0.0
     for t, mode, temp in zip(res.time_s, res.mode, res.temp_c):
-        g = inp.power.sa_power_eol_w if _in_sunlight(t, inp.orbit) else 0.0
+        g = inp.power.sa_power_eol_w * gen_f.get(mode, 1.0) if _in_sunlight(t, inp.orbit) else 0.0
         load = mode_w.get(mode, 0.0)
         if temp < 0.0:
             load += inp.power.heater_power_w
@@ -501,7 +540,7 @@ def _post_process(ctx: AnalysisContext, inp: _SimInputs, res: TimeSeriesResult, 
         C.append(Conflict("critical", "SIM_SOC_BELOW_MIN",
                           f"Battery SoC {min_soc:.1f} % below minimum {inp.min_soc_pct:g} %",
                           f"Minimum {min_soc:.1f} % reached at t={_hms(res.time_s[i_min])} (orbit {int(res.time_s[i_min] // period) + 1}) "
-                          f"in mode {_fmt_mode(inp, res.mode[i_min])}; battery {cap:.1f} Wh, SA EOL {inp.power.sa_power_eol_w:.1f} W.",
+                          f"in mode {_fmt_mode(inp, res.mode[i_min])}; battery {cap:.1f} Wh, array {inp.power.sa_power_eol_w:.1f} W while sunlit (end of life).",
                           element_ids=bat_ids, suggested_fix="; ".join(fixes)))
     elif inp.dod_limit_pct is not None and max_dod > inp.dod_limit_pct:
         need = cap * max_dod / inp.dod_limit_pct
@@ -517,7 +556,8 @@ def _post_process(ctx: AnalysisContext, inp: _SimInputs, res: TimeSeriesResult, 
                           f"Generation {inp.power.sa_power_eol_w:.1f} W in sunlight ({(1 - inp.orbit.eclipse_fraction) * 100:.0f} % of the orbit) does not "
                           f"cover the loads (nominal {mode_w.get(inp.nominal, 0):.1f} W); the battery drains {-energy_balance:.2f} Wh every orbit.",
                           element_ids=sa_ids,
-                          suggested_fix=f"raise SA EOL power to {inp.power.sa_power_eol_w + extra_w:.1f} W (+{extra_w:.1f} W) "
+                          suggested_fix=f"raise the array power while sunlit to {inp.power.sa_power_eol_w + extra_w:.1f} W "
+                                        f"(+{extra_w:.1f} W, end of life) "
                                         f"or reduce the average load by {-energy_balance / (period / 3600.0):.1f} W"))
     if inp.storage_gb is not None and buf_max > inp.storage_gb:
         C.append(Conflict("major", "SIM_DATA_OVERFLOW",
@@ -556,7 +596,8 @@ def _post_process(ctx: AnalysisContext, inp: _SimInputs, res: TimeSeriesResult, 
         "modes": [{"name": _fmt_mode(inp, m.name), "power_w": m.power_draw_w, "data_rate_bps": m.data_rate_bps,
                    "payload_active": m.is_payload_active} for m in inp.modes],
         "inputs": {
-            "battery_capacity_wh": cap, "min_soc_pct": inp.min_soc_pct, "sa_power_eol_w": inp.power.sa_power_eol_w,
+            "battery_capacity_wh": cap, "min_soc_pct": inp.min_soc_pct, "sa_power_eol_w": inp.sa_figure_w if inp.sa_figure_w is not None else inp.power.sa_power_eol_w,
+            "sa_power_basis": inp.sa_basis, "sa_power_sunlit_w": round(inp.power.sa_power_eol_w, 3),
             "heater_power_w": inp.power.heater_power_w, "eclipse_fraction": inp.orbit.eclipse_fraction,
             "contact_s_per_orbit": inp.contact_s_per_orbit, "contact_source": inp.contact_source,
             "storage_gb": inp.storage_gb, "radiator_area_m2": round(inp.thermal.radiator_area_m2, 4),
@@ -573,6 +614,8 @@ def _post_process(ctx: AnalysisContext, inp: _SimInputs, res: TimeSeriesResult, 
         "samples": len(idx), "duration_s": sim_s, "n_orbits": n_orbits,
         "modes": [_fmt_mode(inp, m.name) for m in inp.modes],
         "conflict_codes": [c.code for c in C], "warnings": out.warnings,
+        "assumed_inputs": list(inp.assumed_inputs),
+        "soc_computed": not ({"battery", "array"} & set(inp.assumed_inputs)),
     }
     return out
 

@@ -116,6 +116,9 @@ def peek_team(study_id: str) -> dict[str, Any] | None:
 
 
 async def save_team(study_id: str, state: dict[str, Any]) -> None:
+    """Persist the team document. A failed write fails the request (owner ruling 2026-12-14): the
+    cached document, which the caller has already changed, is dropped so the next read loads the
+    stored one, and ``db.errors.PersistenceError`` is raised (503). Memory-only mode keeps it."""
     _team[study_id] = state
     try:
         async with get_session_factory()() as s:
@@ -126,8 +129,15 @@ async def save_team(study_id: str, state: dict[str, Any]) -> None:
             else:
                 row.state_json = doc
             await s.commit()
-    except Exception:  # noqa: BLE001
-        logger.warning("team state not persisted for %s", study_id, exc_info=True)
+    except Exception as exc:  # noqa: BLE001
+        from ..db.errors import PersistenceError, memory_only
+        if memory_only():
+            logger.warning("team state not persisted for %s (memory-only mode)", study_id, exc_info=True)
+            return
+        logger.exception("team state not persisted for %s", study_id)
+        _team.pop(study_id, None)
+        _loaded.discard(study_id)
+        raise PersistenceError("save_team", exc) from exc
 
 
 async def drop_team(study_id: str) -> None:

@@ -85,15 +85,14 @@ export function ReadinessChecklist({ hideNext = false }: { hideNext?: boolean } 
           elementsWithReqs.add(req.element_id)
         }
       }
-      // Also count requirements on the focus element itself
-      const focusReqs = allRequirements.filter((r: any) => r.element_id === focusElementId)
-      const hasParentReqs = focusReqs.length > 0
+      // Met only when every in-scope element at the level has a requirement (the server's rule,
+      // owner ruling 2026-12-14, logic audit P13).
       const missingReqs = inScopeChildren.filter((el: any) => !elementsWithReqs.has(el.id))
 
       result.push({
         id: 'requirements',
         label: t('Requirements defined'),
-        passed: hasParentReqs || elementsWithReqs.size > 0,
+        passed: missingReqs.length === 0,
         detail: missingReqs.length > 0
           ? t('Missing requirements: {{names}}', { names: missingReqs.map((e: any) => e.name).join(', ') })
           : t('{{count}} elements have requirements', { count: elementsWithReqs.size }),

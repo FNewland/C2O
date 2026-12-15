@@ -7,16 +7,17 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from .constants import R_EARTH_KM as _RE_SHARED_KM
 
 MU_EARTH = 3.986004418e14  # m^3/s^2
-R_EARTH = 6371.0e3         # m
+R_EARTH = _RE_SHARED_KM * 1000.0  # m (one Earth radius: physics/constants.py)
 SOLAR_FLUX = 1361.0        # W/m^2
 C_LIGHT = 299792458.0      # m/s
 
 # Celestial body parameters for disturbance torque calculations
 # (mu [m³/s²], radius [m], dipole_moment [T·m³], has_strong_field)
 _BODY_PARAMS: dict[str, dict] = {
-    "earth": {"mu": 3.986004418e14, "radius": 6371.0e3, "dipole_T": 3e-5, "has_atmo": True},
+    "earth": {"mu": 3.986004418e14, "radius": _RE_SHARED_KM * 1000.0, "dipole_T": 3e-5, "has_atmo": True},
     "moon":  {"mu": 4.9048695e12,   "radius": 1737.4e3, "dipole_T": 0.0,  "has_atmo": False},
     "mars":  {"mu": 4.282837e13,    "radius": 3389.5e3, "dipole_T": 0.0,  "has_atmo": True},
     "sun":   {"mu": 1.32712440018e20, "radius": 695700.0e3, "dipole_T": 0.0, "has_atmo": False},

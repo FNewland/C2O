@@ -17,6 +17,14 @@
 #   notes); "list-comparable" = no public price, the list price of the nearest comparable product is carried;
 #   "kb-est" = the KB's own estimate (no public price, quote needed); "est" = team estimate for a custom part.
 #   Only researched list prices or flagged estimates are used.
+# stack: how the unit sits in the 3U stack (owner ruling 2026-12-14, logic audit P10; the seed writes
+#   dims_mm to the element's dimensions and the other keys to its performance, where the stack builder
+#   reads them). dims_mm = [x, y, z along the rails] in mm. housed_in = the unit sits inside the envelope
+#   of the named unit at offset_mm from its centre and takes no slot of its own. mount_class overrides
+#   the class the builder would infer from the name. Supplier parts keep the knowledge-base envelope;
+#   the dimensions below are stated for the custom parts and for the units a supplier mounts inside
+#   another (basis in stack_basis). Before this, the custom parts took a default 98 x 98 x 100 mm slot
+#   each and the approved stack used 706.6 mm of a 328.5 mm column.
 
 spacecraft:
   name: "Northern Fire and Ice spacecraft"      # rename "Spacecraft" from the single-leo preset
@@ -27,15 +35,15 @@ spacecraft:
       seat: payload_lead
       properties: {gsd_m: 58.2, fov_deg: 14.56, spectral_bands: "NIR 865 nm (875/50 filter, VNIR camera binned to 60 m); SWIR 1610/90 nm (C-530 VSWIR)", shutter_control: "no", data_format: "12-bit raw; L1 60 m common grid; ROI 250x250 px and quicklooks, CCSDS 121 lossless", data_rate_mbps: 18.2, data_volume_gb_per_day: 1.1, duty_cycle: 0.05}
       items:
-        - {kb: pl-av-alvium-1800c-530-vswir, name: "Alvium 1800 C-530 VSWIR (SWIR camera, 35 mm f/1.4, 1610/90 filter)", qty: 1, mass_kg: 0.19, power_w: 2.7, trl: 4, maturity: MOD, cost_keur: 17.0, cost_basis: "list-comparable: no public price; LUCID Atlas10 IMX992 camera list USD 18,500"}
-        - {kb: pl-av-alvium-1800c-1620m, name: "Alvium 1800 C-1620m (VNIR camera, 50 mm f/2.4, 875/50 filter)", qty: 1, mass_kg: 0.13, power_w: 3.8, trl: 4, maturity: MOD, cost_keur: 1.57, cost_basis: "list-comparable: CSI-2 version not public; USB3 sibling U-1620m list EUR 1,570"}
+        - {kb: pl-av-alvium-1800c-530-vswir, name: "Alvium 1800 C-530 VSWIR (SWIR camera, 35 mm f/1.4, 1610/90 filter)", qty: 1, mass_kg: 0.19, power_w: 2.7, trl: 4, maturity: MOD, cost_keur: 17.0, cost_basis: "list-comparable: no public price; LUCID Atlas10 IMX992 camera list USD 18,500", stack: {housed_in: "Optical bench and baffles (Al)", offset_mm: [-25, 0, 0]}, stack_basis: "side by side with the VNIR camera inside the bench; knowledge-base envelope 43 x 43 x 76 mm (camera with lens)"}
+        - {kb: pl-av-alvium-1800c-1620m, name: "Alvium 1800 C-1620m (VNIR camera, 50 mm f/2.4, 875/50 filter)", qty: 1, mass_kg: 0.13, power_w: 3.8, trl: 4, maturity: MOD, cost_keur: 1.57, cost_basis: "list-comparable: CSI-2 version not public; USB3 sibling U-1620m list EUR 1,570", stack: {housed_in: "Optical bench and baffles (Al)", offset_mm: [26, 0, 0]}, stack_basis: "side by side with the SWIR camera inside the bench; knowledge-base envelope 33 x 33 x 84 mm (camera with lens)"}
         - {kb: pc-rpi-cm4, name: "Payload controller (Raspberry Pi CM4 on custom carrier)", qty: 1, mass_kg: 0.08, power_w: 3.0, power_note: "KB 7.0 W typical; type 3.0 W (imaging-session average; budget 3-5 W); peak 5 W in the Modes matrix", trl: 5, maturity: NEW, cost_keur: 1.1, cost_basis: "list: CM4 module about USD 50-100; est: carrier board about 1.0 k EUR"}
         - {kb: opt-kowa-lm35hc-sw, name: "SWIR lens Kowa LM35HC-SW 35 mm f/1.4", qty: 1, mass_kg: 0.0, power_w: 0, note: "mass carried in the camera entry", cost_keur: 2.29, cost_basis: "list-comparable: Kowa price on quote; Edmund #68-689 35 mm f/1.4 SWIR list EUR 2,286"}
         - {kb: opt-kowa-lm50ec-ir, name: "NIR lens Kowa LM50EC-IR 50 mm (F2.4 plate)", qty: 1, mass_kg: 0.0, power_w: 0, note: "mass carried in the camera entry", cost_keur: 0.8, cost_basis: "kb-est"}
         - {kb: opt-edmund-86-958, name: "NIR filter 875/50 nm (Edmund 86-958)", qty: 1, mass_kg: 0.0, power_w: 0, cost_keur: 0.28, cost_basis: "list: GBP 236"}
-        - {custom: true, name: "SWIR filter 1610/90 nm (custom, OD4 400-1700 nm)", qty: 1, mass_kg: 0.0, power_w: 0, trl: 4, maturity: NEW, cost_keur: 1.5, cost_basis: "est (custom coating, quote needed)", note: "No KB entry (KB has only the 1550/50 opt-edmund-85-903); trade T-01 selected 1610 nm for cross-calibration with Sentinel-2 B11 / Landsat OLI B6"}
-        - {custom: true, name: "Optical bench and baffles (Al)", qty: 1, mass_kg: 0.20, power_w: 0, trl: 4, maturity: NEW, cost_keur: 3.0, cost_basis: "est"}
-        - {custom: true, name: "Payload harness", qty: 1, mass_kg: 0.05, power_w: 0, trl: 5, maturity: NEW, cost_keur: 0.5, cost_basis: "est"}
+        - {custom: true, name: "SWIR filter 1610/90 nm (custom, OD4 400-1700 nm)", qty: 1, mass_kg: 0.0, power_w: 0, trl: 4, maturity: NEW, cost_keur: 1.5, cost_basis: "est (custom coating, quote needed)", note: "No KB entry (KB has only the 1550/50 opt-edmund-85-903); trade T-01 selected 1610 nm for cross-calibration with Sentinel-2 B11 / Landsat OLI B6", stack: {mount_class: none}, stack_basis: "mounted on its camera, inside the camera envelope, as the knowledge-base optics are"}
+        - {custom: true, name: "Optical bench and baffles (Al)", qty: 1, mass_kg: 0.20, power_w: 0, trl: 4, maturity: NEW, cost_keur: 3.0, cost_basis: "est", stack: {dims_mm: [96, 96, 90]}, stack_basis: "team estimate: bench plate and two baffle tubes enclosing both cameras with lenses (longest 84 mm) in one payload bay"}
+        - {custom: true, name: "Payload harness", qty: 1, mass_kg: 0.05, power_w: 0, trl: 5, maturity: NEW, cost_keur: 0.5, cost_basis: "est", stack: {mount_class: distributed}, stack_basis: "harness is routed along the stack; it takes no slot, as the knowledge-base harness parts do"}
       sanity: {mass_kg: 0.65, peak_w: 11.5}
     - name: EPS
       domain: power
@@ -70,7 +78,7 @@ spacecraft:
       domain: obc
       seat: comms_engineer
       items:
-        - {kb: obc-gom-nanomind-a3200, name: "NanoMind A3200 (in P60 slot X3)", qty: 1, mass_kg: 0.024, power_w: 0.15, trl: 9, maturity: OTS, cost_keur: 12.0, cost_basis: "kb-est (price not public)"}
+        - {kb: obc-gom-nanomind-a3200, name: "NanoMind A3200 (in P60 slot X3)", qty: 1, mass_kg: 0.024, power_w: 0.15, trl: 9, maturity: OTS, cost_keur: 12.0, cost_basis: "kb-est (price not public)", stack: {dims_mm: [65, 40, 7.1], housed_in: "NanoPower P60 (Dock + ACU-200 + PDU-200)", offset_mm: [-12, 20, 8]}, stack_basis: "daughterboard in a slot of the P60 dock (supplier arrangement); 65 x 40 x 7.1 mm from the supplier datasheet"}
       sanity: {mass_kg: 0.024}
     - name: Thermal
       domain: thermal
@@ -99,7 +107,7 @@ spacecraft:
       properties: {isp_s: 0, thrust_n: 0, propellant_type: none, total_impulse_ns: 0, duty_cycle: 0}
       items:
         - {kb: deorb-npc-artica, category: deorbit_device, name: "NPC Spacemind ARTICA drag sail (config A, 2.1 m2, 0.35U)", qty: 1, mass_kg: 0.30, power_w: 0.0, power_note: "KB 6.0 W is the deployment actuation for seconds; type 0 for Average power and give 6 W in the Sail deploy mode", trl: 9, maturity: OTS, kb_fix: "KB mass 0.21 (brochure) -> 0.30 for configuration A", cost_keur: 10.0, cost_basis: "est: price not public; planning allowance until a quote (KB price is not used)"}
-        - {custom: true, name: "Independent deorbit timer and battery (2 release circuits)", qty: 1, mass_kg: 0.08, power_w: 0.0, trl: 4, maturity: NEW, cost_keur: 2.0, cost_basis: "est"}
+        - {custom: true, name: "Independent deorbit timer and battery (2 release circuits)", qty: 1, mass_kg: 0.08, power_w: 0.0, trl: 4, maturity: NEW, cost_keur: 2.0, cost_basis: "est", stack: {dims_mm: [96, 90, 15], mount_class: pc104_board}, stack_basis: "team estimate: one PC/104-format board with a primary cell"}
       sanity: {mass_kg: 0.38}
 
 ground_segment:   # full detail, contact statistics and RF chains in ground_stations.yaml

@@ -14,6 +14,7 @@
  * 4. FMECA Summary: failure mode analysis results
  * 5. Budget Traceability: trace budget exceedance to stakeholder impact
  */
+import { openTabWhereOffered } from './tabLevels'
 import { GateDiagrams } from '../diagrams/GateDiagrams'
 import { DiagramFigure } from '../diagrams/DiagramFigure'
 import { Fragment, useEffect, useRef, useState, useMemo } from 'react'
@@ -378,7 +379,9 @@ function ReviewGates({ studyId, onOpenSection }: { studyId: string | null; onOpe
     if (fix.startsWith('vv:')) { onOpenSection(fix.slice(3)); return }
     const ui = useUIStore.getState()
     ui.drillUp(ui.breadcrumb.length - 1)   // leave V&V for the element in focus (its level)
-    ui.setActivePanel(fix as ActivityPanel)
+    // P7: FDIR, AOCS modes and the like are offered on the spacecraft; from the mission or a ground
+    // station the Fix button goes to the element where the tab is offered (services/tab_levels.py)
+    void openTabWhereOffered(fix as ActivityPanel)
   }
 
   const state = gateResult?.state

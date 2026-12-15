@@ -106,7 +106,7 @@ async def test_design_loop_reliability_thermal_and_cost_on_the_study(client):
     summ = loop["summary"]
     assert summ["eol_power_w"]["value"] == pytest.approx(12.2, abs=0.05)
     assert "parts" in summ["eol_power_w"]["source"] and summ["eol_power_w"]["phase0_estimate"] != summ["eol_power_w"]["value"]
-    assert summ["mass_margin_to_limit_kg"]["value"] == pytest.approx(0.994, abs=0.01)
+    assert summ["mass_margin_to_limit_kg"]["value"] == pytest.approx(0.961, abs=0.01)   # 6.0 - 5.039 (P1, 2026-12-14)
     assert summ["reliability"]["horizon_months"] == 12
     assert summ["cost_keur"]["source"].startswith("priced cost model")
     assert not any("61.1" in w for w in loop["warnings"])   # the link agent's own -0.0 dB warning is H's (3.H1)

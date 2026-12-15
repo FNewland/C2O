@@ -564,7 +564,7 @@ configuration_management:
     source: this SE pass
     class_: I (functional and allocated baselines)
     status: implemented in v2 files; approval at SRR (functional) and PDR (allocated)
-    impact: 302 requirements (216 v1 kept, 25 modified, 14 split out, 72 added); mass with margins 4.98 -> 5.01 kg; power
+    impact: 302 requirements (216 v1 kept, 25 modified, 14 split out, 72 added); mass with margins 4.98 -> 5.04 kg; power
       with margins 5.00 -> 5.47 W
     affected:
     - requirements.yaml

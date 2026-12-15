@@ -61,7 +61,7 @@ seats:
     owns:
       prefixes: [orbit, ground, ops]
       element_domains: [orbit, mission_analysis, ground, ground_rf, ground_ops, operations, ops, launch]
-    sees_first: {view: top, panel: decide, focus: {en: "Orbit trade, eclipse and visibility, ConOps, debris", fr: "Compromis d’orbite, éclipses et visibilité, ConOps, débris"}}
+    sees_first: {view: top, panel: decide, focus: {en: "Orbit trade, eclipse over the year (Modes), station visibility (ground segment analysis), ConOps", fr: "Compromis d’orbite, éclipses sur l’année (Modes), visibilité des stations (analyse du segment sol), ConOps"}}
     tabs: [blocks, modes, decide, analyses, requirements, ops]
 
   - id: payload_lead
@@ -72,7 +72,9 @@ seats:
     owns:
       prefixes: [payload]
       element_domains: [payload, instrument, instruments, imager]
-    sees_first: {view: spacecraft, panel: analyses, focus: {en: "Payload sizing, imager catalogue, data rate", fr: "Dimensionnement de la charge utile, catalogue d’imageurs, débit de données"}}
+    # focus and opening tab since the owner ruling of 2026-12-14 (logic audit P8): the earlier text
+    # named analyses the tool does not have; the seat works on its equipment in Blocks
+    sees_first: {view: spacecraft, panel: blocks, focus: {en: "Payload equipment and its mass, power and data rate; design loop inputs", fr: "Équipements de la charge utile, leur masse, puissance et débit ; entrées de la boucle de conception"}}
     tabs: [blocks, spacecraft, tmtc, fdir, analyses, requirements, decide, modes]
 
   - id: power_engineer
@@ -94,7 +96,7 @@ seats:
     owns:
       prefixes: [aocs, adcs]
       element_domains: [aocs, adcs, gnc, attitude]
-    sees_first: {view: spacecraft, panel: analyses, focus: {en: "Pointing budget, actuator sizing, disturbance torques", fr: "Bilan de pointage, dimensionnement des actionneurs, couples perturbateurs"}}
+    sees_first: {view: spacecraft, panel: analyses, focus: {en: "Physics analysis: disturbance torques, wheel momentum margin, pointing estimate; pointing allocations in Budget", fr: "Analyse physique : couples perturbateurs, marge de moment cinétique des roues, estimation du pointage ; allocations de pointage dans Bilan"}}
     tabs: [blocks, spacecraft, budget, aocs, fdir, analyses, decide, requirements]
 
   - id: comms_engineer
@@ -116,7 +118,7 @@ seats:
     owns:
       prefixes: [thermal]
       element_domains: [thermal, tcs]
-    sees_first: {view: spacecraft, panel: analyses, focus: {en: "Hot and cold cases, radiator proposal", fr: "Cas chaud et cas froid, proposition de radiateur"}}
+    sees_first: {view: spacecraft, panel: analyses, focus: {en: "Hot and cold cases (physics analysis and thermal model), heater and radiator proposals", fr: "Cas chaud et cas froid (analyse physique et modèle thermique), propositions de réchauffeurs et de radiateur"}}
     tabs: [blocks, spacecraft, modes, fdir, analyses, decide, requirements]
 
   - id: structures_engineer
@@ -143,7 +145,7 @@ seats:
       # and any other deorbit device belong to it, and the seat is added to every study that needs
       # a disposal device even with no ΔV (seats/guard.py required_optional_seats).
       element_domains: [propulsion, prop, disposal, deorbit]
-    sees_first: {view: spacecraft, panel: analyses, focus: {en: "ΔV budget, propellant", fr: "Bilan de ΔV, ergols"}}
+    sees_first: {view: spacecraft, panel: analyses, focus: {en: "ΔV and propellant when the mission has a manoeuvre; disposal device and debris assessment (Licensing)", fr: "ΔV et ergols si la mission manœuvre ; dispositif de désorbitation et évaluation des débris (Licences)"}}
     tabs: [blocks, spacecraft, budget, analyses, decide, licensing, requirements]
 
   - id: cost_engineer

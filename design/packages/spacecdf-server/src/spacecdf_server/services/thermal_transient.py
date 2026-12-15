@@ -10,11 +10,12 @@ from typing import Any
 
 import numpy as np
 from scipy.integrate import solve_ivp
+from spacecdf_common.physics.constants import R_EARTH_KM as _RE_SHARED_KM
 
 # ── Physical constants ──────────────────────────────────────────────────
 STEFAN_BOLTZMANN = 5.670374419e-8  # W m⁻² K⁻⁴
 SOLAR_FLUX = 1361.0               # W m⁻² (at 1 AU)
-EARTH_RADIUS_KM = 6371.0
+EARTH_RADIUS_KM = _RE_SHARED_KM
 EARTH_IR_TEMP_K = 255.0           # Effective Earth IR temperature
 ALBEDO_COEFF = 0.30               # Average Earth albedo
 MU_EARTH = 3.986004418e14         # m³ s⁻² (standard gravitational parameter)

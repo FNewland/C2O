@@ -61,6 +61,13 @@ def _rid_rows(items: list[dict[str, Any]]) -> list[list[str]]:
 
 
 def generate_review_report_docx(data: dict[str, Any], lang: str = "en") -> bytes:
+    # a gate record written before 2026-12-14 names people by their sign-in address: the report
+    # shows the name where the study's records give one (services/project_privacy.py)
+    try:
+        from ..project_privacy import display_safe
+        data = display_safe(data, data.get("_names") if isinstance(data.get("_names"), dict) else None)
+    except Exception:  # noqa: BLE001 — the report is still written
+        pass
     t = _T.get(lang, _T["en"])
     ev = data.get("evaluation") or {}
     gate = ev.get("gate") or {}

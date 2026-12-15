@@ -52,6 +52,12 @@ async def init_db() -> None:
     logger.info("Database initialized: %s", DATABASE_URL)
 
 
+def _safe_db_url(url: str) -> str:
+    """The database URL without a password, for a log line or an error message."""
+    import re as _re
+    return _re.sub(r"://([^:/@]+):[^@]*@", lambda m: "://" + m.group(1) + ":***@", url or "")
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Application lifecycle — initialise services on startup."""
@@ -69,7 +75,16 @@ async def lifespan(app: FastAPI):
         from .db.parameter_repo import seed_parameter_definitions
         await seed_parameter_definitions()
     except Exception as e:
-        logger.warning("Persistence layer failed to start (continuing in-memory only): %s", e)
+        # Owner ruling 2026-12-14: without its database the server refuses to start. It used to
+        # log a warning and run in memory only, so a whole class could work for a session and
+        # lose it at the next restart. Memory-only is still possible, when asked for by name.
+        from .db.errors import START_MESSAGE, DatabaseUnavailableAtStartup, memory_only
+        if not memory_only():
+            msg = START_MESSAGE.format(url=_safe_db_url(DATABASE_URL), reason=f"{type(e).__name__}: {e}"[:300])
+            logger.critical(msg)
+            raise DatabaseUnavailableAtStartup(msg) from e
+        logger.warning("Persistence layer failed to start; SPACECDF_MEMORY_ONLY is set, so the server runs "
+                       "in memory only and NOTHING IS KEPT: %s", e)
 
     # Load persisted design elements into the write-through cache
     try:
@@ -183,6 +198,12 @@ app = FastAPI(
 )
 
 
+# Innermost middleware (added first): marks a 200 that changed nothing (routers/_locking.py)
+from .routers._locking import UnchangedMarker  # noqa: E402
+
+app.add_middleware(UnchangedMarker)
+
+
 def _free_form_body(route) -> bool:
     """Whether a route takes its JSON body as a plain ``dict`` / ``list`` (no schema checks it)."""
     import typing
@@ -209,6 +230,25 @@ async def _bad_body(request: Request, exc: Exception):
     from fastapi.responses import JSONResponse
     return JSONResponse({"detail": {"error": "bad_input", "code": "bad_input",
                                     "message": f"{type(exc).__name__}: {reason}"[:300]}}, status_code=422)
+
+
+async def _write_failed(request: Request, exc: Exception):
+    """Owner ruling 2026-12-14: a write that did not reach the database fails the request, with
+    a structured 503 the frontend words in plain language (``db/errors.py``)."""
+    from fastapi.responses import JSONResponse
+
+    from .db.errors import detail
+    logging.getLogger("spacecdf.api").error("database write failed on %s %s (%s)", request.method,
+                                             request.url.path, getattr(exc, "operation", "?"))
+    return JSONResponse({"detail": detail(exc)}, status_code=503, headers={"Retry-After": "5"})
+
+
+def _register_write_failed() -> None:
+    from .db.errors import PersistenceError
+    app.add_exception_handler(PersistenceError, _write_failed)
+
+
+_register_write_failed()
 
 
 def _register_bad_body() -> None:

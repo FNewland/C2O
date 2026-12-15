@@ -4,9 +4,11 @@ Applies ``configs/margin_policy.yaml`` (ESA "Margin philosophy for science asses
 studies" issue 1.3, plus labelled C2O defaults) to the element tree and the design
 parameters:
 
-* mass: per-unit maturity margin (category A/B 5 %, C 10 %, D 20 %), harness 5 % of
-  nominal dry mass, system margin 20 % → total dry mass with margins, compared with
-  the CubeSat Design Specification limit or the study mass target;
+* mass: per-unit maturity margin (category A/B 5 %, C 10 %, D 20 %), a harness allowance of
+  5 % of the mass with maturity margins less the harness already modelled as units, then the
+  system margin (the gate's ladder step, or the study's own hold when that is larger) → the
+  ONE "mass with margins" figure, compared with the CubeSat Design Specification limit or the
+  study mass target (owner ruling 2026-12-14, logic audit P1 and P2);
 * power: per-unit maturity margin + 20 % system margin, compared with the EOL array
   power when the design loop has produced it;
 * propellant residual 2 %, tank volume +10 %;
@@ -63,6 +65,75 @@ def _system_node(cfg: dict, gate: str | None, resource: str) -> dict:
     g = "mdr" if g == "mcr" else g
     by = (cfg.get("system_margin_ladder") or {}).get("by_gate") or {}
     return by[g] if g in by else cfg[resource]["system_margin_percent"]
+
+
+def study_hold(policy: dict | None, gate: str | None, resource: str, cfg: dict | None = None) -> dict | None:
+    """The study's system-margin hold for ``resource`` at ``gate``, or None.
+
+    ``policy`` is ``study.margin_policy``; the hold applies at every ladder gate up to and including
+    ``through_gate`` (no ``through_gate``: every gate), to the listed ``resources`` (default mass
+    and power), and only when it is above the ladder's step (a hold never lowers the margin)."""
+    ov = (policy or {}).get("study_override") if isinstance(policy, dict) else None
+    if not isinstance(ov, dict) or ov.get("percent") in (None, ""):
+        return None
+    try:
+        pct = float(ov["percent"])
+    except (TypeError, ValueError):
+        return None
+    if resource not in (ov.get("resources") or ["mass", "power"]):
+        return None
+    g = (gate or "").strip().lower()
+    g = "mdr" if g == "mcr" else g
+    through = str(ov.get("through_gate") or "").strip().lower()
+    if through and through in LADDER_GATES:
+        if g not in LADDER_GATES or LADDER_GATES.index(g) > LADDER_GATES.index(through):
+            return None
+    ladder_pct = system_margin_percent(g or None, resource, cfg)
+    if pct <= ladder_pct:
+        return None
+    return {"percent": pct, "through_gate": through or None, "rationale": ov.get("rationale") or "",
+            "ladder_percent": ladder_pct}
+
+
+def applied_system_margin(gate: str | None, resource: str = "mass", policy: dict | None = None,
+                          cfg: dict | None = None) -> dict[str, Any]:
+    """The system margin in force for ``resource`` at ``gate``: the larger of the ladder step and
+    the study's hold (owner ruling 2026-12-14, logic audit P2).
+
+    ``{percent, source: ladder | study_hold, ladder_percent}``. Every gate line, the roll-up and
+    MP-MASS-01 read the margin here, so a study that holds 20 % through PDR is judged at 20 % by
+    each of them."""
+    ladder_pct = system_margin_percent(gate, resource, cfg)
+    hold = study_hold(policy, gate, resource, cfg)
+    if hold:
+        return {"percent": float(hold["percent"]), "source": "study_hold", "ladder_percent": ladder_pct}
+    return {"percent": ladder_pct, "source": "ladder", "ladder_percent": ladder_pct}
+
+
+#: words that mark a unit as harness already modelled in the tree (English and French)
+_HARNESS_WORDS = ("harness", "cable", "cabling", "wiring", "harnais", "câble", "câblage")
+
+
+def is_harness(e: dict, index: dict[str, dict] | None = None) -> bool:
+    """Whether a unit is harness modelled in the tree: a knowledge-base part of category
+    ``harnesses``, a unit below a Harness subsystem, or a unit named harness or cable.
+
+    The harness allowance (5 % of the mass with maturity margins) stands for harness that is not
+    modelled yet, so what is modelled is taken off it (logic audit P1)."""
+    kb = kb_component(e) or {}
+    if str(kb.get("category") or "").lower() in ("harness", "harnesses"):
+        return True
+    name = str(e.get("name") or "").lower()
+    if any(w in name for w in _HARNESS_WORDS):
+        return True
+    cur = e
+    seen = 0
+    while cur is not None and seen < 50:
+        if cur.get("subsystem_domain") == "harness":
+            return True
+        cur = (index or {}).get(cur.get("parent_id") or "")
+        seen += 1
+    return False
 
 
 def _category(e: dict, cfg: dict, resource: str = "mass") -> tuple[str, str]:
@@ -130,9 +201,12 @@ def _units(elements: list[dict], field: str, cfg: dict) -> list[dict]:
         n = instances(e, idx)
         cbe = float(e.get(field) or 0) * n
         pct = float(cats[cat]["percent"])
-        rows.append({"element_id": e["id"], "name": e.get("name", ""), "quantity": n,
-                     "cbe": round(cbe, 4), "category": cat, "category_from": how,
-                     "margin_percent": pct, "with_margin": round(cbe * (1 + pct / 100), 4)})
+        row = {"element_id": e["id"], "name": e.get("name", ""), "quantity": n,
+               "cbe": round(cbe, 4), "category": cat, "category_from": how,
+               "margin_percent": pct, "with_margin": round(cbe * (1 + pct / 100), 4)}
+        if field == "mass_kg" and is_harness(e, idx):
+            row["harness"] = True
+        rows.append(row)
     rows.sort(key=lambda r: -r["cbe"])
     return rows
 
@@ -148,11 +222,13 @@ def evaluate_margins(
     mass_limit_kg: float | None = None,
     mass_limit_ref: dict[str, Any] | None = None,
     gate: str | None = None,
+    study_policy: dict | None = None,
 ) -> dict[str, Any]:
     """Margin policy applied to the design. ``mass_limit_kg`` is the CDS or target limit.
 
     ``gate`` (mdr/prr/srr/pdr/cdr) picks the system margin from the ladder; without it the
-    flat ``system_margin_percent`` applies.
+    flat ``system_margin_percent`` applies. ``study_policy`` is ``study.margin_policy``: a hold
+    recorded there replaces the ladder step where it is larger (:func:`applied_system_margin`).
     """
     cfg = rc.load(CONFIG)
     params = params or {}
@@ -164,22 +240,32 @@ def evaluate_margins(
     units = _units(elements, "mass_kg", cfg)
     cbe = sum(u["cbe"] for u in units)
     maturity = sum(u["with_margin"] for u in units)
-    harness = maturity * _val(m["harness_percent"]) / 100
+    # The harness allowance stands for harness not modelled yet: harness and cable units already
+    # in the tree are taken off it (never below zero), so nothing is counted twice.
+    harness_allowance = maturity * _val(m["harness_percent"]) / 100
+    harness_modelled = sum(u["with_margin"] for u in units if u.get("harness"))
+    harness = max(0.0, harness_allowance - harness_modelled)
     nominal_dry = maturity + harness
     sys_mass_node = _system_node(cfg, gate, "mass")
-    system = nominal_dry * _val(sys_mass_node) / 100
+    sys_mass = applied_system_margin(gate, "mass", study_policy, cfg)
+    sys_mass_pct = sys_mass["percent"]
+    system = nominal_dry * sys_mass_pct / 100
     total_dry = nominal_dry + system
     prop = param(params, "propulsion.propellant_mass_kg") or param(params, "mass.propellant_kg")
     residual = (prop or 0) * _val(m["propellant_residual_percent"]) / 100
     total_wet = total_dry + (prop or 0) + residual
     mass = {
         "units": units, "cbe_kg": round(cbe, 3), "with_maturity_kg": round(maturity, 3),
-        "harness_kg": round(harness, 3), "nominal_dry_kg": round(nominal_dry, 3),
+        "harness_kg": round(harness, 3), "harness_allowance_kg": round(harness_allowance, 3),
+        "harness_modelled_kg": round(harness_modelled, 3), "nominal_dry_kg": round(nominal_dry, 3),
         "system_margin_kg": round(system, 3), "total_dry_kg": round(total_dry, 3),
         "propellant_kg": prop, "propellant_residual_kg": round(residual, 3) if prop else None,
         "total_wet_kg": round(total_wet, 3), "limit_kg": mass_limit_kg,
-        "system_margin_percent": _val(sys_mass_node),
+        "system_margin_percent": sys_mass_pct, "system_margin_source": sys_mass["source"],
+        "ladder_percent": sys_mass["ladder_percent"],
     }
+    hold_en = " (study hold)" if sys_mass["source"] == "study_hold" else ""
+    hold_fr = " (marge retenue par l’étude)" if sys_mass["source"] == "study_hold" else ""
     sys_ref = rc.ref_of(cfg, sys_mass_node)
     if not units:
         checks.append(rc.check_item(
@@ -191,10 +277,12 @@ def evaluate_margins(
         checks.append(rc.check_item(
             "MP-MASS-01", {"en": "Mass with margins within the limit", "fr": "Masse avec marges dans la limite"},
             "pass" if ok else "fail",
-            {"en": f"{rc.fmt(total_wet, 2)} kg with maturity, harness ({_val(m['harness_percent']):g} %) and "
-                   f"system ({_val(sys_mass_node):g} %) margins vs limit {rc.fmt(mass_limit_kg, 2)} kg.",
-             "fr": f"{rc.fmt_fr(total_wet, 2)} kg avec les marges de maturité, de harnais ({_val(m['harness_percent']):g} %) "
-                   f"et système ({_val(sys_mass_node):g} %) pour une limite de {rc.fmt_fr(mass_limit_kg, 2)} kg."},
+            {"en": f"{rc.fmt(total_wet, 2)} kg with maturity margins, the harness allowance "
+                   f"({_val(m['harness_percent']):g} %, less the harness already modelled) and the system margin "
+                   f"({sys_mass_pct:g} %{hold_en}) vs limit {rc.fmt(mass_limit_kg, 2)} kg.",
+             "fr": f"{rc.fmt_fr(total_wet, 2)} kg avec les marges de maturité, la provision de harnais "
+                   f"({_val(m['harness_percent']):g} %, moins le harnais déjà modélisé) et la marge système "
+                   f"({sys_mass_pct:g} %{hold_fr}) pour une limite de {rc.fmt_fr(mass_limit_kg, 2)} kg."},
             mass_limit_ref or sys_ref, value=round(total_wet, 3), limit=mass_limit_kg, unit="kg"))
     else:
         checks.append(rc.check_item(
@@ -220,7 +308,9 @@ def evaluate_margins(
     p_cbe = sum(u["cbe"] for u in punits)
     p_mat = sum(u["with_margin"] for u in punits)
     sys_power_node = _system_node(cfg, gate, "power")
-    p_sys = p_mat * _val(sys_power_node) / 100
+    sys_power = applied_system_margin(gate, "power", study_policy, cfg)
+    sys_power_pct = sys_power["percent"]
+    p_sys = p_mat * sys_power_pct / 100
     p_total = p_mat + p_sys
     available = param(params, "power.sa_power_eol_w")
     # The array is sized on the WORST SUNLIT MODE, not the orbit average (course textbook
@@ -232,11 +322,12 @@ def evaluate_margins(
     mat_factor = (p_mat / p_cbe) if p_cbe > 0 else 1.0
     basis = "sunlit" if sunlit else "orbit_average"
     p_demand = (sunlit * mat_factor) if sunlit else p_mat
-    p_sys_d = p_demand * _val(sys_power_node) / 100
+    p_sys_d = p_demand * sys_power_pct / 100
     p_check = p_demand + p_sys_d
     power = {"units": punits, "cbe_w": round(p_cbe, 3), "with_maturity_w": round(p_mat, 3),
              "system_margin_w": round(p_sys, 3), "total_w": round(p_total, 3), "available_eol_w": available,
-             "system_margin_percent": _val(sys_power_node),
+             "system_margin_percent": sys_power_pct, "system_margin_source": sys_power["source"],
+             "ladder_percent": sys_power["ladder_percent"],
              "sizing_basis": basis, "sizing_demand_w": round(p_check, 3)}
     pref = rc.ref_of(cfg, sys_power_node)
     title = {"en": "Worst sunlit-mode power with margins within EOL generation",
@@ -248,10 +339,10 @@ def evaluate_margins(
         checks.append(rc.check_item(
             "MP-PWR-01", title,
             "pass" if ok else "fail",
-            {"en": f"{rc.fmt(p_check)} W {what_en} with maturity and system ({_val(sys_power_node):g} %) "
+            {"en": f"{rc.fmt(p_check)} W {what_en} with maturity and system ({sys_power_pct:g} %) "
                    f"margins vs {rc.fmt(available)} W EOL array power.",
              "fr": f"{rc.fmt_fr(p_check)} W de {what_fr} avec les marges de maturité et système "
-                   f"({_val(sys_power_node):g} %) pour {rc.fmt_fr(available)} W produits en fin de vie."},
+                   f"({sys_power_pct:g} %) pour {rc.fmt_fr(available)} W produits en fin de vie."},
             pref, value=round(p_check, 2), limit=available, unit="W"))
     else:
         checks.append(rc.check_item(
@@ -342,8 +433,10 @@ def evaluate_margins(
     }
     lad = ladder(cfg)
     g = (gate or "").strip().lower()
-    system_margin = {"gate": "mdr" if g == "mcr" else (g or None), "mass_percent": _val(sys_mass_node),
-                     "power_percent": _val(sys_power_node), "label": lad["label"],
+    system_margin = {"gate": "mdr" if g == "mcr" else (g or None), "mass_percent": sys_mass_pct,
+                     "power_percent": sys_power_pct, "mass_source": sys_mass["source"],
+                     "power_source": sys_power["source"], "ladder_mass_percent": sys_mass["ladder_percent"],
+                     "ladder_power_percent": sys_power["ladder_percent"], "label": lad["label"],
                      "convention": lad["convention"], "ladder": lad["by_gate"]}
     return {"policy": policy, "system_margin": system_margin, "mass": mass, "power": power, "delta_v": delta_v,
             "checks": checks, "summary": rc.summarise(checks)}

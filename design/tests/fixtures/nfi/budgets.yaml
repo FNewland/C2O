@@ -291,8 +291,11 @@ mass:
   totals:
     cbe_kg: 3.871
     margined_kg: 4.172
-    with_system_margin_kg: 5.006
-    margin_to_limit_kg: 0.994
+    harness_modelled_kg: 0.181        # payload and power harness, RF cables, PC/104 connector set, with maturity
+    harness_allowance_to_add_kg: 0.028  # 5 % of 4.172 kg = 0.209 kg, less the 0.181 kg modelled (2026-12-14, P1)
+    nominal_dry_kg: 4.199
+    with_system_margin_kg: 5.039      # 4.199 x 1.20; 5.006 before the allowance was part of the one figure
+    margin_to_limit_kg: 0.961         # 0.994 before 2026-12-14
     v1_with_system_margin_kg: 4.98
   closure:
     sum_allocations_kg: 4.43

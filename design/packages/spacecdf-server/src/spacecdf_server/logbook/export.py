@@ -54,6 +54,12 @@ _S: dict[str, dict[str, str]] = {
                      "This copy is yours to keep.",
                "fr": f"Supprimé du serveur C2O le {{t}} ({{h}}{NBSP}h après la dernière entrée). "
                      "Cette copie est à vous."},
+    # under the course hold (SMO_LOGBOOK_KEEP_UNTIL) the date is the hold plus the retention, so
+    # "h after the last entry" would be untrue (UI audit L1, owner ruling 2026-12-14)
+    "footer_hold": {"en": "Kept on the C2O server until the end of the course on {hold}, then deleted on {t} "
+                          "({h} h later). This copy is yours to keep.",
+                    "fr": f"Conservé sur le serveur C2O jusqu’à la fin du cours, le {{hold}}, puis supprimé le {{t}} "
+                          f"({{h}}{NBSP}h plus tard). Cette copie est à vous."},
     "footer_none": {"en": "Nothing is stored on the C2O server.",
                     "fr": "Rien n’est conservé sur le serveur C2O."},
     "private": {"en": "Private to the participant. The instructor never sees this text unless you hand it in.",
@@ -138,6 +144,19 @@ _HIDDEN_CONTEXT = {"study_id"}
 def s(key: str, lang: str, **kw: Any) -> str:
     text = _S[key].get(lang) or _S[key]["en"]
     return text.format(**kw) if kw else text
+
+
+def _footer(expires_at: datetime, retention_h: float, lang: str, tz: tzinfo) -> str:
+    """The deletion line of an export, worded to what happens: under the course hold the logbook
+    is kept until the hold date and deleted ``retention_h`` later; otherwise ``retention_h`` after
+    the last entry."""
+    from datetime import timedelta
+
+    from .store import keep_until
+    hold = keep_until()
+    if hold is not None and abs((expires_at - (hold + timedelta(hours=retention_h))).total_seconds()) < 1:
+        return s("footer_hold", lang, hold=fmt_utc(hold, tz=tz), t=fmt_utc(expires_at, tz=tz), h=f"{retention_h:g}")
+    return s("footer", lang, t=fmt_utc(expires_at, tz=tz), h=f"{retention_h:g}")
 
 
 def _label(table: dict, key: str, lang: str) -> str:
@@ -594,7 +613,7 @@ def render_markdown(*, entries: list[dict], person_label: str, exported_at: date
         L += _md_log(log_entries, lang, tz, base=2)
     L += ["---", ""]
     if expires_at:
-        L.append(s("footer", lang, t=fmt_utc(expires_at, tz=tz), h=f"{retention_h:g}"))
+        L.append(_footer(expires_at, retention_h, lang, tz))
     else:
         L.append(s("footer_none", lang))
     L.append("")
@@ -817,8 +836,7 @@ def render_html(*, entries: list[dict], person_label: str, exported_at: datetime
                         P.append('<p class="ctx">' + "".join(f"<span>{_h(k)} {_h(v)}</span>" for k, v in ctx) + "</p>")
                     P.append("</div>")
             P.append("</section>")
-    footer = (s("footer", lang, t=fmt_utc(expires_at, tz=tz), h=f"{retention_h:g}") if expires_at
-              else s("footer_none", lang))
+    footer = _footer(expires_at, retention_h, lang, tz) if expires_at else s("footer_none", lang)
     P.append(f"<footer>{_h(footer)}</footer>\n</body>\n</html>\n")
     return "\n".join(P)
 

@@ -107,7 +107,6 @@ class MassAgent(DesignAgent):
                          confidence=0.7)
 
         # ---- Report-quality narrative & structured intermediates ----
-        dry_margin = 20.0
         result.rationale = ((
             f"Dry mass from the study roll-up (selected equipment with maturity margins): {dry_mass:.3f} kg; "
             f"the agents' class-based sum below is the Phase 0 estimate ({phase0_dry:.2f} kg).  ") if study_mass else "") + (

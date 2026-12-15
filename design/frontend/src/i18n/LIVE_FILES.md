@@ -131,7 +131,6 @@ Not reachable from `main.tsx`; do not translate. If one is wired back in later, 
 - `src/components/EcssCompliancePanel.tsx`
 - `src/components/EngineeringBudgets.tsx`
 - `src/components/EquipmentBrowser.tsx`
-- `src/components/ExportsPanel.tsx`
 - `src/components/FunctionTreeView.tsx`
 - `src/components/GroundStationDesigner.tsx`
 - `src/components/GroundSystemsArch.tsx`

@@ -97,7 +97,8 @@ async def test_export_md_marks_download(client):
     assert r.status_code == 200
     assert r.headers["content-type"].startswith("text/markdown")
     assert re.match(r'attachment; filename="c2o-logbook-\d{8}-\d{4}\.md"', r.headers["content-disposition"])
-    assert "# C2O logbook" in r.text and "alice@c2o.live" in r.text
+    # Owner ruling, 14 December 2026: an export names the person and leaves the sign-in address out.
+    assert "# C2O logbook" in r.text and "| **Person** | Alice |" in r.text and "@c2o.live" not in r.text
     assert "Accept the EPS–OBC power link" in r.text and "Deleted from the C2O server on" in r.text
     body = (await client.get("/api/logbook", headers=IAP)).json()
     assert body["last_download"] and body["unsaved"] == 0
@@ -112,7 +113,7 @@ async def test_export_html_and_json(client):
     assert "@page" in r.text
     r = await client.get("/api/logbook/export?format=json", headers=IAP)
     data = json.loads(r.text)
-    assert data["count"] == 1 and data["person"] == "alice@c2o.live"
+    assert data["count"] == 1 and data["person"] == "Alice" and "@c2o.live" not in r.text
     assert (await client.get("/api/logbook/export?format=pdf", headers=IAP)).status_code == 400
 
 

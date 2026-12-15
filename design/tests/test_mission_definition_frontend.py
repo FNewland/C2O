@@ -38,13 +38,17 @@ def test_nfi_draft_to_requirements_and_patch():
 def test_round_trip_from_study_requirements_and_validation():
     out = _node(MOD, """(() => {
       const d = m.fromRequirements({ spacecraft_class: 'nano', design_lifetime_years: 3,
-        orbit: { orbit_type: 'sso', altitude_km: 590, inclination_deg: 97.75, ltan: '10:30' },
+        orbit: { orbit_type: 'sso', altitude_km: 590, inclination_deg: 97.6, ltan: '10:30' },
         payloads: [{ name: 'Cam', mass_kg: 1, power_w: 8, wavelengths_nm: [865, 1610] }], link: { downlink_rate_bps: 38400 } })
+      const sso = m.fromRequirements({ orbit: { orbit_type: 'sso', altitude_km: 590, inclination_deg: 97.75, ltan: '10:30' } })
       const bad = { ...d, altitude_km: '-1', ltan: '7h' }
-      return { inc: m.effectiveInclination(d), auto: d.inclination_auto, wl: d.payloads[0].wavelengths_nm,
+      return { inc: m.effectiveInclination(d), auto: d.inclination_auto, ssoAuto: sso.inclination_auto, wl: d.payloads[0].wavelengths_nm,
                rate: d.link.downlink_rate_bps, errs: m.validateDraft(bad), summary: m.orbitSummary({ orbit: { orbit_type: 'sso', altitude_km: 590, inclination_deg: 97.75, ltan: '10:30' } }) }
     })()""")
-    assert out["inc"] == 97.75 and out["auto"] is False          # typed value kept, not recomputed
+    assert out["inc"] == 97.6 and out["auto"] is False           # typed value kept, not recomputed
+    # with the one Earth radius (6378.137 km, 2026-12-14) the browser computes the server's
+    # sun-synchronous inclination at 590 km, 97.75 deg, so that value is recognised as the automatic one
+    assert out["ssoAuto"] is True
     assert out["wl"] == "865, 1610" and out["rate"] == "38400"
     assert "Altitude must be a positive number" in out["errs"] and "LTAN must be HH:MM" in out["errs"]
     assert out["summary"] == "SSO 590 km · 97.75° · LTAN 10:30"

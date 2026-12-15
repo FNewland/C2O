@@ -36,12 +36,13 @@ import math
 from typing import Any, Callable
 
 from . import budget_levels as bl
+from spacecdf_common.physics.constants import R_EARTH_KM as _RE_SHARED_KM
 
 PROP = {"mass": "mass_kg", "power": "power_avg_w", "power_peak": "power_peak_w", "cost": "cost_recurring_keur",
         "volume": "volume_cm3", "data": None}
 DEFAULT_ORBIT_PERIOD_MIN = 95.0
 _MU_KM3_S2 = 398600.4418
-_RE_KM = 6378.137
+_RE_KM = _RE_SHARED_KM
 
 
 def orbit_period_min(altitude_km: float | None) -> float | None:

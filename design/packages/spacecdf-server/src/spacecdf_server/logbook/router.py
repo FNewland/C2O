@@ -41,6 +41,20 @@ class Identity:
         return export_mod.s("this_browser", lang) if self.local else self.person_id
 
 
+def _export_label(request: Request, ident: "Identity", lang: str) -> str:
+    """Who a downloaded logbook belongs to, as written on it: the person's name. Behind the
+    sign-in proxy the logbook id is the sign-in address, which is left out of exports (owner
+    ruling 2026-12-14); the name sent with the request (or made from the id) stands in for it."""
+    if ident.local:
+        return ident.label(lang)
+    try:
+        from ..seats.identity import person as seat_person
+        name = (seat_person(request).name or "").strip()
+    except Exception:  # noqa: BLE001
+        name = ""
+    return name or export_mod.s("person", lang)
+
+
 def identify(request: Request) -> Identity:
     email = person_from_iap(request.headers.get(IAP_HEADER))
     if email:
@@ -75,7 +89,10 @@ def _summary(ident: Identity, tool: str | None, since: str | None, lang: str) ->
     if since_dt:
         entries = [e for e in entries if (parse_ts(e.get("ts")) or since_dt) > since_dt]
     exp = store.expires_at(f)
+    held = store.held_until(f)
     return {
+        # the course hold, when it sets the deletion date (the footer then says so, UI audit L1)
+        "held_until": iso(held) if held else None,
         "person": {"id_label": ident.label(lang), "local": ident.local},
         "retention_h": _num(store.retention_h),
         "max_age_h": _num(store.max_age_h),
@@ -265,7 +282,7 @@ def export_logbook(request: Request, format: str = Query("md"), lang: str | None
     lookup = ws_mod.lookup()
     decisions = dec_mod.localised(lg, entries, study_id, lookup)
     render, media = export_mod.RENDERERS[fmt]
-    text = render(entries=entries, person_label=who["label"] or ident.label(lg), exported_at=now,
+    text = render(entries=entries, person_label=who["label"] or _export_label(request, ident, lg), exported_at=now,
                   expires_at=store.expires_at(f), retention_h=store.retention_h, lang=lg,
                   lookup=lookup, tz=export_mod.zone(tz), decisions=decisions, worksheet=worksheet,
                   parts_of=ws_mod.parts())

@@ -44,9 +44,21 @@ function useAnalysisBars(): AnalysisBar[] {
     const p = params.find(x => x.name === name)
     return p && typeof p.effective_value === 'number' && Number.isFinite(p.effective_value) ? p.effective_value : null
   }
+  // UI audit L2 (owner ruling 2026-12-14): a state of charge simulated on an assumed battery or
+  // array, and a data return with nothing generated, are not results of the design. They are shown
+  // as "not computed", never as an alarm.
+  const { data: simRun } = useQuery<{ summary?: { soc_computed?: boolean; assumed_inputs?: string[] } } | null>({
+    queryKey: ['analysis', studyId, 'mission_simulation', optionId ?? null],
+    queryFn: () => fetch(`${API}/studies/${studyId}/analyses/mission_simulation${optionQuery(optionId)}`).then(r => (r.ok ? r.json() : null)),
+    enabled: !!studyId, staleTime: 5_000,
+  })
+  const socAssumed = simRun?.summary?.soc_computed === false
   const bars: AnalysisBar[] = []
   const soc = get('sim_min_soc_pct')
-  if (soc !== null) {
+  if (soc !== null && socAssumed) {
+    bars.push({ id: 'soc', label: 'SoC', value: 0, display: t('not computed'), color: 'var(--text-3)', barPct: 0,
+      title: t('Battery state of charge not computed: the design has no battery or no solar array yet, so the simulation ran on assumed values.') })
+  } else if (soc !== null) {
     const min = 20
     const color = soc >= min + 10 ? 'var(--status-ok)' : soc >= min ? 'var(--status-caution)' : 'var(--status-alarm)'
     bars.push({ id: 'soc', label: 'SoC', value: soc, display: `${soc.toFixed(0)}%`, color,
@@ -54,7 +66,10 @@ function useAnalysisBars(): AnalysisBar[] {
   }
   const ret = get('gs_data_return_gb_per_day')
   const gen = get('gs_data_generated_gb_per_day')
-  if (ret !== null && gen !== null) {
+  if (ret !== null && gen !== null && gen <= 0) {
+    bars.push({ id: 'data', label: t('Data', { context: 'short' }), value: 0, display: t('not computed'), color: 'var(--text-3)', barPct: 0,
+      title: t('Data return not computed: the design generates no data yet (no payload data rate or no imaging mode).') })
+  } else if (ret !== null && gen !== null) {
     const ratio = gen > 0 ? ret / gen : ret > 0 ? 1 : 0
     const pct = 100 * ratio
     const color = ratio >= 1 ? 'var(--status-ok)' : ratio >= 0.8 ? 'var(--status-caution)' : 'var(--status-alarm)'
@@ -96,7 +111,7 @@ export function MarginTower() {
     return p && typeof p.value === 'number' ? p.value : null
   }
 
-  const tone = (c: string) => c.includes('alarm') ? 'alarm' : c.includes('caution') ? 'caution' : 'ok'
+  const tone = (c: string) => c.includes('alarm') ? 'alarm' : c.includes('caution') ? 'caution' : c.includes('text-3') ? 'nodata' : 'ok'
   const item = (key: string, label: string, pct: number, display: string, status: string, title?: string) => (
     <div key={key} className={`c2o-tower__item c2o-tower__item--${status}`} title={title}>
       <span className="c-2">{label}</span>

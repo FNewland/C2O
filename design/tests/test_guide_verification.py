@@ -55,9 +55,14 @@ def test_each_subsystem_role_defines_verification_in_week_3():
 
 def test_regulation_tasks_go_to_the_roles_that_use_the_licensing_tab():
     assert "w3.lic.spectrum" in rows("{}", "{roles: ['comms_engineer'], week: 3}")
-    assert "w3.lic.remote" in rows("{}", "{roles: ['payload_lead'], week: 3}")
+    # Owner ruling 2026-12-14 (logic audit P9): a licensing task is listed for the roles the server
+    # lets write the record (Team leader, Comms; Propulsion for disposal). Payload, Mission analysis,
+    # Structures and Systems take part (``with``) and no longer meet a read-only tab and a 403.
+    assert "w3.lic.remote" not in rows("{}", "{roles: ['payload_lead'], week: 3}")
+    assert "payload_lead" in _node("tasks.TASK_BY_ID['w3.lic.remote'].with")
     prop = rows("{}", "{roles: ['propulsion_engineer'], week: 4}")
     assert "w4.lic.debris" in prop and "w4.lic.verify" in prop
+    assert "w4.lic.debris" not in rows("{}", "{roles: ['mission_analyst'], week: 4}")
     tl = rows("{}", "{roles: ['team_leader'], week: 4}")
     assert {"w3.lic.remote", "w4.lic.launch", "w4.lic.export", "w4.lic.verify"} <= set(tl)
     reg = "{vv: " + VV.replace("VVOVER", "{regulatory: 6, regulatoryComplete: 4}") + "}"

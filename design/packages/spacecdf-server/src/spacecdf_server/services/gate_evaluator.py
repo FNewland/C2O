@@ -125,7 +125,11 @@ EVIDENCE_KEYS: tuple[str, ...] = (
     # Nov 2026 (W2.03, W2.05, W1.08): requirement baseline fields and the one roll-up
     "{{ok}}/{{total}} requirements have a verification method and a threshold or an acceptance criterion",
     "{{n}} requirement(s) below mission level without a parent",
-    "Mass {{mass}} kg + {{margin}}% system margin = {{total}} kg vs {{limit}} kg; orbit-average power {{power}} W ({{ptotal}} W with {{margin}}% margin) vs {{avail}} W generated at end of life",
+    # owner rulings 2026-12-14 (logic audit P1 to P3): the one "mass with margins", the study hold, MDR at zero margin
+    "Mass with maturity margins and harness allowance {{mass}} kg + {{margin}}% system margin = {{total}} kg vs {{limit}} kg; orbit-average power {{power}} W ({{ptotal}} W with {{pmargin}}% margin) vs {{avail}} W generated at end of life",
+    "Mass with maturity margins and harness allowance {{mass}} kg + {{margin}}% system margin (study hold, ladder {{ladder}}%) = {{total}} kg vs {{limit}} kg; orbit-average power {{power}} W ({{ptotal}} W with {{pmargin}}% margin) vs {{avail}} W generated at end of life",
+    "The concept does not close yet, mass margin {{mass}}% with every margin applied; orbit-average power {{power}} W ({{ptotal}} W with {{pmargin}}% margin) vs {{avail}} W generated at end of life",
+    "The concept does not close yet, mass margin {{mass}}%, power margin {{power}}%",
     "Orbit-average power {{power}} W ({{ptotal}} W with {{pmargin}}% margin) vs {{avail}} W generated at end of life; mass margin {{mass}}%",
     # wave 2 (W4.09): QR-EC-01
     "{{ok}}/{{total}} requirements have a verification method and a close-out stage; without: {{codes}}",
@@ -162,7 +166,7 @@ EVIDENCE_KEYS: tuple[str, ...] = (
     "The validation plan is not available yet",
     "Allocations with the system margin exceed the limit: {{mass}} kg vs {{mlimit}} kg; {{power}} W vs {{plimit}} W",
     "Lines not agreed by their owner: {{names}}; {{mass}} kg vs {{mlimit}} kg; {{power}} W vs {{plimit}} W",
-    "Mass and power lines agreed for {{n}} subsystem(s); {{mass}} ≤ {{mlimit}} kg; {{power}} ≤ {{plimit}} W",
+    "Mass and power lines agreed for {{n}} subsystem(s); allocations with the system margin {{mass}} ≤ {{mlimit}} kg; {{power}} ≤ {{plimit}} W",
     "No allocation ledger lines yet",
     "No mass or power line for: {{names}}",
     "{{n}} allocation line(s) without a covering requirement: {{names}}",
@@ -370,6 +374,7 @@ def evaluate_gate(
     margin_gate: str | None = None,
     cdr: dict[str, Any] | None = None,
     rollup: dict[str, Any] | None = None,
+    margin_policy: dict[str, Any] | None = None,
     conflicts: list[dict] | None = None,
     ait: dict[str, Any] | None = None,
     evidence: dict[str, Any] | None = None,
@@ -380,6 +385,8 @@ def evaluate_gate(
     ``mission``: the study's MissionRequirements (orbit, ground stations); ``function_count``:
     functions in the study's function tree; ``risks``: the study's risk register;
     ``margin_gate``: the margin-ladder step for budget criteria (default: this gate);
+    ``margin_policy``: ``study.margin_policy``; a hold recorded there replaces the ladder step where
+    it is larger, in every budget line;
     ``cdr``: the CDR model summary (routers/cdr.cdr_gate_summary) the CDR criteria read.
     ``rollup``: ``services.rollup.compute(...).as_dict()`` (W1.08): when given (or as
     ``design_params["_rollup"]``), MDR-EC-07 and the budget criteria compare the modes
@@ -429,6 +436,9 @@ def evaluate_gate(
         "function_count": function_count,
         "risks": list(risks or []),
         "margin_gate": (margin_gate or str(gate.get("gate", ""))).lower(),
+        # the study's own system-margin hold (study.margin_policy): a gate line applies the larger
+        # of the ladder step and the hold (owner ruling 2026-12-14, logic audit P2)
+        "margin_policy": margin_policy if isinstance(margin_policy, dict) else None,
         "cdr": cdr,
         # W3.05: the daily data budget (services/data_budget) for PDR-EC-06 / CDR-EC-04 — from the
         # CDR model summary (routers/cdr.cdr_gate_summary) or design_params["_data_budget"]
@@ -698,16 +708,28 @@ def _auto(cid: str, result: dict, ctx: dict) -> None:  # noqa: C901 — one bran
         # W1.08: the modes orbit average (nominal, with the gate's system margin) against EOL generation
         avg, with_margin, p_pct = _rollup_power(ctx)
         avail = _get_param(dp, "power.sa_power_eol_w") or 0.0
-        mass = _get_param(dp, "systems.mass_margin_percent")
-        if mass is None:
-            ru_mass = (ctx["rollup"] or {}).get("mass") or {}
-            lim, tot = ru_mass.get("limit_kg"), ru_mass.get("with_system_margin_kg")
-            mass = 100.0 * (lim - tot) / lim if lim and tot is not None else None
-        ok = avail > 0 and with_margin <= avail and (mass is None or mass > -50)
-        _set(result, "pass" if ok else "fail",
-             "Orbit-average power {{power}} W ({{ptotal}} W with {{pmargin}}% margin) vs {{avail}} W generated at end of life; mass margin {{mass}}%",
-             power=_fmt(avg, 2), ptotal=_fmt(with_margin, 2), pmargin=_fmt(p_pct), avail=_fmt(avail, 1),
-             mass="?" if mass is None else _fmt(mass))
+        # One "mass with margins" (logic audit P1): the roll-up's figure at this gate wins over the
+        # design loop's parametric margin once equipment exists.
+        mw = _mass_with_margins(ctx)
+        lim = ctx["target_mass"] or ((ctx["rollup"] or {}).get("mass") or {}).get("limit_kg")
+        if mw is not None and lim:
+            mass = 100.0 * (lim - mw["total"]) / lim
+        else:
+            mass = _get_param(dp, "systems.mass_margin_percent")
+        power_ok = avail > 0 and with_margin <= avail
+        # P3 (owner ruling 2026-12-14): the line passes at a mass margin of zero or more. A concept
+        # within 10 % of closing is told so and the item stays open.
+        ok = power_ok and (mass is None or mass >= 0)
+        if not ok and power_ok and mass is not None and -10 <= mass < 0:
+            _set(result, "fail",
+                 "The concept does not close yet, mass margin {{mass}}% with every margin applied; orbit-average power {{power}} W ({{ptotal}} W with {{pmargin}}% margin) vs {{avail}} W generated at end of life",
+                 power=_fmt(avg, 2), ptotal=_fmt(with_margin, 2), pmargin=_fmt(p_pct), avail=_fmt(avail, 1),
+                 mass=_fmt(mass))
+        else:
+            _set(result, "pass" if ok else "fail",
+                 "Orbit-average power {{power}} W ({{ptotal}} W with {{pmargin}}% margin) vs {{avail}} W generated at end of life; mass margin {{mass}}%",
+                 power=_fmt(avg, 2), ptotal=_fmt(with_margin, 2), pmargin=_fmt(p_pct), avail=_fmt(avail, 1),
+                 mass="?" if mass is None else _fmt(mass))
 
     elif cid == "MDR-EC-07":
         if (_get_param(dp, "systems.power_margin_percent") is not None
@@ -718,8 +740,12 @@ def _auto(cid: str, result: dict, ctx: dict) -> None:  # noqa: C901 — one bran
         v = _need(result, dp, "systems.mass_margin_percent", "systems.power_margin_percent")
         if v:
             mass, power = v
-            _set(result, "pass" if mass > -50 and power > 0 else "fail",
-                 "Mass margin {{mass}}%, power margin {{power}}%", mass=_fmt(mass), power=_fmt(power))
+            if power >= 0 and -10 <= mass < 0:
+                _set(result, "fail", "The concept does not close yet, mass margin {{mass}}%, power margin {{power}}%",
+                     mass=_fmt(mass), power=_fmt(power))
+            else:
+                _set(result, "pass" if mass >= 0 and power >= 0 else "fail",
+                     "Mass margin {{mass}}%, power margin {{power}}%", mass=_fmt(mass), power=_fmt(power))
 
     elif cid == "MDR-EC-08":
         target = ctx["target_cost"]
@@ -731,8 +757,9 @@ def _auto(cid: str, result: dict, ctx: dict) -> None:  # noqa: C901 — one bran
             v = [_cost_total(ctx)] if _cost_total(ctx) is not None else _need(result, dp, "cost.total_meur")
             if v:
                 cost = v[0]
-                # 20 % allowance on Phase 0 estimates
-                _set(result, "pass" if cost <= target * 1.2 else "fail",
+                # P3 (owner ruling 2026-12-14): no allowance above the target; the criterion
+                # reads "cost <= target" and is judged as written.
+                _set(result, "pass" if cost <= target else "fail",
                      "Cost {{cost}} MEUR vs target {{target}} MEUR", cost=_fmt(cost, 1), target=_fmt(target, 1))
 
     elif cid == "MDR-EC-09":
@@ -1243,6 +1270,29 @@ def _data_budget_criterion(result: dict, ctx: dict) -> None:
          **_db_params(gc))
 
 
+def _system_margin(ctx: dict, resource: str) -> dict[str, Any]:
+    """The system margin a gate line applies to ``resource``: the larger of the ladder step of the
+    gate and the study's own hold (``margin_policy.applied_system_margin``)."""
+    from .margin_policy import applied_system_margin
+    return applied_system_margin(ctx["margin_gate"], resource, ctx.get("margin_policy"))
+
+
+def _mass_with_margins(ctx: dict) -> dict[str, Any] | None:
+    """The ONE "mass with margins" at this gate, from the roll-up (logic audit P1):
+    ``{nominal, percent, source, ladder_percent, total}`` where ``nominal`` is the estimate with
+    the units' maturity margins and the harness allowance (less the harness already modelled) and
+    ``total`` adds the system margin in force. None without a roll-up mass."""
+    ru_mass = ((ctx.get("rollup") or {}).get("mass") or {})
+    nominal = ru_mass.get("nominal_dry_kg")
+    if not nominal:
+        # a roll-up built before the allowance was stated on its own
+        nominal = ru_mass.get("with_maturity_kg") or ru_mass.get("cbe_kg")
+    if not nominal:
+        return None
+    sm = _system_margin(ctx, "mass")
+    return {"nominal": float(nominal), **sm, "total": float(nominal) * (1 + sm["percent"] / 100)}
+
+
 def _rollup_power(ctx: dict) -> tuple[float, float, float] | None:
     """(orbit average with the units' maturity margins, that plus the gate's system margin,
     margin %) from the roll-up, or None.
@@ -1250,7 +1300,8 @@ def _rollup_power(ctx: dict) -> tuple[float, float, float] | None:
     The same convention as the mass line and the Budget tab (margin_policy ladder: the system
     margin is added to the nominal value, which holds the maturity margins). Before the logic
     audit of 2026-12-14 the system margin was put on the bare estimate, so the gate quoted
-    5.00 W where the roll-up and the textbook give 5.47 W for the teaching mission."""
+    5.00 W where the roll-up and the textbook give 5.47 W for the teaching mission. The margin
+    is the larger of the ladder step and the study's hold (P2)."""
     ru = ctx.get("rollup") or {}
     p = ru.get("power") or {}
     avg = p.get("orbit_average_w")
@@ -1258,21 +1309,19 @@ def _rollup_power(ctx: dict) -> tuple[float, float, float] | None:
         return None
     mat = p.get("orbit_average_with_maturity_w")
     base = float(mat) if mat is not None else float(avg)
-    from .margin_policy import system_margin_percent
-    pct = system_margin_percent(ctx["margin_gate"], "power")
+    pct = _system_margin(ctx, "power")["percent"]
     return base, base * (1 + pct / 100), pct
 
 
 def _ladder_budget(result: dict, ctx: dict) -> None:
-    """Mass and power close with the system margin of the gate (margin_policy.yaml ladder).
+    """Mass and power close with the system margin in force at the gate: the ladder step of
+    ``margin_policy.yaml`` or the study's own hold, whichever is larger (P2).
 
     Convention (stated in the ladder): total = nominal × (1 + margin). With the roll-up
-    (W1.08) the mass is the rolled-up nominal mass with maturity margins and the power is the
-    modes orbit average, both against EOL generation and the mass limit; without it, the
+    (W1.08) the mass is the one "mass with margins" of :func:`_mass_with_margins` and the power is
+    the modes orbit average, both against EOL generation and the mass limit; without it, the
     design loop's dry mass and orbit demand in sunlight are used, as before.
     """
-    from .margin_policy import system_margin_percent
-
     dp = ctx["dp"]
     rp = _rollup_power(ctx)
     if rp is not None:
@@ -1281,19 +1330,24 @@ def _ladder_budget(result: dict, ctx: dict) -> None:
             return
         avail = v[0]
         ru_mass = (ctx["rollup"] or {}).get("mass") or {}
-        nominal = ru_mass.get("with_maturity_kg") or ru_mass.get("cbe_kg")
+        mw = _mass_with_margins(ctx)
         limit = ctx["target_mass"] or ru_mass.get("limit_kg")
-        if not limit or limit <= 0 or not nominal:
+        if not limit or limit <= 0 or mw is None:
             _set(result, "not_evaluated", "No mass target or form factor to check the mass budget against")
             return
-        m_pct = system_margin_percent(ctx["margin_gate"], "mass")
-        total = nominal * (1 + m_pct / 100)
-        avg, ptotal, _ = rp
-        ok = total <= limit and (avail > 0 and ptotal <= avail)
-        _set(result, "pass" if ok else "fail",
-             "Mass {{mass}} kg + {{margin}}% system margin = {{total}} kg vs {{limit}} kg; orbit-average power {{power}} W ({{ptotal}} W with {{margin}}% margin) vs {{avail}} W generated at end of life",
-             mass=_fmt(nominal, 2), margin=_fmt(m_pct), total=_fmt(total, 2), limit=_fmt(limit, 2),
-             power=_fmt(avg, 2), ptotal=_fmt(ptotal, 2), avail=_fmt(avail, 1))
+        avg, ptotal, p_pct = rp
+        ok = mw["total"] <= limit and (avail > 0 and ptotal <= avail)
+        common = dict(mass=_fmt(mw["nominal"], 2), margin=_fmt(mw["percent"]), total=_fmt(mw["total"], 2),
+                      limit=_fmt(limit, 2), power=_fmt(avg, 2), ptotal=_fmt(ptotal, 2), pmargin=_fmt(p_pct),
+                      avail=_fmt(avail, 1))
+        if mw["source"] == "study_hold":
+            _set(result, "pass" if ok else "fail",
+                 "Mass with maturity margins and harness allowance {{mass}} kg + {{margin}}% system margin (study hold, ladder {{ladder}}%) = {{total}} kg vs {{limit}} kg; orbit-average power {{power}} W ({{ptotal}} W with {{pmargin}}% margin) vs {{avail}} W generated at end of life",
+                 ladder=_fmt(mw["ladder_percent"]), **common)
+        else:
+            _set(result, "pass" if ok else "fail",
+                 "Mass with maturity margins and harness allowance {{mass}} kg + {{margin}}% system margin = {{total}} kg vs {{limit}} kg; orbit-average power {{power}} W ({{ptotal}} W with {{pmargin}}% margin) vs {{avail}} W generated at end of life",
+                 **common)
         return
     v = _need(result, dp, "mass.dry_mass_kg", "power.total_sunlight_w", "power.sa_power_eol_w")
     if not v:
@@ -1303,8 +1357,8 @@ def _ladder_budget(result: dict, ctx: dict) -> None:
     if not limit or limit <= 0:
         _set(result, "not_evaluated", "No mass target or form factor to check the mass budget against")
         return
-    m_pct = system_margin_percent(ctx["margin_gate"], "mass")
-    p_pct = system_margin_percent(ctx["margin_gate"], "power")
+    m_pct = _system_margin(ctx, "mass")["percent"]
+    p_pct = _system_margin(ctx, "power")["percent"]
     total = dry * (1 + m_pct / 100)
     ptotal = demand * (1 + p_pct / 100)
     ok = total <= limit and (avail > 0 and ptotal <= avail)
@@ -1683,8 +1737,11 @@ def _allocation_criterion(result: dict, ctx: dict) -> None:
         elif any(mine[t].get("status") != "agreed" for t in LEDGER_TYPES):
             unagreed.append(name)
     ru = ctx.get("rollup") or {}
-    sys_m = float(((ru.get("mass") or {}).get("system_margin_percent")) or 0.0)
-    sys_p = float(((ru.get("power") or {}).get("system_margin_percent")) or sys_m)
+    # The system margin in force at this gate (ladder or study hold, P2). The sum below is the
+    # sum of the ALLOCATIONS with that margin: a budget the subsystems were given, which the
+    # messages name as such so it is not read as the spacecraft's "mass with margins" (P1).
+    sys_m = _system_margin(ctx, "mass")["percent"]
+    sys_p = _system_margin(ctx, "power")["percent"]
     mass = sum(float(ln.get("value") or 0) for ln in alloc if ln["budget_type"] == "mass") * (1 + sys_m / 100)
     power = sum(float(ln.get("value") or 0) for ln in alloc if ln["budget_type"] == "power_avg") * (1 + sys_p / 100)
 
@@ -1717,7 +1774,7 @@ def _allocation_criterion(result: dict, ctx: dict) -> None:
     elif not mlim or not plim:
         _set(result, "not_evaluated", "No mass target or form factor to check the mass budget against")
     else:
-        _set(result, "pass", "Mass and power lines agreed for {{n}} subsystem(s); {{mass}} ≤ {{mlimit}} kg; {{power}} ≤ {{plimit}} W",
+        _set(result, "pass", "Mass and power lines agreed for {{n}} subsystem(s); allocations with the system margin {{mass}} ≤ {{mlimit}} kg; {{power}} ≤ {{plimit}} W",
              n=len(subs), **params)
 
 

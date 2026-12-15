@@ -17,7 +17,7 @@ export function TimingBudget() {
   const reqs = useDesignStore(s => s.requirements)
   const orbitPeriod = useMemo(() => {
     const alt = reqs.orbit.altitude_km || 500
-    const a = (6371 + alt) * 1000
+    const a = (6378.137 + alt) * 1000   // the server's one Earth radius (physics/constants.py)
     return 2 * Math.PI * Math.sqrt(a ** 3 / 3.986004418e14) / 60
   }, [reqs.orbit.altitude_km])
 

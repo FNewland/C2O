@@ -8,13 +8,14 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 from typing import Any
+from spacecdf_common.physics.constants import R_EARTH_KM as _RE_SHARED_KM
 
 
 # ---------------------------------------------------------------------------
 # Constants
 # ---------------------------------------------------------------------------
 
-R_EARTH_KM = 6371.0
+R_EARTH_KM = _RE_SHARED_KM
 DEG2RAD = math.pi / 180.0
 RAD2DEG = 180.0 / math.pi
 SECONDS_PER_DAY = 86400.0
@@ -399,7 +400,7 @@ def schedule_downlinks(
 # Same method as the teaching baseline's contact statistics (5 s step, 30 days).
 
 J2_MU = 398600.4418          # km^3/s^2
-J2_RE = 6378.137             # km (WGS-84 equatorial radius)
+J2_RE = _RE_SHARED_KM             # km (WGS-84 equatorial radius)
 J2 = 1.08262668e-3
 WGS84_F = 1 / 298.257223563
 DAYS_PER_YEAR = 365.2421897

@@ -382,6 +382,14 @@ def energy_balance(modes: list[Any], elements: list[dict], *, period_s: float, e
         status = "not_evaluated"
         if bal is not None:
             status = "pass" if bal >= 0 and (dod is None or dod <= dod_lim) else "fail"
+        # Owner ruling 2026-12-14 (logic audit P20): a row gives a verdict only for a mode that is
+        # held for a full orbit. Imaging held for a whole orbit would drain the battery, and it
+        # never is: the sustainable-duty line below judges a short mode by its share of the orbit.
+        # The figure "if held a full orbit" stays on the row for the reader.
+        held = (_attr(m, "kind") or "") in en["full_orbit_kinds"]
+        if_held = status
+        if not held:
+            status = "not_evaluated"
         rows.append({
             "mode_id": _attr(m, "id"), "name": _attr(m, "name"), "kind": _attr(m, "kind") or "",
             "pointing": _attr(m, "pointing"), "sunlit_only": bool(_attr(m, "sunlit_only")),
@@ -390,7 +398,7 @@ def energy_balance(modes: list[Any], elements: list[dict], *, period_s: float, e
             "energy_generated_wh": round(e_gen, 3), "energy_load_wh": round(e_load, 3),
             "energy_needed_wh": round(e_need, 3), "balance_wh": round(bal, 3) if bal is not None else None,
             "battery_drawn_wh": round(e_batt, 3), "dod_percent": round(dod, 2) if dod is not None else None,
-            "held_full_orbit": (_attr(m, "kind") or "") in en["full_orbit_kinds"],
+            "held_full_orbit": held, "if_held_full_orbit": if_held,
             "status": status,
         })
 

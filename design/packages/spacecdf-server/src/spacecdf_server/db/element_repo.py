@@ -4,7 +4,11 @@ Write-through cache: the in-memory dicts in elements.py are the primary
 read path; this module ensures durability by mirroring every mutation
 to the database. On startup, existing rows are loaded back into memory.
 
-All DB errors are logged and swallowed so the hot path never crashes.
+A failed write is not swallowed (owner ruling 2026-12-14): it is logged, the cache entries it
+touched are put back to what the database holds, and ``db.errors.PersistenceError`` is raised,
+which the application answers with 503 ``database_write_failed``. Only the explicit memory-only
+mode (``SPACECDF_MEMORY_ONLY=1``) keeps the old behaviour. A failed load at start-up still logs
+and returns what it has; the start-up check in ``app.py`` refuses to start without a database.
 """
 from __future__ import annotations
 
@@ -102,6 +106,85 @@ async def _mirror_parameters(element_dict: dict) -> None:
         logger.exception("parameter mirroring failed for %s", element_dict.get("id"))
 
 
+
+# ── Failed writes (owner ruling 2026-12-14) ─────────────────────────────
+
+#: rows whose cache entry could not be put back after a failed write; retried before the next write
+_unsynced: dict[str, set] = {"element": set(), "interface": set(), "allocation": set()}
+
+
+async def _resync(kind: str, ids) -> bool:
+    """Put the cache entries of ``ids`` back to what the database holds (the callers change the
+    cache first, then write). Returns False when the database could not be read either; the ids
+    are then remembered and retried before the next write."""
+    ids = [i for i in ids if i]
+    if not ids:
+        return True
+    try:
+        from ..routers import elements as er
+        factory = get_session_factory()
+        async with factory() as session:
+            if kind == "element":
+                rows = (await session.execute(select(DesignElementRow).where(DesignElementRow.id.in_(ids)))).scalars().all()
+                found = {r.id: r for r in rows}
+                for i in ids:
+                    r = found.get(i)
+                    if r is None or r.deleted_at is not None:
+                        er._elements.pop(i, None)
+                    else:
+                        er._elements[i] = _element_row_to_dict(r)
+            elif kind == "interface":
+                rows = (await session.execute(select(ElementInterfaceRow).where(ElementInterfaceRow.id.in_(ids)))).scalars().all()
+                found = {r.id: r for r in rows}
+                for i in ids:
+                    r = found.get(i)
+                    if r is None or r.deleted_at is not None:
+                        er._interfaces.pop(i, None)
+                    else:
+                        er._interfaces[i] = _interface_row_to_dict(r)
+            else:
+                from .models import BudgetAllocationRow
+                keys = {tuple(k) for k in ids}
+                els = {k[0] for k in keys}
+                rows = (await session.execute(select(BudgetAllocationRow).where(
+                    BudgetAllocationRow.element_id.in_(els)).order_by(BudgetAllocationRow.id))).scalars().all()
+                stored = {(r.element_id, r.budget_type): budget_allocation_row_to_dict(r) for r in rows}
+                er._budget_allocations[:] = [a for a in er._budget_allocations
+                                             if (a["element_id"], a["budget_type"]) not in keys]
+                er._budget_allocations.extend(v for k, v in stored.items() if k in keys)
+        _unsynced[kind].difference_update(ids if kind != "allocation" else {tuple(k) for k in ids})
+        return True
+    except Exception:  # noqa: BLE001 — the database cannot be read either
+        logger.exception("cache of %s %s could not be put back after a failed write", kind, ids)
+        _unsynced[kind].update(ids if kind != "allocation" else {tuple(k) for k in ids})
+        return False
+
+
+async def _retry_unsynced() -> None:
+    for kind, ids in _unsynced.items():
+        if ids:
+            await _resync(kind, list(ids))
+
+
+async def _failed(op: str, exc: Exception, kind: str, ids) -> None:
+    """A write failed: log it, put the cache back, and fail the request. In memory-only mode
+    (no database on purpose) the cached change stands, as before."""
+    from .errors import PersistenceError, memory_only
+    if memory_only():
+        logger.warning("%s failed (memory-only mode: the change is kept in memory): %s", op, type(exc).__name__)
+        return
+    logger.exception("%s failed for %s", op, ids)
+    synced = await _resync(kind, ids)
+    from sqlalchemy.exc import DataError, DBAPIError, IntegrityError, StatementError
+    if isinstance(exc, (IntegrityError, DataError)) or (isinstance(exc, StatementError)
+                                                         and not isinstance(exc, DBAPIError)):
+        # the request's own data was refused (a value the database cannot bind, a duplicate key):
+        # the cache is back in step and the error goes on as it is (422 ``bad_input`` on the
+        # routes with a free-form body, ``app._bad_body``), since the database itself is working
+        raise exc
+    raise PersistenceError(op, exc, synced=synced) from exc
+
+
 # ── Public API ──────────────────────────────────────────────────────────
 
 async def load_all_elements() -> tuple[dict[str, dict], dict[str, dict]]:
@@ -141,20 +224,22 @@ async def load_all_elements() -> tuple[dict[str, dict], dict[str, dict]]:
 
 async def db_create_element(element_dict: dict) -> None:
     """Persist a new element to the database."""
+    await _retry_unsynced()
     try:
         factory = get_session_factory()
         async with factory() as session:
             row = DesignElementRow(**_dict_to_element_row_kwargs(element_dict))
             session.add(row)
             await session.commit()
-    except Exception:
-        logger.exception("db_create_element failed for %s", element_dict.get("id"))
+    except Exception as exc:
+        await _failed("db_create_element", exc, "element", [element_dict.get("id")])
         return
     await _mirror_parameters(element_dict)
 
 
 async def db_update_element(element_id: str, full_dict: dict) -> None:
     """Update an existing element row with the full current state."""
+    await _retry_unsynced()
     try:
         factory = get_session_factory()
         async with factory() as session:
@@ -168,14 +253,15 @@ async def db_update_element(element_id: str, full_dict: dict) -> None:
             )
             await session.execute(stmt)
             await session.commit()
-    except Exception:
-        logger.exception("db_update_element failed for %s", element_id)
+    except Exception as exc:
+        await _failed("db_update_element", exc, "element", [element_id])
         return
     await _mirror_parameters({**full_dict, "id": element_id})
 
 
 async def db_soft_delete_element(element_id: str, deleted_at_iso: str) -> None:
     """Set deleted_at on an element row."""
+    await _retry_unsynced()
     try:
         factory = get_session_factory()
         async with factory() as session:
@@ -186,24 +272,26 @@ async def db_soft_delete_element(element_id: str, deleted_at_iso: str) -> None:
             )
             await session.execute(stmt)
             await session.commit()
-    except Exception:
-        logger.exception("db_soft_delete_element failed for %s", element_id)
+    except Exception as exc:
+        await _failed("db_soft_delete_element", exc, "element", [element_id])
 
 
 async def db_create_interface(interface_dict: dict) -> None:
     """Persist a new interface to the database."""
+    await _retry_unsynced()
     try:
         factory = get_session_factory()
         async with factory() as session:
             row = ElementInterfaceRow(**_dict_to_interface_row_kwargs(interface_dict))
             session.add(row)
             await session.commit()
-    except Exception:
-        logger.exception("db_create_interface failed for %s", interface_dict.get("id"))
+    except Exception as exc:
+        await _failed("db_create_interface", exc, "interface", [interface_dict.get("id")])
 
 
 async def db_update_interface(interface_id: str, full_dict: dict) -> None:
     """Persist the full in-memory interface dict (write-through, SCDF-160 §1.2)."""
+    await _retry_unsynced()
     try:
         factory = get_session_factory()
         async with factory() as session:
@@ -216,12 +304,13 @@ async def db_update_interface(interface_id: str, full_dict: dict) -> None:
             stmt = sa_update(ElementInterfaceRow).where(ElementInterfaceRow.id == interface_id).values(**kw)
             await session.execute(stmt)
             await session.commit()
-    except Exception:
-        logger.exception("db_update_interface failed for %s", interface_id)
+    except Exception as exc:
+        await _failed("db_update_interface", exc, "interface", [interface_id])
 
 
 async def db_soft_delete_interface(interface_id: str, deleted_at_iso: str) -> None:
     """Set deleted_at on an interface row."""
+    await _retry_unsynced()
     try:
         factory = get_session_factory()
         async with factory() as session:
@@ -232,8 +321,8 @@ async def db_soft_delete_interface(interface_id: str, deleted_at_iso: str) -> No
             )
             await session.execute(stmt)
             await session.commit()
-    except Exception:
-        logger.exception("db_soft_delete_interface failed for %s", interface_id)
+    except Exception as exc:
+        await _failed("db_soft_delete_interface", exc, "interface", [interface_id])
 
 
 async def db_bulk_create_elements(element_dicts: list[dict]) -> None:
@@ -247,8 +336,8 @@ async def db_bulk_create_elements(element_dicts: list[dict]) -> None:
                 session.add(DesignElementRow(**_dict_to_element_row_kwargs(d)))
             await session.commit()
         logger.info("Bulk-created %d elements in DB", len(element_dicts))
-    except Exception:
-        logger.exception("db_bulk_create_elements failed (%d items)", len(element_dicts))
+    except Exception as exc:
+        await _failed("db_bulk_create_elements", exc, "element", [d.get("id") for d in element_dicts])
 
 
 async def db_bulk_create_interfaces(interface_dicts: list[dict]) -> None:
@@ -262,8 +351,8 @@ async def db_bulk_create_interfaces(interface_dicts: list[dict]) -> None:
                 session.add(ElementInterfaceRow(**_dict_to_interface_row_kwargs(d)))
             await session.commit()
         logger.info("Bulk-created %d interfaces in DB", len(interface_dicts))
-    except Exception:
-        logger.exception("db_bulk_create_interfaces failed (%d items)", len(interface_dicts))
+    except Exception as exc:
+        await _failed("db_bulk_create_interfaces", exc, "interface", [d.get("id") for d in interface_dicts])
 
 
 def budget_allocation_row_to_dict(row) -> dict:
@@ -299,6 +388,7 @@ async def load_all_budget_allocations(element_ids: set[str] | None = None) -> li
 
 async def db_upsert_budget_allocation(alloc: dict) -> None:
     """Persist a budget allocation to DB (upsert by element_id + budget_type)."""
+    await _retry_unsynced()
     from .models import BudgetAllocationRow
     try:
         factory = get_session_factory()
@@ -322,12 +412,13 @@ async def db_upsert_budget_allocation(alloc: dict) -> None:
             ))
             await session.commit()
         logger.info("Persisted budget allocation %s/%s", alloc["element_id"], alloc["budget_type"])
-    except Exception:
-        logger.exception("db_upsert_budget_allocation failed")
+    except Exception as exc:
+        await _failed("db_upsert_budget_allocation", exc, "allocation", [(alloc["element_id"], alloc["budget_type"])])
 
 
 async def db_delete_budget_allocation(element_id: str, budget_type: str) -> None:
     """Remove a budget allocation row (an explicit user action: delete or move)."""
+    await _retry_unsynced()
     from .models import BudgetAllocationRow
     try:
         factory = get_session_factory()
@@ -340,5 +431,5 @@ async def db_delete_budget_allocation(element_id: str, budget_type: str) -> None
                 )
             )
             await session.commit()
-    except Exception:
-        logger.exception("db_delete_budget_allocation failed")
+    except Exception as exc:
+        await _failed("db_delete_budget_allocation", exc, "allocation", [(element_id, budget_type)])

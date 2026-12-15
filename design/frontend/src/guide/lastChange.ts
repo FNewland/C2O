@@ -34,6 +34,11 @@ export function classify(method: string, path: string, body: unknown): ChangeNot
   return null
 }
 
+/** True when the server says the write changed nothing (a repeat of what was already so). */
+export function isUnchanged(res: { headers?: { get(name: string): string | null } } | null | undefined): boolean {
+  try { return res?.headers?.get('X-C2O-Unchanged') === '1' } catch { return false }
+}
+
 export function isDryRun(body: unknown): boolean {
   return !!body && typeof body === 'object' && (body as Record<string, unknown>).dry_run === true
 }
@@ -56,7 +61,9 @@ export function installChangeObserver(): void {
     const res = await prev(input, init)
     try {
       const method = (init?.method || 'GET').toUpperCase()
-      if (method !== 'GET' && res.ok && res.status !== 202 && !(input instanceof Request)) {
+      // a stale repeat of what is already so answers 200 and changes nothing: the server marks it
+      // (X-C2O-Unchanged, routers/_locking.py) and it is not noted as a change
+      if (method !== 'GET' && res.ok && res.status !== 202 && !(input instanceof Request) && !isUnchanged(res)) {
         const url = new URL(typeof input === 'string' ? input : (input as URL).href, window.location.href)
         if (url.origin === window.location.origin && url.pathname.startsWith('/api/')) {
           let body: unknown = null

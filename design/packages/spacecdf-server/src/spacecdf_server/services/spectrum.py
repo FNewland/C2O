@@ -15,6 +15,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 from typing import Any
+from spacecdf_common.physics.constants import R_EARTH_KM as _RE_SHARED_KM
 
 
 # ---------------------------------------------------------------------------
@@ -233,7 +234,7 @@ def generate_itu_api_template(
     """
     import math
 
-    a_m = (6371 + orbit_altitude_km) * 1000
+    a_m = (_RE_SHARED_KM + orbit_altitude_km) * 1000
     period_min = 2 * math.pi * math.sqrt(a_m**3 / 3.986004418e14) / 60
 
     bands = [_validate_band(b, i) for i, b in enumerate(frequency_bands or [])]

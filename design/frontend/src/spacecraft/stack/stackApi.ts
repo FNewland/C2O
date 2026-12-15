@@ -12,6 +12,7 @@
  * the envelope centre, +Z zenith, -Z nadir). The element's position_json (metres, corner
  * origin, +Z nadir) is written by the server on approval.
  */
+import i18n from '../../i18n'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 
 const API = '/api'
@@ -45,6 +46,9 @@ export interface Evaluated {
   summary: Record<CheckStatus | 'total', number>; score: Record<string, number>; cog_design_m: number[]
   assumptions: string[]; notes: string[]; positions_m: Record<string, number[]>
   meta: { origin?: string; by?: string; seat?: string; at?: string; report?: any; approved_by?: string; approved_seat?: string; approved_at?: string }
+  /** the waiver recorded when the layout was approved with failed fit checks (who, when, why) */
+  waiver?: { by?: string; seat?: string; at?: string; reason: string; checks?: string[] } | null
+  failed_checks?: string[]
 }
 export interface Envelope {
   form_factor: string; size_mm: [number, number, number]; cds_mm: number[]; swap: boolean
@@ -74,7 +78,12 @@ async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
   if (!res.ok) {
     let detail: any = null
     try { detail = (await res.json()).detail } catch { /* not JSON */ }
-    throw new StackError(res.status, typeof detail === 'string' ? detail : (detail?.message ?? res.statusText), detail?.code)
+    // a message may come as {en, fr} (fit_checks_failed, database_write_failed): the UI language is picked
+    const m = detail?.message
+    const text = typeof detail === 'string' ? detail
+      : m && typeof m === 'object' ? (m[i18n.language === 'fr' ? 'fr' : 'en'] ?? m.en ?? res.statusText)
+      : (m ?? res.statusText)
+    throw new StackError(res.status, String(text), detail?.code ?? detail?.error)
   }
   return res.json() as Promise<T>
 }
@@ -102,7 +111,8 @@ export function useStackActions(studyId: string | null) {
     autoPlace: () => call<StackPayload>(`/studies/${studyId}/stack/auto-place`, { method: 'POST', body: '{}' }).then(set),
     propose: (spec: Spec, baseVersion: number) =>
       call<StackPayload>(`/studies/${studyId}/stack/proposal`, { method: 'PUT', body: JSON.stringify({ spec, base_version: baseVersion }) }).then(set),
-    approve: () => call<StackPayload>(`/studies/${studyId}/stack/approve`, { method: 'POST', body: '{}' }).then(p => {
+    /** `waiver`: the reason for approving while fit checks fail (the server refuses without it). */
+    approve: (waiver?: string) => call<StackPayload>(`/studies/${studyId}/stack/approve`, { method: 'POST', body: JSON.stringify(waiver ? { waiver } : {}) }).then(p => {
       void qc.invalidateQueries({ queryKey: ['elements'] }); void qc.invalidateQueries({ queryKey: ['study-elements'] }); return set(p)
     }),
     reject: () => call<StackPayload>(`/studies/${studyId}/stack/reject`, { method: 'POST', body: '{}' }).then(set),

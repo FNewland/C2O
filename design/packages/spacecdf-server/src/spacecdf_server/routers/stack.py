@@ -147,6 +147,9 @@ def _evaluate(entry: dict | None, units: list[dict], env: dict, ctx: dict) -> di
     real["notes"] = notes
     real["meta"] = {k: entry.get(k) for k in ("origin", "by", "seat", "at", "report", "approved_by",
                                               "approved_seat", "approved_at", "form_factor")}
+    # P10: the waiver recorded at approval, and whether the layout as it stands now needs one
+    real["waiver"] = entry.get("waiver") or None
+    real["failed_checks"] = [c.get("id") for c in real.get("checks") or [] if c.get("status") == "fail"]
     real["positions_m"] = sb.design_positions(real, units, env)
     return real
 
@@ -312,8 +315,30 @@ async def preview(study_id: str, body: SpecBody) -> dict:
     return _evaluate({"spec": body.spec, "origin": "preview"}, units, env, ctx) or {}
 
 
+#: the shortest waiver reason that is accepted (a word or two is no reason)
+WAIVER_MIN_CHARS = 15
+
+
+class ApproveBody(BaseModel):
+    """``waiver``: the reason for approving a layout while fit checks fail (owner ruling
+    2026-12-14, logic audit P10). Without it such an approval is refused."""
+    waiver: str | None = None
+    #: the same reason sent as ``waiver_reason`` (the form's field name)
+    waiver_reason: str | None = None
+
+
+def failed_checks(real: dict) -> list[dict]:
+    """The fit checks of a realised layout that fail (id, label, detail)."""
+    return [{"id": c.get("id"), "label": c.get("label"), "detail": c.get("detail")}
+            for c in (real.get("checks") or []) if c.get("status") == "fail"]
+
+
 @router.post("/studies/{study_id}/stack/approve")
-async def approve(study_id: str, request: Request) -> dict:
+async def approve(study_id: str, request: Request, body: ApproveBody | None = None) -> dict:
+    """Approve the proposed layout. A layout with failed fit checks is refused with 409
+    ``fit_checks_failed`` (the failed checks are listed) unless the request carries a waiver
+    reason; the waiver is stored on the approved layout with who, when, why and the checks it
+    covers, logged in the seat events and shown in the review pack."""
     may, owner = await _may_approve(request, study_id)
     if not may:
         from ..seats import config as seat_cfg
@@ -328,6 +353,20 @@ async def approve(study_id: str, request: Request) -> dict:
     env = sb.envelope(ff)
     units = sb.collect_units(ctx["elements"])
     real = _evaluate(lay["proposal"], units, env, ctx)
+    failed = failed_checks(real)
+    reason = ((body.waiver or body.waiver_reason) if body else None) or ""
+    reason = " ".join(str(reason).split())[:1000]
+    if failed and len(reason) < WAIVER_MIN_CHARS:
+        ids = ", ".join(str(c["id"]) for c in failed)
+        raise HTTPException(409, {
+            "error": "fit_checks_failed", "code": "fit_checks_failed", "failed": failed,
+            "message": {
+                "en": f"This layout fails {len(failed)} fit check(s) ({ids}). Change the layout until they pass, "
+                      f"or approve it with a waiver that says why it is accepted as it is.",
+                "fr": f"Cet agencement échoue à {len(failed)} contrôle(s) d’aménagement ({ids}). Modifiez "
+                      f"l’agencement jusqu’à ce qu’ils passent, ou approuvez-le avec une dérogation qui dit "
+                      f"pourquoi il est accepté en l’état.",
+            }})
     positions = real["positions_m"]
     from .elements import _elements, apply_element_update
     written = 0
@@ -342,12 +381,16 @@ async def approve(study_id: str, request: Request) -> dict:
     prop = dict(lay["proposal"])
     prop["spec"] = {**real["spec"], "origins": (prop.get("spec") or {}).get("origins") or {}}
     prop.update({"approved_by": by, "approved_seat": seat, "approved_at": _now()})
+    # the waiver travels with the approved layout (and so with the project file and the packs)
+    prop["waiver"] = ({"by": "" if by == "anon" else by, "seat": seat, "at": prop["approved_at"], "reason": reason,
+                       "checks": [c["id"] for c in failed]} if failed else None)
     lay["approved"] = prop
     lay["proposal"] = None
     lay["form_factor"] = ff
     await _save(study_id, lay)
     await _log(request, study_id, "accept", {"kind": "stack_layout", "positions_written": written,
-                                              "checks": real["summary"]})
+                                              "checks": real["summary"],
+                                              **({"waiver": prop["waiver"]} if prop["waiver"] else {})})
     out = await _payload(study_id, request, None)
     out["positions_written"] = written
     return out

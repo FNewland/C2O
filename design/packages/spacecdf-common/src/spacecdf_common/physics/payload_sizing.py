@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from .constants import R_EARTH_KM as _RE_SHARED_KM
 
 
 @dataclass
@@ -251,7 +252,7 @@ def size_sar(
 
     # Antenna width from minimum area constraint and swath
     # Minimum area: A_min = 4 * lambda * R * v / c (for range ambiguity)
-    v_orbit = math.sqrt(3.986e14 / (6371e3 + h))  # orbital velocity
+    v_orbit = math.sqrt(3.986e14 / (_RE_SHARED_KM * 1e3 + h))  # orbital velocity
     slant_range = h / math.cos(math.radians(incidence_deg))
     a_min = 4 * wavelength * slant_range * v_orbit / c
     antenna_width = max(a_min / antenna_length, 0.3)
@@ -268,7 +269,7 @@ def size_sar(
     result.avg_power_w = peak_power * duty_cycle
 
     # Data rate: swath_width * velocity / resolution^2 * bits
-    ground_velocity = v_orbit * 6371e3 / (6371e3 + h)
+    ground_velocity = v_orbit * (_RE_SHARED_KM * 1e3) / (_RE_SHARED_KM * 1e3 + h)
     pixels_per_second = swath_km * 1000 / resolution_m * ground_velocity / resolution_m
     result.data_rate_mbps = pixels_per_second * 16 / 1e6  # 16-bit complex
 
@@ -333,7 +334,7 @@ def size_ais_receiver(
 
     # Coverage radius (horizon-limited)
     h = altitude_km * 1000
-    result.coverage_radius_km = math.sqrt(2 * 6371e3 * h + h**2) / 1000
+    result.coverage_radius_km = math.sqrt(2 * _RE_SHARED_KM * 1e3 * h + h**2) / 1000
 
     # Sensitivity
     result.sensitivity_dbm = -120  # Typical AIS receiver
@@ -420,7 +421,7 @@ def size_payload(
 # ---------------------------------------------------------------------------
 
 _MU_KM3_S2 = 398600.4418
-_RE_KM = 6371.0
+_RE_KM = _RE_SHARED_KM
 
 
 def ground_speed_km_s(altitude_km: float) -> float:

@@ -98,9 +98,14 @@ def test_rollup_counts_leaves_only_and_applies_margins():
     assert ru.mass.with_maturity_kg == pytest.approx(0.25 * 1.05 + 0.5 * 1.10 + 0.5 * 1.20, abs=1e-3)
     # PDR on the ladder: 10 % (configs/margin_policy.yaml = D1 Table 8.4, Phase B; CDR 5 %, Phase C)
     assert ru.mass.system_margin_percent == 10.0
-    assert ru.mass.with_system_margin_kg == pytest.approx(ru.mass.with_maturity_kg * 1.10, abs=1e-3)
-    assert ru.mass.ladder["mdr"] == pytest.approx(ru.mass.with_maturity_kg * 1.20, abs=1e-3)
-    assert ru.mass.ladder["cdr"] == pytest.approx(ru.mass.with_maturity_kg * 1.05, abs=1e-3)
+    # P1 (2026-12-14): the one "mass with margins" holds the harness allowance too. No unit here
+    # is harness, so the allowance is the full 5 % of the mass with maturity margins.
+    nominal_dry = (0.25 * 1.05 + 0.5 * 1.10 + 0.5 * 1.20) * 1.05
+    assert ru.mass.harness_kg == pytest.approx(ru.mass.with_maturity_kg * 0.05, abs=1e-3)
+    assert ru.mass.with_system_margin_kg == pytest.approx(nominal_dry * 1.10, abs=1e-3)
+    assert ru.mass.with_system_margin_kg == ru.mass.total_dry_kg
+    assert ru.mass.ladder["mdr"] == pytest.approx(nominal_dry * 1.20, abs=1e-3)
+    assert ru.mass.ladder["cdr"] == pytest.approx(nominal_dry * 1.05, abs=1e-3)
     assert ru.power.sum_on_power_w == pytest.approx(0.3 + 3.0)
     assert ru.power.orbit_average_with_margin_w == pytest.approx(4.0 * 1.10)
     assert ru.form_factor_source == "mass_estimate" and ru.form_factor == "1U"

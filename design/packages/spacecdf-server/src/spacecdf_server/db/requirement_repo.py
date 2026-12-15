@@ -153,15 +153,29 @@ async def load_all_requirements() -> dict[str, dict]:
 
 def _raise(op: str, req_id: Any, exc: Exception) -> None:
     """Integrity and data errors (duplicate code or id, missing parent, bad value) are raised;
-    an environment error (no table yet, database locked or read-only) is logged and the
-    in-memory write stands, as before (the next start-up reloads from the database)."""
+    an environment error (no table yet, database locked or read-only) raises
+    ``db.errors.PersistenceError`` after the requirement cache is dropped, so the request fails
+    with 503 and the cache is reloaded from the database at the next read."""
     from sqlalchemy.exc import DataError, IntegrityError, OperationalError
     msg = str(getattr(exc, "orig", exc))
     if isinstance(exc, IntegrityError) and ("code" in msg or "uq_requirements_study_code_live" in msg):
         raise DuplicateCodeError(f"{op} {req_id}: duplicate requirement code ({msg})") from exc
     if isinstance(exc, OperationalError) and not isinstance(exc, (IntegrityError, DataError)):
-        logger.exception("%s failed for %s (database unavailable; kept in memory)", op, req_id)
-        return
+        # Owner ruling 2026-12-14: an environment error (database locked, read-only, disk full)
+        # fails the request. Before, the in-memory write stood and was lost at the next restart.
+        # The requirement cache is dropped so the next read reloads it from the database.
+        from .errors import PersistenceError, memory_only
+        if memory_only():
+            logger.warning("%s failed for %s (memory-only mode: kept in memory)", op, req_id)
+            return
+        logger.exception("%s failed for %s (database unavailable)", op, req_id)
+        synced = True
+        try:
+            from ..routers.requirements import reset_requirement_cache
+            reset_requirement_cache()
+        except Exception:  # noqa: BLE001
+            synced = False
+        raise PersistenceError(op, exc, synced=synced) from exc
     logger.exception("%s failed for %s", op, req_id)
     raise RequirementStoreError(f"{op} {req_id}: {msg}") from exc
 

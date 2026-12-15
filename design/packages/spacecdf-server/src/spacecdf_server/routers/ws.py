@@ -27,6 +27,7 @@ Server → Client:
 """
 from __future__ import annotations
 
+import os
 import asyncio
 import json
 import logging
@@ -102,7 +103,19 @@ _heartbeat_task: asyncio.Task | None = None
 #: Longest a broadcast waits for one browser (API audit 2026-12-14). The write that triggered the
 #: broadcast awaits it: before, one stalled connection held every writer of the study, and a
 #: closed one stayed in the list and failed on every later broadcast.
-SEND_TIMEOUT_S = 2.0
+#: Ten seconds: the server's own event loop can stall for several seconds while a class works
+#: at once (API audit: up to 4.2 s in a burst of 1,500 requests), and a browser that is merely
+#: waiting for the server must not be taken for a stalled one.
+SEND_TIMEOUT_S = float(os.environ.get("SPACECDF_WS_SEND_TIMEOUT", "10"))
+
+
+async def _close_dropped(ws: Any) -> None:
+    """Close a connection that was dropped from a study, so its browser sees the close and
+    reconnects. Left open it would stay connected and receive nothing more, with no sign of it."""
+    try:
+        await asyncio.wait_for(ws.close(code=1013), 2.0)   # 1013: try again later
+    except Exception:  # noqa: BLE001 — already closed or broken
+        pass
 
 
 async def _broadcast_study(study_id: str, message: dict, exclude: str | None = None) -> None:
@@ -127,6 +140,7 @@ async def _broadcast_study(study_id: str, message: dict, exclude: str | None = N
             conns.pop(cid, None)
             _study_members.get(study_id, {}).pop(cid, None)
             logger.warning("study %s: dropped a websocket connection that did not take a message", study_id)
+            asyncio.get_running_loop().create_task(_close_dropped(ws))   # not awaited: the writer goes on
 
 
 async def _heartbeat_checker() -> None:
@@ -421,7 +435,9 @@ async def study_websocket(
 ) -> None:
     """WebSocket for the Level Workbench — collaborative editing with element locking.
 
-    Connect: ws://host/ws/study/{study_id}?name=Alice&client_id=<per-browser id>
+    Connect: ws://host/ws/study/{study_id}?client_id=<per-browser id>, then send
+    ``{"type": "hello", "name": "Alice"}``. The name is no longer put in the URL, which the
+    access log records; ``?name=`` is still accepted from an older client.
 
     Presence and locks are keyed by identity (IAP email, else ``client_id``, else the
     connection), never by the display name: two people may share a name.
@@ -455,10 +471,10 @@ async def study_websocket(
     _study_connections.setdefault(study_id, {})[conn_id] = websocket
     _study_members.setdefault(study_id, {})[conn_id] = {"id": me, "name": name}
 
-    # Track contributor
+    # Track contributor (a client that sends its name in "hello" is added when the name arrives)
     if study_id not in _study_contributors:
         _study_contributors[study_id] = []
-    if name not in _study_contributors[study_id]:
+    if name != "Anonymous" and name not in _study_contributors[study_id]:
         _study_contributors[study_id].append(name)
 
     await _send(websocket, {"type": "welcome", "you": {"id": me, "name": name}})
@@ -491,6 +507,20 @@ async def study_websocket(
                 continue
 
             msg_type = msg.get("type")
+
+            if msg_type == "hello":
+                # The typed name comes in the first message, not in the URL: uvicorn's access log
+                # records the URL of every socket, and a name in its query landed in the log (API
+                # audit 2026-12-14). ``?name=`` is still read for a client that sends it.
+                new_name = str(msg.get("name") or "").strip()[:80]
+                if new_name and new_name != name:
+                    name = new_name
+                    _study_members.setdefault(study_id, {})[conn_id] = {"id": me, "name": name}
+                    if name not in _study_contributors.setdefault(study_id, []):
+                        _study_contributors[study_id].append(name)
+                    await _send(websocket, {"type": "welcome", "you": {"id": me, "name": name}})
+                    await _broadcast_study(study_id, {"type": "users_update", "users": _study_users(study_id)})
+                continue
 
             if msg_type == "lock_request":
                 eid = msg.get("element_id")

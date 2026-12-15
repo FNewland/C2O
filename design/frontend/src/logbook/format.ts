@@ -26,9 +26,14 @@ export function fmtDeadline(ts: string | null | undefined): string {
 }
 
 /** Footer line: private, and when the server deletes it. */
-export function deletionText(data: { count: number; expires_at: string | null; retention_h: number } | undefined,
+export function deletionText(data: { count: number; expires_at: string | null; retention_h: number; held_until?: string | null } | undefined,
   t: TFunction): string {
   if (!data || !data.expires_at || data.count === 0) return t('Private to you · nothing is stored on the server yet')
+  // UI audit L1: under the course hold the date is the hold plus the retention, not "after your last entry"
+  if (data.held_until) {
+    return t('Private to you · kept on the server until the end of the course on {{hold}}, then deleted on {{when}}',
+      { hold: fmtDeadline(data.held_until), when: fmtDeadline(data.expires_at) })
+  }
   return t('Private to you · deleted from the server on {{when}} ({{hours}} h after your last entry)',
     { when: fmtDeadline(data.expires_at), hours: data.retention_h })
 }

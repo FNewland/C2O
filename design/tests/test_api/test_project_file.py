@@ -435,6 +435,7 @@ async def _assert_nothing_missing(sid: str, a: dict) -> None:
     ids = _all_pks(a) | {sid}
     exported = {name: {json.dumps(r, sort_keys=True, default=str) for r in rows} for name, rows in a["tables"].items()}
     missing = []
+    stored: dict[str, list[dict]] = {}
     async with get_session_factory()() as s:
         for t in pf._tables():
             if t.name in pf.GLOBAL_TABLES:
@@ -446,10 +447,16 @@ async def _assert_nothing_missing(sid: str, a: dict) -> None:
                 if t.name not in exported:
                     missing.append((t.name, dict(r)))
                     continue
-                enc = json.dumps(pf._enc(dict(r)), sort_keys=True, default=str)
-                if enc not in exported[t.name] and t.name != "studies":
-                    missing.append((t.name, dict(r)))
+                stored.setdefault(t.name, []).append(pf._enc(dict(r)))
+    # owner ruling 2026-12-14: the file holds every stored row with the sign-in addresses left out,
+    # so the stored rows are compared after the same removal (services/project_privacy.py)
+    from spacecdf_server.services import project_privacy as pp
+    for name, rows in pp.scrub_export({"tables": stored})["tables"].items():
+        for r in rows:
+            if json.dumps(r, sort_keys=True, default=str) not in exported[name] and name != "studies":
+                missing.append((name, r))
     assert not missing, missing[:3]
+    assert "@" not in json.dumps(a["tables"]["study_teams"]) and "@" not in json.dumps(a["tables"]["seat_events"])
 
 
 def _map_text(s: str, id_map: dict) -> str:

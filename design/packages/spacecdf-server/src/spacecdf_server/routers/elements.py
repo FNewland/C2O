@@ -474,6 +474,7 @@ async def list_elements(
     """List elements with optional filters. WP6: ``level`` (mission … unit, or ``current`` for
     the team's level in work) keeps the elements of that level (``upto``: and the levels above)."""
     from ..seats import roles as rl
+    from ..services import budget_levels as _bl
     lv = None
     if level:
         if level == "current":
@@ -495,7 +496,10 @@ async def list_elements(
             continue
         if segment and e.get("segment") != segment:
             continue
-        results.append(e)
+        # ``spacecraft_resources``: whether mass, power and volume have a meaning on this element
+        # (services/budget_levels.py). Sent with the list so the Blocks tab and the proposal form
+        # read the server's rule and keep no copy of it. A computed field: it is not stored.
+        results.append({**e, "spacecraft_resources": _bl.applies("mass", e, _elements)})
     return results
 
 
@@ -506,16 +510,42 @@ def _system_margin_info(study_id: str | None, budget_type: str) -> dict | None:
     if budget_type not in ("mass", "power", "power_peak"):
         return None
     try:
-        from ..services.margin_policy import convention, system_margin_percent
+        from ..services.margin_policy import applied_system_margin, convention
         from .gates import study_margin_gate
         from .studies import get_study_store
         study = get_study_store().get(study_id) if study_id else None
         gate = study_margin_gate(study)
         res = "mass" if budget_type == "mass" else "power"
-        return {"gate": gate, "percent": system_margin_percent(gate, res), **convention()}
+        # the larger of the ladder step and the study's own hold (owner ruling 2026-12-14, P2)
+        sm = applied_system_margin(gate, res, getattr(study, "margin_policy", None))
+        return {"gate": gate, "percent": sm["percent"], "source": sm["source"],
+                "ladder_percent": sm["ladder_percent"], **convention()}
     except Exception:  # noqa: BLE001 — informative only
         logger.debug("system margin info unavailable", exc_info=True)
         return None
+
+
+@router.get("/tab-levels")
+async def tab_levels_table() -> dict:
+    """The table of activity tabs by level and segment (``services/tab_levels.py``)."""
+    from ..services import tab_levels as tl
+    return tl.table()
+
+
+@router.get("/studies/{study_id}/tab-levels")
+async def study_tab_levels(study_id: str, element_id: str | None = None) -> dict:
+    """Which activity tabs the workbench offers on an element of the study (no ``element_id``:
+    the top of the study, the mission). A tab that is not offered comes with the reason in
+    English and French and the element where it is offered. Nothing is refused on this table and
+    nothing is deleted: it says what is offered where (owner ruling 2026-12-14, logic audit P7)."""
+    from ..services import tab_levels as tl
+    el = None
+    if element_id:
+        el = _elements.get(element_id)
+        if not el or el.get("study_id") != study_id or el.get("deleted_at"):
+            raise HTTPException(404, {"error": "element_not_found", "code": "element_not_found", "message": {
+                "en": "This element is not in the study.", "fr": "Cet élément ne fait pas partie de l’étude."}})
+    return {"study_id": study_id, **tl.view(el, _elements, study_id)}
 
 
 @router.get("/elements/{element_id}/budget/{budget_type}")
@@ -540,9 +570,41 @@ async def compute_budget(element_id: str, budget_type: str) -> dict:
         altitude = getattr(getattr(getattr(st, "requirements", None), "orbit", None), "altitude_km", None)
     except Exception:  # noqa: BLE001 — informative only (volume per orbit falls back to 95 min)
         altitude = None
-    return eb.compute(element_id, budget_type, _elements, _budget_allocations, maturity=_maturity,
-                      system_margin=_system_margin_info(el.get("study_id"), budget_type),
-                      altitude_km=altitude)
+    out = eb.compute(element_id, budget_type, _elements, _budget_allocations, maturity=_maturity,
+                     system_margin=_system_margin_info(el.get("study_id"), budget_type),
+                     altitude_km=altitude)
+    if budget_type == "data" and out.get("applicable", True) is not False and el.get("study_id"):
+        # Owner ruling 2026-12-14 (logic audit P5): the data budget of a study is the DAILY
+        # closure in MB per day (capacity, housekeeping, science, margin) of services/data_budget,
+        # the figure the Modes data chain, the gates and the packs quote. The lines of this view
+        # (rate x duty of each block) are its inputs, and are named as such.
+        out["rate_view"] = "inputs"
+        out["daily_closure"] = await _daily_data_closure(el["study_id"])
+    return out
+
+
+async def _daily_data_closure(study_id: str) -> dict | None:
+    """The daily data closure of the study in MB per day, or None while it cannot be computed."""
+    try:
+        from ..services import data_budget as db
+        b = await db.for_study(study_id, include_degraded=False)
+    except Exception:  # noqa: BLE001 — no modes, no stations: the view says "not computed yet"
+        logger.debug("daily data closure unavailable for %s", study_id, exc_info=True)
+        return None
+    c = b.get("closure") or {}
+    if c.get("capacity_mb") is None and c.get("demand_mb") is None:
+        return None
+    hk = [c.get("rt_hk_mb"), c.get("stored_hk_mb")]
+    return {
+        "unit": "MB/day", "case": c.get("id"), "label": c.get("label"),
+        "capacity_mb": c.get("capacity_mb"),
+        "housekeeping_mb": round(sum(float(x) for x in hk if x is not None), 2) if any(x is not None for x in hk) else None,
+        "rt_hk_mb": c.get("rt_hk_mb"), "stored_hk_mb": c.get("stored_hk_mb"),
+        "science_mb": c.get("science_mb"), "other_mb": c.get("other_mb"),
+        "demand_mb": c.get("demand_mb"), "margin_pct": c.get("margin_pct"),
+        "margin_required_percent": b.get("margin_required_percent"), "status": c.get("status"),
+        "margin_gate": b.get("margin_gate"),
+    }
 
 
 def _budget_not_applicable(budget_type: str, el: dict) -> HTTPException:

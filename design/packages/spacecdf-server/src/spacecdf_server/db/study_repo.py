@@ -48,8 +48,8 @@ async def db_save_study(study) -> None:
                 session.add(row)
             await session.commit()
         logger.info("Saved study %s (%s) to DB", study.id, study.name)
-    except Exception:
-        logger.exception("db_save_study failed for %s", study.id)
+    except Exception as exc:
+        await _failed("db_save_study", exc, study.id)
 
 
 async def db_load_all_studies() -> dict:
@@ -95,5 +95,33 @@ async def db_delete_study(study_id: str) -> None:
             await session.execute(stmt)
             await session.commit()
         logger.info("Deleted study %s from DB", study_id)
-    except Exception:
-        logger.exception("db_delete_study failed for %s", study_id)
+    except Exception as exc:
+        await _failed("db_delete_study", exc, study_id)
+
+
+async def _failed(op: str, exc: Exception, study_id: str) -> None:
+    """A study write failed (owner ruling 2026-12-14): the cached study is put back to the stored
+    one and the request fails with ``db.errors.PersistenceError`` (503). Memory-only mode keeps
+    the cached change, as before."""
+    from .errors import PersistenceError, memory_only
+    if memory_only():
+        logger.warning("%s failed for %s (memory-only mode: kept in memory)", op, study_id)
+        return
+    logger.exception("%s failed for %s", op, study_id)
+    synced = True
+    try:
+        from spacecdf_common.models.study import Study
+
+        from ..routers.studies import get_study_store
+        factory = get_session_factory()
+        async with factory() as session:
+            row = await session.get(StudyRow, study_id)
+        store = get_study_store()
+        if row is None:
+            store.pop(study_id, None)
+        else:
+            store[study_id] = Study(**{**(row.meta_json or {}), "id": study_id})
+    except Exception:  # noqa: BLE001 — the database cannot be read either
+        logger.exception("cached study %s could not be put back after a failed write", study_id)
+        synced = False
+    raise PersistenceError(op, exc, synced=synced) from exc

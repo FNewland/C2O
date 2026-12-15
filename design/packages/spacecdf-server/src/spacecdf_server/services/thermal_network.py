@@ -230,17 +230,10 @@ def solve_steady_state(
             # Internal heat generation
             q_internal = node.power_dissipation_w
 
-            # Radiative heat loss (only for nodes with radiating surfaces)
-            q_rad = 0.0
-            if node.is_radiator and node.emissivity > 0 and node.area_m2 > 0:
-                t_sink = EARTH_FACING_SINK_K if node.earth_facing else SPACE_SINK_TEMP_K
-                q_rad = (
-                    node.emissivity
-                    * STEFAN_BOLTZMANN
-                    * node.area_m2
-                    * (temps_k[i] ** 4 - t_sink**4)
-                )
-
+            # Radiation is handled in its linearised form below (a term in the denominator and a
+            # constant in the numerator). A direct q_rad was once computed here and never used; the
+            # solution did not depend on it (checked against the closed form for a single radiating
+            # node, tests/test_services/test_rulings_small_fixes.py).
             # Energy balance: q_cond + q_internal - q_rad = 0 at steady state
             # Solve for T_i given neighbours are fixed (Gauss-Seidel style)
             if g_total > 0:

@@ -20,6 +20,7 @@ The rule (API audit 2026-12-14, docs/plan_2027-01/SPACECDF_API_AUDIT_2026-12-14.
 from __future__ import annotations
 
 import asyncio
+import contextvars
 import weakref
 from typing import Any, Iterable
 
@@ -32,6 +33,34 @@ MESSAGE = {
 }
 
 _locks: "weakref.WeakValueDictionary[str, asyncio.Lock]" = weakref.WeakValueDictionary()
+
+#: set when a stale write was answered 200 because what it asked for is already so. The
+#: ``UnchangedMarker`` middleware turns it into the response header ``X-C2O-Unchanged: 1``, which
+#: tells a client that the 200 changed nothing (the logbook's "you just changed" note skips it).
+_unchanged: contextvars.ContextVar[bool] = contextvars.ContextVar("c2o_unchanged", default=False)
+UNCHANGED_HEADER = "x-c2o-unchanged"
+
+
+class UnchangedMarker:
+    """ASGI middleware, innermost in the stack so it runs in the task of the route."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+        token = _unchanged.set(False)
+
+        async def send_marked(message):
+            if message["type"] == "http.response.start" and _unchanged.get():
+                message = {**message, "headers": [*message.get("headers", []), (UNCHANGED_HEADER.encode(), b"1")]}
+            await send(message)
+        try:
+            await self.app(scope, receive, send_marked)
+        finally:
+            _unchanged.reset(token)
 
 
 def object_lock(kind: str, object_id: str) -> asyncio.Lock:
@@ -67,7 +96,7 @@ def is_stale(asked: int | None, current: Any, default: int = 1) -> bool:
     return int(asked) != cur
 
 
-def already_true(current: dict, asked: dict, *, merge_keys: Iterable[str] = (),
+def _already_true(current: dict, asked: dict, *, merge_keys: Iterable[str] = (),
                  aliases: dict[str, str] | None = None) -> bool:
     """Whether every field the request asks for already holds on ``current``.
 
@@ -89,6 +118,15 @@ def already_true(current: dict, asked: dict, *, merge_keys: Iterable[str] = (),
         elif current.get(key) != val:
             return False
     return True
+
+
+def already_true(current: dict, asked: dict, *, merge_keys: Iterable[str] = (),
+                 aliases: dict[str, str] | None = None) -> bool:
+    """:func:`_already_true`, and the request is marked as having changed nothing when it holds."""
+    same = _already_true(current, asked, merge_keys=merge_keys, aliases=aliases)
+    if same:
+        _unchanged.set(True)
+    return same
 
 
 def conflict(your_version: Any, current_version: Any, current_state: Any, **extra: Any) -> HTTPException:

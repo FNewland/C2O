@@ -446,12 +446,13 @@ def _power_sources(ctx) -> tuple[float | None, str, float | None, str]:
 @router.get("/studies/{study_id}/modes/energy")
 async def mode_energy(study_id: str, gate: str | None = Query(None)) -> dict:
     """MO-02: per-mode power with maturity and system margins, energy per orbit, DoD, operational orbit."""
-    from ..services.margin_policy import convention, system_margin_percent
+    from ..services.margin_policy import applied_system_margin, convention
     from .gates import study_margin_gate
     _guard()
     ctx = await _ctx(study_id)
     g = gate or study_margin_gate(ctx.study)
-    sys_p = system_margin_percent(g, "power")
+    # the larger of the ladder step and the study's own hold, as the gate lines apply it (P2)
+    sys_p = applied_system_margin(g, "power", getattr(ctx.study, "margin_policy", None))["percent"]
     sa, sa_src, bat, bat_src = _power_sources(ctx)
     res = _wrap(lambda: mm.energy_balance(
         _element_modes(ctx), ctx.elements, period_s=ctx.orbit.get("period_s") or 5700.0,

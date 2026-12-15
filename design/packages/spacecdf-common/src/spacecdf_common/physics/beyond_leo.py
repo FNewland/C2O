@@ -13,12 +13,13 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 from typing import Any
+from .constants import R_EARTH_KM as _RE_SHARED_KM
 
 # Constants
 MU_EARTH = 3.986004418e14  # m³/s²
 MU_MOON = 4.9048695e12
 MU_SUN = 1.32712440018e20
-R_EARTH_KM = 6371.0
+R_EARTH_KM = _RE_SHARED_KM
 R_MOON_KM = 1737.4
 AU_KM = 149597870.7
 SOLAR_FLUX_1AU = 1361.0  # W/m²

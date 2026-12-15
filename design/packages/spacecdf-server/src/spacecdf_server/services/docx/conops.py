@@ -280,7 +280,7 @@ _T = {
         "s7": "A typical day", "s8": "Flight rules", "s9": "Contingencies", "s10": "End-of-life operations",
         "s11": "Operational scenarios", "s11_intro": "Each scenario is walked through with the requirements it exercises, "
         "to check that the requirement set covers the way the mission will be operated (requirements validation).",
-        "scenario": "Scenario", "kind": "Kind", "reqs_n": "Requirements",
+        "scenario": "Scenario", "scenario_kind": "Kind", "reqs_n": "Requirements",
         "kinds": {"nominal": "nominal", "degraded": "degraded", "contingency": "contingency", "end_of_life": "end of life"},
         "not_found": "not in the requirement set",
         "param": "Parameter", "value": "Value", "phase": "Phase", "type": "Type", "dur": "Duration (days)",
@@ -331,7 +331,7 @@ _T = {
         "s7": "Une journée type", "s8": "Règles de vol", "s9": "Contingences", "s10": "Opérations de fin de vie",
         "s11": "Scénarios opérationnels", "s11_intro": "Chaque scénario est parcouru avec les exigences qu’il sollicite, "
         "pour vérifier que l’ensemble des exigences couvre la façon dont la mission sera exploitée (validation des exigences).",
-        "scenario": "Scénario", "kind": "Type", "reqs_n": "Exigences",
+        "scenario": "Scénario", "scenario_kind": "Type", "reqs_n": "Exigences",
         "kinds": {"nominal": "nominal", "degraded": "dégradé", "contingency": "contingence", "end_of_life": "fin de vie"},
         "not_found": "absente de l’ensemble des exigences",
         "param": "Paramètre", "value": "Valeur", "phase": "Phase", "type": "Type", "dur": "Durée (jours)",
@@ -610,7 +610,7 @@ def generate_conops_from_view(view: dict[str, Any], lang: str = "en") -> bytes:
     scen = view.get("scenarios") or []
     _add_section(doc, "11", t["s11"], t["s11_intro"] if scen else t["none"])
     if scen:
-        _add_table(doc, [t["scenario"], t["name"], t["kind"], t["reqs_n"]],
+        _add_table(doc, [t["scenario"], t["name"], t["scenario_kind"], t["reqs_n"]],
                    [[sc.get("id") or "", sc.get("name") or "", t["kinds"].get(sc.get("kind"), sc.get("kind") or ""),
                      str(len(sc.get("requirements") or []))] for sc in scen])
         for i, sc in enumerate(scen, 1):

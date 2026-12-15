@@ -143,9 +143,19 @@ async def presets() -> dict:
 async def get_cases(study_id: str) -> dict:
     study = _study(study_id)
     link = study.requirements.link.model_dump(mode="json")
+    items = await list_cases(study_id)
+    # P19: a study saved before the per-direction labels may carry the uplink case's name on its
+    # downlink design values. The label shown is the design case of each direction as flagged on
+    # the cases themselves; the stored record is corrected at the next "apply".
+    for direction in lc.DIRECTIONS:
+        dc = next((c for c in items if c.get("direction") == direction and c.get("is_design_case")), None)
+        if dc is not None and not link.get(f"{direction}_source"):
+            link[f"{direction}_source"] = f"link_case:{dc.get('name') or dc.get('id')}"[:120]
+    if link.get("downlink_source") and str(link.get("source") or "").startswith("link_case:"):
+        link["source"] = link["downlink_source"]
     return {"study_id": study_id, "design_case": link, "altitude_km": _altitude(study),
             "start": {d: lc.study_preset(link, d) for d in lc.DIRECTIONS},
-            "items": await list_cases(study_id)}
+            "items": items}
 
 
 @router.post("/studies/{study_id}/link-budgets/compute")
@@ -226,11 +236,17 @@ async def delete_case(study_id: str, case_id: str) -> dict:
 
 
 def design_link_patch(case: dict[str, Any]) -> dict[str, Any]:
-    """The ``requirements.link`` fields a case sets (only its own direction's fields)."""
+    """The ``requirements.link`` fields a case sets (only its own direction's fields).
+
+    ``source`` is the label of the downlink design values (transmit power, gains, noise
+    temperature, margin), so only the downlink case sets it: before the logic audit of 2026-12-14
+    (P19) an uplink design case applied last put its name on the downlink values. The design case
+    of each direction is read from the cases themselves (``GET …/link-budgets`` answers
+    ``downlink_source`` and ``uplink_source``); nothing new is stored on the study."""
     src = f"link_case:{case.get('name') or case.get('id')}"[:120]
     if case["direction"] == "uplink":
         return {"band": case.get("band") or None, "uplink_frequency_mhz": case["frequency_mhz"],
-                "uplink_rate_bps": case["data_rate_bps"], "source": src}
+                "uplink_rate_bps": case["data_rate_bps"]}
     return {"band": case.get("band") or None, "downlink_frequency_mhz": case["frequency_mhz"],
             "downlink_rate_bps": case["data_rate_bps"], "tx_power_w": case["tx_power_w"],
             "tx_antenna_gain_dbi": case["tx_antenna_gain_dbi"], "tx_losses_db": case["tx_losses_db"],

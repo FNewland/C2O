@@ -20,6 +20,14 @@ from .interface_model import is_active
 from .interface_proposer import Context, conflicts_for, load_rules, RuleConfigError
 
 
+#: readiness item → the activity tab where it is closed (all four are offered at every place)
+ITEM_TABS: dict[str, str] = {
+    "elements_defined": "blocks", "requirements_defined": "requirements", "interfaces_defined": "interfaces",
+    "suggested_reviewed": "interfaces", "interface_conflicts": "interfaces", "allocations_agreed": "budget",
+    "all_frozen": "blocks",
+}
+
+
 def _bi(en: str, fr: str) -> dict[str, str]:
     return {"en": en, "fr": fr}
 
@@ -109,12 +117,14 @@ async def compute_readiness(study_id: str, *, level: int | None = None, element_
         except Exception:  # noqa: BLE001
             reqs = []
         with_reqs = {r.get("element_id") for r in reqs if r.get("element_id") in child_ids}
-        parent_reqs = any(r.get("element_id") == element_id for r in reqs) if element_id else False
         missing = [e.get("name", "") for e in in_scope if e["id"] not in with_reqs]
         items.append({
             "id": "requirements_defined", "label": _bi("Requirements defined", "Exigences définies"),
-            "ok": parent_reqs or bool(with_reqs),
-            "detail": _bi(f"Missing requirements: {_names(missing)}", f"Exigences manquantes : {_names(missing)}")
+            # Owner ruling 2026-12-14 (logic audit P13): met only when every in-scope element at
+            # the level has a requirement. Before, one element with a requirement (or a requirement
+            # on the parent) passed the item while its own detail listed the others as missing.
+            "ok": not missing,
+            "detail": _bi(f"Missing requirements: {_names(missing)}", f"Exigences manquantes\u00a0: {_names(missing)}")
             if missing else _bi(f"{len(with_reqs)} elements have requirements",
                                 f"{len(with_reqs)} éléments ont des exigences"),
             "counts": {"with_requirements": len(with_reqs), "missing": len(missing)},
@@ -214,6 +224,11 @@ async def compute_readiness(study_id: str, *, level: int | None = None, element_
             "counts": {"unfrozen": len(unfrozen)},
         })
 
+    # P7: each item names the activity tab where it is closed; every one of them is a tab the
+    # table of services/tab_levels.py offers at every place, so no item asks for work in a tab
+    # that the element in view does not have.
+    for it in items:
+        it["tab"] = ITEM_TABS.get(it["id"], "blocks")
     passed = sum(1 for i in items if i["ok"])
     return {"study_id": study_id, "level": level, "element_id": element_id, "items": items,
             "passed": passed, "total": len(items), "ready": passed == len(items)}

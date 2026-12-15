@@ -28,12 +28,13 @@ from __future__ import annotations
 import math
 from datetime import datetime, timezone
 from typing import Any
+from spacecdf_common.physics.constants import R_EARTH_KM as _RE_SHARED_KM
 
 # ---------------------------------------------------------------------------
 # Physical constants
 # ---------------------------------------------------------------------------
 
-R_EARTH_KM = 6371.0
+R_EARTH_KM = _RE_SHARED_KM
 MU_EARTH_KM3S2 = 3.986004418e5  # km^3/s^2
 MU_EARTH_M3S2 = 3.986004418e14  # m^3/s^2
 C_LIGHT_MS = 299_792_458.0

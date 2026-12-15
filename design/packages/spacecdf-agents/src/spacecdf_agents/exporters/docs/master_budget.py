@@ -129,22 +129,27 @@ def _sheet_mass(wb: Workbook, sx: dict, lk: _Lookup, opens: list[list[str]]) -> 
     _total(ws, t, 5, f"=SUM(E2:E{last})" if units else 0)
     _total(ws, t, 8, f"=SUM(H2:H{last})" if units else 0)
     gate = str(ru.get("gate") or "").upper()
-    _total(ws, t + 1, 1, f"System margin at {gate} (%)")
-    _total(ws, t + 1, 8, float(m.get("system_margin_percent") or 0))
-    _total(ws, t + 2, 1, "With system margin (kg)")
-    _total(ws, t + 2, 8, f"=H{t}*(1+H{t + 1}/100)")
-    _total(ws, t + 3, 1, "Harness (kg, roll-up)")
-    _total(ws, t + 3, 8, float(m.get("harness_kg") or 0))
-    _total(ws, t + 4, 1, "Total dry incl. harness (kg, roll-up)")
-    _total(ws, t + 4, 8, float(m.get("total_dry_kg") or 0))
+    # One "mass with margins" (owner ruling 2026-12-14, logic audit P1 and P2): maturity margins,
+    # the harness allowance less the harness already modelled, then the system margin in force.
+    _total(ws, t + 1, 1, "Harness allowance still to add (kg, roll-up)")
+    _total(ws, t + 1, 8, float(m.get("harness_kg") or 0))
+    _total(ws, t + 2, 1, "Nominal dry mass (kg)")
+    _total(ws, t + 2, 8, f"=H{t}+H{t + 1}")
+    held = " (study hold)" if m.get("system_margin_source") == "study_hold" else ""
+    _total(ws, t + 3, 1, f"System margin at {gate}{held} (%)")
+    _total(ws, t + 3, 8, float(m.get("system_margin_percent") or 0))
+    _total(ws, t + 4, 1, "Mass with margins (kg)")
+    _total(ws, t + 4, 8, f"=H{t + 2}*(1+H{t + 3}/100)")
     _total(ws, t + 5, 1, f"Limit (kg, {m.get('limit_source') or 'not set'})")
     _total(ws, t + 5, 8, _f(m.get("limit_kg")))
     _total(ws, t + 6, 1, "Margin to limit (kg)")
-    _total(ws, t + 6, 8, f"=IF(H{t + 5}=\"\",\"\",H{t + 5}-H{t + 2})")
+    _total(ws, t + 6, 8, f"=IF(H{t + 5}=\"\",\"\",H{t + 5}-H{t + 4})")
     _note(ws, t + 8, "Roll-up of the selected equipment (services/rollup.py): leaf units x quantity, maturity margin per "
-                     "unit, then the system margin of the gate (configs/margin_policy.yaml). Roll-up values: "
-                     f"CBE {m.get('cbe_kg')} kg, with maturity {m.get('with_maturity_kg')} kg, with system margin "
-                     f"{m.get('with_system_margin_kg')} kg.")
+                     "unit, the harness allowance (5 % of the mass with maturity margins, less the harness already "
+                     "modelled as units), then the system margin in force at the gate (configs/margin_policy.yaml, or "
+                     f"the study's own hold where larger). Roll-up values: CBE {m.get('cbe_kg')} kg, with maturity "
+                     f"{m.get('with_maturity_kg')} kg, harness modelled {m.get('harness_modelled_kg')} kg, mass with "
+                     f"margins {m.get('with_system_margin_kg')} kg.")
     # by subsystem
     s0 = t + 10
     _headers(ws, s0, ["Subsystem", "CBE (kg)", "With maturity (kg)"])

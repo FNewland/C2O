@@ -46,7 +46,11 @@ async def import_project(request: Request, response: Response,
     from ..logbook.router import _set_cookie
     ident = _person(request)
     try:
-        result = await pf.import_study(doc, person_id=ident.person_id, include_id_map=include_id_map)
+        from ..seats.identity import person as seat_person
+        who = seat_person(request)
+        result = await pf.import_study(doc, person_id=ident.person_id, include_id_map=include_id_map,
+                                       importer={"id": who.id, "name": who.name, "verified": who.verified,
+                                                 "email": who.email})
     except pf.ProjectFileError as e:
         raise HTTPException(e.status, e.message) from e
     if result.get("counts", {}).get("logbook"):

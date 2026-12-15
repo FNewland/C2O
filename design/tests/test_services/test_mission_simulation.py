@@ -140,5 +140,5 @@ async def test_series_bounded_and_energy_conflict(db_factory, study, clean_cache
     codes = [c.code for c in out.conflicts]
     assert "SIM_ENERGY_NEGATIVE" in codes and "SIM_SOC_BELOW_MIN" in codes
     e = next(c for c in out.conflicts if c.code == "SIM_ENERGY_NEGATIVE")
-    assert e.severity == "major" and "raise SA EOL power to" in e.suggested_fix and e.element_ids == ["sa"]
+    assert e.severity == "major" and "raise the array power while sunlit to" in e.suggested_fix and e.element_ids == ["sa"]
     assert out.summary["sim_energy_balance_wh_per_orbit"] < 0

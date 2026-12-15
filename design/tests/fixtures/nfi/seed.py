@@ -335,13 +335,21 @@ async def _s2(api: _Api, seed: NfiSeed) -> None:
                 perf["maturity_category"] = mass_cat[it["name"]]
             if it["name"] in power_cat:
                 perf["power_maturity_category"] = power_cat[it["name"]]
+            # P10 (owner ruling 2026-12-14): how the unit sits in the stack (equipment.yaml ``stack``)
+            stack = it.get("stack") or {}
+            if stack.get("mount_class"):
+                perf["mount_class"] = stack["mount_class"]
+            if stack.get("housed_in"):
+                perf["housed_in"] = stack["housed_in"]
+                perf["housed_offset_mm"] = [float(x) for x in stack.get("offset_mm") or [0, 0, 0]]
+            dims = [float(x) for x in stack["dims_mm"]] if stack.get("dims_mm") else None
             seed.elements[it["name"]] = await api.element(
                 sid, name=it["name"], element_type="component", parent_id=parent["id"],
                 subsystem_domain=sub["domain"], kb_component_id=None if it.get("custom") else it.get("kb"),
                 quantity=int(it.get("qty") or 1), mass_kg=float(it.get("mass_kg") or 0.0),
                 power_avg_w=float(it.get("power_w") or 0.0), trl=it.get("trl"),
                 cost_recurring_keur=it.get("cost_keur"), owner_position=sub.get("seat"),
-                performance=perf or None)
+                performance=perf or None, **({"dimensions_mm": dims} if dims else {}))
     await _accept_all_suggestions(api, sid)
     await _modes(api, seed)
     await _w103_disposal_mode(api, seed)
@@ -432,13 +440,25 @@ async def _s3(api: _Api, seed: NfiSeed) -> None:
     await _s3_icd_inventory(api, seed)
 
 
+#: why the example's stack is approved before every face check passes (shown in the review packs)
+STACK_WAIVER = ("Accepted for the preliminary design: the column fits the internal length. The face items "
+                "(body panels, sun sensor, antenna) keep the knowledge-base envelopes until the supplier "
+                "drawings arrive; their fit and the centre of gravity are rechecked before the CDR.")
+
+
 async def _s4(api: _Api, seed: NfiSeed) -> None:
     sid = seed.study_id
     await api.post(f"/api/studies/{sid}/cdr/propose")
     await api.post(f"/api/studies/{sid}/cdr/accept-all")
     r = await api.call("POST", f"/api/studies/{sid}/stack/auto-place", {}, ok=(200, 409, 422))
     if r and not r.get("detail"):
-        await api.call("POST", f"/api/studies/{sid}/stack/approve", {}, ok=(200, 409, 422))
+        # P10 (owner ruling 2026-12-14): a layout with failed fit checks is approved only with a
+        # recorded waiver. The example's column fits; what still fails is waived with the reason
+        # the team would give at this stage, and the waiver shows in the review packs.
+        failed = [c["id"] for c in ((r.get("proposal") or {}).get("checks") or []) if c.get("status") == "fail"]
+        seed.report["stack_failed_checks"] = failed
+        await api.call("POST", f"/api/studies/{sid}/stack/approve",
+                       {"waiver": STACK_WAIVER} if failed else {}, ok=(200, 409, 422))
     # wave 2 (agent D): the design loop again on the placed stack, before the analyses that read
     # its results, so no run is stale at S4 (its write-back feeds ground, physics and simulation)
     await _s3_design_loop(api, seed)

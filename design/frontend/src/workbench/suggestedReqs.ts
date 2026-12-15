@@ -11,7 +11,6 @@ export const SUGGESTED_REQS: Record<number, Array<{ type: string; text: string; 
   0: [
     { type: 'functional', text: t('The mission shall acquire and deliver [data type] within [timeframe]'), method: 'A' },
     { type: 'performance', text: t('The mission shall operate for a minimum of [N] years'), method: 'A' },
-    { type: 'performance', text: t('The total mission mass shall not exceed [N] kg'), method: 'I' },
     { type: 'interface', text: t('The space segment shall communicate with the ground segment via [band]'), method: 'T' },
     { type: 'regulatory', text: t('The mission shall comply with [ISED/ITU] frequency coordination requirements'), method: 'R' },
     { type: 'regulatory', text: t('The mission shall deorbit within 5 years of end-of-life per ECSS-U-AS-10C'), method: 'A' },
@@ -19,7 +18,10 @@ export const SUGGESTED_REQS: Record<number, Array<{ type: string; text: string; 
   ],
   1: [
     { type: 'functional', text: t('The [system] shall provide [function] during [mode]'), method: 'T' },
-    { type: 'performance', text: t('The [system] mass shall not exceed [N] kg'), method: 'I' },
+    // Owner ruling 2026-12-14 (logic audit P11): a mission has no mass. The limit is on the launch
+    // mass of the spacecraft, stated at space-segment level and verified by test (weighing).
+    { type: 'performance', text: t('The launch mass of the spacecraft shall not exceed [N] kg'), method: 'T' },
+    { type: 'performance', text: t('The [system] mass shall not exceed [N] kg'), method: 'T' },
     { type: 'performance', text: t('The [system] power consumption shall not exceed [N] W average'), method: 'T' },
     { type: 'interface', text: t('The [system] shall interface with [other system] via [interface type]'), method: 'I' },
     { type: 'regulatory', text: t('The [system] shall comply with [ECSS standard] requirements'), method: 'R' },
@@ -27,7 +29,7 @@ export const SUGGESTED_REQS: Record<number, Array<{ type: string; text: string; 
   ],
   2: [
     { type: 'functional', text: t('The [subsystem] shall provide [specific function]'), method: 'T' },
-    { type: 'performance', text: t('The [subsystem] mass shall not exceed [N] kg'), method: 'I' },
+    { type: 'performance', text: t('The [subsystem] mass shall not exceed [N] kg'), method: 'T' },
     { type: 'performance', text: t('The [subsystem] power consumption shall not exceed [N] W'), method: 'T' },
     { type: 'interface', text: t('The [subsystem] shall interface with [other subsystem] via [type]'), method: 'I' },
     { type: 'process', text: t('The [subsystem] shall be reviewed at PDR'), method: 'R' },

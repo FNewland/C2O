@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import math
 from typing import Any
+from spacecdf_common.physics.constants import R_EARTH_KM as _RE_SHARED_KM
 
 PARAMETERS = ("science_target", "compression_ratio", "rate_tier", "imaging_share")
 DEFAULT_MARGIN = 10.0          # % of capacity held back (the negotiation question "with 10 % margin")
@@ -219,10 +220,11 @@ def _energy_inputs(ctx) -> dict | None:
     try:
         from ..routers.gates import study_margin_gate
         from ..routers.modes import _element_modes, _power_sources
-        from .margin_policy import system_margin_percent
+        from .margin_policy import applied_system_margin
         sa, _s1, bat, _s2 = _power_sources(ctx)
         return {"modes": _element_modes(ctx), "sa": sa, "bat": bat,
-                "sys": system_margin_percent(study_margin_gate(ctx.study), "power")}
+                "sys": applied_system_margin(study_margin_gate(ctx.study), "power",
+                                             getattr(ctx.study, "margin_policy", None))["percent"]}
     except Exception:  # noqa: BLE001
         return None
 
@@ -230,7 +232,7 @@ def _energy_inputs(ctx) -> dict | None:
 # ───────────────────────────────────────────────────────────── altitude sweep
 
 def slant_range_km(alt_km: float, el_deg: float) -> float:
-    re_ = 6371.0
+    re_ = _RE_SHARED_KM
     s = math.sin(math.radians(el_deg))
     return -re_ * s + math.sqrt((re_ * s) ** 2 + (re_ + alt_km) ** 2 - re_ ** 2)
 
