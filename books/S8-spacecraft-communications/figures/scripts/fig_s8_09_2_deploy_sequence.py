@@ -21,7 +21,7 @@ bar(2, 30, 31, '', '#c55a11'); ax.text(32.3, 2.18, 'primary circuit, 60 s', font
 bar(2, 31, 32, '', '#b8860b'); ax.text(32.3, 1.82, 'redundant circuit if no microswitch change', fontsize=7, va='center')
 ax.annotate('0x0536: 1 stowed → 2 deployed\n(3 = partial/jammed)', xy=(31, 1), xytext=(35, 1.0), fontsize=7,
             va='center', arrowprops=dict(arrowstyle='->', color='#1f1f1f', lw=0.7))
-bar(0, 31.17, 45, 'S-band SAFE rung on', '#2e7d32'); ax.text(31.2, -0.45, 'first transmission T+31.2 min', fontsize=7, color='#2e7d32')
+bar(0, 31.67, 45, 'S-band SAFE rung on', '#2e7d32'); ax.text(31.7, -0.45, 'first transmission T+31.67 min', fontsize=7, color='#2e7d32')
 ax.axvline(45, color='#6a1b9a', lw=1); ax.text(45.3, 3.5, 'CDS 45 min', color='#6a1b9a', fontsize=7)
 ax.set_xlim(-0.5, 50); ax.set_ylim(-0.9, 4.6); ax.set_yticks([])
 ax.set_xlabel('Time after separation (min)')

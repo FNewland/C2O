@@ -157,9 +157,9 @@ Script: `analysis/ch01_requirements_table.py` (run 2026-12-01; output `analysis/
 | TLE period | 94.49 | min | C | mean motion 15.24 rev/day | sphere at 513 km: 94.74 min (0.25 min, altitude definition, D3) |
 | Receiver energy per orbit / per day | 2.36 / 36.0 | Wh | C | 1.5 W × period, × 24 h | dimensional |
 | Receiver energy per orbit as % of 100 Wh battery | 2.4 | % | C | eps `battery.capacity_wh` 100 | — |
-| HK generation | 1378.5 | bit/s | cfg (ttc.yaml comment) | — | — |
-| HK channel rate | 1588 | bit/s | C | × 255/223 × 1115/1107 | ttc.yaml comment 1588 bit/s |
-| LOW duty for real-time HK | 9.9 | % | C | 1588 / 16 000 | ttc.yaml comment 9.9 % |
+| HK generation | 1759.4 | bit/s | C | Σ 8 L/T over the 11 structures of `telemetry/hk_structures.yaml`, packet = parameters + 19 octets (changed 2026-12-15; was 1378.5 from the `ttc.yaml` comment) | S7 NUMBERS H1a 1759.4 |
+| HK channel rate | 2026 | bit/s | C | × 255/223 × 1115/1107 | S7 H1c 2026.4; the `ttc.yaml` comment's 1588 bit/s follows from its stale 1378.5 |
+| LOW duty for real-time HK | 12.7 | % | C | 2026 / 16 000 | S7 H1d 12.67 %; `ttc.yaml` comment 9.9 % is stale |
 | SID 11 rate | 7.47 | bit/s | C | 28 B / 30 s | manual 7.5 bps |
 | SAFE headroom over SID 11 | 134 | × | C | 1000 / 7.47 | ttc.yaml "134x" |
 | Beacon burst / duty | 0.224 s / 0.747 % | — | C | 28 B at 1 kbit/s per 30 s | ttc.yaml comment 0.75 % |
@@ -382,7 +382,7 @@ Every computed number in `chapters/05_coding_and_framing.md`. Scripts run 2026-1
 
 ### Frame and expansion — `ch05_frame_expansion.py`
 
-Inputs: `rfsim.yaml` `ccsds.tm_frame_length` 1115, `fecf_present`, `rs_enabled`; `ttc.yaml` `tm_rate_tiers`; SRRC 0.35 (`rfsim.yaml` `rrc_rolloff`); 6-byte header, 2-byte FECF, 4-byte ASM (CCSDS132/131); 1378.5 bit/s HK packets (`ttc.yaml` comment).
+Inputs: `rfsim.yaml` `ccsds.tm_frame_length` 1115, `fecf_present`, `rs_enabled`; `ttc.yaml` `tm_rate_tiers`; SRRC 0.35 (`rfsim.yaml` `rrc_rolloff`); 6-byte header, 2-byte FECF, 4-byte ASM (CCSDS132/131); 1759.4 bit/s HK packets (summed from `telemetry/hk_structures.yaml`; changed 2026-12-15 from the 1378.5 of the `ttc.yaml` comment).
 
 | Quantity | Value | Unit | Label | Independent check |
 |---|---|---|---|---|
@@ -395,7 +395,7 @@ Inputs: `rfsim.yaml` `ccsds.tm_frame_length` 1115, `fecf_present`, `rs_enabled`;
 | Symbol rate SAFE / LOW / HIGH | 2310.7 / 36 972.0 / 73 944.0 | sym/s | C | S1 2303.5 / 36 856.4 / 73 712.7 × 1.00314 |
 | Occupied BW SAFE / LOW / HIGH | 3.12 / 49.91 / 99.82 | kHz | C | manual §2.4 3.1 / 49.8 / 99.5 (no ASM) |
 | Frame period SAFE / LOW / HIGH | 8.856 / 0.553 / 0.069 | s | C | 1107 × 8 / rate |
-| HK channel rate (S1 factor / with ASM) | 1587.7 / 1592.7 | bit/s | C | manual's 1588 bit/s |
+| HK channel rate (S1 factor / with ASM) | 2026.4 / 2032.8 | bit/s | C | S7 H1c 2026.4 and Table 5.4 2032.8 |
 | Transition density idle / randomised | 0.040 / 0.498 | — | C | random data limit 0.5 |
 | Header+FECF overhead 1115 B / 223 B | 0.72 / 3.59 | % | C | 8/1115, 8/223 |
 
@@ -733,7 +733,7 @@ Run 2026-12-01, Python 3, numpy/scipy. Labels: C calculated, A assumed, X extens
 | Mismatch no match: 2.50 / 4.81 / 1.71 / 1.23 dB; VSWR 4.9 stowed | dB | C | ch09_body_match.py | | |
 | L-section 9.22 nH, 14.3 pF, Q 1.97; VSWR ≤ 1.40 in 435–438 MHz; BW 10.3 MHz; antenna Q 30; loss 0.21 dB | | C | ch09_body_match.py | [A: inductor Q 50] | ABCD route gives 50.0 + j0.0 Ω |
 | Matched net on other configs: VSWR 3.03 (1.27 dB) wings 0°, 2.85 (1.14) 45°, 1.72 (0.32) 90°, 3.79 (1.80) 25 mm | | C | ch09_body_match.py | | |
-| Deployment 120 J/attempt, 240 J worst = 0.067 Wh = 0.067 % battery; wing 1728 J; knife 0.63 A, 3.16 V; first TX T+31.2 min, 13.8 min short of CDS | | C | ch09_deploy_energy.py | ISIS_ANT 2 W, manual 09_leop, eps.yaml, [A: 5 Ω] | |
+| Deployment 120 J/attempt, 240 J worst = 0.067 Wh = 0.067 % battery; wing 1728 J; knife 0.63 A, 3.16 V; first TX T+31.67 min, 13.33 min short of CDS (V2 H4b timeline; changed 2026-12-15) | | C | ch09_deploy_energy.py | ISIS_ANT 2 W, manual 09_leop, eps.yaml, [A: 5 Ω] | |
 | Problems: see ch09_problems.json | | C | ch09_problems.py | | P9.5 closed form √(2/3) |
 
 ## NUMBERS — Chapter 10 (Patches, helices, horns, arrays)

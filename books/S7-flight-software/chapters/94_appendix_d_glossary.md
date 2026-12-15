@@ -16,6 +16,7 @@ Terms are given as this volume uses them, with the ECSS term first and the NASA 
 | Boot loader | The small program in protected memory that starts after every reset, accepts a restricted command set and boots the application. Ch. 4 | Boot ROM / safe-mode software |
 | Category (software criticality) | ECSS-Q-ST-80C class A to D, assigned by the consequence of failure, that sets the rigour of development and verification. Ch. 2 | Software class (NPR 7150.2D) plus safety-critical determination (NASA-STD-8739.8B) |
 | CADU | Channel access data unit: ASM plus codeblock; 1 279 octets on EOSAT-1. Ch. 5 | — |
+| CANopen | A higher-layer protocol for CAN in which each node exposes an object dictionary, read and written through service data objects (SDOs) and reported cyclically through process data objects (PDOs). S6 gives EOSAT-1's buses the CANopen-based layer of ECSS-E-ST-50-15C as its extension E6. Ch. 4 | — |
 | CDC | Clock-domain crossing: a signal passing between logic driven by different clocks. Ch. 12 | — |
 | CDR | Critical design review. Ch. 2 | CDR |
 | cFS | NASA's core Flight System framework: cFE, OSAL, PSP and applications. Ch. 4, App. E | — |
@@ -26,6 +27,7 @@ Terms are given as this volume uses them, with the ECSS term first and the NASA 
 | COP-1 | Communications operation procedure 1: FOP-1 on the ground and FARM-1 on board, giving reliable, ordered TC delivery. Ch. 5, 11 | — |
 | Coverage, code | Fraction of statements, decisions or conditions of the code exercised by tests. Ch. 13, 15 | Structural coverage |
 | Coverage, functional | Fraction of the scenarios of a declared coverage model exercised by tests. Ch. 13 | — |
+| CSP | CubeSat Space Protocol: a small network layer of addressed nodes and ports spoken by many purchased CubeSat units, with the open implementation libcsp. Ch. 4 | — |
 | CUC | CCSDS unsegmented time code: EOSAT-1 uses 4 coarse and 2 fine octets from J2000. Ch. 7, App. B | — |
 | Design-review finding | A problem in the EOSAT-1 baseline found by this volume's analysis, presented with options; identifier S7-DR-nn. App. F | Review item discrepancy (RID) |
 | EDAC | Error detection and correction: a code on memory words that corrects single-bit and detects double-bit errors. Ch. 10, 13 | ECC |
@@ -57,6 +59,7 @@ Terms are given as this volume uses them, with the ECSS term first and the NASA 
 | OCF | Operational control field of a TM frame, carrying the CLCW. Ch. 5 | — |
 | OSAL | Operating system abstraction layer of cFS. Ch. 4 | — |
 | Packet store (S15) | An on-board buffer of telemetry packets for later downlink. Ch. 10 | Recorder partition |
+| PDO, SDO | Process data object and service data object: the cyclic and the request-and-response data transfers of CANopen. Ch. 4 | — |
 | PDR | Preliminary design review. Ch. 2 | PDR |
 | PIL | Processor-in-the-loop testing: flight binary on an emulated target processor. Ch. 15 | — |
 | Plausibility check | A check that a derived value is physically possible before it is used or acted on. Ch. 14 | Reasonableness check |
@@ -85,4 +88,5 @@ Terms are given as this volume uses them, with the ECSS term first and the NASA 
 | Verification | Confirmation, activity by activity, that each product meets the requirements placed on it. Ch. 15 | Verification |
 | Virtual channel (VC) | A logical channel within a physical link, identified in the frame header. EOSAT-1 TM: VC0 real time, VC1 playback, VC7 idle. Ch. 5 | — |
 | Watchdog | A timer that resets the processor unless software services it in time; EOSAT-1 has a software-serviced 30 s watchdog and a proposed 60 s FPGA watchdog. Ch. 3, 9, 12, 13 | — |
-| XTCE | XML Telemetric and Command Exchange (OMG XTCE, version 1.2): the database format from which flight tables and ground definitions are generated. Ch. 6 | — |
+| Unit description | A data record of a purchased unit's command and telemetry protocol (transport, framing, codes, layouts, timing, transaction patterns) from which a device manager, housekeeping definitions, ground database entries and a simulator stub are generated. Ch. 4, 15 | Electronic data sheet (CCSDS SOIS) |
+| XTCE | XML Telemetric and Command Exchange (OMG XTCE; the EOSAT-1 generator writes the version 1.2 schema, and version 1.3 of July 2025 is the current OMG version): the database format from which flight tables and ground definitions are generated. Ch. 6 | — |

@@ -145,7 +145,7 @@ The two programs use different APIDs, 2 for the boot loader and 1 for the applic
 
 ### 1.3.3 Services, functions and parameters
 
-The application's interface to the ground is defined by four catalogues in the configuration: the telecommand catalogue (`commands/tc_catalog.yaml`), the parameter list (`telemetry/parameters.yaml`, 458 parameters), the event catalogue (`events/event_catalog.yaml`, 155 event types) and the service configuration (`mcs/pus_services.yaml`, 15 services). The monitoring files add 41 S12 definitions and 30 S19 rules (NUMBERS.md inventory).
+The application's interface to the ground is defined by four catalogues in the configuration: the telecommand catalogue (`commands/tc_catalog.yaml`), the parameter list (`telemetry/parameters.yaml`, 459 parameters), the event catalogue (`events/event_catalog.yaml`, 156 event types) and the service configuration (`mcs/pus_services.yaml`, 15 services). The monitoring files add 41 S12 definitions and 30 S19 rules (NUMBERS.md inventory).
 
 **Table 1.3** — EOSAT-1 telecommands by PUS service, and service 8 functions by owning subsystem.
 
@@ -251,11 +251,11 @@ Volatile memory has no configured budget at all. The method is to list every RAM
 > | S19 rules, 32 × 1025 octets | 32 800 | C |
 > | S12 definitions, 64 × 64 octets | 4 096 | A |
 > | S5 event log, 500 × 64 octets | 32 000 | A |
-> | Parameter pool, 458 × 16 octets | 7 328 | A |
+> | Parameter pool, 459 × 16 octets | 7 344 | A |
 > | TM frame queue, 64 × 1115 octets | 71 360 | A |
 > | TC input buffers, 16 × 1024 octets | 16 384 | A |
 > | Scratch RAM window open to S6 | 262 144 | C |
-> | **Total** | **4 227 968 (4.03 MiB)** | |
+> | **Total** | **4 227 984 (4.03 MiB)** | |
 >
 > The total is 1.58 % of 256 MiB, a margin of 98.42 %. Assumed items make up 62.0 % of the total, so the conclusion rests mainly on assumptions; but the kernel allowance would have to grow by a factor of 63.0 before the 50 % PDR margin were used up.
 >
@@ -293,9 +293,9 @@ The duty of a rung of rate $R_{rung}$ is $R_{ch}/R_{rung}$; above 100 % the back
 >
 > *Method.* Apply the two equations above to all SIDs and to the boot set.
 >
-> *Result.* All 11 SIDs generate 1755.4 bit/s, which needs 2021.8 bit/s of channel (overhead factor 1.1518). That is 12.64 % of the LOW rung, 1.58 % of HIGH and 202.2 % of SAFE. The boot set generates 847.7 bit/s, 976.4 bit/s of channel, 97.6 % of SAFE. SID 1 (EPS, 105 octets every second) is 47.9 % of the total on its own (Figure 1.3).
+> *Result.* All 11 SIDs generate 1759.4 bit/s, which needs 2026.4 bit/s of channel (overhead factor 1.1518). That is 12.67 % of the LOW rung, 1.58 % of HIGH and 202.6 % of SAFE. The boot set generates 847.7 bit/s, 976.4 bit/s of channel, 97.6 % of SAFE. SID 1 (EPS, 105 octets every second) is 47.7 % of the total on its own (Figure 1.3).
 >
-> *Check.* Second route: the sum of packet octets times eight divided by intervals, recomputed independently in the chapter script, gives 1755.4 bit/s; the baseline script also packed every structure with the simulator's own `TMBuilder` and counted the emitted octets, with the same result (NUMBERS H1a). Ratio check: HIGH duty is LOW duty divided by 8, the rung ratio.
+> *Check.* Second route: the sum of packet octets times eight divided by intervals, recomputed independently in the chapter script, gives 1759.4 bit/s; the baseline script also packed every structure with the simulator's own `TMBuilder` and counted the emitted octets, with the same result (NUMBERS H1a). Ratio check: HIGH duty is LOW duty divided by 8, the rung ratio.
 >
 > *Sanity check.* A full housekeeping set of under 2 kbit/s is typical for a 6U spacecraft; LOW was chosen as the routine rung for that reason (`ttc.yaml` comment).
 
@@ -303,7 +303,7 @@ The duty of a rung of rate $R_{rung}$ is $R_{ch}/R_{rung}$; above 100 % the back
 
 ![Figure 1.3](figures/out/fig_s7_01_3_hk_per_sid.png)
 
-**Figure 1.3** — Housekeeping generation per SID for EOSAT-1, all 11 structures enabled (1755.4 bit/s). The orange bars are the two SIDs enabled when the application boots; together they fill 97.6 % of the SAFE rung once framed and coded.
+**Figure 1.3** — Housekeeping generation per SID for EOSAT-1, all 11 structures enabled (1759.4 bit/s). The orange bars are the two SIDs enabled when the application boots; together they fill 97.6 % of the SAFE rung once framed and coded.
 
 *[Source: analysis/00_baseline_check.json `per_sid`; figures/scripts/fig_s7_01_3_hk_per_sid.py]*
 
@@ -311,7 +311,7 @@ The boot-set result is a design point the volume returns to in Chapter 5: the ap
 
 > **Design-review finding S7-DR-01. The OBDH manual's telemetry table disagrees with the configured structures.**
 >
-> *Observation.* `manual/04_obdh.md` §5 gives NOMINAL 256-octet packets at 1 Hz (2048 bit/s), SAFE 128 octets at 0.1 Hz (102.4 bit/s) and boot loader 64 octets at 0.01 Hz (5.12 bit/s); §3.5 repeats the 0.1 Hz SAFE rate. The configuration generates 1755.4 bit/s from 11 structures of 29 to 153 octets at intervals of 1 to 60 s, the manual's NOMINAL figure being 16.7 % higher, and the boot-loader beacon is SID 11, 29 octets every 30 s (7.73 bit/s). Comments in `simulation.yaml` and `ttc.yaml` give a third value, 1378.5 bit/s (NUMBERS H1a). No configured mechanism lowers the HK rate on entry to SAFE.
+> *Observation.* `manual/04_obdh.md` §5 gives NOMINAL 256-octet packets at 1 Hz (2048 bit/s), SAFE 128 octets at 0.1 Hz (102.4 bit/s) and boot loader 64 octets at 0.01 Hz (5.12 bit/s); §3.5 repeats the 0.1 Hz SAFE rate. The configuration generates 1759.4 bit/s from 11 structures of 29 to 153 octets at intervals of 1 to 60 s, the manual's NOMINAL figure being 16.4 % higher, and the boot-loader beacon is SID 11, 29 octets every 30 s (7.73 bit/s). Comments in `simulation.yaml` and `ttc.yaml` give a third value, 1378.5 bit/s (NUMBERS H1a). No configured mechanism lowers the HK rate on entry to SAFE.
 >
 > *Options.* (a) Correct the manual to the configuration, which is authoritative (drafting brief §2). (b) Implement the SAFE-mode rate reduction the manual describes, as a mode-dependent HK enable set, and recompute the SAFE-rung duty. (c) Leave both and document the mismatch for training.
 >
@@ -352,7 +352,7 @@ Part I continues with the process that makes software trustworthy (Chapter 2) an
 
 On-board software performs commanding, telemetry, time, autonomy, FDIR, data management and maintenance, and the PUS services of ECSS-E-ST-70-41C expose most of it to the ground. Functions are allocated to FPGA logic when they work on every bit at line rate, need latency below the scheduler's jitter or must survive a processor failure; to processor software when they need context, must act within a pass gap or will change in flight; and to the ground otherwise. Requirements come from the operations concept (ECSS-E-ST-70-11C) and from the subsystems that use the OBSW as a service provider, and each needs a trigger, a number, a configuration state and a verification method.
 
-EOSAT-1's OBSW runs on cold-redundant LEON3FT computers under RTEMS as two programs: a boot loader with APID 2, a beacon and a restricted command set, and an application with APID 1 and 15 services carrying 220 telecommands, 120 of them service 8 functions. A companion FPGA [EXTENSION E-1] holds the link coding and the independent watchdog. At concept level the processor is loaded to 35 % nominal, RAM use is about 4 MiB of 256 MiB and flash use about 14 MiB of 2 GiB; full housekeeping generates 1755.4 bit/s, 12.64 % of the LOW rung, and the boot set fills 97.6 % of the SAFE rung. Two findings were raised: the EMERGENCY-mode load fails the assumed PDR margin (S7-DR-02) and the OBDH manual's telemetry table matches neither the configuration nor its comments (S7-DR-01).
+EOSAT-1's OBSW runs on cold-redundant LEON3FT computers under RTEMS as two programs: a boot loader with APID 2, a beacon and a restricted command set, and an application with APID 1 and 15 services carrying 220 telecommands, 120 of them service 8 functions. A companion FPGA [EXTENSION E-1] holds the link coding and the independent watchdog. At concept level the processor is loaded to 35 % nominal, RAM use is about 4 MiB of 256 MiB and flash use about 14 MiB of 2 GiB; full housekeeping generates 1759.4 bit/s, 12.67 % of the LOW rung, and the boot set fills 97.6 % of the SAFE rung. Two findings were raised: the EMERGENCY-mode load fails the assumed PDR margin (S7-DR-02) and the OBDH manual's telemetry table matches neither the configuration nor its comments (S7-DR-01).
 
 ---
 
@@ -382,7 +382,7 @@ EOSAT-1's OBSW runs on cold-redundant LEON3FT computers under RTEMS as two progr
 
 **1.2** Open answer. Examples: (a) "The OBSW shall issue TM[1,1] within 1 s of receiving a valid telecommand" (T). (b) "The OBSW shall generate every enabled SID at its configured interval with no gap in the packet sequence count over 24 h" (T). (c) "The OBSW shall correct single-bit errors and report double-bit errors in RAM through event and counter 0x0319" (T, A). (d) "From every OBC mode, the safe-mode sequence shall reach the configuration of `manual/08_fdir.md` §3 within N s of the trigger" (T in each mode). (e) "The boot loader shall fit in the 64 KiB `boot_rom` region with at least 25 % margin at CDR" (I).
 
-**1.3** 2673.4 bit/s generation; 3079.1 bit/s channel; LOW duty 19.24 %.
+**1.3** 2677.4 bit/s generation; 3083.7 bit/s channel; LOW duty 19.27 %.
 
 **1.4** Only SID 3 (TCS, 6.7 bit/s) fits; the spare generation is 20.5 bit/s. Duty with SID 3 added: 98.4 %.
 

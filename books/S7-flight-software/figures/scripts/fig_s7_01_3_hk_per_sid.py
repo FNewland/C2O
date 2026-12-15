@@ -15,7 +15,7 @@ for i, r in enumerate(d):
     ax.text(i, r["bps"] + 12, f"{r['bps']:.0f}" if r["bps"] >= 10 else f"{r['bps']:.1f}", ha="center", fontsize=7.5)
 ax.set_xticks(range(len(d))); ax.set_xticklabels(lab, fontsize=7)
 ax.set_ylabel("Generation rate (bit/s)")
-ax.set_title("EOSAT-1 housekeeping, all 11 SIDs: 1755.4 bit/s", fontsize=10.5)
+ax.set_title("EOSAT-1 housekeeping, all 11 SIDs: 1759.4 bit/s", fontsize=10.5)
 ax.grid(axis="x", visible=False)
 from matplotlib.patches import Patch
 ax.legend(handles=[Patch(color=COLORS["accent_2"], label="enabled at application boot (SIDs 1, 11)"),

@@ -1,9 +1,9 @@
 {
   "H1_hk_generation_bps": {
-    "value": 1755.4,
+    "value": 1759.4,
     "unit": "bit/s",
     "inputs": "hk_structures.yaml (11 SIDs, pack formats, intervals); 6+9+2+params+2 octets per packet",
-    "check": "simulator TMBuilder emits 1755.4 bit/s for the same structures; config comment's stale 1378.5 bit/s differs by +376.9",
+    "check": "simulator TMBuilder emits 1759.4 bit/s for the same structures; config comment's stale 1378.5 bit/s differs by +380.9",
     "check_passed": true
   },
   "H1_hk_boot_bps": {
@@ -14,21 +14,21 @@
     "check_passed": true
   },
   "H1_hk_channel_bps": {
-    "value": 2021.8,
+    "value": 2026.4,
     "unit": "bit/s",
     "inputs": "x 1115/1107 frame overhead x 255/223 RS",
     "check": "ratio channel/generation 1.1518 = (1115/1107)(255/223) = 1.1518; the stale comment's 1588/1378.5 = 1.1520 agrees",
     "check_passed": true
   },
   "H1_duty_LOW": {
-    "value": 12.64,
+    "value": 12.67,
     "unit": "% of LOW rung",
     "inputs": "channel bit/s / 16000",
     "check": "HIGH duty 1.58 % = LOW duty / 8 (1.58 %); stale comment states 9.9 %",
     "check_passed": true
   },
   "H1_duty_SAFE": {
-    "value": 202.2,
+    "value": 202.6,
     "unit": "% of SAFE rung",
     "inputs": "channel bit/s / 1000",
     "check": "limiting case: >100 % means full HK cannot be carried at SAFE (O1 Ch. 3: backlog grows and oldest packets drop)",
@@ -128,9 +128,9 @@
   "inventory": {
     "tc_catalog_total": 220,
     "tc_service8": 120,
-    "s12_definitions": 41,
+    "s12_definitions": 38,
     "s19_rules": 30,
-    "events": 155,
+    "events": 156,
     "obcp_limits": {
       "max_procedures": 16,
       "max_steps": 32
@@ -214,9 +214,9 @@
       "sid": 9,
       "name": "PROP",
       "interval_s": 8.0,
-      "param_bytes": 40,
-      "packet_octets": 59,
-      "bps": 59.0,
+      "param_bytes": 44,
+      "packet_octets": 63,
+      "bps": 63.0,
       "pkt_per_s": 0.125
     },
     {

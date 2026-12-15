@@ -48,3 +48,7 @@ Gaps in `sim/` that S8 does not fill (reported to the simulator owner; S8 leaves
 ## 3. What S8 will not build
 
 A full-wave solver (openEMS and NEC exist), a demodulator or decoder (satlink-rx, gr-satellites and `smo_rfsim` exist), or a licensing-form generator (L1's subject).
+
+## 4. Note of 15 December 2026: what the tools would read from the GenCube core
+
+When the tools are built, `rflink`, `antpat` and `spurscan` would read part records for radios and antennas (bands, power steps, supply range, control and data ports, completeness status) and the mission file (orbit, stations, frequencies) from `gencube.core`, imported lazily so that the tools still run on EOSAT-1's configuration without GenCube installed. The link, pattern and spur calculations and the PFD check stay the tools' own. A supply-range check against the bus (finding S8-DR-24) belongs in `rflink`'s interface report as a warning that does not fail the EOSAT-1 example. Nothing was built in this pass.

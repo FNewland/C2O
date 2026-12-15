@@ -44,7 +44,7 @@ Terms are defined as this book uses them. Where ECSS and NASA use different word
 
 **Coding gain.** The reduction in required $E_b/N_0$ that a code provides at a stated error rate. EOSAT-1 credits 7.5 dB for convolutional plus Reed–Solomon coding and 6.0 dB for Reed–Solomon alone.
 
-**Coherent transponder.** A transponder whose downlink frequency is derived from the received uplink frequency by a fixed ratio (221/240 at S-band), enabling two-way Doppler and ranging. EOSAT-1 is non-coherent (E6).
+**Coherent transponder.** A transponder whose downlink frequency is derived from the received uplink frequency by a fixed ratio (221/240 at S-band), enabling two-way Doppler and ranging. EOSAT-1 is non-coherent, with a ranging channel that gives two-way range and no two-way Doppler (E6).
 
 **Compact range.** An antenna range in which a reflector converts a spherical wave into a plane wave over a quiet zone.
 

@@ -27,5 +27,5 @@ Run 2026-12-01, Python 3, numpy/scipy. Labels: C calculated, A assumed, X extens
 | Mismatch no match: 2.50 / 4.81 / 1.71 / 1.23 dB; VSWR 4.9 stowed | dB | C | ch09_body_match.py | | |
 | L-section 9.22 nH, 14.3 pF, Q 1.97; VSWR ≤ 1.40 in 435–438 MHz; BW 10.3 MHz; antenna Q 30; loss 0.21 dB | | C | ch09_body_match.py | [A: inductor Q 50] | ABCD route gives 50.0 + j0.0 Ω |
 | Matched net on other configs: VSWR 3.03 (1.27 dB) wings 0°, 2.85 (1.14) 45°, 1.72 (0.32) 90°, 3.79 (1.80) 25 mm | | C | ch09_body_match.py | | |
-| Deployment 120 J/attempt, 240 J worst = 0.067 Wh = 0.067 % battery; wing 1728 J; knife 0.63 A, 3.16 V; first TX T+31.2 min, 13.8 min short of CDS | | C | ch09_deploy_energy.py | ISIS_ANT 2 W, manual 09_leop, eps.yaml, [A: 5 Ω] | |
+| Deployment 120 J/attempt, 240 J worst = 0.067 Wh = 0.067 % battery; wing 1728 J; knife 0.63 A, 3.16 V; first TX T+31.67 min, 13.33 min short of CDS (V2 H4b timeline; changed 2026-12-15) | | C | ch09_deploy_energy.py | ISIS_ANT 2 W, manual 09_leop, eps.yaml, [A: 5 Ω] | |
 | Problems: see ch09_problems.json | | C | ch09_problems.py | | P9.5 closed form √(2/3) |

@@ -2,7 +2,7 @@
 
 > **Recommended background.** CCSDS 401.0-B-32, *Radio Frequency and Modulation Systems — Part 1*, sections on frequency stability, turnaround ratios and acquisition; ECSS-E-ST-50-02C, *Ranging and Doppler tracking*; JPL DESCANSO Vol. 9, *Autonomous Software-Defined Radio Receivers for Deep Space Applications*; JPL DSN 810-005 Module 214 on pseudo-noise and regenerative ranging; Chapter 7 of Yuen (ed.), *Deep Space Telecommunications Systems Engineering*. Chapter 3 of this book for the uplink budget and Chapter 5 for the telecommand decoder that sits behind the receiver. The ground receiver, its noise and its tracking loops are treated in O2, *Signals from Orbit*.
 
-The transceiver is the box that turns the modem's symbols into a radio-frequency carrier and the antenna's microvolts back into bits. On EOSAT-1 it is a cold-redundant pair of S-band units, each with an always-on receiver tuned to 2025.0 MHz and a switched transmitter at 2200.0 MHz, built in the class of the EnduroSat S-band transceiver that `eps.yaml` uses for its power figures [ES_SBAND]. This chapter is about specifying such a unit: choosing its architecture, setting the receiver's noise figure, sensitivity, dynamic range and acquisition window, specifying the frequency reference and its phase noise, deciding whether the unit must be a coherent transponder, and arranging redundancy so that the spacecraft stays commandable after a failure.
+The transceiver is the box that turns the modem's symbols into a radio-frequency carrier and the antenna's microvolts back into bits. On EOSAT-1 it is a cold-redundant pair of S-band units, each with an always-on receiver tuned to 2025.0 MHz and a switched transmitter at 2200.0 MHz, built in the class of the EnduroSat S-band transceiver that `eps.yaml` uses for its power figures [ES_SBAND]. That part's stated supply range is 11 to 28 V, against a bus that runs from 24.0 to 33.6 V; Section 6.7 treats the mismatch as design-review finding S8-DR-24. This chapter is about specifying such a unit: choosing its architecture, setting the receiver's noise figure, sensitivity, dynamic range and acquisition window, specifying the frequency reference and its phase noise, deciding whether the unit must be a coherent transponder, and arranging redundancy so that the spacecraft stays commandable after a failure.
 
 ## Learning outcomes
 
@@ -13,6 +13,7 @@ By the end of this chapter you will be able to:
 3. Explain coherent transponders, turnaround ranging and two-way Doppler, and decide when a non-coherent transceiver is sufficient.
 4. Specify the frequency reference and estimate the demodulation loss that its phase noise causes.
 5. Evaluate a software-defined radio against a fixed-function radio and design the redundancy of the receive chain.
+6. Read a purchased radio or antenna unit by its interface class (supply range, control bus, data path, RF connector, availability of its interface document) and check it against the spacecraft bus.
 
 ---
 
@@ -184,13 +185,15 @@ The specification that follows is written in the language of the hardware, as a 
 
 A coherent transponder locks its downlink carrier to the received uplink carrier with a fixed ratio. For the 2 GHz band CCSDS401 specifies the turnaround ratio 240/221 [CCSDS401]. The ground then compares its received downlink with its own transmitted uplink, both referenced to the station's hydrogen maser or rubidium standard, and measures the two-way Doppler free of the spacecraft oscillator's error. A non-coherent transceiver generates its downlink from its own reference, and the ground can only measure one-way Doppler corrupted by the spacecraft's oscillator offset and drift.
 
-EOSAT-1's pair is not coherent (finding S8-DR-03). The configured uplink of 2025.0 MHz would give a coherent downlink of 2199.095 MHz, and a coherent 2200.0 MHz downlink would need an uplink of 2025.833 MHz (NUMBERS.md N5). The configured 2200.0 MHz is 905 kHz from the coherent value. Extension E6 therefore treats the unit as a non-coherent transceiver and derives range (telemetry parameter 0x0509) on the ground from GPS-based orbit determination. That is a sound choice for a LEO mission with an on-board GPS receiver, and it removes a coherent loop, a turnaround mode and a ranging channel from the transceiver.
+EOSAT-1's pair is not coherent (finding S8-DR-03). The configured uplink of 2025.0 MHz would give a coherent downlink of 2199.095 MHz, and a coherent 2200.0 MHz downlink would need an uplink of 2025.833 MHz (NUMBERS.md N5). The configured 2200.0 MHz is 905 kHz from the coherent value. Extension E6 therefore treats the unit as a non-coherent transceiver: there is no coherent loop and no two-way Doppler, and range-rate is not a tracking data type for EOSAT-1.
 
-### 6.4.2 What coherent ranging would need
+Ranging is a separate matter. The configuration commands it (`TTC_RANGING_START`, `TTC_RANGING_STOP`), reports it (`ranging_status`, 0x0508) and the flight manual lists ranging for orbit determination. A ranging channel does not depend on carrier coherence. The ranging signal is a modulation: the transceiver demodulates it from the uplink and re-modulates it on its own downlink carrier, so the round-trip time is preserved whatever the ratio of the two carriers. E6 therefore keeps a ranging channel in the non-coherent transceiver, and S5, *Orbit Determination, Control and Propulsion*, uses the resulting two-way range from the five stations in its examples, with GPS as the primary source (S5 extension X2). The slant range in the parameter list (`range_km`, 0x0509) is the ground's product and is marked as ground-derived in the configuration. What a non-coherent ranging channel costs is calibration: the delay through the transceiver enters the range directly and has to be measured before launch and over temperature (§6.4.2). The reference radio class does not advertise a ranging channel, so this is one more function of the generic modem of E7 [TO BE CONFIRMED against the reference transceiver's datasheet].
 
-If a later mission phase or a different mission needed two-way ranging, Worked Example 6.4 shows the changes. The uplink moves to 2025.833 MHz so that 240/221 of it lands on 2200.0 MHz. The receiver's carrier loop drives the transmitter's synthesiser, and its loop bandwidth and the turnaround ratio become part of the downlink phase-noise budget. A ranging channel is added. In a transparent (bent-pipe) transponder the ranging signal on the uplink, tones or a pseudo-noise (PN) code, is demodulated and re-modulated onto the downlink with its noise; in a regenerative transponder the PN code is tracked on board and a clean code is retransmitted, which improves the ranging signal-to-noise ratio [CCSDS414_1; DSN214; ECSS_E50_02].
+### 6.4.2 What coherent operation would add
 
-The accuracy budget has three dominant entries. The PN chip sets the coarse resolution: at an illustrative chip rate of 1 Mchip/s [ASSUMPTION], one chip is 300 m of two-way path, 150 m of one-way range, and the tracking loop divides this by a large factor. The transponder's internal group delay must be calibrated on the ground before launch and over temperature; each nanosecond of uncalibrated delay is 0.150 m of one-way range error. And two-way Doppler converts to range rate at $c/(2f)$ per hertz, 68.1 mm/s per hertz at 2200 MHz. GPS orbit determination for a LEO spacecraft is typically better than ranging from a single station, which is why E6 is the right baseline; ranging becomes valuable when GPS is lost, for independent verification of the orbit, or beyond GPS altitude.
+If a later mission phase or a different mission needed two-way Doppler as well as range, Worked Example 6.4 shows the changes. The uplink moves to 2025.833 MHz so that 240/221 of it lands on 2200.0 MHz. The receiver's carrier loop drives the transmitter's synthesiser, and its loop bandwidth and the turnaround ratio become part of the downlink phase-noise budget. A ranging channel is added. In a transparent (bent-pipe) transponder the ranging signal on the uplink, tones or a pseudo-noise (PN) code, is demodulated and re-modulated onto the downlink with its noise; in a regenerative transponder the PN code is tracked on board and a clean code is retransmitted, which improves the ranging signal-to-noise ratio [CCSDS414_1; DSN214; ECSS_E50_02].
+
+The accuracy budget has three dominant entries. The PN chip sets the coarse resolution: at an illustrative chip rate of 1 Mchip/s [ASSUMPTION], one chip is 300 m of two-way path, 150 m of one-way range, and the tracking loop divides this by a large factor. The transponder's internal group delay must be calibrated on the ground before launch and over temperature; each nanosecond of uncalibrated delay is 0.150 m of one-way range error. And two-way Doppler converts to range rate at $c/(2f)$ per hertz, 68.1 mm/s per hertz at 2200 MHz. The first two entries apply to EOSAT-1's non-coherent ranging channel as they stand; the third needs the coherent pair. GPS orbit determination for a LEO spacecraft is typically better than ranging from a single station, which is why GPS is EOSAT-1's primary source; ranging earns its place when GPS is lost, for independent verification of the orbit, or beyond GPS altitude. S5 assumes 10 m of range noise and a 5 m station bias for it. In transponder delay alone, 5 m of one-way range is 33 ns, so the delay calibration and its drift with temperature have to be held well inside that figure. No delay budget has been made for the reference radio class, and the item stays open between this volume and S5.
 
 *[Source: `analysis/ch06_phase_noise.py` for the frequencies and conversion factors.]*
 
@@ -270,7 +273,7 @@ A software-defined radio can change modulation, rate, coding and even frequency 
 
 Table 6.2 collects the receiver and transceiver requirements that this chapter supports. Each has a verification method that Chapter 14 turns into a test.
 
-**Table 6.2** — EOSAT-1 S-band transceiver specification (receive side and frequency generation).
+**Table 6.2** — EOSAT-1 S-band transceiver specification (receive side, frequency generation and the electrical interface).
 
 | Parameter | Requirement | Basis | Verification |
 |---|---|---|---|
@@ -285,14 +288,58 @@ Table 6.2 collects the receiver and transceiver requirements that this chapter s
 | Phase-noise loss at 4 kbit/s | ≤ 0.2 dB | Section 6.3.2 | Analysis, test |
 | Image rejection | IF chosen so no image falls on 2200 MHz | Section 6.1.1 | Inspection, test |
 | Transmit rejection at receiver port | ≥ 63 dB at 2200 MHz | Section 6.2.4 | Test |
-| Mode | Non-coherent (E6) | N5 | Inspection |
+| Mode | Non-coherent, with a ranging channel (E6) | N5; `tc_catalog.yaml` ranging commands; S5 X2 | Inspection, test |
+| Transponder delay for ranging | calibrated before launch and over temperature; value open | Section 6.4; S5 X2 | Test |
+| Supply voltage | operate over the whole bus range, 24.0 to 33.6 V | `eps.yaml` `soc_0_v`, `soc_100_v`; finding S8-DR-24 | Test |
+| Control and data interface | as S6 and S7 define for EOSAT-1 (CAN bus; CCSDS frames to the FPGA) | S6 E6; S7 E-1; Section 6.7 | Inspection, test |
+| RF connectors | type and gender stated per port in the ICD | Chapter 12 | Inspection |
 | Redundancy | Two units, cold standby, 24 h command-loss switch | `ttc.yaml` | Test |
+
+## 6.7 Radios and antennas as purchased items
+
+The specification of Table 6.2 describes a radio by what it does at its RF ports. A team that buys its radio meets a second description, which decides whether the unit can be connected at all: the supply it accepts, the bus that controls it, the path its data take, its RF connector, and whether its interface control document can be read before purchase. These properties differ far more between products than RF performance does.
+
+### 6.7.1 Interface classes
+
+Table 6.3 lists published headline values for several S-band and X-band radios and two antenna systems. It is a snapshot of vendor pages and datasheets on the dates given in SOURCES.md, taken from a survey made for the author's GenCube project; it is here to show the spread, and a team must read the current datasheet of any unit it considers [GC_UNITS].
+
+**Table 6.3** — Electrical and data interfaces of some purchased radios and antenna systems, as published. No pin assignments are given: those come from the vendor's interface control document.
+
+| Unit | Supply | Control | Data path | RF connector | Interface document |
+|---|---|---|---|---|---|
+| AAC Clyde Space Pulsar STX (S-band transmitter) | 6 to 12 V (5 V alternative); under 5 W | I2C | SPI | SMA | datasheet public, 2021 |
+| GomSpace NanoCom AX2150 (S-band transceiver) | 4.8 to 5.3 V | CAN, I2C or serial, all with CSP | same links | MCX | datasheet and manuals public, 2026 |
+| EnduroSat S-band transceiver (EOSAT-1's reference part) | 11 to 28 V; 1.2 W receiving, 11 W at 33 dBm | two CAN FD ports, vendor variant of CSP | same links | SMP | product page public; datasheet on request |
+| CubeCom XTX (X-band transmitter) | 7 to 20 V; under 15 W | I2C and CAN | LVDS and SpaceWire | not stated | on request |
+| IQ Spacecom XLink-X (X-band transceiver) | 6 to 18 V (28 V option) | Ethernet | Ethernet; SPI over LVDS or RS-422; CCSDS transfer frames | SMP | datasheet public, 2022 |
+| ISISPACE deployable antenna system (UHF and VHF) | 3.3 V (5 V on request); about 2 W for under 3 s per element at release | I2C, with a redundant controller | none (passive RF) | MMCX or SSMCX | datasheet public, 2020 |
+| Anywaves S-band TT&C patch | none (passive) | none | none | SMA | third-party listing |
+
+*[Source: GC_UNITS §4.1, §4.2, which cites each vendor document with its revision and the date read; values marked there as confirmed from the product page or datasheet named. The EnduroSat datasheet was not public and its values are those of the product page.]*
+
+The supply column alone sorts these radios into classes that cannot share a connection. One expects a regulated 5 V rail. Two expect an unregulated battery rail of a two-cell to four-cell pack. One accepts 11 to 28 V. A power system offers one or two of these, so the choice of radio and the choice of bus voltage are one decision, taken with S3, *Spacecraft Power Systems*.
+
+The control column sorts them again. A radio controlled over I2C with a register map, a radio that is a CSP node on CAN, and a radio reached over Ethernet need three different drivers and three different harnesses; S7, *Flight Software*, Chapter 4, treats the protocol families and what a driver for each involves. The data path is often separate from the control path on a high-rate transmitter, with the payload data arriving over SPI, LVDS or Ethernet from the payload processor while housekeeping travels on the control bus. And the antenna release is itself a unit with a supply, a bus address and a deployment current, which Chapter 9 sizes.
+
+The last column sets how early these questions can be answered. Where the interface document is public, the team can check supply, bus, protocol and connector before it commits. Where it comes only on request or under a non-disclosure agreement, the team should ask for it before the trade study closes, since a supply range or a protocol found after purchase is found too late. The books of this series print no vendor pin tables; the pin level belongs in the project's own ICD, written from the vendor's document under the vendor's terms.
+
+### 6.7.2 Reading EOSAT-1's reference part this way
+
+`eps.yaml` names the EnduroSat S-band transceiver as the reference part for EOSAT-1's radio power figures and records its supply range in the same comment: 11 to 28 V. EOSAT-1's bus is the battery rail, 24.0 V at empty to 33.6 V at full charge, with a nominal 28.8 V (`eps.yaml` `soc_0_v`, `soc_100_v`, `voltage_nom`).
+
+**S8-DR-24 — The reference transceiver's stated supply range ends below the top of the bus range.** *Observation.* The stated range of the reference part ends at 28 V. The bus exceeds 28 V whenever the battery is above (28.0 − 24.0)/(33.6 − 24.0) = 41.7 % state of charge on the configuration's linear voltage model, and the nominal bus voltage of 28.8 V is itself 0.8 V above the range. At full charge the bus is 5.6 V, or 20 %, above it. The receiver half of the radio is on the unswitchable line, so the unit sees the bus at every state of charge. *Analysis.* S3 works the power side and finds that the switched transmitter line is both powered and inside the unit's range only between 27.2 V and 28.0 V (S3-DR-29); D2 records the missing voltage entry in the interface requirement (D2-DR-22) and D4 the stress ratio of 1.21 at the 34.0 V over-voltage flag (D4-DR-18). The stated range is a product-page figure; the datasheet, with its absolute maximum input, was not public when this was written [TO BE CONFIRMED against the EnduroSat S-band transceiver datasheet]. *Options.* (1) Obtain the datasheet and ask the supplier whether the unit tolerates the full bus range or is offered with a higher-voltage input. (2) Feed the radio through a regulator or a converter that holds its input inside the range, and carry the converter's loss, its switching frequency (Chapter 13) and its failure modes into the budgets. (3) Choose a radio whose range contains the bus. (4) Choose a bus that the radio accepts, which reopens S3's architecture. *Disposition.* None is chosen. By the author's ruling of 15 December 2026 the mismatch is taught as a design-review finding, in the same way as the thruster's 12 to 28 V range on the same bus (S5; S3-DR-28), and the configuration is left unchanged. *Owner.* S8 for the unit, with S3 for the bus.
+
+The reading shows two more things about the reference part. Its control interface is two CAN FD ports carrying the vendor's variant of CSP, which is neither the CANopen layer that S6 gives EOSAT-1's buses nor the CCSDS frame interface to the FPGA that S7 assumes; and its waveform is GFSK at 10 to 125 kbit/s, which is not the BPSK and QPSK of the configured rate ladder (Chapter 4, extension E7). The reference part therefore anchors mass and power, as `eps.yaml` uses it, and nothing else. A flight project would either adopt the part's interfaces and waveform throughout, changing the ladder, the frame layer and the driver, or specify a radio to Table 6.2 and buy what meets it. A second, buildable example built with GenCube is planned.
+
+A supply range that does not contain the bus is cheap to catch at the review where the unit is chosen: it needs one row in the interface table and one comparison. Problem 9 gives the check for a different bus.
 
 ## Summary
 
 Of the two halves of a small-spacecraft radio, the receiver carries the greater safety weight: it is always on, it must work after any single failure, and every recovery starts with it. For EOSAT-1 its specification follows from the uplink budget and the orbit. With E5's front end the system noise temperature is 649.2 K at the receiver input (728.5 K at the antenna port) and G/T is −25.62 dB/K; the sensitivity at 4 kbit/s is −124.86 dBm, and the signal at 5° is 40.12 dB above it. The receiver must cover ±47.39 kHz of Doppler and ±4.05 kHz of TCXO offset, a window of ±51.44 kHz that the specified ±60 kHz covers with 8.56 kHz of guard at beginning of life and 2.49 kHz after three years of assumed ageing (8.1 and 2.0 kHz with the propagated Doppler of Chapter 2). A carrier loop of about 300 Hz tracks the 705.6 Hz/s Doppler rate with 0.8° of error and holds the loss from the simulator's 10 Hz phase noise to 0.15 dB.
 
-The configured frequency pair is not a 240/221 coherent pair, so EOSAT-1 flies a non-coherent transceiver and determines its orbit from GPS; coherent ranging would need an uplink of 2025.833 MHz and a calibrated transponder delay. Cold redundancy with a 24-hour command-loss switch raises the illustrative 3-year reliability from 0.9488 to 0.99866, provided the switch itself is designed and verified as carefully as the units.
+The configured frequency pair is not a 240/221 coherent pair, so EOSAT-1 flies a non-coherent transceiver and determines its orbit from GPS, with two-way range through a ranging channel as the independent check that the configuration commands and S5 uses; two-way Doppler would need an uplink of 2025.833 MHz, and either form of ranging needs a calibrated transponder delay. Cold redundancy with a 24-hour command-loss switch raises the illustrative 3-year reliability from 0.9488 to 0.99866, provided the switch itself is designed and verified as carefully as the units.
+
+Purchased radios differ more in their electrical and data interfaces than in RF performance: published supply ranges run from a regulated 5 V rail to 11 to 28 V, control buses from I2C to CAN with CSP to Ethernet, and some interface documents are available only on request. EOSAT-1's reference part is stated for 11 to 28 V on a bus that reaches 33.6 V, which is taught as finding S8-DR-24 with no design fix chosen; the part anchors mass and power only.
 
 ## Problems
 
@@ -304,6 +351,7 @@ The configured frequency pair is not a 240/221 coherent pair, so EOSAT-1 flies a
 6. **Ranging error.** The transponder's group delay varies by 3 ns over temperature and is not calibrated. What range error does this cause?
 7. **TCXO ageing.** A TCXO of ±2 ppm ages at 1 ppm per year. After 5 years, what is its offset at 2025 MHz, what window does the receiver need with the overhead-pass Doppler, and what is left of the ±60 kHz window?
 8. **Cold redundancy.** With λ = 5 × 10⁻⁶ per hour, compute the 3-year reliability of one transponder and of the cold-standby pair with perfect switching.
+9. **Supply range.** A 3U spacecraft has a two-cell battery rail of 6.0 to 8.4 V and regulated 3.3 V and 5 V rails. Using the supply column of Table 6.3, say which of the three S-band units could be connected to which rail without a converter. For EOSAT-1's 24.0 to 33.6 V bus, compute the state of charge above which a unit rated to 28 V is outside its range on a linear voltage model.
 
 ### Answers
 
@@ -315,6 +363,7 @@ The configured frequency pair is not a 240/221 coherent pair, so EOSAT-1 flies a
 6. 0.45 m.
 7. 14.18 kHz; 61.56 kHz; the window is exceeded by 1.56 kHz.
 8. 0.8768; 0.9921.
+9. The 6 to 12 V transmitter on the battery rail (6.0 V is at the edge of its range, so the margin at end of discharge must be checked); the 4.8 to 5.3 V transceiver on the regulated 5 V rail; the 11 to 28 V transceiver on none of them. For EOSAT-1: (28.0 − 24.0)/(33.6 − 24.0) = 41.7 %.
 
 *[Source: `analysis/ch06_problems.py`.]*
 
@@ -326,6 +375,7 @@ The configured frequency pair is not a 240/221 coherent pair, so EOSAT-1 flies a
 - [DSN214] JPL, *Pseudo-Noise and Regenerative Ranging*, DSN 810-005 Module 214, Rev. C, 2023.
 - [ECSS_E50_02] ECSS-E-ST-50-02C, *Ranging and Doppler tracking*, 2008.
 - [ES_SBAND] EnduroSat, "S-Band Transceiver" product page.
+- [GC_UNITS] GenCube project, research note 07, *Non-core COTS units: radios, antennas and other units*, 15 December 2026.
 - [GS_AX100] GomSpace, *NanoCom AX100 Datasheet*, Rev. 3.7, 2019.
 - [NASA_SOA9] NASA, *State-of-the-Art of Small Spacecraft Technology*, Chapter 9 "Communications", 2026.
 - [YUEN82] Yuen, J. H. (ed.), *Deep Space Telecommunications Systems Engineering*, JPL Publication 82-76, 1982.

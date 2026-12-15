@@ -64,6 +64,8 @@ r("UHF beacon DC keyed / standby", f"{b['dc_power_w']} / {b['standby_dc_power_w'
 r("Transmitter DC, lower level / NOMINAL", f"{eps['transponder_power_w']} / {eps['transponder_hi_power_w']}", "W", "`eps.yaml`")
 r("Receiver DC (always on, incl. beacon RX)", f"{eps['transponder_rx_power_w']}", "W", "`eps.yaml`: `transponder_rx_power_w`")
 r("Bus voltage, nominal", f"{eps['battery']['voltage_nom']}", "V", "`eps.yaml`: `battery.voltage_nom`")
+r("Bus voltage range, 0 to 100 % state of charge", f"{eps['battery']['soc_0_v']} to {eps['battery']['soc_100_v']}", "V", "`eps.yaml`: `battery.soc_0_v`, `battery.soc_100_v`")
+r("Reference S-band transceiver, stated supply range", "11 to 28", "V", "`eps.yaml` comment on the reference part; vendor product page [ES_SBAND]; ends below the top of the bus range (finding S8-DR-24)")
 r("Heat fraction of `ttc_tx` into node `ttc`", f"{tcs['network']['dissipation']['ttc_tx']['ttc']}", "—", "`tcs.yaml`: `network.dissipation.ttc_tx`")
 r("Command-loss switch timeout", f"{ttc['cmd_loss_switch_timeout_s']}", "s", "`ttc.yaml`")
 r("RSSI degradation threshold", f"{ttc['cmd_loss_rssi_threshold_dbm']}", "dBm", "`ttc.yaml` (finding S8-DR-22)")
@@ -86,7 +88,7 @@ ext = [("E1", "S-band patch", "45.2 × 35.8 mm on RO4003C (εr 3.55, h 1.524 mm)
        ("E3", "Two-patch feed", "SPDT switch, 0.5 dB, OBC selects patch from attitude"),
        ("E4", "Implementation-loss breakdown", "0.5 coax/SMA + 0.5 switch + 0.3 mismatch + 0.7 modem = 2.0 dB"),
        ("E5", "Receiver", f"NF 3.5 dB, T_ant 290 K, 0.5 dB front-end loss → T_sys {des['T_sys_rx_input_K']:.0f} K; sensitivity {des['sensitivity_dbm']:.1f} dBm at 4 kbit/s; max input −50 dBm; acquisition ±60 kHz; TCXO ±2 ppm"),
-       ("E6", "Transponder mode", "non-coherent; range from GPS-based orbit determination"),
+       ("E6", "Transponder mode", "non-coherent transceiver with a ranging channel: two-way range through the transponder, no two-way Doppler; `range_km` is the ground's product"),
        ("E7", "Modem and coding", "CCSDS BPSK/QPSK, conv r = 1/2 K = 7, RS(255,223), randomiser; TC BCH(63,56)"),
        ("E8", "UHF dipole", "half-wave tape-spring dipole, arm 0.170 m, 0.343 m tip to tip, balun, linear (impedance on body: S8-DR-11)"),
        ("E9", "PA operating point", "budgets at 2.0 W; 18.2 % DC-to-RF; 9.0 W heat while transmitting"),

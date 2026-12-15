@@ -16,9 +16,9 @@ Script: `analysis/ch01_requirements_table.py` (run 2026-12-01; output `analysis/
 | TLE period | 94.49 | min | C | mean motion 15.24 rev/day | sphere at 513 km: 94.74 min (0.25 min, altitude definition, D3) |
 | Receiver energy per orbit / per day | 2.36 / 36.0 | Wh | C | 1.5 W × period, × 24 h | dimensional |
 | Receiver energy per orbit as % of 100 Wh battery | 2.4 | % | C | eps `battery.capacity_wh` 100 | — |
-| HK generation | 1378.5 | bit/s | cfg (ttc.yaml comment) | — | — |
-| HK channel rate | 1588 | bit/s | C | × 255/223 × 1115/1107 | ttc.yaml comment 1588 bit/s |
-| LOW duty for real-time HK | 9.9 | % | C | 1588 / 16 000 | ttc.yaml comment 9.9 % |
+| HK generation | 1759.4 | bit/s | C | Σ 8 L/T over the 11 structures of `telemetry/hk_structures.yaml`, packet = parameters + 19 octets (changed 2026-12-15; was 1378.5 from the `ttc.yaml` comment) | S7 NUMBERS H1a 1759.4 |
+| HK channel rate | 2026 | bit/s | C | × 255/223 × 1115/1107 | S7 H1c 2026.4; the `ttc.yaml` comment's 1588 bit/s follows from its stale 1378.5 |
+| LOW duty for real-time HK | 12.7 | % | C | 2026 / 16 000 | S7 H1d 12.67 %; `ttc.yaml` comment 9.9 % is stale |
 | SID 11 rate | 7.47 | bit/s | C | 28 B / 30 s | manual 7.5 bps |
 | SAFE headroom over SID 11 | 134 | × | C | 1000 / 7.47 | ttc.yaml "134x" |
 | Beacon burst / duty | 0.224 s / 0.747 % | — | C | 28 B at 1 kbit/s per 30 s | ttc.yaml comment 0.75 % |

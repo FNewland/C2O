@@ -540,7 +540,7 @@ Word total: chapters 100 500 (5 500 + 7 000 + 7 500 + 7 000 + 6 500 + 7 500 + 6 
 | S2 *Spacecraft Thermal Control* | `ttc` node, radiator, limits | PA dissipation 9.0 W while transmitting (S2, E9); patch temperature range |
 | S3 *Spacecraft Power Systems* | `ttc_rx`/`ttc_tx` lines, load-shed order | DC power by mode (1.5 / 5 / 11 W), conducted-emission limits |
 | S4 *Attitude Determination and Control* | Attitude modes, pointing accuracy, tumble rates | Attitude-dependent margin, patch-switching logic, pointing needs of high-gain options |
-| S5 *Orbit Determination, Control and Propulsion* | GPS-based OD, TLE | Doppler profiles; why EOSAT-1 has no turnaround ranging (E6) |
+| S5 *Orbit Determination, Control and Propulsion* | GPS-based OD, TLE; two-way range through the transponder (S5 X2) | Doppler profiles; the non-coherent ranging channel and its delay calibration (E6 as revised 2026-12-15); thruster emission check received from S5 |
 | S6 *On-board Computers and FPGAs* | FPGA resources, interfaces, clocks | Encoder/decoder placement (E7), clock frequencies for the spur screen |
 | S7 *Flight Software* | TC handling, FDIR, command-loss timer | RF parameters, TX hold, rate-ladder gates as software requirements |
 | P1 *Optical Payloads* | Imager data volume (4 MB image) | Downlink capacity per pass; X-band option for a payload-heavy successor |

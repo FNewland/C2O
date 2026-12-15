@@ -207,7 +207,7 @@ The last step, select and boot, needs a telecommand that EOSAT-1's catalogue doe
 
 The telemetry and telecommand database defines every packet, parameter, calibration and command argument. It is used by the OBSW (to build packets), by the ground (to decode them and to build commands) and by the tests (to check both). If the three copies diverge, the spacecraft and the ground disagree about what the octets mean, which is the Mars Climate Orbiter failure in another form [MCO].
 
-EOSAT-1 holds its database as YAML catalogues in `sim/configs/eosat1/` and generates an XML Telemetric and Command Exchange (XTCE) file from them with `sim/tools/generate_xtce.py`. XTCE is the CCSDS standard format for exchanging such databases [XTCE-OMG], and ECSS-E-ST-70-31C defines the monitoring and control data the ground needs [ECSS-E-70-31]. The generated file carries a header version string that includes the source revision (`xtce/eosat1.xml`, `Header version="1.0+…"`), so a ground system can check that the database it loaded was generated from the same configuration as the software under test. Making the database a single source from which the flight tables, the ground definitions and the test vectors are all generated is the most effective configuration management measure a small team can take; Chapter 6 shows how.
+EOSAT-1 holds its database as YAML catalogues in `sim/configs/eosat1/` and generates an XML Telemetric and Command Exchange (XTCE) file from them with `sim/tools/generate_xtce.py`. XTCE is the Object Management Group's format for exchanging such databases, which CCSDS also publishes [XTCE-OMG], and ECSS-E-ST-70-31C defines the monitoring and control data the ground needs [ECSS-E-70-31]. The generated file carries a header version string that includes the source revision (`xtce/eosat1.xml`, `Header version="1.0+…"`), so a ground system can check that the database it loaded was generated from the same configuration as the software under test. Making the database a single source from which the flight tables, the ground definitions and the test vectors are all generated is the most effective configuration management measure a small team can take; Chapter 6 shows how.
 
 ---
 
@@ -308,7 +308,7 @@ Keys refer to `SOURCES.md`, where each entry gives the full citation, URL and da
 - [ECSS-Q-HB-80-04] ECSS-Q-HB-80-04A, *Software metrication handbook*, 30 March 2011.
 - [ECSS-Q-30-02] ECSS-Q-ST-30-02C, *Failure modes, effects (and criticality) analysis*, 6 March 2009.
 - [ECSS-E-70-31] ECSS-E-ST-70-31C, *Monitoring and control data definition*.
-- [XTCE-OMG] Object Management Group, *XML Telemetric & Command Exchange Format (XTCE)*, Version 1.2. https://www.omg.org/spec/XTCE/1.2
+- [XTCE-OMG] Object Management Group, *XML Telemetric & Command Exchange Format (XTCE)*, Version 1.2 (the schema the EOSAT-1 generator writes), https://www.omg.org/spec/XTCE/1.2; Version 1.3, July 2025, is current, https://www.omg.org/spec/XTCE
 - [NPR-7150] NASA, NPR 7150.2D, *NASA Software Engineering Requirements*, 2022.
 - [NASA-8739.8] NASA-STD-8739.8B, *Software Assurance and Software Safety Standard*, 2022.
 - [NASA-SWEHB] NASA-HDBK-2203, *NASA Software Engineering and Software Assurance Handbook*, Rev. C.

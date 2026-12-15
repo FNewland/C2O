@@ -55,8 +55,8 @@
   "we51_sim_bridge_wraps_packet_not_frame": true,
   "we51_sim_bridge_cltu_octets": 26,
   "we52": {
-    "gen_bps": 1755.4,
-    "param_bps": 1405.8,
+    "gen_bps": 1759.4,
+    "param_bps": 1409.8,
     "header_overhead_pct": 19.9,
     "interleave_depth": 5,
     "cadu_octets": 1279,
@@ -64,37 +64,37 @@
     "data_field_ocf": 1103,
     "cases": {
       "baseline_H1c": {
-        "channel_bps": 2021.8,
+        "channel_bps": 2026.4,
         "duty_pct": {
-          "SAFE": 202.18,
-          "LOW": 12.64,
+          "SAFE": 202.64,
+          "LOW": 12.67,
           "HIGH": 1.58
         },
         "factor": 1.1518
       },
       "with_ASM": {
-        "channel_bps": 2028.1,
+        "channel_bps": 2032.8,
         "duty_pct": {
-          "SAFE": 202.81,
-          "LOW": 12.68,
-          "HIGH": 1.58
+          "SAFE": 203.28,
+          "LOW": 12.7,
+          "HIGH": 1.59
         },
         "factor": 1.1554
       },
       "with_ASM_and_OCF": {
-        "channel_bps": 2035.5,
+        "channel_bps": 2040.1,
         "duty_pct": {
-          "SAFE": 203.55,
-          "LOW": 12.72,
+          "SAFE": 204.01,
+          "LOW": 12.75,
           "HIGH": 1.59
         },
         "factor": 1.1596
       }
     },
-    "frame_rate_method_bps": 2035.5,
+    "frame_rate_method_bps": 2040.1,
     "frame_rate_method_agrees": true,
-    "frames_per_s_ocf": 0.1989,
-    "packets_per_frame_avg": 11.56
+    "frames_per_s_ocf": 0.1994,
+    "packets_per_frame_avg": 11.54
   },
   "we53": {
     "boot_sids": [
@@ -240,10 +240,10 @@
       "sid": 9,
       "name": "PROP",
       "interval_s": 8.0,
-      "param_octets": 40,
-      "packet_octets": 59,
-      "bps": 59.0,
-      "overhead_fraction": 0.3220338983050847
+      "param_octets": 44,
+      "packet_octets": 63,
+      "bps": 63.0,
+      "overhead_fraction": 0.30158730158730157
     },
     {
       "sid": 11,

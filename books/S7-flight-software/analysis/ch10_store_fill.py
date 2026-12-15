@@ -102,7 +102,7 @@ rec("store_partition", round(cap_B / 2**20, 2), "MiB", "capacity_bytes")
 rec("byte_endurance_all_h", round(cap_B / all_rate_B / 3600, 2), "h",
     "if the store were limited by bytes instead of packet count")
 # check: H1a
-assert abs(all_rate_B * 8 - 1755.4) < 0.1
+assert abs(all_rate_B * 8 - 1759.4) < 0.1   # H1a, configuration read 2026-12-15
 
 # Other stores at their worst rates are event driven; give only capacities.
 

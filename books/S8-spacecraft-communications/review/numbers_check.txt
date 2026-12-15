@@ -30,11 +30,24 @@ ch14: NUMBERS value not found verbatim in chapter text 6: 3.00 0.049 0.896 2.862
 ch15: unmatched-in-outputs 1: 15.4
 ch15: NUMBERS value not found verbatim in chapter text 11: −128.0 −12.5 −84.3 −78.9 0.73 1.17 0.75 1.10 0.73 1.17 262.1
 
-Chapter-text decimal numbers checked: 3808; matched to that chapter's own script output (or 00_baseline): 3459
---- 01_spacecraft_radio.md: 3 unmatched
+Chapter-text decimal numbers checked: 3869; matched to that chapter's own script output (or 00_baseline): 3504
+--- 00_front_matter.md: 1 unmatched
+    imager, 12.0 kg dry and 12.378 kg wet, in 
+--- 01_spacecraft_radio.md: 14 unmatched
+    `ttc.yaml` still quotes 1378.5 bit/s, 1588
+   .5 bit/s, 1588 bit/s and 9.9 %, values t
    e `ttc_tx` line as heat, 9.35 W, within 0
+    Its first transmission, 31.67 minutes aft
+   ulator's sequence, comes 13.33 minutes ear
    e ±Z face panels at z = ±0.183 m, the face
    .183 m, the faces of the 0.366 m long axis
+   he turn-on table result (4.5 s for the 1
+   + 30 + 60 + 10 = 1900 s, 31.67 min after s
+   first transmission comes 13.33 min before 
+   ness checklist.  ---  ## 1.4 Reading the
+    from that comment's own 1378.5 bit/s and r
+   gured sequence transmits 13.33 minutes bef
+   puter (not removed).*  **1.4** Redo Tabl
 --- 02_spectrum_frequency_plan.md: 18 unmatched
    through the CCSDS. CCSDS 401.0-B, *Radio F
    y missions | | VHF | 148–150.05 | Space ope
@@ -114,18 +127,17 @@ Chapter-text decimal numbers checked: 3808; matched to that chapter's own script
    -DR-06).  ## Problems  **4.1** Compute t
    2. *Answer: 9.9 kHz.*  **4.2** For SRRC-
    te in a contingency.*  **4.6** A residua
---- 05_coding_and_framing.md: 8 unmatched
+--- 05_coding_and_framing.md: 7 unmatched
    nded background.** CCSDS 131.0-B-6, *TM Sy
    seudo-randomiser); CCSDS 231.0-B-4, *TC Sy
    d Channel Coding*; CCSDS 130.1-G-3, the Gr
-   usekeeping set generates 1378.5 bit/s of pa
    | | 3.0 | 200 000 | 87 | 4.35 × 10⁻⁴ | 5.
    000 | 87 | 4.35 × 10⁻⁴ | 5.76 × 10⁻⁴ | | 
    | | 3.5 | 400 000 | 33 | 8.25 × 10⁻⁵ | 1.
    000 | 33 | 8.25 × 10⁻⁵ | 1.05 × 10⁻⁴ | | 
 --- 06_transceivers.md: 8 unmatched
    nded background.** CCSDS 401.0-B-32, *Radi
-    receive chain.  ---  ## 6.1 Architectur
+   spacecraft bus.  ---  ## 6.1 Architectur
     and the AGC reports, is −82.73 dBm, 42.1 d
    .  At zenith the path is 12.29 dB shorter 
    give ±47.9 kHz and leave 8.1 kHz at the 
@@ -316,7 +328,7 @@ Chapter-text decimal numbers checked: 3808; matched to that chapter's own script
     overhead pass.  ---  ## 14.3 Antenna mea
    e enough (Worked example 14.3); compact r
    n oscillator budget with 8.1 kHz of spar
-   raft for a day.  ---  ## 14.5 EMC test ca
+   ding S8-DR-25).  ---  ## 14.5 EMC test ca
    at closes Worked example 13.4: the ripple
    ened around 2025 MHz and 1575.42 MHz, with t
    nges by no more than the 0.41 dB that the
@@ -359,7 +371,7 @@ Chapter-text decimal numbers checked: 3808; matched to that chapter's own script
    14.6: 0.32 W/m²; 0.18 m. 14.7: 119.1 dB a
    36 856 and 73 713 sym/s. 14.8: theory 7.7
     713 sym/s. 14.8: theory 7.7 × 10⁻⁴ at 7
---- 15_licensing_handover.md: 35 unmatched
+--- 15_licensing_handover.md: 40 unmatched
     first contact.  ---  ## 15.1 From design
    dwidths of Chapter 2 are 2.69, 43.0 and 8
    ) above 25° [ITU_RR, No. 21.16 and Table 2
@@ -376,6 +388,11 @@ Chapter-text decimal numbers checked: 3808; matched to that chapter's own script
    oll reads 26.7, 38.0 and 43.3 dB at 5°, 3
     at Troll reads 49.3 and 65.8 dB against 
    t or a symptom.  ---  ## 15.4 First conta
+   -1's first transmission, 31.67 min after s
+   ion as configured, comes 13.33 min before 
+   d in six windows between 2206.0 and 2387.5 
+   ndows between 2206.0 and 2387.5 MHz off unt
+   ure finding S8-DR-02, to 2205.0 MHz for exa
     a contingency.  ---  ## 15.5 Lessons fro
     the same idea.  ---  ## 15.6 EOSAT-1 han
     PFD from Worked example 15.1; antenna pa
