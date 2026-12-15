@@ -31,7 +31,7 @@ A verification matrix lists each requirement against the methods that will close
 | EPS-R1, R2: EOL orbit-average power ≥ 1.05 × load with one string failed | A, supported by T | Cell lot (T), wings and panels PFM (T), EPS budget (A) | Translated wing I–V (WE14.2) in the Chapter 2/12 budget; ratio ≥ 1.05 (analysis today: 1.64 and 1.42) |
 | EPS-R3: longest-eclipse DoD ≤ 35 % | A, T | Battery PFM capacity (T), budget (A) | Measured capacity in the Chapter 7 sizing; DoD ≤ 35 % (today 13.3 %) |
 | EPS-R4: 16 700 cycles at nominal DoD | A, T | Cell lot life test on samples (T), ageing analysis (A) | Lot life data within the Chapter 6 fit's scatter; capacity criterion WE14.3 |
-| EPS-R5: user interfaces within 24.0–33.6 V | T, R | Units EM and PFM; spacecraft PFM | Every unit performs at 24.0 V and 33.6 V on a bench supply; bus measured in all modes during the DITL |
+| EPS-R5: user interfaces within 24.0–33.6 V | R, then T | Datasheets and ICDs (R); units EM and PFM; spacecraft PFM | Review first: every bought unit's published input range contains the window (rail-user list, Chapter 8 §8.4.4). Then every unit performs at 24.0 V and 33.6 V on a bench supply; bus measured in all modes during the DITL. **Review not passed on two lines (S3-DR-28 thruster, S3-DR-29 S-band transceiver): a unit is not taken above its stated maximum on the bench until its supplier has confirmed what the maximum means** |
 | EPS-R6: one shorted cell keeps the bus above the UV flag | A, T | Simulator (A), battery EM with cell-short emulation (T) | **Not met in the baseline (S3-DR-01)**; re-verify after the cell-count-aware ladder is implemented |
 | EPS-R7: no single EPS failure removes both unswitched lines | R, T | FMECA (R), PDM-B switchover on the spacecraft PFM (T) | FMECA closed; switchover without loss of the computer (S3-DR-14 decides the method) |
 | EPS-R8: LEOP tumbling generation > unswitched load | A, T | Analysis (A), LEOP rehearsal on the simulator (T) | Ratio > 1 (today 1.23) |
@@ -40,7 +40,7 @@ A verification matrix lists each requirement against the methods that will close
 | Over-current trip levels and coordination | A, T | PDM EM and PFM | Each trip within its set point and above inrush (Chapter 10, S3-DR-12) |
 | Bus impedance and stability | A, T | EPS EM | Measured output impedance below the mask of Chapter 9 |
 | Conducted emission and susceptibility | T | Units EM, spacecraft PFM | Within the project's ECSS-E-ST-20-07 tailoring (Chapter 10) |
-| Inhibits, deployment switches, remove-before-flight | I, T | Spacecraft PFM | Inhibit count and function per the launch provider's rules [CDS14.1] |
+| Inhibits, separation switches, remove-before-flight | I, T | Spacecraft PFM | Inhibit count and function per the launch provider's rules [CDS14.1]: RBF pin and three separation switches, one in the battery return (Chapter 7 §7.4.3); battery negative to structure open with all inhibits open (§7.4.5) |
 
 *[Source: Chapter 1 Table 1.2; Chapters 5–12; ECSS-E-ST-10-02 for the method definitions]*
 

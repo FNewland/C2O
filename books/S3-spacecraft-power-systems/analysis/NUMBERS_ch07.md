@@ -58,3 +58,12 @@ P1 1.59/0.795 A, 50 Wh, 12.6 V; P2 28.7 V, 0.56 W; P3 24 µA, 2.7 s; P4 1.33 atm
 ## Assumptions in force (Chapter 7)
 
 - `[ASSUMPTION]` 20 % fade at EOL; heater 50 % duty in the LEOP case; cold case boundaries −10 K (pending S2).
+
+#### Added 2026-12-15 (review against launch specifications and bought-unit data)
+
+| ID | Quantity | Value | Unit | Label | Script / inputs | Independent check |
+|---|---|---|---|---|---|---|
+| N7.30 | Pack nameplate energy by cell arithmetic; excess over 100 Wh | 100.8; 0.8 (0.8 %) | Wh | C | 8 × 3.5 Ah × 3.6 V [GS-cell] | EOSAT1_EXTENSIONS consistency check gives the same 100.8 Wh |
+| N7.31 | 100 Wh figure: note in CDS Rev 14.1 §2.1.5; requirement in the 6U specification §3.1.5 | 100 | Wh | R | [CDS14.1]; [CDS-6U] read by text extraction in the research pass | to be confirmed in the specification and with the launch provider (S3-DR-30) |
+| N7.32 | JSC-20793 propagation-evaluation trigger: battery energy; cell specific energy | 80; 80 | Wh; Wh/kg | R | [JSC-20793D] clause 5.1.5.1, read by text extraction | to be confirmed against Rev. D |
+| N7.33 | Inhibits in the series baseline | RBF pin + 3 separation switches (2 positive, 1 return) | — | R | V2 extension X2; ruling of 2026-12-15 | [NR-NRCSD-S0003] asks three with one in the negative leg (to be confirmed) |

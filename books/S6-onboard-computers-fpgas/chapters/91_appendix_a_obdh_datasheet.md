@@ -24,7 +24,7 @@ This appendix collects every configuration value S6 uses for EOSAT-1's on-board 
 | Design life | 3.0 years | `subsystems/eps.yaml array_losses.design_life_years` |
 | Memory load / dump / check limits | 512 / 1024 / 1048576 bytes | `memory/memory_map.yaml limits (see S6-DR-09, S6-DR-22)` |
 | Thermal node (avionics stack) | 0.35 kg, 900 J/(kg·K) | `subsystems/tcs.yaml network.nodes obc` |
-| Conductance to structure | 0.6 W/K | `subsystems/tcs.yaml network.conductors obc–structure` |
+| Conductance to structure | 0.6 W/K (configured, with no joint design or test behind it; published measurements of spacer-mounted boards are near 0.05 W/K, finding S6-DR-23) | `subsystems/tcs.yaml network.conductors obc–structure` |
 | OBC dissipation in the thermal model | 3.0 W | `subsystems/tcs.yaml network.default_dissipation_w.obc` |
 | OBC survival heater | 4.0 W, ON -10.0 °C / OFF -5.0 °C | `subsystems/tcs.yaml heaters obc` |
 | OBC temperature limits (0x0406) | yellow -10.0 / 60.0, red -20.0 / 70.0 | `mcs/limits.yaml` |
@@ -99,11 +99,11 @@ This appendix collects every configuration value S6 uses for EOSAT-1's on-board 
 | HK store endurance | ≥ 2.5 × 10⁴ P/E cycles | [EXTENSION E3-a] | 5 |
 | TID requirement for OBC parts | ≥ 12 krad(Si) interim; ≥ 14 krad(Si) proposed (S6-DR-12) | [EXTENSION E4] | 1, 3, 7, 14 |
 | SEE parameters | GR712RC SRAM σsat 1.6 × 10⁻⁸ cm²/bit; physics rate per Chapter 7 | [EXTENSION E5]; [Sturesson-2011] | 7, 8 |
-| Buses | dual CAN 1 Mbit/s, ECSS-E-ST-50-15C; RS-422 2 Mbit/s to payload; no SpaceWire | [EXTENSION E6], E6-a…c | 6 |
+| Buses | dual CAN 1 Mbit/s, physical layer and redundancy management of ECSS-E-ST-50-15C, higher layer not defined (to be fixed in the bus ICD); RS-422 2 Mbit/s to payload; no SpaceWire | [EXTENSION E6], E6-a…c | 6 |
 | Oscillator | TCXO, 12 ppm nominal, ±4 ppm (1σ) | [EXTENSION E7]; obdh.yaml | 9 |
 | Payload-interface FPGA | flash FPGA, RTG4 class (US origin; TID > 100 krad(Si), below ECL 5504.2.g; record the maker's ECCN before procurement); 95.94 Mbit/s focal-plane stream | [EXTENSION E8], refined in Ch 10; [RTG4] | 10, 11 |
 | Lab target | Lattice iCE40 UP5K (not flight) | [EXTENSION E9] | 12 |
-| Board | 8-layer PC/104-style board; core supply switched (LDO would exceed 3 W); unit rating −40…+85 °C | [EXTENSION E10, E10-a…d] | 13 |
+| Board | 8-layer PC/104-style board on four corner standoffs; core supply switched (LDO would exceed 3 W); unit rating −40…+85 °C | [EXTENSION E10, E10-a…d] | 13 |
 | Power tree and latch-up protection | per-branch protection below the rail switch | [EXTENSION E11] | 8, 13 |
 | Watchdog timeout (manual) | 10 s; three consecutive resets hold in the bootloader | [MANUAL] manual 04 §2.2 (I2, I3) | 4, 8, 14 |
 | Watchdog window (lab design) | kick valid ≥ 0.5 s after the previous one | [ASSUMPTION] Ch 12 | 12, 14 |

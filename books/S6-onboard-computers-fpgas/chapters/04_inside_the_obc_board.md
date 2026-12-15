@@ -41,7 +41,7 @@ Figure 4.1 shows one of EOSAT-1's two OBC boards as this book builds it around t
 
 **Bus transceivers.** Two CAN transceivers for CAN-A and CAN-B, RS-422 drivers and receivers for point-to-point links to the radio and the payload, and level shifting for SPI, I²C and discrete lines (Chapter 6).
 
-**Power conversion.** Point-of-load converters make the 3.3 V and 1.8 V rails the GR712RC needs [GR712RC] from the battery bus, which runs from 24.0 V to 33.6 V with a nominal 28.8 V (`subsystems/eps.yaml`). The converters sit behind the unswitchable `obc` line, with input filtering, hold-up capacitance and current sensing for latch-up protection (Chapter 8).
+**Power conversion.** Point-of-load converters make the 3.3 V and 1.8 V rails the GR712RC needs [GR712RC] from the battery bus, which runs from 24.0 V to 33.6 V with a nominal 28.8 V (`subsystems/eps.yaml`). The converters sit behind the unswitchable `obc` line, with input filtering, hold-up capacitance and current sensing for latch-up protection (Chapter 8). A computer bought as a stack board is usually fed differently: it takes regulated 3.3 V and 5 V from the stack connector, made by the power board (Chapter 6, §6.8), and has no converter from the battery bus of its own.
 
 **Connector and debug.** Power, the buses, and on the engineering model the debug interface, which must be closed or removed for flight (§4.5).
 

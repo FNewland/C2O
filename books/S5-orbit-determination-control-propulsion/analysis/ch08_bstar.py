@@ -31,7 +31,7 @@ sys.path.insert(0, str(HERE.parent))
 import ch07_odlib as O  # noqa: E402
 
 RHO0 = 0.15696615      # kg/m^2/ER
-M_WET = 12.40
+M_WET = 12.378   # prop.yaml since 2026-12-04 (12.0 kg dry allocation + 0.378 kg iodine)
 
 
 def make(sat0, bstar):
@@ -56,7 +56,7 @@ def main():
     print(f"S1 TLE line 1: ndot/2 = {ndot2:.8f} rev/day^2, B* = {sat.bstar:.3e} 1/ER")
     cda_m = 2 * sat.bstar / RHO0
     print(f"S2 C_D A/m = {cda_m:.3e} m^2/kg -> B = {1/cda_m:.0f} kg/m^2 (configuration 77.9); "
-          f"drag area at C_D 2.2 and 12.40 kg = {cda_m*M_WET/2.2*1e4:.1f} cm^2")
+          f"drag area at C_D 2.2 and {M_WET} kg = {cda_m*M_WET/2.2*1e4:.1f} cm^2")
     r = decay_m_day(sat)
     a_km = 6871.93
     n = 15.24

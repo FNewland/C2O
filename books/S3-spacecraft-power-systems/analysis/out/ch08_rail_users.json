@@ -1,0 +1,77 @@
+{
+ "soc_at_28V_pct": 41.666666666666664,
+ "uv_flag_soc_pct": 45.83333333333331,
+ "bus_at_nominal_eclipse_min_V": 32.31936,
+ "sag_nominal_V": 0.2544444444444444,
+ "soc_at_28V_terminal_nominal_discharge_pct": 44.31712962962963,
+ "users": [
+  {
+   "unit": "Iodine thruster (NPT30-I2 class)",
+   "v_min": 12.0,
+   "v_max": 28.0,
+   "source": "THRUSTME-NPT30",
+   "verdict": "exceeded above V_max",
+   "soc_above_which_exceeded_pct": 41.666666666666664,
+   "excess_at_cap_V": 5.399999999999999,
+   "excess_at_full_V": 5.600000000000001,
+   "excess_at_full_pct_of_max": 20.000000000000004,
+   "line_shed_V": 26.1,
+   "in_range_window_V": [
+    26.1,
+    28.0
+   ],
+   "in_range_window_soc_pct": [
+    21.87500000000001,
+    41.666666666666664
+   ]
+  },
+  {
+   "unit": "S-band transceiver (EnduroSat class)",
+   "v_min": 11.0,
+   "v_max": 28.0,
+   "source": "ES-SBAND",
+   "verdict": "exceeded above V_max",
+   "soc_above_which_exceeded_pct": 41.666666666666664,
+   "excess_at_cap_V": 5.399999999999999,
+   "excess_at_full_V": 5.600000000000001,
+   "excess_at_full_pct_of_max": 20.000000000000004,
+   "line_shed_V": 27.2,
+   "in_range_window_V": [
+    27.2,
+    28.0
+   ],
+   "in_range_window_soc_pct": [
+    33.33333333333332,
+    41.666666666666664
+   ]
+  },
+  {
+   "unit": "Reaction wheel (RW-0.03 class)",
+   "v_min": 3.5,
+   "v_max": 6.0,
+   "source": "RL-RW-ICD",
+   "verdict": "needs a converter"
+  },
+  {
+   "unit": "Star tracker, wide-input build (ST-16RT2 '28 V' option)",
+   "v_min": 9.0,
+   "v_max": 34.0,
+   "source": "RL-ST16-ICD",
+   "verdict": "inside"
+  },
+  {
+   "unit": "GNSS receiver (OEM719 class)",
+   "v_min": 3.135,
+   "v_max": 3.465,
+   "source": "NOVATEL-OEM719",
+   "verdict": "needs a converter"
+  },
+  {
+   "unit": "UHF/VHF transceiver (TRXVU class)",
+   "v_min": 6.5,
+   "v_max": 20.0,
+   "source": "ISIS-TRXVU",
+   "verdict": "needs a converter"
+  }
+ ]
+}

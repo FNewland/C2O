@@ -72,6 +72,9 @@ Every EOSAT-1 value the volume uses, with its source: a configuration file under
 |---|---|---|
 | Thruster class | NPT30-I2-class iodine gridded-ion thruster (RF inductively coupled discharge, two filament neutralisers); reference unit ThrustMe NPT30-I2-1U | CFG `prop.yaml`; [THRUSTME-NPT30]; [RAFALSKYI-2021] |
 | Envelope, wet mass | 96 × 96 × 113 mm (brochure), 1.2 kg | [THRUSTME-NPT30]; V2 owns the 113 mm protrusion |
+| Supply input, published | 12–28 V, 35–65 W total; the `prop` line is fed from the 24.0–33.6 V bus, which is at 28.3 V or more whenever the thruster may be armed | [THRUSTME-NPT30]; CFG `eps.yaml`; finding S5-DR-20 |
+| Data interface | I2C and CAN; the command set and CAN framing are in the maker's interface control document, not public | [SATSEARCH-NPT30]; Chapter 14, §14.8.1 |
+| Controlled-goods and export status | not confirmed; to be confirmed against the Guide entries 1-9.A.4 to 1-9.A.11 and the schedule guidance for item 5504 | Chapter 13, §13.7 |
 | Unit dry mass | 0.82 kg (1.2 − 0.378; maker publishes neither) | [EOSAT1-IODINE] §3.3 |
 | Propellant | iodine, 0.378 kg, solid in a porous matrix (77 cm³ at 4.933 g/cm³) | CFG; [RSC-IODINE]; NUMBERS_ch12 |
 | Unusable residual | 19 g (5 % of the load); arm interlock `prop_min_g` 19 | CFG |
@@ -98,7 +101,7 @@ Every EOSAT-1 value the volume uses, with its source: a configuration file under
 | On-board actions | S19 rules 8001–8006 | CFG `monitoring/s19_rules.yaml` |
 | Module temperature in an arc | 50.6 °C peak with a 1.0 W/K doubler, against +50 °C | [EOSAT1-IODINE] §11.1; finding S5-DR-18 |
 | Wheels | four RW-0.03 class, 30 mN m s and 2 mN m each; 36.7 mN m s about X/Y, 60 mN m s about Z | CFG `aocs.yaml` |
-| Battery | 100 Wh (GomSpace NanoPower BPX class) | CFG `eps.yaml` |
+| Battery | 100 Wh, eight cells in series, 24.0–33.6 V, 28.8 V nominal; `eps.yaml` names a GomSpace NanoPower BPX pack as its basis, and the capacity of that product is to be confirmed against the maker's current datasheet (S3 owns the battery) | CFG `eps.yaml` |
 
 **Table D.4a** — Former baseline: the LMP-103S blowdown module (until 4 December 2026), kept for the worked examples of Chapters 9–16.
 
@@ -113,7 +116,7 @@ Every EOSAT-1 value the volume uses, with its source: a configuration file under
 | Total impulse, firing time | 816 N s (mean Isp), 803 N s (blowdown); 4055 s | NUMBERS_ch12, ch13 |
 | Catalyst bed | 12 W; preheat to 180 °C in 15.5–21.6 min; 50 J/K, 0.0417 W/K | NUMBERS_ch13 |
 | Offset torque | 1.65 mN m at BOL | NUMBERS_ch13; finding S5-DR-10 (closed) |
-| Controlled-goods status | module, ADN and tank would be controlled goods in Canada | Chapter 13, §13.7 |
+| Controlled-goods status | on the screening's reading the module, ADN and tank would be controlled goods in Canada | Chapter 13, §13.7 |
 
 ## D.5 Δv budget and disposal
 

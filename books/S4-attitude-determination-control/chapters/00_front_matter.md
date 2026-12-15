@@ -8,6 +8,12 @@ language: en
 toc: true
 ---
 
+## Notice
+
+<!-- legal-notice:v1 -->
+Notice. This material is provided for education. Its statements about law, licensing, spectrum, export control and other regulatory matters give the author's understanding on the date of writing. They are not legal advice, they are not guaranteed to be correct or current, and no legal or export-control office has reviewed them. Before acting on any of them, read the current text of the law or procedure and confirm with the authority concerned.
+<!-- /legal-notice:v1 -->
+
 # How to Use This Book
 
 This is an open textbook on the attitude and orbit control subsystem (AOCS) of a small spacecraft. It teaches a reader to do the work of an AOCS engineer: write the subsystem's requirements, model the spacecraft's attitude and the torques that disturb it, select and size the sensors and actuators, design the estimator and the control laws, budget the pointing, design the modes and the fault protection, verify all of it on the ground and in simulation, and commission and operate it in orbit. NASA calls the same subsystem ADCS, or GN&C when orbit functions are included; the book uses the ECSS term and gives the NASA equivalents once, in Chapter 1 and in Appendix E.

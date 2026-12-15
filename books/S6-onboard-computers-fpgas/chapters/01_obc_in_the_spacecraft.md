@@ -109,7 +109,7 @@ A verification matrix lists each requirement with its method, the level and stag
 
 ### 1.3.1 OBC-A and OBC-B, the watchdog and the dual CAN bus
 
-EOSAT-1 is a 6U Earth-observation CubeSat of 12.40 kg wet mass, flying an ocean-colour imager from a 513 km sun-synchronous orbit; volume O1 Chapter 2 describes the whole spacecraft. Its data handling subsystem is defined by manual 04 (`manual/04_obdh.md`, document EOSAT1-UM-OBDH-005 Issue 2.0), by the configuration file `subsystems/obdh.yaml` and by the simulator model `obdh_basic.py` that implements them. Figure 1.2 shows the OBC and its neighbours.
+EOSAT-1 is a 6U Earth-observation CubeSat of 12.378 kg wet mass, flying an ocean-colour imager from a 513 km sun-synchronous orbit; volume O1 Chapter 2 describes the whole spacecraft. Its data handling subsystem is defined by manual 04 (`manual/04_obdh.md`, document EOSAT1-UM-OBDH-005 Issue 2.0), by the configuration file `subsystems/obdh.yaml` and by the simulator model `obdh_basic.py` that implements them. Figure 1.2 shows the OBC and its neighbours.
 
 ![Figure 1.2](figures/out/fig_S6_01_2_obc_context.png)
 

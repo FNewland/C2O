@@ -33,7 +33,7 @@ The centralised architecture also concentrates risk. If the OBC hangs, every con
 
 ### 2.1.2 Intelligent subsystems on a shared bus
 
-In a federated architecture each subsystem has its own microcontroller. The power unit regulates its bus and protects its loads, the attitude unit runs its own estimator and control law, the radio handles its own framing, and the OBC supervises: it schedules, stores, forwards commands and collects telemetry over a shared bus. Most commercial CubeSat subsystems are sold this way, with a CAN or I²C interface and a documented command set.
+In a federated architecture each subsystem has its own microcontroller. The power unit regulates its bus and protects its loads, the attitude unit runs its own estimator and control law, the radio handles its own framing, and the OBC supervises: it schedules, stores, forwards commands and collects telemetry over a shared bus. Most commercial CubeSat subsystems are sold this way, with a CAN, I²C or serial interface and a command set of the maker's own. The command set is documented in an interface control document that many makers supply only on request or under a non-disclosure agreement, and no two makers share one, so the OBC's software carries a driver for each unit (Chapter 6, §6.9.3).
 
 The harness shrinks to a bus and power lines, and faults are contained inside each unit: a hung attitude processor does not stop the power unit. The cost moves into integration. Each unit has its own firmware, its own time base and its own failure modes, and the system engineer must specify how they agree on time, how they behave when the bus is silent, and who wins when two of them disagree. The bus itself becomes a shared resource whose failure (a node holding it dominant, a short in the harness) can silence every unit at once, so spacecraft buses are usually duplicated.
 
@@ -276,7 +276,7 @@ The decision is therefore insensitive to the weights. It would change if the req
 
 The NASA state-of-the-art survey of small-spacecraft avionics, revised annually, catalogues commercially offered OBCs and the architectures they support. A few patterns stand out [NASA-SOA-AVIONICS].
 
-- **Form factors.** Stacked printed circuit boards on the PC/104 pattern dominate CubeSats; backplane cards (CompactPCI, SpaceVPX), mezzanines and cable-connected modules appear in larger small spacecraft; hybrids are common (§8.2.2).
+- **Form factors.** Stacked printed circuit boards on the PC/104 pattern dominate CubeSats, though the pattern fixes the outline and the connector and leaves most of the pins to each maker (Chapter 6, §6.8); backplane cards (CompactPCI, SpaceVPX), mezzanines and cable-connected modules appear in larger small spacecraft; hybrids are common (§8.2.2).
 - **Processors.** The catalogue spans commercial microcontrollers (Arm Cortex-M class), FPGA systems-on-chip, application processors (Arm Cortex-A, PowerPC) and radiation-hardened LEON3-FT devices, including boards built on the GR712RC (Table 8-4). Chapter 3 compares them.
 - **Radiation approach.** The survey describes the default approach as commercial processors and memory supported by radiation-hardened functions such as error-correcting codes, watchdog timers, scrubbing and redundancy (§8.2.1). The total ionising dose ratings quoted by vendors run from about 1 krad to 300 krad, with 20, 30 and 100 krad common (Table 8-4).
 - **Buses.** I²C and SPI for short synchronous links, CAN for fieldbus networks, Ethernet, and SpaceWire or SpaceFibre for higher rates (Table 8-2, §8.2.5).

@@ -16,7 +16,7 @@ After working through this chapter you will be able to:
 
 ## 15.1 The rules
 
-Several sets of rules apply to a Canadian-licensed small satellite in low orbit like EOSAT-1, and another to US civil missions.
+Several sets of rules apply to a Canadian-licensed small satellite in low orbit like EOSAT-1, and another to US civil missions. This section paraphrases regulators' texts, and the notice at the front of the book applies to it: the texts themselves are the authority, and a licensee confirms its reading with the regulator.
 
 **IADC.** The Inter-Agency Space Debris Coordination Committee's guidelines, revised in January 2025, ask that a spacecraft in the LEO protected region be removed at the end of its mission with an orbital lifetime "as short as practicable", and in any case no longer than 25 years, and that the probability of successful disposal be at least 90 %, with 99 % as a goal [IADC-2025, §5.3.2]. They also require the passivation of stored energy at the end of the mission, naming propellants and pressurised systems among the sources to be depleted or made safe [IADC-2025, §5.2.1].
 
@@ -24,11 +24,32 @@ Several sets of rules apply to a Canadian-licensed small satellite in low orbit 
 
 **FCC.** The US Federal Communications Commission's Second Report and Order of September 2022 shortened the post-mission disposal period for LEO space stations it authorises to five years, for satellites launched after 29 September 2024, in 47 CFR §25.283(e) [FCC-22-74]. The order ties the end of the mission to the point at which the operator can no longer perform collision avoidance, so a spacecraft that keeps its propellant for avoidance has not ended its mission while it can still use it.
 
-**ISED.** Innovation, Science and Economic Development Canada's decision of April 2026 adopts the same five-year limit for LEO: a spacecraft must de-orbit no later than five years after the end of its operational life (Decision D10), while 25 years remains the limit for MEO and HEO (D13) [ISED-SMSE-009-26]. EOSAT-1 is the Canadian-licensed case, so five years from the end of operations is its target.
+**ISED.** Innovation, Science and Economic Development Canada's decision of April 2026 adopts the same five-year limit for LEO: a spacecraft must de-orbit no later than five years after the end of its operational life (Decision D10), while 25 years remains the limit for MEO and HEO (D13) [ISED-SMSE-009-26]. EOSAT-1 is the Canadian-licensed case, so five years from the end of operations is its target. The decision reaches further into the orbit and propulsion design than its disposal limit. Table 15.1 lists the decisions that do, following the table of L1, *Space Law, Licensing and Export Control* (Chapter 12, Table 12.2), which restates every decision as a requirement with its verification method.
+
+**Table 15.1** — Decisions of SMSE-009-26 that touch the orbit and propulsion design (the author's paraphrase, after L1 Table 12.2).
+
+| Decision | What it asks (paraphrase) | Design quantity it touches | EOSAT-1 |
+|---|---|---|---|
+| D1 | An assessment of planned and operating satellites within 30 km of the proposed orbit; a rideshare applicant updates it if the final orbit differs | Altitude and its neighbours (Chapters 4 and 11) | Not yet run (L1 §12.5) |
+| D4, D5 | Registration with a space situational awareness service for the operational life; current ephemerides and contacts; a contact reachable at all hours | Orbit products (Chapter 8) and conjunction operations (Chapter 11) | Before launch; operations roster |
+| D6, D7 | Collision probability for each satellite over its operational life below 0.001 for objects larger than 10 cm and below 0.01 for smaller ones, with assumptions, methods and tools documented | Cross-section, altitude and time in orbit | Screening passes (L1 §12.5.1); tool run outstanding |
+| D8 | Conjunction assessment and avoidance described through operations and de-orbit, with thresholds; a satellite with limited manoeuvrability describes its alternatives | Thresholds and commitment point (Chapter 11, §11.5) | Procedure exists; finding S5-DR-19 open |
+| D9 | A LEO satellite measures at least 10 cm in its smallest dimension, deployables excluded | Bus envelope | 10.0 cm, at the limit |
+| D10 | De-orbit as soon as practicable and no later than five years after the end of operational life | Disposal orbit and reserve (§15.3) | 513 × 390 km; margin depends on the density model (S5-DR-12) |
+| D11 | At least 90 % probability of successful disposal for each satellite; 99 % encouraged | Reliability of the platform and thruster to the end of the campaign (§15.3.3) | Not demonstrated (L1 §12.4.4) |
+| D13 | MEO and HEO keep the 25-year limit | – | Not applicable |
+| D14 | A satellite deployed above the altitudes of crewed missions demonstrates a collision-avoidance capability | Thrust and warm-up time (Chapter 11, §11.6) | Has propulsion |
+| D15 | A satellite whose apogee is above 600 km carries propulsion able to perform collision avoidance and de-orbit `[ASSUMPTION: paraphrase as read for L1 on 1 December 2026; the threshold and the words "active propulsion" are to be confirmed against the decision text]` | Choice of altitude, or of a thruster | Below 600 km (L1 takes the apogee as 530 km): not required |
+| D16 | Redundant propulsion is not required | Thruster count | One thruster, two neutraliser filaments |
+| D18, D19 | New application requirements apply from publication; the updated conditions of licence bind only satellites launched two years or more after publication, so from 2028 (L1 §12.2.4 discusses the date) | Launch date | Would apply to a new application |
+
+*[Source: [ISED-SMSE-009-26], Decisions D1–D19, through L1 Table 12.2 (decision text read for L1 on 1 December 2026); EOSAT-1 positions from L1 Chapter 12 and this volume's findings]*
+
+D15 is the decision an orbit designer meets first, because it turns 600 km into a design boundary. Below it a Canadian-licensed satellite may fly without a thruster and must then show D10 and D11 by natural decay or a passive device; above it the licence asks for a thruster, and the choice of altitude and the choice of propulsion can no longer be made separately. Section 15.4 takes up what that means for a drag sail. A project also reads the condition of licence that implements D10, whose wording on re-entry differs from the decision's (L1 §12.2.2), and asks ISED in writing where the two leave a doubt.
 
 **NASA.** NASA-STD-8719.14C sets the process for US civil missions: disposal, passivation, casualty risk from re-entering debris, and the analysis that NASA's Debris Assessment Software implements [NASA-STD-8719.14; DAS].
 
-The rules agree on structure and differ in numbers. The five-year limit of the FCC and ISED is the binding one for EOSAT-1, and the IADC's 90 % success probability is the reliability requirement. ESA's Zero Debris Charter sets a direction beyond them, towards leaving no debris in orbit by 2030 [ESA-ZDC]. The context is set out in ESA's annual environment report: around 550 km, the altitude band where EOSAT-1 flies, the number of debris objects able to cause a catastrophic collision is now comparable to the number of active satellites [ESA-SER-2025]. Section 15.7 places EOSAT-1's own timeline against them.
+The rules agree on structure and differ in numbers. The five-year limit of the FCC and ISED is the binding one for EOSAT-1. Its reliability requirement is ISED's Decision D11, a probability of successful disposal of at least 90 % for each satellite with 99 % encouraged, which takes its figure from the IADC guidelines. ESA's Zero Debris Charter sets a direction beyond them, towards leaving no debris in orbit by 2030 [ESA-ZDC]. The context is set out in ESA's annual environment report: around 550 km, the altitude band where EOSAT-1 flies, the number of debris objects able to cause a catastrophic collision is now comparable to the number of active satellites [ESA-SER-2025]. Section 15.7 places EOSAT-1's own timeline against them.
 
 ---
 
@@ -78,9 +99,9 @@ Scenarios 3 to 5 use the NRLMSIS 2.1 global-mean tabulation and the solar-cycle 
 
 *Method.* Δv by vis-viva and by the linearised form; residual lifetime by the orbit-averaged Gauss equations with a step that limits the change in $a$ to 400 m and is at most two days.
 
-*Result.* The disposal Δv is 34.32 m/s impulsive, 35.60 m/s flown as 459 arcs over 30.1 days; the linearised form gives 33.94 m/s. Table 15.1 gives the residual lifetime of the 513 × 390 km orbit, and the natural lifetime from 513 km for comparison.
+*Result.* The disposal Δv is 34.32 m/s impulsive, 35.60 m/s flown as 459 arcs over 30.1 days; the linearised form gives 33.94 m/s. Table 15.2 gives the residual lifetime of the 513 × 390 km orbit, and the natural lifetime from 513 km for comparison.
 
-**Table 15.1** — EOSAT-1 residual lifetime after disposal to 513 × 390 km, and natural lifetime from 513 km, B = 77.9 kg/m².
+**Table 15.2** — EOSAT-1 residual lifetime after disposal to 513 × 390 km, and natural lifetime from 513 km, B = 77.9 kg/m².
 
 | Scenario | 513 × 390 km (years) | 513 km circular (years) | Within 5 years after disposal |
 |---|---|---|---|
@@ -105,9 +126,9 @@ Figure 15.1 extends the table to other target perigees.
 
 The integrations start the 513 × 390 km orbit at the end of the active phase, 2028.63. The 30-day campaign reaches that orbit about 0.08 years later, after lowering the perigee progressively; both effects are small against the spread between the scenarios, and this book does not model them.
 
-Table 15.2 inverts the problem: the perigee each scenario needs for five years, and its Δv.
+Table 15.3 inverts the problem: the perigee each scenario needs for five years, and its Δv.
 
-**Table 15.2** — Target perigee for a five-year residual lifetime, and the disposal Δv, by scenario.
+**Table 15.3** — Target perigee for a five-year residual lifetime, and the disposal Δv, by scenario.
 
 | Scenario | Perigee for 5 years (km) | Δv, impulsive (m/s) | Δv as 20-min arcs (m/s) | Arcs |
 |---|---|---|---|---|
@@ -134,7 +155,7 @@ The former `prop.yaml` stated that 405 km and 30.1 m/s meet five years at solar 
 
 ### 15.3.3 Reliability: disposal success probability of at least 90 %
 
-The IADC guidelines ask for a disposal success probability of at least 90 % [IADC-2025, §5.3.2], and the ISED decision applies a similar test. For a propulsive disposal, success needs the spacecraft to be alive and commandable at the end of its mission, and the disposal to be completed. How the second factor is modelled depends on the propulsion.
+ISED's Decision D11 asks an applicant to show a probability of successful disposal of at least 90 % for each satellite and encourages 99 % [ISED-SMSE-009-26]; the figure is that of the IADC guidelines [IADC-2025, §5.3.2]. L1 (Chapter 12, §12.4.4) builds the reliability block model that an application needs. For a propulsive disposal, success needs the spacecraft to be alive and commandable at the end of its mission, and the disposal to be completed. How the second factor is modelled depends on the propulsion.
 
 A disposal of a few large burns, as the former monopropellant module would have flown, fails if any burn fails: with platform reliability $R_p$ to the end of the mission and $n$ independent burns of success probability $p_b$,
 
@@ -152,9 +173,9 @@ and for a constant failure rate $\lambda$, $R_{prop} = e^{-\lambda T_c}$.
 
 *Method.* The perigee after each sixth of the campaign (76.5 arcs, about 5 days; the same perigees as after each of the former six burns) from vis-viva; the residual lifetime of each partial orbit with the integrator of Worked example 15.1; the required reliabilities from the formulae above.
 
-*Result.* With a platform reliability of 0.95, the propulsion system must survive the 723-hour campaign with probability 0.947 or better, a failure rate below $7.5 \times 10^{-5}$ per hour of campaign; with 0.92 it must reach 0.978 ($3.0 \times 10^{-5}$ per hour). For the former six-burn plan, the same platform reliabilities needed 0.9910 and 0.9963 per burn, and 0.995 per burn with 0.95 gave 0.922. Table 15.3 shows what each completed sixth of the campaign buys.
+*Result.* With a platform reliability of 0.95, the propulsion system must survive the 723-hour campaign with probability 0.947 or better, a failure rate below $7.5 \times 10^{-5}$ per hour of campaign; with 0.92 it must reach 0.978 ($3.0 \times 10^{-5}$ per hour). For the former six-burn plan, the same platform reliabilities needed 0.9910 and 0.9963 per burn, and 0.995 per burn with 0.95 gave 0.922. Table 15.4 shows what each completed sixth of the campaign buys.
 
-**Table 15.3** — Perigee and residual lifetime after $k$ sixths of the disposal campaign (76.5 arcs and about 5 days each; equivalently, $k$ of the former six burns).
+**Table 15.4** — Perigee and residual lifetime after $k$ sixths of the disposal campaign (76.5 arcs and about 5 days each; equivalently, $k$ of the former six burns).
 
 | Sixths completed | Perigee (km) | Exponential, mean (years) | Exponential, 0.35 × mean (years) | NRLMSIS, nominal cycle (years) |
 |---|---|---|---|---|
@@ -184,15 +205,17 @@ A sail's lifetime is harder to predict than a burn's, for reasons of attitude, d
 - **Deployment reliability.** The sail must deploy after years of storage in a stowed state, often as the last act of a spacecraft that may already be failing. Its deployment mechanism counts in the disposal success probability just as burns do.
 - **Collision cross-section.** A large sail increases the area exposed to collision during the decay, which a debris assessment must weigh against the shorter time in orbit.
 
+**A sail alone under the 2026 ISED decision.** Decision D15 ties propulsion to altitude: a satellite whose apogee is above 600 km carries propulsion able to perform collision avoidance and de-orbit (Table 15.1; the wording is marked there as to be confirmed against the decision text). On that reading a drag sail alone can meet the Canadian rule only where the apogee is at or below 600 km. There the applicant still has to show D10's five years and D11's 90 % with the sail in the argument: its deployment reliability after years in storage, its effective area while tumbling, and the larger cross-section it presents to D6's collision-probability limit during the decay. Above 600 km a sail can shorten the decay, but it does not supply the thruster that D15 asks for. CanX-7, which deployed its sails from about 700 km, is the benchmark for the sail model in section 15.6.1; a satellite proposed today for that orbit under a Canadian licence would need propulsion as well, or a waiver agreed with ISED `[ASSUMPTION: the research for this edition records case-by-case waivers as Decision D20; L1 Table 12.2 stops at D19, so the waiver route is to be confirmed against the decision text]`. The updated conditions bind satellites launched from 2028 (D19), so an earlier satellite is held to the conditions of its own licence. EOSAT-1 flies below the boundary. Its thruster is a design choice that the licence does not require, and the sail of Worked example 15.3 would be admissible on altitude grounds. Whether a particular device counts as propulsion for D15 is a question for ISED, to be put in writing.
+
 **Worked example 15.3 — A what-if drag sail on EOSAT-1.**
 
 *Inputs.* A sail of 2.0 m² in 0.3U at 0.25 kg, an ARTICA-class unit [EXTENSION X7, from SST-SOA-13]; EOSAT-1 at end of mission, 12.0 kg dry plus the sail, 12.25 kg; body area 0.070 m² (`prop.yaml`, B = 77.9 kg/m²); $C_D$ = 2.2; effective sail area 0.38, 0.5 or 1.0 times the deployed area; deployment at 513 km at the end of the active phase; circular decay to 150 km with the scenarios of section 15.3.2.
 
 *Method.* Circular decay $da/dt = -\rho\sqrt{\mu a}/B$ with $B = m/(C_D A_{eff})$; bisection on sail area for a five-year lifetime.
 
-*Result.* Table 15.4. With the tumbling factor of 0.5 the sail brings EOSAT-1 down in 0.33 to 1.95 years across the scenarios, inside five years in all of them including the sustained F10.7 = 70 bound. The sail area needed for five years with the tumbling factor is 0.26 m² at the configuration's solar minimum, 0.50 m² in the weak-cycle forecast and 0.70 m² in the sustained-minimum bound.
+*Result.* Table 15.5. With the tumbling factor of 0.5 the sail brings EOSAT-1 down in 0.33 to 1.95 years across the scenarios, inside five years in all of them including the sustained F10.7 = 70 bound. The sail area needed for five years with the tumbling factor is 0.26 m² at the configuration's solar minimum, 0.50 m² in the weak-cycle forecast and 0.70 m² in the sustained-minimum bound.
 
-**Table 15.4** — EOSAT-1 lifetime from 513 km with a 2.0 m² sail, by effective-area factor and scenario (years).
+**Table 15.5** — EOSAT-1 lifetime from 513 km with a 2.0 m² sail, by effective-area factor and scenario (years).
 
 | Effective area | B (kg/m²) | Exponential, mean | Exponential, 0.35 × mean | NRLMSIS, cycle forecast | NRLMSIS, F10.7 = 70 |
 |---|---|---|---|---|---|
@@ -213,9 +236,9 @@ Figure 15.2 plots lifetime against sail area.
 
 *[Source: `figures/scripts/fig_s5_15_2_sail.py`; data from `analysis/ch15_sail_sizing.py`]*
 
-The comparison with the propulsive disposal is in Table 15.5. The sail is less sensitive to the density model, since even a quarter of its area meets five years at the configuration's solar minimum, and it needs no attitude control or propellant reserve. It loses on accommodation: EOSAT-1's 6U layout has no free 0.3U, so the sail would replace something, and on collision cross-section during the decay. The propulsive disposal keeps the spacecraft's options open until late in life, since the same propellant serves collision avoidance until the disposal begins and, with iodine, during and after it.
+The comparison with the propulsive disposal is in Table 15.6. The sail is less sensitive to the density model, since even a quarter of its area meets five years at the configuration's solar minimum, and it needs no attitude control or propellant reserve. It loses on accommodation: EOSAT-1's 6U layout has no free 0.3U, so the sail would replace something, and on collision cross-section during the decay. The propulsive disposal keeps the spacecraft's options open until late in life, since the same propellant serves collision avoidance until the disposal begins and, with iodine, during and after it.
 
-**Table 15.5** — Propulsive disposal and drag sail for EOSAT-1.
+**Table 15.6** — Propulsive disposal and drag sail for EOSAT-1.
 
 | Criterion | Propulsive, 513 × 390 km | Drag sail, 2 m² (what-if) |
 |---|---|---|
@@ -260,7 +283,7 @@ The former monopropellant module shows why the change mattered here. Section 13.
 
 A licence application quotes a lifetime from a recognised tool. NASA's Debris Assessment Software (DAS 3.2.7) implements the NASA-STD-8719.14C checks, including the post-mission orbital lifetime, and is available under a usage agreement [DAS]. ESA's DRAMA suite, available through the Space Debris User Portal after registration, provides lifetime and compliance analysis for ESA projects [ESA-SDUP]. Both should be run with the same inputs as the design team's own analysis, and differences explained.
 
-This book's lifetime analysis uses its own scripts and the `spacecdf-common` disposal module, standing in for `tools/lifetime`, which TOOLS.md proposes as the shared C2O tool for S5, D3 and L2 and which does not exist yet. Section 15.6.1 records the benchmark that tool will carry, and Appendix C lists it with the others. The spread across density models in Table 15.1 (1.46 to 6.59 years for the same orbit) is larger than any difference between well-implemented tools, which is why the scenario and model must be stated with every lifetime.
+This book's lifetime analysis uses its own scripts and the `spacecdf-common` disposal module, standing in for `tools/lifetime`, which TOOLS.md proposes as the shared C2O tool for S5, D3 and L2 and which does not exist yet. Section 15.6.1 records the benchmark that tool will carry, and Appendix C lists it with the others. The spread across density models in Table 15.2 (1.46 to 6.59 years for the same orbit) is larger than any difference between well-implemented tools, which is why the scenario and model must be stated with every lifetime.
 
 ### 15.6.1 Benchmark: CanX-7
 
@@ -291,7 +314,7 @@ The FCC's definition of end of mission adds a timing point for EOSAT-1. The spac
 
 ![Figure 15.3](figures/out/fig_s5_15_3_rules.png)
 
-**Figure 15.3** — EOSAT-1's disposal timeline against the five-year rule of the FCC and ISED and the IADC's 25-year upper bound, with the residual lifetime of the 513 × 390 km disposal orbit in three density scenarios (Table 15.1).
+**Figure 15.3** — EOSAT-1's disposal timeline against the five-year rule of the FCC and ISED and the IADC's 25-year upper bound, with the residual lifetime of the 513 × 390 km disposal orbit in three density scenarios (Table 15.2).
 
 *[Source: `figures/scripts/fig_s5_15_3_rules.py`; values from `analysis/ch15_disposal.py`]*
 
@@ -303,13 +326,13 @@ The disposal Δv is verified by two routes (vis-viva and its linearisation) and 
 
 ## Summary
 
-The IADC guidelines limit LEO post-mission lifetime to 25 years and ask for a 90 % disposal success probability; the FCC and ISED limit it to five years after the end of the mission, and the FCC ties that end to the loss of collision-avoidance capability. EOSAT-1's disposal lowers the perigee from 513 to 390 km, 34.32 m/s impulsive, flown by its iodine thruster as 459 arcs of 20 minutes over 30 days (35.60 m/s), leaving a residual lifetime of 1.46 to 4.18 years with the configuration's exponential atmosphere, but 4.94 to 5.20 years with NRLMSIS 2.1 and the solar-cycle forecast from the end of the active phase, so the five-year margin depends on the model (S5-DR-12); 18 more arcs to 385 km buy it back. With a platform reliability of 0.95 the propulsion system must survive the 723-hour campaign with probability 0.947, and five sixths of the campaign do not meet five years in the scenarios that matter, so an interrupted campaign has to be resumed. A 2 m² drag sail would bring EOSAT-1 down in 0.33 to 1.95 years in every scenario, but needs a 0.3U that the layout does not have. The CanX-7 re-entry is reproduced to within 11 % by a tumbling-plate sail model. The iodine unit is passivated by switching off its heater, power unit and line and latching the inhibit; its residual iodine stays solid at a vapour pressure of a fraction of a kilopascal. The former monopropellant tank would have kept 9.33 bar and 1306 J of pressurant with no way to vent it (S5-DR-13, closed). If the geometric drag area is confirmed, natural decay comes close to the five-year limit on its own, and the disposal design changes.
+The IADC guidelines limit LEO post-mission lifetime to 25 years and ask for a 90 % disposal success probability; the FCC and ISED limit it to five years after the end of the mission, ISED's Decision D11 makes the 90 % a Canadian application requirement for each satellite, and the FCC ties the end of the mission to the loss of collision-avoidance capability. EOSAT-1's disposal lowers the perigee from 513 to 390 km, 34.32 m/s impulsive, flown by its iodine thruster as 459 arcs of 20 minutes over 30 days (35.60 m/s), leaving a residual lifetime of 1.46 to 4.18 years with the configuration's exponential atmosphere, but 4.94 to 5.20 years with NRLMSIS 2.1 and the solar-cycle forecast from the end of the active phase, so the five-year margin depends on the model (S5-DR-12); 18 more arcs to 385 km buy it back. With a platform reliability of 0.95 the propulsion system must survive the 723-hour campaign with probability 0.947, and five sixths of the campaign do not meet five years in the scenarios that matter, so an interrupted campaign has to be resumed. A 2 m² drag sail would bring EOSAT-1 down in 0.33 to 1.95 years in every scenario, but needs a 0.3U that the layout does not have. Under ISED's Decision D15, as read for this edition and still to be confirmed against the decision text, a sail alone is a disposal means only for an apogee at or below 600 km, because above it the licence asks for propulsion. The CanX-7 re-entry is reproduced to within 11 % by a tumbling-plate sail model. The iodine unit is passivated by switching off its heater, power unit and line and latching the inhibit; its residual iodine stays solid at a vapour pressure of a fraction of a kilopascal. The former monopropellant tank would have kept 9.33 bar and 1306 J of pressurant with no way to vent it (S5-DR-13, closed). If the geometric drag area is confirmed, natural decay comes close to the five-year limit on its own, and the disposal design changes.
 
 ## Problems
 
 **15.1** *Disposal Δv.* Compute the perigee-lowering Δv from a 513 km circular orbit to perigees of 350, 390 and 420 km.
 
-**15.2** *Lifetime band.* From Table 15.1, give the range of EOSAT-1's residual lifetime after disposal across the six scenarios, and say which scenario you would quote in a licence application and why.
+**15.2** *Lifetime band.* From Table 15.2, give the range of EOSAT-1's residual lifetime after disposal across the six scenarios, and say which scenario you would quote in a licence application and why.
 
 **15.3** *End of mission.* Using the FCC's definition, when does EOSAT-1's mission end, and by when must it re-enter, if the 30.1-day disposal campaign starts at 2028.63 and passivation follows it?
 
@@ -323,7 +346,7 @@ The IADC guidelines limit LEO post-mission lifetime to 25 years and ask for a 90
 
 **15.8** *Sail or burn for a 3U.* A 4.0 kg 3U at 550 km could either lower its perigee to 390 km or carry a sail. Compute the Δv of the burn and the sail area for five years in the weak-cycle forecast from 2030.0 (factor 0.5, body 0.03 m²).
 
-**15.9** *The reserve policy.* `prop.yaml` keeps 40 m/s for disposal from mid-mission, the arc-flown disposal Δv plus 10 % rounded up. Check the figure, and compute the policy value, in m/s and in arcs, if the disposal were redesigned for the weak-cycle forecast of Table 15.2. What did the former policy of 38 m/s rest on?
+**15.9** *The reserve policy.* `prop.yaml` keeps 40 m/s for disposal from mid-mission, the arc-flown disposal Δv plus 10 % rounded up. Check the figure, and compute the policy value, in m/s and in arcs, if the disposal were redesigned for the weak-cycle forecast of Table 15.3. What did the former policy of 38 m/s rest on?
 
 ## Answers
 
@@ -363,4 +386,5 @@ The IADC guidelines limit LEO post-mission lifetime to 25 years and ask for a 90
 - [MSIS-2.1] Emmert, J. T. et al., "NRLMSIS 2.1: An empirical model of nitric oxide incorporated into MSIS", *J. Geophys. Res.: Space Physics* 127, e2022JA030896, 2022.
 - [NASA-STD-8719.14] NASA, *Process for Limiting Orbital Debris*, NASA-STD-8719.14C, 5 November 2021.
 - [SST-SOA-13] NASA Small Spacecraft Systems Virtual Institute, *State-of-the-Art of Small Spacecraft Technology*, Chapter 13 "Deorbit Systems", 2026.
+- L1, *Space Law, Licensing and Export Control*, Chapter 12 (Table 12.2, the decisions of SMSE-009-26 as requirements).
 - EOSAT-1 configuration: `sim/configs/eosat1/subsystems/prop.yaml`, `orbit.yaml`; `sim/docs/PROPULSION_GUIDE.md`; `design/packages/spacecdf-common/src/spacecdf_common/physics/disposal.py` (MIT).

@@ -936,3 +936,22 @@ Scripts: `ch14_injection_campaign.py` (simulator, seed 20260731, BreakpointManag
 | Bring-up current at 24 V | 0.104 | A | C | 2.49 W | |
 | Problem answers | `results_ch14_problems.json` (14.2: 12.19 h per cycle, 48.7 h; 14.6: 2 302) | | C | | testlevels 12.19 h benchmark |
 | App. B vectors (SEC-DED, CRC, CUC) | Tables B.4–B.7 | – | C | `B_codes.py` | crc_hqx; ch05 codeword assertion |
+
+## Review of 15 December 2026 (GenCube research and owner rulings)
+
+| Quantity | Value | Unit | Label | Inputs | Independent check |
+|---|---|---|---|---|---|
+| S6-DR-23: board rise over structure at 0.6 / 0.30 / 0.05 W/K | 5.0 / 10.0 / 60.0 | K | C | 3 W (`tcs.yaml`); conduction only | `ch13_junction_temp.py`, block S6_DR_23; hand 3/G |
+| S6-DR-23: node time constant at the same conductances | 525 / 1 050 / 6 300 | s | C | 0.35 kg × 900 J/(kg·K) | 315/G |
+| S6-DR-23: predicted hot board; pad-and-vias junction; margin to 110 °C | 33.0 / 38.0 / 88.0; 51.0 / 56.0 / 106.0; 59.0 / 54.0 / 4.0 | °C; °C; K | C | structure at 28 °C (33 − 5); P 1.5 W, θjc 4, θcb 8 K/W | Table 13.2 row at +33 °C gives 51.0 °C |
+| S6-DR-23: configured conductance over measured values | 12 (0.05 W/K); 48 (0.0125 W/K per spacer) | – | C | 0.6 W/K (`tcs.yaml`); [PATADIA], [MINXSS-TB] | 0.6/0.05; 0.6/0.0125 |
+| Published joint values quoted, not computed | 0.26 W/K per screw; about 0.04 W/K two-board stack; 0.05 and 0.011 W/K | W/K | external | [NASA-SOA-THERMAL] Table 7-6; [PATADIA]; [MINXSS-TB] | read by the series research, not re-opened |
+| CAN-H to CAN-L, unpowered, with 2 / 3 / 4 terminators of 120 Ω | 60 / 40 / 30 | Ω | C | parallel resistors | 120/n |
+| I²C pull-ups 2.4, 3.3 and 1.5 kΩ in parallel; sink current to reach 0.4 V at 3.3 V | 721; 4.0 | Ω; mA | C | §6.9.2 | below the 967 Ω bound of §6.3.1; 2.9 V/721 Ω |
+| Problem 6.9: 2.2, 2.4 and 4.7 kΩ in parallel; current; pairs | 922; 3.1; 1 148 / 1 499 / 1 589 | Ω; mA; Ω | C | – | hand, Python one-liner 2026-12-15 |
+| Stack pins fixed by ISO 17981 (stacked style) / left free; pins passed by GC-A | 10 / 94; 16 | – | C | 4 ground + 2 + 2 supply + 2 I²C of 104; GC-A adds 2 CAN, 2 I²C, 2 battery | count of `gc-a.yaml` pins |
+| GC-A limits printed in Table 6.5 | battery 6.0–8.4 V; 5 V ± 5 %; 3.3 V ± 5 %; 2.0 A per pin | – | external | `gc-a.yaml`, 15 December 2026 (tolerances and pin current marked assumed there) | – |
+| Battery classes of §6.8.2 | 3–4.2; 6–8.4; 12–16.8; 24.0–33.6 | V | C | 3.0 to 4.2 V per lithium-ion cell × 1, 2, 4, 8 | `eps.yaml` gives 24.0–33.6 V for EOSAT-1 |
+| Wet mass | 12.378 | kg | CFG | `prop.yaml` since 2026-12-04 (was quoted as 12.40) | series baseline |
+
+No other number of the volume changed. The housekeeping rate of §2.4 (1 737 bit/s) differs from the figures S7 and S8 give for the same traffic and is left for the author's ruling.

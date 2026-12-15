@@ -7,6 +7,12 @@ language: en
 toc: true
 ---
 
+# Notice
+
+<!-- legal-notice:v1 -->
+Notice. This material is provided for education. Its statements about law, licensing, spectrum, export control and other regulatory matters give the author's understanding on the date of writing. They are not legal advice, they are not guaranteed to be correct or current, and no legal or export-control office has reviewed them. Before acting on any of them, read the current text of the law or procedure and confirm with the authority concerned.
+<!-- /legal-notice:v1 -->
+
 # How to Use This Book
 
 This is an open textbook on the computing hardware of a small spacecraft: the on-board computer (OBC) board with its processor, memories, buses and clock, the field-programmable gate arrays (FPGAs) beside it, and the measures that keep all of them working in the radiation of low Earth orbit. It teaches a reader to specify that hardware, design it, analyse it, build it, verify it and hand it over to the people who will program and fly it.
@@ -29,7 +35,7 @@ Every chapter opens with a short introduction and learning objectives and closes
 
 ### The flight example: EOSAT-1
 
-One spacecraft carries the book. EOSAT-1 is a 6U Earth-observation CubeSat, 12.0 kg dry and 12.40 kg wet, in a Sun-synchronous orbit at 513 km and 97.39°, carrying an ocean-colour imager, with a three-year design life that sets the sizing cases and a two-year active phase. It is flown on the open-source simulator and mission control system written by the author, whose configuration defines every EOSAT-1 value this book uses.
+One spacecraft carries the book. EOSAT-1 is a 6U Earth-observation CubeSat, 12.0 kg dry and 12.378 kg wet, in a Sun-synchronous orbit at 513 km and 97.39°, carrying an ocean-colour imager, with a three-year design life that sets the sizing cases and a two-year active phase. It is flown on the open-source simulator and mission control system written by the author, whose configuration defines every EOSAT-1 value this book uses.
 
 Its data handling subsystem is a cold-redundant pair of on-board computers, OBC-A and OBC-B, each with a LEON3-FT processor at 80 MHz, 256 MB of EDAC-protected RAM and 2 GB of flash, on an unswitchable power line, with a hardware watchdog and a dual CAN bus to every other subsystem (manual 04 of the simulator). The configuration describes the computer's behaviour: its modes, watchdog, clock, memory map, telemetry and failure modes. It does not name the parts. Where the book needs a real part it names an openly documented one and marks it [EXTENSION]: the processor is a Frontgrade Gaisler GR712RC run on one core at 80 MHz, the payload interface uses a flash-based radiation-tolerant FPGA of the Microchip RTG4 class, and the laboratory designs target a Lattice iCE40 board, which is not a flight part. The extensions are listed in the volume's `EOSAT1_EXTENSIONS.md` and in Appendix A, and await the author's ruling.
 
@@ -37,7 +43,7 @@ Its data handling subsystem is a cold-redundant pair of on-board computers, OBC-
 
 Every computed number in the book (a margin, a rate, a temperature, a resource count, a reliability) is produced by a Python script in the volume's `analysis/` folder, and the text quotes the script's output. Each number is recorded with its inputs and an independent check (a limiting case, a second method, a published benchmark or a run of the simulator) in the volume's number logs. Inputs are labelled as configuration values, manual values, extensions or assumptions; an assumption is stated in plain words in the text and marked `[ASSUMPTION]`.
 
-Where an analysis exposes a problem in the EOSAT-1 baseline, the book does not change the baseline. It presents the problem as a design-review finding with an identifier S6-DR-nn, its options and its analysis, and leaves the decision to the author. Twenty-two findings are collected in Appendix E. They range from documentation mismatches to behaviour of the integrated simulator that a flight team would want changed: a single CAN bus failure ends in a spacecraft emergency instead of a switch to the other bus (S6-DR-02), the watchdog is held in safe mode (S6-DR-07), and after a reset in the application the simulator waits for the ground instead of booting the application itself (S6-DR-20).
+Where an analysis exposes a problem in the EOSAT-1 baseline, the book does not change the baseline. It presents the problem as a design-review finding with an identifier S6-DR-nn, its options and its analysis, and leaves the decision to the author. Twenty-three findings are collected in Appendix E. They range from documentation mismatches to behaviour of the integrated simulator that a flight team would want changed: a single CAN bus failure ends in a spacecraft emergency instead of a switch to the other bus (S6-DR-02), the watchdog is held in safe mode (S6-DR-07), and after a reset in the application the simulator waits for the ground instead of booting the application itself (S6-DR-20).
 
 Three places where the configuration and the manuals disagree are kept apart as inconsistencies I1 to I3 and used as the series baseline directs: the configuration's 12 ppm clock drift (manual 04 says less than 1 ms per day), the configuration's 30 s watchdog (manual 04 says 10 s), and both reset-counting mechanisms explained.
 

@@ -34,7 +34,7 @@ directly from the configuration.
 
 | Quantity | Value | Unit | Label | Source / note |
 |---|---|---|---|---|
-| Wet mass BOL | 12.40 | kg | CFG | prop.yaml |
+| Wet mass BOL | 12.378 | kg | CFG | prop.yaml since 2026-12-04 (12.40 kg with the former module; Chapter 5's geometry-based cases and the former-module examples keep 12.40 kg) |
 | Ballistic coefficient used by the sim | 77.9 | kg/m² | CFG | prop.yaml comments, manual 07_orbit_ops.md |
 | Drag area implied by B with dry mass and C_D 2.2 | 0.070 | m² | C | 12.0/(2.2 × 77.9); manual quotes ~0.07 m² |
 | AOCS disturbance-model drag area / C_D | 0.06 / 2.2 | m², – | CFG | aocs.yaml disturbances (differs from 0.07, see check below) |
@@ -116,7 +116,7 @@ EOSAT-1 changed on 4 December 2026 from the LMP-103S blowdown module to an NPT30
 | I32 | Module heat while firing | 41 | W | C | ch14_ep_sizing | 60 − 16 − 3 W | simulator peak 50.6 °C [SIM]; finding S5-DR-18 |
 | I33 | Starts at 21.5 / 24 / 18 min arcs | 789 / 707 / 942 | – | C | ch14_ep_sizing | I13 | – |
 | I34 | Partial disposal: arcs and days per sixth | 76.5; 5.0 | –; d | C | ch15_disposal | I7 | perigees identical to the former six burns |
-| I35 | Weak-cycle disposal as arcs; arcs; reserve | 37.02 m/s; 477; 40.72 m/s, 525 arcs | – | C | ch15_disposal, ch15_problems | Table 15.2 | 18 arcs more than 390 km |
+| I35 | Weak-cycle disposal as arcs; arcs; reserve | 37.02 m/s; 477; 40.72 m/s, 525 arcs | – | C | ch15_disposal, ch15_problems | Table 15.3 | 18 arcs more than 390 km |
 | I36 | Required propulsion reliability over the 723 h campaign for P ≥ 0.90, R_p 0.95 / 0.92; λ max | 0.947 / 0.978; 7.5 × 10⁻⁵ / 3.0 × 10⁻⁵ per h | – | C/A | ch15_disposal | R_p [A] | former per-burn 0.9910 / 0.9963 |
 | I37 | Residual iodine vapour pressure at 50 °C after passivation | 0.28 | kPa | C | ch15_disposal | prop.yaml fit | 0.69 MPa threshold |
 | I38 | Reservoir vapour at 110 °C / at melting point; fraction of 0.69 MPa | 10.0 / 12.07 kPa; 1.7 % | – | C | ch16_pressure_levels | prop.yaml fit | not a pressure vessel |
@@ -124,6 +124,19 @@ EOSAT-1 changed on 4 December 2026 from the LMP-103S blowdown module to an NPT30
 | I40 | Life test at flight cadence: cycles, days, firing hours | 1272; 83.5; 424 | –; d; h | C | ch16_problems | 94.5 min per cycle | 3.5 × 120 h, 11.7 × 109 cycles |
 | I41 | Heater left on 10 min per arc at 0.07 mg/s, 848 arcs | 35.6 | g | C | ch16_problems | – | – |
 | I42 | Iodine-unit trade row: Δv from rated 5500 N s at 1165 s on 12.40 kg; time for 5.72 m/s | 452; 87 230 | m/s; s | C | ch13_interfaces | datasheet | NANO R3 431 m/s, 199 383 s |
+
+## Review of 15 December 2026 (GenCube research and owner rulings)
+
+| # | Quantity | Value | Unit | Label | Script | Inputs | Independent check |
+|---|---|---|---|---|---|---|---|
+| R1 | State of charge at which the bus open-circuit voltage is 28.0 V (S5-DR-20) | 41.7 | % | C | hand: (28.0 − 24.0)/(33.6 − 24.0) | `eps.yaml` soc_0_v 24.0, soc_100_v 33.6, linear OCV | 24.0 + 0.417 × 9.6 = 28.0 V |
+| R2 | Bus open-circuit voltage at the 45 % arm interlock; margin over the unit's 28 V | 28.32; +0.32 | V | C | hand: 24.0 + 0.45 × 9.6 | `eps.yaml`; `prop.yaml` arm interlock SoC ≥ 45 % | above the `prop` shed level 26.1 V (`simulation.yaml`), so the interlock, not the shed level, sets the lowest armed voltage |
+| R3 | Excess of the full-charge bus over the unit's published maximum | 5.6 | V | C | 33.6 − 28.0 | `eps.yaml`; [THRUSTME-NPT30] 12–28 V | – |
+| R4 | Change of the geometry-based ballistic coefficients of Table 5.1 if 12.378 kg replaced 12.40 kg | −0.18 | % | C | hand: 12.378/12.40 − 1 | `prop.yaml` | tracking case 21.29 → 21.25 kg/m² |
+| R5 | Drag area equivalent to the TLE's B* at 12.378 kg (was quoted at 12.40 kg) | 7.2 | cm² | C | ch08_bstar S2, rerun 2026-12-15 | M_WET 12.378 | 1.274 × 10⁻⁴ × 12.378/2.2 = 7.17 × 10⁻⁴ m² |
+| R6 | Thresholds quoted from texts, not computed: ISED D6/D7 0.001 and 0.01; D9 10 cm; D11 90 % (99 % encouraged); D15 600 km apogee; launch provider's pressure-vessel definition 20 000 J or 100 psid | – | – | CFG-external | – | [ISED-SMSE-009-26] through L1 Table 12.2; [SPX-RPUG] §5.5 | D15 and the pressure-vessel clause are marked in the text as to be confirmed |
+
+Table 14.5 carries makers' published values only (supply, power, interface, storage pressure); each is listed with its sheet in SOURCES.md and none is computed. Tables 15.1 to 15.5 of earlier logs are Tables 15.2 to 15.6 since this pass, because the ISED decisions table became Table 15.1.
 
 ## Per-chapter numbers (merged 3 December 2026)
 
@@ -442,7 +455,7 @@ Run 2026-12-01, `python3 -I`; sgp4 2.27; simulator propagator imported from `sim
 | Quantity | Value | Unit | Label | Script (item) | Independent check |
 |---|---|---|---|---|---|
 | TLE ndot/2; B* | 1.00e-6 rev/day²; 1.000e-5 ER⁻¹ | – | CFG | ch08_bstar.py S1 | – |
-| B from B*; C_D A/m; drag area at 12.40 kg | 7848 kg/m²; 1.274e-4 m²/kg; 7.2 cm² | – | C | S2 | ρ0 0.15696615 kg/m²/ER |
+| B from B*; C_D A/m; drag area at 12.378 kg | 7848 kg/m²; 1.274e-4 m²/kg; 7.2 cm² | – | C | S2 | ρ0 0.15696615 kg/m²/ER |
 | SGP4 mean-a decay; implied by ndot/2 | −1.453; −0.601 | m/day | C | S3 | same order |
 | Configuration decay; ratio | −37.49; 25.8 | m/day; – | C | S4 | GPS batch k 0.032 → 31 |
 | Equivalent B*; its decay; implied B | 2.5803e-4 ER⁻¹; −37.69 m/day; 304.2 kg/m² | – | C | S5 | run with scaled B* |
@@ -729,13 +742,13 @@ phase 2028.63 (orbit.yaml epoch + 2 yr). Stop altitude 120 km (eccentric integra
 | 15-7 | same, NRLMSIS F10.7 70 sustained | 6.59 / 29.25 | yr | C | D2 | ch05 29.23 natural; prop.yaml 7.2 (not reproduced) |
 | 15-8 | Perigee / Δv for 5 yr: exp min; F140; F70; cycle nominal; weak | 405.7/29.90; 502.4/2.93; 371.6/39.51; 392.1/33.74; 385.2/35.68 | km / m/s | C | D3 | prop.yaml 405 km/30.1 m/s (exp min); 360 km/42.8 m/s (F70, not reproduced) |
 | 15-9 | Extra Δv for weak cycle; with margins | 1.36; 1.57 | m/s | C | D3 − D1; × 1.155 | — |
-| 15-10 | Partial disposal (Table 15.3) | see table | km, yr | C | D4 | k = 6 gives 390.0 km |
+| 15-10 | Partial disposal (Table 15.4) | see table | km, yr | C | D4 | k = 6 gives 390.0 km |
 | 15-11 | Per-burn success for P ≥ 0.9, R_p 1/0.98/0.95/0.92 | 0.98259/0.98591/0.99103/0.99634 | – | C | D5 | (0.9/R_p)^(1/6) |
 | 15-12 | P with p_b 0.995, R_p 0.95 | 0.922 | – | A/C | D5 | — |
 | 15-13 | Pressurant after depletion | 1306 J; 0.933 MPa | — | C | D6 | ch13 13-5 |
 | 15-14 | Natural lifetime with geometric B (from ch05) | 1.35 / 3.87 / 3.30 / 7.99 | yr | C | D7 | ch05 L5 |
 | 15-15 | Disposal scan (Figure 15.1) | see JSON | — | C | `ch15_disposal_scan.py` | 390 km column equals D2 |
-| 15-16 | Sail what-if: lifetimes (Table 15.4) | see table | yr | C | `ch15_sail_sizing.py` → S1 | lifetime ∝ B: 79.5/5.20 = 15.3 = 5.055/0.331 |
+| 15-16 | Sail what-if: lifetimes (Table 15.5) | see table | yr | C | `ch15_sail_sizing.py` → S1 | lifetime ∝ B: 79.5/5.20 = 15.3 = 5.055/0.331 |
 | 15-17 | Sail area for 5 yr (factor 0.5): weak cycle, F70, exp min | 0.50, 0.70, 0.26 | m² | C | S2 | Figure 15.2 crosses 5 yr there |
 | 15-18 | CanX-7: observed; f0.38 690/700/710; f0.5 690/700/710 | 4.92; 4.76/4.91/5.04; 4.39/4.57/4.73 | yr | C | S4 | f0.38 calibrated on CanX-7 (reproduction); f0.5 independent, 4–11 % short |
 | 15-19 | F10.7 at CanX-7 deployment; at 2019.9 | 82.1; 66 | sfu | C | S4 | spacecdf-common model |

@@ -1083,3 +1083,21 @@ Generated tables (`out/ch92_datasheet.md`). Derived values: principal moments 0.
 | D.4 B-dot ω·τ = −k|ω×B|² | relative 2.0e-15; Chapter 9 case m (−0.75, 1.5, −0.5), τ (−4.50, −3.25, −3.00)e-5, ω·τ −6.1250e-6 W |
 | D.5 planar dump, k/ω_B 0.5, 0.91, 2, 4, 20 | eigen 5.518e-4, 1.004e-3, 2.207e-3, 5.915e-4, 1.107e-4; integrated 5.513e-4, 9.890e-4, 1.965e-3 (critical, t e^−λt), 5.915e-4, 1.107e-4 s⁻¹; optimum 4.415e-3 s⁻¹, e-fold 453 s |
 | D.6 Helmholtz d²B/dz² relative at d/R 0.8, 1.0, 1.2 | −0.80, −9.3e-8, +0.71; B0 R = 0.715542 = (4/5)^1.5 |
+
+## Added 2026-12-15 — review against bought-unit data (Chapter 6 §6.6 and related additions)
+
+Values labelled **[published]** were read by text extraction in the research pass of December 2026 and not re-opened here; they are marked "to be confirmed" in the text.
+
+| Quantity | Value | Unit | Inputs | Check |
+|---|---|---|---|---|
+| Mass of anchored trackers and wheels | 1.44 | kg | 2 × 0.35 kg [MDA-NST] + 4 × 0.185 kg [config `aocs.yaml` anchor comment] | 0.70 + 0.74; Table 6.4 gives 0.74 kg for four wheels |
+| Configured AOCS node; excess of the above over it | 0.9; 0.54 (60 %) | kg | [config `tcs.yaml` node `aocs`]; S1 mass table 0.90 kg | 1.44 − 0.90; finding S4-DR-30 |
+| Heat flux through the feet of the anchored wheel class | 7.7 | kW m⁻² | 1.0 W / 130 mm² [published, RL-RW-ICD] | 1.0 / 130 × 10⁻⁶ = 7692 W m⁻² |
+| Current at 5 V for FINE_POINT power through a converter | 2.64 | A | 15 W [config] × 0.88 (S3 EXT-S3-08) / 5 V | S3 Chapter 10 gets the same 2.64 A for a 15 W line |
+| Four wheels, return to structure | 250 kΩ; 160 nF | | 1 MΩ / 4; 4 × 4 × 10 nF [published, RL-RW-ICD] | S3 Chapter 10 §10.4.4 uses the same values |
+| Export-list figure for star trackers; anchor tracker | 20; 6 cross, 40 roll (1σ) | arcsec | [published, GAC-ECL-GUIDE item 1-7.A.4, EU-2021-821 7A004]; [MDA-NST] | L1 Chapter 8 Table 8.1 states the same comparison |
+| Problem 11.9: estimator line; AKE RSS; 3σ per axis; radial; margin | 8.02″; 23.50″; 0.0196°; 0.0277°; 45 % | | 4.81 × 10/6; RSS with the other lines of Table 11.1 unchanged; 30″ 3σ [published, AAC-ST200] | with 4.81″ the same sum gives 22.60″ (Table 11.1) |
+| Residual dipole of two nanosatellites: as delivered; after deperm; torquers on | 142, 80; 4, 17; about 580 | mA m² | [published, INTA-ANSER] | configured 11.2 mA m² is in the demagnetised range |
+| Worst-case torque at ten times the configured dipole | 5.5 | µN m | 0.112 A m² × 49.5 µT (H3) | 10 × 0.553 µN m |
+| Thrust-misalignment torque at S1's offset | 4.2 µN m; 5.1 mN m s per 20-min arc | | 0.80 mN × 5.26 mm; × 1200 s | configured 5.0 mm gives 4.0 µN m and 4.8 mN m s |
+| Supply ranges quoted in Table 6.5 and §6.6.2 | wheel 3.5–6.0 V; tracker builds 3.3–6 V and 9–34 V; 3.6–34 V; GNSS board 3.3 V | V | [published, RL-RW-ICD, RL-ST16-ICD, AAC-ST200, NOVATEL-OEM719] | to be confirmed |

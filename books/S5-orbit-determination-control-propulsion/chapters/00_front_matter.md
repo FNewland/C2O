@@ -7,6 +7,12 @@ language: en
 toc: true
 ---
 
+# Notice
+
+<!-- legal-notice:v1 -->
+Notice. This material is provided for education. Its statements about law, licensing, spectrum, export control and other regulatory matters give the author's understanding on the date of writing. They are not legal advice, they are not guaranteed to be correct or current, and no legal or export-control office has reviewed them. Before acting on any of them, read the current text of the law or procedure and confirm with the authority concerned.
+<!-- /legal-notice:v1 -->
+
 # How to Use This Book
 
 This is an open textbook on the engineering of a small spacecraft's orbit: designing it, knowing where the spacecraft is on it, changing it, and leaving it at the end of the mission, together with the propulsion system that does the changing. It is written for final-year undergraduates, graduate students and early-career engineers who know the first estimates of spacecraft design (Keplerian elements, a Hohmann transfer, the rocket equation, a first-order lifetime) and now want to do the work of a flight dynamics team and a propulsion design review: perturbation theory and numerical propagation, orbit determination, manoeuvre design, Δv budgets with margins, collision avoidance, propulsion system design and test, and compliance with the disposal rules.
@@ -33,7 +39,7 @@ One spacecraft carries the book, as it carries every volume of the series. EOSAT
 
 EOSAT-1 is flown on an open-source simulator and mission control system written by the author. Its configuration files, under `sim/configs/eosat1/`, are the authority for every EOSAT-1 value in the book, together with the series baseline (`books/kit/EOSAT1_SERIES_BASELINE.md`) that settles values several volumes share. Where the book needs a value the configuration does not define, such as the GNSS receiver class, the ranging accuracy, the orbit-determination requirement or the thruster's minimum on-time, it defines it once as an extension, marked `[EXTENSION Xn]` where it is first used and listed in `EOSAT1_EXTENSIONS.md`.
 
-The book teaches with EOSAT-1 as configured. Where the analysis shows a problem in the baseline (a margin that does not close, a requirement that is not met, a procedure that cannot be flown), the chapter presents it as a design-review finding, with the analysis, the consequence and the options, and leaves the configuration unchanged for the author and the owners to decide. Fourteen findings arise in this edition, from the altitude at which the design density is quoted (Chapter 1) to the count of propulsion inhibits (Chapter 16). Appendix F collects them. Three of them concern the drag model and four the disposal, and a reader who wants to see how analysis feeds a design review can read the register first and follow its references.
+The book teaches with EOSAT-1 as configured. Where the analysis shows a problem in the baseline (a margin that does not close, a requirement that is not met, a procedure that cannot be flown), the chapter presents it as a design-review finding, with the analysis, the consequence and the options, and leaves the configuration unchanged for the author and the owners to decide. Twenty findings arise in this edition, from the altitude at which the design density is quoted (Chapter 1) to the count of propulsion inhibits (Chapter 16); four of them were closed by the change of propulsion and stay in the text as worked findings. Appendix F collects them. Three of them concern the drag model and four the disposal, and a reader who wants to see how analysis feeds a design review can read the register first and follow its references.
 
 ### Numbers
 

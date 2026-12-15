@@ -11,6 +11,7 @@ EOSAT-1 uses a dual CAN bus between the OBC and all subsystems (manual 04 §3.6)
 3. Explain SpaceWire data-strobe encoding, flow control, wormhole routing and RMAP.
 4. Analyse bus failure modes (stuck dominant, babbling node, I²C lock-up) and the hardware measures against them.
 5. Specify a bus interface in an interface control document.
+6. Explain what the PC/104-style stack connector fixes and what it leaves to each maker, and check a stack of boards from more than one maker against a backbone profile and the bus rules.
 
 ## 6.1 Choosing a bus: rate, topology, fault containment, standards
 
@@ -38,7 +39,7 @@ The NASA small-spacecraft survey reports that CubeSat OBCs commonly expose I²C,
 
 ## 6.2 CAN and the ECSS CANbus extension protocol
 
-CAN was developed by Bosch for road vehicles in the 1980s, with version 2.0 published in 1991, and was adopted in space through ESA-funded work that led to ECSS-E-ST-50-15C, the CANbus extension protocol [ESA-CAN] [ECSS-E-ST-50-15C]. The standard keeps the ISO 11898 data-link and physical layers and adds what a spacecraft needs: a CANopen-based higher layer, a physical-layer profile with a defined bit rate and harness, time distribution, and redundancy management of a nominal and a redundant bus.
+CAN was developed by Bosch for road vehicles in the 1980s, with version 2.0 published in 1991, and was adopted in space through ESA-funded work that led to ECSS-E-ST-50-15C, the CANbus extension protocol [ESA-CAN] [ECSS-E-ST-50-15C]. The standard keeps the ISO 11898 data-link and physical layers and adds what a spacecraft needs: a physical-layer profile with a defined bit rate and harness, time distribution, redundancy management of a nominal and a redundant bus, and a higher layer based on CANopen that a project may adopt.
 
 ### 6.2.1 Arbitration, frames and bit stuffing
 
@@ -95,7 +96,9 @@ For EOSAT-1's OBC the GR712RC CAN controllers run from the 80 MHz system clock [
 
 ### 6.2.3 CANopen, time distribution and redundancy (ECSS-E-ST-50-15C)
 
-ECSS-E-ST-50-15C uses CANopen as its higher layer [ECSS-E-ST-50-15C]. A CANopen node exposes an object dictionary, and data move in two ways: process data objects (PDOs), short frames whose content is fixed by configuration and which are sent cyclically or on a synchronisation message, and service data objects (SDOs), a request/response protocol for reading and writing dictionary entries. A housekeeping acquisition maps naturally onto PDOs: the OBC sends a SYNC frame, and each subsystem replies with the PDOs that carry its parameters.
+ECSS-E-ST-50-15C offers a higher layer based on CANopen [ECSS-E-ST-50-15C] `[ASSUMPTION: the standard's scope presents the CANopen layer as optional; to be confirmed against the body of the standard]`. A CANopen node exposes an object dictionary, and data move in two ways: process data objects (PDOs), short frames whose content is fixed by configuration and which are sent cyclically or on a synchronisation message, and service data objects (SDOs), a request/response protocol for reading and writing dictionary entries. A housekeeping acquisition maps naturally onto PDOs: the OBC sends a SYNC frame, and each subsystem replies with the PDOs that carry its parameters.
+
+EOSAT-1's configuration names a dual CAN bus and defines no higher layer on it, and the simulator exchanges parameters between its models without a bus protocol. Earlier drafts of this volume proposed CANopen for EOSAT-1 under extension E6. This edition withdraws that proposal, because nothing in the configuration or in the flight software of S7 implements an object dictionary, and leaves the higher layer as an item for the interface control document (§6.7). The choice depends on where the units come from. CANopen suits units a project designs itself, since each node's object dictionary is a machine-readable description of its interface; the open OreSat cards are built that way. Units bought with a CAN interface mostly speak the CubeSat Space Protocol or a framing of the maker's own (§6.9.3), and none of the commercial units surveyed for the series speaks CANopen.
 
 The standard also defines how a spacecraft distributes time over the bus (Chapter 9 §9.3.3) and how a nominal and a redundant bus are managed. A node attached to both buses listens on the one it has been told to use; the bus master (the OBC) can switch all nodes to the other bus, and nodes that stop hearing the master's heartbeat on the selected bus can switch on their own after a time-out. The redundancy is therefore a protocol behaviour, and an ICD for an ECSS CAN network states which bus is nominal at start-up, the heartbeat period, the switch time-out and who commands the switch.
 
@@ -193,13 +196,13 @@ The interface control document fixes everything two parties need to build compat
 
 | Item | EOSAT-1 value | Verification |
 |---|---|---|
-| Standard | ECSS-E-ST-50-15C, CANopen higher layer | inspection |
-| Topology | two independent linear buses, each terminated with 120 Ω at both ends; all subsystems on both | inspection, resistance test |
+| Standard | ISO 11898 layers with the physical-layer profile and redundancy management of ECSS-E-ST-50-15C; higher layer to be fixed here (the configuration defines none, §6.2.3) | inspection |
+| Topology | two independent linear buses, each terminated with 120 Ω at both ends and nowhere else (§6.9.1); all subsystems on both | inspection, resistance test (about 60 Ω unpowered) |
 | Bit rate and timing | 1 Mbit/s [EXTENSION E6]; 10 tq per bit; sample point 80 %; node oscillator tolerance stated per node | test (bit-timing analyser on the EM) |
 | Bus length budget | 20 m maximum at 1 Mbit/s for the timing above (analysis, §6.2.2); harness under 2 m | analysis, inspection |
 | Transceiver | part, supply voltage, radiation data (TID, SEL), behaviour unpowered (high impedance, no back-powering) | inspection of data, test |
-| Identifier plan | COB-IDs per node and object; priority order (time and emergency first) | inspection |
-| Traffic | PDO map per HK structure; SYNC at 1 Hz; load at worst-case stuffing 0.31 % (Worked example 6.1) | analysis, test |
+| Identifier plan | identifiers per node and message; priority order (time and emergency first) | inspection |
+| Traffic | message map per HK structure; one synchronisation frame at 1 Hz, as assumed in Worked example 6.1; load at worst-case stuffing 0.31 % | analysis, test |
 | Error handling | error-counter telemetry per bus; bus-off recovery policy; maximum retries | test with fault injection |
 | Redundancy | nominal bus at start-up; heartbeat period; switch-over authority and time-out; behaviour of each node on loss of heartbeat | test (bus-failure injection) |
 | Connector and pinout | connector type, pin assignment for CAN_H, CAN_L, ground and shield per bus | inspection |
@@ -234,9 +237,112 @@ The redundancy rows are the ones that most often go untested, and the second wor
 
 This is finding **S6-DR-02**, first raised from the redundancy analysis in Chapter 2 (§2.3.2), where its options are listed. At bus level, an autonomous switch can be an S19 event–action rule on BUS_FAILURE_A that commands OBC_SELECT_BUS with bus = 1, or a firmware switch inside the OBC of the kind ECSS-E-ST-50-15C redundancy management provides; either way the FDIR emergency should be kept for the loss of both buses only. A limit of one autonomous switch per boot prevents the OBC oscillating between two degraded buses, and S7, *Flight Software*, and O1's card CTG-017 should be checked against that version.
 
+## 6.8 The stack connector and vendor compatibility
+
+The buses of this chapter reach a CubeSat board through one mechanical part more often than through a harness: the 104-pin connector that runs through a stack of boards. Two boards that both carry it fit each other mechanically. Whether they work together is a separate question, and it is the first one to settle when boards from more than one maker go into the same stack.
+
+### 6.8.1 What "PC/104" means on a CubeSat
+
+PC/104 is an industrial standard for stacking small computer boards. Its specification fixes a board of 3.550 by 3.775 inches (90.17 by 95.89 mm), a spacing of 0.600 inch (15.24 mm) between boards, and two stack-through connectors of 64 and 40 pins that carry the ISA bus of the personal computer [PC104-SPEC]. CubeSat boards take the outline, the four mounting holes and the count of 104 pins from it. They do not take the ISA bus. The pins are arranged as two headers of two rows of 26, called H1 and H2, an arrangement that came from the first widely sold CubeSat kit, and each maker since has assigned most of the pins as its own products needed. "PC/104 compatible" on a CubeSat datasheet therefore describes the mechanics. It says nothing about what any pin carries.
+
+ISO 17981:2024, the CubeSat interface standard, fixes a small set of pins for the stacked style: ground on H2-29 to H2-32, 5 V on H2-25 and H2-26, 3.3 V on H2-27 and H2-28, and one I²C bus with data on H1-41 and clock on H1-43, together with the board envelope, the hole pattern and the connector type [ISO-17981] `[ASSUMPTION: read from the standard's public preview; the full text, including its backplane style, was not read and is to be confirmed]`. Those ten pins are the whole of the agreement. The other ninety-four are free.
+
+### 6.8.2 Why boards from two makers may not stack
+
+Makers differ on the free pins by function, and the functions fall into a few classes. The classes are what a team checks, whatever the maker.
+
+- **The battery line.** Most stacks carry the battery bus on one pair of pins, and the voltage on it depends on the pack: one cell (about 3 to 4.2 V), two cells in series (6 to 8.4 V), four (12 to 16.8 V) or, as on EOSAT-1, eight (24.0 to 33.6 V). A radio or a payload that takes its supply from those pins is built for one or two of these classes. The pin name matches across makers and the voltage does not.
+- **Switched supply outputs.** A power board often brings its switched 3.3 V, 5 V or 12 V channels to stack pins, and which voltage sits on which pin can be an order option. Another maker's computer may use the same pins for logic signals, so a switched rail meets an input rated for less.
+- **Inhibit and switch lines.** Deployment switches, the remove-before-flight pin and the battery's charge and discharge nodes are brought onto the stack by some makers and kept on separate connectors by others. A board that passes these pins through puts an unreviewed conductor into the launch inhibit chain.
+- **Raw solar input and charge input.** Array inputs and external charge lines appear on stack pins in some product lines, at voltages unrelated to the regulated rails.
+- **Serial ports and discrete lines.** UART pairs, chip selects, pulse-per-second lines and interrupt lines are placed by each maker to suit its own computer. Two boards may both drive a pin, and the sense of transmit and receive on a pair is not common between makers.
+- **Second buses.** A second I²C bus or a CAN bus sits on pins that another maker's board uses as plain processor input and output.
+- **Extra grounds.** Some boards tie further pins to ground, which shorts whatever another board drives onto them.
+
+A comparison of published pin lists made for the open GenCube project found a switched supply of one maker on the logic pin of another across much of both headers, which is why that project's profile passes sixteen pins between boards and leaves every other pin open by default [GENCUBE-GCA]. This book prints no maker's pin table. The tables belong to the makers, several are supplied only under their terms, and a table copied here would be out of date at the next product revision; the reader takes the pin lists and option sheets of the boards actually ordered and applies the check of §6.8.4.
+
+Electrical fit is also not software fit. Two boards can share an I²C bus without conflict and still be unable to talk, because each maker defines its own command set (§6.9.3).
+
+### 6.8.3 A neutral backbone profile
+
+The way out that open projects have taken is a profile: a short list of pins with fixed functions and limits, which a board either meets as delivered or meets through an adapter (Chapter 14, §14.2.1). Table 6.5 prints one, the GC-A profile of the GenCube project for 1U to 3U stacks. It contains the pins ISO 17981 fixes and adds a CAN bus, a second I²C bus and the battery line with a stated voltage class.
+
+**Table 6.5** — The GC-A backbone profile for a PC/104-style stack of 1U to 3U: the sixteen pins that pass between boards. Every pin not listed is open and does not pass.
+
+| Pins | Function | Limits stated by the profile | Also fixed by ISO 17981 |
+|---|---|---|---|
+| H1-1, H1-3 | CAN bus, low and high | two terminations on the bus, at its ends | no |
+| H1-41, H1-43 | I²C bus A, data and clock | one set of pull-ups on the bus | yes |
+| H1-23, H1-21 | I²C bus B (redundant), data and clock | one set of pull-ups on the bus | no |
+| H2-25, H2-26 | 5 V | 4.75 to 5.25 V (assumed tolerance) | yes |
+| H2-27, H2-28 | 3.3 V | 3.135 to 3.465 V (assumed tolerance) | yes |
+| H2-29, H2-30, H2-31, H2-32 | ground | – | yes |
+| H2-45, H2-46 | battery bus | 6.0 to 8.4 V (two cells in series) | no |
+
+*[Source: [GENCUBE-GCA], profile file `gc-a.yaml` of 15 December 2026; the profile takes 2.0 A per pin as a working assumption until its hardware is tested, so a rail on two pins is budgeted at 4.0 A, and it marks the tolerances of the regulated rails as assumed. ISO 17981 column from [ISO-17981], public preview.]*
+
+Some features of the profile carry over to any project that writes its own.
+
+- **The default is open.** A pin outside the profile does not pass between boards unless someone has decided that it should. The opposite default, straight through, is what puts one maker's 12 V on another maker's processor pin.
+- **The battery line has a class.** The profile states 6.0 to 8.4 V. A board that draws from the battery pins is checked against that range, and a project with another pack states its own class. EOSAT-1's 24.0 to 33.6 V bus is outside this profile, and outside the input range of many catalogue boards, which is one reason its units are described as generic.
+- **Bus rules are part of the profile.** The number of terminations and pull-up sets is fixed for the whole bus, because each board's own fittings add up (§6.9).
+
+For 6U and 12U the same project describes a second profile, GC-B: short stacks joined by a harness or a backplane that carries the same core with a second CAN bus, a shutdown line and a debug port reachable from outside [GENCUBE-GCA].
+
+Two open-hardware designs show how complete backbones allocate the functions that the profile leaves out, and both publish their design files. The LibreCube board specification uses the PC/104 outline at a 16 mm pitch with two CAN buses at 1 Mbit/s on H1-1 to H1-4, permanent 5 V, switched 5 V lines each with its own enable pin, and remove-before-flight and deployment-switch lines on the stack; it defines no I²C bus and no 3.3 V rail, and its battery pin is for a single cell [LIBRECUBE-BOARD]. OreSat, from the Portland State Aerospace Society, replaces the stack with a card cage and a backplane: two CAN buses at 1 Mbit/s, one battery bus of 6.0 to 8.4 V from which each card regulates locally, an I²C bus that switches each card's power, a shutdown line, and a debug connector that brings the buses outside the spacecraft; its cards describe themselves through CANopen object dictionaries, and the design flew on OreSat0 in 2022 [ORESAT]. The two answer the same questions differently: where the regulated rails are made, how a board is switched off, and where the inhibit lines run. A team writing a profile answers each of them once, in writing.
+
+A second, buildable example built with GenCube is planned for the series.
+
+### 6.8.4 Checking two boards against each other
+
+The check uses each board's pin list and option sheet, as ordered, and takes one row per stack pin.
+
+1. **Record what each board does with the pin.** For every pin and every board: not connected, passed through only, supply output, supply input, ground, signal output, signal input, or bidirectional bus, with the voltage and the current where they apply. A pin the maker's documents do not describe is recorded as unknown. It is never recorded as free.
+2. **One source per pin.** A pin with two supply outputs, or a supply output and a signal driver, is a conflict. So is a ground on one board and a driver on another.
+3. **Every consumer inside its range.** For each supply pin, the source's range under all conditions (a battery line from empty to full) must lie inside the input range of every board that takes power or a signal level from it.
+4. **Buses counted across the stack.** Terminations, pull-ups, addresses and protocol are summed for the whole bus (§6.9).
+5. **Inhibit pins by themselves.** Any pin in the launch inhibit chain on any board is listed separately and resolved with the power system's designer and the launch safety package (V2, *Launch Interfaces and Procurement*).
+6. **Unknowns stay open.** A design that rests on an unknown pin is incomplete, and the list of unknowns is the list of documents to ask the makers for. The pin is isolated until the answer arrives.
+
+A stack passes when every row is resolved by leaving the pin connected, by isolating it, or by moving its function on an adapter board. The same table, kept under configuration control, becomes the stack's interface control document and the build instruction for the adapter (Chapter 14, §14.2.1).
+
+## 6.9 Bus rules for mixed stacks
+
+A bus has rules that hold for the whole bus, and every bought board arrives with its own fittings already on it. This section states the rules and shows how catalogue defaults break them.
+
+### 6.9.1 CAN: two terminations
+
+A CAN bus is terminated with 120 Ω at each physical end and nowhere else (Table 6.3). The check takes a multimeter: with the stack unpowered, the resistance between CAN-H and CAN-L is two 120 Ω resistors in parallel, 60 Ω. Bought boards differ on whether a terminator is fitted by default, fitted as an order option or absent, so a stack assembled from defaults can carry three or four. Three give 40 Ω and four give 30 Ω. The transceivers then drive a heavier load than they are specified for, the differential voltage falls, and the margin against noise shrinks without any frame failing on the bench. A stack with one terminator, or with terminators that are not at the ends, reflects edges and fails at the high bit rates first. The count belongs in the bus ICD with the board that carries each terminator, and the 60 Ω reading is recorded at every stack assembly.
+
+### 6.9.2 I²C: one set of pull-ups, and one master unless designed otherwise
+
+Section 6.3.1 gave the lower bound on the pull-up: 967 Ω at 3.3 V for a device that sinks 3 mA at 0.4 V. Pull-ups on separate boards are in parallel. Three boards that each carry pull-ups of a usual value, 2.4 kΩ, 3.3 kΩ and 1.5 kΩ, present
+
+$$R_p = \left(\frac{1}{2.4} + \frac{1}{3.3} + \frac{1}{1.5}\right)^{-1} = 0.721\ \mathrm{k\Omega}$$
+
+which is below the bound: a device must sink $(3.3 - 0.4)/721$ = 4.0 mA to pull the line to 0.4 V, a third more than its rating. The low level then sits higher than the receivers' threshold allows for, and the bus works on the bench at room temperature and fails at a temperature extreme or with one more board. The rule is one set of pull-ups for the bus, on a named board, with the others removed by order option or by rework. The capacitance limit of 400 pF applies to the whole stack as well, and each board and each connector adds to it.
+
+Two other properties are fixed per bus. The first is who may be master: some bought units act only as slaves with a fixed register map, while units built around a network protocol expect a multi-master bus on which every node may start a transfer, and a slave-only unit on such a bus can be addressed by accident. The second is the address plan. Each device's 7-bit address is listed with whether it can be changed, since two devices with the same fixed address cannot share a bus and must be split across the two buses of a profile or put behind a multiplexer.
+
+### 6.9.3 Protocols on the same wires: CSP and the makers' own
+
+The CubeSat Space Protocol (CSP) is a small network layer that several makers of CubeSat units use over CAN and I²C. Each node has an address and each service a port, and a packet carries both in its header. The open implementation, libcsp, has two header versions: version 1 with a 4-byte header and 5-bit node addresses, and version 2 with a 6-byte header and 14-bit addresses, and its maintainers advise against mixing the two on one network [LIBCSP]. On CAN, CSP fragments its packets into frames with 29-bit extended identifiers, where CANopen and similar layers use 11-bit identifiers with a function code and a node number.
+
+For a mixed stack this adds three rows to the ICD of §6.7: the protocol and version each node speaks, its node address with the default it is delivered with, and which other nodes it expects to find. Default addresses of different makers' units overlap, and on units where the I²C address is the CSP address the clash is electrical as well as logical. Units that speak a maker's own command set over I²C or a UART need no network plan, but they need one driver each in the flight software (S7, *Flight Software*), written from an interface control document that the maker may release only under its terms. The planning consequence is the same as for the thruster in S5: a unit whose command set is not in hand cannot be integrated on paper.
+
+### 6.9.4 Voltage classes
+
+A logic signal has a voltage class, like a supply. Most CubeSat boards use 3.3 V logic on the stack, and some allow the stack's logic level to be chosen over a range that reaches 5 V. A 5 V output into a 3.3 V input that is not 5 V tolerant overstresses it, and a 3.3 V output may not reach the high threshold of a 5 V input. A second hazard appears wherever boards are switched separately: a powered board that drives a pin of an unpowered board feeds that board's supply rail through the input's protection diode, so the unpowered board is half alive and the driver is overloaded. The rule for the ICD is that every signal crossing a switched-power boundary states its level and its behaviour unpowered, as Table 6.3 already asks of the CAN transceiver, and that a translator or a series resistor is fitted where either fails.
+
+The supply classes of §6.8.2 complete the list: the battery line's class, the regulated rails with their tolerance at the pins, and the current through each pin. A connector contact rated for several amperes alone carries less when all its neighbours are loaded, which is why profiles budget about 2 A per pin and put each rail on two pins (Table 6.5).
+
+### 6.9.5 Grounding classes
+
+The stack's ground pins carry the return current of every board. What differs between boards is how the mounting holes and the case are tied to that ground, and three treatments are sold: tied directly, tied through a resistor and capacitor, or left isolated. A radio whose coaxial shield is its case and its ground makes a fourth class, and a board whose documents do not say is a fifth, to be measured before it is mated. Two directly tied boards on conductive spacers put the structure in parallel with the ground pins, so return current flows in the structure and the single-point ground of Chapter 13 (§13.5.2) no longer exists. The hole tie is an order option on many boards. It is recorded per board in the ICD and measured on receipt; V1, *Assembly, Integration and Test*, Chapter 8, gives the classes with the reading expected for each and the criterion for the assembled stack.
+
 ## Summary
 
-The choice of interface follows from rate, topology, fault containment, standards and cost. CAN gives a small spacecraft a prioritised, fault-confining multi-drop bus with error detection and fault confinement built in; a standard frame with $s$ data bytes takes at most $55 + 10s$ bits including worst-case stuffing, and EOSAT-1's full housekeeping set loads a 1 Mbit/s bus to 0.31 % in the worst case, so the bit rate could be reduced to gain timing margin. The bus length allowed by the propagation segment, 20 m at 1 Mbit/s under the stated assumptions, is far beyond a 6U harness. I²C is simple and slow, with pull-up limits set by rise time and sink current and a lock-up mode that needs a bus-clear routine and per-device reset; SPI is fast and has no error detection, and its shared MISO line couples device failures. RS-422 carries UART characters differentially over point-to-point links such as EOSAT-1's 2 Mbit/s payload command link. SpaceWire's data-strobe encoding, credit-based flow control and wormhole routing give 10 MB/s of data at 100 Mbit/s, and RMAP reads 256 bytes in 28.6 µs of link time. The bus ICD fixes every one of these parameters with a verification method, and the redundancy items deserve the most test effort: EOSAT-1's configuration turns a single CAN bus failure into a spacecraft emergency, which the manual says it should not.
+The choice of interface follows from rate, topology, fault containment, standards and cost. CAN gives a small spacecraft a prioritised, fault-confining multi-drop bus with error detection and fault confinement built in; a standard frame with $s$ data bytes takes at most $55 + 10s$ bits including worst-case stuffing, and EOSAT-1's full housekeeping set loads a 1 Mbit/s bus to 0.31 % in the worst case, so the bit rate could be reduced to gain timing margin. The bus length allowed by the propagation segment, 20 m at 1 Mbit/s under the stated assumptions, is far beyond a 6U harness. I²C is simple and slow, with pull-up limits set by rise time and sink current and a lock-up mode that needs a bus-clear routine and per-device reset; SPI is fast and has no error detection, and its shared MISO line couples device failures. RS-422 carries UART characters differentially over point-to-point links such as EOSAT-1's 2 Mbit/s payload command link. On a CubeSat these buses usually meet in a 104-pin stack connector of which only the supply, ground and one I²C bus are common between makers (ISO 17981); a profile such as GC-A fixes sixteen pins and leaves the rest open, and a stack of bought boards is checked pin by pin for one source per pin and every consumer inside its range, with two CAN terminations and one set of I²C pull-ups counted across all the boards. SpaceWire's data-strobe encoding, credit-based flow control and wormhole routing give 10 MB/s of data at 100 Mbit/s, and RMAP reads 256 bytes in 28.6 µs of link time. The bus ICD fixes every one of these parameters with a verification method, and the redundancy items deserve the most test effort: EOSAT-1's configuration turns a single CAN bus failure into a spacecraft emergency, which the manual says it should not.
 
 ## Problems
 
@@ -264,6 +370,12 @@ The choice of interface follows from rate, topology, fault containment, standard
 **6.8** Write the ICD entry for EOSAT-1's payload command link (2 Mbit/s, RS-422, 8N1) with at least six items and their verification methods, and compute the time to transfer a 4 KiB command table.
 *Answer:* items include standard and signalling, connector and pinout, termination, character format, bit rate and tolerance, protocol framing and CRC, unpowered behaviour, radiation data of the transceivers; transfer time 20.5 ms (5 µs per byte).
 
+**6.9** A stack is assembled from four bought boards. Three have a 120 Ω CAN terminator fitted by default, and three carry I²C pull-ups to 3.3 V of 2.2 kΩ, 2.4 kΩ and 4.7 kΩ. What does a multimeter read between CAN-H and CAN-L with the stack unpowered, what is the combined pull-up, and what must change? The devices sink 3 mA at 0.4 V.
+*Answer:* 40 Ω, against 60 Ω for a correctly terminated bus, so one terminator is removed and the remaining two must be at the ends. The pull-ups combine to 922 Ω, below the 967 Ω bound (3.1 mA to reach 0.4 V); removing any one of them brings the bus inside the bound (1 148 Ω, 1 499 Ω or 1 589 Ω), and the profile's rule of one set on a named board removes two.
+
+**6.10** A radio takes its supply from the stack's battery pins and accepts 6.5 to 20 V. For which of the four battery classes of §6.8.2 can it be connected directly, and what does the check of §6.8.4 require for the others?
+*Answer:* the four-cell class (12 to 16.8 V) lies inside the range at every state of charge. The two-cell class does not, because 6.0 V when empty is below 6.5 V; the one-cell class is below the range and the eight-cell class above it. For those three the battery pins are isolated at the radio and it is fed from a converter or a regulated rail inside its range.
+
 ---
 
-*Sources cited in this chapter:* [ECSS-E-ST-50-15C], [ESA-CAN], [Davis-2007] (added in `analysis/SOURCES_ch06.md`), [NXP-UM10204], [TI-SLLA070D], [ECSS-E-ST-50-12C-R1], [ECSS-E-ST-50-52C], [ESA-SpW], [GR712RC], [NASA-SOA-AVIONICS]. EOSAT-1 files: `manual/04_obdh.md`, `telemetry/hk_structures.yaml`, `simulation.yaml`, `subsystems/fdir.yaml`, `fdir/fault_propagation.yaml`, `monitoring/s19_rules.yaml`. Numbers: `analysis/NUMBERS_ch06.md`.
+*Sources cited in this chapter:* [ECSS-E-ST-50-15C], [ESA-CAN], [Davis-2007] (added in `analysis/SOURCES_ch06.md`), [NXP-UM10204], [TI-SLLA070D], [ECSS-E-ST-50-12C-R1], [PC104-SPEC], [ISO-17981], [GENCUBE-GCA], [LIBRECUBE-BOARD], [ORESAT], [LIBCSP] (the last six added in the review of 15 December 2026), [ECSS-E-ST-50-52C], [ESA-SpW], [GR712RC], [NASA-SOA-AVIONICS]. EOSAT-1 files: `manual/04_obdh.md`, `telemetry/hk_structures.yaml`, `simulation.yaml`, `subsystems/fdir.yaml`, `fdir/fault_propagation.yaml`, `monitoring/s19_rules.yaml`. Numbers: `analysis/NUMBERS_ch06.md`.

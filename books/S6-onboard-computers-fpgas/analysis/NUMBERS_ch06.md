@@ -79,3 +79,5 @@ Independent checks (summary):
 | ch06_problems | P6.7 babbling frames/s range | 7407-9009 |  |  |
 | ch06_problems | P6.8 RS-422 byte time 8N1 2 Mbit/s | 5 | us |  |
 | ch06_problems | P6.8 4 KiB transfer time | 20.48 | ms |  |
+
+Added 2026-12-15 (§6.8, §6.9, problems 6.9 and 6.10): hand arithmetic only, recorded in the volume `NUMBERS.md`, review block (terminator counts 60/40/30 Ω; parallel pull-ups 721 Ω and 922 Ω; pin counts 10, 94 and 16).

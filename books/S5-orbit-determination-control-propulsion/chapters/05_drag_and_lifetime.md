@@ -87,13 +87,13 @@ because the mean of |sin φ| over a full turn is 2/π. Figure 5.2 plots A(φ) fo
 
 **Worked example 5.1 — EOSAT-1's ballistic coefficient from its geometry.**
 
-**Inputs.** Bus ram face 0.226 × 0.366 m = 0.082716 m²; wings 4 × 0.209 × 0.342 m = 0.285912 m² (`geometry.yaml`). Wet mass 12.40 kg (`prop.yaml`). C_D = 2.2 (configuration). Drive about the orbit normal, tracking continuously (`eps.yaml`). Design density 6.45 × 10⁻¹³ kg/m³ and circular speed 7605.4 m/s at R_E + 513 km (`prop.yaml` convention; NUMBERS H3a).
+**Inputs.** Bus ram face 0.226 × 0.366 m = 0.082716 m²; wings 4 × 0.209 × 0.342 m = 0.285912 m² (`geometry.yaml`). Wet mass 12.40 kg, the value before the propulsion change of 4 December 2026; `prop.yaml` now gives 12.378 kg, which would lower each geometry-based ballistic coefficient in Table 5.1 by 0.18 %, and the example and the lifetime analyses built on it keep 12.40 kg. C_D = 2.2 (configuration). Drive about the orbit normal, tracking continuously (`eps.yaml`). Design density 6.45 × 10⁻¹³ kg/m³ and circular speed 7605.4 m/s at R_E + 513 km (`prop.yaml` convention; NUMBERS H3a).
 
 **Method.** Orbit-mean area from the expression above, checked by quadrature of A(φ) over 3600 points. B = m/(C_D Ā). Drag make-up per year Δv = a_D × (1 year) with a_D = ρv²/(2B), the rate at which a tangential burn must replace the energy drag removes from a circular orbit.
 
 **Result.** Table 5.1 sets the geometry-based cases beside the configured value.
 
-**Table 5.1** — EOSAT-1 drag area, ballistic coefficient and design-case drag make-up for four attitude and array cases (wet mass 12.40 kg, C_D = 2.2, ρ = 6.45 × 10⁻¹³ kg/m³).
+**Table 5.1** — EOSAT-1 drag area, ballistic coefficient and design-case drag make-up for four attitude and array cases (wet mass 12.40 kg, the former baseline's; C_D = 2.2, ρ = 6.45 × 10⁻¹³ kg/m³).
 
 | Case | Area (m²) | B (kg/m²) | Drag make-up (m/s per year) | Over 2 years (m/s) |
 |---|---|---|---|---|

@@ -98,6 +98,8 @@ A star tracker is tested with an optical stimulator, a collimated display that p
 
 Sun sensors are tested with a collimated lamp: each head is illuminated along its normal and at known angles, and its current is recorded against the cosine law of Chapter 5. The test confirms that each of the six heads responds, that it responds on the face where the software expects it (CSS-1 on +X through CSS-6 on −Z, manual §2.1.2), and that the response follows the cosine closely enough for the sun-vector algorithm.
 
+The GNSS receiver has one unit test that no outdoor test replaces. A receiver on the roof gives a fix whether or not its speed and altitude limits are still in place (Chapter 5 §5.6.3), so the flight unit is run on a GNSS signal simulator that plays a constellation as seen from the EOSAT-1 orbit, and the test passes when the receiver reports position and velocity at 7.6 km s⁻¹ and records its time to first fix there.
+
 *[Source: ECSS-E-ST-60-20C-R2; ECSS-TRN-E60-ST; MDA-NST; NASA-SP-8047.]*
 
 ---
@@ -158,6 +160,8 @@ $$
 
 so a dipole can be found by measuring the field at several points around the spacecraft and fitting the three components of $\mathbf{m}$ (plus, if the probes are close, higher multipoles). The difficulty is size: the fields are tiny.
 
+The measurement has a step before it. A spacecraft arrives at the facility with whatever magnetisation its steel parts, connector shells and rod cores picked up from tools, fixtures and the vibration table, and that remanent part can be removed. Demagnetisation (deperm) exposes the spacecraft to a slowly alternating field whose amplitude is ramped down to zero. The draft of the ECSS EMC standard read for this edition gives 4000 to 5000 µT at 2.5 to 5 Hz for the deperm field and a six-position measurement at two distances [ECSS-E-ST-20-07C-DIR `to be confirmed against the issued Rev.2, clause 5.4.5`]. On two flown nanosatellites the step took the dipole from 142 and 80 mA m² to 4 and 17 mA m² [INTA-ANSER]. The sequence is therefore: measure as delivered, deperm, measure again, and record both, since the first number shows what handling does and the second is the one the budget may use. Any later exposure to a strong field, a magnetic tool or a rod test at full current, calls for the measurement to be repeated.
+
 ### Worked example 14.2 — Residual dipole acceptance
 
 **Inputs.** Configured residual dipole 0.0112 A m² (`aocs.yaml`); magnetometer noise 50 nT 1σ (manual §2.1.1); polar field 49.5 µT at 513 km (NUMBERS H3).
@@ -171,6 +175,8 @@ so a dipole can be found by measuring the field at several points around the spa
 The numbers set two test requirements. First, a dipole measurement at 1 to 2 m needs probes with sub-nanotesla resolution and a background stable to the same level for the duration of a rotation sequence; a Helmholtz cage nulling the Earth's field to the tens of nanotesla does not achieve this unaided, and the measurement is done in a magnetically quiet facility, or with the spacecraft rotated on a non-magnetic turntable so that the background can be subtracted. Second, the flight magnetometer sees the spacecraft's own dipole above its noise at distances under about 0.36 m from the dipole's centre. Because the dipole is the vector sum of many sources spread through the bus, that distance is indicative only; it shows why the magnetometer sits on a boom (manual §2.1.1), and the boom length should be checked against the measured dipole map.
 
 The acceptance criterion follows from the disturbance budget. If the measured dipole exceeds the configured 0.0112 A m², the momentum accumulation of Chapter 4 and the desaturation interval of Chapter 9 must be recomputed before the value is accepted; Problem 4.3 of Chapter 4 shows how far the dipole must fall to meet a tighter torque allocation. The test report therefore states the measured vector, its uncertainty, and the recomputed worst-case torque, and the dipole line of Appendix B is updated.
+
+The acceptance case needs further conditions. The configured 0.0112 A m² is of the order reached after demagnetisation (Chapter 4 §4.5), so the criterion applies to the measurement after deperm, and the as-delivered value is recorded beside it. And the measurement is repeated with each magnetorquer rod driven to full dipole and switched off again, because a ferromagnetic core keeps a residual moment that the simulator does not model (Chapter 6 §6.3.2); the difference between the dipole before and after a rod pulse is the rods' residual, and it belongs in the same budget line.
 
 ---
 

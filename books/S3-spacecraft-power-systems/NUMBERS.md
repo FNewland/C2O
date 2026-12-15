@@ -445,6 +445,15 @@ P1 1.59/0.795 A, 50 Wh, 12.6 V; P2 28.7 V, 0.56 W; P3 24 µA, 2.7 s; P4 1.33 atm
 
 - `[ASSUMPTION]` 20 % fade at EOL; heater 50 % duty in the LEOP case; cold case boundaries −10 K (pending S2).
 
+#### Added 2026-12-15 (review against launch specifications and bought-unit data)
+
+| ID | Quantity | Value | Unit | Label | Script / inputs | Independent check |
+|---|---|---|---|---|---|---|
+| N7.30 | Pack nameplate energy by cell arithmetic; excess over 100 Wh | 100.8; 0.8 (0.8 %) | Wh | C | 8 × 3.5 Ah × 3.6 V [GS-cell] | EOSAT1_EXTENSIONS consistency check gives the same 100.8 Wh |
+| N7.31 | 100 Wh figure: note in CDS Rev 14.1 §2.1.5; requirement in the 6U specification §3.1.5 | 100 | Wh | R | [CDS14.1]; [CDS-6U] read by text extraction in the research pass | to be confirmed in the specification and with the launch provider (S3-DR-30) |
+| N7.32 | JSC-20793 propagation-evaluation trigger: battery energy; cell specific energy | 80; 80 | Wh; Wh/kg | R | [JSC-20793D] clause 5.1.5.1, read by text extraction | to be confirmed against Rev. D |
+| N7.33 | Inhibits in the series baseline | RBF pin + 3 separation switches (2 positive, 1 return) | — | R | V2 extension X2; ruling of 2026-12-15 | [NR-NRCSD-S0003] asks three with one in the negative leg (to be confirmed) |
+
 ### S3 — Number log, Chapter 8 (Power architectures)
 
 Pass 1, 2026-12-01. Rerun (from `analysis/`): `python3 ch08_det_vs_mppt.py; python3 ch08_trade.py; python3 ch08_problems.py`.
@@ -490,6 +499,21 @@ P6 28.8 V, 33.6 V, 5.21 / 14.16 Wh; P7 2.65 / 3.95.
 
 - `[ASSUMPTION]` converter efficiencies other than the simulator's 0.97; judgement scores of Table 8.2 (reasons in text);
   drops 0.75 V; wing temperature history from the simulator thermal network (provisional, pending S2).
+
+#### Added 2026-12-15 (review against bought-unit data)
+
+Rerun: `python3 ch08_rail_users.py` (reads `simulation.yaml` load-shed levels; writes `out/ch08_rail_users.json`).
+
+| ID | Quantity | Value | Unit | Label | Script / inputs | Independent check |
+|---|---|---|---|---|---|---|
+| N8.21 | State of charge at which the open-circuit bus is 28.0 V | 41.67 | % | C | ch08_rail_users.py; OCV 24.0 + 9.6 SoC (eps.yaml) | (28.0 − 24.0)/9.6; below the 28.4 V flag at 45.83 % |
+| N8.22 | Bus at the nominal eclipse minimum (13.34 % DoD); excess over 28 V in normal operation; at 33.6 V | 32.32 V; 4.3 to 5.4 V; 5.6 V (20 %) | | C | ch08_rail_users.py | 24.0 + 9.6 × 0.8666 = 32.32 |
+| N8.23 | Thruster line powered and in range: volts; state of charge | 26.1–28.0; 21.88–41.67 | V; % | C | shed level `prop` 26.1 V (simulation.yaml) | (26.1 − 24)/9.6 = 21.9 % |
+| N8.24 | Transmitter line powered and in range: volts; state of charge | 27.2–28.0; 33.33–41.67 | V; % | C | shed level `ttc_tx` 27.2 V | (27.2 − 24)/9.6 = 33.3 % |
+| N8.25 | 28.0 V terminal crossing on nominal discharge (0.795 A × 0.32 Ω = 0.254 V) | 44.3 | % | C | ch08_rail_users.py; EXT-S3-05 | (28.254 − 24)/9.6 |
+| N8.26 | Published input ranges: thruster; S-band transceiver; wheel; tracker (wide-input build); GNSS board | 12–28; 11–28; 3.5–6.0 (abs. max 7); 9–34; 3.3 ± 5 % | V | R | [THRUSTME-NPT30] (S5); eps.yaml comment and [ES-SBAND]; [RL-RW-ICD]; [RL-ST16-ICD]; [NOVATEL-OEM719]; read by text extraction in the research pass, not re-opened | to be confirmed against the current datasheet of the unit selected |
+| N8.27 | Battery rails of catalogue power units by class | 2S about 6.4–8.4; 4S about 12.8–17.5; 8S 24.0–33.6 | V | R | Table 8.5 sources, read by text extraction | 2 × and 4 × (3.2 to 4.2 V) = 6.4–8.4, 12.8–16.8 |
+| P8.8 | 82 W line on a 12.8 V rail; ratio to 3.417 A | 6.41 A; 1.9 | | C | 82/12.8 | — |
 
 ### S3 — Number log, chapter 9 (Power conditioning and charge control)
 
@@ -593,17 +617,17 @@ Pass 1, 2026-12-01. Rerun from `analysis/`:
 
 | ID | Quantity | Value | Unit | Label | Script / inputs | Independent check |
 |---|---|---|---|---|---|---|
-| N10.1 | Trip/I_max ratios: obc, rx, tx, payload, cooler, htr_bat, htr_obc, aocs, prop | 8.00, 4.80, 2.18, 10.91, 1.60, 1.50, 1.80, 1.28, 1.37 | — | C | ch10_trip_levels.py; simulation.yaml eps.overcurrent; eps.yaml; aocs.yaml; prop.yaml | e.g. 0.80 A / (15 W/24 V) = 1.28 |
+| N10.1 | Trip/I_max ratios: obc, rx, tx, payload, cooler, htr_bat, htr_obc, aocs, prop | 8.00, 4.80, 2.18, 10.91, 1.60, 1.50, 1.80, 1.28, 1.17 (82 W line, 4.00 A trip; former 14 W line 1.37) | — | C | ch10_trip_levels.py; simulation.yaml eps.overcurrent; eps.yaml; aocs.yaml; prop.yaml | e.g. 0.80 A / (15 W/24 V) = 1.28 |
 | N10.2 | Fault power before trip at 33.4 V (payload) | 83.5 | W | C | 2.50 × 33.4 | — |
 | N10.3 | Payload trip / '150 % at 28 V' rule | 19.44 | — | C | 2.50 / (1.5 × 2.4/28) | — |
-| N10.4 | Proposed trips (as Table 10.1) | 0.40 … 0.95 | A | C | ch10_trip_levels.py | each ≥ 1.5 × I_max |
+| N10.4 | Proposed trips (as Table 10.1) | 0.10 … 0.95; prop 5.15 | A | C | ch10_trip_levels.py | each ≥ 1.5 × I_max |
 | N10.5 | Payload fault power, proposed | 11.7 | W | C | 0.35 × 33.4 | — |
 | N10.6 | Longest inrush, configured / proposed | 9.19 / 7.73 | ms | C | C V / I | 220e-6 × 33.4/0.8 = 9.19 ms < 50 ms |
-| N10.7 | Sum of worst-case line powers; current at 24 V; sum of trips | 80.0 W; 3.33 A; 9.20 A | | C | ch10_trip_levels.py | — |
+| N10.7 | Sum of worst-case line powers; current at 24 V; sum of trips | 148.0 W; 6.17 A; 12.40 A (former 14 W line: 80.0 W; 3.33 A; 9.20 A) | | C | ch10_trip_levels.py | 148.0 − 80.0 = 82 − 14 = 68 W |
 | N10.8 | AWG 28/26/24/22 resistance, 20 °C | 212.9 / 133.9 / 84.2 / 53.0 | mΩ/m | C | ch10_harness.py; AWG diameter formula, ρ 1.7241e-8 | published copper tables (e.g. AWG 26 ≈ 0.134 Ω/m) agree to < 1 % |
 | N10.9 | Same at 60 °C | 246.4 / 155.0 / 97.5 / 61.3 | mΩ/m | C | × (1 + 0.00393 × 40) | — |
-| N10.10 | Drops per line (Table 10.2) | 3.0 … 115.0 | mV | C | ch10_harness.py | worst (prop AWG 28) < 240 mV allocation |
-| N10.11 | Total distribution loss at worst-case currents, AWG 26 / 28 | 0.154 / 0.245 | W | C | ch10_harness.py | < 0.3 % of 80 W |
+| N10.10 | Drops per line (Table 10.2) | 3.0 … 107.8 on eight lines; prop 673.5 / 423.5 / 266.4 (AWG 28 / 26 / 24), 88.8 in three paralleled AWG 24 pairs | mV | C | ch10_harness.py | prop single pair > 240 mV allocation (S3-DR-27); 266.4 / 3 = 88.8 |
+| N10.11 | Total distribution loss at worst-case currents, AWG 26 / 28; without prop (AWG 26); prop in three AWG 24 pairs | 1.559 / 2.479; 0.112; 0.303 | W | C | ch10_harness.py | 0.0888 V × 3.417 A = 0.303 W; 0.112 W is 0.17 % of 66 W |
 | N10.12 | Array string at hot EOL MPP: I, V, P | 0.423 A, 37.31 V, 15.79 W | | C | ch10_harness.py with ch09_cell_model × 0.85 | — |
 | N10.13 | Array losses: wire, diode, contacts, SADA | 33.3, 190.4, 3.6, 35.8 | mW | C | ch10_harness.py | diode = 0.45 × 0.423 |
 | N10.14 | Bottom-up array harness efficiency; gain vs 0.95 | 0.9833; 3.5 % | | C | ch10_harness.py | — |
@@ -611,8 +635,11 @@ Pass 1, 2026-12-01. Rerun from `analysis/`:
 | N10.16 | Power dissipated in battery, hard short (R0 0.32) | 2949 | W | C | I² R0 | — |
 | N10.17 | Soft short (80 W + 22.9 W) currents at 33.4 / 28.8 / 24.0 V | 3.08 / 3.57 / 4.29 | A | C | ch10_battery_fault.py | < 6 A pin |
 | N10.18 | Soft short: net, time 90 % → UV, then to empty after full shed | −57.2 W; 0.772 h; 1.001 h | | C | ch10_battery_fault.py | 44.2 Wh / 57.2 W = 0.772 h |
-| N10.19 | Max normal battery current; fuse rating min | 3.33 A (discharge), 3.4 A (charge); 4.53 A | | C | ch10_battery_fault.py | 5 A fuse < 6 A pin |
-| N10.20 | Hard short / 5 A fuse | 19.2 | — | C | 96/5 | — |
+| N10.19 | Former module (14 W line): max normal battery current; fuse rating min | 3.33 A (discharge), 3.4 A (charge); 4.53 A | | C | ch10_battery_fault.py (`*_former` keys) | 5 A fuse < 6 A pin |
+| N10.19a | 82 W line: max discharge; fuse rating min; next standard value | 6.17 A; 8.22 A; 10 A | | C | ch10_battery_fault.py, sum from out/ch10_trips.json; standard values [ASSUMPTION] | 10 A > 6 A pin: sizing does not close |
+| N10.19b | 5 A fuse derated: carries; power at 24 V; room beside the 82 W line | 3.75 A; 90 W; 8 W | | C | ch10_battery_fault.py | other eight lines' worst cases sum to 66 W |
+| N10.19c | 6 A pins at 24 V: power; room beside the 82 W line | 144 W; 62 W | | C | ch10_battery_fault.py | 62 < 66 W |
+| N10.20 | Hard short / 5 A fuse; / 10 A fuse | 19.2; 9.6 | — | C | 96/5; 96/10 | — |
 | N10.21 | POL: Iout, duty, fundamental | 2.64 A, 0.183, 0.913 A | | C | ch10_emc.py | 2 I D sinc(D) = 2 × 2.64 × 0.183 × 0.946 = 0.913 |
 | N10.22 | Fundamental at LISN: cap only / with LC; attenuation | 59.9 / 15.7 dBµA; 44.2 dB | | C | ch10_emc.py | second-order slope above 23.2 kHz: 40 log(300/23.2) ≈ 44.5 dB |
 | N10.23 | LC stage resonance | 23.2 | kHz | C | 1/(2π√(LC)) | — |
@@ -620,7 +647,10 @@ Pass 1, 2026-12-01. Rerun from `analysis/`:
 | N10.25 | Residual dipole magnitude (aocs.yaml) | 0.0112 | A m² | C | √(0.008² + 0.005² + 0.006²) | config comment ≈ 0.011 |
 | N10.26 | String loop / residual; torques at 30 µT | 1.35; 4.5e-7 vs 3.4e-7 N m | | C | ch10_emc.py | — |
 | N10.27 | Eclipse-entry step I R0 | 0.26 | V | C | 0.80 × 0.32 (EXT-S3-05) | EXT-S3-05 quotes 0.26 V |
-| P10.1–P10.8 | Answers | see out/ch10_problems.json | | C | ch10_problems.py | 10.8: ΔV = I t/C = 0.795e-3/220e-6 = 3.61 V |
+| P10.1–P10.8 | Answers | see out/ch10_problems.json | | C | ch10_problems.py | 10.8: ΔV = I t/C = 0.795e-3/220e-6 = 3.61 V; 10.4 now 6.17 A and 7.71 A (former 3.33 and 4.17 A) |
+| N10.28 | Stack connector, contact current for 30 °C rise in air with 2 / 4 / 6 / 8 / 100 contacts powered | 6.3 / 4.4 / 3.9 / 3.6 / 2.3 | A | R | [SAMTEC-TC0838], read by text extraction (research pass 2026-12); not re-opened | vendor figures 2 to 3 A per pin [PUMPKIN-CSK; GS-TESTDOCK]; vacuum derating not found: to be confirmed |
+| N10.29 | Illustrative link-open resistance: 4 × 510 kΩ in parallel with 4 × 1 MΩ; wheel capacitors | 84.4 kΩ; 160 nF | | C | 1/(1/127.5 + 4/1000) kΩ; 4 × 4 × 10 nF | hole-tie values R from [ISIS-ICEPS2-OS], [RL-RW-ICD], to be confirmed |
+| N10.30 | Measured residual dipole of two nanosatellites, as delivered / after demagnetisation | 142, 80 / 4, 17 | mA m² | R | [INTA-ANSER], read by text extraction | configured 11.2 mA m² lies in the demagnetised range |
 
 ### S3 — Number log, chapter 11 (Fault management)
 

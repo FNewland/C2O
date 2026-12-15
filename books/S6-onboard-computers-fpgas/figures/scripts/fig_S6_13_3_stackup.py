@@ -9,7 +9,7 @@ layers = [("L1 signal + components (GR712RC, SDRAM)", "cu", 0.035), ("prepreg", 
           ("L4 power: 3.3 V / 1.8 V split", "cu", 0.035), ("core", "d", 0.20),
           ("L5 ground plane (solid)", "cu", 0.035), ("prepreg", "d", 0.15),
           ("L6 signal (CAN, RS-422, low speed)", "cu", 0.018), ("core", "d", 0.20),
-          ("L7 ground / thermal plane to card edge", "cu", 0.070), ("prepreg", "d", 0.10),
+          ("L7 ground / thermal plane to corner pads", "cu", 0.070), ("prepreg", "d", 0.10),
           ("L8 signal + components", "cu", 0.035)]
 fig, ax = plt.subplots(figsize=(7.0, 3.8)); ax.axis("off")
 y = 0.0

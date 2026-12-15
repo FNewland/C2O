@@ -276,6 +276,23 @@ A good trade record keeps the rejected alternatives and the reasons, so that if 
 
 **Sanity check.** The screen and the scores are consistent with the survey's description of practice: commercial processors with radiation-hardened supporting functions as the default for small spacecraft, radiation-hardened processors where the mission or the risk posture demands them [NASA-SOA-AVIONICS] (§8.2.1). EOSAT-1's manual chose the second; the trade shows the choice is defensible but not forced.
 
+### 3.6.2 What arrives with a bought computer
+
+The trade above compares processors. A team that buys its OBC as a finished board buys more than a processor, and the comparison gains a criterion. The software that comes with the board, and the terms it comes under, decide how much of the flight software the team can write, change and publish. Table 3.6 sorts the offerings by kind.
+
+**Table 3.6** — What is delivered with a bought on-board computer, by kind of offering.
+
+| Kind of offering | Processor tier | Operating system as delivered | Software delivered | What to ask before ordering |
+|---|---|---|---|---|
+| Microcontroller board with the maker's software development kit | Cortex-M class or another microcontroller | a real-time kernel, FreeRTOS in most of the cases found | board support, peripheral drivers and often libraries for the same maker's other units, under the maker's licence; some libraries as binaries with headers | whether the libraries come as source; whether drivers the team writes against them may be published; which toolchain versions are supported |
+| Linux computer on an application processor or an FPGA system-on-chip | Cortex-A class | Linux | the maker's distribution and board support package; user-space code is the team's own | the terms of the board support package and of any logic in the FPGA; who maintains the kernel through the mission |
+| Bus controller delivered with the maker's firmware | microcontroller | the maker's firmware, delivered as images | a documented protocol by which a payload talks to it | whether any user code runs on the computer at all; whether the firmware can be changed after delivery, and by whom |
+| Open-hardware computer | either tier | FreeRTOS, Linux or an interpreter, by project | everything, under open licences that differ by project and may be reciprocal | flight heritage; who will support the design |
+
+*[Source: makers' public pages and open repositories read for the series in December 2026; the open examples include the OreSat C3 card (Linux, GPL-3.0 software) and the AcubeSAT on-board computer (FreeRTOS) [ORESAT], [ACUBESAT-OBC]. The licence terms of makers' development kits were mostly not readable from public pages, so the entries under "Software delivered" and "What to ask before ordering" in the first three rows are to be confirmed with each maker `[ASSUMPTION]`.]*
+
+The processor tiers that recur are a microcontroller with a real-time kernel and an Arm computer running Linux. Flight software that is meant to move between boards is written for one of those tiers through a hardware abstraction layer, and a computer delivered with closed firmware is better treated as a unit behind its protocol than as a host for the team's code. S7, *Flight Software*, Chapter 4, takes up the operating systems and frameworks. EOSAT-1's GR712RC is outside the table, because it is a part the project builds a board around (Section 3.3.2), with open toolchains and a board support package the team writes.
+
 ---
 
 ## Summary

@@ -49,7 +49,7 @@ The section at the end lists three places where the configuration and the manual
 
 ## E6 — On-board bus parameters
 
-- **Proposed value.** Dual CAN at 1 Mbit/s nominal bit rate, ECSS-E-ST-50-15C CANopen higher layer, bus redundancy managed per that standard; RS-422 point-to-point link at 2 Mbit/s between OBC and payload for commanding; no SpaceWire on EOSAT-1 (SpaceWire appears in the worked example of an alternative architecture, Chapter 2).
+- **Proposed value.** Dual CAN at 1 Mbit/s nominal bit rate, with the physical layer and bus redundancy management of ECSS-E-ST-50-15C; no higher layer is proposed (a CANopen higher layer was proposed here until 15 December 2026 and withdrawn, because the configuration defines none and neither the simulator nor S7 implements an object dictionary; the bus ICD of Chapter 6, §6.7, fixes it); RS-422 point-to-point link at 2 Mbit/s between OBC and payload for commanding; no SpaceWire on EOSAT-1 (SpaceWire appears in the worked example of an alternative architecture, Chapter 2).
 - **Reasoning.** The configuration names a dual CAN bus (manual 04 §3.6, `fdir.yaml obdh.can_bus_status`) but no bit rate; Chapter 6 needs one to compute bus load from the HK structures (`telemetry/hk_structures.yaml`). 1 Mbit/s is the top of the classical CAN range in [ESA-CAN]/[ECSS-E-ST-50-15C] context. `[ASSUMPTION: 1 Mbit/s; check that the stack length meets the CAN bit-timing limit in Chapter 6]`. Image data move by the payload's own path (S13 transfer from the 20 GB payload memory), so the CAN load stays housekeeping-sized.
 - **Source.** [ECSS-E-ST-50-15C], [ESA-CAN], [TI-SLLA070D].
 - **Consistency check.** No configuration value conflicts; the payload data path is unchanged.
@@ -77,7 +77,7 @@ The section at the end lists three places where the configuration and the manual
 
 ## E10 — OBC board thermal and derating inputs
 
-- **Proposed value.** Board: 8-layer PC/104-format board in the avionics stack, node mass 0.35 kg (`tcs.yaml`); GR712RC junction-to-board thermal resistance and package from the data sheet (TBC); derating to ECSS-Q-ST-30-11C Rev.2 junction-temperature limits.
+- **Proposed value.** Board: 8-layer PC/104-format board in the avionics stack, mounted on standoffs at its four corner holes as in S1 Chapter 6 and S2 Chapter 5, node mass 0.35 kg (`tcs.yaml`); GR712RC junction-to-board thermal resistance and package from the data sheet (TBC); derating to ECSS-Q-ST-30-11C Rev.2 junction-temperature limits.
 - **Reasoning.** S6 Chapter 13 needs a junction-temperature worked example built on S2's board temperature. The configuration gives the board node (5 K above structure, τ = 525 s, H6a/H6b) and the limits (`mcs/limits.yaml tcs.temp_obc` red −20/+70 °C; FDIR 65 °C) but no package data.
 - **Source.** [GR712RC] data sheet (to fetch), [ECSS-Q-ST-30-11C-R2]. **Interface with S2** (*Spacecraft Thermal Control*), which owns the board temperature.
 - **Consistency check.** Uses `tcs.yaml` values unchanged.
@@ -248,7 +248,7 @@ Status: proposed 2026-12-01, awaiting the author's ruling. Supports finding S6-D
 | E10-a Core supply | The GR712RC 1.8 V core is fed by a switching regulator from 3.3 V, not an LDO | With an LDO the board draws 3.46 W, 0.46 W over the 3 W allocation; with a buck 2.49 W (WE13.2, `ch13_derating.py`) | `tcs.yaml` OBC 3 W and `eps.yaml obc_power_w` 6.0 W unchanged |
 | E10-b OBC unit temperature rating | −40 °C to +85 °C board, set by industrial-grade commercial parts; GR712RC −55…+125 °C case | Answers V1's request (V1 H3.2) to confirm the +85 °C hot rating; R-OBC-06 (−20…+70 °C) inside it | PF range −22.6…+43.0 °C leaves 17.4 K / 42.0 K |
 | E10-c Processor mounting | CQFP-240 with thermally conductive pad and via field to internal planes, θcb ≈ 8 K/W `[ASSUMPTION]` | Tj 88.0 °C at +70 °C board, 22.0 K margin; leads only would leave 4.0 K | `ch13_junction_temp.py` |
-| E10-d Stack-up | 8 copper layers as Figure 13.3 `[ASSUMPTION: representative]` | controlled impedance for the 80 MHz SDRAM bus, solid reference planes, heavy ground plane to card edge | E10 (8-layer) unchanged |
+| E10-d Stack-up | 8 copper layers as Figure 13.3 `[ASSUMPTION: representative]` | controlled impedance for the 80 MHz SDRAM bus, solid reference planes, heavy ground plane to the corner mounting pads | E10 (8-layer) unchanged |
 | E2 (confirmation) | SDRAM EDAC is the GR712RC's 16-bit Reed–Solomon code (32 + 16 bits; three ×16 devices for 256 MiB in the parts list) | [GR712RC-DS] | as EXTENSIONS_ch04 refinement |
 | A-12 Lab watchdog window | kick valid ≥ 0.5 s after the previous one (assumption for Ch 12, not a flight value) | catches a runaway loop kicking every pass; S7 owns the kick schedule | 30 s timeout from `obdh.yaml` |
 

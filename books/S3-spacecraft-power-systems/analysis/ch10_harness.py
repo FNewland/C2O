@@ -64,6 +64,12 @@ def main():
     res["drop_allocation_V"] = 0.01 * V_MIN
     res["total_loss_W_awg26"] = sum(r["loss_W_awg26"] for r in rows)
     res["total_loss_W_awg28"] = sum(r["loss_W_awg28"] for r in rows)
+    # propulsion line in three paralleled AWG 24 pairs (S3-DR-27), and the eight other lines in AWG 26
+    prop = next(r for r in rows if r["line"] == "prop")
+    res["prop_3xawg24_drop_V"] = prop["drop_V_awg24"] / 3
+    res["prop_3xawg24_loss_W"] = prop["loss_W_awg24"] / 3
+    res["loss_W_awg26_without_prop"] = res["total_loss_W_awg26"] - prop["loss_W_awg26"]
+    res["worst_drop_V_awg26_without_prop"] = max(r["drop_V_awg26"] for r in rows if r["line"] != "prop")
     # nominal orbit-average currents (22.9 W at 28.8 V) for the average loss
     res["nominal_avg_current_A"] = 22.9 / 28.8
 

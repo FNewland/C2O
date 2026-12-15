@@ -5,7 +5,7 @@ Run 2026-12-01, `python3 -I`; sgp4 2.27; simulator propagator imported from `sim
 | Quantity | Value | Unit | Label | Script (item) | Independent check |
 |---|---|---|---|---|---|
 | TLE ndot/2; B* | 1.00e-6 rev/day²; 1.000e-5 ER⁻¹ | – | CFG | ch08_bstar.py S1 | – |
-| B from B*; C_D A/m; drag area at 12.40 kg | 7848 kg/m²; 1.274e-4 m²/kg; 7.2 cm² | – | C | S2 | ρ0 0.15696615 kg/m²/ER |
+| B from B*; C_D A/m; drag area at 12.378 kg | 7848 kg/m²; 1.274e-4 m²/kg; 7.2 cm² | – | C | S2 | ρ0 0.15696615 kg/m²/ER |
 | SGP4 mean-a decay; implied by ndot/2 | −1.453; −0.601 | m/day | C | S3 | same order |
 | Configuration decay; ratio | −37.49; 25.8 | m/day; – | C | S4 | GPS batch k 0.032 → 31 |
 | Equivalent B*; its decay; implied B | 2.5803e-4 ER⁻¹; −37.69 m/day; 304.2 kg/m² | – | C | S5 | run with scaled B* |

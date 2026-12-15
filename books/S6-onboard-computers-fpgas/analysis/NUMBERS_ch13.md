@@ -30,3 +30,5 @@ Scripts: `ch13_junction_temp.py`, `ch13_derating.py`, `ch13_parts_count.py`, `ch
 | FIT if memories Class B / passives level S | 2 015 / 1 339 | FIT | C | | |
 | Unit rating margins to PF range | 17.4 cold / 42.0 hot | K | C | −40…+85 °C [EXTENSION] | |
 | Problem answers | see `results_ch13_problems.json` (13.7: 0.99851) | | C | | |
+
+Added 2026-12-15 (S6-DR-23): rise 5.0 / 10.0 / 60.0 K and τ 525 / 1 050 / 6 300 s at 0.6 / 0.30 / 0.05 W/K; hot board 33 / 38 / 88 °C; pad-and-vias junction 51 / 56 / 106 °C (`ch13_junction_temp.py`, key `S6_DR_23_conductance_sensitivity`). See the volume `NUMBERS.md`, review block.

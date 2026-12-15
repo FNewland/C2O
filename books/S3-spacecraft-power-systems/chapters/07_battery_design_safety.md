@@ -82,7 +82,9 @@ The load in this phase depends on the sequence. During the 30-minute separation 
 
 Cycle life with end-of-life fade governs: 96.3 Wh against 100 Wh fitted, a margin of 4 % (finding S3-DR-17). The 35 % DoD limit and the safe-mode case need less than half the battery. The LEOP case sets a time limit on the deployment sequence. With detumble running, tumbling generation falls short of the load by 2.42 W, and the 40 Wh between 90 % and 50 % lasts 16.6 h. If the heater also runs at half duty the deficit becomes 6.42 W and the time 6.2 h. With only the unswitchable lines on, the tumbling spacecraft gains 1.58 W and could wait indefinitely. A team that wanted to delay wing deployment by a full day with detumble running would need 145 Wh. The design response is operational: deploy the wings within the first few passes, as O1's LEOP sequence does, and keep the heater and detumble off until the wings are out if the first passes are lost.
 
-*Sanity check.* Case B reproduces D1's EOSat-3U method (D1 §9.3.2, Step 3), where cycle life also governs. The GomSpace window case gives a DoD of 15.3 % (NUMBERS H5.3), which Chapter 6 showed reduces the cycle-life ratio to 1.26 before fade. The 100 Wh nameplate is also the CubeSat Design Specification's note value for batteries that can be shipped by air without special provisions [CDS14.1, §2.1.5], which is one reason so many CubeSat packs stop at 100 Wh. The threshold comes from logistics, and Problem 8 asks whether it matters to EOSAT-1.
+*Sanity check.* Case B reproduces D1's EOSat-3U method (D1 §9.3.2, Step 3), where cycle life also governs. The GomSpace window case gives a DoD of 15.3 % (NUMBERS H5.3), which Chapter 6 showed reduces the cycle-life ratio to 1.26 before fade. The 100 Wh nameplate is also a figure in the CubeSat specifications, which is one reason so many CubeSat packs stop there. Revision 14.1 of the CubeSat Design Specification carries it as a note about the transport limit for consumer batteries [CDS14.1, §2.1.5]. The separate 6U specification, as read for this edition, makes it a requirement: total stored chemical energy of no more than 100 Wh [CDS-6U, §3.1.5].
+
+**Finding S3-DR-30: 100.8 Wh against the 100 Wh figure.** EOSAT-1 is a 6U spacecraft, and its pack is eight cells of 3.5 Ah at a nominal 3.6 V: 8 × 3.5 Ah × 3.6 V = 100.8 Wh (Chapter 6 §6.2.4), which the configuration and the pack's product name round to 100 Wh. By nameplate arithmetic the pack is 0.8 Wh, 0.8 %, above the figure. Whether that matters depends on questions this book cannot settle: which specification and revision the dispenser provider invokes for the slot, how that provider wants stored energy to be computed (nameplate capacity times nominal voltage, the supplier's rated energy, or a measured value), and whether the figure is applied as a requirement or as a note. The clause must be read in the specification itself and the reading confirmed with the launch provider before the battery is declared compliant. *Status.* Taught as found; the battery stays as configured, and every budget in this volume keeps the configured 100 Wh. V1, *Assembly, Integration and Test*, carries the same conflict from the test side as V1-DR-20, where the acceptance requirement is a floor at the same value. Problem 8 asks what would change if the answer went against the pack.
 
 ---
 
@@ -165,23 +167,45 @@ A Li-ion battery stores its energy chemically and in a flammable electrolyte, an
 
 ### 7.4.2 JSC-20793
 
-NASA's *Crewed Space Vehicle Battery Safety Requirements*, JSC-20793 Rev. D [JSC-20793D], apply to batteries flown on or near crewed vehicles, which includes CubeSats deployed from the International Space Station, and many launch providers use them as a reference for uncrewed rideshares. They require screened cells, protection against the hazards of §7.4.1, venting provisions, and an assessment of resistance to thermal-runaway propagation. The overview by Jeevarajan and Darcy traces the intent of the document [Jeevarajan2014]. NASA's work on high-power 18650 packs showed that cell spacing, conductive heat-spreading interstitials and venting paths that keep hot ejecta away from neighbouring cells can stop a single-cell runaway from propagating [Darcy2018].
+NASA's *Crewed Space Vehicle Battery Safety Requirements*, JSC-20793 Rev. D [JSC-20793D], apply to batteries flown on or near crewed vehicles, which includes CubeSats deployed from the International Space Station, and many launch providers use them as a reference for uncrewed rideshares. They require screened cells, protection against the hazards of §7.4.1, venting provisions, and an assessment of resistance to thermal-runaway propagation. The document sets a size above which that assessment is required: a battery of more than 80 Wh built from cells of more than 80 Wh/kg needs an evaluation of single-cell thermal runaway and its propagation [JSC-20793D, clause 5.1.5.1 `to be confirmed against Rev. D`]. EOSAT-1's pack is above both figures (100 Wh; 18650 cells of 12.6 Wh are well above 80 Wh/kg at a cell mass near 50 g `[ASSUMPTION: typical 18650 mass]`), so on a space station route it would need that evaluation, from the supplier's test evidence or from a test. The overview by Jeevarajan and Darcy traces the intent of the document [Jeevarajan2014]. NASA's work on high-power 18650 packs showed that cell spacing, conductive heat-spreading interstitials and venting paths that keep hot ejecta away from neighbouring cells can stop a single-cell runaway from propagating [Darcy2018].
 
 ### 7.4.3 CubeSat inhibits and remove-before-flight
 
-The CubeSat Design Specification requires that the spacecraft be fully powered off during integration in the dispenser and launch. Deployment switches, held depressed by the dispenser rails, break the power path between the battery and every load, and a remove-before-flight (RBF) pin or switch provides the same isolation on the ground; the specification also requires that the battery be protected and that RF transmission be prevented by independent inhibits until after deployment [CDS14.1, §2.3]. NASA's launch services requirements for dispensers and CubeSats set similar inhibit and battery requirements for NASA-launched spacecraft [LSP-REQ-317]. Figure 7.3 shows the scheme as EOSAT-1 implements it: the battery reaches the EPS only through the RBF switch and two deployment switches in series, the switchable lines stay off for 30 minutes after separation under the hardware timer, and the transmitter line carries its own inhibits (manual 01_eps.md §2.5).
+The CubeSat Design Specification requires that the spacecraft be fully powered off during integration in the dispenser and launch. Deployment switches, held depressed by the dispenser rails, break the power path between the battery and every load, and a remove-before-flight (RBF) pin or switch provides the same isolation on the ground; the specification also requires that the battery be protected and that RF transmission be prevented by independent inhibits until after deployment [CDS14.1, §2.3]. NASA's launch services requirements for dispensers and CubeSats set similar inhibit and battery requirements for NASA-launched spacecraft [LSP-REQ-317]. Figure 7.3 shows the scheme of the series baseline, which V2, *Launch Interfaces and Procurement*, defines in its extension X2 and analyses in its Chapter 10: three separation switches actuated by the dispenser, SW-A and SW-B in series in the positive line and SW-C in the battery return, with the RBF pin in series with all three. The switchable lines stay off for 30 minutes after separation under the hardware timer, and the transmitter path is gated in addition by the on-board computer's timer, which is software and is not counted as an inhibit (manual 01_eps.md §2.5; V2 Chapter 10).
 
 ![Figure 7.3](figures/out/fig_s3_07_3_inhibits.png)
 
-**Figure 7.3** — EOSAT-1's inhibit scheme from battery to loads: remove-before-flight and deployment switches in the power path, the 30-minute separation timer on the switchable lines, and independent RF inhibits on the transmitter path. Schematic.
+**Figure 7.3** — EOSAT-1's inhibit scheme from battery to loads, as the series baseline defines it: the remove-before-flight pin in series with three separation switches, SW-A and SW-B in the positive line and SW-C in the battery return, with the single return-to-chassis link on the load side of SW-C; the 30-minute separation timer on the switchable lines. Schematic.
 
-*[Source: CDS14.1 §2.3; manual 01_eps.md §2.3 and §2.5]*
+*[Source: CDS14.1 §2.3; V2 extension X2 and Chapter 10; manual 01_eps.md §2.3 and §2.5]*
 
-The inhibits also stop the arrays from charging the battery while the spacecraft is in the dispenser, because the switches sit between the battery and the EPS. A battery stored in the dispenser for months therefore self-discharges without any top-up, which sets the state of charge at which it must be delivered (§7.6).
+Where the two positive-line switches sit matters. If they isolate only the battery, light on the body-mounted cells can power the bus through the tracker with every switch open; V2 raises this as its finding V2-DR-12 and places SW-A and SW-B downstream of the point where battery and array meet, so that the three switches cut both sources. With that placement the arrays cannot charge the battery in the dispenser either. A battery stored in the dispenser for months therefore self-discharges without any top-up, which sets the state of charge at which it must be delivered (§7.6).
 
 ### 7.4.4 Thermal-runaway propagation
 
 For an 18650 pack the propagation question is whether one cell driven into runaway, by a heater or a nail in a test, ignites the others. Small packs such as the BPX place cells close together for volume; propagation resistance then depends on the cell holder material, the spacing, and where the vents point. The test evidence for a commercial pack comes from the supplier, and the spacecraft team's job is to make sure that the battery's mounting and its surroundings do not defeat the design, for instance by blocking the vents or by placing a hot unit against the pack. NASA's design factors for safe high-power batteries list the measures that worked in its tests [Darcy2018].
+
+### 7.4.5 High side against ground leg
+
+An inhibit can open the positive lead of the battery (the high side) or its return (the ground leg). The CubeSat Design Specification asks for at least one deployment switch that disconnects the power system from its loads and says nothing about which lead [CDS14.1, §2.3]. The interface document of one International Space Station deployer asks for more: at least three independent inhibits driven by deployment switches, one of which must open the lead between battery negative and ground, with a software or electrical control not counted as an inhibit [NR-NRCSD-S0003, clauses 4.1.4 and 4.2.1 `to be confirmed against the current issue of the deployer's interface document`]. The reason for the ground-leg switch is fault tolerance. Two switches in the positive lead are both defeated by a single short from battery positive to a powered conductor downstream; a third switch in the return leaves the circuit open whatever happens on the positive side.
+
+Bought power units and packs implement this in different ways, and their public documents show which `[values read by text extraction from the documents cited; to be confirmed against each vendor's current documents]`.
+
+**Table 7.3** — How bought power units and battery packs place their inhibits, from public vendor documents.
+
+| Product family | Inhibit arrangement as published |
+|---|---|
+| One 1U-to-3U power unit | Back-to-back transistor switches on the battery high side; an optional third deployment switch adds a low-side switch, and the high side can close only after the low side [ISIS-ICEPS2-DS; ISIS-ICEPS2-OS] |
+| One 1U-to-3U power board | A kill-switch input, with an optional separate connector that breaks the battery ground [GS-P31U] |
+| The pack EOSAT-1 carries, and its smaller relative | Pack ground made common with system ground through a "ground breaker" that is fitted last [GS-BPX-MAN] |
+| One early 1.5U power unit | Pull pin and separation switch both on positive lines [CLYDE-EPS] |
+| One kit structure | Mechanical switches that the user wires either to lift the ground or to interrupt the power [PUMPKIN-CSK] |
+
+*[Source: vendor documents as cited]*
+
+The ground-leg inhibit constrains the grounding plan of Chapter 10. The single link between the power return and the structure has to sit on the load side of that switch. If battery negative reached the structure by any other route, through the pack frame, a solar-panel return, a heater return or the shield of an umbilical, the route would bypass the switch and the inhibit would not be an inhibit. The pack frame is therefore bonded to the structure and isolated from battery negative, and the inhibit is verified by a resistance measurement as well as by a function test: with all inhibits open, battery negative to structure reads open circuit, above 1 MΩ as a working criterion `[project value, to be set in the grounding plan]`.
+
+EOSAT-1's SW-C is a ground-leg inhibit of this kind, and its pack is delivered with the ground breaker that makes it possible. The three-inhibit rule with one in the ground leg is a requirement on the space station route and is good practice on any other; a team that designs to it from the start can accept a launch on either.
 
 ---
 
@@ -229,7 +253,7 @@ A flight battery spends months on the ground, and much of its calendar ageing ca
 2. **Storage.** Store at about 40–60 % SoC in a cool, dry, monitored store, with the voltage checked at regular intervals. The pack's self-discharge is small, but the BMS draws a quiescent current that must be known.
 3. **Integration.** Install the battery late, with the RBF pin fitted, and charge it only through the ground support equipment and only within its temperature window. Every charge and discharge enters the battery logbook, which travels with the spacecraft.
 4. **Launch preparation.** Bring the battery to the SoC agreed with the launch provider before integration into the dispenser. EOSAT-1's simulator starts the mission at 90 % (simulation.yaml `initial.soc_pct`), which allows for the self-discharge and BMS drain during the weeks between final charge and separation, during which the deployment switches prevent any charging (§7.4.3).
-5. **Shipping.** Batteries shipped separately follow the dangerous-goods rules for lithium batteries; the 100 Wh threshold noted in the CDS [CDS14.1, §2.1.5] affects how they may travel.
+5. **Shipping.** Batteries shipped separately follow the dangerous-goods rules for lithium batteries; the 100 Wh threshold noted in the CDS [CDS14.1, §2.1.5] affects how they may travel, and the pack's 100.8 Wh by nameplate arithmetic is on the wrong side of it unless the shipper accepts the supplier's rated 100 Wh (S3-DR-30; V2 owns the transport rules). The series notice in the front matter applies to this item and to the launch-safety requirements of §7.4.
 
 The logbook is the evidence that the battery that flies is the battery that was accepted. It records, for each event, the date, operator, temperature, voltages, current, charge in or out and the equipment used, and it closes with the state of charge at dispenser integration, which is the initial condition of every LEOP power analysis.
 
@@ -237,7 +261,7 @@ The logbook is the evidence that the battery that flies is the battery that was 
 
 ## Summary
 
-**Table 7.3** — Chapter 7 in brief.
+**Table 7.4** — Chapter 7 in brief.
 
 | Topic | Main points |
 |---|---|
@@ -246,7 +270,8 @@ The logbook is the evidence that the battery that flies is the battery that was 
 | Configuration | 8S-1P: one open cell loses the battery; one shorted cell leaves 29.4 V at full charge, 1.0 V above the UV flag |
 | Finding S3-DR-01 | With a shorted cell the ladder trips every eclipse; options: cell-count-aware ladder (recommended), cell bypass, 4S-2P |
 | BMS | Pack voltage, current, temperature; no cell voltages on EOSAT-1; passive balancing suffices at 13 % DoD; BPX has no internal over-current protection |
-| Safety | JSC-20793, CDS inhibits (RBF, deployment switches, RF inhibits), propagation resistance by spacing, interstitials and venting |
+| Safety | JSC-20793 (propagation evaluation above 80 Wh), CDS inhibits; series baseline of three separation switches with one in the battery return plus the RBF pin; chassis link on the load side of the return switch; propagation resistance by spacing, interstitials and venting |
+| 100 Wh figure | Note in CDS Rev 14.1, requirement in the 6U specification as read; pack is 100.8 Wh by nameplate arithmetic (S3-DR-30); read the clause and confirm with the launch provider |
 | Thermal | 540 J/K, 0.30 W/K, τ = 30 min; 8 W heater authority 26.7 K; duty 6.8 % (0.54 W) nominal, about 3 W in a −10 K cold case |
 | Ground | Store cool and part-charged; keep a logbook; deliver at the agreed SoC (simulator: 90 %) |
 
@@ -266,9 +291,9 @@ The logbook is the evidence that the battery that flies is the battery that was 
 
 6. **Storage on the shelf.** The battery is stored for six months at 50 % SoC with a self-discharge of 2 % per month and a BMS quiescent drain of 50 µA. Find the SoC at the end of storage. *Answer:* self-discharge 12 points; BMS 50 µA × 4380 h = 0.22 Ah = 6.3 % of 3.5 Ah; about 31.7 %.
 
-7. **Inhibits for a propulsive CubeSat.** EOSAT-1's propulsion line feeds an iodine thruster: a 20 W reservoir heater, a power-processing unit and the neutraliser and grid supplies, up to 82 W (prop.yaml, simulation.yaml). Using the logic of §7.4.3, list the inhibits you would place between the battery and an inadvertent thruster firing on the launcher, and justify the count. *Answer:* the RBF and the two deployment switches on the power path, plus at least one arm inhibit in the power-processing unit that only the flight software can close after separation (the two-step arm of prop.yaml). There is no pressure vessel or valve, and the iodine cannot flow until the reservoir is above 80 °C, so a firing needs both the heater and the high-voltage supplies; the same three-inhibit logic the CDS applies to RF transmission still gives at least three independent inhibits between the battery and the thruster's supplies, subject to the launch provider's safety rules.
+7. **Inhibits for a propulsive CubeSat.** EOSAT-1's propulsion line feeds an iodine thruster: a 20 W reservoir heater, a power-processing unit and the neutraliser and grid supplies, up to 82 W (prop.yaml, simulation.yaml). Using the logic of §7.4.3, list the inhibits you would place between the battery and an inadvertent thruster firing on the launcher, and justify the count. *Answer:* the RBF pin and the three separation switches on the power path (two in the positive line, one in the return), plus at least one arm inhibit in the power-processing unit that only the flight software can close after separation (the two-step arm of prop.yaml). There is no pressure vessel or valve, and the iodine cannot flow until the reservoir is above 80 °C, so a firing needs both the heater and the high-voltage supplies; the same three-inhibit logic the CDS applies to RF transmission still gives at least three independent inhibits between the battery and the thruster's supplies, subject to the launch provider's safety rules.
 
-8. **Does the 100 Wh note matter?** EOSAT-1's battery is exactly at the 100 Wh note value of the CDS. If the cycle-life case of Table 7.1 had required 110 Wh, list two consequences beyond mass. *Answer:* shipping as a larger lithium battery under stricter transport rules, and a launch provider safety review that may ask for more evidence; a 9S-1P or larger pack would also change the bus window.
+8. **Does the 100 Wh figure matter?** EOSAT-1's battery is at the 100 Wh figure of the CubeSat specifications by its product name and 0.8 Wh above it by nameplate arithmetic (S3-DR-30). (a) Compute the nameplate energy from the cell data. (b) If the cycle-life case of Table 7.1 had required 110 Wh, list two consequences beyond mass. *Answer:* (a) 8 × 3.5 Ah × 3.6 V = 100.8 Wh. (b) Shipping as a larger lithium battery under stricter transport rules, and a launch provider safety review that may ask for more evidence; a 9S-1P or larger pack would also change the bus window.
 
 ---
 
@@ -281,6 +306,12 @@ The logbook is the evidence that the battery that flies is the battery that was 
 - [Darcy2018] Darcy, E., Darst, J., Walker, W., Finegan, D. et al., *Driving Design Factors for Safe, High Power Batteries for Space Applications*, NASA JSC, 2018. https://ntrs.nasa.gov/citations/20180004170
 - [McKissock2009] McKissock, B., Loyselle, P. & Vogel, E., *Guidelines on Lithium-ion Battery Use in Space Applications*, NASA/TM-2009-215751, May 2009. https://ntrs.nasa.gov/citations/20090023862
 - [Ang2021] Ang, V. J. & Zimmerman, A. H., *Lithium-ion Battery Standard for Spacecraft Applications*, Aerospace Report TR-RS-2021-00017, The Aerospace Corporation, 28 February 2021. https://aerospace.org/sites/default/files/2025-04/TR-RS-2021-00017%20-%20Lithium-ion%20Battery%20Standard%20for%20Spacecraft%20Applications.pdf
+- [CDS-6U] The CubeSat Program, Cal Poly SLO, *6U CubeSat Design Specification*, Rev. 1.0, CP-6UCDS-1.0, 7 June 2018. https://s3vi.ndc.nasa.gov/ssri-kb/static/resources/6U_CDS_2018-06-07_rev_1.0.pdf
+- [NR-NRCSD-S0003] Nanoracks, *NanoRacks CubeSat Deployer (NRCSD) Interface Definition Document*, NR-NRCSD-S0003, initial release, 29 May 2018. https://s3vi.ndc.nasa.gov/ssri-kb/static/resources/Nanoracks-CubeSat-Deployer-NRCSD-IDD.pdf
+- [ISIS-ICEPS2-DS] ISISPACE, *ICEPS2 Datasheet*, ISIS-ICEPS2-DSH-0001, 01_02. [ISIS-ICEPS2-OS] ISISPACE, *ICEPS2 Option Sheet*, 03_00.
+- [GS-P31U] GomSpace NanoPower P31u, connector description as reproduced in a third-party hardware note. [GS-BPX-MAN] GomSpace A/S, NanoPower BPX manual.
+- [CLYDE-EPS] Clyde Space, *1.5U EPS User Manual*, 2012. [PUMPKIN-CSK] Pumpkin Inc., *CubeSat Kit User Manual*.
+- [V2] Newland, F., *Launch Interfaces and Procurement*, open space book series V2, Chapter 10 and extension X2.
 - [CDS14.1] The CubeSat Program, Cal Poly SLO, *CubeSat Design Specification (1U–12U)*, Rev. 14.1, CP-CDS-R14.1, 9 February 2022. https://www.nasa.gov/wp-content/uploads/2018/01/cubesatdesignspecificationrev14_12022-02-09.pdf
 - [LSP-REQ-317] NASA Launch Services Program, *Program Level Dispenser and CubeSat Requirements Document*, LSP-REQ-317.01 Rev. B, 30 January 2014. https://explorers.larc.nasa.gov/APMIDEX2016/MO/pdf_files/11_LSP-REQ-317_Rev_B_final.pdf
 - [GS-BPX] GomSpace A/S, *NanoPower BPX 100 Wh Datasheet*, DS 1076870, rev. 1.1.0, 21 April 2026. https://gomspace.com/wp-content/uploads/2025/09/gs-ds-nanopower-BPX-100-Wh-1076870-1.1.0.pdf
