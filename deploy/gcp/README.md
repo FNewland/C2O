@@ -884,8 +884,8 @@ The older `c2o schedule set` (one window for all days) still exists for `CONTROL
 controller on, `setup.sh` and `c2o schedule show` warn if one is left attached: `c2o schedule clear`.
 
 **The asleep page.** The URL map has a custom error response policy: when a screen's back end
-answers 5xx (its VM is off), the load balancer serves `/asleep/index.html` from the public site's
-bucket with status 503. The controller rewrites that page when the next session changes; it has
+answers 502, 503 or 504 (its VM is off, or its containers are restarting or not answering), the load balancer serves `/asleep/index.html` from the public site's
+bucket with status 503. An application's own error (500) is passed through as it is, so a fault in one tool does not read as "asleep". The controller rewrites that page when the next session changes; it has
 no script, no style attribute, both languages, no names (the bucket is public). `c2o site push`
 leaves `asleep/` alone. **[verify]** in the real project that Google applies the policy to the load
 balancer's own "no healthy upstream" answer (its documentation covers errors from back ends and

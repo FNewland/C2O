@@ -753,16 +753,20 @@ tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 # would not notice). `c2o check` verifies this from outside.
 default_host="$DOMAIN"; [ "$INCLUDE_APEX" = "yes" ] || default_host="$HOST_APP"
 # While the timetable controller has a screen's VM stopped, the load balancer has no healthy
-# back end and answers 5xx; it then shows the "asleep" page the controller keeps in the public
+# back end and answers 503 (502 or 504 while containers restart or do not answer); it then shows
+# the "asleep" page the controller keeps in the public
 # site's bucket (asleep/index.html: next session, where the open material is, the contact line)
-# instead of its own error text. [verify] that this covers the LB's own "no healthy upstream".
+# instead of its own error text. Not every 5xx: an application's own 500 must show as an error,
+# not as "asleep" (2026-12-16). [verify] that this covers the LB's own "no healthy upstream".
 err_policy=""
 if [ "$CONTROLLER" = yes ] && [ "$PUBLIC_SITE" = yes ]; then
     err_policy="defaultCustomErrorResponsePolicy:
   errorService: $(bb "$BE_SITE")
   errorResponseRules:
   - matchResponseCodes:
-    - 5xx
+    - 502
+    - 503
+    - 504
     path: /asleep/index.html
     overrideResponseCode: 503"
 fi
