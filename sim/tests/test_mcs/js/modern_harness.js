@@ -88,6 +88,7 @@ const documentStub = {
   querySelector() { return null; },
   querySelectorAll() { return []; },
   addEventListener() {}, removeEventListener() {},
+  dispatchEvent() { return true; },   // mcs.js announces position and crew changes as events
 };
 
 const fetchLog = [];
