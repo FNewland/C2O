@@ -43,6 +43,25 @@ RUN pip install "PyJWT[crypto]>=2.8" \
  && useradd --uid 10003 --no-create-home --shell /usr/sbin/nologin c2oweb \
  && mkdir -p /data && chown 10003:10003 /data
 
+# GenCube (https://github.com/FNewland/GenCube, MIT, public): the shared core that reads part
+# records and checks a stack against the backbone profile. the tools image uses it when it is importable and
+# falls back when it is not ("not checked: pin data missing", never a pass), so a failed download
+# here does not stop the build: it is printed and the image is built without GenCube.
+# Only the public tier is installed. No private store is mounted, so no vendor pin data is on the
+# server. GENCUBE_REF pins one commit; change it in both design/Dockerfile.web and
+# tools/c2o_web/Dockerfile (tools/c2o_core/tests/test_gencube_pin.py checks that they agree).
+ARG GENCUBE_URL=https://github.com/FNewland/GenCube
+ARG GENCUBE_REF=97aabc7ab5c52d0e64259538aac8a48cb67c0898
+ENV GENCUBE_ROOT=/opt/gencube GENCUBE_CATALOGUE=/opt/gencube
+RUN ( mkdir -p /opt/gencube /tmp/gencube-src \
+   && python -c "import io,sys,tarfile,urllib.request as u; tarfile.open(fileobj=io.BytesIO(u.urlopen(sys.argv[1],timeout=120).read())).extractall('/tmp/gencube-src',filter='data')" \
+        "${GENCUBE_URL}/archive/${GENCUBE_REF}.tar.gz" \
+   && cp -a /tmp/gencube-src/*/. /opt/gencube/ \
+   && rm -rf /tmp/gencube-src \
+   && pip install --no-cache-dir -e /opt/gencube \
+   && python -c "import gencube.core as c; print('GenCube installed:', len(c.Catalogue(root='/opt/gencube', use_private=False).ids('part')), 'public part records')" \
+    ) || echo "NOT INSTALLED: GenCube (${GENCUBE_REF}); the tools image runs without it"
+
 USER 10003
 EXPOSE 8100
 CMD ["c2o-web", "--host", "0.0.0.0", "--port", "8100"]

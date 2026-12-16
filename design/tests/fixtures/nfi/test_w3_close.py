@@ -281,6 +281,20 @@ _WORD = base64.b64decode(b"ZmxhcmU=").decode()
 #: the word on its own, in any case, alone or in compounds (``_DESIGN_SCRIPT``, ``-TB-1``,
 #: ``seed_…``, ``…SAT``); not inside a longer word ("Cloudflare", "flared")
 NAME = re.compile(rf"(?<![a-z]){_WORD}(?:sat|cube)?(?![a-z])", re.IGNORECASE)
+#: the same, for the text of repository files, where the word is also an ordinary one (a solar or
+#: X-ray event, a specular glint, the widening of a horn antenna). Decision of 15 December 2026:
+#: the ordinary word in prose is allowed. In file text the name is therefore the word with a
+#: capital anywhere, the word in a compound with "sat" or "cube", or the lower-case word joined to
+#: an underscore or a digit (an identifier). File paths and exported documents keep ``NAME``.
+_CASED = "(?:" + "|".join(
+    "".join(c) for c in __import__("itertools").product(*[(ch, ch.upper()) for ch in _WORD]) if "".join(c) != _WORD
+) + ")"
+TEXT_NAME = re.compile(
+    rf"(?<![A-Za-z])(?:{_CASED}(?:sat|cube|SAT|CUBE|Sat|Cube)?(?![A-Za-z])"
+    rf"|{_WORD}(?:sat|cube)(?![a-z])"
+    rf"|(?<=[_0-9]){_WORD}(?![a-z])"
+    rf"|{_WORD}(?=[_0-9]))"
+)
 
 
 def _texts(name: str, data: bytes) -> list[tuple[str, str]]:
@@ -295,8 +309,8 @@ def _texts(name: str, data: bytes) -> list[tuple[str, str]]:
     return [(name, data.decode("utf-8", "replace"))]
 
 
-def _hits(texts: list[tuple[str, str]]) -> list[str]:
-    return [f"{n}: …{t[max(0, m.start() - 30):m.end() + 30]}…" for n, t in texts for m in [NAME.search(t)] if m]
+def _hits(texts: list[tuple[str, str]], pattern: re.Pattern = NAME) -> list[str]:
+    return [f"{n}: …{t[max(0, m.start() - 30):m.end() + 30]}…" for n, t in texts for m in [pattern.search(t)] if m]
 
 
 def test_the_name_pattern_finds_the_word_and_its_variants_only():
@@ -357,5 +371,16 @@ def test_name_gate_over_the_repository():
             continue
         if b"\0" in data[:4096] or data[:2] == b"PK":
             continue
-        hits += _hits([(rel, data.decode("utf-8", "replace"))])
+        hits += _hits([(rel, data.decode("utf-8", "replace"))], TEXT_NAME)
     assert not hits, hits[:5]
+
+
+def test_the_text_pattern_allows_the_ordinary_word_and_still_finds_the_name():
+    w = _WORD
+    for s in (w.upper(), w.title(), f"{w.upper()}_DESIGN_SCRIPT", f"seed_{w}", f"{w.upper()}-TB-1", f"{w}sat",
+              f"{w.title()}Sat", f"fig_{w}_stack", f"{w}_design", f"{w}2", f"The {w.title()} mission"):
+        assert TEXT_NAME.search(s), s
+    for s in (f"A solar {w} is a sudden release", f"an X-ray {w} (R scale)", f"Specular {w}.", f"the {w}, a horn",
+              f"off-axis images {w} into a comet", f'(2.4, "{w}")', f"help/background/{w}/{w}.html",
+              f"Cloud{w}", f"{w}d waveguide"):
+        assert not TEXT_NAME.search(s), s

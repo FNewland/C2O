@@ -490,6 +490,18 @@ The C2O engineering tools (`tools/`, MIT: thermnet, powerbal, testlevels, …) a
 root; it pip-installs every `tools/*/`, so a new tool appears after `c2o update` without any change
 here) and its own network namespace (a case run cannot reach the MCS).
 
+**GenCube on the server.** The SpaceCDF image (`design/Dockerfile.web`) and the tools image
+(`tools/c2o_web/Dockerfile`) each download one pinned commit of the public GenCube repository
+(https://github.com/FNewland/GenCube) at build time and install it under `/opt/gencube`. With it,
+SpaceCDF's stack check and its GenCube part records work, and so do the tools' part references
+(`{part: …}`, `{profile: …}`). Only GenCube's public tier is installed: no private store is mounted,
+so no vendor pin data is on the server, and a part whose pins are private is reported as
+"not checked: pin data missing". To move to a newer GenCube, change `ARG GENCUBE_REF` to the new
+full commit id in both Dockerfiles (a test checks that they agree), push, and run `c2o update ground`.
+If GitHub cannot be reached during a build, the build goes on without GenCube and prints
+`NOT INSTALLED: GenCube`; both tools then fall back as before. A build that installed it prints
+`GenCube installed: N public part records` once per image in the output of `c2o update ground`.
+
 | Address | What |
 |---|---|
 | `https://tools.c2o.live/` | Every installed tool, in the design-to-operations chain |
