@@ -75,6 +75,45 @@ def test_function_honours_overrides_and_survives_errors():
     assert any(w["code"] == "bad-timetable" for w in st["warnings"])
 
 
+def test_a_failed_or_damaged_read_never_stops_a_running_vm():
+    """A storage error on one file used to empty the timetable and every override, so the run
+    stopped everything that was on (found 2026-12-16)."""
+    class Flaky(FakeGoogle):
+        bad, junk = "", None
+
+        def read(self, bucket, name):
+            if name == self.bad:
+                if self.junk is not None:
+                    return self.junk
+                raise RuntimeError(f"read gs://{bucket}/{name}: HTTP 503")
+            return super().read(bucket, name)
+
+    vms = {"c2o-ground-vm": "RUNNING", "c2o-sim-vm": "TERMINATED", "c2o-voice-vm": "RUNNING"}
+    files = {("ctl", "timetable.json"): TT, ("ctl", "override.json"): {"up": {"until": "2027-06-01T20:00:00Z"}}}
+    now = tz.parse("2027-06-01T18:00:00Z")                     # no slot; kept on by `c2o up`
+    for bad in ("timetable.json", "control.json", "override.json", "status.json"):
+        for junk in (None, [1, 2]):
+            g = Flaky(vms, files)
+            g.bad, g.junk = bad, junk
+            st = main.run_once(g, now, cfg())
+            assert not [c for c in g.calls if c[1] == "stop"], (bad, junk, g.calls)
+            if junk is None:
+                assert any(w["code"] == "bucket-unreadable" and bad in w["detail"] for w in st["warnings"])
+    # the override really has run out and everything reads: the stop goes ahead
+    g = Flaky(vms, files)
+    main.run_once(g, tz.parse("2027-06-01T20:05:00Z"), cfg())
+    assert sorted(g.calls) == [("c2o-ground-vm", "stop"), ("c2o-voice-vm", "stop")]
+    # a timetable that cannot be placed holds stops too, and says so
+    g = FakeGoogle(vms, {("ctl", "timetable.json"): {"slots": [{"bad": 1}]}})
+    st = main.run_once(g, now, cfg())
+    assert g.calls == [] and {"bad-timetable", "stop-held"} <= {w["code"] for w in st["warnings"]}
+    # a slot still starts its machines when only the status file is unreadable
+    g = Flaky({k: "TERMINATED" for k in vms}, {("ctl", "timetable.json"): TT})
+    g.bad = "status.json"
+    main.run_once(g, tz.parse("2027-03-22T21:20:00Z"), cfg())
+    assert ("c2o-ground-vm", "start") in g.calls
+
+
 def test_function_dry_run_from_files(tmp_path, capsys):
     f = tmp_path / "t.json"
     f.write_text(json.dumps(TT))

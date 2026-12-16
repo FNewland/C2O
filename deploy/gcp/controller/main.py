@@ -142,18 +142,32 @@ def run_once(io, now, cfg: dict, *, dry_run: bool = False) -> dict:
     warnings = []
     cb = cfg["control_bucket"]
     tt = ctl = ovr = prev = None
-    try:
-        tt = io.read(cb, "timetable.json")
-        ctl = io.read(cb, "control.json")
-        ovr = io.read(cb, "override.json")
-        prev = io.read(cb, "status.json")
-    except Exception as e:  # noqa: BLE001
-        warnings.append({"code": "bucket-unreadable", "vm": "-", "detail": str(e)[:200]})
+    # Each file is read on its own. When one of the three that decide what runs cannot be read
+    # (a storage error, a timeout, a damaged file), this run stops nothing: before 2026-12-16 a
+    # single failed read left the timetable and every override empty, so the run saw "nothing
+    # wanted" and stopped whatever was on. Starts still happen from what could be read.
+    hold = False
+    got = {}
+    for fname in ("timetable.json", "control.json", "override.json", "status.json"):
+        try:
+            got[fname] = io.read(cb, fname)
+        except Exception as e:  # noqa: BLE001
+            got[fname] = None
+            hold = hold or fname != "status.json"
+            warnings.append({"code": "bucket-unreadable", "vm": "-", "detail": f"{fname}: {e}"[:200]})
+    tt, ctl, ovr, prev = (got[f] for f in ("timetable.json", "control.json", "override.json", "status.json"))
+    for fname, doc in (("timetable.json", tt), ("control.json", ctl), ("override.json", ovr)):
+        if doc is not None and not isinstance(doc, dict):
+            hold = True
+            warnings.append({"code": "bucket-unreadable", "vm": "-", "detail": f"{fname}: not a JSON object"})
+    tt, ctl, ovr = (d if isinstance(d, dict) else None for d in (tt, ctl, ovr))
+    prev = prev if isinstance(prev, dict) else None
     tt = tt or {"slots": [], "time_zone": tz.DEFAULT_TZ}
     try:
         placed = timetable.placed(tt.get("slots") or [], tz.zone(tt.get("time_zone")))
     except Exception as e:  # noqa: BLE001 -- a bad file must not stop the VMs being managed
         placed = []
+        hold = True
         warnings.append({"code": "bad-timetable", "vm": "-", "detail": str(e)[:200]})
     control = controller.merge_control(ctl, ovr)
     actual = {}
@@ -166,6 +180,10 @@ def run_once(io, now, cfg: dict, *, dry_run: bool = False) -> dict:
     d = controller.decide(placed, now, control, actual, sim_mode=cfg["sim_mode"], voice=cfg["voice"])
     done = []
     for vm, what in d["actions"]:
+        if hold and what == "stop":
+            done.append([vm, what, "held"])
+            warnings.append({"code": "stop-held", "vm": vm, "detail": "the timetable or an override could not be read"})
+            continue
         if dry_run:
             done.append([vm, what, "dry-run"])
             continue
