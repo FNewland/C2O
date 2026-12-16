@@ -881,3 +881,5 @@ from . import models_reliability as _models_reliability  # noqa: E402,F401
 from . import models_thermal as _models_thermal  # noqa: E402,F401
 from . import models_debris as _models_debris  # noqa: E402,F401
 from . import models_cost as _models_cost  # noqa: E402,F401
+# Parameter register (December 2026): the value log of the registered parameters.
+from . import models_register as _models_register  # noqa: E402,F401

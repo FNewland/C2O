@@ -1,0 +1,432 @@
+# The parameter register: the system-level values that more than one discipline or tool needs.
+#
+# One entry per parameter. SpaceCDF is the design authority: each value is held once, here or in
+# the part of the study the entry names, and the engineering tools read it from the register
+# export ("mission values", docs/plan_2026-12/PARAMETER_REGISTER.md).
+#
+#   key          stable dotted name (also the name a tool case uses: {register: orbit.altitude_km})
+#   name         label, English and French
+#   unit         unit of the value ("" for a text or a pure number)
+#   kind         quantity kind (mass, length, angle, time, power, ...) or "text"
+#   discipline   group shown in the list filter
+#   owner        the seat that answers for the value (configs/seats.yaml); in a small team the
+#                seat that carries it in the study's preset
+#   source       where the value comes from:
+#                  key_number      services/key_numbers.py key           (computed, read only)
+#                  rollup          path in the roll-up (services/rollup.py) (computed, read only)
+#                  context         path in the analysis context (orbit, power) (computed, read only)
+#                  mass_properties ixx | iyy | izz of the placed units      (computed, read only)
+#                  envelope        0 | 1 | 2: side of the CDS envelope of the form factor (computed)
+#                  mission         field of the mission definition (study.requirements); a change
+#                                  is written with the same code as the mission definition editor
+#                  typed           nothing in SpaceCDF holds it: the register keeps the value
+#   slow         true: needs the contact prediction (sampled on request and at a baseline, not
+#                after every edit)
+#   tools        engineering tools with a case field known to hold the value (the bindings of
+#                tools/c2o_core/src/c2o_core/register.py; the two lists are checked against each
+#                other by the tools' tests). Any case of any tool can still take the value by
+#                writing {register: <key>}.
+#   min, max     accepted range of a typed value (a request outside it is refused)
+schema: spacecdf.parameter_register/1
+disciplines:
+  - {id: systems, label: {en: Systems, fr: Système}}
+  - {id: orbit, label: {en: Orbit and mission, fr: Orbite et mission}}
+  - {id: structure, label: {en: Structure and configuration, fr: Structure et configuration}}
+  - {id: aocs, label: {en: Attitude control, fr: Contrôle d'attitude}}
+  - {id: power, label: {en: Power, fr: Énergie}}
+  - {id: comms, label: {en: Data and communications, fr: Données et communications}}
+  - {id: thermal, label: {en: Thermal, fr: Thermique}}
+  - {id: launch, label: {en: Launch, fr: Lancement}}
+
+parameters:
+  # ── mass ─────────────────────────────────────────────────────────────────────────────
+  - key: mass.cbe_kg
+    name: {en: "Dry mass, current best estimate", fr: "Masse sèche, meilleure estimation courante"}
+    unit: kg
+    kind: mass
+    discipline: systems
+    owner: systems_engineer
+    source: {kind: key_number, path: mass.cbe_kg}
+    tools: []
+  - key: mass.with_maturity_kg
+    name: {en: "Dry mass with maturity margins", fr: "Masse sèche avec marges de maturité"}
+    unit: kg
+    kind: mass
+    discipline: systems
+    owner: systems_engineer
+    source: {kind: key_number, path: mass.with_maturity_kg}
+    tools: []
+  - key: mass.with_system_margin_kg
+    name: {en: "Dry mass with system margin", fr: "Masse sèche avec marge système"}
+    unit: kg
+    kind: mass
+    discipline: systems
+    owner: systems_engineer
+    source: {kind: key_number, path: mass.with_system_margin_kg}
+    tools: [adcsbud, compliance, dvbud, launch_if, orbenv, struct]
+  - key: mass.propellant_kg
+    name: {en: "Propellant mass", fr: "Masse d'ergols"}
+    unit: kg
+    kind: mass
+    discipline: systems
+    owner: propulsion_engineer
+    source: {kind: typed}
+    min: 0
+    max: 100000
+    tools: [struct]
+  - key: mass.limit_kg
+    name: {en: "Mass limit", fr: "Limite de masse"}
+    unit: kg
+    kind: mass
+    discipline: systems
+    owner: systems_engineer
+    source: {kind: key_number, path: mass.limit_kg}
+    tools: []
+  - key: mass.target_kg
+    name: {en: "Mass target of the mission definition", fr: "Masse cible de la définition de mission"}
+    unit: kg
+    kind: mass
+    discipline: systems
+    owner: systems_engineer
+    source: {kind: mission, path: target_mass_kg}
+    tools: []
+
+  # ── geometry ─────────────────────────────────────────────────────────────────────────
+  - key: geometry.form_factor
+    name: {en: "Form factor", fr: "Format"}
+    unit: ""
+    kind: text
+    discipline: structure
+    owner: structures_engineer
+    source: {kind: rollup, path: form_factor}
+    tools: []
+  - key: geometry.size_x_mm
+    name: {en: "Envelope, X side", fr: "Enveloppe, côté X"}
+    unit: mm
+    kind: length
+    discipline: structure
+    owner: structures_engineer
+    source: {kind: envelope, path: 0}
+    tools: []
+  - key: geometry.size_y_mm
+    name: {en: "Envelope, Y side", fr: "Enveloppe, côté Y"}
+    unit: mm
+    kind: length
+    discipline: structure
+    owner: structures_engineer
+    source: {kind: envelope, path: 1}
+    tools: []
+  - key: geometry.size_z_mm
+    name: {en: "Envelope, Z side", fr: "Enveloppe, côté Z"}
+    unit: mm
+    kind: length
+    discipline: structure
+    owner: structures_engineer
+    source: {kind: envelope, path: 2}
+    tools: []
+
+  # ── orbit and mission ────────────────────────────────────────────────────────────────
+  - key: orbit.type
+    name: {en: "Orbit type", fr: "Type d'orbite"}
+    unit: ""
+    kind: text
+    discipline: orbit
+    owner: mission_analyst
+    source: {kind: mission, path: orbit.orbit_type}
+    tools: []
+  - key: orbit.altitude_km
+    name: {en: "Orbit altitude", fr: "Altitude de l'orbite"}
+    unit: km
+    kind: length
+    discipline: orbit
+    owner: mission_analyst
+    source: {kind: mission, path: orbit.altitude_km}
+    tools: [adcsbud, compliance, dvbud, gnc_lab, mmod, optpay, orbenv]
+  - key: orbit.inclination_deg
+    name: {en: "Orbit inclination", fr: "Inclinaison de l'orbite"}
+    unit: deg
+    kind: angle
+    discipline: orbit
+    owner: mission_analyst
+    source: {kind: mission, path: orbit.inclination_deg}
+    tools: [compliance, gnc_lab, mmod, optpay]
+  - key: orbit.eccentricity
+    name: {en: "Orbit eccentricity", fr: "Excentricité de l'orbite"}
+    unit: ""
+    kind: number
+    discipline: orbit
+    owner: mission_analyst
+    source: {kind: mission, path: orbit.eccentricity}
+    tools: []
+  - key: orbit.ltan
+    name: {en: "Local time of the ascending node", fr: "Heure locale du nœud ascendant"}
+    unit: ""
+    kind: text
+    discipline: orbit
+    owner: mission_analyst
+    source: {kind: mission, path: orbit.ltan}
+    tools: []
+  - key: orbit.period_s
+    name: {en: "Orbit period", fr: "Période orbitale"}
+    unit: s
+    kind: time
+    discipline: orbit
+    owner: mission_analyst
+    source: {kind: context, path: orbit.period_s}
+    tools: []
+  - key: orbit.eclipse_fraction
+    name: {en: "Eclipse fraction of the orbit", fr: "Fraction d'éclipse de l'orbite"}
+    unit: ""
+    kind: number
+    discipline: orbit
+    owner: mission_analyst
+    source: {kind: context, path: orbit.eclipse_fraction}
+    tools: []
+  - key: mission.design_lifetime_years
+    name: {en: "Design life", fr: "Durée de vie de conception"}
+    unit: yr
+    kind: time
+    discipline: orbit
+    owner: team_leader
+    source: {kind: mission, path: design_lifetime_years}
+    tools: [orbenv]
+  - key: mission.duration_years
+    name: {en: "Duration of operations", fr: "Durée d'exploitation"}
+    unit: yr
+    kind: time
+    discipline: orbit
+    owner: team_leader
+    source: {kind: mission, path: orbit.mission_duration_years}
+    tools: []
+
+  # ── drag and mass properties ─────────────────────────────────────────────────────────
+  - key: aero.drag_area_m2
+    name: {en: "Drag area (mean cross-section)", fr: "Surface de traînée (section moyenne)"}
+    unit: m2
+    kind: area
+    discipline: aocs
+    owner: aocs_engineer
+    source: {kind: typed}
+    min: 0.0001
+    max: 1000
+    tools: [adcsbud, orbenv]
+  - key: aero.drag_coefficient
+    name: {en: "Drag coefficient", fr: "Coefficient de traînée"}
+    unit: ""
+    kind: number
+    discipline: aocs
+    owner: aocs_engineer
+    source: {kind: typed}
+    min: 1.0
+    max: 4.0
+    tools: [adcsbud, orbenv]
+  - key: inertia.ixx_kgm2
+    name: {en: "Moment of inertia Ixx", fr: "Moment d'inertie Ixx"}
+    unit: kg m2
+    kind: inertia
+    discipline: aocs
+    owner: aocs_engineer
+    source: {kind: mass_properties, path: ixx}
+    tools: []
+  - key: inertia.iyy_kgm2
+    name: {en: "Moment of inertia Iyy", fr: "Moment d'inertie Iyy"}
+    unit: kg m2
+    kind: inertia
+    discipline: aocs
+    owner: aocs_engineer
+    source: {kind: mass_properties, path: iyy}
+    tools: []
+  - key: inertia.izz_kgm2
+    name: {en: "Moment of inertia Izz", fr: "Moment d'inertie Izz"}
+    unit: kg m2
+    kind: inertia
+    discipline: aocs
+    owner: aocs_engineer
+    source: {kind: mass_properties, path: izz}
+    tools: []
+
+  # ── power ────────────────────────────────────────────────────────────────────────────
+  - key: power.bus_voltage_v
+    name: {en: "Bus voltage (nominal)", fr: "Tension de bus (nominale)"}
+    unit: V
+    kind: voltage
+    discipline: power
+    owner: power_engineer
+    source: {kind: typed}
+    min: 1
+    max: 200
+    tools: []
+  - key: power.sum_on_w
+    name: {en: "Sum of the unit loads when on", fr: "Somme des charges des équipements en marche"}
+    unit: W
+    kind: power
+    discipline: power
+    owner: power_engineer
+    source: {kind: rollup, path: power.sum_on_power_w}
+    tools: []
+  - key: power.orbit_average_w
+    name: {en: "Orbit-average load", fr: "Charge moyenne sur l'orbite"}
+    unit: W
+    kind: power
+    discipline: power
+    owner: power_engineer
+    source: {kind: key_number, path: power.orbit_average_w}
+    tools: []
+  - key: power.orbit_average_with_margin_w
+    name: {en: "Orbit-average load with margins", fr: "Charge moyenne sur l'orbite avec marges"}
+    unit: W
+    kind: power
+    discipline: power
+    owner: power_engineer
+    source: {kind: key_number, path: power.orbit_average_with_margin_w}
+    tools: []
+  - key: power.peak_w
+    name: {en: "Peak load (highest mode)", fr: "Charge de pointe (mode le plus chargé)"}
+    unit: W
+    kind: power
+    discipline: power
+    owner: power_engineer
+    source: {kind: rollup, path: power.worst_mode_w}
+    tools: []
+  - key: power.generated_eol_w
+    name: {en: "Solar array power, end of life", fr: "Puissance du générateur solaire en fin de vie"}
+    unit: W
+    kind: power
+    discipline: power
+    owner: power_engineer
+    source: {kind: context, path: power.sa_power_eol_w}
+    tools: []
+  - key: power.battery_capacity_wh
+    name: {en: "Battery capacity", fr: "Capacité de la batterie"}
+    unit: Wh
+    kind: energy
+    discipline: power
+    owner: power_engineer
+    source: {kind: context, path: power.battery_capacity_wh}
+    tools: []
+
+  # ── data and communications ──────────────────────────────────────────────────────────
+  - key: data.downlink_rate_bps
+    name: {en: "Downlink data rate", fr: "Débit de la liaison descendante"}
+    unit: bit/s
+    kind: data_rate
+    discipline: comms
+    owner: comms_engineer
+    source: {kind: mission, path: link.downlink_rate_bps}
+    tools: [optpay]
+  - key: data.uplink_rate_bps
+    name: {en: "Uplink data rate", fr: "Débit de la liaison montante"}
+    unit: bit/s
+    kind: data_rate
+    discipline: comms
+    owner: comms_engineer
+    source: {kind: mission, path: link.uplink_rate_bps}
+    tools: []
+  - key: data.demand_mb_per_day
+    name: {en: "Data to downlink per day", fr: "Données à descendre par jour"}
+    unit: MB/day
+    kind: data_volume
+    discipline: comms
+    owner: comms_engineer
+    source: {kind: key_number, path: data.demand_mb_per_day}
+    slow: true
+    tools: []
+  - key: data.capacity_mb_per_day
+    name: {en: "Downlink capacity per day", fr: "Capacité de descente par jour"}
+    unit: MB/day
+    kind: data_volume
+    discipline: comms
+    owner: comms_engineer
+    source: {kind: key_number, path: data.capacity_mb_per_day}
+    slow: true
+    tools: []
+  - key: link.downlink_frequency_mhz
+    name: {en: "Downlink frequency", fr: "Fréquence de la liaison descendante"}
+    unit: MHz
+    kind: frequency
+    discipline: comms
+    owner: comms_engineer
+    source: {kind: mission, path: link.downlink_frequency_mhz}
+    tools: []
+  - key: link.uplink_frequency_mhz
+    name: {en: "Uplink frequency", fr: "Fréquence de la liaison montante"}
+    unit: MHz
+    kind: frequency
+    discipline: comms
+    owner: comms_engineer
+    source: {kind: mission, path: link.uplink_frequency_mhz}
+    tools: []
+
+  # ── temperature limits ───────────────────────────────────────────────────────────────
+  - key: thermal.operating_min_c
+    name: {en: "Lowest operating temperature of the equipment", fr: "Température minimale de fonctionnement des équipements"}
+    unit: degC
+    kind: temperature
+    discipline: thermal
+    owner: thermal_engineer
+    source: {kind: typed}
+    min: -273
+    max: 500
+    tools: []
+  - key: thermal.operating_max_c
+    name: {en: "Highest operating temperature of the equipment", fr: "Température maximale de fonctionnement des équipements"}
+    unit: degC
+    kind: temperature
+    discipline: thermal
+    owner: thermal_engineer
+    source: {kind: typed}
+    min: -273
+    max: 500
+    tools: []
+  - key: thermal.survival_min_c
+    name: {en: "Lowest survival temperature", fr: "Température minimale de survie"}
+    unit: degC
+    kind: temperature
+    discipline: thermal
+    owner: thermal_engineer
+    source: {kind: typed}
+    min: -273
+    max: 500
+    tools: []
+  - key: thermal.survival_max_c
+    name: {en: "Highest survival temperature", fr: "Température maximale de survie"}
+    unit: degC
+    kind: temperature
+    discipline: thermal
+    owner: thermal_engineer
+    source: {kind: typed}
+    min: -273
+    max: 500
+    tools: []
+
+  # ── launch loads ─────────────────────────────────────────────────────────────────────
+  - key: launch.axial_load_g
+    name: {en: "Quasi-static load factor, axial", fr: "Facteur de charge quasi statique, axial"}
+    unit: g
+    kind: load_factor
+    discipline: launch
+    owner: structures_engineer
+    source: {kind: typed}
+    min: 0
+    max: 100
+    tools: [struct]
+  - key: launch.lateral_load_g
+    name: {en: "Quasi-static load factor, lateral", fr: "Facteur de charge quasi statique, latéral"}
+    unit: g
+    kind: load_factor
+    discipline: launch
+    owner: structures_engineer
+    source: {kind: typed}
+    min: 0
+    max: 100
+    tools: []
+  - key: launch.min_natural_frequency_hz
+    name: {en: "Lowest natural frequency required by the launcher", fr: "Fréquence propre minimale exigée par le lanceur"}
+    unit: Hz
+    kind: frequency
+    discipline: launch
+    owner: structures_engineer
+    source: {kind: typed}
+    min: 0
+    max: 10000
+    tools: []

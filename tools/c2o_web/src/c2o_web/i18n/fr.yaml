@@ -365,3 +365,51 @@ wx.err.exists: "Vous avez déjà des cas portant ces noms avec un contenu diffé
 wx.err.confirm: La suppression n'a pas été confirmée.
 form.range: "Plage admise de {lo} à {hi} {u}."
 res.worked_note: Le résultat approuvé de l'exemple traité pour ce cas, affiché en lecture seule jusqu'à ce que vous modifiiez le cas. Exécutez le cas pour obtenir votre propre résultat.
+
+# Valeurs de mission : le registre des paramètres de SpaceCDF, chargé par la personne (mission_values.py, static/register.js)
+mv.title: Valeurs de mission issues de SpaceCDF
+mv.lead: "SpaceCDF tient les valeurs que plusieurs outils partagent : masse, orbite, durée de vie de la mission et d'autres. Exportez-les depuis la page Registre des paramètres de votre étude et chargez le fichier ici. Un cas peut alors prendre une valeur dans le registre à la place d'un nombre saisi, et cette section montre quand les deux diffèrent."
+mv.none: Aucune valeur de mission n'est chargée.
+mv.loaded: "Chargé : {study}, version {version} du registre, exporté le {when} ; {known} valeurs connues sur {n}."
+mv.load_file: Charger un fichier de valeurs de mission
+mv.paste: ou coller son texte
+mv.btn_load: Charger
+mv.btn_remove: Retirer les valeurs chargées
+mv.loaded_ok: Valeurs de mission chargées.
+mv.removed: Valeurs de mission retirées.
+mv.cases: Mes cas et le registre
+mv.no_cases: Vous n'avez aucun cas enregistré pour cet outil.
+mv.follows: "Valeurs prises dans le registre : {n}."
+mv.follows_none: Ce cas ne prend rien dans le registre.
+mv.howto: "Pour prendre une valeur dans le registre, écrivez une référence à la place du nombre, par exemple altitude: {register: orbit.altitude_km}."
+mv.col.field: Champ du cas
+mv.col.param: Paramètre du registre
+mv.col.case: Dans le cas
+mv.col.register: Dans le registre
+mv.col.action: Action
+mv.col.state: État
+mv.state.follows: Suit le registre
+mv.state.differs: La valeur saisie diffère du registre
+mv.state.same: La valeur saisie est celle du registre
+mv.state.cannot: Comparaison impossible
+mv.state.other_ref: "Prise à une autre source ({form})"
+mv.problem.no_register: Aucune valeur de mission chargée
+mv.problem.no_key: N'est pas un paramètre du registre
+mv.problem.unknown: Le registre n'a pas encore de valeur
+mv.unknown: inconnue
+mv.stale: "Le registre a changé depuis la dernière exécution de ce cas. Exécutez le cas de nouveau."
+mv.stale_row: "{key} : {was} à la dernière exécution, {now} maintenant"
+mv.not_run: Ce cas n'a pas encore été exécuté avec des valeurs du registre.
+mv.up_to_date: La dernière exécution a utilisé les valeurs actuelles du registre.
+mv.use: Utiliser la valeur du registre
+mv.use_done: "Le cas prend maintenant {n} valeur(s) dans le registre."
+mv.check_again: Vérifier de nouveau
+mv.table: Champs du cas et registre
+err.register_unavailable: Les valeurs de mission ne peuvent pas être lues sur ce serveur (c2o-core n'est pas installé).
+err.register_bad: "Ce fichier n'est pas un fichier de valeurs de mission exporté de SpaceCDF."
+err.register_schema: "Ce fichier n'est pas un export de valeurs de mission de la version que ce site lit (c2o.register.mission_values/1)."
+err.register_too_big: Le fichier de valeurs de mission est trop volumineux.
+err.register_unit: "Le registre donne {key_name} dans une unité que les outils ne lisent pas."
+err.register_missing: "Ce cas prend des valeurs dans le registre, et aucune valeur de mission n'est chargée. Chargez le fichier exporté de SpaceCDF dans la section Valeurs de mission issues de SpaceCDF, puis exécutez le cas de nouveau."
+err.register_unknown: "Le cas prend {key_name} dans le registre, et le registre n'a pas encore de valeur pour ce paramètre. Fixez-la dans SpaceCDF, exportez de nouveau les valeurs de mission et chargez-les ici."
+err.register_no_key: "Le cas prend {key_name} dans le registre, et le registre n'a pas ce paramètre."

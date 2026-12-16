@@ -188,3 +188,13 @@ dl.stats dd { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 @media print { header.site nav, .actions, .buttons, #editor { display: none; } }
+
+/* mission values from the SpaceCDF parameter register (register.js) */
+.mv-load { display: grid; gap: 0.35rem; max-width: 44rem; margin: 0.5rem 0 1rem; }
+.mv-load textarea { width: 100%; }
+.mv-case { border-top: 1px solid var(--line); padding-top: 0.5rem; margin-top: 0.75rem; }
+.mv-state { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600; }
+.mv-state .icon { font-family: var(--mono); display: inline-block; min-width: 1.2em; text-align: center; }
+.mv-state.follows, .mv-state.same { color: var(--ok); }
+.mv-state.differs, .mv-state.problem { color: var(--alarm); }
+.mv-state.cannot { color: var(--tx2); }

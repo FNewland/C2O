@@ -128,6 +128,7 @@ interface SeatStore {
   shadow: string | null          // study id the instructor shadows (read-only)
   drawer: DrawerTab | null
   board: boolean                 // instructor class board open
+  register: boolean              // parameter register page open (register/RegisterPage.tsx)
   vvSection: string | null       // V&V sub-tab to open (gate checklist for the Team leader / Next card)
   toasts: Toast[]
   setMe: (m: Me | null) => void
@@ -137,6 +138,7 @@ interface SeatStore {
   setShadow: (sid: string | null) => void
   setDrawer: (d: DrawerTab | null) => void
   setBoard: (b: boolean) => void
+  setRegister: (b: boolean) => void
   openVV: (section: string | null) => void
   toast: (text: string, tone?: Toast['tone']) => void
   dismiss: (id: number) => void
@@ -147,7 +149,7 @@ const SHADOW_KEY = 'scdf.seat.shadow'
 function readShadow(): string | null { try { return sessionStorage.getItem(SHADOW_KEY) } catch { return null } }
 
 export const useSeatStore = create<SeatStore>((set) => ({
-  me: null, catalogue: null, team: null, showAll: false, shadow: readShadow(), drawer: null, board: false, vvSection: null, toasts: [],
+  me: null, catalogue: null, team: null, showAll: false, shadow: readShadow(), drawer: null, board: false, register: false, vvSection: null, toasts: [],
   setMe: (me) => set({ me }),
   setCatalogue: (catalogue) => set({ catalogue }),
   setTeam: (team) => set({ team }),
@@ -159,6 +161,7 @@ export const useSeatStore = create<SeatStore>((set) => ({
   },
   setDrawer: (drawer) => set({ drawer }),
   setBoard: (board) => set({ board }),
+  setRegister: (register) => set({ register }),
   openVV: (vvSection) => set({ vvSection }),
   toast: (text, tone = 'info') => {
     const id = ++_toastId

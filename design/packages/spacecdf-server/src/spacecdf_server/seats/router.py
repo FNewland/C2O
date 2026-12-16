@@ -310,6 +310,11 @@ async def _review(study_id: str, pc_id: str, request: Request, action: str, comm
             raise HTTPException(404, "Pending change not found")
         if pc["status"] != "pending":
             raise HTTPException(409, {"code": "already_reviewed", "message": f"Already {pc['status']}"})
+        if pc.get("kind") == "register" and action != "withdraw":
+            # a request against a registered parameter: the owning seat agrees and Systems decides,
+            # on the register's own routes (services/parameter_register.py)
+            raise HTTPException(409, {"code": "register_request",
+                                      "message": "Open the parameter register to agree to or decide this request"})
         if action == "withdraw":
             if pc["by_person"] != ctx.person.id:
                 raise HTTPException(403, {"code": "not_author", "message": "Only the author withdraws a proposal"})

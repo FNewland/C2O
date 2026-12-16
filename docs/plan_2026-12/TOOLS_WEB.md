@@ -279,6 +279,14 @@ c2o_web is ready for it without building it:
 The chain in section 7 is the natural route for seeding: a downstream tool's "New case from
 upstream result" would write `seeded_from` rows from an approved upstream run's NUMBERS rows.
 
+**Mission values (16 December 2026).** One kind of seeding is now built: the values several tools
+share (mass, orbit, mission life …) come from the SpaceCDF parameter register. The person loads the
+register export on any tool page (**Mission values from SpaceCDF**), a case takes a value with
+`{register: <key>}` in place of the typed number, the runner writes the value into the copy the tool
+reads and adds a `seeded_from` row with `tool: spacecdf`, and the section flags a typed value that
+differs from the register and a register that has moved since the case last ran. See
+`PARAMETER_REGISTER.md` §6 (`c2o_core.register`, `c2o_web.mission_values`).
+
 ## 12. Licences
 
 `tools/c2o_web` is MIT (`tools/LICENSE`). It imports nothing from `sim/` (GPL) and copies none of

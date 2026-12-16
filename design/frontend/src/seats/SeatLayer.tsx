@@ -23,6 +23,7 @@ export function SeatBar() {
   const team = q.data
   const setDrawer = useSeatStore(s => s.setDrawer)
   const setBoard = useSeatStore(s => s.setBoard)
+  const setRegister = useSeatStore(s => s.setRegister)
   const shadow = useSeatStore(s => s.shadow)
   const toast = useSeatStore(s => s.toast)
   const qc = useQueryClient()
@@ -85,6 +86,12 @@ export function SeatBar() {
         <button type="button" className={`c2o-btn c2o-btn--sm${handUp ? ' c2o-btn--active' : ''}`} aria-pressed={handUp}
           onClick={hand} title={handUp ? t('Lower your hand') : t('Raise your hand: the instructor sees it on the class board')}>
           {handUp ? t('Hand raised') : t('Raise hand')}
+        </button>
+      )}
+      {studyId && (
+        <button type="button" className="c2o-btn c2o-btn--sm" onClick={() => setRegister(true)} data-testid="open-register"
+          title={t('The values every discipline and tool shares: who owns each, requests for change, history')}>
+          {t('Parameter register')}
         </button>
       )}
       {me?.instructor && (

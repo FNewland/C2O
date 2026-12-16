@@ -34,7 +34,7 @@ from pathlib import Path
 import yaml
 from aiohttp import web
 
-from . import __version__, chain, i18n, mdrender, registry, runner as runner_mod, worked, workspace as ws_mod
+from . import __version__, chain, i18n, mdrender, mission_values, registry, runner as runner_mod, worked, workspace as ws_mod
 from . import toolpage
 from .auth import COOKIE, AuthError, Identity, Person
 from .config import Config
@@ -42,6 +42,7 @@ from .config import Config
 log = logging.getLogger("c2o_web")
 STATIC = Path(__file__).resolve().parent / "static"
 STATIC_FILES = {"app.css": "text/css", "app.js": "text/javascript", "form.js": "text/javascript",
+                "register.js": "text/javascript",
                 "chart.js": "text/javascript", "worked.js": "text/javascript", "worked.css": "text/css"}
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
        "connect-src 'self'; font-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'")
@@ -132,7 +133,8 @@ async def mw(request, handler):
     except ws_mod.WorkspaceError as exc:
         kw = dict(exc.kw)
         status = 429 if exc.key in ("err.queue_full", "err.one_at_a_time") else (
-            413 if exc.key in ("err.quota", "err.case_too_big") else 400)
+            413 if exc.key in ("err.quota", "err.case_too_big", "err.register_too_big") else (
+                409 if exc.key in ("err.register_missing", "err.register_unknown", "err.register_no_key") else 400))
         resp = _json_error(request, status, exc.key, **kw)
     except FileNotFoundError:
         resp = _json_error(request, 404, "err.not_found")
@@ -349,6 +351,10 @@ async def tool_page(request):
 <ul class="case-types">{"".join(types_html)}</ul></section>
 <section aria-labelledby="h-mine"><h2 id="h-mine">{e(_t(request, "tool.mine"))}</h2>
 <div id="my-cases" data-empty="{e(_t(request, "tool.no_cases"))}"><p>{e(_t(request, "tool.loading"))}</p></div></section>
+<section id="mission-values" aria-labelledby="h-mv"><h2 id="h-mv">{e(_t(request, "mv.title"))}</h2>
+<p>{e(_t(request, "mv.lead"))}</p>
+<div id="mv-status"><p>{e(_t(request, "tool.loading"))}</p></div>
+<div id="mv-cases"></div></section>
 <section id="editor" aria-labelledby="h-editor" hidden><h2 id="h-editor" tabindex="-1">{e(_t(request, "ed.title"))}</h2>
 <div id="editor-body"></div></section>
 <section aria-labelledby="h-results"><h2 id="h-results" tabindex="-1">{e(_t(request, "res.title"))}</h2>
@@ -358,7 +364,8 @@ async def tool_page(request):
 <script type="application/json" id="case-fields">{fields_json_safe}</script>
 """
     head = ('<script src="/static/chart.js?v=%s" defer></script><script src="/static/form.js?v=%s" defer></script>'
-            '<script src="/static/app.js?v=%s" defer></script>') % (__version__, __version__, __version__)
+            '<script src="/static/app.js?v=%s" defer></script>'
+            '<script src="/static/register.js?v=%s" defer></script>') % (__version__, __version__, __version__, __version__)
     head += toolpage.head_html()
     return web.Response(text=page(request, title, body, p, tool=key, extra_head=head), content_type="text/html")
 
@@ -739,6 +746,7 @@ def make_app(cfg: Config | None = None, tools: dict | None = None) -> web.Applic
     r.add_delete("/api/tools/{tool}/runs/{run}", api_run_delete)
     r.add_get("/api/tools/{tool}/runs/{run}/files/{name}", api_run_file)
     r.add_get("/api/tools/{tool}/runs/{run}/download", api_run_download)
+    mission_values.add_routes(app, person, ws_of, tool_of, body_json, _json_error)   # /api/register, …/cases/{name}/register
     worked.add_routes(app)                   # /missions, /<tool>/example, /<tool>/compare, /api/missions
     r.add_get("/{tool}", tool_page)
     r.add_get("/{tool}/", _slash)

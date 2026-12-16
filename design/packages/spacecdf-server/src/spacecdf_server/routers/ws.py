@@ -121,6 +121,11 @@ async def _close_dropped(ws: Any) -> None:
 async def _broadcast_study(study_id: str, message: dict, exclude: str | None = None) -> None:
     """Broadcast to all connected users in a study, optionally excluding one. Sends go out
     together; a connection that fails or does not take the message in time is dropped."""
+    try:   # parameter register: a design change may have moved a computed value (sampled a moment later)
+        from ..services.parameter_register import note_mutation
+        note_mutation(study_id, message.get("type"))
+    except Exception:  # noqa: BLE001 — never into the broadcast
+        logger.debug("register: mutation note failed", exc_info=True)
     conns = _study_connections.get(study_id, {})
     targets = [(cid, ws) for cid, ws in list(conns.items()) if cid != exclude]   # cid = connection id
     logger.debug("Broadcasting %s to study %s (%d connections)", message.get("type"), study_id, len(targets))

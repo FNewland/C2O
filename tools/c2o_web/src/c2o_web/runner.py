@@ -60,7 +60,7 @@ def case_meta(doc) -> dict:
     seeds = doc.get("seeded_from")
     if isinstance(seeds, list):
         out["seeded_from"] = [{k: (s[k] if isinstance(s[k], (int, float)) else str(s[k]))
-                               for k in ("tool", "case", "output", "value") if s.get(k) is not None}
+                               for k in ("tool", "case", "output", "value", "unit", "into", "version") if s.get(k) is not None}
                               for s in seeds[:50] if isinstance(s, dict)]
     return out
 _DRIVE = re.compile(r"^[A-Za-z]:[\\/]")
@@ -286,22 +286,43 @@ class Runner:
                 self._copy_inputs(tool, (inp / name).parent)          # beside an example in a sub-folder
             self._localise(tool, inp / name)
             return str(inp / name)
+        from . import mission_values
         cdir = ws.cases_dir(tool.key)
         for c in ws.list_cases(tool.key):
             shutil.copyfile(cdir / c["name"], inp / c["name"])
             if c["name"] != name:              # a sibling the case may name: the tool reads it too,
                 self._strip_meta(inp / c["name"])   # and refuses the metadata keys
+                self._resolve_sibling(ws, inp / c["name"])
         target = inp / name
         self._localise(tool, target)
         try:
             doc = yaml.safe_load(target.read_text(encoding="utf-8"))
         except (OSError, yaml.YAMLError):
             doc = None
-        if isinstance(doc, dict) and any(k in doc for k in META_KEYS):
+        # values the case takes from the SpaceCDF register ({register: key}) are written into the
+        # copy the tool reads; the saved case keeps the reference (mission_values.py)
+        resolved, reg_meta = mission_values.resolve_for_run(ws, doc)
+        if isinstance(doc, dict) and (reg_meta or any(k in doc for k in META_KEYS)):
             self._meta = case_meta(doc)
-            target.write_text(yaml.safe_dump({k: v for k, v in doc.items() if k not in META_KEYS},
+            if reg_meta:
+                self._meta["register"] = reg_meta["register"]
+                self._meta["seeded_from"] = [*self._meta.get("seeded_from", []), *reg_meta["rows"]][:50]
+            target.write_text(yaml.safe_dump({k: v for k, v in resolved.items() if k not in META_KEYS},
                                              sort_keys=False, allow_unicode=True), encoding="utf-8")
         return str(target)
+
+    @staticmethod
+    def _resolve_sibling(ws: Workspace, path: Path) -> None:
+        """A sibling case the run may read: its register references are resolved too. One that
+        cannot be resolved is left as written (the run that names it reports the problem)."""
+        from . import mission_values
+        try:
+            doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+            resolved, meta = mission_values.resolve_for_run(ws, doc)
+        except (OSError, yaml.YAMLError, UnicodeDecodeError, WorkspaceError):
+            return
+        if meta:
+            path.write_text(yaml.safe_dump(resolved, sort_keys=False, allow_unicode=True), encoding="utf-8")
 
     def _copy_inputs(self, tool: Tool, inp: Path) -> None:
         """The repository data files a tool declared (``inputs``), copied beside the cases."""

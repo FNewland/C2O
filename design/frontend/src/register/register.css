@@ -1,0 +1,55 @@
+/* Parameter register page (register/RegisterPage.tsx). C2O tokens only; both themes follow. */
+.reg-page { display: flex; flex-direction: column; min-height: 100vh; background: var(--surface-0); color: var(--text); }
+.reg-head {
+  position: sticky; top: 0; z-index: 2; display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-4); background: var(--surface-1); border-bottom: 1px solid var(--line-strong);
+}
+.reg-title { margin: 0 var(--sp-3) 0 0; font-size: var(--fs-title); font-weight: 600; }
+.reg-body { padding: var(--sp-3) var(--sp-4) var(--sp-6); display: flex; flex-direction: column; gap: var(--sp-2); }
+.reg-lead { margin: 0; max-width: 78ch; font-size: var(--fs-body); color: var(--text-2); }
+.reg-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sp-3); padding: var(--sp-2) 0; }
+.reg-grid { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(320px, 1fr); gap: var(--sp-4); align-items: start; }
+.reg-main { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
+.reg-side { position: sticky; top: 56px; max-height: calc(100vh - 72px); overflow-y: auto; min-width: 0;
+  padding: var(--sp-3); background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--radius); }
+.reg-panel { background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--sp-3); }
+.reg-name { display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding: 0; border: 0; background: none;
+  color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.reg-name:hover span:first-child, .reg-name[aria-pressed='true'] span:first-child { text-decoration: underline; }
+.reg-name:focus-visible, .reg-link:focus-visible { outline: 2px solid var(--interactive); outline-offset: 2px; }
+.reg-key { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--text-3); }
+.reg-value { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.reg-unit { color: var(--text-2); }
+.reg-nowrap { white-space: nowrap; }
+.reg-tools { display: inline-flex; flex-wrap: wrap; gap: 2px; max-width: 190px; }
+.reg-two { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.reg-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-2); }
+.reg-chip { display: inline-flex; align-items: center; gap: var(--sp-1); padding: 0 var(--sp-1) 0 var(--sp-2);
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); font-size: var(--fs-label); }
+.reg-figure { margin: 0 0 var(--sp-2); }
+.reg-chart text { font-family: var(--font-sans); }
+.reg-requests { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-3); }
+.reg-request { padding-left: var(--sp-2); border-left: 2px solid var(--line-strong); display: flex; flex-direction: column; gap: var(--sp-1); }
+.reg-request p { margin: 0; }
+.reg-request__reason { font-size: var(--fs-body); }
+.reg-link { padding: 0; border: 0; background: none; color: var(--interactive); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.reg-form { display: flex; flex-direction: column; gap: var(--sp-2); }
+.reg-form .c2o-input, .reg-form .c2o-textarea { width: 100%; }
+.reg-detail__title { margin: 0; font-size: var(--fs-value); font-weight: 600; }
+.reg-detail__value { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-1); font-size: var(--fs-value); }
+.reg-facts { display: grid; grid-template-columns: max-content 1fr; gap: var(--sp-1) var(--sp-3); margin: 0; font-size: var(--fs-body); }
+.reg-facts dt { color: var(--text-3); }
+.reg-facts dd { margin: 0; }
+@media (max-width: 1100px) {
+  .reg-grid { grid-template-columns: minmax(0, 1fr); }
+  .reg-side { position: static; max-height: none; }
+  .reg-body { padding: var(--sp-2) var(--sp-3) var(--sp-5); }
+}
+
+/* The logbook docks at the right of every page (logbook/logbook.css): the register leaves it room. */
+body.c2o-logbook-docked .reg-page { margin-right: var(--lb-width); }
+body.c2o-logbook-stripped .reg-page { margin-right: var(--lb-strip); }
+@media (max-width: 899px) {
+  body.c2o-logbook-docked .reg-page { margin-right: 0; }
+  body.c2o-logbook-stripped .reg-page { margin-right: 0; margin-bottom: var(--lb-strip); }
+}

@@ -29,6 +29,11 @@ async def save_baseline(study_id: str, gate: str, profile: str, created_by: str,
     async with factory() as session:
         session.add(row)
         await session.commit()
+    try:   # parameter register: record the values this baseline froze (marker per parameter)
+        from ..services.parameter_register import mark_baseline
+        await mark_baseline(study_id, gate, row.id, created_by)
+    except Exception:  # noqa: BLE001 — the baseline stands even if the register write fails
+        logger.warning("register: baseline %s of %s not marked", gate, study_id, exc_info=True)
     return _row(row)
 
 

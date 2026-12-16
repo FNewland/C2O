@@ -385,6 +385,9 @@ app.include_router(reliability_router.router, prefix="/api", tags=["Reliability 
 app.include_router(thermal_model_router.router, prefix="/api", tags=["Thermal model"])          # A 3.A6
 app.include_router(debris_router.router, prefix="/api", tags=["Debris assessment"])            # L 3.L8
 app.include_router(change_control_router.router, prefix="/api", tags=["Change control"])       # D 3.D7
+# Parameter register (December 2026): the master list, requests for change, value history, export
+from .routers import register as register_router  # noqa: E402
+app.include_router(register_router.router, prefix="/api", tags=["Parameter register"])
 
 
 @app.get("/api/health")

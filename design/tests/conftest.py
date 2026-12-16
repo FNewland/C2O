@@ -15,6 +15,10 @@ os.environ.setdefault("SPACECDF_AUTO_PROPOSE", "0")
 # Interface requirements generated from accepted links (services/interface_requirements.py):
 # off by default for the same reason; tests/test_api/test_electrical_api.py switches it on.
 os.environ.setdefault("SPACECDF_AUTO_IRD", "0")
+# The parameter register samples its computed values a moment after every design change
+# (services/parameter_register.py ``note_mutation``): a background task per study. Off by default
+# in the suite for the same reason; tests/test_api/test_parameter_register.py switches it on.
+os.environ.setdefault("SPACECDF_REGISTER_AUTOSAMPLE", "0")
 
 # --- Test database -----------------------------------------------------------------------
 # The server reads DATABASE_URL when ``spacecdf_server.db.engine`` is imported and defaults to

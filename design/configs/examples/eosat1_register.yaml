@@ -1,0 +1,160 @@
+# The EOSAT-1 worked example as a parameter-register history (services/register_example.py).
+#
+# The study is the one the worked example enters in SpaceCDF
+# (tools/missions/eosat1/cases/spacecdf/eosat1_study.yaml: the 6u_eo_cubesat template and a product
+# tree of knowledge-base parts). Here it is entered in stages, one subsystem at a time, and the
+# register is sampled after each stage, so every value of the history is computed by SpaceCDF
+# from the study as it stood at that stage. Nothing in the history is typed as a result.
+#
+# What is typed, and where each figure is from:
+#   * the dates: a teaching timeline (autumn 2026), not the dates of a real project;
+#   * the people: seats, not persons (the worked example signs by seat);
+#   * drag coefficient and drag area: tools/missions/eosat1/cases/orbenv/eosat1_lifetime.yaml
+#     (spacecdf.cd, spacecdf.area);
+#   * propellant mass: the iodine load of the worked example (approval action A-02; the second
+#     entry of mass in tools/missions/eosat1/cases/struct/eosat1_loads_rail_end.yaml);
+#   * the mass target request: the 6U limit of the CubeSat Design Specification
+#     (configs/cds_rules.yaml max_mass_kg, clause 2.2.10 Table 1) against the template's 16 kg.
+# The other typed parameters (bus voltage, temperature limits, launch load factors) are left
+# unknown: the SpaceCDF study of the worked example does not hold them.
+schema: spacecdf.register_example/1
+study:
+  name: "EOSAT-1 (parameter register example)"
+  template: 6u_eo_cubesat
+  mission_name: EOSAT-1
+people:
+  team_leader: "Team lead (example)"
+  systems_engineer: "Systems engineer (example)"
+  mission_analyst: "Mission analysis seat (example)"
+  aocs_engineer: "AOCS seat (example)"
+  propulsion_engineer: "Propulsion seat (example)"
+  structures_engineer: "Structures seat (example)"
+  power_engineer: "Power seat (example)"
+stages:
+  - id: mission
+    at: "2026-09-14T15:00:00Z"
+    title: {en: "Mission definition from the 6U Earth-observation template", fr: "Définition de mission d'après le gabarit 6U d'observation de la Terre"}
+    skeleton: true                 # Mission, Space Segment, Ground Segment, Spacecraft
+  - id: mdr
+    at: "2026-09-21T15:00:00Z"
+    title: {en: "Mission definition review", fr: "Revue de définition de mission"}
+    baseline: mdr
+  - id: structure
+    at: "2026-09-28T15:00:00Z"
+    title: {en: "Structure chosen", fr: "Structure choisie"}
+    by: structures_engineer
+    add:
+      - subsystem: Structure
+        domain: structure
+        parts:
+          - {name: "Structure 6U", kb: struct-isis-6u, quantity: 1}
+  - id: mass-target
+    at: "2026-09-30T15:00:00Z"
+    title: {en: "Mass target brought to the 6U limit", fr: "Masse cible ramenée à la limite du format 6U"}
+    requests:
+      - key: mass.target_kg
+        value: 12.0
+        raised_by: structures_engineer
+        reason: "The template carries a 16 kg target. A 6U CubeSat is limited to 12.00 kg (CubeSat Design Specification rev. 14.1, 2.2.10, Table 1), so the target is the dispenser limit."
+        agree: {by: systems_engineer}
+        decide: {by: systems_engineer, decision: approve, reason: "The mass target is the limit the dispenser accepts."}
+  - id: power
+    at: "2026-10-05T15:00:00Z"
+    title: {en: "Power subsystem entered", fr: "Sous-système d'énergie saisi"}
+    by: power_engineer
+    add:
+      - subsystem: EPS
+        domain: power
+        parts:
+          - {name: "EPS PCDU", kb: eps-gom-nanopow-p60, quantity: 1, overrides: {power_avg_w: 3.0}}
+          - {name: "Battery", kb: bat-gom-nanopow-bp8, quantity: 1}
+          - name: "Body solar cells"
+            quantity: 1
+            overrides:
+              performance:
+                face_areas_m2: {px: 0.06, mx: 0.06, py: 0.03, my: 0.03, pz: 0.018, mz: 0.0}
+                cell_efficiency_percent: 29.5
+                cell_type: triple_junction_gaas
+                deployment: body_mounted
+          - {name: "Solar wing", quantity: 2, overrides: {performance: {area_m2: 0.12, deployment: deployable}}}
+          - {name: "Solar array drive", quantity: 1, overrides: {power_avg_w: 0.0}}
+  - id: aocs
+    at: "2026-10-12T15:00:00Z"
+    title: {en: "Attitude control entered", fr: "Contrôle d'attitude saisi"}
+    by: aocs_engineer
+    add:
+      - subsystem: AOCS
+        domain: aocs
+        parts:
+          - {name: "Reaction wheel", kb: rw-cubespace-cubewheel-medium, quantity: 4, overrides: {power_avg_w: 0.5}}
+          - {name: "Star tracker", kb: st-berlin-space-nst1, quantity: 2}
+          - {name: "Magnetorquer", kb: mtq-newspace-nctr-m012, quantity: 1}
+          - {name: "GNSS receiver", kb: gps-skyfox-picostar, quantity: 1}
+    typed:
+      - key: aero.drag_coefficient
+        value: 2.2
+        by: aocs_engineer
+        note: "Worked example, orbenv lifetime case (spacecdf.cd)"
+      - key: aero.drag_area_m2
+        value: 0.07235
+        by: aocs_engineer
+        note: "Worked example, orbenv lifetime case (spacecdf.area)"
+  - id: altitude-request
+    at: "2026-10-14T15:00:00Z"
+    title: {en: "A request to raise the orbit, rejected", fr: "Une demande de relèvement de l'orbite, rejetée"}
+    requests:
+      - key: orbit.altitude_km
+        value: 550.0
+        raised_by: power_engineer
+        reason: "A higher orbit has a shorter eclipse fraction."
+        agree: {by: mission_analyst, decision: object, note: "The detailed-design tools read the EOSAT-1 reference configuration, which is at 513 km."}
+        decide: {by: systems_engineer, decision: reject, reason: "The orbit stays at 513 km, the altitude of the EOSAT-1 reference configuration that the detailed-design tools read by reference."}
+  - id: avionics
+    at: "2026-10-19T15:00:00Z"
+    title: {en: "Communications and on-board computer entered", fr: "Communications et ordinateur de bord saisis"}
+    by: systems_engineer
+    add:
+      - subsystem: Communications
+        domain: ttc
+        parts:
+          - {name: "S-band transceiver", kb: txr-endurosat-sband, quantity: 1, overrides: {power_avg_w: 5.0, power_peak_w: 11.0}}
+          - {name: "S-band patch", kb: ant-endurosat-sband-patch, quantity: 1}
+      - subsystem: On-Board Computer
+        domain: obc
+        parts:
+          - {name: "OBC", kb: obc-gom-nanomind-a3200, quantity: 1, overrides: {power_avg_w: 3.0}}
+  - id: srr
+    at: "2026-10-26T15:00:00Z"
+    title: {en: "System requirements review", fr: "Revue des exigences système"}
+    baseline: srr
+  - id: payload
+    at: "2026-11-02T15:00:00Z"
+    title: {en: "Payload and thermal control entered", fr: "Charge utile et contrôle thermique saisis"}
+    by: systems_engineer
+    add:
+      - subsystem: Payload
+        domain: payload
+        parts:
+          - {name: "Imager", kb: pl-imager-2u-eosat, quantity: 1, overrides: {power_avg_w: 2.4, power_peak_w: 5.5}}
+      - subsystem: Thermal
+        domain: thermal
+        parts:
+          - {name: "Battery heater", kb: th-heater-kapton-05, quantity: 1, overrides: {power_avg_w: 8.0}}
+  - id: propulsion
+    at: "2026-11-16T15:00:00Z"
+    title: {en: "Propulsion entered", fr: "Propulsion saisie"}
+    by: propulsion_engineer
+    add:
+      - subsystem: Propulsion
+        domain: propulsion
+        parts:
+          - {name: "Iodine ion thruster", kb: thr-thrustme-npt30-1u, quantity: 1}
+    typed:
+      - key: mass.propellant_kg
+        value: 0.378
+        by: propulsion_engineer
+        note: "Iodine load of the worked example (approval action A-02)"
+  - id: pdr
+    at: "2026-12-07T15:00:00Z"
+    title: {en: "Preliminary design review", fr: "Revue de conception préliminaire"}
+    baseline: pdr

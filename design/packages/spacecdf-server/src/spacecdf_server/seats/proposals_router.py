@@ -213,6 +213,19 @@ async def decide_proposal(study_id: str, pc_id: str, body: DecideIn, request: Re
             raise HTTPException(404, "Proposal not found")
         if pc["status"] != "pending":
             raise HTTPException(409, {"code": "already_reviewed", "message": f"Already {pc['status']}"})
+        register_request = pc.get("kind") == "register"
+    if register_request:
+        # a request for change against a registered parameter follows the register's own rule
+        # (owner agrees, Systems decides, instructor override): one code path, the register's
+        from ..services import parameter_register as reg
+        if body.decision == "counter":
+            raise HTTPException(422, {"code": "no_counter", "message": "Raise a new request with your own value"})
+        try:
+            out = await reg.decide_request(ctx, pc_id, "approve" if body.decision == "accept" else "reject", body.reason)
+        except reg.RegisterError as exc:
+            raise HTTPException(exc.status, {"code": exc.code, "message": str(exc), **exc.extra}) from exc
+        return {**pr.view(out["request"], ctx.state), "applied": out["applied"], "counter": None}
+    async with store.lock_for(study_id):
         if not pr.may_review(ctx, pc):
             raise HTTPException(403, {"code": "not_owner", "owner_seat": pc["owner_seat"],
                                       "message": f"Only {cfg.label(pc['owner_seat'])['en']}, Systems or the instructor decide this proposal"})

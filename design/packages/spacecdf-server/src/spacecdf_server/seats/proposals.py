@@ -165,6 +165,11 @@ async def apply(pc: dict[str, Any]) -> Any:
 
 
 def may_review(ctx: Any, pc: dict[str, Any]) -> bool:
+    if pc.get("kind") == "register":
+        # a request for change against a registered parameter (services/parameter_register.py):
+        # the owning seat agrees, the systems engineer decides, the instructor can override
+        from ..services import parameter_register as reg
+        return reg.may_decide(ctx)
     return bool(ctx.instructor or ctx.holds(pc["owner_seat"]) or any(ctx.holds(s) for s in REVIEWER_SEATS)
                 or not ctx.enabled)
 

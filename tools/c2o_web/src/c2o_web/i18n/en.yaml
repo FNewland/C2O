@@ -365,3 +365,51 @@ wx.err.exists: "You already have cases with these names and different content: {
 wx.err.confirm: The deletion was not confirmed.
 form.range: "Allowed range {lo} to {hi} {u}."
 res.worked_note: The worked example's approved result for this case, shown read-only until you edit the case. Run the case to get your own result.
+
+# Mission values: the SpaceCDF parameter register, loaded by the person (mission_values.py, static/register.js)
+mv.title: Mission values from SpaceCDF
+mv.lead: "SpaceCDF holds the values that several tools share: mass, orbit, mission life and others. Export them from the Parameter register page of your study and load the file here. A case can then take a value from the register in place of a typed number, and this section shows when the two differ."
+mv.none: No mission values are loaded.
+mv.loaded: "Loaded: {study}, register version {version}, exported {when}; {known} of {n} values are known."
+mv.load_file: Load a mission-values file
+mv.paste: or paste its text
+mv.btn_load: Load
+mv.btn_remove: Remove the loaded values
+mv.loaded_ok: Mission values loaded.
+mv.removed: Mission values removed.
+mv.cases: My cases and the register
+mv.no_cases: You have no saved case for this tool.
+mv.follows: "Values taken from the register: {n}."
+mv.follows_none: This case takes nothing from the register.
+mv.howto: "To take a value from the register, write a reference in place of the number, for example altitude: {register: orbit.altitude_km}."
+mv.col.field: Field of the case
+mv.col.param: Register parameter
+mv.col.case: In the case
+mv.col.register: In the register
+mv.col.action: Action
+mv.col.state: State
+mv.state.follows: Follows the register
+mv.state.differs: Typed value differs from the register
+mv.state.same: Typed value equals the register
+mv.state.cannot: Cannot be compared
+mv.state.other_ref: "Taken from another source ({form})"
+mv.problem.no_register: No mission values loaded
+mv.problem.no_key: Not a parameter of the register
+mv.problem.unknown: The register has no value yet
+mv.unknown: unknown
+mv.stale: "The register has moved since this case last ran. Run the case again."
+mv.stale_row: "{key}: {was} at the last run, {now} now"
+mv.not_run: This case has not run with register values yet.
+mv.up_to_date: The last run used the values the register has now.
+mv.use: Use the register value
+mv.use_done: "The case now takes {n} value(s) from the register."
+mv.check_again: Check again
+mv.table: Fields of the case and the register
+err.register_unavailable: Mission values cannot be read on this server (c2o-core is not installed).
+err.register_bad: "This is not a mission-values file exported from SpaceCDF."
+err.register_schema: "This file is not a mission-values export of the version this site reads (c2o.register.mission_values/1)."
+err.register_too_big: The mission-values file is too large.
+err.register_unit: "The register gives {key_name} in a unit the tools do not read."
+err.register_missing: "This case takes values from the register, and no mission values are loaded. Load the file exported from SpaceCDF in the section Mission values from SpaceCDF, then run the case again."
+err.register_unknown: "The case takes {key_name} from the register, and the register has no value for it yet. Set it in SpaceCDF, export the mission values again and load them here."
+err.register_no_key: "The case takes {key_name} from the register, and the register has no such parameter."

@@ -32,6 +32,7 @@ import { SeatBanners, SeatBar, SeatNext } from './seats/SeatLayer'
 import { useSeesFirst } from './seats/view'
 import { SeatDrawer } from './seats/SeatDrawer'
 import { ClassBoard } from './seats/ClassBoard'
+import { RegisterPage } from './register/RegisterPage'
 import { useSeatStore } from './seats/api'
 import { useSeatBootstrap } from './seats/hooks'
 import { GuideRail } from './guide/GuideRail'
@@ -401,6 +402,7 @@ function AppShell() {
   const studyId = useUIStore(s => s.studyId)
   const userName = useUIStore(s => s.userName)
   const board = useSeatStore(s => s.board)
+  const register = useSeatStore(s => s.register)
 
   // The study id survives a reload (stores/studySession.ts); forget it if the study is gone.
   useEffect(() => {
@@ -418,7 +420,7 @@ function AppShell() {
   // being closed (it offers the logbook download then).
   return (
     <>
-      {board ? <ClassBoard /> : studyId ? <Workbench /> : <Home />}
+      {board ? <ClassBoard /> : register && studyId ? <RegisterPage /> : studyId ? <Workbench /> : <Home />}
       <LogbookRoot />
       <SeatDrawer />
       <DialogHost />

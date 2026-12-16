@@ -10,6 +10,10 @@
     c2o-core data list | verify | refresh NAME
     c2o-core i18n status
     c2o-core constants
+    c2o-core register resolve CASE.yaml --register mission_values.json   (the case with every
+                                                {register: key} replaced by the register value)
+    c2o-core register check CASE.yaml --register mission_values.json     (what follows the register,
+                                                which typed values differ from it)
 
 Exit status is non-zero when a validation case or a data checksum fails, or
 when ``eosat1 check`` reports an error finding.
@@ -80,6 +84,11 @@ def main(argv: list[str] | None = None) -> int:
     pi.add_argument("action", choices=("status",))
 
     sub.add_parser("constants", help="print the constants table")
+
+    pr = sub.add_parser("register", help="mission values exported by the SpaceCDF parameter register")
+    pr.add_argument("action", choices=("resolve", "check"))
+    pr.add_argument("case", help="case file")
+    pr.add_argument("--register", default=None, help="mission-values file (default $C2O_REGISTER)")
 
     a = p.parse_args(argv)
     fmt = a.format
@@ -159,6 +168,29 @@ def main(argv: list[str] | None = None) -> int:
         for lang, s in st.items():
             print(f"{lang}: {s['keys']} keys, {len(s['missing'])} missing"
                   + (f" ({', '.join(s['missing'])})" if s["missing"] else ""))
+        return 0
+
+    if a.cmd == "register":
+        import yaml
+
+        from . import register as reg
+        from . import seed
+        try:
+            r = reg.load(a.register) if a.register else reg.default_register()
+            doc = yaml.safe_load(Path(a.case).read_text(encoding="utf-8"))
+            if not isinstance(doc, dict):
+                raise reg.RegisterError(f"{a.case}: a case file is a mapping")
+            if a.action == "check":
+                res = reg.check(doc, r)
+                _emit(res, a.format if a.format != "md" else "yaml")
+                return 1 if res["problems"] or res["differs"] else 0
+            resolved, rows = reg.substitute(doc, r)
+        except (OSError, yaml.YAMLError, reg.RegisterError) as exc:
+            print(f"c2o-core register: {exc}", file=sys.stderr)
+            return 2
+        if rows:
+            resolved["seeded_from"] = [*(resolved.get("seeded_from") or []), *rows]
+        print(seed.dump_case(resolved), end="")
         return 0
 
     if a.cmd == "constants":
