@@ -412,7 +412,7 @@ Columns:
 | `0x0B00` | prop.state |  | 9 |  |  |  |  |
 | `0x0B02` | prop.propellant_mass | g | 9 |  | 40…379 / 19…379 | PROP Iodine Low (40.0…379.0, WARNING) |  |
 | `0x0B03` | prop.propellant_pct | % | 9 |  |  |  |  |
-| `0x0B04` | prop.tank_temp | C | 9 |  | -20…100 / -30…110 | PROP Reservoir Temperature Band (-20.0…100.0, WARNING)<br>PROP Reservoir Overtemp (-30.0…110.0, ALARM) |  |
+| `0x0B04` | prop.tank_temp | C | 9 |  | -20…105 / -30…110 | PROP Reservoir Temperature Band (-20.0…105.0, WARNING)<br>PROP Reservoir Overtemp (-30.0…110.0, ALARM) |  |
 | `0x0B09` | prop.thrust_est | mN | 9 |  |  |  |  |
 | `0x0B0A` | prop.isp_est | s | 9 |  | 900…3000 / 600…3000 | PROP Low Isp (900.0…3000.0, WARNING) |  |
 | `0x0B0B` | prop.dv_accum | m/s | 9 |  |  |  |  |

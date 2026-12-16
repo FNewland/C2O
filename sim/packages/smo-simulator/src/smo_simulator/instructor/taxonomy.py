@@ -111,6 +111,8 @@ ELEMENT_OF: dict[tuple[str, str], str] = {
     ("prop", "latch_stuck_open"): "actuator",
     ("prop", "thrust_degraded"): "actuator",
     ("prop", "tank_overpressure"): "process",
+    ("prop", "neutraliser_failed"): "actuator",
+    ("prop", "grid_short"): "actuator",
 }
 
 #: What each fault degrades (Rasmussen's abstraction hierarchy, read
