@@ -879,7 +879,7 @@ thread:
       run: 1796443014-bbeee1ac1209
     - tool: thermnet
       run: 1796443028-91e8fc9fe6ca
-    content_sha: 060ea9ce11a73744e0943ea0103027d15a84a98abffcc8e5870c6a3f4131b56d
+    content_sha: a32a9f7774db9c747317c7a6668918528668f3117e006691b537b2deefb9ff69
   runs:
   - id: 1796443007-7616f4f2fc35
     case: cases/thermnet/eosat1_hot_imaging.yaml
@@ -2199,7 +2199,7 @@ thread:
       run: 1796443357-08a513f861b1
     - tool: testlevels
       run: 1796443357-f2a9ee9d07ac
-    content_sha: 76beaf58bcf95ebd985a7b67f24240fe3c4223046c7cead500211bfa2e66303a
+    content_sha: 7a7c20a461f67b3a6205b4cd9ef3e4a5953f988789c87299d03aa7c36912c42e
   runs:
   - id: 1796443356-e23d1ef60395
     case: cases/testlevels/eosat1_random_protoflight.yaml
@@ -3022,11 +3022,11 @@ manifest:
   cases/testlevels/eosat1_random_protoflight.yaml: cd592a015aab4f4c2fbe327836eabcefa8301027801821c17130cddac8fe8be3
   cases/testlevels/eosat1_shock.yaml: 1b0509b624669d679ccbe34d7a8e433b40e11e19f228814e7a5f372184a6c152
   cases/testlevels/eosat1_sine_protoflight.yaml: 9d41fa0ab1c3c05c637982efd333cc88754eb753a1bad061d685d7b17476c875
-  cases/testlevels/eosat1_tvac_protoflight.yaml: d0e8e375efbf8a7ae0bbf739258c5b567cb3fc93c75c8282a89a6c91f750bcfe
+  cases/testlevels/eosat1_tvac_protoflight.yaml: e63f4db4c62bce3886b647cc8e6dd0053cb16edbbbc63c96251ca583d91d1482
   cases/testlevels/spx_rpug_v11_environment.yaml: a20b3bae585d882e34d862296e3b794c8cd8c14272dd9b467e94c3c6f39befe6
-  cases/thermnet/eosat1_cold_load_shed.yaml: f0adb449e210db838a03a41a50ca7354eaad8df3ff990369f4a4a05e9e8e4ba5
-  cases/thermnet/eosat1_hot_arc_campaign.yaml: 947123833feb700f0393ff8d9d853a25ab7ca521246e922422aef180afc9615f
-  cases/thermnet/eosat1_hot_imaging.yaml: cc8c60dc49c715edf0621b0d8d5e327e40ba56d26eaaa80ed641f0a3a89c4d3d
+  cases/thermnet/eosat1_cold_load_shed.yaml: dd8a2612a5ff73ef593808719f9b90f5709aa8964e66852b14380d5a96cc103f
+  cases/thermnet/eosat1_hot_arc_campaign.yaml: dff795b7557255a0aebd3b8be5bfd14f23577cf0977522d2cfdfa5068618d6e5
+  cases/thermnet/eosat1_hot_imaging.yaml: dd8ee80c5ce3aaf6db8e891ae35e2e8a27d19869326e3aaf8b18c92d9b5b1550
   runs/adcsbud/1796443039-f3e1485757e8/out/NUMBERS.md: 938af8abfd3267e14001da23f5e064845c620142d3dc15ec09a2394e101bcd6e
   runs/adcsbud/1796443039-f3e1485757e8/out/adcsbud_disturbances.png: 723fcef265d3f16a8958843eb88645c38ecc004d5ff747f8ae96c3f7ee30465c
   runs/adcsbud/1796443039-f3e1485757e8/out/disturbances_result.md: ca63368313d9e06d70dc230924ca4fc73b6a245e709656872c57651b2117357f
