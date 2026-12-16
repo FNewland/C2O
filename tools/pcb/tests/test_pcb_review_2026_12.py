@@ -77,7 +77,28 @@ def test_stack_command(capsys, monkeypatch):
     bb = doc["backbone"]
     assert bb["profile"] == "GC-A" and bb["pin_current_max_a"] == 2.0 and bb["pin_current_status"] == "C"
     assert bb["rails"]["VBAT"]["min_v"] == 6.0 and bb["pins"]
-    assert bb["rails"]["P5V"] == {"min_v": None, "max_v": None, "status": "open"}   # not set in the profile
+    # the 5 V rail is reported as the installed GenCube profile states it: open while the profile
+    # sets no limits (core of early December 2026), the profile's own range once it does
+    prof = yaml.safe_load((root / "data" / "profiles" / "gc-a.yaml").read_text(encoding="utf-8"))
+    def _rail(node):
+        if isinstance(node, dict):
+            r = node.get("rails")
+            if isinstance(r, dict) and isinstance(r.get("P5V"), dict):
+                return r["P5V"]
+            for v in node.values():
+                found = _rail(v)
+                if found is not None:
+                    return found
+        return None
+    raw = _rail(prof)
+    if raw is not None and raw.get("min") is None and raw.get("max") is None:
+        raw = None
+    p5v = None if raw is None else type("V", (), {"min": raw.get("min"), "max": raw.get("max")})
+    if p5v is None or (p5v.min is None and p5v.max is None):
+        assert bb["rails"]["P5V"] == {"min_v": None, "max_v": None, "status": "open"}
+    else:
+        assert (bb["rails"]["P5V"]["min_v"], bb["rails"]["P5V"]["max_v"]) == (p5v.min, p5v.max)
+        assert bb["rails"]["P5V"]["status"] != "open"
     main = doc["stacks"]["main"]
     assert [b["designator"] for b in main["boards"]] == ["eps", "obc", "radio", "mtq"]
     obc = main["boards"][1]
