@@ -60,6 +60,9 @@ def test_class1_records_name_catalogue_decisions():
 
 
 def test_verification_seed_uses_the_walk():
+    # walk() imports the capture walk, which imports Playwright; the CI job for this folder runs
+    # without a browser, so the test is skipped there and runs wherever Playwright is installed.
+    pytest.importorskip("playwright")
     w = vv_seed.walk()
     codes = {r[0] for r in w.REQS}
     assert vv_seed.POINTING[0] not in codes and vv_seed.POINTING_CHILD[0] not in codes

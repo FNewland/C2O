@@ -50,7 +50,7 @@ jobs:
   design-fast:
     name: design · pytest
     runs-on: ubuntu-latest
-    timeout-minutes: 40               # ~27 min: the name gate over every generated export alone takes ~10
+    timeout-minutes: 60               # 33 to 40+ min since December 2026 (was cut off at 40); the name gate alone takes ~10
     defaults:
       run:
         working-directory: design
