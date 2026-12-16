@@ -126,8 +126,9 @@ def test_spacecdf_phase_a_limiting_case(repo):
     assert (dv1, dv2) == pytest.approx((t1, t2), rel=1e-12)
     assert so.delta_v_deorbit(513.0, 390.0) == pytest.approx(M.perigee_lowering(re_ + 513e3, re_ + 390e3, mu),
                                                              rel=1e-12)
-    # SpaceCDF's 6371 km radius against the WGS-84 convention of EOSAT-1 (VALIDATION section 4)
-    assert so.delta_v_deorbit(513.0, 390.0) == pytest.approx(34.37, abs=0.005)
+    # SpaceCDF uses the WGS-84 radius since December 2026, as EOSAT-1 does: 34.32 m/s (it gave 34.37
+    # with the mean radius of 6371 km)
+    assert so.delta_v_deorbit(513.0, 390.0) == pytest.approx(34.32, abs=0.005)
     assert so.delta_v_plane_change(7605.0, 0.05) == pytest.approx(M.plane_change(7605.0, math.radians(0.05)),
                                                                   rel=1e-12)
     # tsiolkovsky(dv, Isp, m_dry) is propellant from the final mass

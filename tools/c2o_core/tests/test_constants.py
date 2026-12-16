@@ -70,7 +70,11 @@ def test_agrees_with_spacecdf(repo):
     assert _num(phys / "orbit.py", "AU_KM") * 1e3 == c.AU
     assert _num(phys / "thermal.py", "STEFAN_BOLTZMANN") == c.SIGMA_SB
     assert _num(srv / "ground_scheduler.py", "J2") == c.J2
-    assert _num(srv / "ground_scheduler.py", "J2_RE") * 1e3 == c.R_EARTH_EQ
+    # since December 2026 SpaceCDF has one Earth radius (physics/constants.py, WGS-84 a) and the
+    # scheduler takes it from there instead of writing the number again
+    shared = re.search(r"^R_EARTH_KM\s*(?::\s*float)?\s*=\s*([0-9.eE+-]+)", (phys / "constants.py").read_text(encoding="utf-8"), re.M)
+    assert shared and float(shared.group(1)) * 1e3 == c.R_EARTH_EQ
+    assert re.search(r"^J2_RE\s*=\s*_RE_SHARED_KM\b", (srv / "ground_scheduler.py").read_text(encoding="utf-8"), re.M)
     assert _num(srv / "ground_scheduler.py", "J2_MU") * 1e9 == pytest.approx(c.MU_EARTH, rel=1e-15)
     # SpaceCDF physics/orbit.py rounds J2 to 1.08263e-3 (difference 3e-9, documented)
     assert _num(phys / "orbit.py", "J2") == pytest.approx(c.J2, abs=5e-9)

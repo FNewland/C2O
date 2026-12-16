@@ -74,11 +74,12 @@ def test_spacecdf_phase_a_limiting_case(repo):
         pytest.skip(f"spacecdf_common not importable: {exc}")
     h, m, A, L, D, d, ratio = 500.0, 12.0, 0.06, 0.366, 0.0112, 0.03, 0.1
     s = compute_disturbance_torques(h, m, A, L, D, d, ratio)
-    a = 6371.0e3 + h * 1e3
+    re_ = 6378.137e3                  # SpaceCDF's one Earth radius since December 2026 (physics/constants.py)
+    a = re_ + h * 1e3
     dI = m * L ** 2 * ratio / 12
     assert T.gravity_gradient(a, dI) == pytest.approx(s["gravity_gradient"], rel=1e-12)
     assert T.srp_torque(A, d, q=0.5) == pytest.approx(s["solar_pressure"], rel=1e-6)
-    assert T.magnetic_torque(D, env.dipole_field(a, 0.0, 3e-5, 6371.0e3)) == pytest.approx(s["magnetic"], rel=1e-12)
+    assert T.magnetic_torque(D, env.dipole_field(a, 0.0, 3e-5, re_)) == pytest.approx(s["magnetic"], rel=1e-12)
     rho = 1.95e-13 * math.exp(-(h - 400) / 53.3)          # SpaceCDF's own density model at 500 km
     assert T.aero_torque(rho, math.sqrt(MU / a), 2.2, A, d) == pytest.approx(s["aerodynamic"], rel=1e-12)
 

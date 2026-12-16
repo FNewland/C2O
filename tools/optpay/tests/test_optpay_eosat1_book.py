@@ -200,7 +200,7 @@ def test_spacecdf_phase_a_limiting_case(repo):
     fov = geo.fov_full(8192, 5.5e-6, 84.5e-3)
     assert cam["swath_km"] == round(geo.swath_flat(513e3, fov) / 1e3, 1)
     assert cam["fov_deg"] == round(math.degrees(fov), 2)
-    assert ps.ground_speed_km_s(513.0) * 1e3 == pytest.approx(geo.ground_speed(513e3, 6371e3), rel=1e-12)
+    assert ps.ground_speed_km_s(513.0) * 1e3 == pytest.approx(geo.ground_speed(513e3, 6378.137e3), rel=1e-12)   # SpaceCDF radius since December 2026
     # P1-DR-01: size_optical_imager puts the full angle Np/f inside tan(./2), 2.4 % above the swath
     s = ps.size_optical_imager(gsd_m=33.39, altitude_km=513, pixel_size_um=5.5, swath_pixels=8192, f_number=8)
     assert s.swath_km / (geo.swath_flat(513e3, fov) / 1e3) == pytest.approx(1.024, abs=0.001)
