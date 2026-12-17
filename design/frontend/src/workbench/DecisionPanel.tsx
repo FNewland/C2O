@@ -8,6 +8,7 @@
  * - Level 3: Equipment trade (weighted scoring from KB)
  * - Any: Generic trade study builder
  */
+import { openRegisterGate, registerGateOf } from '../register/RegisterGate'
 import { useState, useCallback, useEffect, useRef } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { RecordDecision } from '../logbook'
@@ -707,6 +708,8 @@ function OrbitTradeWidget({ studyId }: { studyId: string | null }) {
                       })
                       if (!res.ok) {
                         const d = (await res.json().catch(() => ({})))?.detail
+                        const gate = registerGateOf(d)
+                        if (gate) { openRegisterGate(sid, gate); return }
                         void showAlert(typeof d === 'string' ? serverText(d) : i18n.t('Could not save the mission definition'))
                         return
                       }

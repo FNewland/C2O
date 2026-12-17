@@ -63,9 +63,12 @@ MAX_BYTES = 256 * 1024
 #: Paths are the dotted paths of :mod:`c2o_core.seed` (``mass[0]``, ``load_cases[0].axial_g``).
 #: Used to tell a person that a typed value differs from the register, and to offer the
 #: reference. Checked against the EOSAT-1 worked example's cases by the test suite; a field that
-#: is not listed is simply not compared.
+#: is not listed is simply not compared. Tools with no entry (thermnet, sclink and others) take their
+#: values from the simulator configuration as a whole (``orbit.from: eosat1``, ``from_eosat1:``) or hold
+#: per-unit values, so they have no field that is one register parameter.
 BINDINGS: dict[str, dict[str, str]] = {
-    "c2o.adcsbud.actuators/1": {"orbit_altitude": "orbit.altitude_km", "thrust.mass": "mass.with_system_margin_kg"},
+    "c2o.adcsbud.actuators/1": {"orbit_altitude": "orbit.altitude_km", "thrust.mass": "mass.with_system_margin_kg",
+                                "period": "orbit.period_s"},
     "c2o.adcsbud.disturbances/1": {"orbit.altitude": "orbit.altitude_km", "aero.cd": "aero.drag_coefficient",
                                    "aero.area": "aero.drag_area_m2"},
     "c2o.adcsbud.momentum/1": {"orbit_rate_altitude": "orbit.altitude_km", "spacecraft.cd": "aero.drag_coefficient",
@@ -73,19 +76,34 @@ BINDINGS: dict[str, dict[str, str]] = {
     "c2o.dvbud.budget/1": {"orbit.altitude": "orbit.altitude_km"},
     "c2o.dvbud.disposal/1": {"orbit.altitude": "orbit.altitude_km", "spacecraft.mass": "mass.with_system_margin_kg"},
     "c2o.orbenv.ao/1": {"duration": "mission.design_lifetime_years", "cira_check.altitude": "orbit.altitude_km"},
+    "c2o.orbenv.density/1": {"checks[0].altitude": "orbit.altitude_km"},
     "c2o.orbenv.lifetime/1": {"spacecdf.mass": "mass.with_system_margin_kg", "spacecdf.area": "aero.drag_area_m2",
                               "spacecdf.cd": "aero.drag_coefficient"},
+    "c2o.optpay.budget/1": {"geometry.altitudes[1]": "orbit.altitude_km"},
     "c2o.optpay.instrument/1": {"orbit.altitude": "orbit.altitude_km", "orbit.inclination": "orbit.inclination_deg",
                                 "data.downlink_rate": "data.downlink_rate_bps"},
     "c2o.mmod.flux/1": {"orbit.altitude": "orbit.altitude_km", "orbit.inclination": "orbit.inclination_deg"},
     "c2o.mmod.risk/1": {"orbit.altitude": "orbit.altitude_km", "orbit.inclination": "orbit.inclination_deg"},
-    "c2o.launch_if.massprops/1": {"box_inertia_mass": "mass.with_system_margin_kg"},
+    "c2o.launch_if.fit/1": {"spacecraft.mass[0]": "mass.with_system_margin_kg", "spacecraft.mass[1]": "mass.propellant_kg",
+                            "spacecraft.envelope[0]": "geometry.size_x_mm", "spacecraft.envelope[1]": "geometry.size_y_mm",
+                            "spacecraft.envelope[2]": "geometry.size_z_mm"},
+    "c2o.launch_if.massprops/1": {"box_inertia_mass": "mass.with_system_margin_kg", "mass[0]": "mass.with_system_margin_kg",
+                                  "mass[1]": "mass.propellant_kg"},
     "c2o.compliance.casualty/1": {"inclination": "orbit.inclination_deg"},
+    "c2o.compliance.lifetime/1": {"orbits[0].altitude": "orbit.altitude_km"},
     "c2o.compliance.report/1": {"spacecdf.altitude": "orbit.altitude_km", "spacecdf.mass": "mass.with_system_margin_kg"},
     "c2o.gnc_lab.control/1": {"altitude": "orbit.altitude_km", "bdot.simulate.orbit.altitude": "orbit.altitude_km",
                               "bdot.simulate.orbit.inclination": "orbit.inclination_deg"},
     "c2o.struct.loads/1": {"mass[0]": "mass.with_system_margin_kg", "mass[1]": "mass.propellant_kg",
                            "load_cases[0].axial_g": "launch.axial_load_g"},
+    # added 17 December 2026 (the tools that had no bound field)
+    "c2o.fe_bridge.frame6u/1": {"analysis.static.load_cases[0].axial_g": "launch.axial_load_g",
+                                "analysis.static.load_cases[1].lateral_g": "launch.lateral_load_g"},
+    "c2o.testlevels.environment/1": {"quasi_static.axial_g": "launch.axial_load_g", "quasi_static.lateral_g": "launch.lateral_load_g"},
+    "c2o.powerbal.balance/1": {"life.mission": "mission.design_lifetime_years"},
+    "c2o.radenv.ddd/1": {"cases[0].years": "mission.design_lifetime_years"},
+    "c2o.radenv.dose/1": {"cases[0].years": "mission.design_lifetime_years"},
+    "c2o.radenv.sector/1": {"cases[0].years": "mission.design_lifetime_years"},
 }
 
 

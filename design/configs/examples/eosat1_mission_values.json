@@ -1,0 +1,671 @@
+{
+ "schema": "c2o.register.mission_values/1",
+ "study": {
+  "id": "611d87de",
+  "name": "EOSAT-1 (parameter register example)"
+ },
+ "exported_at": "2026-12-17T14:15:57+00:00",
+ "version": 63,
+ "parameters": {
+  "mass.cbe_kg": {
+   "value": 4.648,
+   "unit": "kg",
+   "name": {
+    "en": "Dry mass, current best estimate",
+    "fr": "Masse sèche, meilleure estimation courante"
+   },
+   "kind": "mass",
+   "status": "baselined",
+   "baseline": "pdr",
+   "version": 6,
+   "changed_at": "2026-11-16T15:00:00+00:00",
+   "source": "key_number",
+   "owner": "systems_engineer"
+  },
+  "mass.with_maturity_kg": {
+   "value": 4.935,
+   "unit": "kg",
+   "name": {
+    "en": "Dry mass with maturity margins",
+    "fr": "Masse sèche avec marges de maturité"
+   },
+   "kind": "mass",
+   "status": "baselined",
+   "baseline": "pdr",
+   "version": 6,
+   "changed_at": "2026-11-16T15:00:00+00:00",
+   "source": "key_number",
+   "owner": "systems_engineer"
+  },
+  "mass.with_system_margin_kg": {
+   "value": 6.219,
+   "unit": "kg",
+   "name": {
+    "en": "Dry mass with system margin",
+    "fr": "Masse sèche avec marge système"
+   },
+   "kind": "mass",
+   "status": "baselined",
+   "baseline": "pdr",
+   "version": 6,
+   "changed_at": "2026-11-16T15:00:00+00:00",
+   "source": "key_number",
+   "owner": "systems_engineer"
+  },
+  "mass.propellant_kg": {
+   "value": 0.378,
+   "unit": "kg",
+   "name": {
+    "en": "Propellant mass",
+    "fr": "Masse d'ergols"
+   },
+   "kind": "mass",
+   "status": "baselined",
+   "baseline": "pdr",
+   "version": 1,
+   "changed_at": "2026-11-16T15:00:00+00:00",
+   "source": "typed",
+   "owner": "propulsion_engineer"
+  },
+  "mass.limit_kg": {
+   "value": 12.0,
+   "unit": "kg",
+   "name": {
+    "en": "Mass limit",
+    "fr": "Limite de masse"
+   },
+   "kind": "mass",
+   "status": "baselined",
+   "baseline": "pdr",
+   "version": 2,
+   "changed_at": "2026-09-28T15:00:00+00:00",
+   "source": "key_number",
+   "owner": "systems_engineer"
+  },
+  "mass.target_kg": {
+   "value": 12.0,
+   "unit": "kg",
+   "name": {
+    "en": "Mass target of the mission definition",
+    "fr": "Masse cible de la définition de mission"
+   },
+   "kind": "mass",
+   "status": "baselined",
+   "baseline": "pdr",
+   "version": 2,
+   "changed_at": "2026-09-30T15:00:00+00:00",
+   "source": "mission",
+   "owner": "systems_engineer"
+  },
+  "geometry.form_factor": {
+   "value": "6U",
+   "unit": "",
+   "name": {
+    "en": "Form factor",
+    "fr": "Format"
+   },
+   "kind": "text",
+   "status": "baselined",
+   "baseline": "pdr",
+   "version": 1,
+   "changed_at": "2026-09-28T15:00:00+00:00",
+   "source": "rollup",
+   "owner": "structures_engineer"
+  },
+  "geometry.size_x_mm": {
+   "value": 100.0,
+   "unit": "mm",
+   "name": {
+    "en": "Envelope, X side",
+    "fr": "Enveloppe, côté X"
+   },
+   "kind": "length",
+   "status": "baselined",
+   "baseline": "pdr",
+   "version": 1,
+   "changed_at": "2026-09-28T15:00:00+00:00",
+   "source": "envelope",
+   "owner": "structures_engineer"
+  },
+  "geometry.size_y_mm": {
+   "value": 226.3,
+   "unit": "mm",
+   "name": {
+    "en": "Envelope, Y side",
+    "fr": "Enveloppe, côté Y"
+   },
+   "kind": "length",
+   "status": "baselined",
+   "baseline": "pdr",
+   "version": 1,
+   "changed_at": "2026-09-28T15:00:00+00:00",
+   "source": "envelope",
+   "owner": "structures_engineer"
+  },
+  "geometry.size_z_mm": {
+   "value": 366.0,
+   "unit": "mm",
+   "name": {
+    "en": "Envelope, Z side",
+    "fr": "Enveloppe, côté Z"
+   },
+   "kind": "length",
+   "status": "baselined",
+   "baseline": "pdr",
+   "version": 1,
+   "changed_at": "2026-09-28T15:00:00+00:00",
+   "source": "envelope",
+   "owner": "structures_engineer"
+  },
+  "orbit.type": {
+   "value": "sso",
+   "unit": "",
+   "name": {
+    "en": "Orbit type",
+    "fr": "Type d'orbite"
+   },
+   "kind": "text",
+   "status": "baselined",
+   "baseline": "pdr",
+   "version": 1,
+   "changed_at": "2026-09-14T15:00:00+00:00",
+   "source": "mission",
+   "owner": "mission_analyst"
+  },
+  "orbit.altitude_km": {
+   "value": 513.0,
+   "unit": "km",
+   "name": {
+    "en": "Orbit altitude",
+    "fr": "Altitude de l'orbite"
+   },
+   "kind": "length",
+   "status": "baselined",
+   "baseline": "pdr",
+   "version": 1,
+   "changed_at": "2026-09-14T15:00:00+00:00",
+   "source": "mission",
+   "owner": "mission_analyst"
+  },
+  "orbit.inclination_deg": {
+   "value": 97.39,
+   "unit": "deg",
+   "name": {
+    "en": "Orbit inclination",
+    "fr": "Inclinaison de l'orbite"
+   },
+   "kind": "angle",
+   "status": "baselined",
+   "baseline": "pdr",
+   "version": 1,
+   "changed_at": "2026-09-14T15:00:00+00:00",
+   "source": "mission",
+   "owner": "mission_analyst"
+  },
+  "orbit.eccentricity": {
+   "value": 0.00012,
+   "unit": "",
+   "name": {
+    "en": "Orbit eccentricity",
+    "fr": "Excentricité de l'orbite"
+   },
+   "kind": "number",
+   "status": "baselined",
+   "baseline": "pdr",
+   "version": 1,
+   "changed_at": "2026-09-14T15:00:00+00:00",
+   "source": "mission",
+   "owner": "mission_analyst"
+  },
+  "orbit.ltan": {
+   "value": "10:00",
+   "unit": "",
+   "name": {
+    "en": "Local time of the ascending node",
+    "fr": "Heure locale du nœud ascendant"
+   },
+   "kind": "text",
+   "status": "baselined",
+   "baseline": "pdr",
+   "version": 1,
+   "changed_at": "2026-09-14T15:00:00+00:00",
+   "source": "mission",
+   "owner": "mission_analyst"
+  },
+  "orbit.period_s": {
+   "value": 5693.0802612436455,
+   "unit": "s",
+   "name": {
+    "en": "Orbit period",
+    "fr": "Période orbitale"
+   },
+   "kind": "time",
+   "status": "baselined",
+   "baseline": "pdr",
+   "version": 1,
+   "changed_at": "2026-09-14T15:00:00+00:00",
+   "source": "context",
+   "owner": "mission_analyst"
+  },
+  "orbit.eclipse_fraction": {
+   "value": 0.3764023801469544,
+   "unit": "",
+   "name": {
+    "en": "Eclipse fraction of the orbit",
+    "fr": "Fraction d'éclipse de l'orbite"
+   },
+   "kind": "number",
+   "status": "baselined",
+   "baseline": "pdr",
+   "version": 1,
+   "changed_at": "2026-09-14T15:00:00+00:00",
+   "source": "context",
+   "owner": "mission_analyst"
+  },
+  "mission.design_lifetime_years": {
+   "value": 3.0,
+   "unit": "yr",
+   "name": {
+    "en": "Design life",
+    "fr": "Durée de vie de conception"
+   },
+   "kind": "time",
+   "status": "baselined",
+   "baseline": "pdr",
+   "version": 1,
+   "changed_at": "2026-09-14T15:00:00+00:00",
+   "source": "mission",
+   "owner": "team_leader"
+  },
+  "mission.duration_years": {
+   "value": 3.0,
+   "unit": "yr",
+   "name": {
+    "en": "Duration of operations",
+    "fr": "Durée d'exploitation"
+   },
+   "kind": "time",
+   "status": "baselined",
+   "baseline": "pdr",
+   "version": 1,
+   "changed_at": "2026-09-14T15:00:00+00:00",
+   "source": "mission",
+   "owner": "team_leader"
+  },
+  "aero.drag_area_m2": {
+   "value": 0.07235,
+   "unit": "m2",
+   "name": {
+    "en": "Drag area (mean cross-section)",
+    "fr": "Surface de traînée (section moyenne)"
+   },
+   "kind": "area",
+   "status": "baselined",
+   "baseline": "pdr",
+   "version": 1,
+   "changed_at": "2026-10-12T15:00:00+00:00",
+   "source": "typed",
+   "owner": "aocs_engineer"
+  },
+  "aero.drag_coefficient": {
+   "value": 2.2,
+   "unit": "",
+   "name": {
+    "en": "Drag coefficient",
+    "fr": "Coefficient de traînée"
+   },
+   "kind": "number",
+   "status": "baselined",
+   "baseline": "pdr",
+   "version": 1,
+   "changed_at": "2026-10-12T15:00:00+00:00",
+   "source": "typed",
+   "owner": "aocs_engineer"
+  },
+  "inertia.ixx_kgm2": {
+   "value": 0.249,
+   "unit": "kg m2",
+   "name": {
+    "en": "Moment of inertia Ixx",
+    "fr": "Moment d'inertie Ixx"
+   },
+   "kind": "inertia",
+   "status": "baselined",
+   "baseline": "pdr",
+   "version": 6,
+   "changed_at": "2026-11-16T15:00:00+00:00",
+   "source": "mass_properties",
+   "owner": "aocs_engineer"
+  },
+  "inertia.iyy_kgm2": {
+   "value": 0.2515,
+   "unit": "kg m2",
+   "name": {
+    "en": "Moment of inertia Iyy",
+    "fr": "Moment d'inertie Iyy"
+   },
+   "kind": "inertia",
+   "status": "baselined",
+   "baseline": "pdr",
+   "version": 6,
+   "changed_at": "2026-11-16T15:00:00+00:00",
+   "source": "mass_properties",
+   "owner": "aocs_engineer"
+  },
+  "inertia.izz_kgm2": {
+   "value": 0.0086,
+   "unit": "kg m2",
+   "name": {
+    "en": "Moment of inertia Izz",
+    "fr": "Moment d'inertie Izz"
+   },
+   "kind": "inertia",
+   "status": "baselined",
+   "baseline": "pdr",
+   "version": 6,
+   "changed_at": "2026-11-16T15:00:00+00:00",
+   "source": "mass_properties",
+   "owner": "aocs_engineer"
+  },
+  "power.bus_voltage_v": {
+   "value": null,
+   "unit": "V",
+   "name": {
+    "en": "Bus voltage (nominal)",
+    "fr": "Tension de bus (nominale)"
+   },
+   "kind": "voltage",
+   "status": "unknown",
+   "baseline": null,
+   "version": 0,
+   "changed_at": null,
+   "source": "typed",
+   "owner": "power_engineer"
+  },
+  "power.sum_on_w": {
+   "value": 75.4,
+   "unit": "W",
+   "name": {
+    "en": "Sum of the unit loads when on",
+    "fr": "Somme des charges des équipements en marche"
+   },
+   "kind": "power",
+   "status": "baselined",
+   "baseline": "pdr",
+   "version": 6,
+   "changed_at": "2026-11-16T15:00:00+00:00",
+   "source": "rollup",
+   "owner": "power_engineer"
+  },
+  "power.orbit_average_w": {
+   "value": null,
+   "unit": "W",
+   "name": {
+    "en": "Orbit-average load",
+    "fr": "Charge moyenne sur l'orbite"
+   },
+   "kind": "power",
+   "status": "unknown",
+   "baseline": null,
+   "version": 0,
+   "changed_at": null,
+   "source": "key_number",
+   "owner": "power_engineer"
+  },
+  "power.orbit_average_with_margin_w": {
+   "value": null,
+   "unit": "W",
+   "name": {
+    "en": "Orbit-average load with margins",
+    "fr": "Charge moyenne sur l'orbite avec marges"
+   },
+   "kind": "power",
+   "status": "unknown",
+   "baseline": null,
+   "version": 0,
+   "changed_at": null,
+   "source": "key_number",
+   "owner": "power_engineer"
+  },
+  "power.peak_w": {
+   "value": null,
+   "unit": "W",
+   "name": {
+    "en": "Peak load (highest mode)",
+    "fr": "Charge de pointe (mode le plus chargé)"
+   },
+   "kind": "power",
+   "status": "unknown",
+   "baseline": null,
+   "version": 0,
+   "changed_at": null,
+   "source": "rollup",
+   "owner": "power_engineer"
+  },
+  "power.generated_eol_w": {
+   "value": null,
+   "unit": "W",
+   "name": {
+    "en": "Solar array power, end of life",
+    "fr": "Puissance du générateur solaire en fin de vie"
+   },
+   "kind": "power",
+   "status": "unknown",
+   "baseline": null,
+   "version": 0,
+   "changed_at": null,
+   "source": "context",
+   "owner": "power_engineer"
+  },
+  "power.battery_capacity_wh": {
+   "value": 100.0,
+   "unit": "Wh",
+   "name": {
+    "en": "Battery capacity",
+    "fr": "Capacité de la batterie"
+   },
+   "kind": "energy",
+   "status": "baselined",
+   "baseline": "pdr",
+   "version": 1,
+   "changed_at": "2026-10-05T15:00:00+00:00",
+   "source": "context",
+   "owner": "power_engineer"
+  },
+  "data.downlink_rate_bps": {
+   "value": null,
+   "unit": "bit/s",
+   "name": {
+    "en": "Downlink data rate",
+    "fr": "Débit de la liaison descendante"
+   },
+   "kind": "data_rate",
+   "status": "unknown",
+   "baseline": null,
+   "version": 0,
+   "changed_at": null,
+   "source": "mission",
+   "owner": "comms_engineer"
+  },
+  "data.uplink_rate_bps": {
+   "value": null,
+   "unit": "bit/s",
+   "name": {
+    "en": "Uplink data rate",
+    "fr": "Débit de la liaison montante"
+   },
+   "kind": "data_rate",
+   "status": "unknown",
+   "baseline": null,
+   "version": 0,
+   "changed_at": null,
+   "source": "mission",
+   "owner": "comms_engineer"
+  },
+  "data.demand_mb_per_day": {
+   "value": 21.67,
+   "unit": "MB/day",
+   "name": {
+    "en": "Data to downlink per day",
+    "fr": "Données à descendre par jour"
+   },
+   "kind": "data_volume",
+   "status": "working",
+   "baseline": null,
+   "version": 0,
+   "changed_at": null,
+   "source": "key_number",
+   "owner": "comms_engineer"
+  },
+  "data.capacity_mb_per_day": {
+   "value": 78.81,
+   "unit": "MB/day",
+   "name": {
+    "en": "Downlink capacity per day",
+    "fr": "Capacité de descente par jour"
+   },
+   "kind": "data_volume",
+   "status": "working",
+   "baseline": null,
+   "version": 0,
+   "changed_at": null,
+   "source": "key_number",
+   "owner": "comms_engineer"
+  },
+  "link.downlink_frequency_mhz": {
+   "value": null,
+   "unit": "MHz",
+   "name": {
+    "en": "Downlink frequency",
+    "fr": "Fréquence de la liaison descendante"
+   },
+   "kind": "frequency",
+   "status": "unknown",
+   "baseline": null,
+   "version": 0,
+   "changed_at": null,
+   "source": "mission",
+   "owner": "comms_engineer"
+  },
+  "link.uplink_frequency_mhz": {
+   "value": null,
+   "unit": "MHz",
+   "name": {
+    "en": "Uplink frequency",
+    "fr": "Fréquence de la liaison montante"
+   },
+   "kind": "frequency",
+   "status": "unknown",
+   "baseline": null,
+   "version": 0,
+   "changed_at": null,
+   "source": "mission",
+   "owner": "comms_engineer"
+  },
+  "thermal.operating_min_c": {
+   "value": null,
+   "unit": "degC",
+   "name": {
+    "en": "Lowest operating temperature of the equipment",
+    "fr": "Température minimale de fonctionnement des équipements"
+   },
+   "kind": "temperature",
+   "status": "unknown",
+   "baseline": null,
+   "version": 0,
+   "changed_at": null,
+   "source": "typed",
+   "owner": "thermal_engineer"
+  },
+  "thermal.operating_max_c": {
+   "value": null,
+   "unit": "degC",
+   "name": {
+    "en": "Highest operating temperature of the equipment",
+    "fr": "Température maximale de fonctionnement des équipements"
+   },
+   "kind": "temperature",
+   "status": "unknown",
+   "baseline": null,
+   "version": 0,
+   "changed_at": null,
+   "source": "typed",
+   "owner": "thermal_engineer"
+  },
+  "thermal.survival_min_c": {
+   "value": null,
+   "unit": "degC",
+   "name": {
+    "en": "Lowest survival temperature",
+    "fr": "Température minimale de survie"
+   },
+   "kind": "temperature",
+   "status": "unknown",
+   "baseline": null,
+   "version": 0,
+   "changed_at": null,
+   "source": "typed",
+   "owner": "thermal_engineer"
+  },
+  "thermal.survival_max_c": {
+   "value": null,
+   "unit": "degC",
+   "name": {
+    "en": "Highest survival temperature",
+    "fr": "Température maximale de survie"
+   },
+   "kind": "temperature",
+   "status": "unknown",
+   "baseline": null,
+   "version": 0,
+   "changed_at": null,
+   "source": "typed",
+   "owner": "thermal_engineer"
+  },
+  "launch.axial_load_g": {
+   "value": null,
+   "unit": "g",
+   "name": {
+    "en": "Quasi-static load factor, axial",
+    "fr": "Facteur de charge quasi statique, axial"
+   },
+   "kind": "load_factor",
+   "status": "unknown",
+   "baseline": null,
+   "version": 0,
+   "changed_at": null,
+   "source": "typed",
+   "owner": "structures_engineer"
+  },
+  "launch.lateral_load_g": {
+   "value": null,
+   "unit": "g",
+   "name": {
+    "en": "Quasi-static load factor, lateral",
+    "fr": "Facteur de charge quasi statique, latéral"
+   },
+   "kind": "load_factor",
+   "status": "unknown",
+   "baseline": null,
+   "version": 0,
+   "changed_at": null,
+   "source": "typed",
+   "owner": "structures_engineer"
+  },
+  "launch.min_natural_frequency_hz": {
+   "value": null,
+   "unit": "Hz",
+   "name": {
+    "en": "Lowest natural frequency required by the launcher",
+    "fr": "Fréquence propre minimale exigée par le lanceur"
+   },
+   "kind": "frequency",
+   "status": "unknown",
+   "baseline": null,
+   "version": 0,
+   "changed_at": null,
+   "source": "typed",
+   "owner": "structures_engineer"
+  }
+ }
+}

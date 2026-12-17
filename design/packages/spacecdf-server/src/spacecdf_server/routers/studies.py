@@ -267,6 +267,26 @@ async def update_mission(study_id: str, body: dict[str, Any], request: Request) 
     except ValidationError as exc:
         raise HTTPException(422, detail=[{"loc": e.get("loc"), "msg": e.get("msg")} for e in exc.errors()]) from exc
     from ..services import mission_choices as mc
+    from ..services import parameter_register as reg
+    # After the first saved baseline a change of a registered value goes through a register request
+    # (owner decision, 16 Dec 2026). The patch is tried on a copy to see what it would change.
+    trial = study.model_copy(deep=True)
+    try:
+        apply_mission_patch(trial, patch)
+    except ValueError as exc:
+        raise HTTPException(422, detail=str(exc)) from exc
+    registered = reg.mission_changes(reg.mission_values(study.requirements), reg.mission_values(trial.requirements))
+    if registered:
+        try:
+            from ..seats.service import seat_ctx
+            block = await reg.direct_edit_block(await seat_ctx(request, study_id), study_id, registered)
+        except HTTPException:
+            raise
+        except Exception:  # noqa: BLE001 — seats unavailable: behave as before
+            logger.warning("register gate not evaluated for %s", study_id, exc_info=True)
+            block = None
+        if block:
+            raise HTTPException(409, detail=block)
     choices_before = mc.snapshot(study.requirements)
     try:
         changed, warnings = apply_mission_patch(study, patch)

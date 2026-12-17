@@ -674,6 +674,71 @@ async def apply_value(study_id: str, key: str, value: Any, *, cause: str, person
     return {"changed": bool(changed), "samples": new, "warnings": warnings}
 
 
+# ═══════════════════════════════════════════════════════════════════════════════════════════════
+# Direct edits after the first baseline (owner decision, 16 December 2026)
+# ═══════════════════════════════════════════════════════════════════════════════════════════════
+# Before a study has a saved gate baseline, the mission definition editor, the orbit trade's Apply
+# and the link budget's Apply write a registered value directly, as they always did: the first
+# weeks are exploration. Once a baseline exists, a change of a registered value made there is
+# refused and has to be raised as a request (the owner agrees, Systems decides). The instructor,
+# and anyone in a study without seats, still writes directly.
+
+def mission_keys() -> dict[str, dict[str, Any]]:
+    """Registered parameters held in the mission definition, by register key."""
+    return {e["key"]: e for e in entries() if e["source"]["kind"] == "mission"}
+
+
+def mission_values(requirements: Any) -> dict[str, Any]:
+    """Value of every registered mission-definition parameter in ``requirements`` (a model or its dump)."""
+    dump = requirements.model_dump(mode="json") if hasattr(requirements, "model_dump") else dict(requirements or {})
+    return {k: _clean(_dig(dump, e["source"]["path"]), is_text(e)) for k, e in mission_keys().items()}
+
+
+def mission_changes(before: dict[str, Any], after: dict[str, Any]) -> list[dict[str, Any]]:
+    """Registered values that differ between two ``mission_values`` snapshots."""
+    out = []
+    for key, e in mission_keys().items():
+        if not _same(before.get(key), after.get(key)):
+            out.append({"key": key, "name": e["name"], "unit": e.get("unit") or "", "from": before.get(key), "to": after.get(key)})
+    return out
+
+
+async def last_baseline(study_id: str) -> dict[str, Any] | None:
+    """The latest saved gate baseline of the study, or None."""
+    try:
+        from ..db.gate_baseline_repo import list_baselines
+        rows_ = await list_baselines(study_id)
+    except Exception:  # noqa: BLE001 — no table (old database): no baseline, direct edits stay free
+        return None
+    if not rows_:
+        return None
+    last = max(rows_, key=lambda r: str(r.get("created_at") or ""))
+    return {"gate": last.get("gate"), "baseline_id": last.get("id"), "at": last.get("created_at")}
+
+
+async def direct_edit_block(ctx: Any, study_id: str, changes: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """The refusal for a direct edit of registered values, or None when the edit may go ahead.
+
+    ``changes`` is what the edit would change (``mission_changes``). Free: no registered value changes; a study
+    without seats; the instructor; a study with no saved baseline yet.
+    """
+    if not changes or may_set_directly(ctx):
+        return None
+    base = await last_baseline(study_id)
+    if base is None:
+        return None
+    gate = str(base.get("gate") or "").upper()
+    names_en = ", ".join(c["name"].get("en", c["key"]) for c in changes)
+    names_fr = ", ".join(c["name"].get("fr", c["key"]) for c in changes)
+    return {"code": "register_request_required", "baseline": base, "parameters": changes,
+            "message": {
+                "en": f"This study has a saved baseline ({gate}). A change of a registered value now goes through a request in the "
+                      f"parameter register: the owning seat agrees and Systems decides. Affected: {names_en}. Nothing was changed.",
+                "fr": f"Cette étude a une référence enregistrée ({gate}). Un changement de valeur enregistrée passe désormais par une "
+                      f"demande dans le registre des paramètres : le siège responsable donne son accord et le Système décide. "
+                      f"Concernés : {names_fr}. Rien n'a été modifié."}}
+
+
 # ═══════════════════════════════════════════════════════════════════════
 # Requests for change (pending_changes, kind "register")
 # ═══════════════════════════════════════════════════════════════════════

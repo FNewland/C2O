@@ -73,7 +73,7 @@ parameters:
     source: {kind: typed}
     min: 0
     max: 100000
-    tools: [struct]
+    tools: [launch_if, struct]
   - key: mass.limit_kg
     name: {en: "Mass limit", fr: "Limite de masse"}
     unit: kg
@@ -107,7 +107,7 @@ parameters:
     discipline: structure
     owner: structures_engineer
     source: {kind: envelope, path: 0}
-    tools: []
+    tools: [launch_if]
   - key: geometry.size_y_mm
     name: {en: "Envelope, Y side", fr: "Enveloppe, côté Y"}
     unit: mm
@@ -115,7 +115,7 @@ parameters:
     discipline: structure
     owner: structures_engineer
     source: {kind: envelope, path: 1}
-    tools: []
+    tools: [launch_if]
   - key: geometry.size_z_mm
     name: {en: "Envelope, Z side", fr: "Enveloppe, côté Z"}
     unit: mm
@@ -123,7 +123,7 @@ parameters:
     discipline: structure
     owner: structures_engineer
     source: {kind: envelope, path: 2}
-    tools: []
+    tools: [launch_if]
 
   # ── orbit and mission ────────────────────────────────────────────────────────────────
   - key: orbit.type
@@ -173,7 +173,7 @@ parameters:
     discipline: orbit
     owner: mission_analyst
     source: {kind: context, path: orbit.period_s}
-    tools: []
+    tools: [adcsbud]
   - key: orbit.eclipse_fraction
     name: {en: "Eclipse fraction of the orbit", fr: "Fraction d'éclipse de l'orbite"}
     unit: ""
@@ -189,7 +189,7 @@ parameters:
     discipline: orbit
     owner: team_leader
     source: {kind: mission, path: design_lifetime_years}
-    tools: [orbenv]
+    tools: [orbenv, powerbal, radenv]
   - key: mission.duration_years
     name: {en: "Duration of operations", fr: "Durée d'exploitation"}
     unit: yr
@@ -409,7 +409,7 @@ parameters:
     source: {kind: typed}
     min: 0
     max: 100
-    tools: [struct]
+    tools: [fe_bridge, struct, testlevels]
   - key: launch.lateral_load_g
     name: {en: "Quasi-static load factor, lateral", fr: "Facteur de charge quasi statique, latéral"}
     unit: g
@@ -419,7 +419,7 @@ parameters:
     source: {kind: typed}
     min: 0
     max: 100
-    tools: []
+    tools: [fe_bridge, testlevels]
   - key: launch.min_natural_frequency_hz
     name: {en: "Lowest natural frequency required by the launcher", fr: "Fréquence propre minimale exigée par le lanceur"}
     unit: Hz

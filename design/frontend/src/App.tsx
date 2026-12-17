@@ -33,6 +33,7 @@ import { useSeesFirst } from './seats/view'
 import { SeatDrawer } from './seats/SeatDrawer'
 import { ClassBoard } from './seats/ClassBoard'
 import { RegisterPage } from './register/RegisterPage'
+import { RegisterGateHost } from './register/RegisterGate'
 import { useSeatStore } from './seats/api'
 import { useSeatBootstrap } from './seats/hooks'
 import { GuideRail } from './guide/GuideRail'
@@ -424,6 +425,7 @@ function AppShell() {
       <LogbookRoot />
       <SeatDrawer />
       <DialogHost />
+      <RegisterGateHost />
     </>
   )
 }
