@@ -434,6 +434,27 @@ async def study_geometry(study_id: str, which: str = "approved") -> dict | None:
     return sb.to_geometry(real, units, env, name)
 
 
+@router.get("/studies/{study_id}/equipment/{domain}/fit")
+async def equipment_fit(study_id: str, domain: str, mode: str = Query("auto", pattern="^(auto|add|replace)$"),
+                        form_factor: str | None = None) -> dict[str, Any]:
+    """Each KB part of a picker domain tried against the parts the study already holds: stack and header pin
+    checks through the stack builder, data bus and supply rail through the interface check. Read-only; a part
+    with a conflict can still be selected (services/equipment_fit.py)."""
+    from ..services.equipment import DOMAIN_TO_CATEGORIES
+    from ..services.equipment_fit import fit_candidates, in_categories
+    from ..services.rule_inputs import _kb_index
+    if domain not in DOMAIN_TO_CATEGORIES:
+        raise HTTPException(status_code=400, detail=f"Unknown domain: {domain}. Available: {list(DOMAIN_TO_CATEGORIES)}")
+    ctx = await _context(study_id, form_factor)
+    comps = [c for c in _kb_index().values() if not c.get("hidden") and in_categories(c, DOMAIN_TO_CATEGORIES[domain])]
+    lay = ctx["layout"]
+    entry = lay.get("proposal") or lay.get("approved") or {}
+    out = fit_candidates(ctx["elements"], ctx["interfaces"], comps, domain=domain, form_factor=ctx["ff"],
+                         layout_spec=entry.get("spec"), alt_km=ctx["alt_km"], mode=mode)
+    return {"study_id": study_id, "domain": domain, "form_factor": ctx["ff"], "mode": mode,
+            "layout": "proposal" if lay.get("proposal") else "approved" if lay.get("approved") else "rule placement", **out}
+
+
 @router.get("/studies/{study_id}/stack/geometry")
 async def geometry(study_id: str, which: str = Query("approved", pattern="^(approved|proposal|current)$"),
                    format: str = Query("json", pattern="^(json|yaml)$")):

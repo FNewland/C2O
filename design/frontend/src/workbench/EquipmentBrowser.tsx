@@ -37,6 +37,21 @@ const CATEGORY_LABELS: Record<string, string> = {
 const categoryLabel = (t: (k: string) => string, cat: string) =>
   CATEGORY_LABELS[cat] ? t(CATEGORY_LABELS[cat]) : cat.replace(/_/g, ' ')
 
+// How a catalogue part sits against the parts the study already holds (GET /studies/{id}/equipment/{domain}/fit).
+type FitReason = { check: string; status: string; en: string; fr: string }
+type Fit = { status: 'fits' | 'caution' | 'unknown' | 'conflict' | 'current'; mode: string; replaces?: { id: string; name: string } | null; reasons: FitReason[]; clears: FitReason[] }
+// English text is the i18n key
+const FIT_LABEL: Record<Fit['status'], string> = {
+  fits: 'Fits', caution: 'Fits with a caution', unknown: 'Cannot tell', conflict: 'Conflict', current: 'In the design',
+}
+const FIT_STYLE: Record<Fit['status'], { bg: string; fg: string }> = {
+  fits: { bg: 'rgba(16,185,129,0.15)', fg: 'var(--success)' },
+  caution: { bg: 'rgba(245,158,11,0.15)', fg: 'var(--warning)' },
+  unknown: { bg: 'var(--bg-card)', fg: 'var(--text-secondary)' },
+  conflict: { bg: 'rgba(239,68,68,0.15)', fg: 'var(--danger)' },
+  current: { bg: 'var(--bg-card)', fg: 'var(--text-primary)' },
+}
+
 const DOMAINS = [
   { id: 'payload', label: DOMAIN_LABELS.payload, color: subsystemStyle('payload').color },
   { id: 'power', label: DOMAIN_LABELS.power, color: subsystemStyle('power').color },
@@ -50,7 +65,9 @@ const DOMAINS = [
 ]
 
 export function EquipmentBrowser({ onClose }: { onClose?: () => void }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const lang: 'en' | 'fr' = (i18n.language || 'en').startsWith('fr') ? 'fr' : 'en'
+  const [openFit, setOpenFit] = useState<string | null>(null)
   const studyId = useUIStore(s => s.studyId)
   const focusElementId = useUIStore(s => s.focusElementId)
   const [domain, setDomain] = useState('power')
@@ -79,6 +96,18 @@ export function EquipmentBrowser({ onClose }: { onClose?: () => void }) {
     },
   })
 
+  // Each part tried against the parts already chosen. Read-only; absent for ground equipment and without a study.
+  const { data: fitData } = useQuery({
+    queryKey: ['kb-equipment-fit', domain, studyId],
+    enabled: !!studyId && !domain.startsWith('ground'),
+    queryFn: async () => {
+      const res = await fetch(`${API}/studies/${studyId}/equipment/${domain}/fit`)
+      if (!res.ok) return null
+      return res.json()
+    },
+  })
+  const fits: Record<string, Fit> = fitData?.items || {}
+
   const selectMutation = useMutation({
     mutationFn: async (component: any) => {
       if (!studyId || !focusElementId) return
@@ -104,6 +133,7 @@ export function EquipmentBrowser({ onClose }: { onClose?: () => void }) {
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['elements', studyId] })
+      qc.invalidateQueries({ queryKey: ['kb-equipment-fit'] })
     },
   })
 
@@ -167,6 +197,13 @@ export function EquipmentBrowser({ onClose }: { onClose?: () => void }) {
 
       {isLoading && <div className="c-2 py-2 px-0">{t('Loading components...')}</div>}
 
+      {fitData && (
+        <div className="c-2 mb-2">
+          {t('Each part is tried against the parts already in the design (stack, header pins, data bus, supply). A part with a conflict can still be added and the conflict resolved later.')}
+          {fitData.reason ? ` ${fitData.reason[lang]}` : ''}
+        </div>
+      )}
+
       {!focusElementId && (
         <div className="c-caution p-1 bg-caution rounded mb-2">
           {t('Drill into a subsystem first to add equipment to it.')}
@@ -180,8 +217,11 @@ export function EquipmentBrowser({ onClose }: { onClose?: () => void }) {
         )}
         {filtered.map((item, i) => {
           const c = item.component || {}
+          const fit: Fit | undefined = c.id ? fits[c.id] : undefined
+          const rowKey = `${item.category}-${c.id || c.name || i}`
           return (
-            <div key={`${item.category}-${c.id || c.name || i}`} className="flex ai-c gap-2 py-1 px-2 rounded bg-2 bd">
+            <div key={rowKey} className="py-1 px-2 rounded bg-2 bd">
+            <div className="flex ai-c gap-2">
               {/* Category */}
               <span style={{
                 fontSize: fs.label, padding: '0.05rem 0.2rem', borderRadius: '2px',
@@ -204,6 +244,24 @@ export function EquipmentBrowser({ onClose }: { onClose?: () => void }) {
                 {c.cost_keur != null && <span>{c.cost_keur} kEUR</span>}
                 {c.trl != null && <span>TRL{c.trl}</span>}
               </div>
+
+              {/* Against the design now */}
+              {fit && (
+                <button
+                  type="button"
+                  onClick={() => setOpenFit(openFit === rowKey ? null : rowKey)}
+                  aria-expanded={openFit === rowKey}
+                  disabled={!fit.reasons.length && !fit.clears.length}
+                  title={fit.reasons.map(r => r[lang]).join('\n') || undefined}
+                  style={{
+                    fontSize: fs.label, padding: '0.05rem 0.3rem', borderRadius: '2px', flexShrink: 0, fontWeight: 600,
+                    background: FIT_STYLE[fit.status].bg, color: FIT_STYLE[fit.status].fg,
+                    border: `1px solid ${FIT_STYLE[fit.status].fg}`, cursor: fit.reasons.length || fit.clears.length ? 'pointer' : 'default',
+                  }}
+                >
+                  {t(FIT_LABEL[fit.status])}{fit.reasons.length ? ` (${fit.reasons.length})` : ''}
+                </button>
+              )}
 
               {/* Fit score */}
               {item.fit_score > 0 && (
@@ -228,7 +286,7 @@ export function EquipmentBrowser({ onClose }: { onClose?: () => void }) {
                   flexShrink: 0,
                 }}
               >
-                {t('+ Add')}
+                {fit?.status === 'conflict' ? t('+ Add anyway') : t('+ Add')}
               </button>
               <RecordDecision decision="D-3.4-EQUIPMENT" capture="equipment:add" label={t('Record')}
                 context={{ element: focusElement?.name ?? null }}
@@ -266,6 +324,27 @@ export function EquipmentBrowser({ onClose }: { onClose?: () => void }) {
                     ],
                   }
                 }} />
+            </div>
+            {fit && openFit === rowKey && (
+              <div className="t-12 mt-1" style={{ borderTop: '1px solid var(--border)', paddingTop: '0.25rem' }}>
+                <div className="c-2">
+                  {fit.mode === 'replace' && fit.replaces
+                    ? t('Tried in place of {{name}}.', { name: fit.replaces.name })
+                    : t('Tried as one more part.')}
+                </div>
+                <ul style={{ margin: '0.15rem 0 0', paddingLeft: '1.1rem' }}>
+                  {fit.reasons.map((r, k) => (
+                    <li key={`r${k}`}>
+                      <span style={{ color: FIT_STYLE[(r.status as Fit['status'])]?.fg, fontWeight: 600 }}>{t(FIT_LABEL[(r.status as Fit['status'])] ?? r.status)}</span>
+                      {': '}{r[lang]}
+                    </li>
+                  ))}
+                  {fit.clears.map((r, k) => (
+                    <li key={`c${k}`} className="c-2">{t('Would clear')}{': '}{r[lang]}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
             </div>
           )
         })}
