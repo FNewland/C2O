@@ -302,10 +302,9 @@ suite) does not resolve it, so a case holding one would no longer run there. Bot
 4. **The direct link** (§6.5): which of the two sound versions, if either.
 5. **Which mass the tools take.** The bindings point the whole-spacecraft mass at "dry mass with system
    margin". Some analyses want the best estimate, others the limit.
-6. **The worked example's cases.** The bindings for the remaining tools are in. Moving the cases to
-   `{register: …}` waits on two choices (section 7.1): which mass is the worked example's (the SpaceCDF
-   study's 6.2 kg or the simulator's 12 kg; the other one has to change, or the nine mass fields stay as
-   they are), and whether the tools should resolve a register reference when run directly on a file.
+6. **The worked example's cases.** Decided 17 December 2026: the textbook examples stay as they are.
+   The cases keep reading the simulator configuration and are not moved to `{register: …}`; the
+   differences in section 7.1 stand as recorded.
 
 ## 10. Files
 
