@@ -7,6 +7,7 @@
  * old values is reported stale. W1.06: the ConOps summary closes MDR-EC-06; the MRD prints the
  * ConOps summary, the success criteria and the constraints.
  */
+import { openRegisterGate, registerGateOf } from '../register/RegisterGate'
 import { useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
@@ -110,6 +111,8 @@ export function MissionDefinitionEditor({ studyId, study, onDone }: { studyId: s
       const data = await res.json().catch(() => ({}))
       if (!res.ok) {
         const d = data?.detail
+        const gate = registerGateOf(d)
+        if (gate) { openRegisterGate(studyId, gate); return }
         setError(typeof d === 'string' ? serverText(d) : Array.isArray(d) ? d.map((x: any) => `${(x.loc || []).join('.')}: ${x.msg}`).join('; ') : t('Could not save the mission definition'))
         return
       }

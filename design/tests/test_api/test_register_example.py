@@ -83,3 +83,25 @@ async def test_the_example_history_is_computed_stage_by_stage(client):
 async def test_only_the_instructor_creates_the_example_on_a_running_server(client):
     r = await client.post("/api/instructor/register-example", headers=EVA)
     assert r.status_code == 403
+
+
+async def test_the_stored_export_is_what_the_example_gives(client):
+    """configs/examples/eosat1_mission_values.json is the register export of this example, kept so that the
+    tools can be compared with it (docs/plan_2026-12/PARAMETER_REGISTER.md section 7.1). It must not drift."""
+    import json
+    from pathlib import Path
+
+    from spacecdf_server.services import parameter_register as pr
+    from spacecdf_server.services import register_example
+    stored = json.loads((Path(__file__).resolve().parents[2] / "configs" / "examples" / "eosat1_mission_values.json").read_text(encoding="utf-8"))
+    res = await register_example.build()
+    fresh = await pr.export(res["study_id"], slow=True, record=False)
+    assert stored["schema"] == fresh["schema"] == "c2o.register.mission_values/1"
+    assert set(stored["parameters"]) == set(fresh["parameters"])
+    for key, new in fresh["parameters"].items():
+        old = stored["parameters"][key]
+        assert old["unit"] == new["unit"], key
+        if isinstance(new["value"], float):
+            assert old["value"] == pytest.approx(new["value"], rel=1e-6), key
+        else:
+            assert old["value"] == new["value"], key

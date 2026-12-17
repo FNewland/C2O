@@ -107,6 +107,16 @@ An approved request sets the value where it lives and records it under the reque
 moves with it (the Sun-synchronous inclination that SpaceCDF recomputes when the altitude changes) is
 recorded as computed, with a reference to the same request.
 
+**Direct edits (owner decision, 16 December 2026; built 17 December).** Until a study has a saved gate
+baseline, the mission definition editor, the orbit trade's Apply and the link budget's Apply write a
+registered value directly, as before: the first weeks are exploration. From the first saved baseline,
+such an edit is refused (`409`, code `register_request_required`, nothing changed) and the page offers to
+raise the request in its place, with the values the edit asked for. The instructor still writes
+directly, and so does anyone in a study without seats. A field of the mission definition that is not in
+the register, and a registered field sent with its present value, are not affected.
+(`services/parameter_register.py` `direct_edit_block`, `routers/studies.py` `update_mission`,
+`frontend/src/register/RegisterGate.tsx`; tests `tests/test_api/test_register_direct_edit.py`.)
+
 Computed parameters take no request: the request belongs to what they are computed from. The older
 routes cannot be used to go round the rule: the pending-change inbox refuses a register request, and
 the proposals route applies the register's rule.
@@ -181,7 +191,7 @@ with their own code; a new form read by `c2o_core.casefile` alone would have rea
 ### 6.4 The two flags
 
 - **A typed value differs from the register.** `c2o_core.register.BINDINGS` names, per case schema, the
-  fields known to hold a register parameter (15 case schemas of 9 tools, 33 fields, each checked against the
+  fields known to hold a register parameter (25 case schemas of 13 tools, 52 fields, each checked against the
   EOSAT-1 worked example's cases). For such a field holding a typed value, the section shows the two
   values and whether they differ (units are converted first), with **Use the register value**, which
   replaces the number by the reference.
@@ -225,14 +235,47 @@ the worked example (drag coefficient, drag area, propellant mass).
 `python design/scripts/seed_register_example.py` with the server stopped, or
 `POST /api/instructor/register-example` on a running server.
 
+### 7.1 The worked example's cases against its register (17 December 2026)
+
+`design/configs/examples/eosat1_mission_values.json` is the register export of this example (a test
+rebuilds the example and compares). Set beside the worked example's tool cases, field by field
+(57 bound fields in 29 cases):
+
+| Register parameter | Register value | What the cases hold | Same? |
+|---|---|---|---|
+| Altitude | 513 km | 513 km in 15 fields (typed, or from `orbit.yaml`); 505.8 km in the two `mmod` cases (the mean altitude over the life) | yes, except `mmod` by intent |
+| Inclination | 97.39 deg | 97.39 deg (from `orbit.yaml`) in 5 fields | yes |
+| Design lifetime | 3 yr | 3 yr in 6 fields | yes |
+| Drag coefficient | 2.2 | 2.2 in 3 fields | yes |
+| Drag area | 0.07235 m2 | 0.07235 m2 in `orbenv`; 0.06 m2 in the two `adcsbud` cases (from `aocs.disturbances`) | no, in `adcsbud` |
+| Propellant mass | 0.378 kg | 0.378 kg in 4 fields | yes |
+| Envelope y, z | 226.3 mm, 366 mm | 226 mm, 366 mm (from `geometry.yaml`) | yes, to the millimetre |
+| Envelope x | 100 mm | 113 mm (`launch_if` fit, with protrusions) | no, by intent |
+| Orbit period | 5,693 s (94.88 min) | 94.488 min (`adcsbud` actuators) | no: 0.4 % apart |
+| Dry mass with system margin | 6.219 kg | 12 kg, 12.03 kg or 12.378 kg in 9 fields (the simulator's spacecraft) | **no: a factor of two** |
+| Launch load factors | not set | from the launch study `s1.e02` (3 fields), 10 and 17 g typed (`testlevels`) | register has no value |
+| Downlink rate | not set | 128 kbit/s (from `ttc.yaml`) | register has no value |
+
+The mass is the finding. The SpaceCDF study of the worked example carries the equipment its story enters
+(4.648 kg best estimate, 6.219 kg with margins); the simulator's EOSAT-1, which the tools and the books
+use, weighs about 12 kg. The two are the same mission in name and not the same spacecraft in mass.
+
+**The cases were not moved to `{register: …}` references**, for two reasons. First, the mass above: moving
+the nine mass fields would change results printed in the books. Second, a reference is resolved by the
+tools site before a run; a tool run directly on a case file (the command line, and every tool's own test
+suite) does not resolve it, so a case holding one would no longer run there. Both need a decision
+(section 9, item 6) before the package, its checksums and the tools' tests are touched.
+
 ## 8. What is not done
 
-- **The other ways to change a registered value still work under their own rules.** The mission
-  definition editor and the orbit trade's Apply still write the altitude directly for the seat that owns
-  it. The register records such a change (cause `recompute`, with the person) but does not make it go
-  through a request. Closing this is a decision (§9).
-- **Not every tool field is bound.** 33 fields of 9 tools are; thermnet, powerbal, sclink, testlevels and
-  the others have none yet. Any case can still write `{register: key}` by hand.
+- **Before the first baseline, direct edits stay free** (section 4). The register records such a change
+  (cause `recompute`, with the person).
+- **Tools without a bound field.** 52 fields of 13 tools are bound. `thermnet` and `sclink` take their
+  values from the simulator configuration as a whole (`orbit.from: eosat1`, `from_eosat1:`), and the rest
+  hold per-unit values, so they have no field that is one register parameter. `powerbal`'s orbit-average
+  load was left unbound: the worked example runs it for several modes, and only one of them is the
+  register's figure. Any case can still write `{register: key}` by hand.
+- **The worked example's cases still read the simulator configuration** (section 7.1).
 - **The case form editor** shows a reference as a small group with one text field; it has no picker of
   register keys.
 - **The simulator configuration** is not fed from the register (nothing under `sim/` was changed), and
@@ -250,9 +293,8 @@ the worked example (drag coefficient, drag area, propellant mass).
 
 ## 9. Decisions for the owner
 
-1. **Direct edits.** Should the mission definition editor (and the orbit trade's Apply) stop writing a
-   registered value directly and raise a register request instead? It is the only way to make "the owner
-   agrees, Systems decides" hold everywhere. It changes how a team works in the first weeks.
+1. **Direct edits.** Decided 16 December 2026 and built: free before the first saved baseline, a request
+   after it (section 4).
 2. **Requests against computed values.** Refused today, with the reason. An alternative is to accept
    them as requests without a value (a call to act on the equipment list).
 3. **Who gets the export.** Today: the team and the instructor. Should observers and the customer seat
@@ -260,8 +302,10 @@ the worked example (drag coefficient, drag area, propellant mass).
 4. **The direct link** (§6.5): which of the two sound versions, if either.
 5. **Which mass the tools take.** The bindings point the whole-spacecraft mass at "dry mass with system
    margin". Some analyses want the best estimate, others the limit.
-6. **Bindings for the remaining tools**, and whether the worked example's cases should move from
-   `{eosat1: …}` to `{register: …}`.
+6. **The worked example's cases.** The bindings for the remaining tools are in. Moving the cases to
+   `{register: …}` waits on two choices (section 7.1): which mass is the worked example's (the SpaceCDF
+   study's 6.2 kg or the simulator's 12 kg; the other one has to change, or the nine mass fields stay as
+   they are), and whether the tools should resolve a register reference when run directly on a file.
 
 ## 10. Files
 

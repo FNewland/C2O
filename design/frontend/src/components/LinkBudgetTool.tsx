@@ -12,6 +12,7 @@
  * Named cases (direction, station, elevation, rate tier) are saved on the server, listed with
  * their margin, loaded back, and one per direction can be made the design case.
  */
+import { openRegisterGate, registerGateOf } from '../register/RegisterGate'
 import { useState, useMemo, useRef, useCallback, useEffect } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useDesignStore } from '../stores/designStore'
@@ -205,6 +206,8 @@ export function LinkBudgetTool() {
     })
     if (!res.ok) {
       const d = (await res.json().catch(() => ({})))?.detail
+      const gate = registerGateOf(d)
+      if (gate) { openRegisterGate(studyId, gate); throw new Error(t('This change needs a register request')) }
       throw new Error(typeof d === 'string' ? d : t('Could not save the mission definition'))
     }
     for (const k of ['study', 'analyses', 'analysis', 'link-budgets']) qc.invalidateQueries({ queryKey: [k] })
